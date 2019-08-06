@@ -1,4 +1,6 @@
-import CallToActionContainer from './component'
+import useAuth from 'app/redux/auth'
+import Component from './component'
 
-// Do nothing
-export default CallToActionContainer
+let ComposedComponent = useAuth(Component)
+
+export default ComposedComponent
