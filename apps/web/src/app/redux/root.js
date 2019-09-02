@@ -8,18 +8,22 @@ import { combineReducers } from 'redux'
 import { combineEpics } from 'redux-observable'
 
 import * as auth from './auth'
+import * as projects from './projects'
 
 // Initial State
 export const initialState = {
   auth: auth.initialState,
+  projects: projects.initialState,
 }
 
 // Reducers
 export const rootReducer = combineReducers({
   auth: auth.reducer,
+  projects: projects.reducer,
 })
 
 // Epics
 export const rootEpic = combineEpics(
   auth.epics,
+  projects.epics,
 )
