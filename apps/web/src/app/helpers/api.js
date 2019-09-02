@@ -33,7 +33,7 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
 
 export default {
   signUp: (body, callbackSuccess, callbackError) => apiRequest(
-    '/users/signup',
+    '/users',
     { method: 'POST', body },
     callbackSuccess,
     callbackError,
