@@ -24,6 +24,8 @@ const ProtectedRoute = ({
   useEffect(() => {
     if (!projectsList) {
       fetchProjectsList()
+    } else if (!projectsList.length) {
+      alert('Start Onborading')
     }
   }, [projectsList])
 
