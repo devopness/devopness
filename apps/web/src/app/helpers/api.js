@@ -50,4 +50,10 @@ export default {
     callbackSuccess,
     callbackError,
   ),
+  projects: (callbackSuccess, callbackError) => apiRequest(
+    '/projects',
+    {},
+    callbackSuccess,
+    callbackError,
+  ),
 }

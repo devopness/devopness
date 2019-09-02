@@ -1,6 +1,8 @@
 import useAuth from 'app/redux/auth'
+
+import { useWrappers } from 'app/helpers/redux'
 import Component from './component'
 
-let ComposedComponent = useAuth(Component)
-
-export default ComposedComponent
+export default useWrappers(
+  useAuth,
+)(Component)

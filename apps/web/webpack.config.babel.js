@@ -13,7 +13,7 @@ const { config: webpackConfig } = prodEnvironments.includes(environment)
   ? require('./webpack/prod')
   : require('./webpack/dev')
 
-let plugins = []
+const plugins = []
 if (process.env.BUNDLE_ANALYZE === 'true') {
   plugins.push(new BundleAnalyzerPlugin())
 }
