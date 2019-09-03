@@ -27,7 +27,6 @@ const Form = (props) => {
   const { handleSubmit, errorResponse, signupDone, setRequestErrors, setSignupDone } = props
   const termOfServices = <Link href='#'>Terms of service</Link>
   const privacyPolicy = <Link href='#'>Privacy Policy</Link>
-  // TODO: make hook to send notification
   const { notifySuccess, notifyResponseErrors } = useNotifications()
 
   useEffect(() => {
