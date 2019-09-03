@@ -1,13 +1,21 @@
 import styled from 'styled-components'
 
 import CoreButton from 'app/components/core/Button'
+import CoreText from 'app/components/core/Text'
 
-// import { getColor, getFont } from 'app/helpers/theme'
+import { getColor } from 'app/helpers/theme'
 
 export const Image = styled.img`
   width: 200px;
   height: 200px;
   margin: 0 auto;
+`
+
+export const Text = styled(CoreText)`
+  color: ${getColor('error')};
+  &&& {
+    margin: 40px;
+  }
 `
 
 export const Input = styled.input`

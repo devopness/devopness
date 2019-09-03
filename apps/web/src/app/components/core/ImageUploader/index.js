@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
 import { useNotifications } from 'app/hooks/notification'
 
-import { Container, Image, Input, Button } from './styled'
+import { Container, Text, Image, Input, Button } from './styled'
 
 const toBase64 = file =>
   new Promise((resolve, reject) => {
@@ -27,8 +27,12 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
   const { notifyWarning } = useNotifications()
   const inputRef = useRef()
   const warningMessage = `
-    Image size isn't ${maxSize}px vs ${maxSize}px!
+    Image size isn't ${maxSize}x${maxSize}px!
     Send a new one with proper dimensions.
+  `
+  const restrictionMessage = `
+    The file must be un .JPG format with white background or
+    .PNG transparent background in the size of ${maxSize}x${maxSize}px.
   `
 
   const handleChange = async event => {
@@ -51,6 +55,10 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
     <Container>
       <Image src={value} alt='' />
 
+      <Text>
+        {restrictionMessage}
+      </Text>
+
       <Input
         type='file'
         ref={inputRef}
@@ -59,7 +67,7 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
       />
 
       <Button onClick={handleClick}>
-        Add Image
+        Select your image
       </Button>
     </Container>
   )

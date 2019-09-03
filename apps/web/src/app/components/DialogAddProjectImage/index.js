@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 
-import Dialog from 'app/components/core/Dialogs/BaseDialog'
 import ImageUploader from 'app/components/core/ImageUploader'
 
+import { Dialog, Text } from './styled'
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 const DialogContainer = ({ handleClose, modalIsVisible }) => {
@@ -15,6 +15,10 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
       isOpen={modalIsVisible}
       handleClose={handleClose}
     >
+      <Text color='secondary' variant='h4'>
+        Please follow the image restrictions.
+      </Text>
+
       <ImageUploader maxSize={512} value={image} onChange={setImage} />
     </Dialog>
   )
