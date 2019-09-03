@@ -1,6 +1,7 @@
 import { connect } from 'react-redux'
 
 import {
+  changeCurrentProject,
   setProjectsList,
   fetchProjectsList,
 } from './constants'
@@ -12,6 +13,7 @@ import epics from './epics'
 import { duckStateToProps } from 'app/helpers/redux'
 
 const mapDispatchToProps = (dispatch, props) => ({
+  changeCurrentProject: data => dispatch(changeCurrentProject(data)),
   setProjectsList: data => dispatch(setProjectsList(data)),
   fetchProjectsList: data => dispatch(fetchProjectsList(data)),
 })

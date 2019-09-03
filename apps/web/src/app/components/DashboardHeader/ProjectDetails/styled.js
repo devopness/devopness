@@ -1,36 +1,13 @@
-import React from 'react'
-import PropTypes from 'prop-types'
 import styled from 'styled-components'
-import Grid from '@material-ui/core/Grid'
-
-import Logo from 'app/components/core/Logo'
-import Text from 'app/components/core/Text'
-import Button from 'app/components/core/Button'
+import MuiGrid from '@material-ui/core/Grid'
 
 import { getPropsBackground, getPropsColor, getFont } from 'app/helpers/theme'
 
-const ProjectDetails = ({ className }) => (
-  <Grid container className={className}>
-    <Grid item xs={5}>
-      <div className='logo'>
-        <Logo />
-      </div>
-    </Grid>
-    <Grid item xs={7}>
-      <div className='title'>
-        <div className='state on'>on</div>
-        <Text variant='h5' color='secondary'>Devopness</Text>
-      </div>
-      <Button className='on'>View page</Button>
-    </Grid>
-  </Grid>
-)
+export const Grid = styled(MuiGrid)`
+  /* grid style */
+`
 
-ProjectDetails.propTypes = {
-  className: PropTypes.string.isRequired,
-}
-
-export default styled(ProjectDetails)`
+export const GridContainer = styled(MuiGrid)`
   & > div {
     display: flex;
     flex-direction: column;
@@ -46,11 +23,18 @@ export default styled(ProjectDetails)`
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
 
     img {
       width: 100px;
       margin: 10px 0;
       vertical-align: middle;
+    }
+
+    button {
+      position: absolute;
+      transform: scale(.75);
+      padding: 10px 20px;
     }
   }
 
