@@ -31,7 +31,7 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
     Send a new one with proper dimensions.
   `
   const restrictionMessage = `
-    The file must be un .JPG format with white background or
+    The file must be a .JPG format with white background or
     .PNG transparent background in the size of ${maxSize}x${maxSize}px.
   `
 
