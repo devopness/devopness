@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { withFormik } from 'formik'
-import { useSnackbar } from 'notistack'
 import * as Yup from 'yup'
 
 import Button from 'app/components/core/Button'
@@ -16,7 +15,7 @@ import {
   EMAIL,
   PASSWORD,
 } from 'app/helpers/forms'
-import { sendNotificationsFormErrorResponse } from 'app/helpers/notifications'
+import { useNotifications } from 'app/hooks/notification'
 import { useWrappers } from 'app/helpers/redux'
 import useAuth from 'app/redux/auth'
 
@@ -24,11 +23,11 @@ import { Container } from './styled'
 
 const Form = (props) => {
   const { handleSubmit, errorResponse, setRequestErrors } = props
-  const { enqueueSnackbar } = useSnackbar()
+  const { notifyResponseErrors } = useNotifications()
 
   useEffect(() => {
     if (errorResponse) {
-      sendNotificationsFormErrorResponse(errorResponse, enqueueSnackbar)
+      notifyResponseErrors(errorResponse)
       setRequestErrors(null)
     }
   }, [errorResponse])

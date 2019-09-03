@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { withFormik } from 'formik'
-import { useSnackbar } from 'notistack'
 import { Redirect } from 'react-router-dom'
 import * as Yup from 'yup'
 
@@ -18,7 +17,7 @@ import {
   EMAIL,
   PASSWORD,
 } from 'app/helpers/forms'
-import { sendNotificationsFormErrorResponse } from 'app/helpers/notifications'
+import { useNotifications } from 'app/hooks/notification'
 import { useWrappers } from 'app/helpers/redux'
 import useAuth from 'app/redux/auth'
 
@@ -28,18 +27,18 @@ const Form = (props) => {
   const { handleSubmit, errorResponse, signupDone, setRequestErrors, setSignupDone } = props
   const termOfServices = <Link href='#'>Terms of service</Link>
   const privacyPolicy = <Link href='#'>Privacy Policy</Link>
-  const { enqueueSnackbar } = useSnackbar()
+  const { notifySuccess, notifyResponseErrors } = useNotifications()
 
   useEffect(() => {
     if (errorResponse) {
-      sendNotificationsFormErrorResponse(errorResponse, enqueueSnackbar)
+      notifyResponseErrors(errorResponse)
       setRequestErrors(null)
     }
   }, [errorResponse])
 
   if (signupDone) {
     setSignupDone(false)
-    enqueueSnackbar('Successfully sign up! You can login now :)', { variant: 'success' })
+    notifySuccess('Successfully sign up! You can login now :)')
     return <Redirect to='/login' />
   }
 
