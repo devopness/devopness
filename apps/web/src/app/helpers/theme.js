@@ -50,7 +50,7 @@ export const getPropsColor = (defaultColor = 'primary') =>
 export const getPropsBackground = (defaultColor = 'background') =>
   ({ background = defaultColor }) => getBgColor(background)
 
-export const getFont = font =>
+export const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
 
 export const getColor = color =>
