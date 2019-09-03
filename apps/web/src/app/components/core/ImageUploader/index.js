@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { useSnackbar } from 'notistack'
 
 import { sendNotification } from 'app/helpers/notifications'
-import { Image, Input, Button } from './styled'
+import { Container, Image, Input, Button } from './styled'
 
 const toBase64 = file =>
   new Promise((resolve, reject) => {
@@ -46,7 +46,7 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
   }
 
   return (
-    <div>
+    <Container>
       <Image src={value} alt='' />
 
       <Input
@@ -59,7 +59,7 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
       <Button onClick={handleClick}>
         Add Image
       </Button>
-    </div>
+    </Container>
   )
 }
 
