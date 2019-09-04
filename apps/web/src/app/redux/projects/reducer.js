@@ -4,9 +4,10 @@
  */
 import {
   SELECT_PROJECT,
+  UPSERT_PROJECT_DONE,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
-  SET_PROJECTS_LIST,
+  FETCH_PROJECTS_LIST_DONE,
   SET_ERRORS,
 } from './constants'
 import get from 'lodash/get'
@@ -16,11 +17,25 @@ export const initialState = {
   selectedProject: 0,
   openedProject: {
     name: 'My Project',
-    avatar: '',
+    logo_url: null,
   },
   projectsList: null,
   loading: { projectsList: false },
   errorResponse: null,
+}
+
+const upsertListItem = (item, state) => {
+  const hasItem = state.projectsList
+    .map(item => item.id)
+    .includes(item.id)
+
+  return hasItem
+    ? state.projectsList
+      .map((project) => project.id === item.id
+        ? item
+        : project
+      )
+    : [ ...state.projectsList, item ]
 }
 
 export default (state = initialState, action) => {
@@ -31,10 +46,25 @@ export default (state = initialState, action) => {
         loading: { projectsList: true },
       }
 
-    case SET_PROJECTS_LIST:
+    case FETCH_PROJECTS_LIST_DONE:
+      const selectedItem = action.payload.length ? 0 : null
+      // select index
+      const selectedProject = selectedItem !== null
+        ? selectedItem
+        : state.selectedProject
+      // select opened project
+      const openedProject = get(
+        action.payload,
+        selectedProject,
+        state.openedProject
+      )
+
       return {
         ...state,
         projectsList: action.payload,
+        selectedProject,
+        openedProject,
+        // TODO put loader
         loading: { projectsList: false },
       }
 
@@ -52,7 +82,7 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          ...pick(action.payload, ['name', 'avatar']),
+          ...pick(action.payload, ['name', 'logo_url']),
         },
       }
 
@@ -62,6 +92,12 @@ export default (state = initialState, action) => {
         // payload -> project lists index
         selectedProject: action.payload,
         openedProject: get(state.projectsList, action.payload, state.openedProject),
+      }
+
+    case UPSERT_PROJECT_DONE:
+      return {
+        ...state,
+        projectsList: upsertListItem(action.payload, state),
       }
 
     default:
