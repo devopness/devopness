@@ -12,7 +12,7 @@ import imagePlaceholder from 'assets/images/box_logo.png'
 
 import { GridContainer, Grid, Input } from './styled'
 
-const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
+const ProjectDetails = ({ openedProject, changeCurrentProject, upsertProject }) => {
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
   const inputRef = useRef()
@@ -22,11 +22,13 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
     changeCurrentProject({ name: event.target.value })
   }
   const handleSubmit = event => {
-    (
+    if (
       event.type === 'blur' ||
       event.keyCode === 13
-    ) &&
-    setEditingTitle(false)
+    ) {
+      setEditingTitle(false)
+      upsertProject(openedProject)
+    }
   }
 
   useEffect(() => {
@@ -38,8 +40,8 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
   return (
     <GridContainer container>
       <DialogAddProjectImage
-        currentImage={openedProject.avatar}
-        handleImageChange={avatar => changeCurrentProject({ avatar })}
+        currentImage={openedProject.logo_url}
+        handleImageChange={logoUrl => changeCurrentProject({ logo_url: logoUrl })}
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
       />
@@ -47,9 +49,9 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
       <Grid item xs={5}>
         <div className='logo'>
           {/* TODO: use profile */}
-          <Logo onClick={openModal} src={openedProject.avatar || imagePlaceholder} />
+          <Logo onClick={openModal} src={openedProject.logo_url || imagePlaceholder} />
 
-          {!openedProject.avatar && <Button onClick={openModal} small>
+          {!openedProject.logo_url && <Button onClick={openModal} small>
             Insert Logo
           </Button>}
         </div>
@@ -91,6 +93,7 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
 ProjectDetails.propTypes = {
   openedProject: PropTypes.object.isRequired,
   changeCurrentProject: PropTypes.func.isRequired,
+  upsertProject: PropTypes.func.isRequired,
 }
 
 export default useWrappers(
