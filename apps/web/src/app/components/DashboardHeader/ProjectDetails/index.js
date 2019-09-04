@@ -12,15 +12,17 @@ import imagePlaceholder from 'assets/images/box_logo.png'
 
 import { GridContainer, Grid, Input } from './styled'
 
-const ProjectDetails = ({ openedProject, changeCurrentProject, upsertProject }) => {
+const ProjectDetails = ({ projects }) => {
+  const { openedProject, changeCurrentProject, upsertProject } = projects
+  const inputRef = useRef()
+
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
-  const inputRef = useRef()
+
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
-  const handleChange = event => {
+  const handleChange = event =>
     changeCurrentProject({ name: event.target.value })
-  }
   const handleSubmit = event => {
     if (
       event.type === 'blur' ||
@@ -91,9 +93,7 @@ const ProjectDetails = ({ openedProject, changeCurrentProject, upsertProject }) 
 }
 
 ProjectDetails.propTypes = {
-  openedProject: PropTypes.object.isRequired,
-  changeCurrentProject: PropTypes.func.isRequired,
-  upsertProject: PropTypes.func.isRequired,
+  projects: PropTypes.object.isRequired,
 }
 
 export default useWrappers(

@@ -24,7 +24,8 @@ import useAuth from 'app/redux/auth'
 import { Container } from './styled'
 
 const Form = (props) => {
-  const { handleSubmit, errorResponse, signupDone, setRequestErrors, setSignupDone } = props
+  const { handleSubmit } = props
+  const { signupDone, errorResponse, setRequestErrors, setSignupDone } = props.auth
   const termOfServices = <Link href='#'>Terms of service</Link>
   const privacyPolicy = <Link href='#'>Privacy Policy</Link>
   const { notifySuccess, notifyResponseErrors } = useNotifications()
@@ -105,7 +106,7 @@ const mapPropsToValues = propsToValues
 
 const onSubmit = (values, { props }) => {
   console.log(values, props)
-  props.signUp(values)
+  props.auth.signUp(values)
 }
 
 export default useWrappers(

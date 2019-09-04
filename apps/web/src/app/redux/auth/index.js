@@ -1,4 +1,4 @@
-import { connect } from 'react-redux'
+import { connectDuck } from 'app/helpers/redux'
 
 import {
   login,
@@ -12,8 +12,6 @@ import {
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-import { duckStateToProps } from 'app/helpers/redux'
-
 const mapDispatchToProps = (dispatch, props) => ({
   login: data => dispatch(login(data)),
   logout: data => dispatch(logout(data)),
@@ -23,7 +21,7 @@ const mapDispatchToProps = (dispatch, props) => ({
   validateAuthKey: data => dispatch(validateAuthKey(data)),
 })
 
-export default connect(duckStateToProps('auth'), mapDispatchToProps)
+export default connectDuck('auth', mapDispatchToProps)
 export {
   epics,
   reducer,

@@ -1,3 +1,4 @@
+import { connect } from 'react-redux'
 
 export const generateNewState = (state, key, payload) => ({
   ...state,
@@ -16,3 +17,16 @@ export const useWrappers = (...wrappers) =>
       (Wrapper, curFunc) => curFunc(Wrapper),
       Component,
     )
+
+const mergeProps = key => (stateProps, dispatchProps, ownProps) => {
+  return ({
+    ...ownProps,
+    [key]: {
+      ...stateProps,
+      ...dispatchProps
+    }
+  })
+}
+
+export const connectDuck = (duck, mapDispatchToProps) =>
+  connect(duckStateToProps(duck), mapDispatchToProps, mergeProps(duck))

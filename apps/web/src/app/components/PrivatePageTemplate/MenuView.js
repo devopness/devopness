@@ -6,13 +6,13 @@ import Button from 'app/components/core/Button'
 import useAuth from 'app/redux/auth'
 
 const MenuView = ({
-  logout,
+  auth,
   className,
 }) => {
   return (
     <div className={className}>
       {/* TODO: Add menu */}
-      <Button onClick={logout} variant='outlined'>
+      <Button onClick={auth.logout} variant='outlined'>
         Logout
       </Button>
     </div>
@@ -21,7 +21,7 @@ const MenuView = ({
 
 MenuView.propTypes = {
   className: PropTypes.string.isRequired,
-  logout: PropTypes.func.isRequired,
+  auth: PropTypes.object.isRequired,
 }
 
 export default styled(useAuth(MenuView))`

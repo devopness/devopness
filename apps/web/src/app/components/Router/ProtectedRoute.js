@@ -9,14 +9,14 @@ import useProjects from 'app/redux/projects'
 import { useWrappers } from 'app/helpers/redux'
 
 const ProtectedRoute = ({
-  isLogged,
+  auth,
+  projects,
   path,
   authPath,
-  fetchProjectsList,
-  projectsList,
-  loading,
   ...restProps
 }) => {
+  const { isLogged } = auth
+  const { projectsList, fetchProjectsList } = projects
   if (!isLogged) {
     return <Redirect to={authPath} />
   }
@@ -38,13 +38,9 @@ const ProtectedRoute = ({
 
 ProtectedRoute.propTypes = {
   authPath: PropTypes.string,
-  isLogged: PropTypes.bool,
   path: PropTypes.string.isRequired,
-  fetchProjectsList: PropTypes.func.isRequired,
-  projectsList: PropTypes.array,
-  loading: PropTypes.shape({
-    projectsList: PropTypes.bool,
-  }),
+  auth: PropTypes.object.isRequired,
+  projects: PropTypes.object.isRequired,
 }
 
 ProtectedRoute.defaultProps = {

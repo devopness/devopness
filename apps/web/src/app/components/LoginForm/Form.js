@@ -22,8 +22,9 @@ import useAuth from 'app/redux/auth'
 import { Container } from './styled'
 
 const Form = (props) => {
-  const { handleSubmit, errorResponse, setRequestErrors } = props
   const { notifyResponseErrors } = useNotifications()
+  const { handleSubmit } = props
+  const { setRequestErrors, errorResponse } = props.auth
 
   useEffect(() => {
     if (errorResponse) {
@@ -85,7 +86,7 @@ const mapPropsToValues = propsToValues
 
 const onSubmit = (values, { props }) => {
   console.log(values, props)
-  props.login(values)
+  props.auth.login(values)
 }
 
 export default useWrappers(
