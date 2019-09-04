@@ -15,7 +15,7 @@ import pick from 'lodash/pick'
 export const initialState = {
   selectedProject: 0,
   openedProject: {
-    name: '',
+    name: 'My Project',
     avatar: '',
   },
   projectsList: null,
