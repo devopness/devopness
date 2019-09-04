@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import Logo from 'app/components/core/Logo'
@@ -10,11 +10,30 @@ import { useWrappers } from 'app/helpers/redux'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid } from './styled'
+import { GridContainer, Grid, Input } from './styled'
 
 const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
   const [modalIsVisible, setModalIsVisible] = useState(false)
+  const [isEditingTitle, setEditingTitle] = useState(false)
+  const inputRef = useRef()
   const openModal = () => setModalIsVisible(true)
+  const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
+  const handleChange = event => {
+    changeCurrentProject({ name: event.target.value })
+  }
+  const handleSubmit = event => {
+    (
+      event.type === 'blur' ||
+      event.keyCode === 13
+    ) &&
+    setEditingTitle(false)
+  }
+
+  useEffect(() => {
+    isEditingTitle &&
+    inputRef.current &&
+    inputRef.current.focus()
+  }, [isEditingTitle])
 
   return (
     <GridContainer container>
@@ -39,7 +58,29 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
       <Grid item xs={7}>
         <div className='title'>
           <div className='state on'>on</div>
-          <Text variant='h5' color='secondary'>Devopness</Text>
+          <div onClick={toggleTitleEditing}>
+            {isEditingTitle
+              ? (
+                <Input
+                  ref={inputRef}
+                  type='text'
+                  variant='outlined'
+                  value={openedProject.name}
+                  onChange={handleChange}
+                  onKeyUp={handleSubmit}
+                  onBlur={handleSubmit}
+                />
+              )
+              : (
+                <Text
+                  variant='h5'
+                  color='secondary'
+                >
+                  {openedProject.name}
+                </Text>
+              )
+            }
+          </div>
         </div>
         <Button className='on'>View page</Button>
       </Grid>

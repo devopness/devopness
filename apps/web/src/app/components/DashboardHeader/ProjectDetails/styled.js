@@ -1,7 +1,12 @@
 import styled from 'styled-components'
 import MuiGrid from '@material-ui/core/Grid'
+// import MuiInput from '@material-ui/core/Input'
 
 import { getPropsBackground, getPropsColor, getFont } from 'app/helpers/theme'
+
+export const Input = styled.input`
+  /* grid style */
+`
 
 export const Grid = styled(MuiGrid)`
   /* grid style */
