@@ -62,4 +62,10 @@ export default {
     callbackSuccess,
     callbackError,
   ),
+  createServer: (body, callbackSuccess, callbackError) => apiRequest(
+    `/servers`,
+    { method: 'POST', body },
+    callbackSuccess,
+    callbackError,
+  ),
 }
