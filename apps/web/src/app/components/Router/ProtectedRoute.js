@@ -8,25 +8,26 @@ import useAuth from 'app/redux/auth'
 import useProjects from 'app/redux/projects'
 import { useWrappers } from 'app/helpers/redux'
 
+const LOCAL_STORAGE_KEY = 'FINISHED_ONBOARDING'
+
 const ProtectedRoute = ({
-  isLogged,
+  auth,
+  projects,
   path,
   authPath,
-  fetchProjectsList,
-  projectsList,
-  loading,
   ...restProps
 }) => {
+  const { isLogged } = auth
+  const { projectsList } = projects
   if (!isLogged) {
     return <Redirect to={authPath} />
   }
 
   useEffect(() => {
-    if (!projectsList) {
-      fetchProjectsList()
-    } else if (!projectsList.length) {
-      alert('Start Onborading')
-    }
+    projectsList && !projectsList.length && localStorage.setItem(
+      LOCAL_STORAGE_KEY,
+      localStorage.getItem(LOCAL_STORAGE_KEY) || false
+    )
   }, [projectsList])
 
   return (
@@ -38,13 +39,9 @@ const ProtectedRoute = ({
 
 ProtectedRoute.propTypes = {
   authPath: PropTypes.string,
-  isLogged: PropTypes.bool,
   path: PropTypes.string.isRequired,
-  fetchProjectsList: PropTypes.func.isRequired,
-  projectsList: PropTypes.array,
-  loading: PropTypes.shape({
-    projectsList: PropTypes.bool,
-  }),
+  auth: PropTypes.object.isRequired,
+  projects: PropTypes.object.isRequired,
 }
 
 ProtectedRoute.defaultProps = {

@@ -4,14 +4,14 @@ import { Redirect, Route } from 'react-router-dom'
 
 import useAuth from 'app/redux/auth'
 
-const PublicRoute = ({ isLogged, path, homePath, ...restProps }) =>
-  isLogged
+const PublicRoute = ({ auth, path, homePath, ...restProps }) =>
+  auth.isLogged
     ? <Redirect to={homePath} />
     : <Route {...restProps} path={path} />
 
 PublicRoute.propTypes = {
   homePath: PropTypes.string,
-  isLogged: PropTypes.bool,
+  auth: PropTypes.object.isRequired,
   path: PropTypes.string.isRequired,
 }
 

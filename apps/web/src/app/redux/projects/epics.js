@@ -4,16 +4,20 @@
  *
  * Refs: [rxjs, redux-observable]
  */
+import pickBy from 'lodash/pickBy'
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap } from 'rxjs/operators'
+import { tap, map, mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
 import {
   // Actions
-  setProjectsList,
   setRequestErrors,
+  upsertProjectDone,
+  fetchProjectsListDone,
+
   // Types
+  UPSERT_PROJECT,
   FETCH_PROJECTS_LIST,
 } from './constants'
 
@@ -21,12 +25,25 @@ export const fetchProjectsList = action$ => action$.pipe(
   ofType(FETCH_PROJECTS_LIST),
   tap(console.log),
   mergeMap(action =>
-    api.projects(
-      setProjectsList,
+    api.getProjects(
+      fetchProjectsListDone,
+      setRequestErrors,
+    )),
+)
+
+export const upsertProject = action$ => action$.pipe(
+  ofType(UPSERT_PROJECT),
+  map(action => pickBy(action.payload, value => Boolean(value))),
+  tap(console.log),
+  mergeMap(body =>
+    api.upsertProject(
+      body,
+      upsertProjectDone,
       setRequestErrors,
     ))
 )
 
 export default combineEpics(
   fetchProjectsList,
+  upsertProject,
 )

@@ -50,9 +50,15 @@ export default {
     callbackSuccess,
     callbackError,
   ),
-  projects: (callbackSuccess, callbackError) => apiRequest(
+  getProjects: (callbackSuccess, callbackError) => apiRequest(
     '/projects',
     {},
+    callbackSuccess,
+    callbackError,
+  ),
+  upsertProject: (body, callbackSuccess, callbackError) => apiRequest(
+    `/projects/${body.id ? body.id : ''}`,
+    { method: body.id ? 'PUT' : 'POST', body },
     callbackSuccess,
     callbackError,
   ),

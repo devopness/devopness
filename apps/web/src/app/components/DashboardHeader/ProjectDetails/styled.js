@@ -1,7 +1,17 @@
 import styled from 'styled-components'
 import MuiGrid from '@material-ui/core/Grid'
+// import MuiInput from '@material-ui/core/Input'
 
 import { getPropsBackground, getPropsColor, getFont } from 'app/helpers/theme'
+
+export const Input = styled.input`
+  /* grid style */
+  font-family: ${getFont('robotoDefault')};
+  font-size: 24px;
+  outline: none;
+  border: none;
+  background-color: transparent;
+`
 
 export const Grid = styled(MuiGrid)`
   /* grid style */

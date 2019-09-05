@@ -5,8 +5,6 @@ import SignupCover from 'app/components/SignupCover'
 import SignupMenu from 'app/components/SignupMenu'
 import SignupForm from 'app/components/SignupForm'
 
-import useAuth from 'app/redux/auth'
-
 import { Container } from './styled'
 
 const Signup = () => (
@@ -24,4 +22,4 @@ const Signup = () => (
   </Container>
 )
 
-export default useAuth(Signup)
+export default Signup

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import Logo from 'app/components/core/Logo'
@@ -10,17 +10,40 @@ import { useWrappers } from 'app/helpers/redux'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid } from './styled'
+import { GridContainer, Grid, Input } from './styled'
 
-const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
+const ProjectDetails = ({ projects }) => {
+  const { openedProject, changeCurrentProject, upsertProject } = projects
+  const inputRef = useRef()
+
   const [modalIsVisible, setModalIsVisible] = useState(false)
+  const [isEditingTitle, setEditingTitle] = useState(false)
+
   const openModal = () => setModalIsVisible(true)
+  const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
+  const handleChange = event =>
+    changeCurrentProject({ name: event.target.value })
+  const handleSubmit = event => {
+    if (
+      event.type === 'blur' ||
+      event.keyCode === 13
+    ) {
+      setEditingTitle(false)
+      upsertProject(openedProject)
+    }
+  }
+
+  useEffect(() => {
+    isEditingTitle &&
+    inputRef.current &&
+    inputRef.current.focus()
+  }, [isEditingTitle])
 
   return (
     <GridContainer container>
       <DialogAddProjectImage
-        currentImage={openedProject.avatar}
-        handleImageChange={avatar => changeCurrentProject({ avatar })}
+        currentImage={openedProject.logo_url}
+        handleImageChange={logoUrl => changeCurrentProject({ logo_url: logoUrl })}
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
       />
@@ -28,9 +51,9 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
       <Grid item xs={5}>
         <div className='logo'>
           {/* TODO: use profile */}
-          <Logo onClick={openModal} src={openedProject.avatar || imagePlaceholder} />
+          <Logo onClick={openModal} src={openedProject.logo_url || imagePlaceholder} />
 
-          {!openedProject.avatar && <Button onClick={openModal} small>
+          {!openedProject.logo_url && <Button onClick={openModal} small>
             Insert Logo
           </Button>}
         </div>
@@ -39,7 +62,29 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
       <Grid item xs={7}>
         <div className='title'>
           <div className='state on'>on</div>
-          <Text variant='h5' color='secondary'>Devopness</Text>
+          <div onClick={toggleTitleEditing}>
+            {isEditingTitle
+              ? (
+                <Input
+                  ref={inputRef}
+                  type='text'
+                  variant='outlined'
+                  value={openedProject.name}
+                  onChange={handleChange}
+                  onKeyUp={handleSubmit}
+                  onBlur={handleSubmit}
+                />
+              )
+              : (
+                <Text
+                  variant='h5'
+                  color='secondary'
+                >
+                  {openedProject.name}
+                </Text>
+              )
+            }
+          </div>
         </div>
         <Button className='on'>View page</Button>
       </Grid>
@@ -48,8 +93,7 @@ const ProjectDetails = ({ openedProject, changeCurrentProject }) => {
 }
 
 ProjectDetails.propTypes = {
-  openedProject: PropTypes.object.isRequired,
-  changeCurrentProject: PropTypes.func.isRequired,
+  projects: PropTypes.object.isRequired,
 }
 
 export default useWrappers(
