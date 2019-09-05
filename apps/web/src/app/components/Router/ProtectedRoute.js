@@ -20,17 +20,10 @@ const ProtectedRoute = ({
   ...restProps
 }) => {
   const { isLogged } = auth
-  const { projectsList } = projects
 
   useEffect(() => {
     projects.fetchProjectsList()
   }, [])
-
-  useEffect(() => {
-    projectsList &&
-    projectsList.length &&
-    onboarding.setOnboardingFinished()
-  }, [projectsList])
 
   if (!isLogged) {
     return <Redirect to={authPath} />
