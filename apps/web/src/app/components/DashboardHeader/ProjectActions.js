@@ -5,7 +5,7 @@ import Grid from '@material-ui/core/Grid'
 import Computer from '@material-ui/icons/Computer'
 import Cloud from '@material-ui/icons/Cloud'
 
-import DialogAddProject from 'app/components/DialogAddProject'
+import DialogAddServer from 'app/components/DialogAddServer'
 import Button from 'app/components/core/Button'
 
 const ProjectActions = ({ className }) => {
@@ -13,7 +13,7 @@ const ProjectActions = ({ className }) => {
 
   return (
     <Grid container className={className} spacing={3}>
-      <DialogAddProject
+      <DialogAddServer
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
       />
@@ -23,7 +23,7 @@ const ProjectActions = ({ className }) => {
           icon={<Cloud />}
           onClick={() => setModalIsVisible(true)}
         >
-          Digital Ocean
+          Self Hosted
         </Button>
         {/* <Select
           options={[

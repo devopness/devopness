@@ -7,28 +7,28 @@ export const DIGITAL_OCEAN = 'digitalOcean'
 export const SELF_HOSTED = 'selfHosted'
 
 export const providers = {
-  [DIGITAL_OCEAN]: [
-    { placeholder: 'Name your credentials so you can find it in the future',
-      label: 'Credential Name',
-      name: 'name' },
+  // [DIGITAL_OCEAN]: [
+  //   { placeholder: 'Name your credentials so you can find it in the future',
+  //     label: 'Credential Name',
+  //     name: 'name' },
 
-    { placeholder: '+15 characters',
-      label: 'Your credential',
-      name: 'key' },
-  ],
-  [AWS]: [
-    { placeholder: 'Name your credentials so you can find it in the future',
-      label: 'Credential Name',
-      name: 'name' },
+  //   { placeholder: '+15 characters',
+  //     label: 'Your credential',
+  //     name: 'key' },
+  // ],
+  // [AWS]: [
+  //   { placeholder: 'Name your credentials so you can find it in the future',
+  //     label: 'Credential Name',
+  //     name: 'name' },
 
-    { placeholder: '+20 characters',
-      label: 'Your key',
-      name: 'key' },
+  //   { placeholder: '+20 characters',
+  //     label: 'Your key',
+  //     name: 'key' },
 
-    { placeholder: '+20 characters',
-      label: 'Your secret',
-      name: 'secret' },
-  ],
+  //   { placeholder: '+20 characters',
+  //     label: 'Your secret',
+  //     name: 'secret' },
+  // ],
   [SELF_HOSTED]: [
     { placeholder: 'e.g.: 188.1.2.3',
       label: 'Public IP Address',
