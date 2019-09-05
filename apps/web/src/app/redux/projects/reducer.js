@@ -18,6 +18,8 @@ export const initialState = {
   openedProject: {
     name: 'My Project',
     logo_url: null,
+    logo_image: null,
+    type: 'php-laravel'
   },
   projectsList: null,
   loading: {
