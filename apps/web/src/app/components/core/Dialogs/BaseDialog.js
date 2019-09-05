@@ -52,8 +52,8 @@ BaseDialog.propTypes = {
   children: PropTypes.node.isRequired,
   className: PropTypes.string.isRequired,
   handleClose: PropTypes.func.isRequired,
-  previousStep: PropTypes.func.isRequired,
-  hasPrevious: PropTypes.bool.isRequired,
+  previousStep: PropTypes.func,
+  hasPrevious: PropTypes.bool,
 }
 
 export default styled(BaseDialog)`
