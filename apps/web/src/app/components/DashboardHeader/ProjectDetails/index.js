@@ -21,8 +21,10 @@ const ProjectDetails = ({ projects }) => {
 
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
-  const handleChange = event =>
+  const handleChange = event => {
     changeCurrentProject({ name: event.target.value })
+  }
+
   const handleSubmit = event => {
     if (
       event.type === 'blur' ||
@@ -31,6 +33,14 @@ const ProjectDetails = ({ projects }) => {
       setEditingTitle(false)
       upsertProject(openedProject)
     }
+  }
+
+  const handleImageSubmit = data => {
+    changeCurrentProject({ logo_image: data })
+    upsertProject({
+      ...openedProject,
+      'logo_image': data
+    })
   }
 
   useEffect(() => {
@@ -43,7 +53,7 @@ const ProjectDetails = ({ projects }) => {
     <GridContainer container>
       <DialogAddProjectImage
         currentImage={openedProject.logo_url}
-        handleImageChange={logoUrl => changeCurrentProject({ logo_url: logoUrl })}
+        handleImageChange={handleImageSubmit}
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
       />
