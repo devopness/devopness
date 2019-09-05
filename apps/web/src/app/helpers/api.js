@@ -57,7 +57,7 @@ export default {
     callbackError,
   ),
   upsertProject: (body, callbackSuccess, callbackError) => apiRequest(
-    '/projects',
+    `/projects/${body.id ? body.id : ''}`,
     { method: body.id ? 'PUT' : 'POST', body },
     callbackSuccess,
     callbackError,
