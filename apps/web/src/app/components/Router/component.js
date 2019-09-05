@@ -15,13 +15,12 @@ const Root = () => <Redirect to='/login' />
 const Page404 = () => <div>404</div>
 
 const Router = (props) => {
-  const { auth, projects } = props
+  const { auth } = props
   useMemo(() => {
     auth.validateAuthKey()
-    projects.fetchProjectsList()
   }, [])
 
-  if (auth.loading.authKey || projects.loading.projectsList) {
+  if (auth.loading.authKey) {
     return <Loader />
   }
 
@@ -42,7 +41,6 @@ const Router = (props) => {
 
 Router.propTypes = {
   auth: PropTypes.object.isRequired,
-  projects: PropTypes.object.isRequired,
 }
 
 export default Router
