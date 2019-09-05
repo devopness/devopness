@@ -20,7 +20,9 @@ export const initialState = {
     logo_url: null,
   },
   projectsList: null,
-  loading: { projectsList: false },
+  loading: {
+    projectsList: true
+  },
   errorResponse: null,
 }
 
