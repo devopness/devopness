@@ -1,13 +1,12 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import Button from 'app/components/core/Button'
-
 import useOnboarding from 'app/redux/onboarding'
 import { useWrappers } from 'app/helpers/redux'
 // import { getColor, getFont } from 'app/helpers/theme'
 
 import {
+  Button,
   Manager,
   MessageCard,
 } from './styled'
@@ -28,15 +27,19 @@ export const Tooltip = ({
   tooltipProps,
   ...props
 }) => (
-  <MessageCard {...tooltipProps}>
-    {step.content}
+  <div {...tooltipProps}>
+    <MessageCard>
+      <p>
+        {step.content}
+      </p>
+    </MessageCard>
 
     {continuous && (
       <Button {...primaryProps} variant='text'>
         Next
       </Button>
     )}
-  </MessageCard>
+  </div>
 )
 
 Tooltip.propTypes = {

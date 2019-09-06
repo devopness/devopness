@@ -1,25 +1,25 @@
-import Joyride from 'react-joyride'
 import styled from 'styled-components'
+import Joyride from 'react-joyride'
+import CoreButton from 'app/components/core/Button'
 
 import { getColor, getFont } from 'app/helpers/theme'
 
-export const Container = styled.div`
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  background-color: ${getColor('primary')};
-  opacity: .5;
-  z-index: 1;
+export const Button = styled(CoreButton)`
+float: right;
+min-width: unset;
 `
 
 export const MessageCard = styled.div`
   background-color: ${getColor('alert')};
   font-family: ${getFont()};
-  position: absolute;
+  /* position: absolute; */
   border-radius: 20px;
-  padding: 20px;
+  padding: 10px;
+  font-weight: 500;
+
+  p {
+    margin: 0;
+  }
 `
 
 export const Manager = styled(Joyride)`
