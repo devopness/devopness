@@ -36,6 +36,7 @@
     "react-breakpoints": "^3.0.3",
     "react-chartjs-2": "^2.7.6",
     "react-dom": "^16.8.6",
+    "react-joyride": "^2.1.1",
     "react-select": "^3.0.4",
     "redux": "^4.0.4",
     "redux-observable": "^1.1.0",

@@ -1,55 +1,75 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
+
+import Button from 'app/components/core/Button'
 
 import useOnboarding from 'app/redux/onboarding'
 import { useWrappers } from 'app/helpers/redux'
+// import { getColor, getFont } from 'app/helpers/theme'
 
 import {
-  Container,
+  Manager,
   MessageCard,
 } from './styled'
 
+export const Tooltip = ({
+  continuous,
+  // index,
+  step,
+  // TooltipBody,
+  // TooltipTitle,
+  // TooltipContent,
+  // TooltipFooter,
+  // Button,
+  // FormattedMessage,
+  // backProps,
+  // closeProps,
+  primaryProps,
+  tooltipProps,
+  ...props
+}) => (
+  <MessageCard {...tooltipProps}>
+    {step.content}
+
+    {continuous && (
+      <Button {...primaryProps} variant='text'>
+        Next
+      </Button>
+    )}
+  </MessageCard>
+)
+
+Tooltip.propTypes = {
+  continuous: PropTypes.bool,
+  step: PropTypes.object,
+  tooltipProps: PropTypes.object,
+  primaryProps: PropTypes.object,
+}
+
 const Onboarding = ({ onboarding }) => {
   const { steps } = onboarding
-  const [step, setStep] = useState(0)
-  const [currentElement, setCurrentElement] = useState(
-    document.getElementById(steps[step].id)
-  )
-
-  // When change element, set it z-index
-  useEffect(() => {
-    currentElement.style('z-index', '2')
-  }, [currentElement])
-
-  // When change step, remove previous element and set new one
-  useEffect(() => {
-    currentElement.style('z-index', 'unset')
-    setCurrentElement(document.getElementById(steps[step].id))
-  }, [step])
-
-  const incrementStep = () => setStep(Math.min(step + 1, steps.length))
-  const decrementStep = () => setStep(Math.max(step - 1, 0))
-
   return (
-    <Container>
-      <MessageCard>
-        {steps[step].text}
-      </MessageCard>
-
-      <button onClick={incrementStep}>
-        next
-      </button>
-      <button onClick={decrementStep}>
-        back
-      </button>
-
-    </Container>
+    <Manager
+      disableCloseOnEsc
+      disableOverlayClose
+      spotlightClicks
+      hideBackButton
+      continuous
+      steps={steps}
+      tooltipComponent={Tooltip}
+      styles={{
+        options: {
+          arrowColor: 'transparent',
+          overlayColor: 'rgba(255, 255, 255, 0.8)',
+        }
+      }}
+    />
   )
 }
 
 Onboarding.propTypes = {
   onboarding: PropTypes.shape({
-    steps: PropTypes.string.isRequired,
+    steps: PropTypes.array.isRequired,
   }),
 }
 

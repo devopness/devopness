@@ -1,6 +1,7 @@
+import Joyride from 'react-joyride'
 import styled from 'styled-components'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, getFont } from 'app/helpers/theme'
 
 export const Container = styled.div`
   position: absolute;
@@ -14,8 +15,12 @@ export const Container = styled.div`
 `
 
 export const MessageCard = styled.div`
-  background-color: ${getColor('warning')};
+  background-color: ${getColor('alert')};
+  font-family: ${getFont()};
   position: absolute;
   border-radius: 20px;
   padding: 20px;
+`
+
+export const Manager = styled(Joyride)`
 `
