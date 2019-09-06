@@ -9,9 +9,11 @@ export const STEPS = [
     content: 'Let\'s style your project by typing it\'s name first!' },
   { target: '#project-logo',
     canSkip: true,
+    disableBeacon: true,
     content: 'If you have a logo, please, enter here.' },
   { target: '#project-server',
     canSkip: true,
+    disableBeacon: true,
     content: 'Now is time for you to create your digital machine.' },
 ]
 
