@@ -2,6 +2,7 @@ import { connectDuck } from 'app/helpers/redux'
 
 import {
   createServer,
+  getServerCommand,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -10,6 +11,7 @@ import epics from './epics'
 
 const mapDispatchToProps = (dispatch, props) => ({
   createServer: data => dispatch(createServer(data)),
+  getServerCommand: data => dispatch(getServerCommand()),
 })
 
 export default connectDuck('servers', mapDispatchToProps)

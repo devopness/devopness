@@ -13,9 +13,11 @@ import {
   // Actions
   setRequestErrors,
   createServerDone,
+  getServerCommandDone,
 
   // Types
   CREATE_SERVER,
+  GET_SERVER_COMMAND,
 } from './constants'
 
 export const createServer = action$ => action$.pipe(
@@ -30,6 +32,17 @@ export const createServer = action$ => action$.pipe(
         ssh_port: body.credentials.port,
       },
       createServerDone,
+      setRequestErrors,
+    )
+  )
+)
+
+export const getServerCommand = action$ => action$.pipe(
+  ofType(GET_SERVER_COMMAND),
+  tap(console.log),
+  mergeMap(() =>
+    api.getServerPendingCommands(
+      getServerCommandDone,
       setRequestErrors,
     )
   )

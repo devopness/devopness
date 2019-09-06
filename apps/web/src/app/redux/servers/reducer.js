@@ -6,12 +6,15 @@ import {
   SET_ERRORS,
   CREATE_SERVER,
   CREATE_SERVER_DONE,
+  GET_SERVER_COMMAND,
+  GET_SERVER_COMMAND_DONE,
 } from './constants'
 
 export const initialState = {
   serversList: null,
   loading: {
-    serversList: true
+    serversList: false,
+    serverCommand: false,
   },
   errorResponse: null,
   command: null,
@@ -33,8 +36,7 @@ export default (state = initialState, action) => {
         ...state,
         loading: {
           serversList: false,
-        },
-        command: action.payload,
+        }
       }
 
     case SET_ERRORS:
@@ -44,6 +46,19 @@ export default (state = initialState, action) => {
         loading: {
           serversList: false,
         },
+      }
+
+    case GET_SERVER_COMMAND:
+      return {
+        ...state,
+        loading: { serverCommand: true },
+      }
+
+    case GET_SERVER_COMMAND_DONE:
+      return {
+        ...state,
+        loading: { serverCommand: false },
+        command: action.payload
       }
 
     default:
