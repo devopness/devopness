@@ -4,10 +4,15 @@ const duckNamePrefix = 'ONBOARDING'
 
 export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 export const STEPS = [
-  { id: 'project-title',
-    text: 'Insert new project title' },
-  { id: 'project-logo',
-    text: 'Insert an logo' },
+  { target: '#project-title',
+    disableBeacon: true,
+    content: 'Let\'s style your project by typing it\'s name first!' },
+  { target: '#project-logo',
+    canSkip: true,
+    content: 'If you have a logo, please, enter here.' },
+  { target: '#project-server',
+    canSkip: true,
+    content: 'Now is time for you to create your digital machine.' },
 ]
 
 // Redux Types

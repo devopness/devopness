@@ -19,6 +19,7 @@ const ProjectActions = ({ className }) => {
       />
       <Grid item xs={12} sm={6} md={12}>
         <Button
+          id='project-server'
           variant='icon'
           icon={<Cloud />}
           onClick={() => setModalIsVisible(true)}
