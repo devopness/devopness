@@ -10,6 +10,7 @@ export const Input = styled.input`
   font-size: 24px;
   outline: none;
   border: none;
+  width: 100%;
   background-color: transparent;
 `
 
