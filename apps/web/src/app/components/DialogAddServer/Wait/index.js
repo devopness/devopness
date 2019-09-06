@@ -19,7 +19,7 @@ const WaitStep = (props) => {
   useEffect(() => {
     createServer(props.data)
     creationDone = true
-  })
+  }, [])
 
   return (
     <Step {...props}>
