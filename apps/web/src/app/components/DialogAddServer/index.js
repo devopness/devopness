@@ -28,12 +28,11 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
   const hasPrevious = step > 0
   const Step = steps[step]
 
-  const nextStep = () => hasNext
-    ? (
+  const nextStep = () => hasNext &&
+    (
       setStep(step + 1),
       setLastVisited(step + 1)
     )
-    : console.log('Loks', data)
 
   const previousStep = () => setStep(hasPrevious
     ? step - 1
