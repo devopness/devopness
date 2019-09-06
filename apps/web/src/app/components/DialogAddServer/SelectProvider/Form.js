@@ -55,9 +55,9 @@ const Form = (props) => {
       <form onSubmit={handleSubmit}>
         <Select
           label='What is your provider?'
+          // TODO Set default provider
+          value={'Self Hosted'}
           name='provider'
-          value={values.provider}
-          placeholder='Select provider'
           onChange={value => setFieldValue('provider', value)}
           hasError={hasError(props, 'provider')}
           options={options}

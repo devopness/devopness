@@ -43,29 +43,29 @@ export const providers = {
 export const validationSchema = Yup.object()
   .shape({
     provider: Yup.object().required(REQUIRED),
-    name: Yup.string()
-      .when('provider.value', {
-        is: AWS,
-        then: Yup.string().required(REQUIRED)
-      })
-      .when('provider.value', {
-        is: DIGITAL_OCEAN,
-        then: Yup.string().required(REQUIRED)
-      }),
-    key: Yup.string()
-      .when('provider.value', {
-        is: DIGITAL_OCEAN,
-        then: Yup.string().min(15).required(REQUIRED)
-      })
-      .when('provider.value', {
-        is: AWS,
-        then: Yup.string().min(20).required(REQUIRED)
-      }),
-    secret: Yup.string()
-      .when('provider.value', {
-        is: AWS,
-        then: Yup.string().min(20).required(REQUIRED)
-      }),
+    // name: Yup.string()
+    //   .when('provider.value', {
+    //     is: AWS,
+    //     then: Yup.string().required(REQUIRED)
+    //   })
+    //   .when('provider.value', {
+    //     is: DIGITAL_OCEAN,
+    //     then: Yup.string().required(REQUIRED)
+    //   }),
+    // key: Yup.string()
+    //   .when('provider.value', {
+    //     is: DIGITAL_OCEAN,
+    //     then: Yup.string().min(15).required(REQUIRED)
+    //   })
+    //   .when('provider.value', {
+    //     is: AWS,
+    //     then: Yup.string().min(20).required(REQUIRED)
+    //   }),
+    // secret: Yup.string()
+    //   .when('provider.value', {
+    //     is: AWS,
+    //     then: Yup.string().min(20).required(REQUIRED)
+    //   }),
     ip: Yup.string()
       .when('provider.value', {
         is: SELF_HOSTED,
