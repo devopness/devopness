@@ -68,8 +68,17 @@ export const GridContainer = styled(MuiGrid)`
     }
   }
 
+  #project-title {
+    display: flex;
+  }
+
   .on {
     background-color: ${getPropsColor('success')};
+    color: ${getPropsBackground('white')};
+  }
+
+  .off {
+    background-color: ${getPropsColor('primary')};
     color: ${getPropsBackground('white')};
   }
 

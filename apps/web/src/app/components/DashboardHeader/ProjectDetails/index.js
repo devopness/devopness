@@ -26,6 +26,7 @@ const ProjectDetails = ({ projects }) => {
   const [isEditingTitle, setEditingTitle] = useState(false)
 
   const { notifyResponseErrors } = useNotifications()
+  const statusName = openedProject.name ? 'on' : 'off'
 
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
@@ -87,18 +88,22 @@ const ProjectDetails = ({ projects }) => {
 
       <Grid item xs={7}>
         <div className='title'>
-          <div className='state on'>on</div>
-          <div onClick={toggleTitleEditing}>
-            <Input
-              id='project-title'
-              ref={inputRef}
-              type='text'
-              variant='outlined'
-              value={openedProject.name}
-              onChange={handleChange}
-              onKeyUp={handleSubmit}
-              onBlur={handleSubmit}
-            />
+          <div>
+            <div id='project-title' onClick={toggleTitleEditing}>
+              <div className={`state ${statusName}`}>
+                {statusName}
+              </div>
+
+              <Input
+                type='text'
+                variant='outlined'
+                ref={inputRef}
+                value={openedProject.name || 'My Project'}
+                onChange={handleChange}
+                onKeyUp={handleSubmit}
+                onBlur={handleSubmit}
+              />
+            </div>
           </div>
         </div>
         <Button className='on'>View page</Button>
