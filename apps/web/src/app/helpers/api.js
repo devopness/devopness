@@ -68,4 +68,11 @@ export default {
     callbackSuccess,
     callbackError,
   ),
+
+  getServerPendingCommands: (body, callbackSuccess, callbackError) => apiRequest(
+    `/servers/${body.id}/commands`,
+    {},
+    callbackSuccess,
+    callbackError,
+  ),
 }
