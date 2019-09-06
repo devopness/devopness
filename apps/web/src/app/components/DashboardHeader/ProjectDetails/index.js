@@ -98,7 +98,7 @@ const ProjectDetails = ({ projects }) => {
                 type='text'
                 variant='outlined'
                 ref={inputRef}
-                value={openedProject.name || 'My Project'}
+                value={openedProject.name === null ? 'Your Project' : openedProject.name}
                 onChange={handleChange}
                 onKeyUp={handleSubmit}
                 onBlur={handleSubmit}
