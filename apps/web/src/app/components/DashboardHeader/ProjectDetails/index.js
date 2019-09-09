@@ -7,22 +7,33 @@ import Button from 'app/components/core/Button'
 import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
 import useProjects from 'app/redux/projects'
 import { useWrappers } from 'app/helpers/redux'
+import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 import { GridContainer, Grid, Input } from './styled'
 
 const ProjectDetails = ({ projects }) => {
-  const { openedProject, changeCurrentProject, upsertProject } = projects
+  const {
+    openedProject,
+    changeCurrentProject,
+    upsertProject,
+    errorResponse,
+    setRequestErrors,
+  } = projects
   const inputRef = useRef()
 
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
 
+  const { notifyResponseErrors } = useNotifications()
+
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
-  const handleChange = event =>
+  const handleChange = event => {
     changeCurrentProject({ name: event.target.value })
+  }
+
   const handleSubmit = event => {
     if (
       event.type === 'blur' ||
@@ -33,17 +44,33 @@ const ProjectDetails = ({ projects }) => {
     }
   }
 
+  const handleImageSubmit = data => {
+    changeCurrentProject({ logo_image: data })
+    upsertProject({
+      ...openedProject,
+      logo_image: data,
+      logo_url: null,
+    })
+  }
+
   useEffect(() => {
     isEditingTitle &&
     inputRef.current &&
     inputRef.current.focus()
   }, [isEditingTitle])
 
+  useEffect(() => {
+    if (errorResponse) {
+      notifyResponseErrors(errorResponse)
+      setRequestErrors(null)
+    }
+  }, [errorResponse])
+
   return (
     <GridContainer container>
       <DialogAddProjectImage
-        currentImage={openedProject.logo_url}
-        handleImageChange={logoUrl => changeCurrentProject({ logo_url: logoUrl })}
+        currentImage={openedProject.logo_image || openedProject.logo_url}
+        handleImageChange={handleImageSubmit}
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
       />
