@@ -1,6 +1,6 @@
 import { createAction } from 'app/helpers/redux'
 
-const duckNamePrefix = 'ONBOARDING'
+const duckNamePrefix = 'PROFILE'
 
 export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 export const STEPS = [

@@ -16,6 +16,7 @@ const getLocalStorage = () => JSON.parse(
   localStorage.getItem(ONBOARDING_STORAGE_KEY)
 )
 
+// TODO: set key with user ID
 const setOnboardingFinished = () =>
   localStorage.setItem(ONBOARDING_STORAGE_KEY, true)
 
@@ -34,6 +35,7 @@ export default (state = initialState, action) => {
     case SET_ONBOARDING_FINISHED:
       setOnboardingFinished()
       return {
+        ...state,
         onboardingIsFinished: getLocalStorage() || false,
       }
 
