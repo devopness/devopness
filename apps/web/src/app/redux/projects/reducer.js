@@ -29,6 +29,10 @@ export const initialState = {
 }
 
 const upsertListItem = (item, state) => {
+  if (!Object.keys(item).length) {
+    return state.projectsList
+  }
+
   const hasItem = state.projectsList
     .map(item => item.id)
     .includes(item.id)
@@ -101,6 +105,10 @@ export default (state = initialState, action) => {
     case UPSERT_PROJECT_DONE:
       return {
         ...state,
+        openedProject: {
+          ...state.openedProject,
+          ...action.payload
+        },
         projectsList: upsertListItem(action.payload, state),
       }
 
