@@ -69,6 +69,7 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
         nextStep={nextStep}
         previousStep={previousStep}
         setStepOnCLick={setStepOnCLick}
+        handleClose={handleClose}
       />
     </Dialog>
   )
