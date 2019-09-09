@@ -7,17 +7,26 @@ import Button from 'app/components/core/Button'
 import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
 import useProjects from 'app/redux/projects'
 import { useWrappers } from 'app/helpers/redux'
+import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 import { GridContainer, Grid, Input } from './styled'
 
 const ProjectDetails = ({ projects }) => {
-  const { openedProject, changeCurrentProject, upsertProject } = projects
+  const {
+    openedProject,
+    changeCurrentProject,
+    upsertProject,
+    errorResponse,
+    setRequestErrors,
+  } = projects
   const inputRef = useRef()
 
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
+
+  const { notifyResponseErrors } = useNotifications()
 
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
@@ -49,6 +58,13 @@ const ProjectDetails = ({ projects }) => {
     inputRef.current &&
     inputRef.current.focus()
   }, [isEditingTitle])
+
+  useEffect(() => {
+    if (errorResponse) {
+      notifyResponseErrors(errorResponse)
+      setRequestErrors(null)
+    }
+  }, [errorResponse])
 
   return (
     <GridContainer container>
