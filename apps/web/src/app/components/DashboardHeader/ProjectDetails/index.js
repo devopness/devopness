@@ -33,6 +33,11 @@ const ProjectDetails = ({ projects }) => {
   const handleChange = event => {
     changeCurrentProject({ name: event.target.value })
   }
+  const currentImage = (
+    openedProject.logo_image ||
+    openedProject.logo_url ||
+    imagePlaceholder
+  )
 
   const handleSubmit = event => {
     if (event.keyCode === 13) {
@@ -50,6 +55,9 @@ const ProjectDetails = ({ projects }) => {
   }
 
   const handleImageSubmit = data => {
+    changeCurrentProject({
+      logo_image: data,
+    })
     upsertProject({
       ...openedProject,
       logo_image: data,
@@ -73,7 +81,7 @@ const ProjectDetails = ({ projects }) => {
   return (
     <GridContainer container>
       <DialogAddProjectImage
-        currentImage={openedProject.logo_image || openedProject.logo_url}
+        currentImage={currentImage}
         handleImageChange={handleImageSubmit}
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
@@ -82,11 +90,13 @@ const ProjectDetails = ({ projects }) => {
       <Grid item xs={5}>
         <div id='project-logo' className='logo'>
           {/* TODO: use profile */}
-          <Logo onClick={openModal} src={openedProject.logo_url || imagePlaceholder} />
+          <Logo onClick={openModal} src={currentImage} />
 
-          {!openedProject.logo_url && <Button onClick={openModal} small>
-            Insert Logo
-          </Button>}
+          {currentImage === imagePlaceholder && (
+            <Button onClick={openModal} small>
+              Insert Logo
+            </Button>
+          )}
         </div>
       </Grid>
 
