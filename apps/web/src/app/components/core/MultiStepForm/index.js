@@ -14,6 +14,7 @@ const MultiStepForm = ({
   nextStep,
   previousStep,
   setStepOnCLick,
+  ...restProps
 }) => (
   <div>
     <Step
@@ -24,11 +25,12 @@ const MultiStepForm = ({
       addData={addData}
       nextStep={nextStep}
       previousStep={previousStep}
+      {...restProps}
     />
 
     <StepManager>
       {steps.map((key, index) => <DotStep
-        key={key}
+        key={index}
         className={index === step ? 'selected' : 'step'}
         selected={index === step}
         onClick={() => setStepOnCLick(index, step)}

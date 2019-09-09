@@ -1,18 +1,22 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
-import styled from 'styled-components'
 
 import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
 
-import { Step, SubText, Header, Button } from '../styled'
+import { SubText, Header, Button } from '../styled'
+import { Step } from './styled'
+
+import useServers from 'app/redux/servers'
+
+import { useWrappers } from 'app/helpers/redux'
 
 const WaitStep = (props) => {
-  const [serverDone, setServerDone] = useState(false)
+  const { createServer, loading } = props.servers
   useEffect(() => {
-    setTimeout(() => { setServerDone(true) }, 3000)
-  })
+    createServer(props.data)
+  }, [])
 
   return (
     <Step {...props}>
@@ -20,22 +24,14 @@ const WaitStep = (props) => {
         It's coming?
       </Header>
 
-      <img src={serverDone ? DoneGif : bodyImage} alt='Waiting...' />
+      <img src={!loading.serverList ? DoneGif : bodyImage} alt='Waiting...' />
 
       <SubText>Please wait, your project will take off in a few moments</SubText>
 
       <Grid container spacing={2}>
-        <Grid item xs={6}>
-          <Button variant='text'>
-            NO
-          </Button>
-        </Grid>
-
-        <Grid item xs={6}>
-          <Button onClick={props.nextStep()} disabled={!serverDone}>
-            YES
-          </Button>
-        </Grid>
+        <Button disabled={loading.projectList} onClick={props.nextStep}>
+            CONTINUE
+        </Button>
       </Grid>
     </Step>
   )
@@ -51,8 +47,10 @@ WaitStep.propTypes = {
   handleSubmit: PropTypes.func,
   isSubmitting: PropTypes.bool,
   className: PropTypes.string,
+  servers: PropTypes.object.isRequired,
+  data: PropTypes.object.isRequired,
 }
 
-export default styled(WaitStep)`
-  padding-bottom: 20px;
-`
+export default useWrappers(
+  useServers,
+)(WaitStep)

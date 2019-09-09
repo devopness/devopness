@@ -10,6 +10,7 @@ import SelectDBStep from './SelectDB'
 import SelectDBManagerStep from './SelectDBManager'
 import ConfirmationStep from './Confirmation'
 import WaitStep from './Wait'
+import CommandStep from './Command'
 
 const steps = [
   SelectProviderStep,
@@ -18,6 +19,7 @@ const steps = [
   SelectDBManagerStep,
   ConfirmationStep,
   WaitStep,
+  CommandStep,
 ]
 
 const DialogContainer = ({ handleClose, modalIsVisible }) => {
@@ -28,12 +30,11 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
   const hasPrevious = step > 0
   const Step = steps[step]
 
-  const nextStep = () => hasNext
-    ? (
+  const nextStep = () => hasNext &&
+    (
       setStep(step + 1),
       setLastVisited(step + 1)
     )
-    : console.log('Loks', data)
 
   const previousStep = () => setStep(hasPrevious
     ? step - 1
@@ -68,6 +69,7 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
         nextStep={nextStep}
         previousStep={previousStep}
         setStepOnCLick={setStepOnCLick}
+        handleClose={handleClose}
       />
     </Dialog>
   )
