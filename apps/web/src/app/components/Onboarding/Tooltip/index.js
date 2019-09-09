@@ -51,7 +51,7 @@ Tooltip.propTypes = {
   tooltipProps: PropTypes.object,
   primaryProps: PropTypes.object,
   projects: PropTypes.shape({
-    openedProject: PropTypes.array.isRequired,
+    openedProject: PropTypes.object.isRequired,
   }),
 }
 export default useWrappers(
