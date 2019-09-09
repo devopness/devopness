@@ -34,7 +34,7 @@ const ProtectedRoute = ({
 
   return (
     <PrivatePageTemplate>
-      {!profile.onboardingIsLogged && <Onboarding />}
+      {!profile.onboardingIsFinished && <Onboarding />}
       <Route {...restProps} path={path} />
     </PrivatePageTemplate>
   )
