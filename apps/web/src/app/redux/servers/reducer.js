@@ -20,8 +20,9 @@ export const initialState = {
     connect_command: null,
   },
   loading: {
-    serversList: true,
+    serverCreation: true,
     serverCommand: true,
+    serverConfig: true
   },
   errorResponse: null,
 }
@@ -36,7 +37,10 @@ export default (state = initialState, action) => {
     case CREATE_SERVER_DONE:
       return {
         ...state,
-        loading: { serversList: false, serverCommand: true },
+        loading: {
+          ...state.loading,
+          serverCreation: false
+        },
         openedServer: {
           ...state.openedServer,
           ...action.payload
@@ -48,7 +52,7 @@ export default (state = initialState, action) => {
         ...state,
         errorResponse: action.payload,
         loading: {
-          serversList: false,
+          serverCreation: false,
         },
       }
 

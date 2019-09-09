@@ -11,4 +11,5 @@ export const CodeDiv = styled.div`
   font-family: ${getFont()};
   background-color:  ${getColor('inputFontColor')};
   word-wrap: break-word;
+  margin-top: 60px;
 `
