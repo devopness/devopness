@@ -9,9 +9,18 @@ import {
   GET_SERVER_COMMAND,
   GET_SERVER_COMMAND_DONE,
 } from './constants'
+import pick from 'lodash/pick'
 
 export const initialState = {
+  selectedServer: 0,
   serversList: null,
+  openedServer: {
+    serverId: null,
+    hostname: null,
+    port: null,
+    ip: null,
+    connect_command: null,
+  },
   loading: {
     serversList: false,
     serverCommand: false,
@@ -25,9 +34,6 @@ export default (state = initialState, action) => {
     case CREATE_SERVER:
       return {
         ...state,
-        serversList: [
-          { ...action.payload }
-        ],
         loading: { serversList: true },
       }
 
@@ -36,7 +42,11 @@ export default (state = initialState, action) => {
         ...state,
         loading: {
           serversList: false,
-        }
+        },
+        openedServer: {
+          ...state.openedServer,
+          ...action.payload
+        },
       }
 
     case SET_ERRORS:
@@ -58,7 +68,10 @@ export default (state = initialState, action) => {
       return {
         ...state,
         loading: { serverCommand: false },
-        command: action.payload
+        openedServer: {
+          ...state.openedServer,
+          ...pick(action.payload, ['connect_command'])
+        },
       }
 
     default:

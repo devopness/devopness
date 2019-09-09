@@ -40,8 +40,9 @@ export const createServer = action$ => action$.pipe(
 export const getServerCommand = action$ => action$.pipe(
   ofType(GET_SERVER_COMMAND),
   tap(console.log),
-  mergeMap(() =>
+  mergeMap((action) =>
     api.getServerPendingCommands(
+      { id: action.payload.id },
       getServerCommandDone,
       setRequestErrors,
     )
