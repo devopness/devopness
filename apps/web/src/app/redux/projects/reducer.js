@@ -39,7 +39,7 @@ const upsertListItem = (item, state) => {
         ? item
         : project
       )
-    : [ ...state.projectsList, item ]
+    : [...state.projectsList, item]
 }
 
 export default (state = initialState, action) => {
@@ -86,7 +86,7 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          ...pick(action.payload, ['name', 'logo_url']),
+          ...pick(action.payload, ['name', 'logo_url', 'logo_image']),
         },
       }
 

@@ -39,7 +39,8 @@ const ProjectDetails = ({ projects }) => {
     changeCurrentProject({ logo_image: data })
     upsertProject({
       ...openedProject,
-      'logo_image': data
+      logo_image: data,
+      logo_url: null,
     })
   }
 
@@ -52,7 +53,7 @@ const ProjectDetails = ({ projects }) => {
   return (
     <GridContainer container>
       <DialogAddProjectImage
-        currentImage={openedProject.logo_url}
+        currentImage={openedProject.logo_image || openedProject.logo_url}
         handleImageChange={handleImageSubmit}
         modalIsVisible={modalIsVisible}
         handleClose={() => setModalIsVisible(false)}
