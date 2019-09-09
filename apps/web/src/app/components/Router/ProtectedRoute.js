@@ -8,34 +8,33 @@ import Loader from 'app/components/core/Loader'
 
 import useAuth from 'app/redux/auth'
 import useProjects from 'app/redux/projects'
-import useOnboarding from 'app/redux/onboarding'
+import useProfile from 'app/redux/profile'
 import { useWrappers } from 'app/helpers/redux'
 
 const ProtectedRoute = ({
   auth,
   projects,
-  onboarding,
+  profile,
   path,
   authPath,
   ...restProps
 }) => {
-  const { isLogged } = auth
-
   useEffect(() => {
     projects.fetchProjectsList()
+    profile.fetchProfile()
   }, [])
 
-  if (!isLogged) {
+  if (!auth.isLogged) {
     return <Redirect to={authPath} />
   }
 
-  if (projects.loading.projectsList) {
+  if (projects.loading.projectsList || profile.profile.loading) {
     return <Loader />
   }
 
   return (
     <PrivatePageTemplate>
-      {!onboarding.isFinished && <Onboarding />}
+      {!profile.onboardingIsLogged && <Onboarding />}
       <Route {...restProps} path={path} />
     </PrivatePageTemplate>
   )
@@ -46,7 +45,7 @@ ProtectedRoute.propTypes = {
   path: PropTypes.string.isRequired,
   auth: PropTypes.object.isRequired,
   projects: PropTypes.object.isRequired,
-  onboarding: PropTypes.object.isRequired,
+  profile: PropTypes.object.isRequired,
 }
 
 ProtectedRoute.defaultProps = {
@@ -56,5 +55,5 @@ ProtectedRoute.defaultProps = {
 export default useWrappers(
   useAuth,
   useProjects,
-  useOnboarding,
+  useProfile,
 )(ProtectedRoute)
