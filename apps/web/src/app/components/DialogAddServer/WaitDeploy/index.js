@@ -6,23 +6,33 @@ import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
 
 import { SubText, Header, Button } from '../styled'
-import { Step } from './styled'
+import { Step, CodeDiv } from './styled'
 
 import useServers from 'app/redux/servers'
 
 import { useWrappers } from 'app/helpers/redux'
 
 const WaitStep = (props) => {
-  const { createServer, loading } = props.servers
+  const { createServer, loading, openedServer, getServerCommand } = props.servers
   useEffect(() => {
     createServer(props.data)
   }, [])
+
+  useEffect(() => {
+    if (loading.serversList === false) {
+      getServerCommand(openedServer.id)
+    }
+  }, [loading.serversList])
 
   return (
     <Step {...props}>
       <Header variant='h4'>
         It's coming?
       </Header>
+
+      <CodeDiv>
+        {openedServer.connect_command}
+      </CodeDiv>
 
       <img src={!loading.serverList ? DoneGif : bodyImage} alt='Waiting...' />
 

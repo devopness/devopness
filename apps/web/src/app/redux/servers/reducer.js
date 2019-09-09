@@ -12,8 +12,6 @@ import {
 import pick from 'lodash/pick'
 
 export const initialState = {
-  selectedServer: 0,
-  serversList: null,
   openedServer: {
     id: null,
     hostname: null,
@@ -33,15 +31,12 @@ export default (state = initialState, action) => {
     case CREATE_SERVER:
       return {
         ...state,
-        loading: { serversList: true },
       }
 
     case CREATE_SERVER_DONE:
       return {
         ...state,
-        loading: {
-          serversList: false,
-        },
+        loading: { serversList: false, serverCommand: true },
         openedServer: {
           ...state.openedServer,
           ...action.payload
@@ -60,7 +55,6 @@ export default (state = initialState, action) => {
     case GET_SERVER_COMMAND:
       return {
         ...state,
-        loading: { serverCommand: true },
       }
 
     case GET_SERVER_COMMAND_DONE:
