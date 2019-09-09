@@ -11,7 +11,7 @@ import epics from './epics'
 
 const mapDispatchToProps = (dispatch, props) => ({
   createServer: data => dispatch(createServer(data)),
-  getServerCommand: data => dispatch(getServerCommand()),
+  getServerCommand: data => dispatch(getServerCommand(data)),
 })
 
 export default connectDuck('servers', mapDispatchToProps)

@@ -9,6 +9,7 @@ import ServerSpecsStep from './ServerSpecs'
 import SelectDBStep from './SelectDB'
 import SelectDBManagerStep from './SelectDBManager'
 import ConfirmationStep from './Confirmation'
+import CommandStep from './Command'
 import WaitStep from './Wait'
 
 const steps = [
@@ -18,6 +19,7 @@ const steps = [
   SelectDBManagerStep,
   ConfirmationStep,
   WaitStep,
+  CommandStep,
 ]
 
 const DialogContainer = ({ handleClose, modalIsVisible }) => {

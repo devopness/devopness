@@ -15,18 +15,17 @@ export const initialState = {
   selectedServer: 0,
   serversList: null,
   openedServer: {
-    serverId: null,
+    id: null,
     hostname: null,
     port: null,
     ip: null,
     connect_command: null,
   },
   loading: {
-    serversList: false,
-    serverCommand: false,
+    serversList: true,
+    serverCommand: true,
   },
   errorResponse: null,
-  command: null,
 }
 
 export default (state = initialState, action) => {

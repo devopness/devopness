@@ -13,12 +13,9 @@ import useServers from 'app/redux/servers'
 import { useWrappers } from 'app/helpers/redux'
 
 const WaitStep = (props) => {
-  const { createServer } = props.servers
-  let creationDone = false
-
+  const { createServer, loading } = props.servers
   useEffect(() => {
     createServer(props.data)
-    creationDone = true
   }, [])
 
   return (
@@ -27,12 +24,12 @@ const WaitStep = (props) => {
         It's coming?
       </Header>
 
-      <img src={creationDone ? DoneGif : bodyImage} alt='Waiting...' />
+      <img src={!loading.serverList ? DoneGif : bodyImage} alt='Waiting...' />
 
       <SubText>Please wait, your project will take off in a few moments</SubText>
 
       <Grid container spacing={2}>
-        <Button disabled={!creationDone}>
+        <Button disabled={loading.projectList} onClick={props.nextStep}>
             CONTINUE
         </Button>
       </Grid>
