@@ -19,14 +19,14 @@ const ProtectedRoute = ({
   authPath,
   ...restProps
 }) => {
+  if (!auth.isLogged) {
+    return <Redirect to={authPath} />
+  }
+
   useEffect(() => {
     projects.fetchProjectsList()
     profile.fetchProfile()
   }, [])
-
-  if (!auth.isLogged) {
-    return <Redirect to={authPath} />
-  }
 
   if (projects.loading.projectsList || profile.profile.loading) {
     return <Loader />
