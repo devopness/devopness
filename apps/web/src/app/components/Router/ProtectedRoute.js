@@ -3,35 +3,38 @@ import PropTypes from 'prop-types'
 import { Redirect, Route } from 'react-router-dom'
 
 import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
+import Onboarding from 'app/components/Onboarding'
+import Loader from 'app/components/core/Loader'
 
 import useAuth from 'app/redux/auth'
 import useProjects from 'app/redux/projects'
+import useProfile from 'app/redux/profile'
 import { useWrappers } from 'app/helpers/redux'
-
-const LOCAL_STORAGE_KEY = 'FINISHED_ONBOARDING'
 
 const ProtectedRoute = ({
   auth,
   projects,
+  profile,
   path,
   authPath,
   ...restProps
 }) => {
-  const { isLogged } = auth
-  const { projectsList } = projects
-  if (!isLogged) {
+  useEffect(() => {
+    projects.fetchProjectsList()
+    profile.fetchProfile()
+  }, [])
+
+  if (!auth.isLogged) {
     return <Redirect to={authPath} />
   }
 
-  useEffect(() => {
-    projectsList && !projectsList.length && localStorage.setItem(
-      LOCAL_STORAGE_KEY,
-      localStorage.getItem(LOCAL_STORAGE_KEY) || false
-    )
-  }, [projectsList])
+  if (projects.loading.projectsList || profile.profile.loading) {
+    return <Loader />
+  }
 
   return (
     <PrivatePageTemplate>
+      {!profile.onboardingIsFinished && <Onboarding />}
       <Route {...restProps} path={path} />
     </PrivatePageTemplate>
   )
@@ -42,6 +45,7 @@ ProtectedRoute.propTypes = {
   path: PropTypes.string.isRequired,
   auth: PropTypes.object.isRequired,
   projects: PropTypes.object.isRequired,
+  profile: PropTypes.object.isRequired,
 }
 
 ProtectedRoute.defaultProps = {
@@ -51,4 +55,5 @@ ProtectedRoute.defaultProps = {
 export default useWrappers(
   useAuth,
   useProjects,
+  useProfile,
 )(ProtectedRoute)

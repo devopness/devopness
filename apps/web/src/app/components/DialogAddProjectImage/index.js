@@ -28,9 +28,9 @@ const DialogContainer = ({ handleClose, modalIsVisible, currentImage, handleImag
 
 DialogContainer.propTypes = {
   modalIsVisible: PropTypes.bool.isRequired,
-  currentImage: PropTypes.string.isRequired,
   handleClose: PropTypes.func.isRequired,
   handleImageChange: PropTypes.func.isRequired,
+  currentImage: PropTypes.string,
 }
 
 export default DialogContainer

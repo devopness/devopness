@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import Logo from 'app/components/core/Logo'
-import Text from 'app/components/core/Text'
 import Button from 'app/components/core/Button'
 import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
 import useProjects from 'app/redux/projects'
@@ -27,6 +26,7 @@ const ProjectDetails = ({ projects }) => {
   const [isEditingTitle, setEditingTitle] = useState(false)
 
   const { notifyResponseErrors } = useNotifications()
+  const statusName = openedProject.name ? 'on' : 'off'
 
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
@@ -76,7 +76,7 @@ const ProjectDetails = ({ projects }) => {
       />
 
       <Grid item xs={5}>
-        <div className='logo'>
+        <div id='project-logo' className='logo'>
           {/* TODO: use profile */}
           <Logo onClick={openModal} src={openedProject.logo_url || imagePlaceholder} />
 
@@ -88,29 +88,22 @@ const ProjectDetails = ({ projects }) => {
 
       <Grid item xs={7}>
         <div className='title'>
-          <div className='state on'>on</div>
-          <div onClick={toggleTitleEditing}>
-            {isEditingTitle
-              ? (
-                <Input
-                  ref={inputRef}
-                  type='text'
-                  variant='outlined'
-                  value={openedProject.name}
-                  onChange={handleChange}
-                  onKeyUp={handleSubmit}
-                  onBlur={handleSubmit}
-                />
-              )
-              : (
-                <Text
-                  variant='h5'
-                  color='secondary'
-                >
-                  {openedProject.name}
-                </Text>
-              )
-            }
+          <div>
+            <div id='project-title' onClick={toggleTitleEditing}>
+              <div className={`state ${statusName}`}>
+                {statusName}
+              </div>
+
+              <Input
+                type='text'
+                variant='outlined'
+                ref={inputRef}
+                value={openedProject.name === null ? 'Your Project' : openedProject.name}
+                onChange={handleChange}
+                onKeyUp={handleSubmit}
+                onBlur={handleSubmit}
+              />
+            </div>
           </div>
         </div>
         <Button className='on'>View page</Button>

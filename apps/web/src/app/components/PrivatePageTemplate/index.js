@@ -1,9 +1,50 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
+import Container from '@material-ui/core/Container'
+import Grid from '@material-ui/core/Grid'
 
-import Component from './component'
+import Menu from 'app/components/core/Menu'
+import Logo from 'app/components/core/Logo'
 
-export default styled(Component)`
-  & .container {
-    margin: 40px 0;
-  }
-`
+import { useWrappers } from 'app/helpers/redux'
+import useProjects from 'app/redux/projects'
+
+import { CardContainer } from './styled'
+import PopoverMenu from './PopoverMenu'
+
+const PrivatePageTemplate = ({ children, projects }) => (
+  <Container>
+    {console.log(projects)}
+    <Grid container>
+      <Grid className='navbar' item xs={12}>
+        <Menu
+          leftSide={<Logo />}
+          rightSide={<PopoverMenu avatar='https://avatars1.githubusercontent.com/u/4452113?s=460&v=4' />}
+        />
+      </Grid>
+
+      <Grid item lg>
+        &nbsp;
+      </Grid>
+
+      <Grid item lg={10} xs={12}>
+        <CardContainer hasProject={projects.projectsList && projects.projectsList.length}>
+          {children}
+        </CardContainer>
+      </Grid>
+
+      <Grid item lg>
+        &nbsp;
+      </Grid>
+    </Grid>
+  </Container>
+)
+
+PrivatePageTemplate.propTypes = {
+  children: PropTypes.node.isRequired,
+  projects: PropTypes.object,
+}
+
+export default useWrappers(
+  useProjects,
+)(PrivatePageTemplate)

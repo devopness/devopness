@@ -44,12 +44,12 @@ MultiStepForm.propTypes = {
   step: PropTypes.number.isRequired,
   steps: PropTypes.array.isRequired,
   data: PropTypes.object.isRequired,
-  hasNext: PropTypes.isRequired,
-  hasPrevious: PropTypes.isRequired,
   addData: PropTypes.func.isRequired,
   nextStep: PropTypes.func.isRequired,
   previousStep: PropTypes.func.isRequired,
   setStepOnCLick: PropTypes.func.isRequired,
+  hasPrevious: PropTypes.bool,
+  hasNext: PropTypes.bool,
 }
 
 export default MultiStepForm

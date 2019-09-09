@@ -16,7 +16,7 @@ import pick from 'lodash/pick'
 export const initialState = {
   selectedProject: 0,
   openedProject: {
-    name: 'My Project',
+    name: null,
     logo_url: null,
     logo_image: null,
     type: 'php-laravel'

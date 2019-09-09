@@ -78,11 +78,19 @@ export const validationSchema = Yup.object()
       }),
   })
 
+export const options = [
+  { label: 'Self Hosted (vps)', value: SELF_HOSTED },
+  // { label: 'AWS', value: AWS },
+  // { label: 'Digital Ocean', value: DIGITAL_OCEAN },
+]
+
+export const defaultValue = options[0]
+
 export const formFields = {
   ip: '',
   key: '',
   port: '',
   name: '',
   secret: '',
-  provider: '',
+  provider: defaultValue,
 }

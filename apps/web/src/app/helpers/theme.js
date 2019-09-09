@@ -54,9 +54,9 @@ export const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
 
 export const getColor = color =>
-  get(theme, `colors.${color}`, 'primary')
+  get(theme, `colors.${color}`, theme.primary)
 
 export const getBgColor = color =>
-  get(theme, `colors.${color}`, 'background')
+  get(theme, `colors.${color}`, theme.background)
 
 export default theme

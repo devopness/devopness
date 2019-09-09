@@ -10,6 +10,7 @@ export const Input = styled.input`
   font-size: 24px;
   outline: none;
   border: none;
+  width: 100%;
   background-color: transparent;
 `
 
@@ -67,8 +68,17 @@ export const GridContainer = styled(MuiGrid)`
     }
   }
 
+  #project-title {
+    display: flex;
+  }
+
   .on {
     background-color: ${getPropsColor('success')};
+    color: ${getPropsBackground('white')};
+  }
+
+  .off {
+    background-color: ${getPropsColor('primary')};
     color: ${getPropsBackground('white')};
   }
 

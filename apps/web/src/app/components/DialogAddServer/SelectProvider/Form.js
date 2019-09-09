@@ -16,18 +16,11 @@ import {
   validationSchema,
   formFields,
   providers,
-  // AWS,
-  // DIGITAL_OCEAN,
-  SELF_HOSTED,
+  options,
 } from './constants'
 import { Button } from '../styled'
 
 const DATA_KEY = 'credentials'
-const options = [
-  // { label: 'AWS', value: AWS },
-  // { label: 'Digital Ocean', value: DIGITAL_OCEAN },
-  { label: 'Self Hosted (vps)', value: SELF_HOSTED },
-]
 
 const mapPropsToValues = ({ data }) =>
   pick({
@@ -49,14 +42,17 @@ const Form = (props) => {
     setFieldValue,
     className,
   } = props
-  const extraFields = values.provider && get(providers, get(values, 'provider.value'))
+  const extraFields = (
+    values.provider &&
+    get(providers, values.provider.value)
+  )
   return (
     <div className={className}>
       <form onSubmit={handleSubmit}>
         <Select
           label='What is your provider?'
-          value={options[0]}
           name='provider'
+          value={values.provider}
           onChange={value => setFieldValue('provider', value)}
           hasError={hasError(props, 'provider')}
           options={options}

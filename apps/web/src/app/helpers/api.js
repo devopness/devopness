@@ -32,47 +32,44 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
 }
 
 export default {
-  signUp: (body, callbackSuccess, callbackError) => apiRequest(
+  signUp: (body, ...others) => apiRequest(
     '/users',
     { method: 'POST', body },
-    callbackSuccess,
-    callbackError,
+    ...others
   ),
-  login: (body, callbackSuccess, callbackError) => apiRequest(
+  login: (body, ...others) => apiRequest(
     '/users/login',
     { method: 'POST', body },
-    callbackSuccess,
-    callbackError,
+    ...others
   ),
-  logout: (callbackSuccess, callbackError) => apiRequest(
+  logout: (...others) => apiRequest(
     '/users/logout',
     { xhrFields: { withCredentials: true } },
-    callbackSuccess,
-    callbackError,
+    ...others
   ),
-  getProjects: (callbackSuccess, callbackError) => apiRequest(
+  getProjects: (...others) => apiRequest(
     '/projects',
     {},
-    callbackSuccess,
-    callbackError,
+    ...others
   ),
-  upsertProject: (body, callbackSuccess, callbackError) => apiRequest(
+  upsertProject: (body, ...others) => apiRequest(
     `/projects/${body.id ? body.id : ''}`,
     { method: body.id ? 'PUT' : 'POST', body },
-    callbackSuccess,
-    callbackError,
+    ...others
   ),
-  createServer: (body, callbackSuccess, callbackError) => apiRequest(
+  createServer: (body, ...others) => apiRequest(
     `/servers`,
     { method: 'POST', body },
-    callbackSuccess,
-    callbackError,
+    ...others
   ),
-
-  getServerPendingCommands: (body, callbackSuccess, callbackError) => apiRequest(
+  getServerPendingCommands: (body, ...others) => apiRequest(
     `/servers/${body.id}/commands`,
     {},
-    callbackSuccess,
-    callbackError,
+    ...others
+  ),
+  getMyProfile: (...others) => apiRequest(
+    `/users/me`,
+    {},
+    ...others
   ),
 }
