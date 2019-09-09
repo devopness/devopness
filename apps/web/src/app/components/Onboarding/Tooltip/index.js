@@ -36,7 +36,7 @@ const Tooltip = ({
       </MessageCard>
 
       {shouldShowNextButton && (
-        <Button {...primaryProps} variant='text'>
+        <Button {...primaryProps} variant='text' color='white'>
           Next
         </Button>
       )}

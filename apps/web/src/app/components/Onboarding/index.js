@@ -5,6 +5,8 @@ import Joyride from 'react-joyride'
 import useOnboarding from 'app/redux/onboarding'
 import { useWrappers } from 'app/helpers/redux'
 
+import { getColor } from 'app/helpers/theme'
+
 import Tooltip from './Tooltip'
 
 const Onboarding = ({ onboarding }) => {
@@ -21,8 +23,7 @@ const Onboarding = ({ onboarding }) => {
       tooltipComponent={Tooltip}
       styles={{
         options: {
-          arrowColor: 'transparent',
-          overlayColor: 'rgba(255, 255, 255, 0.8)',
+          arrowColor: getColor('alert'),
         }
       }}
     />
