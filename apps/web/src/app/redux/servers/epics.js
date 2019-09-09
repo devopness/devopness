@@ -42,7 +42,7 @@ export const getServerCommand = action$ => action$.pipe(
   tap(console.log),
   mergeMap((action) =>
     api.getServerPendingCommands(
-      { id: action.payload.id },
+      { id: action.payload },
       getServerCommandDone,
       setRequestErrors,
     )
@@ -51,4 +51,5 @@ export const getServerCommand = action$ => action$.pipe(
 
 export default combineEpics(
   createServer,
+  getServerCommand,
 )
