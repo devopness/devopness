@@ -1,29 +1,32 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 
-import { Header, Button } from '../styled'
-import { Step } from './styled'
+import { Step, Header, Button } from '../styled'
 
 import useServers from 'app/redux/servers'
 
 import { useWrappers } from 'app/helpers/redux'
 
-const CommandStep = (props, nextStep) => {
-  const { loading, openedServer, getServerCommand } = props.servers
-  useEffect(() => {
+const CommandStep = (props) => {
+  const { openedServer, getServerCommand } = props.servers
+
+  const displayMessage = () => {
     getServerCommand(openedServer.id)
-  }, [])
+  }
+
   return (
     <Step {...props}>
       <Header variant='h4'>
         Please copy and paste the command generated bellow into your server
       </Header>
-      <div>
-        {openedServer.connect_command || 'Placeholder'}
-      </div>
+      <code>
+        <p>
+          {openedServer.connect_command || 'Placeholder'}
+        </p>
+      </code>
       <Grid container spacing={2}>
-        <Button disabled={loading.projectList} nextStep={nextStep}>
+        <Button onClick={displayMessage}>
             CONTINUE
         </Button>
       </Grid>
