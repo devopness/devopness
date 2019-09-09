@@ -101,6 +101,10 @@ export default (state = initialState, action) => {
     case UPSERT_PROJECT_DONE:
       return {
         ...state,
+        openedProject: {
+          ...state.openedProject,
+          ...action.payload
+        },
         projectsList: upsertListItem(action.payload, state),
       }
 

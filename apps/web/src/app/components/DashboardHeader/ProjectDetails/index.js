@@ -35,9 +35,14 @@ const ProjectDetails = ({ projects }) => {
   }
 
   const handleSubmit = event => {
+    if (event.keyCode === 13) {
+      inputRef.current.blur()
+    }
+
     if (
-      event.type === 'blur' ||
-      event.keyCode === 13
+      event.type === 'blur' &&
+      document.activeElement !== inputRef.current
+      // this is a blur that isn't a window blur
     ) {
       setEditingTitle(false)
       upsertProject(openedProject)
@@ -45,7 +50,6 @@ const ProjectDetails = ({ projects }) => {
   }
 
   const handleImageSubmit = data => {
-    changeCurrentProject({ logo_image: data })
     upsertProject({
       ...openedProject,
       logo_image: data,
