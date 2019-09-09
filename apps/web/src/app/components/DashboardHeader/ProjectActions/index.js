@@ -26,12 +26,6 @@ const ProjectActions = ({ className }) => {
         >
           Self Hosted
         </Button>
-        {/* <Select
-          options={[
-            { value: '1', label: 'Digital Ocean', icon: <Cloud /> },
-            { value: '2', label: 'AWS', icon: <Cloud /> },
-          ]}
-        /> */}
       </Grid>
 
       <Grid item xs={12} sm={6} md={12}>
