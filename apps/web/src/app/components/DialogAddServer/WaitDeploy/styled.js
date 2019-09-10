@@ -1,10 +1,24 @@
 import styled from 'styled-components'
+import { BarLoader } from 'react-css-loaders'
 import { Step as CoreStep } from '../styled'
 
 import { getFont, getColor } from 'app/helpers/theme'
 
+export const Loader = styled(BarLoader)`
+  &&& {
+    margin: 0 20px;
+  }
+`
+
 export const Step = styled(CoreStep)`
-padding-bottom: 20px;
+  padding-bottom: 20px;
+`
+
+export const WaitContainer = styled.div`
+  display: flex;
+  height: 42px;
+  justify-content: center;
+  align-items: center;
 `
 
 export const CodeDiv = styled.div`
