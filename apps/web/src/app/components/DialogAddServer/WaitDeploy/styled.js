@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components'
 import { BarLoader, CometSpinLoader } from 'react-css-loaders'
-import { Step as CoreStep } from '../styled'
+import { Step as CoreStep, Header as CoreHeader } from '../styled'
 
 import { getFont, getColor } from 'app/helpers/theme'
 
@@ -19,6 +19,10 @@ export const CircleLoader = styled(CometSpinLoader)`
 `
 
 export const Step = styled(CoreStep)`
+  padding-bottom: 20px;
+`
+
+export const Header = styled(CoreHeader)`
   padding-bottom: 20px;
 `
 

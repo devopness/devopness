@@ -7,9 +7,10 @@ import Code from 'app/components/core/Code'
 import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
 
-import { SubText, Header, Button } from '../styled'
+import { SubText, Button } from '../styled'
 import {
   Step,
+  Header,
   Loader,
   CircleLoader,
   WaitContainer,
@@ -54,8 +55,8 @@ const WaitStep = (props) => {
 
             <Code
               lang='bash'
-              handleCopySuccess={() => notifySuccess(`Copied to clipboard!`)}
-              handleCopyError={error => notifyError(error
+              onCopySuccess={() => notifySuccess(`Copied to clipboard!`)}
+              onCopyError={error => notifyError(error
                 ? `Oops, unable to copy: ${JSON.stringify(error)}`
                 : 'Command coped successfully!'
               )}
