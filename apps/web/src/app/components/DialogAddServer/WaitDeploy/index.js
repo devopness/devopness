@@ -13,6 +13,7 @@ import { useWrappers } from 'app/helpers/redux'
 
 const WaitStep = (props) => {
   const { createServer, loading, openedServer, getServerCommand } = props.servers
+  // TODO: replace to a real server creation
   const [createdServer, setCreatedServer] = useState(false)
 
   useEffect(() => {
@@ -33,46 +34,53 @@ const WaitStep = (props) => {
       <Header variant='h4'>
         It's coming?
       </Header>
+
       {!createdServer
-        ? <div>
-          <CodeDiv>
-            {openedServer.connect_command}
-          </CodeDiv>
+        ? (
+          <div>
+            <CodeDiv>
+              {openedServer.connect_command}
+            </CodeDiv>
+            // TODO: add aux text to connection command
 
-          <Button onClick={toggleCreatedServer}>
-          NEXT
-          </Button>
-        </div>
-
-        : <div>
-          <img src={loading.serverConfig ? DoneGif : bodyImage} alt='Waiting...' />
-
-          <SubText>Please wait, your project will take off in a few moments</SubText>
-
-          <Grid container spacing={2}>
-            <Button disabled={loading.projectList} onClick={props.nextStep}>
-              CONTINUE
+            // TODO: Use a loader to await until server is connected
+            <Button onClick={toggleCreatedServer}>
+              NEXT
             </Button>
-          </Grid>
-        </div>
+          </div>
+        )
+        : (
+          <div>
+            // TODO: Replace to server setup loader
+            <img src={loading.serverConfig ? DoneGif : bodyImage} alt='Waiting...' />
 
+            <SubText>Please wait, your project will take off in a few moments</SubText>
+
+            // TODO: open DialogSuccess -> open DialogLangingPage
+            <Grid container spacing={2}>
+              <Button disabled={loading.projectList} onClick={props.nextStep}>
+                Success
+              </Button>
+            </Grid>
+          </div>
+        )
       }
     </Step>
   )
 }
 
 WaitStep.propTypes = {
+  nextStep: PropTypes.func,
+  servers: PropTypes.object.isRequired,
+  data: PropTypes.object.isRequired,
   values: PropTypes.object,
   errors: PropTypes.object,
   touched: PropTypes.object,
   handleChange: PropTypes.func,
   handleBlur: PropTypes.func,
-  nextStep: PropTypes.func,
   handleSubmit: PropTypes.func,
   isSubmitting: PropTypes.bool,
   className: PropTypes.string,
-  servers: PropTypes.object.isRequired,
-  data: PropTypes.object.isRequired,
 }
 
 export default useWrappers(
