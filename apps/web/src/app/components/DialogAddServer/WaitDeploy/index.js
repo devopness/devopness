@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 import Text from 'app/components/core/Text'
+import Code from 'app/components/core/Code'
 
 import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
@@ -10,16 +11,18 @@ import { SubText, Header, Button } from '../styled'
 import {
   Step,
   Loader,
-  CodeDiv,
+  CircleLoader,
   WaitContainer,
 } from './styled'
 import { getColor } from 'app/helpers/theme'
 
+import { useNotifications } from 'app/hooks/notification'
 import useServers from 'app/redux/servers'
 import { useWrappers } from 'app/helpers/redux'
 
 const WaitStep = (props) => {
   const { createServer, loading, openedServer, getServerCommand } = props.servers
+  const { notifySuccess, notifyError } = useNotifications()
   // TODO: replace to a real server creation
   const [createdServer, setCreatedServer] = useState(false)
 
@@ -45,16 +48,25 @@ const WaitStep = (props) => {
       {!createdServer
         ? (
           <div>
-            <CodeDiv>
-              {openedServer.connect_command}
-            </CodeDiv>
-
             <Text color='secondary'>
               Copy/paste the command above in your server to connect it with Devopness.
             </Text>
 
+            <Code
+              lang='bash'
+              handleCopySuccess={() => notifySuccess(`Copied to clipboard!`)}
+              handleCopyError={error => notifyError(error
+                ? `Oops, unable to copy: ${JSON.stringify(error)}`
+                : 'Command coped successfully!'
+              )}
+            >
+              {openedServer.connect_command}
+            </Code>
+
             <WaitContainer>
-              <Loader color={getColor('secondaryVariant')} size={4} />
+              {openedServer.connect_command
+                ? <Loader color={getColor('secondaryVariant')} size={4} onClick={toggleCreatedServer} />
+                : <CircleLoader color={getColor('secondaryVariant')} size={20} />}
 
               <Text small>
                 {!openedServer.connect_command
@@ -63,11 +75,6 @@ const WaitStep = (props) => {
               </Text>
 
             </WaitContainer>
-
-            // TODO: Use a loader to await until server is connected
-            <Button onClick={toggleCreatedServer}>
-              NEXT
-            </Button>
           </div>
         )
         : (

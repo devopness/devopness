@@ -1,13 +1,21 @@
-import styled from 'styled-components'
-import { BarLoader } from 'react-css-loaders'
+import styled, { css } from 'styled-components'
+import { BarLoader, CometSpinLoader } from 'react-css-loaders'
 import { Step as CoreStep } from '../styled'
 
 import { getFont, getColor } from 'app/helpers/theme'
 
-export const Loader = styled(BarLoader)`
+const loaderMargin = css`
   &&& {
-    margin: 0 20px;
+    margin: 20px;
   }
+`
+
+export const Loader = styled(BarLoader)`
+  ${loaderMargin}
+`
+
+export const CircleLoader = styled(CometSpinLoader)`
+  ${loaderMargin}
 `
 
 export const Step = styled(CoreStep)`
