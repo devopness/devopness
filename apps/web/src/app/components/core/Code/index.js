@@ -1,19 +1,26 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
-import classNames from 'classnames'
 
 import Copy from 'app/components/core/icons/Copy'
 
 import { CodeHighlight, Button, Container } from './styled'
 
 const Code = ({ children, lang, onCopySuccess, onCopyError, ...props }) => {
+  const codeRef = useRef()
   const copyToClipboard = () => {
-    // eslint-disable-next-line no-debugger
-    debugger
-    const textArea = document.createElement('textarea')
-    textArea.value = children
-    document.body.appendChild(textArea)
-    textArea.select()
+    // select Component content
+    const element = codeRef.current.el.querySelector('code')
+    if (document.selection) { // IE
+      const range = document.body.createTextRange()
+      range.moveToElementText(element)
+      range.select()
+    } else if (window.getSelection) {
+      const range = document.createRange()
+      range.selectNode(element)
+
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(range)
+    }
 
     try {
       // Now that we've selected the anchor text, execute the copy command
@@ -23,16 +30,11 @@ const Code = ({ children, lang, onCopySuccess, onCopyError, ...props }) => {
     } catch (error) {
       onCopyError(error)
     }
-
-    document.body.removeChild(textArea)
   }
 
   return (
     <Container>
-      <CodeHighlight {...props} className={classNames(
-        props.className,
-        lang,
-      )}>
+      <CodeHighlight ref={codeRef} {...props} language={lang} >
         {children}
       </CodeHighlight>
 
