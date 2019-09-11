@@ -4,10 +4,10 @@
  */
 import {
   SET_ERRORS,
-  CREATE_SERVER,
   CREATE_SERVER_DONE,
-  GET_SERVER_COMMAND,
   GET_SERVER_COMMAND_DONE,
+  START_STATUS_POOLING,
+  STOP_STATUS_POOLING
 } from './constants'
 import pick from 'lodash/pick'
 
@@ -25,15 +25,11 @@ export const initialState = {
     serverConfig: true
   },
   errorResponse: null,
+  isPooling: false,
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case CREATE_SERVER:
-      return {
-        ...state,
-      }
-
     case CREATE_SERVER_DONE:
       return {
         ...state,
@@ -56,11 +52,6 @@ export default (state = initialState, action) => {
         },
       }
 
-    case GET_SERVER_COMMAND:
-      return {
-        ...state,
-      }
-
     case GET_SERVER_COMMAND_DONE:
       return {
         ...state,
@@ -69,6 +60,18 @@ export default (state = initialState, action) => {
           ...state.openedServer,
           ...pick(action.payload, ['connect_command'])
         },
+      }
+
+    case START_STATUS_POOLING:
+      return {
+        ...state,
+        isPooling: true,
+      }
+
+    case STOP_STATUS_POOLING:
+      return {
+        ...state,
+        isPooling: false,
       }
 
     default:
