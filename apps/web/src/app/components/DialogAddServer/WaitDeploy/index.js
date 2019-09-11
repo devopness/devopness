@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 import Text from 'app/components/core/Text'
@@ -22,23 +22,36 @@ import useServers from 'app/redux/servers'
 import { useWrappers } from 'app/helpers/redux'
 
 const WaitStep = (props) => {
-  const { createServer, loading, openedServer, getServerCommand } = props.servers
+  const {
+    createServer,
+    loading,
+    isPooling,
+    openedServer,
+    getServerCommand,
+    // stopStatusPooling,
+    startStatusPooling,
+  } = props.servers
   const { notifySuccess, notifyError } = useNotifications()
-  // TODO: replace to a real server creation
-  const [createdServer, setCreatedServer] = useState(false)
+  const isConnected = (
+    openedServer.connection_status &&
+    openedServer.connection_status !== '?'
+  )
+
+  useEffect(() => { createServer(props.data) }, [])
 
   useEffect(() => {
-    createServer(props.data)
-  }, [])
+    !isConnected &&
+    !isPooling &&
+    openedServer.id &&
+    startStatusPooling(openedServer.id)
+  }, [openedServer.connection_status])
 
   useEffect(() => {
-    if (loading.serverCreation === false) {
+    !loading.serverCreation &&
+    !openedServer.connect_command && (
       getServerCommand(openedServer.id)
-    }
+    )
   }, [loading.serverCreation])
-
-  const toggleCreatedServer = () =>
-    setCreatedServer(!createdServer)
 
   return (
     <Step {...props}>
@@ -46,7 +59,7 @@ const WaitStep = (props) => {
         It's coming?
       </Header>
 
-      {!createdServer
+      {!isConnected
         ? (
           <div>
             <Text color='secondary'>
@@ -66,7 +79,7 @@ const WaitStep = (props) => {
 
             <WaitContainer>
               {openedServer.connect_command
-                ? <Loader color={getColor('secondaryVariant')} size={4} onClick={toggleCreatedServer} />
+                ? <Loader color={getColor('secondaryVariant')} size={4} />
                 : <CircleLoader color={getColor('secondaryVariant')} size={20} />}
 
               <Text small>
