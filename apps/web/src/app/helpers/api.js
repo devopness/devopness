@@ -72,4 +72,9 @@ export default {
     {},
     ...others
   ),
+  getServerDetails: (body, ...others) => apiRequest(
+    `/servers/${body.id}`,
+    {},
+    ...others
+  ),
 }
