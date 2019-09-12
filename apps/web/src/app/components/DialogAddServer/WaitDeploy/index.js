@@ -21,6 +21,15 @@ import { useNotifications } from 'app/hooks/notification'
 import useServers from 'app/redux/servers'
 import { useWrappers } from 'app/helpers/redux'
 
+const listStates = [
+  'Setting up server...',
+  'Setting php + nginx...',
+  'Setting databases...',
+  'Setting ssh keys...',
+  'Finishing...',
+  'Finished!',
+]
+
 const WaitStep = (props) => {
   const {
     createServer,
@@ -43,7 +52,16 @@ const WaitStep = (props) => {
     stopStatusPooling()
   }
 
-  useEffect(() => { createServer(props.data) }, [])
+  const [setupState, setSetupState] = useState(null) // TODO remove when backend is done
+  useEffect(() => {
+    createServer(props.data)
+    listStates.map((_, i) =>
+      setTimeout(
+        () => setSetupState(i),
+        (i + 1) * 3000
+      )
+    )
+  }, [])
 
   useEffect(() => {
     !isConnected &&
@@ -101,11 +119,22 @@ const WaitStep = (props) => {
         : (
           <div>
             // TODO: Replace to server setup loader
-            <img src={loading.serverConfig ? DoneGif : bodyImage} alt='Waiting...' />
+            <img
+              alt='Waiting...'
+              src={setupState + 1 === listStates.length
+                ? DoneGif
+                : bodyImage
+              }
+            />
 
-            <SubText>Please wait, your project will take off in a few moments</SubText>
+            <SubText>
+              {setupState == null
+                ? 'Please wait, your project will take off in a few moments...'
+                : listStates[setupState]
+              }
+            </SubText>
 
-            // TODO: open DialogSuccess -> open DialogLangingPage
+            // TODO: open DialogSuccess -> open DialogLandingPage
             <Grid container spacing={2}>
               <Button disabled={loading.projectList} onClick={props.nextStep}>
                 Success
