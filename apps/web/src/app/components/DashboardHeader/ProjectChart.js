@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import moment from 'moment'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
@@ -8,34 +8,53 @@ import { Line } from 'react-chartjs-2'
 import Text from 'app/components/core/Text'
 import { getColor } from 'app/helpers/theme'
 
-import pingGif from 'assets/images/ping.gif'
-
-const mockedData = [
-  { date: moment().subtract(7, 'day'), value: Math.round(Math.random() * 50) },
-  { date: moment().subtract(6, 'day'), value: Math.round(Math.random() * 50) },
-  { date: moment().subtract(5, 'day'), value: Math.round(Math.random() * 50) },
-  { date: moment().subtract(4, 'day'), value: Math.round(Math.random() * 50) },
-  { date: moment().subtract(3, 'day'), value: Math.round(Math.random() * 50) },
-  { date: moment().subtract(2, 'day'), value: Math.round(Math.random() * 50) },
-  { date: moment().subtract(1, 'day'), value: Math.round(Math.random() * 50) },
+const generateChartValue = () => Math.round(Math.random() * 50)
+const generateChartData = () => [
+  { date: moment().subtract(7, 'day'), value: generateChartValue() },
+  { date: moment().subtract(6, 'day'), value: generateChartValue() },
+  { date: moment().subtract(5, 'day'), value: generateChartValue() },
+  { date: moment().subtract(4, 'day'), value: generateChartValue() },
+  { date: moment().subtract(3, 'day'), value: generateChartValue() },
+  { date: moment().subtract(2, 'day'), value: generateChartValue() },
+  { date: moment().subtract(1, 'day'), value: generateChartValue() },
 ]
+const CONST_CHART = generateChartData()
 
-const ProjectChart = ({ className, fake }) => (
-  <Grid container className={className}>
-    <Grid item xs={12}>
-      <Text color='secondary' variant='h6'>
-        Instability
-      </Text>
+const ProjectChart = ({ className }) => {
+  const [data, setData] = useState(generateChartData())
+  const generateNewLastValue = (list) => [
+    ...list.slice(0, -1),
+    { date: moment().subtract(1, 'day'), value: generateChartValue() },
+  ]
 
-      {!fake
-        ? <Line
+  setTimeout(() => {
+    setData(generateNewLastValue(data))
+  }, 2000)
+
+  return (
+    <Grid container className={className}>
+      <Grid item xs={12}>
+        <Text color='secondary' variant='h6'>
+          Latency
+        </Text>
+
+        <Line
           data={{
-            labels: mockedData.map(({ date }) => date.fromNow()),
-            datasets: [{
-              backgroundColor: `${getColor()}60`,
-              data: mockedData.map(({ value }) => value),
-              borderWidth: 1
-            }],
+            labels: CONST_CHART.map(({ date }) => date.fromNow()),
+            datasets: [
+              {
+                backgroundColor: `${getColor('primary')}88`,
+                data: data.map(({ value }) => value),
+                borderWidth: 1,
+                label: 'Server latency',
+              },
+              {
+                backgroundColor: `${getColor('secondaryVariant')}88`,
+                data: CONST_CHART.map(({ value }) => value),
+                borderWidth: 1,
+                label: 'Global latency',
+              },
+            ],
           }}
           options={{
             legend: {
@@ -43,15 +62,13 @@ const ProjectChart = ({ className, fake }) => (
             },
           }}
         />
-        : <img src={pingGif} alt='ping' width='100%' />
-      }
+      </Grid>
     </Grid>
-  </Grid>
-)
+  )
+}
 
 ProjectChart.propTypes = {
   className: PropTypes.string.isRequired,
-  fake: PropTypes.bool,
 }
 
 export default styled(ProjectChart)`
