@@ -1,62 +1,163 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
-import Grid from '@material-ui/core/Grid'
+import { buildStyles } from 'react-circular-progressbar'
 
+import Grid from '@material-ui/core/Grid'
+import Text from 'app/components/core/Text'
+import Code from 'app/components/core/Code'
 import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
 
-import { SubText, Header, Button } from '../styled'
-import { Step, CodeDiv } from './styled'
+import { SubText, Button } from '../styled'
+import {
+  Step,
+  Header,
+  Loader,
+  CircleLoader,
+  ProgressBarContainer,
+  CircularProgressBar,
+  WaitContainer,
+} from './styled'
+import { getColor } from 'app/helpers/theme'
 
+import { useNotifications } from 'app/hooks/notification'
 import useServers from 'app/redux/servers'
 import { useWrappers } from 'app/helpers/redux'
 
+const listStates = [
+  'Setting up server...',
+  'Setting php + nginx...',
+  'Setting databases...',
+  'Setting ssh keys...',
+  'Finishing...',
+  'Finished!',
+]
+
 const WaitStep = (props) => {
-  const { createServer, loading, openedServer, getServerCommand } = props.servers
-  // TODO: replace to a real server creation
-  const [createdServer, setCreatedServer] = useState(false)
+  const {
+    createServer,
+    loading,
+    isPooling,
+    openedServer,
+    getServerCommand,
+    stopStatusPooling,
+    startStatusPooling,
+  } = props.servers
+  const { notifySuccess, notifyError } = useNotifications()
+  const isConnected = (
+    openedServer.connection_status &&
+    openedServer.connection_status !== '?'
+  )
+
+  const [showLastStep, setShowLastStep] = useState(false) // TODO remove when backend is done
+  const handleGoLastStep = () => {
+    setShowLastStep(true)
+    stopStatusPooling()
+  }
+
+  const [setupState, setSetupState] = useState(null) // TODO remove when backend is done
+  const percentage = ((setupState !== null ? setupState + 1 : 0) / listStates.length) * 100
+  useEffect(() => {
+    showLastStep &&
+    setupState === null &&
+    listStates.map((_, i) =>
+      setTimeout(
+        () => setSetupState(i),
+        (i + 1) * 3000))
+  }, [showLastStep])
+
+  useEffect(() => { createServer(props.data) }, [])
 
   useEffect(() => {
-    createServer(props.data)
-  }, [])
+    !isConnected &&
+    !isPooling &&
+    openedServer.id &&
+    startStatusPooling(openedServer.id)
+  }, [openedServer.connection_status])
 
   useEffect(() => {
-    if (loading.serverCreation === false) {
+    !loading.serverCreation &&
+    !openedServer.connect_command && (
       getServerCommand(openedServer.id)
-    }
+    )
   }, [loading.serverCreation])
-
-  const toggleCreatedServer = () =>
-    setCreatedServer(!createdServer)
 
   return (
     <Step {...props}>
       <Header variant='h4'>
-        It's coming?
+        It's coming!
       </Header>
 
-      {!createdServer
+      {/* TODO replace to !isConnected */}
+      {!showLastStep
         ? (
           <div>
-            <CodeDiv>
-              {openedServer.connect_command}
-            </CodeDiv>
-            // TODO: add aux text to connection command
+            <Text color='secondary'>
+              Copy/paste the command above in your server to connect it with Devopness.
+            </Text>
 
-            // TODO: Use a loader to await until server is connected
-            <Button onClick={toggleCreatedServer}>
-              NEXT
-            </Button>
+            <Code
+              lang='bash'
+              onCopySuccess={() => notifySuccess(`Copied to clipboard!`)}
+              onCopyError={error => notifyError(error
+                ? `Oops, unable to copy: ${JSON.stringify(error)}`
+                : 'Command coped successfully!'
+              )}
+            >
+              {openedServer.connect_command}
+            </Code>
+
+            <WaitContainer onClick={handleGoLastStep}>
+              {openedServer.connect_command
+                ? <Loader color={getColor('secondaryVariant')} size={4} />
+                : <CircleLoader color={getColor('secondaryVariant')} size={20} />}
+
+              <Text small>
+                {!openedServer.connect_command
+                  ? 'Loading...'
+                  : 'Waiting connection...'}
+              </Text>
+
+            </WaitContainer>
           </div>
         )
         : (
           <div>
-            // TODO: Replace to server setup loader
-            <img src={loading.serverConfig ? DoneGif : bodyImage} alt='Waiting...' />
+            {/* // TODO: Replace to server setup loader */}
+            <ProgressBarContainer>
+              <CircularProgressBar
+                value={percentage}
+                strokeWidth={5}
+                styles={buildStyles({
+                  // Rotation of path and trail, in number of turns (0-1)
+                  rotation: 0.5,
+                  // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
+                  strokeLinecap: 'round',
+                  // How long animation takes to go from one percentage to another, in seconds
+                  pathTransitionDuration: 0.5,
+                  // Colors
+                  pathColor: getColor('primary'),
+                  trailColor: getColor('stroke'),
+                })}
+              />
 
-            <SubText>Please wait, your project will take off in a few moments</SubText>
+              <img
+                alt='Waiting...'
+                src={setupState + 1 === listStates.length
+                  ? DoneGif
+                  : bodyImage
+                }
+              />
+            </ProgressBarContainer>
 
-            // TODO: open DialogSuccess -> open DialogLangingPage
+            <SubText>
+              {setupState == null
+                ? 'Please wait, your project will take off in a few moments...'
+                : listStates[setupState]
+              }
+            </SubText>
+
+            {/* // TODO: open DialogSuccess -> open DialogLandingPage */}
             <Grid container spacing={2}>
               <Button disabled={loading.projectList} onClick={props.nextStep}>
                 Success
