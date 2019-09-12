@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 import Text from 'app/components/core/Text'
@@ -28,7 +28,7 @@ const WaitStep = (props) => {
     isPooling,
     openedServer,
     getServerCommand,
-    // stopStatusPooling,
+    stopStatusPooling,
     startStatusPooling,
   } = props.servers
   const { notifySuccess, notifyError } = useNotifications()
@@ -36,6 +36,12 @@ const WaitStep = (props) => {
     openedServer.connection_status &&
     openedServer.connection_status !== '?'
   )
+
+  const [showLastStep, setShowLastStep] = useState(false) // TODO remove when backend is done
+  const handleGoLastStep = () => {
+    setShowLastStep(true)
+    stopStatusPooling()
+  }
 
   useEffect(() => { createServer(props.data) }, [])
 
@@ -59,7 +65,8 @@ const WaitStep = (props) => {
         It's coming?
       </Header>
 
-      {!isConnected
+      {/* TODO replace to !isConnected */}
+      {!showLastStep
         ? (
           <div>
             <Text color='secondary'>
@@ -77,7 +84,7 @@ const WaitStep = (props) => {
               {openedServer.connect_command}
             </Code>
 
-            <WaitContainer>
+            <WaitContainer onClick={handleGoLastStep}>
               {openedServer.connect_command
                 ? <Loader color={getColor('secondaryVariant')} size={4} />
                 : <CircleLoader color={getColor('secondaryVariant')} size={20} />}
