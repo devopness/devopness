@@ -37,6 +37,7 @@
 		"react": "^16.8.6",
 		"react-breakpoints": "^3.0.3",
 		"react-chartjs-2": "^2.7.6",
+		"react-circular-progressbar": "^2.0.2",
 		"react-css-loaders": "^0.0.5",
 		"react-dom": "^16.8.6",
 		"react-highlight": "^0.12.0",

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
+import { buildStyles } from 'react-circular-progressbar'
+
 import Grid from '@material-ui/core/Grid'
 import Text from 'app/components/core/Text'
 import Code from 'app/components/core/Code'
-
 import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
 
@@ -13,6 +14,8 @@ import {
   Header,
   Loader,
   CircleLoader,
+  ProgressBarContainer,
+  CircularProgressBar,
   WaitContainer,
 } from './styled'
 import { getColor } from 'app/helpers/theme'
@@ -53,15 +56,17 @@ const WaitStep = (props) => {
   }
 
   const [setupState, setSetupState] = useState(null) // TODO remove when backend is done
+  const percentage = ((setupState !== null ? setupState + 1 : 0) / listStates.length) * 100
   useEffect(() => {
-    createServer(props.data)
+    showLastStep &&
+    setupState === null &&
     listStates.map((_, i) =>
       setTimeout(
         () => setSetupState(i),
-        (i + 1) * 3000
-      )
-    )
-  }, [])
+        (i + 1) * 3000))
+  }, [showLastStep])
+
+  useEffect(() => { createServer(props.data) }, [])
 
   useEffect(() => {
     !isConnected &&
@@ -80,7 +85,7 @@ const WaitStep = (props) => {
   return (
     <Step {...props}>
       <Header variant='h4'>
-        It's coming?
+        It's coming!
       </Header>
 
       {/* TODO replace to !isConnected */}
@@ -118,14 +123,32 @@ const WaitStep = (props) => {
         )
         : (
           <div>
-            // TODO: Replace to server setup loader
-            <img
-              alt='Waiting...'
-              src={setupState + 1 === listStates.length
-                ? DoneGif
-                : bodyImage
-              }
-            />
+            {/* // TODO: Replace to server setup loader */}
+            <ProgressBarContainer>
+              <CircularProgressBar
+                value={percentage}
+                strokeWidth={5}
+                styles={buildStyles({
+                  // Rotation of path and trail, in number of turns (0-1)
+                  rotation: 0.5,
+                  // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
+                  strokeLinecap: 'round',
+                  // How long animation takes to go from one percentage to another, in seconds
+                  pathTransitionDuration: 0.5,
+                  // Colors
+                  pathColor: getColor('primary'),
+                  trailColor: getColor('stroke'),
+                })}
+              />
+
+              <img
+                alt='Waiting...'
+                src={setupState + 1 === listStates.length
+                  ? DoneGif
+                  : bodyImage
+                }
+              />
+            </ProgressBarContainer>
 
             <SubText>
               {setupState == null
@@ -134,7 +157,7 @@ const WaitStep = (props) => {
               }
             </SubText>
 
-            // TODO: open DialogSuccess -> open DialogLandingPage
+            {/* // TODO: open DialogSuccess -> open DialogLandingPage */}
             <Grid container spacing={2}>
               <Button disabled={loading.projectList} onClick={props.nextStep}>
                 Success
