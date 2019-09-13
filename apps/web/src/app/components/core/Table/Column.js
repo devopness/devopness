@@ -1,24 +1,58 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-// import styled from 'styled-components'
+import styled from 'styled-components'
+import range from 'lodash/range'
+
+const MAX_COLUMNS = 12
 
 const Column = ({
+  itemId,
+  columnId,
   value,
   children,
   className,
+  size,
+  ...rest
 }) => {
   const isChildrenFunc = typeof children === 'function'
+
   return (
-    <th>
-      {isChildrenFunc ? children(value) : value}
-    </th>
+    <td
+      className={className}
+      key={columnId}
+      {...rest}
+    >
+      {isChildrenFunc ? children(value, itemId) : children}
+    </td>
   )
 }
 
+const columnSizes = range(1, MAX_COLUMNS)
+
 Column.propTypes = {
+  itemId: PropTypes.string.isRequired,
+  columnId: PropTypes.string.isRequired,
   value: PropTypes.string,
-  children: PropTypes.any,
+  size: PropTypes.oneOf(columnSizes),
+  children: PropTypes.oneOf(PropTypes.func, PropTypes.node),
   className: PropTypes.string,
 }
 
-export default Column
+Column.defaultProps = {
+  children: null,
+}
+
+const getColumnSize = ({ size }) => {
+  if (size) {
+    return `${size * 100 / MAX_COLUMNS}%`
+  }
+
+  return 'unset'
+}
+
+export default styled(Column)`
+  height: 40px
+  vertical-align: bottom
+  padding: 0 20px
+  width: ${getColumnSize}
+`

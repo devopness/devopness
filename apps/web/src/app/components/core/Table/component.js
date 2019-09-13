@@ -1,6 +1,5 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import styled from 'styled-components'
 
 const Table = ({
   columns,
@@ -9,19 +8,21 @@ const Table = ({
   children,
 }) => {
   const getColumns = () => columns.map(column => (
-    <th key={column.id}>
+    <td key={column.id}>
       {column.name}
-    </th>
+    </td>
   ))
 
   const renderDataColumns = () => data.map(row => (
     <tr>
       {React.Children.map(children, (child) => {
-        const { id } = child.props
+        const { columnId } = child.props
+
         return React.cloneElement(
           child,
           {
-            value: row[id],
+            value: row.item[columnId],
+            itemId: row.id,
           },
         )
       })}
@@ -49,9 +50,4 @@ Table.propTypes = {
   children: PropTypes.node.isRequired,
 }
 
-export default styled(Table)`
-  & > thead {
-    height: 100px;
-    background-color: purple;
-  }
-`
+export default Table

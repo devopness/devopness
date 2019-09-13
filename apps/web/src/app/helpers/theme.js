@@ -35,6 +35,7 @@ const theme = {
     stroke: '#dfe6ff',
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
+    lightPurple: '#D6D3FE',
   },
   fonts: {
     segoe: 'Segoe UI',
