@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { Animated } from 'react-animated-css'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
+import DevopnessSignature from 'app/components/core/DevopnessSignature'
 
 import { Dialog, VideoContainer, Header, SubText, Buttom, ContainerGrid } from './styled'
 
@@ -48,7 +49,12 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
             Your Page
           </Buttom>
         </Animated>
+
+        <Animated animateOnMount={false} animationIn='fadeInUp' isVisible={videoIndex} animationInDelay={600}>
+          <DevopnessSignature />
+        </Animated>
       </ContainerGrid>
+
       <VideoContainer>
         <video
           autoPlay

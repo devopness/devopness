@@ -8,8 +8,11 @@ import BaseButtom from 'app/components/core/Button'
 import Grid from '@material-ui/core/Grid'
 
 export const Dialog = styled(CoreDialog)`
-  min-width: 800px;
-  min-height: 400px;
+  &&& {
+    width: 1028px;
+    height: 720px;
+    max-width: unset;
+  }
 `
 
 export const ContainerGrid = styled(Grid)`
@@ -29,7 +32,7 @@ export const ContainerGrid = styled(Grid)`
 `
 
 export const Header = styled(CoreHeader)`
-  font-size: 56px;
+  font-size: 42px;
   text-align: center;
   color: ${getColor('background')};
   max-width: none;
@@ -49,15 +52,14 @@ export const Buttom = styled(BaseButtom)`
 
 export const VideoContainer = styled.div`
   position: relative;
-  height: 50vh;
+  height: 69vh;
 
   & video {
     display: block;
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 1024px;
-    max-height: 100%;
+    width: 1280px;
     transform: translate(-50%, -50%);
   }
 `
