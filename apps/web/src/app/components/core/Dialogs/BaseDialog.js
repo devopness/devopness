@@ -14,12 +14,14 @@ const BaseDialog = ({
   className,
   handleClose,
   previousStep,
+  maxWidth,
   hasPrevious,
 }) => {
   return (
     <Dialog
       open={isOpen}
       onClose={handleClose}
+      maxWidth={maxWidth}
       classes={{ paper: className }}
       disableBackdropClick
       disableEscapeKeyDown
@@ -54,6 +56,7 @@ BaseDialog.propTypes = {
   handleClose: PropTypes.func.isRequired,
   previousStep: PropTypes.func,
   hasPrevious: PropTypes.bool,
+  maxWidth: PropTypes.string,
 }
 
 export default styled(BaseDialog)`
