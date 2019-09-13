@@ -6,6 +6,12 @@ import CoreButton from 'app/components/core/Button'
 
 import { getFont } from 'app/helpers/theme'
 
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+`
+
 export const Dialog = styled(CoreDialog)`
   /* width: 512px; */
 `
