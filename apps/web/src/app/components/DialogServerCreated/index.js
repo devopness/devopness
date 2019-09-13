@@ -1,0 +1,100 @@
+import React, { useState } from 'react'
+import PropTypes from 'prop-types'
+import { Animated } from 'react-animated-css'
+
+import imagePlaceholder from 'assets/images/box_logo.png'
+import DevopnessSignature from 'app/components/core/DevopnessSignature'
+
+import {
+  Dialog,
+  VideoContainer,
+  Header,
+  SubText,
+  Buttom,
+  ContainerGrid,
+  Footer,
+} from './styled'
+
+import { VIDEOS, LANDING_PAGE_URL } from './constants'
+
+const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
+  const [videoIndex, setVideoIndex] = useState(0)
+
+  const handleNextVideo = () => {
+    (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
+  }
+
+  const handleClick = () => window.open(LANDING_PAGE_URL, '_blank')
+
+  const animate = (animation, delay, component) => (
+    <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex} animationInDelay={delay}>
+      {component}
+    </Animated>
+
+  )
+
+  return (
+    <Dialog
+      title='Make it happen'
+      isOpen={modalIsVisible}
+      handleClose={handleClose}
+    >
+      <ContainerGrid >
+
+        {animate('flipInX', 800,
+          <img src={userLogo || imagePlaceholder} alt='sorry' />
+        )}
+
+        {animate('bounceInUp', 100,
+          (
+            <Header>
+              Make an inpact<br />on the world
+            </Header>
+          )
+        )}
+
+        {animate('fadeInUp', 400,
+          (
+            <SubText>
+              This is your IP that proves that your virtual machine<br />
+              is ready for you to start your project
+            </SubText>
+          )
+        )}
+
+        {animate('fadeInUp', 600,
+          (
+            <Buttom background='success' onClick={handleClick}>
+              Your Page
+            </Buttom>
+          )
+        )}
+
+        <Footer>
+          {animate('fadeInUp', 600,
+            <DevopnessSignature />
+          )}
+        </Footer>
+      </ContainerGrid>
+
+      <VideoContainer>
+        <video
+          autoPlay
+          muted
+          src={VIDEOS[videoIndex]}
+          onEnded={handleNextVideo}
+          alt='Loading...'
+          loop={videoIndex}
+        />
+      </VideoContainer>
+    </Dialog>
+  )
+}
+
+DialogContainer.propTypes = {
+  modalIsVisible: PropTypes.bool.isRequired,
+  handleClose: PropTypes.func.isRequired,
+  userLogo: PropTypes.string.isRequired,
+}
+
+export default DialogContainer

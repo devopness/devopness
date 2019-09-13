@@ -23,7 +23,7 @@ export const Header = styled.div`
 
 export const Body = styled.div`
   min-width: 420px;
-  padding: 10px;
+  overflow: hidden;
 `
 
 export const CloseIcon = styled(Close)`
