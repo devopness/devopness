@@ -4,8 +4,9 @@ import { getFont, mediaQueryUpTo } from 'app/helpers/theme'
 import { removeBlueMark } from 'app/helpers/styles'
 
 const Button = styled.button`
-  font-size: 16px;
-  height: 42px;
+  font-size: ${props => props.small ? 12 : 16}px;
+  height: ${props => props.small ? 32 : 42}px;
+  opacity: ${props => props.opacity || 1};
 
   padding: 10px 32px;
   border-radius: 20px 20px;

@@ -1,24 +1,32 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import { getPropsBackground } from 'app/helpers/theme'
+import {
+  Text,
+  Card,
+  Container,
+  RightAction,
+} from './styled'
 
-import Container from './component'
+const Section = ({ children, title, className, action, ...otherProps }) => (
+  <Container className={className}>
+    <Text variant='subtitle1' color='secondary'>
+      {title}
 
-export default styled(Container)`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+      {action && <RightAction>{action}</RightAction>}
+    </Text>
 
-  h6 {
-    flex: 1;
-    padding: 10px 0;
-    font-weight: bold;
-  }
+    <Card {...otherProps}>
+      {children}
+    </Card>
+  </Container>
+)
 
-  & .card {
-    flex: 11;
-    background-color: ${getPropsBackground('white')};
-    display: flex;
-    position: relative;
-  }
-`
+Section.propTypes = {
+  title: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
+  className: PropTypes.string,
+  action: PropTypes.node,
+}
+
+export default Section

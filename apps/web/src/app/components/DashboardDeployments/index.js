@@ -1,8 +1,44 @@
-import styled from 'styled-components'
+import React, { useState } from 'react'
 
-import Container from './component'
+import Button from 'app/components/core/Button'
 
-export default styled(Container)`
-  padding: 0;
-  position:relative
-`
+import Section from 'app/components/core/Section'
+import NoState from 'app/components/core/Section/NoState'
+import DialogAddDeployment from 'app/components/DialogAddDeployment'
+
+import coloredLogo from 'assets/images/logo_devopness_alfa.png'
+
+const DashboardDeployments = () => {
+  const [isModalVisible, setIsModalVisible] = useState(false)
+  const handleNewDeployClick = () => {
+    setIsModalVisible(true)
+  }
+  const handleNewDeployClose = () => {
+    setIsModalVisible(false)
+  }
+  const addButton = (
+    <Button
+      onClick={handleNewDeployClick}
+      small
+      opacity={0.8}
+    >
+      Add deploy
+    </Button>
+  )
+  return (
+    <Section title='Deployments' action={addButton} >
+      <DialogAddDeployment
+        isVisible={isModalVisible}
+        handleClose={handleNewDeployClose}
+      />
+      <NoState
+        src={coloredLogo}
+        text='Start working on your project!'
+        buttonText='Start Now'
+        handleClick={console.log}
+      />
+    </Section>
+  )
+}
+
+export default DashboardDeployments
