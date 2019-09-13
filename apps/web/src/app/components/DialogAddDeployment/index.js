@@ -12,7 +12,7 @@ const DialogContainer = ({ handleClose, isVisible }) => {
       handleClose={handleClose}
     >
       <Container>
-        <Text color='secondary' variant='h4'>
+        <Text color='secondary' variant='h5'>
           Before starting your project, <br />
           you must connect your repository.
         </Text>

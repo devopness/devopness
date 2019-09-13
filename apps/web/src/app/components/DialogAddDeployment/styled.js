@@ -18,6 +18,7 @@ export const Dialog = styled(CoreDialog)`
 
 export const Button = styled(CoreButton)`
   margin: 2em 0;
+  width: 300px;
 `
 
 export const Text = styled(CoreText)`
