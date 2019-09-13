@@ -2,14 +2,11 @@ import React, { useState } from 'react'
 
 import Button from 'app/components/core/Button'
 
+import Section from 'app/components/core/Section'
+import NoState from 'app/components/core/Section/NoState'
 import DialogAddDeployment from 'app/components/DialogAddDeployment'
 
 import coloredLogo from 'assets/images/logo_devopness_alfa.png'
-
-import {
-  Section,
-  NoState,
-} from './styled'
 
 const DashboardDeployments = () => {
   const [isModalVisible, setIsModalVisible] = useState(false)
