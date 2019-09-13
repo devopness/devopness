@@ -180,7 +180,6 @@ const WaitStep = (props) => {
               }
             </SubText>
 
-            {/* // TODO: open DialogSuccess -> open DialogLandingPage */}
             <Grid container spacing={2}>
               <Button disabled={loading.projectList} onClick={handleSuccessClick}>
                 Success
