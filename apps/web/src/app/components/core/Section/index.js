@@ -24,9 +24,9 @@ const Section = ({ children, title, className, action, ...otherProps }) => (
 
 Section.propTypes = {
   title: PropTypes.string.isRequired,
-  action: PropTypes.node.isRequired,
   children: PropTypes.node.isRequired,
   className: PropTypes.string,
+  action: PropTypes.node,
 }
 
 export default Section
