@@ -21,7 +21,7 @@ const mapPropsToValues = ({
 })
 
 const onSubmit = (values, { props }) => {
-  console.log(values, props)
+  props.onSetData(values)
 }
 
 export default useWrappers(

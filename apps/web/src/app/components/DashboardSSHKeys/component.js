@@ -1,33 +1,55 @@
-import React from 'react'
+import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 
 import Section from 'app/components/core/Section'
-import NoState from 'app/components/core/Section/NoState'
-import coloredLogo from 'assets/images/logo_devopness_alfa.png'
+import SSHKeysTable from './SSHKeysTable'
 
 import FormContainer from './FormContainer'
 import { GridItem } from './styled'
 
-const DashboardSSHKeys = ({ className }) => (
-  <Grid container spacing={5} className={className}>
-    <GridItem item md={6} xs={12}>
-      <FormContainer />
-    </GridItem>
+const DashboardSSHKeys = ({ className }) => {
+  const [data, setData] = useState([])
+  const columns = [
+    { id: 'name', name: 'Name key' },
+    { id: 'actions', name: 'Actions' },
+  ]
 
-    <GridItem item md={6} xs={12}>
-      <Section title='Active Keys' className={className}>
-        <NoState
-          src={coloredLogo}
-          text='You need an ssh key'
-          buttonText='Generate'
-          handleClick={console.log}
-          background='none'
-        />
-      </Section>
-    </GridItem>
-  </Grid>
-)
+  const onSetData = (value) => {
+    const item = {
+      id: `${value.name}_${data.length + 1}`,
+      item: {
+        ...value,
+        actions: '',
+      },
+    }
+    setData([
+      ...data,
+      item,
+    ])
+  }
+  const onDeleteKey = (id) => {
+    setData(data.filter(item => item.id !== id))
+  }
+
+  return (
+    <Grid container spacing={5} className={className}>
+      <GridItem item md={6} xs={12}>
+        <FormContainer onSetData={onSetData} />
+      </GridItem>
+
+      <GridItem item md={6} xs={12}>
+        <Section title='Active Keys'>
+          <SSHKeysTable
+            data={data}
+            columns={columns}
+            onDeleteKey={onDeleteKey}
+          />
+        </Section>
+      </GridItem>
+    </Grid>
+  )
+}
 
 DashboardSSHKeys.propTypes = {
   className: PropTypes.string.isRequired,

@@ -15,4 +15,9 @@ export const GridItem = styled(Grid)`
     background: ${getColor('white')};
     font-family: ${getFont('robotoDefault')}
   }
+
+  & .card {
+    padding: unset !important;
+    overflow: hidden;
+  }
 `

@@ -59,4 +59,8 @@ export const getColor = color =>
 export const getBgColor = color =>
   get(theme, `colors.${color}`, theme.background)
 
+export const getOpacity = (color, opacity) =>
+  // Opacity: float (0-1)
+  `${color}${parseInt(opacity * 255).toString(16)}`
+
 export default theme
