@@ -22,10 +22,12 @@ export const ContainerGrid = styled(Grid)`
   left: 0;
 
   & img {
+    margin-top: 20px;
     width: 80px;
     height: 80px;
   }
 `
+
 export const Header = styled(CoreHeader)`
   font-size: 56px;
   text-align: center;
