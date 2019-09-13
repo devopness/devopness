@@ -5,7 +5,6 @@ import Computer from '@material-ui/icons/Computer'
 import Cloud from '@material-ui/icons/Cloud'
 
 import DialogAddServer from 'app/components/DialogAddServer'
-import DialogServerCreated from 'app/components/DialogServerCreated'
 import Button from 'app/components/core/Button'
 
 import useProfile from 'app/redux/profile'
@@ -16,8 +15,6 @@ import {
 
 const ProjectActions = ({ profile }) => {
   const [modalIsVisible, setModalIsVisible] = useState(false)
-  const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
-
   const handleServerSetup = () => {
     !profile.onboardingIsFinished && profile.setOnboardingFinished()
     setModalIsVisible(true)
@@ -40,12 +37,8 @@ const ProjectActions = ({ profile }) => {
         </Button>
       </Grid>
 
-      <DialogServerCreated
-        modalIsVisible={newModalIsVisible}
-        handleClose={() => SetNewModalIsVisible(false)}
-      />
       <Grid item xs={12} sm={6} md={12}>
-        <Button variant='icon' icon={<Computer />} onClick={() => SetNewModalIsVisible(true)}>
+        <Button variant='icon' icon={<Computer />}>
           phpMyAdmin
         </Button>
       </Grid>

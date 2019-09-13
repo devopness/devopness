@@ -5,6 +5,8 @@ import { buildStyles } from 'react-circular-progressbar'
 import Grid from '@material-ui/core/Grid'
 import Text from 'app/components/core/Text'
 import Code from 'app/components/core/Code'
+import DialogServerCreated from 'app/components/DialogServerCreated'
+
 import bodyImage from 'assets/images/tetris-6p.gif'
 import DoneGif from 'assets/images/tetris-7p.gif'
 
@@ -20,9 +22,11 @@ import {
 } from './styled'
 import { getColor } from 'app/helpers/theme'
 
-import { useNotifications } from 'app/hooks/notification'
 import useServers from 'app/redux/servers'
+import useProjects from 'app/redux/projects'
+
 import { useWrappers } from 'app/helpers/redux'
+import { useNotifications } from 'app/hooks/notification'
 
 const listStates = [
   'Setting up server...',
@@ -43,6 +47,8 @@ const WaitStep = (props) => {
     stopStatusPooling,
     startStatusPooling,
   } = props.servers
+  const { openedProject } = props.projects
+
   const { notifySuccess, notifyError } = useNotifications()
   const isConnected = (
     openedServer.connection_status &&
@@ -57,6 +63,17 @@ const WaitStep = (props) => {
 
   const [setupState, setSetupState] = useState(null) // TODO remove when backend is done
   const percentage = ((setupState !== null ? setupState + 1 : 0) / listStates.length) * 100
+  const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
+
+  const handleSuccessClick = () => {
+    SetNewModalIsVisible(true)
+  }
+
+  const handleClose = () => {
+    SetNewModalIsVisible(false)
+    props.handleClose()
+  }
+
   useEffect(() => {
     showLastStep &&
     setupState === null &&
@@ -84,6 +101,12 @@ const WaitStep = (props) => {
 
   return (
     <Step {...props}>
+      <DialogServerCreated
+        modalIsVisible={newModalIsVisible}
+        handleClose={handleClose}
+        userLogo={openedProject.logo_url}
+      />
+
       <Header variant='h4'>
         It's coming!
       </Header>
@@ -159,7 +182,7 @@ const WaitStep = (props) => {
 
             {/* // TODO: open DialogSuccess -> open DialogLandingPage */}
             <Grid container spacing={2}>
-              <Button disabled={loading.projectList} onClick={props.nextStep}>
+              <Button disabled={loading.projectList} onClick={handleSuccessClick}>
                 Success
               </Button>
             </Grid>
@@ -182,8 +205,11 @@ WaitStep.propTypes = {
   handleSubmit: PropTypes.func,
   isSubmitting: PropTypes.bool,
   className: PropTypes.string,
+  projects: PropTypes.object.isRequired,
+  handleClose: PropTypes.func.isRequired,
 }
 
 export default useWrappers(
   useServers,
+  useProjects,
 )(WaitStep)
