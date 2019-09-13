@@ -5,9 +5,17 @@ import { Animated } from 'react-animated-css'
 import imagePlaceholder from 'assets/images/box_logo.png'
 import DevopnessSignature from 'app/components/core/DevopnessSignature'
 
-import { Dialog, VideoContainer, Header, SubText, Buttom, ContainerGrid } from './styled'
+import {
+  Dialog,
+  VideoContainer,
+  Header,
+  SubText,
+  Buttom,
+  ContainerGrid,
+  Footer,
+} from './styled'
 
-const DialogContainer = ({ handleClose, modalIsVisible }) => {
+const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
 
   const videos = [
@@ -30,7 +38,7 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
     >
       <ContainerGrid >
         <Animated animateOnMount={false} animationIn='flipInX' isVisible={videoIndex} animationInDelay={800}>
-          <img src={imagePlaceholder} alt='sorry' />
+          <img src={userLogo || imagePlaceholder} alt='sorry' />
         </Animated>
         <Animated animateOnMount={false} animationIn='bounceInUp' isVisible={videoIndex} nimationInDelay={100}>
           <Header>
@@ -50,9 +58,11 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
           </Buttom>
         </Animated>
 
-        <Animated animateOnMount={false} animationIn='fadeInUp' isVisible={videoIndex} animationInDelay={600}>
-          <DevopnessSignature />
-        </Animated>
+        <Footer>
+          <Animated animateOnMount={false} animationIn='fadeInUp' isVisible={videoIndex} animationInDelay={600}>
+            <DevopnessSignature />
+          </Animated>
+        </Footer>
       </ContainerGrid>
 
       <VideoContainer>
@@ -72,6 +82,7 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
 DialogContainer.propTypes = {
   modalIsVisible: PropTypes.bool.isRequired,
   handleClose: PropTypes.func.isRequired,
+  userLogo: PropTypes.string.isRequired,
 }
 
 export default DialogContainer
