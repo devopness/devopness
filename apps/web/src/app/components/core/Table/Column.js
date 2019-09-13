@@ -51,8 +51,8 @@ const getColumnSize = ({ size }) => {
 }
 
 export default styled(Column)`
-  height: 40px
-  vertical-align: bottom
-  padding: 0 20px
-  width: ${getColumnSize}
+  height: 40px;
+  vertical-align: bottom;
+  padding: 0 20px;
+  width: ${getColumnSize};
 `
