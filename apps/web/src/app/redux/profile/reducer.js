@@ -10,18 +10,19 @@ import {
   FETCH_PROFILE_DONE,
   FETCH_PROFILE_ERROR,
   SET_ONBOARDING_FINISHED,
+  CHECK_ONBOARDING_FINISHED,
 } from './constants'
 
-const getLocalStorage = () => JSON.parse(
-  localStorage.getItem(ONBOARDING_STORAGE_KEY)
-)
+const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
 
-// TODO: set key with user ID
-const setOnboardingFinished = () =>
-  localStorage.setItem(ONBOARDING_STORAGE_KEY, true)
+const getLocalStorage = id =>
+  JSON.parse(localStorage.getItem(getLSKey(id)))
+
+const setOnboardingFinished = id =>
+  localStorage.setItem(getLSKey(id), true)
 
 export const initialState = {
-  onboardingIsFinished: getLocalStorage() || false,
+  onboardingIsFinished: false,
   onboardingSteps: STEPS,
   profile: {
     data: null,
@@ -32,11 +33,17 @@ export const initialState = {
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case SET_ONBOARDING_FINISHED:
-      setOnboardingFinished()
+    case CHECK_ONBOARDING_FINISHED:
       return {
         ...state,
-        onboardingIsFinished: getLocalStorage() || false,
+        onboardingIsFinished: getLocalStorage(state.profile.data.id) || false,
+      }
+
+    case SET_ONBOARDING_FINISHED:
+      setOnboardingFinished(state.profile.data.id)
+      return {
+        ...state,
+        onboardingIsFinished: getLocalStorage(state.profile.data.id) || false,
       }
 
     case FETCH_PROFILE:
