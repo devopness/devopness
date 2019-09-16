@@ -9,6 +9,7 @@ import {
   FETCH_PROJECTS_LIST,
   FETCH_PROJECTS_LIST_DONE,
   SET_ERRORS,
+  RESET_PROJECTS,
 } from './constants'
 import get from 'lodash/get'
 import pick from 'lodash/pick'
@@ -110,6 +111,11 @@ export default (state = initialState, action) => {
           ...action.payload
         },
         projectsList: upsertListItem(action.payload, state),
+      }
+
+    case RESET_PROJECTS:
+      return {
+        ...initialState
       }
 
     default:

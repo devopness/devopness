@@ -26,6 +26,9 @@ const ProtectedRoute = ({
   useEffect(() => {
     projects.fetchProjectsList()
     profile.fetchProfile()
+    return () => {
+      projects.resetProjects()
+    }
   }, [])
 
   // Update onboarding state when profile data arrives
@@ -33,12 +36,6 @@ const ProtectedRoute = ({
     profile.profile.data && profile.profile.data.id &&
     profile.checkOnboardingFinished()
   }, [profile.profile.data])
-
-  // finish onboarding state when has at least one project
-  useEffect(() => {
-    projects.projectsList && projects.projectsList.length &&
-    profile.setOnboardingFinished()
-  }, [projects.projectsList])
 
   if (projects.loading.projectsList || profile.profile.loading) {
     return <Loader />
