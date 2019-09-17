@@ -1,25 +1,23 @@
 import React, { useState, useRef, useEffect } from 'react'
-import PropTypes from 'prop-types'
 
 import Logo from 'app/components/core/Logo'
 import Button from 'app/components/core/Button'
 import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
-import useProjects from 'app/redux/projects'
-import { useWrappers } from 'app/helpers/redux'
+import { useProjects } from 'app/redux/projects'
 import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 import { GridContainer, Grid, Input } from './styled'
 
-const ProjectDetails = ({ projects }) => {
+const ProjectDetails = () => {
   const {
     openedProject,
     changeCurrentProject,
     upsertProject,
     errorResponse,
     setRequestErrors,
-  } = projects
+  } = useProjects()
   const inputRef = useRef()
 
   const [modalIsVisible, setModalIsVisible] = useState(false)
@@ -67,8 +65,8 @@ const ProjectDetails = ({ projects }) => {
 
   useEffect(() => {
     isEditingTitle &&
-    inputRef.current &&
-    inputRef.current.focus()
+      inputRef.current &&
+      inputRef.current.focus()
   }, [isEditingTitle])
 
   useEffect(() => {
@@ -126,10 +124,4 @@ const ProjectDetails = ({ projects }) => {
   )
 }
 
-ProjectDetails.propTypes = {
-  projects: PropTypes.object.isRequired,
-}
-
-export default useWrappers(
-  useProjects,
-)(ProjectDetails)
+export default ProjectDetails

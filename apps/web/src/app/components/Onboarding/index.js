@@ -1,16 +1,14 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 import Joyride from 'react-joyride'
 
-import useProfile from 'app/redux/profile'
-import { useWrappers } from 'app/helpers/redux'
+import { useProfile } from 'app/redux/profile'
 
 import { getColor } from 'app/helpers/theme'
 
 import Tooltip from './Tooltip'
 
-const Onboarding = ({ profile }) => {
-  const { onboardingSteps } = profile
+const Onboarding = () => {
+  const { onboardingSteps } = useProfile()
   return (
     <Joyride
       disableCloseOnEsc
@@ -30,12 +28,4 @@ const Onboarding = ({ profile }) => {
   )
 }
 
-Onboarding.propTypes = {
-  profile: PropTypes.shape({
-    onboardingSteps: PropTypes.array,
-  }),
-}
-
-export default useWrappers(
-  useProfile,
-)(Onboarding)
+export default Onboarding

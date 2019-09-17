@@ -18,17 +18,23 @@ import {
   PASSWORD,
 } from 'app/helpers/forms'
 import { useNotifications } from 'app/hooks/notification'
-import { useWrappers } from 'app/helpers/redux'
-import useAuth from 'app/redux/auth'
+import { useAuth } from 'app/redux/auth'
 
 import { Container } from './styled'
 
 const Form = (props) => {
-  const { handleSubmit } = props
-  const { signupDone, errorResponse, setRequestErrors, setSignupDone } = props.auth
+  const { values } = props
+  const { signUp, signupDone, errorResponse, setRequestErrors, setSignupDone } = useAuth()
+  const { notifySuccess, notifyResponseErrors } = useNotifications()
+
   const termOfServices = <Link href='#'>Terms of service</Link>
   const privacyPolicy = <Link href='#'>Privacy Policy</Link>
-  const { notifySuccess, notifyResponseErrors } = useNotifications()
+
+  const onSubmit = ev => {
+    ev.preventDefault()
+    console.log(values, props)
+    signUp(values)
+  }
 
   useEffect(() => {
     if (errorResponse) {
@@ -45,7 +51,7 @@ const Form = (props) => {
 
   return (
     <Container>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={onSubmit}>
         <Input
           hasError={hasError(props, 'name')}
           name='name'
@@ -104,17 +110,8 @@ const mapPropsToValues = propsToValues
     password: '',
   })
 
-const onSubmit = (values, { props }) => {
-  console.log(values, props)
-  props.auth.signUp(values)
-}
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    handleSubmit: onSubmit,
-    validationSchema,
-    mapPropsToValues,
-  }),
-  useAuth,
-)(Form)
+export default withFormik({
+  enableReinitialize: true,
+  validationSchema,
+  mapPropsToValues,
+})(Form)

@@ -1,6 +1,5 @@
 import { withFormik } from 'formik'
 import * as Yup from 'yup'
-import useAuth from 'app/redux/auth'
 import { useWrappers } from 'app/helpers/redux'
 
 import Form from './Form'
@@ -20,16 +19,10 @@ const mapPropsToValues = ({
   SSHKey,
 })
 
-const onSubmit = (values, { props }) => {
-  props.onSetData(values)
-}
-
 export default useWrappers(
   withFormik({
     enableReinitialize: true,
-    handleSubmit: onSubmit,
     validationSchema,
     mapPropsToValues,
   }),
-  useAuth,
 )(Form)

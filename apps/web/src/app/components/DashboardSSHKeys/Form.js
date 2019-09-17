@@ -13,31 +13,38 @@ const Form = ({
   touched,
   handleChange,
   handleBlur,
-  handleSubmit,
   isSubmitting,
   className,
-}) => (
-  <div className={className}>
-    <form onSubmit={handleSubmit}>
-      <Input
-        name='name'
-        label='SSH key name'
-        placeholder='Ex: MacBook'
-      />
+  onSetData,
+}) => {
+  const onSubmit = ev => {
+    ev.preventDefault()
+    onSetData(values)
+  }
 
-      <Textarea
-        label='Public Key SSH'
-        placeholder='Add your public key'
-        name='SSHKey'
-        rows='10'
-      />
+  return (
+    <div className={className}>
+      <form onSubmit={onSubmit}>
+        <Input
+          name='name'
+          label='SSH key name'
+          placeholder='Ex: MacBook'
+        />
 
-      <Button type='submit' disable={isSubmitting}>
-        Add key
-      </Button>
-    </form>
-  </div>
-)
+        <Textarea
+          label='Public Key SSH'
+          placeholder='Add your public key'
+          name='SSHKey'
+          rows='10'
+        />
+
+        <Button type='submit' disable={isSubmitting}>
+          Add key
+        </Button>
+      </form>
+    </div>
+  )
+}
 
 Form.propTypes = {
   values: PropTypes.object,
@@ -45,9 +52,9 @@ Form.propTypes = {
   touched: PropTypes.object,
   handleChange: PropTypes.func,
   handleBlur: PropTypes.func,
-  handleSubmit: PropTypes.func,
   isSubmitting: PropTypes.bool,
   className: PropTypes.string,
+  onSetData: PropTypes.func,
 }
 
 export default styled(Form)`

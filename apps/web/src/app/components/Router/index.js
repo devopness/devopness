@@ -1,9 +1,6 @@
-import useAuth from 'app/redux/auth'
-
-import { useWrappers } from 'app/helpers/redux'
+import { useAuth } from 'app/redux/auth'
 
 import React, { useMemo } from 'react'
-import PropTypes from 'prop-types'
 import { BrowserRouter, Redirect, Switch, Route } from 'react-router-dom'
 
 import Loader from 'app/components/core/Loader'
@@ -18,13 +15,11 @@ const Root = () => <Redirect to='/login' />
 
 const Page404 = () => <div>404</div>
 
-const Router = (props) => {
-  const { auth } = props
-  useMemo(() => {
-    auth.validateAuthKey()
-  }, [])
+const Router = () => {
+  const { validateAuthKey, loading } = useAuth()
 
-  if (auth.loading.authKey) {
+  useMemo(() => { validateAuthKey() }, [])
+  if (loading.authKey) {
     return <Loader />
   }
 
@@ -43,10 +38,4 @@ const Router = (props) => {
   )
 }
 
-Router.propTypes = {
-  auth: PropTypes.object.isRequired,
-}
-
-export default useWrappers(
-  useAuth,
-)(Router)
+export default Router
