@@ -58,7 +58,6 @@ const WaitStep = (props) => {
   const [showLastStep, setShowLastStep] = useState(false) // TODO remove when backend is done
   const handleGoLastStep = () => {
     setShowLastStep(true)
-    stopStatusPooling()
   }
 
   const [setupState, setSetupState] = useState(null) // TODO remove when backend is done
@@ -90,6 +89,7 @@ const WaitStep = (props) => {
     !isPooling &&
     openedServer.id &&
     startStatusPooling(openedServer.id)
+    return stopStatusPooling
   }, [openedServer.connection_status])
 
   useEffect(() => {
@@ -121,10 +121,10 @@ const WaitStep = (props) => {
 
             <Code
               lang='bash'
-              onCopySuccess={() => notifySuccess(`Copied to clipboard!`)}
+              onCopySuccess={() => notifySuccess('Copied to clipboard!')}
               onCopyError={error => notifyError(error
                 ? `Oops, unable to copy: ${JSON.stringify(error)}`
-                : 'Command coped successfully!'
+                : 'Command copied successfully!'
               )}
             >
               {openedServer.connect_command}
