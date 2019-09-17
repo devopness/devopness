@@ -24,6 +24,8 @@ export const Card = styled(CoreCard)`
     background-color: ${getPropsBackground('white')};
     display: flex;
     position: relative;
+    padding: 0;
+    overflow: hidden;
   }
 `
 
@@ -32,5 +34,33 @@ export const Text = styled(CoreText)`
     flex: 1;
     padding: 10px 0;
     font-weight: bold;
+  }
+`
+
+export const NoStateContainer = styled.div`
+  margin: 20px auto;
+  border-radius: 50%;
+  background-color: ${getPropsBackground()};
+  border: 2px solid ${getPropsBackground('stroke')};
+
+  width: 50%;
+  padding-bottom: 50%;
+  opacity: .5;
+
+
+  div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+
+    /* Horizontal Center */
+    text-align: center;
+    /* Vertical Center */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
   }
 `

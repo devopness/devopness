@@ -15,7 +15,7 @@ export default styled(Component)`
 
   & > thead {
     > tr {
-      height: 80px;
+      height: 64px;
       background-color: ${getOpacity(getColor('primary'), 0.4)};
     }
 
