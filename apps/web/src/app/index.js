@@ -21,6 +21,7 @@ const breakpoints = {
   medium: 960,
 }
 
+// Setup fonts
 WebFont.load({
   google: {
     families: ['Roboto:300,400,500', 'Montserrat: 300,400,500']
