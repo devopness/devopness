@@ -8,7 +8,7 @@ const Input = ({ className, label, hasError, ...restProps }) => (
   <div className={className}>
     {label && <label>{label}</label>}
 
-    <Field component='input' type='text' {...restProps} />
+    <Field as='input' type='text' {...restProps} />
     {hasError && <ErrorMessage component={ErrorMessageComponent} name={restProps.name} />}
   </div>
 )
