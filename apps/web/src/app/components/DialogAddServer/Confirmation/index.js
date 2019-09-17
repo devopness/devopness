@@ -21,7 +21,7 @@ const ConfirmationStep = (props) => {
 
       <Grid container spacing={2}>
         <Grid item xs={6}>
-          <Button variant='text'>
+          <Button variant='outlined' onClick={props.handleClose}>
             No
           </Button>
         </Grid>
@@ -38,6 +38,7 @@ const ConfirmationStep = (props) => {
 
 ConfirmationStep.propTypes = {
   nextStep: PropTypes.func,
+  handleClose: PropTypes.func.isRequired,
 }
 
 export default ConfirmationStep
