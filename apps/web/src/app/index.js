@@ -7,7 +7,6 @@ import { SnackbarProvider } from 'notistack'
 import theme from 'app/helpers/theme'
 import Router from 'app/components/Router'
 import registerServiceWorker from 'app/helpers/registerServiceWorker'
-import { preloadVideos } from 'app/helpers/preload'
 import { generateStore } from 'app/redux/store'
 
 import WebFont from 'webfontloader'
@@ -21,9 +20,6 @@ const breakpoints = {
   mobile: 320,
   medium: 960,
 }
-
-// Preload videos
-preloadVideos()
 
 // Setup fonts
 WebFont.load({
