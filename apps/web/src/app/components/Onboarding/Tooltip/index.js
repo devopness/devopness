@@ -1,8 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import useProjects from 'app/redux/projects'
-import { useWrappers } from 'app/helpers/redux'
+import { useProjects } from 'app/redux/projects'
 
 import {
   Button,
@@ -12,13 +11,12 @@ import {
 const Tooltip = ({
   continuous,
   index,
-  projects,
   step,
   primaryProps,
   tooltipProps,
   ...props
 }) => {
-  const { openedProject } = projects
+  const { openedProject } = useProjects()
   const hasTitle = openedProject && openedProject.name
   const shouldShowNextButton = (
     index !== 2 && (
@@ -50,10 +48,5 @@ Tooltip.propTypes = {
   step: PropTypes.object,
   tooltipProps: PropTypes.object,
   primaryProps: PropTypes.object,
-  projects: PropTypes.shape({
-    openedProject: PropTypes.object.isRequired,
-  }),
 }
-export default useWrappers(
-  useProjects,
-)(Tooltip)
+export default Tooltip

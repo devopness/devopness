@@ -23,7 +23,7 @@ import {
 import { getColor } from 'app/helpers/theme'
 
 import useServers from 'app/redux/servers'
-import useProjects from 'app/redux/projects'
+import { useProjects } from 'app/redux/projects'
 
 import { useWrappers } from 'app/helpers/redux'
 import { useNotifications } from 'app/hooks/notification'
@@ -47,9 +47,9 @@ const WaitStep = (props) => {
     stopStatusPooling,
     startStatusPooling,
   } = props.servers
-  const { openedProject } = props.projects
-
+  const { openedProject } = useProjects()
   const { notifySuccess, notifyError } = useNotifications()
+
   const isConnected = (
     openedServer.connection_status &&
     openedServer.connection_status !== '?'
@@ -75,28 +75,27 @@ const WaitStep = (props) => {
 
   useEffect(() => {
     showLastStep &&
-    setupState === null &&
-    listStates.map((_, i) =>
-      setTimeout(
-        () => setSetupState(i),
-        (i + 1) * 3000))
+      setupState === null &&
+      listStates.map((_, i) =>
+        setTimeout(
+          () => setSetupState(i),
+          (i + 1) * 3000))
   }, [showLastStep])
 
   useEffect(() => { createServer(props.data) }, [])
 
   useEffect(() => {
     !isConnected &&
-    !isPooling &&
-    openedServer.id &&
-    startStatusPooling(openedServer.id)
+      !isPooling &&
+      openedServer.id &&
+      startStatusPooling(openedServer.id)
     return stopStatusPooling
   }, [openedServer.connection_status])
 
   useEffect(() => {
-    !loading.serverCreation &&
-    !openedServer.connect_command && (
+    if (!loading.serverCreation && !openedServer.connect_command) {
       getServerCommand(openedServer.id)
-    )
+    }
   }, [loading.serverCreation])
 
   return (
@@ -204,11 +203,9 @@ WaitStep.propTypes = {
   handleSubmit: PropTypes.func,
   isSubmitting: PropTypes.bool,
   className: PropTypes.string,
-  projects: PropTypes.object.isRequired,
   handleClose: PropTypes.func.isRequired,
 }
 
 export default useWrappers(
   useServers,
-  useProjects,
 )(WaitStep)
