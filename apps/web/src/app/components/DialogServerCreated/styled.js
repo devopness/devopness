@@ -59,12 +59,14 @@ export const Buttom = styled(BaseButtom)`
 
 export const VideoContainer = styled.div`
   position: relative;
-  height: 69vh;
+  height: 720px;
+  width: 1280px;
+  overflow: hidden;
 
   & video {
     display: block;
     position: absolute;
-    left: 50%;
+    left: 40%;
     top: 50%;
     width: 1280px;
     transform: translate(-50%, -50%);
