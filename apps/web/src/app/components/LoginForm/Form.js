@@ -17,14 +17,20 @@ import {
 } from 'app/helpers/forms'
 import { useNotifications } from 'app/hooks/notification'
 import { useWrappers } from 'app/helpers/redux'
-import useAuth from 'app/redux/auth'
+import { useAuth } from 'app/redux/auth'
 
 import { Container } from './styled'
 
 const Form = (props) => {
   const { notifyResponseErrors } = useNotifications()
-  const { handleSubmit } = props
-  const { setRequestErrors, errorResponse } = props.auth
+  const { login, setRequestErrors, errorResponse } = useAuth()
+  const { values } = props
+
+  const onSubmit = ev => {
+    ev.preventDefault()
+    console.log(values, props)
+    login(values)
+  }
 
   useEffect(() => {
     if (errorResponse) {
@@ -35,7 +41,7 @@ const Form = (props) => {
 
   return (
     <Container>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={onSubmit}>
         <Input
           hasError={hasError(props, 'email')}
           name='email'
@@ -84,17 +90,10 @@ const mapPropsToValues = propsToValues
     password: '',
   })
 
-const onSubmit = (values, { props }) => {
-  console.log(values, props)
-  props.auth.login(values)
-}
-
 export default useWrappers(
   withFormik({
     enableReinitialize: true,
-    handleSubmit: onSubmit,
     validationSchema,
     mapPropsToValues,
   }),
-  useAuth,
 )(Form)

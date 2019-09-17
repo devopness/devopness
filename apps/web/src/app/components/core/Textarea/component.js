@@ -6,7 +6,7 @@ const Textarea = ({ className, label, ...restProps }) => (
   <div className={className}>
     {label && <label>{label}</label>}
 
-    <Field as='textarea' {...restProps} />
+    <Field component='textarea' {...restProps} />
   </div>
 )
 

@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import styled from 'styled-components'
 
 import Button from 'app/components/core/Button'
-
 import Input from 'app/components/core/Input'
 
 const Form = ({
@@ -12,14 +11,20 @@ const Form = ({
   touched,
   handleChange,
   handleBlur,
-  handleSubmit,
   isSubmitting,
-  onDeleteKey,
   handleClose,
   className,
+  onDeleteKey,
 }) => {
+  const onSubmit = ev => {
+    ev.preventDefault()
+    // eslint-disable-next-line no-debugger
+    debugger
+    onDeleteKey()
+  }
+
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={onSubmit}>
       <div className={className}>
         <Input
           className='input'
@@ -46,11 +51,10 @@ Form.propTypes = {
   touched: PropTypes.object,
   handleChange: PropTypes.func,
   handleBlur: PropTypes.func,
-  handleSubmit: PropTypes.func,
   handleClose: PropTypes.func,
-  onDeleteKey: PropTypes.func.isRequired,
   isSubmitting: PropTypes.bool,
   className: PropTypes.string,
+  onDeleteKey: PropTypes.func,
 }
 
 export default styled(Form)`

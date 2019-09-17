@@ -1,29 +1,20 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import styled from 'styled-components'
 
 import Button from 'app/components/core/Button'
-import useAuth from 'app/redux/auth'
+import { useAuth } from 'app/redux/auth'
 
-const MenuView = ({
-  auth,
-  className,
-}) => {
+import { Container } from './styled'
+
+const MenuView = () => {
+  const { logout } = useAuth()
   return (
-    <div className={className}>
+    <Container>
       {/* TODO: Add menu */}
-      <Button onClick={auth.logout} variant='outlined'>
+      <Button onClick={logout} variant='outlined'>
         Logout
       </Button>
-    </div>
+    </Container>
   )
 }
 
-MenuView.propTypes = {
-  className: PropTypes.string.isRequired,
-  auth: PropTypes.object.isRequired,
-}
-
-export default styled(useAuth(MenuView))`
-  padding: 20px;
-`
+export default MenuView

@@ -1,6 +1,5 @@
 import { withFormik } from 'formik'
 import * as Yup from 'yup'
-import useAuth from 'app/redux/auth'
 import { useWrappers } from 'app/helpers/redux'
 
 import Form from './Form'
@@ -13,15 +12,9 @@ const validationSchema = Yup.object()
       .required(REQUIRED),
   })
 
-const onSubmit = (values, { props }) => {
-  props.onDeleteKey()
-}
-
 export default useWrappers(
   withFormik({
     enableReinitialize: true,
-    handleSubmit: onSubmit,
     validationSchema,
   }),
-  useAuth,
 )(Form)
