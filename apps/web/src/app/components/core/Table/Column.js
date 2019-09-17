@@ -34,7 +34,7 @@ Column.propTypes = {
   columnId: PropTypes.string.isRequired,
   value: PropTypes.string,
   size: PropTypes.oneOf(columnSizes),
-  children: PropTypes.oneOf(PropTypes.func, PropTypes.node),
+  children: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
   className: PropTypes.string,
 }
 
