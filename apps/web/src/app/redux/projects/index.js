@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { connectDuck } from 'app/helpers/redux'
 
 import {
   changeCurrentProject,
@@ -13,15 +12,6 @@ import {
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-const mapDispatchToProps = (dispatch, props) => ({
-  changeCurrentProject: data => dispatch(changeCurrentProject(data)),
-  fetchProjectsList: data => dispatch(fetchProjectsList(data)),
-  upsertProject: data => dispatch(upsertProject(data)),
-  setRequestErrors: data => dispatch(setRequestErrors(data)),
-  resetProjects: () => dispatch(resetProjects()),
-})
-
-export default connectDuck('projects', mapDispatchToProps)
 export {
   epics,
   reducer,

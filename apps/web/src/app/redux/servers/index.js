@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { connectDuck } from 'app/helpers/redux'
 
 import {
   createServer,
@@ -12,14 +11,6 @@ import {
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-const mapDispatchToProps = (dispatch, props) => ({
-  createServer: data => dispatch(createServer(data)),
-  startStatusPooling: data => dispatch(startStatusPooling(data)),
-  stopStatusPooling: data => dispatch(stopStatusPooling(data)),
-  getServerCommand: data => dispatch(getServerCommand(data)),
-})
-
-export default connectDuck('servers', mapDispatchToProps)
 export {
   epics,
   reducer,

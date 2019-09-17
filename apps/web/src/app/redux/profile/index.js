@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { connectDuck } from 'app/helpers/redux'
 
 import {
   fetchProfile,
@@ -11,13 +10,6 @@ import {
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-const mapDispatchToProps = (dispatch, props) => ({
-  fetchProfile: data => dispatch(fetchProfile(data)),
-  setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
-  checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
-})
-
-export default connectDuck('profile', mapDispatchToProps)
 export {
   epics,
   reducer,
