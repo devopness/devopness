@@ -178,11 +178,12 @@ const WaitStep = (props) => {
               }
             </SubText>
 
-            <Grid container spacing={2}>
-              <Button disabled={!(setupState + 1 === listStates.length)} onClick={handleSuccessClick}>
-                Success
-              </Button>
-            </Grid>
+            {setupState + 1 === listStates.length &&
+              <Grid container spacing={2}>
+                <Button onClick={handleSuccessClick}>
+                  Success
+                </Button>
+              </Grid>}
           </div>
         )
       }
