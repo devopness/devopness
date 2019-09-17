@@ -34,6 +34,7 @@ export const CloseIcon = styled(Close)`
   cursor: pointer;
   padding: 12px;
   padding-top: ${props => !props.absolute && '0'};
+  z-index: 1;
 `
 export const ReturnState = styled(ReturnButtom)`
   left: 0;
