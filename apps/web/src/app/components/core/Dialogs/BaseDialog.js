@@ -43,6 +43,10 @@ const BaseDialog = ({
         </Header>
       )}
 
+      {!title && (
+        <CloseIcon onClick={handleClose} absolute />
+      )}
+
       <Body>
         {children}
       </Body>
@@ -64,4 +68,5 @@ BaseDialog.propTypes = {
 export default styled(BaseDialog)`
   border-radius: 10px !important;
   overflow: hidden;
+  position: relative;
 `
