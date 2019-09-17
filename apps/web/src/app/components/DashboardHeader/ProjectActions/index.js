@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 import Computer from '@material-ui/icons/Computer'
 import Cloud from '@material-ui/icons/Cloud'
@@ -7,13 +6,14 @@ import Cloud from '@material-ui/icons/Cloud'
 import DialogAddServer from 'app/components/DialogAddServer'
 import Button from 'app/components/core/Button'
 
-import useProfile from 'app/redux/profile'
+import { useProfile } from 'app/redux/profile'
 
 import {
   GridContainer,
 } from './styled'
 
-const ProjectActions = ({ profile }) => {
+const ProjectActions = () => {
+  const profile = useProfile()
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const handleServerSetup = () => {
     !profile.onboardingIsFinished && profile.setOnboardingFinished()
@@ -46,8 +46,4 @@ const ProjectActions = ({ profile }) => {
   )
 }
 
-ProjectActions.propTypes = {
-  profile: PropTypes.object.isRequired,
-}
-
-export default useProfile(ProjectActions)
+export default ProjectActions

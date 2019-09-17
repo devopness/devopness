@@ -7,18 +7,19 @@ import Onboarding from 'app/components/Onboarding'
 import Loader from 'app/components/core/Loader'
 
 import { useAuth } from 'app/redux/auth'
+import { useProfile } from 'app/redux/profile'
 import useProjects from 'app/redux/projects'
-import useProfile from 'app/redux/profile'
 import { useWrappers } from 'app/helpers/redux'
 
 const ProtectedRoute = ({
   projects,
-  profile,
   path,
   authPath,
   ...restProps
 }) => {
   const { isLogged } = useAuth()
+  const profile = useProfile()
+
   if (!isLogged) {
     return <Redirect to={authPath} />
   }
@@ -53,7 +54,6 @@ ProtectedRoute.propTypes = {
   authPath: PropTypes.string,
   path: PropTypes.string.isRequired,
   projects: PropTypes.object.isRequired,
-  profile: PropTypes.object.isRequired,
 }
 
 ProtectedRoute.defaultProps = {
@@ -62,5 +62,4 @@ ProtectedRoute.defaultProps = {
 
 export default useWrappers(
   useProjects,
-  useProfile,
 )(ProtectedRoute)
