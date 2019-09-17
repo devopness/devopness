@@ -13,6 +13,7 @@ export const Dialog = styled(CoreDialog)`
     width: 1028px;
     height: 720px;
     max-width: unset;
+    overflow: hidden;
   }
 `
 

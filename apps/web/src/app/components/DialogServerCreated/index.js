@@ -35,7 +35,6 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
 
   return (
     <Dialog
-      title='Make it happen'
       isOpen={modalIsVisible}
       handleClose={handleClose}
     >
