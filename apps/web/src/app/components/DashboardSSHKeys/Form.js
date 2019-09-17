@@ -19,8 +19,6 @@ const Form = ({
 }) => {
   const onSubmit = ev => {
     ev.preventDefault()
-    // eslint-disable-next-line no-debugger
-    debugger
     onSetData(values)
   }
 
