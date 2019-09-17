@@ -10,6 +10,7 @@ export const FETCH_PROJECTS_LIST = `${duckNamePrefix}/FETCH_PROJECTS_LIST`
 export const FETCH_PROJECTS_LIST_DONE = `${duckNamePrefix}/FETCH_PROJECTS_LIST_DONE`
 export const UPSERT_PROJECT = `${duckNamePrefix}/UPSERT_PROJECT`
 export const UPSERT_PROJECT_DONE = `${duckNamePrefix}/UPSERT_PROJECT_DONE`
+export const RESET_PROJECTS = `${duckNamePrefix}/RESET_PROJECTS`
 
 export const SET_ERRORS = `${duckNamePrefix}/SET_ERRORS`
 
@@ -21,3 +22,4 @@ export const selectProject = createAction(SELECT_PROJECT)
 export const fetchProjectsList = createAction(FETCH_PROJECTS_LIST)
 export const fetchProjectsListDone = createAction(FETCH_PROJECTS_LIST_DONE)
 export const setRequestErrors = createAction(SET_ERRORS)
+export const resetProjects = createAction(RESET_PROJECTS)

@@ -5,6 +5,7 @@ import {
   fetchProjectsList,
   upsertProject,
   setRequestErrors,
+  resetProjects
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -16,6 +17,7 @@ const mapDispatchToProps = (dispatch, props) => ({
   fetchProjectsList: data => dispatch(fetchProjectsList(data)),
   upsertProject: data => dispatch(upsertProject(data)),
   setRequestErrors: data => dispatch(setRequestErrors(data)),
+  resetProjects: () => dispatch(resetProjects()),
 })
 
 export default connectDuck('projects', mapDispatchToProps)
