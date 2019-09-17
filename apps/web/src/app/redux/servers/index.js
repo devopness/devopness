@@ -1,3 +1,4 @@
+import { useSelector, useDispatch } from 'react-redux'
 import { connectDuck } from 'app/helpers/redux'
 
 import {
@@ -23,4 +24,22 @@ export {
   epics,
   reducer,
   initialState,
+}
+
+// Setup redux hook
+export const useServers = () => {
+  const state = useSelector(state => state.servers) // select duck from store
+
+  const dispatch = useDispatch()
+  const actions = { // set actions with dispatch
+    createServer: data => dispatch(createServer(data)),
+    startStatusPooling: data => dispatch(startStatusPooling(data)),
+    stopStatusPooling: data => dispatch(stopStatusPooling(data)),
+    getServerCommand: data => dispatch(getServerCommand(data)),
+  }
+
+  return {
+    ...state,
+    ...actions,
+  }
 }

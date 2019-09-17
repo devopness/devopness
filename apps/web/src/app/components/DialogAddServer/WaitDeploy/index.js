@@ -22,10 +22,9 @@ import {
 } from './styled'
 import { getColor } from 'app/helpers/theme'
 
-import useServers from 'app/redux/servers'
+import { useServers } from 'app/redux/servers'
 import { useProjects } from 'app/redux/projects'
 
-import { useWrappers } from 'app/helpers/redux'
 import { useNotifications } from 'app/hooks/notification'
 
 const listStates = [
@@ -46,7 +45,7 @@ const WaitStep = (props) => {
     getServerCommand,
     stopStatusPooling,
     startStatusPooling,
-  } = props.servers
+  } = useServers()
   const { openedProject } = useProjects()
   const { notifySuccess, notifyError } = useNotifications()
 
@@ -193,7 +192,6 @@ const WaitStep = (props) => {
 
 WaitStep.propTypes = {
   nextStep: PropTypes.func,
-  servers: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   values: PropTypes.object,
   errors: PropTypes.object,
@@ -206,6 +204,4 @@ WaitStep.propTypes = {
   handleClose: PropTypes.func.isRequired,
 }
 
-export default useWrappers(
-  useServers,
-)(WaitStep)
+export default WaitStep
