@@ -36,7 +36,7 @@ export default (state = initialState, action) => {
 
     case IS_LOGGED:
       return {
-        ...state,
+        ...(action.payload ? state : initialState),
         isLogged: action.payload,
         loading: {
           authKey: false,

@@ -7,7 +7,7 @@ import Component from './component'
 export default styled(Component)`
   padding: 20px 50px 40px 50px;
   width: 600px;
-  font-family: ${getFont()}
+  font-family: ${getFont()};
 
   & .tableContainer {
     border-radius: 10px;

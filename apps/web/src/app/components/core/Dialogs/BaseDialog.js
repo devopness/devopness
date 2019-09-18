@@ -28,18 +28,24 @@ const BaseDialog = ({
       scroll='body'
       fullScreen={isMobile()}
     >
-      <Header >
-        { hasPrevious
-          ? <ReturnState text='Back' action={previousStep} />
-          : <div />
-        }
+      {title && (
+        <Header >
+          {hasPrevious
+            ? <ReturnState text='Back' action={previousStep} />
+            : <div />
+          }
 
-        <Text variant='span' color='secondary'>
-          {title}
-        </Text>
+          <Text variant='span' color='secondary'>
+            {title}
+          </Text>
 
-        <CloseIcon onClick={handleClose} />
-      </Header>
+          <CloseIcon onClick={handleClose} />
+        </Header>
+      )}
+
+      {!title && (
+        <CloseIcon onClick={handleClose} absolute />
+      )}
 
       <Body>
         {children}
@@ -49,7 +55,7 @@ const BaseDialog = ({
 }
 
 BaseDialog.propTypes = {
-  title: PropTypes.string.isRequired,
+  title: PropTypes.string,
   isOpen: PropTypes.bool.isRequired,
   children: PropTypes.node.isRequired,
   className: PropTypes.string.isRequired,
@@ -61,4 +67,6 @@ BaseDialog.propTypes = {
 
 export default styled(BaseDialog)`
   border-radius: 10px !important;
+  overflow: hidden;
+  position: relative;
 `
