@@ -1,5 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux'
 
+import { useNotificationWithEffect } from 'app/hooks/notification'
+
 import {
   login,
   logout,
@@ -21,8 +23,9 @@ export {
 // Setup redux hook
 export const useAuth = () => {
   const state = useSelector(state => state.auth) // select duck from store
-
   const dispatch = useDispatch()
+  const { errorResponse } = state
+
   const actions = { // set actions with dispatch
     login: data => dispatch(login(data)),
     logout: data => dispatch(logout(data)),
@@ -31,6 +34,8 @@ export const useAuth = () => {
     setSignupDone: data => dispatch(setSignupDone(data)),
     validateAuthKey: data => dispatch(validateAuthKey(data)),
   }
+
+  useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
 
   return {
     ...state,

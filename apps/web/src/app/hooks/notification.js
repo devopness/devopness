@@ -1,4 +1,7 @@
+import { useEffect } from 'react'
 import { useSnackbar } from 'notistack'
+
+const notifiedList = []
 
 export const useNotifications = () => {
   const { enqueueSnackbar } = useSnackbar()
@@ -43,4 +46,19 @@ export const useNotifications = () => {
     notifySuccess,
     notifyResponseErrors,
   }
+}
+
+export const useNotificationWithEffect = (callback, notification) => {
+  // TODO Need to change this function to support all notifications.
+  const { notifyResponseErrors } = useNotifications()
+
+  useEffect(() => {
+    if (notification) {
+      if (!notifiedList.includes(notification)) {
+        notifyResponseErrors(notification)
+        callback()
+        notifiedList.push(notification)
+      }
+    }
+  }, [notification])
 }
