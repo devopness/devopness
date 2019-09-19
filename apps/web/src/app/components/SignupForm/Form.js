@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { withFormik } from 'formik'
 import { Redirect } from 'react-router-dom'
 import * as Yup from 'yup'
@@ -24,8 +24,8 @@ import { Container } from './styled'
 
 const Form = (props) => {
   const { values } = props
-  const { signUp, signupDone, errorResponse, setRequestErrors, setSignupDone } = useAuth()
-  const { notifySuccess, notifyResponseErrors } = useNotifications()
+  const { signUp, signupDone, setSignupDone } = useAuth()
+  const { notifySuccess } = useNotifications()
 
   const termOfServices = <Link href='#'>Terms of service</Link>
   const privacyPolicy = <Link href='#'>Privacy Policy</Link>
@@ -35,13 +35,6 @@ const Form = (props) => {
     console.log(values, props)
     signUp(values)
   }
-
-  useEffect(() => {
-    if (errorResponse) {
-      notifyResponseErrors(errorResponse)
-      setRequestErrors(null)
-    }
-  }, [errorResponse])
 
   if (signupDone) {
     setSignupDone(false)

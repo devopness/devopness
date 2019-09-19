@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { withFormik } from 'formik'
 import * as Yup from 'yup'
 
@@ -15,15 +15,13 @@ import {
   EMAIL,
   PASSWORD,
 } from 'app/helpers/forms'
-import { useNotifications } from 'app/hooks/notification'
 import { useWrappers } from 'app/helpers/redux'
 import { useAuth } from 'app/redux/auth'
 
 import { Container } from './styled'
 
 const Form = (props) => {
-  const { notifyResponseErrors } = useNotifications()
-  const { login, setRequestErrors, errorResponse } = useAuth()
+  const { login } = useAuth()
   const { values } = props
 
   const onSubmit = ev => {
@@ -31,13 +29,6 @@ const Form = (props) => {
     console.log(values, props)
     login(values)
   }
-
-  useEffect(() => {
-    if (errorResponse) {
-      notifyResponseErrors(errorResponse)
-      setRequestErrors(null)
-    }
-  }, [errorResponse])
 
   return (
     <Container>

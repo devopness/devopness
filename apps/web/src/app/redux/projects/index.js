@@ -1,5 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux'
 
+import { useNotificationWithEffect } from 'app/hooks/notification'
+
 import {
   changeCurrentProject,
   fetchProjectsList,
@@ -21,6 +23,7 @@ export {
 // Setup redux hook
 export const useProjects = () => {
   const state = useSelector(state => state.projects) // select duck from store
+  const { errorResponse } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
@@ -30,6 +33,8 @@ export const useProjects = () => {
     setRequestErrors: data => dispatch(setRequestErrors(data)),
     resetProjects: () => dispatch(resetProjects()),
   }
+
+  useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
 
   return {
     ...state,
