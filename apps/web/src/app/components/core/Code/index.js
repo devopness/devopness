@@ -44,7 +44,7 @@ const Code = ({ children, lang, onCopySuccess, onCopyError, ...props }) => {
         onClick={copyToClipboard}
         small
       >
-        copy code
+        COPY CODE
       </Button>}
     </Container>
   )
