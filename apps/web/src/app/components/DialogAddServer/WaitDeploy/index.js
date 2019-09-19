@@ -83,7 +83,7 @@ const WaitStep = (props) => {
       <Header variant='h4'>
         {!openedServer.connect_command
           ? 'Getting connection command...'
-          : ''}
+          : ' It\'s coming!'}
       </Header>
 
       {openedServer.connect_command && (!isSetupStep // TODO: change to isConnected when backend is done
