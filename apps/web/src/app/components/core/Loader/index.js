@@ -1,21 +1,43 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import Component from './component'
+import Text from 'app/components/core/Text'
 
-export default styled(Component)`
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
+import {
+  BarLoader,
+  PageLoader,
+  CircleLoader,
+  LoaderContainer,
+} from './styled'
 
-  & > div {
-    margin: 40vh auto;
-    text-align: center;
+const variants = {
+  bar: BarLoader,
+  page: PageLoader,
+  circle: CircleLoader,
+}
 
-    & > img {
-      margin: 0 auto;
-      transform: scale(.5);
-    }
-  };
-`
+const Loader = ({ text, variant, ...restProps }) => {
+  const Loader = variants[variant]
+  if (variant === 'page') {
+    return <Loader />
+  }
+
+  return (
+    <LoaderContainer {...restProps} >
+      <Loader />
+
+      {text && <Text small>{text}</Text>}
+    </LoaderContainer>
+  )
+}
+
+Loader.propTypes = {
+  text: PropTypes.string,
+  variant: PropTypes.oneOf(Object.keys(variants)),
+}
+
+Loader.defaultProps = {
+  variant: 'page',
+}
+
+export default Loader

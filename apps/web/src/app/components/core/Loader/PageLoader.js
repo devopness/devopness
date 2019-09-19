@@ -2,24 +2,28 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import Text from 'app/components/core/Text'
-
 import tetris from 'assets/images/tetris-loader.gif'
 
-const Loader = ({ className, variant }) => (
-  <div className={className}>
+import { PageContainer } from './styled'
+
+const Loader = ({ text, variant }) => (
+  <PageContainer>
     <div>
       <img src={tetris} alt='Loading...' />
 
       <Text>
-        Loading...
+        {text}
       </Text>
     </div>
-  </div>
+  </PageContainer>
 )
 
 Loader.propTypes = {
   variant: PropTypes.string,
-  className: PropTypes.string.isRequired,
+  text: PropTypes.string,
+}
+Loader.defaultProps = {
+  text: 'Loading...',
 }
 
 export default Loader
