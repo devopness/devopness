@@ -10,6 +10,7 @@ import DoneGif from 'assets/images/tetris-7p.gif'
 import { getColor } from 'app/helpers/theme'
 import { SubText, Button } from '../../styled'
 import {
+  Img,
   ProgressBarContainer,
   CircularProgressBar,
 } from './styled'
@@ -55,7 +56,7 @@ const WaitStep = ({ onSuccessClick }) => {
           })}
         />
 
-        <img
+        <Img
           alt='Waiting...'
           src={setupState + 1 === listStates.length
             ? DoneGif
