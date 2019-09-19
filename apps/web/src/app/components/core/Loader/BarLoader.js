@@ -1,8 +1,7 @@
 import React from 'react'
+import { BarLoader } from 'react-css-loaders'
 
 import { getColor } from 'app/helpers/theme'
-
-import { BarLoader } from './styled'
 
 const Bar = (props) =>
   <BarLoader

@@ -3,12 +3,8 @@ import PropTypes from 'prop-types'
 
 import Text from 'app/components/core/Text'
 import Code from 'app/components/core/Code'
+import Loader from 'app/components/core/Loader'
 
-import {
-  Loader,
-  WaitContainer,
-} from './styled'
-import { getColor } from 'app/helpers/theme'
 import { useNotifications } from 'app/hooks/notification'
 
 const CommandView = ({ connectionCommand, goToLastStep }) => {
@@ -32,13 +28,11 @@ const CommandView = ({ connectionCommand, goToLastStep }) => {
       </Code>
 
       {/* TODO: remove onClick */}
-      <WaitContainer onClick={goToLastStep}>
-        <Loader color={getColor('secondaryVariant')} size={4} />
-
-        <Text small>
-          Waiting connection...
-        </Text>
-      </WaitContainer>
+      <Loader
+        variant='bar'
+        text='Waiting connection...'
+        onClick={goToLastStep}
+      />
     </>
   )
 }

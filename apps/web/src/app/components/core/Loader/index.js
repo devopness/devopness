@@ -24,7 +24,7 @@ const Loader = ({ text, variant, ...restProps }) => {
 
   return (
     <LoaderContainer {...restProps} >
-      <Loader />
+      <Loader {...restProps} />
 
       {text && <Text small>{text}</Text>}
     </LoaderContainer>

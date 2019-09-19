@@ -1,21 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
+import Loader from 'app/components/core/Loader'
 import DialogServerCreated from 'app/components/DialogServerCreated'
 
 import { useServers } from 'app/redux/servers'
 import { useProjects } from 'app/redux/projects'
-import { getColor } from 'app/helpers/theme'
 
-import {
-  Text,
-  Step,
-  Header,
-  WaitContainer,
-  CircleLoader,
-} from './styled'
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
+import {
+  Step,
+  Header,
+} from './styled'
 
 const WaitStep = (props) => {
   const {
@@ -102,11 +99,7 @@ const WaitStep = (props) => {
       )}
 
       {!openedServer.connect_command && (
-        <WaitContainer onClick={handleGoLastStep}>
-          <CircleLoader color={getColor('secondaryVariant')} size={20} />
-
-          <Text small>Loading...</Text>
-        </WaitContainer>
+        <Loader variant='circle' text='Loading...' />
       )}
     </Step>
   )

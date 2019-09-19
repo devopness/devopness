@@ -28,10 +28,6 @@ export const loaderMargin = css`
   }
 `
 
-export const BarLoader = styled(BaseBarLoader)`
-  ${loaderMargin}
-`
-
 export const LoaderContainer = styled.div`
   display: flex;
   height: 42px;
@@ -44,4 +40,9 @@ export const CircleLoader = styled(BaseCircleLoader)`
 `
 
 export const PageLoader = styled(BasePageLoader)`
+  ${loaderMargin}
+`
+
+export const BarLoader = styled(BaseBarLoader)`
+  ${loaderMargin}
 `

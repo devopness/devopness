@@ -1,11 +1,10 @@
 import React from 'react'
+import { CometSpinLoader } from 'react-css-loaders'
 
 import { getColor } from 'app/helpers/theme'
 
-import { CircleLoader } from './styled'
-
 const Circle = (props) =>
-  <CircleLoader
+  <CometSpinLoader
     color={getColor('secondaryVariant')}
     size={20}
     {...props}
