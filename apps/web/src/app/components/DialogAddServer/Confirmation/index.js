@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 
+import Loader from 'app/components/core/Loader'
 import startGif from 'assets/images/tetris-5p.gif'
 import endGif from 'assets/images/tetris-6p.gif'
 
 import { Step, Header, Button } from '../styled'
+import { LoaderContainer } from './styled'
 import { useServers } from 'app/redux/servers'
 
 const ConfirmationStep = (props) => {
@@ -29,17 +31,29 @@ const ConfirmationStep = (props) => {
       <img src={!hasGifEnded ? startGif : endGif} alt='Select DB Manager' />
 
       <Grid container spacing={2}>
-        <Grid item xs={6}>
-          <Button variant='outlined' onClick={props.handleClose}>
-            No
-          </Button>
-        </Grid>
+        {createServerReq.loading
+          ? (
+            <Grid item xs={12}>
+              <LoaderContainer>
+                <Loader variant='circle' text='Trying to create server...' />
+              </LoaderContainer>
+            </Grid>
+          )
+          : (
+            <>
+              <Grid item xs={6}>
+                <Button variant='outlined' onClick={props.handleClose}>
+                  No
+                </Button>
+              </Grid>
 
-        <Grid item xs={6}>
-          <Button onClick={handleClick} disabled={createServerReq.loading || createServerReq.error}>
-            Yes
-          </Button>
-        </Grid>
+              <Grid item xs={6}>
+                <Button onClick={handleClick} disabled={createServerReq.loading || createServerReq.error}>
+                  Yes
+                </Button>
+              </Grid>
+            </>
+          )}
       </Grid>
     </Step>
   )
