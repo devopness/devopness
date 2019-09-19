@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 
@@ -6,12 +6,21 @@ import startGif from 'assets/images/tetris-5p.gif'
 import endGif from 'assets/images/tetris-6p.gif'
 
 import { Step, Header, Button } from '../styled'
+import { useServers } from 'app/redux/servers'
 
 const ConfirmationStep = (props) => {
+  const { createServer, createServerReq } = useServers()
   const [hasGifEnded, setHasGifEnded] = useState(false)
-  useMemo(() => {
+
+  const handleClick = () => createServer(props.data)
+
+  useEffect(() => {
     setTimeout(() => setHasGifEnded(endGif), 3000)
   }, [])
+
+  useEffect(() => {
+    createServerReq.data && props.nextStep()
+  }, [createServerReq.data])
 
   return (
     <Step {...props}>
@@ -27,7 +36,7 @@ const ConfirmationStep = (props) => {
         </Grid>
 
         <Grid item xs={6}>
-          <Button onClick={props.nextStep}>
+          <Button onClick={handleClick} disabled={createServerReq.loading || createServerReq.error}>
             Yes
           </Button>
         </Grid>
@@ -38,7 +47,8 @@ const ConfirmationStep = (props) => {
 
 ConfirmationStep.propTypes = {
   nextStep: PropTypes.func,
-  handleClose: PropTypes.func.isRequired,
+  data: PropTypes.object,
+  handleClose: PropTypes.func,
 }
 
 export default ConfirmationStep
