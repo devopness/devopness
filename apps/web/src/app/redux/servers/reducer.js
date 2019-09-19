@@ -3,15 +3,19 @@
  * redux state.
  */
 import {
-  SET_ERRORS,
+  CREATE_SERVER,
   CREATE_SERVER_DONE,
-  GET_SERVER_COMMAND_DONE,
+  CREATE_SERVER_ERROR,
+  GET_CONNECTION_COMMAND,
+  GET_CONNECTION_COMMAND_DONE,
+  GET_CONNECTION_COMMAND_ERROR,
   START_STATUS_POOLING,
   STOP_STATUS_POOLING
 } from './constants'
 import pick from 'lodash/pick'
 
 export const initialState = {
+  isPooling: false,
   openedServer: {
     id: null,
     hostname: null,
@@ -19,23 +23,42 @@ export const initialState = {
     ip: null,
     connect_command: null,
   },
-  loading: {
-    serverCreation: true,
-    serverCommand: true,
-    serverConfig: true
+  createServerReq: {
+    data: null,
+    isLoading: false,
+    error: null,
   },
-  errorResponse: null,
-  isPooling: false,
+  connectionCommand: {
+    data: null,
+    isLoading: false,
+    error: null,
+  },
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
+    case CREATE_SERVER:
+      return {
+        ...state,
+        createServerReq: {
+          loading: true,
+        },
+      }
+
+    case GET_CONNECTION_COMMAND:
+      return {
+        ...state,
+        connectionCommand: {
+          loading: true,
+        },
+      }
+
     case CREATE_SERVER_DONE:
       return {
         ...state,
-        loading: {
-          ...state.loading,
-          serverCreation: false
+        createServerReq: {
+          data: action.payload,
+          loading: false,
         },
         openedServer: {
           ...state.openedServer,
@@ -43,19 +66,39 @@ export default (state = initialState, action) => {
         },
       }
 
-    case SET_ERRORS:
+    case CREATE_SERVER_ERROR:
       return {
         ...state,
-        errorResponse: action.payload,
-        loading: {
-          serverCreation: false,
+        createServerReq: {
+          error: action.payload,
+          loading: false,
+        },
+        openedServer: {
+          ...state.openedServer,
+          ...action.payload
         },
       }
 
-    case GET_SERVER_COMMAND_DONE:
+    case GET_CONNECTION_COMMAND_DONE:
       return {
         ...state,
-        loading: { serverCommand: false },
+        connectionCommand: {
+          data: action.payload,
+          loading: false,
+        },
+        openedServer: {
+          ...state.openedServer,
+          ...pick(action.payload, ['connect_command'])
+        },
+      }
+
+    case GET_CONNECTION_COMMAND_ERROR:
+      return {
+        ...state,
+        connectionCommand: {
+          error: action.payload,
+          loading: false,
+        },
         openedServer: {
           ...state.openedServer,
           ...pick(action.payload, ['connect_command'])
@@ -65,7 +108,7 @@ export default (state = initialState, action) => {
     case START_STATUS_POOLING:
       return {
         ...state,
-        isPooling: true,
+        isPooling: false,
       }
 
     case STOP_STATUS_POOLING:

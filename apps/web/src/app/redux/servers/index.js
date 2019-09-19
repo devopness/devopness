@@ -4,10 +4,11 @@ import { useNotificationWithEffect } from 'app/hooks/notification'
 
 import {
   createServer,
-  getServerCommand,
+  createServerError,
+  getConnectionCommand,
+  getConnectionCommandError,
   startStatusPooling,
   stopStatusPooling,
-  setRequestErrors,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -25,17 +26,17 @@ export const useServers = () => {
   const state = useSelector(state => state.servers) // select duck from store
   const dispatch = useDispatch()
 
-  const { errorResponse } = state
-
   const actions = { // set actions with dispatch
     createServer: data => dispatch(createServer(data)),
+    createServerError: data => dispatch(createServerError(data)),
+    getConnectionCommand: data => dispatch(getConnectionCommand(data)),
+    getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
     startStatusPooling: data => dispatch(startStatusPooling(data)),
     stopStatusPooling: data => dispatch(stopStatusPooling(data)),
-    getServerCommand: data => dispatch(getServerCommand(data)),
-    setRequestErrors: data => dispatch(setRequestErrors(data)),
   }
 
-  useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
+  useNotificationWithEffect(() => actions.createServerError(null), state.createServerReq.error)
+  useNotificationWithEffect(() => actions.getConnectionCommandError(null), state.connectionCommand.error)
 
   return {
     ...state,
