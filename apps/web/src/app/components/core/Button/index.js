@@ -26,7 +26,10 @@ const Button = ({ icon, variant, children, ...restProps }) => {
 
 Button.propTypes = {
   icon: PropTypes.node,
-  children: PropTypes.string.isRequired,
+  children: PropTypes.oneOfType([
+    PropTypes.string.isRequired,
+    PropTypes.object.isRequired,
+  ]).isRequired,
   variant: PropTypes.oneOf(Object.keys(variants)),
 }
 
