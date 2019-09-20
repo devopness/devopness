@@ -45,8 +45,7 @@ const ProtectedRoute = ({
 
   const isLoading = (
     projects.loading.projectsList ||
-    profile.profile.loading ||
-    sshKeys.sshKeys.loading
+    profile.profile.loading
   )
 
   if (isLoading) {
