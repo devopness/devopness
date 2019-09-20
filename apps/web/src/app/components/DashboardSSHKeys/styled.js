@@ -21,3 +21,21 @@ export const GridItem = styled(Grid)`
     overflow: hidden;
   }
 `
+export const FormContainer = styled.div`
+  position: relative;
+  width: 100%;
+
+  & button {
+    margin-top: 20px;
+    float: right
+  }
+
+  label {
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 10px 0;
+    color: ${getColor('secondary')};
+    font-family: ${getFont('robotoDefault')};
+  }
+`
