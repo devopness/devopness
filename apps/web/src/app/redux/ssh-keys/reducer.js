@@ -57,7 +57,7 @@ export default (state = initialState, action) => {
         sshKeys: {
           ...state.sshKeys,
           data: [
-            ...state.data,
+            ...state.sshKeys.data,
             action.payload,
           ],
           loading: false,
