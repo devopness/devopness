@@ -4,19 +4,19 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { ofType, combineEpics } from 'app/redux/ssh-keys/redux-observable'
-import { tap, mergeMap } from 'app/redux/ssh-keys/rxjs/operators'
+import { ofType, combineEpics } from 'redux-observable'
+import { tap, mergeMap } from 'rxjs/operators'
 
-import api from 'app/redux/ssh-keys/app/helpers/api'
+import api from 'app/helpers/api'
 
 import {
   // Actions
-  fetchSshKeysDone,
-  fetchSshKeysError,
-  addSshKeysDone,
-  addSshKeysError,
-  deleteSshKeysDone,
-  deleteSshKeysError,
+  fetchSSHKeysDone,
+  fetchSSHKeysError,
+  addSSHKeysDone,
+  addSSHKeysError,
+  deleteSSHKeysDone,
+  deleteSSHKeysError,
 
   // Types
   FETCH_SSH_KEYS,
@@ -30,8 +30,8 @@ export const fetchSSHKeys = action$ => action$.pipe(
   mergeMap(action =>
     api.fetchSSHKeys(
       action.payload.projectId,
-      fetchSshKeysDone,
-      fetchSshKeysError,
+      fetchSSHKeysDone,
+      fetchSSHKeysError,
     )),
 )
 
@@ -42,8 +42,8 @@ export const addSSHKeys = action$ => action$.pipe(
     api.addSSHKeys(
       action.payload.projectId,
       action.payload.data,
-      addSshKeysDone,
-      addSshKeysError,
+      addSSHKeysDone,
+      addSSHKeysError,
     )),
 )
 
@@ -54,8 +54,8 @@ export const deleteSSHKeys = action$ => action$.pipe(
     api.deleteSSHKeys(
       action.payload.projectId,
       action.payload.keyId,
-      deleteSshKeysDone,
-      deleteSshKeysError,
+      deleteSSHKeysDone,
+      deleteSSHKeysError,
     )),
 )
 

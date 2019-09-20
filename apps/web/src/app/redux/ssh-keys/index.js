@@ -1,10 +1,7 @@
-import { useSelector, useDispatch } from 'app/redux/ssh-keys/react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { useProjects } from 'app/redux/projects'
-import {
-  fetchProfile,
-  setOnboardingFinished,
-  checkOnboardingFinished,
-} from './constants'
+import { useNotificationWithEffect } from 'app/hooks/notification'
+import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
 import reducer, { initialState } from './reducer'
@@ -17,16 +14,20 @@ export {
 }
 
 // Setup redux hook
-export const useProfile = () => {
-  const state = useSelector(state => state.profile) // select duck from store
+export const useSSHKeys = () => {
+  const state = useSelector(state => state.sshKeys) // select duck from store
   const { openedProject } = useProjects()
+  const { sshKeys } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    fetchProfile: data => dispatch(fetchProfile({ data, projectId: openedProject.id })),
-    setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
-    checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
+    addSSHKeys: data => dispatch(actionCreators.addSSHKeys({ data, projectId: openedProject.id })),
+    fetchSSHKeys: data => dispatch(actionCreators.fetchSSHKeys({ data, projectId: openedProject.id })),
+    deleteSSHKeys: data => dispatch(actionCreators.deleteSSHKeys({ data, projectId: openedProject.id })),
+    resetSSHKeysError: data => dispatch(actionCreators.resetSSHKeysError({ data })),
   }
+
+  useNotificationWithEffect(() => actions.resetSSHKeysError(), sshKeys.error)
 
   return {
     ...state,

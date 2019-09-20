@@ -52,6 +52,14 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.RESET_SSH_KEYS_ERROR:
+      return {
+        sshKeys: {
+          ...state.sshKeys,
+          error: null,
+        }
+      }
+
     default:
       return state
   }
