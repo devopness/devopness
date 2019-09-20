@@ -9,6 +9,7 @@ import Loader from 'app/components/core/Loader'
 import { useAuth } from 'app/redux/auth'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
 const ProtectedRoute = ({
   path,
@@ -18,18 +19,23 @@ const ProtectedRoute = ({
   const { isLogged } = useAuth()
   const profile = useProfile()
   const projects = useProjects()
+  const sshKeys = useSSHKeys()
 
   if (!isLogged) {
     return <Redirect to={authPath} />
   }
 
   useEffect(() => {
-    projects.fetchProjectsList()
     profile.fetchProfile()
+    projects.fetchProjectsList()
     return () => {
       projects.resetProjects()
     }
   }, [])
+
+  useEffect(() => {
+    projects.openedProject.id && sshKeys.fetchSSHKeys()
+  }, [projects.openedProject])
 
   // Update onboarding state when profile data arrives
   useEffect(() => {
