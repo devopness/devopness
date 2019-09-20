@@ -40,7 +40,10 @@ const MultiStepForm = ({
 )
 
 MultiStepForm.propTypes = {
-  Step: PropTypes.func.isRequired,
+  Step: PropTypes.oneOfType([
+    PropTypes.func,
+    PropTypes.object,
+  ]).isRequired,
   step: PropTypes.number.isRequired,
   steps: PropTypes.array.isRequired,
   data: PropTypes.object.isRequired,

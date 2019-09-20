@@ -6,20 +6,21 @@
  */
 import { timer, from } from 'rxjs'
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap, map, switchMap, takeUntil } from 'rxjs/operators'
+import { debounceTime, tap, mergeMap, map, switchMap, takeUntil } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
 import {
+  SECONDS,
   // Actions
-  setRequestErrors,
   createServerDone,
-  getServerCommandDone,
+  createServerError,
+  getConnectionCommandDone,
+  getConnectionCommandError,
 
   // Types
   CREATE_SERVER,
-  GET_SERVER_COMMAND,
-  SECONDS,
+  GET_CONNECTION_COMMAND,
   START_STATUS_POOLING,
   STOP_STATUS_POOLING,
 } from './constants'
@@ -38,7 +39,7 @@ export const poolingServerStatus = action$ => {
         switchMap(() => from(api.getServerDetails(
           { id },
           createServerDone,
-          setRequestErrors,
+          createServerError,
         ))),
       )
     )
@@ -48,6 +49,7 @@ export const poolingServerStatus = action$ => {
 export const createServer = action$ => action$.pipe(
   ofType(CREATE_SERVER),
   tap(console.log),
+  debounceTime(300),
   map(action => action.payload),
   mergeMap(body =>
     api.createServer(
@@ -57,19 +59,20 @@ export const createServer = action$ => action$.pipe(
         ssh_port: body.credentials.port,
       },
       createServerDone,
-      setRequestErrors,
+      createServerError,
     )
   )
 )
 
 export const getServerCommand = action$ => action$.pipe(
-  ofType(GET_SERVER_COMMAND),
+  ofType(GET_CONNECTION_COMMAND),
   tap(console.log),
+  debounceTime(300),
   mergeMap((action) =>
     api.getServerPendingCommands(
       { id: action.payload },
-      getServerCommandDone,
-      setRequestErrors,
+      getConnectionCommandDone,
+      getConnectionCommandError,
     )
   )
 )
