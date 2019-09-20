@@ -29,7 +29,11 @@ const NoState = ({
 
 NoState.propTypes = {
   src: PropTypes.string.isRequired,
-  text: PropTypes.string.isRequired,
+  text: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.array,
+    PropTypes.object,
+  ]).isRequired,
   buttonText: PropTypes.string.isRequired,
   handleClick: PropTypes.func.isRequired,
 }

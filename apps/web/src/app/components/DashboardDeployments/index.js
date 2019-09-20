@@ -6,7 +6,7 @@ import Section from 'app/components/core/Section'
 import NoState from 'app/components/core/Section/NoState'
 import DialogAddDeployment from 'app/components/DialogAddDeployment'
 
-import coloredLogo from 'assets/images/logo_devopness_alfa.png'
+import coloredLogo from 'assets/images/zero_state.svg'
 
 const DashboardDeployments = () => {
   const [isModalVisible, setIsModalVisible] = useState(false)
@@ -33,7 +33,7 @@ const DashboardDeployments = () => {
       />
       <NoState
         src={coloredLogo}
-        text='Start working on your project!'
+        text={<p>Before starting your project<br />you must connect your code</p>}
         buttonText='Start Now'
         handleClick={console.log}
       />
