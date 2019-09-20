@@ -1,50 +1,44 @@
-import React, { useState } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 
 import Section from 'app/components/core/Section'
-import SSHKeysTable from './SSHKeysTable'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
-import FormContainer from './FormContainer'
+import SSHKeysTable from './SSHKeysTable'
+import Form from './Form'
 import { GridItem } from './styled'
 
 const DashboardSSHKeys = ({ className }) => {
-  const [data, setData] = useState([])
   const columns = [
     { id: 'name', name: 'Name key' },
     { id: 'actions', name: 'Actions' },
   ]
+  const { sshKeys, addSSHKeys, deleteSSHKeys } = useSSHKeys()
+  const { data } = sshKeys
 
   const onSetData = (value) => {
-    const item = {
-      id: `${value.name}_${data.length + 1}`,
-      item: {
-        ...value,
-        actions: '',
-      },
-    }
-    setData([
-      ...data,
-      item,
-    ])
+    addSSHKeys(value)
   }
+
   const onDeleteKey = (id) => {
-    setData(data.filter(item => item.id !== id))
+    deleteSSHKeys(id)
   }
 
   return (
     <Grid container spacing={5} className={className}>
       <GridItem item md={6} xs={12}>
-        <FormContainer onSetData={onSetData} />
+        <Form onSetData={onSetData} />
       </GridItem>
 
       <GridItem item md={6} xs={12}>
         <Section title='Active Keys'>
-          <SSHKeysTable
+          {/* TODO: Make a loader and a zero state */}
+          {data && <SSHKeysTable
             data={data}
             columns={columns}
             onDeleteKey={onDeleteKey}
-          />
+          />}
         </Section>
       </GridItem>
     </Grid>
