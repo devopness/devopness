@@ -30,6 +30,7 @@ export default (state = initialState, action) => {
       return {
         sshKeys: {
           ...state.sshKeys,
+          error: action.payload,
           loading: false,
         }
       }
