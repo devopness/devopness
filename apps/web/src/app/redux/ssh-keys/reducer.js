@@ -52,6 +52,18 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.ADD_SSH_KEYS_DONE:
+      return {
+        sshKeys: {
+          ...state.sshKeys,
+          data: [
+            ...state.data,
+            action.payload,
+          ],
+          loading: false,
+        }
+      }
+
     case actions.RESET_SSH_KEYS_ERROR:
       return {
         sshKeys: {
