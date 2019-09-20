@@ -8,7 +8,7 @@ export const initialState = {
   sshKeys: {
     data: null,
     error: null,
-    loading: false,
+    loading: true,
   },
 }
 

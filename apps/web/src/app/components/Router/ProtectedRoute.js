@@ -43,7 +43,13 @@ const ProtectedRoute = ({
       profile.checkOnboardingFinished()
   }, [profile.profile.data])
 
-  if (projects.loading.projectsList || profile.profile.loading) {
+  const isLoading = (
+    projects.loading.projectsList ||
+    profile.profile.loading ||
+    sshKeys.sshKeys.loading
+  )
+
+  if (isLoading) {
     return <Loader />
   }
 
