@@ -6,6 +6,7 @@ import Section from 'app/components/core/Section'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import SSHKeysTable from './SSHKeysTable'
+import SSHKeysTableNoValue from './SSHKeysTable/NoState'
 import Form from './Form'
 import { GridItem } from './styled'
 
@@ -33,12 +34,13 @@ const DashboardSSHKeys = ({ className }) => {
 
       <GridItem item md={6} xs={12}>
         <Section title='Active Keys'>
-          {/* TODO: Make a loader and a zero state */}
-          {data && <SSHKeysTable
-            data={data}
-            columns={columns}
-            onDeleteKey={onDeleteKey}
-          />}
+          {data
+            ? <SSHKeysTable
+              data={data}
+              columns={columns}
+              onDeleteKey={onDeleteKey}
+            />
+            : <SSHKeysTableNoValue />}
         </Section>
       </GridItem>
     </Grid>
