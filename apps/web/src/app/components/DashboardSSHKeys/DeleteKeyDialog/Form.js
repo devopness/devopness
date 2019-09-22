@@ -7,6 +7,7 @@ import { useWrappers } from 'app/helpers/redux'
 import {
   hasError,
   isSubmitDisabled,
+  propsToValues,
   REQUIRED,
 } from 'app/helpers/forms'
 
@@ -17,6 +18,7 @@ import { FormBody } from './styled'
 
 const Form = (props) => {
   const {
+    values,
     handleClose,
     onDeleteKey,
   } = props
@@ -25,6 +27,13 @@ const Form = (props) => {
     ev.preventDefault()
     onDeleteKey()
   }
+  const isDisabled = (
+    !values.delete ||
+    values.delete !== 'DELETE' ||
+    isSubmitDisabled(props)
+  )
+  // eslint-disable-next-line no-debugger
+  // debugger
 
   return (
     <form onSubmit={onSubmit}>
@@ -36,11 +45,11 @@ const Form = (props) => {
           label='Type DELETE to confirm'
         />
 
-        <Button variant='text' type='button' className='cancelButton' onClick={handleClose}>
+        <Button variant='outlined' type='button' className='cancelButton' onClick={handleClose}>
           Cancel
         </Button>
 
-        <Button type='submit' disabled={isSubmitDisabled(props)}>
+        <Button type='submit' disabled={isDisabled}>
           Delete
         </Button>
       </FormBody>
@@ -51,6 +60,7 @@ const Form = (props) => {
 Form.propTypes = {
   onDeleteKey: PropTypes.func,
   handleClose: PropTypes.func,
+  values: PropTypes.object,
 }
 
 const validationSchema = Yup.object()
@@ -60,6 +70,16 @@ const validationSchema = Yup.object()
       .required(REQUIRED),
   })
 
+const mapPropsToValues = propsToValues
+  .fromInitialState({
+    delete: '',
+    name: '',
+    password: '',
+  })
+
 export default useWrappers(
-  withFormik({ validationSchema }),
+  withFormik({
+    validationSchema,
+    mapPropsToValues,
+  }),
 )(Form)
