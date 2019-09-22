@@ -8,6 +8,7 @@ import Textarea from 'app/components/core/Textarea'
 import Input from 'app/components/core/Input'
 
 import {
+  propsToValues,
   hasError,
   REQUIRED,
   AT_LEAST_100,
@@ -17,7 +18,7 @@ import { useWrappers } from 'app/helpers/redux'
 import { FormContainer } from './styled'
 
 const Form = (props) => {
-  const { onSetData, values } = props
+  const { onSetData, values, isSubmitting } = props
   const onSubmit = ev => {
     ev.preventDefault()
     onSetData(values)
@@ -41,7 +42,7 @@ const Form = (props) => {
           rows='10'
         />
 
-        <Button type='submit' disable={props.isSubmitting}>
+        <Button type='submit' disable={isSubmitting}>
           Add key
         </Button>
       </form>
@@ -61,13 +62,11 @@ const validationSchema = Yup.object()
     public_key: Yup.string().min(100, AT_LEAST_100).required(REQUIRED),
   })
 
-const mapPropsToValues = ({
-  name = '',
-  public_key = '',
-}) => ({
-  name,
-  public_key,
-})
+const mapPropsToValues = propsToValues
+  .fromInitialState({
+    name: '',
+    public_key: '',
+  })
 
 export default useWrappers(
   withFormik({

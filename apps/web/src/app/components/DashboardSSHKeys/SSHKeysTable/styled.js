@@ -13,9 +13,7 @@ export const Container = styled.div`
 `
 
 export const Image = styled.img`
-  /* width: 200px; */
   margin-bottom: 1em;
-  /* min-width: 240px; */
 `
 
 export const Text = styled(CoreText)`

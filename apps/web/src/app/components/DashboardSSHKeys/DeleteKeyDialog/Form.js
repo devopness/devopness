@@ -32,8 +32,6 @@ const Form = (props) => {
     values.delete !== 'DELETE' ||
     isSubmitDisabled(props)
   )
-  // eslint-disable-next-line no-debugger
-  // debugger
 
   return (
     <form onSubmit={onSubmit}>
@@ -73,8 +71,6 @@ const validationSchema = Yup.object()
 const mapPropsToValues = propsToValues
   .fromInitialState({
     delete: '',
-    name: '',
-    password: '',
   })
 
 export default useWrappers(
