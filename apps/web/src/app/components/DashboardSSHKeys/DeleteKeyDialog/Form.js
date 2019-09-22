@@ -36,7 +36,7 @@ const Form = (props) => {
           label='Type DELETE to confirm'
         />
 
-        <Button variant='text' className='cancelButton' onClick={handleClose}>
+        <Button variant='text' type='button' className='cancelButton' onClick={handleClose}>
           Cancel
         </Button>
 
