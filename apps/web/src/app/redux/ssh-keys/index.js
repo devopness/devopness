@@ -23,7 +23,7 @@ export const useSSHKeys = () => {
   const actions = { // set actions with dispatch
     addSSHKeys: data => dispatch(actionCreators.addSSHKeys({ data, projectId: openedProject.id })),
     fetchSSHKeys: data => dispatch(actionCreators.fetchSSHKeys({ data, projectId: openedProject.id })),
-    deleteSSHKeys: data => dispatch(actionCreators.deleteSSHKeys({ data, projectId: openedProject.id })),
+    deleteSSHKeys: keyId => dispatch(actionCreators.deleteSSHKeys({ keyId, projectId: openedProject.id })),
     resetSSHKeysError: data => dispatch(actionCreators.resetSSHKeysError({ data })),
   }
 
