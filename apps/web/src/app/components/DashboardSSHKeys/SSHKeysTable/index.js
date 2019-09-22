@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 import Table, { Column } from 'app/components/core/Table'
 import StatusAction from 'app/components/core/StatusAction'
 
-import DeleteKeyDialog from './DeleteKeyDialog'
+import DeleteKeyDialog from '../DeleteKeyDialog'
 
 const SSHKeysTable = ({
   onDeleteKey,
