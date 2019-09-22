@@ -12,11 +12,11 @@ const SSHKeysTable = ({
   ...rest
 }) => {
   const [isOpen, setDialogOpen] = useState(false)
-  const [{ item, id }, setDeleteItem] = useState({ item: {}, id: '' })
+  const [item, setDeleteItem] = useState({})
 
   const handleDialogOpen = (id) => {
     const sshKey = data.find(i => i.id === id)
-    setDeleteItem({ item: sshKey.item, id: sshKey.id })
+    setDeleteItem(sshKey)
     setDialogOpen(true)
   }
 
@@ -25,16 +25,18 @@ const SSHKeysTable = ({
       <DeleteKeyDialog
         isOpen={isOpen}
         sshKey={item}
-        onDeleteKey={() => onDeleteKey(id)}
+        onDeleteKey={() => onDeleteKey(item.id)}
         handleClose={() => setDialogOpen(false)}
       />
       <Table data={data} {...rest}>
         <Column columnId='name' size={9}>
           {value => value}
         </Column>
+
         <Column columnId='actions' size={3}>
           {(value, id) => (
             <StatusAction
+              key={id}
               type='error'
               onClick={() => handleDialogOpen(id)}
               text='Delete'

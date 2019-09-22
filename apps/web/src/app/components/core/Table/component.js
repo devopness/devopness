@@ -14,14 +14,13 @@ const Table = ({
   ))
 
   const renderDataColumns = () => data.map(row => (
-    <tr>
+    <tr key={row.id}>
       {React.Children.map(children, (child) => {
         const { columnId } = child.props
-
         return React.cloneElement(
           child,
           {
-            value: row.item[columnId],
+            value: row[columnId],
             itemId: row.id,
           },
         )
