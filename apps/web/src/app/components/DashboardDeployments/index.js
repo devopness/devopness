@@ -2,33 +2,33 @@ import React, { useState } from 'react'
 
 import Section from 'app/components/core/Section'
 import NoState from 'app/components/core/Section/NoState'
-import DialogAddDeployment from 'app/components/DialogAddDeployment'
+import DialogAddDeploymentAccount from 'app/components/DialogAddDeploymentAccount'
 
 import coloredLogo from 'assets/images/zero_state.svg'
 
 const DashboardDeployments = () => {
-  const [isModalVisible, setIsModalVisible] = useState(false)
+  const [isInInitialState, setIsInInitialState] = useState(true)
+  const [deployments, setDeployments] = useState(false)
 
-  const handleNewDeployClose = () => {
-    setIsModalVisible(false)
-  }
+  const handleClick = () => (
+    setIsInInitialState(!isInInitialState)
+  )
 
-  const handleClick = () => {
-    setIsModalVisible(!isModalVisible)
-  }
-
+  const handleNextStage = () => (
+    setDeployments(!deployments)
+  )
   return (
     <Section title='Deployments' >
-      {isModalVisible
-        ? <DialogAddDeployment
-          isVisible={isModalVisible}
-          handleClose={handleNewDeployClose}
-        />
-        : <NoState
+      {isInInitialState
+        ? <NoState
           src={coloredLogo}
           text={<a>Before starting your project<br />you must connect your code</a>}
           buttonText='Connect to Github'
           handleClick={handleClick}
+        />
+        : <DialogAddDeploymentAccount
+          handleReturn={handleClick}
+          handleNextStage={handleNextStage}
         />
       }
     </Section >

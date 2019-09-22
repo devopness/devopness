@@ -1,24 +1,33 @@
 import styled from 'styled-components'
 
-import CoreDialog from 'app/components/core/Dialogs/BaseDialog'
 import CoreText from 'app/components/core/Text'
 import CoreButton from 'app/components/core/Button'
 
-import { getFont } from 'app/helpers/theme'
+import { getFont, mediaQueryUpTo } from 'app/helpers/theme'
 
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
   text-align: center;
+  flex: 1;
+`
+export const FormContainer = styled.div`
+  margin: 0 auto;
 `
 
-export const Dialog = styled(CoreDialog)`
-  /* width: 512px; */
+export const GridContainer = styled.div`
+  ${mediaQueryUpTo('xSmall', `
+    margin-top: 2em;
+  `)}
 `
 
 export const Button = styled(CoreButton)`
   margin: 2em 0;
-  width: 300px;
+
+  ${mediaQueryUpTo('xSmall', `
+    margin: 10px 0;
+    width: 100%;
+  `)}
 `
 
 export const Text = styled(CoreText)`
