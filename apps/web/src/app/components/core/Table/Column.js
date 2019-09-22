@@ -30,7 +30,10 @@ const Column = ({
 const columnSizes = range(1, MAX_COLUMNS)
 
 Column.propTypes = {
-  itemId: PropTypes.string.isRequired,
+  itemId: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number,
+  ]).isRequired,
   columnId: PropTypes.string.isRequired,
   value: PropTypes.string,
   size: PropTypes.oneOf(columnSizes),

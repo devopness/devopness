@@ -4,7 +4,7 @@ import moment from 'moment'
 
 import Dialog from 'app/components/core/Dialogs/BaseDialog'
 import Table, { Column } from 'app/components/core/Table'
-import FormContainer from './FormContainer'
+import Form from './Form'
 
 const DeleteKeyDialog = ({
   isOpen,
@@ -15,20 +15,11 @@ const DeleteKeyDialog = ({
 }) => {
   const columns = [
     { name: 'Name key', id: 'name' },
-    { name: 'Created', id: 'created' },
-    { name: 'Date', id: 'date' },
+    { name: 'Created', id: 'created_at' },
+    { name: 'Last Update', id: 'updated_at' },
   ]
 
-  const data = [
-    {
-      id: 'delete-ssh-key',
-      item: {
-        name: sshKey.name,
-        created: 'Edu',
-        date: undefined,
-      }
-    }
-  ]
+  const data = [sshKey]
 
   const handleDelete = () => {
     onDeleteKey()
@@ -51,16 +42,18 @@ const DeleteKeyDialog = ({
             <Column columnId='name' size={4}>
               {value => value}
             </Column>
-            <Column columnId='created' size={4}>
-              {value => value}
+
+            <Column columnId='created_at' size={4}>
+              {value => moment(value).format('LL')}
             </Column>
-            <Column columnId='date' size={4}>
+
+            <Column columnId='updated_at' size={4}>
               {value => moment(value).format('LL')}
             </Column>
           </Table>
         </div>
 
-        <FormContainer
+        <Form
           onDeleteKey={handleDelete}
           handleClose={handleClose}
         />

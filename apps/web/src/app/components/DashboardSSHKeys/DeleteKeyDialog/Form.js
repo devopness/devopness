@@ -1,73 +1,81 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import { withFormik } from 'formik'
+import * as Yup from 'yup'
+import { useWrappers } from 'app/helpers/redux'
+
+import {
+  hasError,
+  isSubmitDisabled,
+  propsToValues,
+  REQUIRED,
+} from 'app/helpers/forms'
 
 import Button from 'app/components/core/Button'
 import Input from 'app/components/core/Input'
 
-const Form = ({
-  values,
-  errors,
-  touched,
-  handleChange,
-  handleBlur,
-  isSubmitting,
-  handleClose,
-  className,
-  onDeleteKey,
-}) => {
+import { FormBody } from './styled'
+
+const Form = (props) => {
+  const {
+    values,
+    handleClose,
+    onDeleteKey,
+  } = props
+
   const onSubmit = ev => {
     ev.preventDefault()
     onDeleteKey()
   }
+  const isDisabled = (
+    !values.delete ||
+    values.delete !== 'DELETE' ||
+    isSubmitDisabled(props)
+  )
 
   return (
     <form onSubmit={onSubmit}>
-      <div className={className}>
+      <FormBody>
         <Input
           className='input'
           name='delete'
-          hasError={Boolean(errors.delete)}
+          hasError={hasError(props, 'delete')}
           label='Type DELETE to confirm'
         />
 
-        <Button variant='text' className='cancelButton' onClick={handleClose}>
+        <Button variant='outlined' type='button' className='cancelButton' onClick={handleClose}>
           Cancel
         </Button>
 
-        <Button type='submit' disable={isSubmitting}>
+        <Button type='submit' disabled={isDisabled}>
           Delete
         </Button>
-      </div>
+      </FormBody>
     </form>
   )
 }
 
 Form.propTypes = {
-  values: PropTypes.object,
-  errors: PropTypes.object,
-  touched: PropTypes.object,
-  handleChange: PropTypes.func,
-  handleBlur: PropTypes.func,
-  handleClose: PropTypes.func,
-  isSubmitting: PropTypes.bool,
-  className: PropTypes.string,
   onDeleteKey: PropTypes.func,
+  handleClose: PropTypes.func,
+  values: PropTypes.object,
 }
 
-export default styled(Form)`
-  margin-top: 30px;
-  text-align: center;
+const validationSchema = Yup.object()
+  .shape({
+    delete: Yup.string()
+      .oneOf(['DELETE'], 'The field text is incorrect!')
+      .required(REQUIRED),
+  })
 
-  & .input {
-    margin-bottom: 30px;
-    > label {
-      font-size: 18px;
-      font-weight: bold;
-    }
-  }
+const mapPropsToValues = propsToValues
+  .fromInitialState({
+    delete: '',
+  })
 
-  & .cancelButton {
-    margin-right: 30px;
-  }
-`
+export default useWrappers(
+  withFormik({
+    validationSchema,
+    mapPropsToValues,
+  }),
+)(Form)

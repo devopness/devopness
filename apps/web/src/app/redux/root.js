@@ -11,6 +11,7 @@ import * as auth from './auth'
 import * as projects from './projects'
 import * as servers from './servers'
 import * as profile from './profile'
+import * as sshKeys from './ssh-keys'
 
 // Initial State
 export const initialState = {
@@ -18,6 +19,7 @@ export const initialState = {
   projects: projects.initialState,
   servers: servers.initialState,
   profile: profile.initialState,
+  sshKeys: sshKeys.initialState,
 }
 
 // Reducers
@@ -26,6 +28,7 @@ export const rootReducer = combineReducers({
   projects: projects.reducer,
   servers: servers.reducer,
   profile: profile.reducer,
+  sshKeys: sshKeys.reducer,
 })
 
 // Epics
@@ -34,4 +37,5 @@ export const rootEpic = combineEpics(
   projects.epics,
   servers.epics,
   profile.epics,
+  sshKeys.epics,
 )

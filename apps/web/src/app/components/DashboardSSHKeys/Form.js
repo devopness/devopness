@@ -1,40 +1,44 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import * as Yup from 'yup'
+import { withFormik } from 'formik'
 
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
 import Input from 'app/components/core/Input'
-import { getPropsColor, getFont } from 'app/helpers/theme'
 
-const Form = ({
-  values,
-  errors,
-  touched,
-  handleChange,
-  handleBlur,
-  isSubmitting,
-  className,
-  onSetData,
-}) => {
+import {
+  propsToValues,
+  hasError,
+  REQUIRED,
+  AT_LEAST_100,
+} from 'app/helpers/forms'
+import { useWrappers } from 'app/helpers/redux'
+
+import { FormContainer } from './styled'
+
+const Form = (props) => {
+  const { onSetData, values, isSubmitting } = props
   const onSubmit = ev => {
     ev.preventDefault()
     onSetData(values)
   }
 
   return (
-    <div className={className}>
+    <FormContainer>
       <form onSubmit={onSubmit}>
         <Input
+          hasError={hasError(props, 'name')}
           name='name'
           label='SSH key name'
           placeholder='Ex: MacBook'
         />
 
         <Textarea
+          hasError={hasError(props, 'public_key')}
           label='Public Key SSH'
           placeholder='Add your public key'
-          name='SSHKey'
+          name='public_key'
           rows='10'
         />
 
@@ -42,36 +46,32 @@ const Form = ({
           Add key
         </Button>
       </form>
-    </div>
+    </FormContainer>
   )
 }
 
 Form.propTypes = {
   values: PropTypes.object,
-  errors: PropTypes.object,
-  touched: PropTypes.object,
-  handleChange: PropTypes.func,
-  handleBlur: PropTypes.func,
   isSubmitting: PropTypes.bool,
-  className: PropTypes.string,
   onSetData: PropTypes.func,
 }
 
-export default styled(Form)`
-  position: relative;
-  width: 100%;
+const validationSchema = Yup.object()
+  .shape({
+    name: Yup.string().required(REQUIRED),
+    public_key: Yup.string().min(100, AT_LEAST_100).required(REQUIRED),
+  })
 
-  & button {
-    margin-top: 20px;
-    float: right
-  }
+const mapPropsToValues = propsToValues
+  .fromInitialState({
+    name: '',
+    public_key: '',
+  })
 
-  label {
-    margin: 10px 0;
-    font-weight: bold;
-    font-size: 1rem;
-    padding: 10px 0;
-    color: ${getPropsColor('secondary')};
-    font-family: ${getFont('robotoDefault')};
-  }
-`
+export default useWrappers(
+  withFormik({
+    enableReinitialize: true,
+    validationSchema,
+    mapPropsToValues,
+  }),
+)(Form)

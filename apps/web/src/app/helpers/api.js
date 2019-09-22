@@ -77,4 +77,19 @@ export default {
     {},
     ...others
   ),
+  fetchSSHKeys: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/ssh-keys`,
+    {},
+    ...others
+  ),
+  addSSHKeys: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/ssh-keys`,
+    { method: 'POST', body },
+    ...others
+  ),
+  deleteSSHKeys: (projectId, keyId, ...others) => apiRequest(
+    `/projects/${projectId}/ssh-keys/${keyId}`,
+    { method: 'DELETE' },
+    ...others
+  ),
 }
