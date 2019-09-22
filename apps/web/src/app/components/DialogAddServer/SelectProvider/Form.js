@@ -68,7 +68,7 @@ const Form = (props) => {
           ))
         }
 
-        <Button type='submit' disable={isSubmitDisabled(props)}>
+        <Button type='submit' disabled={isSubmitDisabled(props)}>
           Next
         </Button>
       </form>
