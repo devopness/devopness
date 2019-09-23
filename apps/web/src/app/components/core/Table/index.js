@@ -17,7 +17,7 @@ const Table = ({
 }) => {
   const getColumns = () => columns
     .map(column => (
-      <TableHeaderCell key={column.id}>
+      <TableHeaderCell key={column.id} {...restProps}>
         {column.name}
       </TableHeaderCell>
     ))

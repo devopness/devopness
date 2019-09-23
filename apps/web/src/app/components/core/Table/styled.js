@@ -9,7 +9,6 @@ const borderStyles = css`
 export const Table = styled.table`
   width: 100%;
   border-spacing: 0;
-  margin-bottom: 20px;
   font-family: ${getFont('robotoDefault')};
   font-size: .8em;
   color: ${getColor('secondary')};
@@ -47,6 +46,6 @@ export const TableHeaderCell = styled.td`
   padding: 10px 20px;
 
   &:last-child {
-    text-align: end;
+    text-align: ${props => props.lastOnRight && 'end'};
   }
 `
