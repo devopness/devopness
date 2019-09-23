@@ -34,7 +34,7 @@ const DashboardSSHKeys = ({ className }) => {
 
       <GridItem item md={6} xs={12}>
         <Section title='Active Keys'>
-          {data
+          {data && data.length
             ? <SSHKeysTable
               data={data}
               columns={columns}
