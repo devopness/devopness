@@ -29,11 +29,9 @@ const SSHKeysTable = ({
         handleClose={() => setDialogOpen(false)}
       />
       <Table data={data} {...rest}>
-        <Column columnId='name' size={9}>
-          {value => value}
-        </Column>
+        <Column columnId='name' size={10} />
 
-        <Column columnId='actions' size={3}>
+        <Column columnId='actions' size={2}>
           {(value, id) => (
             <StatusAction
               key={id}

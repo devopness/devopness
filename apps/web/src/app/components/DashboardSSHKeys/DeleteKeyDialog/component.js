@@ -39,9 +39,7 @@ const DeleteKeyDialog = ({
         <p>You are about to delete this key.</p>
         <div className='tableContainer'>
           <Table columns={columns} data={data}>
-            <Column columnId='name' size={4}>
-              {value => value}
-            </Column>
+            <Column columnId='name' size={4} />
 
             <Column columnId='created_at' size={4}>
               {value => moment(value).format('LL')}
