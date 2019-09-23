@@ -48,7 +48,8 @@ export default (state = initialState, action) => {
       return {
         sshKeys: {
           ...state.sshKeys,
-          data: state.data.map(ssh => ssh.id === action.payload),
+          data: state.sshKeys.data
+            .filter(ssh => ssh.id !== action.payload),
           loading: false,
         }
       }

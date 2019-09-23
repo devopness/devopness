@@ -54,7 +54,7 @@ export const deleteSSHKeys = action$ => action$.pipe(
     api.deleteSSHKeys(
       action.payload.projectId,
       action.payload.keyId,
-      deleteSSHKeysDone,
+      () => deleteSSHKeysDone(action.payload.keyId),
       deleteSSHKeysError,
     )),
 )
