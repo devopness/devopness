@@ -13,6 +13,7 @@ const Button = styled(BaseButton)`
   /* border: 2px solid ${getOpacity(props => getColor(props.color), 0.8)}; */
   border: 2px solid ${({ color = 'primary', borderOpacity = 0.40 }) =>
     getOpacity(getColor(color), borderOpacity)};
+
   &:hover, &:focus {
     border: 2px solid ${props => getColor(props.color)};
   }

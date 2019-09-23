@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import CoreText from 'app/components/core/Text'
+import CoreButton from 'app/components/core/Button'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -18,4 +19,11 @@ export const Image = styled.img`
 
 export const Text = styled(CoreText)`
   color: ${getColor('secondaryVariant')};
+`
+
+export const Button = styled(CoreButton)`
+  &:hover, &:focus {
+    background-color: ${props => getColor(props.color)};
+    color: ${getColor('white')}
+  }
 `
