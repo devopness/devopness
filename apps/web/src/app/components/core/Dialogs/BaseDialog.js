@@ -1,11 +1,10 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
-import Dialog from '@material-ui/core/Dialog'
 import Text from 'app/components/core/Text'
 import { isMobile } from 'app/helpers/theme'
 
-import { Header, Body, CloseIcon, ReturnState } from './styled'
+import { Header, Body, CloseIcon, ReturnState, Dialog } from './styled'
 
 const BaseDialog = ({
   title,
@@ -16,6 +15,7 @@ const BaseDialog = ({
   previousStep,
   maxWidth,
   hasPrevious,
+  ...restProps
 }) => {
   return (
     <Dialog
@@ -27,6 +27,7 @@ const BaseDialog = ({
       disableEscapeKeyDown
       scroll='body'
       fullScreen={isMobile()}
+      {...restProps}
     >
       {title && (
         <Header >
@@ -41,16 +42,19 @@ const BaseDialog = ({
 
           <CloseIcon onClick={handleClose} />
         </Header>
-      )}
+      )
+      }
 
-      {!title && (
-        <CloseIcon onClick={handleClose} absolute />
-      )}
+      {
+        !title && (
+          <CloseIcon onClick={handleClose} absolute />
+        )
+      }
 
-      <Body>
+      <Body {...restProps}>
         {children}
       </Body>
-    </Dialog>
+    </Dialog >
   )
 }
 
@@ -67,6 +71,6 @@ BaseDialog.propTypes = {
 
 export default styled(BaseDialog)`
   border-radius: 10px !important;
-  overflow: hidden;
   position: relative;
+  overflow: ${props => props.overflow ? 'visible' : 'hidden'} !important;
 `

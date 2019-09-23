@@ -1,8 +1,12 @@
 import styled from 'styled-components'
 import Close from 'app/components/core/icons/Close'
+import CoreDialog from '@material-ui/core/Dialog'
 
 import { getFont, getColor, getBgColor } from 'app/helpers/theme'
 import ReturnButtom from 'app/components/core/ReturnButton/component'
+
+export const Dialog = styled(CoreDialog)`
+`
 
 export const Header = styled.div`
   background-color: ${getBgColor('modalHeader')};
@@ -15,6 +19,7 @@ export const Header = styled.div`
   flex: 1;
   padding: 10px;
   text-align: center;
+  border-radius: 10px 10px 0px 0px;
 
   & span {
     margin: 0 auto;
@@ -23,7 +28,7 @@ export const Header = styled.div`
 
 export const Body = styled.div`
   min-width: 420px;
-  overflow: hidden;
+  overflow: ${props => props.overflow && 'visible'};
 `
 
 export const CloseIcon = styled(Close)`
