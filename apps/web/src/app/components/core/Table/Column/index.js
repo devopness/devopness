@@ -12,8 +12,6 @@ const Column = ({
   children,
   ...restProps
 }) => {
-  // eslint-disable-next-line no-debugger
-  // debugger
   return (
     <TableCell
       key={columnId}
