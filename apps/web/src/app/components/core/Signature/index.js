@@ -1,14 +1,16 @@
 import React from 'react'
 
-import Logo from 'app/components/core/Logo'
-import Text from 'app/components/core/Text'
 import { Container } from './styled'
+
+import signature from 'assets/images/signature.svg'
 
 const Signature = (props) => (
   <Container {...props}>
-    <Text>
-      Made with <Logo variant='white' />
-    </Text>
+    <img
+      src={signature}
+      alt='Made by Devopness'
+      {...props}
+    />
   </Container>
 )
 
