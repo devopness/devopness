@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 
 import Table, { Column } from 'app/components/core/Table'
-import StatusAction from 'app/components/core/StatusAction'
+import Button from 'app/components/core/Button'
 
 import DeleteKeyDialog from '../DeleteKeyDialog'
 
@@ -33,12 +33,17 @@ const SSHKeysTable = ({
 
         <Column columnId='actions' size={2}>
           {(value, id) => (
-            <StatusAction
+            <Button
+              small
+              borderOpacity={0.8}
               key={id}
-              type='error'
-              onClick={() => handleDialogOpen(id)}
-              text='Delete'
-            />
+              color='error'
+              background='white'
+              variant='outlined'
+              onClick={handleDialogOpen}
+            >
+              Delete
+            </Button>
           )}
         </Column>
       </Table>
