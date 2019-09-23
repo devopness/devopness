@@ -28,7 +28,7 @@ const SSHKeysTable = ({
         onDeleteKey={() => onDeleteKey(item.id)}
         handleClose={() => setDialogOpen(false)}
       />
-      <Table data={data} {...rest}>
+      <Table data={data} {...rest} bigHeader>
         <Column columnId='name' size={10} />
 
         <Column columnId='actions' size={2}>

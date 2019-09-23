@@ -13,6 +13,7 @@ const Table = ({
   columns,
   data,
   children,
+  ...restProps
 }) => {
   const getColumns = () => columns
     .map(column => (
@@ -39,7 +40,7 @@ const Table = ({
   return (
     <CustomTable>
       <thead>
-        <TableHeaderRow>
+        <TableHeaderRow {...restProps}>
           {getColumns()}
         </TableHeaderRow>
       </thead>
