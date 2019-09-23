@@ -10,9 +10,10 @@ const Column = ({
   columnId,
   value,
   children,
-  size,
   ...restProps
 }) => {
+  // eslint-disable-next-line no-debugger
+  // debugger
   return (
     <TableCell
       key={columnId}

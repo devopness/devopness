@@ -2,8 +2,8 @@ import styled from 'styled-components'
 
 export const MAX_COLUMNS = 12
 
-const getColumnSize = props => props.size
-  ? `${(props.size * 100) / MAX_COLUMNS}%`
+const getColumnSize = ({ size }) => size
+  ? `${(size * 100) / MAX_COLUMNS}%`
   : 'unset'
 
 export const TableCell = styled.td`
