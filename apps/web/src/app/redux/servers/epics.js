@@ -4,9 +4,22 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { timer, from } from 'rxjs'
-import { ofType, combineEpics } from 'redux-observable'
-import { debounceTime, tap, mergeMap, map, switchMap, takeUntil } from 'rxjs/operators'
+import {
+  timer,
+  from
+} from 'rxjs'
+import {
+  ofType,
+  combineEpics
+} from 'redux-observable'
+import {
+  debounceTime,
+  tap,
+  mergeMap,
+  map,
+  switchMap,
+  takeUntil
+} from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -36,10 +49,11 @@ export const poolingServerStatus = action$ => {
     mergeMap(id =>
       timer(0, SECONDS * 1000).pipe(
         takeUntil(stopPolling$),
-        switchMap(() => from(api.getServerDetails(
-          { id },
-          createServerDone,
-          createServerError,
+        switchMap(() => from(api.getServerDetails({
+          id
+        },
+        createServerDone,
+        createServerError,
         ))),
       )
     )
@@ -52,14 +66,24 @@ export const createServer = action$ => action$.pipe(
   debounceTime(300),
   map(action => action.payload),
   mergeMap(body =>
-    api.createServer(
-      {
-        hostname: body.serverSpecs.name,
-        ip_address: body.credentials.ip,
-        ssh_port: body.credentials.port,
-      },
-      createServerDone,
-      createServerError,
+    api.createServer({
+      hostname: body.serverSpecs.name,
+      ip_address: body.credentials.ip,
+      ssh_port: body.credentials.port,
+      blueprint: {
+        providers: [{
+          name: 'self-hosted'
+        }],
+        databases: body.database.mysql
+          ? [{ name: 'mysql' }]
+          : [],
+        tools: body.databaseManager
+          ? [{ name: 'phpmyadmin' }]
+          : [],
+      }
+    },
+    createServerDone,
+    createServerError,
     )
   )
 )
@@ -69,10 +93,11 @@ export const getServerCommand = action$ => action$.pipe(
   tap(console.log),
   debounceTime(300),
   mergeMap((action) =>
-    api.getServerPendingCommands(
-      { id: action.payload },
-      getConnectionCommandDone,
-      getConnectionCommandError,
+    api.getServerPendingCommands({
+      id: action.payload
+    },
+    getConnectionCommandDone,
+    getConnectionCommandError,
     )
   )
 )
