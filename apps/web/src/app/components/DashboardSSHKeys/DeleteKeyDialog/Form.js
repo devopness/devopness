@@ -11,10 +11,7 @@ import {
   REQUIRED,
 } from 'app/helpers/forms'
 
-import Button from 'app/components/core/Button'
-import Input from 'app/components/core/Input'
-
-import { FormBody } from './styled'
+import { FormBody, Input, Button, CancelButton } from './styled'
 
 const Form = (props) => {
   const {
@@ -43,11 +40,18 @@ const Form = (props) => {
           label='Type DELETE to confirm'
         />
 
-        <Button variant='outlined' type='button' className='cancelButton' onClick={handleClose}>
+        <CancelButton
+          variant='outlined'
+          type='button'
+          onClick={handleClose}
+        >
           Cancel
-        </Button>
+        </CancelButton>
 
-        <Button type='submit' disabled={isDisabled}>
+        <Button
+          type='submit'
+          disabled={isDisabled}
+        >
           Delete
         </Button>
       </FormBody>
