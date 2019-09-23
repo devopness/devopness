@@ -14,6 +14,7 @@ Text.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.array,
+    PropTypes.object,
   ]).isRequired,
   className: PropTypes.string.isRequired,
 }
