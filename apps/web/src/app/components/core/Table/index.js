@@ -1,27 +1,62 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import { getColor, getFont, getOpacity } from 'app/helpers/theme'
-
+import {
+  TableRow,
+  TableHeaderRow,
+  TableHeaderCell,
+  Table as CustomTable,
+} from './styled'
 import Column from './Column'
-import Component from './component'
 
+const Table = ({
+  columns,
+  data,
+  children,
+  ...restProps
+}) => {
+  const getColumns = () => columns
+    .map(column => (
+      <TableHeaderCell key={column.id} {...restProps}>
+        {column.name}
+      </TableHeaderCell>
+    ))
+
+  const renderDataColumns = () => data
+    .map(tableItem => (
+      <TableRow key={tableItem.id}>
+        {React.Children.map(children, (child) => {
+          const { columnId } = child.props
+          return React.cloneElement(child,
+            {
+              value: tableItem[columnId],
+              itemId: tableItem.id,
+            },
+          )
+        })}
+      </TableRow>
+    ))
+
+  return (
+    <CustomTable>
+      <thead>
+        <TableHeaderRow {...restProps}>
+          {getColumns()}
+        </TableHeaderRow>
+      </thead>
+
+      <tbody>
+        {renderDataColumns()}
+      </tbody>
+    </CustomTable>
+  )
+}
+
+Table.propTypes = {
+  columns: PropTypes.array.isRequired,
+  data: PropTypes.array.isRequired,
+  children: PropTypes.node.isRequired,
+}
+
+export default Table
 export { Column }
-
-export default styled(Component)`
-  width: 100%;
-  border-spacing: 0;
-  margin-bottom: 20px;
-  font-family: ${getFont('robotoDefault')};
-
-  & > thead {
-    > tr {
-      height: 64px;
-      background-color: ${getOpacity(getColor('primary'), 0.4)};
-    }
-
-    td {
-      vertical-align: bottom;
-      padding: 10px 20px;
-    }
-  }
-`

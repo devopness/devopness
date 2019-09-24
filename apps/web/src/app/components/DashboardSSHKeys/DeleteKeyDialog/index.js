@@ -1,33 +1,71 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
+import moment from 'moment'
 
-import { getFont } from 'app/helpers/theme'
+import Dialog from 'app/components/core/Dialogs/BaseDialog'
+import Table, { Column } from 'app/components/core/Table'
+import Form from './Form'
 
-import Component from './component'
+import { Container, TableContainer, Header, SubText } from './styled'
 
-export default styled(Component)`
-  padding: 20px 50px 40px 50px;
-  width: 600px;
-  font-family: ${getFont()};
+const DeleteKeyDialog = ({
+  isOpen,
+  onDeleteKey,
+  handleClose,
+  sshKey,
+}) => {
+  const columns = [
+    { name: 'Name key', id: 'name' },
+    { name: 'Created', id: 'created_at' },
+    { name: 'Last Update', id: 'updated_at' },
+  ]
 
-  & .tableContainer {
-    border-radius: 10px;
-    overflow: hidden;
-    font-family: inherit;
+  const data = [sshKey]
+
+  const handleDelete = () => {
+    onDeleteKey()
+    handleClose()
   }
 
-  & .dialog {
-    maxWidth: unset !important;
-  }
+  return (
+    <Dialog
+      isOpen={isOpen}
+      handleClose={handleClose}
+      maxWidth='lg'
+      className='dialog'
+      title='Delete Key'
+    >
+      <Container>
+        <Header>Are you sure?</Header>
+        <SubText>You are about to delete this key.</SubText>
 
-  & > h1 {
-    text-align: center;
-    font-family: inherit;
-    margin-bottom: 50px;
-  }
+        <TableContainer>
+          <Table columns={columns} data={data} bigHeader>
+            <Column columnId='name' size={4} />
 
-  & > p {
-    text-align: center;
-    font-family: inherit;
-    margin-bottom: 25px;
-  }
-`
+            <Column columnId='created_at' size={4}>
+              {value => moment(value).format('LL')}
+            </Column>
+
+            <Column columnId='updated_at' size={4}>
+              {value => moment(value).format('LL')}
+            </Column>
+          </Table>
+        </TableContainer>
+
+        <Form
+          onDeleteKey={handleDelete}
+          handleClose={handleClose}
+        />
+      </Container>
+    </Dialog>
+  )
+}
+
+DeleteKeyDialog.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  handleClose: PropTypes.func.isRequired,
+  onDeleteKey: PropTypes.func.isRequired,
+  sshKey: PropTypes.object.isRequired,
+}
+export default DeleteKeyDialog

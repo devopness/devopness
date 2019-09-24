@@ -18,10 +18,11 @@ import { useWrappers } from 'app/helpers/redux'
 import { FormContainer } from './styled'
 
 const Form = (props) => {
-  const { onSetData, values, isSubmitting } = props
+  const { onSetData, resetForm, values, isSubmitting } = props
   const onSubmit = ev => {
     ev.preventDefault()
     onSetData(values)
+    resetForm()
   }
 
   return (
@@ -54,6 +55,7 @@ Form.propTypes = {
   values: PropTypes.object,
   isSubmitting: PropTypes.bool,
   onSetData: PropTypes.func,
+  resetForm: PropTypes.func,
 }
 
 const validationSchema = Yup.object()
