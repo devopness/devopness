@@ -4,9 +4,9 @@ import Section from 'app/components/core/Section'
 // import NoState from 'app/components/core/Section/NoState'
 import DialogAddDeploymentAccount from 'app/components/DialogAddDeploymentAccount'
 
-// import coloredLogo from 'assets/images/zero_state.svg'
-
 import DeploymentsTable from './DeploymentsTable'
+import DeploymentsHeader from 'app/components/DeploymentsHeader'
+// import coloredLogo from 'assets/images/zero_state.svg'
 
 const DashboardDeployments = () => {
   const [isInInitialState, setIsInInitialState] = useState(true)
@@ -22,7 +22,12 @@ const DashboardDeployments = () => {
   return (
     <Section title='Deployments' >
       {isInInitialState
-        ? <DeploymentsTable />
+        ? (
+          <>
+            <DeploymentsHeader />
+            <DeploymentsTable />
+          </>
+        )
         : <DialogAddDeploymentAccount
           handleReturn={handleClick}
           handleNextStage={handleNextStage}
