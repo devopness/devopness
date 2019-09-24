@@ -28,9 +28,6 @@ const ProtectedRoute = ({
   useEffect(() => {
     profile.fetchProfile()
     projects.fetchProjectsList()
-    return () => {
-      projects.resetProjects()
-    }
   }, [])
 
   useEffect(() => {

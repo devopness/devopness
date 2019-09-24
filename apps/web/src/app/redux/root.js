@@ -13,6 +13,8 @@ import * as servers from './servers'
 import * as profile from './profile'
 import * as sshKeys from './ssh-keys'
 
+import { RESET_STATE } from './constants'
+
 // Initial State
 export const initialState = {
   auth: auth.initialState,
@@ -23,13 +25,19 @@ export const initialState = {
 }
 
 // Reducers
-export const rootReducer = combineReducers({
+const combinedReducer = combineReducers({
   auth: auth.reducer,
   projects: projects.reducer,
   servers: servers.reducer,
   profile: profile.reducer,
   sshKeys: sshKeys.reducer,
 })
+
+export const rootReducer = (state = initialState, action) =>
+  // reset redux state
+  action.type === RESET_STATE
+    ? initialState
+    : combinedReducer(state, action)
 
 // Epics
 export const rootEpic = combineEpics(

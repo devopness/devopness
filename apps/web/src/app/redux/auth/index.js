@@ -14,6 +14,8 @@ import {
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
+import { resetState } from '../constants'
+
 export {
   epics,
   reducer,
@@ -28,7 +30,10 @@ export const useAuth = () => {
 
   const actions = { // set actions with dispatch
     login: data => dispatch(login(data)),
-    logout: data => dispatch(logout(data)),
+    logout: data => {
+      dispatch(logout(data))
+      dispatch(resetState()) // reset initial state
+    },
     signUp: data => dispatch(signUp(data)),
     setRequestErrors: data => dispatch(setRequestErrors(data)),
     setSignupDone: data => dispatch(setSignupDone(data)),
