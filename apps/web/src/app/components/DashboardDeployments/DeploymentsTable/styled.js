@@ -18,12 +18,22 @@ export const Image = styled.img`
 `
 
 export const Text = styled(CoreText)`
-  color: ${getColor('secondaryVariant')};
+  &&& {
+    font-size: 0.9rem;
+    color: ${props => getColor(props.color || 'secondary')};
+  }
 `
 
 export const Button = styled(CoreButton)`
+  min-width: unset;
+  width: 120px;
+
   &:hover, &:focus {
-    background-color: ${props => getColor(props.color)};
+    background-color: ${props => getColor(props.color || props.background)};
     color: ${getColor('white')}
   }
+`
+
+export const StatusButton = styled(Button)`
+  margin-right: 10px;
 `
