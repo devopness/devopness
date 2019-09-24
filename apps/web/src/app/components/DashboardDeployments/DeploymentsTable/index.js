@@ -14,8 +14,13 @@ const columns = [
 const genRandDate = () => (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
 
 const data = [
+  { id: 3, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'running', highlight: true },
   { id: 1, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
   { id: 2, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'error' },
+  { id: 4, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 5, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 6, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 7, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
 ]
 
 const DeploymentsTable = (props) => {
@@ -44,7 +49,12 @@ const DeploymentsTable = (props) => {
           {(value, id) => (
             <>
               {statusButton(id)}
-              <Text small variant='span' color='secondVariant'>
+              <Text
+                small
+                variant='span'
+                color='secondVariant'
+                highlight={getItemById(id).highlight}
+              >
                 {`Executed ${moment(value).fromNow()}`}
               </Text>
 
@@ -54,27 +64,36 @@ const DeploymentsTable = (props) => {
 
         <Column columnId='commit' size={5}>
           {(value, id) => (
-            <Text small color={getItemById(id).status}>
+            <Text
+              small
+              color={getItemById(id).status}
+              highlight={getItemById(id).highlight}
+            >
               {value}
             </Text>
           )}
         </Column>
 
         <Column columnId='time' size={2}>
-          {(value, id) => (
-            <Button
-              small
-              borderOpacity={0.8}
-              key={id}
-              color='primary'
-              // color={getItemById(id).status}
-              background='white'
-              variant='outlined'
-            >
-              {/* TODO: add success label */}
-              {moment(value).format('h:mm:ss')}
-            </Button>
-          )}
+          {(value, id) => {
+            const { status, highlight } = getItemById(id)
+            return (
+              <Button
+                small
+                withoutHover
+                borderOpacity={0.8}
+                key={id}
+                // color='primary'
+                color={!highlight ? status : 'white'}
+                background={highlight ? status : 'white'}
+                variant={highlight ? 'contained' : 'outlined'}
+              // variant='outlined'
+              >
+                {/* TODO: add success label */}
+                {moment(value).format('h:mm:ss')}
+              </Button>
+            )
+          }}
         </Column>
       </Table>
     </>

@@ -20,16 +20,18 @@ export const Image = styled.img`
 export const Text = styled(CoreText)`
   &&& {
     font-size: 0.9rem;
-    color: ${props => getColor(props.color || 'secondary')};
+    color: ${props => getColor(props.highlight ? 'white' : props.color || 'secondary')};
   }
 `
 
 export const Button = styled(CoreButton)`
   min-width: unset;
   width: 120px;
+  height: 24px;
+  padding: 5px 32px;
 
   &:hover, &:focus {
-    background-color: ${props => getColor(props.color || props.background)};
+    background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
     color: ${getColor('white')}
   }
 `
