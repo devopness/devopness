@@ -18,9 +18,10 @@ export const Table = styled.table`
 export const TableRow = styled.tr`
   height: 3.5em;
   ${borderStyles}
+  background-color: ${props => getColor(props.highlight ? 'primary' : 'unset')};
 
   &:hover, &:focus {
-    background-color: ${getColor('background')};
+    background-color: ${props => getColor(props.highlight ? 'primary' : 'background')};
   }
 
   &:last-child {
