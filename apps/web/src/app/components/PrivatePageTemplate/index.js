@@ -5,6 +5,7 @@ import Grid from '@material-ui/core/Grid'
 
 import Menu from 'app/components/core/Menu'
 import Logo from 'app/components/core/Logo'
+import Signature from 'app/components/core/Signature'
 
 import { useProjects } from 'app/redux/projects'
 
@@ -32,6 +33,8 @@ const PrivatePageTemplate = ({ children }) => {
           <CardContainer hasProject={projects.projectsList && projects.projectsList.length}>
             {children}
           </CardContainer>
+
+          <Signature />
         </Grid>
 
         <Grid item lg>
