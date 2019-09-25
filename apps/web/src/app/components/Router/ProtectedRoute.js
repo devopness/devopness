@@ -10,6 +10,7 @@ import { useAuth } from 'app/redux/auth'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useDeployments } from 'app/redux/deployments'
 
 const ProtectedRoute = ({
   path,
@@ -20,6 +21,7 @@ const ProtectedRoute = ({
   const profile = useProfile()
   const projects = useProjects()
   const sshKeys = useSSHKeys()
+  const deployments = useDeployments()
 
   if (!isLogged) {
     return <Redirect to={authPath} />
@@ -32,6 +34,7 @@ const ProtectedRoute = ({
 
   useEffect(() => {
     projects.openedProject.id && sshKeys.fetchSSHKeys()
+    projects.openedProject.id && deployments.fetchDeployments()
   }, [projects.openedProject])
 
   // Update onboarding state when profile data arrives
