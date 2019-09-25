@@ -92,4 +92,14 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
+  fetchDeployments: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/deployments`,
+    {},
+    ...others
+  ),
+  addDeployments: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/deployments`,
+    { method: 'POST', body },
+    ...others
+  ),
 }
