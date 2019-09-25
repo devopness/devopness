@@ -2,6 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import { useProjects } from 'app/redux/projects'
+import { useProfile } from 'app/redux/profile'
 
 import {
   Button,
@@ -17,6 +18,7 @@ const Tooltip = ({
   ...props
 }) => {
   const { openedProject } = useProjects()
+  const profile = useProfile()
   const hasTitle = openedProject && openedProject.isNameValid
   const firstStep = index === 0
 
@@ -38,6 +40,7 @@ const Tooltip = ({
           variant={step.buttomVariant}
           color='white'
           outlined={step.buttomVariant === 'outlined'}
+          onClick={index === 2 ? profile.setOnboardingFinished : primaryProps.onClick}
         >
           {step.buttomText}
         </Button>

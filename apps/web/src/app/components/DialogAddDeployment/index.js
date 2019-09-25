@@ -24,7 +24,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
 DialogContainer.propTypes = {
   modalIsVisible: PropTypes.bool.isRequired,
   handleClose: PropTypes.func.isRequired,
-  onDeployClick: PropTypes.func.isRequired,
+  onDeployClick: PropTypes.func,
 }
 
 export default DialogContainer
