@@ -32,7 +32,7 @@ export const Button = styled(CoreButton)`
 
   &:hover, &:focus {
     background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
-    color: ${getColor('white')}
+    color: ${props => props.highlight && getColor('white')}
   }
 `
 
