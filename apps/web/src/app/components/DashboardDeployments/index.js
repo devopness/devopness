@@ -69,7 +69,7 @@ const DashboardDeployments = () => {
           )
           : (
             <NoState src={coloredLogo}
-              text={['Before starting your project, you must', <br />, 'connect your code']}
+              text={<span>Before starting your project, you must <br /> connect your code</span>}
               buttonText='Connect to a Github'
               handleClick={toggleIsAddingDeploymentAccount}
             />
