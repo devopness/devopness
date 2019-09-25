@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 import { Dialog, Text } from './styled'
 import Form from './Form'
 
-const DialogContainer = ({ handleClose, modalIsVisible, onDeployClick }) => {
+const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   return (
     <Dialog
       title='Deploy Project'
@@ -16,7 +16,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, onDeployClick }) => {
         Select your commit:
       </Text>
 
-      <Form />
+      <Form {...props} />
     </Dialog>
   )
 }

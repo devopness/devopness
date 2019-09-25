@@ -17,7 +17,7 @@ const DashboardDeployments = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
-  const { deployments } = useDeployments()
+  const { deployments, addDeployments } = useDeployments()
   const { data } = deployments
 
   const handleDeployClick = () => {
@@ -27,9 +27,16 @@ const DashboardDeployments = () => {
   const toggleIsAddingDeploymentAccount = () => (
     setIsAddingDeploymentAccount(!isAddingDeploymentAccount)
   )
+
   const toggleModal = () => (
     setIsModalOpen(!isModalOpen)
   )
+
+  const handleAddDeployment = (value) => {
+    addDeployments(value)
+    toggleIsAddingDeploymentAccount()
+    toggleModal()
+  }
 
   if (isAddingDeploymentAccount) {
     return (
@@ -41,7 +48,7 @@ const DashboardDeployments = () => {
         <DialogAddDeployment
           handleClose={toggleModal}
           modalIsVisible={isModalOpen}
-          onDeployClick={toggleIsAddingDeploymentAccount}
+          onConfirmClick={handleAddDeployment}
         />
       </>
     )
