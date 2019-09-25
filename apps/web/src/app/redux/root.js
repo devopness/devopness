@@ -12,6 +12,7 @@ import * as projects from './projects'
 import * as servers from './servers'
 import * as profile from './profile'
 import * as sshKeys from './ssh-keys'
+import * as deployments from './deployments'
 
 import { RESET_STATE } from './constants'
 
@@ -22,6 +23,7 @@ export const initialState = {
   servers: servers.initialState,
   profile: profile.initialState,
   sshKeys: sshKeys.initialState,
+  deployments: deployments.initialState,
 }
 
 // Reducers
@@ -31,6 +33,7 @@ const combinedReducer = combineReducers({
   servers: servers.reducer,
   profile: profile.reducer,
   sshKeys: sshKeys.reducer,
+  deployments: deployments.reducer,
 })
 
 export const rootReducer = (state = initialState, action) =>
@@ -46,4 +49,5 @@ export const rootEpic = combineEpics(
   servers.epics,
   profile.epics,
   sshKeys.epics,
+  deployments.epics,
 )

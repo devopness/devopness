@@ -1,32 +1,79 @@
 import React, { useState } from 'react'
 
 import Section from 'app/components/core/Section'
-// import NoState from 'app/components/core/Section/NoState'
-import DialogAddDeploymentAccount from 'app/components/DialogAddDeploymentAccount'
-
-// import coloredLogo from 'assets/images/zero_state.svg'
+import NoState from 'app/components/core/Section/NoState'
+import DeploymentsAddAccountForm from 'app/components/DeploymentsAddAccountForm'
+import DialogAddDeployment from 'app/components/DialogAddDeployment'
 
 import DeploymentsTable from './DeploymentsTable'
+import DeploymentsHeader from 'app/components/DeploymentsHeader'
+import coloredLogo from 'assets/images/zero_state.svg'
+import { useDeployments } from 'app/redux/deployments'
+
+import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
-  const [isInInitialState, setIsInInitialState] = useState(true)
-  const [deployments, setDeployments] = useState(false)
+  const [isAddingDeploymentAccount, setIsAddingDeploymentAccount] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  // TODO: Start loading when select commit
 
-  const handleClick = () => (
-    setIsInInitialState(!isInInitialState)
+  const { deployments, addDeployments } = useDeployments()
+  const { data } = deployments
+
+  const onDeployClick = () => {
+    toggleModal()
+  }
+
+  const toggleIsAddingDeploymentAccount = () => (
+    setIsAddingDeploymentAccount(!isAddingDeploymentAccount)
   )
 
-  const handleNextStage = () => (
-    setDeployments(!deployments)
+  const toggleModal = () => (
+    setIsModalOpen(!isModalOpen)
   )
+
+  const handleAddDeployment = (value) => {
+    addDeployments(value)
+    isAddingDeploymentAccount && toggleIsAddingDeploymentAccount()
+    isModalOpen && toggleModal()
+  }
+
   return (
     <Section title='Deployments' >
-      {isInInitialState
-        ? <DeploymentsTable />
-        : <DialogAddDeploymentAccount
-          handleReturn={handleClick}
-          handleNextStage={handleNextStage}
-        />
+
+      <DialogAddDeployment
+        handleClose={toggleModal}
+        modalIsVisible={isModalOpen}
+        onConfirmClick={handleAddDeployment}
+      />
+
+      {isAddingDeploymentAccount
+        ? (
+          <DeploymentsAddAccountForm
+            onConfirmClick={toggleModal}
+            onCancelClick={toggleIsAddingDeploymentAccount}
+          />
+        )
+        : data && data.length
+          ? (
+            <BodyContainer>
+              <DeploymentsHeader
+                // isLoading={isLoading}
+                onDeployClick={onDeployClick}
+              />
+
+              <TableContainer>
+                <DeploymentsTable />
+              </TableContainer>
+            </BodyContainer>
+          )
+          : (
+            <NoState src={coloredLogo}
+              text={['Before starting your project, you must', <br />, 'connect your code']}
+              buttonText='Connect to a Github'
+              handleClick={toggleIsAddingDeploymentAccount}
+            />
+          )
       }
     </Section >
   )

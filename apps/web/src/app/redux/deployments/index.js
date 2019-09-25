@@ -1,0 +1,35 @@
+import { useSelector, useDispatch } from 'react-redux'
+import { useProjects } from 'app/redux/projects'
+import { useNotificationWithEffect } from 'app/hooks/notification'
+import * as actionCreators from './constants'
+
+// Make easy to import all important ducks information
+import reducer, { initialState } from './reducer'
+import epics from './epics'
+
+export {
+  epics,
+  reducer,
+  initialState,
+}
+
+// Setup redux hook
+export const useDeployments = () => {
+  const state = useSelector(state => state.deployments) // select duck from store
+  const { openedProject } = useProjects()
+  const { deployments } = state
+
+  const dispatch = useDispatch()
+  const actions = { // set actions with dispatch
+    addDeployments: data => dispatch(actionCreators.addDeployments({ data, projectId: openedProject.id })),
+    fetchDeployments: data => dispatch(actionCreators.fetchDeployments({ data, projectId: openedProject.id })),
+    resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),
+  }
+
+  useNotificationWithEffect(() => actions.resetDeploymentsError(), deployments.error)
+
+  return {
+    ...state,
+    ...actions,
+  }
+}

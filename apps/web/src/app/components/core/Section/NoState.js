@@ -1,10 +1,9 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import Text from 'app/components/core/Text'
 import Button from 'app/components/core/Button'
 
-import { NoStateContainer } from './styled'
+import { NoStateContainer, NoStateText as Text } from './styled'
 
 const NoState = ({
   src,
@@ -17,7 +16,7 @@ const NoState = ({
       <div>
         <img src={src} alt={text} />
 
-        <Text>{text}</Text>
+        <Text color='secondary'>{text}</Text>
 
         <Button onClick={handleClick}>
           {buttonText}
