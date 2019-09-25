@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 
 import Section from 'app/components/core/Section'
-import NoState from 'app/components/core/Section/NoState'
+// import NoState from 'app/components/core/Section/NoState'
 import DialogAddDeploymentAccount from 'app/components/DialogAddDeploymentAccount'
 
-import coloredLogo from 'assets/images/zero_state.svg'
+// import coloredLogo from 'assets/images/zero_state.svg'
+
+import DeploymentsTable from './DeploymentsTable'
 
 const DashboardDeployments = () => {
   const [isInInitialState, setIsInInitialState] = useState(true)
@@ -20,12 +22,7 @@ const DashboardDeployments = () => {
   return (
     <Section title='Deployments' >
       {isInInitialState
-        ? <NoState
-          src={coloredLogo}
-          text={<a>Before starting your project<br />you must connect your code</a>}
-          buttonText='Connect to Github'
-          handleClick={handleClick}
-        />
+        ? <DeploymentsTable />
         : <DialogAddDeploymentAccount
           handleReturn={handleClick}
           handleNextStage={handleNextStage}

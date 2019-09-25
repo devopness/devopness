@@ -10,7 +10,7 @@ const Button = styled(BaseButton)`
   color: ${getPropsColor('background')};
 
   &:hover, &:focus {
-    background: ${getColor('secondary')};
+    background: ${props => !props.withoutHover && getColor('secondary')};
   }
 
   &:disabled {

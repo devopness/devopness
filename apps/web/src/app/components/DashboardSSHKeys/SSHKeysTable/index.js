@@ -6,6 +6,11 @@ import Table, { Column } from 'app/components/core/Table'
 import DeleteKeyDialog from '../DeleteKeyDialog'
 import { Button } from './styled'
 
+const columns = [
+  { id: 'name', name: 'Name key' },
+  { id: 'actions', name: 'Actions' },
+]
+
 const SSHKeysTable = ({
   onDeleteKey,
   data,
@@ -29,7 +34,12 @@ const SSHKeysTable = ({
         onDeleteKey={() => onDeleteKey(item.id)}
         handleClose={() => setDialogOpen(false)}
       />
-      <Table data={data} {...rest} bigHeader lastOnRight>
+      <Table
+        {...rest}
+        lastOnRight
+        data={data}
+        columns={columns}
+      >
         <Column columnId='name' size={10} />
 
         <Column columnId='actions' size={2}>

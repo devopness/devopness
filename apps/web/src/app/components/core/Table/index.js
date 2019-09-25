@@ -24,7 +24,7 @@ const Table = ({
 
   const renderDataColumns = () => data
     .map(tableItem => (
-      <TableRow key={tableItem.id}>
+      <TableRow key={tableItem.id} highlight={tableItem.highlight}>
         {React.Children.map(children, (child) => {
           const { columnId } = child.props
           return React.cloneElement(child,

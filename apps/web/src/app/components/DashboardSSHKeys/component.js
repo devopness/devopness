@@ -11,10 +11,6 @@ import Form from './Form'
 import { GridItem } from './styled'
 
 const DashboardSSHKeys = ({ className }) => {
-  const columns = [
-    { id: 'name', name: 'Name key' },
-    { id: 'actions', name: 'Actions' },
-  ]
   const { sshKeys, addSSHKeys, deleteSSHKeys } = useSSHKeys()
   const { data } = sshKeys
 
@@ -37,7 +33,6 @@ const DashboardSSHKeys = ({ className }) => {
           {data && data.length
             ? <SSHKeysTable
               data={data}
-              columns={columns}
               onDeleteKey={onDeleteKey}
             />
             : <SSHKeysTableNoValue />}

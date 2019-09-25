@@ -1,8 +1,8 @@
 import styled, { css } from 'styled-components'
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont, getOpacity } from 'app/helpers/theme'
 
 const borderStyles = css`
-  border-top: 1px solid ${getColor('stroke')};
+  border-top: 1px solid ${props => getColor(props.highlight ? 'primary' : 'stroke')};
   border-bottom: 1px solid ${getColor('stroke')};
 `
 
@@ -18,27 +18,27 @@ export const Table = styled.table`
 export const TableRow = styled.tr`
   height: 3.5em;
   ${borderStyles}
+  background-color: ${props => getColor(props.highlight ? 'primary' : 'unset')};
 
   &:hover, &:focus {
-    background-color: ${getColor('background')};
+    background-color: ${props => getColor(props.highlight ? 'primary' : 'background')};
   }
 
   &:last-child {
     border-bottom: unset;
   }
+
 `
 
 export const TableHeaderRow = styled(TableRow)`
-  background-color: ${getColor('background')};
-  text-transform: uppercase;
-  font-size: .8em;
+  background-color: ${props => getOpacity(getColor(props.highlight ? 'primary' : 'background'), 0.8)};
+  border-bottom: ${props => getColor(props.highlight && 'unset')};
+  color: ${props => getColor(props.highlight && 'white')};
   height: ${props => props.bigHeader && '5em'};
+  border-top: unset;
+  text-transform: uppercase;
 
   ${borderStyles}
-
-  &:first-child {
-    border-top: unset;
-  }
 `
 
 export const TableHeaderCell = styled.td`
