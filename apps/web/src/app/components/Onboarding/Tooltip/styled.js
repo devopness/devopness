@@ -6,6 +6,7 @@ import { getColor, getFont } from 'app/helpers/theme'
 export const Button = styled(CoreButton)`
   float: right;
   min-width: unset;
+  margin-top: 10px;
 `
 
 export const MessageCard = styled.div`
