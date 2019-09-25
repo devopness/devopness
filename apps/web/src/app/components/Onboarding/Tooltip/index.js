@@ -17,7 +17,7 @@ const Tooltip = ({
   ...props
 }) => {
   const { openedProject } = useProjects()
-  const hasTitle = openedProject && openedProject.name
+  const hasTitle = openedProject && openedProject.isNameValid
   const shouldShowNextButton = (
     index !== 2 && (
       step.canSkip ||
