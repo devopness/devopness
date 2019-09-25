@@ -16,10 +16,12 @@ import { BodyContainer, TableContainer } from './styled'
 const DashboardDeployments = () => {
   const [isAddingDeploymentAccount, setIsAddingDeploymentAccount] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
+
   // TODO: Start loading when select commit
 
   const { deployments, addDeployments } = useDeployments()
   const { data } = deployments
+  const isDeploying = data && data[0] && data[0].highlight
 
   const onDeployClick = () => {
     toggleModal()
@@ -59,12 +61,12 @@ const DashboardDeployments = () => {
           ? (
             <BodyContainer>
               <DeploymentsHeader
-                // isLoading={isLoading}
+                isLoading={isDeploying}
                 onDeployClick={onDeployClick}
               />
 
               <TableContainer>
-                <DeploymentsTable />
+                <DeploymentsTable highlight={isDeploying} />
               </TableContainer>
             </BodyContainer>
           )
