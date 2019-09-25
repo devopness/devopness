@@ -11,6 +11,8 @@ import { tap, mapTo, map } from 'rxjs/operators'
 // import api from 'app/helpers/api'
 
 import {
+  // FIXME: remove generator
+  generateNewEntry,
   // Actions
   fetchDeploymentsDone,
   // fetchDeploymentsError,
@@ -39,6 +41,7 @@ export const addDeployments = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   tap(console.log),
   // timer(1000),
+  map(generateNewEntry),
   map(addDeploymentsDone),
   // mergeMap(action =>
   // api.addDeployments(

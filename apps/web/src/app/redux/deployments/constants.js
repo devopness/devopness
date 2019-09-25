@@ -1,6 +1,15 @@
+import sample from 'lodash/sample'
 import { createAction } from 'app/helpers/redux'
 
-const genRandDate = () => (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
+const RUNNING_STATUS = 'running'
+const SUCCESS_STATUS = 'success'
+const ERROR_STATUS = 'error'
+
+const genRandDate = () =>
+  (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
+
+const genRandStatus = () =>
+  sample([RUNNING_STATUS, SUCCESS_STATUS, ERROR_STATUS], 1)
 
 export const FAKE_DATA = [
   // { id: 3, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'running', highlight: true },
@@ -11,6 +20,24 @@ export const FAKE_DATA = [
   { id: 6, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
   { id: 7, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
 ]
+
+let lastId = 0
+export const generateNewEntry = ({ payload }) => {
+  const status = genRandStatus()
+  const highlight = status === RUNNING_STATUS
+  const commit = payload.data
+
+  lastId += 1
+
+  return {
+    id: lastId,
+    execution: genRandDate(),
+    time: genRandDate(),
+    commit,
+    status,
+    highlight,
+  }
+}
 
 const duckNamePrefix = 'DEPLOYMENTS'
 
