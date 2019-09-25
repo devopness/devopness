@@ -39,6 +39,12 @@ export const Text = styled(CoreText)`
   }
 `
 
+export const NoStateText = styled(CoreText)`
+  &&& {
+    padding: 20px 40px;
+  }
+`
+
 export const NoStateContainer = styled.div`
   margin: 20px auto;
   border-radius: 50%;
@@ -47,8 +53,6 @@ export const NoStateContainer = styled.div`
 
   width: 50%;
   padding-bottom: 50%;
-  opacity: .5;
-
 
   div {
     position: absolute;
