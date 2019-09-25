@@ -12,8 +12,10 @@ export const ContainerGrid = styled(Grid)`
   flex: 1;
   justify-content: space-between;
   align-items: center;
-  margin: 0.6em 1em;
+  padding: 0.6em 1em;
   
+  background-color: ${props => props.isLoading ? getColor('primary') : 'white'};
+
   .LeftDiv {
     display: flex;
     flex: 1;
@@ -37,4 +39,5 @@ export const GithubIcon = styled(Icon)`
   padding: 5px;
   width: 3em !important;
   margin-right: 1em;
+  background-color: white
 `

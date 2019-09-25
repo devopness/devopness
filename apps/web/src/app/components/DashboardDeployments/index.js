@@ -11,6 +11,11 @@ import DeploymentsHeader from 'app/components/DeploymentsHeader'
 const DashboardDeployments = () => {
   const [isInInitialState, setIsInInitialState] = useState(true)
   const [deployments, setDeployments] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const handleDeployClick = () => {
+    setIsLoading(!isLoading)
+  }
 
   const handleClick = () => (
     setIsInInitialState(!isInInitialState)
@@ -19,12 +24,13 @@ const DashboardDeployments = () => {
   const handleNextStage = () => (
     setDeployments(!deployments)
   )
+
   return (
     <Section title='Deployments' >
       {isInInitialState
         ? (
           <>
-            <DeploymentsHeader />
+            <DeploymentsHeader isLoading={isLoading} handleDeployClick={handleDeployClick} />
             <DeploymentsTable />
           </>
         )

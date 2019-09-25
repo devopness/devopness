@@ -3,9 +3,9 @@ import PropTypes from 'prop-types'
 
 import { ContainerGrid, Text, GithubIcon, Button } from './styled'
 
-const DialogContainer = ({ stage }) => {
+const DialogContainer = ({ stage, handleDeployClick, ...restProps }) => {
   return (
-    <ContainerGrid>
+    <ContainerGrid {...restProps}>
 
       <div className='LeftDiv'>
         <GithubIcon />
@@ -17,7 +17,7 @@ const DialogContainer = ({ stage }) => {
         </Text>
       </div>
 
-      <Button>
+      <Button onClick={handleDeployClick}>
         Deploy
       </Button>
     </ContainerGrid>
@@ -26,6 +26,8 @@ const DialogContainer = ({ stage }) => {
 
 DialogContainer.propTypes = {
   stage: PropTypes.string,
+  handleDeployClick: PropTypes.func.isRequired,
+  isLoading: PropTypes.bool.isRequired,
 }
 
 export default DialogContainer
