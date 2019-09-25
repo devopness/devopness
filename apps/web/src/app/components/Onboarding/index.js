@@ -9,6 +9,7 @@ import Tooltip from './Tooltip'
 
 const Onboarding = () => {
   const { onboardingSteps } = useProfile()
+
   return (
     <Joyride
       disableCloseOnEsc
@@ -22,6 +23,9 @@ const Onboarding = () => {
       styles={{
         options: {
           arrowColor: getColor('alert'),
+        },
+        spotlight: {
+          borderRadius: 40
         }
       }}
     />
