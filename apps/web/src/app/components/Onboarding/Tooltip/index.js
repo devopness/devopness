@@ -18,11 +18,10 @@ const Tooltip = ({
 }) => {
   const { openedProject } = useProjects()
   const hasTitle = openedProject && openedProject.isNameValid
+  const firstStep = index === 0
+
   const shouldShowNextButton = (
-    index !== 2 && (
-      step.canSkip ||
-      (index === 0 && hasTitle)
-    )
+    (firstStep && hasTitle)
   )
 
   return (
@@ -34,8 +33,18 @@ const Tooltip = ({
       </MessageCard>
 
       {shouldShowNextButton && (
-        <Button {...primaryProps} variant='contained' color='white'>
-          Next
+        <Button
+          {...primaryProps}
+          variant={firstStep ? 'contained' : 'outlined'}
+          color='white'
+          outlined={!firstStep}
+        >
+          {firstStep
+            ? 'Next'
+            : (index === 2
+              ? 'Skip'
+              : 'Finish Onboarding'
+            )}
         </Button>
       )}
     </div>
