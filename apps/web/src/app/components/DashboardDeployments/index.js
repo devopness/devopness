@@ -15,13 +15,14 @@ import { BodyContainer } from './styled'
 const DashboardDeployments = () => {
   const [isAddingDeploymentAccount, setIsAddingDeploymentAccount] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  // const [isLoading, setIsLoading] = useState(false)
+  // TODO: Start loading when select commit
 
   const { deployments, addDeployments } = useDeployments()
   const { data } = deployments
 
-  const handleDeployClick = () => {
-    setIsLoading(!isLoading)
+  const onDeployClick = () => {
+    toggleModal()
   }
 
   const toggleIsAddingDeploymentAccount = () => (
@@ -34,38 +35,43 @@ const DashboardDeployments = () => {
 
   const handleAddDeployment = (value) => {
     addDeployments(value)
-    toggleIsAddingDeploymentAccount()
-    toggleModal()
+    isAddingDeploymentAccount && toggleIsAddingDeploymentAccount()
+    isModalOpen && toggleModal()
   }
 
-  if (isAddingDeploymentAccount) {
-    return (
-      <>
-        <DeploymentsAddAccountForm
-          onConfirmClick={toggleModal}
-          onCancelClick={toggleIsAddingDeploymentAccount}
-        />
-        <DialogAddDeployment
-          handleClose={toggleModal}
-          modalIsVisible={isModalOpen}
-          onConfirmClick={handleAddDeployment}
-        />
-      </>
-    )
-  }
   return (
     <Section title='Deployments' >
-      {data && data.length
-        ? <BodyContainer>
-          <DeploymentsHeader isLoading={isLoading} handleDeployClick={handleDeployClick} />
-          <DeploymentsTable />
-        </BodyContainer>
 
-        : <NoState src={coloredLogo}
-          text={['Before starting your project, you must', <br />, 'connect your code']}
-          buttonText='Connect to a Github'
-          handleClick={toggleIsAddingDeploymentAccount}
-        />
+      <DialogAddDeployment
+        handleClose={toggleModal}
+        modalIsVisible={isModalOpen}
+        onConfirmClick={handleAddDeployment}
+      />
+
+      {isAddingDeploymentAccount
+        ? (
+          <DeploymentsAddAccountForm
+            onConfirmClick={toggleModal}
+            onCancelClick={toggleIsAddingDeploymentAccount}
+          />
+        )
+        : data && data.length
+          ? (
+            <BodyContainer>
+              <DeploymentsHeader
+                // isLoading={isLoading}
+                onDeployClick={onDeployClick}
+              />
+              <DeploymentsTable />
+            </BodyContainer>
+          )
+          : (
+            <NoState src={coloredLogo}
+              text={['Before starting your project, you must', <br />, 'connect your code']}
+              buttonText='Connect to a Github'
+              handleClick={toggleIsAddingDeploymentAccount}
+            />
+          )
       }
     </Section >
   )
