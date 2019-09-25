@@ -1,5 +1,17 @@
 import { createAction } from 'app/helpers/redux'
 
+const genRandDate = () => (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
+
+export const FAKE_DATA = [
+  // { id: 3, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'running', highlight: true },
+  { id: 1, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 2, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'error' },
+  { id: 4, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 5, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 6, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+  { id: 7, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
+]
+
 const duckNamePrefix = 'DEPLOYMENTS'
 
 // Redux Types
