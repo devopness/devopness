@@ -2,14 +2,15 @@ import React, { useState } from 'react'
 
 import Section from 'app/components/core/Section'
 import NoState from 'app/components/core/Section/NoState'
-import DeploymentsAddAccountForm from 'app/components/DeploymentsAddAccountForm'
 import DialogAddDeployment from 'app/components/DialogAddDeployment'
 
-import DeploymentsTable from './DeploymentsTable'
-import DeploymentsHeader from 'app/components/DeploymentsHeader'
 import coloredLogo from 'assets/images/zero_state.svg'
-import { useDeployments } from 'app/redux/deployments'
 
+import DeploymentsTable from './DeploymentsTable'
+import DeploymentsHeader from './DeploymentsHeader'
+import DeploymentsAddAccountForm from './DeploymentsAddAccountForm'
+
+import { useDeployments } from 'app/redux/deployments'
 import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
