@@ -13,6 +13,8 @@ export const ContainerGrid = styled(Grid)`
   justify-content: space-between;
   align-items: center;
   padding: 0.6em 1em;
+  max-height: 120px;
+  box-shadow: inset 0px -4px 10px -8px;
   
   background-color: ${props => props.isLoading ? getColor('primary') : 'white'};
 

@@ -10,7 +10,7 @@ import DeploymentsHeader from 'app/components/DeploymentsHeader'
 import coloredLogo from 'assets/images/zero_state.svg'
 import { useDeployments } from 'app/redux/deployments'
 
-import { BodyContainer } from './styled'
+import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
   const [isAddingDeploymentAccount, setIsAddingDeploymentAccount] = useState(false)
@@ -62,7 +62,10 @@ const DashboardDeployments = () => {
                 // isLoading={isLoading}
                 onDeployClick={onDeployClick}
               />
-              <DeploymentsTable />
+
+              <TableContainer>
+                <DeploymentsTable />
+              </TableContainer>
             </BodyContainer>
           )
           : (

@@ -6,7 +6,7 @@ import { ContainerGrid, Text, GithubIcon, Button } from './styled'
 const DialogContainer = ({ stage, onDeployClick, ...restProps }) => {
   return (
     <ContainerGrid {...restProps}>
-
+      {/* TODO: use grid to better mobile */}
       <div className='LeftDiv'>
         <GithubIcon />
         <Text color='secondary' variant='h6'>
