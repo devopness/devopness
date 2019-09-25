@@ -11,7 +11,7 @@ import {
 } from 'app/helpers/forms'
 
 const Form = (props) => {
-  const { values, handleReturn } = props
+  const { values, onConfirmClick, onCancelClick } = props
 
   const options = [
     { label: 'plantaz/devopness', value: 'devopness' },
@@ -21,7 +21,7 @@ const Form = (props) => {
   const onSubmit = ev => {
     ev.preventDefault()
     console.log(values, props)
-    console.log(values)
+    onConfirmClick()
   }
 
   return (
@@ -47,7 +47,7 @@ const Form = (props) => {
       <GridContainer>
         <Grid container spacing={1}>
           <Grid item xs={12} sm={6}>
-            <Button onClick={handleReturn} variant='outlined'>
+            <Button onClick={onCancelClick} variant='outlined'>
               CANCEL
             </Button>
           </Grid>
