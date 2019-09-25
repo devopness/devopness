@@ -75,13 +75,10 @@ const DeploymentsTable = (props) => {
                 withoutHover
                 borderOpacity={0.8}
                 key={id}
-                // color={!highlight ? status : 'white'}
                 color={!highlight ? 'primary' : 'white'}
                 background={highlight ? status : 'white'}
                 variant={highlight ? 'contained' : 'outlined'}
-              // variant='outlined'
               >
-                {/* TODO: Fix hover higlight */}
                 {moment(value).format('h:mm:ss')}
               </Button>
             )

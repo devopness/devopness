@@ -5,7 +5,6 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-// import { timer } from 'rxjs'
 import { tap, mapTo, map } from 'rxjs/operators'
 
 // import api from 'app/helpers/api'
@@ -13,6 +12,7 @@ import { tap, mapTo, map } from 'rxjs/operators'
 import {
   // FIXME: remove generator
   generateNewEntry,
+
   // Actions
   fetchDeploymentsDone,
   // fetchDeploymentsError,
@@ -27,7 +27,7 @@ import {
 export const fetchDeployments = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS),
   tap(console.log),
-  // timer(1000),
+  // timer(1000), // TODO: add timer
   mapTo(fetchDeploymentsDone([])),
   // mergeMap(action =>
   // api.fetchDeployments(

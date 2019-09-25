@@ -15,7 +15,6 @@ import { BodyContainer, TableContainer } from './styled'
 const DashboardDeployments = () => {
   const [isAddingDeploymentAccount, setIsAddingDeploymentAccount] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  // const [isLoading, setIsLoading] = useState(false)
   // TODO: Start loading when select commit
 
   const { deployments, addDeployments } = useDeployments()
