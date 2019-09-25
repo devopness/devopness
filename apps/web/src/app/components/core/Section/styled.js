@@ -10,7 +10,7 @@ export const Container = styled.div`
     flex: 1;
     display: flex;
     flex-direction: column;
-    min-height: 300px;
+    min-height: 480px;
     max-height: 600px;
   }
 `
