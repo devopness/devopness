@@ -14,7 +14,7 @@ const columns = [
 const genRandDate = () => (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
 
 const data = [
-  { id: 3, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'running', highlight: true },
+  // { id: 3, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'running', highlight: true },
   { id: 1, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
   { id: 2, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'error' },
   { id: 4, execution: genRandDate(), time: genRandDate(), commit: '#123 - FEA: add deployment', status: 'success' },
@@ -46,7 +46,6 @@ const DeploymentsTable = (props) => {
         columns={columns}
       >
         <Column columnId='execution' size={5}>
-          {/* TODO: add success label */}
           {(value, id) => (
             <>
               {statusButton(id)}
@@ -84,13 +83,13 @@ const DeploymentsTable = (props) => {
                 withoutHover
                 borderOpacity={0.8}
                 key={id}
-                // color='primary'
-                color={!highlight ? status : 'white'}
+                // color={!highlight ? status : 'white'}
+                color={!highlight ? 'primary' : 'white'}
                 background={highlight ? status : 'white'}
                 variant={highlight ? 'contained' : 'outlined'}
               // variant='outlined'
               >
-                {/* TODO: add success label */}
+                {/* TODO: Fix hover higlight */}
                 {moment(value).format('h:mm:ss')}
               </Button>
             )

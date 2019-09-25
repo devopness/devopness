@@ -8,6 +8,8 @@ import DeploymentsTable from './DeploymentsTable'
 import DeploymentsHeader from 'app/components/DeploymentsHeader'
 // import coloredLogo from 'assets/images/zero_state.svg'
 
+import { BodyContainer } from './styled'
+
 const DashboardDeployments = () => {
   const [isInInitialState, setIsInInitialState] = useState(true)
   const [deployments, setDeployments] = useState(false)
@@ -29,10 +31,10 @@ const DashboardDeployments = () => {
     <Section title='Deployments' >
       {isInInitialState
         ? (
-          <>
+          <BodyContainer>
             <DeploymentsHeader isLoading={isLoading} handleDeployClick={handleDeployClick} />
             <DeploymentsTable />
-          </>
+          </BodyContainer>
         )
         : <DialogAddDeploymentAccount
           handleReturn={handleClick}

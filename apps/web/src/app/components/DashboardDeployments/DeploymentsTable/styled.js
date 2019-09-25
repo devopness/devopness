@@ -26,9 +26,9 @@ export const Text = styled(CoreText)`
 
 export const Button = styled(CoreButton)`
   min-width: unset;
-  width: 120px;
+  width: 100px;
   height: 24px;
-  padding: 5px 32px;
+  padding: 5px 24px;
 
   &:hover, &:focus {
     background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
