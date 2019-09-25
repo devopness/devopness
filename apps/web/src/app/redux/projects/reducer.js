@@ -73,7 +73,10 @@ export default (state = initialState, action) => {
         ...state,
         projectsList: action.payload,
         selectedProject,
-        openedProject,
+        openedProject: {
+          ...openedProject,
+          isNameValid: Boolean(action.payload.length),
+        },
         // TODO put loader
         loading: { projectsList: false },
       }
