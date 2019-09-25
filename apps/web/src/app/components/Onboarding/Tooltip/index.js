@@ -21,7 +21,7 @@ const Tooltip = ({
   const firstStep = index === 0
 
   const shouldShowNextButton = (
-    (firstStep && hasTitle)
+    step.canSkip || (firstStep && hasTitle)
   )
 
   return (
@@ -35,16 +35,11 @@ const Tooltip = ({
       {shouldShowNextButton && (
         <Button
           {...primaryProps}
-          variant={firstStep ? 'contained' : 'outlined'}
+          variant={step.buttomVariant}
           color='white'
-          outlined={!firstStep}
+          outlined={step.buttomVariant === 'outlined'}
         >
-          {firstStep
-            ? 'Next'
-            : (index === 2
-              ? 'Skip'
-              : 'Finish Onboarding'
-            )}
+          {step.buttomText}
         </Button>
       )}
     </div>

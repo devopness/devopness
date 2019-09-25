@@ -4,17 +4,29 @@ const duckNamePrefix = 'PROFILE'
 
 export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 export const STEPS = [
-  { target: '#project-title',
+  {
+    target: '#project-title',
     disableBeacon: true,
-    content: 'Let\'s style your project by typing it\'s name first!' },
-  { target: '#project-logo',
+    content: 'Let\'s style your project by typing it\'s name first!',
+    buttomText: 'Next',
+    buttomVariant: 'contained',
+  },
+  {
+    target: '#project-logo',
     canSkip: true,
     disableBeacon: true,
-    content: 'If you have a logo, please, enter here.' },
-  { target: '#project-server',
-    canSkip: true,
+    content: 'If you have a logo, please, enter here.',
+    buttomText: 'Skip',
+    buttomVariant: 'outlined',
+  },
+  {
+    target: '#project-server',
     disableBeacon: true,
-    content: 'Now is time for you to create your digital machine.' },
+    canSkip: true,
+    content: 'Now is time for you to create your digital machine.',
+    buttomText: 'Finish Onboarding',
+    buttomVariant: 'outlined',
+  },
 ]
 
 // Redux Types
