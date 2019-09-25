@@ -32,7 +32,7 @@ const DeploymentsTable = (props) => {
     <>
       <Table
         {...props}
-        highlight={data.some(item => item.highlight)}
+        highlight={data && data[0] && data[0].highlight}
         lastOnRight
         data={data}
         columns={columns}
