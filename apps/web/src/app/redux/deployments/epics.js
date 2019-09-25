@@ -6,13 +6,11 @@
  */
 import { ofType, combineEpics } from 'redux-observable'
 // import { timer } from 'rxjs'
-import { tap, mapTo } from 'rxjs/operators'
+import { tap, mapTo, map } from 'rxjs/operators'
 
 // import api from 'app/helpers/api'
 
 import {
-  // Constants
-  FAKE_DATA,
   // Actions
   fetchDeploymentsDone,
   // fetchDeploymentsError,
@@ -28,7 +26,7 @@ export const fetchDeployments = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS),
   tap(console.log),
   // timer(1000),
-  mapTo(fetchDeploymentsDone(FAKE_DATA)),
+  mapTo(fetchDeploymentsDone([])),
   // mergeMap(action =>
   // api.fetchDeployments(
   //   action.payload.projectId,
@@ -41,7 +39,7 @@ export const addDeployments = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   tap(console.log),
   // timer(1000),
-  mapTo(addDeploymentsDone(FAKE_DATA[0])),
+  map(addDeploymentsDone),
   // mergeMap(action =>
   // api.addDeployments(
   //   action.payload.projectId,
