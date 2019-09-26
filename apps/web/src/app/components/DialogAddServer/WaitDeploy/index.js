@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
+import get from 'lodash/get'
 
 import Loader from 'app/components/core/Loader'
 import DialogServerCreated from 'app/components/DialogServerCreated'
@@ -27,6 +28,19 @@ const WaitStep = (props) => {
   const isConnected = (
     openedServer.actions.current_step !== null
   )
+
+  const messages = [
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '10',
+  ]
 
   // TODO since the backend is not ready yet, we use this bypass to check the SetupLoaderView
   const [isSetupStep, setShowLastStep] = useState(false)
@@ -93,14 +107,19 @@ const WaitStep = (props) => {
       </Header>
 
       {openedServer.connect_command &&
-      (!isSetupStep // TODO: change to isConnected when backend is done
+      (!isSetupStep
         ? (
           <CommandView
             connectionCommand={openedServer.connect_command}
           />
         )
         : (
-          <SetupLoaderView onSuccessClick={handleSuccessClick} />
+          <SetupLoaderView
+            onSuccessClick={handleSuccessClick}
+            step={get(openedServer, 'actions[0].step', null)}
+            maxSteps={get(openedServer, 'actions[0].maxSteps', null)}
+            message={messages[0]}
+          />
         )
       )}
 

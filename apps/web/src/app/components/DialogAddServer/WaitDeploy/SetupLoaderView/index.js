@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import { buildStyles } from 'react-circular-progressbar'
 
@@ -15,30 +15,11 @@ import {
   CircularProgressBar,
 } from './styled'
 
-const listStates = [
-  'Setting up server...',
-  'Setting php + nginx...',
-  'Setting databases...',
-  'Setting ssh keys...',
-  'Finishing...',
-  'Finished!',
-]
-
-const WaitStep = ({ onSuccessClick }) => {
-  const [setupState, setSetupState] = useState(null) // TODO remove when backend is done
-  const percentage = ((setupState !== null ? setupState + 1 : 0) / listStates.length) * 100
-
-  useEffect(() => {
-    setupState === null && listStates
-      .map((_, i) => setTimeout(
-        () => setSetupState(i),
-        (i + 1) * 1000)
-      )
-  }, [])
+const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
+  const percentage = (step / maxSteps) * 100
 
   return (
     <>
-      {/* // TODO: Replace to server setup loader */}
       <ProgressBarContainer>
         <CircularProgressBar
           value={percentage}
@@ -58,7 +39,7 @@ const WaitStep = ({ onSuccessClick }) => {
 
         <Img
           alt='Waiting...'
-          src={setupState + 1 === listStates.length
+          src={step === maxSteps
             ? DoneGif
             : bodyImage
           }
@@ -66,13 +47,13 @@ const WaitStep = ({ onSuccessClick }) => {
       </ProgressBarContainer>
 
       <SubText>
-        {setupState == null
+        {message == null
           ? 'Please wait, your project will take off in a few moments...'
-          : listStates[setupState]
+          : message
         }
       </SubText>
 
-      {setupState + 1 === listStates.length &&
+      {step === maxSteps &&
         <Grid container spacing={2}>
           <Button onClick={onSuccessClick}>
             Success
@@ -84,6 +65,9 @@ const WaitStep = ({ onSuccessClick }) => {
 
 WaitStep.propTypes = {
   onSuccessClick: PropTypes.func,
+  step: PropTypes.number,
+  maxSteps: PropTypes.number,
+  message: PropTypes.string,
 }
 
 export default WaitStep
