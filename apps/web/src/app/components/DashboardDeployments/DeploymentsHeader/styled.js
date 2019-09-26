@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 import Grid from '@material-ui/core/Grid'
 
 import Icon from 'app/components/core/icons/Github'
@@ -6,22 +6,45 @@ import CoreText from 'app/components/core/Text'
 import CoreButton from 'app/components/core/Button'
 import { getPropsBackground, getColor } from 'app/helpers/theme'
 
+const slide = props => {
+  return keyframes`
+    from {
+      margin-left: ${((props.step - 1) / props.maxSteps) * 100}%;
+    }
+    to {
+      margin-left: ${((props.step) / props.maxSteps) * 100}%;
+    }
+  `
+}
 export const ContainerGrid = styled(Grid)`
   width: 100%;
   display: flex;
   flex: 1;
-  justify-content: space-between;
   align-items: center;
-  padding: 0.6em 1em;
   max-height: 120px;
-  box-shadow: inset 0px -4px 10px -8px;
+  box-shadow: ${props => props.isLoading && 'inset 0px -4px 10px -8px'};
+  z-index: 1;
   
-  background-color: ${props => props.isLoading ? getColor('primary') : 'white'};
+  background-color: ${props => props.isLoading ? '#a099fe' : 'white'};
+  position: relative;
+
+  .AbsoluteDiv {
+    position: absolute;
+    z-index: 3;
+  }
 
   .LeftDiv {
+    float: left;
+    align-items: center;
+    padding: 0.6em 1em;
+    z-index: 3;
+    color: ${props => props.isLoading ? 'white' : 'black'};
     display: flex;
     flex: 1;
-    align-items: center;
+  }
+  .RightDiv {
+    padding: 0.6em 1em;
+    float: right;
   }
 `
 
@@ -41,5 +64,28 @@ export const GithubIcon = styled(Icon)`
   padding: 5px;
   width: 3em !important;
   margin-right: 1em;
-  background-color: white
+  background-color: white;
+`
+
+export const AnimationDiv = styled.div`
+  background-color: ${getColor('primary')};
+  display: flex;
+  flex: 1;
+  align-items: center;
+  text-align: left;
+  height: 100%;
+  z-index: 2;
+  box-shadow: 'inset 0px -4px 10px -8px';
+  animation: ${slide} 1s ease-in-out forwards;
+
+  img {
+    height: 100%;
+    z-index: 2;
+    color: ${getColor('primary')};
+  }
+`
+export const ColoredDiv = styled.div`
+  color: ${getColor('background')};
+  background-color: ${getColor('background')};
+  width: 100%;
 `
