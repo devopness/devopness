@@ -25,8 +25,7 @@ const WaitStep = (props) => {
   const { openedProject } = useProjects()
 
   const isConnected = (
-    openedServer.connection_status &&
-    openedServer.connection_status !== '?'
+    openedServer.actions.current_step !== null
   )
 
   // TODO since the backend is not ready yet, we use this bypass to check the SetupLoaderView
@@ -72,6 +71,13 @@ const WaitStep = (props) => {
     }
   }, [openedServer.connect_command])
 
+  // Go to next step
+  useEffect(() => {
+    if (openedServer.actions.setup_status === 'pending') {
+      handleGoLastStep()
+    }
+  }, [openedServer.actions.setup_status])
+
   return (
     <Step {...props}>
       <DialogServerCreated
@@ -86,11 +92,11 @@ const WaitStep = (props) => {
           : ' It\'s coming!'}
       </Header>
 
-      {openedServer.connect_command && (!isSetupStep // TODO: change to isConnected when backend is done
+      {openedServer.connect_command &&
+      (!isSetupStep // TODO: change to isConnected when backend is done
         ? (
           <CommandView
             connectionCommand={openedServer.connect_command}
-            goToLastStep={handleGoLastStep}
           />
         )
         : (
