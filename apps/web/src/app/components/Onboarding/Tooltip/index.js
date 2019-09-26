@@ -19,12 +19,13 @@ const Tooltip = ({
 }) => {
   const { openedProject } = useProjects()
   const profile = useProfile()
-  const hasTitle = openedProject && openedProject.isNameValid
-  const firstStep = index === 0
 
-  const shouldShowNextButton = (
-    step.canSkip || (firstStep && hasTitle)
-  )
+  const isLastStep = index === 2 // TODO: check if (index === steps.length - 1)
+  const canGoNext = step.validate(openedProject)
+
+  const handleClick = isLastStep
+    ? profile.setOnboardingFinished
+    : primaryProps.onClick
 
   return (
     <div {...tooltipProps}>
@@ -34,15 +35,23 @@ const Tooltip = ({
         </p>
       </MessageCard>
 
-      {shouldShowNextButton && (
+      {step.canSkip && !canGoNext && (
         <Button
           {...primaryProps}
-          variant={step.buttomVariant}
           color='white'
-          outlined={step.buttomVariant === 'outlined'}
-          onClick={index === 2 ? profile.setOnboardingFinished : primaryProps.onClick}
+          variant='outlined'
         >
-          {step.buttomText}
+          Skip
+        </Button>
+      )}
+
+      {canGoNext && (
+        <Button
+          {...primaryProps}
+          color='white'
+          onClick={handleClick}
+        >
+          {step.buttonText}
         </Button>
       )}
     </div>

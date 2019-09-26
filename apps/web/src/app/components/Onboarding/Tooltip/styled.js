@@ -7,7 +7,9 @@ export const Button = styled(CoreButton)`
   float: right;
   min-width: unset;
   margin-top: 10px;
-  background-color: ${props => props.outlined ? 'transparent' : getColor('primary')}
+  background-color: ${props => props.variant === 'outlined'
+    ? 'transparent'
+    : getColor('primary')}
 `
 
 export const MessageCard = styled.div`

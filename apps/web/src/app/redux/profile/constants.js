@@ -2,32 +2,33 @@ import { createAction } from 'app/helpers/redux'
 
 const duckNamePrefix = 'PROFILE'
 
-export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 export const STEPS = [
   {
     target: '#project-title',
+    content: "Let's style your project by typing it's name first!",
+    buttonText: 'Next',
     disableBeacon: true,
-    content: 'Let\'s style your project by typing it\'s name first!',
-    buttomText: 'Next',
-    buttomVariant: 'contained',
+    validate: project => project.isNameValid,
   },
   {
     target: '#project-logo',
-    canSkip: true,
-    disableBeacon: true,
     content: 'If you have a logo, please, enter here.',
-    buttomText: 'Skip',
-    buttomVariant: 'outlined',
+    buttonText: 'Next',
+    disableBeacon: true,
+    canSkip: true,
+    validate: project => project.logo_url || project.logo_image,
   },
   {
     target: '#project-server',
-    disableBeacon: true,
-    canSkip: true,
     content: 'Now is time for you to create your digital machine.',
-    buttomText: 'Finish Onboarding',
-    buttomVariant: 'outlined',
+    buttonText: 'Finish Onboarding',
+    disableBeacon: true,
+    canSkip: false,
+    validate: () => true,
   },
 ]
+
+export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 
 // Redux Types
 export const FETCH_PROFILE = `${duckNamePrefix}/FETCH_PROFILE`
