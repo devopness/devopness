@@ -16,22 +16,21 @@ const DialogContainer = ({ stage, onDeployClick, ...restProps }) => {
   return (
     <ContainerGrid {...restProps}>
       {/* TODO: use grid to better mobile */}
-      <div className='AbsoluteDiv'>
-        <div className='LeftDiv'>
-          <GithubIcon />
-          <Text color='secondary' variant='h6'>
+      <div className='LeftDiv'>
+        <GithubIcon />
+        <Text color='secondary' variant='h6'>
             plantaz/devopness
-            <Text color='secondary'>
+          <Text color='secondary'>
               Branch MASTER
-            </Text>
           </Text>
-        </div>
+        </Text>
+      </div>
 
-        <div className='RightDiv'>
-          <Button onClick={!restProps.isLoading ? onDeployClick : addStep}>
-              Deploy
-          </Button>
-        </div>
+      <div className='RightDiv'>
+        <Button onClick={!restProps.isLoading ? onDeployClick : addStep}>
+          {/* TODO remove when connected to backend, this buttom needs to disapear when isLoading === true */}
+          {!restProps.isLoading ? 'Deploy' : 'Next Step'}
+        </Button>
       </div>
 
       { restProps.isLoading &&

@@ -28,11 +28,6 @@ export const ContainerGrid = styled(Grid)`
   background-color: ${props => props.isLoading ? '#a099fe' : 'white'};
   position: relative;
 
-  .AbsoluteDiv {
-    position: absolute;
-    z-index: 3;
-  }
-
   .LeftDiv {
     float: left;
     align-items: center;
@@ -45,6 +40,7 @@ export const ContainerGrid = styled(Grid)`
   .RightDiv {
     padding: 0.6em 1em;
     float: right;
+    z-index: 1;
   }
 `
 
@@ -69,14 +65,16 @@ export const GithubIcon = styled(Icon)`
 
 export const AnimationDiv = styled.div`
   background-color: ${getColor('primary')};
+  position: absolute;
   display: flex;
   flex: 1;
   align-items: center;
   text-align: left;
   height: 100%;
-  z-index: 2;
   box-shadow: 'inset 0px -4px 10px -8px';
   animation: ${slide} 1s ease-in-out forwards;
+  left: 0;
+  right: 0;
 
   img {
     height: 100%;
