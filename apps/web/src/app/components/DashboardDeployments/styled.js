@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-
+import { mediaQueryUpTo } from 'app/helpers/theme'
 export const BodyContainer = styled.div`
   width: 100%;
   display: flex;
@@ -15,6 +15,8 @@ export const TableContainer = styled.div`
   flex: 1;
 
   & > table {
+    ${mediaQueryUpTo('xSmall', `
     min-width: 1000px;
+  `)}
   }
 `
