@@ -20,7 +20,8 @@ export const initialState = {
     name: null,
     logo_url: null,
     logo_image: null,
-    type: 'php-laravel'
+    type: 'php-laravel',
+    isNameValid: false,
   },
   projectsList: null,
   loading: {
@@ -72,7 +73,10 @@ export default (state = initialState, action) => {
         ...state,
         projectsList: action.payload,
         selectedProject,
-        openedProject,
+        openedProject: {
+          ...openedProject,
+          isNameValid: Boolean(action.payload.length),
+        },
         // TODO put loader
         loading: { projectsList: false },
       }
@@ -108,7 +112,8 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          ...action.payload
+          ...action.payload,
+          isNameValid: true
         },
         projectsList: upsertListItem(action.payload, state),
       }

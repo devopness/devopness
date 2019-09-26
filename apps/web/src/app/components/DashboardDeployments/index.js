@@ -20,6 +20,13 @@ const DashboardDeployments = () => {
   const { deployments, addDeployments } = useDeployments()
   const { data } = deployments
 
+  const noStateMessage = (
+    <span>
+      Before starting your project, you must <br />
+      connect your code
+    </span>
+  )
+
   const onDeployClick = () => {
     toggleModal()
   }
@@ -69,7 +76,7 @@ const DashboardDeployments = () => {
           )
           : (
             <NoState src={coloredLogo}
-              text={['Before starting your project, you must', <br />, 'connect your code']}
+              text={noStateMessage}
               buttonText='Connect to a Github'
               handleClick={toggleIsAddingDeploymentAccount}
             />

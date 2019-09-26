@@ -2,6 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import { useProjects } from 'app/redux/projects'
+import { useProfile } from 'app/redux/profile'
 
 import {
   Button,
@@ -17,13 +18,14 @@ const Tooltip = ({
   ...props
 }) => {
   const { openedProject } = useProjects()
-  const hasTitle = openedProject && openedProject.name
-  const shouldShowNextButton = (
-    index !== 2 && (
-      step.canSkip ||
-      (index === 0 && hasTitle)
-    )
-  )
+  const profile = useProfile()
+
+  const isLastStep = index === 2 // TODO: check if (index === steps.length - 1)
+  const canGoNext = step.validate(openedProject)
+
+  const handleClick = isLastStep
+    ? profile.setOnboardingFinished
+    : primaryProps.onClick
 
   return (
     <div {...tooltipProps}>
@@ -33,9 +35,23 @@ const Tooltip = ({
         </p>
       </MessageCard>
 
-      {shouldShowNextButton && (
-        <Button {...primaryProps} variant='text' color='white'>
-          Next
+      {step.canSkip && !canGoNext && (
+        <Button
+          {...primaryProps}
+          color='white'
+          variant='outlined'
+        >
+          Skip
+        </Button>
+      )}
+
+      {canGoNext && (
+        <Button
+          {...primaryProps}
+          color='white'
+          onClick={handleClick}
+        >
+          {step.buttonText}
         </Button>
       )}
     </div>
