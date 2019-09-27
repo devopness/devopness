@@ -102,8 +102,8 @@ export default {
     { method: 'POST', body },
     ...others
   ),
-  getActions: (actionId, ...others) => apiRequest(
-    `/actions/${actionId}`,
+  getActions: (...others) => apiRequest(
+    `/actions`,
     {},
     ...others
   ),
