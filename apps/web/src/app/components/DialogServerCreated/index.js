@@ -2,8 +2,10 @@ import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { Animated } from 'react-animated-css'
 
-import imagePlaceholder from 'assets/images/box_logo.png'
 import DevopnessSignature from 'app/components/core/DevopnessSignature'
+import { useServers } from 'app/redux/servers'
+
+import imagePlaceholder from 'assets/images/box_logo.png'
 
 import {
   Dialog,
@@ -15,16 +17,16 @@ import {
   Footer,
 } from './styled'
 
-import { VIDEOS, LANDING_PAGE_URL } from './constants'
+import { VIDEOS } from './constants'
 
 const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
-
+  const { openedServer } = useServers()
   const handleNextVideo = () => {
     (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
   }
 
-  const handleClick = () => window.open(LANDING_PAGE_URL, '_blank')
+  const handleClick = () => window.open(`https://${openedServer.ip_address}`, '_blank')
 
   const animate = (animation, delay, component) => (
     <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex !== 0} animationInDelay={delay}>
