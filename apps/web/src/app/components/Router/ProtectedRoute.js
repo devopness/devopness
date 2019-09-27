@@ -11,6 +11,7 @@ import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
+import { useActions } from 'app/redux/actions'
 
 const ProtectedRoute = ({
   path,
@@ -22,6 +23,7 @@ const ProtectedRoute = ({
   const projects = useProjects()
   const sshKeys = useSSHKeys()
   const deployments = useDeployments()
+  const actions = useActions()
 
   if (!isLogged) {
     return <Redirect to={authPath} />
@@ -30,6 +32,11 @@ const ProtectedRoute = ({
   useEffect(() => {
     profile.fetchProfile()
     projects.fetchProjectsList()
+    actions.startPolling()
+
+    return () => {
+      actions.stopPolling()
+    }
   }, [])
 
   useEffect(() => {
