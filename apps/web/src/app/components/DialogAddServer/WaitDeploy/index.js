@@ -25,25 +25,10 @@ const WaitStep = (props) => {
   } = useServers()
   const { openedProject } = useProjects()
 
-  const isConnected = (
-    openedServer.actions.current_step !== null
-  )
+  const getOpenedServerObject = get(openedServer, `actions[0]`, null)
 
-  const messages = [
-    '1',
-    '2',
-    '3',
-    '4',
-    '5',
-    '6',
-    '7',
-    '8',
-    '9',
-    '10',
-  ]
-
-  // TODO since the backend is not ready yet, we use this bypass to check the SetupLoaderView
   const [isSetupStep, setShowLastStep] = useState(false)
+
   const handleGoLastStep = () => {
     setShowLastStep(true)
   }
@@ -62,7 +47,7 @@ const WaitStep = (props) => {
   // Pooling status
   useEffect(() => {
     const shouldStartPooling = (
-      !isConnected &&
+      !getOpenedServerObject.step &&
       !isPooling &&
       openedServer.id
     )
@@ -87,10 +72,10 @@ const WaitStep = (props) => {
 
   // Go to next step
   useEffect(() => {
-    if (openedServer.actions.setup_status === 'pending') {
+    if (getOpenedServerObject.current_step === 1) {
       handleGoLastStep()
     }
-  }, [openedServer.actions.setup_status])
+  }, [openedServer.actions[0].current_step])
 
   return (
     <Step {...props}>
@@ -116,9 +101,9 @@ const WaitStep = (props) => {
         : (
           <SetupLoaderView
             onSuccessClick={handleSuccessClick}
-            step={get(openedServer, 'actions[0].step', null)}
-            maxSteps={get(openedServer, 'actions[0].maxSteps', null)}
-            message={messages[0]}
+            step={getOpenedServerObject.current_step}
+            maxSteps={getOpenedServerObject.total_steps}
+            message={getOpenedServerObject.current_step_message}
           />
         )
       )}

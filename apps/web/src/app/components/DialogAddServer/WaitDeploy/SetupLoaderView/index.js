@@ -16,8 +16,7 @@ import {
 } from './styled'
 
 const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
-  const percentage = (step / maxSteps) * 100
-
+  const percentage = (step && maxSteps) ? (step / maxSteps) * 100 : 0
   return (
     <>
       <ProgressBarContainer>
@@ -39,7 +38,7 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
 
         <Img
           alt='Waiting...'
-          src={step === maxSteps
+          src={step && maxSteps && (step === maxSteps)
             ? DoneGif
             : bodyImage
           }
@@ -53,7 +52,7 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
         }
       </SubText>
 
-      {step === maxSteps &&
+      {step && maxSteps && (step === maxSteps) &&
         <Grid container spacing={2}>
           <Button onClick={onSuccessClick}>
             Success
