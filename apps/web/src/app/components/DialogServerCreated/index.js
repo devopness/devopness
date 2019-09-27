@@ -27,7 +27,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
   const handleClick = () => window.open(LANDING_PAGE_URL, '_blank')
 
   const animate = (animation, delay, component) => (
-    <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex} animationInDelay={delay}>
+    <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex !== 0} animationInDelay={delay}>
       {component}
     </Animated>
 
@@ -93,7 +93,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
 DialogContainer.propTypes = {
   modalIsVisible: PropTypes.bool.isRequired,
   handleClose: PropTypes.func.isRequired,
-  userLogo: PropTypes.string.isRequired,
+  userLogo: PropTypes.string,
 }
 
 export default DialogContainer
