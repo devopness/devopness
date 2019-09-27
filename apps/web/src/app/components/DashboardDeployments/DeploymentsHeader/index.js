@@ -6,7 +6,7 @@ import { ContainerGrid, Text, GithubIcon, Button, AnimationDiv } from './styled'
 import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DialogContainer = ({ stage, onDeployClick, ...restProps }) => {
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState(0)
   const [maxSteps] = useState(5)
 
   const addStep = () => (
