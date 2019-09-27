@@ -7,7 +7,7 @@ import Loader from 'app/components/core/Loader'
 
 import { useNotifications } from 'app/hooks/notification'
 
-const CommandView = ({ connectionCommand, goToLastStep }) => {
+const CommandView = ({ connectionCommand }) => {
   const { notifySuccess, notifyError } = useNotifications()
 
   return (
@@ -31,14 +31,12 @@ const CommandView = ({ connectionCommand, goToLastStep }) => {
       <Loader
         variant='bar'
         text='Waiting connection...'
-        onClick={goToLastStep}
       />
     </>
   )
 }
 
 CommandView.propTypes = {
-  goToLastStep: PropTypes.func,
   connectionCommand: PropTypes.string,
 }
 

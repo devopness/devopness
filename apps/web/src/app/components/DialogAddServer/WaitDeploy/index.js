@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
+import get from 'lodash/get'
 
 import Loader from 'app/components/core/Loader'
 import DialogServerCreated from 'app/components/DialogServerCreated'
@@ -24,13 +25,10 @@ const WaitStep = (props) => {
   } = useServers()
   const { openedProject } = useProjects()
 
-  const isConnected = (
-    openedServer.connection_status &&
-    openedServer.connection_status !== '?'
-  )
+  const getOpenedServerObject = get(openedServer, `actions[0]`, null)
 
-  // TODO since the backend is not ready yet, we use this bypass to check the SetupLoaderView
   const [isSetupStep, setShowLastStep] = useState(false)
+
   const handleGoLastStep = () => {
     setShowLastStep(true)
   }
@@ -49,7 +47,7 @@ const WaitStep = (props) => {
   // Pooling status
   useEffect(() => {
     const shouldStartPooling = (
-      !isConnected &&
+      !getOpenedServerObject.step &&
       !isPooling &&
       openedServer.id
     )
@@ -72,6 +70,13 @@ const WaitStep = (props) => {
     }
   }, [openedServer.connect_command])
 
+  // Go to next step
+  useEffect(() => {
+    if (getOpenedServerObject.current_step === 1) {
+      handleGoLastStep()
+    }
+  }, [openedServer.actions[0].current_step])
+
   return (
     <Step {...props}>
       <DialogServerCreated
@@ -86,15 +91,20 @@ const WaitStep = (props) => {
           : ' It\'s coming!'}
       </Header>
 
-      {openedServer.connect_command && (!isSetupStep // TODO: change to isConnected when backend is done
+      {openedServer.connect_command &&
+      (!isSetupStep
         ? (
           <CommandView
             connectionCommand={openedServer.connect_command}
-            goToLastStep={handleGoLastStep}
           />
         )
         : (
-          <SetupLoaderView onSuccessClick={handleSuccessClick} />
+          <SetupLoaderView
+            onSuccessClick={handleSuccessClick}
+            step={getOpenedServerObject.current_step}
+            maxSteps={getOpenedServerObject.total_steps}
+            message={getOpenedServerObject.current_step_message}
+          />
         )
       )}
 
