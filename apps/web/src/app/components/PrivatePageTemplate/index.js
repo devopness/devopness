@@ -12,6 +12,8 @@ import { useProjects } from 'app/redux/projects'
 import { CardContainer } from './styled'
 import PopoverMenu from './PopoverMenu'
 
+import Avatar from 'assets/images/wolf_avatar.svg'
+
 const PrivatePageTemplate = ({ children }) => {
   const projects = useProjects()
   return (
@@ -21,7 +23,7 @@ const PrivatePageTemplate = ({ children }) => {
         <Grid className='navbar' item xs={12}>
           <Menu
             leftSide={<Logo />}
-            rightSide={<PopoverMenu avatar='https://avatars1.githubusercontent.com/u/4452113?s=460&v=4' />}
+            rightSide={<PopoverMenu avatar={Avatar} />}
           />
         </Grid>
 
