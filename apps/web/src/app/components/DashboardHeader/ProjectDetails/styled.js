@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import MuiGrid from '@material-ui/core/Grid'
-// import MuiInput from '@material-ui/core/Input'
 
+import CoreButton from 'app/components/core/Button'
 import { getPropsBackground, getPropsColor, getFont } from 'app/helpers/theme'
 
 export const Input = styled.input`
@@ -81,9 +81,8 @@ export const GridContainer = styled(MuiGrid)`
     background-color: ${getPropsColor('primary')};
     color: ${getPropsBackground('white')};
   }
-
-  button {
-    margin: 0 auto;
-    width: 100%;
-  }
+`
+export const Button = styled(CoreButton)`
+  margin: 0 auto;
+  width: 100%;
 `
