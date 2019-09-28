@@ -7,7 +7,7 @@ import { getColor, getFont } from 'app/helpers/theme'
 
 export const Step = styled(CoreStep)`
   text-align: center;
-  padding: 20px 100px 10px;
+  margin: 2em 4em 1em;
 
   & img {
     width: 50%;
