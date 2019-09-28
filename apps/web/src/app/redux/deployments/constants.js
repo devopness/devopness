@@ -1,31 +1,25 @@
-import sample from 'lodash/sample'
 import { createAction } from 'app/helpers/redux'
+import moment from 'moment'
 
-const RUNNING_STATUS = 'running'
-const SUCCESS_STATUS = 'success'
-const ERROR_STATUS = 'error'
+export const RUNNING_STATUS = 'running'
+export const SUCCESS_STATUS = 'success'
+export const ERROR_STATUS = 'error'
 
 const genRandDate = () =>
   (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
 
-const genRandStatus = () =>
-  sample([RUNNING_STATUS, SUCCESS_STATUS, ERROR_STATUS], 1)
-
 let lastId = 0
 export const generateNewEntry = ({ payload }) => {
-  const status = genRandStatus()
-  const highlight = status === RUNNING_STATUS
   const commit = payload.data
-
   lastId += 1
 
   return {
     id: lastId,
-    execution: genRandDate(),
+    status: RUNNING_STATUS,
+    execution: moment(),
     time: genRandDate(),
+    highlight: true,
     commit,
-    status,
-    highlight,
   }
 }
 
@@ -52,3 +46,7 @@ export const addDeploymentsDone = createAction(ADD_DEPLOYMENTS_DONE)
 export const addDeploymentsError = createAction(ADD_DEPLOYMENTS_ERROR)
 
 export const resetDeploymentsError = createAction(RESET_DEPLOYMENTS_ERROR)
+
+// FIXME: remove
+export const UPDATE_DEPLOYMENT = `${duckNamePrefix}/UPDATE_DEPLOYMENT`
+export const updateDeployment = createAction(UPDATE_DEPLOYMENT)
