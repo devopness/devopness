@@ -20,10 +20,10 @@ const slide = props => {
 const fadeInBackground = props => {
   return keyframes`
     from {
-      background-color:white;
+      background-color: ${props.isLoading ? getColor('primary') : 'white'};
     }
     to {
-      background-color:${getColor('primary')};
+      background-color: ${!props.isLoading ? getColor('primary') : 'white'};
     }
   `
 }
@@ -36,7 +36,7 @@ export const ContainerGrid = styled(Grid)`
   max-height: 120px;
   box-shadow: inset 0px -4px 10px -8px;
   z-index: 1;
-  
+
   background-color: ${props => props.isLoading ? '#a099fe' : 'white'};
   position: relative;
 
@@ -85,7 +85,7 @@ export const AnimationDiv = styled.div`
   height: 100%;
   box-shadow: 'inset 0px -4px 10px -8px';
   animation: ${slide} 1s ease-in-out forwards,
-  ${fadeInBackground} .5s ease-in-out forwards;
+  ${fadeInBackground} .8s ease-in-out forwards;
   left: 0;
   right: 0;
 

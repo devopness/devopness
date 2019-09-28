@@ -62,6 +62,21 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.UPDATE_DEPLOYMENT:
+      return {
+        deployments: {
+          ...state.deployments,
+          data: state.deployments.data
+            .map((value, i) => i === action.payload.index
+              ? {
+                ...value,
+                ...action.payload.data
+              }
+              : value
+            ),
+        }
+      }
+
     default:
       return state
   }
