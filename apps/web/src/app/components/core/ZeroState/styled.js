@@ -8,7 +8,7 @@ export const NoStateText = styled(CoreText)`
         padding: 20px 40px;
     }
 `
-
+// TODO ref me plsss | Turn into styled components|
 export const NoStateContainer = styled.div`
     margin: 20px auto;
 
@@ -36,7 +36,7 @@ export const NoStateContainer = styled.div`
         z-index:1;
     }
     .bgImg {
-        position: absolute;
+        padding: 2em;
         height: 100%;
     }
 `
