@@ -2,50 +2,41 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import * as actions from './constants'
+import * as constants from './constants'
 
 export const initialState = {
-  actions: {
-    data: null,
-    error: null,
-    loading: true,
-  },
+  actions: [],
+  errors: [],
+  isPolling: false,
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.FETCH_ACTIONS:
+    case constants.SET_ACTION_LIST:
       return {
-        actions: {
-          ...state.actions,
-          loading: true,
-        }
+        ...state,
+        actions: action.payload
       }
 
-    case actions.FETCH_ACTIONS_ERROR:
+    case constants.SET_ERROR_LIST:
       return {
-        actions: {
-          ...state.actions,
-          error: action.payload,
-          loading: false,
-        }
+        ...state,
+        errors: [
+          ...state.errors,
+          action.payload,
+        ]
       }
 
-    case actions.FETCH_ACTIONS_DONE:
+    case constants.START_POLLING:
       return {
-        actions: {
-          ...state.actions,
-          data: action.payload,
-          loading: false,
-        }
+        ...state,
+        isPooling: true,
       }
 
-    case actions.RESET_ACTIONS_ERROR:
+    case constants.STOP_POLLING:
       return {
-        actions: {
-          ...state.actions,
-          error: null,
-        }
+        ...state,
+        isPooling: true,
       }
 
     default:
