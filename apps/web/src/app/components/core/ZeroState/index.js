@@ -3,7 +3,9 @@ import PropTypes from 'prop-types'
 
 import Button from 'app/components/core/Button'
 
-import { NoStateContainer, NoStateText as Text } from './styled'
+import Circle from 'assets/images/circle.svg'
+
+import { NoStateContainer, NoStateText as Text, ContentContainer } from './styled'
 
 const NoState = ({
   src,
@@ -14,15 +16,18 @@ const NoState = ({
   return (
     <NoStateContainer>
       <div>
-        <img src={src} alt={text} />
+        <img src={Circle} alt='Background' className='bgImg' />
+        <ContentContainer>
+          <img src={src} alt={text} className='srcImg' />
 
-        <Text color='secondary'>{text}</Text>
+          <Text color='secondary'>{text}</Text>
 
-        {buttonText &&
+          {buttonText &&
           <Button onClick={handleClick}>
             {buttonText}
           </Button>
-        }
+          }
+        </ContentContainer>
       </div>
     </NoStateContainer>
   )

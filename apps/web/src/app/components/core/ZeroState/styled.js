@@ -1,7 +1,6 @@
 
 import styled from 'styled-components'
 
-import { getPropsBackground } from 'app/helpers/theme'
 import CoreText from 'app/components/core/Text'
 
 export const NoStateText = styled(CoreText)`
@@ -12,9 +11,6 @@ export const NoStateText = styled(CoreText)`
 
 export const NoStateContainer = styled.div`
     margin: 20px auto;
-    border-radius: 50%;
-    background-color: ${getPropsBackground()};
-    border: 2px solid ${getPropsBackground('stroke')};
 
     width: 50%;
     padding-bottom: 50%;
@@ -34,4 +30,16 @@ export const NoStateContainer = styled.div`
         justify-content: center;
         flex-direction: column;
     }
+
+    .srcImg {
+        position: relative;
+        z-index:1;
+    }
+    .bgImg {
+        position: absolute;
+        height: 100%;
+    }
+`
+export const ContentContainer = styled.div`
+    position: relative;
 `
