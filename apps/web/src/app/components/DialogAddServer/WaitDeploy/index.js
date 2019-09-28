@@ -32,7 +32,6 @@ const WaitStep = (props) => {
   const handleGoLastStep = () => {
     setShowLastStep(true)
   }
-
   const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
 
   const handleSuccessClick = () => {
@@ -72,10 +71,9 @@ const WaitStep = (props) => {
 
   // Go to next step
   useEffect(() => {
-    if (getOpenedServerObject.current_step === 1) {
+    getOpenedServerObject.current_step &&
       handleGoLastStep()
-    }
-  }, [openedServer.actions[0].current_step])
+  }, [getOpenedServerObject.current_step])
 
   return (
     <Step {...props}>
