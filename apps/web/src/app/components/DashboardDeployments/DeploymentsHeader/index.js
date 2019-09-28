@@ -8,8 +8,6 @@ import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
   const { step, maxSteps, isLoading } = deployMock()
-  // eslint-disable-next-line no-debugger
-  // debugger
 
   return (
     <ContainerGrid isLoading={isLoading} {...restProps}>
@@ -24,20 +22,22 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
         </Text>
       </div>
 
-      {!isLoading && <div className='RightDiv'>
-        <Button onClick={onDeployClick}>
-          Deploy
-        </Button>
-      </div>}
+      {!isLoading && (
+        <div className='RightDiv'>
+          <Button onClick={onDeployClick}>
+            Deploy
+          </Button>
+        </div>
+      )}
 
-      {isLoading &&
+      {isLoading && (
         <AnimationDiv step={step} maxSteps={maxSteps}>
           <img
             src={LoadingImage}
             alt='Loader'
           />
         </AnimationDiv>
-      }
+      )}
     </ContainerGrid>
   )
 }
