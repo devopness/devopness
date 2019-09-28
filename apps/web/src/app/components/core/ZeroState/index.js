@@ -18,9 +18,11 @@ const NoState = ({
 
         <Text color='secondary'>{text}</Text>
 
-        <Button onClick={handleClick}>
-          {buttonText}
-        </Button>
+        {buttonText &&
+          <Button onClick={handleClick}>
+            {buttonText}
+          </Button>
+        }
       </div>
     </NoStateContainer>
   )
@@ -33,8 +35,8 @@ NoState.propTypes = {
     PropTypes.array,
     PropTypes.object,
   ]).isRequired,
-  buttonText: PropTypes.string.isRequired,
-  handleClick: PropTypes.func.isRequired,
+  buttonText: PropTypes.string,
+  handleClick: PropTypes.func,
 }
 
 export default NoState
