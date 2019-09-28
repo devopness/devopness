@@ -5,6 +5,7 @@ import { useNotificationWithEffect } from 'app/hooks/notification'
 import {
   createServer,
   createServerError,
+  fetchServers,
   getConnectionCommand,
   getConnectionCommandError,
   startStatusPooling,
@@ -33,6 +34,7 @@ export const useServers = () => {
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
     startStatusPooling: data => dispatch(startStatusPooling(data)),
     stopStatusPooling: data => dispatch(stopStatusPooling(data)),
+    fetchServers: data => dispatch(fetchServers(data)),
   }
 
   useNotificationWithEffect(() => actions.createServerError(null), state.createServerReq.error)

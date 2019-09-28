@@ -30,9 +30,12 @@ import {
   createServerError,
   getConnectionCommandDone,
   getConnectionCommandError,
+  fetchServersDone,
+  fetchServersError,
 
   // Types
   CREATE_SERVER,
+  FETCH_SERVERS,
   GET_CONNECTION_COMMAND,
   START_STATUS_POOLING,
   STOP_STATUS_POOLING,
@@ -88,6 +91,19 @@ export const createServer = action$ => action$.pipe(
   )
 )
 
+export const getServers = action$ => action$.pipe(
+  ofType(FETCH_SERVERS),
+  tap(console.log),
+  debounceTime(300),
+  map(action => action.payload),
+  mergeMap(body =>
+    api.getServers(
+      fetchServersDone,
+      fetchServersError,
+    )
+  )
+)
+
 export const getServerCommand = action$ => action$.pipe(
   ofType(GET_CONNECTION_COMMAND),
   tap(console.log),
@@ -106,4 +122,5 @@ export default combineEpics(
   createServer,
   getServerCommand,
   poolingServerStatus,
+  getServers,
 )

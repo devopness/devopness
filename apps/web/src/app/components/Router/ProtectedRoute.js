@@ -9,6 +9,7 @@ import Loader from 'app/components/core/Loader'
 import { useAuth } from 'app/redux/auth'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
+import { useServers } from 'app/redux/servers'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
@@ -24,6 +25,7 @@ const ProtectedRoute = ({
   const sshKeys = useSSHKeys()
   const deployments = useDeployments()
   const actions = useActions()
+  const servers = useServers()
 
   if (!isLogged) {
     return <Redirect to={authPath} />
@@ -32,6 +34,7 @@ const ProtectedRoute = ({
   useEffect(() => {
     profile.fetchProfile()
     projects.fetchProjectsList()
+    servers.fetchServers()
     actions.startPolling()
 
     return () => {

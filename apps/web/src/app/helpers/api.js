@@ -62,6 +62,11 @@ export default {
     { method: 'POST', body },
     ...others
   ),
+  getServers: (...others) => apiRequest(
+    `/servers`,
+    {},
+    ...others
+  ),
   getServerPendingCommands: (body, ...others) => apiRequest(
     `/servers/${body.id}/commands`,
     {},
