@@ -8,7 +8,7 @@ import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid, Input, Button } from './styled'
+import { GridContainer, Grid, Input, Button, IndicatorCircle } from './styled'
 
 const ProjectDetails = () => {
   const { openedServer } = useServers()
@@ -27,8 +27,9 @@ const ProjectDetails = () => {
     window.open(`https://${openedServer.ip_address}`, '_blank')
   }
   const { notifyResponseErrors } = useNotifications()
-  const statusName = openedProject.name ? 'on' : 'off'
   const serverIsActive = openedServer.ip_address
+  const hasTitle = openedProject && openedProject.isNameValid
+
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
   const handleChange = event => {
@@ -105,9 +106,10 @@ const ProjectDetails = () => {
         <div className='title'>
           <div>
             <div id='project-title' onClick={toggleTitleEditing}>
-              <div className={`state ${statusName}`}>
-                {statusName}
-              </div>
+
+              <IndicatorCircle statusName={hasTitle}>
+                {hasTitle ? 'ON' : 'OFF'}
+              </IndicatorCircle>
 
               <Input
                 type='text'
