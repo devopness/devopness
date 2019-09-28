@@ -30,7 +30,7 @@ const ConfirmationStep = (props) => {
 
       <img src={!hasGifEnded ? startGif : endGif} alt='Select DB Manager' />
 
-      <Grid container spacing={2}>
+      <Grid container className='MuiGrid-direction-xs-column-reverse' spacing={2}>
         {createServerReq.loading
           ? (
             <Grid item xs={12}>
@@ -41,13 +41,13 @@ const ConfirmationStep = (props) => {
           )
           : (
             <>
-              <Grid item xs={6}>
+              <Grid item xs={12} sm={6}>
                 <Button variant='outlined' onClick={props.handleClose}>
                   No
                 </Button>
               </Grid>
 
-              <Grid item xs={6}>
+              <Grid item xs={12} sm={6}>
                 <Button onClick={handleClick} disabled={createServerReq.loading || createServerReq.error}>
                   Yes
                 </Button>
@@ -55,7 +55,7 @@ const ConfirmationStep = (props) => {
             </>
           )}
       </Grid>
-    </Step>
+    </Step >
   )
 }
 

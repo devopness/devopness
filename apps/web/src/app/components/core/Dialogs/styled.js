@@ -27,7 +27,7 @@ export const Header = styled.div`
 `
 
 export const Body = styled.div`
-  min-width: 420px;
+  min-width: 360px;
   overflow: ${props => props.overflow && 'visible'};
 `
 
