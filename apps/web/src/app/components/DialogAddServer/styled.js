@@ -3,11 +3,11 @@ import CoreStep from 'app/components/core/MultiStepForm/Step'
 import Text from 'app/components/core/Text'
 import CoreButton from 'app/components/core/Button'
 
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont, isMobile } from 'app/helpers/theme'
 
 export const Step = styled(CoreStep)`
   text-align: center;
-  margin: 2em 4em 1em;
+  margin: 2em ${isMobile() ? 4 : 8}em 1em;
 
   & img {
     width: 50%;
