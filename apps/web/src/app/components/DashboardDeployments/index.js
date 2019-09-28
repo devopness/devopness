@@ -68,7 +68,6 @@ const DashboardDeployments = () => {
           ? (
             <BodyContainer>
               <DeploymentsHeader
-                isLoading={isDeploying}
                 onDeployClick={onDeployClick}
               />
 

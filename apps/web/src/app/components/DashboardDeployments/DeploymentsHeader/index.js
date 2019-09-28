@@ -1,54 +1,49 @@
-import React, { useState } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 
 import { ContainerGrid, Text, GithubIcon, Button, AnimationDiv } from './styled'
+import { deployMock } from './hook'
 
 import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
-const DialogContainer = ({ stage, onDeployClick, ...restProps }) => {
-  const [step, setStep] = useState(0)
-  const [maxSteps] = useState(5)
-
-  const addStep = () => (
-    step < maxSteps && setStep(step + 1)
-  )
+const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
+  const { step, maxSteps, isLoading } = deployMock()
+  // eslint-disable-next-line no-debugger
+  // debugger
 
   return (
-    <ContainerGrid {...restProps}>
+    <ContainerGrid isLoading={isLoading} {...restProps}>
       {/* TODO: use grid to better mobile */}
       <div className='LeftDiv'>
         <GithubIcon />
         <Text color='secondary' variant='h6'>
-            plantaz/devopness
+          plantaz/devopness
           <Text color='secondary'>
-              Branch MASTER
+            Branch MASTER
           </Text>
         </Text>
       </div>
 
-      <div className='RightDiv'>
-        <Button onClick={!restProps.isLoading ? onDeployClick : addStep}>
-          {/* TODO remove when connected to backend, this buttom needs to disapear when isLoading === true */}
-          {!restProps.isLoading ? 'Deploy' : 'Next Step'}
+      {!isLoading && <div className='RightDiv'>
+        <Button onClick={onDeployClick}>
+          Deploy
         </Button>
-      </div>
+      </div>}
 
-      { restProps.isLoading &&
-      <AnimationDiv step={step} maxSteps={maxSteps}>
-        <img
-          src={LoadingImage}
-          alt='Loader'
-        />
-      </AnimationDiv>
+      {isLoading &&
+        <AnimationDiv step={step} maxSteps={maxSteps}>
+          <img
+            src={LoadingImage}
+            alt='Loader'
+          />
+        </AnimationDiv>
       }
     </ContainerGrid>
   )
 }
 
-DialogContainer.propTypes = {
-  stage: PropTypes.string,
+DeploymentsHeader.propTypes = {
   onDeployClick: PropTypes.func.isRequired,
-  isLoading: PropTypes.bool,
 }
 
-export default DialogContainer
+export default DeploymentsHeader
