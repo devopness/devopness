@@ -10,7 +10,10 @@ import {
   GET_CONNECTION_COMMAND_DONE,
   GET_CONNECTION_COMMAND_ERROR,
   START_STATUS_POOLING,
-  STOP_STATUS_POOLING
+  STOP_STATUS_POOLING,
+  FETCH_SERVERS,
+  FETCH_SERVERS_DONE,
+  FETCH_SERVERS_ERROR,
 } from './constants'
 import pick from 'lodash/pick'
 
@@ -33,6 +36,11 @@ export const initialState = {
     isLoading: false,
     error: null,
   },
+  serversList: {
+    data: null,
+    loading: false,
+    error: null,
+  }
 }
 
 export default (state = initialState, action) => {
@@ -43,6 +51,36 @@ export default (state = initialState, action) => {
         createServerReq: {
           loading: true,
         },
+      }
+
+    case FETCH_SERVERS:
+      return {
+        ...state,
+        serversList: {
+          ...state.serversList,
+          loading: true,
+        }
+      }
+
+    case FETCH_SERVERS_DONE:
+      return {
+        ...state,
+        openedServer: action.payload[0] || initialState.openedServer,
+        serversList: {
+          ...state.serversList,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case FETCH_SERVERS_ERROR:
+      return {
+        ...state,
+        serversList: {
+          ...state.serversList,
+          error: action.payload,
+          loading: false,
+        }
       }
 
     case GET_CONNECTION_COMMAND:

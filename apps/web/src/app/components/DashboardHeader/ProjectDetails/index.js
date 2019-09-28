@@ -1,16 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react'
 
 import Logo from 'app/components/core/Logo'
-import Button from 'app/components/core/Button'
 import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
 import { useProjects } from 'app/redux/projects'
+import { useServers } from 'app/redux/servers'
 import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid, Input } from './styled'
+import { GridContainer, Grid, Input, Button, IndicatorCircle } from './styled'
 
 const ProjectDetails = () => {
+  const { openedServer } = useServers()
   const {
     openedProject,
     changeCurrentProject,
@@ -18,13 +19,16 @@ const ProjectDetails = () => {
     errorResponse,
     setRequestErrors,
   } = useProjects()
-  const inputRef = useRef()
 
+  const inputRef = useRef()
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
-
+  const openUserPage = () => {
+    window.open(`https://${openedServer.ip_address}`, '_blank')
+  }
   const { notifyResponseErrors } = useNotifications()
-  const statusName = openedProject.name ? 'on' : 'off'
+  const serverIsActive = openedServer.ip_address
+  const hasTitle = openedProject && openedProject.isNameValid
 
   const openModal = () => setModalIsVisible(true)
   const toggleTitleEditing = () => setEditingTitle(!isEditingTitle)
@@ -102,9 +106,10 @@ const ProjectDetails = () => {
         <div className='title'>
           <div>
             <div id='project-title' onClick={toggleTitleEditing}>
-              <div className={`state ${statusName}`}>
-                {statusName}
-              </div>
+
+              <IndicatorCircle statusName={hasTitle}>
+                {hasTitle ? 'ON' : 'OFF'}
+              </IndicatorCircle>
 
               <Input
                 type='text'
@@ -118,7 +123,14 @@ const ProjectDetails = () => {
             </div>
           </div>
         </div>
-        <Button className='on'>View page</Button>
+        <Button
+          className={serverIsActive && 'on'}
+          onClick={openUserPage}
+          variant={!serverIsActive && 'outlined'}
+          disabled={!serverIsActive}
+        >
+          Your Page
+        </Button>
       </Grid>
     </GridContainer>
   )

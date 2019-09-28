@@ -3,10 +3,13 @@ import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
 
 import Section from 'app/components/core/Section'
+import SSHKeysTableNoValue from 'app/components/core/ZeroState'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import SSHKeysTable from './SSHKeysTable'
-import SSHKeysTableNoValue from './SSHKeysTable/NoState'
+
+import sshKeyImage from 'assets/images/ssh_key.svg'
+
 import Form from './Form'
 import { GridItem } from './styled'
 
@@ -35,7 +38,10 @@ const DashboardSSHKeys = ({ className }) => {
               data={data}
               onDeleteKey={onDeleteKey}
             />
-            : <SSHKeysTableNoValue />}
+            : <SSHKeysTableNoValue
+              src={sshKeyImage}
+              text={'Insert your SSH keys!'}
+            />}
         </Section>
       </GridItem>
     </Grid>

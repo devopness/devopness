@@ -1,8 +1,11 @@
 import styled from 'styled-components'
 import MuiGrid from '@material-ui/core/Grid'
-// import MuiInput from '@material-ui/core/Input'
 
-import { getPropsBackground, getPropsColor, getFont } from 'app/helpers/theme'
+import CoreButton from 'app/components/core/Button'
+import { getPropsBackground, getFont } from 'app/helpers/theme'
+
+import OnCircle from 'assets/images/ball_on.svg'
+import OffCircle from 'assets/images/ball_off.svg'
 
 export const Input = styled.input`
   /* grid style */
@@ -53,37 +56,31 @@ export const GridContainer = styled(MuiGrid)`
     display: flex;
     flex-grow: 1;
 
-
-    .state {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-right: 10px;
-      text-transform: uppercase;
-      font-family: ${getFont('robotoDefault')};
-      font-size: .8em;
-    }
   }
 
   #project-title {
     display: flex;
   }
+`
+export const Button = styled(CoreButton)`
+  margin: 0 auto;
+  width: 100%;
+`
+export const IndicatorCircle = styled.div`
+  width: 38px;
+  height: 31px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  text-transform: uppercase;
+  font-family: ${getFont('robotoDefault')};
+  font-size: .7em;
+  color: ${getPropsBackground('white')};
+  background-image: url(${props => props.statusName ? OnCircle : OffCircle});
 
-  .on {
-    background-color: ${getPropsColor('success')};
-    color: ${getPropsBackground('white')};
-  }
-
-  .off {
-    background-color: ${getPropsColor('primary')};
-    color: ${getPropsBackground('white')};
-  }
-
-  button {
-    margin: 0 auto;
-    width: 100%;
+  img {
+    height: 100%;
   }
 `

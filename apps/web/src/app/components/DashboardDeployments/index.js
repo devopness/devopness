@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
 import Section from 'app/components/core/Section'
-import NoState from 'app/components/core/Section/NoState'
+import NoState from 'app/components/core/ZeroState'
 import DialogAddDeployment from 'app/components/DialogAddDeployment'
 
 import coloredLogo from 'assets/images/zero_state.svg'
