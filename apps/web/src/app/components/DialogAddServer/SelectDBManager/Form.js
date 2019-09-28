@@ -5,6 +5,7 @@ import { withFormik } from 'formik'
 import Grid from '@material-ui/core/Grid'
 
 import { useWrappers } from 'app/helpers/redux'
+import { isMobile } from 'app/helpers/theme'
 
 import { validationSchema, formFields } from './constants'
 import { Button } from '../styled'
@@ -42,7 +43,7 @@ const Form = ({
   return (
     <div className={className}>
       <form onSubmit={handleSubmit}>
-        <Grid container className='MuiGrid-direction-xs-column-reverse' spacing={2}>
+        <Grid container className={isMobile() && 'MuiGrid-direction-xs-column-reverse'} spacing={2}>
           <Grid item xs={12} sm={6}>
             <Button
               variant='outlined'
