@@ -24,17 +24,3 @@ services:
     ports:
       - 5000:5000
     command: yarn stories
-
-  docs:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    environment:
-      - DOCZ_HOST=0.0.0.0
-    volumes:
-      - ./docs:/app/docs
-      - ./doczrc.js:/app/doczrc.js
-      - /app/node_modules
-    ports:
-      - 3000:3000
-    command: yarn docs

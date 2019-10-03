@@ -42,5 +42,4 @@ Open a web browser and navigate to `http://localhost:9000`
 
 ---
 
-Check the `/docs` folder above to see the Markdown files.
 Have a nice coding! 😎
