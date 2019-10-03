@@ -62,6 +62,7 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
       handleClose={handleClose}
       previousStep={previousStep}
       hasPrevious={hasPrevious}
+      noHeaderActions={step === steps.length - 1}
     >
       <MultiStepForm
         steps={steps}
