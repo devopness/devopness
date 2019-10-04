@@ -7,6 +7,7 @@ import DialogServerCreated from 'app/components/DialogServerCreated'
 
 import { useServers } from 'app/redux/servers'
 import { useProjects } from 'app/redux/projects'
+import { useActions } from 'app/redux/actions'
 
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
@@ -16,6 +17,7 @@ import {
 } from './styled'
 
 const WaitStep = (props) => {
+  const { actions } = useActions()
   const {
     isPooling,
     openedServer,
@@ -24,8 +26,9 @@ const WaitStep = (props) => {
     getConnectionCommand,
   } = useServers()
   const { openedProject } = useProjects()
+  const serverActions = actions.filter(item => item.resource_entity === 'server')
 
-  const getOpenedServerObject = get(openedServer, `actions[0]`, null)
+  const openedServerActions = get(serverActions, '[0]', null)
 
   const [isSetupStep, setShowLastStep] = useState(false)
 
@@ -46,7 +49,8 @@ const WaitStep = (props) => {
   // Pooling status
   useEffect(() => {
     const shouldStartPooling = (
-      !getOpenedServerObject.step &&
+      openedServerActions &&
+      !openedServerActions.step &&
       !isPooling &&
       openedServer.id
     )
@@ -71,9 +75,11 @@ const WaitStep = (props) => {
 
   // Go to next step
   useEffect(() => {
-    getOpenedServerObject.current_step &&
-      handleGoLastStep()
-  }, [getOpenedServerObject.current_step])
+    (
+      openedServerActions &&
+      openedServerActions.current_step
+    ) && handleGoLastStep()
+  }, [openedServerActions.current_step])
 
   return (
     <Step {...props}>
@@ -90,21 +96,21 @@ const WaitStep = (props) => {
       </Header>
 
       {openedServer.connect_command &&
-      (!isSetupStep
-        ? (
-          <CommandView
-            connectionCommand={openedServer.connect_command}
-          />
-        )
-        : (
-          <SetupLoaderView
-            onSuccessClick={handleSuccessClick}
-            step={getOpenedServerObject.current_step}
-            maxSteps={getOpenedServerObject.total_steps}
-            message={getOpenedServerObject.current_step_message}
-          />
-        )
-      )}
+        (!isSetupStep
+          ? (
+            <CommandView
+              connectionCommand={openedServer.connect_command}
+            />
+          )
+          : (
+            <SetupLoaderView
+              onSuccessClick={handleSuccessClick}
+              step={openedServerActions.current_step}
+              maxSteps={openedServerActions.total_steps}
+              message={openedServerActions.current_step_message}
+            />
+          )
+        )}
 
       {!openedServer.connect_command && (
         <Loader variant='circle' text='Loading...' />

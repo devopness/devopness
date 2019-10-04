@@ -15,6 +15,7 @@ const BaseDialog = ({
   previousStep,
   maxWidth,
   hasPrevious,
+  noHeaderActions,
   ...restProps
 }) => {
   return (
@@ -31,7 +32,7 @@ const BaseDialog = ({
     >
       {title && (
         <Header >
-          {hasPrevious
+          {!noHeaderActions && hasPrevious
             ? <ReturnState text='Back' action={previousStep} />
             : <div />
           }
@@ -40,7 +41,7 @@ const BaseDialog = ({
             {title}
           </Text>
 
-          <CloseIcon onClick={handleClose} />
+          {!noHeaderActions && <CloseIcon onClick={handleClose} />}
         </Header>
       )
       }
@@ -67,6 +68,7 @@ BaseDialog.propTypes = {
   previousStep: PropTypes.func,
   hasPrevious: PropTypes.bool,
   maxWidth: PropTypes.string,
+  noHeaderActions: PropTypes.bool,
 }
 
 export default styled(BaseDialog)`
