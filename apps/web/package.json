@@ -19,6 +19,7 @@
 		"stories": "start-storybook -p 5000"
 	},
 	"dependencies": {
+		"@babel/register": "^7.6.2",
 		"@fortawesome/fontawesome-svg-core": "^1.2.21",
 		"@fortawesome/free-brands-svg-icons": "^5.11.2",
 		"@fortawesome/free-solid-svg-icons": "^5.10.1",
@@ -47,7 +48,8 @@
 		"redux-observable": "^1.1.0",
 		"rxjs": "^6.5.2",
 		"typeface-roboto": "^0.0.75",
-		"webfontloader": "^1.6.28"
+		"webfontloader": "^1.6.28",
+		"webpack-bundle-analyzer": "^3.5.2"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.4.5",
