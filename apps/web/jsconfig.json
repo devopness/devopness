@@ -5,7 +5,7 @@
     "baseUrl": "./",
     "paths": {
       "app/*": ["src/app/*"],
-      "assets/*": ["src/assets/*"],
+      "assets/*": ["src/assets/*"]
     }
   },
   "exclude": ["dist"]

@@ -16,11 +16,10 @@
 		"test": "jest",
 		"lint": "eslint src",
 		"fix": "eslint --fix src",
-		"stories": "start-storybook -p 5000",
-		"docs": "docz dev",
-		"docs:build": "docz build"
+		"stories": "start-storybook -p 5000"
 	},
 	"dependencies": {
+		"@babel/register": "^7.6.2",
 		"@fortawesome/fontawesome-svg-core": "^1.2.21",
 		"@fortawesome/free-brands-svg-icons": "^5.11.2",
 		"@fortawesome/free-solid-svg-icons": "^5.10.1",
@@ -49,7 +48,8 @@
 		"redux-observable": "^1.1.0",
 		"rxjs": "^6.5.2",
 		"typeface-roboto": "^0.0.75",
-		"webfontloader": "^1.6.28"
+		"webfontloader": "^1.6.28",
+		"webpack-bundle-analyzer": "^3.5.2"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.4.5",
@@ -65,8 +65,6 @@
 		"babel-plugin-module-resolver": "^3.2.0",
 		"clean-webpack-plugin": "^3.0.0",
 		"css-loader": "^3.2.0",
-		"docz": "^1.2.0",
-		"docz-theme-default": "^1.2.0",
 		"enzyme": "^3.10.0",
 		"enzyme-adapter-react-16": "^1.14.0",
 		"eslint": "^5.16.0",
