@@ -4,7 +4,7 @@ import Grid from '@material-ui/core/Grid'
 
 import Loader from 'app/components/core/Loader'
 import startGif from 'assets/images/tetris-5p.gif'
-import endGif from 'assets/images/tetris-6p.gif'
+import LoaderGif from 'assets/images/loader-with-border.gif'
 
 import { Step, Header, Button } from '../styled'
 import { LoaderContainer } from './styled'
@@ -18,7 +18,7 @@ const ConfirmationStep = (props) => {
   const handleClick = () => createServer(props.data)
 
   useEffect(() => {
-    setTimeout(() => setHasGifEnded(endGif), 3000)
+    setTimeout(() => setHasGifEnded(LoaderGif), 3000)
   }, [])
 
   useEffect(() => {
@@ -29,7 +29,7 @@ const ConfirmationStep = (props) => {
     <Step {...props}>
       <Header variant='h4'>Are you ready?</Header>
 
-      <img src={!hasGifEnded ? startGif : endGif} alt='Select DB Manager' />
+      <img src={!hasGifEnded ? startGif : LoaderGif} alt='Select DB Manager' />
 
       <Grid container className={isMobile() && 'MuiGrid-direction-xs-column-reverse'} spacing={2}>
         {createServerReq.loading
