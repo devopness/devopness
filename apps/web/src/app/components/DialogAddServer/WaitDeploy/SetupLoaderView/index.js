@@ -4,8 +4,8 @@ import { buildStyles } from 'react-circular-progressbar'
 
 import Grid from '@material-ui/core/Grid'
 
-import bodyImage from 'assets/images/tetris-6p.gif'
-import DoneGif from 'assets/images/tetris-7p.gif'
+import LoaderGif from 'assets/images/loader.gif'
+import LaunchGif from 'assets/images/launch.gif'
 
 import { getColor } from 'app/helpers/theme'
 import { SubText, Button } from '../../styled'
@@ -39,8 +39,8 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
         <Img
           alt='Waiting...'
           src={step && maxSteps && (step === maxSteps)
-            ? DoneGif
-            : bodyImage
+            ? LaunchGif
+            : LoaderGif
           }
         />
       </ProgressBarContainer>
