@@ -96,7 +96,7 @@ const WaitStep = (props) => {
       </Header>
 
       {openedServer.connect_command &&
-        (!isSetupStep
+        (!isSetupStep || !openedServerActions
           ? (
             <CommandView
               connectionCommand={openedServer.connect_command}
