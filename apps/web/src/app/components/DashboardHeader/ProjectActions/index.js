@@ -5,7 +5,9 @@ import Cloud from '@material-ui/icons/Cloud'
 
 import DialogAddServer from 'app/components/DialogAddServer'
 import Button from 'app/components/core/Button'
+import DialogServerCreated from 'app/components/DialogServerCreated'
 
+import { useProjects } from 'app/redux/projects'
 import { useProfile } from 'app/redux/profile'
 
 import {
@@ -19,30 +21,49 @@ const ProjectActions = () => {
     !profile.onboardingIsFinished && profile.setOnboardingFinished()
     setModalIsVisible(true)
   }
+  const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
+
+  const handleSuccessClick = () => {
+    SetNewModalIsVisible(true)
+  }
+
+  const { openedProject } = useProjects()
+
+  const handleClose = () => {
+    SetNewModalIsVisible(false)
+  }
 
   return (
-    <GridContainer container spacing={3}>
-      <DialogAddServer
-        modalIsVisible={modalIsVisible}
-        handleClose={() => setModalIsVisible(false)}
+    <div>
+      <DialogServerCreated
+        modalIsVisible={newModalIsVisible}
+        handleClose={handleClose}
+        userLogo={openedProject.logo_url}
       />
-      <Grid item xs={12} sm={6} md={12}>
-        <Button
-          id='project-server'
-          variant='icon'
-          icon={<Cloud />}
-          onClick={handleServerSetup}
-        >
-          Self Hosted
-        </Button>
-      </Grid>
 
-      <Grid item xs={12} sm={6} md={12}>
-        <Button variant='icon' icon={<Computer />}>
+      <GridContainer container spacing={3}>
+        <DialogAddServer
+          modalIsVisible={modalIsVisible}
+          handleClose={() => setModalIsVisible(false)}
+        />
+        <Grid item xs={12} sm={6} md={12}>
+          <Button
+            id='project-server'
+            variant='icon'
+            icon={<Cloud />}
+            onClick={handleServerSetup}
+          >
+          Self Hosted
+          </Button>
+        </Grid>
+
+        <Grid item xs={12} sm={6} md={12}>
+          <Button variant='icon' icon={<Computer />} onClick={handleSuccessClick}>
           phpMyAdmin
-        </Button>
-      </Grid>
-    </GridContainer>
+          </Button>
+        </Grid>
+      </GridContainer>
+    </div>
   )
 }
 
