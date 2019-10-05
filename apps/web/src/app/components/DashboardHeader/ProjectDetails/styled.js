@@ -2,7 +2,8 @@ import styled from 'styled-components'
 import MuiGrid from '@material-ui/core/Grid'
 
 import CoreButton from 'app/components/core/Button'
-import { getPropsBackground, getFont } from 'app/helpers/theme'
+import CoreDialogAddProjectImage from 'app/components/DialogAddProjectImage'
+import { getPropsBackground, getFont, mediaQueryUpTo } from 'app/helpers/theme'
 
 import OnCircle from 'assets/images/ball_on.svg'
 import OffCircle from 'assets/images/ball_off.svg'
@@ -38,6 +39,7 @@ export const GridContainer = styled(MuiGrid)`
     align-items: center;
     justify-content: center;
     position: relative;
+    ${mediaQueryUpTo('medium', `margin-bottom: 2em`)};
 
     img {
       width: 100px;
@@ -50,6 +52,7 @@ export const GridContainer = styled(MuiGrid)`
       transform: scale(.75);
       padding: 10px 20px;
     }
+
   }
 
   .title {
@@ -61,6 +64,8 @@ export const GridContainer = styled(MuiGrid)`
   #project-title {
     display: flex;
   }
+  
+  ${mediaQueryUpTo('medium', `justify-content: space-around`)}
 `
 export const Button = styled(CoreButton)`
   margin: 0 auto;
@@ -83,4 +88,6 @@ export const IndicatorCircle = styled.div`
   img {
     height: 100%;
   }
+`
+export const DialogAddProjectImage = styled(CoreDialogAddProjectImage)`
 `

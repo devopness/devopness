@@ -1,14 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react'
 
 import Logo from 'app/components/core/Logo'
-import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid, Input, Button, IndicatorCircle } from './styled'
+import { GridContainer, Grid, Input, Button, IndicatorCircle, DialogAddProjectImage } from './styled'
 
 const ProjectDetails = () => {
   const { openedServer } = useServers()
@@ -89,7 +88,7 @@ const ProjectDetails = () => {
         handleClose={() => setModalIsVisible(false)}
       />
 
-      <Grid item xs={5}>
+      <Grid item md={5} xxs={12}>
         <div id='project-logo' className='logo'>
           {/* TODO: use profile */}
           <Logo onClick={openModal} src={currentImage} />
@@ -102,7 +101,7 @@ const ProjectDetails = () => {
         </div>
       </Grid>
 
-      <Grid item xs={7}>
+      <Grid item md={7} xxs={12}>
         <div className='title'>
           <div>
             <div id='project-title' onClick={toggleTitleEditing}>
