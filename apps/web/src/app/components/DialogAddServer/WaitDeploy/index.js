@@ -79,7 +79,7 @@ const WaitStep = (props) => {
       openedServerActions &&
       openedServerActions.current_step
     ) && handleGoLastStep()
-  }, [openedServerActions.current_step])
+  }, [openedServerActions && openedServerActions.current_step])
 
   return (
     <Step {...props}>
