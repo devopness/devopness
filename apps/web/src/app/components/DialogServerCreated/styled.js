@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
 import CoreDialog from 'app/components/core/Dialogs/BaseDialog'
 import CoreHeader from 'app/components/core/Header'
 import Text from 'app/components/core/Text'
@@ -43,6 +43,8 @@ export const Header = styled(CoreHeader)`
   color: ${getColor('background')};
   max-width: none;
   margin-bottom: 0.25em;
+
+  ${mediaQueryUpTo('medium', `font-size: 2.4em`)};
 `
 
 export const SubText = styled(Text)`
@@ -50,6 +52,10 @@ export const SubText = styled(Text)`
   color: black;
   font-weight: bold;
   text-align: center;
+
+  &&& {
+    ${mediaQueryUpTo('medium', `font-size: 0.7em`)};
+  }
 `
 
 export const Buttom = styled(BaseButtom)`
