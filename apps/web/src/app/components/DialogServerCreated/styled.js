@@ -9,12 +9,13 @@ import Grid from '@material-ui/core/Grid'
 
 export const Dialog = styled(CoreDialog)`
   position: relative;
+  
   &&& {
-    width: 1028px;
-    height: 720px;
-    max-width: unset;
-    overflow: hidden;
-  }
+      width: ${props => !props.fullScreen && 1028}px;
+      height: ${props => !props.fullScreen && 720}px;
+      max-width: ${props => !props.fullScreen && 'unset'};
+      overflow: ${props => !props.fullScreen ? 'hidden' : 'visible'};
+    }
 `
 
 export const ContainerGrid = styled(Grid)`

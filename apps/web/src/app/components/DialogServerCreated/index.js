@@ -5,6 +5,8 @@ import { Animated } from 'react-animated-css'
 import DevopnessSignature from 'app/components/core/DevopnessSignature'
 import { useServers } from 'app/redux/servers'
 
+import { isMobile } from 'app/helpers/theme'
+
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 import {
@@ -39,6 +41,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
     <Dialog
       isOpen={modalIsVisible}
       handleClose={handleClose}
+      fullScreen={isMobile()}
     >
       <ContainerGrid >
 
