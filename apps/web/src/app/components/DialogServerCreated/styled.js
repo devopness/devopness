@@ -68,7 +68,7 @@ export const Buttom = styled(BaseButtom)`
 export const VideoContainer = styled.div`
   position: relative;
   height: 720px;
-  width: 1280px;
+  width: ${props => props.fullScreen ? 'unset' : 1280}px;
   overflow: hidden;
 
   & video {

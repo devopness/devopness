@@ -81,7 +81,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
         </Footer>
       </ContainerGrid>
 
-      <VideoContainer>
+      <VideoContainer fullScreen={isMobile()}>
         <video
           autoPlay
           muted
