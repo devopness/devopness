@@ -24,7 +24,7 @@ const ProjectDetails = () => {
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
   const openUserPage = () => {
-    window.open(`https://${openedServer.ip_address}`, '_blank')
+    window.open(`http://${openedServer.ip_address}`, '_blank')
   }
   const { notifyResponseErrors } = useNotifications()
   const serverIsActive = openedServer.ip_address
