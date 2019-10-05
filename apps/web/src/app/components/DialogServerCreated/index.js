@@ -52,7 +52,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
         {animate('bounceInUp', 100,
           (
             <Header>
-              Make an inpact<br />on the world
+              Make an impact<br />on the world
             </Header>
           )
         )}
@@ -60,8 +60,8 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
         {animate('fadeInUp', 400,
           (
             <SubText>
-              This is your IP that proves that your virtual machine<br />
-              is ready for you to start your project
+              This is your IP now you can access your virtual machine<br />
+              and start your project!
             </SubText>
           )
         )}
