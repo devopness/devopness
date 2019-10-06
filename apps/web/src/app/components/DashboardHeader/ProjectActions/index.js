@@ -16,19 +16,17 @@ import {
 
 const ProjectActions = () => {
   const profile = useProfile()
+  const { openedProject } = useProjects()
   const [modalIsVisible, setModalIsVisible] = useState(false)
+  const [newModalIsVisible, setNewModalIsVisible] = useState(false)
+
   const handleServerSetup = () => {
     !profile.onboardingIsFinished && profile.setOnboardingFinished()
     setModalIsVisible(true)
   }
-  const [newModalIsVisible, setNewModalIsVisible] = useState(false)
-
   const handleSuccessClick = () => {
     setNewModalIsVisible(true)
   }
-
-  const { openedProject } = useProjects()
-
   const handleClose = () => {
     setNewModalIsVisible(false)
   }
