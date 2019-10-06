@@ -41,11 +41,12 @@ const ProjectActions = () => {
         userLogo={openedProject.logo_url}
       />
 
+      <DialogAddServer
+        modalIsVisible={modalIsVisible}
+        handleClose={() => setModalIsVisible(false)}
+      />
+
       <GridContainer container spacing={3}>
-        <DialogAddServer
-          modalIsVisible={modalIsVisible}
-          handleClose={() => setModalIsVisible(false)}
-        />
         <Grid item xs={12} sm={6} md={12}>
           <Button
             id='project-server'
@@ -53,13 +54,17 @@ const ProjectActions = () => {
             icon={<Cloud />}
             onClick={handleServerSetup}
           >
-          Self Hosted
+            Self Hosted
           </Button>
         </Grid>
 
         <Grid item xs={12} sm={6} md={12}>
-          <Button variant='icon' icon={<Computer />} onClick={handleSuccessClick}>
-          phpMyAdmin
+          <Button
+            variant='icon'
+            icon={<Computer />}
+            onClick={handleSuccessClick} // FIXME put a real event here
+          >
+            phpMyAdmin
           </Button>
         </Grid>
       </GridContainer>
