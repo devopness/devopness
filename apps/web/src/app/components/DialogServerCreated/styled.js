@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
 import CoreDialog from 'app/components/core/Dialogs/BaseDialog'
@@ -7,15 +7,19 @@ import Text from 'app/components/core/Text'
 import BaseButtom from 'app/components/core/Button'
 import Grid from '@material-ui/core/Grid'
 
+const windowDialogStyles = css`
+  width: 1028px;
+  height: 720px;
+  max-width: unset;
+`
+
 export const Dialog = styled(CoreDialog)`
   position: relative;
 
   &&& {
-      width: ${props => !props.fullScreen && 1028}px;
-      height: ${props => !props.fullScreen && 720}px;
-      max-width: ${props => !props.fullScreen && 'unset'};
-      overflow: ${props => !props.fullScreen ? 'hidden' : 'visible'};
-    }
+    ${props => !props.fullScreen && windowDialogStyles}
+    overflow: ${props => !props.fullScreen ? 'hidden' : 'visible'};
+  }
 `
 
 export const ContainerGrid = styled(Grid)`
@@ -68,7 +72,7 @@ export const Buttom = styled(BaseButtom)`
 export const VideoContainer = styled.div`
   position: relative;
   height: 720px;
-  width: ${props => props.fullScreen ? 'unset' : 1280}px;
+  width: ${props => !props.fullScreen && '1280px'};
   overflow: hidden;
 
   & video {
