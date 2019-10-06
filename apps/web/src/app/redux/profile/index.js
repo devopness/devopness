@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import {
   fetchProfile,
   fetchProviders,
+  fetchRepositories,
   setOnboardingFinished,
   checkOnboardingFinished,
 } from './constants'
@@ -28,6 +29,7 @@ export const useProfile = () => {
   const actions = { // set actions with dispatch
     fetchProfile: data => dispatch(fetchProfile(data)),
     fetchProviders: data => providers.map(provider => dispatch(fetchProviders(provider))),
+    fetchRepositories: data => providers.map(provider => dispatch(fetchRepositories(provider))),
     setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
     checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
   }

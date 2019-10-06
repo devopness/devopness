@@ -14,6 +14,9 @@ import {
   FETCH_PROVIDERS_ERROR,
   SET_ONBOARDING_FINISHED,
   CHECK_ONBOARDING_FINISHED,
+  FETCH_REPOSITORIES,
+  FETCH_REPOSITORIES_DONE,
+  FETCH_REPOSITORIES_ERROR,
 } from './constants'
 
 const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
@@ -27,6 +30,7 @@ const setOnboardingFinished = id =>
 export const initialState = {
   onboardingIsFinished: false,
   onboardingSteps: STEPS,
+  selectedProvider: 'github', // TODO: change to use other providers
   profile: {
     data: null,
     loading: true,
@@ -34,6 +38,11 @@ export const initialState = {
   },
   providers: {
     links: {},
+    loading: true,
+    errors: null,
+  },
+  repositories: {
+    providers: {},
     loading: true,
     errors: null,
   }
@@ -107,8 +116,37 @@ export default (state = initialState, action) => {
     case FETCH_PROVIDERS_ERROR:
       return {
         ...state,
-        profile: {
-          ...state.profile,
+        providers: {
+          ...state.providers,
+          loading: false,
+          errors: action.payload,
+        }
+      }
+
+    case FETCH_REPOSITORIES:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          loading: true,
+        }
+      }
+
+    case FETCH_REPOSITORIES_DONE:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          [action.payload.provider]: action.payload.data,
+          loading: false,
+        }
+      }
+
+    case FETCH_REPOSITORIES_ERROR:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
           loading: false,
           errors: action.payload,
         }

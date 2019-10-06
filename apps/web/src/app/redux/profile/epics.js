@@ -15,10 +15,13 @@ import {
   fetchProfileError,
   fetchProvidersDone,
   fetchProvidersError,
+  fetchRepositoriesDone,
+  fetchRepositoriesError,
 
   // Types
   FETCH_PROFILE,
   FETCH_PROVIDERS,
+  FETCH_REPOSITORIES,
 } from './constants'
 
 export const fetchProfile = action$ => action$.pipe(
@@ -42,7 +45,19 @@ export const fetchProviders = action$ => action$.pipe(
     )),
 )
 
+export const fetchRepositories = action$ => action$.pipe(
+  ofType(FETCH_REPOSITORIES),
+  tap(console.log),
+  mergeMap(action =>
+    api.getRepositories(
+      action.payload,
+      (data) => fetchRepositoriesDone({ provider: action.payload, data }),
+      fetchRepositoriesError,
+    )),
+)
+
 export default combineEpics(
   fetchProfile,
   fetchProviders,
+  fetchRepositories,
 )

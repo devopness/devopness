@@ -39,6 +39,10 @@ export const FETCH_PROVIDERS = `${duckNamePrefix}/FETCH_PROVIDERS`
 export const FETCH_PROVIDERS_DONE = `${duckNamePrefix}/FETCH_PROVIDERS_DONE`
 export const FETCH_PROVIDERS_ERROR = `${duckNamePrefix}/FETCH_PROVIDERS_ERROR`
 
+export const FETCH_REPOSITORIES = `${duckNamePrefix}/FETCH_REPOSITORIES`
+export const FETCH_REPOSITORIES_DONE = `${duckNamePrefix}/FETCH_REPOSITORIES_DONE`
+export const FETCH_REPOSITORIES_ERROR = `${duckNamePrefix}/FETCH_REPOSITORIES_ERROR`
+
 export const SET_ONBOARDING_FINISHED = `${duckNamePrefix}/SET_ONBOARDING_FINISHED`
 export const CHECK_ONBOARDING_FINISHED = `${duckNamePrefix}/CHECK_ONBOARDING_FINISHED`
 
@@ -50,6 +54,10 @@ export const fetchProfileError = createAction(FETCH_PROFILE_ERROR)
 export const fetchProviders = createAction(FETCH_PROVIDERS)
 export const fetchProvidersDone = createAction(FETCH_PROVIDERS_DONE)
 export const fetchProvidersError = createAction(FETCH_PROVIDERS_ERROR)
+
+export const fetchRepositories = createAction(FETCH_REPOSITORIES)
+export const fetchRepositoriesDone = createAction(FETCH_REPOSITORIES_DONE)
+export const fetchRepositoriesError = createAction(FETCH_REPOSITORIES_ERROR)
 
 export const setOnboardingFinished = createAction(SET_ONBOARDING_FINISHED)
 export const checkOnboardingFinished = createAction(CHECK_ONBOARDING_FINISHED)
