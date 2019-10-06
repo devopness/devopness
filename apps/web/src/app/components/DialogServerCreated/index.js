@@ -5,6 +5,8 @@ import { Animated } from 'react-animated-css'
 import DevopnessSignature from 'app/components/core/DevopnessSignature'
 import { useServers } from 'app/redux/servers'
 
+import { isMobile } from 'app/helpers/theme'
+
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 import {
@@ -39,6 +41,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
     <Dialog
       isOpen={modalIsVisible}
       handleClose={handleClose}
+      fullScreen={isMobile()}
     >
       <ContainerGrid >
 
@@ -49,7 +52,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
         {animate('bounceInUp', 100,
           (
             <Header>
-              Make an inpact<br />on the world
+              Make an impact<br />on the world
             </Header>
           )
         )}
@@ -57,8 +60,8 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
         {animate('fadeInUp', 400,
           (
             <SubText>
-              This is your IP that proves that your virtual machine<br />
-              is ready for you to start your project
+              This is your IP now you can access your virtual machine<br />
+              and start your project!
             </SubText>
           )
         )}
@@ -78,7 +81,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
         </Footer>
       </ContainerGrid>
 
-      <VideoContainer>
+      <VideoContainer fullScreen={isMobile()}>
         <video
           autoPlay
           muted

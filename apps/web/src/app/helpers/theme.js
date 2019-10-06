@@ -1,4 +1,5 @@
-import get from 'lodash/get'
+import React from 'react'
+import { get, omit } from 'lodash'
 import { css } from 'styled-components'
 
 export const breakpoints = {
@@ -60,8 +61,12 @@ export const getColor = color =>
 export const getBgColor = color =>
   get(theme, `colors.${color}`, theme.background)
 
+// Opacity: float (0-1)
 export const getOpacity = (color, opacity) =>
-  // Opacity: float (0-1)
   `${color}${parseInt(opacity * 255).toString(16)}`
+
+// Filter props used only on styles
+export const propsFilter = (Component, propsList = []) =>
+  props => <Component {...omit(props, propsList)} />
 
 export default theme

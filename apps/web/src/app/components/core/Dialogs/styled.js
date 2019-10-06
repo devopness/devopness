@@ -1,8 +1,9 @@
 import styled from 'styled-components'
+
 import Close from 'app/components/core/icons/Close'
 import CoreDialog from '@material-ui/core/Dialog'
 
-import { getFont, getColor, getBgColor } from 'app/helpers/theme'
+import { getFont, getColor, getBgColor, propsFilter } from 'app/helpers/theme'
 import ReturnButtom from 'app/components/core/ReturnButton/component'
 
 export const Dialog = styled(CoreDialog)`
@@ -31,7 +32,7 @@ export const Body = styled.div`
   overflow: ${props => props.overflow && 'visible'};
 `
 
-export const CloseIcon = styled(Close)`
+export const CloseIcon = styled(propsFilter(Close, ['absolute']))`
   right: 0;
   font-size: 16px;
   opacity: 0.7;

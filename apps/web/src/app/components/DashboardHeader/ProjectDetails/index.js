@@ -1,14 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react'
 
 import Logo from 'app/components/core/Logo'
-import DialogAddProjectImage from 'app/components/DialogAddProjectImage'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid, Input, Button, IndicatorCircle } from './styled'
+import {
+  GridContainer,
+  Grid,
+  Input,
+  Button,
+  IndicatorCircle,
+  DialogAddProjectImage
+} from './styled'
 
 const ProjectDetails = () => {
   const { openedServer } = useServers()
@@ -24,7 +30,7 @@ const ProjectDetails = () => {
   const [modalIsVisible, setModalIsVisible] = useState(false)
   const [isEditingTitle, setEditingTitle] = useState(false)
   const openUserPage = () => {
-    window.open(`https://${openedServer.ip_address}`, '_blank')
+    window.open(`http://${openedServer.ip_address}`, '_blank')
   }
   const { notifyResponseErrors } = useNotifications()
   const serverIsActive = openedServer.ip_address
@@ -89,9 +95,8 @@ const ProjectDetails = () => {
         handleClose={() => setModalIsVisible(false)}
       />
 
-      <Grid item xs={5}>
+      <Grid item md={5} xs={12}>
         <div id='project-logo' className='logo'>
-          {/* TODO: use profile */}
           <Logo onClick={openModal} src={currentImage} />
 
           {currentImage === imagePlaceholder && (
@@ -102,7 +107,7 @@ const ProjectDetails = () => {
         </div>
       </Grid>
 
-      <Grid item xs={7}>
+      <Grid item md={7} xs={12}>
         <div className='title'>
           <div>
             <div id='project-title' onClick={toggleTitleEditing}>
@@ -124,10 +129,10 @@ const ProjectDetails = () => {
           </div>
         </div>
         <Button
-          className={serverIsActive && 'on'}
           onClick={openUserPage}
-          variant={!serverIsActive && 'outlined'}
           disabled={!serverIsActive}
+          className={serverIsActive ? 'on' : 'off'}
+          variant={!serverIsActive ? 'outlined' : 'contained'}
         >
           Your Page
         </Button>
