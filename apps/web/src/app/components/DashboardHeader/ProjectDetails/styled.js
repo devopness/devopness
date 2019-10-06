@@ -9,7 +9,6 @@ import OnCircle from 'assets/images/ball_on.svg'
 import OffCircle from 'assets/images/ball_off.svg'
 
 export const Input = styled.input`
-  /* grid style */
   font-family: ${getFont('robotoDefault')};
   font-size: 24px;
   outline: none;
@@ -19,7 +18,7 @@ export const Input = styled.input`
 `
 
 export const Grid = styled(MuiGrid)`
-  /* grid style */
+  /* grid styles */
 `
 
 export const GridContainer = styled(MuiGrid)`
@@ -64,7 +63,7 @@ export const GridContainer = styled(MuiGrid)`
   #project-title {
     display: flex;
   }
-  
+
   ${mediaQueryUpTo('medium', `justify-content: space-around`)}
 `
 export const Button = styled(CoreButton)`
@@ -90,4 +89,5 @@ export const IndicatorCircle = styled.div`
   }
 `
 export const DialogAddProjectImage = styled(CoreDialogAddProjectImage)`
+  /* Dialog styles */
 `
