@@ -34,6 +34,7 @@ const ProtectedRoute = ({
   useEffect(() => {
     profile.fetchProfile()
     profile.fetchProviders()
+    profile.fetchRepositories()
     projects.fetchProjectsList()
     servers.fetchServers()
     actions.startPolling()
