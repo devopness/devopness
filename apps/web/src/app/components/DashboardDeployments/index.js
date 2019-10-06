@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { get } from 'lodash'
 
 import Section from 'app/components/core/Section'
 import NoState from 'app/components/core/ZeroState'
@@ -11,6 +12,7 @@ import DeploymentsHeader from './DeploymentsHeader'
 import DeploymentsAddAccountForm from './DeploymentsAddAccountForm'
 
 import { useDeployments } from 'app/redux/deployments'
+import { useProfile } from 'app/redux/profile'
 import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
@@ -20,6 +22,7 @@ const DashboardDeployments = () => {
   // TODO: Start loading when select commit
 
   const { deployments, addDeployments } = useDeployments()
+  const { repositories, providers, selectedProvider } = useProfile()
   const { data } = deployments
   const isDeploying = data && data[0] && data[0].highlight
 
@@ -46,6 +49,17 @@ const DashboardDeployments = () => {
     addDeployments(value)
     isAddingDeploymentAccount && toggleIsAddingDeploymentAccount()
     isModalOpen && toggleModal()
+  }
+
+  const handleConnectToGitHub = (value) => {
+    const selectedRepos = get(repositories, `providers.${selectedProvider}`)
+    const providerLink = get(providers, `links.${selectedProvider}`)
+    const showOpenGithub = (
+      !selectedRepos ||
+      !selectedRepos.length
+    )
+    showOpenGithub && window.open(providerLink, '_blank')
+    // toggleIsAddingDeploymentAccount()
   }
 
   return (
@@ -80,7 +94,7 @@ const DashboardDeployments = () => {
             <NoState src={coloredLogo}
               text={noStateMessage}
               buttonText='Connect to a Github'
-              handleClick={toggleIsAddingDeploymentAccount}
+              handleClick={handleConnectToGitHub}
             />
           )
       }
