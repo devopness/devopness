@@ -9,6 +9,9 @@ import {
   FETCH_PROFILE,
   FETCH_PROFILE_DONE,
   FETCH_PROFILE_ERROR,
+  FETCH_PROVIDERS,
+  FETCH_PROVIDERS_DONE,
+  FETCH_PROVIDERS_ERROR,
   SET_ONBOARDING_FINISHED,
   CHECK_ONBOARDING_FINISHED,
 } from './constants'
@@ -26,6 +29,11 @@ export const initialState = {
   onboardingSteps: STEPS,
   profile: {
     data: null,
+    loading: true,
+    errors: null,
+  },
+  providers: {
+    links: {},
     loading: true,
     errors: null,
   }
@@ -66,6 +74,37 @@ export default (state = initialState, action) => {
       }
 
     case FETCH_PROFILE_ERROR:
+      return {
+        ...state,
+        profile: {
+          ...state.profile,
+          loading: false,
+          errors: action.payload,
+        }
+      }
+
+    case FETCH_PROVIDERS:
+      return {
+        ...state,
+        providers: {
+          ...state.providers,
+          loading: true,
+        }
+      }
+
+    case FETCH_PROVIDERS_DONE:
+      return {
+        ...state,
+        providers: {
+          links: {
+            ...state.providers.links,
+            [action.payload.provider]: action.payload.url
+          },
+          loading: false,
+        }
+      }
+
+    case FETCH_PROVIDERS_ERROR:
       return {
         ...state,
         profile: {

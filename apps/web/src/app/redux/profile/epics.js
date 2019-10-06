@@ -13,12 +13,15 @@ import {
   // Actions
   fetchProfileDone,
   fetchProfileError,
+  fetchProvidersDone,
+  fetchProvidersError,
 
   // Types
   FETCH_PROFILE,
+  FETCH_PROVIDERS,
 } from './constants'
 
-export const fetchProjectsList = action$ => action$.pipe(
+export const fetchProfile = action$ => action$.pipe(
   ofType(FETCH_PROFILE),
   tap(console.log),
   mergeMap(action =>
@@ -28,6 +31,18 @@ export const fetchProjectsList = action$ => action$.pipe(
     )),
 )
 
+export const fetchProviders = action$ => action$.pipe(
+  ofType(FETCH_PROVIDERS),
+  tap(console.log),
+  mergeMap(action =>
+    api.getProviderUrl(
+      action.payload,
+      fetchProvidersDone,
+      fetchProvidersError,
+    )),
+)
+
 export default combineEpics(
-  fetchProjectsList,
+  fetchProfile,
+  fetchProviders,
 )

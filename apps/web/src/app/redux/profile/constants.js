@@ -34,6 +34,11 @@ export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 export const FETCH_PROFILE = `${duckNamePrefix}/FETCH_PROFILE`
 export const FETCH_PROFILE_DONE = `${duckNamePrefix}/FETCH_PROFILE_DONE`
 export const FETCH_PROFILE_ERROR = `${duckNamePrefix}/FETCH_PROFILE_ERROR`
+
+export const FETCH_PROVIDERS = `${duckNamePrefix}/FETCH_PROVIDERS`
+export const FETCH_PROVIDERS_DONE = `${duckNamePrefix}/FETCH_PROVIDERS_DONE`
+export const FETCH_PROVIDERS_ERROR = `${duckNamePrefix}/FETCH_PROVIDERS_ERROR`
+
 export const SET_ONBOARDING_FINISHED = `${duckNamePrefix}/SET_ONBOARDING_FINISHED`
 export const CHECK_ONBOARDING_FINISHED = `${duckNamePrefix}/CHECK_ONBOARDING_FINISHED`
 
@@ -41,5 +46,10 @@ export const CHECK_ONBOARDING_FINISHED = `${duckNamePrefix}/CHECK_ONBOARDING_FIN
 export const fetchProfile = createAction(FETCH_PROFILE)
 export const fetchProfileDone = createAction(FETCH_PROFILE_DONE)
 export const fetchProfileError = createAction(FETCH_PROFILE_ERROR)
+
+export const fetchProviders = createAction(FETCH_PROVIDERS)
+export const fetchProvidersDone = createAction(FETCH_PROVIDERS_DONE)
+export const fetchProvidersError = createAction(FETCH_PROVIDERS_ERROR)
+
 export const setOnboardingFinished = createAction(SET_ONBOARDING_FINISHED)
 export const checkOnboardingFinished = createAction(CHECK_ONBOARDING_FINISHED)

@@ -2,6 +2,7 @@ import { useSelector, useDispatch } from 'react-redux'
 
 import {
   fetchProfile,
+  fetchProviders,
   setOnboardingFinished,
   checkOnboardingFinished,
 } from './constants'
@@ -16,6 +17,9 @@ export {
   initialState,
 }
 
+// NOTE Increment when more providers are available
+const providers = ['github']
+
 // Setup redux hook
 export const useProfile = () => {
   const state = useSelector(state => state.profile) // select duck from store
@@ -23,6 +27,7 @@ export const useProfile = () => {
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     fetchProfile: data => dispatch(fetchProfile(data)),
+    fetchProviders: data => providers.map(provider => dispatch(fetchProviders(provider))),
     setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
     checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
   }
