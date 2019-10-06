@@ -123,10 +123,10 @@ const ProjectDetails = () => {
           </div>
         </div>
         <Button
-          className={serverIsActive && 'on'}
           onClick={openUserPage}
-          variant={!serverIsActive && 'outlined'}
           disabled={!serverIsActive}
+          className={serverIsActive ? 'on' : 'off'}
+          variant={!serverIsActive ? 'outlined' : 'contained'}
         >
           Your Page
         </Button>
