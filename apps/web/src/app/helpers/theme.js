@@ -15,11 +15,6 @@ export const breakpoints = {
 export const isMobile = () =>
   window.innerWidth < breakpoints.medium
 
-export const themeSwitcher = (applyTheme, theme) =>
-  css`
-  ${applyTheme && theme}
-`
-
 export const mediaQueryUpTo = (breakpoint, styles) =>
   css`
     @media (max-width: ${get(breakpoints, breakpoint, 'small')}px) {
