@@ -9,7 +9,7 @@ import Grid from '@material-ui/core/Grid'
 
 export const Dialog = styled(CoreDialog)`
   position: relative;
-  
+
   &&& {
       width: ${props => !props.fullScreen && 1028}px;
       height: ${props => !props.fullScreen && 720}px;
