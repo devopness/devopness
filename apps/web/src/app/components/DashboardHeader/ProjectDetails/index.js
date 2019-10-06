@@ -7,7 +7,14 @@ import { useNotifications } from 'app/hooks/notification'
 
 import imagePlaceholder from 'assets/images/box_logo.png'
 
-import { GridContainer, Grid, Input, Button, IndicatorCircle, DialogAddProjectImage } from './styled'
+import {
+  GridContainer,
+  Grid,
+  Input,
+  Button,
+  IndicatorCircle,
+  DialogAddProjectImage
+} from './styled'
 
 const ProjectDetails = () => {
   const { openedServer } = useServers()
@@ -88,9 +95,8 @@ const ProjectDetails = () => {
         handleClose={() => setModalIsVisible(false)}
       />
 
-      <Grid item md={5} xxs={12}>
+      <Grid item md={5} xs={12}>
         <div id='project-logo' className='logo'>
-          {/* TODO: use profile */}
           <Logo onClick={openModal} src={currentImage} />
 
           {currentImage === imagePlaceholder && (
@@ -101,7 +107,7 @@ const ProjectDetails = () => {
         </div>
       </Grid>
 
-      <Grid item md={7} xxs={12}>
+      <Grid item md={7} xs={12}>
         <div className='title'>
           <div>
             <div id='project-title' onClick={toggleTitleEditing}>
