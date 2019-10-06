@@ -32,7 +32,7 @@ const ProjectActions = () => {
   }
 
   return (
-    <div>
+    <>
       <DialogServerCreated
         modalIsVisible={newModalIsVisible}
         handleClose={handleClose}
@@ -66,7 +66,7 @@ const ProjectActions = () => {
           </Button>
         </Grid>
       </GridContainer>
-    </div>
+    </>
   )
 }
 
