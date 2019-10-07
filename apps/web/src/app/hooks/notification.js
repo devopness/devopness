@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useSnackbar } from 'notistack'
+import { isArray } from 'lodash'
 
 const notifiedList = []
 
@@ -31,9 +32,10 @@ export const useNotifications = () => {
     })
 
   const notifyResponseErrors = errorResponse => {
-    const errorList = errorResponse.errors
-      ? errorResponse.errors
-      : [errorResponse.message]
+    const errorList = [
+      ...isArray(errorResponse.errors) ? errorResponse.errors : [],
+      errorResponse.message,
+    ]
 
     Object.values(errorList)
       .flatMap(x => x)

@@ -112,4 +112,29 @@ export default {
     {},
     ...others
   ),
+  getProviderUrl: (providerId, ...others) => apiRequest(
+    `/social-providers/${providerId}`,
+    {},
+    ...others
+  ),
+  deleteProvider: (providerId, socialAccountId, ...others) => apiRequest(
+    `social-providers/${providerId}/unlink/${socialAccountId}`,
+    { method: 'DELETE' },
+    ...others
+  ),
+  linkSocialProvider: (providerId, code, ...others) => apiRequest(
+    `/social-providers/${providerId}/link`,
+    { method: 'POST', body: { callback_code: code } },
+    ...others
+  ),
+  getRepositories: (providerId, ...others) => apiRequest(
+    `/social-providers/${providerId}/repositories`,
+    {},
+    ...others
+  ),
+  getRepositoryDetails: (providerId, repository, ...others) => apiRequest(
+    `/social-providers/${providerId}/repositories/${repository}`,
+    {},
+    ...others
+  ),
 }

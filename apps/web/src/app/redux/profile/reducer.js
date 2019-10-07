@@ -9,8 +9,17 @@ import {
   FETCH_PROFILE,
   FETCH_PROFILE_DONE,
   FETCH_PROFILE_ERROR,
+  FETCH_PROVIDERS,
+  FETCH_PROVIDERS_DONE,
+  FETCH_PROVIDERS_ERROR,
   SET_ONBOARDING_FINISHED,
   CHECK_ONBOARDING_FINISHED,
+  FETCH_REPOSITORIES,
+  FETCH_REPOSITORIES_DONE,
+  FETCH_REPOSITORIES_ERROR,
+  LINK_SOCIAL_PROVIDER,
+  LINK_SOCIAL_PROVIDER_DONE,
+  LINK_SOCIAL_PROVIDER_ERROR,
 } from './constants'
 
 const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
@@ -24,8 +33,24 @@ const setOnboardingFinished = id =>
 export const initialState = {
   onboardingIsFinished: false,
   onboardingSteps: STEPS,
+  selectedProvider: 'github', // TODO: change to use other providers
   profile: {
     data: null,
+    loading: true,
+    errors: null,
+  },
+  providers: {
+    links: {},
+    loading: true,
+    errors: null,
+  },
+  repositories: {
+    providers: {},
+    loading: true,
+    errors: null,
+  },
+  links: {
+    providers: {},
     loading: true,
     errors: null,
   }
@@ -70,6 +95,101 @@ export default (state = initialState, action) => {
         ...state,
         profile: {
           ...state.profile,
+          loading: false,
+          errors: action.payload,
+        }
+      }
+
+    case FETCH_PROVIDERS:
+      return {
+        ...state,
+        providers: {
+          ...state.providers,
+          loading: true,
+        }
+      }
+
+    case FETCH_PROVIDERS_DONE:
+      return {
+        ...state,
+        providers: {
+          links: {
+            ...state.providers.links,
+            [action.payload.provider]: action.payload.url
+          },
+          loading: false,
+        }
+      }
+
+    case FETCH_PROVIDERS_ERROR:
+      return {
+        ...state,
+        providers: {
+          ...state.providers,
+          loading: false,
+          errors: action.payload,
+        }
+      }
+
+    case FETCH_REPOSITORIES:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          loading: true,
+        }
+      }
+
+    case FETCH_REPOSITORIES_DONE:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          providers: {
+            ...state.providers.links,
+            [action.payload.provider]: action.payload.url
+          },
+          loading: false,
+        }
+      }
+
+    case FETCH_REPOSITORIES_ERROR:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          loading: false,
+          errors: action.payload,
+        }
+      }
+
+    case LINK_SOCIAL_PROVIDER:
+      return {
+        ...state,
+        links: {
+          ...state.links,
+          loading: true,
+        }
+      }
+
+    case LINK_SOCIAL_PROVIDER_DONE:
+      return {
+        ...state,
+        links: {
+          ...state.links,
+          providers: {
+            ...state.links,
+            [action.payload.provider]: true
+          },
+          loading: false,
+        }
+      }
+
+    case LINK_SOCIAL_PROVIDER_ERROR:
+      return {
+        ...state,
+        links: {
+          ...state.links,
           loading: false,
           errors: action.payload,
         }

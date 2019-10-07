@@ -33,6 +33,8 @@ const ProtectedRoute = ({
 
   useEffect(() => {
     profile.fetchProfile()
+    profile.fetchProviders()
+    profile.fetchRepositories()
     projects.fetchProjectsList()
     servers.fetchServers()
     actions.startPolling()
@@ -43,8 +45,15 @@ const ProtectedRoute = ({
   }, [])
 
   useEffect(() => {
-    projects.openedProject.id && sshKeys.fetchSSHKeys()
-    projects.openedProject.id && deployments.fetchDeployments()
+    if (projects.openedProject.id) {
+      sshKeys.fetchSSHKeys()
+      deployments.fetchDeployments()
+
+      const params = new URLSearchParams(restProps.location.search)
+      const provider = params.get('provider')
+      const code = params.get('code')
+      provider && code && profile.linkSocialProvider(provider, code)
+    }
   }, [projects.openedProject])
 
   // Update onboarding state when profile data arrives
