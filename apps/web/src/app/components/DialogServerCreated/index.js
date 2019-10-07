@@ -28,7 +28,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
     (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
   }
 
-  const handleClick = () => window.open(`https://${openedServer.ip_address}`, '_blank')
+  const handleClick = () => window.open(`http://${openedServer.ip_address}`, '_blank')
 
   const animate = (animation, delay, component) => (
     <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex !== 0} animationInDelay={delay}>
