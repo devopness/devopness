@@ -17,6 +17,9 @@ import {
   FETCH_REPOSITORIES,
   FETCH_REPOSITORIES_DONE,
   FETCH_REPOSITORIES_ERROR,
+  LINK_SOCIAL_PROVIDER,
+  LINK_SOCIAL_PROVIDER_DONE,
+  LINK_SOCIAL_PROVIDER_ERROR,
 } from './constants'
 
 const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
@@ -42,6 +45,11 @@ export const initialState = {
     errors: null,
   },
   repositories: {
+    providers: {},
+    loading: true,
+    errors: null,
+  },
+  links: {
     providers: {},
     loading: true,
     errors: null,
@@ -137,7 +145,10 @@ export default (state = initialState, action) => {
         ...state,
         repositories: {
           ...state.repositories,
-          [action.payload.provider]: action.payload.data,
+          providers: {
+            ...state.providers.links,
+            [action.payload.provider]: action.payload.url
+          },
           loading: false,
         }
       }
@@ -147,6 +158,38 @@ export default (state = initialState, action) => {
         ...state,
         repositories: {
           ...state.repositories,
+          loading: false,
+          errors: action.payload,
+        }
+      }
+
+    case LINK_SOCIAL_PROVIDER:
+      return {
+        ...state,
+        links: {
+          ...state.links,
+          loading: true,
+        }
+      }
+
+    case LINK_SOCIAL_PROVIDER_DONE:
+      return {
+        ...state,
+        links: {
+          ...state.links,
+          providers: {
+            ...state.links,
+            [action.payload.provider]: true
+          },
+          loading: false,
+        }
+      }
+
+    case LINK_SOCIAL_PROVIDER_ERROR:
+      return {
+        ...state,
+        links: {
+          ...state.links,
           loading: false,
           errors: action.payload,
         }

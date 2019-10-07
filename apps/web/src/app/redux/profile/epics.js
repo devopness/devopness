@@ -17,11 +17,14 @@ import {
   fetchProvidersError,
   fetchRepositoriesDone,
   fetchRepositoriesError,
+  linkSocialProviderDone,
+  linkSocialProviderError,
 
   // Types
   FETCH_PROFILE,
   FETCH_PROVIDERS,
   FETCH_REPOSITORIES,
+  LINK_SOCIAL_PROVIDER,
 } from './constants'
 
 export const fetchProfile = action$ => action$.pipe(
@@ -56,8 +59,21 @@ export const fetchRepositories = action$ => action$.pipe(
     )),
 )
 
+export const linkSocialProvider = action$ => action$.pipe(
+  ofType(LINK_SOCIAL_PROVIDER),
+  tap(console.log),
+  mergeMap(action =>
+    api.linkSocialProvider(
+      action.payload.provider,
+      action.payload.code,
+      linkSocialProviderDone,
+      linkSocialProviderError,
+    )),
+)
+
 export default combineEpics(
   fetchProfile,
   fetchProviders,
   fetchRepositories,
+  linkSocialProvider,
 )

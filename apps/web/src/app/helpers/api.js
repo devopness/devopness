@@ -122,9 +122,9 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-  linkSocialProvider: (providerId, body, ...others) => apiRequest(
+  linkSocialProvider: (providerId, code, ...others) => apiRequest(
     `/social-providers/${providerId}/link`,
-    { method: 'POST', body },
+    { method: 'POST', body: { callback_code: code } },
     ...others
   ),
   getRepositories: (providerId, ...others) => apiRequest(
