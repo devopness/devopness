@@ -45,6 +45,7 @@ export const useProfile = () => {
     const wasLinked = state.links.providers[state.selectedProvider]
     if (wasLinked) {
       notifySuccess(`Your ${state.selectedProvider} account was linked successfully!`)
+      actions.fetchRepositories() // reload repositories
     }
   }, [state.links.providers])
 

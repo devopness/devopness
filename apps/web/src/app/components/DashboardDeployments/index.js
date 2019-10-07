@@ -59,7 +59,8 @@ const DashboardDeployments = () => {
       !selectedRepos.length
     )
     showOpenGithub && window.open(providerLink, '_blank')
-    // toggleIsAddingDeploymentAccount()
+    // TODO: change handler toggleIsAddingDeploymentAccount when
+    // TODO: we should show the "Deploy" button when user has repos setted
   }
 
   return (

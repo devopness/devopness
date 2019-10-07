@@ -32,8 +32,6 @@ export const useNotifications = () => {
     })
 
   const notifyResponseErrors = errorResponse => {
-    // eslint-disable-next-line no-debugger
-    debugger
     const errorList = [
       ...isArray(errorResponse.errors) ? errorResponse.errors : [],
       errorResponse.message,
