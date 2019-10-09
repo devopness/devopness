@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+import { get } from 'lodash'
 
 import { useNotifications, useNotificationWithEffect } from 'app/hooks/notification'
 
@@ -30,6 +31,7 @@ const providers = ['github']
 export const useProfile = () => {
   const state = useSelector(state => state.profile) // select duck from store
   const { notifySuccess } = useNotifications()
+  const { selectedProvider } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
@@ -52,6 +54,8 @@ export const useProfile = () => {
   useNotificationWithEffect(() => dispatch(linkSocialProviderError(null)), state.links.errors)
 
   return {
+    selectedRepos: get(state, `repositories.providers.${selectedProvider}`),
+    providerLink: get(state, `providers.links.${selectedProvider}`),
     ...state,
     ...actions,
   }

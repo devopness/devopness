@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { get } from 'lodash'
 
 import Section from 'app/components/core/Section'
 import DialogAddDeployment from 'app/components/DialogAddDeployment'
@@ -9,22 +8,20 @@ import DeploymentsHeader from './DeploymentsHeader'
 import DeploymentsAddAccountForm from './DeploymentsAddAccountForm'
 import DeploymentsNoState from './DeploymentsNoState'
 
-import { useDeployments } from 'app/redux/deployments'
 import { useProfile } from 'app/redux/profile'
+import { useDeployments } from 'app/redux/deployments'
 import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
   const [isAddingDeployment, setIsAddingDeployment] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // TODO: Start loading when select commit
-
   const { addDeployments } = useDeployments()
-  const { repositories, selectedProvider } = useProfile()
-  const selectedRepos = get(repositories, `providers.${selectedProvider}`)
+  const { selectedRepos } = useProfile()
 
   const onDeployClick = () => {
-    toggleModal()
+    // toggleModal()
+    toggleIsAddingDeployment()
   }
 
   const toggleIsAddingDeployment = () => (

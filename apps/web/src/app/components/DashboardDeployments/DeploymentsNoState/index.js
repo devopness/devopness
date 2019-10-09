@@ -1,5 +1,4 @@
 import React from 'react'
-import { get } from 'lodash'
 
 import NoState from 'app/components/core/ZeroState'
 
@@ -8,9 +7,7 @@ import coloredLogo from 'assets/images/zero_state.svg'
 import { useProfile } from 'app/redux/profile'
 
 const DashboardNoState = () => {
-  const { repositories, providers, selectedProvider } = useProfile()
-  const selectedRepos = get(repositories, `providers.${selectedProvider}`)
-  const providerLink = get(providers, `links.${selectedProvider}`)
+  const { selectedRepos, providerLink } = useProfile()
 
   const handleConnectToGitHub = (value) => {
     const shouldOpenGithub = (

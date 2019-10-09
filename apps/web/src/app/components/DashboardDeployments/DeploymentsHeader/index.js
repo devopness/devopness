@@ -11,8 +11,8 @@ import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
   const { step, maxSteps, isLoading } = deployMock()
-  const { repositories, selectedProvider } = useProfile()
-  const selectedRepos = get(repositories, `providers.${selectedProvider}`)
+  const { selectedRepos } = useProfile()
+
   const username = get(selectedRepos, '[0].user_name')
 
   return (
@@ -23,7 +23,7 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
         <Text color='secondary' variant='h6'>
           {username}
           <Text color='secondary'>
-            Select a project and branch to deploy
+            Select a project to deploy
           </Text>
         </Text>
       </div>
