@@ -137,4 +137,16 @@ export default {
     {},
     ...others
   ),
+
+  upsertApplication: (body, ...others) => apiRequest(
+    `/projects/${body.projectId}/applications/${body.appId ? body.appId : ''}`,
+    { method: body.appId ? 'PUT' : 'POST', body },
+    ...others
+  ),
+
+  getApplications: (body, ...others) => apiRequest(
+    `/projects/${body.projectId}/applications`,
+    {},
+    ...others
+  ),
 }
