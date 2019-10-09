@@ -1,5 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { get } from 'lodash'
+
+import { useProfile } from 'app/redux/profile'
 
 import { ContainerGrid, Text, GithubIcon, Button, AnimationDiv } from './styled'
 import { deployMock } from './hook'
@@ -8,6 +11,9 @@ import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
   const { step, maxSteps, isLoading } = deployMock()
+  const { repositories, selectedProvider } = useProfile()
+  const selectedRepos = get(repositories, `providers.${selectedProvider}`)
+  const username = get(selectedRepos, '[0].user_name')
 
   return (
     <ContainerGrid isLoading={isLoading} {...restProps}>
@@ -15,9 +21,9 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
       <div className='LeftDiv'>
         <GithubIcon />
         <Text color='secondary' variant='h6'>
-          plantaz/devopness
+          {username}
           <Text color='secondary'>
-            Branch MASTER
+            Select a project and branch to deploy
           </Text>
         </Text>
       </div>
