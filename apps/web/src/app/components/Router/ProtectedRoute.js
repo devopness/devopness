@@ -43,7 +43,6 @@ const ProtectedRoute = ({
 
   useEffect(() => {
     if (projects.openedProject.id) {
-      // TODO ssh fetch is beign called at every letter type, treat this
       sshKeys.fetchSSHKeys()
       deployments.fetchDeployments()
       const params = new URLSearchParams(restProps.location.search)
@@ -62,6 +61,8 @@ const ProtectedRoute = ({
 
   const isLoading = (
     projects.loading.projectsList ||
+    profile.repositories.loading ||
+    profile.providers.loading ||
     profile.profile.loading ||
     (projects.openedProject.id && projects.loading.projectApplication)
   )
