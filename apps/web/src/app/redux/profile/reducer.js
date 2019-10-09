@@ -146,8 +146,8 @@ export default (state = initialState, action) => {
         repositories: {
           ...state.repositories,
           providers: {
-            ...state.providers.links,
-            [action.payload.provider]: action.payload.url
+            ...state.repositories.providers,
+            [action.payload.provider]: action.payload.data
           },
           loading: false,
         }
@@ -178,7 +178,7 @@ export default (state = initialState, action) => {
         links: {
           ...state.links,
           providers: {
-            ...state.links,
+            ...state.links.providers,
             [action.payload.provider]: true
           },
           loading: false,
