@@ -10,13 +10,17 @@ import {
   defaultFormikProps,
 } from 'app/helpers/forms'
 
+import { useProfile } from 'app/redux/profile'
+
 const Form = (props) => {
   const { values, onConfirmClick, onCancelClick } = props
-
-  const options = [
-    { label: 'plantaz/devopness', value: 'devopness' },
-    { label: 'plantaz/findout', value: 'findout' }
-  ]
+  const { selectedRepos } = useProfile()
+  const options = selectedRepos
+    .map(repo => ({
+      ...repo,
+      label: repo.full_name,
+      value: repo.name,
+    }))
 
   const onSubmit = ev => {
     ev.preventDefault()
@@ -27,11 +31,9 @@ const Form = (props) => {
   return (
     <FormContainer>
       <Select
-        label='Account'
-        name='githubAccount'
+        label='Project'
+        name='githubProject'
         value={options[0]}
-        onChange={console.log}
-        hasError={console.log}
         options={options}
       />
 
