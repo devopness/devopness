@@ -48,13 +48,25 @@ const ProtectedRoute = ({
     if (projects.openedProject.id) {
       sshKeys.fetchSSHKeys()
       deployments.fetchDeployments()
-
       const params = new URLSearchParams(restProps.location.search)
       const provider = params.get('provider')
       const code = params.get('code')
       provider && code && profile.linkSocialProvider(provider, code)
     }
   }, [projects.openedProject])
+
+  // Create new Application on project creation
+  useEffect(() => {
+    projects.openedProject.id &&
+    !projects.openedProject.applications.length &&
+    projects.upsertApplication({
+      ...projects.openedProject.applications,
+      projectId: projects.openedProject.id,
+      name: projects.openedProject.name,
+      framework: 'laravel',
+      programming_language: 'php',
+    })
+  }, [projects.openedProject.id])
 
   // Update onboarding state when profile data arrives
   useEffect(() => {
