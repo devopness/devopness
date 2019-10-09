@@ -15,6 +15,7 @@ const columns = [
 const DeploymentsTable = (props) => {
   const { deployments } = useDeployments()
   const { data } = deployments
+  const isDeploying = data && data[0] && data[0].highlight
 
   const getItemById = (itemId) =>
     data.find(({ id }) => id === itemId)
@@ -35,6 +36,7 @@ const DeploymentsTable = (props) => {
         lastOnRight
         data={data}
         columns={columns}
+        highlight={isDeploying}
       >
         <Column columnId='execution' size={5}>
           {(value, id) => (
