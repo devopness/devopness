@@ -8,8 +8,6 @@ import {
   fetchServers,
   getConnectionCommand,
   getConnectionCommandError,
-  startStatusPooling,
-  stopStatusPooling,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -32,8 +30,6 @@ export const useServers = () => {
     createServerError: data => dispatch(createServerError(data)),
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
-    startStatusPooling: data => dispatch(startStatusPooling(data)),
-    stopStatusPooling: data => dispatch(stopStatusPooling(data)),
     fetchServers: data => dispatch(fetchServers(data)),
   }
 

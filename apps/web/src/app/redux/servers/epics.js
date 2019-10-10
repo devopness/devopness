@@ -5,10 +5,6 @@
  * Refs: [rxjs, redux-observable]
  */
 import {
-  timer,
-  from
-} from 'rxjs'
-import {
   ofType,
   combineEpics
 } from 'redux-observable'
@@ -17,14 +13,11 @@ import {
   tap,
   mergeMap,
   map,
-  switchMap,
-  takeUntil
 } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
 import {
-  SECONDS,
   // Actions
   createServerDone,
   createServerError,
@@ -37,31 +30,7 @@ import {
   CREATE_SERVER,
   FETCH_SERVERS,
   GET_CONNECTION_COMMAND,
-  START_STATUS_POOLING,
-  STOP_STATUS_POOLING,
 } from './constants'
-
-export const poolingServerStatus = action$ => {
-  const stopPolling$ = action$.pipe(
-    ofType(STOP_STATUS_POOLING)
-  )
-
-  return action$.pipe(
-    ofType(START_STATUS_POOLING),
-    map(action => action.payload),
-    mergeMap(id =>
-      timer(0, SECONDS * 1000).pipe(
-        takeUntil(stopPolling$),
-        switchMap(() => from(api.getServerDetails({
-          id
-        },
-        createServerDone,
-        createServerError,
-        ))),
-      )
-    )
-  )
-}
 
 export const createServer = action$ => action$.pipe(
   ofType(CREATE_SERVER),
@@ -121,6 +90,5 @@ export const getServerCommand = action$ => action$.pipe(
 export default combineEpics(
   createServer,
   getServerCommand,
-  poolingServerStatus,
   getServers,
 )

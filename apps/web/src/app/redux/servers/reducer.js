@@ -9,8 +9,6 @@ import {
   GET_CONNECTION_COMMAND,
   GET_CONNECTION_COMMAND_DONE,
   GET_CONNECTION_COMMAND_ERROR,
-  START_STATUS_POOLING,
-  STOP_STATUS_POOLING,
   FETCH_SERVERS,
   FETCH_SERVERS_DONE,
   FETCH_SERVERS_ERROR,
@@ -18,7 +16,6 @@ import {
 import pick from 'lodash/pick'
 
 export const initialState = {
-  isPooling: false,
   openedServer: {
     id: null,
     hostname: null,
@@ -141,18 +138,6 @@ export default (state = initialState, action) => {
           ...state.openedServer,
           ...pick(action.payload, ['connect_command'])
         },
-      }
-
-    case START_STATUS_POOLING:
-      return {
-        ...state,
-        isPooling: false,
-      }
-
-    case STOP_STATUS_POOLING:
-      return {
-        ...state,
-        isPooling: false,
       }
 
     default:
