@@ -10,6 +10,10 @@ export const initialState = {
     error: null,
     loading: true,
   },
+  creatingDeployment: {
+    project: '',
+    branch: '',
+  }
 }
 
 export default (state = initialState, action) => {
@@ -17,6 +21,7 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS:
     case actions.FETCH_DEPLOYMENTS:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           loading: true,
@@ -26,6 +31,7 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS_ERROR:
     case actions.FETCH_DEPLOYMENTS_ERROR:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           error: action.payload,
@@ -35,6 +41,7 @@ export default (state = initialState, action) => {
 
     case actions.FETCH_DEPLOYMENTS_DONE:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           data: action.payload,
@@ -44,6 +51,7 @@ export default (state = initialState, action) => {
 
     case actions.ADD_DEPLOYMENTS_DONE:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           data: [
@@ -56,6 +64,7 @@ export default (state = initialState, action) => {
 
     case actions.RESET_DEPLOYMENTS_ERROR:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           error: null,
@@ -64,6 +73,7 @@ export default (state = initialState, action) => {
 
     case actions.UPDATE_DEPLOYMENT:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           data: state.deployments.data
@@ -74,6 +84,15 @@ export default (state = initialState, action) => {
               }
               : value
             ),
+        }
+      }
+
+    case actions.UPDATE_CREATING_DEPLOYMENT:
+      return {
+        ...state,
+        creatingDeployment: {
+          ...state.creatingDeployment,
+          ...action.payload,
         }
       }
 

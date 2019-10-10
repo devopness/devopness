@@ -34,6 +34,8 @@ export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
 export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
 export const ADD_DEPLOYMENTS_ERROR = `${duckNamePrefix}/ADD_DEPLOYMENTS_ERROR`
 
+export const UPDATE_CREATING_DEPLOYMENT = `${duckNamePrefix}/UPDATE_CREATING_DEPLOYMENT`
+
 export const RESET_DEPLOYMENTS_ERROR = `${duckNamePrefix}/RESET_DEPLOYMENTS_ERROR`
 
 // Redux Actions (format: { type, payload })
@@ -44,6 +46,8 @@ export const fetchDeploymentsError = createAction(FETCH_DEPLOYMENTS_ERROR)
 export const addDeployments = createAction(ADD_DEPLOYMENTS)
 export const addDeploymentsDone = createAction(ADD_DEPLOYMENTS_DONE)
 export const addDeploymentsError = createAction(ADD_DEPLOYMENTS_ERROR)
+
+export const updateCreatingDeployment = createAction(UPDATE_CREATING_DEPLOYMENT)
 
 export const resetDeploymentsError = createAction(RESET_DEPLOYMENTS_ERROR)
 
