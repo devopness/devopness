@@ -9,6 +9,7 @@ import {
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECTS_LIST_DONE,
+  FETCH_APPLICATIONS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
 
@@ -124,6 +125,16 @@ export default (state = initialState, action) => {
       }
 
     case UPSERT_APPLICATION_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          applications: action.payload
+        },
+        loading: { projectApplication: false }
+      }
+
+    case FETCH_APPLICATIONS_LIST_DONE:
       return {
         ...state,
         openedProject: {
