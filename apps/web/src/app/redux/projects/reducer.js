@@ -58,7 +58,9 @@ export default (state = initialState, action) => {
     case FETCH_PROJECTS_LIST:
       return {
         ...state,
-        loading: { projectsList: true },
+        loading: {
+          ...state.loading,
+          projectsList: true },
       }
 
     case FETCH_PROJECTS_LIST_DONE:
@@ -84,7 +86,10 @@ export default (state = initialState, action) => {
           isNameValid: Boolean(action.payload.length),
         },
         // TODO put loader
-        loading: { projectsList: false },
+        loading: {
+          ...state.loading,
+          projectsList: false
+        },
       }
 
     case SET_ERRORS:
@@ -92,6 +97,7 @@ export default (state = initialState, action) => {
         ...state,
         errorResponse: action.payload,
         loading: {
+          ...state.loading,
           projectsList: false,
         },
       }
@@ -131,7 +137,10 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           applications: action.payload
         },
-        loading: { projectApplication: false }
+        loading: {
+          ...state.loading,
+          projectApplication: false
+        }
       }
 
     case FETCH_APPLICATIONS_LIST_DONE:
@@ -141,7 +150,10 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           applications: action.payload
         },
-        loading: { projectApplication: false }
+        loading: {
+          ...state.loading,
+          projectApplication: false
+        }
       }
 
     case RESET_PROJECTS:

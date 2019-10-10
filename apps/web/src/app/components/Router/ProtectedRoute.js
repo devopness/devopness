@@ -38,7 +38,6 @@ const ProtectedRoute = ({
     projects.fetchProjectsList()
     servers.fetchServers()
     actions.startPolling()
-    projects.fetchApplicationsList(projects.openedProject.id)
 
     return () => {
       actions.stopPolling()
@@ -54,20 +53,8 @@ const ProtectedRoute = ({
       const provider = params.get('provider')
       const code = params.get('code')
       provider && code && profile.linkSocialProvider(provider, code)
+      projects.fetchApplicationsList(projects.openedProject.id)
     }
-  }, [projects.openedProject])
-
-  // Create new Application on project creation
-  useEffect(() => {
-    projects.openedProject.id &&
-    // TODO fetchProjects should return associated applications.
-    projects.upsertApplication({
-      ...projects.openedProject.applications,
-      projectId: projects.openedProject.id,
-      name: projects.openedProject.name,
-      framework: 'laravel',
-      programming_language: 'php',
-    })
   }, [projects.openedProject.id])
 
   // Update onboarding state when profile data arrives
@@ -78,7 +65,8 @@ const ProtectedRoute = ({
 
   const isLoading = (
     projects.loading.projectsList ||
-    profile.profile.loading
+    profile.profile.loading ||
+    (projects.openedProject.id && projects.loading.projectApplication)
   )
 
   if (isLoading) {
