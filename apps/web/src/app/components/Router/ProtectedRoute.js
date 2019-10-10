@@ -46,15 +46,16 @@ const ProtectedRoute = ({
 
   useEffect(() => {
     if (projects.openedProject.id) {
+      // TODO ssh fetch is beign called at every letter type, treat this
       sshKeys.fetchSSHKeys()
       deployments.fetchDeployments()
-
       const params = new URLSearchParams(restProps.location.search)
       const provider = params.get('provider')
       const code = params.get('code')
       provider && code && profile.linkSocialProvider(provider, code)
+      projects.fetchApplicationsList(projects.openedProject.id)
     }
-  }, [projects.openedProject])
+  }, [projects.openedProject.id])
 
   // Update onboarding state when profile data arrives
   useEffect(() => {
@@ -64,7 +65,8 @@ const ProtectedRoute = ({
 
   const isLoading = (
     projects.loading.projectsList ||
-    profile.profile.loading
+    profile.profile.loading ||
+    (projects.openedProject.id && projects.loading.projectApplication)
   )
 
   if (isLoading) {

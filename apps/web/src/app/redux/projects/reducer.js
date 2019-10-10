@@ -5,11 +5,14 @@
 import {
   SELECT_PROJECT,
   UPSERT_PROJECT_DONE,
+  UPSERT_APPLICATION_DONE,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECTS_LIST_DONE,
+  FETCH_APPLICATIONS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
+
 } from './constants'
 import get from 'lodash/get'
 import pick from 'lodash/pick'
@@ -22,10 +25,12 @@ export const initialState = {
     logo_image: null,
     type: 'php-laravel',
     isNameValid: false,
+    applications: [],
   },
   projectsList: null,
   loading: {
-    projectsList: true
+    projectsList: true,
+    projectApplication: true,
   },
   errorResponse: null,
 }
@@ -53,7 +58,9 @@ export default (state = initialState, action) => {
     case FETCH_PROJECTS_LIST:
       return {
         ...state,
-        loading: { projectsList: true },
+        loading: {
+          ...state.loading,
+          projectsList: true },
       }
 
     case FETCH_PROJECTS_LIST_DONE:
@@ -74,11 +81,15 @@ export default (state = initialState, action) => {
         projectsList: action.payload,
         selectedProject,
         openedProject: {
+          ...state.openedProject,
           ...openedProject,
           isNameValid: Boolean(action.payload.length),
         },
         // TODO put loader
-        loading: { projectsList: false },
+        loading: {
+          ...state.loading,
+          projectsList: false
+        },
       }
 
     case SET_ERRORS:
@@ -86,6 +97,7 @@ export default (state = initialState, action) => {
         ...state,
         errorResponse: action.payload,
         loading: {
+          ...state.loading,
           projectsList: false,
         },
       }
@@ -116,6 +128,32 @@ export default (state = initialState, action) => {
           isNameValid: true
         },
         projectsList: upsertListItem(action.payload, state),
+      }
+
+    case UPSERT_APPLICATION_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          applications: action.payload
+        },
+        loading: {
+          ...state.loading,
+          projectApplication: false
+        }
+      }
+
+    case FETCH_APPLICATIONS_LIST_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          applications: action.payload
+        },
+        loading: {
+          ...state.loading,
+          projectApplication: false
+        }
       }
 
     case RESET_PROJECTS:

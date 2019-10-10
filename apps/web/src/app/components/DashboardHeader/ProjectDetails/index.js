@@ -22,6 +22,7 @@ const ProjectDetails = () => {
     openedProject,
     changeCurrentProject,
     upsertProject,
+    upsertApplication,
     errorResponse,
     setRequestErrors,
   } = useProjects()
@@ -85,6 +86,18 @@ const ProjectDetails = () => {
       setRequestErrors(null)
     }
   }, [errorResponse])
+
+  useEffect(() => {
+    hasTitle &&
+    openedProject.id &&
+    !openedProject.applications.length &&
+      upsertApplication({
+        projectId: openedProject.id,
+        name: openedProject.name,
+        framework: 'laravel',
+        programming_language: 'php',
+      })
+  }, [openedProject.id])
 
   return (
     <GridContainer container>
