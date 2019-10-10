@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 
 import Section from 'app/components/core/Section'
-import DialogAddDeployment from 'app/components/DialogAddDeployment'
+import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
 
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsHeader from './DeploymentsHeader'
-import DeploymentsAddAccountForm from './DeploymentsAddAccountForm'
+import DeploymentsAddProject from './DeploymentsAddAccountForm'
 import DeploymentsNoState from './DeploymentsNoState'
 
 import { useProfile } from 'app/redux/profile'
@@ -16,42 +16,44 @@ const DashboardDeployments = () => {
   const [isAddingDeployment, setIsAddingDeployment] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  const { addDeployments } = useDeployments()
+  const { creatingDeployment, addDeployments, updateCreatingDeployment } = useDeployments()
   const { selectedRepos } = useProfile()
 
-  const onDeployClick = () => {
-    // toggleModal()
-    toggleIsAddingDeployment()
-  }
+  const toggleModal = () => setIsModalOpen(!isModalOpen)
+  const onDeployClick = () => toggleIsAddingDeployment()
 
   const toggleIsAddingDeployment = () => (
     setIsAddingDeployment(!isAddingDeployment)
   )
 
-  const toggleModal = () => (
-    setIsModalOpen(!isModalOpen)
-  )
+  const handleAddBranch = branch => {
+    updateCreatingDeployment({ branch })
+    // TODO: make a real add Deployments
+    false && addDeployments({ ...creatingDeployment, branch })
 
-  const handleAddDeployment = (value) => {
-    addDeployments(value)
     isAddingDeployment && toggleIsAddingDeployment()
     isModalOpen && toggleModal()
+  }
+
+  const handleAddProject = project => {
+    updateCreatingDeployment({ project })
+    toggleModal()
   }
 
   return (
     <Section title='Deployments' >
 
-      <DialogAddDeployment
+      <DialogAddDeploymentBranch
         handleClose={toggleModal}
         modalIsVisible={isModalOpen}
-        onConfirmClick={handleAddDeployment}
+        onConfirmClick={handleAddBranch}
       />
 
       {isAddingDeployment
         // Show in-place deploy dialog
         ? (
-          <DeploymentsAddAccountForm
-            onConfirmClick={toggleModal}
+          <DeploymentsAddProject
+            onConfirmClick={handleAddProject}
             onCancelClick={toggleIsAddingDeployment}
           />
         )
