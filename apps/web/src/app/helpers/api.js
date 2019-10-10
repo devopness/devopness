@@ -144,8 +144,8 @@ export default {
     ...others
   ),
 
-  getApplications: (body, ...others) => apiRequest(
-    `/projects/${body.projectId}/applications`,
+  fetchApplicationsList: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/applications`,
     {},
     ...others
   ),
