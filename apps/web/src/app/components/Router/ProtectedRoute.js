@@ -38,6 +38,7 @@ const ProtectedRoute = ({
     projects.fetchProjectsList()
     servers.fetchServers()
     actions.startPolling()
+    projects.fetchApplicationsList(projects.openedProject.id)
 
     return () => {
       actions.stopPolling()
@@ -46,6 +47,7 @@ const ProtectedRoute = ({
 
   useEffect(() => {
     if (projects.openedProject.id) {
+      // TODO ssh fetch is beign called at every letter type, treat this
       sshKeys.fetchSSHKeys()
       deployments.fetchDeployments()
       const params = new URLSearchParams(restProps.location.search)
@@ -58,7 +60,7 @@ const ProtectedRoute = ({
   // Create new Application on project creation
   useEffect(() => {
     projects.openedProject.id &&
-    !projects.openedProject.applications.length &&
+    // TODO fetchProjects should return associated applications.
     projects.upsertApplication({
       ...projects.openedProject.applications,
       projectId: projects.openedProject.id,
