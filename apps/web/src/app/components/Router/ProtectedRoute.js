@@ -5,6 +5,7 @@ import { Redirect, Route } from 'react-router-dom'
 import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
 import Onboarding from 'app/components/Onboarding'
 import Loader from 'app/components/core/Loader'
+import ErrorBoundary from 'app/components/core/ErrorBoundary'
 
 import { useAuth } from 'app/redux/auth'
 import { useProfile } from 'app/redux/profile'
@@ -19,7 +20,7 @@ const ProtectedRoute = ({
   authPath,
   ...restProps
 }) => {
-  const { isLogged } = useAuth()
+  const { isLogged, logout } = useAuth()
   const profile = useProfile()
   const projects = useProjects()
   const sshKeys = useSSHKeys()
@@ -38,10 +39,6 @@ const ProtectedRoute = ({
     projects.fetchProjectsList()
     servers.fetchServers()
     actions.startPolling()
-
-    return () => {
-      actions.stopPolling()
-    }
   }, [])
 
   useEffect(() => {
@@ -72,10 +69,12 @@ const ProtectedRoute = ({
   }
 
   return (
-    <PrivatePageTemplate>
-      {!profile.onboardingIsFinished && <Onboarding />}
-      <Route {...restProps} path={path} />
-    </PrivatePageTemplate>
+    <ErrorBoundary onError={logout}>
+      <PrivatePageTemplate>
+        {!profile.onboardingIsFinished && <Onboarding />}
+        <Route {...restProps} path={path} />
+      </PrivatePageTemplate>
+    </ErrorBoundary>
   )
 }
 
