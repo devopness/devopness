@@ -19,10 +19,7 @@ import {
 const WaitStep = (props) => {
   const { actions } = useActions()
   const {
-    isPooling,
     openedServer,
-    stopStatusPooling,
-    startStatusPooling,
     getConnectionCommand,
   } = useServers()
   const { openedProject } = useProjects()
@@ -45,22 +42,6 @@ const WaitStep = (props) => {
     SetNewModalIsVisible(false)
     props.handleClose()
   }
-
-  // Pooling status
-  useEffect(() => {
-    const shouldStartPooling = (
-      openedServerActions &&
-      !openedServerActions.step &&
-      !isPooling &&
-      openedServer.id
-    )
-
-    if (shouldStartPooling) {
-      startStatusPooling(openedServer.id)
-    }
-
-    return stopStatusPooling
-  }, [openedServer.connection_status])
 
   // Load connection command
   useEffect(() => {
