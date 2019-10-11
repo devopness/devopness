@@ -6,9 +6,6 @@ import { useDeployments } from 'app/redux/deployments'
 import { Dialog, Text, Loader } from './styled'
 import Form from './Form'
 
-// TODO: parse branches to SelectOptions
-// TODO: onSubmit change creatingProject
-
 const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { creatingDeployment, projectDetails, fetchBranches } = useDeployments()
 
@@ -33,7 +30,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
 
       {projectDetails.loading
         ? <Loader variant='circle' text='Loading branches...' />
-        : <Form {...props} />}
+        : <Form {...props} branches={projectDetails.data.branches} />}
     </Dialog>
   )
 }

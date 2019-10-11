@@ -8,7 +8,7 @@ import CoreLoader from 'app/components/core/Loader'
 import { getFont } from 'app/helpers/theme'
 
 export const FormContainer = styled.form`
-  margin: 0 20px;
+  margin: 0 8em;
 `
 
 export const GridContainer = styled.div`
