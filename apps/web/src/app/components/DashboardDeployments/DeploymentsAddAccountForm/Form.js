@@ -62,7 +62,7 @@ Form.propTypes = {
 
 const mapPropsToValues = propsToValues
   .fromInitialState({
-    githubProject: {},
+    githubProject: null,
   })
 
 export default withFormik({
