@@ -13,7 +13,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
     // eslint-disable-next-line no-debugger
     // debugger
     modalIsVisible && creatingDeployment.project &&
-      fetchBranches(creatingDeployment.project)
+      fetchBranches(creatingDeployment.project.name)
   }, [modalIsVisible])
 
   console.log(projectDetails, creatingDeployment)

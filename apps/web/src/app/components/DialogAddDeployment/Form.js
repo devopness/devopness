@@ -18,8 +18,10 @@ const parseBranchesToOptions = (branches = []) =>
     const hash = get(branch, 'commit.hash')
     const label = `${slice(hash, 0, 6).join('')}: ${name}`
     return {
+      ...branch,
       label,
       value: hash,
+      branch: name,
     }
   })
 
@@ -29,9 +31,7 @@ const Form = (props) => {
 
   const onSubmit = ev => {
     ev.preventDefault()
-    // TODO: onSubmit change creatingProject
-    console.log(values, props)
-    values.githubBranch && onConfirmClick(values.githubBranch.label)
+    values.githubBranch.value && onConfirmClick(values.githubBranch)
   }
 
   return (
