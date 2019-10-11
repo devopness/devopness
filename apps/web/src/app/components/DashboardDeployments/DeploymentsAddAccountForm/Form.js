@@ -18,14 +18,14 @@ const Form = (props) => {
   const options = selectedRepos
     .map(repo => ({
       ...repo,
-      label: repo.full_name,
-      value: repo.name,
+      label: repo.name,
+      value: repo.full_name,
     }))
 
   const onSubmit = ev => {
     ev.preventDefault()
     console.log(values, props)
-    onConfirmClick(values.githubProject.value)
+    onConfirmClick(values.githubProject)
   }
 
   return (
