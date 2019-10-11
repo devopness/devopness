@@ -3,19 +3,18 @@ import PropTypes from 'prop-types'
 
 import { useDeployments } from 'app/redux/deployments'
 
-import { Dialog, Text } from './styled'
+import { Dialog, Text, Loader } from './styled'
 import Form from './Form'
 
 // TODO: parse branches to SelectOptions
 // TODO: onSubmit change creatingProject
-// TODO: Replace select with loader
 
 const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { creatingDeployment, projectDetails, fetchBranches } = useDeployments()
 
   useEffect(() => {
     // eslint-disable-next-line no-debugger
-    debugger
+    // debugger
     modalIsVisible && creatingDeployment.project &&
       fetchBranches(creatingDeployment.project)
   }, [modalIsVisible])
@@ -32,7 +31,9 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
         Select your commit:
       </Text>
 
-      <Form {...props} />
+      {projectDetails.loading
+        ? <Loader variant='circle' text='Loading branches...' />
+        : <Form {...props} />}
     </Dialog>
   )
 }
