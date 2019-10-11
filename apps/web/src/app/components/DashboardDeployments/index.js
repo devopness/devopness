@@ -17,7 +17,7 @@ const DashboardDeployments = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   const { creatingDeployment, addDeployments, updateCreatingDeployment } = useDeployments()
-  const { selectedRepos } = useProfile()
+  const { selectedProvider, selectedRepos, profile } = useProfile()
 
   const toggleModal = () => setIsModalOpen(!isModalOpen)
   const onDeployClick = () => toggleIsAddingDeployment()
@@ -28,8 +28,16 @@ const DashboardDeployments = () => {
 
   const handleAddBranch = branch => {
     updateCreatingDeployment({ branch })
-    // TODO: make a real add Deployments
-    false && addDeployments({ ...creatingDeployment, branch })
+    const deploymentObject = {
+      'author_name': creatingDeployment.project.user_name,
+      'author_email': profile.data.email,
+      'repo_name': creatingDeployment.project.full_name,
+      'repo_source': selectedProvider,
+      'hash': branch.commit.hash,
+      'branch': branch.name,
+    }
+
+    addDeployments(deploymentObject)
 
     isAddingDeployment && toggleIsAddingDeployment()
     isModalOpen && toggleModal()
