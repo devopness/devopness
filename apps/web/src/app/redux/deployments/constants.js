@@ -1,27 +1,8 @@
 import { createAction } from 'app/helpers/redux'
-import moment from 'moment'
 
-export const RUNNING_STATUS = 'running'
+export const PENDING_STATUS = 'pending'
 export const SUCCESS_STATUS = 'success'
 export const ERROR_STATUS = 'error'
-
-const genRandDate = () =>
-  (new Date(+(new Date()) - Math.floor(Math.random() * 10000000000))).toString()
-
-let lastId = 0
-export const generateNewEntry = ({ payload }) => {
-  const commit = payload.data
-  lastId += 1
-
-  return {
-    id: lastId,
-    status: RUNNING_STATUS,
-    execution: moment(),
-    time: genRandDate(),
-    highlight: true,
-    commit,
-  }
-}
 
 const duckNamePrefix = 'DEPLOYMENTS'
 
@@ -58,7 +39,3 @@ export const fetchBranchesError = createAction(FETCH_BRANCHES_ERROR)
 export const updateCreatingDeployment = createAction(UPDATE_CREATING_DEPLOYMENT)
 
 export const resetDeploymentsError = createAction(RESET_DEPLOYMENTS_ERROR)
-
-// FIXME: remove
-export const UPDATE_DEPLOYMENT = `${duckNamePrefix}/UPDATE_DEPLOYMENT`
-export const updateDeployment = createAction(UPDATE_DEPLOYMENT)
