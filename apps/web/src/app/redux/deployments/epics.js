@@ -5,9 +5,9 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mapTo, map } from 'rxjs/operators'
+import { tap, mapTo, map, mergeMap } from 'rxjs/operators'
 
-// import api from 'app/helpers/api'
+import api from 'app/helpers/api'
 
 import {
   // FIXME: remove generator
@@ -18,10 +18,13 @@ import {
   // fetchDeploymentsError,
   addDeploymentsDone,
   // addDeploymentsError,
+  fetchBranchesDone,
+  fetchBranchesError,
 
   // Types
   FETCH_DEPLOYMENTS,
   ADD_DEPLOYMENTS,
+  FETCH_BRANCHES,
 } from './constants'
 
 export const fetchDeployments = action$ => action$.pipe(
@@ -51,8 +54,20 @@ export const addDeployments = action$ => action$.pipe(
   //   addDeploymentsError,
   // )),
 )
+export const fetchBranches = action$ => action$.pipe(
+  ofType(FETCH_BRANCHES),
+  tap(console.log),
+  mergeMap(action =>
+    api.getRepositoryDetails(
+      action.payload.provider,
+      action.payload.repository,
+      fetchBranchesDone,
+      fetchBranchesError,
+    )),
+)
 
 export default combineEpics(
   fetchDeployments,
   addDeployments,
+  fetchBranches,
 )
