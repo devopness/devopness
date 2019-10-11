@@ -132,8 +132,8 @@ export default {
     {},
     ...others
   ),
-  getRepositoryDetails: (providerId, repository, ...others) => apiRequest(
-    `/social-providers/${providerId}/repositories/${repository}`,
+  getRepositoryDetails: (provider, repository, ...others) => apiRequest(
+    `/social-providers/${provider}/repositories/${repository}`,
     {},
     ...others
   ),
