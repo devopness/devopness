@@ -33,13 +33,14 @@ export const useNotifications = () => {
 
   const notifyResponseErrors = errorResponse => {
     const errorList = [
-      ...isArray(errorResponse.errors) ? errorResponse.errors : [],
-      errorResponse.message,
+      { ...errorResponse.errors },
     ]
 
-    Object.values(errorList)
-      .flatMap(x => x)
-      .map(notifyWarning)
+    errorList.map(values =>
+      Object.values(values)
+        .flatMap(x => isArray(x) ? x : [])
+        .map(notifyWarning)
+    )
   }
 
   return {

@@ -27,7 +27,6 @@ const MultiStepForm = ({
       previousStep={previousStep}
       {...restProps}
     />
-
     <StepManager>
       {steps.map((key, index) => <DotStep
         key={index}
