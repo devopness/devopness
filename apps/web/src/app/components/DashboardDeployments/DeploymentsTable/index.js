@@ -7,17 +7,24 @@ import { StatusButton, Button, Text } from './styled'
 import { useDeployments } from 'app/redux/deployments'
 
 const columns = [
-  { id: 'execution', name: 'Execution Time' },
+  { id: 'created_at', name: 'Start Time' },
   { id: 'commit', name: 'Commit' },
-  { id: 'time', name: 'Time' },
+  { id: 'updated_at', name: 'Update Time' },
 ]
 
 const DeploymentsTable = (props) => {
   const { deployments } = useDeployments()
   const { data } = deployments
+  if (!data) return null
+
+  const tableItems = data.map(item => ({
+    ...item,
+    highlight: item.status === 'pending',
+  }))
+  const isDeploying = tableItems && tableItems[0] && tableItems[0].highlight
 
   const getItemById = (itemId) =>
-    data.find(({ id }) => id === itemId)
+    tableItems.find(({ id }) => id === itemId)
 
   const statusButton = (itemId) => {
     const status = getItemById(itemId).status
@@ -33,10 +40,11 @@ const DeploymentsTable = (props) => {
       <Table
         {...props}
         lastOnRight
-        data={data}
+        data={tableItems}
         columns={columns}
+        highlight={isDeploying}
       >
-        <Column columnId='execution' size={5}>
+        <Column columnId='created_at' size={5}>
           {(value, id) => (
             <>
               {statusButton(id)}
@@ -46,7 +54,7 @@ const DeploymentsTable = (props) => {
                 color='secondVariant'
                 highlight={getItemById(id).highlight}
               >
-                {`Executed ${moment(value).fromNow()}`}
+                {`Created at ${moment(value).fromNow()}`}
               </Text>
 
             </>
@@ -60,12 +68,12 @@ const DeploymentsTable = (props) => {
               color={getItemById(id).status}
               highlight={getItemById(id).highlight}
             >
-              {value}
+              {value.hash}
             </Text>
           )}
         </Column>
 
-        <Column columnId='time' size={2}>
+        <Column columnId='updated_at' size={2}>
           {(value, id) => {
             const { status, highlight } = getItemById(id)
             return (

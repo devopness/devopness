@@ -3,11 +3,12 @@ import styled from 'styled-components'
 import CoreDialog from 'app/components/core/Dialogs/BaseDialog'
 import CoreText from 'app/components/core/Text'
 import CoreButton from 'app/components/core/Button'
+import CoreLoader from 'app/components/core/Loader'
 
 import { getFont } from 'app/helpers/theme'
 
 export const FormContainer = styled.form`
-  margin: 0 20px;
+  margin: 0 8em;
 `
 
 export const GridContainer = styled.div`
@@ -21,6 +22,11 @@ export const Dialog = styled(CoreDialog)`
 
 export const Button = styled(CoreButton)`
   margin: 2em 0;
+  width: 100%;
+`
+
+export const Loader = styled(CoreLoader)`
+  margin: 4em 0;
   width: 100%;
 `
 

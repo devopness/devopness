@@ -1,85 +1,72 @@
 import React, { useState } from 'react'
-import { get } from 'lodash'
 
 import Section from 'app/components/core/Section'
-import NoState from 'app/components/core/ZeroState'
-import DialogAddDeployment from 'app/components/DialogAddDeployment'
-
-import coloredLogo from 'assets/images/zero_state.svg'
+import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
 
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsHeader from './DeploymentsHeader'
-import DeploymentsAddAccountForm from './DeploymentsAddAccountForm'
+import DeploymentsAddProject from './DeploymentsAddAccountForm'
+import DeploymentsNoState from './DeploymentsNoState'
 
-import { useDeployments } from 'app/redux/deployments'
 import { useProfile } from 'app/redux/profile'
+import { useDeployments } from 'app/redux/deployments'
 import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
-  const [isAddingDeploymentAccount, setIsAddingDeploymentAccount] = useState(false)
+  const [isAddingDeployment, setIsAddingDeployment] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // TODO: Start loading when select commit
+  const { creatingDeployment, addDeployments, updateCreatingDeployment } = useDeployments()
+  const { selectedProvider, selectedRepos, profile } = useProfile()
 
-  const { deployments, addDeployments } = useDeployments()
-  const { repositories, providers, selectedProvider } = useProfile()
-  const { data } = deployments
-  const isDeploying = data && data[0] && data[0].highlight
+  const toggleModal = () => setIsModalOpen(!isModalOpen)
+  const onDeployClick = () => toggleIsAddingDeployment()
 
-  const noStateMessage = (
-    <span>
-      Before starting your project, you must <br />
-      connect your code
-    </span>
+  const toggleIsAddingDeployment = () => (
+    setIsAddingDeployment(!isAddingDeployment)
   )
 
-  const onDeployClick = () => {
-    toggleModal()
-  }
+  const handleAddBranch = branch => {
+    updateCreatingDeployment({ branch })
+    const deploymentObject = {
+      'author_name': creatingDeployment.project.user_name,
+      'author_email': profile.data.email,
+      'repo_name': creatingDeployment.project.full_name,
+      'repo_source': selectedProvider,
+      'hash': branch.commit.hash,
+      'branch': branch.name,
+    }
 
-  const toggleIsAddingDeploymentAccount = () => (
-    setIsAddingDeploymentAccount(!isAddingDeploymentAccount)
-  )
+    addDeployments(deploymentObject)
 
-  const toggleModal = () => (
-    setIsModalOpen(!isModalOpen)
-  )
-
-  const handleAddDeployment = (value) => {
-    addDeployments(value)
-    isAddingDeploymentAccount && toggleIsAddingDeploymentAccount()
+    isAddingDeployment && toggleIsAddingDeployment()
     isModalOpen && toggleModal()
   }
 
-  const handleConnectToGitHub = (value) => {
-    const selectedRepos = get(repositories, `providers.${selectedProvider}`)
-    const providerLink = get(providers, `links.${selectedProvider}`)
-    const showOpenGithub = (
-      !selectedRepos ||
-      !selectedRepos.length
-    )
-    showOpenGithub && location.replace(providerLink)
-    // TODO: change handler toggleIsAddingDeploymentAccount when
-    // TODO: we should show the "Deploy" button when user has repos setted
+  const handleAddProject = project => {
+    updateCreatingDeployment({ project })
+    toggleModal()
   }
 
   return (
     <Section title='Deployments' >
 
-      <DialogAddDeployment
+      <DialogAddDeploymentBranch
         handleClose={toggleModal}
         modalIsVisible={isModalOpen}
-        onConfirmClick={handleAddDeployment}
+        onConfirmClick={handleAddBranch}
       />
 
-      {isAddingDeploymentAccount
+      {isAddingDeployment
+        // Show in-place deploy dialog
         ? (
-          <DeploymentsAddAccountForm
-            onConfirmClick={toggleModal}
-            onCancelClick={toggleIsAddingDeploymentAccount}
+          <DeploymentsAddProject
+            onConfirmClick={handleAddProject}
+            onCancelClick={toggleIsAddingDeployment}
           />
         )
-        : data && data.length
+        : selectedRepos
+          // Show Table if has repos
           ? (
             <BodyContainer>
               <DeploymentsHeader
@@ -87,19 +74,14 @@ const DashboardDeployments = () => {
               />
 
               <TableContainer>
-                <DeploymentsTable highlight={isDeploying} />
+                <DeploymentsTable />
               </TableContainer>
             </BodyContainer>
           )
-          : (
-            <NoState src={coloredLogo}
-              text={noStateMessage}
-              buttonText='Connect to a Github'
-              handleClick={handleConnectToGitHub}
-            />
-          )
+          // Show a way to connect with github
+          : <DeploymentsNoState />
       }
-    </Section >
+    </Section>
   )
 }
 

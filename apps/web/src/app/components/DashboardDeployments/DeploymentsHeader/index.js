@@ -1,13 +1,21 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { get, some } from 'lodash'
+
+import { useProfile } from 'app/redux/profile'
+import { useDeployments } from 'app/redux/deployments'
+import { PENDING_STATUS } from 'app/redux/deployments/constants'
 
 import { ContainerGrid, Text, GithubIcon, Button, AnimationDiv } from './styled'
-import { deployMock } from './hook'
 
 import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
-  const { step, maxSteps, isLoading } = deployMock()
+  const { selectedRepos } = useProfile()
+  const { deployments } = useDeployments()
+
+  const username = get(selectedRepos, '[0].user_name')
+  const isLoading = some(deployments.data, item => item.status === PENDING_STATUS)
 
   return (
     <ContainerGrid isLoading={isLoading} {...restProps}>
@@ -15,9 +23,9 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
       <div className='LeftDiv'>
         <GithubIcon />
         <Text color='secondary' variant='h6'>
-          plantaz/devopness
+          {username}
           <Text color='secondary'>
-            Branch MASTER
+            Select a project to deploy
           </Text>
         </Text>
       </div>
@@ -31,7 +39,7 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
       )}
 
       {isLoading && (
-        <AnimationDiv step={step} maxSteps={maxSteps}>
+        <AnimationDiv step={0} maxSteps={1}>
           <img
             src={LoadingImage}
             alt='Loader'

@@ -10,6 +10,15 @@ export const initialState = {
     error: null,
     loading: true,
   },
+  projectDetails: {
+    data: null,
+    error: null,
+    loading: true,
+  },
+  creatingDeployment: {
+    project: '',
+    branch: '',
+  }
 }
 
 export default (state = initialState, action) => {
@@ -17,6 +26,7 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS:
     case actions.FETCH_DEPLOYMENTS:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           loading: true,
@@ -26,6 +36,7 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS_ERROR:
     case actions.FETCH_DEPLOYMENTS_ERROR:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           error: action.payload,
@@ -35,6 +46,7 @@ export default (state = initialState, action) => {
 
     case actions.FETCH_DEPLOYMENTS_DONE:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           data: action.payload,
@@ -44,6 +56,7 @@ export default (state = initialState, action) => {
 
     case actions.ADD_DEPLOYMENTS_DONE:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           data: [
@@ -56,24 +69,48 @@ export default (state = initialState, action) => {
 
     case actions.RESET_DEPLOYMENTS_ERROR:
       return {
+        ...state,
         deployments: {
           ...state.deployments,
           error: null,
         }
       }
 
-    case actions.UPDATE_DEPLOYMENT:
+    case actions.FETCH_BRANCHES:
       return {
-        deployments: {
+        ...state,
+        projectDetails: {
           ...state.deployments,
-          data: state.deployments.data
-            .map((value, i) => i === action.payload.index
-              ? {
-                ...value,
-                ...action.payload.data
-              }
-              : value
-            ),
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_BRANCHES_DONE:
+      return {
+        ...state,
+        projectDetails: {
+          ...state.deployments,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_BRANCHES_ERROR:
+      return {
+        ...state,
+        projectDetails: {
+          ...state.deployments,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.UPDATE_CREATING_DEPLOYMENT:
+      return {
+        ...state,
+        creatingDeployment: {
+          ...state.creatingDeployment,
+          ...action.payload,
         }
       }
 

@@ -10,37 +10,30 @@ import {
   defaultFormikProps,
 } from 'app/helpers/forms'
 
-const Form = (props) => {
-  const { values, onConfirmClick, onCancelClick } = props
+import { useProfile } from 'app/redux/profile'
 
-  const options = [
-    { label: 'plantaz/devopness', value: 'devopness' },
-    { label: 'plantaz/findout', value: 'findout' }
-  ]
+const Form = (props) => {
+  const { values, onConfirmClick, onCancelClick, setFieldValue } = props
+  const { selectedRepos } = useProfile()
+  const options = selectedRepos
+    .map(repo => ({
+      ...repo,
+      label: repo.name,
+      value: repo.full_name,
+    }))
 
   const onSubmit = ev => {
     ev.preventDefault()
     console.log(values, props)
-    onConfirmClick()
+    onConfirmClick(values.githubProject)
   }
 
   return (
     <FormContainer>
       <Select
-        label='Account'
-        name='githubAccount'
-        value={options[0]}
-        onChange={console.log}
-        hasError={console.log}
-        options={options}
-      />
-
-      <Select
         label='Project'
-        name='githubProject'
-        value={options[0]}
-        onChange={console.log}
-        hasError={console.log}
+        value={values.githubProject}
+        onChange={value => setFieldValue('githubProject', value)}
         options={options}
       />
 
@@ -69,8 +62,7 @@ Form.propTypes = {
 
 const mapPropsToValues = propsToValues
   .fromInitialState({
-    githubAccount: '',
-    githubProject: '',
+    githubProject: null,
   })
 
 export default withFormik({
