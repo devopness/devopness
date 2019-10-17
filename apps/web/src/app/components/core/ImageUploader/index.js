@@ -24,7 +24,7 @@ const validateImageDim = (file, dim = 512) =>
   })
 
 const ImageUploader = ({ maxSize, onChange, value }) => {
-  const { notifyWarning } = useNotifications()
+  const { notifyWarning, notifySuccess } = useNotifications()
   const inputRef = useRef()
   const warningMessage = `
     Image size isn't ${maxSize}x${maxSize}px!
@@ -41,7 +41,7 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
     if (!isValidImage) {
       return notifyWarning(warningMessage)
     }
-
+    notifySuccess('Sucessfully uploaded new Image')
     const base64Image = await toBase64(file)
     onChange(base64Image)
   }

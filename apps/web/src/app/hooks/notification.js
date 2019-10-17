@@ -33,13 +33,14 @@ export const useNotifications = () => {
 
   const notifyResponseErrors = errorResponse => {
     const errorList = [
-      ...isArray(errorResponse.errors) ? errorResponse.errors : [],
-      errorResponse.message,
+      { ...errorResponse.errors },
     ]
 
-    Object.values(errorList)
-      .flatMap(x => x)
-      .map(notifyWarning)
+    errorList.map(values =>
+      Object.values(values)
+        .flatMap(errorMessages => isArray(errorMessages) ? errorMessages : [])
+        .map(notifyWarning)
+    )
   }
 
   return {
@@ -53,7 +54,6 @@ export const useNotifications = () => {
 export const useNotificationWithEffect = (callback, notification) => {
   // TODO Need to change this function to support all notifications.
   const { notifyResponseErrors } = useNotifications()
-
   useEffect(() => {
     if (notification) {
       if (!notifiedList.includes(notification)) {
@@ -62,5 +62,5 @@ export const useNotificationWithEffect = (callback, notification) => {
         notifiedList.push(notification)
       }
     }
-  }, [notification])
+  }, [notification && notification !== []])
 }
