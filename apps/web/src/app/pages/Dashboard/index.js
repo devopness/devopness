@@ -8,7 +8,7 @@ import Separator from 'app/components/core/Separator'
 const Dashboard = (props) => {
   return (
     <div>
-      <DashboardHeader />
+      <DashboardHeader className='Header' />
 
       <Separator />
 
