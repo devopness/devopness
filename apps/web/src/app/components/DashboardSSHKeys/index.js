@@ -1,13 +1,55 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
+import Grid from '@material-ui/core/Grid'
 
-import { removeBlueMark } from 'app/helpers/styles'
+import Section from 'app/components/core/Section'
+import SSHKeysTableNoValue from 'app/components/core/ZeroState'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
-import Container from './component'
+import SSHKeysTable from './SSHKeysTable'
 
-export default styled(Container)`
-  padding: 0;
-  position: relative;
-  display: flex;
+import sshKeyImage from 'assets/images/ssh_key.svg'
 
-  ${removeBlueMark}
-`
+import Form from './Form'
+import { GridItem } from './styled'
+
+const DashboardSSHKeys = ({ className }) => {
+  const { sshKeys, addSSHKeys, deleteSSHKeys } = useSSHKeys()
+  const { data } = sshKeys
+
+  const onSetData = (value) => {
+    addSSHKeys(value)
+  }
+
+  const onDeleteKey = (id) => {
+    deleteSSHKeys(id)
+  }
+
+  return (
+    <Grid container spacing={5} className={className}>
+      <GridItem item md={6} xs={12}>
+        <Form onSetData={onSetData} />
+      </GridItem>
+
+      <GridItem item md={6} xs={12}>
+        <Section title='Active Keys'>
+          {data && data.length
+            ? <SSHKeysTable
+              data={data}
+              onDeleteKey={onDeleteKey}
+            />
+            : <SSHKeysTableNoValue
+              src={sshKeyImage}
+              text={'Insert your SSH keys!'}
+            />}
+        </Section>
+      </GridItem>
+    </Grid>
+  )
+}
+
+DashboardSSHKeys.propTypes = {
+  className: PropTypes.string.isRequired,
+}
+
+export default DashboardSSHKeys

@@ -8,7 +8,7 @@ import { useServers } from 'app/redux/servers'
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
 
-import ActionsHelper from 'app/helpers/actionsHelper'
+import ActionsHelper from 'app/helpers/actions'
 
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
