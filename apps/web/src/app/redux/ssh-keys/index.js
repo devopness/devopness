@@ -25,9 +25,11 @@ export const useSSHKeys = () => {
     fetchSSHKeys: data => dispatch(actionCreators.fetchSSHKeys({ data, projectId: openedProject.id })),
     deleteSSHKeys: keyId => dispatch(actionCreators.deleteSSHKeys({ keyId, projectId: openedProject.id })),
     resetSSHKeysError: data => dispatch(actionCreators.resetSSHKeysError({ data })),
+    resetSSHKeysSuccess: data => dispatch(actionCreators.resetSSHKeysSuccess({ data })),
   }
 
   useNotificationWithEffect(() => actions.resetSSHKeysError(), sshKeys.error)
+  useNotificationWithEffect(() => actions.resetSSHKeysSuccess(), sshKeys.success, 'success')
 
   return {
     ...state,

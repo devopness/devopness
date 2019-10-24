@@ -16,6 +16,7 @@ export const DELETE_SSH_KEYS_DONE = `${duckNamePrefix}/DELETE_SSH_KEYS_DONE`
 export const DELETE_SSH_KEYS_ERROR = `${duckNamePrefix}/DELETE_SSH_KEYS_ERROR`
 
 export const RESET_SSH_KEYS_ERROR = `${duckNamePrefix}/RESET_SSH_KEYS_ERROR`
+export const RESET_SSH_KEYS_SUCCESS = `${duckNamePrefix}/RESET_SSH_KEYS_SUCCESS`
 
 // Redux Actions (format: { type, payload })
 export const fetchSSHKeys = createAction(FETCH_SSH_KEYS)
@@ -31,3 +32,4 @@ export const deleteSSHKeysDone = createAction(DELETE_SSH_KEYS_DONE)
 export const deleteSSHKeysError = createAction(DELETE_SSH_KEYS_ERROR)
 
 export const resetSSHKeysError = createAction(RESET_SSH_KEYS_ERROR)
+export const resetSSHKeysSuccess = createAction(RESET_SSH_KEYS_SUCCESS)
