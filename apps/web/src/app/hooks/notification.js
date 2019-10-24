@@ -51,13 +51,26 @@ export const useNotifications = () => {
   }
 }
 
-export const useNotificationWithEffect = (callback, notification) => {
-  // TODO Need to change this function to support all notifications.
-  const { notifyResponseErrors } = useNotifications()
+export const useNotificationWithEffect = (callback, notification, notificationType) => {
+  const {
+    notifyResponseErrors,
+    notifySuccess,
+    notifyWarning,
+    notifyError,
+  } = useNotifications()
+
+  const notificationHandlers = {
+    responseError: notifyResponseErrors,
+    success: notifySuccess,
+    Warning: notifyWarning,
+    Error: notifyError,
+  }
+  const method = notificationHandlers[notificationType] || notificationHandlers.responseError
+
   useEffect(() => {
     if (notification) {
       if (!notifiedList.includes(notification)) {
-        notifyResponseErrors(notification)
+        method(notification)
         callback()
         notifiedList.push(notification)
       }
