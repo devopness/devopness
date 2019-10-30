@@ -8,6 +8,7 @@ export const initialState = {
   sshKeys: {
     data: null,
     error: null,
+    success: null,
     loading: true,
   },
 }
@@ -71,6 +72,14 @@ export default (state = initialState, action) => {
         sshKeys: {
           ...state.sshKeys,
           error: null,
+        }
+      }
+
+    case actions.RESET_SSH_KEYS_SUCCESS:
+      return {
+        sshKeys: {
+          ...state.sshKeys,
+          success: null,
         }
       }
 
