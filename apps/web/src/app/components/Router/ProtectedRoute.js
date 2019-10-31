@@ -59,6 +59,14 @@ const ProtectedRoute = ({
       profile.checkOnboardingFinished()
   }, [profile.profile.data])
 
+  // Update sshKeys list when new keys are added
+  useEffect(() => {
+    const sshPendingActions = actions.getPendingFilteredActions('sshkey')
+    if (sshPendingActions.length) {
+      sshKeys.fetchSSHKeys()
+    }
+  }, [actions.actions])
+
   const isLoading = (
     projects.loading.projectsList ||
     profile.repositories.loading ||

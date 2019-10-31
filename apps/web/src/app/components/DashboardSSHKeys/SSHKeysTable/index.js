@@ -45,6 +45,7 @@ const SSHKeysTable = ({
         <Column columnId='actions' size={2}>
           {(actions, id) => {
             return (
+              // TODO change here to loadr
               <Button
                 small
                 borderOpacity={0.8}

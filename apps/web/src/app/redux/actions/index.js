@@ -23,7 +23,7 @@ export const useActions = () => {
       item.status !== 'completed' && item.resource_entity === data
     )),
 
-    getFilteredActionsByResource: (data) => get(stateActions.filter(item =>
+    getFilteredActionsByResource: data => get(stateActions.filter(item =>
       (item.resource_entity === data)),
     '[0]', null)
   }
