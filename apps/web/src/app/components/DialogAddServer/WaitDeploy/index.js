@@ -8,8 +8,6 @@ import { useServers } from 'app/redux/servers'
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
 
-import ActionsHelper from 'app/helpers/actions'
-
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
 import {
@@ -23,10 +21,9 @@ const WaitStep = (props) => {
     getConnectionCommand,
   } = useServers()
   const { openedProject } = useProjects()
-  const { actions } = useActions()
+  const { getFilteredActionsByResource } = useActions()
 
-  const { getActionByResource } = ActionsHelper()
-  const openedServerActions = getActionByResource(actions, 'server')
+  const openedServerActions = getFilteredActionsByResource('server')
 
   const [isSetupStep, setShowLastStep] = useState(false)
 
