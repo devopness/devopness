@@ -52,6 +52,7 @@ export default (state = initialState, action) => {
           data: state.sshKeys.data
             .filter(ssh => ssh.id !== action.payload),
           loading: false,
+          success: 'Key successfully deleted'
         }
       }
 
@@ -64,6 +65,7 @@ export default (state = initialState, action) => {
             action.payload,
           ],
           loading: false,
+          success: 'Adding new key, please wait',
         }
       }
 
