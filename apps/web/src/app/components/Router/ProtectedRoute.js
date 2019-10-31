@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { Redirect, Route } from 'react-router-dom'
 
@@ -20,6 +20,7 @@ const ProtectedRoute = ({
   authPath,
   ...restProps
 }) => {
+  const [ sshPrevAction, setSshPrevAction ] = useState(0)
   const { isLogged, logout } = useAuth()
   const profile = useProfile()
   const projects = useProjects()
@@ -62,9 +63,12 @@ const ProtectedRoute = ({
   // Update sshKeys list when new keys are added
   useEffect(() => {
     const sshPendingActions = actions.getPendingFilteredActions('sshkey')
-    if (sshPendingActions.length) {
+    if (sshPendingActions.length < sshPrevAction) {
       sshKeys.fetchSSHKeys()
     }
+    setSshPrevAction(sshPendingActions.length)
+    // eslint-disable-next-line no-debugger
+    debugger
   }, [actions.actions])
 
   const isLoading = (
