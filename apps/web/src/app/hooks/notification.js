@@ -1,6 +1,7 @@
+/* eslint-disable no-undef */
 import { useEffect } from 'react'
 import { useSnackbar } from 'notistack'
-import { isArray } from 'lodash'
+import { isArray, remove } from 'lodash'
 
 const notifiedList = []
 
@@ -73,6 +74,8 @@ export const useNotificationWithEffect = (callback, notification, notificationTy
         method(notification)
         callback()
         notifiedList.push(notification)
+      } else {
+        remove(notifiedList, (value) => (value === notification))
       }
     }
   }, [notification && notification !== []])
