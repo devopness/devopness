@@ -43,19 +43,21 @@ const SSHKeysTable = ({
         <Column columnId='name' size={10} />
 
         <Column columnId='actions' size={2}>
-          {(value, id) => (
-            <Button
-              small
-              borderOpacity={0.8}
-              key={id}
-              color='error'
-              background='white'
-              variant='outlined'
-              onClick={handleDialogOpen(id)}
-            >
-              Delete
-            </Button>
-          )}
+          {(actions, id) => {
+            return (
+              <Button
+                small
+                borderOpacity={0.8}
+                key={id}
+                color={actions ? '' : 'error'}
+                background={actions ? '' : 'white'}
+                variant={actions ? 'contained' : 'outlined'}
+                onClick={!actions && handleDialogOpen(id)}
+              >
+                {actions ? 'Pending' : 'Delete'}
+              </Button>
+            )
+          }}
         </Column>
       </Table>
     </>
