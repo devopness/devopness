@@ -1,3 +1,4 @@
+import { get } from 'lodash'
 import { useSelector, useDispatch } from 'react-redux'
 import { stopPolling, startPolling } from './constants'
 
@@ -14,7 +15,18 @@ export {
 // Setup redux hook
 export const useActions = () => {
   const state = useSelector(state => state.actions) // select duck from store
+  const stateActions = state.actions
   const dispatch = useDispatch()
+
+  const helpers = {
+    getPendingFilteredActions: data => stateActions.filter(item => (
+      item.status !== 'completed' && item.resource_entity === data
+    )),
+
+    getFilteredActionsByResource: data => get(stateActions.filter(item =>
+      (item.resource_entity === data)),
+    '[0]', null)
+  }
 
   const actions = { // set actions with dispatch
     stopPolling: data => dispatch(stopPolling()),
@@ -24,5 +36,6 @@ export const useActions = () => {
   return {
     ...state,
     ...actions,
+    ...helpers,
   }
 }

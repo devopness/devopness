@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { useProjects } from 'app/redux/projects'
+
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
 
@@ -17,6 +18,7 @@ export {
 export const useSSHKeys = () => {
   const state = useSelector(state => state.sshKeys) // select duck from store
   const { openedProject } = useProjects()
+
   const { sshKeys } = state
 
   const dispatch = useDispatch()
