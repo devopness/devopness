@@ -67,8 +67,6 @@ const ProtectedRoute = ({
       sshKeys.fetchSSHKeys()
     }
     setSshPrevAction(sshPendingActions.length)
-    // eslint-disable-next-line no-debugger
-    debugger
   }, [actions.actions])
 
   const isLoading = (
