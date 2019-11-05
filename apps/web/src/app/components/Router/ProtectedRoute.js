@@ -63,10 +63,18 @@ const ProtectedRoute = ({
   // Update sshKeys list when new keys are added
   useEffect(() => {
     const sshPendingActions = actions.getPendingFilteredActions('sshkey')
-    if (sshPendingActions.length < sshPrevAction) {
+    if (sshPendingActions && sshPendingActions.length < sshPrevAction) {
       sshKeys.fetchSSHKeys()
     }
     setSshPrevAction(sshPendingActions.length)
+  }, [actions.actions])
+
+  // Update deployments list when new keys are added
+  useEffect(() => {
+    const deploymentsPendingActions = actions.getPendingFilteredActions('deployment')
+    if (deploymentsPendingActions && deploymentsPendingActions.length) {
+      deployments.fetchDeployments()
+    }
   }, [actions.actions])
 
   const isLoading = (
