@@ -18,7 +18,7 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
   const isLoading = some(deployments.data, item => item.status === PENDING_STATUS)
 
   return (
-    <ContainerGrid isLoading={isLoading} {...restProps}>
+    <ContainerGrid {...restProps}>
       {/* TODO: use grid to better mobile */}
       <div className='LeftDiv'>
         <GithubIcon />

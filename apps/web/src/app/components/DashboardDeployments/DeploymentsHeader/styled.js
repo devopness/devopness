@@ -37,7 +37,7 @@ export const ContainerGrid = styled(Grid)`
   box-shadow: inset 0px -4px 10px -8px;
   z-index: 1;
 
-  background-color: ${props => props.isLoading ? '#a099fe' : 'white'};
+  background-color: white;
   position: relative;
 
   .LeftDiv {
