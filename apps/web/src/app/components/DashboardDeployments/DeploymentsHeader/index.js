@@ -10,7 +10,7 @@ import { ContainerGrid, Text, GithubIcon, Button, AnimationDiv } from './styled'
 import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
-  const { actions } = useActions()
+  const { actions, getPendingFilteredActions } = useActions()
   const { selectedRepos } = useProfile()
 
   const username = get(selectedRepos, '[0].user_name')
@@ -19,7 +19,7 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
 
   // Update deployments status based on actions
   useEffect(() => {
-    const deploymentsPendingActions = actions.getPendingFilteredActions('deployment')
+    const deploymentsPendingActions = getPendingFilteredActions('deployment')
     if (deploymentsPendingActions && deploymentsPendingActions.length) {
       setActiveDeployments(deploymentsPendingActions[0])
     } else {
