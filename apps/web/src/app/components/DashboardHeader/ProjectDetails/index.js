@@ -130,6 +130,7 @@ const ProjectDetails = () => {
               </IndicatorCircle>
 
               <Input
+                autoFocus={openedProject.name === null}
                 type='text'
                 variant='outlined'
                 ref={inputRef}
