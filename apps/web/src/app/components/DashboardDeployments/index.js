@@ -42,9 +42,9 @@ const DashboardDeployments = () => {
   // Update deployments status based on actions
   useEffect(() => {
     const deploymentsPendingActions = getPendingFilteredActions('deployment')
+    // eslint-disable-next-line no-debugger
+    debugger
     if (deploymentsPendingActions && deploymentsPendingActions.length) {
-      // eslint-disable-next-line no-debugger
-      debugger
       setActiveDeployments(deploymentsPendingActions[0])
       setDeploymentsCount(deploymentsPendingActions.length)
     } else {
@@ -54,7 +54,7 @@ const DashboardDeployments = () => {
       }
       setActiveDeployments(undefined)
     }
-  }, [actions.actions])
+  }, [actions])
 
   const handleAddBranch = branch => {
     updateCreatingDeployment({ branch })
