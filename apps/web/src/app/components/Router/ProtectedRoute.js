@@ -63,7 +63,7 @@ const ProtectedRoute = ({
   // Update sshKeys list when new keys are added
   useEffect(() => {
     const sshPendingActions = actions.getPendingFilteredActions('sshkey')
-    if (sshPendingActions.length < sshPrevAction) {
+    if (sshPendingActions && sshPendingActions.length < sshPrevAction) {
       sshKeys.fetchSSHKeys()
     }
     setSshPrevAction(sshPendingActions.length)

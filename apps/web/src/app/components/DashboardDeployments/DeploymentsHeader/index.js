@@ -1,24 +1,20 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { get, some } from 'lodash'
+import { get } from 'lodash'
 
 import { useProfile } from 'app/redux/profile'
-import { useDeployments } from 'app/redux/deployments'
-import { PENDING_STATUS } from 'app/redux/deployments/constants'
 
 import { ContainerGrid, Text, GithubIcon, Button, AnimationDiv } from './styled'
 
 import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
-const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
+const DeploymentsHeader = ({ onDeployClick, activeDeployments, ...restProps }) => {
   const { selectedRepos } = useProfile()
-  const { deployments } = useDeployments()
 
   const username = get(selectedRepos, '[0].user_name')
-  const isLoading = some(deployments.data, item => item.status === PENDING_STATUS)
 
   return (
-    <ContainerGrid isLoading={isLoading} {...restProps}>
+    <ContainerGrid {...restProps}>
       {/* TODO: use grid to better mobile */}
       <div className='LeftDiv'>
         <GithubIcon />
@@ -30,7 +26,7 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
         </Text>
       </div>
 
-      {!isLoading && (
+      {!activeDeployments && (
         <div className='RightDiv'>
           <Button onClick={onDeployClick}>
             Deploy
@@ -38,8 +34,12 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
         </div>
       )}
 
-      {isLoading && (
-        <AnimationDiv step={0} maxSteps={1}>
+      {activeDeployments && (
+        // Remove || condition when backend start sending real data
+        <AnimationDiv
+          step={activeDeployments.current_step}
+          maxSteps={activeDeployments.total_steps || 2}
+        >
           <img
             src={LoadingImage}
             alt='Loader'
@@ -52,6 +52,7 @@ const DeploymentsHeader = ({ onDeployClick, ...restProps }) => {
 
 DeploymentsHeader.propTypes = {
   onDeployClick: PropTypes.func.isRequired,
+  activeDeployments: PropTypes.object,
 }
 
 export default DeploymentsHeader

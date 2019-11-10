@@ -32,7 +32,10 @@ Column.propTypes = {
     PropTypes.string,
     PropTypes.number,
   ]),
-  value: PropTypes.string,
+  value: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.object,
+  ]),
   size: PropTypes.oneOf(columnSizes),
   children: PropTypes.oneOfType([
     PropTypes.func,

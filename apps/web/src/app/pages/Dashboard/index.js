@@ -16,7 +16,7 @@ const Dashboard = (props) => {
 
       <Separator />
 
-      <DashboardSSHKeys />
+      <DashboardSSHKeys className='sshKeyDashboard' />
     </div>
   )
 }
