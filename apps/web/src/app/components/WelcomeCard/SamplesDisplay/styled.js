@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import text from 'app/components/core/Text'
 
-import { isMobile, getColor } from 'app/helpers/theme'
+import { mediaQueryUpTo, getColor } from 'app/helpers/theme'
 
 export const BoldText = styled(text)`
   &&{
@@ -30,11 +30,13 @@ export const SamplesContainer = styled.div`
   grid-gap: 2em;
   width: 100%;
   height: 100%;
-  ${isMobile() && `
-    grid-template-columns:unset;
-    grid-template-rows:1fr 1fr;
-
-  `}
+  ${mediaQueryUpTo(
+    'small',
+    `
+      grid-template-columns : unset;
+      grid-template-rows:1fr 1fr;
+    `
+  )};
 `
 
 export const ProjectContainer = styled.div`
