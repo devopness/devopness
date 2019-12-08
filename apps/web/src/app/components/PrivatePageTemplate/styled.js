@@ -8,5 +8,4 @@ export const Container = styled.div`
 
 export const CardContainer = styled(Card)`
   margin: 40px 0;
-  filter: ${props => props.hasProject ? 'none' : 'grayscale()'};
 `
