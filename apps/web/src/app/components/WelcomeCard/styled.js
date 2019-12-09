@@ -12,13 +12,13 @@ export const Text = styled(text)`
 
 export const BoldText = styled(text)`
   &&{
-    font-weight: 500;
+    font-weight: bold;
     font-size: 16px
     }
 `
 export const Title = styled(text)`
   &&{
-    font-weight: 500;
+    font-weight: bold;
     font-size: 32px;
     font-family: ${getFont('robotoMontserrat')};
     }
@@ -30,19 +30,17 @@ export const ProjectButton = styled(Button)`
 
 export const ComponentContainer = styled.div`
   display: grid;
-  grid-template-rows: 1fr 1fr 2fr 1fr 7fr 2fr 1fr ;
-  grid-gap: 1em;
+  grid-template-rows: 42px 42px 84px 42px 294px 84px 42px ;
   align-items: center;
   text-align: center;
   width: 100%;
   justify-content:space-around;
+  grid-auto-rows:42px;
+  grid-gap: 1em;
+  ${isMobile() && 'grid-template-rows: 84px 0px 84px 42px 294px 84px 42px ;'}
+  
 `
 
-export const StartProjectContainer = styled.div`
-  display: grid;
-  ${isMobile() ? 'grid-template-columns: 1fr 1fr;' : 'grid-template-rows: 1fr 1fr;'}
-  grid-gap: 1em;
-`
 export const Block = styled.div`
   display: flex;
   flex-direction: column;
