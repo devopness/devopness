@@ -29,6 +29,7 @@ export const SamplesContainer = styled.div`
   display:grid;
   grid-template-columns:1fr 1fr;
   grid-gap: 2em;
+  width: 100%;
 `
 
 export const ProjectContainer = styled.div`

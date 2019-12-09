@@ -25,13 +25,16 @@ export const Title = styled(text)`
 `
 
 export const ProjectButton = styled(Button)`
-  width: auto;
+  width: 100%;
+  max-width: 415px;
 `
 
 export const ComponentContainer = styled.div`
   display: grid;
   grid-template-rows: 42px 42px 84px 42px 294px 84px 42px ;
   align-items: center;
+  align-content: center;
+  justify-items: center;
   text-align: center;
   width: 100%;
   justify-content:space-around;
