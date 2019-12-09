@@ -7,43 +7,31 @@ import Menu from 'app/components/core/Menu'
 import Logo from 'app/components/core/Logo'
 import Signature from 'app/components/core/Signature'
 
-import { useProjects } from 'app/redux/projects'
-
-import { CardContainer } from './styled'
+import { ContentGrid, NavbarGrid } from './styled'
 import PopoverMenu from './PopoverMenu'
 
 import Avatar from 'assets/images/wolf_avatar.svg'
 
 const PrivatePageTemplate = ({ children }) => {
-  const projects = useProjects()
   return (
-    <Container>
-      {console.log(projects)}
-      <Grid container>
-        <Grid className='navbar' item xs={12}>
-          <Menu
-            leftSide={<Logo />}
-            rightSide={<PopoverMenu avatar={Avatar} />}
-          />
-        </Grid>
+    <Grid container>
+      <NavbarGrid className='navbar' item xs={12}>
+        <Menu
+          leftSide={<Logo height='21px' />}
+          rightSide={<PopoverMenu avatar={Avatar} />}
+        />
+      </NavbarGrid>
 
-        <Grid item lg>
-          &nbsp;
-        </Grid>
+      <ContentGrid item xs={12}>
+        <Container>
 
-        <Grid item lg={10} xs={12}>
-          <CardContainer hasProject={projects.projectsList && projects.projectsList.length}>
-            {children}
-          </CardContainer>
+          {children}
 
           <Signature />
-        </Grid>
+        </Container>
+      </ContentGrid>
 
-        <Grid item lg>
-          &nbsp;
-        </Grid>
-      </Grid>
-    </Container>
+    </Grid >
   )
 }
 

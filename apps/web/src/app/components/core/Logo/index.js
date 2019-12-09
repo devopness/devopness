@@ -11,7 +11,7 @@ const variants = {
   colored: coloredLogo,
 }
 
-const Logo = ({ variant, ...otherProps }) => (
+const Logo = ({ variant, height, ...otherProps }) => (
   <img
     src={variants[variant]}
     alt='devopness'
@@ -21,12 +21,15 @@ const Logo = ({ variant, ...otherProps }) => (
 
 Logo.propTypes = {
   variant: PropTypes.oneOf(Object.keys(variants)),
+  height: PropTypes.string,
 }
 
 Logo.defaultProps = {
   variant: 'colored',
+  height: '100%',
 }
 
 export default styled(Logo)`
+  height : ${props => props.height}
   ${mediaQueryUpTo('xSmall', `max-width: 140px;`)}
 `
