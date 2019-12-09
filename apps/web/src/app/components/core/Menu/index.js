@@ -3,14 +3,10 @@ import styled from 'styled-components'
 import Component from './component'
 
 export default styled(Component)`
-  padding: 40px 0;
+  display :flex;
   width: 100%;
+  justify-content: space-between;
+  align-items:center;
+  height:63px;
 
-  & > .leftSide {
-    float: left;
-  }
-
-  & > .rightSide {
-    float: right;
-  }
 `

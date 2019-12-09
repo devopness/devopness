@@ -60,7 +60,7 @@ PopoverMenu.propTypes = {
 
 export default styled(PopoverMenu)`
   img {
-    width: 40px;
+    height:23px;
     border-radius: 50%;
     border: 5px solid ${getPropsBackground('stroke')};
   }
