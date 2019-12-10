@@ -15,9 +15,11 @@ export const ContentGrid = styled.div`
   padding-top: 6em;
 `
 export const NavbarGrid = styled.div`
+  z-index: 2;
   border-bottom: 1px solid ${getColor('stroke')};
   padding:0 2em;
   position:sticky;
   top:0px;
   height:63px;
+  background-color: ${getColor('white')}
 `
