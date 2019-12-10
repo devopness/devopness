@@ -1,17 +1,18 @@
 import styled from 'styled-components'
 import text from 'app/components/core/Text'
 
-import { mediaQueryUpTo, getColor } from 'app/helpers/theme'
+import { getColor } from 'app/helpers/theme'
 
 export const BoldText = styled(text)`
   &&{
-    font-weight: 500;
+    font-weight: bold;
     font-size: 16px
     }
 `
 
 export const ProjectImage = styled.img`
   height: 90%;
+  max-width: 100%;
   border-radius:1em 1em 0 0 ;
 `
 export const ImageContainer = styled.div`
@@ -29,14 +30,6 @@ export const SamplesContainer = styled.div`
   grid-template-columns:1fr 1fr;
   grid-gap: 2em;
   width: 100%;
-  height: 100%;
-  ${mediaQueryUpTo(
-    'small',
-    `
-      grid-template-columns : unset;
-      grid-template-rows:1fr 1fr;
-    `
-  )};
 `
 
 export const ProjectContainer = styled.div`
