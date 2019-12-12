@@ -38,6 +38,19 @@ const theme = {
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
   },
+  miniCardBg: [
+    '#b388ff',
+    '#fcc139',
+    '#a0dab5',
+    '#fd786e',
+    '#62a9ff',
+    '#cecbdb',
+    '#ff9643',
+    '#f2fb6e',
+    '#bcaaa4',
+    '#ffd7ac',
+    '#fd6ef3'
+  ],
   fonts: {
     segoe: 'Segoe UI',
     robotoDefault: 'Roboto',
@@ -48,6 +61,13 @@ const theme = {
 
 export const getPropsColor = (defaultColor = 'primary') =>
   ({ color = defaultColor }) => getColor(color)
+
+export const getMiniCardBackground = (index) => {
+  const bgColors = theme.miniCardBg
+  return index + 1 <= bgColors.length
+    ? bgColors[index]
+    : bgColors[(index + 1) % bgColors.length]
+}
 
 export const getPropsBackground = (defaultColor = 'background') =>
   ({ background = defaultColor }) => getBgColor(background)
