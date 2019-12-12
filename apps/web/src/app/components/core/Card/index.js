@@ -1,12 +1,24 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import { getPropsBackground } from 'app/helpers/theme'
+import BaseCard from './BaseCard'
+import ProjectMiniCard from './ProjectMiniCard'
 
-const Card = styled.div`
-  padding: 30px 20px;
-  background-color: ${getPropsBackground()};
-  border: 1px solid ${getPropsBackground('stroke')};
-  border-radius: 10px 10px;
-`
+const variants = {
+  default: BaseCard,
+  projectMiniCard: ProjectMiniCard,
+}
+const Card = ({ variant, ...restProps }) => {
+  const SelectedCard = variants[variant]
+
+  return (<SelectedCard {...restProps} />)
+}
+
+Card.propTypes = {
+  variant: PropTypes.oneOf(Object.keys(variants)),
+}
+Card.defaultProps = {
+  variant: 'default',
+}
 
 export default Card
