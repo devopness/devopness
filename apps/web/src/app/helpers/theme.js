@@ -44,6 +44,20 @@ const theme = {
     robotoMontserrat: 'Montserrat',
     fallback: 'Helvetica Neue, Arial, sans-serif',
   },
+  counterColors: [
+    '#fcc139',
+    '#786efd',
+    '#fd6ef3',
+    '#8fbeff',
+  ],
+
+}
+
+export const getCounterColor = (index) => {
+  const color = theme.counterColors
+  return index + 1 <= color.length
+    ? color[index]
+    : color[(index + 1) % color.length]
 }
 
 export const getPropsColor = (defaultColor = 'primary') =>
