@@ -21,10 +21,9 @@ const PrivatePageTemplate = ({ children }) => {
       </NavbarGrid>
       <GridContainer container>
 
+        {children}
+
         <ContentGrid >
-
-          {children}
-
           <Signature />
         </ContentGrid>
 

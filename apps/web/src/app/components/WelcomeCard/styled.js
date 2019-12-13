@@ -4,6 +4,13 @@ import text from 'app/components/core/Text'
 
 import { isMobile, getFont } from 'app/helpers/theme'
 
+export const ContentGrid = styled.div`
+  grid-column: 5 / span 4;
+  padding:0 30px;
+  padding-top: 6em;
+
+`
+
 export const Text = styled(text)`
   &&{
     font-size: 16px
