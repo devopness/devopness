@@ -6,7 +6,7 @@ export default styled(Component)`
   display :flex;
   width: 100%;
   justify-content: space-between;
-  align-items:center;
-  height:63px;
+  align-items: center;
+  height: 63px;
 
 `

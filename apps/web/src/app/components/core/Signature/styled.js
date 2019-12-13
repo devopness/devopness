@@ -1,11 +1,12 @@
 import styled from 'styled-components'
 
 export const Container = styled.div`
-  padding: 2em 0;
   text-align: center;
-
+  width: 100%;
+  position: absolute;
+  bottom: 42px;
+  
   & img {
-    margin: 0 .5em;
     vertical-align: middle;
   }
 `
