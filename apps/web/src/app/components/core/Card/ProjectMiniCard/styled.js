@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 import BaseCard from 'app/components/core/Card/BaseCard'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, getOpacity } from 'app/helpers/theme'
 
 export const MiniCard = styled(BaseCard)`
   height: 252px;
@@ -18,7 +18,9 @@ export const MiniCard = styled(BaseCard)`
     &:hover{
       box-shadow: 0 10px 10px #0005;
       div:first-child {
-        filter: grayscale(.8) blur(1px);
+        filter: blur(1px);
+        background-color: ${getOpacity('#2e364e', 0.8)};
+        opacity: 0.8;
       }
       button{
         display:block;

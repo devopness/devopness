@@ -24,7 +24,7 @@ const ExistingProjectCard = ({ title, index, imagePath }) => {
             ? <ImageProject src={imagePath} />
             : (
               <InitialLetter>
-                {title[0]}
+                {title[0].toUpperCase()}
               </InitialLetter>
             )
         }
