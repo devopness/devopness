@@ -12,6 +12,7 @@ const Text = ({ className, children, variant }) => (
 Text.propTypes = {
   variant: PropTypes.string,
   children: PropTypes.oneOfType([
+    PropTypes.number,
     PropTypes.string,
     PropTypes.array,
     PropTypes.object,
