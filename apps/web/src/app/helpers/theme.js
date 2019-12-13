@@ -37,6 +37,12 @@ const theme = {
     stroke: '#dfe6ff',
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
+    counterColors: [
+      '#fcc139',
+      '#786efd',
+      '#fd6ef3',
+      '#8fbeff',
+    ],
   },
   fonts: {
     segoe: 'Segoe UI',
@@ -44,20 +50,13 @@ const theme = {
     robotoMontserrat: 'Montserrat',
     fallback: 'Helvetica Neue, Arial, sans-serif',
   },
-  counterColors: [
-    '#fcc139',
-    '#786efd',
-    '#fd6ef3',
-    '#8fbeff',
-  ],
-
 }
 
 export const getCounterColor = (index) => {
-  const color = theme.counterColors
-  return index + 1 <= color.length
-    ? color[index]
-    : color[(index + 1) % color.length]
+  const colors = theme.colors.counterColors
+  return index + 1 <= colors.length
+    ? colors[index]
+    : colors[(index + 1) % colors.length]
 }
 
 export const getPropsColor = (defaultColor = 'primary') =>
