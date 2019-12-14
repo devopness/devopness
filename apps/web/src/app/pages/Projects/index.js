@@ -26,7 +26,10 @@ const ProjectsPage = () => {
             key={project.id}
             variant='projectMiniCard'
             index={index}
-            title={project.name} />
+            title={project.name}
+            imagePath={project.logo_url}
+          />
+
         )}
 
         <Card variant='projectMiniCard' />
