@@ -1,0 +1,38 @@
+import React from 'react'
+
+import Card from 'app/components/core/Card'
+
+import { useProjects } from 'app/redux/projects'
+
+import {
+  ComponentContainer,
+  GridContainer,
+  TitleContainer,
+  Title,
+} from './styled'
+
+const ProjectsPage = () => {
+  const { projectsList } = useProjects()
+
+  return (
+    <ComponentContainer>
+      <TitleContainer>
+        <Title>All Projects</Title>
+      </TitleContainer>
+      <GridContainer>
+
+        {projectsList.map((project, index) =>
+          <Card
+            key={project.id}
+            variant='projectMiniCard'
+            index={index}
+            title={project.name} />
+        )}
+
+        <Card variant='projectMiniCard' />
+      </GridContainer>
+    </ComponentContainer>
+  )
+}
+
+export default ProjectsPage
