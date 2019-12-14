@@ -9,6 +9,10 @@ export const GridContainer = styled.div`
   min-height: calc(100vh - 65px);
 `
 
+export const SignatureContainer = styled.div`
+  grid-column: span 12;
+  height: 63px;
+`
 export const NavbarGrid = styled.div`
   z-index: 2;
   align-items: center;
@@ -17,5 +21,5 @@ export const NavbarGrid = styled.div`
   position: sticky;
   top: 0px;
   height: 63px;
-  background-color: ${getColor('white')}
+  background-color: ${getColor('white')};
 `

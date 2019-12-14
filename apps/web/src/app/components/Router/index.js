@@ -8,6 +8,7 @@ import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Dashboard from 'app/pages/Dashboard'
 import Onboarding from 'app/pages/Onboarding'
+import ProjectSelect from 'app/pages/ProjectSelect'
 
 import ProtectedRoute from './ProtectedRoute'
 import PublicRoute from './PublicRoute'
@@ -32,6 +33,7 @@ const Router = () => {
         <PublicRoute path='/signup' component={Signup} />
         <ProtectedRoute path='/dashboard' component={Dashboard} />
         <ProtectedRoute path='/onboarding' component={Onboarding} />
+        <ProtectedRoute path='/projects' component={ProjectSelect} />
 
         <Route component={Page404} />
       </Switch>

@@ -1,7 +1,8 @@
-
 import React from 'react'
 
 import Card from 'app/components/core/Card'
+
+import { useProjects } from 'app/redux/projects'
 
 import {
   ComponentContainer,
@@ -10,28 +11,75 @@ import {
   Title,
 } from './styled'
 
-const WelcomeCard = () => (
-  <ComponentContainer>
-    <TitleContainer>
-      <Title>All Projects</Title>
-    </TitleContainer>
-    <GridContainer>
-      <Card variant='projectMiniCard' index={0} title='Teste 1' />
-      <Card variant='projectMiniCard' index={1} title='Teste 2' />
-      <Card variant='projectMiniCard' index={2} title='Teste 3' />
-      <Card variant='projectMiniCard' index={3} title='Teste 4' />
-      <Card variant='projectMiniCard' index={4} title='Teste 5' />
-      <Card variant='projectMiniCard' index={5} title='Teste 6' />
-      <Card variant='projectMiniCard' index={6} title='Teste 7' />
-      <Card variant='projectMiniCard' index={7} title='Teste 8' />
-      <Card variant='projectMiniCard' index={8} title='Teste 9' />
-      <Card variant='projectMiniCard' index={9} title='Teste 10' />
-      <Card variant='projectMiniCard' index={10} title='Teste 11' />
-      <Card variant='projectMiniCard' index={11} title='Teste 12' />
-      <Card variant='projectMiniCard' index={12} title='Teste 13' />
-      <Card variant='projectMiniCard' />
-    </GridContainer>
-  </ComponentContainer>
-)
+const SelectProjectPage = () => {
+  const { projectsList } = useProjects()
+  const testList = [
+    {
+      id: '1',
+      name: 'palalala'
+    },
+    {
+      id: '2',
+      name: 'ggflalala'
+    },
+    {
+      id: '3',
+      name: 'cglalala'
+    },
+    {
+      id: '4',
+      name: 'cxlalala'
+    },
+    {
+      id: '5',
+      name: 'ASalalala'
+    },
+    {
+      id: '6',
+      name: 'galalala'
+    },
+    {
+      id: '7',
+      name: 'palalala'
+    },
+    {
+      id: '8',
+      name: 'ggflalala'
+    },
+    {
+      id: '9',
+      name: 'cglalala'
+    },
+    {
+      id: '10',
+      name: 'cxlalala'
+    },
+    {
+      id: '11',
+      name: 'ASalalala'
+    },
+  ]
 
-export default WelcomeCard
+  console.log(projectsList)
+  return (
+    <ComponentContainer>
+      <TitleContainer>
+        <Title>All Projects</Title>
+      </TitleContainer>
+      <GridContainer>
+
+        {testList.map((project, index) =>
+          <Card
+            key={project.id}
+            variant='projectMiniCard'
+            index={index}
+            title={project.name} />
+        )}
+
+        <Card variant='projectMiniCard' />
+      </GridContainer>
+    </ComponentContainer>
+  )
+}
+
+export default SelectProjectPage
