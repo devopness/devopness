@@ -13,7 +13,6 @@ import { useServers } from 'app/redux/servers'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
-import { useSearchTerm } from 'app/hooks/searchTerm'
 
 const ProtectedRoute = ({
   path,
@@ -28,7 +27,6 @@ const ProtectedRoute = ({
   const deployments = useDeployments()
   const actions = useActions()
   const servers = useServers()
-  const { searchTerm } = useSearchTerm()
 
   if (!isLogged) {
     return <Redirect to={authPath} />
@@ -86,7 +84,7 @@ const ProtectedRoute = ({
     <ErrorBoundary onError={logout}>
       <PrivatePageTemplate {...restProps} >
         {!profile.onboardingIsFinished && path === '/projects' && <Redirect to={'/onboarding'} />}
-        <Route {...restProps} path={path} searchTerm={searchTerm} />
+        <Route {...restProps} path={path} />
       </PrivatePageTemplate>
     </ErrorBoundary>
   )
