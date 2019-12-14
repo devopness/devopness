@@ -3,23 +3,20 @@ import styled from 'styled-components'
 import { getColor } from 'app/helpers/theme'
 
 export const GridContainer = styled.div`
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  grid-gap:30px;
-  padding:0 30px;
-
+  display: grid;
+  grid-template-columns: repeat(12,1fr);
+  grid-gap: 30px;
+  min-height: calc(100vh - 65px);
+  background: ${props => props.whiteBg ? getColor('white') : getColor('background')};
 `
 
-export const ContentGrid = styled.div`
-  grid-column: 5 / span 4;
-  padding-top: 6em;
-`
 export const NavbarGrid = styled.div`
   z-index: 2;
+  align-items: center;
   border-bottom: 1px solid ${getColor('stroke')};
-  padding:0 2em;
-  position:sticky;
-  top:0px;
-  height:63px;
-  background-color: ${getColor('white')}
+  padding: 0 2em;
+  position: sticky;
+  top: 0px;
+  height: 63px;
+  background-color: ${getColor('white')};
 `

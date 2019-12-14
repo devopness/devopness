@@ -3,6 +3,7 @@ import React from 'react'
 import SamplesDisplay from './SamplesDisplay'
 
 import {
+  ContentGrid,
   ComponentContainer,
   ProjectButton,
   BoldText,
@@ -11,32 +12,36 @@ import {
 } from './styled'
 
 const WelcomeCard = () => (
-  <ComponentContainer>
-    <Title variant='h3' color='secondary'>
-      Welcome to devopness
-    </Title>
+  <ContentGrid>
 
-    <div />
+    <ComponentContainer>
+      <Title variant='h3' color='secondary'>
+        Welcome to devopness
+      </Title>
 
-    <Text variant='h6' color='secondary'>
-      Before we start, we need to align how devopness organization works! To control your application lifecycle, servers, databases and credentials in a more practical way we use projects!
-    </Text>
+      <div />
 
-    <BoldText variant='h5' color='secondary'>
-      Project samples
-    </BoldText>
+      <Text variant='h6' color='secondary'>
+        Before we start, we need to align how devopness organization works! To control your application lifecycle, servers, databases and credentials in a more practical way we use projects!
+      </Text>
 
-    <SamplesDisplay />
+      <BoldText variant='h5' color='secondary'>
+        Project samples
+      </BoldText>
 
-    <Text color='secondary'>
-      Think about this as a big umbrella that group everything needed for you delivery the solution for your public!
-    </Text>
+      <SamplesDisplay />
 
-    <ProjectButton>
-      CREATE YOUR FIRST PROJECT
-    </ProjectButton>
+      <Text color='secondary'>
+        Think about this as a big umbrella that group everything needed for you delivery the solution for your public!
+      </Text>
 
-  </ComponentContainer>
+      <ProjectButton>
+        CREATE YOUR FIRST PROJECT
+      </ProjectButton>
+
+    </ComponentContainer>
+  </ContentGrid>
+
 )
 
 export default WelcomeCard

@@ -84,8 +84,8 @@ const ProtectedRoute = ({
 
   return (
     <ErrorBoundary onError={logout}>
-      <PrivatePageTemplate>
-        {!profile.onboardingIsFinished && path === '/dashboard' && <Redirect to={'/onboarding'} />}
+      <PrivatePageTemplate {...restProps} >
+        {!profile.onboardingIsFinished && path === '/projects' && <Redirect to={'/onboarding'} />}
         <Route {...restProps} path={path} searchTerm={searchTerm} />
       </PrivatePageTemplate>
     </ErrorBoundary>
