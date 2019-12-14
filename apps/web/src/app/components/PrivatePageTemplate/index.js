@@ -5,7 +5,7 @@ import Menu from 'app/components/core/Menu'
 import Logo from 'app/components/core/Logo'
 import Signature from 'app/components/core/Signature'
 
-import { GridContainer, NavbarGrid, SignatureContainer } from './styled'
+import { GridContainer, NavbarGrid } from './styled'
 import PopoverMenu from './PopoverMenu'
 
 import Avatar from 'assets/images/wolf_avatar.svg'
@@ -23,9 +23,7 @@ const PrivatePageTemplate = ({ children }) => {
 
         {children}
 
-        <SignatureContainer>
-          <Signature />
-        </SignatureContainer>
+        <Signature />
       </GridContainer >
     </>
   )

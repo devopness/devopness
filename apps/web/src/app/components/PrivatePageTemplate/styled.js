@@ -7,12 +7,9 @@ export const GridContainer = styled.div`
   grid-template-columns: repeat(12,1fr);
   grid-gap: 30px;
   min-height: calc(100vh - 65px);
+  background: ${getColor('background')};
 `
 
-export const SignatureContainer = styled.div`
-  grid-column: span 12;
-  height: 63px;
-`
 export const NavbarGrid = styled.div`
   z-index: 2;
   align-items: center;

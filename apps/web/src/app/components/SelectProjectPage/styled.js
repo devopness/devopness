@@ -1,12 +1,10 @@
 import styled from 'styled-components'
 import Text from 'app/components/core/Text'
-import { getColor } from 'app/helpers/theme'
 
 export const ComponentContainer = styled.div`
   display:grid;
   grid-column: span 12;
   grid-template-rows: 42px 1fr;
-  background: ${getColor('background')};
   padding:0 30px;
   padding-bottom: 42px;
 `
