@@ -10,7 +10,7 @@ import PopoverMenu from './PopoverMenu'
 
 import Avatar from 'assets/images/wolf_avatar.svg'
 
-const PrivatePageTemplate = ({ children }) => {
+const PrivatePageTemplate = ({ children, whiteBg }) => {
   return (
     <>
       <NavbarGrid className='navbar' item xs={12}>
@@ -19,7 +19,7 @@ const PrivatePageTemplate = ({ children }) => {
           rightSide={<PopoverMenu avatar={Avatar} />}
         />
       </NavbarGrid>
-      <GridContainer container>
+      <GridContainer container whiteBg={whiteBg}>
 
         {children}
 
@@ -31,6 +31,7 @@ const PrivatePageTemplate = ({ children }) => {
 
 PrivatePageTemplate.propTypes = {
   children: PropTypes.node.isRequired,
+  whiteBg: PropTypes.bool,
 }
 
 export default PrivatePageTemplate

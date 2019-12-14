@@ -7,7 +7,7 @@ export const GridContainer = styled.div`
   grid-template-columns: repeat(12,1fr);
   grid-gap: 30px;
   min-height: calc(100vh - 65px);
-  background: ${getColor('background')};
+  background: ${props => props.whiteBg ? getColor('white') : getColor('background')};
 `
 
 export const NavbarGrid = styled.div`
