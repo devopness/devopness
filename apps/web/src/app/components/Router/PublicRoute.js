@@ -17,7 +17,7 @@ PublicRoute.propTypes = {
 }
 
 PublicRoute.defaultProps = {
-  homePath: '/dashboard',
+  homePath: '/projects',
 }
 
 export default PublicRoute
