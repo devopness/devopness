@@ -25,7 +25,7 @@ CircleCounter.propTypes = {
   data: PropTypes.shape({
     type: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
-    counterTypes: PropTypes.object.isRequired
+    counterTypes: PropTypes.array.isRequired
   }).isRequired,
 }
 
