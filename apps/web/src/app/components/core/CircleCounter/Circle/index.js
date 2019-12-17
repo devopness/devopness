@@ -1,0 +1,75 @@
+import React from 'react'
+import PropTypes from 'prop-types'
+
+import range from 'lodash/range'
+
+import Unit from './Unit'
+
+import { getCounterColor } from 'app/helpers/theme'
+
+import {
+  CentralizedSvgCanvas,
+  CircleContainer,
+  InfoContainer,
+  CounterText,
+  CounterTitle,
+} from './styled'
+
+const Circle = ({ data, title, small }) => {
+  const getTotal = () => {
+    let counter = 0
+    data.map(type => { counter += type.count })
+    return counter
+  }
+
+  const getSize = () => {
+    return 100 / getTotal()
+  }
+
+  const RenderUnities = () => {
+    let i = -1
+    return data.map((type, indexType) => (
+      range(type.count)
+        .map((unit, index) => {
+          i++
+          return (
+            <Unit
+              size={getSize()}
+              key={type.label + index}
+              color={getCounterColor(indexType)}
+              index={i}
+            />
+          )
+        })
+    ))
+  }
+
+  return (
+    <CircleContainer small={small}>
+
+      <InfoContainer>
+        <CounterText small={small}>
+          {getTotal()}
+        </CounterText>
+        <CounterTitle small={small}>
+          {title}
+        </CounterTitle>
+      </InfoContainer>
+
+      <CentralizedSvgCanvas small={small} viewBox='0 0 36 36'>
+
+        <RenderUnities />
+
+      </CentralizedSvgCanvas>
+
+    </CircleContainer>
+  )
+}
+
+Circle.propTypes = {
+  small: PropTypes.bool,
+  data: PropTypes.array,
+  title: PropTypes.string,
+}
+
+export default Circle
