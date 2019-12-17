@@ -7,7 +7,6 @@ import { getMiniCardBackground } from 'app/helpers/theme'
 import {
   TitleContainer,
   ImageContainer,
-  ImageProject,
   IconEditProject,
   Title,
   InitialLetter,
@@ -15,18 +14,17 @@ import {
   HoverButton,
 } from './styled'
 
-const ExistingProjectCard = ({ title, index, imagePath }) => {
-  return (
+const ExistingProjectCard = ({ title, index, imagePath }) =>
+  (
     <>
-      <ImageContainer bgColor={!imagePath ? getMiniCardBackground(index) : null}>
+      <ImageContainer backgroundImage={imagePath} backgroundColor={!imagePath && getMiniCardBackground(index)}>
         {
-          imagePath
-            ? <ImageProject src={imagePath} />
-            : (
-              <InitialLetter>
-                {title[0].toUpperCase()}
-              </InitialLetter>
-            )
+          !imagePath &&
+          (
+            <InitialLetter>
+              {title[0]}
+            </InitialLetter>
+          )
         }
       </ImageContainer>
       <TitleContainer>
@@ -43,7 +41,7 @@ const ExistingProjectCard = ({ title, index, imagePath }) => {
       </ButtonContainer>
     </>
   )
-}
+
 ExistingProjectCard.propTypes = {
   title: PropTypes.string.isRequired,
   index: PropTypes.number.isRequired,

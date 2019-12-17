@@ -16,8 +16,13 @@ export const ImageContainer = styled.div`
   padding:15px;
   display: flex;
   justify-content: center;
-  background-color: ${(props) => props.bgColor};
+  background: ${(props) => props.backgroundImage
+    ? `url(${props.backgroundImage})`
+    : props.backgroundColor};   
   border-radius: 10px 10px 0px 0px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 `
 export const ButtonContainer = styled.div`
   position: absolute;
@@ -45,13 +50,9 @@ export const Title = styled(Text)`
     font-weight: bold;
     font-size: 16px;
     color: #2E374E;
+    text-transform: uppercase;
   }
 
-`
-
-export const ImageProject = styled.img`
-  height:100%;
-  max-width:100%;
 `
 
 export const InitialLetter = styled(Text)`
@@ -59,6 +60,7 @@ export const InitialLetter = styled(Text)`
     font-weight: bold;
     font-size: 98px;
     color: #2E374E;
+    text-transform: uppercase;
   }
 `
 

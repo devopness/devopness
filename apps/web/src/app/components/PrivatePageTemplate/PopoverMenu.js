@@ -38,6 +38,12 @@ const PopoverMenu = ({
         anchorEl={anchorEl}
         onClose={handleClose}
         className={className.popover}
+        PaperProps={{
+          style: {
+            backgroundColor: '#0000',
+            boxShadow: 'none',
+          }
+        }}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'center',
