@@ -13,7 +13,6 @@ cache:
 lint:
   stage: quality_gate
   script: |
-    npm install yarn -g
     yarn
     yarn lint
   tags:
@@ -24,7 +23,6 @@ lint:
 yarn_tests:
   stage: quality_gate
   script: |
-    npm install yarn -g
     yarn
     yarn test
   tags:
@@ -35,7 +33,6 @@ yarn_tests:
 build_with_artifact:
   stage: build
   script: |
-    npm install yarn -g
     yarn
     export BUILD_NAME=${CI_COMMIT_TAG:-$CI_COMMIT_NAME}
     yarn build
