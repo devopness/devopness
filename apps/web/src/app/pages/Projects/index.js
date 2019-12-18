@@ -1,6 +1,7 @@
 import React from 'react'
 
 import Card from 'app/components/core/Card'
+import { Link } from 'react-router-dom'
 
 import { useProjects } from 'app/redux/projects'
 
@@ -32,7 +33,9 @@ const ProjectsPage = () => {
 
         )}
 
-        <Card variant='projectMiniCard' />
+        <Link to={`/new-project`}>
+          <Card variant='projectMiniCard' />
+        </Link>
       </GridContainer>
     </ComponentContainer>
   )

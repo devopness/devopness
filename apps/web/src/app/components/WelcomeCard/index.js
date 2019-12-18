@@ -1,6 +1,6 @@
-
 import React from 'react'
 import SamplesDisplay from './SamplesDisplay'
+import { Link } from 'react-router-dom'
 
 import {
   ContentGrid,
@@ -35,9 +35,11 @@ const WelcomeCard = () => (
         Think about this as a big umbrella that group everything needed for you delivery the solution for your public!
       </Text>
 
-      <ProjectButton>
-        CREATE YOUR FIRST PROJECT
-      </ProjectButton>
+      <Link to={`/new-project`}>
+        <ProjectButton>
+          CREATE YOUR FIRST PROJECT
+        </ProjectButton>
+      </Link>
 
     </ComponentContainer>
   </ContentGrid>
