@@ -18,7 +18,7 @@ import get from 'lodash/get'
 import pick from 'lodash/pick'
 
 export const initialState = {
-  selectedProject: 0,
+  selectedProject: null,
   openedProject: {
     name: null,
     logo_url: null,
@@ -64,27 +64,9 @@ export default (state = initialState, action) => {
       }
 
     case FETCH_PROJECTS_LIST_DONE:
-      const selectedItem = action.payload.length ? 0 : null
-      // select index
-      const selectedProject = selectedItem !== null
-        ? selectedItem
-        : state.selectedProject
-      // select opened project
-      const openedProject = get(
-        action.payload,
-        selectedProject,
-        state.openedProject
-      )
-
       return {
         ...state,
         projectsList: action.payload,
-        selectedProject,
-        openedProject: {
-          ...state.openedProject,
-          ...openedProject,
-          isNameValid: Boolean(action.payload.length),
-        },
         // TODO put loader
         loading: {
           ...state.loading,
