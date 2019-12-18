@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import { DotStep, StepManager } from './styled'
+import { DotStep, StepManager, GridItem } from './styled'
 
 const MultiStepForm = ({
   Step,
@@ -14,9 +14,10 @@ const MultiStepForm = ({
   nextStep,
   previousStep,
   setStepOnCLick,
+  withManager,
   ...restProps
 }) => (
-  <div>
+  <GridItem>
     <Step
       step={step}
       data={data}
@@ -27,15 +28,17 @@ const MultiStepForm = ({
       previousStep={previousStep}
       {...restProps}
     />
-    <StepManager>
-      {steps.map((key, index) => <DotStep
-        key={index}
-        className={index === step ? 'selected' : 'step'}
-        selected={index === step}
-        onClick={() => setStepOnCLick(index, step)}
-      />)}
-    </StepManager>
-  </div>
+    {withManager &&
+      <StepManager>
+        {steps.map((key, index) => <DotStep
+          key={index}
+          className={index === step ? 'selected' : 'step'}
+          selected={index === step}
+          onClick={() => setStepOnCLick(index, step)}
+        />)}
+      </StepManager>
+    }
+  </GridItem>
 )
 
 MultiStepForm.propTypes = {
@@ -52,6 +55,7 @@ MultiStepForm.propTypes = {
   setStepOnCLick: PropTypes.func.isRequired,
   hasPrevious: PropTypes.bool,
   hasNext: PropTypes.bool,
+  withManager: PropTypes.bool,
 }
 
 export default MultiStepForm

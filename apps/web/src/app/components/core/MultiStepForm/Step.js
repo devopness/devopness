@@ -7,6 +7,7 @@ const Step = ({
   shouldRun,
   children,
   className,
+  StepItem,
 }) => {
   useMemo(() => {
     shouldRun &&
@@ -16,7 +17,7 @@ const Step = ({
 
   return (
     <div className={className}>
-      <div>{children}</div>
+      <StepItem >{children}</StepItem>
     </div>
   )
 }
@@ -25,6 +26,7 @@ Step.propTypes = {
   data: PropTypes.object.isRequired,
   nextStep: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
+  StepItem: PropTypes.object.isRequired,
   shouldRun: PropTypes.func,
   className: PropTypes.string,
 }
