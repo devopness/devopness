@@ -3,19 +3,15 @@ import styled from 'styled-components'
 import CoreButton from 'app/components/core/Button'
 import CoreText from 'app/components/core/Text'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
 
 export const Image = styled.img`
-  width: 200px;
-  height: 200px;
-  margin: 0 auto;
+  padding-bottom: 42px;
 `
 
 export const Text = styled(CoreText)`
   color: ${getColor('error')};
-  &&& {
-    margin: 40px;
-  }
+  padding-bottom: 63px;
 `
 
 export const Input = styled.input`
@@ -24,12 +20,31 @@ export const Input = styled.input`
 `
 
 export const Button = styled(CoreButton)`
-  margin: 20px;
+  font-size: 16px;
+  ${mediaQueryUpTo('large', ` font-size: 14px;`)};
+`
+
+export const ContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 430px;
+  align-self: center;
+`
+
+export const ControlsContainer = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1em;
+
+  & button {
+    min-width: 145px;
+  }
 `
 
 export const Container = styled.div`
-  text-align: center;
   display: flex;
+  align-items: center;
+  text-align: center;
   flex-direction: column;
-  padding: 20px 40px;
 `

@@ -1,8 +1,18 @@
 import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
+import { Link } from 'react-router-dom'
+
 import { useNotifications } from 'app/hooks/notification'
 
-import { Container, Text, Image, Input, Button } from './styled'
+import {
+  Container,
+  Text,
+  Image,
+  Input,
+  Button,
+  ControlsContainer,
+  ContentContainer,
+} from './styled'
 
 const toBase64 = file =>
   new Promise((resolve, reject) => {
@@ -26,7 +36,7 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
   const { notifyWarning, notifySuccess } = useNotifications()
   const inputRef = useRef()
   const warningMessage = `
-    Image size isn't ${maxSize}x${maxSize}px!
+    Image size isn't ${maxSize}px high or ${maxSize}px wide!
     Send a new one with proper dimensions.
   `
   const restrictionMessage = `
@@ -54,10 +64,6 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
     <Container>
       <Image src={value} alt='' />
 
-      <Text>
-        {restrictionMessage}
-      </Text>
-
       <Input
         type='file'
         ref={inputRef}
@@ -65,9 +71,22 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
         accept='image/x-png,image/gif,image/jpeg'
       />
 
-      <Button onClick={handleClick}>
-        Select your image
-      </Button>
+      <ContentContainer>
+        <Text>
+          {restrictionMessage}
+        </Text>
+
+        <ControlsContainer>
+          <Link to={`/projects`}>
+            <Button variant='outlined'> Skip </Button>
+          </Link>
+
+          <Button onClick={handleClick}>
+            Upload
+          </Button>
+        </ControlsContainer>
+
+      </ContentContainer>
     </Container>
   )
 }
