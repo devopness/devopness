@@ -55,6 +55,7 @@ const DialogContainer = () => {
   })
   return (
     <MultiStepForm
+      withManager
       steps={steps}
       Step={Step}
       step={step}
