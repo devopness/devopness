@@ -94,6 +94,7 @@ export const SelectProviderItem = styled.div`
   ${mediaQueryUpTo('xLarge', `grid-template-rows: 110px 42px 210px 354px`)};
   ${mediaQueryUpTo('large', `grid-template-rows: 84px 42px 210px 312px`)};
 `
+
 export const SelectDBManagerItem = styled.div`
   display: grid;
   grid-column: 2 / span 4;
