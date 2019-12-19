@@ -19,7 +19,7 @@ const WaitStep = (props) => {
     getConnectionCommand,
   } = useServers()
 
-  const { openedProject } = useProjects()
+  const { projectsList } = useProjects()
   const { getFilteredActionsByResource } = useActions()
 
   const openedServerActions = getFilteredActionsByResource('server')
@@ -64,7 +64,7 @@ const WaitStep = (props) => {
       <DialogServerCreated
         modalIsVisible={newModalIsVisible}
         handleClose={handleClose}
-        userLogo={openedProject.logo_url}
+        userLogo={projectsList && projectsList[projectsList.length - 1].logo_url}
       />
 
       <Header variant='h4'>

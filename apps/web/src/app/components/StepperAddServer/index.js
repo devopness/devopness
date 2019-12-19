@@ -65,6 +65,7 @@ const DialogContainer = () => {
       nextStep={nextStep}
       previousStep={previousStep}
       setStepOnCLick={setStepOnCLick}
+      handleClose={() => window.location.replace('https://staging.devopness.com/projects')}
     />
   )
 }
