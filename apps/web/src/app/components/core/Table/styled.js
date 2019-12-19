@@ -44,8 +44,4 @@ export const TableHeaderRow = styled(TableRow)`
 export const TableHeaderCell = styled.td`
   vertical-align: bottom;
   padding: 10px 20px;
-
-  &:last-child {
-    text-align: ${props => props.lastOnRight && 'end'};
-  }
 `
