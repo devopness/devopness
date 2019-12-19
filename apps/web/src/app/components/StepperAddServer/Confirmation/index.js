@@ -9,7 +9,6 @@ import LoaderGif from 'assets/images/loader-with-border.gif'
 import { Step, Header, Button, ConfirmationItem } from '../styled'
 import { LoaderContainer } from './styled'
 import { useServers } from 'app/redux/servers'
-import { isMobile } from 'app/helpers/theme'
 
 const ConfirmationStep = (props) => {
   const { createServer, createServerReq } = useServers()
@@ -31,7 +30,7 @@ const ConfirmationStep = (props) => {
 
       <img src={!hasGifEnded ? startGif : LoaderGif} alt='Select DB Manager' />
 
-      <Grid container className={isMobile() && 'MuiGrid-direction-xs-column-reverse'} spacing={2}>
+      <Grid container spacing={2}>
         {createServerReq.loading
           ? (
             <Grid item xs={12}>

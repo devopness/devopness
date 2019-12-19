@@ -31,10 +31,10 @@ export const SubText = styled(Text)`
   color: ${getColor('secondary')};
 
   && {
-    font-size: 1.6em;
+    font-weight: 400;
+    font-size: 1.5em;
     ${mediaQueryUpTo('xLarge', `font-size: 1.4em;`)}
     ${mediaQueryUpTo('large', `font-size: 0.9em;`)}
-    font-weight: 400;
   }
 `
 

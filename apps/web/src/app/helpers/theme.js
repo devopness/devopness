@@ -6,7 +6,7 @@ export const breakpoints = {
   xxSmall: 380,
   xSmall: 576,
   small: 768,
-  medium: 960,
+  medium: 1024,
   large: 1365,
   xLarge: 1500,
   xxLarge: 1920,
