@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import PropTypes from 'prop-types'
 
 import MultiStepForm from 'app/components/core/MultiStepForm'
-import Dialog from 'app/components/core/Dialogs/BaseDialog'
 
 import { useServers } from 'app/redux/servers'
 
@@ -22,7 +20,7 @@ const steps = [
   WaitStep,
 ]
 
-const DialogContainer = ({ handleClose, modalIsVisible }) => {
+const DialogContainer = () => {
   const [data, setData] = useState({})
   const [step, setStep] = useState(0)
   const [lastVisited, setLastVisited] = useState(0)
@@ -56,34 +54,19 @@ const DialogContainer = ({ handleClose, modalIsVisible }) => {
     ...newData,
   })
   return (
-    <Dialog
-      title='Make it happen'
-      isOpen={modalIsVisible}
-      handleClose={handleClose}
-      previousStep={previousStep}
+    <MultiStepForm
+      steps={steps}
+      Step={Step}
+      step={step}
+      data={data}
+      hasNext={hasNext}
       hasPrevious={hasPrevious}
-      noHeaderActions={step === steps.length - 1}
-    >
-      <MultiStepForm
-        steps={steps}
-        Step={Step}
-        step={step}
-        data={data}
-        hasNext={hasNext}
-        hasPrevious={hasPrevious}
-        addData={addData}
-        nextStep={nextStep}
-        previousStep={previousStep}
-        setStepOnCLick={setStepOnCLick}
-        handleClose={handleClose}
-      />
-    </Dialog>
+      addData={addData}
+      nextStep={nextStep}
+      previousStep={previousStep}
+      setStepOnCLick={setStepOnCLick}
+    />
   )
-}
-
-DialogContainer.propTypes = {
-  modalIsVisible: PropTypes.bool.isRequired,
-  handleClose: PropTypes.func.isRequired,
 }
 
 export default DialogContainer
