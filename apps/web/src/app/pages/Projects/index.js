@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import Card from 'app/components/core/Card'
+import { Link } from 'react-router-dom'
 
 import { useProjects } from 'app/redux/projects'
 
@@ -12,7 +13,16 @@ import {
 } from './styled'
 
 const ProjectsPage = () => {
-  const { projectsList } = useProjects()
+  const {
+    projectsList,
+    resetCurrentProject,
+    openedProject,
+  } = useProjects()
+
+  useEffect(() => {
+    openedProject.isNameValid &&
+    resetCurrentProject()
+  }, [openedProject.isNameValid])
 
   return (
     <ComponentContainer>
@@ -32,7 +42,9 @@ const ProjectsPage = () => {
 
         )}
 
-        <Card variant='projectMiniCard' />
+        <Link to={`/new-project`}>
+          <Card variant='projectMiniCard' />
+        </Link>
       </GridContainer>
     </ComponentContainer>
   )

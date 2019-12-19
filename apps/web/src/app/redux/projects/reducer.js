@@ -12,13 +12,14 @@ import {
   FETCH_APPLICATIONS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
-
+  RESET_CURRENT_PROJECT,
 } from './constants'
+
 import get from 'lodash/get'
 import pick from 'lodash/pick'
 
 export const initialState = {
-  selectedProject: 0,
+  selectedProject: null,
   openedProject: {
     name: null,
     logo_url: null,
@@ -64,27 +65,9 @@ export default (state = initialState, action) => {
       }
 
     case FETCH_PROJECTS_LIST_DONE:
-      const selectedItem = action.payload.length ? 0 : null
-      // select index
-      const selectedProject = selectedItem !== null
-        ? selectedItem
-        : state.selectedProject
-      // select opened project
-      const openedProject = get(
-        action.payload,
-        selectedProject,
-        state.openedProject
-      )
-
       return {
         ...state,
         projectsList: action.payload,
-        selectedProject,
-        openedProject: {
-          ...state.openedProject,
-          ...openedProject,
-          isNameValid: Boolean(action.payload.length),
-        },
         // TODO put loader
         loading: {
           ...state.loading,
@@ -109,6 +92,12 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           ...pick(action.payload, ['name', 'logo_url', 'logo_image']),
         },
+      }
+
+    case RESET_CURRENT_PROJECT:
+      return {
+        ...state,
+        openedProject: initialState.openedProject,
       }
 
     case SELECT_PROJECT:

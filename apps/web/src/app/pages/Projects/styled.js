@@ -7,6 +7,10 @@ export const ComponentContainer = styled.div`
   grid-template-rows: 42px 1fr;
   padding:0 30px;
   padding-bottom: 42px;
+
+  & a{
+    text-decoration: none;
+  }
 `
 export const TitleContainer = styled.div`
   height:100%;

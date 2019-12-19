@@ -9,11 +9,8 @@ import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
 import ProjectsPage from 'app/pages/Projects'
+import NewProject from 'app/pages/NewProject'
 import ProjectSummaryPage from 'app/pages/ProjectSummary'
-
-// TODO: Mock to remove after demosntration
-import ProjectsPageMockTwo from 'app/pages/Projects/mock2Rows'
-import ProjectsPageMockThree from 'app/pages/Projects/mock3Rows'
 
 import ProtectedRoute from './ProtectedRoute'
 import PublicRoute from './PublicRoute'
@@ -37,12 +34,10 @@ const Router = () => {
         <PublicRoute path='/login' component={Login} />
         <PublicRoute path='/signup' component={Signup} />
         <ProtectedRoute path='/onboarding' component={Onboarding} whiteBg />
-        <ProtectedRoute path='/projects' component={ProjectsPage} />
 
-        {/* TODO: Mock to remove after demosntration */}
-        <ProtectedRoute path='/projects-mock-2' component={ProjectsPageMockTwo} />
-        <ProtectedRoute path='/projects-mock-3' component={ProjectsPageMockThree} />
         <ProtectedRoute path='/project-summary-mock' component={ProjectSummaryPage} />
+        <ProtectedRoute path='/projects' component={ProjectsPage} />
+        <ProtectedRoute exact path='/new-project' component={NewProject} />
 
         <Route component={Page404} />
       </Switch>

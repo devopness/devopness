@@ -28,3 +28,11 @@ export const StepManager = styled.div`
   align-items: center;
   justify-content: center;
 `
+export const GridItem = styled.div`
+  grid-column: 4 / 10;
+  height: min-content;
+  background-color: ${getColor('white')};
+  border: 2px solid;
+  border-radius: 30px;
+  border-color: ${getColor('stroke')};
+`

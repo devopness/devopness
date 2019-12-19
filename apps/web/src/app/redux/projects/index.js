@@ -9,6 +9,7 @@ import {
   upsertProject,
   upsertApplication,
   setRequestErrors,
+  resetCurrentProject,
   resetProjects
 } from './constants'
 
@@ -30,6 +31,7 @@ export const useProjects = () => {
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     changeCurrentProject: data => dispatch(changeCurrentProject(data)),
+    resetCurrentProject: data => dispatch(resetCurrentProject(data)),
     fetchProjectsList: data => dispatch(fetchProjectsList(data)),
     upsertProject: data => dispatch(upsertProject(data)),
     fetchApplicationsList: data => dispatch(fetchApplicationsList(data)),
