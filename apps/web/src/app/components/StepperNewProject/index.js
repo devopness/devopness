@@ -26,8 +26,7 @@ const StepperNewProject = (props) => {
     openedProject,
     upsertProject,
     changeCurrentProject,
-    fetchProjectsList,
-    errorResponse
+    errorResponse,
   } = useProjects()
 
   const currentImage = (
@@ -49,7 +48,6 @@ const StepperNewProject = (props) => {
       ...openedProject,
       logo_url: null,
     })
-    fetchProjectsList()
   }
 
   const nextStep = () => hasNext && (

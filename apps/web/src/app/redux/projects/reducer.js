@@ -12,8 +12,9 @@ import {
   FETCH_APPLICATIONS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
-
+  RESET_CURRENT_PROJECT,
 } from './constants'
+
 import get from 'lodash/get'
 import pick from 'lodash/pick'
 
@@ -91,6 +92,12 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           ...pick(action.payload, ['name', 'logo_url', 'logo_image']),
         },
+      }
+
+    case RESET_CURRENT_PROJECT:
+      return {
+        ...state,
+        openedProject: initialState.openedProject,
       }
 
     case SELECT_PROJECT:

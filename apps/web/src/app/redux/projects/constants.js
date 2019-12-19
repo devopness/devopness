@@ -5,6 +5,7 @@ const duckNamePrefix = 'PROJECTS'
 // Redux Types
 export const SELECT_PROJECT = `${duckNamePrefix}/SELECT_PROJECT`
 export const CHANGE_CURRENT_PROJECT = `${duckNamePrefix}/CHANGE_CURRENT_PROJECT`
+export const RESET_CURRENT_PROJECT = `${duckNamePrefix}/RESET_CURRENT_PROJECT`
 
 export const FETCH_PROJECTS_LIST = `${duckNamePrefix}/FETCH_PROJECTS_LIST`
 export const FETCH_PROJECTS_LIST_DONE = `${duckNamePrefix}/FETCH_PROJECTS_LIST_DONE`
@@ -22,6 +23,7 @@ export const SET_ERRORS = `${duckNamePrefix}/SET_ERRORS`
 export const upsertProject = createAction(UPSERT_PROJECT)
 export const upsertProjectDone = createAction(UPSERT_PROJECT_DONE)
 export const changeCurrentProject = createAction(CHANGE_CURRENT_PROJECT)
+export const resetCurrentProject = createAction(RESET_CURRENT_PROJECT)
 export const selectProject = createAction(SELECT_PROJECT)
 export const fetchProjectsList = createAction(FETCH_PROJECTS_LIST)
 export const fetchProjectsListDone = createAction(FETCH_PROJECTS_LIST_DONE)

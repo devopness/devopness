@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import Card from 'app/components/core/Card'
 import { Link } from 'react-router-dom'
@@ -13,7 +13,16 @@ import {
 } from './styled'
 
 const ProjectsPage = () => {
-  const { projectsList } = useProjects()
+  const {
+    projectsList,
+    resetCurrentProject,
+    openedProject,
+  } = useProjects()
+
+  useEffect(() => {
+    openedProject.isNameValid &&
+    resetCurrentProject()
+  }, [openedProject.isNameValid])
 
   return (
     <ComponentContainer>

@@ -31,7 +31,7 @@ const Form = (props) => {
   useEffect(() => {
     props.data.isNameValid &&
     props.nextStep()
-  }, [props.currentImage])
+  }, [props.data.isNameValid])
 
   return (
     <FormDisplay className={className}>

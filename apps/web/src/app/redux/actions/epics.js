@@ -11,7 +11,6 @@ import {
   combineEpics
 } from 'redux-observable'
 import {
-  tap,
   mergeMap,
   map,
   switchMap,
@@ -39,7 +38,6 @@ export const poolingApiActions = action$ => {
     mergeMap(id =>
       timer(0, POLLING_INTERVAL).pipe(
         takeUntil(stopPolling$),
-        tap(console.log),
         switchMap(() => from(
           api.getActions(setActionList, setErrorList)
         )),
