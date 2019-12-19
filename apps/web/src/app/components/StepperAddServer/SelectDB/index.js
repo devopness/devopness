@@ -13,13 +13,14 @@ const SelectDBStep = (props) => (
       Would you like to have MySQL installed?
     </Header>
 
+    <SubText variant='subtitle2' small>
+      <Highlight>MySQL</Highlight> is the most trusted and widely used open source database platform in use today.
+    </SubText>
+
     <img src={bodyImage} alt='Select Database' />
 
     <SelectDBForm {...props} />
 
-    <SubText variant='subtitle2' small>
-      <Highlight>MySQL</Highlight> is the most trusted and widely used open source database platform in use today.
-    </SubText>
   </Step>
 )
 

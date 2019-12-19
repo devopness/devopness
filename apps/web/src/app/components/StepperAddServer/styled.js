@@ -22,6 +22,10 @@ export const Step = styled(CoreStep)`
   & form {
     width: 100%;
   }
+
+  & button {
+    min-width: unset;
+  }
 `
 export const SubText = styled(Text)`
   color: ${getColor('secondary')};
@@ -101,10 +105,11 @@ export const SelectDBManagerItem = styled.div`
 export const SelectDBItem = styled.div`
   display: grid;
   grid-column: 2 / span 4;
-  grid-template-rows: 126px 210px 210px;
-  ${mediaQueryUpTo('xLarge', `grid-template-rows: 84px 210px 210px;`)}
-  padding: 84px 0;
+  padding: 42px 0;
   justify-items: center;
+  grid-template-rows: 168px 126px 210px 64px;
+  ${mediaQueryUpTo('xLarge', `grid-template-rows: 168px 126px 210px 64px;`)}
+  ${mediaQueryUpTo('large', `grid-template-rows: 126px 84px 210px 64px;`)}
 `
 
 export const ConfirmationItem = styled.div`

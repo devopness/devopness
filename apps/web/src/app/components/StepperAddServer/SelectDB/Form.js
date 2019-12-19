@@ -8,7 +8,7 @@ import { useWrappers } from 'app/helpers/redux'
 import { isMobile } from 'app/helpers/theme'
 
 import { validationSchema, formFields } from './constants'
-import { Button } from '../styled'
+import { Button, FormContainer } from '../styled'
 
 const DATA_KEY = 'database'
 
@@ -41,7 +41,7 @@ const Form = ({
     }
 
   return (
-    <div className={className}>
+    <FormContainer className={className}>
       <form onSubmit={handleSubmit}>
         <Grid container className={isMobile() && 'MuiGrid-direction-xs-column-reverse'} spacing={2}>
           <Grid item xs={12} sm={6}>
@@ -58,7 +58,7 @@ const Form = ({
           </Grid>
         </Grid>
       </form>
-    </div >
+    </FormContainer >
   )
 }
 
