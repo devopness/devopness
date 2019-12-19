@@ -32,7 +32,6 @@ const Form = (props) => {
 
   const onSubmit = ev => {
     ev.preventDefault()
-    console.log(values, props)
     signUp(values)
   }
 

@@ -9,6 +9,7 @@ import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
 import ProjectsPage from 'app/pages/Projects'
+import ProjectSummaryPage from 'app/pages/ProjectSummary'
 
 // TODO: Mock to remove after demosntration
 import ProjectsPageMockTwo from 'app/pages/Projects/mock2Rows'
@@ -41,6 +42,7 @@ const Router = () => {
         {/* TODO: Mock to remove after demosntration */}
         <ProtectedRoute path='/projects-mock-2' component={ProjectsPageMockTwo} />
         <ProtectedRoute path='/projects-mock-3' component={ProjectsPageMockThree} />
+        <ProtectedRoute path='/project-summary-mock' component={ProjectSummaryPage} />
 
         <Route component={Page404} />
       </Switch>

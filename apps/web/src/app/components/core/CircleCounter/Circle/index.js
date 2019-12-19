@@ -28,20 +28,28 @@ const Circle = ({ data, title, small }) => {
 
   const RenderUnities = () => {
     let i = -1
-    return data.map((type, indexType) => (
-      range(type.count)
-        .map((unit, index) => {
-          i++
-          return (
-            <Unit
-              size={getSize()}
-              key={type.label + index}
-              color={getCounterColor(indexType)}
-              index={i}
-            />
-          )
-        })
-    ))
+    return data && data.length !== 0
+      ? data.map((type, indexType) => (
+        range(type.count)
+          .map((unit, index) => {
+            i++
+            return (
+              <Unit
+                size={getSize()}
+                key={type.label + index}
+                color={getCounterColor(indexType)}
+                index={i}
+              />
+            )
+          })
+      ))
+      : (
+        <Unit
+          size={100}
+          key={'default1'}
+          index={0}
+        />
+      )
   }
 
   return (
@@ -56,11 +64,11 @@ const Circle = ({ data, title, small }) => {
         </CounterTitle>
       </InfoContainer>
 
-      <CentralizedSvgCanvas small={small} viewBox='0 0 36 36'>
+      {data ? <CentralizedSvgCanvas small={small} viewBox='0 0 36 36'>
 
         <RenderUnities />
 
-      </CentralizedSvgCanvas>
+      </CentralizedSvgCanvas> : <h1>banana</h1>}
 
     </CircleContainer>
   )
