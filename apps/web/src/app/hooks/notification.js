@@ -15,8 +15,6 @@ export const useNotifications = () => {
   }
 
   const notifyWarning = message => {
-    // eslint-disable-next-line no-debugger
-    // debugger
     enqueueSnackbar(message, {
       variant: 'warning',
       ...notificationOptions,

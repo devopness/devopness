@@ -42,8 +42,6 @@ const DashboardDeployments = () => {
   // Update deployments status based on actions
   useEffect(() => {
     const deploymentsPendingActions = getPendingFilteredActions('deployment')
-    // eslint-disable-next-line no-debugger
-    debugger
     if (deploymentsPendingActions && deploymentsPendingActions.length) {
       setActiveDeployments(deploymentsPendingActions[0])
       setDeploymentsCount(deploymentsPendingActions.length)

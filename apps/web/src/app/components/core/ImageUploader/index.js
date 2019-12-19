@@ -16,7 +16,6 @@ const validateImageDim = (file, dim = 512) =>
   new Promise((resolve, reject) => {
     const img = document.createElement('img')
     img.onload = function () {
-      console.log(this.width, this.height)
       resolve(this.width === dim && this.height === dim)
     }
     img.onerror = error => reject(error)

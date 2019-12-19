@@ -14,8 +14,6 @@ class ErrorBoundary extends React.Component {
 
   render () {
     if (this.state.error) {
-      // eslint-disable-next-line no-debugger
-      debugger
       this.props.onError(this.state.error)
       return <h1>Something went wrong.</h1>
     }

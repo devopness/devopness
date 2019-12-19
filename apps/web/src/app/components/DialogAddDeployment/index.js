@@ -10,13 +10,10 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { creatingDeployment, projectDetails, fetchBranches } = useDeployments()
 
   useEffect(() => {
-    // eslint-disable-next-line no-debugger
-    // debugger
     modalIsVisible && creatingDeployment.project &&
       fetchBranches(creatingDeployment.project.name)
   }, [modalIsVisible])
 
-  console.log(projectDetails, creatingDeployment)
   return (
     <Dialog
       title='Deploy Project'
