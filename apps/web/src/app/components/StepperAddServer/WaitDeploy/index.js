@@ -10,6 +10,7 @@ import { useActions } from 'app/redux/actions'
 
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
+import { WaitDeployItem } from '../styled'
 import {
   Step,
   Header,
@@ -20,6 +21,7 @@ const WaitStep = (props) => {
     openedServer,
     getConnectionCommand,
   } = useServers()
+
   const { openedProject } = useProjects()
   const { getFilteredActionsByResource } = useActions()
 
@@ -61,7 +63,7 @@ const WaitStep = (props) => {
   }, [openedServerActions && openedServerActions.current_step])
 
   return (
-    <Step {...props}>
+    <Step StepItem={WaitDeployItem} {...props}>
       <DialogServerCreated
         modalIsVisible={newModalIsVisible}
         handleClose={handleClose}

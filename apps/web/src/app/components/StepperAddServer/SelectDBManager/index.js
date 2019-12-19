@@ -7,12 +7,12 @@ import Highlight from 'app/components/core/Highlight'
 import bodyImage from 'assets/images/tetris-4p.gif'
 
 import SelectDBManagerForm from './Form'
-import { Step, SubText, Header } from '../styled'
+import { Step, SubText, Header, SelectDBManagerItem } from '../styled'
 
 const shouldRun = data => get(data, 'database.mysql', null)
 
 const SelectDBManager = (props) => (
-  <Step {...props} shouldRun={shouldRun}>
+  <Step StepItem={SelectDBManagerItem} {...props} shouldRun={shouldRun}>
     <Header variant='h4'>Do you want to have<br />phpMyAdmin for access?</Header>
 
     <img src={bodyImage} alt='Select DB Manager' />

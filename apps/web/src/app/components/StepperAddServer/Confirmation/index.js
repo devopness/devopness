@@ -6,7 +6,7 @@ import Loader from 'app/components/core/Loader'
 import startGif from 'assets/images/tetris-5p.gif'
 import LoaderGif from 'assets/images/loader-with-border.gif'
 
-import { Step, Header, Button } from '../styled'
+import { Step, Header, Button, ConfirmationItem } from '../styled'
 import { LoaderContainer } from './styled'
 import { useServers } from 'app/redux/servers'
 import { isMobile } from 'app/helpers/theme'
@@ -26,7 +26,7 @@ const ConfirmationStep = (props) => {
   }, [createServerReq.data])
 
   return (
-    <Step {...props}>
+    <Step StepItem={ConfirmationItem} {...props}>
       <Header variant='h4'>Are you ready?</Header>
 
       <img src={!hasGifEnded ? startGif : LoaderGif} alt='Select DB Manager' />

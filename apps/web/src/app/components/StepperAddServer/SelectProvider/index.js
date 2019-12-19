@@ -5,10 +5,10 @@ import Highlight from 'app/components/core/Highlight'
 import bodyImage from 'assets/images/tetris-1p.gif'
 
 import SelectProviderForm from './Form'
-import { Step, SubText, Header } from '../styled'
+import { Step, SubText, Header, SelectProviderItem } from '../styled'
 
 const SelectProviderStep = (props) => (
-  <Step {...props}>
+  <Step StepItem={SelectProviderItem} {...props}>
     <Header variant='h4'>
       What is you <Highlight>server provider</Highlight> credential?
     </Header>

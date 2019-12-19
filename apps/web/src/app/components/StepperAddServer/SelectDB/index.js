@@ -5,10 +5,10 @@ import Highlight from 'app/components/core/Highlight'
 import bodyImage from 'assets/images/tetris-3p.gif'
 
 import SelectDBForm from './Form'
-import { Step, SubText, Header } from '../styled'
+import { Step, SubText, Header, SelectDBItem } from '../styled'
 
 const SelectDBStep = (props) => (
-  <Step {...props} >
+  <Step StepItem={SelectDBItem} {...props} >
     <Header variant='h4'>
       Would you like to have MySQL installed?
     </Header>

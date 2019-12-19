@@ -10,6 +10,7 @@ import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
 import ProjectsPage from 'app/pages/Projects'
 import NewProject from 'app/pages/NewProject'
+import AddServer from 'app/pages/NewServer'
 import ProjectSummaryPage from 'app/pages/ProjectSummary'
 
 import ServerSummary from 'app/pages/ServerSummary'
@@ -41,6 +42,7 @@ const Router = () => {
         <ProtectedRoute path='/projects' component={ProjectsPage} />
         <ProtectedRoute exact path='/new-project' component={NewProject} />
         <ProtectedRoute path='/server-summary-mock' component={ServerSummary} />
+        <ProtectedRoute exact path='/new-server' component={AddServer} />
 
         <Route component={Page404} />
       </Switch>
