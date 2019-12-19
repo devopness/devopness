@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-
+import { getColor } from 'app/helpers/theme'
 import { CentralizedSvg } from './styled'
 
 // INFO this component create a semi circle in svg with size equal as % of the entire circle.
@@ -11,7 +11,7 @@ const Unit = ({ size, index, color }) => {
     return percentage * (36 / 10)
   }
 
-  return (
+  return size !== 100 ? (
     <>
 
       <CentralizedSvg
@@ -41,6 +41,20 @@ const Unit = ({ size, index, color }) => {
         transform={`rotate(${getDegreesByPercent(size * index)})`}
       />
     </>
+  ) : (
+    <CentralizedSvg
+      d='
+      M18 2.0845
+      a 15.9155 15.9155 0 0 1 0 31.831
+      a 15.9155 15.9155 0 0 1 0 -31.831
+      '
+      transformOrigin='50% 50%'
+      strokeDasharray={`${size}, 100`}
+      fill='none'
+      stroke={`${color}`}
+      strokeWidth='1.2'
+      transform={`rotate(${getDegreesByPercent(size * index)})`}
+    />
   )
 }
 
@@ -50,4 +64,7 @@ Unit.propTypes = {
   color: PropTypes.string,
 }
 
+Unit.defaultProps = {
+  color: getColor('stroke')
+}
 export default Unit
