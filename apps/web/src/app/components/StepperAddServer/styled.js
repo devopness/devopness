@@ -116,9 +116,10 @@ export const SelectDBItem = styled.div`
 
 export const ConfirmationItem = styled.div`
   display: grid;
+  padding: 42px 0;
   grid-column: 2 / span 4;
-  grid-template-rows: 126px 210px 210px;
-  ${mediaQueryUpTo('xLarge', `grid-template-rows: 84px 210px 210px;`)}
-  padding: 84px 0;
+  grid-template-rows: 84px 210px 42px;
+  ${mediaQueryUpTo('xLarge', `grid-template-rows:  42px 210px 42px;`)}
+  ${mediaQueryUpTo('large', `grid-template-rows:  42px 210px 42px;`)}
   justify-items: center;
 `
