@@ -14,7 +14,7 @@ import {
 
 import { validationSchema, formFields } from './constants'
 import { SELF_HOSTED } from '../SelectProvider/constants'
-import { Button } from '../styled'
+import { Button, FormContainer } from '../styled'
 
 const DATA_KEY = 'serverSpecs'
 const options = [
@@ -46,7 +46,7 @@ const Form = (props) => {
     values,
   } = props
   return (
-    <div className={className}>
+    <FormContainer className={className}>
       <form onSubmit={handleSubmit}>
         <Input
           name='name'
@@ -72,7 +72,7 @@ const Form = (props) => {
           Next
         </Button>
       </form>
-    </div>
+    </FormContainer>
   )
 }
 

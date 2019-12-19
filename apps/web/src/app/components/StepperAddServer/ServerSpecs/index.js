@@ -16,13 +16,13 @@ const ServerSpecsStep = (props) => (
       Now lets define your server name.
     </Header>
 
-    <img src={bodyImage} alt='Server Specifications' />
-
-    <ServerSpecsForm {...props} />
-
     <SubText variant='subtitle2'>
       Let's create your machine with <Highlight>php</Highlight> and <Highlight>Nginx</Highlight>.
     </SubText>
+
+    <img src={bodyImage} alt='Server Specifications' />
+
+    <ServerSpecsForm {...props} />
   </Step>
 )
 
