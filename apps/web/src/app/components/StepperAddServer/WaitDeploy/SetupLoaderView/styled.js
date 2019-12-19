@@ -4,18 +4,26 @@ import 'react-circular-progressbar/dist/styles.css'
 
 export const ProgressBarContainer = styled.div`
   position: relative;
-  height: 200px;
+  width: 100%;
+  max-width: 430px;
 `
 
 export const CircularProgressBar = styled(ProgressBar)`
   width: 200px;
   height: 200px;
-  margin-bottom: -200px;
+  top: 5px;
+  right: 50%;
+  position: absolute;
+  transform: translateX(50%);
 `
 
 export const Img = styled.img`
   &&& {
-    width: 185px;
-    padding: 0;
+    right: 50%;
+    position: absolute;
+    transform: translateX(50%);
+    margin-top: 15px;
+    width: 180px;
+    height: 180px;
   }
 `
