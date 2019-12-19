@@ -1,9 +1,10 @@
 import styled from 'styled-components'
+import CoreLoader from 'app/components/core/Loader'
 
-import { Step as CoreStep, Header as CoreHeader } from '../styled'
+import { Header as CoreHeader } from '../styled'
 
-const Step = styled(CoreStep)`
-  padding-bottom: 20px;
+const Loader = styled(CoreLoader)`
+  margin-top: 42px;
 `
 
 const Header = styled(CoreHeader)`
@@ -11,6 +12,6 @@ const Header = styled(CoreHeader)`
 `
 
 export {
-  Step,
+  Loader,
   Header,
 }

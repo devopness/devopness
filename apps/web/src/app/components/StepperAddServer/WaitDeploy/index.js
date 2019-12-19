@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
-import Loader from 'app/components/core/Loader'
 import DialogServerCreated from 'app/components/DialogServerCreated'
 
 import { useServers } from 'app/redux/servers'
@@ -10,11 +9,9 @@ import { useActions } from 'app/redux/actions'
 
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
-import { WaitDeployItem } from '../styled'
-import {
-  Step,
-  Header,
-} from './styled'
+
+import { Loader, Header } from './styled'
+import { WaitDeployItem, Step } from '../styled'
 
 const WaitStep = (props) => {
   const {

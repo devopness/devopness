@@ -1,8 +1,10 @@
 import Highlight from 'react-highlight'
-import 'highlight.js/styles/github.css'
-import CoreButton from 'app/components/core/Button'
-
 import styled from 'styled-components'
+import 'highlight.js/styles/github.css'
+
+import { mediaQueryUpTo } from 'app/helpers/theme'
+
+import CoreButton from 'app/components/core/Button'
 
 export const CodeHighlight = styled(Highlight)`
   overflow: auto;
@@ -17,8 +19,10 @@ export const CodeHighlight = styled(Highlight)`
 export const Button = styled(CoreButton)`
   width: unset;
   margin: 0 auto;
+  padding: 0 24px;
 `
 
 export const Container = styled.div`
   padding: 20px 0;
+  ${mediaQueryUpTo('large', `max-width: 340px`)};
 `

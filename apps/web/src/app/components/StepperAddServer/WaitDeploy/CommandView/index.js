@@ -7,11 +7,12 @@ import Loader from 'app/components/core/Loader'
 
 import { useNotifications } from 'app/hooks/notification'
 
+import { FormContainer } from '../../styled'
 const CommandView = ({ connectionCommand }) => {
   const { notifySuccess, notifyError } = useNotifications()
 
   return (
-    <>
+    <FormContainer>
       <Text color='secondary'>
         Copy/paste the command above in your server to connect it with Devopness.
       </Text>
@@ -32,7 +33,7 @@ const CommandView = ({ connectionCommand }) => {
         variant='bar'
         text='Waiting connection...'
       />
-    </>
+    </FormContainer>
   )
 }
 
