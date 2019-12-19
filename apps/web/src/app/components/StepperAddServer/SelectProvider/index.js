@@ -13,12 +13,13 @@ const SelectProviderStep = (props) => (
       What is you <Highlight>server provider</Highlight> credential?
     </Header>
 
-    <img src={bodyImage} alt='Cloud Provider' />
-
-    <SelectProviderForm {...props} />
     <SubText variant='subtitle2'>
       Let's create your machine with <Highlight>php</Highlight> and <Highlight>Nginx</Highlight>.
     </SubText>
+
+    <img src={bodyImage} alt='Cloud Provider' />
+
+    <SelectProviderForm {...props} />
   </Step>
 )
 
