@@ -9,14 +9,14 @@ const borderStyles = css`
 export const Table = styled.table`
   width: 100%;
   border-spacing: 0;
-  font-family: ${getFont('robotoDefault')};
-  font-size: .8em;
-  color: ${getColor('secondary')};
-  border-collapse: collapse;
+  && {
+    font-family: ${getFont('robotoDefault')};
+    color: ${getColor('secondary')};
+  }
 `
 
 export const TableRow = styled.tr`
-  height: 3.5em;
+  height: 42px;
   ${borderStyles}
   background-color: ${props => getColor(props.highlight ? 'primary' : 'unset')};
 
@@ -34,14 +34,15 @@ export const TableHeaderRow = styled(TableRow)`
   background-color: ${props => getOpacity(getColor(props.highlight ? 'primary' : 'background'), 0.8)};
   border-bottom: ${props => getColor(props.highlight && 'unset')};
   color: ${props => getColor(props.highlight && 'white')};
-  height: ${props => props.bigHeader && '5em'};
+  max-height: 63px;
   border-top: unset;
   text-transform: uppercase;
-
   ${borderStyles}
 `
 
 export const TableHeaderCell = styled.td`
   vertical-align: bottom;
-  padding: 10px 20px;
+  &&{
+    font-size: 12px;
+  }
 `

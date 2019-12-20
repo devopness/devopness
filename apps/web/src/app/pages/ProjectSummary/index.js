@@ -3,7 +3,7 @@ import React from 'react'
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
 
-import DeploymentsTable from './DeploymentsTable'
+import ProjectsTable from './ProjectsTable'
 
 import editProject from 'assets/images/edit_project.svg'
 
@@ -130,7 +130,7 @@ const ProjectSummary = () => (
 
       <TableContainer>
         <Table>
-          <DeploymentsTable />
+          <ProjectsTable />
         </Table>
       </TableContainer>
     </Section>

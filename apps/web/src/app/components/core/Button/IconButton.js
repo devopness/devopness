@@ -7,6 +7,7 @@ import BaseButton from './BaseButton'
 
 const Button = styled(BaseButton)`
   /* Adapt the colors based on primary prop */
+  justify-content: center;
   padding: 0px;
   border-radius: 30px;
   display: flex;

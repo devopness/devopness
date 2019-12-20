@@ -12,6 +12,8 @@ import ProjectsPage from 'app/pages/Projects'
 import NewProject from 'app/pages/NewProject'
 import ProjectSummaryPage from 'app/pages/ProjectSummary'
 
+import ServerSummary from 'app/pages/ServerSummary'
+
 import ProtectedRoute from './ProtectedRoute'
 import PublicRoute from './PublicRoute'
 
@@ -38,6 +40,7 @@ const Router = () => {
         <ProtectedRoute path='/project-summary-mock' component={ProjectSummaryPage} />
         <ProtectedRoute path='/projects' component={ProjectsPage} />
         <ProtectedRoute exact path='/new-project' component={NewProject} />
+        <ProtectedRoute path='/server-summary-mock' component={ServerSummary} />
 
         <Route component={Page404} />
       </Switch>

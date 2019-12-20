@@ -7,7 +7,7 @@ import table, { Column as column } from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Table = styled(table)`
-  padding: 0px 25px;
+  padding: 0px 25px .5em;
   max-height: 63px;
 `
 export const Column = styled(column)`
