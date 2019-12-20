@@ -20,7 +20,7 @@ const steps = [
   WaitStep,
 ]
 
-const DialogContainer = () => {
+const StepperContainer = () => {
   const [data, setData] = useState({})
   const [step, setStep] = useState(0)
   const [lastVisited, setLastVisited] = useState(0)
@@ -71,4 +71,4 @@ const DialogContainer = () => {
   )
 }
 
-export default DialogContainer
+export default StepperContainer
