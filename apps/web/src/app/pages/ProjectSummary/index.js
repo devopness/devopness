@@ -30,54 +30,17 @@ const mockData = [
         label: 'Aws',
         count: 3,
       },
-      {
-        type: 'a type2',
-        label: 'Digital Ocean',
-        count: 1,
-      },
-      {
-        type: 'a type3',
-        label: 'Self Hosting',
-        count: 2,
-      },
     ]
   },
   {
     type: 'apps',
     label: 'Web Applications',
-    counterTypes: [
-      {
-        type: 'a type1',
-        label: 'Vanila',
-        count: 3,
-      },
-      {
-        type: 'a type2',
-        label: 'Laravel',
-        count: 1,
-      },
-      {
-        type: 'a type3',
-        label: 'Python',
-        count: 2,
-      },
-      {
-        type: 'a type3',
-        label: 'Django',
-        count: 1,
-      },
-    ]
+    counterTypes: []
   },
   {
     type: 'Data base',
     label: 'Data base',
-    counterTypes: [
-      {
-        type: 'a type3',
-        label: 'MySql',
-        count: 1,
-      },
-    ]
+    counterTypes: []
   },
   {
     type: 'keys',

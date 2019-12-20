@@ -38,11 +38,11 @@ const Router = () => {
         <PublicRoute path='/signup' component={Signup} />
         <ProtectedRoute path='/onboarding' component={Onboarding} whiteBg />
 
-        <ProtectedRoute path='/project-summary-mock' component={ProjectSummaryPage} />
+        <ProtectedRoute path='/project' component={ProjectSummaryPage} />
         <ProtectedRoute path='/projects' component={ProjectsPage} />
-        <ProtectedRoute exact path='/new-project' component={NewProject} />
         <ProtectedRoute path='/server-summary-mock' component={ServerSummary} />
-        <ProtectedRoute exact path='/new-server' component={AddServer} />
+        <ProtectedRoute path='/new-project' component={NewProject} />
+        <ProtectedRoute path='/new-server' component={AddServer} />
 
         <Route component={Page404} />
       </Switch>
