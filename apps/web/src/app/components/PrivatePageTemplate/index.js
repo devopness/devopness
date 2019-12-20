@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 import Menu from 'app/components/core/Menu'
 import Logo from 'app/components/core/Logo'
 import Signature from 'app/components/core/Signature'
+import BreadCrumb from 'app/components/core/BreadCrumb'
 
 import { GridContainer, NavbarGrid } from './styled'
 import PopoverMenu from './PopoverMenu'
@@ -19,6 +20,7 @@ const PrivatePageTemplate = ({ children, whiteBg }) => {
           rightSide={<PopoverMenu avatar={Avatar} />}
         />
       </NavbarGrid>
+      <BreadCrumb />
       <GridContainer container whiteBg={whiteBg}>
 
         {children}
