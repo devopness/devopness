@@ -24,6 +24,8 @@ const mockData = [
   {
     type: 'machine',
     label: 'server',
+    pathLeft: '/new-server',
+    pathRight: '/servers',
     counterTypes: [
       {
         type: 'a type1',

@@ -66,7 +66,7 @@ const StepperContainer = () => {
       nextStep={nextStep}
       previousStep={previousStep}
       setStepOnCLick={setStepOnCLick}
-      handleClose={() => window.location.replace('https://staging.devopness.com/projects')}
+      handleClose={() => window.location.replace('http://localhost:9000/project')}
     />
   )
 }

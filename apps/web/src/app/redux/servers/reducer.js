@@ -62,7 +62,6 @@ export default (state = initialState, action) => {
     case FETCH_SERVERS_DONE:
       return {
         ...state,
-        openedServer: action.payload[0] || initialState.openedServer,
         serversList: {
           ...state.serversList,
           data: action.payload,

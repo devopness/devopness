@@ -1,5 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { Link } from 'react-router-dom'
 
 import Menu from 'app/components/core/Menu'
 import Logo from 'app/components/core/Logo'
@@ -15,7 +16,11 @@ const PrivatePageTemplate = ({ children, whiteBg }) => {
     <>
       <NavbarGrid className='navbar' item xs={12}>
         <Menu
-          leftSide={<Logo height='21px' />}
+          leftSide={
+            <Link to={`/projects`}>
+              <Logo height='21px' />
+            </Link>
+          }
           rightSide={<PopoverMenu avatar={Avatar} />}
         />
       </NavbarGrid>
