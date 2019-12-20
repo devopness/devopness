@@ -18,7 +18,7 @@ import {
   providers,
   options,
 } from './constants'
-import { Button } from '../styled'
+import { Button, FormContainer } from '../styled'
 
 const DATA_KEY = 'credentials'
 
@@ -47,7 +47,7 @@ const Form = (props) => {
     get(providers, values.provider.value)
   )
   return (
-    <div className={className}>
+    <FormContainer className={className}>
       <form onSubmit={handleSubmit}>
         <Select
           label='What is your provider?'
@@ -72,7 +72,7 @@ const Form = (props) => {
           Next
         </Button>
       </form>
-    </div>
+    </FormContainer>
   )
 }
 

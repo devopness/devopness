@@ -2,13 +2,11 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { buildStyles } from 'react-circular-progressbar'
 
-import Grid from '@material-ui/core/Grid'
-
 import LoaderGif from 'assets/images/loader.gif'
 import LaunchGif from 'assets/images/launch.gif'
 
 import { getColor } from 'app/helpers/theme'
-import { SubText, Button } from '../../styled'
+import { SubText, Button, FormContainer } from '../../styled'
 import {
   Img,
   ProgressBarContainer,
@@ -53,11 +51,11 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
       </SubText>
 
       {step && maxSteps && (step === maxSteps) &&
-        <Grid container spacing={2}>
+        <FormContainer>
           <Button onClick={onSuccessClick}>
             Success
           </Button>
-        </Grid>}
+        </FormContainer>}
     </>
   )
 }

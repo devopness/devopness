@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
-import Loader from 'app/components/core/Loader'
 import DialogServerCreated from 'app/components/DialogServerCreated'
 
 import { useServers } from 'app/redux/servers'
@@ -10,17 +9,17 @@ import { useActions } from 'app/redux/actions'
 
 import SetupLoaderView from './SetupLoaderView'
 import CommandView from './CommandView'
-import {
-  Step,
-  Header,
-} from './styled'
+
+import { Loader, Header } from './styled'
+import { WaitDeployItem, Step } from '../styled'
 
 const WaitStep = (props) => {
   const {
     openedServer,
     getConnectionCommand,
   } = useServers()
-  const { openedProject } = useProjects()
+
+  const { projectsList } = useProjects()
   const { getFilteredActionsByResource } = useActions()
 
   const openedServerActions = getFilteredActionsByResource('server')
@@ -61,11 +60,11 @@ const WaitStep = (props) => {
   }, [openedServerActions && openedServerActions.current_step])
 
   return (
-    <Step {...props}>
+    <Step StepItem={WaitDeployItem} {...props}>
       <DialogServerCreated
         modalIsVisible={newModalIsVisible}
         handleClose={handleClose}
-        userLogo={openedProject.logo_url}
+        userLogo={projectsList && projectsList[projectsList.length - 1].logo_url}
       />
 
       <Header variant='h4'>
