@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 import ImageUploader from 'app/components/core/ImageUploader'
 
 import { Text, Container } from './styled'
-import imagePlaceholder from 'assets/images/box_logo.png'
+import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
 
 const ProjectImgMenu = ({ currentImage, handleImageChange }) => (
   <Container>
