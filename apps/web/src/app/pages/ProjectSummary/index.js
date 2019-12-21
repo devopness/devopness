@@ -5,7 +5,7 @@ import Button from 'app/components/core/Button'
 
 import ProjectsTable from './ProjectsTable'
 
-import editProject from 'assets/images/edit_project.svg'
+import editProject from 'assets/images/edit_project_black.svg'
 
 import {
   ButtonsContainer,
