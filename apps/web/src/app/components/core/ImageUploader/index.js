@@ -7,6 +7,7 @@ import { useNotifications } from 'app/hooks/notification'
 import {
   Container,
   Text,
+  ImageContainer,
   Image,
   Input,
   Button,
@@ -56,13 +57,15 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
   }
   const handleClick = event => {
     inputRef &&
-    inputRef.current &&
-    inputRef.current.click()
+      inputRef.current &&
+      inputRef.current.click()
   }
 
   return (
     <Container>
-      <Image src={value} alt='' />
+      <ImageContainer>
+        <Image src={value} alt='' />
+      </ImageContainer>
 
       <Input
         type='file'

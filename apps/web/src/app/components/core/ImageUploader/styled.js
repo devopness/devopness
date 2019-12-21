@@ -6,11 +6,15 @@ import CoreText from 'app/components/core/Text'
 import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
 
 export const Image = styled.img`
-  padding-bottom: 42px;
+  border-radius:15px;
+  border: 1px solid ${getColor('stroke')};
+`
+export const ImageContainer = styled.div`
+  padding-bottom:42px;
 `
 
 export const Text = styled(CoreText)`
-  color: ${getColor('error')};
+  color: #ff3b80;
   padding-bottom: 63px;
 `
 

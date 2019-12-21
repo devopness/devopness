@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import imagePlaceholder from 'assets/images/box_logo.png'
+import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
 
 import ImageUploader from 'app/components/core/ImageUploader'
 import { Step, Header, SubText, ImageStepItem } from '../styled'
@@ -9,8 +9,8 @@ import { Step, Header, SubText, ImageStepItem } from '../styled'
 const ImageUploadStep = (props) => {
   useEffect(() => {
     props.currentImage &&
-    props.currentImage !== imagePlaceholder &&
-    props.nextStep()
+      props.currentImage !== imagePlaceholder &&
+      props.nextStep()
   }, [props.currentImage])
 
   return (

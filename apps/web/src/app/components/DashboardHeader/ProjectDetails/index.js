@@ -5,7 +5,7 @@ import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useNotifications } from 'app/hooks/notification'
 
-import imagePlaceholder from 'assets/images/box_logo.png'
+import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
 
 import {
   GridContainer,
