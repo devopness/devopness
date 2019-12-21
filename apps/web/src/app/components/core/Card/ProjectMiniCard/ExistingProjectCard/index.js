@@ -6,6 +6,7 @@ import { getMiniCardBackground } from 'app/helpers/theme'
 
 import {
   TitleContainer,
+  Bottom,
   ImageContainer,
   IconEditProject,
   Title,
@@ -27,12 +28,14 @@ const ExistingProjectCard = ({ title, index, imagePath }) =>
           )
         }
       </ImageContainer>
-      <TitleContainer>
+      <Bottom>
         <IconEditProject src={EditProject} />
-        <Title>
-          {title}
-        </Title>
-      </TitleContainer>
+        <TitleContainer>
+          <Title>
+            {title}
+          </Title>
+        </TitleContainer>
+      </Bottom>
 
       <ButtonContainer>
         <HoverButton variant='outlined'>

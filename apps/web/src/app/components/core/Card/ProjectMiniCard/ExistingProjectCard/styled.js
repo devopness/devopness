@@ -6,10 +6,18 @@ import Text from 'app/components/core/Text'
 import { getColor } from 'app/helpers/theme'
 
 export const TitleContainer = styled.div`
-  display: flex;
-  justify-content:space-between;
+  max-width:100%;
+`
+
+export const Bottom = styled.div`
+  text-align: center;
+  display: grid;
+  justify-content:space-around;
+  grid-template-columns:50px calc(100% - 50px);
   border-top:1px solid ${getColor('stroke')};
   padding:15px;
+  min-width:0px;
+  max-width:100%;
 `
 
 export const ImageContainer = styled.div`
@@ -51,16 +59,19 @@ export const Title = styled(Text)`
     font-size: 16px;
     color: #2E374E;
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
 `
 
 export const InitialLetter = styled(Text)`
   &&{
+    text-transform: uppercase;
     font-weight: bold;
     font-size: 98px;
     color: #2E374E;
-    text-transform: uppercase;
   }
 `
 
