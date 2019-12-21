@@ -38,8 +38,8 @@ const theme = {
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
     counterColors: [
-      '#fcc139',
       '#786efd',
+      '#fcc139',
       '#fd6ef3',
       '#8fbeff',
     ],

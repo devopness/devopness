@@ -1,8 +1,9 @@
 import React from 'react'
 
+import { useServers } from 'app/redux/servers'
+
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
-
 import ProjectsTable from './ProjectsTable'
 
 import editProject from 'assets/images/edit_project.svg'
@@ -20,87 +21,92 @@ import {
   Section,
 } from './styled'
 
-const mockData = [
-  {
-    type: 'machine',
-    label: 'server',
-    pathLeft: '/new-server',
-    pathRight: '/servers',
-    counterTypes: [
-      {
-        type: 'a type1',
-        label: 'Aws',
-        count: 3,
-      },
-    ]
-  },
-  {
-    type: 'apps',
-    label: 'Web Applications',
-    counterTypes: []
-  },
-  {
-    type: 'Data base',
-    label: 'Data base',
-    counterTypes: []
-  },
-  {
-    type: 'keys',
-    label: 'Credentials',
-    counterTypes: []
-  },
-]
+const ProjectSummary = () => {
+  const { serversList } = useServers()
 
-const ProjectSummary = () => (
-  <ComponentContainer>
-    <Section>
+  const getServerCounterTypes = () => {
+    const listLength = serversList && serversList.data.length
+    return listLength
+      ? [{
+        label: 'Self Hosted',
+        count: serversList.data.length
+      }]
+      : []
+  }
+  const schema = [
+    {
+      type: 'machines',
+      label: 'server',
+      pathLeft: '/new-server',
+      pathRight: '/servers',
+      counterTypes: getServerCounterTypes()
+    },
+    {
+      type: 'apps',
+      label: 'Web Applications',
+      counterTypes: []
+    },
+    {
+      type: 'Data base',
+      label: 'Data base',
+      counterTypes: []
+    },
+    {
+      type: 'keys',
+      label: 'Credentials',
+      counterTypes: []
+    },
+  ]
+  return (
+    <ComponentContainer>
+      <Section>
 
-      <TitleContainer>
+        <TitleContainer>
 
-        <SummaryHeader>
-          <Title>
+          <SummaryHeader>
+            <Title>
             Summary
-          </Title>
-          <ButtonsContainer>
-            <Button
-              icon={<img src={editProject} />}
-              variant='icon'
-              small
-            >
+            </Title>
+            <ButtonsContainer>
+              <Button
+                icon={<img src={editProject} />}
+                variant='icon'
+                small
+              >
               Edit Project
-            </Button>
-            <Button small >
+              </Button>
+              <Button small >
               Your Page
-            </Button>
-          </ButtonsContainer>
-        </SummaryHeader>
-      </TitleContainer>
+              </Button>
+            </ButtonsContainer>
+          </SummaryHeader>
+        </TitleContainer>
 
-      <GridContainer>
-        {
-          mockData.map((cardData, index) => (
-            <GridItem key={cardData.label + index}>
-              <Card variant={'dashboardCard'} data={cardData} />
-            </GridItem>
-          ))
-        }
+        <GridContainer>
+          {
+            schema.map((cardData, index) => (
+              <GridItem key={cardData.label + index}>
+                <Card variant={'dashboardCard'} data={cardData} />
+              </GridItem>
+            ))
+          }
 
-      </GridContainer>
-    </Section>
-    <Section>
+        </GridContainer>
+      </Section>
+      <Section>
 
-      <TitleContainer>
-        <Title>Last deployments</Title>
-      </TitleContainer>
+        <TitleContainer>
+          <Title>Last deployments</Title>
+        </TitleContainer>
 
-      <TableContainer>
-        <Table>
-          <ProjectsTable />
-        </Table>
-      </TableContainer>
-    </Section>
+        <TableContainer>
+          <Table>
+            <ProjectsTable />
+          </Table>
+        </TableContainer>
+      </Section>
 
-  </ComponentContainer>
-)
-
+    </ComponentContainer>
+  )
+}
 export default ProjectSummary

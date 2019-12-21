@@ -54,6 +54,7 @@ export const ActionText = styled(Text)`
     font-size: 13px;
     color: ${getColor('primary')};
     text-transform: uppercase;
+    font-weight: 500;
   }
 `
 

@@ -53,7 +53,6 @@ const DashboardCard = ({ data, ...restProps }) => {
 
 DashboardCard.propTypes = {
   data: PropTypes.shape({
-    type: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
     counterTypes: PropTypes.array.isRequired
   }).isRequired,
