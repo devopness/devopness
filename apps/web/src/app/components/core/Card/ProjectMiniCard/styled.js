@@ -20,7 +20,6 @@ export const MiniCard = styled(BaseCard)`
       div:first-child {
         filter: blur(1px);
         background-color: ${getOpacity('#2e364e', 0.8)};
-        opacity: 0.8;
       }
       button{
         display:block;

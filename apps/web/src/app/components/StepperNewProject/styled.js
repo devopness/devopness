@@ -6,6 +6,15 @@ import CoreStep from 'app/components/core/MultiStepForm/Step'
 
 import { getColor, getFont, mediaQueryUpTo } from 'app/helpers/theme'
 
+export const Image = styled.div`
+  background :${props => `url(${props.imagePath})`};
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+  height:100%;
+  width:100%;
+`
+
 export const Step = styled(CoreStep)`
   display: grid;
   text-align: center;
