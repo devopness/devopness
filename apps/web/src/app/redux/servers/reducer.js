@@ -13,7 +13,8 @@ import {
   FETCH_SERVERS_DONE,
   FETCH_SERVERS_ERROR,
 } from './constants'
-import pick from 'lodash/pick'
+
+import { pick, last, get } from 'lodash'
 
 export const initialState = {
   openedServer: {
@@ -38,6 +39,16 @@ export const initialState = {
     loading: false,
     error: null,
   }
+}
+
+const checkPendingServers = (state) => {
+  const lastDeploy = last(state)
+  const lastDeployAction = lastDeploy && lastDeploy.actions && last(lastDeploy.actions)
+  const serverStatus = get(lastDeployAction, 'status', null)
+  const currentStep = get(lastDeployAction, 'current_step', null)
+  return (currentStep < 12 || serverStatus === 'pending')
+    ? lastDeploy
+    : initialState.openedServer
 }
 
 export default (state = initialState, action) => {
@@ -66,7 +77,8 @@ export default (state = initialState, action) => {
           ...state.serversList,
           data: action.payload,
           loading: false,
-        }
+        },
+        openedServer: checkPendingServers(action.payload)
       }
 
     case FETCH_SERVERS_ERROR:
