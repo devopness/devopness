@@ -12,6 +12,12 @@ export const Header = styled.div`
 export const Body = styled.div`
 `
 
+export const SummaryHeader = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+`
+
 export const ComponentContainer = styled.div`
   display:grid;
   grid-column: span 12;
