@@ -23,7 +23,7 @@ const Circle = ({ data, title, small }) => {
   }
 
   const getSize = () => {
-    return 100 / getTotal()
+    return 100 / data.length
   }
 
   const RenderUnities = () => {

@@ -7,13 +7,47 @@ import table, { Column as column } from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Table = styled(table)`
-  padding: 0px 25px .5em;
-  max-height: 63px;
-`
-export const Column = styled(column)`
-  padding: 0px 25px;
-  grid-column:${props => props.column}
+  padding: 0 25px 15px 30px;
 
+  background-color: ${getColor('background')};
+
+  border-top: 1px solid ${getColor('stroke')};
+  && {  
+    height: 53px;;
+    max-height: 63px;
+  }
+  &:first-child{
+    padding-left:25px;
+
+    border-left: 1px solid ${getColor('stroke')};
+    border-radius: 10px 0px 0px  0px;
+  }
+  &:last-child{
+    padding-right:25px;
+
+    border-right: 1px solid ${getColor('stroke')};
+    border-radius: 0px 10px 0px  0px;
+  }
+`
+
+export const Column = styled(column)`
+  padding-left: 25px;
+
+  padding-right:30px;
+
+  grid-column:${props => props.column};
+  background-color: ${getColor('white')};
+  border-bottom: 1px solid ${getColor('stroke')};
+  &:first-child{
+    padding-left:25px;
+
+    border-left: 1px solid ${getColor('stroke')};
+  }
+  &:last-child{
+    padding-right:25px;
+
+    border-right: 1px solid ${getColor('stroke')};
+  }
 `
 
 export const Container = styled.div`

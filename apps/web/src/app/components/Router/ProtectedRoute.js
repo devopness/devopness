@@ -88,6 +88,14 @@ const ProtectedRoute = ({
           path !== '/new-project' &&
           <Redirect to={'/onboarding'} />
         }
+
+        {
+          servers.serversList.data &&
+          servers.serversList.data.length === 0 &&
+          path === '/project' &&
+          <Redirect to={'/new-server'} />
+        }
+
         <Route {...restProps} path={path} />
       </PrivatePageTemplate>
     </ErrorBoundary>

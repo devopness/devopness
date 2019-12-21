@@ -1,4 +1,4 @@
-import { get } from 'lodash'
+import { last } from 'lodash'
 import { useSelector, useDispatch } from 'react-redux'
 import { stopPolling, startPolling } from './constants'
 
@@ -23,9 +23,10 @@ export const useActions = () => {
       item.status !== 'completed' && item.resource_entity === data
     )),
 
-    getFilteredActionsByResource: data => get(stateActions.filter(item =>
-      (item.resource_entity === data)),
-    '[0]', null)
+    getFilteredActionsByResource: data => {
+      const filtedActions = stateActions.filter(item => (item.resource_entity === data))
+      return last(filtedActions)
+    }
   }
 
   const actions = { // set actions with dispatch

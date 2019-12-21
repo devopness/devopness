@@ -1,4 +1,7 @@
 import React from 'react'
+
+import { useServers } from 'app/redux/servers'
+
 import Aws from 'app/components/core/icons/Aws'
 import Server from 'app/components/core/icons/Server'
 import DigitalOcean from 'app/components/core/icons/DigitalOcean'
@@ -17,49 +20,6 @@ const icons = {
   digitalOcean: <DigitalOcean />,
 }
 
-const mockData = [
-  {
-    id: '1id',
-    provider: 'aws',
-    name: 'Staging DVPN',
-    ip: '192.231.147.231',
-    ssh: '22',
-    action: 'view details',
-  },
-  {
-    id: '2id',
-    provider: 'selfHosted',
-    name: 'Local 1234',
-    ip: '18.231.147.231',
-    ssh: '22',
-    action: 'view details',
-  },
-  {
-    id: '3id',
-    provider: 'digitalOcean',
-    name: 'other Server Name',
-    ip: '18.231.147.231',
-    ssh: '22',
-    action: 'view details',
-  },
-  {
-    id: '4id',
-    provider: 'digitalOcean',
-    name: 'Mobile DVPN',
-    ip: '18.231.147.231',
-    ssh: '22',
-    action: 'view details',
-  },
-  {
-    id: '5id',
-    provider: 'aws',
-    name: 'Local Intitutional',
-    ip: '18.231.147.231',
-    ssh: '22',
-    action: 'view details',
-  },
-]
-
 const columns = [
   { id: 'provider', name: 'Provider' },
   { id: 'name', name: 'Name' },
@@ -70,7 +30,20 @@ const columns = [
 ]
 
 const DeploymentsTable = (props) => {
-  const data = mockData
+  const { serversList } = useServers()
+  const serversData = serversList && serversList.data
+  const data = serversData
+    ? serversData.map(server => (
+      {
+        id: server.id,
+        provider: 'selfHosted',
+        name: server.hostname,
+        ip: server.ip_address,
+        ssh: server.ssh_port,
+        action: 'view details',
+      }
+    ))
+    : null
 
   if (!data) return null
 

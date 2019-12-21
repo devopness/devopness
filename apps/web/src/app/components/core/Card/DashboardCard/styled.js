@@ -14,6 +14,10 @@ export const MiniCard = styled(BaseCard)`
   border:1px solid ${getColor('stroke')};
   padding: 0px;
   position:relative;
+  
+  & a{
+    text-decoration: none;
+  }
 `
 
 export const ActionContainer = styled.div`
@@ -50,6 +54,7 @@ export const ActionText = styled(Text)`
     font-size: 13px;
     color: ${getColor('primary')};
     text-transform: uppercase;
+    font-weight: 500;
   }
 `
 

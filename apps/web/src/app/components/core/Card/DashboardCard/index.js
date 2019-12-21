@@ -1,5 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { Link } from 'react-router-dom'
+import { get } from 'lodash'
 
 import CircleCounter from 'app/components/core/CircleCounter'
 
@@ -17,23 +19,33 @@ import {
 const DashboardCard = ({ data, ...restProps }) => {
   return (
     <MiniCard>
+
       <TitleContainer>
         <Title>
           {data.label}
         </Title>
       </TitleContainer>
+
       <ImageContainer>
         <CircleCounter data={data} {...restProps} />
       </ImageContainer>
+
       <ActionContainer>
-        <ActionButtonContainer>
-          <ActionButton>
+
+        <Link to={get(data, 'pathLeft', '/servers')}>
+          <ActionButtonContainer>
+            <ActionButton>
             +
-          </ActionButton>
-        </ActionButtonContainer>
-        <ActionText>
+            </ActionButton>
+          </ActionButtonContainer>
+        </Link>
+
+        <Link to={get(data, 'pathRight', '/servers')}>
+          <ActionText>
           VIEW ALL
-        </ActionText>
+          </ActionText>
+        </Link>
+
       </ActionContainer>
     </MiniCard>
   )
@@ -41,7 +53,6 @@ const DashboardCard = ({ data, ...restProps }) => {
 
 DashboardCard.propTypes = {
   data: PropTypes.shape({
-    type: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
     counterTypes: PropTypes.array.isRequired
   }).isRequired,

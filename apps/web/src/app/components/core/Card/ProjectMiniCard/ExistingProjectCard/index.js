@@ -1,7 +1,10 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { Link } from 'react-router-dom'
 
 import EditProject from 'assets/images/edit_project.svg'
+
+import { useProjects } from 'app/redux/projects'
 import { getMiniCardBackground } from 'app/helpers/theme'
 
 import {
@@ -15,8 +18,10 @@ import {
   HoverButton,
 } from './styled'
 
-const ExistingProjectCard = ({ title, index, imagePath }) =>
-  (
+const ExistingProjectCard = ({ title, index, imagePath }) => {
+  const { selectProject } = useProjects()
+
+  return (
     <>
       <ImageContainer backgroundImage={imagePath} backgroundColor={!imagePath && getMiniCardBackground(index)}>
         {
@@ -38,12 +43,15 @@ const ExistingProjectCard = ({ title, index, imagePath }) =>
       </Bottom>
 
       <ButtonContainer>
-        <HoverButton variant='outlined'>
+        <Link to={`/project`}>
+          <HoverButton onClick={() => selectProject(index)} variant='outlined'>
           VIEW PROJECT
-        </HoverButton>
+          </HoverButton>
+        </Link >
       </ButtonContainer>
     </>
   )
+}
 
 ExistingProjectCard.propTypes = {
   title: PropTypes.string.isRequired,

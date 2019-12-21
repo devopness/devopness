@@ -36,7 +36,7 @@ const StepperContainer = () => {
     )
 
   useEffect(() => {
-    openedServer.id && setStep(5)
+    openedServer && openedServer.id && setStep(5)
   }, [openedServer])
 
   const previousStep = () => setStep(hasPrevious
