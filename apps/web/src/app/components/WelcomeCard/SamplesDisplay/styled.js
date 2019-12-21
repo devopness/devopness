@@ -33,7 +33,7 @@ export const SamplesContainer = styled.div`
 `
 
 export const ProjectContainer = styled.div`
-  border: 2px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('stroke')};
   border-radius:1em;
   display: grid;
   grid-template-rows: auto 3em;

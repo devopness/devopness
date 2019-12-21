@@ -16,7 +16,7 @@ export const DotStep = styled.div`
   height: ${props => props.selected ? '12px' : '10px'};
   margin: 10px 5px 20px;
   border-radius: 10px;
-  border: solid 2px ${props => ColorSwitch(props, true)};
+  border: solid 1px ${props => ColorSwitch(props, true)};
   background-color: ${props => ColorSwitch(props)};
   opacity: ${props => !props.selected ? 0.5 : 1};
   cursor: pointer;
@@ -32,7 +32,7 @@ export const GridItem = styled.div`
   grid-column: 4 / 10;
   height: min-content;
   background-color: ${getColor('white')};
-  border: 2px solid;
+  border: 1px solid;
   border-radius: 30px;
   border-color: ${getColor('stroke')};
 `

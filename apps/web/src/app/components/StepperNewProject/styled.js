@@ -65,7 +65,7 @@ export const FormDisplay = styled.div`
 `
 export const UserLogoContainer = styled.div`
   padding: 15px;
-  border: 2px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('stroke')};
   border-radius: 30px;
   width: min-content;
 `
