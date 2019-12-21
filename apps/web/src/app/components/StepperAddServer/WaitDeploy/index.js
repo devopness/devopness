@@ -55,9 +55,13 @@ const WaitStep = (props) => {
   useEffect(() => {
     (
       openedServerActions &&
-      openedServerActions.current_step
+      openedServerActions.current_step !== null
     ) && handleGoLastStep()
   }, [openedServerActions && openedServerActions.current_step])
+
+  useEffect(() => {
+    return setShowLastStep(false)
+  }, [])
 
   return (
     <Step StepItem={WaitDeployItem} {...props}>

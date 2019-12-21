@@ -25,7 +25,7 @@ const ProjectSummary = () => {
   const { serversList } = useServers()
 
   const getServerCounterTypes = () => {
-    const listLength = serversList && serversList.data.length
+    const listLength = serversList && serversList.data && serversList.data.length
     return listLength
       ? [{
         label: 'Self Hosted',
