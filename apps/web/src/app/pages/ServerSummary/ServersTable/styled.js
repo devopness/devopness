@@ -52,7 +52,6 @@ export const Column = styled(column)`
 
     border-right: 1px solid ${getColor('stroke')};
   }
-
 `
 
 export const Container = styled.div`

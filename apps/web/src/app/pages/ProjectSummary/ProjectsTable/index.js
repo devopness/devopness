@@ -10,36 +10,12 @@ import {
 } from './styled'
 // import { useDeployments } from 'app/redux/deployments'
 
-const mockData = [
-  {
-    id: '1id',
-    created_at: Date.now(),
-    updated_at: Date.now(),
-    commit: 'a commit',
-    status: 'sucess',
-  },
-  {
-    id: '2id',
-    created_at: Date.now(),
-    updated_at: Date.now(),
-    commit: 'other commit',
-    status: 'failed',
-  },
-  {
-    id: '3id',
-    created_at: Date.now(),
-    updated_at: Date.now(),
-    commit: 'a commit',
-    status: 'pending',
-  },
-]
-
 const columns = [
-  { id: 'created_at', name: 'Start Time' },
+  { id: 'created_at', name: 'Execution Time' },
   { id: 'space1', name: '' },
   { id: 'commit', name: 'Commit' },
   { id: 'space2', name: '' },
-  { id: 'updated_at', name: 'Update Time' },
+  { id: 'updated_at', name: 'Web App' },
 ]
 
 const DeploymentsTable = (props) => {
@@ -48,7 +24,7 @@ const DeploymentsTable = (props) => {
   // TODO remove mockdata and replace to deployments
   // const { data } = deployments
 
-  const data = mockData
+  const data = []
 
   if (!data) return null
 
