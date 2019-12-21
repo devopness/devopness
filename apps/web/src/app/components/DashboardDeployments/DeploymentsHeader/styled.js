@@ -66,7 +66,7 @@ export const Text = styled(CoreText)`
 
 export const GithubIcon = styled(Icon)`
   color: ${getColor('primary')};
-  border: 2px solid ${getPropsBackground('stroke')};
+  border: 1px solid ${getPropsBackground('stroke')};
   border-radius: 50%;
   height: auto;
   padding: 5px;

@@ -42,7 +42,7 @@ export const TableContainer = styled.div`
   border-radius: 10px;
   overflow: hidden;
   font-family: inherit;
-  border: 2px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('stroke')};
 `
 
 export { CoreButton as Button }
