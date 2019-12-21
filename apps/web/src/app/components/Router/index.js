@@ -40,7 +40,7 @@ const Router = () => {
 
         <ProtectedRoute path='/project' component={ProjectSummaryPage} />
         <ProtectedRoute path='/projects' component={ProjectsPage} />
-        <ProtectedRoute path='/server-summary-mock' component={ServerSummary} />
+        <ProtectedRoute path='/servers' component={ServerSummary} />
         <ProtectedRoute path='/new-project' component={NewProject} />
         <ProtectedRoute path='/new-server' component={AddServer} />
 
