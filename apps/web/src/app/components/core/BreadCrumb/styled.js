@@ -29,4 +29,9 @@ export const Container = styled.div`
   padding: 0px 30px;
   grid-template-columns: repeat(12, 1fr);
   border-bottom: 1px solid ${getColor('stroke')};
+
+    
+  & a{
+    text-decoration: none;
+  }
 `

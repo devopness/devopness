@@ -5,14 +5,16 @@ import { Container } from './styled'
 const data = [
   {
     label: 'Projects',
-    imagePath: '',
+    link: '/projects',
   },
   {
     label: 'Findout',
     imagePath: 'https://devopness-user-content.s3.amazonaws.com/test/images/projects/project-90.png',
+    link: '/project',
   },
   {
     label: 'Servers',
+    link: '/servers',
   },
 ]
 
@@ -23,6 +25,7 @@ const BreadCrumbs = () => {
         return (
           <Nodes
             key={node.label + index}
+            link={node.link}
             total={data.length}
             node={node}
             index={index}
