@@ -1,29 +1,98 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+
+import { useProjects } from 'app/redux/projects'
+import { useServers } from 'app/redux/servers'
+
 import Nodes from './Node'
 import { Container } from './styled'
 
-const data = [
-  {
-    label: 'Projects',
-    imagePath: '',
-  },
-  {
-    label: 'Findout',
-    imagePath: 'https://devopness-user-content.s3.amazonaws.com/test/images/projects/project-90.png',
-  },
-  {
-    label: 'Servers',
-  },
-]
-
 const BreadCrumbs = () => {
+  const [state, setState] = useState([])
+  const [currentPath, setCurrentPath] = useState(undefined)
+
+  const { openedServer } = useServers()
+  const { openedProject } = useProjects()
+
+  const getDataByPath = (path) => {
+    switch (path) {
+      case '/projects':
+      case '/new-project':
+        return [{
+          label: 'Projects',
+          link: '/projects',
+        }]
+
+      case '/project':
+        return [
+          {
+            label: 'Projects',
+            link: '/projects',
+          },
+          {
+            label: openedProject.name,
+            imagePath: openedProject.logo_url,
+            link: '/project',
+          },
+        ]
+
+      case '/new-server':
+        return [
+          {
+            label: 'Projects',
+            link: '/projects',
+          },
+          {
+            label: openedProject.name,
+            imagePath: openedProject.logo_url,
+            link: '/project',
+          },
+          {
+            label: 'Servers',
+            link: '/servers',
+          },
+        ]
+
+      case '/servers':
+        return [
+          {
+            label: 'Projects',
+            link: '/projects',
+          },
+          {
+            label: openedProject.name,
+            imagePath: openedProject.image_url,
+            link: '/project',
+          },
+          {
+            label: openedServer.hostname,
+            link: '/server',
+          },
+        ]
+
+      default:
+        return []
+    }
+  }
+
+  useEffect(() => {
+    currentPath !== window.location.pathname &&
+    setCurrentPath(window.location.pathname)
+  }, [window.location.pathname])
+
+  useEffect(() => {
+    const newData = getDataByPath(currentPath)
+    newData !== state &&
+    setState(newData)
+  }, [currentPath])
+
   return (
-    <Container total={data.length}>
-      {data.map((node, index) => {
+    <Container total={state.length}>
+      {state.map((node, index) => {
         return (
           <Nodes
             key={node.label + index}
-            total={data.length}
+            link={node.link}
+            total={state.length}
             node={node}
             index={index}
           />

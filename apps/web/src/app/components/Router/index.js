@@ -37,6 +37,7 @@ const Router = () => {
         <PublicRoute path='/login' component={Login} />
         <PublicRoute path='/signup' component={Signup} />
         <ProtectedRoute path='/onboarding' component={Onboarding} whiteBg />
+        <ProtectedRoute path='/new-project-onboarding' component={NewProject} />
 
         <ProtectedRoute path='/project' component={ProjectSummaryPage} />
         <ProtectedRoute path='/projects' component={ProjectsPage} />

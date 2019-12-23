@@ -85,7 +85,7 @@ const ProtectedRoute = ({
       <PrivatePageTemplate {...restProps} >
         {projects.projectsList.length === 0 &&
           path !== '/onboarding' &&
-          path !== '/new-project' &&
+          path !== '/new-project-onboarding' &&
           <Redirect to={'/onboarding'} />
         }
 

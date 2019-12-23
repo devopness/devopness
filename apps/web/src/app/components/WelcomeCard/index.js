@@ -35,7 +35,7 @@ const WelcomeCard = () => (
         Think about this as a big umbrella that group everything needed for you delivery the solution for your public!
       </Text>
 
-      <Link to={`/new-project`}>
+      <Link to={`/new-project-onboarding`}>
         <ProjectButton>
           CREATE YOUR FIRST PROJECT
         </ProjectButton>

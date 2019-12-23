@@ -10,7 +10,7 @@ export const TitleContainer = styled.div`
 `
 
 export const Bottom = styled.div`
-  text-align: center;
+  text-align: end;
   display: grid;
   justify-content:space-around;
   grid-template-columns:50px calc(100% - 50px);

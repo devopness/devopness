@@ -13,6 +13,8 @@ import PopoverMenu from './PopoverMenu'
 import Avatar from 'assets/images/wolf_avatar.svg'
 
 const PrivatePageTemplate = ({ children, whiteBg }) => {
+  const path = window.location.pathname
+  const shouldRenderBreadCrumb = path !== '/onboarding' && path !== '/new-project-onboarding'
   return (
     <>
       <NavbarGrid className='navbar' item xs={12}>
@@ -25,7 +27,7 @@ const PrivatePageTemplate = ({ children, whiteBg }) => {
           rightSide={<PopoverMenu avatar={Avatar} />}
         />
       </NavbarGrid>
-      <BreadCrumb />
+      {shouldRenderBreadCrumb && <BreadCrumb />}
       <GridContainer container whiteBg={whiteBg}>
 
         {children}
