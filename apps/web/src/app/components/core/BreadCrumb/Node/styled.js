@@ -42,7 +42,7 @@ export const Container = styled.div`
   transform: translateX(-30px);
   padding-left: 30px;
   z-index: ${props => props.z};
-
+  cursor: pointer;
   grid-column: span 2;
   display: grid;
   grid-template-columns: 1fr 110px;
@@ -54,6 +54,12 @@ export const Container = styled.div`
   background-color: ${props => props.last
     ? getColor('background')
     : getColor('white')};
+  &:hover{
+    p{
+    border:1px solid ${getColor('stroke')};
+    background-color: ${getColor('background')};
+    }
+  }
   &:before{
     content: ' ';
     width: calc(100% + 30px);
@@ -89,10 +95,7 @@ export const Text = styled(CoreText)`
   border-radius: 10px;
   height: 27px;
   
-  &:hover{
-    border:1px solid ${getColor('stroke')};
-    background-color: ${getColor('background')};
-  }
+
 
   &&{
     white-space: nowrap;
