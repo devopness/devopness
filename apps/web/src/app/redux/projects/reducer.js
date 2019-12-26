@@ -28,6 +28,10 @@ export const initialState = {
     isNameValid: false,
     applications: [],
   },
+  imageCache: {
+    name: null,
+    logo_image: null,
+  },
   projectsList: null,
   loading: {
     projectsList: true,
@@ -52,6 +56,16 @@ const upsertListItem = (item, state) => {
         : project
       )
     : [...state.projectsList, item]
+}
+
+const checkImageUpload = (payload, openedProject) => {
+  const newImageUploaded = payload && payload.logo_image
+  return newImageUploaded
+    ? {
+      name: openedProject.name,
+      logo_image: payload.logo_image
+    }
+    : initialState.imageCache
 }
 
 export default (state = initialState, action) => {
@@ -92,6 +106,7 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           ...pick(action.payload, ['name', 'logo_url', 'logo_image']),
         },
+        imageCache: checkImageUpload(action.payload, state.openedProject),
       }
 
     case RESET_CURRENT_PROJECT:
