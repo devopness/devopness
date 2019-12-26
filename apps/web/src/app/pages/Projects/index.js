@@ -17,12 +17,16 @@ const ProjectsPage = () => {
     projectsList,
     resetCurrentProject,
     openedProject,
+    imageCache,
   } = useProjects()
 
   useEffect(() => {
     openedProject.isNameValid &&
     resetCurrentProject()
   }, [openedProject.isNameValid])
+
+  const checkImageCache = (project) =>
+    imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
   return (
     <ComponentContainer>
@@ -37,7 +41,7 @@ const ProjectsPage = () => {
             variant='projectMiniCard'
             index={index}
             title={project.name}
-            imagePath={project.logo_url}
+            imagePath={checkImageCache(project)}
           />
 
         )}
