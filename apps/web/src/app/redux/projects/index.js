@@ -34,7 +34,10 @@ export const useProjects = () => {
     changeCurrentProject: data => dispatch(changeCurrentProject(data)),
     resetCurrentProject: data => dispatch(resetCurrentProject(data)),
     fetchProjectsList: data => dispatch(fetchProjectsList(data)),
-    upsertProject: data => dispatch(upsertProject(data)),
+    upsertProject: data => {
+      dispatch(upsertProject(data))
+      dispatch(fetchProjectsList(data))
+    },
     fetchApplicationsList: data => dispatch(fetchApplicationsList(data)),
     upsertApplication: data => dispatch(upsertApplication(data)),
     setRequestErrors: data => dispatch(setRequestErrors(data)),
