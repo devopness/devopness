@@ -32,8 +32,8 @@ export const SubText = styled(Text)`
 
   && {
     font-weight: 400;
-    font-size: 1.5em;
-    ${mediaQueryUpTo('xLarge', `font-size: 1.4em;`)}
+    font-size: 1.3em;
+    ${mediaQueryUpTo('xLarge', `font-size: 1.1em;`)}
     ${mediaQueryUpTo('large', `font-size: 0.9em;`)}
   }
 `
@@ -43,9 +43,9 @@ export const Header = styled(Text)`
 
   && {
     font-family: ${getFont('robotoMontserrat')};
-    font-size: 2.8em;
-    ${mediaQueryUpTo('xLarge', `font-size: 2.5em;`)}
-    ${mediaQueryUpTo('large', `font-size: 1.8em;`)}
+    font-size: 2.3em;
+    ${mediaQueryUpTo('xLarge', `font-size: 2em;`)}
+    ${mediaQueryUpTo('large', `font-size: 1.7em;`)}
   }
 `
 
@@ -57,6 +57,7 @@ export const Tag = styled(CoreButton)`
 export const Button = styled(CoreButton)`
   width: 100%;
   margin: 20px 0 0;
+  max-width: 360px;
 `
 
 export const FormContainer = styled.div`
@@ -103,4 +104,14 @@ export const ConfirmationItem = styled.div`
   ${mediaQueryUpTo('xLarge', `grid-template-rows:  42px 210px 42px;`)}
   ${mediaQueryUpTo('large', `grid-template-rows:  42px 210px 42px;`)}
   justify-items: center;
+`
+
+export const ServerInfoItem = styled.div`
+  display: grid;
+  grid-column: 2 / span 4;
+  padding: 42px 0;
+  justify-items: center;
+  grid-template-rows: 105px 126px 230px 42px;
+  ${mediaQueryUpTo('xLarge', `grid-template-rows: 84px 84px 210px 42px`)};
+  ${mediaQueryUpTo('large', `grid-template-rows: 84px 84px 164px 42px`)};
 `
