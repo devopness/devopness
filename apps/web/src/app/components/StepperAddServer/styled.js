@@ -95,26 +95,6 @@ export const SelectProviderItem = styled.div`
   ${mediaQueryUpTo('large', `grid-template-rows: 84px 42px 210px 312px`)};
 `
 
-export const SelectDBManagerItem = styled.div`
-  display: grid;
-  grid-column: 2 / span 4;
-  padding: 42px 0;
-  justify-items: center;
-  grid-template-rows: 168px 126px 210px 64px;
-  ${mediaQueryUpTo('xLarge', `grid-template-rows: 168px 126px 210px 64px`)};
-  ${mediaQueryUpTo('large', `grid-template-rows: 126px 84px 210px 64px`)};
-`
-
-export const SelectDBItem = styled.div`
-  display: grid;
-  grid-column: 2 / span 4;
-  padding: 42px 0;
-  justify-items: center;
-  grid-template-rows: 168px 126px 210px 64px;
-  ${mediaQueryUpTo('xLarge', `grid-template-rows: 168px 126px 210px 64px;`)}
-  ${mediaQueryUpTo('large', `grid-template-rows: 126px 84px 210px 64px;`)}
-`
-
 export const ConfirmationItem = styled.div`
   display: grid;
   padding: 42px 0;
