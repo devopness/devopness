@@ -6,16 +6,14 @@ import { useServers } from 'app/redux/servers'
 
 import SelectProviderStep from './SelectProvider'
 import ServerSpecsStep from './ServerSpecs'
-import SelectDBStep from './SelectDB'
-import SelectDBManagerStep from './SelectDBManager'
 import ConfirmationStep from './Confirmation'
 import WaitStep from './WaitDeploy'
+import ServerInfoStep from './ServerInfo'
 
 const steps = [
+  ServerInfoStep,
   SelectProviderStep,
   ServerSpecsStep,
-  SelectDBStep,
-  SelectDBManagerStep,
   ConfirmationStep,
   WaitStep,
 ]
@@ -66,7 +64,7 @@ const StepperContainer = () => {
       nextStep={nextStep}
       previousStep={previousStep}
       setStepOnCLick={setStepOnCLick}
-      handleClose={() => window.location.replace('https://staging.devopness.com/projects')}
+      handleClose={() => window.location.replace('https://staging.devopness.com/project')}
     />
   )
 }
