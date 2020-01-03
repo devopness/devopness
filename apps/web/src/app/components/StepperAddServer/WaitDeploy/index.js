@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
+import { get } from 'lodash'
 
 import DialogServerCreated from 'app/components/DialogServerCreated'
 
@@ -53,10 +54,9 @@ const WaitStep = (props) => {
 
   // Go to next step
   useEffect(() => {
-    (
-      openedServerActions &&
-      openedServerActions.current_step !== null
-    ) && handleGoLastStep()
+    const currentServerStep = get(openedServerActions, 'current_step')
+
+    currentServerStep && handleGoLastStep()
   }, [openedServerActions && openedServerActions.current_step])
 
   useEffect(() => {

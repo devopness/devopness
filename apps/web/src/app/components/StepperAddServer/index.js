@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { Redirect } from 'react-router-dom'
 
 import MultiStepForm from 'app/components/core/MultiStepForm'
 
@@ -21,11 +22,12 @@ const steps = [
 const StepperContainer = () => {
   const [data, setData] = useState({})
   const [step, setStep] = useState(0)
+  const [isClosed, setIsClosed] = useState(true)
   const [lastVisited, setLastVisited] = useState(0)
   const hasNext = steps.length - 1 > step
   const hasPrevious = step > 0
   const Step = steps[step]
-  const { openedServer } = useServers()
+  const { openedServer, fetchServers } = useServers()
 
   const nextStep = () => hasNext &&
     (
@@ -34,7 +36,7 @@ const StepperContainer = () => {
     )
 
   useEffect(() => {
-    openedServer && openedServer.id && setStep(5)
+    openedServer && openedServer.id && setStep(steps.length - 1)
   }, [openedServer])
 
   const previousStep = () => setStep(hasPrevious
@@ -51,8 +53,11 @@ const StepperContainer = () => {
     ...data,
     ...newData,
   })
-  return (
-    <MultiStepForm
+
+  const handleDialogClose = () => fetchServers() && setIsClosed(false)
+
+  return isClosed
+    ? <MultiStepForm
       withManager
       steps={steps}
       Step={Step}
@@ -64,9 +69,9 @@ const StepperContainer = () => {
       nextStep={nextStep}
       previousStep={previousStep}
       setStepOnCLick={setStepOnCLick}
-      handleClose={() => window.location.replace('https://staging.devopness.com/project')}
+      handleClose={() => handleDialogClose()}
     />
-  )
+    : <Redirect to='/project' />
 }
 
 export default StepperContainer

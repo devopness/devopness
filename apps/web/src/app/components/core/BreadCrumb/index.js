@@ -11,7 +11,10 @@ const BreadCrumbs = () => {
   const [currentPath, setCurrentPath] = useState(undefined)
 
   const { openedServer } = useServers()
-  const { openedProject } = useProjects()
+  const { openedProject, imageCache } = useProjects()
+
+  const checkImageCache = (project) =>
+    imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
   const getDataByPath = (path) => {
     switch (path) {
@@ -30,7 +33,7 @@ const BreadCrumbs = () => {
           },
           {
             label: openedProject.name,
-            imagePath: openedProject.logo_url,
+            imagePath: checkImageCache(openedProject),
             link: '/project',
           },
         ]
@@ -43,7 +46,7 @@ const BreadCrumbs = () => {
           },
           {
             label: openedProject.name,
-            imagePath: openedProject.logo_url,
+            imagePath: checkImageCache(openedProject),
             link: '/project',
           },
           {
@@ -60,7 +63,7 @@ const BreadCrumbs = () => {
           },
           {
             label: openedProject.name,
-            imagePath: openedProject.image_url,
+            imagePath: checkImageCache(openedProject),
             link: '/project',
           },
           {
