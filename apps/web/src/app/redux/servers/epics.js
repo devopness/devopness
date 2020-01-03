@@ -4,6 +4,7 @@
  *
  * Refs: [rxjs, redux-observable]
  */
+import { get } from 'lodash'
 import {
   ofType,
   combineEpics
@@ -39,17 +40,17 @@ export const createServer = action$ => action$.pipe(
   map(action => action.payload),
   mergeMap(body =>
     api.createServer({
-      hostname: body.serverSpecs.name,
-      ip_address: body.credentials.ip,
-      ssh_port: body.credentials.port,
+      hostname: get(body, 'serverSpecs.name'),
+      ip_address: get(body, 'credentials.ip'),
+      ssh_port: get(body, 'credentials.port'),
       blueprint: {
         providers: [{
           name: 'self-hosted'
         }],
-        databases: body.database.mysql
+        databases: get(body, 'database.mysql')
           ? [{ name: 'mysql' }]
           : [],
-        tools: body.databaseManager
+        tools: get(body, 'databaseManager')
           ? [{ name: 'phpmyadmin' }]
           : [],
       }
