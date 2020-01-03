@@ -27,7 +27,7 @@ const StepperContainer = () => {
   const hasNext = steps.length - 1 > step
   const hasPrevious = step > 0
   const Step = steps[step]
-  const { openedServer } = useServers()
+  const { openedServer, fetchServers } = useServers()
 
   const nextStep = () => hasNext &&
     (
@@ -53,6 +53,9 @@ const StepperContainer = () => {
     ...data,
     ...newData,
   })
+
+  const handleDialogClose = () => fetchServers() && setIsClosed(false)
+
   return isClosed
     ? <MultiStepForm
       withManager
@@ -66,7 +69,7 @@ const StepperContainer = () => {
       nextStep={nextStep}
       previousStep={previousStep}
       setStepOnCLick={setStepOnCLick}
-      handleClose={() => setIsClosed(false)}
+      handleClose={() => handleDialogClose()}
     />
     : <Redirect to='/project' />
 }
