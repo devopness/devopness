@@ -27,7 +27,7 @@ const StepperContainer = () => {
   const hasNext = steps.length - 1 > step
   const hasPrevious = step > 0
   const Step = steps[step]
-  const { openedServer, fetchServers } = useServers()
+  const { openedServer, fetchServers, resetOpenedServer } = useServers()
 
   const nextStep = () => hasNext &&
     (
@@ -54,7 +54,7 @@ const StepperContainer = () => {
     ...newData,
   })
 
-  const handleDialogClose = () => fetchServers() && setIsClosed(false)
+  const handleDialogClose = () => resetOpenedServer() && fetchServers() && setIsClosed(false)
 
   return isClosed
     ? <MultiStepForm
