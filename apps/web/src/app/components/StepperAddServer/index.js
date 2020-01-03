@@ -8,8 +8,10 @@ import SelectProviderStep from './SelectProvider'
 import ServerSpecsStep from './ServerSpecs'
 import ConfirmationStep from './Confirmation'
 import WaitStep from './WaitDeploy'
+import ServerInfoStep from './ServerInfo'
 
 const steps = [
+  ServerInfoStep,
   SelectProviderStep,
   ServerSpecsStep,
   ConfirmationStep,
