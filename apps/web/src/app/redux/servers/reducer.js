@@ -12,6 +12,7 @@ import {
   FETCH_SERVERS,
   FETCH_SERVERS_DONE,
   FETCH_SERVERS_ERROR,
+  RESET_OPENED_SERVER,
 } from './constants'
 
 import { pick, last, get } from 'lodash'
@@ -151,6 +152,13 @@ export default (state = initialState, action) => {
         },
       }
 
+    case RESET_OPENED_SERVER:
+      return {
+        ...state,
+        connectionCommand: initialState.connectionCommand,
+        openedServer: initialState.openedServer,
+        createServerReq: initialState.createServerReq,
+      }
     default:
       return state
   }
