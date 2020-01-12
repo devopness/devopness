@@ -1,15 +1,14 @@
 const displayUpdateNotification = () => {
-  const shouldUpdate = (
+  const shouldUpdate =
     process.env.FORCE_UPDATE === 'true' ||
     confirm('New content is available!. \n\nClick OK to refresh')
-  )
   if (shouldUpdate) {
     console.log('Loading new content...')
     window.location.reload()
   }
 }
 
-export default function registerServiceWorker () {
+export function registerServiceWorker () {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
@@ -18,11 +17,10 @@ export default function registerServiceWorker () {
           registration.onupdatefound = () => {
             console.log('SW registered: ', registration)
             const installingWorker = registration.installing
-            installingWorker.onstatechange = () => (
+            installingWorker.onstatechange = () =>
               installingWorker.state === 'installed' &&
               navigator.serviceWorker.controller &&
               displayUpdateNotification()
-            )
           }
         })
         .catch(registrationError => {
@@ -30,4 +28,13 @@ export default function registerServiceWorker () {
         })
     })
   }
+}
+
+export function unregisterServiceWorker () {
+  navigator.serviceWorker.getRegistrations().then(registrations => {
+    registrations.map(registration => {
+      registration.unregister()
+      console.log('SW unregistered: ', registration)
+    })
+  })
 }
