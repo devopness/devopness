@@ -12,6 +12,7 @@ import ProjectsPage from 'app/pages/Projects'
 import NewProject from 'app/pages/NewProject'
 import AddServer from 'app/pages/NewServer'
 import ProjectSummaryPage from 'app/pages/ProjectSummary'
+import SSHKeys from 'app/pages/SSHKeys'
 
 import ServerSummary from 'app/pages/ServerSummary'
 
@@ -44,6 +45,7 @@ const Router = () => {
         <ProtectedRoute path='/servers' component={ServerSummary} />
         <ProtectedRoute path='/new-project' component={NewProject} />
         <ProtectedRoute path='/new-server' component={AddServer} />
+        <ProtectedRoute path='/ssh-keys' component={SSHKeys} />
 
         <Route component={Page404} />
       </Switch>

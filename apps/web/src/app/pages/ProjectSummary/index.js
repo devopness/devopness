@@ -54,6 +54,8 @@ const ProjectSummary = () => {
     {
       type: 'keys',
       label: 'Credentials',
+      pathLeft: '/ssh-keys',
+      pathRight: '/ssh-keys',
       counterTypes: []
     },
   ]
@@ -65,7 +67,7 @@ const ProjectSummary = () => {
 
           <SummaryHeader>
             <Title>
-            Summary
+              Summary
             </Title>
             <ButtonsContainer>
               <Button
@@ -73,10 +75,10 @@ const ProjectSummary = () => {
                 variant='icon'
                 small
               >
-              Edit Project
+                Edit Project
               </Button>
               <Button small >
-              Your Page
+                Your Page
               </Button>
             </ButtonsContainer>
           </SummaryHeader>
