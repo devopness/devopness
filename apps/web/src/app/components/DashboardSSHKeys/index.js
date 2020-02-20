@@ -5,6 +5,7 @@ import Grid from '@material-ui/core/Grid'
 import Section from 'app/components/core/Section'
 import SSHKeysTableNoValue from 'app/components/core/ZeroState'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useActions } from 'app/redux/actions'
 
 import SSHKeysTable from './SSHKeysTable'
 
@@ -15,7 +16,16 @@ import { GridItem } from './styled'
 
 const DashboardSSHKeys = ({ className }) => {
   const { sshKeys, addSSHKeys, deleteSSHKeys } = useSSHKeys()
+  const { getPendingFilteredActions } = useActions()
+  const pendingSSHKeys = getPendingFilteredActions('sshkey')
   const { data } = sshKeys
+
+  const SSHKeys = data.map((key) => {
+    pendingSSHKeys.map(pendingKey => {
+      if (pendingKey.resource.id === key.id) { key.actions = pendingKey }
+    })
+    return key
+  })
 
   const onSetData = (value) => {
     addSSHKeys(value)
@@ -33,9 +43,9 @@ const DashboardSSHKeys = ({ className }) => {
 
       <GridItem item md={6} xs={12}>
         <Section title='Active Keys'>
-          {data && data.length
+          {SSHKeys && SSHKeys.length
             ? <SSHKeysTable
-              data={data}
+              data={SSHKeys}
               onDeleteKey={onDeleteKey}
             />
             : <SSHKeysTableNoValue
