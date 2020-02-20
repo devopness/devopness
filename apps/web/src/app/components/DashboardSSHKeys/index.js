@@ -1,6 +1,5 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import Grid from '@material-ui/core/Grid'
 
 import Section from 'app/components/core/Section'
 import SSHKeysTableNoValue from 'app/components/core/ZeroState'
@@ -12,7 +11,7 @@ import SSHKeysTable from './SSHKeysTable'
 import sshKeyImage from 'assets/images/ssh_key.svg'
 
 import Form from './Form'
-import { GridItem } from './styled'
+import { Grid, GridItem } from './styled'
 
 const DashboardSSHKeys = ({ className }) => {
   const { sshKeys, addSSHKeys, deleteSSHKeys } = useSSHKeys()

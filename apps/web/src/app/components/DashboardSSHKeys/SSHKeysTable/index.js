@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 
-import Table, { Column } from 'app/components/core/Table'
+import { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
 
 import DeleteKeyDialog from '../DeleteKeyDialog'
-import { Button } from './styled'
+import { Table, Button } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name key' },
