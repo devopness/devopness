@@ -1,10 +1,14 @@
 import styled from 'styled-components'
 import { removeBlueMark } from 'app/helpers/styles'
-import Grid from '@material-ui/core/Grid'
+import CoreGrid from '@material-ui/core/Grid'
 
 import { getColor, getFont } from 'app/helpers/theme'
 
-export const GridItem = styled(Grid)`
+export const Grid = styled(CoreGrid)`
+  width:100%;
+  height:100%;
+`
+export const GridItem = styled(CoreGrid)`
   display: flex;
   position: relative;
   padding: 0;
