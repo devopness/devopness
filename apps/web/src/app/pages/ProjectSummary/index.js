@@ -53,7 +53,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'keys',
-      label: 'Credentials',
+      label: 'SSH Keys',
       pathLeft: '/ssh-keys',
       pathRight: '/ssh-keys',
       counterTypes: []
