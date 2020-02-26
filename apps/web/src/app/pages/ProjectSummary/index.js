@@ -55,20 +55,32 @@ const ProjectSummary = () => {
       counterTypes: getServerCounterTypes()
     },
     {
-      type: 'apps',
-      label: 'Web Applications',
+      type: 'Apps',
+      label: 'Applications',
+      pathLeft: '/applications',
+      pathRight: '/applications',
       counterTypes: []
     },
     {
-      type: 'Data base',
-      label: 'Data base',
+      type: 'Database',
+      label: 'Database',
       counterTypes: []
     },
     {
-      type: 'keys',
+      type: 'Keys',
       label: 'SSH Keys',
       pathLeft: '/ssh-keys',
       pathRight: '/ssh-keys',
+      counterTypes: []
+    },
+    {
+      type: 'Tasks',
+      label: 'Tasks',
+      counterTypes: []
+    },
+    {
+      type: 'Daemons',
+      label: 'Background process',
       counterTypes: []
     },
   ]

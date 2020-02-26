@@ -13,6 +13,7 @@ import NewProject from 'app/pages/NewProject'
 import AddServer from 'app/pages/NewServer'
 import ProjectSummaryPage from 'app/pages/ProjectSummary'
 import SSHKeys from 'app/pages/SSHKeys'
+import Applications from 'app/pages/Applications'
 
 import ServerSummary from 'app/pages/ServerSummary'
 
@@ -54,6 +55,7 @@ const Router = () => {
         <NewProject path='new-project' />
         <AddServer path='new-server' />
         <SSHKeys path='ssh-keys' />
+        <Applications path='applications' />
 
         <Page404 default />
       </PrivatePage>
