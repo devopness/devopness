@@ -1,0 +1,73 @@
+import React from 'react'
+import PropTypes from 'prop-types'
+import moment from 'moment'
+
+import Dialog from 'app/components/core/Dialogs/BaseDialog'
+import Table, { Column } from 'app/components/core/Table'
+import Form from './Form'
+
+import { Container, TableContainer, Header, SubText } from './styled'
+
+const DeleteDialog = ({
+  isOpen,
+  onDelete,
+  handleClose,
+  item,
+  label,
+}) => {
+  const columns = [
+    { name: 'Name key', id: 'name' },
+    { name: 'Created', id: 'created_at' },
+    { name: 'Last Update', id: 'updated_at' },
+  ]
+
+  const data = [item]
+
+  const handleDelete = () => {
+    onDelete()
+    handleClose()
+  }
+
+  return (
+    <Dialog
+      isOpen={isOpen}
+      handleClose={handleClose}
+      maxWidth='lg'
+      className='dialog'
+      title='Delete'
+    >
+      <Container>
+        <Header>Are you sure?</Header>
+        <SubText>{label}</SubText>
+
+        <TableContainer>
+          <Table columns={columns} data={data} bigHeader>
+            <Column columnId='name' size={4} />
+
+            <Column columnId='created_at' size={4}>
+              {value => moment(value).format('LL')}
+            </Column>
+
+            <Column columnId='updated_at' size={4}>
+              {value => moment(value).format('LL')}
+            </Column>
+          </Table>
+        </TableContainer>
+
+        <Form
+          onDelete={handleDelete}
+          handleClose={handleClose}
+        />
+      </Container>
+    </Dialog>
+  )
+}
+
+DeleteDialog.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  handleClose: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired,
+  item: PropTypes.object.isRequired,
+  label: PropTypes.string.isRequired,
+}
+export default DeleteDialog
