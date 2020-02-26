@@ -1,0 +1,122 @@
+import React, { useState } from 'react'
+import DeleteDialog from 'app/components/core/DeleteDialog'
+import { useProjects } from 'app/redux/projects'
+
+import { Table, Column, Text, Button } from './styled'
+
+const columns = [
+  { id: 'name', name: 'Name' },
+  { id: 'framework', name: 'framework' },
+  { id: 'space1', name: '' },
+  { id: 'programming_language', name: 'programming language' },
+  { id: 'public_directory', name: 'Public Directory' },
+  { id: 'actions', name: 'Actions' },
+]
+const DeploymentsTable = (props) => {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [item, setDeleteItem] = useState({})
+
+  const {
+    // upsertApplication,
+    openedProject
+  } = useProjects()
+
+  const data = openedProject && openedProject.applications
+
+  const openDeleteDialog = (id) => {
+    const currentSelection = data.find(app => app.id === id)
+    setDeleteItem(currentSelection)
+    setDialogOpen(true)
+  }
+  const closeDeleteDialog = () => { setDialogOpen(false) }
+
+  const ondDelete = () =>
+    console.log('delete call api')
+
+  if (!data) return null
+
+  return (
+    <>
+      <DeleteDialog
+        isOpen={dialogOpen}
+        label='You are about to delete this application.'
+        item={item}
+        onDelete={ondDelete}
+        handleClose={closeDeleteDialog}
+      />
+
+      <Table
+        {...props}
+        lastOnRight
+        data={data}
+        columns={columns}
+      >
+
+        <Column columnId='name' size={1} >
+          {(value, id) => (
+            <Text
+              variant='span'
+              color='secondVariant'
+            >
+              {value}
+            </Text>
+          )}
+        </Column>
+
+        <Column columnId='framework' size={3} >
+          {(value, id) => (
+            <Text
+              variant='span'
+              color='secondVariant'
+            >
+              {value}
+            </Text>
+          )}
+        </Column>
+
+        <Column columnId='space1' size={1} />
+
+        <Column columnId='programming_language' size={2} >
+          {(value, id) => (
+            <Text
+              variant='span'
+              color='secondVariant'
+            >
+              {value}
+            </Text>
+          )}
+        </Column>
+
+        <Column columnId='public_directory' size={3} >
+          {(value, id) => (
+            <Text
+              variant='span'
+              color='secondVariant'
+            >
+              {value}
+            </Text>
+          )}
+        </Column>
+
+        <Column columnId='actions' size={3} >
+          {(value, id) => (
+            <Button
+              small
+              borderOpacity={0.8}
+              key={id}
+              variant={'outlined'}
+              color='error'
+              background={'white'}
+              onClick={() => openDeleteDialog(id)}
+            >
+              Delete
+            </Button>
+          )}
+        </Column>
+
+      </Table>
+    </>
+  )
+}
+
+export default DeploymentsTable
