@@ -1,17 +1,27 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Redirect, Route } from 'react-router-dom'
+import { navigate } from '@reach/router'
 
 import { useAuth } from 'app/redux/auth'
 
-const PublicRoute = ({ path, homePath, ...restProps }) => {
+const PublicRoute = ({
+  path,
+  homePath,
+  children,
+  ...restProps
+}) => {
   const { isLogged } = useAuth()
-  return isLogged
-    ? <Redirect to={homePath} />
-    : <Route {...restProps} path={path} />
+
+  if (isLogged) navigate(homePath)
+
+  return (<>{children}</>)
 }
 
 PublicRoute.propTypes = {
+  children: PropTypes.oneOfType([
+    PropTypes.object,
+    PropTypes.array,
+  ]).isRequired,
   homePath: PropTypes.string,
   path: PropTypes.string.isRequired,
 }

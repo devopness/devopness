@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { withRouter } from 'react-router-dom'
+import { navigate } from '@reach/router'
 
 import {
   Container,
@@ -10,9 +10,9 @@ import {
   Text,
 } from './styled'
 
-const Node = ({ node, total, index, link, history }) => {
+const Node = ({ node, total, index, link }) => {
   const handleClick = () => {
-    history.push(link)
+    navigate(link)
   }
   return (
     <Container
@@ -40,10 +40,9 @@ const Node = ({ node, total, index, link, history }) => {
 
 Node.propTypes = {
   node: PropTypes.object,
-  history: PropTypes.object,
   index: PropTypes.number,
   total: PropTypes.number,
   link: PropTypes.string.isRequired,
 }
 
-export default withRouter(Node)
+export default Node

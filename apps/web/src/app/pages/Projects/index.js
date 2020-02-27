@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 
 import Card from 'app/components/core/Card'
-import { Link } from 'react-router-dom'
+import { Link } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 

@@ -1,8 +1,8 @@
 import { useAuth } from 'app/redux/auth'
 
 import React, { useMemo } from 'react'
-import { BrowserRouter, Redirect, Switch, Route } from 'react-router-dom'
 
+import { Router as ReachRouter, navigate } from '@reach/router'
 import Loader from 'app/components/core/Loader'
 
 import Login from 'app/pages/Login'
@@ -16,40 +16,38 @@ import SSHKeys from 'app/pages/SSHKeys'
 
 import ServerSummary from 'app/pages/ServerSummary'
 
-import ProtectedRoute from './ProtectedRoute'
-import PublicRoute from './PublicRoute'
-
-const Root = () => <Redirect to='/login' />
+import PrivatePage from './templates/PrivatePage'
 
 const Page404 = () => <div>404</div>
 
 const Router = () => {
-  const { validateAuthKey, loading } = useAuth()
-
+  const { validateAuthKey, loading, isLogged } = useAuth()
   useMemo(() => { validateAuthKey() }, [])
-  if (loading.authKey) {
-    return <Loader />
-  }
+
+  if (location.pathname === '/') navigate('/login')
+  if (loading.authKey) return <Loader />
+  if (isLogged) navigate('/projects', { state: {} })
 
   return (
-    <BrowserRouter>
-      <Switch>
-        <PublicRoute exact path='/' component={Root} />
-        <PublicRoute path='/login' component={Login} />
-        <PublicRoute path='/signup' component={Signup} />
-        <ProtectedRoute path='/onboarding' component={Onboarding} whiteBg />
-        <ProtectedRoute path='/new-project-onboarding' component={NewProject} />
+    <ReachRouter>
+      <Login path='/login' />
+      <Signup path='/signup' />
 
-        <ProtectedRoute path='/project' component={ProjectSummaryPage} />
-        <ProtectedRoute path='/projects' component={ProjectsPage} />
-        <ProtectedRoute path='/servers' component={ServerSummary} />
-        <ProtectedRoute path='/new-project' component={NewProject} />
-        <ProtectedRoute path='/new-server' component={AddServer} />
-        <ProtectedRoute path='/ssh-keys' component={SSHKeys} />
+      <PrivatePage path='/' >
+        <Onboarding path='onboarding' whiteBg />
+        <NewProject path='new-project-onboarding' />
 
-        <Route component={Page404} />
-      </Switch>
-    </BrowserRouter>
+        <ProjectSummaryPage path='project' />
+        <ProjectsPage path='projects' />
+        <ServerSummary path='servers' />
+        <NewProject path='new-project' />
+        <AddServer path='new-server' />
+        <SSHKeys path='ssh-keys' />
+
+        <Page404 default />
+      </PrivatePage>
+
+    </ReachRouter>
   )
 }
 

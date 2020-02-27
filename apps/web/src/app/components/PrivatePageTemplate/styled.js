@@ -3,9 +3,6 @@ import styled from 'styled-components'
 import { getColor } from 'app/helpers/theme'
 
 export const GridContainer = styled.div`
-  display: grid;
-  grid-template-columns: repeat(12,1fr);
-  grid-gap: 30px;
   min-height: calc(100vh - 65px);
   background: ${props => props.whiteBg ? getColor('white') : getColor('background')};
 `
