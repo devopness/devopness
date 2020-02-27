@@ -35,14 +35,14 @@ const DashboardCard = ({ data, ...restProps }) => {
         <Link to={get(data, 'pathLeft', '/servers')}>
           <ActionButtonContainer>
             <ActionButton>
-            +
+              +
             </ActionButton>
           </ActionButtonContainer>
         </Link>
 
         <Link to={get(data, 'pathRight', '/servers')}>
           <ActionText>
-          VIEW ALL
+            VIEW ALL
           </ActionText>
         </Link>
 

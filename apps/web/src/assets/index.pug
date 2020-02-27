@@ -5,7 +5,9 @@ html(lang="en")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     meta(http-equiv="X-UA-Compatible", content="ie=edge")
     //- Browser theme
-    meta(name="theme-color", content="${themeColor}")
+    meta(name="theme-color", content=themeColor)
+    //- Favicon
+    link(rel="shortcut icon", type="image/png", href=favicon)
 
     title #{title}
 
@@ -20,3 +22,5 @@ html(lang="en")
       p Your need JavaScript to see this app
 
     div#root
+
+    script(src="../app/index.js")
