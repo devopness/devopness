@@ -31,10 +31,12 @@ export function registerServiceWorker () {
 }
 
 export function unregisterServiceWorker () {
-  navigator.serviceWorker.getRegistrations().then(registrations => {
-    registrations.map(registration => {
-      registration.unregister()
-      console.log('SW unregistered: ', registration)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(registrations => {
+      registrations.map(registration => {
+        registration.unregister()
+        console.log('SW unregistered: ', registration)
+      })
     })
-  })
+  }
 }
