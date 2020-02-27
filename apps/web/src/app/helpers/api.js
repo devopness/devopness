@@ -57,8 +57,8 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-  createServer: (body, ...others) => apiRequest(
-    `/servers`,
+  createServer: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/servers`,
     { method: 'POST', body },
     ...others
   ),
