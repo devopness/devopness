@@ -6,7 +6,6 @@ import { SnackbarProvider } from 'notistack'
 
 import theme from 'app/helpers/theme'
 import Router from 'app/components/Router'
-import { unregisterServiceWorker } from 'app/helpers/serviceWorker'
 import { preloadVideos } from 'app/helpers/preload'
 import { generateStore } from 'app/redux/store'
 
@@ -15,7 +14,6 @@ import 'typeface-roboto'
 import ReactBreakpoints from 'react-breakpoints'
 
 const store = generateStore()
-unregisterServiceWorker()
 
 const breakpoints = {
   mobile: 320,
