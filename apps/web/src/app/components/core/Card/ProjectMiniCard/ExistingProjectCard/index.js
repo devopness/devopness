@@ -45,7 +45,7 @@ const ExistingProjectCard = ({ title, index, imagePath }) => {
       <ButtonContainer>
         <Link to={`/project`}>
           <HoverButton onClick={() => selectProject(index)} variant='outlined'>
-          VIEW PROJECT
+            VIEW PROJECT
           </HoverButton>
         </Link >
       </ButtonContainer>

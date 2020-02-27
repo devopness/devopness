@@ -9,7 +9,7 @@ import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
 const ProjectImgMenu = ({ currentImage, handleImageChange }) => (
   <Container>
     <Text color='secondary' variant='h4'>
-        Please follow the image restrictions.
+      Please follow the image restrictions.
     </Text>
 
     <ImageUploader
