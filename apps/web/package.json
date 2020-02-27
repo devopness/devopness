@@ -26,6 +26,7 @@
     "@material-ui/icons": "^4.1.0",
     "@material-ui/utils": "^4.1.0",
     "animate.css": "^3.7.2",
+    "babel-polyfill": "^6.26.0",
     "chart.js": "^2.8.0",
     "classnames": "^2.2.6",
     "formik": "^1.5.8",

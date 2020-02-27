@@ -1,3 +1,5 @@
+import 'babel-polyfill'
+import 'typeface-roboto'
 import React from 'react'
 import ReactDOM from 'react-dom'
 import { Provider } from 'react-redux'
@@ -10,7 +12,6 @@ import { preloadVideos } from 'app/helpers/preload'
 import { generateStore } from 'app/redux/store'
 
 import WebFont from 'webfontloader'
-import 'typeface-roboto'
 import ReactBreakpoints from 'react-breakpoints'
 
 const store = generateStore()
