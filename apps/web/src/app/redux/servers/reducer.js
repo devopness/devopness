@@ -9,9 +9,9 @@ import {
   GET_CONNECTION_COMMAND,
   GET_CONNECTION_COMMAND_DONE,
   GET_CONNECTION_COMMAND_ERROR,
-  FETCH_SERVERS,
-  FETCH_SERVERS_DONE,
-  FETCH_SERVERS_ERROR,
+  FETCH_SERVERS_BY_PROJECT_ID,
+  FETCH_SERVERS_BY_PROJECT_ID_DONE,
+  FETCH_SERVERS_BY_PROJECT_ID_ERROR,
   RESET_OPENED_SERVER,
 } from './constants'
 
@@ -62,7 +62,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case FETCH_SERVERS:
+    case FETCH_SERVERS_BY_PROJECT_ID:
       return {
         ...state,
         serversList: {
@@ -71,7 +71,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case FETCH_SERVERS_DONE:
+    case FETCH_SERVERS_BY_PROJECT_ID_DONE:
       return {
         ...state,
         serversList: {
@@ -82,7 +82,7 @@ export default (state = initialState, action) => {
         openedServer: checkPendingServers(action.payload)
       }
 
-    case FETCH_SERVERS_ERROR:
+    case FETCH_SERVERS_BY_PROJECT_ID_ERROR:
       return {
         ...state,
         serversList: {
@@ -157,6 +157,7 @@ export default (state = initialState, action) => {
         ...state,
         connectionCommand: initialState.connectionCommand,
         openedServer: initialState.openedServer,
+        serversList: initialState.serversList,
         createServerReq: initialState.createServerReq,
       }
     default:

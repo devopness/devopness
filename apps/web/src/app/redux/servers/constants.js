@@ -9,9 +9,9 @@ export const CREATE_SERVER = `${duckNamePrefix}/CREATE_SERVER`
 export const CREATE_SERVER_DONE = `${duckNamePrefix}/CREATE_SERVER_DONE`
 export const CREATE_SERVER_ERROR = `${duckNamePrefix}/CREATE_SERVER_ERROR`
 
-export const FETCH_SERVERS = `${duckNamePrefix}/FETCH_SERVERS`
-export const FETCH_SERVERS_DONE = `${duckNamePrefix}/FETCH_SERVERS_DONE`
-export const FETCH_SERVERS_ERROR = `${duckNamePrefix}/FETCH_SERVERS_ERROR`
+export const FETCH_SERVERS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SERVERS_BY_PROJECT_ID`
+export const FETCH_SERVERS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SERVERS_BY_PROJECT_ID_DONE`
+export const FETCH_SERVERS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SERVERS_BY_PROJECT_ID_ERROR`
 
 export const GET_CONNECTION_COMMAND = `${duckNamePrefix}/GET_CONNECTION_COMMAND`
 export const GET_CONNECTION_COMMAND_DONE = `${duckNamePrefix}/GET_CONNECTION_COMMAND_DONE`
@@ -24,9 +24,9 @@ export const createServer = createAction(CREATE_SERVER)
 export const createServerDone = createAction(CREATE_SERVER_DONE)
 export const createServerError = createAction(CREATE_SERVER_ERROR)
 
-export const fetchServers = createAction(FETCH_SERVERS)
-export const fetchServersDone = createAction(FETCH_SERVERS_DONE)
-export const fetchServersError = createAction(FETCH_SERVERS_ERROR)
+export const fetchServersByProjectId = createAction(FETCH_SERVERS_BY_PROJECT_ID)
+export const fetchServersByProjectIdDone = createAction(FETCH_SERVERS_BY_PROJECT_ID_DONE)
+export const fetchServersByProjectIdError = createAction(FETCH_SERVERS_BY_PROJECT_ID_ERROR)
 
 export const getConnectionCommand = createAction(GET_CONNECTION_COMMAND)
 export const getConnectionCommandDone = createAction(GET_CONNECTION_COMMAND_DONE)

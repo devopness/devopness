@@ -6,7 +6,7 @@ import { useNotificationWithEffect } from 'app/hooks/notification'
 import {
   createServer,
   createServerError,
-  fetchServers,
+  fetchServersByProjectId,
   getConnectionCommand,
   getConnectionCommandError,
   resetOpenedServer,
@@ -26,14 +26,19 @@ export {
 export const useServers = () => {
   const state = useSelector(state => state.servers) // select duck from store
   const { openedProject } = useProjects()
+
   const dispatch = useDispatch()
 
   const actions = { // set actions with dispatch
-    createServer: (data) => dispatch(createServer({ data, projectId: openedProject.id })),
+    createServer: (data) => {
+      console.log('create server !')
+
+      dispatch(createServer({ data, projectId: openedProject.id }))
+    },
     createServerError: data => dispatch(createServerError(data)),
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
-    fetchServers: data => dispatch(fetchServers(data)),
+    fetchServersByProjectId: () => dispatch(fetchServersByProjectId(openedProject.id)),
     resetOpenedServer: data => dispatch(resetOpenedServer())
   }
 

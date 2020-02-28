@@ -38,7 +38,6 @@ const PrivatePage = ({
     profile.fetchProviders()
     profile.fetchRepositories()
     projects.fetchProjectsList()
-    servers.fetchServers()
     actions.startPolling()
     setIsUpdate(true)
   }
@@ -58,6 +57,7 @@ const PrivatePage = ({
       const code = params.get('code')
       provider && code && profile.linkSocialProvider(provider, code)
       projects.fetchApplicationsList(projects.openedProject.id)
+      servers.fetchServersByProjectId(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
 
