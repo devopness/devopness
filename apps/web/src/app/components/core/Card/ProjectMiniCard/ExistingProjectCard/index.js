@@ -18,7 +18,7 @@ import {
   HoverButton,
 } from './styled'
 
-const ExistingProjectCard = ({ title, index, imagePath }) => {
+const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
   const { selectProject } = useProjects()
 
   return (
@@ -43,7 +43,7 @@ const ExistingProjectCard = ({ title, index, imagePath }) => {
       </Bottom>
 
       <ButtonContainer>
-        <Link to={`/project`}>
+        <Link to={`/projects/${projectId}`}>
           <HoverButton onClick={() => selectProject(index)} variant='outlined'>
             VIEW PROJECT
           </HoverButton>
@@ -56,6 +56,7 @@ const ExistingProjectCard = ({ title, index, imagePath }) => {
 ExistingProjectCard.propTypes = {
   title: PropTypes.string.isRequired,
   index: PropTypes.number.isRequired,
+  projectId: PropTypes.number.isRequired,
   imagePath: PropTypes.string
 }
 
