@@ -21,6 +21,10 @@ const ProjectsPage = () => {
   } = useProjects()
 
   useEffect(() => {
+    resetCurrentProject()
+  }, [])
+
+  useEffect(() => {
     openedProject.isNameValid &&
     resetCurrentProject()
   }, [openedProject.isNameValid])
@@ -38,6 +42,7 @@ const ProjectsPage = () => {
         {projectsList.map((project, index) =>
           <Card
             key={project.id}
+            projectId={project.id}
             variant='projectMiniCard'
             index={index}
             title={project.name}
