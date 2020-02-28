@@ -20,7 +20,7 @@ const WaitStep = (props) => {
     getConnectionCommand,
   } = useServers()
 
-  const { projectsList } = useProjects()
+  const { openedProject, projectsList, upsertApplication } = useProjects()
   const { getFilteredActionsByResource } = useActions()
 
   const openedServerActions = getFilteredActionsByResource('server')
@@ -33,6 +33,13 @@ const WaitStep = (props) => {
   const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
 
   const handleSuccessClick = () => {
+    upsertApplication({
+      'name': 'default.app',
+      'framework': 'laravel',
+      'programming_language': 'php',
+      'project_id': openedProject.id,
+      'public_directory': '/public'
+    })
     SetNewModalIsVisible(true)
   }
 
