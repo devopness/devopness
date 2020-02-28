@@ -1,6 +1,6 @@
 import React from 'react'
 import SamplesDisplay from './SamplesDisplay'
-import { Link } from 'react-router-dom'
+import { Link } from '@reach/router'
 
 import {
   ContentGrid,

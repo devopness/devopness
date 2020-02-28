@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Redirect } from 'react-router-dom'
+import { navigate } from '@reach/router'
 
 import MultiStepForm from 'app/components/core/MultiStepForm'
 
@@ -55,9 +55,9 @@ const StepperContainer = () => {
   })
 
   const handleDialogClose = () => resetOpenedServer() && fetchServers() && setIsClosed(false)
-
-  return isClosed
-    ? <MultiStepForm
+  if (!isClosed) navigate('/project')
+  return (
+    <MultiStepForm
       withManager
       steps={steps}
       Step={Step}
@@ -71,7 +71,7 @@ const StepperContainer = () => {
       setStepOnCLick={setStepOnCLick}
       handleClose={() => handleDialogClose()}
     />
-    : <Redirect to='/project' />
+  )
 }
 
 export default StepperContainer

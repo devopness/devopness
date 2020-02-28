@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
-import { Redirect, Route } from 'react-router-dom'
+import { navigate } from '@reach/router'
 
 import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
 import Loader from 'app/components/core/Loader'
-import ErrorBoundary from 'app/components/core/ErrorBoundary'
 
 import { useAuth } from 'app/redux/auth'
 import { useProfile } from 'app/redux/profile'
@@ -14,13 +13,15 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
 
-const ProtectedRoute = ({
+const ProtectedPage = ({
   path,
   authPath,
+  children,
   ...restProps
 }) => {
   const [ sshPrevAction, setSshPrevAction ] = useState(0)
-  const { isLogged, logout } = useAuth()
+  const [ isUpdated, setIsUpdate ] = useState(false)
+  const { isLogged } = useAuth()
   const profile = useProfile()
   const projects = useProjects()
   const sshKeys = useSSHKeys()
@@ -29,16 +30,23 @@ const ProtectedRoute = ({
   const servers = useServers()
 
   if (!isLogged) {
-    return <Redirect to={authPath} />
+    navigate(authPath)
   }
 
-  useEffect(() => {
+  const updateResources = () => {
     profile.fetchProfile()
     profile.fetchProviders()
     profile.fetchRepositories()
     projects.fetchProjectsList()
     servers.fetchServers()
     actions.startPolling()
+    setIsUpdate(true)
+  }
+
+  !isUpdated && updateResources()
+  useEffect(() => {
+    updateResources()
+    return actions.stopPolling
   }, [])
 
   useEffect(() => {
@@ -81,34 +89,23 @@ const ProtectedRoute = ({
   }
 
   return (
-    <ErrorBoundary onError={logout}>
-      <PrivatePageTemplate {...restProps} >
-        {projects.projectsList.length === 0 &&
-          path !== '/onboarding' &&
-          path !== '/new-project-onboarding' &&
-          <Redirect to={'/onboarding'} />
-        }
-
-        {
-          servers.serversList.data &&
-          servers.serversList.data.length === 0 &&
-          path === '/project' &&
-          <Redirect to={'/new-server'} />
-        }
-
-        <Route {...restProps} path={path} />
-      </PrivatePageTemplate>
-    </ErrorBoundary>
+    <PrivatePageTemplate {...restProps} >
+      {children}
+    </PrivatePageTemplate>
   )
 }
 
-ProtectedRoute.propTypes = {
+ProtectedPage.propTypes = {
+  children: PropTypes.oneOfType([
+    PropTypes.object,
+    PropTypes.array,
+  ]).isRequired,
   authPath: PropTypes.string,
-  path: PropTypes.string.isRequired,
+  path: PropTypes.string,
 }
 
-ProtectedRoute.defaultProps = {
+ProtectedPage.defaultProps = {
   authPath: '/login',
 }
 
-export default ProtectedRoute
+export default ProtectedPage

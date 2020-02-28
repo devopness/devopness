@@ -1,7 +1,7 @@
 import React from 'react'
 import { withFormik } from 'formik'
-import { Redirect } from 'react-router-dom'
 import * as Yup from 'yup'
+import { navigate } from '@reach/router'
 
 import Button from 'app/components/core/Button'
 import Input from 'app/components/core/Input'
@@ -38,7 +38,7 @@ const Form = (props) => {
   if (signupDone) {
     setSignupDone(false)
     notifySuccess('Successfully sign up! You can login now :)')
-    return <Redirect to='/login' />
+    navigate('/login')
   }
 
   return (

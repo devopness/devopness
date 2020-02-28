@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Link } from 'react-router-dom'
+import { Link } from '@reach/router'
 
 import Menu from 'app/components/core/Menu'
 import Logo from 'app/components/core/Logo'
