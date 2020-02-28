@@ -50,13 +50,18 @@ const Router = () => {
           <ProjectsPage path='/' />
           <WrapRoute path=':projectId'>
             <ProjectSummaryPage path='/' />
-            <ServerSummary path='servers' />
+
+            <WrapRoute path='servers'>
+
+              <ServerSummary path='/' />
+              <AddServer path='new' />
+
+            </WrapRoute>
             <Applications path='applications' />
           </WrapRoute>
         </WrapRoute>
 
         <NewProject path='new-project' />
-        <AddServer path='new-server' />
         <SSHKeys path='ssh-keys' />
 
         <Page404 default />

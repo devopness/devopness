@@ -2,7 +2,6 @@ import React from 'react'
 import { Link } from '@reach/router'
 
 import Button from 'app/components/core/Button'
-
 import ServersTable from './ServersTable'
 
 import {
@@ -23,7 +22,7 @@ const ServerSummary = () => {
             Summary
           </Title>
 
-          <Link to='/new-server'>
+          <Link to={`/new`}>
             <Button small >
               Create
             </Button>
@@ -34,7 +33,7 @@ const ServerSummary = () => {
       <Body>
         <ServersTable />
       </Body>
-    </ComponentContainer>
+    </ComponentContainer >
   )
 }
 
