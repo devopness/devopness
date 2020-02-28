@@ -23,10 +23,16 @@ const Page404 = () => <div>404</div>
 const Router = () => {
   const { validateAuthKey, loading, isLogged } = useAuth()
   useMemo(() => { validateAuthKey() }, [])
+  const publicRoutes = [
+    '/login',
+    '/signup',
+  ]
 
   if (location.pathname === '/') navigate('/login')
   if (loading.authKey) return <Loader />
-  if (isLogged) navigate('/projects', { state: {} })
+  if (isLogged && publicRoutes.includes(location.pathname)) {
+    navigate('/projects', { state: {} })
+  }
 
   return (
     <ReachRouter>
@@ -37,8 +43,8 @@ const Router = () => {
         <Onboarding path='onboarding' whiteBg />
         <NewProject path='new-project-onboarding' />
 
-        <ProjectSummaryPage path='project' />
         <ProjectsPage path='projects' />
+        <ProjectSummaryPage path='projects/:projectId' />
         <ServerSummary path='servers' />
         <NewProject path='new-project' />
         <AddServer path='new-server' />
