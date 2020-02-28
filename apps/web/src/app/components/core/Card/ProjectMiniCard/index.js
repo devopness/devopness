@@ -6,26 +6,23 @@ import EmptyProjectCard from './EmptyProjectCard'
 
 import {
   MiniCard,
-
 } from './styled'
 
-const ProjectMiniCard = ({ title, index, imagePath }) => {
+const ProjectMiniCard = (props) => {
+  const { title } = props
   return (
     <MiniCard title={title}>
       {
         title
-          ? <ExistingProjectCard title={title} index={index} imagePath={imagePath} />
+          ? <ExistingProjectCard {...props} />
           : <EmptyProjectCard />
       }
     </MiniCard>
   )
 }
+
 ProjectMiniCard.propTypes = {
   title: PropTypes.string,
-  index: PropTypes.number,
-  imagePath: PropTypes.string
 }
-ProjectMiniCard.defaultProps = {
-  index: 0,
-}
+
 export default ProjectMiniCard
