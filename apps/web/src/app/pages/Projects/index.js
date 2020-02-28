@@ -26,7 +26,7 @@ const ProjectsPage = () => {
 
   useEffect(() => {
     openedProject.isNameValid &&
-    resetCurrentProject()
+      resetCurrentProject()
   }, [openedProject.isNameValid])
 
   const checkImageCache = (project) =>
@@ -39,7 +39,7 @@ const ProjectsPage = () => {
       </TitleContainer>
       <GridContainer>
 
-        {projectsList.map((project, index) =>
+        {projectsList && projectsList.map((project, index) =>
           <Card
             key={project.id}
             projectId={project.id}

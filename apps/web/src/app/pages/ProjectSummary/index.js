@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useMemo } from 'react'
 import { useParams } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
@@ -29,11 +29,13 @@ const ProjectSummary = () => {
   const {
     projectsList,
     selectProject,
-    openedProject
+    openedProject,
+    loading,
+    fetchApplicationsList,
   } = useProjects()
 
-  useEffect(() => {
-    if (params && params.projectId) {
+  useMemo(() => {
+    if (params && params.projectId && projectsList) {
       // set openedProject by URL
       const { index } = projectsList
         .map(({ id }, index) => ({ id: id.toString(), index }))
@@ -79,12 +81,14 @@ const ProjectSummary = () => {
       type: 'machines',
       label: 'server',
       pathRight: `${location.pathname}/servers`,
+      pathLeft: `${location.pathname}/servers/new`,
       counterTypes: getServerCounterTypes()
     },
     {
       type: 'Apps',
       label: 'Applications',
       pathRight: `${location.pathname}/applications`,
+      pathLeft: `${location.pathname}/applications`,
       counterTypes: getApplicationsCounter()
     },
     {
@@ -110,6 +114,14 @@ const ProjectSummary = () => {
       counterTypes: []
     },
   ]
+
+  useMemo(() => { // TODO add a listen for all need changes on openenedId
+    openedProject.id &&
+      !openedProject.applications &&
+      !loading.projectApplication &&
+      fetchApplicationsList(openedProject.id)
+  }, [openedProject.id])
+
   return (
     <ComponentContainer>
       <Section>

@@ -23,7 +23,7 @@ export const useActions = () => {
       item.status !== 'completed' && item.resource_entity === data
     )),
 
-    getFilteredActionsByResource: data => {
+    getFilteredActionsByResource: data => { // TODO get action by server
       const filtedActions = stateActions.filter(item => (item.resource_entity === data))
       return last(filtedActions)
     }

@@ -22,7 +22,7 @@ const ServerSummary = () => {
             Summary
           </Title>
 
-          <Link to={`/new`}>
+          <Link to={`${location.pathname}/new`}>
             <Button small >
               Create
             </Button>

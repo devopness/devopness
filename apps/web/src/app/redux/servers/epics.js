@@ -66,7 +66,6 @@ export const createServer = action$ => action$.pipe(
 export const fetchServersByProjectId = action$ => action$.pipe(
   ofType(FETCH_SERVERS_BY_PROJECT_ID),
   tap(console.log),
-  debounceTime(300),
   map(action => action.payload),
   mergeMap(projectId =>
     api.getServersById(

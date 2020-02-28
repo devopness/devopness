@@ -43,7 +43,7 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
 
         <Img
           alt='Waiting...'
-          src={step && maxSteps && (step === maxSteps)
+          src={step && maxSteps && (step === maxSteps) && (openedServerActions.status === 'completed')
             ? LaunchGif
             : LoaderGif
           }

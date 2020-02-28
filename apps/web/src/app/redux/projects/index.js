@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
@@ -45,11 +44,6 @@ export const useProjects = () => {
     selectProject: data => dispatch(selectProject(data)),
     resetProjects: () => dispatch(resetProjects()),
   }
-
-  useEffect(() => { // TODO add a listen for all need changes on openenedId
-    state.openedProject.id &&
-      actions.fetchApplicationsList(state.openedProject.id)
-  }, [state.openedProject.id])
 
   useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
 

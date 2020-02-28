@@ -30,11 +30,7 @@ export const useServers = () => {
   const dispatch = useDispatch()
 
   const actions = { // set actions with dispatch
-    createServer: (data) => {
-      console.log('create server !')
-
-      dispatch(createServer({ data, projectId: openedProject.id }))
-    },
+    createServer: (data) => dispatch(createServer({ data, projectId: openedProject.id })),
     createServerError: data => dispatch(createServerError(data)),
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),

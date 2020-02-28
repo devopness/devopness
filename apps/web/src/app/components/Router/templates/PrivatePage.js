@@ -56,7 +56,6 @@ const PrivatePage = ({
       const provider = params.get('provider')
       const code = params.get('code')
       provider && code && profile.linkSocialProvider(provider, code)
-      projects.fetchApplicationsList(projects.openedProject.id)
       servers.fetchServersByProjectId(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
@@ -81,7 +80,9 @@ const PrivatePage = ({
     profile.repositories.loading ||
     profile.providers.loading ||
     profile.profile.loading ||
-    (projects.openedProject.id && projects.loading.projectApplication)
+    (projects.openedProject.id && projects.loading.projectApplication) ||
+    servers.serversList.loading ||
+    projects.loading.projectApplication
   )
 
   if (isLoading) {
