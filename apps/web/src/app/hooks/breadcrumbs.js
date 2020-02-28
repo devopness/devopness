@@ -1,0 +1,32 @@
+import { useState, useEffect } from 'react'
+
+import { useProjects } from 'app/redux/projects'
+
+const breadCrumbs = () => {
+  const [pathList, setPathList] = useState([])
+  const { openedProject, imageCache } = useProjects()
+
+  const checkImageCache = (project) =>
+    imageCache.name === project.name ? imageCache.logo_image : project.logo_url
+
+  useEffect(() => {
+    const breadCrumbsList = [{
+      label: 'Projects',
+      link: '/projects',
+    }]
+
+    if (openedProject.id) {
+      breadCrumbsList.push({
+        label: openedProject.name,
+        imagePath: checkImageCache(openedProject),
+        link: `/projects/${openedProject.id}`,
+      })
+    }
+
+    setPathList(breadCrumbsList)
+  }, [openedProject.name])
+
+  return { pathList }
+}
+
+export default breadCrumbs
