@@ -26,10 +26,14 @@ import {
 const ProjectSummary = () => {
   const { serversList } = useServers()
   const params = useParams()
-  const { projectsList, selectProject } = useProjects()
+  const {
+    projectsList,
+    selectProject,
+    openedProject
+  } = useProjects()
 
   useEffect(() => {
-    if (params.projectId) {
+    if (params && params.projectId) {
       // set openedProject by URL
       const { index } = projectsList
         .map(({ id }, index) => ({ id: id.toString(), index }))
@@ -47,6 +51,29 @@ const ProjectSummary = () => {
       }]
       : []
   }
+
+  const getApplicationsCounter = () => {
+    const frameworkCounter = {}
+
+    if (openedProject && openedProject.applications && openedProject.applications.length) {
+      const frameworksList = openedProject.applications
+        .map(app => app.framework)
+
+      for (const framework of frameworksList) {
+        const currentCounter = frameworkCounter[framework] || 0
+        frameworkCounter[framework] = currentCounter + 1
+      }
+    }
+
+    const appCounter = Object.entries(frameworkCounter)
+      .map(([key, value]) => ({
+        label: key,
+        count: value
+      })
+      )
+    return appCounter
+  }
+
   const schema = [
     {
       type: 'machines',
@@ -57,9 +84,8 @@ const ProjectSummary = () => {
     {
       type: 'Apps',
       label: 'Applications',
-      pathLeft: '/applications',
-      pathRight: '/applications',
-      counterTypes: []
+      pathRight: `${location.pathname}/applications`,
+      counterTypes: getApplicationsCounter()
     },
     {
       type: 'Database',

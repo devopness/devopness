@@ -1,10 +1,10 @@
 import React from 'react'
 import { Container } from './styled'
-import DeploymentsTable from './AppTable'
+import AppTable from './AppTable'
 const Applications = () => {
   return (
     <Container>
-      <DeploymentsTable />
+      <AppTable />
     </Container>
   )
 }

@@ -15,6 +15,8 @@ import ProjectSummaryPage from 'app/pages/ProjectSummary'
 import SSHKeys from 'app/pages/SSHKeys'
 import Applications from 'app/pages/Applications'
 
+import WrapRoute from './WrapRoute'
+
 import ServerSummary from 'app/pages/ServerSummary'
 
 import PrivatePage from './templates/PrivatePage'
@@ -44,18 +46,18 @@ const Router = () => {
         <Onboarding path='onboarding' whiteBg />
         <NewProject path='new-project-onboarding' />
 
-        <div path='projects'>
+        <WrapRoute path='projects'>
           <ProjectsPage path='/' />
-          <div path=':projectId'>
+          <WrapRoute path=':projectId'>
             <ProjectSummaryPage path='/' />
             <ServerSummary path='servers' />
-          </div>
-        </div>
+            <Applications path='applications' />
+          </WrapRoute>
+        </WrapRoute>
 
         <NewProject path='new-project' />
         <AddServer path='new-server' />
         <SSHKeys path='ssh-keys' />
-        <Applications path='applications' />
 
         <Page404 default />
       </PrivatePage>
