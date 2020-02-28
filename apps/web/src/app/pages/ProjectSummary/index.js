@@ -1,5 +1,7 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useParams } from '@reach/router'
 
+import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 
 import Card from 'app/components/core/Card'
@@ -23,6 +25,18 @@ import {
 
 const ProjectSummary = () => {
   const { serversList } = useServers()
+  const params = useParams()
+  const { projectsList, selectProject } = useProjects()
+
+  useEffect(() => {
+    if (params.projectId) {
+      // set openedProject by URL
+      const { index } = projectsList
+        .map(({ id }, index) => ({ id: id.toString(), index }))
+        .filter(({ id }) => id === params.projectId)[0]
+      selectProject(index)
+    }
+  }, [])
 
   const getServerCounterTypes = () => {
     const listLength = serversList && serversList.data && serversList.data.length
