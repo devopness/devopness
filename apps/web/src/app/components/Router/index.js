@@ -43,9 +43,14 @@ const Router = () => {
         <Onboarding path='onboarding' whiteBg />
         <NewProject path='new-project-onboarding' />
 
-        <ProjectsPage path='projects' />
-        <ProjectSummaryPage path='projects/:projectId' />
-        <ServerSummary path='servers' />
+        <div path='projects'>
+          <ProjectsPage path='/' />
+          <div path=':projectId'>
+            <ProjectSummaryPage path='/' />
+            <ServerSummary path='servers' />
+          </div>
+        </div>
+
         <NewProject path='new-project' />
         <AddServer path='new-server' />
         <SSHKeys path='ssh-keys' />

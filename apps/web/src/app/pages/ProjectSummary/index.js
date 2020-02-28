@@ -51,8 +51,7 @@ const ProjectSummary = () => {
     {
       type: 'machines',
       label: 'server',
-      pathLeft: '/new-server',
-      pathRight: '/servers',
+      pathRight: `${location.pathname}/servers`,
       counterTypes: getServerCounterTypes()
     },
     {
