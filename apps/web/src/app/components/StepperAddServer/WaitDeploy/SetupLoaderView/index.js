@@ -1,5 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+
+import { useActions } from 'app/redux/actions'
+
 import { buildStyles } from 'react-circular-progressbar'
 
 import LoaderGif from 'assets/images/loader.gif'
@@ -15,6 +18,10 @@ import {
 
 const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
   const percentage = (step && maxSteps) ? (step / maxSteps) * 100 : 0
+
+  const { getFilteredActionsByResource } = useActions()
+  const openedServerActions = getFilteredActionsByResource('server')
+
   return (
     <>
       <ProgressBarContainer>
@@ -51,7 +58,9 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
       </SubText>
 
       {step && maxSteps && (step === maxSteps) &&
-        <FormContainer>
+        (openedServerActions.status === 'completed') &&
+
+        <FormContainer >
           <Button onClick={onSuccessClick}>
             Success
           </Button>

@@ -11,7 +11,7 @@ import { LoaderContainer } from './styled'
 import { useServers } from 'app/redux/servers'
 
 const ConfirmationStep = (props) => {
-  const { createServer, createServerReq, fetchServers } = useServers()
+  const { createServer, createServerReq, fetchServersByProjectId } = useServers()
   const [hasGifEnded, setHasGifEnded] = useState(false)
 
   const handleClick = () => createServer(props.data)
@@ -21,7 +21,7 @@ const ConfirmationStep = (props) => {
   }, [])
 
   useEffect(() => {
-    createServerReq.data && fetchServers() && props.nextStep()
+    createServerReq.data && fetchServersByProjectId() && props.nextStep()
   }, [createServerReq.data])
 
   return (
