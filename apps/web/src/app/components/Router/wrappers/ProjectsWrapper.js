@@ -31,8 +31,14 @@ ProjectsWrapper.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.object,
     PropTypes.array,
+    PropTypes.func,
   ]),
-  components: PropTypes.object.isRequired,
+  components: PropTypes.oneOfType([
+    PropTypes.object,
+    PropTypes.array,
+    PropTypes.func,
+
+  ]),
 }
 
 export default ProjectsWrapper

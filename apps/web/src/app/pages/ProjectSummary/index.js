@@ -92,6 +92,8 @@ const ProjectSummary = () => {
     {
       type: 'Tasks',
       label: 'Tasks',
+      pathLeft: '/tasks',
+      pathRight: '/tasks',
       counterTypes: []
     },
     {
