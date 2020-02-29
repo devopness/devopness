@@ -21,7 +21,7 @@ const ProjectsWrapper = ({ children, components }) => {
 
   return (
     <div>
-      <Components path='/' />
+      {children ? null : <Components path='/' />}
       {children}
     </div>
   )
