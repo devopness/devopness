@@ -1,5 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
+import { useActions } from 'app/redux/actions'
 
 import { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
@@ -22,17 +23,38 @@ const TaskTable = ({
 }) => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
+  const [tasks, setTasks] = useState([])
 
-  const handleDialogOpen = (id) =>
-    () => {
-      const task = data.find(i => i.id === id)
-      console.log('opaaaaaaaaaaaaaaaaaaa')
+  const { getPendingFilteredActions } = useActions()
 
-      setDeleteItem(task)
-      setDialogOpen(true)
-    }
+  const pendingTasks = getPendingFilteredActions('task')
+  const getTasks = () =>
+    data && data.map((task) => {
+      pendingTasks.map(pendingTask => {
+        if (
+          pendingTask &&
+          pendingTask.resource &&
+          pendingTask.resource.id &&
+          pendingTask.resource.id === task.id
+        ) { task.actions = pendingTask } else {
+          delete task.actions
+        }
+      })
+      return task
+    })
+
+  const handleDialogOpen = (id) => {
+    const task = data.find(i => i.id === id)
+    setDeleteItem(task)
+    setDialogOpen(true)
+  }
+
+  useEffect(() => {
+    setTasks(getTasks())
+  }, [data])
+
   return (
-    data &&
+    tasks &&
     <Container>
       <DeleteDialog
         label='You are about to delete this task'
@@ -45,7 +67,7 @@ const TaskTable = ({
       <Table
         {...rest}
         lastOnRight
-        data={data}
+        data={tasks}
         columns={columns}
       >
         <Column columnId='frequency' size={2} >
@@ -68,7 +90,7 @@ const TaskTable = ({
                 color={'error'}
                 background={'white'}
                 variant={'outlined'}
-                onClick={handleDialogOpen(id)}
+                onClick={() => handleDialogOpen(id)}
               >
                 Delete
               </Button>
@@ -76,7 +98,7 @@ const TaskTable = ({
         </Column>
       </Table>
 
-    </Container>
+    </Container >
   )
 }
 
