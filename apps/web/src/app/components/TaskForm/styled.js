@@ -4,13 +4,11 @@ import { getColor, getFont } from 'app/helpers/theme'
 export const Container = styled.div`
   display: flex;
   justify-content:space-around;
-  border : 4px dotted green;
   padding: 30px 15%;
 `
 export const Form = styled.form`
   font-family: ${getFont()};
   background-color: ${getColor('white')};
-  border: 4px dotted blue;
   width: 100%;
   border-radius: 10px;
   padding:  15%;
