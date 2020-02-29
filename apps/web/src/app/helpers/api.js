@@ -149,4 +149,20 @@ export default {
     {},
     ...others
   ),
+  fetchProcesses: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/processes`,
+    {},
+    ...others
+  ),
+  addProcesses: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/processes`,
+    { method: 'POST', body },
+    ...others
+  ),
+  deleteProcesses: (processId, ...others) => apiRequest(
+    `/processes/${processId}`,
+    { method: 'DELETE' },
+    ...others
+  ),
+
 }
