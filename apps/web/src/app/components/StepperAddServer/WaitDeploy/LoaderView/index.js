@@ -17,9 +17,6 @@ const LoaderView = (props) => {
 
   const openedServerActions = getFilteredActionsByResource('server')
 
-  // eslint-disable-next-line no-debugger
-  debugger
-
   const handleSuccessClick = () => {
     upsertApplication({
       'name': 'default.app',

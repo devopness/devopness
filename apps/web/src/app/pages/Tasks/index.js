@@ -1,6 +1,8 @@
 import React from 'react'
-import { Container } from './styled'
 import TasksSummary from 'app/components/TasksSummary'
+
+import { Container } from './styled'
+
 const Tasks = () => {
   return (
     <Container>
