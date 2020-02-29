@@ -38,7 +38,7 @@ const PrivatePage = ({
     profile.fetchProviders()
     profile.fetchRepositories()
     projects.fetchProjectsList()
-    actions.startPolling()
+    !actions.isPooling && actions.startPolling()
     setIsUpdate(true)
   }
 
