@@ -2,6 +2,8 @@ import React, { useMemo } from 'react'
 
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
+import { useTasks } from 'app/redux/tasks'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
@@ -24,6 +26,9 @@ import {
 
 const ProjectSummary = () => {
   const { serversList } = useServers()
+  const { tasks } = useTasks()
+  const { sshKeys } = useSSHKeys()
+
   const {
     openedProject,
     loading,
@@ -62,6 +67,18 @@ const ProjectSummary = () => {
     return appCounter
   }
 
+  const getTasksCounter = () =>
+    tasks &&
+      tasks.data &&
+      tasks.data.length > 0
+      ? [{ label: 'Tasks', count: tasks.data.length }] : []
+
+  const getSshKeysCounter = () =>
+    sshKeys &&
+      sshKeys.data &&
+      sshKeys.data.length > 0
+      ? [{ label: 'SSH Keys', count: sshKeys.data.length }] : []
+
   const schema = [
     {
       type: 'machines',
@@ -87,14 +104,14 @@ const ProjectSummary = () => {
       label: 'SSH Keys',
       pathLeft: '/ssh-keys',
       pathRight: '/ssh-keys',
-      counterTypes: []
+      counterTypes: getSshKeysCounter()
     },
     {
       type: 'Tasks',
       label: 'Tasks',
       pathRight: `${location.pathname}/tasks`,
       pathLeft: `${location.pathname}/tasks/new`,
-      counterTypes: []
+      counterTypes: getTasksCounter()
     },
     {
       type: 'Daemons',
