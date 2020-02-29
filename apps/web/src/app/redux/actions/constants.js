@@ -2,7 +2,7 @@ import { createAction } from 'app/helpers/redux'
 
 const duckNamePrefix = 'ACTIONS'
 
-export const POLLING_INTERVAL = 5 * 1000 // seconds
+export const POLLING_INTERVAL = 10 * 1000 // seconds
 
 // Redux Types
 export const SET_ACTION_LIST = `${duckNamePrefix}/SET_ACTION_LIST`
