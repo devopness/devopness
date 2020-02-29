@@ -7,7 +7,6 @@ import { navigate } from '@reach/router'
 import { useTasks } from 'app/redux/tasks'
 import { useProjects } from 'app/redux/projects'
 
-import Button from 'app/components/core/Button'
 import Input from 'app/components/core/Input'
 import Select from 'app/components/core/Select'
 
@@ -20,11 +19,13 @@ import { useWrappers } from 'app/helpers/redux'
 
 import {
   Container,
+  FormContainer,
   Form,
   Header,
   SubText,
   PurpleText,
   ControlContainer,
+  Button
 } from './styled'
 
 const TaskForm = (props) => {
@@ -56,6 +57,11 @@ const TaskForm = (props) => {
     value: 'All Servers'
   }]
 
+  const userOptions = [{
+    label: 'devopness',
+    value: 'devopness'
+  }]
+
   const frequencyOptions = [
     {
       label: 'Every Minute',
@@ -81,62 +87,62 @@ const TaskForm = (props) => {
 
   return (
     <Container>
+      <FormContainer>
 
-      <Form onSubmit={onSubmit}>
+        <Form onSubmit={onSubmit}>
 
-        <Header>New scheduled tasks</Header>
-        <SubText>
-          Schedule all the tasks you need to perform.
-          We have several patterns avaiable, or if you prefer
-          to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
-        </SubText>
+          <Header>New scheduled tasks</Header>
+          <SubText>
+            Schedule all the tasks you need to perform.
+            We have several patterns avaiable, or if you prefer
+            to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
+          </SubText>
 
-        <Input
-          type='text'
-          variant='outlined'
-          name='command'
-          label='Command'
-          value={command}
-          onChange={event => setCommand(event.target.value)}
-          placeholder='echo devopness rocks! '
+          <Input
+            type='text'
+            variant='outlined'
+            name='command'
+            label='Command'
+            value={command}
+            onChange={event => setCommand(event.target.value)}
+            placeholder='echo devopness rocks! '
 
-        />
+          />
 
-        <Input
-          type='text'
-          variant='outlined'
-          name='user'
-          label='User'
-          value={user}
-          onChange={event => setUser(event.target.value)}
-          placeholder='devopness'
+          <Select
+            label='User'
+            value={userOptions[0]}
+            onChange={user => setUser(user)}
 
-        />
+            options={userOptions}
+          />
 
-        <Select
-          label='Frequency'
-          value={frequency}
-          onChange={frequency => setFrequency(frequency)}
-          options={frequencyOptions}
-        />
+          <Select
+            label='Frequency'
+            value={frequency}
+            onChange={frequency => setFrequency(frequency)}
+            options={frequencyOptions}
+          />
 
-        <Select
-          label='Servers'
-          value={serversOptions[0]}
-          options={serversOptions}
-        />
-        <ControlContainer>
+          <Select
+            label='Servers'
+            value={serversOptions[0]}
+            options={serversOptions}
+          />
+          <ControlContainer>
 
-          <Button onClick={onCancel}>
-            CANCEL
-          </Button>
-          <Button type='submit'>
-            SCHEDULED TASK
-          </Button>
+            <Button onClick={onCancel}>
+              CANCEL
+            </Button>
+            <Button type='submit'>
+              SCHEDULED TASK
+            </Button>
 
-        </ControlContainer>
+          </ControlContainer>
 
-      </Form>
+        </Form>
+      </FormContainer>
+
     </Container>
 
   )

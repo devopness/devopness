@@ -9,10 +9,10 @@ export const Table = styled(CoreTable)`
   padding:20px;
 `
 export const Container = styled.div`
+  border-radius:10px;
   text-align: center;
   border: 1px solid ${getColor('stroke')};
-  background-color: ${getColor('background')};
-  padding: 3em;
+  background-color: ${getColor('white')};
   margin: 4em auto;
 `
 

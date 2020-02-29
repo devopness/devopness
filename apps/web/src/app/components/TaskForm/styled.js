@@ -1,19 +1,34 @@
 import styled from 'styled-components'
+
+import CoreButton from 'app/components/core/Button'
+
 import { getColor, getFont } from 'app/helpers/theme'
 
-export const Container = styled.div`
-  display: flex;
-  justify-content:space-around;
-  padding: 30px 15%;
+export const Button = styled(CoreButton)`
+  &&&{
+    max-width:220px;
+  }
 `
-export const Form = styled.form`
+export const Container = styled.div`
+  padding-top:42px;
+  display: grid;
+  grid-template-columns: repeat(12 , 1fr);
+  grid-gap:30px;
+`
+export const FormContainer = styled.div`
   font-family: ${getFont()};
-  background-color: ${getColor('white')};
   width: 100%;
-  border-radius: 10px;
-  padding:  15%;
+  border-radius: 30px;
+  padding-top:42px;
+  border: 1px solid ${getColor('stroke')};
+  background-color: ${getColor('white')};
+  grid-column: 4 / 10; 
+  display:grid;
+  grid-template-columns: repeat(6 , 1fr);
+`
 
-
+export const Form = styled.form`
+  grid-column: 2 / 6; 
 `
 
 export const Header = styled.h1`
@@ -37,5 +52,6 @@ export const ControlContainer = styled.div`
   display:grid;
   grid-template-columns:1fr 1fr;
   grid-gap:15px;
-  padding: 15px 0px;
+  padding: 42px 0px;
+  justify-items:center;
 `
