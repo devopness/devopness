@@ -37,7 +37,6 @@ ProjectsWrapper.propTypes = {
     PropTypes.object,
     PropTypes.array,
     PropTypes.func,
-
   ]),
 }
 
