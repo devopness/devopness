@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react'
-import { useParams } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
@@ -25,24 +24,11 @@ import {
 
 const ProjectSummary = () => {
   const { serversList } = useServers()
-  const params = useParams()
   const {
-    projectsList,
-    selectProject,
     openedProject,
     loading,
     fetchApplicationsList,
   } = useProjects()
-
-  useMemo(() => {
-    if (params && params.projectId && projectsList) {
-      // set openedProject by URL
-      const { index } = projectsList
-        .map(({ id }, index) => ({ id: id.toString(), index }))
-        .filter(({ id }) => id === params.projectId)[0]
-      selectProject(index)
-    }
-  }, [])
 
   const getServerCounterTypes = () => {
     const listLength = serversList && serversList.data && serversList.data.length
