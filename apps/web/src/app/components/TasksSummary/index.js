@@ -6,6 +6,7 @@ const Tasks = () => {
   const { tasks, deleteTasks } = useTasks()
 
   useEffect(() => {
+    console.log('opaaaaaaaaaaaaaaaaaaaa')
     console.log(tasks)
   }, [tasks])
 

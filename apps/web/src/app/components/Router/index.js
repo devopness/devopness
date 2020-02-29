@@ -15,6 +15,7 @@ import ProjectSummaryPage from 'app/pages/ProjectSummary'
 import SSHKeys from 'app/pages/SSHKeys'
 import Applications from 'app/pages/Applications'
 import Tasks from 'app/pages/Tasks'
+import NewTask from 'app/pages/NewTask'
 
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
@@ -60,6 +61,10 @@ const Router = () => {
               <ProjectsWrapper path='new' components={AddServer} />
             </ProjectsWrapper>
 
+            <ProjectsWrapper path='tasks' components={Tasks}>
+              <ProjectsWrapper path='new' components={NewTask} />
+            </ProjectsWrapper>
+
             <ProjectsWrapper path='applications' components={Applications} />
             <ProjectsWrapper path='tasks' components={Tasks} />
 
@@ -68,7 +73,6 @@ const Router = () => {
 
         <NewProject path='new-project' />
         <SSHKeys path='ssh-keys' />
-        <Tasks path='tasks' />
 
         <Page404 default />
       </PrivatePage>

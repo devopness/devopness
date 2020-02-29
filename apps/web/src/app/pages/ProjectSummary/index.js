@@ -93,7 +93,7 @@ const ProjectSummary = () => {
       type: 'Tasks',
       label: 'Tasks',
       pathRight: `${location.pathname}/tasks`,
-      pathLeft: `${location.pathname}/tasks`,
+      pathLeft: `${location.pathname}/tasks/new`,
       counterTypes: []
     },
     {
