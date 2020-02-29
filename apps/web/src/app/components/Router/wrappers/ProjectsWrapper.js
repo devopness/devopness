@@ -3,10 +3,11 @@ import PropTypes from 'prop-types'
 import { useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 
-const ProjectsWrapper = ({ children }) => {
+const ProjectsWrapper = ({ children, components }) => {
   // Load and set Project state (openedProject)
   const { projectsList, selectProject } = useProjects()
   const params = useParams()
+  const Components = components
 
   useEffect(() => {
     if (params && params.projectId && projectsList) {
@@ -20,6 +21,7 @@ const ProjectsWrapper = ({ children }) => {
 
   return (
     <div>
+      <Components path='/' />
       {children}
     </div>
   )
@@ -29,8 +31,8 @@ ProjectsWrapper.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.object,
     PropTypes.array,
-  ]).isRequired,
-
+  ]),
+  components: PropTypes.object.isRequired,
 }
 
 export default ProjectsWrapper
