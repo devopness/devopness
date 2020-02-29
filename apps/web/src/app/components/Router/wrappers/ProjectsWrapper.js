@@ -16,7 +16,7 @@ const ProjectsWrapper = ({ children }) => {
         .filter(({ id }) => id === params.projectId)[0]
       selectProject(index)
     }
-  }, [params])
+  }, [])
 
   return (
     <div>
