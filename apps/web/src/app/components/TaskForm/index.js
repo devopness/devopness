@@ -37,14 +37,6 @@ const TaskForm = (props) => {
 
   const onSubmit = ev => {
     ev.preventDefault()
-
-    console.log({
-      'command': command,
-      'pattern': frequency.value,
-      'run_as_user': user,
-      'auto_generated': false
-    })
-
     addTasks({
       'command': command,
       'pattern': frequency.value,
