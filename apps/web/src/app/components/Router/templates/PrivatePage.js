@@ -13,6 +13,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
 
+// TODO re-enable fetch profile providers and repos for Github insertion
 const PrivatePage = ({
   path,
   authPath,
@@ -35,8 +36,8 @@ const PrivatePage = ({
 
   const updateResources = () => {
     profile.fetchProfile()
-    profile.fetchProviders()
-    profile.fetchRepositories()
+    // profile.fetchProviders()
+    // profile.fetchRepositories()
     projects.fetchProjectsList()
     !actions.isPooling && actions.startPolling()
     setIsUpdate(true)
@@ -78,8 +79,8 @@ const PrivatePage = ({
 
   const isLoading = (
     projects.loading.projectsList ||
-    profile.repositories.loading ||
-    profile.providers.loading ||
+    // profile.repositories.loading ||
+    // profile.providers.loading ||
     profile.profile.loading ||
     (projects.openedProject.id && projects.loading.projectApplication) ||
     servers.serversList.loading ||
