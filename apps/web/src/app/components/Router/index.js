@@ -61,13 +61,13 @@ const Router = () => {
             </ProjectsWrapper>
 
             <ProjectsWrapper path='applications' components={Applications} />
+            <ProjectsWrapper path='tasks' components={Tasks} />
 
           </BaseWrapper>
         </BaseWrapper>
 
         <NewProject path='new-project' />
         <SSHKeys path='ssh-keys' />
-        <Tasks path='tasks' />
 
         <Page404 default />
       </PrivatePage>
