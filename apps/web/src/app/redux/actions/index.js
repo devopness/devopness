@@ -1,4 +1,3 @@
-import { last } from 'lodash'
 import { useSelector, useDispatch } from 'react-redux'
 import { stopPolling, startPolling } from './constants'
 
@@ -35,7 +34,7 @@ export const useActions = () => {
 
     getFilteredActionsByResource: data => { // TODO get action by server
       const filtedActions = stateActions.filter(item => (item.resource_entity === data))
-      return last(filtedActions)
+      return filtedActions
     }
   }
 

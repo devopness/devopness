@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
+import { last } from 'lodash'
 
 import DialogServerCreated from 'app/components/DialogServerCreated'
 
@@ -15,10 +16,7 @@ const LoaderView = (props) => {
   const { openedProject, projectsList, upsertApplication } = useProjects()
   const { getFilteredActionsByResource } = useActions()
 
-  const openedServerActions = getFilteredActionsByResource('server')
-
-  // eslint-disable-next-line no-debugger
-  debugger
+  const openedServerActions = last(getFilteredActionsByResource('server'))
 
   const handleSuccessClick = () => {
     upsertApplication({

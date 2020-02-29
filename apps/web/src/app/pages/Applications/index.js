@@ -1,11 +1,13 @@
 import React from 'react'
-import { Container } from './styled'
+import TableLayout from 'app/components/TableLayout'
+
 import AppTable from './AppTable'
+
 const Applications = () => {
   return (
-    <Container>
+    <TableLayout>
       <AppTable />
-    </Container>
+    </TableLayout>
   )
 }
 

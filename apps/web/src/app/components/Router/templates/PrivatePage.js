@@ -12,6 +12,7 @@ import { useServers } from 'app/redux/servers'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
+import { useTasks } from 'app/redux/tasks'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
 const PrivatePage = ({
@@ -29,6 +30,7 @@ const PrivatePage = ({
   const deployments = useDeployments()
   const actions = useActions()
   const servers = useServers()
+  const tasks = useTasks()
 
   if (!isLogged) {
     navigate(authPath)
@@ -59,6 +61,7 @@ const PrivatePage = ({
       provider && code && profile.linkSocialProvider(provider, code)
       servers.fetchServersByProjectId(projects.openedProject.id)
       projects.fetchApplicationsList(projects.openedProject.id)
+      tasks.fetchTasksByProjectId(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
 

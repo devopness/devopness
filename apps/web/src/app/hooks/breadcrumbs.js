@@ -35,7 +35,12 @@ const breadCrumbs = () => {
         link: `/projects/${openedProject.id}/applications`,
       })
     }
-
+    if (location.pathname.includes('tasks')) {
+      breadCrumbsList.push({
+        label: 'tasks',
+        link: `/projects/${openedProject.id}/tasks`,
+      })
+    }
     setPathList(breadCrumbsList)
   }, [openedProject.name, location.pathname])
 
