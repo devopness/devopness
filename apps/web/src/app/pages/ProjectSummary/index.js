@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect } from 'react'
 
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
@@ -101,7 +101,7 @@ const ProjectSummary = () => {
     },
   ]
 
-  useMemo(() => { // TODO add a listen for all need changes on openenedId
+  useEffect(() => { // TODO add a listen for all need changes on openenedId
     openedProject.id &&
       !openedProject.applications &&
       !loading.projectApplication &&
