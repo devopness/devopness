@@ -1,22 +1,14 @@
 import React from 'react'
 
-import { useTasks } from 'app/redux/tasks'
+import TableLayout from 'app/components/TableLayout'
 
 import TaskTable from './TasksTable'
 
 const Tasks = () => {
-  const { tasks, deleteTasks } = useTasks()
-
-  const onDeleteTask = (id) =>
-    deleteTasks(id)
-
   return (
-    <div>
-      {
-        tasks &&
-        <TaskTable data={tasks.data} onDelete={onDeleteTask} />
-      }
-    </div>
+    <TableLayout>
+      <TaskTable />
+    </TableLayout>
   )
 }
 
