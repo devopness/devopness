@@ -116,6 +116,8 @@ const ProjectSummary = () => {
     {
       type: 'Daemons',
       label: 'Background process',
+      pathRight: `${location.pathname}/processes`,
+      pathLeft: `${location.pathname}/processes/new`,
       counterTypes: []
     },
   ]
