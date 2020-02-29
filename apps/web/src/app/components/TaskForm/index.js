@@ -127,12 +127,11 @@ const TaskForm = (props) => {
         />
         <ControlContainer>
 
-          <Button type='submit'>
-            SCHEDULED TASK
-          </Button>
-
           <Button onClick={onCancel}>
             CANCEL
+          </Button>
+          <Button type='submit'>
+            SCHEDULED TASK
           </Button>
 
         </ControlContainer>

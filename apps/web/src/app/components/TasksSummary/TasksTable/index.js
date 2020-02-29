@@ -19,7 +19,7 @@ const columns = [
 const TaskTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState()
-  const { tasks: { data }, deleteTask } = useTasks()
+  const { tasks: { data }, deleteTasks } = useTasks()
   const { getFilteredActionsByResource } = useActions()
 
   const taskActions = getFilteredActionsByResource('task')
@@ -55,7 +55,7 @@ const TaskTable = () => {
           label='You are about to delete this task'
           isOpen={isOpen}
           item={item}
-          onDelete={() => deleteTask(item.id)}
+          onDelete={() => deleteTasks(item.id)}
           handleClose={() => setDialogOpen(false)}
         />
 
