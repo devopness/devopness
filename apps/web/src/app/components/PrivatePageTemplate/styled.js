@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { getColor } from 'app/helpers/theme'
 
 export const GridContainer = styled.div`
-  min-height: calc(100vh - 65px);
+  min-height: calc(100vh - 170px);
   background: ${props => props.whiteBg ? getColor('white') : getColor('background')};
 `
 
