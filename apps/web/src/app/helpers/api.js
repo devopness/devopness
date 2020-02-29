@@ -149,7 +149,7 @@ export default {
     {},
     ...others
   ),
-  fetchProcesses: (projectId, ...others) => apiRequest(
+  fetchProcessesByProjectId: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/processes`,
     {},
     ...others
