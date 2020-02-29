@@ -89,10 +89,10 @@ const ProjectDetails = () => {
 
   useEffect(() => {
     hasTitle &&
-    openedProject.id &&
-    !openedProject.applications.length &&
+      openedProject.id &&
+      !openedProject.applications.length &&
       upsertApplication({
-        projectId: openedProject.id,
+        project_id: openedProject.id,
         name: openedProject.name,
         framework: 'laravel',
         programming_language: 'php',

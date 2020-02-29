@@ -30,13 +30,13 @@ export default (state = initialState, action) => {
     case constants.START_POLLING:
       return {
         ...state,
-        isPooling: true,
+        isPolling: true,
       }
 
     case constants.STOP_POLLING:
       return {
         ...state,
-        isPooling: true,
+        isPolling: false,
       }
 
     default:

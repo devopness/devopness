@@ -9,6 +9,7 @@ import {
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECTS_LIST_DONE,
+  FETCH_APPLICATIONS_LIST,
   FETCH_APPLICATIONS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
@@ -26,7 +27,7 @@ export const initialState = {
     logo_image: null,
     type: 'php-laravel',
     isNameValid: false,
-    applications: [],
+    applications: null,
   },
   imageCache: {
     name: null,
@@ -35,7 +36,7 @@ export const initialState = {
   projectsList: null,
   loading: {
     projectsList: true,
-    projectApplication: true,
+    projectApplication: false,
   },
   errorResponse: null,
 }
@@ -75,7 +76,8 @@ export default (state = initialState, action) => {
         ...state,
         loading: {
           ...state.loading,
-          projectsList: true },
+          projectsList: true
+        },
       }
 
     case FETCH_PROJECTS_LIST_DONE:
@@ -120,7 +122,10 @@ export default (state = initialState, action) => {
         ...state,
         // payload -> project lists index
         selectedProject: action.payload,
-        openedProject: get(state.projectsList, action.payload, state.openedProject),
+        openedProject: {
+          ...state.openedProject,
+          ...get(state.projectsList, action.payload, state.openedProject),
+        },
       }
 
     case UPSERT_PROJECT_DONE:
@@ -147,6 +152,14 @@ export default (state = initialState, action) => {
         }
       }
 
+    case FETCH_APPLICATIONS_LIST:
+      return {
+        ...state,
+        loading: {
+          ...state.loading,
+          projectApplication: true
+        }
+      }
     case FETCH_APPLICATIONS_LIST_DONE:
       return {
         ...state,

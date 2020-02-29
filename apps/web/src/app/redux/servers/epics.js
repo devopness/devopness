@@ -24,12 +24,12 @@ import {
   createServerError,
   getConnectionCommandDone,
   getConnectionCommandError,
-  fetchServersDone,
-  fetchServersError,
+  fetchServersByProjectIdDone,
+  fetchServersByProjectIdError,
 
   // Types
   CREATE_SERVER,
-  FETCH_SERVERS,
+  FETCH_SERVERS_BY_PROJECT_ID,
   GET_CONNECTION_COMMAND,
 } from './constants'
 
@@ -63,15 +63,15 @@ export const createServer = action$ => action$.pipe(
   )
 )
 
-export const getServers = action$ => action$.pipe(
-  ofType(FETCH_SERVERS),
+export const fetchServersByProjectId = action$ => action$.pipe(
+  ofType(FETCH_SERVERS_BY_PROJECT_ID),
   tap(console.log),
-  debounceTime(300),
   map(action => action.payload),
-  mergeMap(body =>
-    api.getServers(
-      fetchServersDone,
-      fetchServersError,
+  mergeMap(projectId =>
+    api.getServersById(
+      projectId,
+      fetchServersByProjectIdDone,
+      fetchServersByProjectIdError,
     )
   )
 )
@@ -93,5 +93,5 @@ export const getServerCommand = action$ => action$.pipe(
 export default combineEpics(
   createServer,
   getServerCommand,
-  getServers,
+  fetchServersByProjectId
 )

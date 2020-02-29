@@ -4,7 +4,6 @@ import { Link } from '@reach/router'
 
 import EditProject from 'assets/images/edit_project.svg'
 
-import { useProjects } from 'app/redux/projects'
 import { getMiniCardBackground } from 'app/helpers/theme'
 
 import {
@@ -19,8 +18,6 @@ import {
 } from './styled'
 
 const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
-  const { selectProject } = useProjects()
-
   return (
     <>
       <ImageContainer backgroundImage={imagePath} backgroundColor={!imagePath && getMiniCardBackground(index)}>
@@ -44,7 +41,7 @@ const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
 
       <ButtonContainer>
         <Link to={`/projects/${projectId}`}>
-          <HoverButton onClick={() => selectProject(index)} variant='outlined'>
+          <HoverButton variant='outlined'>
             VIEW PROJECT
           </HoverButton>
         </Link >

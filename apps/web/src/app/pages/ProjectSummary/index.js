@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react'
-import { useParams } from '@reach/router'
+import React, { useMemo } from 'react'
 
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
@@ -25,18 +24,11 @@ import {
 
 const ProjectSummary = () => {
   const { serversList } = useServers()
-  const params = useParams()
-  const { projectsList, selectProject } = useProjects()
-
-  useEffect(() => {
-    if (params.projectId) {
-      // set openedProject by URL
-      const { index } = projectsList
-        .map(({ id }, index) => ({ id: id.toString(), index }))
-        .filter(({ id }) => id === params.projectId)[0]
-      selectProject(index)
-    }
-  }, [])
+  const {
+    openedProject,
+    loading,
+    fetchApplicationsList,
+  } = useProjects()
 
   const getServerCounterTypes = () => {
     const listLength = serversList && serversList.data && serversList.data.length
@@ -47,31 +39,75 @@ const ProjectSummary = () => {
       }]
       : []
   }
+
+  const getApplicationsCounter = () => {
+    const frameworkCounter = {}
+
+    if (openedProject && openedProject.applications && openedProject.applications.length) {
+      const frameworksList = openedProject.applications
+        .map(app => app.framework)
+
+      for (const framework of frameworksList) {
+        const currentCounter = frameworkCounter[framework] || 0
+        frameworkCounter[framework] = currentCounter + 1
+      }
+    }
+
+    const appCounter = Object.entries(frameworkCounter)
+      .map(([key, value]) => ({
+        label: key,
+        count: value
+      })
+      )
+    return appCounter
+  }
+
   const schema = [
     {
       type: 'machines',
       label: 'server',
       pathRight: `${location.pathname}/servers`,
+      pathLeft: `${location.pathname}/servers/new`,
       counterTypes: getServerCounterTypes()
     },
     {
-      type: 'apps',
-      label: 'Web Applications',
+      type: 'Apps',
+      label: 'Applications',
+      pathRight: `${location.pathname}/applications`,
+      pathLeft: `${location.pathname}/applications`,
+      counterTypes: getApplicationsCounter()
+    },
+    {
+      type: 'Database',
+      label: 'Database',
       counterTypes: []
     },
     {
-      type: 'Data base',
-      label: 'Data base',
-      counterTypes: []
-    },
-    {
-      type: 'keys',
+      type: 'Keys',
       label: 'SSH Keys',
       pathLeft: '/ssh-keys',
       pathRight: '/ssh-keys',
       counterTypes: []
     },
+    {
+      type: 'Tasks',
+      label: 'Tasks',
+      counterTypes: []
+    },
+    {
+      type: 'Daemons',
+      label: 'Background process',
+      counterTypes: []
+    },
   ]
+
+  useMemo(() => { // TODO add a listen for all need changes on openenedId
+    openedProject.id &&
+      !openedProject.applications &&
+      !loading.projectApplication &&
+      fetchApplicationsList(openedProject.id)
+  }, [openedProject.id])
+
   return (
     <ComponentContainer>
       <Section>

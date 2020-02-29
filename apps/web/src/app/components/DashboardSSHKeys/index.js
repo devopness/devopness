@@ -19,9 +19,12 @@ const DashboardSSHKeys = ({ className }) => {
   const pendingSSHKeys = getPendingFilteredActions('sshkey')
   const { data } = sshKeys
 
-  const SSHKeys = data.map((key) => {
+  const SSHKeys = data && data.map((key) => {
     pendingSSHKeys.map(pendingKey => {
-      if (pendingKey.resource.id === key.id) { key.actions = pendingKey }
+      if (pendingKey &&
+        pendingKey.resource &&
+        pendingKey.resource.id &&
+        pendingKey.resource.id === key.id) { key.actions = pendingKey }
     })
     return key
   })

@@ -19,7 +19,7 @@ import {
 
 import { VIDEOS } from './constants'
 
-const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
+const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
   const { openedServer } = useServers()
   const handleNextVideo = () => {
@@ -92,10 +92,10 @@ const DialogContainer = ({ handleClose, modalIsVisible, userLogo }) => {
   )
 }
 
-DialogContainer.propTypes = {
+DialogServerCreated.propTypes = {
   modalIsVisible: PropTypes.bool.isRequired,
   handleClose: PropTypes.func.isRequired,
   userLogo: PropTypes.string,
 }
 
-export default DialogContainer
+export default DialogServerCreated

@@ -13,14 +13,14 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
 
-const ProtectedPage = ({
+const PrivatePage = ({
   path,
   authPath,
   children,
   ...restProps
 }) => {
-  const [ sshPrevAction, setSshPrevAction ] = useState(0)
-  const [ isUpdated, setIsUpdate ] = useState(false)
+  const [sshPrevAction, setSshPrevAction] = useState(0)
+  const [isUpdated, setIsUpdate] = useState(false)
   const { isLogged } = useAuth()
   const profile = useProfile()
   const projects = useProjects()
@@ -38,8 +38,7 @@ const ProtectedPage = ({
     profile.fetchProviders()
     profile.fetchRepositories()
     projects.fetchProjectsList()
-    servers.fetchServers()
-    actions.startPolling()
+    !actions.isPooling && actions.startPolling()
     setIsUpdate(true)
   }
 
@@ -57,6 +56,7 @@ const ProtectedPage = ({
       const provider = params.get('provider')
       const code = params.get('code')
       provider && code && profile.linkSocialProvider(provider, code)
+      servers.fetchServersByProjectId(projects.openedProject.id)
       projects.fetchApplicationsList(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
@@ -81,7 +81,9 @@ const ProtectedPage = ({
     profile.repositories.loading ||
     profile.providers.loading ||
     profile.profile.loading ||
-    (projects.openedProject.id && projects.loading.projectApplication)
+    (projects.openedProject.id && projects.loading.projectApplication) ||
+    servers.serversList.loading ||
+    projects.loading.projectApplication
   )
 
   if (isLoading) {
@@ -95,7 +97,7 @@ const ProtectedPage = ({
   )
 }
 
-ProtectedPage.propTypes = {
+PrivatePage.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.object,
     PropTypes.array,
@@ -104,8 +106,8 @@ ProtectedPage.propTypes = {
   path: PropTypes.string,
 }
 
-ProtectedPage.defaultProps = {
+PrivatePage.defaultProps = {
   authPath: '/login',
 }
 
-export default ProtectedPage
+export default PrivatePage

@@ -9,13 +9,13 @@ import {
   GET_CONNECTION_COMMAND,
   GET_CONNECTION_COMMAND_DONE,
   GET_CONNECTION_COMMAND_ERROR,
-  FETCH_SERVERS,
-  FETCH_SERVERS_DONE,
-  FETCH_SERVERS_ERROR,
+  FETCH_SERVERS_BY_PROJECT_ID,
+  FETCH_SERVERS_BY_PROJECT_ID_DONE,
+  FETCH_SERVERS_BY_PROJECT_ID_ERROR,
   RESET_OPENED_SERVER,
 } from './constants'
 
-import { pick, last, get } from 'lodash'
+import { pick } from 'lodash'
 
 export const initialState = {
   openedServer: {
@@ -42,16 +42,6 @@ export const initialState = {
   }
 }
 
-const checkPendingServers = (state) => {
-  const lastDeploy = last(state)
-  const lastDeployAction = lastDeploy && lastDeploy.actions && last(lastDeploy.actions)
-  const serverStatus = get(lastDeployAction, 'status', null)
-  const currentStep = get(lastDeployAction, 'current_step', null)
-  return (currentStep < 12 || serverStatus === 'pending')
-    ? lastDeploy
-    : initialState.openedServer
-}
-
 export default (state = initialState, action) => {
   switch (action.type) {
     case CREATE_SERVER:
@@ -62,7 +52,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case FETCH_SERVERS:
+    case FETCH_SERVERS_BY_PROJECT_ID:
       return {
         ...state,
         serversList: {
@@ -71,7 +61,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case FETCH_SERVERS_DONE:
+    case FETCH_SERVERS_BY_PROJECT_ID_DONE:
       return {
         ...state,
         serversList: {
@@ -79,10 +69,9 @@ export default (state = initialState, action) => {
           data: action.payload,
           loading: false,
         },
-        openedServer: checkPendingServers(action.payload)
       }
 
-    case FETCH_SERVERS_ERROR:
+    case FETCH_SERVERS_BY_PROJECT_ID_ERROR:
       return {
         ...state,
         serversList: {
@@ -157,6 +146,7 @@ export default (state = initialState, action) => {
         ...state,
         connectionCommand: initialState.connectionCommand,
         openedServer: initialState.openedServer,
+        serversList: initialState.serversList,
         createServerReq: initialState.createServerReq,
       }
     default:

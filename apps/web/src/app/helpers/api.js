@@ -62,8 +62,8 @@ export default {
     { method: 'POST', body },
     ...others
   ),
-  getServers: (...others) => apiRequest(
-    `/servers`,
+  getServersById: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/servers`,
     {},
     ...others
   ),
@@ -139,7 +139,7 @@ export default {
   ),
 
   upsertApplication: (body, ...others) => apiRequest(
-    `/projects/${body.projectId}/applications/${body.id ? body.id : ''}`,
+    `/projects/${body.project_id}/applications/${body.id ? body.id : ''}`,
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
