@@ -41,7 +41,7 @@ const ProjectActions = () => {
 
       <DialogAddServer
         modalIsVisible={modalIsVisible}
-        handleClose={() => setModalIsVisible(false)}
+        handleClose={handleClose}
       />
 
       <GridContainer container spacing={3}>

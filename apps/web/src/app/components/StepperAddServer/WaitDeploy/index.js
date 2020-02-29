@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 import { get } from 'lodash'
 
@@ -46,6 +47,7 @@ const WaitStep = (props) => {
   const handleClose = () => {
     SetNewModalIsVisible(false)
     props.handleClose()
+    navigate(`/projects/${openedProject.id}`)
   }
 
   // Load connection command
