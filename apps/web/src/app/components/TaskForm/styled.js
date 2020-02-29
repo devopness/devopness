@@ -2,33 +2,12 @@ import styled from 'styled-components'
 
 import CoreButton from 'app/components/core/Button'
 
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor } from 'app/helpers/theme'
 
 export const Button = styled(CoreButton)`
   &&&{
     max-width:220px;
   }
-`
-export const Container = styled.div`
-  padding-top:42px;
-  display: grid;
-  grid-template-columns: repeat(12 , 1fr);
-  grid-gap:30px;
-`
-export const FormContainer = styled.div`
-  font-family: ${getFont()};
-  width: 100%;
-  border-radius: 30px;
-  padding-top:42px;
-  border: 1px solid ${getColor('stroke')};
-  background-color: ${getColor('white')};
-  grid-column: 4 / 10; 
-  display:grid;
-  grid-template-columns: repeat(6 , 1fr);
-`
-
-export const Form = styled.form`
-  grid-column: 2 / 6; 
 `
 
 export const Header = styled.h1`

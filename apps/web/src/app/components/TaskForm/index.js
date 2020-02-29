@@ -9,6 +9,7 @@ import { useProjects } from 'app/redux/projects'
 
 import Input from 'app/components/core/Input'
 import Select from 'app/components/core/Select'
+import FormLayout from 'app/components/core/FormLayout'
 
 import {
   propsToValues,
@@ -18,9 +19,6 @@ import {
 import { useWrappers } from 'app/helpers/redux'
 
 import {
-  Container,
-  FormContainer,
-  Form,
   Header,
   SubText,
   PurpleText,
@@ -86,64 +84,62 @@ const TaskForm = (props) => {
   ]
 
   return (
-    <Container>
-      <FormContainer>
 
-        <Form onSubmit={onSubmit}>
+    <FormLayout>
 
-          <Header>New scheduled tasks</Header>
-          <SubText>
-            Schedule all the tasks you need to perform.
-            We have several patterns avaiable, or if you prefer
-            to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
-          </SubText>
+      <form onSubmit={onSubmit}>
 
-          <Input
-            type='text'
-            variant='outlined'
-            name='command'
-            label='Command'
-            value={command}
-            onChange={event => setCommand(event.target.value)}
-            placeholder='echo devopness rocks! '
+        <Header>New scheduled tasks</Header>
+        <SubText>
+          Schedule all the tasks you need to perform.
+          We have several patterns avaiable, or if you prefer
+          to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
+        </SubText>
 
-          />
+        <Input
+          type='text'
+          variant='outlined'
+          name='command'
+          label='Command'
+          value={command}
+          onChange={event => setCommand(event.target.value)}
+          placeholder='echo devopness rocks! '
 
-          <Select
-            label='User'
-            value={userOptions[0]}
-            onChange={user => setUser(user)}
+        />
 
-            options={userOptions}
-          />
+        <Select
+          label='User'
+          value={userOptions[0]}
+          onChange={user => setUser(user)}
 
-          <Select
-            label='Frequency'
-            value={frequency}
-            onChange={frequency => setFrequency(frequency)}
-            options={frequencyOptions}
-          />
+          options={userOptions}
+        />
 
-          <Select
-            label='Servers'
-            value={serversOptions[0]}
-            options={serversOptions}
-          />
-          <ControlContainer>
+        <Select
+          label='Frequency'
+          value={frequency}
+          onChange={frequency => setFrequency(frequency)}
+          options={frequencyOptions}
+        />
 
-            <Button onClick={onCancel}>
-              CANCEL
-            </Button>
-            <Button type='submit'>
-              SCHEDULED TASK
-            </Button>
+        <Select
+          label='Servers'
+          value={serversOptions[0]}
+          options={serversOptions}
+        />
+        <ControlContainer>
 
-          </ControlContainer>
+          <Button onClick={onCancel}>
+            CANCEL
+          </Button>
+          <Button type='submit'>
+            SCHEDULED TASK
+          </Button>
 
-        </Form>
-      </FormContainer>
+        </ControlContainer>
 
-    </Container>
+      </form>
+    </FormLayout>
 
   )
 }
