@@ -17,7 +17,7 @@ export default (state = initialState, action) => {
   switch (action.type) {
     case actions.ADD_PROCESS:
     case actions.DELETE_PROCESS:
-    case actions.FETCH_PROCESSES:
+    case actions.FETCH_PROCESSES_BY_PROJECT_ID:
       return {
         processes: {
           ...state.processes,
@@ -26,7 +26,7 @@ export default (state = initialState, action) => {
       }
 
     case actions.ADD_PROCESS_ERROR:
-    case actions.FETCH_PROCESSES_ERROR:
+    case actions.FETCH_PROCESSES_BY_PROJECT_ID_ERROR:
     case actions.DELETE_PROCESS_ERROR:
       return {
         processes: {
@@ -36,7 +36,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.FETCH_PROCESS_DONE:
+    case actions.FETCH_PROCESSES_BY_PROJECT_ID_DONE:
       return {
         processes: {
           ...state.processes,

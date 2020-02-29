@@ -3,9 +3,9 @@ import { createAction } from 'app/helpers/redux'
 const duckNamePrefix = 'PROCESSES'
 
 // Redux Types
-export const FETCH_PROCESSES = `${duckNamePrefix}/FETCH_PROCESSES`
-export const FETCH_PROCESSES_DONE = `${duckNamePrefix}/FETCH_PROCESSES_DONE`
-export const FETCH_PROCESSES_ERROR = `${duckNamePrefix}/FETCH_PROCESSES_ERROR`
+export const FETCH_PROCESSES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_PROCESSES_BY_PROJECT_ID`
+export const FETCH_PROCESSES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_PROCESSES_BY_PROJECT_ID_DONE`
+export const FETCH_PROCESSES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_PROCESSES_BY_PROJECT_ID_ERROR`
 
 export const ADD_PROCESS = `${duckNamePrefix}/ADD_PROCESSES`
 export const ADD_PROCESS_DONE = `${duckNamePrefix}/ADD_PROCESS_DONE`
@@ -19,9 +19,9 @@ export const RESET_PROCESSES_ERROR = `${duckNamePrefix}/RESET_PROCESSES_ERROR`
 export const RESET_PROCESSES_SUCCESS = `${duckNamePrefix}/RESET_PROCESSES_SUCCESS`
 
 // Redux Actions (format: { type, payload })
-export const fetchSSHKeys = createAction(FETCH_PROCESSES)
-export const fetchSSHKeysDone = createAction(FETCH_PROCESSES_DONE)
-export const fetchSSHKeysError = createAction(FETCH_PROCESSES_ERROR)
+export const fetchProcessesByProjectId = createAction(FETCH_PROCESSES_BY_PROJECT_ID)
+export const fetchProcessesByProjectIdDone = createAction(FETCH_PROCESSES_BY_PROJECT_ID_DONE)
+export const fetchProcessesByProjectIdError = createAction(FETCH_PROCESSES_BY_PROJECT_ID_ERROR)
 
 export const addProcess = createAction(ADD_PROCESS)
 export const addProcessDone = createAction(ADD_PROCESS_DONE)

@@ -19,13 +19,13 @@ import {
   deleteProcessError,
 
   // Types
-  FETCH_PROCESSES,
   ADD_PROCESS,
   DELETE_PROCESS,
+  FETCH_PROCESSES_BY_PROJECT_ID,
 } from './constants'
 
 export const fetchProcesses = action$ => action$.pipe(
-  ofType(FETCH_PROCESSES),
+  ofType(FETCH_PROCESSES_BY_PROJECT_ID),
   tap(console.log),
   mergeMap(action =>
     api.fetchProcess(
