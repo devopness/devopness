@@ -11,27 +11,27 @@ import api from 'app/helpers/api'
 
 import {
   // Actions
-  fetchTasksDone,
-  fetchTasksError,
+  fetchTasksByProjectIdDone,
+  fetchTasksByProjectIdError,
   addTasksDone,
   addTasksError,
   deleteTasksDone,
   deleteTasksError,
 
   // Types
-  FETCH_TASKS,
+  FETCH_TASKS_BY_PROJECT_ID,
   ADD_TASKS,
   DELETE_TASKS,
 } from './constants'
 
-export const fetchTasks = action$ => action$.pipe(
-  ofType(FETCH_TASKS),
+export const fetchTasksByProjectId = action$ => action$.pipe(
+  ofType(FETCH_TASKS_BY_PROJECT_ID),
   tap(console.log),
   mergeMap(action =>
-    api.fetchTasks(
+    api.fetchTasksByProjectId(
       action.payload.projectId,
-      fetchTasksDone,
-      fetchTasksError,
+      fetchTasksByProjectIdDone,
+      fetchTasksByProjectIdError,
     )),
 )
 
@@ -52,7 +52,6 @@ export const deleteTasks = action$ => action$.pipe(
   tap(console.log),
   mergeMap(action =>
     api.deleteTasks(
-      action.payload.projectId,
       action.payload.keyId,
       () => deleteTasksDone(action.payload.keyId),
       deleteTasksError,
@@ -60,7 +59,7 @@ export const deleteTasks = action$ => action$.pipe(
 )
 
 export default combineEpics(
-  fetchTasks,
+  fetchTasksByProjectId,
   addTasks,
   deleteTasks,
 )

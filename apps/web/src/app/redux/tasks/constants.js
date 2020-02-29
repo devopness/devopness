@@ -3,9 +3,9 @@ import { createAction } from 'app/helpers/redux'
 const duckNamePrefix = 'TASKS'
 
 // Redux Types
-export const FETCH_TASKS = `${duckNamePrefix}/FETCH_TASKS`
-export const FETCH_TASKS_DONE = `${duckNamePrefix}/FETCH_TASKS_DONE`
-export const FETCH_TASKS_ERROR = `${duckNamePrefix}/FETCH_TASKS_ERROR`
+export const FETCH_TASKS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_TASKS_BY_PROJECT_ID`
+export const FETCH_TASKS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_TASKS_BY_PROJECT_ID_DONE`
+export const FETCH_TASKS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_TASKS_BY_PROJECT_ID_ERROR`
 
 export const ADD_TASKS = `${duckNamePrefix}/ADD_TASKS`
 export const ADD_TASKS_DONE = `${duckNamePrefix}/ADD_TASKS_DONE`
@@ -19,9 +19,9 @@ export const RESET_TASKS_ERROR = `${duckNamePrefix}/RESET_TASKS_ERROR`
 export const RESET_TASKS_SUCCESS = `${duckNamePrefix}/RESET_TASKS_SUCCESS`
 
 // Redux Actions (format: { type, payload })
-export const fetchTasks = createAction(FETCH_TASKS)
-export const fetchTasksDone = createAction(FETCH_TASKS_DONE)
-export const fetchTasksError = createAction(FETCH_TASKS_ERROR)
+export const fetchTasksByProjectId = createAction(FETCH_TASKS_BY_PROJECT_ID)
+export const fetchTasksByProjectIdDone = createAction(FETCH_TASKS_BY_PROJECT_ID_DONE)
+export const fetchTasksByProjectIdError = createAction(FETCH_TASKS_BY_PROJECT_ID_ERROR)
 
 export const addTasks = createAction(ADD_TASKS)
 export const addTasksDone = createAction(ADD_TASKS_DONE)

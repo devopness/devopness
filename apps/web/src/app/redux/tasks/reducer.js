@@ -16,7 +16,7 @@ export const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.ADD_TASKS:
-    case actions.FETCH_TASKS:
+    case actions.FETCH_TASKS_BY_PROJECT_ID:
     case actions.DELETE_TASKS:
       return {
         tasks: {
@@ -26,7 +26,7 @@ export default (state = initialState, action) => {
       }
 
     case actions.ADD_TASKS_ERROR:
-    case actions.FETCH_TASKS_ERROR:
+    case actions.FETCH_TASKS_BY_PROJECT_ID_ERROR:
     case actions.DELETE_TASKS_ERROR:
       return {
         tasks: {
@@ -36,7 +36,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.FETCH_TASKS_DONE:
+    case actions.FETCH_TASKS_BY_PROJECT_ID_DONE:
       return {
         tasks: {
           ...state.tasks,

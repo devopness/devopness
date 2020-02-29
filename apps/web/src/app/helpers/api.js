@@ -97,7 +97,7 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-  fetchTasks: (projectId, ...others) => apiRequest(
+  fetchTasksByProjectId: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/tasks`,
     {},
     ...others
@@ -107,7 +107,7 @@ export default {
     { method: 'POST', body },
     ...others
   ),
-  deleteTasks: (projectId, keyId, ...others) => apiRequest(
+  deleteTasks: (keyId, ...others) => apiRequest(
     `/tasks/${keyId}`,
     { method: 'DELETE' },
     ...others

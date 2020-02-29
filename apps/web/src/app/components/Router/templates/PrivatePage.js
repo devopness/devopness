@@ -60,7 +60,7 @@ const PrivatePage = ({
       provider && code && profile.linkSocialProvider(provider, code)
       servers.fetchServersByProjectId(projects.openedProject.id)
       projects.fetchApplicationsList(projects.openedProject.id)
-      tasks.fetchTasks(projects.openedProject.id)
+      tasks.fetchTasksByProjectId(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
 
