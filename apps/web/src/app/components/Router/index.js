@@ -63,8 +63,9 @@ const Router = () => {
             <ProjectsWrapper path='tasks' components={Tasks} />
             <ProjectsWrapper path='tasks/new' components={NewTask} />
 
-            <ProjectsWrapper path='applications' components={Applications} />
             <ProjectsWrapper path='processes' components={Processes} />
+
+            <ProjectsWrapper path='applications' components={Applications} />
 
           </BaseWrapper>
         </BaseWrapper>
