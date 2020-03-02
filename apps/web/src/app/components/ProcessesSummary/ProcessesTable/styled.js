@@ -14,7 +14,6 @@ export const Container = styled.div`
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('background')};
   padding: 3em;
-  margin: 4em auto;
 `
 
 export const Image = styled.img`
