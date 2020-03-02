@@ -31,11 +31,8 @@ const PrivatePage = ({
   const deployments = useDeployments()
   const actions = useActions()
   const servers = useServers()
-<<<<<<< HEAD
   const tasks = useTasks()
-=======
   const processes = useProcesses()
->>>>>>> FIX: update call for fetchProcessesById
 
   if (!isLogged) {
     navigate(authPath)
@@ -66,11 +63,8 @@ const PrivatePage = ({
       provider && code && profile.linkSocialProvider(provider, code)
       servers.fetchServersByProjectId(projects.openedProject.id)
       projects.fetchApplicationsList(projects.openedProject.id)
-<<<<<<< HEAD
       tasks.fetchTasksByProjectId(projects.openedProject.id)
-=======
       processes.fetchProcessesByProjectId(projects.openedProject.id)
->>>>>>> FIX: update call for fetchProcessesById
     }
   }, [projects.openedProject.id])
 
