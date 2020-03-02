@@ -9,8 +9,8 @@ import { Table, Button, Container } from './styled'
 
 const columns = [
   { id: 'command', name: 'Command' },
-  { id: 'directory', name: 'Directory' },
-  { id: 'process', name: 'Process' },
+  { id: 'working_directory', name: 'Directory' },
+  { id: 'process_count', name: 'Process' },
   { id: 'run_as_user', name: 'User' },
   { id: 'servers', name: 'Servers' },
   { id: 'actions', name: 'Actions' },
@@ -52,9 +52,9 @@ const ProcessesTable = ({
       >
         <Column columnId='command' size={2} />
 
-        <Column columnId='directory' size={4} />
+        <Column columnId='working_directory' size={4} />
 
-        <Column columnId='process' size={2} />
+        <Column columnId='process_count' size={2} />
 
         <Column columnId='run_as_user' size={2} />
 

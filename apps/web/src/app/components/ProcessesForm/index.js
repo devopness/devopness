@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import * as Yup from 'yup'
 import { withFormik } from 'formik'
 
 import { navigate } from '@reach/router'
@@ -13,7 +12,8 @@ import FormLayout from 'app/components/core/FormLayout'
 
 import {
   propsToValues,
-  REQUIRED,
+  hasError,
+  isSubmitDisabled,
 } from 'app/helpers/forms'
 
 import { useWrappers } from 'app/helpers/redux'
@@ -34,7 +34,7 @@ const ProcessesForm = (props) => {
     ev.preventDefault()
     addProcess({
       'command': command,
-      'name': 'name',
+      'name': name,
       'run_as_user': user.value,
       'process_count': 1,
       'auto_generated': false,
@@ -81,8 +81,9 @@ const ProcessesForm = (props) => {
     },
   ]
 
-  const [command, setCommand] = useState('')
-  const [directory, setdirectory] = useState('')
+  const [command, setCommand] = useState()
+  const [name, setName] = useState()
+  const [directory, setdirectory] = useState()
   const [user, setUser] = useState(userOptions[0])
 
   return (
@@ -101,9 +102,22 @@ const ProcessesForm = (props) => {
         <Input
           type='text'
           variant='outlined'
+          name='name'
+          label='Process Name'
+          value={name}
+          hasError={hasError(props, 'name')}
+          onChange={event => setName(event.target.value)}
+          placeholder='Name your process'
+
+        />
+
+        <Input
+          type='text'
+          variant='outlined'
           name='command'
           label='Command'
           value={command}
+          hasError={hasError(props, 'command')}
           onChange={event => setCommand(event.target.value)}
           placeholder='php artisan horizon'
 
@@ -120,8 +134,9 @@ const ProcessesForm = (props) => {
           type='text'
           variant='outlined'
           name='directory'
-          label='Directory (Optional)'
+          label='Directory'
           value={directory}
+          hasError={hasError(props, 'directory')}
           onChange={event => setdirectory(event.target.value)}
           placeholder='/app'
 
@@ -143,7 +158,7 @@ const ProcessesForm = (props) => {
           <Button onClick={onCancel}>
             CANCEL
           </Button>
-          <Button type='submit'>
+          <Button type='submit' disabled={isSubmitDisabled(props)}>
             CONFIRM
           </Button>
 
@@ -155,21 +170,16 @@ const ProcessesForm = (props) => {
   )
 }
 
-const validationSchema = Yup.object()
-  .shape({
-    command: Yup.string().required(REQUIRED),
-  })
-
 const mapPropsToValues = propsToValues
   .fromInitialState({
-    command: '',
     directory: '',
+    command: '',
+    name: '',
   })
 
 export default useWrappers(
   withFormik({
     enableReinitialize: true,
-    validationSchema,
     mapPropsToValues,
   }),
 )(ProcessesForm)
