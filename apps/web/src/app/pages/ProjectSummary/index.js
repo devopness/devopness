@@ -4,6 +4,7 @@ import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useProcesses } from 'app/redux/processes'
 
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
@@ -28,6 +29,7 @@ const ProjectSummary = () => {
   const { serversList } = useServers()
   const { tasks } = useTasks()
   const { sshKeys } = useSSHKeys()
+  const { processes } = useProcesses()
 
   const {
     openedProject,
@@ -79,6 +81,12 @@ const ProjectSummary = () => {
       sshKeys.data.length > 0
       ? [{ label: 'SSH Keys', count: sshKeys.data.length }] : []
 
+  const getProcessesCounter = () =>
+    processes &&
+      processes.data &&
+      processes.data.length > 0
+      ? [{ label: 'Background Processes', count: processes.data.length }] : []
+
   const schema = [
     {
       type: 'machines',
@@ -116,7 +124,9 @@ const ProjectSummary = () => {
     {
       type: 'Daemons',
       label: 'Background process',
-      counterTypes: []
+      pathRight: `${location.pathname}/processes`,
+      pathLeft: `${location.pathname}/processes/new`,
+      counterTypes: getProcessesCounter()
     },
   ]
 

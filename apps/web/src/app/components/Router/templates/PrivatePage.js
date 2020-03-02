@@ -8,6 +8,7 @@ import Loader from 'app/components/core/Loader'
 import { useAuth } from 'app/redux/auth'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
+import { useProcesses } from 'app/redux/processes'
 import { useServers } from 'app/redux/servers'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
@@ -31,6 +32,7 @@ const PrivatePage = ({
   const actions = useActions()
   const servers = useServers()
   const tasks = useTasks()
+  const processes = useProcesses()
 
   if (!isLogged) {
     navigate(authPath)
@@ -62,6 +64,7 @@ const PrivatePage = ({
       servers.fetchServersByProjectId(projects.openedProject.id)
       projects.fetchApplicationsList(projects.openedProject.id)
       tasks.fetchTasksByProjectId(projects.openedProject.id)
+      processes.fetchProcessesByProjectId(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
 
@@ -87,7 +90,8 @@ const PrivatePage = ({
     profile.profile.loading ||
     (projects.openedProject.id && projects.loading.projectApplication) ||
     servers.serversList.loading ||
-    projects.loading.projectApplication
+    projects.loading.projectApplication ||
+    processes.loading
   )
 
   if (isLoading) {

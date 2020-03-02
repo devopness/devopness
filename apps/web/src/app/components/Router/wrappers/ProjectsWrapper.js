@@ -19,12 +19,12 @@ const ProjectsWrapper = ({ children, components }) => {
     }
   }, [])
 
-  return (
-    <div>
-      {children ? null : <Components path='/' />}
-      {children}
-    </div>
-  )
+  if (!children) {
+    return (
+      <Components path='/' />
+    )
+  }
+  return children
 }
 
 ProjectsWrapper.propTypes = {

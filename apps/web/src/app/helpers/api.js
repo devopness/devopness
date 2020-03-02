@@ -169,7 +169,7 @@ export default {
     {},
     ...others
   ),
-  addProcesses: (projectId, body, ...others) => apiRequest(
+  addProcess: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/processes`,
     { method: 'POST', body },
     ...others

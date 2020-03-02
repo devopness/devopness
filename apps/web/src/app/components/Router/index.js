@@ -3,16 +3,16 @@ import { useAuth } from 'app/redux/auth'
 import React, { useMemo } from 'react'
 
 import { Router as ReachRouter, navigate } from '@reach/router'
-import Loader from 'app/components/core/Loader'
 
 import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
+import SSHKeys from 'app/pages/SSHKeys'
+import AddServer from 'app/pages/NewServer'
+import Processes from 'app/pages/Processes'
+import NewProcess from 'app/pages/NewProcess'
+import NewProject from 'app/pages/NewProject'
 import Onboarding from 'app/pages/Onboarding'
 import ProjectsPage from 'app/pages/Projects'
-import NewProject from 'app/pages/NewProject'
-import AddServer from 'app/pages/NewServer'
-import ProjectSummaryPage from 'app/pages/ProjectSummary'
-import SSHKeys from 'app/pages/SSHKeys'
 import Applications from 'app/pages/Applications'
 import Tasks from 'app/pages/Tasks'
 import NewTask from 'app/pages/NewTask'
@@ -21,6 +21,9 @@ import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 
 import ServerSummary from 'app/pages/ServerSummary'
+import ProjectSummaryPage from 'app/pages/ProjectSummary'
+
+import Loader from 'app/components/core/Loader'
 
 import PrivatePage from './templates/PrivatePage'
 
@@ -60,6 +63,9 @@ const Router = () => {
 
             <ProjectsWrapper path='tasks' components={Tasks} />
             <ProjectsWrapper path='tasks/new' components={NewTask} />
+
+            <ProjectsWrapper path='processes' components={Processes} />
+            <ProjectsWrapper path='processes/new' components={NewProcess} />
 
             <ProjectsWrapper path='applications' components={Applications} />
 

@@ -7,7 +7,7 @@
   "author": "Marco Antônio <ma.souza.junior@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "prestart": "yarn",
+    "prestart": "yarn && rm -rf .cache",
     "start": "parcel src/assets/index.pug -p 9000 -d public --open",
     "build": "NODE_ENV=production parcel build src/assets/index.pug -d public --no-source-maps",
     "serve": "serve -s ./public",

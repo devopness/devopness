@@ -13,8 +13,8 @@ import {
   // Actions
   addProcessDone,
   addProcessError,
-  fetchProcessesDone,
-  fetchProcessesError,
+  fetchProcessesByProjectIdDone,
+  fetchProcessesByProjectIdError,
   deleteProcessDone,
   deleteProcessError,
 
@@ -28,10 +28,10 @@ export const fetchProcesses = action$ => action$.pipe(
   ofType(FETCH_PROCESSES_BY_PROJECT_ID),
   tap(console.log),
   mergeMap(action =>
-    api.fetchProcess(
-      action.payload.projectId,
-      fetchProcessesDone,
-      fetchProcessesError,
+    api.fetchProcessesByProjectId(
+      action.payload,
+      fetchProcessesByProjectIdDone,
+      fetchProcessesByProjectIdError,
     )),
 )
 
