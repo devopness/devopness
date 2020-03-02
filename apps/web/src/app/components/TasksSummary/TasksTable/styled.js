@@ -13,7 +13,6 @@ export const Container = styled.div`
   text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('white')};
-  margin: 4em auto;
 `
 
 export const Image = styled.img`
