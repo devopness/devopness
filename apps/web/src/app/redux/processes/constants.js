@@ -31,5 +31,5 @@ export const deleteProcess = createAction(DELETE_PROCESS)
 export const deleteProcessDone = createAction(DELETE_PROCESS_DONE)
 export const deleteProcessError = createAction(DELETE_PROCESS_ERROR)
 
-export const resetSSHKeysError = createAction(RESET_PROCESSES_ERROR)
-export const resetSSHKeysSuccess = createAction(RESET_PROCESSES_SUCCESS)
+export const resetProcessesError = createAction(RESET_PROCESSES_ERROR)
+export const resetProcessesSuccess = createAction(RESET_PROCESSES_SUCCESS)
