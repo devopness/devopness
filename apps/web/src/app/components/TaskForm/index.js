@@ -30,16 +30,12 @@ const TaskForm = (props) => {
   const { addTasks } = useTasks()
   const { openedProject } = useProjects()
 
-  const [frequency, setFrequency] = useState('')
-  const [command, setCommand] = useState('')
-  const [user, setUser] = useState('')
-
   const onSubmit = ev => {
     ev.preventDefault()
     addTasks({
       'command': command,
       'pattern': frequency.value,
-      'run_as_user': user,
+      'run_as_user': user.value,
       'auto_generated': false
     })
     navigate(`/projects/${openedProject.id}/tasks`)
@@ -82,6 +78,10 @@ const TaskForm = (props) => {
       value: '0 0 1 * *'
     },
   ]
+
+  const [frequency, setFrequency] = useState('')
+  const [command, setCommand] = useState('')
+  const [user, setUser] = useState(userOptions[0])
 
   return (
 
@@ -133,7 +133,7 @@ const TaskForm = (props) => {
             CANCEL
           </Button>
           <Button type='submit'>
-            SCHEDULED TASK
+            CONFIRM
           </Button>
 
         </ControlContainer>
