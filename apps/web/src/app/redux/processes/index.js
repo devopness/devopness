@@ -25,7 +25,7 @@ export const useProcesses = () => {
   const actions = { // set actions with dispatch
     addProcess: data => dispatch(actionCreators.addProcess({ data, projectId: openedProject.id })),
     fetchProcessesByProjectId: data => dispatch(actionCreators.fetchProcessesByProjectId(data)),
-    deleteProcesses: processId => dispatch(actionCreators.deleteProcess({ processId })),
+    deleteProcess: processId => dispatch(actionCreators.deleteProcess({ processId })),
     resetProcessesError: data => dispatch(actionCreators.resetProcessesError({ data })),
     resetProcessesSuccess: data => dispatch(actionCreators.resetProcessesSuccess({ data })),
   }
