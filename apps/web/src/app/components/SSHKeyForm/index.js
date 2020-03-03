@@ -12,7 +12,12 @@ import Textarea from 'app/components/core/Textarea'
 import Input from 'app/components/core/Input'
 import FormLayout from 'app/components/core/FormLayout'
 
-import { ControlContainer } from './styled'
+import {
+  Header,
+  SubText,
+  PurpleText,
+  ControlContainer,
+} from './styled'
 
 import {
   propsToValues,
@@ -41,6 +46,11 @@ const Form = (props) => {
 
   return (
     <FormLayout>
+      <Header>New SSH Key</Header>
+      <SubText>
+        Create a new <PurpleText>ssh-key</PurpleText> to be added in your servers!.
+      </SubText>
+
       <form onSubmit={onSubmit}>
         <Input
           hasError={hasError(props, 'name')}
