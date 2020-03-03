@@ -52,8 +52,8 @@ export const deleteSSHKeys = action$ => action$.pipe(
   tap(console.log),
   mergeMap(action =>
     api.deleteSSHKeys(
-      action.payload.keyId,
-      () => deleteSSHKeysDone(action.payload.keyId),
+      action.payload,
+      () => deleteSSHKeysDone(action.payload),
       deleteSSHKeysError,
     )),
 )
