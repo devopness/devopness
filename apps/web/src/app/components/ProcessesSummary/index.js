@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { useProcesses } from 'app/redux/processes'
-import TableLayout from 'app/components/TableLayout'
+import TableLayout from 'app/components/core/TableLayout'
 
 import ProcessesTable from './ProcessesTable'
 
