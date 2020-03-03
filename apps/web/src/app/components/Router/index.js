@@ -73,7 +73,6 @@ const Router = () => {
         </BaseWrapper>
 
         <NewProject path='new-project' />
-        <SSHKeys path='ssh-keys' />
 
         <Page404 default />
       </PrivatePage>
