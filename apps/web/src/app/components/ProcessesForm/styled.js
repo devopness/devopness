@@ -34,3 +34,9 @@ export const ControlContainer = styled.div`
   padding: 42px 0px;
   justify-items:center;
 `
+
+export const Row = styled.div`
+  display:grid;
+  grid-template-columns:1fr 4fr;
+  grid-gap:1em;
+`

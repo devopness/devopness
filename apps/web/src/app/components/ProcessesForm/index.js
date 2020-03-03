@@ -8,6 +8,7 @@ import { useProjects } from 'app/redux/projects'
 
 import Input from 'app/components/core/Input'
 import Select from 'app/components/core/Select'
+import NumberSelect from 'app/components/core/NumberSelect'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
@@ -23,7 +24,8 @@ import {
   SubText,
   PurpleText,
   ControlContainer,
-  Button
+  Button,
+  Row,
 } from './styled'
 
 const ProcessesForm = (props) => {
@@ -36,7 +38,7 @@ const ProcessesForm = (props) => {
       'command': command,
       'name': name,
       'run_as_user': user.value,
-      'process_count': 1,
+      'process_count': processes,
       'auto_generated': false,
       'working_directory': directory,
     })
@@ -53,31 +55,14 @@ const ProcessesForm = (props) => {
     value: 'All Servers'
   }]
 
-  const userOptions = [{
-    label: 'devopness',
-    value: 'devopness'
-  }]
-
-  const processesOptions = [
+  const userOptions = [
     {
-      label: '1',
-      value: '1',
+      label: 'devopness',
+      value: 'devopness'
     },
     {
-      label: '2',
-      value: '2',
-    },
-    {
-      label: '3',
-      value: '3',
-    },
-    {
-      label: '4',
-      value: '4',
-    },
-    {
-      label: '5',
-      value: '5',
+      label: 'root',
+      value: 'root'
     },
   ]
 
@@ -85,6 +70,8 @@ const ProcessesForm = (props) => {
   const [name, setName] = useState()
   const [directory, setdirectory] = useState()
   const [user, setUser] = useState(userOptions[0])
+  const [processes, setProcesses] = useState(0)
+  const hasErrorTest = () => true
 
   return (
 
@@ -120,12 +107,11 @@ const ProcessesForm = (props) => {
           hasError={hasError(props, 'command')}
           onChange={event => setCommand(event.target.value)}
           placeholder='php artisan horizon'
-
         />
 
         <Select
           label='User'
-          value={userOptions[0]}
+          value={user}
           onChange={user => setUser(user)}
           options={userOptions}
         />
@@ -142,17 +128,25 @@ const ProcessesForm = (props) => {
 
         />
 
-        <Select
-          label='Processes'
-          value={processesOptions[0]}
-          options={processesOptions}
-        />
+        <Row>
 
-        <Select
-          label='Servers'
-          value={serversOptions[0]}
-          options={serversOptions}
-        />
+          <NumberSelect
+            value={processes}
+            onChange={setProcesses}
+            min={0}
+            max={99}
+            label='Processes'
+            typing={false}
+            hasError={hasErrorTest()}
+          />
+
+          <Select
+            label='Servers'
+            value={serversOptions[0]}
+            options={serversOptions}
+          />
+
+        </Row>
         <ControlContainer>
 
           <Button onClick={onCancel}>
