@@ -50,7 +50,6 @@ const ProcessesTable = ({
   const handleDialogOpen = (id) =>
     () => {
       const process = data.find(i => i.id === id)
-      console.log(process)
 
       setDeleteItem(process)
       setDialogOpen(true)

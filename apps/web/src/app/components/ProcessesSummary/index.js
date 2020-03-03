@@ -8,7 +8,7 @@ import ProcessesTable from './ProcessesTable'
 const Processes = () => {
   const { processes, deleteProcess } = useProcesses()
 
-  const onDeleteTask = (id) => {
+  const onDeleteProcess = (id) => {
     deleteProcess(id)
   }
 
@@ -18,7 +18,7 @@ const Processes = () => {
         processes &&
 
         <TableLayout>
-          <ProcessesTable data={processes.data} onDelete={onDeleteTask} />
+          <ProcessesTable data={processes.data} onDelete={onDeleteProcess} />
         </TableLayout>
       }
     </div>
