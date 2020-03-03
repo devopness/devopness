@@ -1,0 +1,13 @@
+import React from 'react'
+import SSHKeySummary from 'app/components/SSHKeySummary'
+import TableLayout from 'app/components/core/TableLayout'
+import { Container } from './styled'
+const SSHPage = (props) => (
+  <Container>
+    <TableLayout>
+      <SSHKeySummary />
+    </TableLayout>
+  </Container>
+)
+
+export default SSHPage
