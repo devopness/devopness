@@ -92,8 +92,8 @@ export default {
     { method: 'POST', body },
     ...others
   ),
-  deleteSSHKeys: (projectId, keyId, ...others) => apiRequest(
-    `/projects/${projectId}/ssh-keys/${keyId}`,
+  deleteSSHKeys: (keyId, ...others) => apiRequest(
+    `/ssh-keys/${keyId}`,
     { method: 'DELETE' },
     ...others
   ),
