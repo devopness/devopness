@@ -50,9 +50,9 @@ const SSHKeysTable = ({
           data={data}
           columns={columns}
         >
-          <Column columnId='name' size={5} />
+          <Column columnId='name' size={2} />
 
-          <Column columnId='fingerprint' size={5} />
+          <Column columnId='fingerprint' size={8} />
 
           <Column columnId='actions' size={2}>
             {(actions, id) => (
