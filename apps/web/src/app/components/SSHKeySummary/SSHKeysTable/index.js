@@ -9,6 +9,7 @@ import { Table, Button } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name key' },
+  { id: 'fingerprint', name: 'Fingerprint' },
   { id: 'actions', name: 'Actions' },
 ]
 
@@ -48,7 +49,9 @@ const SSHKeysTable = ({
         data={data}
         columns={columns}
       >
-        <Column columnId='name' size={10} />
+        <Column columnId='name' size={5} />
+
+        <Column columnId='fingerprint' size={5} />
 
         <Column columnId='actions' size={2}>
           {(actions, id) => (
