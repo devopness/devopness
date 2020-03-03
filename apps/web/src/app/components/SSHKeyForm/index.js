@@ -2,10 +2,22 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import * as Yup from 'yup'
 import { withFormik } from 'formik'
+import { navigate } from '@reach/router'
+
+import { useProjects } from 'app/redux/projects'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
 import Input from 'app/components/core/Input'
+import FormLayout from 'app/components/core/FormLayout'
+
+import {
+  Header,
+  SubText,
+  PurpleText,
+  ControlContainer,
+} from './styled'
 
 import {
   propsToValues,
@@ -15,18 +27,30 @@ import {
 } from 'app/helpers/forms'
 import { useWrappers } from 'app/helpers/redux'
 
-import { FormContainer } from './styled'
-
 const Form = (props) => {
-  const { onSetData, resetForm, values, isSubmitting } = props
+  const { openedProject } = useProjects()
+
+  const { resetForm, values, isSubmitting } = props
+  const { addSSHKeys } = useSSHKeys()
+
   const onSubmit = ev => {
     ev.preventDefault()
     onSetData(values)
     resetForm()
+    navigate(`/projects/${openedProject.id}/ssh-keys`)
+  }
+
+  const onSetData = (value) => {
+    addSSHKeys(value)
   }
 
   return (
-    <FormContainer>
+    <FormLayout>
+      <Header>New SSH Key</Header>
+      <SubText>
+        Create a new <PurpleText>ssh-key</PurpleText> to be added in your servers!.
+      </SubText>
+
       <form onSubmit={onSubmit}>
         <Input
           hasError={hasError(props, 'name')}
@@ -43,18 +67,20 @@ const Form = (props) => {
           rows='10'
         />
 
-        <Button type='submit' disable={isSubmitting}>
-          Add key
-        </Button>
+        <ControlContainer>
+          <Button type='submit' disable={isSubmitting}>
+            Add key
+          </Button>
+        </ControlContainer>
+
       </form>
-    </FormContainer>
+    </FormLayout>
   )
 }
 
 Form.propTypes = {
   values: PropTypes.object,
   isSubmitting: PropTypes.bool,
-  onSetData: PropTypes.func,
   resetForm: PropTypes.func,
 }
 

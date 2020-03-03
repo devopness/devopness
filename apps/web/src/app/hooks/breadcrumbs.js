@@ -47,6 +47,12 @@ const breadCrumbs = () => {
         link: `/projects/${openedProject.id}/processes`,
       })
     }
+    if (location.pathname.includes('ssh-keys')) {
+      breadCrumbsList.push({
+        label: 'ssh-keys',
+        link: `/projects/${openedProject.id}/ssh-keys`,
+      })
+    }
 
     setPathList(breadCrumbsList)
   }, [openedProject.name, location.pathname])

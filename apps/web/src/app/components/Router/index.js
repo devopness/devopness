@@ -6,7 +6,6 @@ import { Router as ReachRouter, navigate } from '@reach/router'
 
 import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
-import SSHKeys from 'app/pages/SSHKeys'
 import AddServer from 'app/pages/NewServer'
 import Processes from 'app/pages/Processes'
 import NewProcess from 'app/pages/NewProcess'
@@ -16,6 +15,8 @@ import ProjectsPage from 'app/pages/Projects'
 import Applications from 'app/pages/Applications'
 import Tasks from 'app/pages/Tasks'
 import NewTask from 'app/pages/NewTask'
+import SSHKeySummary from 'app/pages/SSHKeySummary'
+import NewSSHKey from 'app/pages/NewSSHKey'
 
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
@@ -69,11 +70,16 @@ const Router = () => {
 
             <ProjectsWrapper path='applications' components={Applications} />
 
+            <ProjectsWrapper path='applications' components={Applications} />
+            <ProjectsWrapper path='applications' components={Applications} />
+
+            <ProjectsWrapper path='ssh-keys' components={SSHKeySummary} />
+            <ProjectsWrapper path='ssh-keys/new' components={NewSSHKey} />
+
           </BaseWrapper>
         </BaseWrapper>
 
         <NewProject path='new-project' />
-        <SSHKeys path='ssh-keys' />
 
         <Page404 default />
       </PrivatePage>

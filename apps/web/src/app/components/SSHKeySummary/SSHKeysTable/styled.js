@@ -8,13 +8,12 @@ import { getColor } from 'app/helpers/theme'
 export const Table = styled(CoreTable)`
   padding:20px;
 `
+
 export const Container = styled.div`
+  border-radius:10px;
   text-align: center;
   border: 1px solid ${getColor('stroke')};
-  background-color: ${getColor('background')};
-  padding: 3em;
-  margin: 4em auto;
-  border-radius: 50%;
+  background-color: ${getColor('white')};
 `
 
 export const Image = styled.img`
