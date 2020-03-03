@@ -52,9 +52,8 @@ export const deleteProcess = action$ => action$.pipe(
   tap(console.log),
   mergeMap(action =>
     api.deleteProcess(
-      action.payload.projectId,
-      action.payload.keyId,
-      () => deleteProcessDone(action.payload.keyId),
+      action.payload,
+      () => deleteProcessDone(action.payload),
       deleteProcessError,
     )),
 )

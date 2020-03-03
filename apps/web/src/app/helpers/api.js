@@ -174,7 +174,7 @@ export default {
     { method: 'POST', body },
     ...others
   ),
-  deleteProcesses: (processId, ...others) => apiRequest(
+  deleteProcess: (processId, ...others) => apiRequest(
     `/processes/${processId}`,
     { method: 'DELETE' },
     ...others
