@@ -5,7 +5,7 @@ import { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
 
 import DeleteDialog from 'app/components/core/DeleteDialog'
-import { Table, Button } from './styled'
+import { Table, Button, Container } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name key' },
@@ -43,34 +43,36 @@ const SSHKeysTable = ({
         handleClose={handleClose}
       />
 
-      <Table
-        {...rest}
-        lastOnRight
-        data={data}
-        columns={columns}
-      >
-        <Column columnId='name' size={5} />
+      <Container>
+        <Table
+          {...rest}
+          lastOnRight
+          data={data}
+          columns={columns}
+        >
+          <Column columnId='name' size={5} />
 
-        <Column columnId='fingerprint' size={5} />
+          <Column columnId='fingerprint' size={5} />
 
-        <Column columnId='actions' size={2}>
-          {(actions, id) => (
-            actions
-              ? <Loader variant='circle' />
-              : <Button
-                small
-                borderOpacity={0.8}
-                key={id}
-                color={actions ? '' : 'error'}
-                background={actions ? '' : 'white'}
-                variant={actions ? 'contained' : 'outlined'}
-                onClick={!actions && handleDialogOpen(id)}
-              >
-                Delete
-              </Button>
-          )}
-        </Column>
-      </Table>
+          <Column columnId='actions' size={2}>
+            {(actions, id) => (
+              actions
+                ? <Loader variant='circle' />
+                : <Button
+                  small
+                  borderOpacity={0.8}
+                  key={id}
+                  color={actions ? '' : 'error'}
+                  background={actions ? '' : 'white'}
+                  variant={actions ? 'contained' : 'outlined'}
+                  onClick={!actions && handleDialogOpen(id)}
+                >
+                  Delete
+                </Button>
+            )}
+          </Column>
+        </Table>
+      </Container>
     </>
   )
 }
