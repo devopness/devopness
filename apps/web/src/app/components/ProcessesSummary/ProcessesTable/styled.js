@@ -11,9 +11,9 @@ export const Table = styled(CoreTable)`
 `
 export const Container = styled.div`
   text-align: center;
+  border-radius:10px;
   border: 1px solid ${getColor('stroke')};
-  background-color: ${getColor('background')};
-  padding: 3em;
+  background-color: ${getColor('white')};
 `
 
 export const Image = styled.img`
