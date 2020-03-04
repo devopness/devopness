@@ -1,0 +1,35 @@
+import { createAction } from 'app/helpers/redux'
+
+const duckNamePrefix = 'APPLICATIONS'
+
+// Redux Types
+export const FETCH_APPLICATIONS = `${duckNamePrefix}/FETCH_APPLICATIONS`
+export const FETCH_APPLICATIONS_DONE = `${duckNamePrefix}/FETCH_APPLICATIONS_DONE`
+export const FETCH_APPLICATIONS_ERROR = `${duckNamePrefix}/FETCH_APPLICATIONS_ERROR`
+
+export const UPSERT_APPLICATION = `${duckNamePrefix}/UPSERT_APPLICATION`
+export const UPSERT_APPLICATION_DONE = `${duckNamePrefix}/UPSERT_APPLICATION_DONE`
+export const UPSERT_APPLICATION_ERROR = `${duckNamePrefix}/UPSERT_APPLICATION_ERROR`
+
+export const DELETE_APPLICATIONS = `${duckNamePrefix}/DELETE_APPLICATIONS`
+export const DELETE_APPLICATIONS_DONE = `${duckNamePrefix}/DELETE_APPLICATIONS_DONE`
+export const DELETE_APPLICATIONS_ERROR = `${duckNamePrefix}/DELETE_APPLICATIONS_ERROR`
+
+export const RESET_APPLICATIONS_ERROR = `${duckNamePrefix}/RESET_APPLICATIONS_ERROR`
+export const RESET_APPLICATIONS_SUCCESS = `${duckNamePrefix}/RESET_APPLICATIONS_SUCCESS`
+
+// Redux Actions (format: { type, payload })
+export const fetchApplications = createAction(FETCH_APPLICATIONS)
+export const fetchApplicationsDone = createAction(FETCH_APPLICATIONS_DONE)
+export const fetchApplicationsError = createAction(FETCH_APPLICATIONS_ERROR)
+
+export const upsertApplication = createAction(UPSERT_APPLICATION)
+export const upsertApplicationDone = createAction(UPSERT_APPLICATION_DONE)
+export const upsertApplicationError = createAction(UPSERT_APPLICATION_ERROR)
+
+export const deleteApplications = createAction(DELETE_APPLICATIONS)
+export const deleteApplicationsDone = createAction(DELETE_APPLICATIONS_DONE)
+export const deleteApplicationsError = createAction(DELETE_APPLICATIONS_ERROR)
+
+export const resetApplicationsError = createAction(RESET_APPLICATIONS_ERROR)
+export const resetApplicationsSuccess = createAction(RESET_APPLICATIONS_SUCCESS)

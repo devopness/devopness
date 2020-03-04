@@ -5,10 +5,8 @@ import { useNotificationWithEffect } from 'app/hooks/notification'
 import {
   changeCurrentProject,
   fetchProjectsList,
-  fetchApplicationsList,
   upsertProject,
   selectProject,
-  upsertApplication,
   setRequestErrors,
   resetCurrentProject,
   resetProjects
@@ -38,8 +36,6 @@ export const useProjects = () => {
       dispatch(upsertProject(data))
       dispatch(fetchProjectsList(data))
     },
-    fetchApplicationsList: data => dispatch(fetchApplicationsList(data)),
-    upsertApplication: data => dispatch(upsertApplication(data)),
     setRequestErrors: data => dispatch(setRequestErrors(data)),
     selectProject: data => dispatch(selectProject(data)),
     resetProjects: () => dispatch(resetProjects()),
