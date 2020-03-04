@@ -3,10 +3,10 @@ import PropTypes from 'prop-types'
 
 import { useServers } from 'app/redux/servers'
 
-import CommandView from '../CommandView'
+import CommandView from './CommandView'
 
-import { Loader, Header } from '../styled'
-import { WaitDeployItem, Step } from '../../styled'
+import { Loader, Header } from './styled'
+import { WaitDeployItem, Step } from '../styled'
 
 const CodeView = (props) => {
   const {
