@@ -99,7 +99,7 @@ const ProjectSummary = () => {
       type: 'Apps',
       label: 'Applications',
       pathRight: `${location.pathname}/applications`,
-      pathLeft: `${location.pathname}/applications`,
+      pathLeft: `${location.pathname}/applications/new`,
       counterTypes: getApplicationsCounter()
     },
     {

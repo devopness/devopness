@@ -17,6 +17,7 @@ import Tasks from 'app/pages/Tasks'
 import NewTask from 'app/pages/NewTask'
 import SSHKeySummary from 'app/pages/SSHKeySummary'
 import NewSSHKey from 'app/pages/NewSSHKey'
+import NewApp from 'app/pages/NewApp'
 
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
@@ -69,6 +70,7 @@ const Router = () => {
             <ProjectsWrapper path='processes/new' components={NewProcess} />
 
             <ProjectsWrapper path='applications' components={Applications} />
+            <ProjectsWrapper path='applications/new' components={NewApp} />
 
             <ProjectsWrapper path='ssh-keys' components={SSHKeySummary} />
             <ProjectsWrapper path='ssh-keys/new' components={NewSSHKey} />
