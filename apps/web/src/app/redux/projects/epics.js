@@ -13,15 +13,11 @@ import api from 'app/helpers/api'
 import {
   // Actions
   upsertProjectDone,
-  upsertApplicationDone,
   fetchProjectsListDone,
-  fetchApplicationsListDone,
   setRequestErrors,
   // Types
   UPSERT_PROJECT,
   FETCH_PROJECTS_LIST,
-  UPSERT_APPLICATION,
-  FETCH_APPLICATIONS_LIST,
 } from './constants'
 
 export const fetchProjectsList = action$ => action$.pipe(
@@ -46,31 +42,7 @@ export const upsertProject = action$ => action$.pipe(
     ))
 )
 
-export const upsertApplication = action$ => action$.pipe(
-  ofType(UPSERT_APPLICATION),
-  tap(console.log),
-  mergeMap(body =>
-    api.upsertApplication(
-      body.payload,
-      upsertApplicationDone,
-      setRequestErrors,
-    ))
-)
-
-export const fetchApplicationsList = action$ => action$.pipe(
-  ofType(FETCH_APPLICATIONS_LIST),
-  tap(console.log),
-  mergeMap(action =>
-    api.fetchApplicationsList(
-      action.payload,
-      fetchApplicationsListDone,
-      setRequestErrors,
-    ))
-)
-
 export default combineEpics(
   fetchProjectsList,
   upsertProject,
-  upsertApplication,
-  fetchApplicationsList,
 )

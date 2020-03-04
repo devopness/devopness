@@ -97,6 +97,18 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
+
+  upsertApplication: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/applications/${body.id ? body.id : ''}`,
+    { method: body.id ? 'PUT' : 'POST', body },
+    ...others
+  ),
+
+  deleteApplications: (projectId, keyId, ...others) => apiRequest(
+    `/applications/${keyId}`,
+    { method: 'DELETE' },
+    ...others
+  ),
   fetchTasksByProjectId: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/tasks`,
     {},
@@ -153,13 +165,7 @@ export default {
     ...others
   ),
 
-  upsertApplication: (body, ...others) => apiRequest(
-    `/projects/${body.project_id}/applications/${body.id ? body.id : ''}`,
-    { method: body.id ? 'PUT' : 'POST', body },
-    ...others
-  ),
-
-  fetchApplicationsList: (projectId, ...others) => apiRequest(
+  fetchApplications: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/applications`,
     {},
     ...others

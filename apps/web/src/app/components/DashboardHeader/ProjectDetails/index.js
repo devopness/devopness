@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 
 import Logo from 'app/components/core/Logo'
 import { useProjects } from 'app/redux/projects'
+import { useApplications } from 'app/redux/applications'
 import { useServers } from 'app/redux/servers'
 import { useNotifications } from 'app/hooks/notification'
 
@@ -22,10 +23,11 @@ const ProjectDetails = () => {
     openedProject,
     changeCurrentProject,
     upsertProject,
-    upsertApplication,
     errorResponse,
     setRequestErrors,
   } = useProjects()
+
+  const { applications, upsertApplication } = useApplications()
 
   const inputRef = useRef()
   const [modalIsVisible, setModalIsVisible] = useState(false)
@@ -90,7 +92,7 @@ const ProjectDetails = () => {
   useEffect(() => {
     hasTitle &&
       openedProject.id &&
-      !openedProject.applications.length &&
+      !applications.data.length &&
       upsertApplication({
         project_id: openedProject.id,
         name: openedProject.name,

@@ -5,12 +5,9 @@
 import {
   SELECT_PROJECT,
   UPSERT_PROJECT_DONE,
-  UPSERT_APPLICATION_DONE,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECTS_LIST_DONE,
-  FETCH_APPLICATIONS_LIST,
-  FETCH_APPLICATIONS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
   RESET_CURRENT_PROJECT,
@@ -27,7 +24,6 @@ export const initialState = {
     logo_image: null,
     type: 'php-laravel',
     isNameValid: false,
-    applications: null,
   },
   imageCache: {
     name: null,
@@ -137,40 +133,6 @@ export default (state = initialState, action) => {
           isNameValid: true
         },
         projectsList: upsertListItem(action.payload, state),
-      }
-
-    case UPSERT_APPLICATION_DONE:
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          applications: action.payload
-        },
-        loading: {
-          ...state.loading,
-          projectApplication: false
-        }
-      }
-
-    case FETCH_APPLICATIONS_LIST:
-      return {
-        ...state,
-        loading: {
-          ...state.loading,
-          projectApplication: true
-        }
-      }
-    case FETCH_APPLICATIONS_LIST_DONE:
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          applications: action.payload
-        },
-        loading: {
-          ...state.loading,
-          projectApplication: false
-        }
       }
 
     case RESET_PROJECTS:

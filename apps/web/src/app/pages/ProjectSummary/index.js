@@ -5,6 +5,7 @@ import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProcesses } from 'app/redux/processes'
+import { useApplications } from 'app/redux/applications'
 
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
@@ -30,11 +31,10 @@ const ProjectSummary = () => {
   const { tasks } = useTasks()
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
+  const { fetchApplications, applications } = useApplications()
 
   const {
     openedProject,
-    loading,
-    fetchApplicationsList,
   } = useProjects()
 
   const getServerCounterTypes = () => {
@@ -50,8 +50,8 @@ const ProjectSummary = () => {
   const getApplicationsCounter = () => {
     const frameworkCounter = {}
 
-    if (openedProject && openedProject.applications && openedProject.applications.length) {
-      const frameworksList = openedProject.applications
+    if (applications && applications.data && applications.data.length) {
+      const frameworksList = applications.data
         .map(app => app.framework)
 
       for (const framework of frameworksList) {
@@ -132,9 +132,9 @@ const ProjectSummary = () => {
 
   useEffect(() => { // TODO add a listen for all need changes on openenedId
     openedProject.id &&
-      !openedProject.applications &&
-      !loading.projectApplication &&
-      fetchApplicationsList(openedProject.id)
+      !applications.data &&
+      !applications.loading &&
+      fetchApplications(openedProject.id)
   }, [openedProject.id])
 
   return (
