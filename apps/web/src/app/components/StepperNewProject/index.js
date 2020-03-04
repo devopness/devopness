@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 
 import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
 
 import { useProjects } from 'app/redux/projects'
 
-import MultiStepForm from 'app/components/core/MultiStepForm'
+import StepManager from 'app/components/core/MultiStepForm/StepManager'
 
 import ProjectName from './ProjectName'
 import ProjectImage from './ProjectImage'
@@ -17,11 +17,6 @@ const steps = [
 ]
 
 const StepperNewProject = (props) => {
-  const [step, setStep] = useState(0)
-  const [lastVisited, setLastVisited] = useState(0)
-  const hasNext = steps.length - 1 > step
-  const hasPrevious = step > 0
-  const Step = steps[step]
   const {
     openedProject,
     upsertProject,
@@ -37,7 +32,6 @@ const StepperNewProject = (props) => {
 
   const handleSubmit = (values) => {
     addData(values)
-    nextStep()
     upsertProject({ ...openedProject })
   }
 
@@ -50,19 +44,6 @@ const StepperNewProject = (props) => {
     })
   }
 
-  const nextStep = () => hasNext && (
-    setStep(step + 1),
-    setLastVisited(step + 1)
-  )
-
-  const previousStep = () => setStep(
-    hasPrevious ? step - 1 : step
-  )
-
-  const setStepOnCLick = (index, step) => setStep(
-    index <= lastVisited ? index : step
-  )
-
   const addData = newData => {
     changeCurrentProject({
       ...newData,
@@ -73,17 +54,10 @@ const StepperNewProject = (props) => {
   }
 
   return (
-    <MultiStepForm
+    <StepManager
       steps={steps}
-      Step={Step}
-      step={step}
       data={openedProject}
-      hasNext={hasNext}
-      hasPrevious={hasPrevious}
       addData={addData}
-      nextStep={nextStep}
-      previousStep={previousStep}
-      setStepOnCLick={setStepOnCLick}
       handleSubmit={handleSubmit}
       handleImageSubmit={handleImageSubmit}
       currentImage={currentImage}

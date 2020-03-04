@@ -70,9 +70,6 @@ const Router = () => {
 
             <ProjectsWrapper path='applications' components={Applications} />
 
-            <ProjectsWrapper path='applications' components={Applications} />
-            <ProjectsWrapper path='applications' components={Applications} />
-
             <ProjectsWrapper path='ssh-keys' components={SSHKeySummary} />
             <ProjectsWrapper path='ssh-keys/new' components={NewSSHKey} />
 
