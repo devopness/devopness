@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import MultiStepForm from 'app/components/core/MultiStepForm'
@@ -11,7 +11,9 @@ const StepManager = ({ steps, shouldGoLastStep, handleSubmit, ...restProps }) =>
   const hasPrevious = step > 0
   const Step = steps[step]
 
-  if (shouldGoLastStep && shouldGoLastStep()) setStep(lastStep)
+  useEffect(() => {
+    shouldGoLastStep && setStep(lastStep)
+  }, [shouldGoLastStep])
 
   const nextStep = () => hasNext && (
     setStep(step + 1),

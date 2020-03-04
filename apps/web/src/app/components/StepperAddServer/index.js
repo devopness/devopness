@@ -11,12 +11,14 @@ import ServerSpecsStep from './ServerSpecs'
 import ConfirmationStep from './Confirmation'
 import WaitStep from './WaitDeploy'
 import ServerInfoStep from './ServerInfo'
+import CodeViewStep from './CodeView'
 
 const steps = [
   ServerInfoStep,
   SelectProviderStep,
   ServerSpecsStep,
   ConfirmationStep,
+  CodeViewStep,
   WaitStep,
 ]
 
@@ -25,10 +27,6 @@ const StepperContainer = () => {
   const [isClosed, setIsClosed] = useState(true)
   const { fetchServersByProjectId, resetOpenedServer } = useServers()
   const { hasPendingServer } = useActions()
-
-  const shouldGoLastStep = () => (
-    hasPendingServer
-  )
 
   const addData = newData => setData({
     ...data,
@@ -44,7 +42,7 @@ const StepperContainer = () => {
       steps={steps}
       addData={addData}
       handleClose={() => handleDialogClose()}
-      shouldGoLastStep={shouldGoLastStep}
+      shouldGoLastStep={hasPendingServer}
     />
   )
 }
