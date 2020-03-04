@@ -7,14 +7,16 @@ import DialogServerCreated from 'app/components/DialogServerCreated'
 
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
+import { useApplications } from 'app/redux/applications'
 
 import SetupLoaderView from '../SetupLoaderView'
 import { Header, WaitDeployItem, Step } from '../../styled'
 
 const LoaderView = (props) => {
   const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
-  const { openedProject, projectsList, upsertApplication } = useProjects()
+  const { openedProject, projectsList } = useProjects()
   const { getFilteredActionsByResource } = useActions()
+  const { upsertApplication } = useApplications()
 
   const openedServerActions = last(getFilteredActionsByResource('server'))
 

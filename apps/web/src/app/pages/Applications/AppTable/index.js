@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import DeleteDialog from 'app/components/core/DeleteDialog'
-import { useProjects } from 'app/redux/projects'
+import { useApplications } from 'app/redux/applications'
 
 import { Table, Column, Text, Button } from './styled'
 
@@ -17,11 +17,10 @@ const DeploymentsTable = (props) => {
   const [item, setDeleteItem] = useState({})
 
   const {
-    // upsertApplication,
-    openedProject
-  } = useProjects()
+    applications
+  } = useApplications()
 
-  const data = openedProject && openedProject.applications
+  const data = applications && applications.data
 
   const openDeleteDialog = (id) => {
     const currentSelection = data.find(app => app.id === id)
