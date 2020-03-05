@@ -21,12 +21,14 @@ export const SubText = styled.p`
   font-family: inherit;
   margin-bottom: 25px;
 `
+
 export const PurpleText = styled.span`
   text-align: center;
   font-family: inherit;
   margin-bottom: 25px;
   color: ${getColor('primary')};
 `
+
 export const ControlContainer = styled.div`
   display:grid;
   grid-template-columns:1fr 1fr;

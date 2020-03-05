@@ -18,7 +18,7 @@ import NewTask from 'app/pages/NewTask'
 import SSHKeySummary from 'app/pages/SSHKeySummary'
 import NewSSHKey from 'app/pages/NewSSHKey'
 import NewApp from 'app/pages/NewApp'
-
+import Profile from 'app/pages/Profile'
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 
@@ -53,6 +53,7 @@ const Router = () => {
       <PrivatePage path='/' >
         <Onboarding path='onboarding' whiteBg />
         <NewProject path='new-project-onboarding' />
+        <Profile path='profile' />
 
         <BaseWrapper path='projects'>
           <ProjectsPage path='/' />

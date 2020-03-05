@@ -14,7 +14,7 @@ export const Section = styled.div`
 `
 
 export const Table = styled.div`
-  grid-column: span 12;
+  grid-column: span 6;
 `
 
 export const ButtonsContainer = styled.div`
@@ -51,7 +51,7 @@ export const TableContainer = styled.div`
   grid-template-columns: repeat(12, 1fr) ;
   grid-gap: 30px ;
   padding-top:42px;
-
+  position: relative;
 `
 
 export const GridContainer = styled.div`

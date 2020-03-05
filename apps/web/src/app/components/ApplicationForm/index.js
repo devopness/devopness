@@ -4,7 +4,6 @@ import { useProjects } from 'app/redux/projects'
 
 import Stepper from 'app/components/core/Stepper'
 
-import ConnectSourceForm from './ConnectSourceForm'
 import RepositoryForm from './RepositoryForm'
 
 const Component = () => {
@@ -29,12 +28,6 @@ const Component = () => {
   const isInvalidForm = false
 
   const steps = [
-    {
-      component: <ConnectSourceForm />,
-      onConfirm,
-      onCancel,
-      isInvalidForm,
-    },
     {
       component: <RepositoryForm />,
       onConfirm,
