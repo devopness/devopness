@@ -51,7 +51,7 @@ export const TableContainer = styled.div`
   grid-template-columns: repeat(12, 1fr) ;
   grid-gap: 30px ;
   padding-top:42px;
-
+  position: relative;
 `
 
 export const GridContainer = styled.div`

@@ -10,6 +10,7 @@ import { useApplications } from 'app/redux/applications'
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
 import DeploymentsTable from './DeploymentsTable'
+import DeploymentsZeroSate from './DeploymentsNoState'
 
 import editProject from 'assets/images/edit_project_black.svg'
 
@@ -32,6 +33,9 @@ const ProjectSummary = () => {
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
   const { fetchApplications, applications } = useApplications()
+
+  // TODO: Remove when deploy is done
+  const zeroState = true
 
   const {
     openedProject,
@@ -181,7 +185,8 @@ const ProjectSummary = () => {
 
         <TableContainer>
           <Table>
-            <DeploymentsTable />
+            {/* TODO: change to 'deploy' ? : */}
+            { zeroState ? <DeploymentsZeroSate /> : <DeploymentsTable />}
           </Table>
         </TableContainer>
       </Section>
