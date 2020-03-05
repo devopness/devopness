@@ -5,17 +5,9 @@ import NoState from 'app/components/core/ZeroState'
 
 import coloredLogo from 'assets/images/zero_state.svg'
 
-// import { useProfile } from 'app/redux/profile'
-
 const DashboardNoState = () => {
-  // const { selectedRepos, providerLink } = useProfile()
-
   const handleSocialConnection = (value) => {
     navigate(`/profile`)
-    // const shouldOpenGithub = (
-    //   !selectedRepos
-    // )
-    // shouldOpenGithub && location.replace(providerLink)
   }
 
   const noStateMessage = (
