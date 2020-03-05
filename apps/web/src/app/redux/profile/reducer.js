@@ -115,7 +115,7 @@ export default (state = initialState, action) => {
         providers: {
           links: {
             ...state.providers.links,
-            [action.payload.provider]: action.payload.url
+            [action.payload.provider]: action.payload.connect_url
           },
           loading: false,
         }
