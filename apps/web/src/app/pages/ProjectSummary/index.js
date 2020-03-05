@@ -9,7 +9,7 @@ import { useApplications } from 'app/redux/applications'
 
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
-import ProjectsTable from './ProjectsTable'
+import DeploymentsTable from './DeploymentsTable'
 
 import editProject from 'assets/images/edit_project_black.svg'
 
@@ -181,7 +181,7 @@ const ProjectSummary = () => {
 
         <TableContainer>
           <Table>
-            <ProjectsTable />
+            <DeploymentsTable />
           </Table>
         </TableContainer>
       </Section>
