@@ -15,6 +15,7 @@ import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
 import { useTasks } from 'app/redux/tasks'
 import { useApplications } from 'app/redux/applications'
+import { useNotifications } from 'app/hooks/notification'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
 const PrivatePage = ({
@@ -35,23 +36,34 @@ const PrivatePage = ({
   const tasks = useTasks()
   const processes = useProcesses()
   const applications = useApplications()
+  const params = new URLSearchParams(restProps.location.search)
+  const provider = params.get('provider')
+  const code = params.get('code')
+  const error = params.get('error')
 
   if (!isLogged) {
     navigate(authPath)
   }
 
+  const { notifyWarning } = useNotifications()
   const updateResources = () => {
     profile.fetchProfile()
-    // profile.fetchProviders()
-    // profile.fetchRepositories()
     projects.fetchProjectsList()
     !actions.isPooling && actions.startPolling()
     setIsUpdate(true)
+  }
+  const linkToProviderAfeterRedirect = () => {
+    provider && code && profile.linkSocialProvider(provider, code)
+    error && notifyWarning(error)
+    if (provider || code || error) {
+      navigate('/profile')
+    }
   }
 
   !isUpdated && updateResources()
   useEffect(() => {
     updateResources()
+    linkToProviderAfeterRedirect()
     return actions.stopPolling
   }, [])
 
@@ -59,10 +71,6 @@ const PrivatePage = ({
     if (projects.openedProject.id) {
       sshKeys.fetchSSHKeys()
       deployments.fetchDeployments()
-      const params = new URLSearchParams(restProps.location.search)
-      const provider = params.get('provider')
-      const code = params.get('code')
-      provider && code && profile.linkSocialProvider(provider, code)
       servers.fetchServersByProjectId(projects.openedProject.id)
       applications.fetchApplications(projects.openedProject.id)
       tasks.fetchTasksByProjectId(projects.openedProject.id)

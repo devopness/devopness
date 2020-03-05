@@ -25,7 +25,11 @@ export {
 }
 
 // NOTE Increment when more providers are available
-const providers = ['github']
+const providers = [
+  'github',
+  'bitbucket',
+  'gitlab',
+]
 
 // Setup redux hook
 export const useProfile = () => {

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
+import { navigate } from '@reach/router'
+
 import * as Yup from 'yup'
 import { withFormik } from 'formik'
-import { navigate } from '@reach/router'
 
 import { useWrappers } from 'app/helpers/redux'
 import { useProfile } from 'app/redux/profile'
@@ -20,14 +21,14 @@ import {
   Button,
 } from './styled'
 
-const providers = [
-  {
-    label: 'GitLab',
-    value: 'gitlab'
-  },
+const providerOptions = [
   {
     label: 'GitHub',
     value: 'github'
+  },
+  {
+    label: 'GitLab',
+    value: 'gitlab'
   },
   {
     label: 'BitBucket',
@@ -36,11 +37,20 @@ const providers = [
 ]
 
 const ConnectSourceForm = () => {
-  const [provider, setProvider] = useState(providers[0])
-  const { fetchProviders } = useProfile()
+  const [selectedProvider, setSelectedProvider] = useState(providerOptions[0])
+  const { fetchProviders, providers } = useProfile()
+  const avaiableLinks = providers.links
 
-  const onSubmit = ev => console.log(ev)
-  const onCancel = () => navigate(`/projects`)
+  const onSubmit = ev => {
+    ev.preventDefault()
+    const selectedLink = avaiableLinks[selectedProvider.value]
+    selectedLink && window.location.replace(selectedLink)
+  }
+
+  const onCancel = ev => {
+    ev.preventDefault()
+    navigate(`/projects`)
+  }
 
   useEffect(() => {
     fetchProviders()
@@ -57,10 +67,9 @@ const ConnectSourceForm = () => {
 
         <Select
           label='Providers'
-          value={provider}
-          onChange={provider => setProvider(provider)}
-
-          options={providers}
+          value={selectedProvider}
+          onChange={provider => setSelectedProvider(provider)}
+          options={providerOptions}
         />
 
         <Button onClick={onCancel}>
