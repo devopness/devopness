@@ -7,9 +7,7 @@ import get from 'lodash/get'
 import * as actions from './constants'
 
 export const initialState = {
-  providers: {
-    data: null,
-  },
+  providers: null,
   openedProvider: null,
 }
 
@@ -25,10 +23,7 @@ export default (state = initialState, action) => {
 
     case actions.SET_PROVIDERS:
       return {
-        providers: {
-          ...state.providers,
-          data: action.payload
-        }
+        providers: action.payload
       }
 
     default:
