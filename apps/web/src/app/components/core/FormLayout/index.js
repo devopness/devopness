@@ -28,6 +28,8 @@ TaskForm.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.string.isRequired,
     PropTypes.object.isRequired,
+    PropTypes.array.isRequired,
+    PropTypes.node.isRequired,
   ]).isRequired,
 }
 
