@@ -19,6 +19,7 @@ import {
   Header,
   SubText,
   Button,
+  ControlContainer,
 } from './styled'
 
 const providerOptions = [
@@ -71,13 +72,14 @@ const ConnectSourceForm = () => {
           onChange={provider => setSelectedProvider(provider)}
           options={providerOptions}
         />
-
-        <Button onClick={onCancel}>
-          CANCEL
-        </Button>
-        <Button type='submit'>
-          CONFIRM
-        </Button>
+        <ControlContainer>
+          <Button onClick={onCancel}>
+            CANCEL
+          </Button>
+          <Button type='submit'>
+            CONFIRM
+          </Button>
+        </ControlContainer>
       </FormLayout>
     </form>
   )
