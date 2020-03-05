@@ -17,12 +17,14 @@ import * as tasks from './tasks'
 import * as processes from './processes'
 import * as actions from './actions'
 import * as applications from './applications'
+import * as providers from './providers'
 
 import { RESET_STATE } from './constants'
 
 // Initial State
 export const initialState = {
   auth: auth.initialState,
+  providers: providers.initialState,
   projects: projects.initialState,
   servers: servers.initialState,
   profile: profile.initialState,
@@ -37,6 +39,7 @@ export const initialState = {
 // Reducers
 const combinedReducer = combineReducers({
   auth: auth.reducer,
+  providers: providers.reducer,
   projects: projects.reducer,
   servers: servers.reducer,
   profile: profile.reducer,
