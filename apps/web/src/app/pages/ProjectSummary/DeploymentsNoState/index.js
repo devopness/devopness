@@ -1,19 +1,21 @@
 import React from 'react'
+import { navigate } from '@reach/router'
 
 import NoState from 'app/components/core/ZeroState'
 
 import coloredLogo from 'assets/images/zero_state.svg'
 
-import { useProfile } from 'app/redux/profile'
+// import { useProfile } from 'app/redux/profile'
 
 const DashboardNoState = () => {
-  const { selectedRepos, providerLink } = useProfile()
+  // const { selectedRepos, providerLink } = useProfile()
 
-  const handleConnectToGitHub = (value) => {
-    const shouldOpenGithub = (
-      !selectedRepos
-    )
-    shouldOpenGithub && location.replace(providerLink)
+  const handleSocialConnection = (value) => {
+    navigate(`/profile`)
+    // const shouldOpenGithub = (
+    //   !selectedRepos
+    // )
+    // shouldOpenGithub && location.replace(providerLink)
   }
 
   const noStateMessage = (
@@ -26,8 +28,8 @@ const DashboardNoState = () => {
   return (
     <NoState src={coloredLogo}
       text={noStateMessage}
-      buttonText='Connect to a Github'
-      handleClick={handleConnectToGitHub}
+      buttonText='Connect'
+      handleClick={handleSocialConnection}
     />
   )
 }
