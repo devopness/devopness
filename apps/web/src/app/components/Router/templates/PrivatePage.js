@@ -6,6 +6,7 @@ import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
 import Loader from 'app/components/core/Loader'
 
 import { useAuth } from 'app/redux/auth'
+import { useProviders } from 'app/redux/providers'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
@@ -28,6 +29,7 @@ const PrivatePage = ({
   const [isUpdated, setIsUpdate] = useState(false)
   const { isLogged } = useAuth()
   const profile = useProfile()
+  const providers = useProviders()
   const projects = useProjects()
   const sshKeys = useSSHKeys()
   const deployments = useDeployments()
@@ -79,9 +81,13 @@ const PrivatePage = ({
   }, [projects.openedProject.id])
 
   // Update onboarding state when profile data arrives
+  // Set already connected providers to Providers redux
   useEffect(() => {
-    profile.profile.data && profile.profile.data.id &&
+    const profileData = profile.profile.data
+    if (profileData && profileData.id) {
       profile.checkOnboardingFinished()
+      profileData.socialAccounts && providers.setProviders(profileData.socialAccounts)
+    }
   }, [profile.profile.data])
 
   // Update sshKeys list when new keys are added
