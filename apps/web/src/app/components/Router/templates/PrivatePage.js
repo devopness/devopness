@@ -86,7 +86,7 @@ const PrivatePage = ({
     const profileData = profile.profile.data
     if (profileData && profileData.id) {
       profile.checkOnboardingFinished()
-      profileData.socialAccounts && providers.setProviders(profileData.socialAccounts)
+      profileData['social_accounts'] && providers.setProviders(profileData['social_accounts'])
     }
   }, [profile.profile.data])
 
