@@ -22,43 +22,38 @@ export default (state = initialState, action) => {
     case actions.FETCH_APPLICATIONS:
     case actions.DELETE_APPLICATIONS:
       return {
+        ...state,
         applications: {
           ...state.applications,
           loading: true,
         },
-        openedApplication: {
-          ...state.openedApplication
-        }
       }
 
     case actions.UPSERT_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
     case actions.DELETE_APPLICATIONS_ERROR:
       return {
+        ...state,
         applications: {
           ...state.applications,
           error: action.payload,
           loading: false,
         },
-        openedApplication: {
-          ...state.openedApplication
-        }
       }
 
     case actions.FETCH_APPLICATIONS_DONE:
       return {
+        ...state,
         applications: {
           ...state.applications,
           data: action.payload,
           loading: false,
         },
-        openedApplication: {
-          ...state.openedApplication
-        }
       }
 
     case actions.DELETE_APPLICATIONS_DONE:
       return {
+        ...state,
         applications: {
           ...state.applications,
           data: state.applications.data
@@ -66,13 +61,12 @@ export default (state = initialState, action) => {
           loading: false,
           success: 'Key successfully deleted'
         },
-        openedApplication: {
-          ...initialState.openedApplication
-        }
+        openedApplication: initialState.openedApplication
       }
 
     case actions.UPSERT_APPLICATION_DONE:
       return {
+        ...state,
         applications: {
           ...state.applications,
           data: [
@@ -82,39 +76,29 @@ export default (state = initialState, action) => {
           loading: false,
           success: 'Adding new application, please wait',
         },
-        openedApplication: {
-          ...state.openedApplication
-        }
       }
 
     case actions.RESET_APPLICATIONS_ERROR:
       return {
+        ...state,
         applications: {
           ...state.applications,
           error: null,
         },
-        openedApplication: {
-          ...state.openedApplication
-        }
       }
 
     case actions.RESET_APPLICATIONS_SUCCESS:
       return {
+        ...state,
         applications: {
           ...state.applications,
           success: null,
         },
-        openedApplication: {
-          ...state.openedApplication
-        }
       }
 
     case actions.SELECT_APPLICATION:
       return {
-        applications: {
-          ...state.applications,
-          success: null,
-        },
+        ...state,
         openedApplication: {
           ...state.selectApplication,
           ...last(
