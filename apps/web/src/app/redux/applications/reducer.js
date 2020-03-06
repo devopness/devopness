@@ -4,13 +4,16 @@
  */
 import * as actions from './constants'
 
+import last from 'lodash/last'
+
 export const initialState = {
   applications: {
-    data: null,
+    data: [],
     error: null,
     success: null,
     loading: true,
   },
+  openedApplication: null
 }
 
 export default (state = initialState, action) => {
@@ -22,6 +25,9 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           loading: true,
+        },
+        openedApplication: {
+          ...state.openedApplication
         }
       }
 
@@ -33,6 +39,9 @@ export default (state = initialState, action) => {
           ...state.applications,
           error: action.payload,
           loading: false,
+        },
+        openedApplication: {
+          ...state.openedApplication
         }
       }
 
@@ -42,6 +51,9 @@ export default (state = initialState, action) => {
           ...state.applications,
           data: action.payload,
           loading: false,
+        },
+        openedApplication: {
+          ...state.openedApplication
         }
       }
 
@@ -53,6 +65,9 @@ export default (state = initialState, action) => {
             .filter(applications => applications.id !== action.payload),
           loading: false,
           success: 'Key successfully deleted'
+        },
+        openedApplication: {
+          ...initialState.openedApplication
         }
       }
 
@@ -66,6 +81,9 @@ export default (state = initialState, action) => {
           ],
           loading: false,
           success: 'Adding new application, please wait',
+        },
+        openedApplication: {
+          ...state.openedApplication
         }
       }
 
@@ -74,6 +92,9 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           error: null,
+        },
+        openedApplication: {
+          ...state.openedApplication
         }
       }
 
@@ -82,6 +103,27 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           success: null,
+        },
+        openedApplication: {
+          ...state.openedApplication
+        }
+      }
+
+    case actions.SELECT_APPLICATION:
+      return {
+        applications: {
+          ...state.applications,
+          success: null,
+        },
+        openedApplication: {
+          ...state.selectApplication,
+          ...last(
+            state.applications.data
+              .filter(app => {
+                const filteredApp = app.id === parseInt(action.payload)
+                return filteredApp
+              }
+              ))
         }
       }
 

@@ -15,6 +15,8 @@ export const DELETE_APPLICATIONS = `${duckNamePrefix}/DELETE_APPLICATIONS`
 export const DELETE_APPLICATIONS_DONE = `${duckNamePrefix}/DELETE_APPLICATIONS_DONE`
 export const DELETE_APPLICATIONS_ERROR = `${duckNamePrefix}/DELETE_APPLICATIONS_ERROR`
 
+export const SELECT_APPLICATION = `${duckNamePrefix}/SELECT_APPLICATION`
+
 export const RESET_APPLICATIONS_ERROR = `${duckNamePrefix}/RESET_APPLICATIONS_ERROR`
 export const RESET_APPLICATIONS_SUCCESS = `${duckNamePrefix}/RESET_APPLICATIONS_SUCCESS`
 
@@ -30,6 +32,8 @@ export const upsertApplicationError = createAction(UPSERT_APPLICATION_ERROR)
 export const deleteApplications = createAction(DELETE_APPLICATIONS)
 export const deleteApplicationsDone = createAction(DELETE_APPLICATIONS_DONE)
 export const deleteApplicationsError = createAction(DELETE_APPLICATIONS_ERROR)
+
+export const selectApplication = createAction(SELECT_APPLICATION)
 
 export const resetApplicationsError = createAction(RESET_APPLICATIONS_ERROR)
 export const resetApplicationsSuccess = createAction(RESET_APPLICATIONS_SUCCESS)
