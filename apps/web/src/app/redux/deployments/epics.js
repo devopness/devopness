@@ -41,7 +41,7 @@ export const fetchDeploymentsByAppId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_APP_ID),
   mergeMap(action =>
     api.fetchDeploymentsByAppId(
-      action.payload.AppId,
+      action.payload.appId,
       fetchDeploymentsByAppIdDone,
       fetchDeploymentsByAppIdError,
     )),
@@ -70,6 +70,7 @@ export const fetchBranches = action$ => action$.pipe(
 
 export default combineEpics(
   fetchDeploymentsByProjectId,
+  fetchDeploymentsByAppId,
   addDeployment,
   fetchBranches,
 )
