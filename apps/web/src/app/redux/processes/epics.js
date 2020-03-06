@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -26,7 +26,6 @@ import {
 
 export const fetchProcesses = action$ => action$.pipe(
   ofType(FETCH_PROCESSES_BY_PROJECT_ID),
-  tap(console.log),
   mergeMap(action =>
     api.fetchProcessesByProjectId(
       action.payload,
@@ -37,7 +36,6 @@ export const fetchProcesses = action$ => action$.pipe(
 
 export const addProcess = action$ => action$.pipe(
   ofType(ADD_PROCESS),
-  tap(console.log),
   mergeMap(action =>
     api.addProcess(
       action.payload.projectId,
@@ -49,7 +47,6 @@ export const addProcess = action$ => action$.pipe(
 
 export const deleteProcess = action$ => action$.pipe(
   ofType(DELETE_PROCESS),
-  tap(console.log),
   mergeMap(action =>
     api.deleteProcess(
       action.payload,

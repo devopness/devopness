@@ -6,7 +6,7 @@
  */
 import pickBy from 'lodash/pickBy'
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, map, mergeMap } from 'rxjs/operators'
+import { map, mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -22,7 +22,6 @@ import {
 
 export const fetchProjectsList = action$ => action$.pipe(
   ofType(FETCH_PROJECTS_LIST),
-  tap(console.log),
   mergeMap(action =>
     api.getProjects(
       fetchProjectsListDone,
@@ -33,7 +32,6 @@ export const fetchProjectsList = action$ => action$.pipe(
 export const upsertProject = action$ => action$.pipe(
   ofType(UPSERT_PROJECT),
   map(action => pickBy(action.payload, value => Boolean(value))),
-  tap(console.log),
   mergeMap(body =>
     api.upsertProject(
       body,

@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -29,7 +29,6 @@ import {
 
 export const fetchProfile = action$ => action$.pipe(
   ofType(FETCH_PROFILE),
-  tap(console.log),
   mergeMap(action =>
     api.getMyProfile(
       fetchProfileDone,
@@ -39,7 +38,6 @@ export const fetchProfile = action$ => action$.pipe(
 
 export const fetchProviders = action$ => action$.pipe(
   ofType(FETCH_PROVIDERS),
-  tap(console.log),
   mergeMap(action =>
     api.getProviderUrl(
       action.payload,
@@ -50,7 +48,6 @@ export const fetchProviders = action$ => action$.pipe(
 
 export const fetchRepositories = action$ => action$.pipe(
   ofType(FETCH_REPOSITORIES),
-  tap(console.log),
   mergeMap(action =>
     api.getRepositories(
       action.payload,
@@ -61,7 +58,6 @@ export const fetchRepositories = action$ => action$.pipe(
 
 export const linkSocialProvider = action$ => action$.pipe(
   ofType(LINK_SOCIAL_PROVIDER),
-  tap(console.log),
   mergeMap(action =>
     api.linkSocialProvider(
       action.payload.provider,
