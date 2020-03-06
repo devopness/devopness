@@ -8,8 +8,6 @@ import {
 } from './styled'
 
 const ActionsControl = ({ onConfirm, onCancel, isInvalidForm }) => {
-  console.log(isInvalidForm)
-
   return (
     <ControlContainer>
 
@@ -22,7 +20,7 @@ const ActionsControl = ({ onConfirm, onCancel, isInvalidForm }) => {
 
       {
         onConfirm &&
-        <Button onClick={onConfirm} disabled={isInvalidForm}>
+        <Button type='submit' disabled={isInvalidForm}>
           CONFIRM
         </Button>
       }
