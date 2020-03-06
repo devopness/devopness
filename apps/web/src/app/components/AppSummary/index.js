@@ -4,6 +4,7 @@ import { useApplications } from 'app/redux/applications'
 import { navigate } from '@reach/router'
 import { useDeployments } from 'app/redux/deployments'
 import { useServers } from 'app/redux/servers'
+import { useProjects } from 'app/redux/projects'
 
 import {
   Table,
@@ -23,10 +24,11 @@ const columns = [
 ]
 const AppSummary = (props) => {
   const [dialogOpen, setDialogOpen] = useState(false)
+  const { openedProject } = useProjects()
   const [item, setDeleteItem] = useState({})
   const { addDeployment } = useDeployments()
 
-  const { applications } = useApplications()
+  const { applications, deleteApplication, fetchApplications } = useApplications()
   const { serversList } = useServers()
   const data = applications && applications.data
 
@@ -57,10 +59,12 @@ const AppSummary = (props) => {
     setDeleteItem(currentSelection)
     setDialogOpen(true)
   }
-  const closeDeleteDialog = () => { setDialogOpen(false) }
+  const closeDeleteDialog = () => {
+    setDialogOpen(false)
+    fetchApplications(openedProject.id)
+  }
 
-  const ondDelete = () =>
-    console.log('delete call api')
+  const ondDelete = () => deleteApplication(item.id)
 
   if (!data) return null
 
