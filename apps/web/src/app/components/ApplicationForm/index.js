@@ -19,10 +19,6 @@ const Component = () => {
   const { upsertApplication } = useApplications()
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
 
-  // const nextStep = () =>
-  //   currentStepIndex < (steps.length - 1) &&
-  //   setCurrentStepIndex(currentStepIndex + 1)
-
   const goToStep = (targetStepId) =>
     setCurrentStepIndex(targetStepId)
 
