@@ -35,18 +35,10 @@ export default (state = initialState, action) => {
       const selectedRepository = last(
         state.repositories.data
           .filter(repo => {
-            console.log('repo')
-            console.log(repo)
-            console.log('action.payload')
-            console.log(action.payload)
-
             const filteredRepo = repo.name === action.payload
             return filteredRepo
           }
           ))
-
-      console.log('selectedRepository')
-      console.log(selectedRepository)
 
       return {
         repositories: {
