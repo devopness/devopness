@@ -18,8 +18,6 @@ const NumberSelect = ({
   const handleChange = (event) => {
     onChange(parseInt(event.target.value))
   }
-  console.log(hasError)
-
   const handleKeyDown = (event) => {
     if (!typing && ![38, 40, 13, 9].includes(event.keyCode)) {
       event.preventDefault()

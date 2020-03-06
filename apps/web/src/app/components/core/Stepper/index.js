@@ -1,6 +1,7 @@
 import React from 'react'
 import FormLayout from 'app/components/core/FormLayout'
 import ActionsControl from './ActionsControl'
+
 import PropTypes from 'prop-types'
 
 import {
@@ -14,24 +15,9 @@ const Component = ({ steps, currentStepIndex, goToStep }) => {
   const CurrentStepRender = () =>
     currentStep.component
 
-  const getCurrentOnConfirm = () =>
-    currentStep.onConfirm()
-
-  const getCurrentOnCancel = () =>
-    currentStep.onCancel()
-
-  const currentIsInvalidForm = currentStep.isInvalidForm
-
   return (
     <FormLayout>
-
       <CurrentStepRender />
-
-      <ActionsControl
-        onConfirm={getCurrentOnConfirm}
-        onCancel={getCurrentOnCancel}
-        isInvalidForm={currentIsInvalidForm}
-      />
 
       <StepManager>
         {steps.map((key, index) =>
@@ -59,5 +45,5 @@ Component.propTypes = {
       }
     ))
 }
-
+export { ActionsControl }
 export default Component

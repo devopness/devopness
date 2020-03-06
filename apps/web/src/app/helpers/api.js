@@ -103,8 +103,7 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-
-  deleteApplications: (projectId, keyId, ...others) => apiRequest(
+  deleteApplication: (keyId, ...others) => apiRequest(
     `/applications/${keyId}`,
     { method: 'DELETE' },
     ...others
@@ -124,16 +123,23 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-  fetchDeployments: (projectId, ...others) => apiRequest(
+  fetchDeploymentsByProjectId: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/deployments`,
     {},
     ...others
   ),
-  addDeployments: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/deployments`,
-    { method: 'POST', body },
+  fetchDeploymentsByAppId: (appId, ...others) => apiRequest(
+    `/applications/${appId}/deployments`,
+    {},
     ...others
   ),
+  addDeployment: (projectId, body, ...others) => {
+    return apiRequest(
+      `/projects/${projectId}/deployments`,
+      { method: 'POST', body },
+      ...others
+    )
+  },
   getActions: (...others) => apiRequest(
     `/actions`,
     {},
@@ -141,6 +147,11 @@ export default {
   ),
   getProviderUrl: (providerId, ...others) => apiRequest(
     `/social-accounts/${providerId}/status`,
+    {},
+    ...others
+  ),
+  fetchRepositories: (providerName, ...others) => apiRequest(
+    `/source-providers/${providerName}/repositories`,
     {},
     ...others
   ),

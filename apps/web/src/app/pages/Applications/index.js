@@ -1,12 +1,12 @@
 import React from 'react'
 import TableLayout from 'app/components/core/TableLayout'
 
-import AppTable from './AppTable'
+import AppSummary from 'app/components/AppSummary'
 
 const Applications = () => {
   return (
     <TableLayout>
-      <AppTable />
+      <AppSummary />
     </TableLayout>
   )
 }

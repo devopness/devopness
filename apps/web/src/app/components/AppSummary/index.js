@@ -1,8 +1,18 @@
 import React, { useState } from 'react'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 import { useApplications } from 'app/redux/applications'
+import { navigate } from '@reach/router'
+import { useDeployments } from 'app/redux/deployments'
+import { useServers } from 'app/redux/servers'
+import { useProjects } from 'app/redux/projects'
 
-import { Table, Column, Text, Button } from './styled'
+import {
+  Table,
+  Column,
+  Text,
+  Button,
+  ActionsControl,
+} from './styled'
 
 const columns = [
   { id: 'name', name: 'Name' },
@@ -12,25 +22,49 @@ const columns = [
   { id: 'public_directory', name: 'Public Directory' },
   { id: 'actions', name: 'Actions' },
 ]
-const DeploymentsTable = (props) => {
+const AppSummary = (props) => {
   const [dialogOpen, setDialogOpen] = useState(false)
+  const { openedProject } = useProjects()
   const [item, setDeleteItem] = useState({})
+  const { addDeployment } = useDeployments()
 
-  const {
-    applications
-  } = useApplications()
-
+  const { applications, deleteApplication, fetchApplications } = useApplications()
+  const { serversList } = useServers()
   const data = applications && applications.data
+
+  const onDeploy = (appId) => {
+    const data = {
+      'type': 'deploy',
+      'applications': [
+        {
+          'id': appId,
+          'name': 'my-awesome.app',
+          'branch': 'master',
+          'hash': '4a03b9d21edeef8434c45818594a5d72027c14e7'
+        }
+      ],
+      'servers': [
+        {
+          'id': serversList.data[0].id,
+          'hostname': 'web-srv-1'
+        }
+      ]
+    }
+
+    addDeployment(data)
+  }
 
   const openDeleteDialog = (id) => {
     const currentSelection = data.find(app => app.id === id)
     setDeleteItem(currentSelection)
     setDialogOpen(true)
   }
-  const closeDeleteDialog = () => { setDialogOpen(false) }
+  const closeDeleteDialog = () => {
+    setDialogOpen(false)
+    fetchApplications(openedProject.id)
+  }
 
-  const ondDelete = () =>
-    console.log('delete call api')
+  const ondDelete = () => deleteApplication(item.id)
 
   if (!data) return null
 
@@ -97,19 +131,42 @@ const DeploymentsTable = (props) => {
           )}
         </Column>
 
-        <Column columnId='actions' size={3} >
+        <Column columnId='actions' size={10} >
           {(value, id) => (
-            <Button
-              small
-              borderOpacity={0.8}
+            <ActionsControl
               key={id}
-              variant={'outlined'}
-              color='error'
-              background={'white'}
-              onClick={() => openDeleteDialog(id)}
             >
-              Delete
-            </Button>
+              <Button
+                small
+                borderOpacity={0.8}
+                variant={'outlined'}
+                color='error'
+                background={'white'}
+                onClick={() => openDeleteDialog(id)}
+              >
+                Delete
+              </Button>
+
+              <Button
+                small
+                borderOpacity={0.8}
+                background={'white'}
+                variant={'outlined'}
+                color='primary'
+                onClick={() => navigate(`${location.pathname}/${id}`)}
+              >
+                Details
+              </Button>
+
+              <Button
+                small
+                borderOpacity={0.8}
+                onClick={() => onDeploy(id)}
+              >
+                Deploy
+              </Button>
+
+            </ActionsControl>
           )}
         </Column>
 
@@ -118,4 +175,4 @@ const DeploymentsTable = (props) => {
   )
 }
 
-export default DeploymentsTable
+export default AppSummary

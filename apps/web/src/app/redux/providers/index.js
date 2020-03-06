@@ -11,7 +11,7 @@ export {
 
 // Setup redux hook
 export const useProviders = () => {
-  const state = useSelector(state => state.applications) // select duck from store
+  const state = useSelector(state => state.providers) // select duck from store
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch

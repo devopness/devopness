@@ -5,7 +5,12 @@
 import * as actions from './constants'
 
 export const initialState = {
-  deployments: {
+  projectDeployments: {
+    data: null,
+    error: null,
+    loading: true,
+  },
+  appDeployments: {
     data: null,
     error: null,
     loading: true,
@@ -24,31 +29,60 @@ export const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.ADD_DEPLOYMENTS:
-    case actions.FETCH_DEPLOYMENTS:
+    case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID:
       return {
         ...state,
-        deployments: {
-          ...state.deployments,
+        projectDeployments: {
+          ...state.projectDeployments,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENTS_BY_APP_ID:
+      return {
+        ...state,
+        appDeployments: {
+          ...state.appDeployments,
           loading: true,
         }
       }
 
     case actions.ADD_DEPLOYMENTS_ERROR:
-    case actions.FETCH_DEPLOYMENTS_ERROR:
+    case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR:
       return {
         ...state,
-        deployments: {
-          ...state.deployments,
+        projectDeployments: {
+          ...state.projectDeployments,
           error: action.payload,
           loading: false,
         }
       }
 
-    case actions.FETCH_DEPLOYMENTS_DONE:
+    case actions.FETCH_DEPLOYMENTS_BY_APP_ID_ERROR:
       return {
         ...state,
-        deployments: {
-          ...state.deployments,
+        appDeployments: {
+          ...state.appDeployments,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE:
+      return {
+        ...state,
+        projectDeployments: {
+          ...state.projectDeployments,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENTS_BY_APP_ID_DONE:
+      return {
+        ...state,
+        appDeployments: {
+          ...state.appDeployments,
           data: action.payload,
           loading: false,
         }
@@ -57,11 +91,11 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS_DONE:
       return {
         ...state,
-        deployments: {
-          ...state.deployments,
+        projectDeployments: {
+          ...state.projectDeployments,
           data: [
             action.payload,
-            ...state.deployments.data,
+            ...state.projectDeployments.data,
           ],
           loading: false,
         }
@@ -70,8 +104,8 @@ export default (state = initialState, action) => {
     case actions.RESET_DEPLOYMENTS_ERROR:
       return {
         ...state,
-        deployments: {
-          ...state.deployments,
+        projectDeployments: {
+          ...state.projectDeployments,
           error: null,
         }
       }
@@ -80,7 +114,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDetails: {
-          ...state.deployments,
           loading: true,
         }
       }
@@ -89,7 +122,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDetails: {
-          ...state.deployments,
           data: action.payload,
           loading: false,
         }
@@ -99,7 +131,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDetails: {
-          ...state.deployments,
           error: action.payload,
           loading: false,
         }

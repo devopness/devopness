@@ -4,60 +4,69 @@
  */
 import * as actions from './constants'
 
+import last from 'lodash/last'
+
 export const initialState = {
   applications: {
-    data: null,
+    data: [],
     error: null,
     success: null,
     loading: true,
   },
+  openedApplication: null
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.UPSERT_APPLICATION:
     case actions.FETCH_APPLICATIONS:
-    case actions.DELETE_APPLICATIONS:
+    case actions.DELETE_APPLICATION:
       return {
+        ...state,
         applications: {
           ...state.applications,
           loading: true,
-        }
+        },
       }
 
     case actions.UPSERT_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
-    case actions.DELETE_APPLICATIONS_ERROR:
+    case actions.DELETE_APPLICATION_ERROR:
       return {
+        ...state,
         applications: {
           ...state.applications,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_APPLICATIONS_DONE:
       return {
+        ...state,
         applications: {
           ...state.applications,
           data: action.payload,
           loading: false,
-        }
+        },
       }
 
-    case actions.DELETE_APPLICATIONS_DONE:
+    case actions.DELETE_APPLICATION_DONE:
       return {
+        ...state,
         applications: {
           ...state.applications,
           data: state.applications.data
             .filter(applications => applications.id !== action.payload),
           loading: false,
-          success: 'Key successfully deleted'
-        }
+          success: 'Application successfully deleted'
+        },
+        openedApplication: initialState.openedApplication
       }
 
     case actions.UPSERT_APPLICATION_DONE:
       return {
+        ...state,
         applications: {
           ...state.applications,
           data: [
@@ -66,22 +75,39 @@ export default (state = initialState, action) => {
           ],
           loading: false,
           success: 'Adding new application, please wait',
-        }
+        },
       }
 
     case actions.RESET_APPLICATIONS_ERROR:
       return {
+        ...state,
         applications: {
           ...state.applications,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_APPLICATIONS_SUCCESS:
       return {
+        ...state,
         applications: {
           ...state.applications,
           success: null,
+        },
+      }
+
+    case actions.SELECT_APPLICATION:
+      return {
+        ...state,
+        openedApplication: {
+          ...state.selectApplication,
+          ...last(
+            state.applications.data
+              .filter(app => {
+                const filteredApp = app.id === parseInt(action.payload)
+                return filteredApp
+              }
+              ))
         }
       }
 

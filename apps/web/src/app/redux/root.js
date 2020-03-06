@@ -18,12 +18,14 @@ import * as processes from './processes'
 import * as actions from './actions'
 import * as applications from './applications'
 import * as providers from './providers'
+import * as repositories from './repositories'
 
 import { RESET_STATE } from './constants'
 
 // Initial State
 export const initialState = {
   auth: auth.initialState,
+  repositories: repositories.initialState,
   providers: providers.initialState,
   projects: projects.initialState,
   servers: servers.initialState,
@@ -39,6 +41,7 @@ export const initialState = {
 // Reducers
 const combinedReducer = combineReducers({
   auth: auth.reducer,
+  repositories: repositories.reducer,
   providers: providers.reducer,
   projects: projects.reducer,
   servers: servers.reducer,
@@ -59,6 +62,7 @@ export const rootReducer = (state = initialState, action) =>
 
 // Epics
 export const rootEpic = combineEpics(
+  repositories.epics,
   auth.epics,
   projects.epics,
   servers.epics,

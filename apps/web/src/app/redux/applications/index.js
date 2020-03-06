@@ -25,9 +25,10 @@ export const useApplications = () => {
   const actions = { // set actions with dispatch
     upsertApplication: data => dispatch(actionCreators.upsertApplication({ data, projectId: openedProject.id })),
     fetchApplications: data => dispatch(actionCreators.fetchApplications({ data, projectId: openedProject.id })),
-    deleteApplications: appId => dispatch(actionCreators.deleteApplications({ appId, projectId: openedProject.id })),
+    deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
     resetApplicationsError: data => dispatch(actionCreators.resetApplicationsError({ data })),
     resetApplicationsSuccess: data => dispatch(actionCreators.resetApplicationsSuccess({ data })),
+    selectApplication: appId => dispatch(actionCreators.selectApplication(appId)),
   }
 
   useNotificationWithEffect(() => actions.resetApplicationsError(), applications.error)

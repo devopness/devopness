@@ -15,13 +15,13 @@ import {
   fetchApplicationsError,
   upsertApplicationDone,
   upsertApplicationError,
-  deleteApplicationsDone,
-  deleteApplicationsError,
+  deleteApplicationDone,
+  deleteApplicationError,
 
   // Types
   FETCH_APPLICATIONS,
   UPSERT_APPLICATION,
-  DELETE_APPLICATIONS,
+  DELETE_APPLICATION,
 } from './constants'
 
 export const fetchApplications = action$ => action$.pipe(
@@ -47,20 +47,19 @@ export const upsertApplication = action$ => action$.pipe(
     )),
 )
 
-export const deleteApplications = action$ => action$.pipe(
-  ofType(DELETE_APPLICATIONS),
+export const deleteApplication = action$ => action$.pipe(
+  ofType(DELETE_APPLICATION),
   tap(console.log),
   mergeMap(action =>
-    api.deleteApplications(
-      action.payload.projectId,
-      action.payload.appId,
-      () => deleteApplicationsDone(action.payload.appId),
-      deleteApplicationsError,
+    api.deleteApplication(
+      action.payload,
+      () => deleteApplicationDone(action.payload.appId),
+      deleteApplicationError,
     )),
 )
 
 export default combineEpics(
   fetchApplications,
   upsertApplication,
-  deleteApplications,
+  deleteApplication,
 )
