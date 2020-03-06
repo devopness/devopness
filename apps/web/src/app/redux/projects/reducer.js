@@ -13,7 +13,7 @@ import {
   RESET_CURRENT_PROJECT,
 } from './constants'
 
-import get from 'lodash/get'
+import last from 'lodash/last'
 import pick from 'lodash/pick'
 
 export const initialState = {
@@ -120,8 +120,14 @@ export default (state = initialState, action) => {
         selectedProject: action.payload,
         openedProject: {
           ...state.openedProject,
-          ...get(state.projectsList, action.payload, state.openedProject),
-        },
+          ...last(
+            state.projectsList
+              .filter(app => {
+                const filteredApplications = app.id === parseInt(action.payload)
+                return filteredApplications
+              }
+              ))
+        }
       }
 
     case UPSERT_PROJECT_DONE:

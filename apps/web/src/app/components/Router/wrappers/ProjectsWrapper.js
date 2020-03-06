@@ -12,12 +12,9 @@ const ProjectsWrapper = ({ children, components }) => {
   useEffect(() => {
     if (params && params.projectId && projectsList) {
       // set openedProject by URL
-      const { index } = projectsList
-        .map(({ id }, index) => ({ id: id.toString(), index }))
-        .filter(({ id }) => id === params.projectId)[0]
-      selectProject(index)
+      selectProject(params.projectId)
     }
-  }, [])
+  }, [projectsList])
 
   if (!children) {
     return (
