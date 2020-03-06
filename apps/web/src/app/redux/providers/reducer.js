@@ -2,7 +2,7 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import get from 'lodash/get'
+import last from 'lodash/last'
 
 import * as actions from './constants'
 
@@ -16,13 +16,21 @@ export default (state = initialState, action) => {
     case actions.SELECT_PROVIDER:
       return {
         ...state,
-        openedProject: {
-          ...get(state.providers.data, action.payload, state.openedProvider),
-        },
+        openedProvider: {
+          ...state.openedProvider,
+          ...last(
+            state.providers
+              .filter(provider => {
+                const filteredProvider = provider.id === parseInt(action.payload)
+                return filteredProvider
+              }
+              ))
+        }
       }
 
     case actions.SET_PROVIDERS:
       return {
+        ...state,
         providers: action.payload
       }
 
