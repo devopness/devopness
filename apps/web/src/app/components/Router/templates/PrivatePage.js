@@ -75,10 +75,6 @@ const PrivatePage = ({
     if (projects.openedProject.id) {
       sshKeys.fetchSSHKeys()
       deployments.fetchDeploymentsByProjectId()
-      const params = new URLSearchParams(restProps.location.search)
-      const provider = params.get('provider')
-      const code = params.get('code')
-      provider && code && profile.linkSocialProvider(provider, code)
       servers.fetchServersByProjectId(projects.openedProject.id)
       applications.fetchApplications(projects.openedProject.id)
       tasks.fetchTasksByProjectId(projects.openedProject.id)
