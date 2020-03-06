@@ -20,7 +20,7 @@ export default (state = initialState, action) => {
   switch (action.type) {
     case actions.UPSERT_APPLICATION:
     case actions.FETCH_APPLICATIONS:
-    case actions.DELETE_APPLICATIONS:
+    case actions.DELETE_APPLICATION:
       return {
         ...state,
         applications: {
@@ -31,7 +31,7 @@ export default (state = initialState, action) => {
 
     case actions.UPSERT_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
-    case actions.DELETE_APPLICATIONS_ERROR:
+    case actions.DELETE_APPLICATION_ERROR:
       return {
         ...state,
         applications: {
@@ -51,7 +51,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.DELETE_APPLICATIONS_DONE:
+    case actions.DELETE_APPLICATION_DONE:
       return {
         ...state,
         applications: {
@@ -59,7 +59,7 @@ export default (state = initialState, action) => {
           data: state.applications.data
             .filter(applications => applications.id !== action.payload),
           loading: false,
-          success: 'Key successfully deleted'
+          success: 'Application successfully deleted'
         },
         openedApplication: initialState.openedApplication
       }

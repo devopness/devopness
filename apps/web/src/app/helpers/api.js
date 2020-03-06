@@ -103,8 +103,7 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-
-  deleteApplications: (projectId, keyId, ...others) => apiRequest(
+  deleteApplication: (keyId, ...others) => apiRequest(
     `/applications/${keyId}`,
     { method: 'DELETE' },
     ...others

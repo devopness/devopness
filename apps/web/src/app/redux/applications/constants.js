@@ -11,9 +11,9 @@ export const UPSERT_APPLICATION = `${duckNamePrefix}/UPSERT_APPLICATION`
 export const UPSERT_APPLICATION_DONE = `${duckNamePrefix}/UPSERT_APPLICATION_DONE`
 export const UPSERT_APPLICATION_ERROR = `${duckNamePrefix}/UPSERT_APPLICATION_ERROR`
 
-export const DELETE_APPLICATIONS = `${duckNamePrefix}/DELETE_APPLICATIONS`
-export const DELETE_APPLICATIONS_DONE = `${duckNamePrefix}/DELETE_APPLICATIONS_DONE`
-export const DELETE_APPLICATIONS_ERROR = `${duckNamePrefix}/DELETE_APPLICATIONS_ERROR`
+export const DELETE_APPLICATION = `${duckNamePrefix}/DELETE_APPLICATION`
+export const DELETE_APPLICATION_DONE = `${duckNamePrefix}/DELETE_APPLICATION_DONE`
+export const DELETE_APPLICATION_ERROR = `${duckNamePrefix}/DELETE_APPLICATION_ERROR`
 
 export const SELECT_APPLICATION = `${duckNamePrefix}/SELECT_APPLICATION`
 
@@ -29,9 +29,9 @@ export const upsertApplication = createAction(UPSERT_APPLICATION)
 export const upsertApplicationDone = createAction(UPSERT_APPLICATION_DONE)
 export const upsertApplicationError = createAction(UPSERT_APPLICATION_ERROR)
 
-export const deleteApplications = createAction(DELETE_APPLICATIONS)
-export const deleteApplicationsDone = createAction(DELETE_APPLICATIONS_DONE)
-export const deleteApplicationsError = createAction(DELETE_APPLICATIONS_ERROR)
+export const deleteApplication = createAction(DELETE_APPLICATION)
+export const deleteApplicationDone = createAction(DELETE_APPLICATION_DONE)
+export const deleteApplicationError = createAction(DELETE_APPLICATION_ERROR)
 
 export const selectApplication = createAction(SELECT_APPLICATION)
 
