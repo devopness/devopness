@@ -71,6 +71,16 @@ export const Image = styled.img`
 export const Button = styled(CoreButton)`
   &:hover, &:focus {
     background-color: ${props => getColor(props.color)};
-    color: ${getColor('white')}
+    color: ${getColor('white')};
   }
+  &&&{
+    min-width:50px;
+    padding:0px;
+  }
+`
+
+export const ActionsControl = styled.div`
+  display:grid;
+  grid-template-columns: repeat( auto-fit, minmax(50px, 1fr) );
+  grid-gap: 1rem;
 `
