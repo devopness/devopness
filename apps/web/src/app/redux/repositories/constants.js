@@ -1,0 +1,17 @@
+import { createAction } from 'app/helpers/redux'
+
+const duckNamePrefix = 'REPOSITORIES'
+
+// Redux Types
+export const FETCH_REPOSITORIES = `${duckNamePrefix}/FETCH_REPOSITORIES`
+export const FETCH_REPOSITORIES_DONE = `${duckNamePrefix}/FETCH_REPOSITORIES_DONE`
+export const FETCH_REPOSITORIES_ERROR = `${duckNamePrefix}/FETCH_REPOSITORIES_ERROR`
+
+export const SELECT_REPOSITORY = `${duckNamePrefix}/SELECT_REPOSITORY`
+
+// Redux Actions (format: { type, payload })
+export const fetchRepositories = createAction(FETCH_REPOSITORIES)
+export const fetchRepositoriesDone = createAction(FETCH_REPOSITORIES_DONE)
+export const fetchRepositoriesError = createAction(FETCH_REPOSITORIES_ERROR)
+
+export const selectRepository = createAction(SELECT_REPOSITORY)

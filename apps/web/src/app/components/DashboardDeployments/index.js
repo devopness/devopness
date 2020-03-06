@@ -28,9 +28,9 @@ const DashboardDeployments = () => {
   } = useProfile()
   const {
     creatingDeployment,
-    addDeployments,
+    addDeployment,
     updateCreatingDeployment,
-    fetchDeployments
+    fetchDeploymentsByProjectId
   } = useDeployments()
 
   const toggleModal = () => setIsModalOpen(!isModalOpen)
@@ -47,7 +47,7 @@ const DashboardDeployments = () => {
       setDeploymentsCount(deploymentsPendingActions.length)
     } else {
       if (deploymentsCount > 0) {
-        fetchDeployments()
+        fetchDeploymentsByProjectId()
         setDeploymentsCount(0)
       }
       setActiveDeployments(undefined)
@@ -65,7 +65,7 @@ const DashboardDeployments = () => {
       'branch': branch.name,
     }
 
-    addDeployments(deploymentObject)
+    addDeployment(deploymentObject)
 
     isAddingDeployment && toggleIsAddingDeployment()
     isModalOpen && toggleModal()
