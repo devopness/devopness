@@ -114,7 +114,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDetails: {
-          ...state.projectDeployments,
           loading: true,
         }
       }
@@ -123,7 +122,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDetails: {
-          ...state.projectDeployments,
           data: action.payload,
           loading: false,
         }
@@ -133,7 +131,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDetails: {
-          ...state.projectDeployments,
           error: action.payload,
           loading: false,
         }
