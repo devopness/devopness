@@ -116,9 +116,9 @@ const ConnectSourceForm = (props) => {
       <Input
         type='text'
         variant='outlined'
-        name='application'
+        name='name'
         label='Application Name'
-        placeholder='Your domain '
+        placeholder='My awesome app'
       />
 
       <Input
@@ -126,7 +126,7 @@ const ConnectSourceForm = (props) => {
         variant='outlined'
         name='domain'
         label='Domain'
-        placeholder='Your domain '
+        placeholder='www.myawesomewebsite.co '
       />
 
       <Select
@@ -141,9 +141,9 @@ const ConnectSourceForm = (props) => {
       <Input
         type='text'
         variant='outlined'
-        name='webDirectory'
+        name='public_directory'
         label='Web directory'
-        placeholder='Your webDirectory '
+        placeholder='/public'
       />
 
       <ActionsControl

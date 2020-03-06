@@ -28,22 +28,20 @@ const Component = () => {
 
   const onConfirm = (values, event) => {
     event.preventDefault()
-    console.log(values)
-
     const { language, framework } = languageAndFramework.value
 
     const newApplicationData = {
-      'name': values.application,
+      'name': values.domain,
       'framework': framework,
       'programming_language': language,
       'project_id': openedProject.id,
-      'public_directory': values.domain,
+      'public_directory': values.public_directory,
       'source_provider_id': openedProvider.id,
       'repository': openedRepository.full_name,
     }
-    console.log(newApplicationData)
 
     upsertApplication(newApplicationData)
+    navigate(`/projects/${openedProject.id}/applications`)
   }
 
   const onCancel = () => {
