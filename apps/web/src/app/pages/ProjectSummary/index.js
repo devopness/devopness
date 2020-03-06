@@ -6,6 +6,7 @@ import { useTasks } from 'app/redux/tasks'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProcesses } from 'app/redux/processes'
 import { useApplications } from 'app/redux/applications'
+import { useDeployments } from 'app/redux/deployments'
 
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
@@ -29,14 +30,13 @@ import {
 
 const ProjectSummary = () => {
   const { serversList } = useServers()
+  const { projectDeployments } = useDeployments()
   const { tasks } = useTasks()
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
   const { fetchApplications, applications } = useApplications()
 
-  // TODO: Remove when deploy is done
-  const zeroState = true
-
+  const zeroState = !(projectDeployments && projectDeployments.data && projectDeployments.data.length > 0)
   const {
     openedProject,
   } = useProjects()
@@ -185,8 +185,10 @@ const ProjectSummary = () => {
 
         <TableContainer>
           <Table>
-            {/* TODO: change to 'deploy' ? : */}
-            { zeroState ? <DeploymentsZeroSate /> : <DeploymentsTable />}
+            {
+              zeroState
+                ? <DeploymentsZeroSate />
+                : <DeploymentsTable data={projectDeployments.data} />}
           </Table>
         </TableContainer>
       </Section>
