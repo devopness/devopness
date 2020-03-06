@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 
 import { useProjects } from 'app/redux/projects'
+import { useApplications } from 'app/redux/applications'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
   const { openedProject, imageCache } = useProjects()
+  const { openedApplication } = useApplications()
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
@@ -34,6 +36,17 @@ const breadCrumbs = () => {
         label: 'applications',
         link: `/projects/${openedProject.id}/applications`,
       })
+
+      if (location.pathname.includes('deployments')) {
+        breadCrumbsList.push({
+          label: `${
+            openedApplication &&
+            openedApplication.name &&
+            openedApplication.name}`,
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/${openedApplication && openedApplication.id && openedApplication.id}
+            /deployments`,
+        })
+      }
     }
     if (location.pathname.includes('tasks')) {
       breadCrumbsList.push({
@@ -55,7 +68,7 @@ const breadCrumbs = () => {
     }
 
     setPathList(breadCrumbsList)
-  }, [openedProject.name, location.pathname])
+  }, [openedProject.name, location.pathname, openedApplication])
 
   return { pathList }
 }
