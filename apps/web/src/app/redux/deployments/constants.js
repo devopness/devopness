@@ -7,9 +7,13 @@ export const ERROR_STATUS = 'error'
 const duckNamePrefix = 'DEPLOYMENTS'
 
 // Redux Types
-export const FETCH_DEPLOYMENTS = `${duckNamePrefix}/FETCH_DEPLOYMENTS`
-export const FETCH_DEPLOYMENTS_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENTS_DONE`
-export const FETCH_DEPLOYMENTS_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENTS_ERROR`
+export const FETCH_DEPLOYMENTS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_PROJECT_ID`
+export const FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE`
+export const FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR`
+
+export const FETCH_DEPLOYMENTS_BY_APP_ID = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID`
+export const FETCH_DEPLOYMENTS_BY_APP_ID_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID_DONE`
+export const FETCH_DEPLOYMENTS_BY_APP_ID_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID_ERROR`
 
 export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
 export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
@@ -24,13 +28,17 @@ export const UPDATE_CREATING_DEPLOYMENT = `${duckNamePrefix}/UPDATE_CREATING_DEP
 export const RESET_DEPLOYMENTS_ERROR = `${duckNamePrefix}/RESET_DEPLOYMENTS_ERROR`
 
 // Redux Actions (format: { type, payload })
-export const fetchDeployments = createAction(FETCH_DEPLOYMENTS)
-export const fetchDeploymentsDone = createAction(FETCH_DEPLOYMENTS_DONE)
-export const fetchDeploymentsError = createAction(FETCH_DEPLOYMENTS_ERROR)
+export const fetchDeploymentsByProjectId = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID)
+export const fetchDeploymentsByProjectIdDone = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE)
+export const fetchDeploymentsByProjectIdError = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR)
 
-export const addDeployments = createAction(ADD_DEPLOYMENTS)
-export const addDeploymentsDone = createAction(ADD_DEPLOYMENTS_DONE)
-export const addDeploymentsError = createAction(ADD_DEPLOYMENTS_ERROR)
+export const fetchDeploymentsByAppId = createAction(FETCH_DEPLOYMENTS_BY_APP_ID)
+export const fetchDeploymentsByAppIdDone = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_DONE)
+export const fetchDeploymentsByAppIdError = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_ERROR)
+
+export const addDeployment = createAction(ADD_DEPLOYMENTS)
+export const addDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
+export const addDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
 
 export const fetchBranches = createAction(FETCH_BRANCHES)
 export const fetchBranchesDone = createAction(FETCH_BRANCHES_DONE)

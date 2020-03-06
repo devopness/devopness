@@ -11,39 +11,53 @@ import api from 'app/helpers/api'
 
 import {
   // Actions
-  fetchDeploymentsDone,
-  fetchDeploymentsError,
-  addDeploymentsDone,
-  addDeploymentsError,
+  fetchDeploymentsByProjectIdDone,
+  fetchDeploymentsByProjectIdError,
+  fetchDeploymentsByAppIdDone,
+  fetchDeploymentsByAppIdError,
+  addDeploymentDone,
+  addDeploymentError,
   fetchBranchesDone,
   fetchBranchesError,
 
   // Types
-  FETCH_DEPLOYMENTS,
+  FETCH_DEPLOYMENTS_BY_PROJECT_ID,
+  FETCH_DEPLOYMENTS_BY_APP_ID,
   ADD_DEPLOYMENTS,
   FETCH_BRANCHES,
 } from './constants'
 
-export const fetchDeployments = action$ => action$.pipe(
-  ofType(FETCH_DEPLOYMENTS),
+export const fetchDeploymentsByProjectId = action$ => action$.pipe(
+  ofType(FETCH_DEPLOYMENTS_BY_PROJECT_ID),
   tap(console.log),
   mergeMap(action =>
-    api.fetchDeployments(
+    api.fetchDeploymentsByProjectId(
       action.payload.projectId,
-      fetchDeploymentsDone,
-      fetchDeploymentsError,
+      fetchDeploymentsByProjectIdDone,
+      fetchDeploymentsByProjectIdError,
     )),
 )
 
-export const addDeployments = action$ => action$.pipe(
+export const fetchDeploymentsByAppId = action$ => action$.pipe(
+  ofType(FETCH_DEPLOYMENTS_BY_APP_ID),
+  tap(console.log),
+  mergeMap(action =>
+    api.fetchDeploymentsByAppId(
+      action.payload.AppId,
+      fetchDeploymentsByAppIdDone,
+      fetchDeploymentsByAppIdError,
+    )),
+)
+
+export const addDeployment = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   tap(console.log),
   mergeMap(action =>
-    api.addDeployments(
+    api.addDeployment(
       action.payload.projectId,
       action.payload.data,
-      addDeploymentsDone,
-      addDeploymentsError,
+      addDeploymentDone,
+      addDeploymentError,
     )),
 )
 export const fetchBranches = action$ => action$.pipe(
@@ -59,7 +73,7 @@ export const fetchBranches = action$ => action$.pipe(
 )
 
 export default combineEpics(
-  fetchDeployments,
-  addDeployments,
+  fetchDeploymentsByProjectId,
+  addDeployment,
   fetchBranches,
 )

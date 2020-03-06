@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { useProjects } from 'app/redux/projects'
+import { useApplications } from 'app/redux/applications'
 import { useProfile } from 'app/redux/profile'
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
@@ -19,18 +20,20 @@ export const useDeployments = () => {
   const state = useSelector(state => state.deployments) // select duck from store
   const { selectedProvider } = useProfile()
   const { openedProject } = useProjects()
-  const { deployments } = state
+  const { openedApplication } = useApplications()
+  const { projectDeployments } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    addDeployments: data => dispatch(actionCreators.addDeployments({ data, projectId: openedProject.id })),
-    fetchDeployments: data => dispatch(actionCreators.fetchDeployments({ data, projectId: openedProject.id })),
+    addDeployment: data => dispatch(actionCreators.addDeployment({ data, projectId: openedProject.id })),
+    fetchDeploymentsByProjectId: data => dispatch(actionCreators.fetchDeploymentsByProjectId({ data, projectId: openedProject.id })),
+    fetchDeploymentsByAppId: data => dispatch(actionCreators.fetchDeploymentsByAppId({ data, appID: openedApplication.id })),
     resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),
     updateCreatingDeployment: data => dispatch(actionCreators.updateCreatingDeployment(data)),
     fetchBranches: repository => dispatch(actionCreators.fetchBranches({ repository, provider: selectedProvider })),
   }
 
-  useNotificationWithEffect(() => actions.resetDeploymentsError(), deployments.error)
+  useNotificationWithEffect(() => actions.resetDeploymentsError(), projectDeployments.error)
 
   return {
     ...state,
