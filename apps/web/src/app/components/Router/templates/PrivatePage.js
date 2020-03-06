@@ -16,6 +16,7 @@ import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
 import { useTasks } from 'app/redux/tasks'
 import { useApplications } from 'app/redux/applications'
+import { useRepositories } from 'app/redux/repositories'
 import { useNotifications } from 'app/hooks/notification'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
@@ -37,6 +38,7 @@ const PrivatePage = ({
   const servers = useServers()
   const tasks = useTasks()
   const processes = useProcesses()
+  const repositories = useRepositories()
   const applications = useApplications()
   const params = new URLSearchParams(restProps.location.search)
   const provider = params.get('provider')
@@ -72,13 +74,21 @@ const PrivatePage = ({
   useEffect(() => {
     if (projects.openedProject.id) {
       sshKeys.fetchSSHKeys()
-      deployments.fetchDeployments()
+      deployments.fetchDeploymentsByProjectId()
+      const params = new URLSearchParams(restProps.location.search)
+      const provider = params.get('provider')
+      const code = params.get('code')
+      provider && code && profile.linkSocialProvider(provider, code)
       servers.fetchServersByProjectId(projects.openedProject.id)
       applications.fetchApplications(projects.openedProject.id)
       tasks.fetchTasksByProjectId(projects.openedProject.id)
       processes.fetchProcessesByProjectId(projects.openedProject.id)
     }
   }, [projects.openedProject.id])
+
+  useEffect(() => {
+    if (providers.openedProvider && providers.openedProvider.id) { repositories.fetchRepositories() }
+  }, [providers.openedProvider])
 
   // Update onboarding state when profile data arrives
   // Set already connected providers to Providers redux
