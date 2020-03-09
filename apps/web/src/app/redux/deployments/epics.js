@@ -51,7 +51,7 @@ export const addDeployment = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   mergeMap(action =>
     api.addDeployment(
-      action.payload.projectId,
+      action.payload.appId,
       action.payload.data,
       addDeploymentDone,
       addDeploymentError,

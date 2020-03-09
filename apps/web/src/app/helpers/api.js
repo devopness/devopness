@@ -134,9 +134,9 @@ export default {
       {},
       ...others
     ),
-  addDeployment: (projectId, body, ...others) => {
+  addDeployment: (appId, body, ...others) => {
     return apiRequest(
-      `/projects/${projectId}/deployments`,
+      `/applications/${appId}/deployments`,
       { method: 'POST', body },
       ...others
     )
