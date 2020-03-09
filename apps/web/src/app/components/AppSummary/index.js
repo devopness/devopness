@@ -64,7 +64,10 @@ const AppSummary = (props) => {
     fetchApplications(openedProject.id)
   }
 
-  const ondDelete = () => deleteApplication(item.id)
+  const ondDelete = () => {
+    deleteApplication(item.id)
+    fetchApplications(openedProject.id)
+  }
 
   if (!data) return null
 
