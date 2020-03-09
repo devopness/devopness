@@ -6,7 +6,7 @@
  */
 import pick from 'lodash/pick'
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, map, mergeMap } from 'rxjs/operators'
+import { map, mergeMap } from 'rxjs/operators'
 
 import { cookieHandler, hasCookies, deleteCookies } from 'app/helpers/request'
 import api from 'app/helpers/api'
@@ -34,7 +34,6 @@ const logoutHandler = response => {
 
 export const signup = action$ => action$.pipe(
   ofType(SIGN_UP),
-  tap(console.log),
   mergeMap(action =>
     api.signUp(
       pick(action.payload, ['email', 'name', 'password']),

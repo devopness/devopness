@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -20,7 +20,6 @@ import {
 
 export const fetchRepositories = action$ => action$.pipe(
   ofType(FETCH_REPOSITORIES),
-  tap(console.log),
   mergeMap(action =>
     api.fetchRepositories(
       action.payload,

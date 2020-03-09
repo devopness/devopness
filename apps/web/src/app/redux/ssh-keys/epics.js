@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -26,7 +26,6 @@ import {
 
 export const fetchSSHKeys = action$ => action$.pipe(
   ofType(FETCH_SSH_KEYS),
-  tap(console.log),
   mergeMap(action =>
     api.fetchSSHKeys(
       action.payload.projectId,
@@ -37,7 +36,6 @@ export const fetchSSHKeys = action$ => action$.pipe(
 
 export const addSSHKeys = action$ => action$.pipe(
   ofType(ADD_SSH_KEYS),
-  tap(console.log),
   mergeMap(action =>
     api.addSSHKeys(
       action.payload.projectId,
@@ -49,7 +47,6 @@ export const addSSHKeys = action$ => action$.pipe(
 
 export const deleteSSHKeys = action$ => action$.pipe(
   ofType(DELETE_SSH_KEYS),
-  tap(console.log),
   mergeMap(action =>
     api.deleteSSHKeys(
       action.payload,

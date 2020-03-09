@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { tap, mergeMap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -29,7 +29,6 @@ import {
 
 export const fetchDeploymentsByProjectId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_PROJECT_ID),
-  tap(console.log),
   mergeMap(action =>
     api.fetchDeploymentsByProjectId(
       action.payload.projectId,
@@ -40,7 +39,6 @@ export const fetchDeploymentsByProjectId = action$ => action$.pipe(
 
 export const fetchDeploymentsByAppId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_APP_ID),
-  tap(console.log),
   mergeMap(action =>
     api.fetchDeploymentsByAppId(
       action.payload.AppId,
@@ -51,7 +49,6 @@ export const fetchDeploymentsByAppId = action$ => action$.pipe(
 
 export const addDeployment = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
-  tap(console.log),
   mergeMap(action =>
     api.addDeployment(
       action.payload.projectId,
@@ -62,7 +59,6 @@ export const addDeployment = action$ => action$.pipe(
 )
 export const fetchBranches = action$ => action$.pipe(
   ofType(FETCH_BRANCHES),
-  tap(console.log),
   mergeMap(action =>
     api.getRepositoryDetails(
       action.payload.provider,

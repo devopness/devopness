@@ -14,8 +14,6 @@ const Component = () => {
   const { openedProvider } = useProviders()
   const { openedRepository } = useRepositories()
   const [languageAndFramework, setLanguageAndFramework] = useState(null)
-  console.log(languageAndFramework)
-
   const { upsertApplication } = useApplications()
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
 
