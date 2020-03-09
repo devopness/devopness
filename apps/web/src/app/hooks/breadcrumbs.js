@@ -9,6 +9,7 @@ const breadCrumbs = () => {
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
+
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
