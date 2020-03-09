@@ -7,6 +7,10 @@ export const GridContainer = styled.div`
   background: ${props => props.whiteBg ? getColor('white') : getColor('background')};
 `
 
+export const MenuViewContainer = styled.div`
+  display:flex ;
+  flex-direction:column;
+`
 export const NavbarGrid = styled.div`
   z-index: 2;
   align-items: center;

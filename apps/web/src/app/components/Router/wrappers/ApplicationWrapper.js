@@ -38,7 +38,7 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
-      fetchDeploymentsByAppId(applicationId)
+      fetchDeploymentsByAppId()
     }
   }, [openedApplication])
 

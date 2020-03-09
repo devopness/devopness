@@ -33,19 +33,21 @@ const breadCrumbs = () => {
     }
     if (location.pathname.includes('applications')) {
       breadCrumbsList.push({
-        label: 'applications',
+        label: 'Applications',
         link: `/projects/${openedProject.id}/applications`,
       })
-
-      if (location.pathname.includes('deployments')) {
+      if (openedApplication && openedApplication.id) {
         breadCrumbsList.push({
           label: `${
             openedApplication &&
             openedApplication.name &&
             openedApplication.name}`,
-          link: `/projects/${openedProject && openedProject.id && openedProject.id}/${openedApplication && openedApplication.id && openedApplication.id}
-            /deployments`,
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/
+          ${openedApplication && openedApplication.id && openedApplication.id}`,
         })
+      }
+      if (location.pathname.includes('deployments')) {
+        // add case for deployments
       }
     }
     if (location.pathname.includes('tasks')) {
