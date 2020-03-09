@@ -5,7 +5,7 @@ import ServersTable from './ServersTable'
 
 const ServerSummary = () => {
   return (
-    <TableLayout>
+    <TableLayout title='All Servers' buttonMessage='Create'>
       <ServersTable />
     </TableLayout>
   )

@@ -50,7 +50,7 @@ const DeploymentsTable = (props) => {
   }
 
   return (
-    <TableLayout>
+    <TableLayout title='Last deployments' buttonMessage='DEPLOY' >
       <Table
         {...props}
         lastOnRight

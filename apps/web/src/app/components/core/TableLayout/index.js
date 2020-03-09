@@ -9,7 +9,7 @@ import {
   SummaryHeader,
 } from './styled'
 
-const Applications = ({ children, header }) => {
+const TableLayout = ({ children, header }) => {
   return (
     <Container>
       {
@@ -24,7 +24,7 @@ const Applications = ({ children, header }) => {
   )
 }
 
-Applications.propTypes = {
+TableLayout.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.Node,
     PropTypes.array,
@@ -35,7 +35,7 @@ Applications.propTypes = {
   ]),
 }
 
-Applications.defaultProps = {
+TableLayout.defaultProps = {
   header: (
     <>
       <Title>
@@ -49,4 +49,4 @@ Applications.defaultProps = {
   )
 }
 
-export default Applications
+export default TableLayout

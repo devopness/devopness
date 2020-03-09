@@ -4,7 +4,7 @@ import TableLayout from 'app/components/core/TableLayout'
 import { Container } from './styled'
 const SSHPage = (props) => (
   <Container>
-    <TableLayout>
+    <TableLayout title='ALL SSH Keys' buttonMessage='ADD'>
       <SSHKeySummary />
     </TableLayout>
   </Container>

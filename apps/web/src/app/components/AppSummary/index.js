@@ -1,10 +1,13 @@
 import React, { useState } from 'react'
-import DeleteDialog from 'app/components/core/DeleteDialog'
-import { useApplications } from 'app/redux/applications'
 import { navigate } from '@reach/router'
-import { useDeployments } from 'app/redux/deployments'
-import { useServers } from 'app/redux/servers'
+
 import { useProjects } from 'app/redux/projects'
+import { useServers } from 'app/redux/servers'
+import { useApplications } from 'app/redux/applications'
+import { useDeployments } from 'app/redux/deployments'
+
+import TableLayout from 'app/components/core/TableLayout'
+import DeleteDialog from 'app/components/core/DeleteDialog'
 
 import {
   Table,
@@ -80,100 +83,100 @@ const AppSummary = (props) => {
         onDelete={ondDelete}
         handleClose={closeDeleteDialog}
       />
+      <TableLayout title='All Applications' buttonMessage='CREATE'>
+        <Table
+          {...props}
+          lastOnRight
+          data={data}
+          columns={columns}
+        >
 
-      <Table
-        {...props}
-        lastOnRight
-        data={data}
-        columns={columns}
-      >
-
-        <Column columnId='name' size={1} >
-          {(value, id) => (
-            <Text
-              variant='span'
-              color='secondVariant'
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
-
-        <Column columnId='framework' size={3} >
-          {(value, id) => (
-            <Text
-              variant='span'
-              color='secondVariant'
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
-
-        <Column columnId='space1' size={1} />
-
-        <Column columnId='programming_language' size={2} >
-          {(value, id) => (
-            <Text
-              variant='span'
-              color='secondVariant'
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
-
-        <Column columnId='public_directory' size={3} >
-          {(value, id) => (
-            <Text
-              variant='span'
-              color='secondVariant'
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
-
-        <Column columnId='actions' size={10} >
-          {(value, id) => (
-            <ActionsControl
-              key={id}
-            >
-              <Button
-                small
-                borderOpacity={0.8}
-                variant={'outlined'}
-                color='error'
-                background={'white'}
-                onClick={() => openDeleteDialog(id)}
+          <Column columnId='name' size={1} >
+            {(value, id) => (
+              <Text
+                variant='span'
+                color='secondVariant'
               >
-                Delete
-              </Button>
+                {value}
+              </Text>
+            )}
+          </Column>
 
-              <Button
-                small
-                borderOpacity={0.8}
-                background={'white'}
-                variant={'outlined'}
-                color='primary'
-                onClick={() => navigate(`${id}/`)}
+          <Column columnId='framework' size={3} >
+            {(value, id) => (
+              <Text
+                variant='span'
+                color='secondVariant'
               >
-                Details
-              </Button>
+                {value}
+              </Text>
+            )}
+          </Column>
 
-              <Button
-                small
-                borderOpacity={0.8}
-                onClick={() => onDeploy(id)}
+          <Column columnId='space1' size={1} />
+
+          <Column columnId='programming_language' size={2} >
+            {(value, id) => (
+              <Text
+                variant='span'
+                color='secondVariant'
               >
-                Deploy
-              </Button>
+                {value}
+              </Text>
+            )}
+          </Column>
 
-            </ActionsControl>
-          )}
-        </Column>
+          <Column columnId='public_directory' size={3} >
+            {(value, id) => (
+              <Text
+                variant='span'
+                color='secondVariant'
+              >
+                {value}
+              </Text>
+            )}
+          </Column>
 
-      </Table>
+          <Column columnId='actions' size={10} >
+            {(value, id) => (
+              <ActionsControl
+                key={id}
+              >
+                <Button
+                  small
+                  borderOpacity={0.8}
+                  variant={'outlined'}
+                  color='error'
+                  background={'white'}
+                  onClick={() => openDeleteDialog(id)}
+                >
+                  Delete
+                </Button>
+
+                <Button
+                  small
+                  borderOpacity={0.8}
+                  background={'white'}
+                  variant={'outlined'}
+                  color='primary'
+                  onClick={() => navigate(`${location.pathname}/${id}`)}
+                >
+                  Details
+                </Button>
+
+                <Button
+                  small
+                  borderOpacity={0.8}
+                  onClick={() => onDeploy(id)}
+                >
+                  Deploy
+                </Button>
+
+              </ActionsControl>
+            )}
+          </Column>
+        </Table>
+      </TableLayout>
     </>
   )
 }
