@@ -35,7 +35,7 @@ const DeploymentsTable = (props) => {
     branchCommit: `${item.commit.branch}/${item.commit.hash
       .slice(item.commit.hash.length - 8)} : ${item.commit.message}`,
     highlight: item.status === 'pending',
-  }))
+  })).reverse()
 
   const getItemById = (itemId) =>
     tableItems.find(({ id }) => id === itemId)
@@ -65,7 +65,7 @@ const DeploymentsTable = (props) => {
                 small
                 variant='span'
               >
-                {`Created at ${moment(value).fromNow()}`}
+                {moment.utc(value).local().format('LLL')}
               </Text>
 
             </>
