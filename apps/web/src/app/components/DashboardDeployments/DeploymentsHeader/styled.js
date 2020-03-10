@@ -36,32 +36,29 @@ export const ContainerGrid = styled(Grid)`
   max-height: 120px;
   box-shadow: inset 0px -4px 10px -8px;
   z-index: 1;
-
-  background-color: white;
+  background-color: #a098fb;
   position: relative;
+  border-radius:10px 10px 0px 0px;
 
-  .LeftDiv {
+`
+
+export const LeftHeader = styled.div`
+    align-items: center;
     float: left;
     align-items: center;
     padding: 0.6em 1em;
     z-index: 3;
-    color: ${props => props.isLoading ? 'white' : 'black'};
+    color: ${getColor('white')};
     display: flex;
     flex: 1;
-  }
-  .RightDiv {
-    padding: 0.6em 1em;
-    float: right;
-    z-index: 1;
-  }
 `
-
 export const Button = styled(CoreButton)`
   margin: 2em 0;
 `
 
 export const Text = styled(CoreText)`
   text-align: left;
+  color:${getColor('white')}
 `
 
 export const GithubIcon = styled(Icon)`
@@ -88,12 +85,13 @@ export const AnimationDiv = styled.div`
   ${fadeInBackground} .8s ease-in-out forwards;
   left: 0;
   right: 0;
+  border-radius: 0px 10px 0px 0px;
 
-  img {
+`
+export const AnimatedImage = styled.img`
     height: 100%;
     z-index: 2;
     color: ${getColor('primary')};
-  }
 `
 export const ColoredDiv = styled.div`
   color: ${getColor('background')};

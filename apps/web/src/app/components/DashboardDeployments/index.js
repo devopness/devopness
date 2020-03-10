@@ -1,116 +1,60 @@
 import React, { useState, useEffect } from 'react'
 
-import Section from 'app/components/core/Section'
-import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
-
-import { useProfile } from 'app/redux/profile'
-import { useActions } from 'app/redux/actions'
 import { useDeployments } from 'app/redux/deployments'
+
+import TableLayout from 'app/components/core/TableLayout'
 
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsHeader from './DeploymentsHeader'
-import DeploymentsAddProject from './DeploymentsAddAccountForm'
-import DeploymentsNoState from './DeploymentsNoState'
-
-import { BodyContainer, TableContainer } from './styled'
 
 const DashboardDeployments = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [deploymentsCount, setDeploymentsCount] = useState(0)
-  const [isAddingDeployment, setIsAddingDeployment] = useState(false)
-  const [activeDeployments, setActiveDeployments] = useState(undefined)
+  const [currentStep, setCurrentStep] = useState(0)
 
-  const { actions, getPendingFilteredActions } = useActions()
   const {
-    selectedProvider,
-    selectedRepos,
-    profile
-  } = useProfile()
-  const {
-    creatingDeployment,
-    addDeployment,
-    updateCreatingDeployment,
-    fetchDeploymentsByProjectId
+    openedDeployment
   } = useDeployments()
+  const data = openedDeployment && openedDeployment.steps && openedDeployment.steps
 
-  const toggleModal = () => setIsModalOpen(!isModalOpen)
-  const onDeployClick = () => toggleIsAddingDeployment()
-  const toggleIsAddingDeployment = () => (
-    setIsAddingDeployment(!isAddingDeployment)
-  )
+  const isDeploying = data && (data.filter((item) =>
+    item.status === 'pending'
+  ).length > 0)
 
-  // Update deployments status based on actions
-  useEffect(() => {
-    const deploymentsPendingActions = getPendingFilteredActions('deployment')
-    if (deploymentsPendingActions && deploymentsPendingActions.length) {
-      setActiveDeployments(deploymentsPendingActions[0])
-      setDeploymentsCount(deploymentsPendingActions.length)
-    } else {
-      if (deploymentsCount > 0) {
-        fetchDeploymentsByProjectId()
-        setDeploymentsCount(0)
+  const getCurrentStep = () => {
+    let currentStep = 0
+
+    if (data) {
+      for (var i = 0; i < data.length; i++) {
+        if (data[i].status === 'pending') {
+          currentStep = i + 1
+          break
+        }
       }
-      setActiveDeployments(undefined)
     }
-  }, [actions])
-
-  const handleAddBranch = branch => {
-    updateCreatingDeployment({ branch })
-    const deploymentObject = {
-      'author_name': creatingDeployment.project.user_name,
-      'author_email': profile.data.email,
-      'repo_name': creatingDeployment.project.full_name,
-      'repo_source': selectedProvider,
-      'hash': branch.commit.hash,
-      'branch': branch.name,
-    }
-
-    addDeployment(deploymentObject)
-
-    isAddingDeployment && toggleIsAddingDeployment()
-    isModalOpen && toggleModal()
+    return currentStep
   }
 
-  const handleAddProject = project => {
-    updateCreatingDeployment({ project })
-    toggleModal()
-  }
+  useEffect(() => {
+    if (data && data.length > 0) {
+      setCurrentStep(getCurrentStep())
+    }
+  }, [data])
 
   return (
-    <Section title='Deployments' >
 
-      <DialogAddDeploymentBranch
-        handleClose={toggleModal}
-        modalIsVisible={isModalOpen}
-        onConfirmClick={handleAddBranch}
+    <TableLayout header={null}>
+      <DeploymentsHeader
+        label={openedDeployment && openedDeployment.commit && openedDeployment.commit.repository}
+        data={data}
+        currentStep={currentStep}
       />
 
-      {isAddingDeployment
-        // Show in-place deploy dialog
-        ? (
-          <DeploymentsAddProject
-            onConfirmClick={handleAddProject}
-            onCancelClick={toggleIsAddingDeployment}
-          />
-        )
-        : selectedRepos
-          // Show Table if has repos
-          ? (
-            <BodyContainer>
-              <DeploymentsHeader
-                onDeployClick={onDeployClick}
-                activeDeployments={activeDeployments}
-              />
+      <DeploymentsTable
+        data={data}
+        currentStep={currentStep}
+        isDeploying={isDeploying}
+      />
+    </TableLayout>
 
-              <TableContainer>
-                <DeploymentsTable />
-              </TableContainer>
-            </BodyContainer>
-          )
-          // Show a way to connect with github
-          : <DeploymentsNoState />
-      }
-    </Section>
   )
 }
 
