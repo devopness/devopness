@@ -15,8 +15,6 @@ const columns = [
 
 const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
   if (!data) return null
-  console.log(data)
-
   const tableItems = data.map((item, index) => {
     return {
       ...item,

@@ -31,7 +31,7 @@ const DeploymentWrapper = ({ children, components }) => {
 
   useEffect(() => {
     return () => {
-      console.log('reset deployment state here')
+      // TODO reset deployment state here
     }
   }, [])
 

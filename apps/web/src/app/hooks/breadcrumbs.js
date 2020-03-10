@@ -9,9 +9,6 @@ const breadCrumbs = () => {
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
-  console.log('openedDeployment')
-  console.log(openedDeployment)
-
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
@@ -50,8 +47,6 @@ const breadCrumbs = () => {
         })
       }
       if (location.pathname.includes('deployments')) {
-        console.log()
-
         breadCrumbsList.push({
           label: `${
             openedDeployment &&
@@ -80,9 +75,6 @@ const breadCrumbs = () => {
         link: `/projects/${openedProject.id}/ssh-keys`,
       })
     }
-    console.log('breadCrumbsList')
-    console.log(breadCrumbsList)
-
     setPathList(breadCrumbsList)
   }, [openedProject.name, location.pathname, openedApplication, openedDeployment])
 
