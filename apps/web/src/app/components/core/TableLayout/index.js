@@ -9,21 +9,17 @@ import {
   SummaryHeader,
 } from './styled'
 
-const Applications = ({ children }) => {
+const Applications = ({ children, header }) => {
   return (
     <Container>
-      <SummaryHeader>
-        <Title>
-          Summary
-        </Title>
+      {
+        header &&
+        <SummaryHeader>
 
-        <Link to={`${location.pathname}/new`}>
-          <Button small >
-            Create
-          </Button>
-        </Link>
+          {header}
+        </SummaryHeader>
+      }
 
-      </SummaryHeader>
       {children}
     </Container>
   )
@@ -34,6 +30,26 @@ Applications.propTypes = {
     PropTypes.Node,
     PropTypes.array,
   ]).isRequired,
+  header: PropTypes.oneOfType([
+    PropTypes.Node,
+    PropTypes.array,
+  ]),
+}
+
+Applications.defaultProps = {
+  header: (
+    <>
+      <Title>
+        Summary
+      </Title>
+
+      <Link to={`${location.pathname}/new`}>
+        <Button small >
+          Create
+        </Button>
+      </Link>
+    </>
+  )
 }
 
 export default Applications
