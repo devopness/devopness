@@ -2,11 +2,15 @@ import { useState, useEffect } from 'react'
 
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
+import { useDeployments } from 'app/redux/deployments'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
+  const { openedDeployment } = useDeployments()
+  console.log('openedDeployment')
+  console.log(openedDeployment)
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
@@ -41,13 +45,21 @@ const breadCrumbs = () => {
           label: `${
             openedApplication &&
             openedApplication.name &&
-            openedApplication.name}`,
-          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/
-          ${openedApplication && openedApplication.id && openedApplication.id}`,
+            openedApplication.name}` || 'AAAAAAAAAAaa',
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}`,
         })
       }
       if (location.pathname.includes('deployments')) {
-        // add case for deployments
+        console.log()
+
+        breadCrumbsList.push({
+          label: `${
+            openedDeployment &&
+            openedDeployment.commit &&
+            openedDeployment.commit.repository &&
+            openedDeployment.commit.repository}`,
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}/deployments/${openedDeployment && openedDeployment.id && openedDeployment.id}`,
+        })
       }
     }
     if (location.pathname.includes('tasks')) {
@@ -68,9 +80,11 @@ const breadCrumbs = () => {
         link: `/projects/${openedProject.id}/ssh-keys`,
       })
     }
+    console.log('breadCrumbsList')
+    console.log(breadCrumbsList)
 
     setPathList(breadCrumbsList)
-  }, [openedProject.name, location.pathname, openedApplication])
+  }, [openedProject.name, location.pathname, openedApplication, openedDeployment])
 
   return { pathList }
 }
