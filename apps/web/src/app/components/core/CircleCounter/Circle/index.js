@@ -64,11 +64,11 @@ const Circle = ({ data, title, small }) => {
         </CounterTitle>
       </InfoContainer>
 
-      {data ? <CentralizedSvgCanvas small={small} viewBox='0 0 36 36'>
+      {data && <CentralizedSvgCanvas small={small} viewBox='0 0 36 36'>
 
         <RenderUnities />
 
-      </CentralizedSvgCanvas> : <h1>banana</h1>}
+      </CentralizedSvgCanvas>}
 
     </CircleContainer>
   )
