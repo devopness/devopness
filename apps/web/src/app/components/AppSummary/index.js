@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
-import { useServers } from 'app/redux/servers'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 
@@ -28,13 +27,20 @@ const columns = [
 ]
 const AppSummary = (props) => {
   const [deleteDialogOpen, setDeleteDialog] = useState(false)
-  const [deployDialogOpen, setDeoployDialog] = useState(false)
-  const { openedProject } = useProjects()
+  const [deployDialogOpen, setDeployDialog] = useState(false)
   const [item, setDeleteItem] = useState({})
+
+  const { openedProject } = useProjects()
   const { addDeployment } = useDeployments()
 
-  const { applications, deleteApplication, fetchApplications } = useApplications()
-  const { serversList } = useServers()
+  const {
+    applications,
+    openedApplication,
+    deleteApplication,
+    fetchApplications,
+    selectApplication,
+  } = useApplications()
+
   const data = applications && applications.data
 
   const openDeleteDialog = (id) => {
@@ -54,34 +60,21 @@ const AppSummary = (props) => {
   }
 
   const openDeployDialog = (id) => {
-    setDeoployDialog(true)
+    setDeployDialog(true)
+    selectApplication(id)
   }
 
   const closeDeployDialog = () => {
-    setDeoployDialog(false)
-    fetchApplications(openedProject.id)
+    setDeployDialog(false)
   }
 
-  const onDeploy = (appId) => {
+  const onDeploy = (repositoryInfo) => {
     const data = {
       'type': 'deploy',
-      'applications': [
-        {
-          'id': appId,
-          'name': 'my-awesome.app',
-          'branch': 'master',
-          'hash': '4a03b9d21edeef8434c45818594a5d72027c14e7'
-        }
-      ],
-      'servers': [
-        {
-          'id': serversList.data[0].id,
-          'hostname': 'web-srv-1'
-        }
-      ]
+      'branch': repositoryInfo.branch,
+      'hash': repositoryInfo.commit.hash
     }
-
-    addDeployment(data)
+    addDeployment(data, openedApplication.id)
   }
 
   if (!data) return null
@@ -186,7 +179,7 @@ const AppSummary = (props) => {
                 <Button
                   small
                   borderOpacity={0.8}
-                  onClick={() => openDeployDialog()}
+                  onClick={() => openDeployDialog(id)}
                 >
                   Deploy
                 </Button>
