@@ -156,6 +156,11 @@ export default {
     {},
     ...others
   ),
+  fetchRepository: ({ providerName, repositoryInfo }, ...others) => apiRequest(
+    `/source-providers/${providerName}/repositories/${repositoryInfo}`,
+    {},
+    ...others
+  ),
   deleteProvider: (providerId, socialAccountId, ...others) => apiRequest(
     `social-providers/${providerId}/unlink/${socialAccountId}`,
     { method: 'DELETE' },

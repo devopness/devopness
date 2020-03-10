@@ -22,6 +22,7 @@ export const useRepositories = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
+    fetchRepository: data => dispatch(actionCreators.fetchRepository(data)),
     fetchRepositories: data => dispatch(actionCreators.fetchRepositories(openedProvider.provider)),
     selectRepository: data => dispatch(actionCreators.selectRepository(data)),
   }

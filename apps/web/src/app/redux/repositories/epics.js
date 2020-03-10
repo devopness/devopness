@@ -13,9 +13,12 @@ import {
   // Actions
   fetchRepositoriesDone,
   fetchRepositoriesError,
+  fetchRepositoryDone,
+  fetchRepositoryError,
 
   // Types
   FETCH_REPOSITORIES,
+  FETCH_REPOSITORY
 } from './constants'
 
 export const fetchRepositories = action$ => action$.pipe(
@@ -28,6 +31,16 @@ export const fetchRepositories = action$ => action$.pipe(
     )),
 )
 
+export const fetchRepository = action$ => action$.pipe(
+  ofType(FETCH_REPOSITORY),
+  mergeMap(action =>
+    api.fetchRepository(
+      action.payload,
+      fetchRepositoryDone,
+      fetchRepositoryError,
+    )),
+)
 export default combineEpics(
   fetchRepositories,
+  fetchRepository,
 )
