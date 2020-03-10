@@ -60,7 +60,7 @@ const PrivatePage = ({
     provider && code && profile.linkSocialProvider(provider, code)
     error && notifyWarning(error)
     if (provider || code || error) {
-      navigate('/profile')
+      navigate('/profile/')
     }
   }
 

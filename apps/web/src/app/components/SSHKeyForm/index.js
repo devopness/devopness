@@ -37,7 +37,7 @@ const Form = (props) => {
     ev.preventDefault()
     onSetData(values)
     resetForm()
-    navigate(`/projects/${openedProject.id}/ssh-keys`)
+    navigate(`/projects/${openedProject.id}/ssh-keys/`)
   }
 
   const onSetData = (value) => {

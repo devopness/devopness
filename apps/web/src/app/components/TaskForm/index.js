@@ -38,12 +38,12 @@ const TaskForm = (props) => {
       'run_as_user': user.value,
       'auto_generated': false
     })
-    navigate(`/projects/${openedProject.id}/tasks`)
+    navigate(`/projects/${openedProject.id}/tasks/`)
   }
 
   const onCancel = (ev) => {
     ev.preventDefault()
-    navigate(`/projects/${openedProject.id}/tasks`)
+    navigate(`/projects/${openedProject.id}/tasks/`)
   }
 
   const serversOptions = [{

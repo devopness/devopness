@@ -20,6 +20,9 @@ export const MiniCard = styled(BaseCard)`
   }
 `
 
+export const Link = styled.div`
+  cursor: pointer;
+`
 export const ActionContainer = styled.div`
   display: flex;
   justify-content:space-between;

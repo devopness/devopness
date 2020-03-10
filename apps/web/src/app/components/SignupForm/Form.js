@@ -38,7 +38,7 @@ const Form = (props) => {
   if (signupDone) {
     setSignupDone(false)
     notifySuccess('Successfully sign up! You can login now :)')
-    navigate('/login')
+    navigate('/login/')
   }
 
   return (

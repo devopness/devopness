@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Link } from '@reach/router'
+import { navigate } from '@reach/router'
 import Button from 'app/components/core/Button'
 
 import {
@@ -15,7 +15,6 @@ const Applications = ({ children, header }) => {
       {
         header &&
         <SummaryHeader>
-
           {header}
         </SummaryHeader>
       }
@@ -43,11 +42,9 @@ Applications.defaultProps = {
         Summary
       </Title>
 
-      <Link to={`${location.pathname}/new`}>
-        <Button small >
-          Create
-        </Button>
-      </Link>
+      <Button onClick={() => navigate('new/')} small >
+        Create
+      </Button>
     </>
   )
 }
