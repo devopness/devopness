@@ -171,7 +171,7 @@ const AppSummary = (props) => {
                   background={'white'}
                   variant={'outlined'}
                   color='primary'
-                  onClick={() => navigate(`${location.pathname}/${id}`)}
+                  onClick={() => navigate(`${id}/`)}
                 >
                   Details
                 </Button>
