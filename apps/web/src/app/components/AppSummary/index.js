@@ -8,6 +8,7 @@ import { useDeployments } from 'app/redux/deployments'
 
 import TableLayout from 'app/components/core/TableLayout'
 import DeleteDialog from 'app/components/core/DeleteDialog'
+import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
 
 import {
   Table,
@@ -26,7 +27,8 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 const AppSummary = (props) => {
-  const [dialogOpen, setDialogOpen] = useState(false)
+  const [deleteDialogOpen, setDeleteDialog] = useState(false)
+  const [deployDialogOpen, setDeoployDialog] = useState(false)
   const { openedProject } = useProjects()
   const [item, setDeleteItem] = useState({})
   const { addDeployment } = useDeployments()
@@ -34,6 +36,31 @@ const AppSummary = (props) => {
   const { applications, deleteApplication, fetchApplications } = useApplications()
   const { serversList } = useServers()
   const data = applications && applications.data
+
+  const openDeleteDialog = (id) => {
+    const currentSelection = data.find(app => app.id === id)
+    setDeleteItem(currentSelection)
+    setDeleteDialog(true)
+  }
+
+  const closeDeleteDialog = () => {
+    setDeleteDialog(false)
+    fetchApplications(openedProject.id)
+  }
+
+  const ondDelete = () => {
+    deleteApplication(item.id)
+    fetchApplications(openedProject.id)
+  }
+
+  const openDeployDialog = (id) => {
+    setDeoployDialog(true)
+  }
+
+  const closeDeployDialog = () => {
+    setDeoployDialog(false)
+    fetchApplications(openedProject.id)
+  }
 
   const onDeploy = (appId) => {
     const data = {
@@ -57,32 +84,24 @@ const AppSummary = (props) => {
     addDeployment(data)
   }
 
-  const openDeleteDialog = (id) => {
-    const currentSelection = data.find(app => app.id === id)
-    setDeleteItem(currentSelection)
-    setDialogOpen(true)
-  }
-  const closeDeleteDialog = () => {
-    setDialogOpen(false)
-    fetchApplications(openedProject.id)
-  }
-
-  const ondDelete = () => {
-    deleteApplication(item.id)
-    fetchApplications(openedProject.id)
-  }
-
   if (!data) return null
 
   return (
     <>
       <DeleteDialog
-        isOpen={dialogOpen}
+        isOpen={deleteDialogOpen}
         label='You are about to delete this application.'
         item={item}
         onDelete={ondDelete}
         handleClose={closeDeleteDialog}
       />
+
+      <DialogAddDeploymentBranch
+        handleClose={closeDeployDialog}
+        modalIsVisible={deployDialogOpen}
+        onConfirmClick={onDeploy}
+      />
+
       <TableLayout title='All Applications' buttonMessage='CREATE'>
         <Table
           {...props}
@@ -167,7 +186,7 @@ const AppSummary = (props) => {
                 <Button
                   small
                   borderOpacity={0.8}
-                  onClick={() => onDeploy(id)}
+                  onClick={() => openDeployDialog()}
                 >
                   Deploy
                 </Button>

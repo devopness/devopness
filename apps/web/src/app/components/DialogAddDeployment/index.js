@@ -3,6 +3,8 @@ import PropTypes from 'prop-types'
 
 import { useDeployments } from 'app/redux/deployments'
 
+import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
+
 import { Dialog, Text, Loader } from './styled'
 import Form from './Form'
 
