@@ -9,36 +9,26 @@ import ProjectsWrapper from './ProjectsWrapper'
 const ApplicationsWrapper = ({ children, components }) => {
   // Load and set Project state (openedProject)
   const {
-    fetchApplications,
     applications,
     selectApplication,
     openedApplication
   } = useApplications()
   const params = useParams()
 
-  const { applicationId, projectId } = params
-
-  const {
-    fetchDeploymentsByAppId,
-    //  appDeployments
-  } = useDeployments()
+  const { applicationId } = params
 
   const Components = components
-
-  useEffect(() => {
-    if (projectId) { projectId && fetchApplications(projectId) }
-  }, [projectId])
+  const { fetchDeploymentsByAppId, appDeployments } = useDeployments()
 
   useEffect(() => {
     if (params && params.applicationId) {
-      // set openedProject by URL
-      selectApplication(applicationId)
+      applications.data && selectApplication(applicationId)
     }
   }, [applications.data])
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
-      fetchDeploymentsByAppId()
+      !appDeployments.data && fetchDeploymentsByAppId()
     }
   }, [openedApplication])
 

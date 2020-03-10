@@ -8,7 +8,7 @@ import last from 'lodash/last'
 
 export const initialState = {
   applications: {
-    data: [],
+    data: null,
     error: null,
     success: null,
     loading: true,
