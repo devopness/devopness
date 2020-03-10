@@ -6,7 +6,7 @@ import TaskTable from './TasksTable'
 
 const Tasks = () => {
   return (
-    <TableLayout>
+    <TableLayout title='All tasks scheduled' buttonMessage='CREATE'>
       <TaskTable />
     </TableLayout>
   )

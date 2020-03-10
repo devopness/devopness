@@ -1,17 +1,23 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import { useDeployments } from 'app/redux/deployments'
-
 import { Dialog, Text, Loader } from './styled'
+import { useRepositories } from 'app/redux/repositories'
+import { useApplications } from 'app/redux/applications'
+
 import Form from './Form'
 
 const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
-  const { creatingDeployment, projectDetails, fetchBranches } = useDeployments()
+  const { fetchRepository, openedRepository, repositories } = useRepositories()
+  const { openedApplication } = useApplications()
 
   useEffect(() => {
-    modalIsVisible && creatingDeployment.project &&
-      fetchBranches(creatingDeployment.project.name)
+    if (modalIsVisible) {
+      fetchRepository({
+        providerName: openedApplication.source_provider.provider,
+        repositoryInfo: openedApplication.repository,
+      })
+    }
   }, [modalIsVisible])
 
   return (
@@ -25,9 +31,9 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
         Select your commit:
       </Text>
 
-      {projectDetails.loading
+      {repositories.loading
         ? <Loader variant='circle' text='Loading branches...' />
-        : <Form {...props} branches={projectDetails.data.branches} />}
+        : <Form {...props} branches={openedRepository.branches} />}
     </Dialog>
   )
 }

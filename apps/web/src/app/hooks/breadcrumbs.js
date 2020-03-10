@@ -9,6 +9,7 @@ const breadCrumbs = () => {
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
+
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
@@ -37,7 +38,7 @@ const breadCrumbs = () => {
         label: 'Applications',
         link: `/projects/${openedProject.id}/applications/`,
       })
-      if (openedApplication && openedApplication.id) {
+      if (location.pathname.match('/applications/[0-9]*/')) {
         breadCrumbsList.push({
           label: `${
             openedApplication &&

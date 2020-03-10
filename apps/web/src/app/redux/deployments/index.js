@@ -25,7 +25,7 @@ export const useDeployments = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    addDeployment: data => dispatch(actionCreators.addDeployment({ data, projectId: openedProject.id })),
+    addDeployment: (data, appId) => dispatch(actionCreators.addDeployment({ data, appId: appId })),
     fetchDeploymentsByProjectId: data => dispatch(actionCreators.fetchDeploymentsByProjectId({ data, projectId: openedProject.id })),
     fetchDeploymentsByAppId: data => dispatch(actionCreators.fetchDeploymentsByAppId({ data, appId: openedApplication.id })),
     resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),

@@ -16,8 +16,7 @@ const Processes = () => {
     <div>
       {
         processes &&
-
-        <TableLayout>
+        <TableLayout title='All processes' buttonMessage='CREATE'>
           <ProcessesTable data={processes.data} onDelete={onDeleteProcess} />
         </TableLayout>
       }

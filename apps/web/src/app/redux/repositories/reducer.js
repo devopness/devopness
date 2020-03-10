@@ -18,17 +18,45 @@ export const initialState = {
 
 export default (state = initialState, action) => {
   switch (action.type) {
+    case actions.FETCH_REPOSITORIES:
+    case actions.FETCH_REPOSITORY:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          loading: true,
+        }
+      }
+
     case actions.FETCH_REPOSITORIES_ERROR:
+    case actions.FETCH_REPOSITORY_ERROR:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
     case actions.FETCH_REPOSITORIES_DONE:
       return {
+        ...state,
         repositories: {
           ...state.repositories,
           data: action.payload,
           loading: false,
         },
-        openedRepository: {
-          ...state.openedRepository
-        }
+      }
+
+    case actions.FETCH_REPOSITORY_DONE:
+      return {
+        ...state,
+        repositories: {
+          ...state.repositories,
+          loading: false,
+        },
+        openedRepository: action.payload,
       }
 
     case actions.SELECT_REPOSITORY:
@@ -41,6 +69,7 @@ export default (state = initialState, action) => {
           ))
 
       return {
+        ...state,
         repositories: {
           ...state.repositories,
           success: null,
