@@ -15,6 +15,7 @@ const Table = ({
   columns,
   data,
   children,
+  highLightColor,
   ...restProps
 }) => {
   const getColumns = () => columns
@@ -26,7 +27,7 @@ const Table = ({
 
   const renderDataColumns = () => data
     .map(tableItem => (
-      <TableRow className='animated fadeIn' key={tableItem.id} highlight={tableItem.highlight}>
+      <TableRow highLightColor={highLightColor} className='animated fadeIn' key={tableItem.id} highlight={tableItem.highlight}>
         {React.Children.map(children, (child) => {
           const { columnId } = child.props
           return React.cloneElement(child,
@@ -58,6 +59,7 @@ Table.propTypes = {
   columns: PropTypes.array.isRequired,
   data: PropTypes.array.isRequired,
   children: PropTypes.node.isRequired,
+  highLightColor: PropTypes.string,
 }
 
 export default Table
