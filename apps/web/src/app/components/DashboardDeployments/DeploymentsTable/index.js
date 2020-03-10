@@ -25,7 +25,7 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
       },
       stage: {
         status: item.status,
-        totalTime: item.completed_at ? moment(item.completed_at).from(moment(item.created_at), true) : moment(item.created_at).fromNow(true)
+        totalTime: item.completed_at ? moment(item.completed_at).from(moment(item.created_at), true) : moment.utc(item.created_at).fromNow(true)
       }
     }
   })
