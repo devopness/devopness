@@ -4,6 +4,8 @@
  */
 import * as actions from './constants'
 
+import last from 'lodash/last'
+
 export const initialState = {
   projectDeployments: {
     data: null,
@@ -23,7 +25,8 @@ export const initialState = {
   creatingDeployment: {
     project: '',
     branch: '',
-  }
+  },
+  openedDeployment: null
 }
 
 export default (state = initialState, action) => {
@@ -142,6 +145,20 @@ export default (state = initialState, action) => {
         creatingDeployment: {
           ...state.creatingDeployment,
           ...action.payload,
+        }
+      }
+
+    case actions.SELECT_DEPLOYMENT:
+      return {
+        ...state,
+        openedDeployment: {
+          ...last(
+            state.projectDeployments.data
+              .filter(deployment => {
+                const filteredDeployment = deployment.id === parseInt(action.payload)
+                return filteredDeployment
+              }
+              ))
         }
       }
 
