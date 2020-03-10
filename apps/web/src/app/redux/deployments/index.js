@@ -31,6 +31,7 @@ export const useDeployments = () => {
     resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),
     updateCreatingDeployment: data => dispatch(actionCreators.updateCreatingDeployment(data)),
     fetchBranches: repository => dispatch(actionCreators.fetchBranches({ repository, provider: selectedProvider })),
+    selectDeployment: deploymentId => dispatch(actionCreators.selectDeployment(deploymentId)),
   }
 
   useNotificationWithEffect(() => actions.resetDeploymentsError(), projectDeployments.error)

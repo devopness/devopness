@@ -1,16 +1,14 @@
 import styled from 'styled-components'
 import CoreText from 'app/components/core/Text'
 import CoreButton from 'app/components/core/Button'
+import CoreTable from 'app/components/core/Table'
 
 import { getColor } from 'app/helpers/theme'
 
-export const Container = styled.div`
-  text-align: center;
-  border: 1px solid ${getColor('stroke')};
-  background-color: ${getColor('background')};
-  padding: 3em;
-  margin: 4em auto;
-  border-radius: 50%;
+export const ContainerInfo = styled.div`
+  display:grid;
+  grid-template-columns: repeat(auto-fit, 100px);
+  grid-gap:1em;
 `
 
 export const Image = styled.img`
@@ -38,4 +36,12 @@ export const Button = styled(CoreButton)`
 
 export const StatusButton = styled(Button)`
   margin-right: 10px;
+`
+
+export const Table = styled(CoreTable)`
+  padding: 0 25px 15px 30px;
+  && {  
+    height: 53px;;
+    max-height: 63px;
+  }
 `

@@ -20,10 +20,12 @@ import NewSSHKey from 'app/pages/NewSSHKey'
 import NewApp from 'app/pages/NewApp'
 import Profile from 'app/pages/Profile'
 import AppDeployments from 'app/pages/AppDeployments'
+import DeploymentLogs from 'app/pages/DeploymentLogs'
 
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
+import DeploymentWrapper from './wrappers/DeploymentWrapper'
 
 import ServerSummary from 'app/pages/ServerSummary'
 import ProjectSummaryPage from 'app/pages/ProjectSummary'
@@ -75,7 +77,10 @@ const Router = () => {
 
             <ProjectsWrapper path='applications' components={Applications} />
             <ProjectsWrapper path='applications/new' components={NewApp} />
+
             <ApplicationWrapper path='applications/:applicationId' components={AppDeployments} />
+
+            <DeploymentWrapper path='applications/:applicationId/deployments/:deployId' components={DeploymentLogs} />
 
             <ProjectsWrapper path='ssh-keys' components={SSHKeySummary} />
             <ProjectsWrapper path='ssh-keys/new' components={NewSSHKey} />

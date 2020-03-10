@@ -1,5 +1,6 @@
 import React from 'react'
 import moment from 'moment'
+import { navigate } from '@reach/router'
 
 import TableLayout from 'app/components/core/TableLayout'
 import { useDeployments } from 'app/redux/deployments'
@@ -104,12 +105,18 @@ const DeploymentsTable = (props) => {
         <Column columnId='actions' size={2}>
           {(value, id) => (
             <ActionsContainer>
-              <Button small color='primary' background='white'>
+              <Button small onClick={() => {
+              }} color='primary' background='white'>
                 Re-Deploy
               </Button>
-              <Button small>
+
+              <Button onClick={() => {
+                navigate(`deployments/${id}/`)
+              }} small>
+
                 Logs
               </Button>
+
             </ActionsContainer>
           )}
         </Column>

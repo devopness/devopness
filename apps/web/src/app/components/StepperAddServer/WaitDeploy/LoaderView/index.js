@@ -34,7 +34,7 @@ const LoaderView = (props) => {
   const handleClose = () => {
     SetNewModalIsVisible(false)
     props.handleClose()
-    navigate(`/projects/${openedProject.id}`)
+    navigate(`/projects/${openedProject.id}/`)
   }
 
   return (

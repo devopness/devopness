@@ -95,15 +95,15 @@ const ProjectSummary = () => {
     {
       type: 'machines',
       label: 'server',
-      pathRight: `${location.pathname}/servers`,
-      pathLeft: `${location.pathname}/servers/new`,
+      pathRight: `servers/`,
+      pathLeft: `servers/new/`,
       counterTypes: getServerCounterTypes()
     },
     {
       type: 'Apps',
       label: 'Applications',
-      pathRight: `${location.pathname}/applications`,
-      pathLeft: `${location.pathname}/applications/new`,
+      pathRight: `applications/`,
+      pathLeft: `applications/new/`,
       counterTypes: getApplicationsCounter()
     },
     {
@@ -114,22 +114,22 @@ const ProjectSummary = () => {
     {
       type: 'Keys',
       label: 'SSH Keys',
-      pathLeft: `${location.pathname}/ssh-keys/left`,
-      pathRight: `${location.pathname}/ssh-keys`,
+      pathRight: `ssh-keys/`,
+      pathLeft: `ssh-keys/new/`,
       counterTypes: getSshKeysCounter()
     },
     {
       type: 'Tasks',
       label: 'Tasks',
-      pathRight: `${location.pathname}/tasks`,
-      pathLeft: `${location.pathname}/tasks/new`,
+      pathRight: `tasks/`,
+      pathLeft: `tasks/new/`,
       counterTypes: getTasksCounter()
     },
     {
       type: 'Daemons',
       label: 'Background process',
-      pathRight: `${location.pathname}/processes`,
-      pathLeft: `${location.pathname}/processes/new`,
+      pathRight: `processes/`,
+      pathLeft: `processes/new/`,
       counterTypes: getProcessesCounter()
     },
   ]

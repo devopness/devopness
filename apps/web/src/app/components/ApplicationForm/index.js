@@ -35,11 +35,11 @@ const Component = () => {
     }
 
     upsertApplication(newApplicationData)
-    navigate(`/projects/${openedProject.id}/applications`)
+    navigate(`/projects/${openedProject.id}/applications/`)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/applications`)
+    navigate(`/projects/${openedProject.id}/applications/`)
   }
 
   const isInvalidForm = false

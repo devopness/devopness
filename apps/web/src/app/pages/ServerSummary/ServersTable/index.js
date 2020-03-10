@@ -115,7 +115,6 @@ const DeploymentsTable = (props) => {
             <Button
               small
               variant='icon'
-              onClick={() => console.log(id)}
             >
               VIEW DETAILS
             </Button>

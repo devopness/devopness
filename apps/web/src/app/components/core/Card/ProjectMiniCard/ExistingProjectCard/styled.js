@@ -8,6 +8,9 @@ import { getColor } from 'app/helpers/theme'
 export const TitleContainer = styled.div`
   max-width:100%;
 `
+export const Link = styled.div`
+  cursor: pointer;
+`
 
 export const Bottom = styled.div`
   text-align: end;

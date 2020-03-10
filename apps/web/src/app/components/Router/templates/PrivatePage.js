@@ -27,7 +27,6 @@ const PrivatePage = ({
   ...restProps
 }) => {
   const [sshPrevAction, setSshPrevAction] = useState(0)
-  const [isUpdated, setIsUpdate] = useState(false)
   const { isLogged } = useAuth()
   const profile = useProfile()
   const providers = useProviders()
@@ -54,17 +53,15 @@ const PrivatePage = ({
     profile.fetchProfile()
     projects.fetchProjectsList()
     !actions.isPooling && actions.startPolling()
-    setIsUpdate(true)
   }
   const linkToProviderAfeterRedirect = () => {
     provider && code && profile.linkSocialProvider(provider, code)
     error && notifyWarning(error)
     if (provider || code || error) {
-      navigate('/profile')
+      navigate('/profile/')
     }
   }
 
-  !isUpdated && updateResources()
   useEffect(() => {
     updateResources()
     linkToProviderAfeterRedirect()

@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Link } from '@reach/router'
+import { navigate } from '@reach/router'
 
 import EditProject from 'assets/images/edit_project.svg'
 
@@ -15,6 +15,7 @@ import {
   InitialLetter,
   ButtonContainer,
   HoverButton,
+  Link
 } from './styled'
 
 const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
@@ -40,11 +41,12 @@ const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
       </Bottom>
 
       <ButtonContainer>
-        <Link to={`/projects/${projectId}`}>
+        <Link onClick={() => navigate(`projects/${projectId}/`)} >
           <HoverButton variant='outlined'>
             VIEW PROJECT
           </HoverButton>
         </Link >
+
       </ButtonContainer>
     </>
   )

@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Link } from '@reach/router'
+import { navigate } from '@reach/router'
 import Button from 'app/components/core/Button'
 
 import {
@@ -9,21 +9,16 @@ import {
   SummaryHeader,
 } from './styled'
 
-const Applications = ({ children }) => {
+const Applications = ({ children, header }) => {
   return (
     <Container>
-      <SummaryHeader>
-        <Title>
-          Summary
-        </Title>
+      {
+        header &&
+        <SummaryHeader>
+          {header}
+        </SummaryHeader>
+      }
 
-        <Link to={`${location.pathname}/new`}>
-          <Button small >
-            Create
-          </Button>
-        </Link>
-
-      </SummaryHeader>
       {children}
     </Container>
   )
@@ -34,6 +29,24 @@ Applications.propTypes = {
     PropTypes.Node,
     PropTypes.array,
   ]).isRequired,
+  header: PropTypes.oneOfType([
+    PropTypes.Node,
+    PropTypes.array,
+  ]),
+}
+
+Applications.defaultProps = {
+  header: (
+    <>
+      <Title>
+        Summary
+      </Title>
+
+      <Button onClick={() => navigate('new/')} small >
+        Create
+      </Button>
+    </>
+  )
 }
 
 export default Applications

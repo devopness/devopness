@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
+import { useDeployments } from 'app/redux/deployments'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
-
+  const { openedDeployment } = useDeployments()
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
@@ -21,20 +22,20 @@ const breadCrumbs = () => {
       breadCrumbsList.push({
         label: openedProject.name,
         imagePath: checkImageCache(openedProject),
-        link: `/projects/${openedProject.id}`,
+        link: `/projects/${openedProject.id}/`,
       })
     }
     if (location.pathname.includes('servers')) {
       breadCrumbsList.push({
         label: 'servers',
         imagePath: checkImageCache(openedProject),
-        link: `/projects/${openedProject.id}/servers`,
+        link: `/projects/${openedProject.id}/servers/`,
       })
     }
     if (location.pathname.includes('applications')) {
       breadCrumbsList.push({
         label: 'Applications',
-        link: `/projects/${openedProject.id}/applications`,
+        link: `/projects/${openedProject.id}/applications/`,
       })
       if (openedApplication && openedApplication.id) {
         breadCrumbsList.push({
@@ -42,35 +43,40 @@ const breadCrumbs = () => {
             openedApplication &&
             openedApplication.name &&
             openedApplication.name}`,
-          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/
-          ${openedApplication && openedApplication.id && openedApplication.id}`,
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}/`,
         })
       }
       if (location.pathname.includes('deployments')) {
-        // add case for deployments
+        breadCrumbsList.push({
+          label: `${
+            openedDeployment &&
+            openedDeployment.commit &&
+            openedDeployment.commit.repository &&
+            openedDeployment.commit.repository}`,
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}/deployments/${openedDeployment && openedDeployment.id && openedDeployment.id}/`,
+        })
       }
     }
     if (location.pathname.includes('tasks')) {
       breadCrumbsList.push({
         label: 'tasks',
-        link: `/projects/${openedProject.id}/tasks`,
+        link: `/projects/${openedProject.id}/tasks/`,
       })
     }
     if (location.pathname.includes('processes')) {
       breadCrumbsList.push({
         label: 'processes',
-        link: `/projects/${openedProject.id}/processes`,
+        link: `/projects/${openedProject.id}/processes/`,
       })
     }
     if (location.pathname.includes('ssh-keys')) {
       breadCrumbsList.push({
         label: 'ssh-keys',
-        link: `/projects/${openedProject.id}/ssh-keys`,
+        link: `/projects/${openedProject.id}/ssh-keys/`,
       })
     }
-
     setPathList(breadCrumbsList)
-  }, [openedProject.name, location.pathname, openedApplication])
+  }, [openedProject.name, location.pathname, openedApplication, openedDeployment])
 
   return { pathList }
 }

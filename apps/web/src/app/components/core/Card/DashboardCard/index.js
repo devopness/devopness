@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Link } from '@reach/router'
+import { navigate } from '@reach/router'
 import { get } from 'lodash'
 
 import CircleCounter from 'app/components/core/CircleCounter'
@@ -14,6 +14,7 @@ import {
   ActionButton,
   Title,
   ActionText,
+  Link,
 } from './styled'
 
 const DashboardCard = ({ data, ...restProps }) => {
@@ -32,7 +33,7 @@ const DashboardCard = ({ data, ...restProps }) => {
 
       <ActionContainer>
 
-        <Link to={get(data, 'pathLeft', '/servers')}>
+        <Link onClick={() => navigate(get(data, 'pathLeft', '/servers'))}>
           <ActionButtonContainer>
             <ActionButton>
               +
@@ -40,14 +41,14 @@ const DashboardCard = ({ data, ...restProps }) => {
           </ActionButtonContainer>
         </Link>
 
-        <Link to={get(data, 'pathRight', '/servers')}>
+        <Link onClick={() => navigate(get(data, 'pathRight', '/servers'))}>
           <ActionText>
             VIEW ALL
           </ActionText>
         </Link>
 
       </ActionContainer>
-    </MiniCard>
+    </MiniCard >
   )
 }
 

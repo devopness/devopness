@@ -34,7 +34,7 @@ const StepperContainer = () => {
   })
 
   const handleDialogClose = () => resetOpenedServer() && fetchServersByProjectId() && setIsClosed(false)
-  if (!isClosed) navigate('/project')
+  if (!isClosed) navigate('/project/')
   return (
     <StepManager
       withManager

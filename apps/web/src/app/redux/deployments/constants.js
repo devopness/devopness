@@ -19,6 +19,8 @@ export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
 export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
 export const ADD_DEPLOYMENTS_ERROR = `${duckNamePrefix}/ADD_DEPLOYMENTS_ERROR`
 
+export const SELECT_DEPLOYMENT = `${duckNamePrefix}/SELECT_SELECT_DEPLOYMENT`
+
 export const FETCH_BRANCHES = `${duckNamePrefix}/FETCH_BRANCHES`
 export const FETCH_BRANCHES_DONE = `${duckNamePrefix}/FETCH_BRANCHES_DONE`
 export const FETCH_BRANCHES_ERROR = `${duckNamePrefix}/FETCH_BRANCHES_ERROR`
@@ -39,6 +41,8 @@ export const fetchDeploymentsByAppIdError = createAction(FETCH_DEPLOYMENTS_BY_AP
 export const addDeployment = createAction(ADD_DEPLOYMENTS)
 export const addDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
 export const addDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
+
+export const selectDeployment = createAction(SELECT_DEPLOYMENT)
 
 export const fetchBranches = createAction(FETCH_BRANCHES)
 export const fetchBranchesDone = createAction(FETCH_BRANCHES_DONE)
