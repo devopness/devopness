@@ -9,12 +9,15 @@ import {
   SummaryHeader,
 } from './styled'
 
-const TableLayout = ({ children, header }) => {
+const TableLayout = ({ children, header, title }) => {
   return (
     <Container>
       {
         header &&
         <SummaryHeader>
+          <Title>
+            {title}
+          </Title>
           {header}
         </SummaryHeader>
       }
@@ -25,6 +28,7 @@ const TableLayout = ({ children, header }) => {
 }
 
 TableLayout.propTypes = {
+  title: PropTypes.string,
   children: PropTypes.oneOfType([
     PropTypes.Node,
     PropTypes.array,
@@ -37,15 +41,11 @@ TableLayout.propTypes = {
 
 TableLayout.defaultProps = {
   header: (
-    <>
-      <Title>
-        Summary
-      </Title>
 
-      <Button onClick={() => navigate('new/')} small >
-        Create
-      </Button>
-    </>
+    <Button onClick={() => navigate('new/')} small >
+      Create
+    </Button>
+
   )
 }
 
