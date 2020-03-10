@@ -31,7 +31,7 @@ const AppSummary = (props) => {
   const [item, setDeleteItem] = useState({})
 
   const { openedProject } = useProjects()
-  const { addDeployment } = useDeployments()
+  const { addDeployment, fetchDeploymentsByAppId } = useDeployments()
 
   const {
     applications,
@@ -75,6 +75,8 @@ const AppSummary = (props) => {
       'hash': repositoryInfo.commit.hash
     }
     addDeployment(data, openedApplication.id)
+    navigate(`${openedApplication.id}/`)
+    fetchDeploymentsByAppId()
   }
 
   if (!data) return null
