@@ -1,12 +1,16 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import { useNetwork } from 'app/redux/network'
 import TableLayout from 'app/components/core/TableLayout'
 
 import NetworkTable from './NetworkTable'
 
-const Processes = () => {
-  const { network, deleteNetwork } = useNetwork()
+const Network = () => {
+  const { network, deleteNetwork, fetchNetworkRulesByProjectId } = useNetwork()
+
+  useEffect(() => {
+    fetchNetworkRulesByProjectId()
+  }, [])
 
   const onDeleteNetwork = (id) => {
     deleteNetwork(id)
@@ -24,4 +28,4 @@ const Processes = () => {
   )
 }
 
-export default Processes
+export default Network
