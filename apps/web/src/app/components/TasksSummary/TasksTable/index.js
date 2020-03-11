@@ -43,7 +43,7 @@ const TaskTable = () => {
       ))
 
   const handleDialogOpen = (id) => {
-    const task = data.find(i => i.id === id)
+    const task = data.find(task => task.id === id)
     setDeleteItem(task)
     setDialogOpen(true)
   }
