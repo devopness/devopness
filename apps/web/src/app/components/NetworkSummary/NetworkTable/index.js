@@ -1,8 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import { Column } from 'app/components/core/Table'
+import { useNetwork } from 'app/redux/network'
+
 import Loader from 'app/components/core/Loader'
+import { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
 import { Table, Button, Container } from './styled'
@@ -20,19 +22,22 @@ const NetworkRulesTable = ({
   data,
   ...rest
 }) => {
+  const { fetchNetworkRulesByProjectId } = useNetwork()
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
-  const networks = data
+
+  useEffect(() => {
+    fetchNetworkRulesByProjectId()
+  }, [])
 
   const handleDialogOpen = (id) => {
-    const deleteItem = networks.filter(network => network.id === id)
+    const deleteItem = data.filter(network => network.id === id)
 
     setDeleteItem(deleteItem[0])
     setDialogOpen(true)
   }
-
   return (
-    networks
+    data
       ? <Container>
         <DeleteDialog
           label='You are about to delete this process'
@@ -56,7 +61,7 @@ const NetworkRulesTable = ({
 
           <Column columnId='protocol' size={2} />
 
-          <Column columnId='actions' size={4}>
+          <Column columnId='actions' size={3}>
             {(_, id) => (
               <Button
                 small

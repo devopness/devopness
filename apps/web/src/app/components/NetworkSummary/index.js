@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 
 import { useNetwork } from 'app/redux/network'
 import TableLayout from 'app/components/core/TableLayout'
@@ -6,11 +6,7 @@ import TableLayout from 'app/components/core/TableLayout'
 import NetworkTable from './NetworkTable'
 
 const Network = () => {
-  const { network, deleteNetworkRule, fetchNetworkRulesByProjectId } = useNetwork()
-
-  useEffect(() => {
-    fetchNetworkRulesByProjectId()
-  }, [])
+  const { network, deleteNetworkRule } = useNetwork()
 
   const onDeleteNetwork = (id) => {
     deleteNetworkRule(id)
@@ -19,7 +15,6 @@ const Network = () => {
   return (
     <div>
       {
-        network &&
         <TableLayout title='All Firewall Rules' buttonMessage='CREATE'>
           <NetworkTable data={network.data} onDelete={onDeleteNetwork} />
         </TableLayout>

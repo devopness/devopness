@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { withFormik } from 'formik'
-
 import { navigate } from '@reach/router'
 
 import { useNetwork } from 'app/redux/network'
@@ -25,9 +24,8 @@ import {
 } from './styled'
 
 const ProcessesForm = (props) => {
-  const { addNetworkRule } = useNetwork()
+  const { addNetworkRule, fetchNetworkRulesByProjectId } = useNetwork()
   const { openedProject } = useProjects()
-
   const onSubmit = ev => {
     ev.preventDefault()
     addNetworkRule({
@@ -39,12 +37,13 @@ const ProcessesForm = (props) => {
       'port_from': port,
       'port_to': port,
     })
-    navigate(`/projects/${openedProject.id}/processes`)
+    navigate(`/projects/${openedProject.id}/network/`)
+    fetchNetworkRulesByProjectId()
   }
 
   const onCancel = (ev) => {
     ev.preventDefault()
-    navigate(`/projects/${openedProject.id}/network`)
+    navigate(`/projects/${openedProject.id}/network/`)
   }
 
   const [name, setName] = useState()
