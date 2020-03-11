@@ -6,14 +6,14 @@ import TableLayout from 'app/components/core/TableLayout'
 import NetworkTable from './NetworkTable'
 
 const Network = () => {
-  const { network, deleteNetwork, fetchNetworkRulesByProjectId } = useNetwork()
+  const { network, deleteNetworkRule, fetchNetworkRulesByProjectId } = useNetwork()
 
   useEffect(() => {
     fetchNetworkRulesByProjectId()
   }, [])
 
   const onDeleteNetwork = (id) => {
-    deleteNetwork(id)
+    deleteNetworkRule(id)
   }
 
   return (
