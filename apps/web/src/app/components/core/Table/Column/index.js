@@ -35,11 +35,14 @@ Column.propTypes = {
   value: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.object,
+    PropTypes.number,
+    PropTypes.array,
   ]),
   size: PropTypes.oneOf(columnSizes),
   children: PropTypes.oneOfType([
     PropTypes.func,
     PropTypes.node,
+    PropTypes.array,
   ]),
 }
 
