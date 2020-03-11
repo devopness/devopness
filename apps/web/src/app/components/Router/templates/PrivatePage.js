@@ -15,6 +15,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
 import { useTasks } from 'app/redux/tasks'
+import { useNetwork } from 'app/redux/network'
 import { useApplications } from 'app/redux/applications'
 import { useRepositories } from 'app/redux/repositories'
 import { useNotifications } from 'app/hooks/notification'
@@ -36,6 +37,7 @@ const PrivatePage = ({
   const actions = useActions()
   const servers = useServers()
   const tasks = useTasks()
+  const network = useNetwork()
   const processes = useProcesses()
   const repositories = useRepositories()
   const applications = useApplications()
@@ -72,6 +74,7 @@ const PrivatePage = ({
     if (projects.openedProject.id) {
       sshKeys.fetchSSHKeys()
       deployments.fetchDeploymentsByProjectId()
+      network.fetchNetworkRulesByProjectId()
       servers.fetchServersByProjectId(projects.openedProject.id)
       applications.fetchApplications(projects.openedProject.id)
       tasks.fetchTasksByProjectId(projects.openedProject.id)
