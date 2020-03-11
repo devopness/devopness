@@ -132,6 +132,13 @@ const ProjectSummary = () => {
       pathLeft: `processes/new/`,
       counterTypes: getProcessesCounter()
     },
+    {
+      type: 'Network',
+      label: 'Network / Rede',
+      pathRight: `network/`,
+      pathLeft: `network/new/`,
+      counterTypes: []
+    },
   ]
 
   useEffect(() => { // TODO add a listen for all need changes on openenedId

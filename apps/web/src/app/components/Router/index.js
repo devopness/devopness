@@ -21,6 +21,8 @@ import NewApp from 'app/pages/NewApp'
 import Profile from 'app/pages/Profile'
 import AppDeployments from 'app/pages/AppDeployments'
 import DeploymentLogs from 'app/pages/DeploymentLogs'
+import Networks from 'app/pages/NetworkRules'
+import NewNetwork from 'app/pages/NewNetwork'
 
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
@@ -74,6 +76,9 @@ const Router = () => {
 
             <ProjectsWrapper path='processes' components={Processes} />
             <ProjectsWrapper path='processes/new' components={NewProcess} />
+
+            <ProjectsWrapper path='network' components={Networks} />
+            <ProjectsWrapper path='network/new' components={NewNetwork} />
 
             <ProjectsWrapper path='applications' components={Applications} />
             <ProjectsWrapper path='applications/new' components={NewApp} />
