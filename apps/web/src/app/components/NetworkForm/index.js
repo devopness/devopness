@@ -23,7 +23,7 @@ import {
   Button,
 } from './styled'
 
-const ProcessesForm = (props) => {
+const NetworkForm = (props) => {
   const { addNetworkRule, fetchNetworkRulesByProjectId } = useNetwork()
   const { openedProject } = useProjects()
   const onSubmit = ev => {
@@ -125,4 +125,4 @@ export default useWrappers(
     enableReinitialize: true,
     mapPropsToValues,
   }),
-)(ProcessesForm)
+)(NetworkForm)
