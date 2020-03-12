@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 
 import CoreButton from 'app/components/core/Button'
 import { Container } from './styled'
+import { navigate } from '@reach/router'
 
 const HeaderControls = ({ setDeployDialog }) => {
   const [anchorEl, setAnchorEl] = useState(null)
@@ -24,7 +25,7 @@ const HeaderControls = ({ setDeployDialog }) => {
         onClick={handleClick}
         small
       >
-        Deploy
+        Edit App
       </CoreButton>
       <Popover
         id={id}
@@ -42,7 +43,18 @@ const HeaderControls = ({ setDeployDialog }) => {
           horizontal: 'center',
         }}
       >
-        <div> Blazin </div>
+        <CoreButton
+          onClick={() => navigate('edit/')}
+          small
+        >
+          General Settings
+        </CoreButton>
+        <CoreButton
+          onClick={() => navigate('edit/')}
+          small
+        >
+          Deploy Settings
+        </CoreButton>
       </Popover>
 
       <CoreButton onClick={() => setDeployDialog(true)} small >
