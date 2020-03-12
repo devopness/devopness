@@ -34,6 +34,12 @@ export default (state = initialState, action) => {
         providers: action.payload
       }
 
+    case actions.RESET_OPENED_PROVIDER:
+      return {
+        ...state,
+        openedProvider: initialState.openedProvider
+      }
+
     default:
       return state
   }

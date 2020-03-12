@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
 import { useProviders } from 'app/redux/providers'
 import { useRepositories } from 'app/redux/repositories'
+import { useApplications } from 'app/redux/applications'
 
 import * as Yup from 'yup'
 import { withFormik } from 'formik'
@@ -10,9 +12,9 @@ import { withFormik } from 'formik'
 import { useWrappers } from 'app/helpers/redux'
 
 import { ActionsControl } from 'app/components/core/Stepper'
+import { languages } from '../constants'
 
 import {
-  propsToValues,
   REQUIRED,
 } from 'app/helpers/forms'
 
@@ -24,44 +26,74 @@ import {
   SubText,
 } from './styled'
 
-const languages = [
-  {
-    label: 'php/laravel',
-    value: {
-      language: 'php',
-      framework: 'laravel'
-    }
-  },
-  {
-    label: 'python/djando',
-    value: {
-      language: 'python',
-      framework: 'django'
-    }
-  },
-  {
-    label: 'nodejs/express',
-    value: {
-      language: 'nodejs',
-      framework: 'express'
-    }
-  },
-]
-
 const ConnectSourceForm = (props) => {
   const { data, values } = props
   const {
-    onConfirm,
     onCancel,
     isInvalidForm,
-    language,
-    setLanguage,
+    openedProject,
   } = data
 
+  const [domain, setDomain] = useState('')
+  const [directory, setDirectory] = useState('')
+  const [languageAndFramework, setLanguageAndFramework] = useState('')
+
+  const { openedApplication, upsertApplication, fetchApplications } = useApplications()
   const { providers, openedProvider, selectProvider } = useProviders()
   const { repositories, openedRepository, selectRepository } = useRepositories()
-  const onProviderChange = (newProvider) =>
-    selectProvider(newProvider.id)
+
+  useEffect(() => {
+    if (openedApplication && openedApplication.id) {
+      const selectedLanguage = languages.find(lang =>
+        lang.value.language === openedApplication.programming_language
+      )
+      setLanguageAndFramework(selectedLanguage)
+      setDomain(openedApplication.name)
+      setDirectory(openedApplication.public_directory)
+    }
+  }, [openedApplication])
+
+  useEffect(() => {
+    return () => {
+      setDomain('')
+      setDirectory('')
+      setLanguageAndFramework('')
+    }
+  }, [])
+
+  const onConfirm = () => {
+    const { language, framework } = languageAndFramework.value
+    if (openedApplication && openedApplication.id) {
+      const newApplicationData = {
+        'id': openedApplication.id,
+        'name': domain,
+        'framework': framework,
+        'programming_language': language,
+        'project_id': openedProject.id,
+        'public_directory': directory,
+        'source_provider_id': openedProvider.id,
+        'repository': openedRepository.full_name,
+        'deployment_settings': openedApplication.deployment_settings
+      }
+      upsertApplication(newApplicationData)
+    } else {
+      const newApplicationData = {
+        'name': domain,
+        'framework': framework,
+        'programming_language': language,
+        'project_id': openedProject.id,
+        'public_directory': directory,
+        'source_provider_id': openedProvider.id,
+        'repository': openedRepository.full_name,
+      }
+      upsertApplication(newApplicationData)
+    }
+
+    navigate(`/projects/${openedProject.id}/applications/`)
+    fetchApplications()
+  }
+
+  const onProviderChange = (newProvider) => selectProvider(newProvider.id)
 
   const providersOptions = providers && providers.map((provider) => {
     return {
@@ -88,15 +120,18 @@ const ConnectSourceForm = (props) => {
     label: openedRepository.name,
     value: openedRepository
   }
+  const headerText = openedApplication && openedApplication.id ? 'General settings' : 'Create application'
+  const headerSubtext = openedApplication && openedApplication.id
+    ? 'You will edit the general setting of your application'
+    : 'Enter details your applications'
 
   return (
-    <form onSubmit={(event) => onConfirm(values, event)} >
+    <form key='form' onSubmit={(event) => onConfirm(values, event)} >
 
-      <Header>Create application</Header>
+      <Header>{headerText}</Header>
       <SubText>
-        Enter details your applications
+        {headerSubtext}
       </SubText>
-
       <Select
         label='Provider'
         value={currentProvider}
@@ -115,15 +150,10 @@ const ConnectSourceForm = (props) => {
 
       <Input
         type='text'
+        key='bla'
         variant='outlined'
-        name='name'
-        label='Application Name'
-        placeholder='My awesome app'
-      />
-
-      <Input
-        type='text'
-        variant='outlined'
+        value={domain}
+        onChange={event => setDomain(event.target.value)}
         name='domain'
         label='Domain'
         placeholder='www.myawesomewebsite.co '
@@ -133,14 +163,16 @@ const ConnectSourceForm = (props) => {
         label='Language/Framework'
         name='language'
         options={languages}
-        value={language}
-        onChange={language => setLanguage(language)}
+        value={languageAndFramework}
+        onChange={language => setLanguageAndFramework(language)}
         placeholder='Select your language'
       />
 
       <Input
         type='text'
         variant='outlined'
+        value={directory}
+        onChange={event => setDirectory(event.target.value)}
         name='public_directory'
         label='Web directory'
         placeholder='/public'
@@ -166,17 +198,9 @@ const validationSchema = Yup.object()
     command: Yup.string().required(REQUIRED),
   })
 
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    application: '',
-    domain: '',
-    webDirectory: '',
-  })
-
 export default useWrappers(
   withFormik({
     enableReinitialize: true,
     validationSchema,
-    mapPropsToValues,
   }),
 )(ConnectSourceForm)

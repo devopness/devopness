@@ -17,6 +17,7 @@ export const useProviders = () => {
   const actions = { // set actions with dispatch
     setProviders: data => dispatch(actionCreators.setProviders(data)),
     selectProvider: data => dispatch(actionCreators.selectProvider(data)),
+    resetOpenedProvider: () => dispatch(actionCreators.resetOpenedProvider())
   }
 
   return {

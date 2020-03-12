@@ -1,10 +1,13 @@
-import React from 'react'
+import React, { useState } from 'react'
 import moment from 'moment'
 import { navigate } from '@reach/router'
 
-import TableLayout from 'app/components/core/TableLayout'
 import { useDeployments } from 'app/redux/deployments'
+import { useApplications } from 'app/redux/applications'
+import TableLayout from 'app/components/core/TableLayout'
+import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
 
+import HeaderControls from './HeaderControls'
 import {
   StatusButton,
   Button,
@@ -23,7 +26,21 @@ const columns = [
 ]
 
 const DeploymentsTable = (props) => {
-  const { appDeployments } = useDeployments()
+  const [deployDialogOpen, setDeployDialog] = useState(false)
+
+  const { openedApplication } = useApplications()
+  const { appDeployments, addDeployment, fetchDeploymentsByAppId } = useDeployments()
+
+  const onDeploy = (repositoryInfo) => {
+    const data = {
+      'type': 'deploy',
+      'branch': repositoryInfo.branch,
+      'hash': repositoryInfo.commit.hash
+    }
+    addDeployment(data, openedApplication.id)
+    fetchDeploymentsByAppId()
+    setDeployDialog(false)
+  }
 
   const { data } = appDeployments
   if (!data) return null
@@ -37,8 +54,7 @@ const DeploymentsTable = (props) => {
     highlight: item.status === 'pending',
   })).reverse()
 
-  const getItemById = (itemId) =>
-    tableItems.find(({ id }) => id === itemId)
+  const getItemById = (itemId) => tableItems.find(({ id }) => id === itemId)
 
   const statusButton = (itemId) => {
     const status = getItemById(itemId).status
@@ -49,80 +65,92 @@ const DeploymentsTable = (props) => {
     )
   }
 
+  const closeDeployDialog = () => {
+    setDeployDialog(false)
+  }
+
   return (
-    <TableLayout title='Last deployments' buttonMessage='DEPLOY' >
-      <Table
-        {...props}
-        lastOnRight
-        data={tableItems}
-        columns={columns}
-      >
-        <Column columnId='created_at' size={3}>
-          {(value, id) => (
-            <>
-              {statusButton(id)}
+    <>
+
+      <DialogAddDeploymentBranch
+        handleClose={closeDeployDialog}
+        modalIsVisible={deployDialogOpen}
+        onConfirmClick={onDeploy}
+      />
+      <TableLayout title='Last deployments' header={<HeaderControls setDeployDialog={setDeployDialog} />} >
+        <Table
+          {...props}
+          lastOnRight
+          data={tableItems}
+          columns={columns}
+        >
+          <Column columnId='created_at' size={3}>
+            {(value, id) => (
+              <>
+                {statusButton(id)}
+                <Text
+                  small
+                  variant='span'
+                >
+                  {moment.utc(value).local().format('LLL')}
+                </Text>
+
+              </>
+            )}
+          </Column>
+
+          <Column columnId='commitBy' size={2}>
+            {(value, id) => (
               <Text
                 small
-                variant='span'
               >
-                {moment.utc(value).local().format('LLL')}
+                {value}
               </Text>
+            )}
+          </Column>
 
-            </>
-          )}
-        </Column>
+          <Column columnId='deployBy' size={2}>
+            {(value, id) => (
+              <Text
+                small
+              >
+                {value}
+              </Text>
+            )}
+          </Column>
 
-        <Column columnId='commitBy' size={2}>
-          {(value, id) => (
-            <Text
-              small
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
+          <Column columnId='branchCommit' size={3}>
+            {(value, id) => (
+              <Text
+                small
+              >
+                {value}
+              </Text>
+            )}
+          </Column>
 
-        <Column columnId='deployBy' size={2}>
-          {(value, id) => (
-            <Text
-              small
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
+          <Column columnId='actions' size={2}>
+            {(value, id) => (
+              <ActionsContainer>
+                <Button small onClick={() => {
+                }} color='primary' background='white'>
+                  Re-Deploy
+                </Button>
 
-        <Column columnId='branchCommit' size={3}>
-          {(value, id) => (
-            <Text
-              small
-            >
-              {value}
-            </Text>
-          )}
-        </Column>
+                <Button onClick={() => {
+                  navigate(`deployments/${id}/`)
+                }} small>
 
-        <Column columnId='actions' size={2}>
-          {(value, id) => (
-            <ActionsContainer>
-              <Button small onClick={() => {
-              }} color='primary' background='white'>
-                Re-Deploy
-              </Button>
+                  Logs
+                </Button>
 
-              <Button onClick={() => {
-                navigate(`deployments/${id}/`)
-              }} small>
+              </ActionsContainer>
+            )}
+          </Column>
 
-                Logs
-              </Button>
-
-            </ActionsContainer>
-          )}
-        </Column>
-
-      </Table>
-    </TableLayout>
+        </Table>
+      </TableLayout>
+    </>
   )
 }
 

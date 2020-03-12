@@ -84,7 +84,7 @@ const ProcessesTable = ({
 
           <Column columnId='actions' size={2}>
             {(actions, id) => (
-              actions.filter((action) => action.status !== 'completed').length > 0
+              actions && actions.filter((action) => action.status !== 'completed').length > 0
                 ? <Loader variant='circle' />
                 : <Button
                   small

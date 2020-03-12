@@ -111,6 +111,11 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.RESET_OPENED_APPLICATION:
+      return {
+        ...state,
+        openedApplication: initialState.openedApplication
+      }
     default:
       return state
   }

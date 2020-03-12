@@ -97,9 +97,8 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-
   upsertApplication: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/applications/${body.id ? body.id : ''}`,
+    body.id ? `/applications/${body.id}` : `/projects/${projectId}/applications/`,
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),

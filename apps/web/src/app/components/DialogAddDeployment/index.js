@@ -31,9 +31,9 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
         Select your commit:
       </Text>
 
-      {repositories.loading
+      {repositories.loading && !openedRepository
         ? <Loader variant='circle' text='Loading branches...' />
-        : <Form {...props} branches={openedRepository.branches} />}
+        : <Form {...props} branches={openedRepository && openedRepository.branches} />}
     </Dialog>
   )
 }

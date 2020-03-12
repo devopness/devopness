@@ -25,6 +25,7 @@ export const useRepositories = () => {
     fetchRepository: data => dispatch(actionCreators.fetchRepository(data)),
     fetchRepositories: data => dispatch(actionCreators.fetchRepositories(openedProvider.provider)),
     selectRepository: data => dispatch(actionCreators.selectRepository(data)),
+    resetOpenedRepository: data => dispatch(actionCreators.resetOpenedRepository(data)),
   }
 
   useNotificationWithEffect(() => actions.resetRepositoriesError(), repositories.error)

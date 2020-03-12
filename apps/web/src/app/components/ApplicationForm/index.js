@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+
 import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useProviders } from 'app/redux/providers'
@@ -11,32 +12,47 @@ import RepositoryForm from './RepositoryForm'
 
 const Component = () => {
   const { openedProject } = useProjects()
-  const { openedProvider } = useProviders()
-  const { openedRepository } = useRepositories()
-  const [languageAndFramework, setLanguageAndFramework] = useState(null)
-  const { upsertApplication } = useApplications()
+  const { selectProvider, resetOpenedProvider } = useProviders()
+  const { openedApplication, resetOpenedApplication } = useApplications()
+  const { openedRepository, selectRepository, repositories, resetOpenedRepository } = useRepositories()
+
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
+
+  // If is in edit mode the form will load and set data on it's initialization
+  useEffect(() => {
+    if (
+      openedApplication &&
+      openedApplication.id &&
+      openedApplication.source_provider &&
+      openedApplication.source_provider.id
+    ) {
+      selectProvider(openedApplication.source_provider.id)
+    }
+  }, [openedApplication])
+
+  useEffect(() => {
+    if (openedApplication && openedApplication.id) {
+      if (repositories.data.length > 0 && !openedRepository) {
+        selectRepository(openedApplication.repository.split('/')[1])
+      }
+    }
+  }, [repositories])
+
+  useEffect(() => {
+    if (location.pathname.includes('new')) {
+      resetOpenedApplication()
+      resetOpenedRepository()
+      resetOpenedProvider()
+    }
+    return () => {
+      resetOpenedApplication()
+      resetOpenedRepository()
+      resetOpenedProvider()
+    }
+  }, [])
 
   const goToStep = (targetStepId) =>
     setCurrentStepIndex(targetStepId)
-
-  const onConfirm = (values, event) => {
-    event.preventDefault()
-    const { language, framework } = languageAndFramework.value
-
-    const newApplicationData = {
-      'name': values.domain,
-      'framework': framework,
-      'programming_language': language,
-      'project_id': openedProject.id,
-      'public_directory': values.public_directory,
-      'source_provider_id': openedProvider.id,
-      'repository': openedRepository.full_name,
-    }
-
-    upsertApplication(newApplicationData)
-    navigate(`/projects/${openedProject.id}/applications/`)
-  }
 
   const onCancel = () => {
     navigate(`/projects/${openedProject.id}/applications/`)
@@ -45,17 +61,14 @@ const Component = () => {
   const isInvalidForm = false
 
   const data = {
-    onConfirm,
     onCancel,
     isInvalidForm,
-    language: languageAndFramework,
-    setLanguage: setLanguageAndFramework,
+    openedProject,
   }
 
   const steps = [
     {
       component: <RepositoryForm data={data} />,
-      onConfirm,
       onCancel,
       isInvalidForm,
     },
