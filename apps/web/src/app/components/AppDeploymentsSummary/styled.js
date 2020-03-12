@@ -89,7 +89,3 @@ export const Button = styled(CoreButton)`
 export const StatusButton = styled(Button)`
   margin-right: 10px;
 `
-
-export const HeaderControls = styled.div`
-  display: flex;
-`

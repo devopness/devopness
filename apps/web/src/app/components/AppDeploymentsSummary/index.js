@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import moment from 'moment'
 import { navigate } from '@reach/router'
-import Popover from '@material-ui/core/Popover'
 
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import TableLayout from 'app/components/core/TableLayout'
-import CoreButton from 'app/components/core/Button'
 import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
+
+import HeaderControls from './HeaderControls'
 import {
   StatusButton,
   Button,
@@ -15,7 +15,6 @@ import {
   Table,
   Column,
   ActionsContainer,
-  HeaderControls,
 } from './styled'
 
 const columns = [
@@ -26,9 +25,8 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 
-const DeploymentsTable = (props, { className }) => {
+const DeploymentsTable = (props) => {
   const [deployDialogOpen, setDeployDialog] = useState(false)
-  const [anchorEl, setAnchorEl] = useState(null)
 
   const { openedApplication } = useApplications()
   const { appDeployments, addDeployment, fetchDeploymentsByAppId } = useDeployments()
@@ -71,53 +69,6 @@ const DeploymentsTable = (props, { className }) => {
     setDeployDialog(false)
   }
 
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget)
-  }
-
-  const handleClose = () => {
-    setAnchorEl(null)
-  }
-
-  const open = Boolean(anchorEl)
-  const id = open ? 'simple-popover' : undefined
-
-  const tableHeader = (
-    <>
-      <HeaderControls>
-        <CoreButton
-          variant='icon'
-          onClick={handleClick}
-          small
-        >
-          Deploy
-        </CoreButton>
-        <Popover
-          id={id}
-          open={open}
-          anchorEl={anchorEl}
-          onClose={handleClose}
-          PaperProps={{
-            style: {
-              backgroundColor: '#0000',
-              boxShadow: 'none',
-            }
-          }}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'center',
-          }}
-        >
-          <div> Blazin </div>
-        </Popover>
-
-        <CoreButton onClick={() => setDeployDialog(true)} small >
-          Deploy
-        </CoreButton>
-      </HeaderControls>
-    </>
-  )
-
   return (
     <>
 
@@ -126,7 +77,7 @@ const DeploymentsTable = (props, { className }) => {
         modalIsVisible={deployDialogOpen}
         onConfirmClick={onDeploy}
       />
-      <TableLayout title='Last deployments' header={tableHeader} >
+      <TableLayout title='Last deployments' header={<HeaderControls setDeployDialog={setDeployDialog} />} >
         <Table
           {...props}
           lastOnRight
