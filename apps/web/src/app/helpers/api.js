@@ -202,5 +202,19 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-
+  fetchNetworRuleskByProjectId: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/network-rules`,
+    {},
+    ...others
+  ),
+  addNetworkRule: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/network-rules`,
+    { method: 'POST', body },
+    ...others
+  ),
+  deleteNetworkRule: (ruleId, ...others) => apiRequest(
+    `/network-rules/${ruleId}`,
+    { method: 'DELETE' },
+    ...others
+  ),
 }

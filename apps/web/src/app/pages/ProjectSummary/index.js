@@ -7,6 +7,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProcesses } from 'app/redux/processes'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
+import { useNetwork } from 'app/redux/network'
 
 import Card from 'app/components/core/Card'
 import Button from 'app/components/core/Button'
@@ -34,6 +35,7 @@ const ProjectSummary = () => {
   const { tasks } = useTasks()
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
+  const { network } = useNetwork()
   const { fetchApplications, applications } = useApplications()
 
   const zeroState = !(projectDeployments && projectDeployments.data && projectDeployments.data.length > 0)
@@ -91,6 +93,12 @@ const ProjectSummary = () => {
       processes.data.length > 0
       ? [{ label: 'Background Processes', count: processes.data.length }] : []
 
+  const getNetworkCounter = () =>
+    network &&
+      network.data &&
+      network.data.length > 0
+      ? [{ label: 'Rules', count: network.data.length }] : []
+
   const schema = [
     {
       type: 'machines',
@@ -131,6 +139,13 @@ const ProjectSummary = () => {
       pathRight: `processes/`,
       pathLeft: `processes/new/`,
       counterTypes: getProcessesCounter()
+    },
+    {
+      type: 'Rules',
+      label: 'Network / Rede',
+      pathRight: `network/`,
+      pathLeft: `network/new/`,
+      counterTypes: getNetworkCounter()
     },
   ]
 

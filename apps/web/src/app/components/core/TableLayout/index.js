@@ -32,7 +32,7 @@ TableLayout.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.Node,
     PropTypes.array,
-  ]).isRequired,
+  ]),
   header: PropTypes.oneOfType([
     PropTypes.Node,
     PropTypes.array,
