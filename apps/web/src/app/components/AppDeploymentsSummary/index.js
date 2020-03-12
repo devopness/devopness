@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import moment from 'moment'
 import { navigate } from '@reach/router'
+import Popover from '@material-ui/core/Popover'
 
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
-
 import TableLayout from 'app/components/core/TableLayout'
+import CoreButton from 'app/components/core/Button'
 import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
 import {
   StatusButton,
@@ -14,6 +15,7 @@ import {
   Table,
   Column,
   ActionsContainer,
+  HeaderControls,
 } from './styled'
 
 const columns = [
@@ -24,10 +26,12 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 
-const DeploymentsTable = (props) => {
-  const { appDeployments, addDeployment, fetchDeploymentsByAppId } = useDeployments()
+const DeploymentsTable = (props, { className }) => {
   const [deployDialogOpen, setDeployDialog] = useState(false)
+  const [anchorEl, setAnchorEl] = useState(null)
+
   const { openedApplication } = useApplications()
+  const { appDeployments, addDeployment, fetchDeploymentsByAppId } = useDeployments()
 
   const onDeploy = (repositoryInfo) => {
     const data = {
@@ -52,8 +56,7 @@ const DeploymentsTable = (props) => {
     highlight: item.status === 'pending',
   })).reverse()
 
-  const getItemById = (itemId) =>
-    tableItems.find(({ id }) => id === itemId)
+  const getItemById = (itemId) => tableItems.find(({ id }) => id === itemId)
 
   const statusButton = (itemId) => {
     const status = getItemById(itemId).status
@@ -68,11 +71,50 @@ const DeploymentsTable = (props) => {
     setDeployDialog(false)
   }
 
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null)
+  }
+
+  const open = Boolean(anchorEl)
+  const id = open ? 'simple-popover' : undefined
+
   const tableHeader = (
     <>
-      <Button onClick={() => setDeployDialog(true)} small >
-        Deploy
-      </Button>
+      <HeaderControls>
+        <CoreButton
+          variant='icon'
+          onClick={handleClick}
+          small
+        >
+          Deploy
+        </CoreButton>
+        <Popover
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          PaperProps={{
+            style: {
+              backgroundColor: '#0000',
+              boxShadow: 'none',
+            }
+          }}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'center',
+          }}
+        >
+          <div> Blazin </div>
+        </Popover>
+
+        <CoreButton onClick={() => setDeployDialog(true)} small >
+          Deploy
+        </CoreButton>
+      </HeaderControls>
     </>
   )
 
