@@ -79,6 +79,12 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.RESET_OPENED_REPOSITORY:
+      return {
+        ...state,
+        openedRepository: initialState.openedRepository,
+      }
+
     default:
       return state
   }

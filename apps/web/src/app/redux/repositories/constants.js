@@ -13,6 +13,7 @@ export const FETCH_REPOSITORY_DONE = `${duckNamePrefix}/FETCH_REPOSITORY_DONE`
 export const FETCH_REPOSITORY_ERROR = `${duckNamePrefix}/FETCH_REPOSITORY_ERROR`
 
 export const SELECT_REPOSITORY = `${duckNamePrefix}/SELECT_REPOSITORY`
+export const RESET_OPENED_REPOSITORY = `${duckNamePrefix}/RESET_OPENED_REPOSITORY`
 
 // Redux Actions (format: { type, payload })
 export const fetchRepositories = createAction(FETCH_REPOSITORIES)
@@ -24,3 +25,4 @@ export const fetchRepositoryDone = createAction(FETCH_REPOSITORY_DONE)
 export const fetchRepositoryError = createAction(FETCH_REPOSITORY_ERROR)
 
 export const selectRepository = createAction(SELECT_REPOSITORY)
+export const resetOpenedRepository = createAction(RESET_OPENED_REPOSITORY)
