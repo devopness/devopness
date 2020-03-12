@@ -13,7 +13,7 @@ const ActionsControl = ({ onConfirm, onCancel, isInvalidForm }) => {
 
       {
         onCancel &&
-        <Button onClick={onCancel}>
+        <Button type='button' onClick={onCancel}>
           CANCEL
         </Button>
       }
