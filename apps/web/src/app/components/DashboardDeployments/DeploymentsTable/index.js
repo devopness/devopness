@@ -111,7 +111,7 @@ const DeploymentsTable = ({ data, currentStep, currentStatus }) => {
                   small
                   variant='span'
                   color='secondVariant'
-                  highlight={getItemHighlightById(id)}
+                  highlight={highlight}
                 >
                   {`${value.totalTime}`}
                 </Text>
