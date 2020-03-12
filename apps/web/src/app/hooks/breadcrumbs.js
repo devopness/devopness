@@ -57,6 +57,12 @@ const breadCrumbs = () => {
           link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}/deployments/${openedDeployment && openedDeployment.id && openedDeployment.id}/`,
         })
       }
+      if (location.pathname.match('/applications/[0-9]*/edit')) {
+        breadCrumbsList.push({
+          label: 'Edit App',
+          link: '',
+        })
+      }
     }
     if (location.pathname.includes('tasks')) {
       breadCrumbsList.push({
