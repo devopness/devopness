@@ -13,8 +13,32 @@ const columns = [
   { id: 'action', name: 'Actions' },
 ]
 
-const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
+const DeploymentsTable = ({ data, currentStep, currentStatus }) => {
   if (!data) return null
+
+  const getHeaderColor = () => {
+    const highlightColors = {
+      pending: 'primary',
+      completed: 'success',
+      failed: 'error',
+    }
+    return highlightColors[currentStatus]
+  }
+
+  const getHighlightColor = () => {
+    const highlightColors = {
+      pending: 'running',
+      completed: 'white',
+      failed: 'error',
+    }
+    return highlightColors[currentStatus]
+  }
+
+  const getItemById = (itemId) =>
+    tableItems.find(({ id }) => id === itemId)
+
+  const getItemHighlightById = (itemId) =>
+    currentStatus === 'completed' ? false : getItemById(itemId).highlight
   const tableItems = data.map((item, index) => {
     return {
       ...item,
@@ -25,13 +49,12 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
       },
       stage: {
         status: item.status,
-        totalTime: item.completed_at ? moment(item.completed_at).from(moment(item.created_at), true) : moment.utc(item.created_at).fromNow(true)
+        totalTime: item.completed_at
+          ? moment(item.completed_at).from(moment(item.created_at), true)
+          : moment.utc(item.created_at).fromNow(true)
       }
     }
   })
-
-  const getItemById = (itemId) =>
-    tableItems.find(({ id }) => id === itemId)
 
   return (
     <>
@@ -39,21 +62,20 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
         lastOnRight
         data={tableItems}
         columns={columns}
-        highlight={isDeploying}
-        highLightColor='running'
+        highLightColor={getHighlightColor()}
+        headerColor={getHeaderColor()}
       >
         <Column columnId='name' size={5}>
           {(value, id) => (
             <Text
               small
               color={getItemById(id).status}
-              highlight={getItemById(id).highlight}
+              highlight={getItemHighlightById(id)}
             >
               {value}
             </Text>
           )}
         </Column>
-
         <Column columnId='time' size={5}>
           {(value, id) => (
             <ContainerInfo>
@@ -61,17 +83,15 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
                 small
                 variant='span'
                 color='secondVariant'
-                highlight={getItemById(id).highlight}
+                highlight={getItemHighlightById(id)}
               >
                 {`${moment.utc(value.created_at).local().format('h:mm A')}`}
-
               </Text>
-
               <Text
                 small
                 variant='span'
                 color='secondVariant'
-                highlight={getItemById(id).highlight}
+                highlight={getItemHighlightById(id)}
               >
                 {
                   value.completed_at
@@ -79,25 +99,22 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
                     : '--:--'
                 }
               </Text>
-
             </ContainerInfo>
           )}
         </Column>
-
         <Column columnId='stage' size={2}>
           {(value, id) => {
-            const { highlight } = getItemById(id)
+            const highlight = getItemHighlightById(id)
             return (
               <ContainerInfo>
                 <Text
                   small
                   variant='span'
                   color='secondVariant'
-                  highlight={getItemById(id).highlight}
+                  highlight={highlight}
                 >
                   {`${value.totalTime}`}
                 </Text>
-
                 <Button
                   small
                   withoutHover
@@ -113,12 +130,10 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
             )
           }}
         </Column>
-
         <Column columnId='action' size={2}>
           {(value, id) => {
-            const { highlight } = getItemById(id)
+            const highlight = getItemHighlightById(id)
             return (
-
               <Button
                 small
                 withoutHover
@@ -141,7 +156,7 @@ const DeploymentsTable = ({ data, currentStep, isDeploying }) => {
 DeploymentsTable.propTypes = {
   data: PropTypes.array,
   currentStep: PropTypes.number,
-  isDeploying: PropTypes.bool,
+  currentStatus: PropTypes.string,
 }
 
 export default DeploymentsTable

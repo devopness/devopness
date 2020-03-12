@@ -1,12 +1,17 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
+
 import { useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
+import { useDeployments } from 'app/redux/deployments'
 
 const ProjectsWrapper = ({ children, components }) => {
-  // Load and set Project state (openedProject)
+  const {
+    fetchDeploymentsByProjectId
+  } = useDeployments()
   const { projectsList, selectProject } = useProjects()
   const params = useParams()
+
   const Components = components
 
   useEffect(() => {
@@ -16,6 +21,9 @@ const ProjectsWrapper = ({ children, components }) => {
     }
   }, [projectsList])
 
+  useEffect(() => {
+    fetchDeploymentsByProjectId()
+  }, [])
   if (!children) {
     return (
       <Components path='/' />

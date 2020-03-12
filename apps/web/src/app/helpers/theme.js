@@ -28,6 +28,7 @@ const theme = {
     secondary: '#2e364e',
     secondaryVariant: '#bdc4d3',
     inputFontColor: ' #afb8c9',
+    lightPrimary: ' #a098fb',
     running: '#f89532',
     success: '#00d756',
     error: '#fd595c',

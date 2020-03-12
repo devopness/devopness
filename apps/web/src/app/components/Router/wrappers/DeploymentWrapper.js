@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
+
 import { useParams } from '@reach/router'
 import { useDeployments } from 'app/redux/deployments'
 
@@ -8,17 +9,19 @@ import ApplicationWrapper from './ApplicationWrapper'
 
 const DeploymentWrapper = ({ children, components }) => {
   // Load and set Project state (openedProject)
-
   const params = useParams()
-
   const { deployId } = params
-
   const {
     selectDeployment,
     projectDeployments,
+    fetchDeploymentsByProjectId
   } = useDeployments()
 
   const Components = components
+
+  useEffect(() => {
+    fetchDeploymentsByProjectId()
+  }, [])
 
   useEffect(() => {
     if (deployId &&
@@ -28,12 +31,6 @@ const DeploymentWrapper = ({ children, components }) => {
       selectDeployment(deployId)
     }
   }, [deployId, projectDeployments.data])
-
-  useEffect(() => {
-    return () => {
-      // TODO reset deployment state here
-    }
-  }, [])
 
   if (!children) {
     return (

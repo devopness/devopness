@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
+
 import { useParams } from '@reach/router'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
@@ -7,18 +8,16 @@ import { useDeployments } from 'app/redux/deployments'
 import ProjectsWrapper from './ProjectsWrapper'
 
 const ApplicationsWrapper = ({ children, components }) => {
-  // Load and set Project state (openedProject)
   const {
     applications,
     selectApplication,
     openedApplication
   } = useApplications()
   const params = useParams()
+  const { fetchDeploymentsByAppId } = useDeployments()
 
   const { applicationId } = params
-
   const Components = components
-  const { fetchDeploymentsByAppId, appDeployments } = useDeployments()
 
   useEffect(() => {
     if (params && params.applicationId) {
@@ -28,7 +27,7 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
-      !appDeployments.data && fetchDeploymentsByAppId()
+      fetchDeploymentsByAppId()
     }
   }, [openedApplication])
 
