@@ -11,9 +11,9 @@ import RepositoryForm from './RepositoryForm'
 
 const Component = () => {
   const { openedProject } = useProjects()
-  const { selectProvider } = useProviders()
-  const { openedApplication } = useApplications()
-  const { openedRepository, selectRepository, repositories } = useRepositories()
+  const { selectProvider, resetOpenedProvider } = useProviders()
+  const { openedApplication, resetOpenedApplication } = useApplications()
+  const { openedRepository, selectRepository, repositories, resetOpenedRepository } = useRepositories()
 
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
 
@@ -31,6 +31,14 @@ const Component = () => {
       }
     }
   }, [repositories])
+
+  useEffect(() => {
+    return () => {
+      resetOpenedApplication()
+      resetOpenedRepository()
+      resetOpenedProvider()
+    }
+  }, [])
 
   const goToStep = (targetStepId) =>
     setCurrentStepIndex(targetStepId)

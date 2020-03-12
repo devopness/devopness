@@ -88,6 +88,7 @@ const ConnectSourceForm = (props) => {
       }
       upsertApplication(newApplicationData)
     }
+
     navigate(`/projects/${openedProject.id}/applications/`)
     fetchApplications()
   }
