@@ -50,7 +50,6 @@ const HeaderControls = ({ setDeployDialog }) => {
           General Settings
         </CoreButton>
         <CoreButton
-          onClick={() => navigate('edit/')}
           small
         >
           Deploy Settings

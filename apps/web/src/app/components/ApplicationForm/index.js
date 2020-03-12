@@ -20,7 +20,12 @@ const Component = () => {
 
   // If is in edit mode the form will load and set data on it's initialization
   useEffect(() => {
-    if (openedApplication && openedApplication.id) {
+    if (
+      openedApplication &&
+      openedApplication.id &&
+      openedApplication.source_provider &&
+      openedApplication.source_provider.id
+    ) {
       selectProvider(openedApplication.source_provider.id)
     }
   }, [openedApplication])
