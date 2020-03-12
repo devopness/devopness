@@ -18,6 +18,7 @@ export const DELETE_APPLICATION_ERROR = `${duckNamePrefix}/DELETE_APPLICATION_ER
 export const SELECT_APPLICATION = `${duckNamePrefix}/SELECT_APPLICATION`
 
 export const RESET_APPLICATIONS_ERROR = `${duckNamePrefix}/RESET_APPLICATIONS_ERROR`
+export const RESET_OPENED_APPLICATION = `${duckNamePrefix}/RESET_OPENED_APPLICATION`
 export const RESET_APPLICATIONS_SUCCESS = `${duckNamePrefix}/RESET_APPLICATIONS_SUCCESS`
 
 // Redux Actions (format: { type, payload })
@@ -36,4 +37,5 @@ export const deleteApplicationError = createAction(DELETE_APPLICATION_ERROR)
 export const selectApplication = createAction(SELECT_APPLICATION)
 
 export const resetApplicationsError = createAction(RESET_APPLICATIONS_ERROR)
+export const resetOpenedApplication = createAction(RESET_OPENED_APPLICATION)
 export const resetApplicationsSuccess = createAction(RESET_APPLICATIONS_SUCCESS)

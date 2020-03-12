@@ -29,6 +29,7 @@ export const useApplications = () => {
     resetApplicationsError: data => dispatch(actionCreators.resetApplicationsError({ data })),
     resetApplicationsSuccess: data => dispatch(actionCreators.resetApplicationsSuccess({ data })),
     selectApplication: appId => dispatch(actionCreators.selectApplication(appId)),
+    resetOpenedApplication: () => dispatch(actionCreators.resetOpenedApplication()),
   }
 
   useNotificationWithEffect(() => actions.resetApplicationsError(), applications.error)
