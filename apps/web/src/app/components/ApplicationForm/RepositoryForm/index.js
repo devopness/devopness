@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
 import { useProviders } from 'app/redux/providers'
@@ -28,20 +29,68 @@ import {
 const ConnectSourceForm = (props) => {
   const { data, values } = props
   const {
-    onConfirm,
     onCancel,
     isInvalidForm,
-    language,
-    setLanguage,
-    domain,
-    setDomain,
-    directory,
-    setDirectory,
+    openedProject,
   } = data
 
+  const [domain, setDomain] = useState('')
+  const [directory, setDirectory] = useState('')
+  const [languageAndFramework, setLanguageAndFramework] = useState('')
+
+  const { openedApplication, upsertApplication, fetchApplications } = useApplications()
   const { providers, openedProvider, selectProvider } = useProviders()
   const { repositories, openedRepository, selectRepository } = useRepositories()
-  const { openedApplication } = useApplications()
+
+  useEffect(() => {
+    if (openedApplication && openedApplication.id) {
+      const selectedLanguage = languages.find(lang =>
+        lang.value.language === openedApplication.programming_language
+      )
+      setLanguageAndFramework(selectedLanguage)
+      setDomain(openedApplication.name)
+      setDirectory(openedApplication.public_directory)
+    }
+  }, [openedApplication])
+
+  useEffect(() => {
+    return () => {
+      setDomain('')
+      setDirectory('')
+      setLanguageAndFramework('')
+    }
+  }, [])
+
+  const onConfirm = () => {
+    const { language, framework } = languageAndFramework.value
+    if (openedApplication && openedApplication.id) {
+      const newApplicationData = {
+        'id': openedApplication.id,
+        'name': domain,
+        'framework': framework,
+        'programming_language': language,
+        'project_id': openedProject.id,
+        'public_directory': directory,
+        'source_provider_id': openedProvider.id,
+        'repository': openedRepository.full_name,
+        'deployment_settings': openedApplication.deployment_settings
+      }
+      upsertApplication(newApplicationData)
+    } else {
+      const newApplicationData = {
+        'name': domain,
+        'framework': framework,
+        'programming_language': language,
+        'project_id': openedProject.id,
+        'public_directory': directory,
+        'source_provider_id': openedProvider.id,
+        'repository': openedRepository.full_name,
+      }
+      upsertApplication(newApplicationData)
+    }
+    navigate(`/projects/${openedProject.id}/applications/`)
+    fetchApplications()
+  }
 
   const onProviderChange = (newProvider) => selectProvider(newProvider.id)
 
@@ -76,13 +125,12 @@ const ConnectSourceForm = (props) => {
     : 'Enter details your applications'
 
   return (
-    <form onSubmit={(event) => onConfirm(values, event)} >
+    <form key='form' onSubmit={(event) => onConfirm(values, event)} >
 
       <Header>{headerText}</Header>
       <SubText>
         {headerSubtext}
       </SubText>
-
       <Select
         label='Provider'
         value={currentProvider}
@@ -101,9 +149,10 @@ const ConnectSourceForm = (props) => {
 
       <Input
         type='text'
+        key='bla'
         variant='outlined'
         value={domain}
-        onChange={domain => setDomain(domain.value)}
+        onChange={event => setDomain(event.target.value)}
         name='domain'
         label='Domain'
         placeholder='www.myawesomewebsite.co '
@@ -113,8 +162,8 @@ const ConnectSourceForm = (props) => {
         label='Language/Framework'
         name='language'
         options={languages}
-        value={language}
-        onChange={language => setLanguage(language)}
+        value={languageAndFramework}
+        onChange={language => setLanguageAndFramework(language)}
         placeholder='Select your language'
       />
 
@@ -122,7 +171,7 @@ const ConnectSourceForm = (props) => {
         type='text'
         variant='outlined'
         value={directory}
-        onChange={provider => setDirectory(provider.value)}
+        onChange={event => setDirectory(event.target.value)}
         name='public_directory'
         label='Web directory'
         placeholder='/public'
