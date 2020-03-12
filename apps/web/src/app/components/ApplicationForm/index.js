@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+
 import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useProviders } from 'app/redux/providers'
@@ -33,6 +34,11 @@ const Component = () => {
   }, [repositories])
 
   useEffect(() => {
+    if (location.pathname.includes('new')) {
+      resetOpenedApplication()
+      resetOpenedRepository()
+      resetOpenedProvider()
+    }
     return () => {
       resetOpenedApplication()
       resetOpenedRepository()
