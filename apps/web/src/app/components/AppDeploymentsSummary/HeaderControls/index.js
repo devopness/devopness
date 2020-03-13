@@ -3,7 +3,7 @@ import Popover from '@material-ui/core/Popover'
 import PropTypes from 'prop-types'
 
 import CoreButton from 'app/components/core/Button'
-import { Container } from './styled'
+import { Container, MenuContainer, MenuOption } from './styled'
 import { navigate } from '@reach/router'
 
 const HeaderControls = ({ setDeployDialog }) => {
@@ -43,17 +43,21 @@ const HeaderControls = ({ setDeployDialog }) => {
           horizontal: 'center',
         }}
       >
-        <CoreButton
-          onClick={() => navigate('edit/')}
-          small
-        >
-          General Settings
-        </CoreButton>
-        <CoreButton
-          small
-        >
-          Deploy Settings
-        </CoreButton>
+        <MenuContainer>
+
+          <MenuOption
+            onClick={() => navigate('edit/')}
+            small
+          >
+            General Settings
+          </MenuOption>
+          <MenuOption
+            small
+            onClick={() => navigate('deploy-settings/')}
+          >
+            Deploy Settings
+          </MenuOption>
+        </MenuContainer>
       </Popover>
 
       <CoreButton onClick={() => setDeployDialog(true)} small >
