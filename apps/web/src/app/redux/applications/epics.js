@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap, tap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -39,7 +39,6 @@ export const fetchApplications = action$ => action$.pipe(
 
 export const fetchApplicationFrameworks = action$ => action$.pipe(
   ofType(FETCH_APPLICATION_FRAMEWORKS),
-  tap(console.log),
   mergeMap(action =>
     api.fetchStaticFrameworks(
       fetchApplicationFrameworksDone,
