@@ -6,10 +6,8 @@ import { useProjects } from 'app/redux/projects'
 import { useDeployments } from 'app/redux/deployments'
 
 const ProjectsWrapper = ({ children, components }) => {
-  const {
-    fetchDeploymentsByProjectId
-  } = useDeployments()
-  const { projectsList, selectProject } = useProjects()
+  const { fetchDeploymentsByProjectId } = useDeployments()
+  const { projectsList, selectProject, openedProject } = useProjects()
   const params = useParams()
 
   const Components = components
@@ -22,7 +20,7 @@ const ProjectsWrapper = ({ children, components }) => {
   }, [projectsList])
 
   useEffect(() => {
-    fetchDeploymentsByProjectId()
+    openedProject && openedProject.id && fetchDeploymentsByProjectId()
   }, [])
   if (!children) {
     return (
