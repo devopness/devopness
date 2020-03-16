@@ -216,4 +216,9 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
+  fetchStaticFrameworks: (...others) => apiRequest(
+    `/static/language-runtimes`,
+    {},
+    ...others,
+  )
 }
