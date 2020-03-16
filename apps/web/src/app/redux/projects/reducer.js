@@ -7,6 +7,9 @@ import {
   UPSERT_PROJECT_DONE,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
+  FETCH_PROJECT,
+  FETCH_PROJECT_DONE,
+  FETCH_PROJECT_ERROR,
   FETCH_PROJECTS_LIST_DONE,
   SET_ERRORS,
   RESET_PROJECTS,
@@ -33,6 +36,7 @@ export const initialState = {
   loading: {
     projectsList: true,
     projectApplication: false,
+    project: false,
   },
   errorResponse: null,
 }
@@ -74,6 +78,33 @@ export default (state = initialState, action) => {
           ...state.loading,
           projectsList: true
         },
+      }
+
+    case FETCH_PROJECT:
+      return {
+        ...state,
+        loading: {
+          ...state.loading,
+          project: true
+        },
+      }
+    case FETCH_PROJECT_ERROR:
+      return {
+        ...state,
+        loading: {
+          ...state.loading,
+          project: false,
+        }
+      }
+    case FETCH_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: action.payload,
+        imageCache: checkImageUpload(action.payload, state.openedProject),
+        loading: {
+          ...state.loading,
+          project: false,
+        }
       }
 
     case FETCH_PROJECTS_LIST_DONE:
