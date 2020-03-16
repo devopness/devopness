@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import * as Yup from 'yup'
 import { withFormik } from 'formik'
 
@@ -29,6 +29,12 @@ import {
 const TaskForm = (props) => {
   const { addTasks } = useTasks()
   const { openedProject } = useProjects()
+  const getUserOptions = () =>
+    openedProject.os_users.map((user) => ({
+      label: user.name,
+      value: user.name,
+    })
+    )
 
   const onSubmit = ev => {
     ev.preventDefault()
@@ -49,11 +55,6 @@ const TaskForm = (props) => {
   const serversOptions = [{
     label: 'All Servers',
     value: 'All Servers'
-  }]
-
-  const userOptions = [{
-    label: 'devopness',
-    value: 'devopness'
   }]
 
   const frequencyOptions = [
@@ -81,8 +82,14 @@ const TaskForm = (props) => {
 
   const [frequency, setFrequency] = useState('')
   const [command, setCommand] = useState('')
-  const [user, setUser] = useState(userOptions[0])
+  const [user, setUser] = useState(null)
+  const [userOptions, setUserOptions] = useState([])
 
+  useEffect(() => {
+    openedProject &&
+      openedProject.os_users &&
+      setUserOptions(getUserOptions())
+  }, [openedProject])
   return (
 
     <FormLayout>
@@ -109,7 +116,7 @@ const TaskForm = (props) => {
 
         <Select
           label='User'
-          value={userOptions[0]}
+          value={user}
           onChange={user => setUser(user)}
 
           options={userOptions}

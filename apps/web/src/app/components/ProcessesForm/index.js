@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { withFormik } from 'formik'
 
 import { navigate } from '@reach/router'
@@ -55,23 +55,25 @@ const ProcessesForm = (props) => {
     value: 'All Servers'
   }]
 
-  const userOptions = [
-    {
-      label: 'devopness',
-      value: 'devopness'
-    },
-    {
-      label: 'root',
-      value: 'root'
-    },
-  ]
-
   const [command, setCommand] = useState()
   const [name, setName] = useState()
   const [directory, setdirectory] = useState()
-  const [user, setUser] = useState(userOptions[0])
+  const [user, setUser] = useState(null)
   const [processes, setProcesses] = useState(0)
+  const [userOptions, setUserOptions] = useState([])
   const hasErrorTest = () => true
+
+  const getUserOptions = () =>
+    openedProject.os_users.map((user) => ({
+      label: user.name,
+      value: user.name,
+    }))
+
+  useEffect(() => {
+    openedProject &&
+      openedProject.os_users &&
+      setUserOptions(getUserOptions())
+  }, [openedProject])
 
   return (
 

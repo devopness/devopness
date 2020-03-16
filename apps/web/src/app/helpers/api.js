@@ -107,8 +107,14 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-  fetchTasksByProjectId: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/tasks`,
+  fetchTasksByProjectId: (projectId, ...others) =>
+    apiRequest(
+      `/projects/${projectId}/tasks`,
+      {},
+      ...others
+    ),
+  fetchProjectById: (projectId, others) => apiRequest(
+    `/projects/${projectId}`,
     {},
     ...others
   ),
