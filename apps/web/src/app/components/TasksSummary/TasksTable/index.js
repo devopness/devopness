@@ -9,7 +9,7 @@ import DeleteDialog from 'app/components/core/DeleteDialog'
 import { Table, Button, Container } from './styled'
 
 const columns = [
-  { id: 'frequency', name: 'Frequency' },
+  { id: 'pattern_human_readable', name: 'Frequency' },
   { id: 'pattern', name: 'Cron' },
   { id: 'run_as_user', name: 'User' },
   { id: 'command', name: 'Command' },
@@ -64,12 +64,8 @@ const TaskTable = () => {
           data={tasks}
           columns={columns}
         >
-          <Column columnId='frequency' size={2} >
-            Frequency
-          </Column>
-
+          <Column columnId='pattern_human_readable' size={2} />
           <Column columnId='pattern' size={2} />
-
           <Column columnId='run_as_user' size={2} />
           <Column columnId='command' size={2} />
 
