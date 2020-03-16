@@ -38,7 +38,7 @@ const dependenciesOptions = [
 
 const EditDeploymentForm = (props) => {
   const { fetchRepository, openedRepository } = useRepositories()
-  const { selectApplication, fetchApplications, openedApplication, upsertApplication, applications } = useApplications()
+  const { fetchApplications, openedApplication, upsertApplication, applications } = useApplications()
   const { openedProject } = useProjects()
 
   const [dependencies, setDependencies] = useState(dependenciesOptions)
