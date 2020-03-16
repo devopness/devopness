@@ -107,11 +107,31 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-  fetchTasksByProjectId: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/tasks`,
-    {},
-    ...others
-  ),
+  fetchTasksByProjectId: (projectId, ...others) => {
+    console.log('projectId')
+    console.log(projectId)
+    console.log('others')
+    console.log(others)
+    return apiRequest(
+      `/projects/${projectId}/tasks`,
+      {},
+      ...others
+    )
+  },
+  fetchProjectById: (projectId, others) => {
+    console.log('projectId')
+    console.log(projectId)
+    console.log('others')
+    console.log(others)
+    console.log('...others')
+    console.log(...others)
+
+    return apiRequest(
+      `/projects/${projectId}`,
+      {},
+      ...others
+    )
+  },
   addTasks: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/tasks`,
     { method: 'POST', body },
