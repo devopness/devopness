@@ -29,8 +29,6 @@ import {
 const TaskForm = (props) => {
   const { addTasks } = useTasks()
   const { openedProject } = useProjects()
-  console.log(openedProject.os_users)
-
   const getUserOptions = () =>
     openedProject.os_users.map((user) => ({
       label: user.name,
