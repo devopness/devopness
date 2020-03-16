@@ -13,6 +13,8 @@ import {
   // Actions
   fetchApplicationsDone,
   fetchApplicationsError,
+  fetchApplicationFrameworksDone,
+  fetchApplicationFrameworksError,
   upsertApplicationDone,
   upsertApplicationError,
   deleteApplicationDone,
@@ -20,6 +22,7 @@ import {
 
   // Types
   FETCH_APPLICATIONS,
+  FETCH_APPLICATION_FRAMEWORKS,
   UPSERT_APPLICATION,
   DELETE_APPLICATION,
 } from './constants'
@@ -31,6 +34,15 @@ export const fetchApplications = action$ => action$.pipe(
       action.payload.projectId,
       fetchApplicationsDone,
       fetchApplicationsError,
+    )),
+)
+
+export const fetchApplicationFrameworks = action$ => action$.pipe(
+  ofType(FETCH_APPLICATION_FRAMEWORKS),
+  mergeMap(action =>
+    api.fetchStaticFrameworks(
+      fetchApplicationFrameworksDone,
+      fetchApplicationFrameworksError,
     )),
 )
 
@@ -57,6 +69,7 @@ export const deleteApplication = action$ => action$.pipe(
 
 export default combineEpics(
   fetchApplications,
+  fetchApplicationFrameworks,
   upsertApplication,
   deleteApplication,
 )

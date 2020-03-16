@@ -38,7 +38,15 @@ const ConnectSourceForm = (props) => {
   const [directory, setDirectory] = useState('')
   const [languageAndFramework, setLanguageAndFramework] = useState('')
 
-  const { openedApplication, upsertApplication, fetchApplications } = useApplications()
+  const {
+    openedApplication,
+    fetchApplications,
+    upsertApplication,
+    fetchApplicationFrameworks,
+    frameworks,
+    applications,
+  } = useApplications()
+
   const { providers, openedProvider, selectProvider } = useProviders()
   const { repositories, openedRepository, selectRepository } = useRepositories()
 
@@ -54,6 +62,9 @@ const ConnectSourceForm = (props) => {
   }, [openedApplication])
 
   useEffect(() => {
+    if (!frameworks.data && !applications.loading) {
+      fetchApplicationFrameworks()
+    }
     return () => {
       setDomain('')
       setDirectory('')
@@ -162,7 +173,7 @@ const ConnectSourceForm = (props) => {
       <Select
         label='Language/Framework'
         name='language'
-        options={languages}
+        options={frameworks.frameworkOptions}
         value={languageAndFramework}
         onChange={language => setLanguageAndFramework(language)}
         placeholder='Select your language'
