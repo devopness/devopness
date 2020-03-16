@@ -24,6 +24,7 @@ import DeploymentLogs from 'app/pages/DeploymentLogs'
 import Networks from 'app/pages/NetworkRules'
 import NewNetwork from 'app/pages/NewNetwork'
 import EditApp from 'app/pages/EditApp'
+import EditDeployment from 'app/pages/EditDeployment'
 
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
@@ -86,6 +87,7 @@ const Router = () => {
             <ApplicationWrapper path='applications/:applicationId' components={AppDeployments} />
             <DeploymentWrapper path='applications/:applicationId/deployments/:deployId' components={DeploymentLogs} />
             <ApplicationWrapper path='applications/:applicationId/edit' components={EditApp} />
+            <ApplicationWrapper path='applications/:applicationId/deploy-settings' components={EditDeployment} />
 
             <ProjectsWrapper path='ssh-keys' components={SSHKeySummary} />
             <ProjectsWrapper path='ssh-keys/new' components={NewSSHKey} />

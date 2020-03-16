@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 
 import { useParams } from '@reach/router'
 import { useDeployments } from 'app/redux/deployments'
+import { useProjects } from 'app/redux/projects'
 
 import ProjectsWrapper from './ProjectsWrapper'
 import ApplicationWrapper from './ApplicationWrapper'
@@ -16,11 +17,12 @@ const DeploymentWrapper = ({ children, components }) => {
     projectDeployments,
     fetchDeploymentsByProjectId
   } = useDeployments()
+  const { openedProject } = useProjects()
 
   const Components = components
 
   useEffect(() => {
-    fetchDeploymentsByProjectId()
+    openedProject && openedProject.id && fetchDeploymentsByProjectId()
   }, [])
 
   useEffect(() => {
