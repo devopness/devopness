@@ -14,7 +14,35 @@ export const initialState = {
     loading: true,
   },
   openedApplication: null,
-  frameworks: null,
+  frameworks: {
+    data: null,
+    frameworkOptions: null,
+  }
+}
+
+const setApplicationsFormFrameworkOptions = (frameworks) => {
+  if (frameworks) {
+    const frameworkOptions = frameworks.language_runtimes.map(language =>
+      language.frameworks.map(framework =>
+        framework.displayable_name === ''
+          ? {
+            label: language.displayable_name,
+            value: {
+              language: language.displayable_name,
+              framework: null,
+            }
+          }
+          : {
+            label: `${language.displayable_name}/${framework.displayable_name}`,
+            value: {
+              language: language.name,
+              framework: framework.name,
+            }
+          }
+      )
+    )
+    return frameworkOptions.flat()
+  }
 }
 
 export default (state = initialState, action) => {
@@ -61,7 +89,11 @@ export default (state = initialState, action) => {
           ...state.applications,
           loading: false,
         },
-        frameworks: action.payload
+        frameworks: {
+          ...state.frameworks,
+          data: action.payload,
+          frameworkOptions: setApplicationsFormFrameworkOptions(action.payload),
+        }
       }
 
     case actions.DELETE_APPLICATION_DONE:
