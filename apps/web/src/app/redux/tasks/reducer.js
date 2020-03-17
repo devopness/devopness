@@ -21,7 +21,14 @@ export default (state = initialState, action) => {
       return {
         tasks: {
           ...state.tasks,
-          loading: true,
+          data: action.payload,
+        }
+      }
+
+    case actions.SET_TASKS:
+      return {
+        tasks: {
+          data: action.payload,
         }
       }
 
