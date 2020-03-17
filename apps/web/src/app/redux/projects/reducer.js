@@ -144,23 +144,6 @@ export default (state = initialState, action) => {
         openedProject: initialState.openedProject,
       }
 
-    case SELECT_PROJECT:
-      return {
-        ...state,
-        // payload -> project lists index
-        selectedProject: action.payload,
-        openedProject: {
-          ...state.openedProject,
-          ...last(
-            state.projectsList
-              .filter(app => {
-                const filteredApplications = app.id === parseInt(action.payload)
-                return filteredApplications
-              }
-              ))
-        }
-      }
-
     case UPSERT_PROJECT_DONE:
       return {
         ...state,
