@@ -24,6 +24,13 @@ export default (state = initialState, action) => {
           loading: true,
         }
       }
+    case actions.SET_PROCESSES:
+      return {
+        processes: {
+          ...state.processes,
+          data: action.payload
+        }
+      }
 
     case actions.ADD_PROCESS_ERROR:
     case actions.FETCH_PROCESSES_BY_PROJECT_ID_ERROR:
