@@ -17,6 +17,8 @@ export const DELETE_APPLICATION_ERROR = `${duckNamePrefix}/DELETE_APPLICATION_ER
 
 export const SELECT_APPLICATION = `${duckNamePrefix}/SELECT_APPLICATION`
 
+export const SET_APPLICATIONS = `${duckNamePrefix}/SET_APPLICATIONS`
+
 export const FETCH_APPLICATION_FRAMEWORKS = `${duckNamePrefix}/FETCH_APPLICATION_FRAMEWORKS`
 export const FETCH_APPLICATION_FRAMEWORKS_DONE = `${duckNamePrefix}/FETCH_APPLICATION_FRAMEWORKS_DONE`
 export const FETCH_APPLICATION_FRAMEWORKS_ERROR = `${duckNamePrefix}/FETCH_APPLICATION_FRAMEWORKS_ERROR`
@@ -39,6 +41,8 @@ export const deleteApplicationDone = createAction(DELETE_APPLICATION_DONE)
 export const deleteApplicationError = createAction(DELETE_APPLICATION_ERROR)
 
 export const selectApplication = createAction(SELECT_APPLICATION)
+
+export const setApplications = createAction(SET_APPLICATIONS)
 
 export const fetchApplicationFrameworks = createAction(FETCH_APPLICATION_FRAMEWORKS)
 export const fetchApplicationFrameworksDone = createAction(FETCH_APPLICATION_FRAMEWORKS_DONE)
