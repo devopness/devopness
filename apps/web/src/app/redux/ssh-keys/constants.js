@@ -3,6 +3,8 @@ import { createAction } from 'app/helpers/redux'
 const duckNamePrefix = 'SSH_KEYS'
 
 // Redux Types
+export const SET_SSH_KEYS = `${duckNamePrefix}/SET_SSH_KEYS`
+
 export const FETCH_SSH_KEYS = `${duckNamePrefix}/FETCH_SSH_KEYS`
 export const FETCH_SSH_KEYS_DONE = `${duckNamePrefix}/FETCH_SSH_KEYS_DONE`
 export const FETCH_SSH_KEYS_ERROR = `${duckNamePrefix}/FETCH_SSH_KEYS_ERROR`
@@ -19,6 +21,8 @@ export const RESET_SSH_KEYS_ERROR = `${duckNamePrefix}/RESET_SSH_KEYS_ERROR`
 export const RESET_SSH_KEYS_SUCCESS = `${duckNamePrefix}/RESET_SSH_KEYS_SUCCESS`
 
 // Redux Actions (format: { type, payload })
+export const setSSHKeys = createAction(SET_SSH_KEYS)
+
 export const fetchSSHKeys = createAction(FETCH_SSH_KEYS)
 export const fetchSSHKeysDone = createAction(FETCH_SSH_KEYS_DONE)
 export const fetchSSHKeysError = createAction(FETCH_SSH_KEYS_ERROR)
