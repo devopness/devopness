@@ -3,6 +3,8 @@ import { createAction } from 'app/helpers/redux'
 const duckNamePrefix = 'PROCESSES'
 
 // Redux Types
+export const SET_PROCESSES = `${duckNamePrefix}/SET_PROCESSES`
+
 export const FETCH_PROCESSES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_PROCESSES_BY_PROJECT_ID`
 export const FETCH_PROCESSES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_PROCESSES_BY_PROJECT_ID_DONE`
 export const FETCH_PROCESSES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_PROCESSES_BY_PROJECT_ID_ERROR`
@@ -19,6 +21,8 @@ export const RESET_PROCESSES_ERROR = `${duckNamePrefix}/RESET_PROCESSES_ERROR`
 export const RESET_PROCESSES_SUCCESS = `${duckNamePrefix}/RESET_PROCESSES_SUCCESS`
 
 // Redux Actions (format: { type, payload })
+export const setProcesses = createAction(SET_PROCESSES)
+
 export const fetchProcessesByProjectId = createAction(FETCH_PROCESSES_BY_PROJECT_ID)
 export const fetchProcessesByProjectIdDone = createAction(FETCH_PROCESSES_BY_PROJECT_ID_DONE)
 export const fetchProcessesByProjectIdError = createAction(FETCH_PROCESSES_BY_PROJECT_ID_ERROR)
