@@ -38,7 +38,6 @@ export const useProjects = () => {
     },
     fetchProject: data => dispatch(fetchProject(data)),
     setRequestErrors: data => dispatch(setRequestErrors(data)),
-    selectProject: data => dispatch(fetchProject(data)), // TODO remove selectProject in favor of fetchProject in ref
     resetProjects: () => dispatch(resetProjects()),
   }
 
