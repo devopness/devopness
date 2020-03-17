@@ -30,7 +30,7 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
-  const { serversList } = useServers()
+  const { servers } = useServers()
   const { projectDeployments } = useDeployments()
   const { tasks } = useTasks()
   const { sshKeys } = useSSHKeys()
@@ -44,11 +44,11 @@ const ProjectSummary = () => {
   } = useProjects()
 
   const getServerCounterTypes = () => {
-    const listLength = serversList && serversList.data && serversList.data.length
+    const listLength = servers && servers.data && servers.data.length
     return listLength
       ? [{
         label: 'Self Hosted',
-        count: serversList.data.length
+        count: servers.data.length
       }]
       : []
   }
