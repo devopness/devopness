@@ -12,11 +12,7 @@ import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
 import { useServers } from 'app/redux/servers'
 import { useSSHKeys } from 'app/redux/ssh-keys'
-import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
-import { useTasks } from 'app/redux/tasks'
-import { useNetwork } from 'app/redux/network'
-import { useApplications } from 'app/redux/applications'
 import { useRepositories } from 'app/redux/repositories'
 import { useNotifications } from 'app/hooks/notification'
 
@@ -33,14 +29,10 @@ const PrivatePage = ({
   const providers = useProviders()
   const projects = useProjects()
   const sshKeys = useSSHKeys()
-  const deployments = useDeployments()
   const actions = useActions()
   const servers = useServers()
-  const tasks = useTasks()
-  const network = useNetwork()
   const processes = useProcesses()
   const repositories = useRepositories()
-  const applications = useApplications()
   const params = new URLSearchParams(restProps.location.search)
   const provider = params.get('provider')
   const code = params.get('code')
@@ -69,18 +61,6 @@ const PrivatePage = ({
     linkToProviderAfeterRedirect()
     return actions.stopPolling
   }, [])
-
-  useEffect(() => {
-    if (projects.openedProject.id) {
-      sshKeys.fetchSSHKeys()
-      deployments.fetchDeploymentsByProjectId()
-      network.fetchNetworkRulesByProjectId()
-      servers.fetchServersByProjectId(projects.openedProject.id)
-      applications.fetchApplications(projects.openedProject.id)
-      tasks.fetchTasksByProjectId(projects.openedProject.id)
-      processes.fetchProcessesByProjectId(projects.openedProject.id)
-    }
-  }, [projects.openedProject.id])
 
   useEffect(() => {
     if (providers.openedProvider && providers.openedProvider.id) { repositories.fetchRepositories() }
