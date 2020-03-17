@@ -111,7 +111,7 @@ const PrivatePage = ({
     // profile.providers.loading ||
     profile.profile.loading ||
     (projects.openedProject.id && projects.loading.projectApplication) ||
-    servers.serversList.loading ||
+    servers.servers.loading ||
     projects.loading.projectApplication ||
     processes.loading
   )
