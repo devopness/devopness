@@ -15,6 +15,13 @@ export const initialState = {
 
 export default (state = initialState, action) => {
   switch (action.type) {
+    case actions.SET_SSH_KEYS:
+      return {
+        sshKeys: {
+          ...state.sshKeys,
+          data: action.payload,
+        }
+      }
     case actions.ADD_SSH_KEYS:
     case actions.FETCH_SSH_KEYS:
     case actions.DELETE_SSH_KEYS:
