@@ -24,14 +24,6 @@ export const useLoading = () => {
       servers.servers.loading ||
       processes.loading
     )
-    console.table([
-      projects.loading.projectsList,
-      projects.loading.projectApplication,
-      profile.profile.loading,
-      projects.openedProject.id, projects.loading.projectApplication,
-      servers.servers.loading,
-      processes.loading
-    ])
 
     if (loading) {
       const startLoading = setTimeout(() => {
