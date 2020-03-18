@@ -36,6 +36,7 @@ const ConnectSourceForm = (props) => {
 
   const [domain, setDomain] = useState('')
   const [directory, setDirectory] = useState('')
+  const [root, setRoot] = useState('')
   const [languageAndFramework, setLanguageAndFramework] = useState('')
 
   const {
@@ -58,6 +59,7 @@ const ConnectSourceForm = (props) => {
       setLanguageAndFramework(selectedLanguage)
       setDomain(openedApplication.name)
       setDirectory(openedApplication.public_directory)
+      setRoot(openedApplication.root_directory)
     }
   }, [openedApplication])
 
@@ -72,6 +74,44 @@ const ConnectSourceForm = (props) => {
     }
   }, [])
 
+  const getFrameworkDefault = (languageLabel, frameworkLabel) => {
+    const [selectedLanguage] = frameworks.data.language_runtimes
+      .filter(language =>
+        language.name === languageLabel ||
+        language.displayable_name === languageLabel
+      )
+
+    const [selectedFramework] = selectedLanguage &&
+      selectedLanguage.frameworks
+        .filter(framework =>
+          framework.name ===
+          (frameworkLabel || 'none')
+        )
+
+    if (!languageAndFramework.value.language || !languageAndFramework.value.framework) {
+      setLanguageAndFramework({
+        ...languageAndFramework,
+        value: {
+          language: selectedLanguage.name,
+          framework: selectedFramework.name
+        }
+      })
+    }
+    return selectedFramework && selectedFramework.defaults
+  }
+
+  useEffect(() => {
+    if (
+      languageAndFramework.value &&
+      frameworks &&
+      frameworks.language_runtimes
+    ) {
+      const { language, framework } = languageAndFramework.value
+      const defaultSettings = getFrameworkDefault(language, framework)
+      setDirectory(defaultSettings.public_directory)
+    }
+  }, [languageAndFramework, frameworks])
+
   const onConfirm = () => {
     const { language, framework } = languageAndFramework.value
     if (openedApplication && openedApplication.id) {
@@ -82,9 +122,9 @@ const ConnectSourceForm = (props) => {
         'programming_language': language,
         'project_id': openedProject.id,
         'public_directory': directory,
+        'root_directory': root,
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
-        'deployment_settings': openedApplication.deployment_settings
       }
       upsertApplication(newApplicationData)
     } else {
@@ -94,6 +134,7 @@ const ConnectSourceForm = (props) => {
         'programming_language': language,
         'project_id': openedProject.id,
         'public_directory': directory,
+        'root_directory': root,
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
       }
@@ -187,6 +228,16 @@ const ConnectSourceForm = (props) => {
         name='public_directory'
         label='Web directory'
         placeholder='/public'
+      />
+
+      <Input
+        type='text'
+        variant='outlined'
+        value={root}
+        onChange={event => setRoot(event.target.value)}
+        name='root_directory'
+        label='Root directory'
+        placeholder='/e..g.: /src or /lib/src'
       />
 
       <ActionsControl
