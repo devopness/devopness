@@ -24,10 +24,6 @@ const ProjectsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (params && params.projectId && projectsList && !openedProject.name) {
-      // set openedProject by URL
-      console.log('openedProject')
-      console.log(openedProject)
-
       fetchProject(params.projectId)
     }
   }, [projectsList])
