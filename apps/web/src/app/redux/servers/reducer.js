@@ -3,6 +3,7 @@
  * redux state.
  */
 import {
+  SET_SERVERS,
   CREATE_SERVER,
   CREATE_SERVER_DONE,
   CREATE_SERVER_ERROR,
@@ -51,7 +52,13 @@ export default (state = initialState, action) => {
           loading: true,
         },
       }
-
+    case SET_SERVERS:
+      return {
+        ...state,
+        servers: {
+          data: action.payload,
+        }
+      }
     case FETCH_SERVERS_BY_PROJECT_ID:
       return {
         ...state,

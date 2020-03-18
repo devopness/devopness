@@ -5,6 +5,8 @@ const duckNamePrefix = 'SERVERS'
 export const SECONDS = 5
 
 // Redux Types
+export const SET_SERVERS = `${duckNamePrefix}/SET_SERVERS`
+
 export const CREATE_SERVER = `${duckNamePrefix}/CREATE_SERVER`
 export const CREATE_SERVER_DONE = `${duckNamePrefix}/CREATE_SERVER_DONE`
 export const CREATE_SERVER_ERROR = `${duckNamePrefix}/CREATE_SERVER_ERROR`
@@ -20,6 +22,8 @@ export const GET_CONNECTION_COMMAND_ERROR = `${duckNamePrefix}/GET_CONNECTION_CO
 export const RESET_OPENED_SERVER = `${duckNamePrefix}/RESET_OPENED_SERVER`
 
 // Redux Actions (format: { type, payload })
+export const setServers = createAction(SET_SERVERS)
+
 export const createServer = createAction(CREATE_SERVER)
 export const createServerDone = createAction(CREATE_SERVER_DONE)
 export const createServerError = createAction(CREATE_SERVER_ERROR)

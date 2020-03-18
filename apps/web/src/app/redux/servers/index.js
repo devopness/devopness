@@ -10,6 +10,7 @@ import {
   getConnectionCommand,
   getConnectionCommandError,
   resetOpenedServer,
+  setServers,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -30,6 +31,7 @@ export const useServers = () => {
   const dispatch = useDispatch()
 
   const actions = { // set actions with dispatch
+    setServers: servers => dispatch(setServers(servers)),
     createServer: (data) => dispatch(createServer({ data, projectId: openedProject.id })),
     createServerError: data => dispatch(createServerError(data)),
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
