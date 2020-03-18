@@ -13,7 +13,7 @@ import { useTasks } from 'app/redux/tasks'
 const ProjectsWrapper = ({ children, components }) => {
   const { setSSHKeys } = useSSHKeys()
   const { fetchNetworkRulesByProjectId, network } = useNetwork()
-  const { fetchServersByProjectId, servers } = useServers()
+  const { setServers, servers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
   const { setTasks } = useTasks()
@@ -24,49 +24,29 @@ const ProjectsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (params && params.projectId && projectsList && !openedProject.name) {
-      // set openedProject by URL
-      console.log('openedProject')
-      console.log(openedProject)
-
       fetchProject(params.projectId)
     }
   }, [projectsList])
 
   useEffect(() => {
-    if (openedProject.ssh_keys && openedProject.ssh_keys.length > 0) {
+    openedProject.ssh_keys && openedProject.ssh_keys.length > 0 &&
       setSSHKeys(openedProject.ssh_keys)
-    }
-  }, [openedProject.ssh_keys])
 
-  useEffect(() => {
-    if (openedProject.applications && openedProject.applications.length > 0) {
+    openedProject.applications && openedProject.applications.length > 0 &&
       setApplications(openedProject.applications)
-    }
-  }, [openedProject.applications])
 
-  useEffect(() => {
-    if (openedProject.processes && openedProject.processes.length > 0) {
+    openedProject.processes && openedProject.processes.length > 0 &&
       setProcesses(openedProject.processes)
-    }
-  }, [openedProject.processes])
 
-  useEffect(() => {
-    if (openedProject.tasks && openedProject.tasks.length > 0) {
+    openedProject.tasks && openedProject.tasks.length > 0 &&
       setTasks(openedProject.tasks)
-    }
-  }, [openedProject.tasks])
 
-  useEffect(() => {
-    if (openedProject.id && !network.data) {
+    openedProject.id && openedProject.servers.length > 0 &&
+      setServers(openedProject.servers)
+
+    openedProject.id && !network.data &&
       fetchNetworkRulesByProjectId()
-    }
-  }, [openedProject.id])
-
-  useEffect(() => {
-    if (openedProject.id && !servers.data) {
-      fetchServersByProjectId(openedProject.id)
-    }
-  }, [openedProject.id])
+  }, [openedProject])
 
   if (!children) {
     return (
