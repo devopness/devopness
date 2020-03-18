@@ -34,9 +34,10 @@ const ConnectSourceForm = (props) => {
     openedProject,
   } = data
 
-  const [domain, setDomain] = useState('')
-  const [directory, setDirectory] = useState('')
-  const [root, setRoot] = useState('')
+  const [name, setName] = useState('')
+  const [publicDirectory, setPublicDirectory] = useState('')
+  const [rootDirectory, setRootDirectory] = useState('')
+  const [entrypoint, setEntrypoint] = useState('')
   const [languageAndFramework, setLanguageAndFramework] = useState('')
 
   const {
@@ -56,10 +57,11 @@ const ConnectSourceForm = (props) => {
       const selectedLanguage = languages.find(lang =>
         lang.value.language === openedApplication.programming_language
       )
-      setLanguageAndFramework(selectedLanguage)
-      setDomain(openedApplication.name)
-      setDirectory(openedApplication.public_directory)
-      setRoot(openedApplication.root_directory)
+      selectedLanguage && setLanguageAndFramework(selectedLanguage)
+      openedApplication.name && setName(openedApplication.name)
+      openedApplication.public_directory && setPublicDirectory(openedApplication.public_directory)
+      openedApplication.root_directory && setRootDirectory(openedApplication.root_directory)
+      openedApplication.entrypoint && setEntrypoint(openedApplication.entrypoint)
     }
   }, [openedApplication])
 
@@ -68,8 +70,8 @@ const ConnectSourceForm = (props) => {
       fetchApplicationFrameworks()
     }
     return () => {
-      setDomain('')
-      setDirectory('')
+      setName('')
+      setPublicDirectory('')
       setLanguageAndFramework('')
     }
   }, [])
@@ -108,7 +110,7 @@ const ConnectSourceForm = (props) => {
     ) {
       const { language, framework } = languageAndFramework.value
       const defaultSettings = getFrameworkDefault(language, framework)
-      setDirectory(defaultSettings.public_directory)
+      setPublicDirectory(defaultSettings.public_directory)
     }
   }, [languageAndFramework, frameworks])
 
@@ -117,24 +119,24 @@ const ConnectSourceForm = (props) => {
     if (openedApplication && openedApplication.id) {
       const newApplicationData = {
         'id': openedApplication.id,
-        'name': domain,
+        'name': name,
         'framework': framework,
         'programming_language': language,
         'project_id': openedProject.id,
-        'public_directory': directory,
-        'root_directory': root,
+        'public_directory': publicDirectory,
+        'root_directory': rootDirectory,
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
       }
       upsertApplication(newApplicationData)
     } else {
       const newApplicationData = {
-        'name': domain,
+        'name': name,
         'framework': framework,
         'programming_language': language,
         'project_id': openedProject.id,
-        'public_directory': directory,
-        'root_directory': root,
+        'public_directory': publicDirectory,
+        'root_directory': rootDirectory,
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
       }
@@ -204,8 +206,8 @@ const ConnectSourceForm = (props) => {
         type='text'
         key='bla'
         variant='outlined'
-        value={domain}
-        onChange={event => setDomain(event.target.value)}
+        value={name}
+        onChange={event => setName(event.target.value)}
         name='domain'
         label='Domain'
         placeholder='www.myawesomewebsite.co '
@@ -223,8 +225,8 @@ const ConnectSourceForm = (props) => {
       <Input
         type='text'
         variant='outlined'
-        value={directory}
-        onChange={event => setDirectory(event.target.value)}
+        value={publicDirectory}
+        onChange={event => setPublicDirectory(event.target.value)}
         name='public_directory'
         label='Web directory'
         placeholder='/public'
@@ -233,11 +235,21 @@ const ConnectSourceForm = (props) => {
       <Input
         type='text'
         variant='outlined'
-        value={root}
-        onChange={event => setRoot(event.target.value)}
+        value={rootDirectory}
+        onChange={event => setRootDirectory(event.target.value)}
         name='root_directory'
-        label='Root directory'
+        label='Root directory (optional)'
         placeholder='/e..g.: /src or /lib/src'
+      />
+
+      <Input
+        type='text'
+        variant='outlined'
+        value={entrypoint}
+        onChange={event => setEntrypoint(event.target.value)}
+        name='entrypoint'
+        label='Entrypoint'
+        placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
       />
 
       <ActionsControl
