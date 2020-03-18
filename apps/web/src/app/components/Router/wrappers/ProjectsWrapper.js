@@ -13,7 +13,7 @@ import { useTasks } from 'app/redux/tasks'
 const ProjectsWrapper = ({ children, components }) => {
   const { setSSHKeys } = useSSHKeys()
   const { fetchNetworkRulesByProjectId, network } = useNetwork()
-  const { setServers, servers } = useServers()
+  const { setServers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
   const { setTasks } = useTasks()
