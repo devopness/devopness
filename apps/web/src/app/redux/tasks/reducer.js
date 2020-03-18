@@ -21,7 +21,7 @@ export default (state = initialState, action) => {
       return {
         tasks: {
           ...state.tasks,
-          data: action.payload,
+          loading: true,
         }
       }
 

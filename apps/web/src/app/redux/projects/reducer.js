@@ -3,7 +3,6 @@
  * redux state.
  */
 import {
-  SELECT_PROJECT,
   UPSERT_PROJECT_DONE,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
@@ -16,7 +15,6 @@ import {
   RESET_CURRENT_PROJECT,
 } from './constants'
 
-import last from 'lodash/last'
 import pick from 'lodash/pick'
 
 export const initialState = {
