@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Form from './Form'
+import Form from '../LoginFormNew'
 import { Header, Container } from './styled'
 
 const LoginForm = props => (
