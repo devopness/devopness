@@ -1,27 +1,5 @@
 import React from 'react'
+import New from 'app/components/Servers/New'
+const ServerNew = () => <New />
 
-import StepperAddServer from 'app/components/Servers/StepperAddServer'
-
-import {
-  ComponentContainer,
-  GridContainer,
-  TitleContainer,
-  Title,
-} from './styled'
-
-const AddServer = () => {
-  return (
-    <ComponentContainer>
-
-      <TitleContainer>
-        <Title>Server Setup</Title>
-      </TitleContainer>
-
-      <GridContainer>
-        <StepperAddServer />
-      </GridContainer>
-    </ComponentContainer>
-  )
-}
-
-export default AddServer
+export default ServerNew
