@@ -31,7 +31,8 @@ const setApplicationsFormFrameworkOptions = (frameworks) => {
           value: {
             language: language.name,
             framework: framework.name,
-            public_directory: framework.defaults.public_directory
+            public_directory: framework.defaults.public_directory,
+            deploymentSettings: [framework.defaults.deployment_settings]
           }
         })
       )

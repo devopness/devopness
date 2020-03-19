@@ -83,7 +83,7 @@ const ConnectSourceForm = (props) => {
     }
   }, [languageAndFramework, frameworks])
   const onConfirm = () => {
-    const { language, framework } = languageAndFramework.value
+    const { language, framework, deploymentSettings } = languageAndFramework.value
     if (openedApplication && openedApplication.id) {
       const newApplicationData = {
         ...openedApplication,
@@ -109,6 +109,7 @@ const ConnectSourceForm = (props) => {
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
         'entrypoint': entrypoint,
+        'deployment_settings': deploymentSettings,
       }
       upsertApplication(newApplicationData)
     }
