@@ -1,9 +1,9 @@
 import React from 'react'
 import Grid from '@material-ui/core/Grid'
 
-import SignupCover from 'app/components/SignupCover'
-import SignupMenu from 'app/components/SignupMenu'
-import SignupForm from 'app/components/SignupForm'
+import SignupCover from 'app/components/Sign/SignupCover'
+import SignupMenu from 'app/components/Sign/SignupMenu'
+import SignupForm from 'app/components/Sign/SignupForm'
 
 import { Container } from './styled'
 

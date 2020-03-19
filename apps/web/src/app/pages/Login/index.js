@@ -1,9 +1,9 @@
 import React from 'react'
 import Grid from '@material-ui/core/Grid'
 
-import LoginCover from 'app/components/LoginCover'
-import LoginMenu from 'app/components/LoginMenu'
-import LoginForm from 'app/components/LoginForm'
+import LoginCover from 'app/components/Sign/LoginCover'
+import LoginMenu from 'app/components/Sign/LoginMenu'
+import LoginForm from 'app/components/Sign/LoginForm'
 
 import { Container } from './styled'
 
