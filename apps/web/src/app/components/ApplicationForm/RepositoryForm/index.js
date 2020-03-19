@@ -79,13 +79,11 @@ const ConnectSourceForm = (props) => {
 
   useEffect(() => {
     if (languageAndFramework.value && languageAndFramework.value.public_directory) {
-      console.log('here')
       setPublicDirectory(languageAndFramework.value.public_directory)
     }
   }, [languageAndFramework, frameworks])
   const onConfirm = () => {
     const { language, framework } = languageAndFramework.value
-    console.log(publicDirectory)
     if (openedApplication && openedApplication.id) {
       const newApplicationData = {
         ...openedApplication,
