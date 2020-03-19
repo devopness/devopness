@@ -52,16 +52,17 @@ const ConnectSourceForm = (props) => {
   const { providers, openedProvider, selectProvider } = useProviders()
   const { repositories, openedRepository, selectRepository } = useRepositories()
 
+  // Loads form if in EditApplication page
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
       const selectedLanguage = languages.find(lang =>
         lang.value.language === openedApplication.programming_language
       )
-      selectedLanguage && setLanguageAndFramework(selectedLanguage)
-      openedApplication.name && setName(openedApplication.name)
-      openedApplication.public_directory && setPublicDirectory(openedApplication.public_directory)
+      setLanguageAndFramework(selectedLanguage)
+      setName(openedApplication.name)
+      setPublicDirectory(openedApplication.public_directory)
+      setEntrypoint(openedApplication.entrypoint)
       openedApplication.root_directory && setRootDirectory(openedApplication.root_directory)
-      openedApplication.entrypoint && setEntrypoint(openedApplication.entrypoint)
     }
   }, [openedApplication])
 
@@ -76,49 +77,18 @@ const ConnectSourceForm = (props) => {
     }
   }, [])
 
-  const getFrameworkDefault = (languageLabel, frameworkLabel) => {
-    const [selectedLanguage] = frameworks.data.language_runtimes
-      .filter(language =>
-        language.name === languageLabel ||
-        language.displayable_name === languageLabel
-      )
-
-    const [selectedFramework] = selectedLanguage &&
-      selectedLanguage.frameworks
-        .filter(framework =>
-          framework.name ===
-          (frameworkLabel || 'none')
-        )
-
-    if (!languageAndFramework.value.language || !languageAndFramework.value.framework) {
-      setLanguageAndFramework({
-        ...languageAndFramework,
-        value: {
-          language: selectedLanguage.name,
-          framework: selectedFramework.name
-        }
-      })
-    }
-    return selectedFramework && selectedFramework.defaults
-  }
-
   useEffect(() => {
-    if (
-      languageAndFramework.value &&
-      frameworks &&
-      frameworks.language_runtimes
-    ) {
-      const { language, framework } = languageAndFramework.value
-      const defaultSettings = getFrameworkDefault(language, framework)
-      setPublicDirectory(defaultSettings.public_directory)
+    if (languageAndFramework.value && languageAndFramework.value.public_directory) {
+      console.log('here')
+      setPublicDirectory(languageAndFramework.value.public_directory)
     }
   }, [languageAndFramework, frameworks])
-
   const onConfirm = () => {
     const { language, framework } = languageAndFramework.value
+    console.log(publicDirectory)
     if (openedApplication && openedApplication.id) {
       const newApplicationData = {
-        'id': openedApplication.id,
+        ...openedApplication,
         'name': name,
         'framework': framework,
         'programming_language': language,
@@ -127,6 +97,7 @@ const ConnectSourceForm = (props) => {
         'root_directory': rootDirectory,
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
+        'entrypoint': entrypoint,
       }
       upsertApplication(newApplicationData)
     } else {
@@ -139,6 +110,7 @@ const ConnectSourceForm = (props) => {
         'root_directory': rootDirectory,
         'source_provider_id': openedProvider.id,
         'repository': openedRepository.full_name,
+        'entrypoint': entrypoint,
       }
       upsertApplication(newApplicationData)
     }
