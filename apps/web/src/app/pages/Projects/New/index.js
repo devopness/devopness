@@ -1,6 +1,6 @@
 import React from 'react'
 
-import StepperNewProject from 'app/components/StepperNewProject'
+import StepperNewProject from 'app/components/Projects/StepperNewProject'
 
 import {
   ComponentContainer,
