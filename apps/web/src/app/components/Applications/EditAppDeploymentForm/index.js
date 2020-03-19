@@ -36,7 +36,7 @@ const dependenciesOptions = [
   },
 ]
 
-const EditDeploymentForm = (props) => {
+const EditAppDeploymentForm = (props) => {
   const { fetchRepository, openedRepository } = useRepositories()
   const { fetchApplications, openedApplication, upsertApplication, applications } = useApplications()
   const { openedProject } = useProjects()
@@ -263,4 +263,4 @@ export default useWrappers(
     enableReinitialize: true,
     mapPropsToValues,
   }),
-)(EditDeploymentForm)
+)(EditAppDeploymentForm)

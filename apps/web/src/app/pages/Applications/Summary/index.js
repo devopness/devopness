@@ -1,6 +1,6 @@
 import React from 'react'
 
-import AppSummary from 'app/components/AppSummary'
+import AppSummary from 'app/components/Applications/AppSummary'
 
 const Applications = () => {
   return (

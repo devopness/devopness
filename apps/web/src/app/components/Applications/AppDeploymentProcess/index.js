@@ -9,7 +9,7 @@ import DeploymentsTable from './DeploymentsTable'
 import DeploymentsHeader from './DeploymentsHeader'
 import Loader from 'app/components/core/Loader'
 
-const DashboardDeployments = () => {
+const AppDeploymentProcess = () => {
   const [currentStep, setCurrentStep] = useState(null)
   const [currentStatus, setCurrentStatus] = useState('pending')
   const { openedDeployment } = useDeployments()
@@ -130,4 +130,4 @@ const DashboardDeployments = () => {
     ) : <Loader variant='circle' text='Loading deployment steps...' />
 }
 
-export default DashboardDeployments
+export default AppDeploymentProcess

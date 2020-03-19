@@ -1,5 +1,5 @@
 import React from 'react'
-import ApplicationForm from 'app/components/ApplicationForm'
+import ApplicationForm from 'app/components/Applications/ApplicationForm'
 const NewApp = () => {
   return (
     <ApplicationForm />

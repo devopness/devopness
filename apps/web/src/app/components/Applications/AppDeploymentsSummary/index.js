@@ -5,7 +5,7 @@ import { navigate } from '@reach/router'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import TableLayout from 'app/components/core/TableLayout'
-import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
+import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 
 import HeaderControls from './HeaderControls'
 import {

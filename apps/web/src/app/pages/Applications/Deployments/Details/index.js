@@ -1,9 +1,9 @@
 import React from 'react'
 
-import DashboardDeployments from 'app/components/DashboardDeployments'
+import AppDeploymentProcess from 'app/components/Applications/AppDeploymentProcess'
 const DeploymentLogs = () => {
   return (
-    <DashboardDeployments />
+    <AppDeploymentProcess />
   )
 }
 

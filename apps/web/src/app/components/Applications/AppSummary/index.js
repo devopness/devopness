@@ -7,7 +7,7 @@ import { useDeployments } from 'app/redux/deployments'
 
 import TableLayout from 'app/components/core/TableLayout'
 import DeleteDialog from 'app/components/core/DeleteDialog'
-import DialogAddDeploymentBranch from 'app/components/DialogAddDeployment'
+import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 
 import {
   Table,

@@ -1,9 +1,9 @@
 import React from 'react'
-import EditDeploymentForm from 'app/components/EditDeploymentForm'
+import EditAppDeploymentForm from 'app/components/Applications/EditAppDeploymentForm'
 
 const EditDeployment = () => {
   return (
-    <EditDeploymentForm />
+    <EditAppDeploymentForm />
   )
 }
 
