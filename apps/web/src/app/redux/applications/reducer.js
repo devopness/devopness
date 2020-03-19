@@ -23,22 +23,16 @@ export const initialState = {
 const setApplicationsFormFrameworkOptions = (frameworks) => {
   if (frameworks) {
     const frameworkOptions = frameworks.language_runtimes.map(language =>
-      language.frameworks.map(framework =>
-        framework.displayable_name === ''
-          ? {
-            label: language.displayable_name,
-            value: {
-              language: language.displayable_name,
-              framework: null,
-            }
+      language.frameworks.map(framework => (
+        {
+          label: framework.displayable_name === ''
+            ? `${language.displayable_name}`
+            : `${language.displayable_name}/${framework.displayable_name}`,
+          value: {
+            language: language.name,
+            framework: framework.name,
           }
-          : {
-            label: `${language.displayable_name}/${framework.displayable_name}`,
-            value: {
-              language: language.name,
-              framework: framework.name,
-            }
-          }
+        })
       )
     )
     return frameworkOptions.flat()
