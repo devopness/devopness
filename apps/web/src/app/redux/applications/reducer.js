@@ -31,6 +31,8 @@ const setApplicationsFormFrameworkOptions = (frameworks) => {
           value: {
             language: language.name,
             framework: framework.name,
+            public_directory: framework.defaults.public_directory,
+            deploymentSettings: [framework.defaults.deployment_settings]
           }
         })
       )
@@ -110,7 +112,7 @@ export default (state = initialState, action) => {
           ...state.applications,
           data: [
             ...state.applications.data,
-            action.payload,
+            action.payload || null,
           ],
           loading: false,
           success: 'Adding new application, please wait',
