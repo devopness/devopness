@@ -28,7 +28,6 @@ export const useRepositories = () => {
     resetOpenedRepository: data => dispatch(actionCreators.resetOpenedRepository(data)),
   }
 
-  useNotificationWithEffect(() => actions.resetRepositoriesError(), repositories.error)
   useNotificationWithEffect(() => actions.resetRepositoriesSuccess(), repositories.success, 'success')
 
   return {
