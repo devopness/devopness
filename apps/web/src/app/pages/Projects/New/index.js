@@ -1,26 +1,9 @@
 import React from 'react'
-
-import StepperNewProject from 'app/components/Projects/StepperNewProject'
-
-import {
-  ComponentContainer,
-  GridContainer,
-  TitleContainer,
-  Title,
-} from './styled'
-
-const ProjectsPage = () => {
+import New from 'app/components/Projects/New'
+const ProjectsNew = () => {
   return (
-    <ComponentContainer>
-      <TitleContainer>
-        <Title>Project setup</Title>
-      </TitleContainer>
-
-      <GridContainer>
-        <StepperNewProject />
-      </GridContainer>
-    </ComponentContainer>
+    <New />
   )
 }
 
-export default ProjectsPage
+export default ProjectsNew
