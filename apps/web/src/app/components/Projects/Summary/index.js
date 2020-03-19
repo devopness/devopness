@@ -1,0 +1,62 @@
+import React, { useEffect } from 'react'
+
+import Card from 'app/components/core/Card'
+import { Link } from '@reach/router'
+
+import { useProjects } from 'app/redux/projects'
+
+import {
+  ComponentContainer,
+  GridContainer,
+  TitleContainer,
+  Title,
+} from './styled'
+
+const ProjectsPage = () => {
+  const {
+    projectsList,
+    resetCurrentProject,
+    openedProject,
+    imageCache,
+  } = useProjects()
+
+  useEffect(() => {
+    resetCurrentProject()
+  }, [])
+
+  useEffect(() => {
+    openedProject.isNameValid &&
+      resetCurrentProject()
+  }, [openedProject.isNameValid])
+
+  const checkImageCache = (project) =>
+    imageCache.name === project.name ? imageCache.logo_image : project.logo_url
+
+  return (
+    <ComponentContainer>
+      <TitleContainer>
+        <Title>All Projects</Title>
+      </TitleContainer>
+      <GridContainer>
+
+        {projectsList && projectsList.map((project, index) =>
+          <Card
+            key={project.id}
+            projectId={project.id}
+            variant='projectMiniCard'
+            index={index}
+            title={project.name}
+            imagePath={checkImageCache(project)}
+          />
+
+        )}
+
+        <Link to={`/new-project`}>
+          <Card variant='projectMiniCard' />
+        </Link>
+      </GridContainer>
+    </ComponentContainer>
+  )
+}
+
+export default ProjectsPage
