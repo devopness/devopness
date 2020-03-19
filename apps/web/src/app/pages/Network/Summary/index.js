@@ -1,6 +1,6 @@
 import React from 'react'
 
-import NetworkRules from 'app/components/NetworkSummary'
+import NetworkRules from 'app/components/Network/NetworkSummary'
 
 import { Container } from './styled'
 
