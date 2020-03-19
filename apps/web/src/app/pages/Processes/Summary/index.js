@@ -1,6 +1,6 @@
 import React from 'react'
 
-import ProcessesSummary from 'app/components/ProcessesSummary'
+import ProcessesSummary from 'app/components/Processes/ProcessesSummary'
 
 import { Container } from './styled'
 
