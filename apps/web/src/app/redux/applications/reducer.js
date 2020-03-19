@@ -111,6 +111,7 @@ export default (state = initialState, action) => {
           ...state.applications,
           data: [
             ...state.applications.data,
+            action.payload || null,
           ],
           loading: false,
           success: 'Adding new application, please wait',
