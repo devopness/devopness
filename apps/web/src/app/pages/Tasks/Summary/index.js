@@ -1,5 +1,5 @@
 import React from 'react'
-import TasksSummary from 'app/components/TasksSummary'
+import TasksSummary from 'app/components/Tasks/TasksSummary'
 
 import { Container } from './styled'
 
