@@ -1,6 +1,6 @@
 import React from 'react'
 
-import StepperAddServer from 'app/components/StepperAddServer'
+import StepperAddServer from 'app/components/Servers/StepperAddServer'
 
 import {
   ComponentContainer,
