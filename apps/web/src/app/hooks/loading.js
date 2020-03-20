@@ -19,7 +19,6 @@ export const useLoading = () => {
       projects.loading.project ||
       projects.loading.projectsList ||
       projects.loading.projectApplication ||
-      applications.applications.loading ||
       (projects.openedProject.id && projects.loading.projectApplication) ||
       servers.servers.loading ||
       processes.loading
@@ -28,7 +27,7 @@ export const useLoading = () => {
     if (loading) {
       const startLoading = setTimeout(() => {
         setLoading(!!isLoading)
-      }, 500)
+      }, 700)
       return () => {
         clearTimeout(startLoading)
       }
