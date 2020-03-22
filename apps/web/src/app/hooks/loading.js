@@ -3,7 +3,6 @@ import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useProcesses } from 'app/redux/processes'
-import { useApplications } from 'app/redux/applications'
 
 export const useLoading = () => {
   const [loading, setLoading] = useState(true)
@@ -11,7 +10,6 @@ export const useLoading = () => {
   const projects = useProjects()
   const servers = useServers()
   const processes = useProcesses()
-  const applications = useApplications()
 
   useEffect(() => {
     const isLoading = (
