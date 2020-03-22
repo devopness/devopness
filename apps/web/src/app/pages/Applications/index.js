@@ -1,8 +1,8 @@
-import { lazy } from 'react';
+import { lazy } from 'react'
 
-const New = lazy(() => import("./New"));
-const Summary = lazy(() => import("./Summary"));
-const Edit = lazy(() => import("./Edit"));
+const New = lazy(() => import('./New'))
+const Summary = lazy(() => import('./Summary'))
+const Edit = lazy(() => import('./Edit'))
 
 export default {
   New,
