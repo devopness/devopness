@@ -17,6 +17,5 @@
     ["module-resolver", { "root": ["./src"] }],
     "@babel/plugin-proposal-class-properties",
     "@babel/plugin-transform-runtime",
-    "@babel/plugin-syntax-dynamic-import"
   ]
 }
