@@ -12,7 +12,7 @@ import { useTasks } from 'app/redux/tasks'
 
 const ProjectsWrapper = ({ children, components }) => {
   const { setSSHKeys } = useSSHKeys()
-  const { fetchNetworkRulesByProjectId, network } = useNetwork()
+  const { setNetworkRules } = useNetwork()
   const { setServers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
@@ -44,8 +44,8 @@ const ProjectsWrapper = ({ children, components }) => {
     openedProject.id && openedProject.servers.length > 0 &&
       setServers(openedProject.servers)
 
-    openedProject.id && !network.data &&
-      fetchNetworkRulesByProjectId()
+    openedProject.id && openedProject.network_rules.length > 0 &&
+      setNetworkRules(openedProject.network_rules)
   }, [openedProject])
 
   if (!children) {
