@@ -29,23 +29,12 @@ const ProjectsWrapper = ({ children, components }) => {
   }, [projectsList])
 
   useEffect(() => {
-    openedProject.ssh_keys && openedProject.ssh_keys.length > 0 &&
-      setSSHKeys(openedProject.ssh_keys)
-
-    openedProject.applications && openedProject.applications.length > 0 &&
-      setApplications(openedProject.applications)
-
-    openedProject.processes && openedProject.processes.length > 0 &&
-      setProcesses(openedProject.processes)
-
-    openedProject.tasks && openedProject.tasks.length > 0 &&
-      setTasks(openedProject.tasks)
-
-    openedProject.id && openedProject.servers.length > 0 &&
-      setServers(openedProject.servers)
-
-    openedProject.id && openedProject.network_rules.length > 0 &&
-      setNetworkRules(openedProject.network_rules)
+    openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
+    openedProject.applications && setApplications(openedProject.applications)
+    openedProject.processes && setProcesses(openedProject.processes)
+    openedProject.tasks && setTasks(openedProject.tasks)
+    openedProject.id && setServers(openedProject.servers)
+    openedProject.id && setNetworkRules(openedProject.network_rules)
   }, [openedProject])
 
   if (!children) {
