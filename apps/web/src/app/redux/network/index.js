@@ -23,8 +23,8 @@ export const useNetwork = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    addNetworkRule: data => dispatch(actionCreators.addNetworkRule({ data, projectId: openedProject.id })),
     setNetworkRules: data => dispatch(actionCreators.setNetworkRules(data)),
+    addNetworkRule: data => dispatch(actionCreators.addNetworkRule({ data, projectId: openedProject.id })),
     fetchNetworkRulesByProjectId: () => dispatch(actionCreators.fetchNetworkRulesByProjectId(openedProject.id)),
     deleteNetworkRule: ruleId => dispatch(actionCreators.deleteNetworkRule(ruleId)),
     resetNetworkRulesError: data => dispatch(actionCreators.resetNetworkRulesError({ data })),
