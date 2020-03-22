@@ -1,7 +1,6 @@
 import { useAuth } from 'app/redux/auth'
 
-import React, { useMemo } from 'react'
-
+import React, { useMemo, Suspense } from 'react'
 import { Router as ReachRouter, navigate } from '@reach/router'
 
 // INFO Route Wrappers
@@ -11,10 +10,12 @@ import ApplicationWrapper from './wrappers/ApplicationWrapper'
 import DeploymentWrapper from './wrappers/DeploymentWrapper'
 
 // INFO Routes
+
 import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
 import Loader from 'app/components/core/Loader'
+
 import Profile from 'app/pages/Profile'
 import Applications from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
@@ -45,53 +46,57 @@ const Router = () => {
   }
 
   return (
-    <ReachRouter>
-      <Login path='/login' />
-      <Signup path='/signup' />
 
-      <PrivatePage path='/' >
-        <Onboarding path='onboarding' whiteBg />
-        <Projects.New path='new-project-onboarding' />
-        <Profile path='profile' />
+    <Suspense fallback={<Loader />}>
+      <ReachRouter>
 
-        <BaseWrapper path='projects'>
-          <Projects.Summary path='/' />
-          <BaseWrapper path=':projectId'>
+        <Login path='/login' />
+        <Signup path='/signup' />
 
-            <ProjectsWrapper path='/' components={Projects.Details} />
+        <PrivatePage path='/' >
+          <Onboarding path='onboarding' whiteBg />
+          <Projects.New path='new-project-onboarding' />
+          <Profile path='profile' />
 
-            <ProjectsWrapper path='servers' components={Servers.Summary} />
-            <ProjectsWrapper path='servers/new' components={Servers.New} />
+          <BaseWrapper path='projects'>
+            <Projects.Summary path='/' />
+            <BaseWrapper path=':projectId'>
 
-            <ProjectsWrapper path='tasks' components={Tasks.Summary} />
-            <ProjectsWrapper path='tasks/new' components={Tasks.New} />
+              <ProjectsWrapper path='/' components={Projects.Details} />
 
-            <ProjectsWrapper path='processes' components={Processes.Summary} />
-            <ProjectsWrapper path='processes/new' components={Processes.New} />
+              <ProjectsWrapper path='servers' components={Servers.Summary} />
+              <ProjectsWrapper path='servers/new' components={Servers.New} />
 
-            <ProjectsWrapper path='network' components={Networks.Summary} />
-            <ProjectsWrapper path='network/new' components={Networks.New} />
+              <ProjectsWrapper path='tasks' components={Tasks.Summary} />
+              <ProjectsWrapper path='tasks/new' components={Tasks.New} />
 
-            <ProjectsWrapper path='applications' components={Applications.Summary} />
-            <ProjectsWrapper path='applications/new' components={Applications.New} />
-            <ApplicationWrapper path='applications/:applicationId/edit' components={Applications.Edit} />
+              <ProjectsWrapper path='processes' components={Processes.Summary} />
+              <ProjectsWrapper path='processes/new' components={Processes.New} />
 
-            <ApplicationWrapper path='applications/:applicationId' components={AppDeployments.Summary} />
-            <DeploymentWrapper path='applications/:applicationId/deployments/:deployId' components={AppDeployments.Details} />
-            <ApplicationWrapper path='applications/:applicationId/deploy-settings' components={AppDeployments.Edit} />
+              <ProjectsWrapper path='network' components={Networks.Summary} />
+              <ProjectsWrapper path='network/new' components={Networks.New} />
 
-            <ProjectsWrapper path='ssh-keys' components={SSHKey.Summary} />
-            <ProjectsWrapper path='ssh-keys/new' components={SSHKey.New} />
+              <ProjectsWrapper path='applications' components={Applications.Summary} />
+              <ProjectsWrapper path='applications/new' components={Applications.New} />
+              <ApplicationWrapper path='applications/:applicationId/edit' components={Applications.Edit} />
 
+              <ApplicationWrapper path='applications/:applicationId' components={AppDeployments.Summary} />
+              <DeploymentWrapper path='applications/:applicationId/deployments/:deployId' components={AppDeployments.Details} />
+              <ApplicationWrapper path='applications/:applicationId/deploy-settings' components={AppDeployments.Edit} />
+
+              <ProjectsWrapper path='ssh-keys' components={SSHKey.Summary} />
+              <ProjectsWrapper path='ssh-keys/new' components={SSHKey.New} />
+
+            </BaseWrapper>
           </BaseWrapper>
-        </BaseWrapper>
 
-        <Projects.New path='new-project' />
+          <Projects.New path='new-project' />
 
-        <Page404 default />
-      </PrivatePage>
+          <Page404 default />
+        </PrivatePage>
 
-    </ReachRouter>
+      </ReachRouter>
+    </Suspense>
   )
 }
 
