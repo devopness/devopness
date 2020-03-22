@@ -15,6 +15,8 @@ export const DELETE_NETWORK_RULE = `${duckNamePrefix}/DELETE_NETWORK_RULE`
 export const DELETE_NETWORK_RULE_DONE = `${duckNamePrefix}/DELETE_NETWORK_RULE_DONE`
 export const DELETE_NETWORK_RULE_ERROR = `${duckNamePrefix}/DELETE_NETWORK_RULE_ERROR`
 
+export const SET_NETWORK_RULES = `${duckNamePrefix}/SET_NETWORK_RULES`
+
 export const RESET_NETWORK_RULES_ERROR = `${duckNamePrefix}/RESET_NETWORK_RULES_ERROR`
 export const RESET_NETWORK_RULES_SUCCESS = `${duckNamePrefix}/RESET_NETWORK_RULES_SUCCESS`
 
@@ -30,6 +32,8 @@ export const addNetworkRuleError = createAction(ADD_NETWORK_RULE_ERROR)
 export const deleteNetworkRule = createAction(DELETE_NETWORK_RULE)
 export const deleteNetworkRuleDone = createAction(DELETE_NETWORK_RULE_DONE)
 export const deleteNetworkRuleError = createAction(DELETE_NETWORK_RULE_ERROR)
+
+export const setNetworkRules = createAction(SET_NETWORK_RULES)
 
 export const resetNetworkRulesError = createAction(RESET_NETWORK_RULES_ERROR)
 export const resetNetwrokRulesSuccess = createAction(RESET_NETWORK_RULES_SUCCESS)
