@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import PropTypes from 'prop-types'
-
-import { useNetwork } from 'app/redux/network'
 
 import Loader from 'app/components/core/Loader'
 import { Column } from 'app/components/core/Table'
@@ -22,13 +20,8 @@ const NetworkRulesTable = ({
   data,
   ...rest
 }) => {
-  const { fetchNetworkRulesByProjectId } = useNetwork()
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
-
-  useEffect(() => {
-    fetchNetworkRulesByProjectId()
-  }, [])
 
   const handleDialogOpen = (id) => {
     const deleteItem = data.filter(network => network.id === id)
