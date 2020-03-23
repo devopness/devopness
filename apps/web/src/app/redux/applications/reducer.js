@@ -58,7 +58,11 @@ export default (state = initialState, action) => {
     case actions.SET_APPLICATIONS:
       return {
         ...state,
-        applications: action.payload,
+        applications: {
+          ...state.applications,
+          ...action.payload,
+          loading: false,
+        }
       }
 
     case actions.UPSERT_APPLICATION_ERROR:

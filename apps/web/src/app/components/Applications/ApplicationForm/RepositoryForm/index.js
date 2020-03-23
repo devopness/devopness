@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
+import * as Yup from 'yup'
+import { withFormik } from 'formik'
 import PropTypes from 'prop-types'
 
 import { useProviders } from 'app/redux/providers'
 import { useRepositories } from 'app/redux/repositories'
 import { useApplications } from 'app/redux/applications'
 
-import * as Yup from 'yup'
-import { withFormik } from 'formik'
-
 import { useWrappers } from 'app/helpers/redux'
 
 import { ActionsControl } from 'app/components/core/Stepper'
+import Loader from 'app/components/core/Loader'
+
 import { languages } from '../constants'
 
 import {
@@ -67,7 +68,7 @@ const ConnectSourceForm = (props) => {
   }, [openedApplication])
 
   useEffect(() => {
-    if (!frameworks.data && !applications.loading) {
+    if (frameworks && !frameworks.data && !applications.loading) {
       fetchApplicationFrameworks()
     }
     return () => {
@@ -78,10 +79,11 @@ const ConnectSourceForm = (props) => {
   }, [])
 
   useEffect(() => {
-    if (languageAndFramework.value && languageAndFramework.value.public_directory) {
+    if (languageAndFramework && languageAndFramework.value && languageAndFramework.value.public_directory) {
       setPublicDirectory(languageAndFramework.value.public_directory)
     }
   }, [languageAndFramework, frameworks])
+
   const onConfirm = () => {
     const { language, framework, deploymentSettings } = languageAndFramework.value
     if (openedApplication && openedApplication.id) {
@@ -150,87 +152,89 @@ const ConnectSourceForm = (props) => {
     ? 'You will edit the general setting of your application'
     : 'Enter details your applications'
 
-  return (
-    <form key='form' onSubmit={(event) => onConfirm(values, event)} >
+  return applications.loading
+    ? <Loader />
+    : (
+      <form key='form' onSubmit={(event) => onConfirm(values, event)} >
 
-      <Header>{headerText}</Header>
-      <SubText>
-        {headerSubtext}
-      </SubText>
-      <Select
-        label='Provider'
-        value={currentProvider}
-        onChange={provider => onProviderChange(provider.value)}
-        options={providersOptions}
-        placeholder='Select your provider'
-      />
+        <Header>{headerText}</Header>
+        <SubText>
+          {headerSubtext}
+        </SubText>
+        <Select
+          label='Provider'
+          value={currentProvider}
+          onChange={provider => onProviderChange(provider.value)}
+          options={providersOptions}
+          placeholder='Select your provider'
+        />
 
-      <Select
-        label='Repository'
-        value={currentRepository}
-        onChange={repository => onRepositoryChange(repository.value)}
-        options={repositoriesOptions}
-        placeholder='Select your repository'
-      />
+        <Select
+          label='Repository'
+          value={currentRepository}
+          onChange={repository => onRepositoryChange(repository.value)}
+          options={repositoriesOptions}
+          placeholder='Select your repository'
+        />
 
-      <Input
-        type='text'
-        key='bla'
-        variant='outlined'
-        value={name}
-        onChange={event => setName(event.target.value)}
-        name='domain'
-        label='Domain'
-        placeholder='www.myawesomewebsite.co '
-      />
+        <Input
+          type='text'
+          key='bla'
+          variant='outlined'
+          value={name}
+          onChange={event => setName(event.target.value)}
+          name='domain'
+          label='Domain'
+          placeholder='www.myawesomewebsite.co '
+        />
 
-      <Select
-        label='Language/Framework'
-        name='language'
-        options={frameworks.frameworkOptions}
-        value={languageAndFramework}
-        onChange={language => setLanguageAndFramework(language)}
-        placeholder='Select your language'
-      />
+        <Select
+          label='Language/Framework'
+          name='language'
+          options={frameworks.frameworkOptions}
+          value={languageAndFramework}
+          onChange={language => setLanguageAndFramework(language)}
+          placeholder='Select your language'
+        />
 
-      <Input
-        type='text'
-        variant='outlined'
-        value={publicDirectory}
-        onChange={event => setPublicDirectory(event.target.value)}
-        name='public_directory'
-        label='Web directory'
-        placeholder='/public'
-      />
+        <Input
+          type='text'
+          variant='outlined'
+          value={publicDirectory}
+          onChange={event => setPublicDirectory(event.target.value)}
+          name='public_directory'
+          label='Web directory'
+          placeholder='/public'
+        />
 
-      <Input
-        type='text'
-        variant='outlined'
-        value={rootDirectory}
-        onChange={event => setRootDirectory(event.target.value)}
-        name='root_directory'
-        label='Root directory (optional)'
-        placeholder='/e..g.: /src or /lib/src'
-      />
+        <Input
+          type='text'
+          variant='outlined'
+          value={rootDirectory}
+          onChange={event => setRootDirectory(event.target.value)}
+          name='root_directory'
+          label='Root directory (optional)'
+          placeholder='/e..g.: /src or /lib/src'
+        />
 
-      <Input
-        type='text'
-        variant='outlined'
-        value={entrypoint}
-        onChange={event => setEntrypoint(event.target.value)}
-        name='entrypoint'
-        label='Entrypoint'
-        placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
-      />
+        <Input
+          type='text'
+          variant='outlined'
+          value={entrypoint}
+          onChange={event => setEntrypoint(event.target.value)}
+          name='entrypoint'
+          label='Entrypoint'
+          placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
+        />
 
-      <ActionsControl
-        onConfirm={onConfirm}
-        onCancel={onCancel}
-        isInvalidForm={isInvalidForm}
-      />
-    </form >
+        <ActionsControl
+          onConfirm={onConfirm}
+          onCancel={onCancel}
+          isInvalidForm={isInvalidForm}
+        />
+      </form >
 
-  )
+    )
 }
 
 ConnectSourceForm.propTypes = {

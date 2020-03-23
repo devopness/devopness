@@ -1,6 +1,8 @@
-import Summary from './Summary'
-import Edit from './Edit'
-import Details from './Details'
+import { lazy } from 'react'
+
+const Summary = lazy(() => import('./Summary'))
+const Edit = lazy(() => import('./Edit'))
+const Details = lazy(() => import('./Details'))
 
 export default {
   Summary,

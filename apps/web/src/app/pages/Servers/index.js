@@ -1,5 +1,7 @@
-import New from './New'
-import Summary from './Summary'
+import { lazy } from 'react'
+
+const New = lazy(() => import('./New'))
+const Summary = lazy(() => import('./Summary'))
 
 export default {
   New,
