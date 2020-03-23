@@ -24,6 +24,7 @@ export default (state = initialState, action) => {
         ...state,
         repositories: {
           ...state.repositories,
+          data: initialState.data,
           loading: true,
         }
       }
