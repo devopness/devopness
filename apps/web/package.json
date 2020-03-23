@@ -74,6 +74,7 @@
     "notistack": "^0.8.9",
     "parcel-bundler": "^1.12.4",
     "parcel-plugin-bundle-visualiser": "^1.2.0",
+    "parcel-plugin-compress": "^1.1.0",
     "pug": "^2.0.4",
     "react-redux": "^7.1.0",
     "standard": "^12.0.1",
