@@ -5,6 +5,7 @@ import { useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
 import { useServers } from 'app/redux/servers'
+import { useDeployments } from 'app/redux/deployments'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useApplications } from 'app/redux/applications'
 import { useNetwork } from 'app/redux/network'
@@ -13,6 +14,7 @@ import { useTasks } from 'app/redux/tasks'
 const ProjectsWrapper = ({ children, components }) => {
   const { setSSHKeys } = useSSHKeys()
   const { setNetworkRules } = useNetwork()
+  const { fetchDeploymentsByProjectId } = useDeployments()
   const { setServers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
@@ -34,6 +36,7 @@ const ProjectsWrapper = ({ children, components }) => {
     openedProject.tasks && setTasks(openedProject.tasks)
     openedProject.id && setServers(openedProject.servers)
     openedProject.id && setNetworkRules(openedProject.network_rules)
+    openedProject.id && fetchDeploymentsByProjectId()
   }, [openedProject])
 
   if (!children) {
