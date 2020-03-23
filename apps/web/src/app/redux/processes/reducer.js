@@ -76,7 +76,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_PROCESS_ERROR:
+    case actions.RESET_PROCESSES_ERROR:
       return {
         processes: {
           ...state.processes,
@@ -84,7 +84,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_PROCESS_SUCCESS:
+    case actions.RESET_PROCESSES_SUCCESS:
       return {
         processes: {
           ...state.processes,
