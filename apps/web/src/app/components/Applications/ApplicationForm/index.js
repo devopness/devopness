@@ -32,7 +32,7 @@ const Component = () => {
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
-      if (repositories.data.length > 0 && !openedRepository) {
+      if (repositories && repositories.data && repositories.data.length > 0 && !openedRepository) {
         selectRepository(openedApplication.repository.split('/')[1])
       }
     }
