@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import Button from 'app/components/core/Button'
+import { useProjects } from 'app/redux/projects'
 
 import {
   Container,
@@ -10,6 +11,12 @@ import {
 } from './styled'
 
 const TableLayout = ({ children, header, title }) => {
+  const { fetchProject, openedProject } = useProjects()
+
+  useEffect(() => {
+    return () => openedProject.id && fetchProject(openedProject.id)
+  }, [])
+
   return (
     <Container>
       {

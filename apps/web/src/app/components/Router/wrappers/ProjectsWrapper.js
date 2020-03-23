@@ -17,16 +17,15 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
   const { setTasks } = useTasks()
-  const { projectsList, fetchProject, openedProject } = useProjects()
+  const { fetchProject, openedProject } = useProjects()
   const params = useParams()
-
   const Components = components
 
   useEffect(() => {
-    if (params && params.projectId && projectsList && !openedProject.name) {
+    if (params && params.projectId) {
       fetchProject(params.projectId)
     }
-  }, [projectsList])
+  }, [params.projectId])
 
   useEffect(() => {
     openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)

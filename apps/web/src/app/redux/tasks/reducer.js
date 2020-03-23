@@ -6,7 +6,7 @@ import * as actions from './constants'
 
 export const initialState = {
   tasks: {
-    data: null,
+    data: [],
     error: null,
     success: null,
     loading: true,
@@ -28,7 +28,9 @@ export default (state = initialState, action) => {
     case actions.SET_TASKS:
       return {
         tasks: {
-          data: action.payload,
+          ...state.tasks,
+          data: action.payload
+
         }
       }
 
