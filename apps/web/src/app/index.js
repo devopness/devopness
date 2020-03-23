@@ -5,7 +5,6 @@ import ReactDOM from 'react-dom'
 import { Provider } from 'react-redux'
 import { ThemeProvider } from 'styled-components'
 import { SnackbarProvider } from 'notistack'
-
 import theme from 'app/helpers/theme'
 import Router from 'app/components/Router'
 import { preloadVideos } from 'app/helpers/preload'
@@ -13,6 +12,7 @@ import { generateStore } from 'app/redux/store'
 
 import WebFont from 'webfontloader'
 import ReactBreakpoints from 'react-breakpoints'
+import { useClearCache } from 'react-clear-cache'
 
 const store = generateStore()
 
@@ -31,17 +31,31 @@ WebFont.load({
   }
 })
 
-const app = (
-  <ThemeProvider theme={theme}>
-    <Provider store={store}>
-      <ReactBreakpoints breakpoints={breakpoints}>
-        <SnackbarProvider maxSnack={3}>
-          <Router />
-        </SnackbarProvider>
-      </ReactBreakpoints>
-    </Provider>
-  </ThemeProvider>
-)
+const App = () => {
+  const { isLatestVersion, emptyCacheStorage } = useClearCache()
 
+  const refreshPage = () => {
+    console.log('New Version of Web-Application, cleaning cache then reloading...')
+    emptyCacheStorage()
+    location.reload()
+  }
+
+  console.log('isLatestVersion')
+  console.log(isLatestVersion)
+
+  !isLatestVersion && refreshPage()
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Provider store={store}>
+        <ReactBreakpoints breakpoints={breakpoints}>
+          <SnackbarProvider maxSnack={3}>
+            <Router />
+          </SnackbarProvider>
+        </ReactBreakpoints>
+      </Provider>
+    </ThemeProvider>
+  )
+}
 // Bind component to DOM
-ReactDOM.render(app, document.getElementById('root'))
+ReactDOM.render(<App />, document.getElementById('root'))
