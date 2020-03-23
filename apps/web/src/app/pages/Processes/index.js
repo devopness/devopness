@@ -1,15 +1,7 @@
-import React from 'react'
+import New from './New'
+import Summary from './Summary'
 
-import ProcessesSummary from 'app/components/ProcessesSummary'
-
-import { Container } from './styled'
-
-const Tasks = () => {
-  return (
-    <Container>
-      <ProcessesSummary />
-    </Container>
-  )
+export default {
+  New,
+  Summary,
 }
-
-export default Tasks

@@ -4,38 +4,28 @@ import React, { useMemo } from 'react'
 
 import { Router as ReachRouter, navigate } from '@reach/router'
 
-import Login from 'app/pages/Login'
-import Signup from 'app/pages/Signup'
-import AddServer from 'app/pages/NewServer'
-import Processes from 'app/pages/Processes'
-import NewProcess from 'app/pages/NewProcess'
-import NewProject from 'app/pages/NewProject'
-import Onboarding from 'app/pages/Onboarding'
-import ProjectsPage from 'app/pages/Projects'
-import Applications from 'app/pages/Applications'
-import Tasks from 'app/pages/Tasks'
-import NewTask from 'app/pages/NewTask'
-import SSHKeySummary from 'app/pages/SSHKeySummary'
-import NewSSHKey from 'app/pages/NewSSHKey'
-import NewApp from 'app/pages/NewApp'
-import Profile from 'app/pages/Profile'
-import AppDeployments from 'app/pages/AppDeployments'
-import DeploymentLogs from 'app/pages/DeploymentLogs'
-import Networks from 'app/pages/NetworkRules'
-import NewNetwork from 'app/pages/NewNetwork'
-import EditApp from 'app/pages/EditApp'
-import EditDeployment from 'app/pages/EditDeployment'
-
+// INFO Route Wrappers
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
 import DeploymentWrapper from './wrappers/DeploymentWrapper'
 
-import ServerSummary from 'app/pages/ServerSummary'
-import ProjectSummaryPage from 'app/pages/ProjectSummary'
-
+// INFO Routes
+import Login from 'app/pages/Login'
+import Signup from 'app/pages/Signup'
+import Onboarding from 'app/pages/Onboarding'
 import Loader from 'app/components/core/Loader'
+import Profile from 'app/pages/Profile'
+import Applications from 'app/pages/Applications'
+import AppDeployments from 'app/pages/Applications/Deployments'
+import Servers from 'app/pages/Servers'
+import Projects from 'app/pages/Projects'
+import Processes from 'app/pages/Processes'
+import Tasks from 'app/pages/Tasks'
+import SSHKey from 'app/pages/SSHKey'
+import Networks from 'app/pages/Network'
 
+// INFO Template
 import PrivatePage from './templates/PrivatePage'
 
 const Page404 = () => <div>404</div>
@@ -61,41 +51,42 @@ const Router = () => {
 
       <PrivatePage path='/' >
         <Onboarding path='onboarding' whiteBg />
-        <NewProject path='new-project-onboarding' />
+        <Projects.New path='new-project-onboarding' />
         <Profile path='profile' />
 
         <BaseWrapper path='projects'>
-          <ProjectsPage path='/' />
+          <Projects.Summary path='/' />
           <BaseWrapper path=':projectId'>
 
-            <ProjectsWrapper path='/' components={ProjectSummaryPage} />
+            <ProjectsWrapper path='/' components={Projects.Details} />
 
-            <ProjectsWrapper path='servers' components={ServerSummary} />
-            <ProjectsWrapper path='servers/new' components={AddServer} />
+            <ProjectsWrapper path='servers' components={Servers.Summary} />
+            <ProjectsWrapper path='servers/new' components={Servers.New} />
 
-            <ProjectsWrapper path='tasks' components={Tasks} />
-            <ProjectsWrapper path='tasks/new' components={NewTask} />
+            <ProjectsWrapper path='tasks' components={Tasks.Summary} />
+            <ProjectsWrapper path='tasks/new' components={Tasks.New} />
 
-            <ProjectsWrapper path='processes' components={Processes} />
-            <ProjectsWrapper path='processes/new' components={NewProcess} />
+            <ProjectsWrapper path='processes' components={Processes.Summary} />
+            <ProjectsWrapper path='processes/new' components={Processes.New} />
 
-            <ProjectsWrapper path='network' components={Networks} />
-            <ProjectsWrapper path='network/new' components={NewNetwork} />
+            <ProjectsWrapper path='network' components={Networks.Summary} />
+            <ProjectsWrapper path='network/new' components={Networks.New} />
 
-            <ProjectsWrapper path='applications' components={Applications} />
-            <ProjectsWrapper path='applications/new' components={NewApp} />
-            <ApplicationWrapper path='applications/:applicationId' components={AppDeployments} />
-            <DeploymentWrapper path='applications/:applicationId/deployments/:deployId' components={DeploymentLogs} />
-            <ApplicationWrapper path='applications/:applicationId/edit' components={EditApp} />
-            <ApplicationWrapper path='applications/:applicationId/deploy-settings' components={EditDeployment} />
+            <ProjectsWrapper path='applications' components={Applications.Summary} />
+            <ProjectsWrapper path='applications/new' components={Applications.New} />
+            <ApplicationWrapper path='applications/:applicationId/edit' components={Applications.Edit} />
 
-            <ProjectsWrapper path='ssh-keys' components={SSHKeySummary} />
-            <ProjectsWrapper path='ssh-keys/new' components={NewSSHKey} />
+            <ApplicationWrapper path='applications/:applicationId' components={AppDeployments.Summary} />
+            <DeploymentWrapper path='applications/:applicationId/deployments/:deployId' components={AppDeployments.Details} />
+            <ApplicationWrapper path='applications/:applicationId/deploy-settings' components={AppDeployments.Edit} />
+
+            <ProjectsWrapper path='ssh-keys' components={SSHKey.Summary} />
+            <ProjectsWrapper path='ssh-keys/new' components={SSHKey.New} />
 
           </BaseWrapper>
         </BaseWrapper>
 
-        <NewProject path='new-project' />
+        <Projects.New path='new-project' />
 
         <Page404 default />
       </PrivatePage>

@@ -1,11 +1,9 @@
-import React from 'react'
+import New from './New'
+import Summary from './Summary'
+import Edit from './Edit'
 
-import AppSummary from 'app/components/AppSummary'
-
-const Applications = () => {
-  return (
-    <AppSummary />
-  )
+export default {
+  New,
+  Summary,
+  Edit,
 }
-
-export default Applications
