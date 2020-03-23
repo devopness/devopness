@@ -40,9 +40,6 @@ const App = () => {
     location.reload()
   }
 
-  console.log('isLatestVersion')
-  console.log(isLatestVersion)
-
   !isLatestVersion && refreshPage()
 
   return (
