@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap } from 'rxjs/operators'
+import { mergeMap, throttleTime } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
 
@@ -29,6 +29,7 @@ import {
 
 export const fetchDeploymentsByProjectId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_PROJECT_ID),
+  throttleTime(2000),
   mergeMap(action =>
     api.fetchDeploymentsByProjectId(
       action.payload.projectId,
