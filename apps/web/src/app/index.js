@@ -12,7 +12,6 @@ import { generateStore } from 'app/redux/store'
 
 import WebFont from 'webfontloader'
 import ReactBreakpoints from 'react-breakpoints'
-import { useClearCache } from 'react-clear-cache'
 
 const store = generateStore()
 
@@ -31,28 +30,17 @@ WebFont.load({
   }
 })
 
-const App = () => {
-  const { isLatestVersion, emptyCacheStorage } = useClearCache()
+const app = (
+  <ThemeProvider theme={theme}>
+    <Provider store={store}>
+      <ReactBreakpoints breakpoints={breakpoints}>
+        <SnackbarProvider maxSnack={3}>
+          <Router />
+        </SnackbarProvider>
+      </ReactBreakpoints>
+    </Provider>
+  </ThemeProvider>
+)
 
-  const refreshPage = () => {
-    console.log('New Version of Web-Application, cleaning cache then reloading...')
-    emptyCacheStorage()
-    location.reload()
-  }
-
-  !isLatestVersion && refreshPage()
-
-  return (
-    <ThemeProvider theme={theme}>
-      <Provider store={store}>
-        <ReactBreakpoints breakpoints={breakpoints}>
-          <SnackbarProvider maxSnack={3}>
-            <Router />
-          </SnackbarProvider>
-        </ReactBreakpoints>
-      </Provider>
-    </ThemeProvider>
-  )
-}
 // Bind component to DOM
-ReactDOM.render(<App />, document.getElementById('root'))
+ReactDOM.render(app, document.getElementById('root'))
