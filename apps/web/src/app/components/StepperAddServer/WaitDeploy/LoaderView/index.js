@@ -26,7 +26,8 @@ const LoaderView = (props) => {
       'framework': 'laravel',
       'programming_language': 'php',
       'project_id': openedProject.id,
-      'public_directory': '/public'
+      'public_directory': '/public',
+      'entrypoint': 'index.html',
     })
     SetNewModalIsVisible(true)
   }

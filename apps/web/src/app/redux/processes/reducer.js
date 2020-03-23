@@ -24,6 +24,13 @@ export default (state = initialState, action) => {
           loading: true,
         }
       }
+    case actions.SET_PROCESSES:
+      return {
+        processes: {
+          ...state.processes,
+          data: action.payload
+        }
+      }
 
     case actions.ADD_PROCESS_ERROR:
     case actions.FETCH_PROCESSES_BY_PROJECT_ID_ERROR:
@@ -69,7 +76,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_PROCESS_ERROR:
+    case actions.RESET_PROCESSES_ERROR:
       return {
         processes: {
           ...state.processes,
@@ -77,7 +84,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_PROCESS_SUCCESS:
+    case actions.RESET_PROCESSES_SUCCESS:
       return {
         processes: {
           ...state.processes,

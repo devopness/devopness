@@ -3,6 +3,7 @@
  * redux state.
  */
 import {
+  SET_SERVERS,
   CREATE_SERVER,
   CREATE_SERVER_DONE,
   CREATE_SERVER_ERROR,
@@ -35,7 +36,7 @@ export const initialState = {
     isLoading: false,
     error: null,
   },
-  serversList: {
+  servers: {
     data: null,
     loading: false,
     error: null,
@@ -51,12 +52,18 @@ export default (state = initialState, action) => {
           loading: true,
         },
       }
-
+    case SET_SERVERS:
+      return {
+        ...state,
+        servers: {
+          data: action.payload,
+        }
+      }
     case FETCH_SERVERS_BY_PROJECT_ID:
       return {
         ...state,
-        serversList: {
-          ...state.serversList,
+        servers: {
+          ...state.servers,
           loading: true,
         }
       }
@@ -64,8 +71,8 @@ export default (state = initialState, action) => {
     case FETCH_SERVERS_BY_PROJECT_ID_DONE:
       return {
         ...state,
-        serversList: {
-          ...state.serversList,
+        servers: {
+          ...state.servers,
           data: action.payload,
           loading: false,
         },
@@ -74,8 +81,8 @@ export default (state = initialState, action) => {
     case FETCH_SERVERS_BY_PROJECT_ID_ERROR:
       return {
         ...state,
-        serversList: {
-          ...state.serversList,
+        servers: {
+          ...state.servers,
           error: action.payload,
           loading: false,
         }
@@ -146,7 +153,7 @@ export default (state = initialState, action) => {
         ...state,
         connectionCommand: initialState.connectionCommand,
         openedServer: initialState.openedServer,
-        serversList: initialState.serversList,
+        servers: initialState.servers,
         createServerReq: initialState.createServerReq,
       }
     default:

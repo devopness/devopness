@@ -69,6 +69,14 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.SET_NETWORK_RULES:
+      return {
+        network: {
+          ...state.network,
+          data: action.payload,
+        }
+      }
+
     case actions.RESET_NETWORK_RULES_ERROR:
       return {
         network: {

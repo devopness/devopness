@@ -3,7 +3,6 @@
  * redux state.
  */
 import {
-  SELECT_PROJECT,
   UPSERT_PROJECT_DONE,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
@@ -16,7 +15,6 @@ import {
   RESET_CURRENT_PROJECT,
 } from './constants'
 
-import last from 'lodash/last'
 import pick from 'lodash/pick'
 
 export const initialState = {
@@ -142,23 +140,6 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedProject: initialState.openedProject,
-      }
-
-    case SELECT_PROJECT:
-      return {
-        ...state,
-        // payload -> project lists index
-        selectedProject: action.payload,
-        openedProject: {
-          ...state.openedProject,
-          ...last(
-            state.projectsList
-              .filter(app => {
-                const filteredApplications = app.id === parseInt(action.payload)
-                return filteredApplications
-              }
-              ))
-        }
       }
 
     case UPSERT_PROJECT_DONE:

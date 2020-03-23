@@ -42,12 +42,12 @@ const ProcessesForm = (props) => {
       'auto_generated': false,
       'working_directory': directory,
     })
-    navigate(`/projects/${openedProject.id}/processes`)
+    navigate(`/projects/${openedProject.id}/processes/`)
   }
 
   const onCancel = (ev) => {
     ev.preventDefault()
-    navigate(`/projects/${openedProject.id}/processes`)
+    navigate(`/projects/${openedProject.id}/processes/`)
   }
 
   const serversOptions = [{

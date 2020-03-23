@@ -3,25 +3,42 @@ import PropTypes from 'prop-types'
 
 import { useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
+import { useProcesses } from 'app/redux/processes'
+import { useServers } from 'app/redux/servers'
 import { useDeployments } from 'app/redux/deployments'
+import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useApplications } from 'app/redux/applications'
+import { useNetwork } from 'app/redux/network'
+import { useTasks } from 'app/redux/tasks'
 
 const ProjectsWrapper = ({ children, components }) => {
+  const { setSSHKeys } = useSSHKeys()
+  const { setNetworkRules } = useNetwork()
   const { fetchDeploymentsByProjectId } = useDeployments()
-  const { projectsList, selectProject, openedProject } = useProjects()
+  const { setServers } = useServers()
+  const { setApplications } = useApplications()
+  const { setProcesses } = useProcesses()
+  const { setTasks } = useTasks()
+  const { fetchProject, openedProject } = useProjects()
   const params = useParams()
-
   const Components = components
 
   useEffect(() => {
-    if (params && params.projectId && projectsList) {
-      // set openedProject by URL
-      selectProject(params.projectId)
+    if (params && params.projectId) {
+      fetchProject(params.projectId)
     }
-  }, [projectsList])
+  }, [params.projectId])
 
   useEffect(() => {
-    openedProject && openedProject.id && fetchDeploymentsByProjectId()
-  }, [])
+    openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
+    openedProject.applications && setApplications(openedProject.applications)
+    openedProject.processes && setProcesses(openedProject.processes)
+    openedProject.tasks && setTasks(openedProject.tasks)
+    openedProject.id && setServers(openedProject.servers)
+    openedProject.id && setNetworkRules(openedProject.network_rules)
+    openedProject.id && fetchDeploymentsByProjectId()
+  }, [openedProject])
+
   if (!children) {
     return (
       <Components path='/' />

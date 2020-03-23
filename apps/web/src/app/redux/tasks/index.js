@@ -23,6 +23,7 @@ export const useTasks = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
+    setTasks: tasks => dispatch(actionCreators.setTasks(tasks)),
     addTasks: data => dispatch(actionCreators.addTasks({ data, projectId: openedProject.id })),
     fetchTasksByProjectId: data => dispatch(actionCreators.fetchTasksByProjectId({ data, projectId: openedProject.id })),
     deleteTasks: keyId => dispatch(actionCreators.deleteTasks({ keyId, projectId: openedProject.id })),

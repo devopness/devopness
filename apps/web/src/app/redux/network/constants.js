@@ -3,6 +3,8 @@ import { createAction } from 'app/helpers/redux'
 const duckNamePrefix = 'NETWORK_RULES'
 
 // Redux Types
+export const SET_NETWORK_RULES = `${duckNamePrefix}/SET_NETWORK_RULES`
+
 export const FETCH_NETWORK_RULES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_NETWORK_RULES_BY_PROJECT_ID`
 export const FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE`
 export const FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR`
@@ -19,6 +21,8 @@ export const RESET_NETWORK_RULES_ERROR = `${duckNamePrefix}/RESET_NETWORK_RULES_
 export const RESET_NETWORK_RULES_SUCCESS = `${duckNamePrefix}/RESET_NETWORK_RULES_SUCCESS`
 
 // Redux Actions (format: { type, payload })
+export const setNetworkRules = createAction(SET_NETWORK_RULES)
+
 export const fetchNetworkRulesByProjectId = createAction(FETCH_NETWORK_RULES_BY_PROJECT_ID)
 export const fetchNetworkRulesByProjectIdDone = createAction(FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE)
 export const fetchNetworkRulesByProjectIdError = createAction(FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR)

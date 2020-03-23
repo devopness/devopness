@@ -30,8 +30,8 @@ const columns = [
 ]
 
 const DeploymentsTable = (props) => {
-  const { serversList } = useServers()
-  const serversData = serversList && serversList.data
+  const { servers } = useServers()
+  const serversData = servers && servers.data
   const data = serversData
     ? serversData.map(server => (
       {
