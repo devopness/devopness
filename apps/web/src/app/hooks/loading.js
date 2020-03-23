@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from '@reach/router'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
@@ -10,9 +11,11 @@ export const useLoading = () => {
   const projects = useProjects()
   const servers = useServers()
   const processes = useProcesses()
+  const location = useLocation()
 
   useEffect(() => {
-    const isLoading = (
+    const isLoading = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/)) &&
+    (
       profile.profile.loading ||
       projects.loading.project ||
       projects.loading.projectsList ||
