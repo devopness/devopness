@@ -44,13 +44,6 @@ const Form = (props) => {
   return (
     <Container>
       <form onSubmit={onSubmit}>
-        <Input
-          hasError={hasError(props, 'name')}
-          name='name'
-          label='Username'
-          autoComplete='username'
-          placeholder='Your first and last name'
-        />
 
         <Input
           hasError={hasError(props, 'email')}
@@ -91,14 +84,12 @@ Form.propTypes = {
 const validationSchema = Yup.object()
   .shape({
     email: Yup.string().email(EMAIL).required(REQUIRED),
-    name: Yup.string().min(3).required(REQUIRED),
     password: Yup.string().min(6, PASSWORD).required(REQUIRED),
   })
 
 const mapPropsToValues = propsToValues
   .fromInitialState({
     email: '',
-    name: '',
     password: '',
   })
 
