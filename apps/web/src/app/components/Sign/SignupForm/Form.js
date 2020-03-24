@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { withFormik } from 'formik'
 import * as Yup from 'yup'
 import { navigate } from '@reach/router'
@@ -32,14 +32,18 @@ const Form = (props) => {
 
   const onSubmit = ev => {
     ev.preventDefault()
-    signUp(values)
+    signUp({ ...values, name: 'Luisinto teste' })
   }
 
-  if (signupDone) {
+  const posSignUp = () => {
     setSignupDone(false)
     notifySuccess('Successfully sign up! You can login now :)')
-    navigate('/login')
+    navigate('/login/')
   }
+
+  useEffect(() => {
+    signupDone && posSignUp()
+  }, [signupDone])
 
   return (
     <Container>
