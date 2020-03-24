@@ -32,7 +32,7 @@ const Form = (props) => {
 
   const onSubmit = ev => {
     ev.preventDefault()
-    signUp({ ...values, name: 'Luisinto teste' })
+    signUp(values)
   }
 
   const posSignUp = () => {
