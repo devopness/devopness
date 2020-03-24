@@ -176,9 +176,6 @@ const ProjectSummary = () => {
               >
                 Edit Project
               </Button>
-              <Button small >
-                Your Page
-              </Button>
             </ButtonsContainer>
           </SummaryHeader>
         </TitleContainer>
