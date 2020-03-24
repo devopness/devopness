@@ -10,8 +10,6 @@ import BreadCrumb from 'app/components/core/BreadCrumb'
 import { GridContainer, NavbarGrid } from './styled'
 import PopoverMenu from './PopoverMenu'
 
-import Avatar from 'assets/images/wolf_avatar.svg'
-
 const PrivatePageTemplate = ({ children, whiteBg }) => {
   const path = window.location.pathname
   const shouldRenderBreadCrumb = path !== '/onboarding' && path !== '/new-project-onboarding'
@@ -21,10 +19,10 @@ const PrivatePageTemplate = ({ children, whiteBg }) => {
         <Menu
           leftSide={
             <Link to={`/projects`}>
-              <Logo height='21px' />
+              <Logo variant='white' height='21px' />
             </Link>
           }
-          rightSide={<PopoverMenu avatar={Avatar} />}
+          rightSide={<PopoverMenu />}
         />
       </NavbarGrid>
       {shouldRenderBreadCrumb && <BreadCrumb />}
