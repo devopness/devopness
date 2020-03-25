@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { withFormik } from 'formik'
 import * as Yup from 'yup'
 import { navigate } from '@reach/router'
@@ -35,22 +35,19 @@ const Form = (props) => {
     signUp(values)
   }
 
-  if (signupDone) {
+  const posSignUp = () => {
     setSignupDone(false)
     notifySuccess('Successfully sign up! You can login now :)')
-    navigate('/login')
+    navigate('/login/')
   }
+
+  useEffect(() => {
+    signupDone && posSignUp()
+  }, [signupDone])
 
   return (
     <Container>
       <form onSubmit={onSubmit}>
-        <Input
-          hasError={hasError(props, 'name')}
-          name='name'
-          label='Username'
-          autoComplete='username'
-          placeholder='Your first and last name'
-        />
 
         <Input
           hasError={hasError(props, 'email')}
@@ -91,14 +88,12 @@ Form.propTypes = {
 const validationSchema = Yup.object()
   .shape({
     email: Yup.string().email(EMAIL).required(REQUIRED),
-    name: Yup.string().min(3).required(REQUIRED),
     password: Yup.string().min(6, PASSWORD).required(REQUIRED),
   })
 
 const mapPropsToValues = propsToValues
   .fromInitialState({
     email: '',
-    name: '',
     password: '',
   })
 
