@@ -20,16 +20,6 @@ lint:
   only:
   - merge_requests
 
-yarn_tests:
-  stage: quality_gate
-  script: |
-    yarn
-    yarn test
-  tags:
-    - ci
-  only:
-  - merge_requests
-
 build_with_artifact:
   stage: build
   script: |

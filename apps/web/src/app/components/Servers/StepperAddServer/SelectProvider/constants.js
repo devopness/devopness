@@ -4,39 +4,53 @@ import { REQUIRED } from 'app/helpers/forms'
 
 export const AWS = 'aws'
 export const DIGITAL_OCEAN = 'digitalOcean'
-export const SELF_HOSTED = 'selfHosted'
+export const SELF_HOSTED = 'self-hosted'
 
 export const providers = {
   [DIGITAL_OCEAN]: [
-    { placeholder: 'Name your credentials so you can find it in the future',
+    {
+      placeholder: 'Name your credentials so you can find it in the future',
       label: 'Credential Name',
-      name: 'name' },
+      name: 'name'
+    },
 
-    { placeholder: '+15 characters',
+    {
+      placeholder: '+15 characters',
       label: 'Your credential',
-      name: 'key' },
+      name: 'key'
+    },
   ],
   [AWS]: [
-    { placeholder: 'Name your credentials so you can find it in the future',
+    {
+      placeholder: 'Name your credentials so you can find it in the future',
       label: 'Credential Name',
-      name: 'name' },
+      name: 'name'
+    },
 
-    { placeholder: '+20 characters',
+    {
+      placeholder: '+20 characters',
       label: 'Your key',
-      name: 'key' },
+      name: 'key'
+    },
 
-    { placeholder: '+20 characters',
+    {
+      placeholder: '+20 characters',
       label: 'Your secret',
-      name: 'secret' },
+      name: 'secret'
+    },
   ],
   [SELF_HOSTED]: [
-    { placeholder: 'e.g.: 188.1.2.3',
+    {
+      placeholder: 'e.g.: 188.1.2.3',
       label: 'Public IP Address',
-      name: 'ip' },
+      name: 'ip'
+    },
 
-    { placeholder: '22',
+    {
+      placeholder: '22',
       label: 'SSH port',
-      name: 'port' },
+      name: 'port'
+    },
   ],
 }
 

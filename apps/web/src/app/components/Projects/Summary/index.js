@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 
 import Card from 'app/components/core/Card'
-import { Link } from '@reach/router'
+import { Link, navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 
@@ -31,7 +31,7 @@ const ProjectsPage = () => {
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
-
+  if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
   return (
     <ComponentContainer>
       <TitleContainer>

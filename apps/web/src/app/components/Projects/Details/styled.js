@@ -1,6 +1,11 @@
 import styled from 'styled-components'
 import Text from 'app/components/core/Text'
+import CoreButton from 'app/components/core/Button'
 
+export const Button = styled(CoreButton)`
+  min-width: fit-content;
+  padding: 0em 2em;
+`
 export const ComponentContainer = styled.div`
   grid-column: span 12;
  
@@ -17,11 +22,6 @@ export const Table = styled.div`
   grid-column: span 12;
 `
 
-export const ButtonsContainer = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 30px;
-`
 export const SummaryHeader = styled.div`
   width: 100%;
   display: flex;

@@ -7,6 +7,6 @@ export default styled(Component)`
   width: 100%;
   justify-content: space-between;
   align-items: center;
-  height: 63px;
+  height: 42px;
 
 `

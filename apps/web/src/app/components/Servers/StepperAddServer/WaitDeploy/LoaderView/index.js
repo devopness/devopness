@@ -7,7 +7,6 @@ import DialogServerCreated from 'app/components/Servers/DialogServerCreated'
 
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
-import { useApplications } from 'app/redux/applications'
 
 import SetupLoaderView from '../SetupLoaderView'
 import { Header, WaitDeployItem, Step } from '../../styled'
@@ -16,19 +15,10 @@ const LoaderView = (props) => {
   const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
   const { openedProject, projectsList } = useProjects()
   const { getFilteredActionsByResource } = useActions()
-  const { upsertApplication } = useApplications()
 
   const openedServerActions = last(getFilteredActionsByResource('server'))
 
   const handleSuccessClick = () => {
-    upsertApplication({
-      'name': 'default.app',
-      'framework': 'laravel',
-      'programming_language': 'php',
-      'project_id': openedProject.id,
-      'public_directory': '/public',
-      'entrypoint': 'index.html',
-    })
     SetNewModalIsVisible(true)
   }
 

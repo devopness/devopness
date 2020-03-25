@@ -8,13 +8,57 @@ import LoaderGif from 'assets/images/loader-with-border.gif'
 
 import { Step, Header, Button, ConfirmationItem } from '../styled'
 import { LoaderContainer } from './styled'
+
 import { useServers } from 'app/redux/servers'
+import { useProfile } from 'app/redux/profile'
 
 const ConfirmationStep = (props) => {
   const { createServer, createServerReq } = useServers()
   const [hasGifEnded, setHasGifEnded] = useState(false)
+  const { profile } = useProfile()
 
-  const handleClick = () => createServer(props.data)
+  const handleClick = () => {
+    const { credentials, serverSpecs } = props.data
+
+    const data = {
+      'hostname': serverSpecs.name,
+      'ip_address': credentials.ip,
+      'ssh_port': credentials.port,
+      'user_id': profile.data.id,
+      'active': false,
+      blueprint: {
+        providers: [
+          {
+            name: credentials &&
+              credentials.provider &&
+              credentials.provider.value
+              ? credentials.provider.value
+              : 'self-hosted'
+          }
+        ],
+        databases: [
+          {
+            name: credentials &&
+              credentials.database &&
+              credentials.database.value
+              ? credentials.database.value
+              : 'mysql'
+          }
+        ],
+        tools: [
+          {
+            name: credentials &&
+              credentials.tools &&
+              credentials.tools.value
+              ? credentials.tools.value
+              : 'phpmyadmin'
+          }
+        ],
+      }
+    }
+
+    createServer(data)
+  }
 
   useEffect(() => {
     setTimeout(() => setHasGifEnded(LoaderGif), 3000)

@@ -87,6 +87,7 @@ export const Text = styled(CoreText)`
   &&{
     white-space: nowrap;
     overflow: hidden;
+    /* max-width:20ch; */
     text-overflow: ellipsis;
     font-weight: bold;
     font-size: 14px;

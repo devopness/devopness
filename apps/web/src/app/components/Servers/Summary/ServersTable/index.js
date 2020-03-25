@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { navigate } from '@reach/router'
 import { useServers } from 'app/redux/servers'
 
 import Aws from 'app/components/core/icons/Aws'
@@ -49,6 +50,14 @@ const DeploymentsTable = (props) => {
 
   const getIcon = (brand) => {
     return get(icons, brand, (<Server />))
+  }
+
+  if (servers &&
+    servers.data &&
+    !(servers.data.length > 0) &&
+    !servers.loading &&
+    !location.pathname.includes('new')) {
+    navigate('new/')
   }
 
   return (

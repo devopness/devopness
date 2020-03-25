@@ -1,5 +1,7 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { withFormik } from 'formik'
+import { navigate } from '@reach/router'
+
 import * as Yup from 'yup'
 
 import Button from 'app/components/core/Button'
@@ -21,7 +23,7 @@ import { useAuth } from 'app/redux/auth'
 import { Container } from './styled'
 
 const Form = (props) => {
-  const { login } = useAuth()
+  const { login, isLogged } = useAuth()
   const { values } = props
 
   const onSubmit = ev => {
@@ -29,6 +31,9 @@ const Form = (props) => {
     login(values)
   }
 
+  useEffect(() => {
+    isLogged && navigate('/projects/')
+  }, [isLogged])
   return (
     <Container>
       <form onSubmit={onSubmit}>
