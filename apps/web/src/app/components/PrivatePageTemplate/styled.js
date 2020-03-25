@@ -12,7 +12,7 @@ export const MenuViewContainer = styled.div`
   flex-direction:column;
 `
 export const NavbarGrid = styled.div`
-  z-index: 2;
+  z-index: 999;
   align-items: center;
   border-bottom: 1px solid ${getColor('stroke')};
   padding: 0 2em;
