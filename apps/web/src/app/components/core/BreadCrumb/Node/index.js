@@ -11,6 +11,8 @@ import {
 } from './styled'
 
 const Node = ({ node, total, index, link }) => {
+  console.log(node)
+
   const handleClick = () => {
     navigate(link)
   }
@@ -30,7 +32,9 @@ const Node = ({ node, total, index, link }) => {
           </IconContainer>
         }
         <Text>
-          {node.label}
+          {node.label.length >= 20
+            ? `${node.label.slice(0, 20)}...`
+            : node.label}
         </Text>
       </NodeContent>
 
