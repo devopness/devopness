@@ -4,6 +4,11 @@ import text from 'app/components/core/Text'
 
 import { isMobile, getFont } from 'app/helpers/theme'
 
+export const Container = styled.div`
+  display:grid;
+  grid-template-columns: repeat(12, 8.33%);
+`
+
 export const ContentGrid = styled.div`
   grid-column: 5 / span 4;
   padding:0 30px;
