@@ -21,13 +21,12 @@ export const NodeIcon = styled.div`
 `
 
 export const NodeContent = styled.div`
-  padding-left:50px;
-  z-index:${props => props.z + 1};
+  z-index: ${props => props.z + 5};
   display:flex;
   align-items:center;
-  min-width:calc(100% + 50px);
-  max-width:calc(100% + 50px);
-  transform:translateX(50px);
+  width:max-content;
+  transform:translateX(42px);
+  padding-right:30px;
 
   ${mediaQueryUpTo('medium',
     `
@@ -39,70 +38,58 @@ export const NodeContent = styled.div`
 `
 
 export const Container = styled.div`
-  transform: translateX(-30px);
-  padding-left: 30px;
-  z-index: ${props => props.z};
   cursor: pointer;
-  grid-column: span 2;
   display: grid;
-  grid-template-columns: 1fr 110px;
-  z-index: ${props => props.z};
+  grid-template-columns: 1fr 40px;
   position: relative;
   justify-items: end;
-  position: relative;
   align-items: center;
-  background-color: ${props => props.last
-    ? getColor('background')
-    : getColor('white')};
+  background-color: ${getColor('white')};
   &:hover{
-    p{
-    border:1px solid ${getColor('stroke')};
     background-color: ${getColor('background')};
-    }
+      &:after{
+        background-color: ${getColor('background')};
+      }
+  &:before{
+    background: ${getColor('background')};
+  }
   }
   &:before{
     content: ' ';
-    width: calc(100% + 30px);
+    width: 100%;
     height: 2px;
-    z-index: 20;
     position: absolute;
     bottom: -1px;
-    left: -28px;
-    background: ${getColor('background')};
+    background: ${getColor('white')} ;
     display: ${props => props.last ? 'block' : 'none'}
   }
   &:after{
+    z-index: ${props => props.z + 1};
     content: '';
-    z-index: -5;
     position: absolute;
-    right: -40px;
-    height: 74.25px;
-    width: 74.25px;
+    right: -25px;
+    height: 46px;
+    width: 46px;
     transform-origin: 50% 50%;
     transform: rotate(45deg);
-    border-radius: 0px 25px 0px 0px ;
+    border-radius: 0px 16px 0px 0px ;
     border: 1px solid ${getColor('stroke')};
     border-bottom: 0px;
     border-left: 0px;
-    background-color: ${props => props.last
-    ? getColor('background')
-    : getColor('white')};
+    background-color: ${getColor('white')};
+
   }
 `
 
 export const Text = styled(CoreText)`
-  padding: 0px 10px;
-  border-radius: 10px;
   height: 27px;
   
-
-
   &&{
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 14px;
     color: #2E374E;
   }
 `
