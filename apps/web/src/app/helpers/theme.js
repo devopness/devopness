@@ -39,6 +39,7 @@ const theme = {
     stroke: '#dfe6ff',
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
+
     counterColors: [
       '#786efd',
       '#fcc139',
@@ -46,6 +47,7 @@ const theme = {
       '#8fbeff',
     ],
   },
+
   miniCardBg: [
     '#b388ff',
     '#fcc139',
@@ -59,6 +61,7 @@ const theme = {
     '#ffd7ac',
     '#fd6ef3'
   ],
+
   fonts: {
     segoe: 'Segoe UI',
     robotoDefault: 'Roboto',

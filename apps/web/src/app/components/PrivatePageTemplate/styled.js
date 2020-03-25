@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, getFont } from 'app/helpers/theme'
 
 export const GridContainer = styled.div`
   min-height: calc(100vh - 170px);
@@ -18,6 +18,25 @@ export const NavbarGrid = styled.div`
   padding: 0 2em;
   position: sticky;
   top: 0px;
-  height: 63px;
-  background-color: ${getColor('white')};
+  background-color: ${getColor('primary')};
+`
+
+export const Avatar = styled.div`
+  display:flex;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+  border-radius:50%;
+  height:23px;
+  width:23px;
+  border: 2px solid ${getColor('stroke')};
+  background-color:#fdba62;
+  font-family:${getFont()};
+  color: #323a51;
+  font-size:12px;
+  text-transform:uppercase;
+  
+`
+export const Initials = styled.p`
+  margin:0px;
 `
