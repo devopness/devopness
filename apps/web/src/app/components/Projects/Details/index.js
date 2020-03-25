@@ -10,14 +10,12 @@ import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
 
 import Card from 'app/components/core/Card'
-import Button from 'app/components/core/Button'
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsZeroSate from './DeploymentsNoState'
 
 import editProject from 'assets/images/edit_project_black.svg'
 
 import {
-  ButtonsContainer,
   ComponentContainer,
   GridContainer,
   TableContainer,
@@ -27,6 +25,7 @@ import {
   GridItem,
   SummaryHeader,
   Section,
+  Button,
 } from './styled'
 
 const ProjectSummary = () => {
@@ -168,18 +167,13 @@ const ProjectSummary = () => {
             <Title>
               Summary
             </Title>
-            <ButtonsContainer>
-              <Button
-                icon={<img src={editProject} />}
-                variant='icon'
-                small
-              >
-                Edit Project
-              </Button>
-              <Button small >
-                Your Page
-              </Button>
-            </ButtonsContainer>
+            <Button
+              icon={<img src={editProject} />}
+              variant='icon'
+              small
+            >
+              Edit Project
+            </Button>
           </SummaryHeader>
         </TitleContainer>
 
