@@ -10,7 +10,6 @@ import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
 
 import Card from 'app/components/core/Card'
-import Button from 'app/components/core/Button'
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsZeroSate from './DeploymentsNoState'
 
@@ -26,6 +25,7 @@ import {
   GridItem,
   SummaryHeader,
   Section,
+  Button,
 } from './styled'
 
 const ProjectSummary = () => {
