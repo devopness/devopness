@@ -17,7 +17,6 @@ import DeploymentsZeroSate from './DeploymentsNoState'
 import editProject from 'assets/images/edit_project_black.svg'
 
 import {
-  ButtonsContainer,
   ComponentContainer,
   GridContainer,
   TableContainer,
@@ -168,15 +167,13 @@ const ProjectSummary = () => {
             <Title>
               Summary
             </Title>
-            <ButtonsContainer>
-              <Button
-                icon={<img src={editProject} />}
-                variant='icon'
-                small
-              >
-                Edit Project
-              </Button>
-            </ButtonsContainer>
+            <Button
+              icon={<img src={editProject} />}
+              variant='icon'
+              small
+            >
+              Edit Project
+            </Button>
           </SummaryHeader>
         </TitleContainer>
 
