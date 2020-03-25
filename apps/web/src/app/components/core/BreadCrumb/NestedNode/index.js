@@ -1,0 +1,54 @@
+import React, { useState } from 'react'
+import PropTypes from 'prop-types'
+import { navigate } from '@reach/router'
+
+import {
+  Container,
+  NodeContent,
+  Text,
+  Popover,
+  Item,
+} from './styled'
+
+const Node = ({ node, list, total, index, link }) => {
+  const [open, setOpen] = useState(false)
+
+  const handleClick = () =>
+    setOpen(!open)
+
+  return (
+    <Container
+      last={total - 1 === index}
+      z={total - index}
+      key={node.label + index}
+      onClick={handleClick}
+    >
+      <Popover open={open}>
+        {list.map((item) => {
+          return (
+            <Item onClick={() => navigate(item.link)}>
+              <Text>{item.label}</Text>
+            </Item>
+
+          )
+        })}
+      </Popover>
+      <NodeContent z={total - index} >
+        <Text>
+          {node.label}
+        </Text>
+      </NodeContent>
+
+    </Container>
+  )
+}
+
+Node.propTypes = {
+  node: PropTypes.object,
+  index: PropTypes.number,
+  total: PropTypes.number,
+  list: PropTypes.array,
+  link: PropTypes.string.isRequired,
+}
+
+export default Node
