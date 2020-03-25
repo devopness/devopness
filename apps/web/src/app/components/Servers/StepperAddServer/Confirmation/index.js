@@ -56,7 +56,7 @@ const ConfirmationStep = (props) => {
         ],
       }
     }
-    
+
     createServer(data)
   }
 

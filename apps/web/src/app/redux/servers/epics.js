@@ -4,7 +4,6 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { get } from 'lodash'
 import {
   ofType,
   combineEpics
