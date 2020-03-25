@@ -11,8 +11,6 @@ import {
 } from './styled'
 
 const Node = ({ node, total, index, link }) => {
-  console.log(node)
-
   const handleClick = () => {
     navigate(link)
   }
