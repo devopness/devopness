@@ -1,5 +1,6 @@
 import { of } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
+import { navigate } from '@reach/router'
 
 import { request, hasRefreshCookie, refreshHandler, deleteCookies } from 'app/helpers/request'
 import { setIsLogged } from 'app/redux/auth/constants'
@@ -38,6 +39,9 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
                   )
                 }),
               )
+
+        case 404:
+          return navigate('/404/')
 
         default:
           return of(callbackError(err.message))
