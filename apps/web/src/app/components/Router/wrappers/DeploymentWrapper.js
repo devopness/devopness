@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import { useParams } from '@reach/router'
+import { navigate, useParams } from '@reach/router'
 import { useDeployments } from 'app/redux/deployments'
 import { useProjects } from 'app/redux/projects'
 
@@ -20,6 +20,7 @@ const DeploymentWrapper = ({ children, components }) => {
   const { openedProject } = useProjects()
 
   const Components = components
+  if (isNaN(deployId)) { return navigate('/404') }
 
   useEffect(() => {
     openedProject && openedProject.id && fetchDeploymentsByProjectId()

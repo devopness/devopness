@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import { useParams } from '@reach/router'
+import { navigate, useParams } from '@reach/router'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 
@@ -30,6 +30,8 @@ const ApplicationsWrapper = ({ children, components }) => {
       fetchDeploymentsByAppId()
     }
   }, [openedApplication])
+
+  if (isNaN(applicationId)) { return navigate('/404') }
 
   if (!children) {
     return (
