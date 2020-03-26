@@ -1,49 +1,29 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import {
-  getColor,
-  getPropsColor,
-  getPropsBackground,
-  getFont,
-} from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+import { Container } from './styled'
+import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
-import Component from './component'
+const Input = ({ className, label, hasError, inputref, errorMessage, ...restProps }) => (
+  <Container>
+    <div className={className}>
+      {label && <label>{label}</label>}
+      <input type='text' {...restProps} ref={inputref} />
+      {hasError &&
+      <ErrorMessageComponent name={restProps.name}>
+        {errorMessage}
+      </ErrorMessageComponent>
+      }
+    </div>
+  </Container>
+)
 
-export default styled(Component)`
-  display: flex;
-  flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
-  text-align: left;
+Input.propTypes = {
+  label: PropTypes.string,
+  hasError: PropTypes.object,
+  className: PropTypes.string,
+  inputref: PropTypes.func,
+  errorMessage: PropTypes.string,
+}
 
-  font-size: 16px;
-
-  & label {
-    color: ${getPropsColor('secondary')};
-    padding: 14px 0 10px
-  }
-
-  & input {
-    border: 2px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
-    background: ${({ hasError }) => getColor(!hasError ? 'background' : 'stroke')};
-
-    font-size: 16px;
-
-    border-radius: 30px 30px;
-    padding: 10px 20px;
-
-    &:hover, &:focus {
-      border-color: ${({ hasError }) => !hasError && getPropsBackground('primary')};
-    }
-
-    &::placeholder {
-      color: ${({ hasError }) => getColor(!hasError ? 'secondaryVariant' : 'white')};
-    }
-    
-    &&& {
-      color: ${getColor('secondary')};
-    }
-  }
-
-  ${removeBlueMark}
-`
+export default Input
