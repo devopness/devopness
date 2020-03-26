@@ -1,5 +1,5 @@
 import React from 'react'
-import { navigate } from '@reach/router'
+import { redirectTo } from '@reach/router'
 import { useForm } from 'react-hook-form'
 
 import Button from 'app/components/core/Button'
@@ -27,7 +27,7 @@ const SignupForm = () => {
   if (signupDone) {
     setSignupDone(false)
     notifySuccess('Successfully sign up! You can login now :)')
-    navigate('/login')
+    redirectTo('/login')
   }
 
   return (
