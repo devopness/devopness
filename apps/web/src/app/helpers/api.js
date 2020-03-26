@@ -1,8 +1,9 @@
 import { of } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
+import { navigate } from '@reach/router'
 
-import { request, hasCookies, refreshHandler, deleteCookies } from 'app/helpers/request'
-import { isLogged } from 'app/redux/auth/constants'
+import { request, hasRefreshCookie, refreshHandler, deleteCookies } from 'app/helpers/request'
+import { setIsLogged } from 'app/redux/auth/constants'
 
 export const apiRequest = (url, options, callbackSuccess, callbackError) => {
   return request(url, options).pipe(
@@ -10,19 +11,37 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
     catchError(err => {
       switch (err.status) {
         case 401:
-          return !hasCookies()
-            ? of(callbackError(err.message))
-            : refreshHandler().pipe(
-              switchMap(() => apiRequest(url, options, callbackSuccess, callbackError)),
-              catchError(err => {
-                // NOTE: if fail to refresh token, logout user
-                deleteCookies()
-                return of(
-                  callbackError(err.message),
-                  isLogged(false),
-                )
-              }),
+          return !hasRefreshCookie()
+            ? of(
+              callbackError(err.message),
+              setIsLogged(false)
             )
+            : refreshHandler()
+              .pipe(
+                switchMap(() => {
+                  return apiRequest(
+                    url,
+                    options,
+                    callbackSuccess,
+                    () => {
+                      setIsLogged(false)
+                      callbackError(err.message)
+                    }
+                  )
+                }
+                ),
+                catchError(err => {
+                  // NOTE: if fail to refresh token, logout user
+                  deleteCookies()
+                  return of(
+                    callbackError(err.message),
+                    setIsLogged(false)
+                  )
+                }),
+              )
+
+        case 404:
+          return navigate('/404/')
 
         default:
           return of(callbackError(err.message))

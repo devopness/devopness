@@ -6,7 +6,7 @@ import {
   LOGIN,
   LOGOUT,
   SIGN_UP,
-  IS_LOGGED,
+  SET_IS_LOGGED,
   SET_ERRORS,
   SET_SIGNUP_DONE,
   VALIDATE_AUTH_KEY,
@@ -34,7 +34,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case IS_LOGGED:
+    case SET_IS_LOGGED:
       return {
         ...(action.payload ? state : initialState),
         isLogged: action.payload,
