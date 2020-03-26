@@ -7,9 +7,9 @@ import { getCookie, setCookie, eraseCookie, COOKIE_KEY, COOKIE_REFRESH_KEY } fro
 const cookies = [COOKIE_KEY, COOKIE_REFRESH_KEY]
 const BASE_URL = process.env.API_BASE_URL
 
-export const hasCookies = () => cookies
-  .map(getCookie)
-  .every(item => item)
+export const hasRefreshCookie = () => {
+  return getCookie(COOKIE_REFRESH_KEY)
+}
 
 export const deleteCookies = () => cookies
   .map(eraseCookie)
@@ -19,7 +19,7 @@ const defaultHeaders = () => {
     Accept: 'application/json',
     'Content-Type': 'application/json',
   }
-  if (hasCookies()) {
+  if (hasRefreshCookie()) {
     headers.Authorization = `Bearer ${getCookie(COOKIE_KEY)}`
   }
 

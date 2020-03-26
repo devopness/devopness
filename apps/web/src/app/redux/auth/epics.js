@@ -8,7 +8,7 @@ import pick from 'lodash/pick'
 import { ofType, combineEpics } from 'redux-observable'
 import { map, mergeMap } from 'rxjs/operators'
 
-import { cookieHandler, hasCookies, deleteCookies } from 'app/helpers/request'
+import { cookieHandler, hasRefreshCookie, deleteCookies } from 'app/helpers/request'
 import api from 'app/helpers/api'
 
 import {
@@ -62,7 +62,7 @@ export const logout = (action$, state$) => action$.pipe(
 
 export const validateAuthKey = (action$, state$) => action$.pipe(
   ofType(VALIDATE_AUTH_KEY),
-  map(hasCookies),
+  map(hasRefreshCookie),
   map(isValidKey => setIsLogged(Boolean(isValidKey))),
 )
 
