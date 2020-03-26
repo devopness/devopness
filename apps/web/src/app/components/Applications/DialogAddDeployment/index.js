@@ -4,19 +4,37 @@ import PropTypes from 'prop-types'
 import { Dialog, Text, Loader } from './styled'
 import { useRepositories } from 'app/redux/repositories'
 import { useApplications } from 'app/redux/applications'
-
+import { useNotifications } from 'app/hooks/notification'
 import Form from './Form'
 
 const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { fetchRepository, openedRepository, repositories } = useRepositories()
   const { openedApplication } = useApplications()
-
+  const { notifyWarning } = useNotifications()
   useEffect(() => {
-    if (modalIsVisible) {
+    if (
+      modalIsVisible &&
+      openedApplication &&
+      openedApplication.repository &&
+      openedApplication.source_provider &&
+      openedApplication.source_provider.provider
+    ) {
       fetchRepository({
         providerName: openedApplication.source_provider.provider,
         repositoryInfo: openedApplication.repository,
       })
+    }
+
+    if (
+      modalIsVisible &&
+      (
+        !openedApplication ||
+        !openedApplication.source_provider ||
+        !openedApplication.source_provider.provider
+      )
+    ) {
+      notifyWarning(`This application don't have a source provider connected`)
+      handleClose()
     }
   }, [modalIsVisible])
 

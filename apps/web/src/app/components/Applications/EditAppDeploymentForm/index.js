@@ -105,6 +105,7 @@ const EditAppDeploymentForm = (props) => {
 
   useEffect(() => {
     openedApplication &&
+      openedApplication.repository &&
       openedApplication.source_provider &&
       openedApplication.source_provider.provider &&
       fetchRepository({
