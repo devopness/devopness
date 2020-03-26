@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import { useParams } from '@reach/router'
+import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
 import { useServers } from 'app/redux/servers'
@@ -28,6 +28,10 @@ const ProjectsWrapper = ({ children, components }) => {
       fetchProject(params.projectId)
     }
   }, [params.projectId])
+
+  if (params && params.projectId && isNaN(params.projectId)) {
+    navigate('/404')
+  }
 
   useEffect(() => {
     const isProjectSummary = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/))
