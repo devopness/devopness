@@ -13,7 +13,7 @@ import api from 'app/helpers/api'
 
 import {
   // Actions
-  isLogged,
+  setIsLogged,
   setRequestErrors,
   setSignupDone,
   // Types
@@ -25,11 +25,11 @@ import {
 
 const loginHandler = response => {
   cookieHandler(response)
-  return isLogged(true)
+  return setIsLogged(true)
 }
 const logoutHandler = response => {
   deleteCookies()
-  return isLogged(false)
+  return setIsLogged(false)
 }
 
 export const signup = action$ => action$.pipe(
@@ -63,7 +63,7 @@ export const logout = (action$, state$) => action$.pipe(
 export const validateAuthKey = (action$, state$) => action$.pipe(
   ofType(VALIDATE_AUTH_KEY),
   map(hasCookies),
-  map(isValidKey => isLogged(Boolean(isValidKey))),
+  map(isValidKey => setIsLogged(Boolean(isValidKey))),
 )
 
 export default combineEpics(

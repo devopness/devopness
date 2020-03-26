@@ -2,7 +2,7 @@ import { of } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 
 import { request, hasCookies, refreshHandler, deleteCookies } from 'app/helpers/request'
-import { isLogged } from 'app/redux/auth/constants'
+import { setIsLogged } from 'app/redux/auth/constants'
 
 export const apiRequest = (url, options, callbackSuccess, callbackError) => {
   return request(url, options).pipe(
@@ -19,7 +19,7 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
                 deleteCookies()
                 return of(
                   callbackError(err.message),
-                  isLogged(false),
+                  setIsLogged(false),
                 )
               }),
             )
