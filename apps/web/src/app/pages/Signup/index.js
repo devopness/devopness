@@ -3,7 +3,7 @@ import Grid from '@material-ui/core/Grid'
 
 import SignupCover from 'app/components/Sign/SignupCover'
 import SignupMenu from 'app/components/Sign/SignupMenu'
-import SignupForm from 'app/components/Sign/SignupFormNew'
+import SignupForm from 'app/components/Sign/SignupForm'
 
 import { Container } from './styled'
 
