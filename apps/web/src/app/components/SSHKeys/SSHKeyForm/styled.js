@@ -23,7 +23,7 @@ export const PurpleText = styled.span`
 
 export const ControlContainer = styled.div`
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   grid-gap: 15px;
   padding: 42px 0px;
   justify-items:center;

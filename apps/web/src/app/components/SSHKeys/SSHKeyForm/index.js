@@ -29,6 +29,8 @@ const Form = (props) => {
     addSSHKeys(data)
   }
 
+  const onCancel = () => navigate(`/projects/${openedProject.id}/ssh-keys/`)
+
   useEffect(() => {
     success && navigate(`/projects/${openedProject.id}/ssh-keys/`)
   }, [success])
@@ -61,6 +63,9 @@ const Form = (props) => {
         />
 
         <ControlContainer>
+          <Button onClick={onCancel}>
+            CANCEL
+          </Button>
           <Button type='submit'>
             Add key
           </Button>
