@@ -11,7 +11,7 @@ const DropdownIndicator = props => (
   </components.DropdownIndicator>
 )
 
-const Select = ({ label, hasError, className, options, ...restProps }) => (
+const Select = ({ label, hasError, className, errorMessage, options, ...restProps }) => (
   <Container>
     {label && <Label>{label}</Label>}
 
@@ -22,7 +22,11 @@ const Select = ({ label, hasError, className, options, ...restProps }) => (
       components={{ DropdownIndicator }}
       {...restProps}
     />
-    {hasError && <ErrorMessage component={ErrorMessageComponent} name={restProps.name} />}
+    {hasError &&
+    <ErrorMessageComponent name={restProps.name}>
+      {errorMessage}
+    </ErrorMessageComponent>
+    }
   </Container>
 )
 
@@ -31,10 +35,11 @@ Select.propTypes = {
     icon: PropTypes.node,
     value: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
-  })).isRequired,
+  })),
   className: PropTypes.string,
   hasError: PropTypes.bool,
   label: PropTypes.string,
+  errorMessage: PropTypes.string,
 }
 
 export default Select
