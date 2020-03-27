@@ -43,7 +43,7 @@ const NetworkRulesTable = ({
         <Table
           {...rest}
           lastOnRight
-          data={data}
+          data={data.reverse()}
           columns={columns}
         >
           <Column columnId='name' size={2} />
