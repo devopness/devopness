@@ -77,7 +77,7 @@ const PopoverMenu = ({
 }
 
 PopoverMenu.propTypes = {
-  className: PropTypes.string.isRequired,
+  className: PropTypes.string,
 }
 
 export default PopoverMenu

@@ -1,20 +1,15 @@
-import React, { useState } from 'react'
-import { withFormik } from 'formik'
+import React, { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
+import { useNotifications } from 'app/hooks/notification'
+
+import { parseFetchErrors } from 'app/helpers/forms'
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
-import Input from 'app/components/core/Input'
+import Input from 'app/components/core/InputHook'
 import FormLayout from 'app/components/core/FormLayout'
-
-import {
-  propsToValues,
-  hasError,
-  isSubmitDisabled,
-} from 'app/helpers/forms'
-
-import { useWrappers } from 'app/helpers/redux'
 
 import {
   Header,
@@ -24,38 +19,47 @@ import {
 } from './styled'
 
 const NetworkForm = (props) => {
-  const { addNetworkRule, fetchNetworkRulesByProjectId } = useNetwork()
   const { openedProject } = useProjects()
-  const onSubmit = ev => {
-    ev.preventDefault()
+  const { notifyWarning } = useNotifications()
+  const { register, handleSubmit } = useForm()
+  const {
+    addNetworkRule,
+    fetchNetworkRulesByProjectId,
+    network,
+    resetNetworkRulesError,
+  } = useNetwork()
+
+  const { success, error } = network
+
+  const onSubmit = (data) => {
     addNetworkRule({
-      'name': name,
+      'name': data.name,
       'type': 'inbound',
       'protocol': 'any',
-      'ip_address_from': ip,
-      'ip_address_to': ip,
-      'port_from': port,
-      'port_to': port,
+      'ip_address_from': data.ip,
+      'ip_address_to': data.ip,
+      'port_from': data.port,
+      'port_to': data.port,
     })
-    navigate(`/projects/${openedProject.id}/network/`)
-    fetchNetworkRulesByProjectId()
   }
 
-  const onCancel = (ev) => {
-    ev.preventDefault()
-    navigate(`/projects/${openedProject.id}/network/`)
-  }
+  const onCancel = () => navigate(`/projects/${openedProject.id}/network/`)
 
-  const [name, setName] = useState()
-  const [port, setPort] = useState()
-  const [ip, setIp] = useState()
+  useEffect(() => {
+    if (error) {
+      const errorMessages = parseFetchErrors(error)
+      resetNetworkRulesError()
+      errorMessages.map(message => notifyWarning(message))
+    }
+    if (success) {
+      navigate(`/projects/${openedProject.id}/network/`)
+      fetchNetworkRulesByProjectId()
+    }
+  }, [error, success])
 
   return (
-
     <FormLayout>
-
-      <form onSubmit={onSubmit}>
-
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Header>New firewall rule</Header>
         <SubText>
           If you do not provide a "From IP Address", the specified port will be open to any IP
@@ -67,10 +71,8 @@ const NetworkForm = (props) => {
           variant='outlined'
           name='name'
           label='Name'
-          value={name}
-          hasError={hasError(props, 'name')}
-          onChange={event => setName(event.target.value)}
           placeholder='ReactPHP'
+          inputref={register({ required: true })}
         />
 
         <Input
@@ -78,10 +80,8 @@ const NetworkForm = (props) => {
           variant='outlined'
           name='port'
           label='Port'
-          value={port}
-          hasError={hasError(props, 'port')}
-          onChange={event => setPort(event.target.value)}
-          placeholder='1234'
+          placeholder='8080'
+          inputref={register({ required: true })}
         />
 
         <Input
@@ -89,40 +89,20 @@ const NetworkForm = (props) => {
           variant='outlined'
           name='ip'
           label='From IP Address (Optional)'
-          value={ip}
-          hasError={hasError(props, 'ip')}
-          onChange={event => setIp(event.target.value)}
-          placeholder='1234'
-
+          placeholder='123.12.12.1'
+          inputref={register()}
         />
 
         <ControlContainer>
-
           <Button onClick={onCancel}>
             CANCEL
           </Button>
-          <Button type='submit' disabled={isSubmitDisabled(props)}>
+          <Button type='submit'>
             CONFIRM
           </Button>
-
         </ControlContainer>
-
       </form>
     </FormLayout>
-
   )
 }
-
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    ip: '',
-    port: '',
-    name: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    mapPropsToValues,
-  }),
-)(NetworkForm)
+export default NetworkForm

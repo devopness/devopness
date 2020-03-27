@@ -1,22 +1,17 @@
 import React, { useState, useEffect } from 'react'
-import * as Yup from 'yup'
-import { withFormik } from 'formik'
+import { useForm, Controller } from 'react-hook-form'
 
 import { navigate } from '@reach/router'
 
 import { useTasks } from 'app/redux/tasks'
 import { useProjects } from 'app/redux/projects'
+import { useNotifications } from 'app/hooks/notification'
 
-import Input from 'app/components/core/Input'
-import Select from 'app/components/core/Select'
+import { parseFetchErrors } from 'app/helpers/forms'
+
+import Input from 'app/components/core/InputHook'
+import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
-
-import {
-  propsToValues,
-  REQUIRED,
-} from 'app/helpers/forms'
-
-import { useWrappers } from 'app/helpers/redux'
 
 import {
   Header,
@@ -27,28 +22,41 @@ import {
 } from './styled'
 
 const TaskForm = (props) => {
-  const { addTasks } = useTasks()
+  const { notifyWarning } = useNotifications()
+  const [userOptions, setUserOptions] = useState(undefined)
+  const { register, handleSubmit, control } = useForm()
+
   const { openedProject } = useProjects()
+  const { addTasks, resetTasksError, tasks } = useTasks()
+
+  const { error, success } = tasks
   const getUserOptions = () =>
     openedProject.os_users.map((user) => ({
       label: user.name,
       value: user.name,
-    })
-    )
+    }))
 
-  const onSubmit = ev => {
-    ev.preventDefault()
+  const onSubmit = data => {
     addTasks({
-      'command': command,
-      'pattern': frequency.value,
-      'run_as_user': user.value,
+      'command': data.command,
+      'pattern': data.frequency.value,
+      'run_as_user': data.user.value,
       'auto_generated': false
     })
-    navigate(`/projects/${openedProject.id}/tasks/`)
   }
 
-  const onCancel = (ev) => {
-    ev.preventDefault()
+  useEffect(() => {
+    if (error) {
+      const errorMessages = parseFetchErrors(error)
+      resetTasksError()
+      errorMessages.map(message => notifyWarning(message))
+    }
+    if (success) {
+      navigate(`/projects/${openedProject.id}/tasks/`)
+    }
+  }, [error, success])
+
+  const onCancel = () => {
     navigate(`/projects/${openedProject.id}/tasks/`)
   }
 
@@ -80,21 +88,15 @@ const TaskForm = (props) => {
     },
   ]
 
-  const [frequency, setFrequency] = useState('')
-  const [command, setCommand] = useState('')
-  const [user, setUser] = useState(null)
-  const [userOptions, setUserOptions] = useState([])
-
   useEffect(() => {
     openedProject &&
       openedProject.os_users &&
       setUserOptions(getUserOptions())
   }, [openedProject])
+
   return (
-
     <FormLayout>
-
-      <form onSubmit={onSubmit}>
+      <form onSubmit={handleSubmit(onSubmit)}>
 
         <Header>New scheduled tasks</Header>
         <SubText>
@@ -104,45 +106,49 @@ const TaskForm = (props) => {
         </SubText>
 
         <Input
-          type='text'
-          variant='outlined'
           name='command'
+          type='text'
           label='Command'
-          value={command}
-          onChange={event => setCommand(event.target.value)}
+          variant='outlined'
           placeholder='echo devopness rocks! '
-
+          inputref={register({ required: true })}
         />
 
-        <Select
-          label='User'
-          value={user}
-          onChange={user => setUser(user)}
+        {userOptions &&
+          <Controller
+            as={<Select />}
+            name='user'
+            label='User'
+            control={control}
+            options={userOptions}
+          />
+        }
 
-          options={userOptions}
-        />
-
-        <Select
+        <Controller
+          as={<Select />}
+          name='frequency'
           label='Frequency'
-          value={frequency}
-          onChange={frequency => setFrequency(frequency)}
+          control={control}
           options={frequencyOptions}
         />
 
-        <Select
+        <Controller
+          as={<Select />}
+          name='server'
           label='Servers'
           value={serversOptions[0]}
+          defaultValue={serversOptions[0]}
           options={serversOptions}
+          control={control}
         />
-        <ControlContainer>
 
+        <ControlContainer>
           <Button onClick={onCancel}>
             CANCEL
           </Button>
           <Button type='submit'>
             CONFIRM
           </Button>
-
         </ControlContainer>
 
       </form>
@@ -151,20 +157,4 @@ const TaskForm = (props) => {
   )
 }
 
-const validationSchema = Yup.object()
-  .shape({
-    command: Yup.string().required(REQUIRED),
-  })
-
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    command: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    validationSchema,
-    mapPropsToValues,
-  }),
-)(TaskForm)
+export default TaskForm

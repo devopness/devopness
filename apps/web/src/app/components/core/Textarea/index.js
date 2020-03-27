@@ -1,39 +1,27 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import Component from './component'
+import ErrorMessageComponent from 'app/components/core/ErrorMessage'
+import { Container } from './styled'
 
-import { getPropsColor, getPropsBackground, getFont, getColor } from 'app/helpers/theme'
+const Textarea = ({ className, label, hasError, errorMessage, inputref, ...restProps }) => (
+  <Container className={className}>
+    {label && <label>{label}</label>}
 
-export default styled(Component)`
-  display: flex;
-  flex-direction: column;
-  font-family: ${getFont('robotoMontserrat')};
-  text-align: left;
+    <textarea ref={inputref} {...restProps} />
+    {hasError &&
+    <ErrorMessageComponent>
+      {errorMessage}
+    </ErrorMessageComponent>}
+  </Container>
+)
 
-  & label {
-    color: ${getPropsColor('secondary')};
+Textarea.propTypes = {
+  label: PropTypes.string,
+  hasError: PropTypes.bool,
+  className: PropTypes.string,
+  inputref: PropTypes.func,
+  errorMessage: PropTypes.string,
+}
 
-    font-size: .8em;
-    padding: 10px 0;
-  }
-
-  & textarea {
-    resize: none;
-    color: ${getPropsColor('secondary')};
-    border: 2px solid ${getPropsBackground('stroke')};
-    font-family: ${getFont('robotoMontserrat')};
-    background: ${({ hasError }) => getColor(!hasError ? 'background' : 'stroke')};
-
-    font-size: .8em;
-    border-radius: 20px 20px;
-    padding: 10px 20px;
-
-    &:hover, &:focus {
-      border-color: ${getPropsBackground('primary')};
-    }
-
-    &::placeholder {
-      color: ${getPropsColor('secondaryVariant')};
-    }
-  }
-`
+export default Textarea

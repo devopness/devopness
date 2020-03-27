@@ -1,5 +1,4 @@
 import pick from 'lodash/pick'
-import PropTypes from 'prop-types'
 
 export const REQUIRED = 'Field is required!'
 export const EMAIL = 'Field must be a valid email!'
@@ -21,15 +20,17 @@ export const isSubmitDisabled = form => (
   !form.isValid
 )
 
-export const defaultFormikProps = {
-  values: PropTypes.object,
-  errors: PropTypes.object,
-  touched: PropTypes.object,
-  handleChange: PropTypes.func,
-  handleBlur: PropTypes.func,
-  handleSubmit: PropTypes.func,
-  isSubmitting: PropTypes.bool,
-  className: PropTypes.string,
+export const parseFetchErrors = error => {
+  const { errors, message } = error
+  const parsedErrors = errors ? Object.entries(errors).map(([key, value]) => value[0]) : []
+  const parsedMessage = message
+
+  const errorMessages = [
+    parsedMessage,
+    ...parsedErrors
+  ].filter(x => x)
+
+  return errorMessages
 }
 
 export const hasError = ({ touched, errors }, name) => (

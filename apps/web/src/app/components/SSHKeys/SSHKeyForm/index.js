@@ -1,15 +1,15 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import * as Yup from 'yup'
-import { withFormik } from 'formik'
+import React, { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+
 import { navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
+import Input from 'app/components/core/InputHook'
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
-import Input from 'app/components/core/Input'
+
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
@@ -19,30 +19,21 @@ import {
   ControlContainer,
 } from './styled'
 
-import {
-  propsToValues,
-  hasError,
-  REQUIRED,
-  AT_LEAST_100,
-} from 'app/helpers/forms'
-import { useWrappers } from 'app/helpers/redux'
-
 const Form = (props) => {
+  const { addSSHKeys, sshKeys } = useSSHKeys()
   const { openedProject } = useProjects()
+  const { register, handleSubmit } = useForm()
+  const { success } = sshKeys
 
-  const { resetForm, values, isSubmitting } = props
-  const { addSSHKeys } = useSSHKeys()
-
-  const onSubmit = ev => {
-    ev.preventDefault()
-    onSetData(values)
-    resetForm()
-    navigate(`/projects/${openedProject.id}/ssh-keys/`)
+  const onSubmit = data => {
+    addSSHKeys(data)
   }
 
-  const onSetData = (value) => {
-    addSSHKeys(value)
-  }
+  const onCancel = () => navigate(`/projects/${openedProject.id}/ssh-keys/`)
+
+  useEffect(() => {
+    success && navigate(`/projects/${openedProject.id}/ssh-keys/`)
+  }, [success])
 
   return (
     <FormLayout>
@@ -51,24 +42,31 @@ const Form = (props) => {
         Create a new <PurpleText>ssh-key</PurpleText> to be added in your servers!.
       </SubText>
 
-      <form onSubmit={onSubmit}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Input
-          hasError={hasError(props, 'name')}
           name='name'
           label='SSH key name'
           placeholder='Ex: MacBook'
+          type='text'
+          variant='outlined'
+          inputref={register({ required: true })}
         />
 
         <Textarea
-          hasError={hasError(props, 'public_key')}
           label='Public Key SSH'
           placeholder='Add your public key'
           name='public_key'
+          type='text'
+          variant='outlined'
           rows='10'
+          inputref={register({ required: true })}
         />
 
         <ControlContainer>
-          <Button type='submit' disable={isSubmitting}>
+          <Button onClick={onCancel}>
+            CANCEL
+          </Button>
+          <Button type='submit'>
             Add key
           </Button>
         </ControlContainer>
@@ -78,28 +76,4 @@ const Form = (props) => {
   )
 }
 
-Form.propTypes = {
-  values: PropTypes.object,
-  isSubmitting: PropTypes.bool,
-  resetForm: PropTypes.func,
-}
-
-const validationSchema = Yup.object()
-  .shape({
-    name: Yup.string().required(REQUIRED),
-    public_key: Yup.string().min(100, AT_LEAST_100).required(REQUIRED),
-  })
-
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    name: '',
-    public_key: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    validationSchema,
-    mapPropsToValues,
-  }),
-)(Form)
+export default Form

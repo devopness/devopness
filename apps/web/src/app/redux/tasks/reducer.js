@@ -30,7 +30,6 @@ export default (state = initialState, action) => {
         tasks: {
           ...state.tasks,
           data: action.payload
-
         }
       }
 
