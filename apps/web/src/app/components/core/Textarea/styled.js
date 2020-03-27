@@ -1,0 +1,35 @@
+import styled from 'styled-components'
+
+import { getPropsColor, getPropsBackground, getFont, getColor } from 'app/helpers/theme'
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  font-family: ${getFont('robotoMontserrat')};
+  text-align: left;
+
+  & label {
+    color: ${getPropsColor('secondary')};
+    padding: 14px 0 10px
+  }
+
+  & textarea {
+    resize: none;
+    color: ${getPropsColor('secondary')};
+    border: 2px solid ${getPropsBackground('stroke')};
+    font-family: ${getFont('robotoMontserrat')};
+    background: ${({ hasError }) => getColor(!hasError ? 'background' : 'stroke')};
+
+    font-size: .8em;
+    border-radius: 20px 20px;
+    padding: 10px 20px;
+
+    &:hover, &:focus {
+      border-color: ${getPropsBackground('primary')};
+    }
+
+    &::placeholder {
+      color: ${getPropsColor('secondaryVariant')};
+    }
+  }
+`
