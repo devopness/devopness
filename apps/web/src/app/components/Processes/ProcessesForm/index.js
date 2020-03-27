@@ -1,23 +1,19 @@
 import React, { useState, useEffect } from 'react'
-import { withFormik } from 'formik'
+import { useForm, Controller } from 'react-hook-form'
 
 import { navigate } from '@reach/router'
 
 import { useProcesses } from 'app/redux/processes'
 import { useProjects } from 'app/redux/projects'
 
-import Input from 'app/components/core/Input'
-import Select from 'app/components/core/Select'
-import NumberSelect from 'app/components/core/NumberSelect'
+import Input from 'app/components/core/InputNew'
+import Select from 'app/components/core/SelectNew'
+import NumberSelect from 'app/components/core/NumberSelectNew'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
-  propsToValues,
-  hasError,
   isSubmitDisabled,
 } from 'app/helpers/forms'
-
-import { useWrappers } from 'app/helpers/redux'
 
 import {
   Header,
@@ -29,24 +25,25 @@ import {
 } from './styled'
 
 const ProcessesForm = (props) => {
-  const { addProcess } = useProcesses()
+  const { addProcess, processes } = useProcesses()
   const { openedProject } = useProjects()
+  const [userOptions, setUserOptions] = useState([])
+  const [numberSelectValue, setNumberSelectValue] = useState(1)
+  const { register, handleSubmit, control } = useForm()
+  const { success } = processes
 
-  const onSubmit = ev => {
-    ev.preventDefault()
+  const onSubmit = data => {
     addProcess({
-      'command': command,
-      'name': name,
-      'run_as_user': user.value,
-      'process_count': processes,
+      'command': data.command,
+      'name': data.name,
+      'run_as_user': data.user.value,
+      'process_count': numberSelectValue,
       'auto_generated': false,
-      'working_directory': directory,
+      'working_directory': data.directory,
     })
-    navigate(`/projects/${openedProject.id}/processes/`)
   }
 
-  const onCancel = (ev) => {
-    ev.preventDefault()
+  const onCancel = () => {
     navigate(`/projects/${openedProject.id}/processes/`)
   }
 
@@ -54,14 +51,6 @@ const ProcessesForm = (props) => {
     label: 'All Servers',
     value: 'All Servers'
   }]
-
-  const [command, setCommand] = useState()
-  const [name, setName] = useState()
-  const [directory, setdirectory] = useState()
-  const [user, setUser] = useState(null)
-  const [processes, setProcesses] = useState(0)
-  const [userOptions, setUserOptions] = useState([])
-  const hasErrorTest = () => true
 
   const getUserOptions = () =>
     openedProject.os_users.map((user) => ({
@@ -75,12 +64,12 @@ const ProcessesForm = (props) => {
       setUserOptions(getUserOptions())
   }, [openedProject])
 
+  useEffect(() => {
+    success && navigate(`/projects/${openedProject.id}/processes/`)
+  }, [success])
   return (
-
     <FormLayout>
-
-      <form onSubmit={onSubmit}>
-
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Header>New background process</Header>
         <SubText>
           When creating a <PurpleText>daemon</PurpleText>, Devopness will configure Supervisor to
@@ -89,14 +78,12 @@ const ProcessesForm = (props) => {
         </SubText>
 
         <Input
-          type='text'
-          variant='outlined'
           name='name'
+          type='text'
           label='Process Name'
-          value={name}
-          hasError={hasError(props, 'name')}
-          onChange={event => setName(event.target.value)}
+          variant='outlined'
           placeholder='Name your process'
+          inputref={register({ required: true })}
 
         />
 
@@ -105,16 +92,15 @@ const ProcessesForm = (props) => {
           variant='outlined'
           name='command'
           label='Command'
-          value={command}
-          hasError={hasError(props, 'command')}
-          onChange={event => setCommand(event.target.value)}
           placeholder='php artisan horizon'
+          inputref={register({ required: true })}
         />
 
-        <Select
+        <Controller
+          as={<Select />}
+          name='user'
           label='User'
-          value={user}
-          onChange={user => setUser(user)}
+          control={control}
           options={userOptions}
         />
 
@@ -123,41 +109,40 @@ const ProcessesForm = (props) => {
           variant='outlined'
           name='directory'
           label='Directory'
-          value={directory}
-          hasError={hasError(props, 'directory')}
-          onChange={event => setdirectory(event.target.value)}
           placeholder='/app'
-
+          inputref={register({ required: true })}
         />
 
         <Row>
 
           <NumberSelect
-            value={processes}
-            onChange={setProcesses}
             min={0}
             max={99}
             label='Processes'
+            value={numberSelectValue}
+            onChange={setNumberSelectValue}
             typing={false}
-            hasError={hasErrorTest()}
+            inputref={register({ required: true })}
           />
 
-          <Select
+          <Controller
+            as={<Select />}
+            name='server'
             label='Servers'
             value={serversOptions[0]}
+            defaultValue={serversOptions[0]}
             options={serversOptions}
+            control={control}
           />
-
         </Row>
-        <ControlContainer>
 
+        <ControlContainer>
           <Button onClick={onCancel}>
             CANCEL
           </Button>
           <Button type='submit' disabled={isSubmitDisabled(props)}>
             CONFIRM
           </Button>
-
         </ControlContainer>
 
       </form>
@@ -166,16 +151,4 @@ const ProcessesForm = (props) => {
   )
 }
 
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    directory: '',
-    command: '',
-    name: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    mapPropsToValues,
-  }),
-)(ProcessesForm)
+export default ProcessesForm
