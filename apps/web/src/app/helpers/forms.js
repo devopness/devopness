@@ -23,10 +23,10 @@ export const isSubmitDisabled = form => (
 export const parseFetchErrors = error => {
   const { errors, message } = error
   const parsedErrors = errors ? Object.entries(errors).map(([key, value]) => value[0]) : []
-  const parsedMessage = message || []
+  const parsedMessage = message
 
   const errorMessages = [
-    ...parsedMessage,
+    parsedMessage,
     ...parsedErrors
   ].filter(x => x)
 
