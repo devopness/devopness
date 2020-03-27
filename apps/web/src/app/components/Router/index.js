@@ -72,73 +72,57 @@ const Router = () => {
             <Projects.Summary path='/' />
 
             <BaseWrapper path=':projectId'>
-
               <ProjectsWrapper path='/' components={Projects.Details} />
               <Page404 default />
 
               <BaseWrapper path='servers'>
-
                 <ProjectsWrapper path='/' components={Servers.Summary} />
                 <ProjectsWrapper path='new' components={Servers.New} />
                 <Page404 default />
-
               </BaseWrapper>
 
               <BaseWrapper path='tasks'>
-
                 <ProjectsWrapper path='/' components={Tasks.Summary} />
                 <ProjectsWrapper path='new' components={Tasks.New} />
                 <Page404 default />
-
               </BaseWrapper>
 
               <BaseWrapper path='processes'>
-
                 <ProjectsWrapper path='/' components={Processes.Summary} />
                 <ProjectsWrapper path='new' components={Processes.New} />
                 <Page404 default />
-
               </BaseWrapper>
 
               <BaseWrapper path='network'>
-
                 <ProjectsWrapper path='/' components={Networks.Summary} />
                 <ProjectsWrapper path='new' components={Networks.New} />
                 <Page404 default />
+              </BaseWrapper>
 
+              <BaseWrapper path='ssh-keys'>
+                <ProjectsWrapper path='/' components={SSHKey.Summary} />
+                <ProjectsWrapper path='new' components={SSHKey.New} />
+                <Page404 default />
               </BaseWrapper>
 
               <BaseWrapper path='applications'>
-
                 <Page404 default />
                 <ProjectsWrapper path='/' components={Applications.Summary} />
                 <ProjectsWrapper path='new' components={Applications.New} />
 
                 <BaseWrapper path=':applicationId'>
-
-                  <ApplicationWrapper path='/' components={AppDeployments.Summary} />
-                  <ApplicationWrapper path='edit' components={Applications.Edit} />
                   <Page404 default />
+                  <ApplicationWrapper path='/' components={AppDeployments.Summary} />
+                  <ApplicationWrapper path='deploy-settings' components={AppDeployments.Edit} />
+                  <ApplicationWrapper path='edit' components={Applications.Edit} />
 
                   <BaseWrapper path='deployments'>
                     <DeploymentWrapper path=':deployId' components={AppDeployments.Details} />
                     <Page404 default />
                   </BaseWrapper>
 
-                  <Page404 default />
-                  <ApplicationWrapper path='deploy-settings' components={AppDeployments.Edit} />
-
                 </BaseWrapper>
-
               </BaseWrapper>
-
-              <BaseWrapper path='ssh-keys'>
-                <ProjectsWrapper path='/-keys' components={SSHKey.Summary} />
-                <ProjectsWrapper path='new' components={SSHKey.New} />
-                <Page404 default />
-
-              </BaseWrapper>
-
             </BaseWrapper>
           </BaseWrapper>
 
