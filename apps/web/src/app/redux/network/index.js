@@ -31,7 +31,6 @@ export const useNetwork = () => {
     resetNetwrokRulesSuccess: data => dispatch(actionCreators.resetNetwrokRulesSuccess({ data })),
   }
 
-  useNotificationWithEffect(() => actions.resetNetworkRulesError(), network.error)
   useNotificationWithEffect(() => actions.resetNetwrokRulesSuccess(), network.success, 'success')
 
   return {
