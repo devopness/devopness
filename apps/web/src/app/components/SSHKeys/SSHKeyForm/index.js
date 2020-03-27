@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { navigate } from '@reach/router'
@@ -20,18 +20,18 @@ import {
 } from './styled'
 
 const Form = (props) => {
-  const { addSSHKeys } = useSSHKeys()
+  const { addSSHKeys, sshKeys } = useSSHKeys()
   const { openedProject } = useProjects()
   const { register, handleSubmit } = useForm()
+  const { success } = sshKeys
 
   const onSubmit = data => {
-    onSetData(data)
-    navigate(`/projects/${openedProject.id}/ssh-keys/`)
+    addSSHKeys(data)
   }
 
-  const onSetData = (value) => {
-    addSSHKeys(value)
-  }
+  useEffect(() => {
+    success && navigate(`/projects/${openedProject.id}/ssh-keys/`)
+  }, [success])
 
   return (
     <FormLayout>
@@ -54,7 +54,10 @@ const Form = (props) => {
           label='Public Key SSH'
           placeholder='Add your public key'
           name='public_key'
+          type='text'
+          variant='outlined'
           rows='10'
+          inputref={register({ required: true })}
         />
 
         <ControlContainer>
