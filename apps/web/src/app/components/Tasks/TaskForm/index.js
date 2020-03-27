@@ -9,8 +9,8 @@ import { useNotifications } from 'app/hooks/notification'
 
 import { parseFetchErrors } from 'app/helpers/forms'
 
-import Input from 'app/components/core/InputNew'
-import Select from 'app/components/core/SelectNew'
+import Input from 'app/components/core/InputHook'
+import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {

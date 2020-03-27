@@ -12,9 +12,9 @@ import {
   isSubmitDisabled,
 } from 'app/helpers/forms'
 
-import Input from 'app/components/core/InputNew'
-import Select from 'app/components/core/SelectNew'
-import NumberSelect from 'app/components/core/NumberSelectNew'
+import Input from 'app/components/core/InputHook'
+import Select from 'app/components/core/SelectHook'
+import NumberSelect from 'app/components/core/NumberSelectHook'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {

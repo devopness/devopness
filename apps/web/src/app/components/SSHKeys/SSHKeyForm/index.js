@@ -6,7 +6,7 @@ import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
-import Input from 'app/components/core/InputNew'
+import Input from 'app/components/core/InputHook'
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
 

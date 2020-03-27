@@ -8,7 +8,7 @@ import { parseFetchErrors } from 'app/helpers/forms'
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
-import Input from 'app/components/core/InputNew'
+import Input from 'app/components/core/InputHook'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {

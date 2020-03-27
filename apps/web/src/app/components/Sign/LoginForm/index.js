@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 
 import Button from 'app/components/core/Button'
 // TODO: Change to Input
-import Input from 'app/components/core/InputNew'
+import Input from 'app/components/core/InputHook'
 import Link from 'app/components/core/Link'
 
 import { useAuth } from 'app/redux/auth'
