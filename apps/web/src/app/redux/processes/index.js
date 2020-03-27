@@ -31,7 +31,6 @@ export const useProcesses = () => {
     resetProcessesSuccess: data => dispatch(actionCreators.resetProcessesSuccess({ data })),
   }
 
-  useNotificationWithEffect(() => actions.resetProcessesError(), processes.error)
   useNotificationWithEffect(() => actions.resetProcessesSuccess(), processes.success, 'success')
 
   return {

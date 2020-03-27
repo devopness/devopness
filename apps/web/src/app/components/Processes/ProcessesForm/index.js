@@ -6,14 +6,16 @@ import { navigate } from '@reach/router'
 import { useProcesses } from 'app/redux/processes'
 import { useProjects } from 'app/redux/projects'
 
+import { useNotifications } from 'app/hooks/notification'
+import {
+  parseFetchErrors,
+  isSubmitDisabled,
+} from 'app/helpers/forms'
+
 import Input from 'app/components/core/InputNew'
 import Select from 'app/components/core/SelectNew'
 import NumberSelect from 'app/components/core/NumberSelectNew'
 import FormLayout from 'app/components/core/FormLayout'
-
-import {
-  isSubmitDisabled,
-} from 'app/helpers/forms'
 
 import {
   Header,
@@ -25,12 +27,13 @@ import {
 } from './styled'
 
 const ProcessesForm = (props) => {
-  const { addProcess, processes } = useProcesses()
   const { openedProject } = useProjects()
   const [userOptions, setUserOptions] = useState([])
-  const [numberSelectValue, setNumberSelectValue] = useState(1)
   const { register, handleSubmit, control } = useForm()
-  const { success } = processes
+  const [numberSelectValue, setNumberSelectValue] = useState(1)
+  const { addProcess, processes, resetProcessesError } = useProcesses()
+  const { notifyWarning } = useNotifications()
+  const { success, error } = processes
 
   const onSubmit = data => {
     addProcess({
@@ -65,8 +68,16 @@ const ProcessesForm = (props) => {
   }, [openedProject])
 
   useEffect(() => {
-    success && navigate(`/projects/${openedProject.id}/processes/`)
-  }, [success])
+    if (error) {
+      const errorMessages = parseFetchErrors(error)
+      resetProcessesError()
+      errorMessages.map(message => notifyWarning(message))
+    }
+    if (success) {
+      navigate(`/projects/${openedProject.id}/processes/`)
+    }
+  }, [error, success])
+
   return (
     <FormLayout>
       <form onSubmit={handleSubmit(onSubmit)}>
