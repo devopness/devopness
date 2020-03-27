@@ -25,7 +25,7 @@ const steps = [
 const StepperContainer = () => {
   const [data, setData] = useState({})
   const [isClosed, setIsClosed] = useState(true)
-  const { fetchServersByProjectId, resetOpenedServer } = useServers()
+  const { fetchServersByProjectId } = useServers()
   const { hasPendingServer } = useActions()
 
   const addData = newData => setData({
@@ -33,7 +33,7 @@ const StepperContainer = () => {
     ...newData,
   })
 
-  const handleDialogClose = () => resetOpenedServer() && fetchServersByProjectId() && setIsClosed(false)
+  const handleDialogClose = () => fetchServersByProjectId() && setIsClosed(false)
   if (!isClosed) navigate('/project/')
   return (
     <StepManager
