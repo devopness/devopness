@@ -5,16 +5,14 @@ import { Container } from './styled'
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
 const Input = ({ className, label, hasError, inputref, errorMessage, ...restProps }) => (
-  <Container>
-    <div className={className}>
-      {label && <label>{label}</label>}
-      <input type='text' {...restProps} ref={inputref} />
-      {hasError &&
+  <Container className={className}>
+    {label && <label>{label}</label>}
+    <input type='text' {...restProps} ref={inputref} />
+    {hasError &&
       <ErrorMessageComponent name={restProps.name}>
         {errorMessage}
       </ErrorMessageComponent>
-      }
-    </div>
+    }
   </Container>
 )
 
