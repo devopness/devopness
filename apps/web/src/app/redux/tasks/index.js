@@ -31,7 +31,6 @@ export const useTasks = () => {
     resetTasksSuccess: data => dispatch(actionCreators.resetTasksSuccess({ data })),
   }
 
-  useNotificationWithEffect(() => actions.resetTasksError(), tasks.error)
   useNotificationWithEffect(() => actions.resetTasksSuccess(), tasks.success, 'success')
 
   return {
