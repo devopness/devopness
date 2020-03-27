@@ -2,6 +2,8 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
+import last from 'lodash/last'
+
 import {
   SET_SERVERS,
   CREATE_SERVER,
@@ -13,6 +15,7 @@ import {
   FETCH_SERVERS_BY_PROJECT_ID,
   FETCH_SERVERS_BY_PROJECT_ID_DONE,
   FETCH_SERVERS_BY_PROJECT_ID_ERROR,
+  SELECT_OPENED_SERVER,
   RESET_OPENED_SERVER,
 } from './constants'
 
@@ -146,6 +149,15 @@ export default (state = initialState, action) => {
           ...state.openedServer,
           ...pick(action.payload, ['connect_command'])
         },
+      }
+
+    case SELECT_OPENED_SERVER:
+      const selectedServer = last(state.servers.data.filter(server => server.id === action.payload))
+      return {
+        ...state,
+        openedServer: {
+          ...selectedServer
+        }
       }
 
     case RESET_OPENED_SERVER:

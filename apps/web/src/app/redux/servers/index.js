@@ -9,6 +9,7 @@ import {
   fetchServersByProjectId,
   getConnectionCommand,
   getConnectionCommandError,
+  selectOpenedServer,
   resetOpenedServer,
   setServers,
 } from './constants'
@@ -32,6 +33,7 @@ export const useServers = () => {
 
   const actions = { // set actions with dispatch
     setServers: servers => dispatch(setServers(servers)),
+    selectOpenedServer: id => dispatch(selectOpenedServer(id)),
     createServer: (data) => dispatch(createServer({ data, projectId: openedProject.id })),
     createServerError: data => dispatch(createServerError(data)),
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
