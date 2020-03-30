@@ -1,12 +1,14 @@
 import React from 'react'
-
 import { navigate } from '@reach/router'
+
+import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 
 import Aws from 'app/components/core/icons/Aws'
 import Server from 'app/components/core/icons/Server'
 import DigitalOcean from 'app/components/core/icons/DigitalOcean'
 import get from 'lodash/get'
+import find from 'lodash/find'
 
 import {
   Text,
@@ -32,7 +34,11 @@ const columns = [
 
 const DeploymentsTable = (props) => {
   const { servers } = useServers()
+  const { openedProject } = useProjects()
   const serversData = servers && servers.data
+
+  const getIcon = (brand) => get(icons, brand, (<Server />))
+
   const data = serversData
     ? serversData.map(server => (
       {
@@ -48,16 +54,13 @@ const DeploymentsTable = (props) => {
 
   if (!data) return null
 
-  const getIcon = (brand) => {
-    return get(icons, brand, (<Server />))
+  const isSetupCompleted = id => {
+    const server = find(serversData, server => server.id === id)
+    return server.status !== 'completed'
   }
 
-  if (servers &&
-    servers.data &&
-    !(servers.data.length > 0) &&
-    !servers.loading &&
-    !location.pathname.includes('new')) {
-    navigate('new/')
+  const onConfigureClick = (id) => {
+    navigate(`/projects/${openedProject.id}/servers/new/${id}`)
   }
 
   return (
@@ -121,11 +124,13 @@ const DeploymentsTable = (props) => {
 
         <Column columnId='action' size={2} >
           {(value, id) => (
+            isSetupCompleted(id) &&
             <Button
               small
               variant='icon'
+              onClick={() => onConfigureClick(id)}
             >
-              VIEW DETAILS
+              Configure
             </Button>
           )}
         </Column>

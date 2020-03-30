@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import Grid from '@material-ui/core/Grid'
+import { navigate } from '@reach/router'
 
 import Loader from 'app/components/core/Loader'
 import startGif from 'assets/images/tetris-5p.gif'
@@ -11,11 +12,14 @@ import { LoaderContainer } from './styled'
 
 import { useServers } from 'app/redux/servers'
 import { useProfile } from 'app/redux/profile'
+import { useProjects } from 'app/redux/projects'
 
 const ConfirmationStep = (props) => {
-  const { createServer, createServerReq } = useServers()
   const [hasGifEnded, setHasGifEnded] = useState(false)
+
   const { profile } = useProfile()
+  const { createServer, createServerReq, openedServer } = useServers()
+  const { openedProject } = useProjects()
 
   const handleClick = () => {
     const { credentials, serverSpecs } = props.data
@@ -65,8 +69,10 @@ const ConfirmationStep = (props) => {
   }, [])
 
   useEffect(() => {
-    createServerReq.data && props.nextStep()
-  }, [createServerReq.data])
+    openedServer &&
+    openedServer.id &&
+    navigate(`/projects/${openedProject.id}/servers/new/${openedServer.id}/`)
+  }, [openedServer])
 
   return (
     <Step StepItem={ConfirmationItem} {...props}>

@@ -19,6 +19,7 @@ export const GET_CONNECTION_COMMAND = `${duckNamePrefix}/GET_CONNECTION_COMMAND`
 export const GET_CONNECTION_COMMAND_DONE = `${duckNamePrefix}/GET_CONNECTION_COMMAND_DONE`
 export const GET_CONNECTION_COMMAND_ERROR = `${duckNamePrefix}/GET_CONNECTION_COMMAND_ERROR`
 
+export const SELECT_OPENED_SERVER = `${duckNamePrefix}/SELECT_OPENED_SERVER`
 export const RESET_OPENED_SERVER = `${duckNamePrefix}/RESET_OPENED_SERVER`
 
 // Redux Actions (format: { type, payload })
@@ -36,4 +37,5 @@ export const getConnectionCommand = createAction(GET_CONNECTION_COMMAND)
 export const getConnectionCommandDone = createAction(GET_CONNECTION_COMMAND_DONE)
 export const getConnectionCommandError = createAction(GET_CONNECTION_COMMAND_ERROR)
 
+export const selectOpenedServer = createAction(SELECT_OPENED_SERVER)
 export const resetOpenedServer = createAction(RESET_OPENED_SERVER)

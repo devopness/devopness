@@ -3,17 +3,16 @@ import PropTypes from 'prop-types'
 
 import MultiStepForm from 'app/components/core/MultiStepForm'
 
-const StepManager = ({ steps, shouldGoLastStep, handleSubmit, ...restProps }) => {
+const StepManager = ({ steps, skipTo, handleSubmit, ...restProps }) => {
   const [step, setStep] = useState(0)
   const [lastVisited, setLastVisited] = useState(0)
-  const lastStep = steps.length - 1
   const hasNext = steps.length - 1 > step
   const hasPrevious = step > 0
   const Step = steps[step]
 
   useEffect(() => {
-    shouldGoLastStep && setStep(lastStep)
-  }, [shouldGoLastStep])
+    skipTo && skipTo.step && setStep(skipTo.step)
+  }, [skipTo])
 
   const nextStep = () => hasNext && (
     setStep(step + 1),
@@ -49,7 +48,7 @@ const StepManager = ({ steps, shouldGoLastStep, handleSubmit, ...restProps }) =>
 
 StepManager.propTypes = {
   steps: PropTypes.array.isRequired,
-  shouldGoLastStep: PropTypes.func,
+  skipTo: PropTypes.object,
   handleSubmit: PropTypes.func,
 }
 
