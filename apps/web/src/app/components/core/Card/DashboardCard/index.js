@@ -19,14 +19,12 @@ import {
 } from './styled'
 
 const DashboardCard = ({ data, ...restProps }) => {
-  console.log(data)
-  const value = false
   const defaultOptions = {
     loop: true,
     autoplay: true,
     animationData: animationData,
     rendererSettings: {
-      preserveAspectRatio: 'xMidYMid slice'
+      preserveAspectRatio: 'xMidYMid meet'
     }
   }
 
@@ -40,9 +38,9 @@ const DashboardCard = ({ data, ...restProps }) => {
       </TitleContainer>
 
       <ImageContainer>
-        {value
+        {data
           ? <CircleCounter data={data} {...restProps} />
-          : <Lottie options={defaultOptions} height={'100%'} />
+          : <Lottie options={defaultOptions} />
         }
       </ImageContainer>
 

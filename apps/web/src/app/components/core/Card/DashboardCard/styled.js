@@ -9,7 +9,7 @@ export const MiniCard = styled(BaseCard)`
   height: 252px;
   width: 100%;
   display:grid;
-  grid-template-rows: min-content 1fr min-content;
+  grid-template-rows: 50px 152px 50px;
   background-color:${getColor('white')};
   border:1px solid ${getColor('stroke')};
   padding: 0px;
@@ -42,7 +42,9 @@ export const ImageContainer = styled.div`
   display: flex;
   justify-content: center;
   padding: 0px 15px;
-  max-height: 150px;
+  max-width:100%;
+  max-height:100%;
+  box-sizing:border-box;
 `
 
 export const Title = styled(Text)`
