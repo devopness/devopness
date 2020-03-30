@@ -31,13 +31,19 @@ export const Avatar = styled.div`
   border-radius:50%;
   height:23px;
   width:23px;
-  border: 2px solid ${getColor('stroke')};
-  background-color:#fdba62;
+  border: 1px solid ${getColor('avatarStroke')};
+  background-color: #fdba62;
   font-family:${getFont()};
   color: #323a51;
   font-size:12px;
   text-transform:uppercase;
+  cursor: pointer;
   
+  :hover {
+    background-color: black;
+    color: white;
+    border: 1px solid black
+  }
 `
 export const Initials = styled.p`
   margin:0px;
