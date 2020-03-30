@@ -62,10 +62,10 @@ const StepperContainer = () => {
 
   useEffect(() => {
     openedServer && setSkipStep()
-  }, [openedServer])
+  }, [openedServer, openedServerActions])
 
   const handleDialogClose = () => fetchServersByProjectId() && setIsClosed(false)
-  if (!isClosed) navigate(`/projects/${openedProject.id}`)
+  if (!isClosed) navigate(`/projects/${openedProject.id}/`)
   return (
     <StepManager
       withManager

@@ -1,6 +1,9 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { last } from 'lodash'
+import find from 'lodash/find'
+
+import { useServers } from 'app/redux/servers'
+
 import { useActions } from 'app/redux/actions'
 
 import { buildStyles } from 'react-circular-progressbar'
@@ -20,7 +23,8 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
   const percentage = (step && maxSteps) ? (step / maxSteps) * 100 : 0
 
   const { getFilteredActionsByResource } = useActions()
-  const openedServerActions = last(getFilteredActionsByResource('server'))
+  const { openedServer } = useServers()
+  const openedServerActions = find(getFilteredActionsByResource('server'), action => action.server_id === openedServer.id)
 
   return (
     <>
