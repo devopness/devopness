@@ -33,7 +33,7 @@ const columns = [
 ]
 
 const DeploymentsTable = (props) => {
-  const { servers, selectOpenedServer } = useServers()
+  const { servers } = useServers()
   const { openedProject } = useProjects()
   const serversData = servers && servers.data
 
@@ -54,22 +54,13 @@ const DeploymentsTable = (props) => {
 
   if (!data) return null
 
-  if (servers &&
-    servers.data &&
-    !(servers.data.length > 0) &&
-    !servers.loading &&
-    !location.pathname.includes('new')) {
-    navigate('new/')
-  }
-
   const isSetupCompleted = id => {
     const server = find(serversData, server => server.id === id)
     return server.status !== 'completed'
   }
 
   const onConfigureClick = (id) => {
-    selectOpenedServer(id)
-    navigate(`/projects/${openedProject.id}/servers/new`)
+    navigate(`/projects/${openedProject.id}/servers/new/${id}`)
   }
 
   return (
