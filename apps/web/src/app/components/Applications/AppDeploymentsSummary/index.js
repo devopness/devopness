@@ -8,6 +8,7 @@ import TableLayout from 'app/components/core/TableLayout'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 
 import HeaderControls from './HeaderControls'
+
 import {
   StatusButton,
   Button,
@@ -77,7 +78,8 @@ const DeploymentsTable = (props) => {
         modalIsVisible={deployDialogOpen}
         onConfirmClick={onDeploy}
       />
-      <TableLayout title='Last deployments' header={<HeaderControls setDeployDialog={setDeployDialog} />} >
+      <HeaderControls setDeployDialog={setDeployDialog} />
+      <TableLayout>
         <Table
           {...props}
           lastOnRight

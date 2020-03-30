@@ -114,7 +114,7 @@ const AppDeploymentProcess = () => {
 
   return currentStep
     ? (
-      <TableLayout header={null}>
+      <TableLayout >
         <DeploymentsHeader
           currentStatus={currentStatus}
           label={openedDeployment && openedDeployment.commit && openedDeployment.commit.repository}

@@ -1,9 +1,13 @@
 import React from 'react'
 
+import { navigate } from '@reach/router'
+import SubMenu from 'app/components/core/SubMenu'
 import { useNetwork } from 'app/redux/network'
 import TableLayout from 'app/components/core/TableLayout'
 
 import NetworkTable from './NetworkTable'
+
+import { Container } from './styled'
 
 const Network = () => {
   const { network, deleteNetworkRule } = useNetwork()
@@ -12,14 +16,27 @@ const Network = () => {
     deleteNetworkRule(id)
   }
 
-  return (
-    <div>
+  const menu = {
+    titles: ['All processes'],
+    buttons: [
       {
-        <TableLayout title='All Firewall Rules' buttonMessage='CREATE'>
-          <NetworkTable data={network.data} onDelete={onDeleteNetwork} />
-        </TableLayout>
+        label: 'Create',
+        onClick: () => navigate('new/')
       }
-    </div>
+    ]
+  }
+  return (
+    <>
+      <SubMenu menu={menu} />
+
+      <Container>
+        {
+          <TableLayout>
+            <NetworkTable data={network.data} onDelete={onDeleteNetwork} />
+          </TableLayout>
+        }
+      </Container>
+    </>
   )
 }
 

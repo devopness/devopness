@@ -1,25 +1,28 @@
 import React from 'react'
 
 import StepperNewProject from 'app/components/Projects/StepperNewProject'
-
+import SubMenu from 'app/components/core/SubMenu'
 import {
   ComponentContainer,
   GridContainer,
-  TitleContainer,
-  Title,
 } from './styled'
 
 const ProjectsPage = () => {
+  const menu = {
+    titles: [
+      'Project setup'
+    ]
+  }
   return (
-    <ComponentContainer>
-      <TitleContainer>
-        <Title>Project setup</Title>
-      </TitleContainer>
+    <>
+      <SubMenu menu={menu} />
+      <ComponentContainer>
 
-      <GridContainer>
-        <StepperNewProject />
-      </GridContainer>
-    </ComponentContainer>
+        <GridContainer>
+          <StepperNewProject />
+        </GridContainer>
+      </ComponentContainer>
+    </>
   )
 }
 

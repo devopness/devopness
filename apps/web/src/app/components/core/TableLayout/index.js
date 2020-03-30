@@ -5,23 +5,11 @@ import Button from 'app/components/core/Button'
 
 import {
   Container,
-  Title,
-  SummaryHeader,
 } from './styled'
 
 const TableLayout = ({ children, header, title }) => {
   return (
     <Container>
-      {
-        header &&
-        <SummaryHeader>
-          <Title>
-            {title}
-          </Title>
-          {header}
-        </SummaryHeader>
-      }
-
       {children}
     </Container>
   )

@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import Popover from '@material-ui/core/Popover'
 import PropTypes from 'prop-types'
 
-import CoreButton from 'app/components/core/Button'
+import SubMenu from 'app/components/core/SubMenu'
+
 import { Container, MenuContainer, MenuOption } from './styled'
 import { navigate } from '@reach/router'
 
@@ -18,52 +19,61 @@ const HeaderControls = ({ setDeployDialog }) => {
   const handleClose = () => {
     setAnchorEl(null)
   }
+
+  const menu = {
+    titles: ['Last Deployments'],
+    buttons: [
+      {
+        label: 'Edit App',
+        onClick: handleClick,
+        variant: 'icon'
+      },
+      {
+        label: 'Deploy',
+        onClick: () => setDeployDialog(true),
+      }
+    ]
+  }
+
   return (
-    <Container>
-      <CoreButton
-        variant='icon'
-        onClick={handleClick}
-        small
-      >
-        Edit App
-      </CoreButton>
-      <Popover
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        PaperProps={{
-          style: {
-            backgroundColor: '#0000',
-            boxShadow: 'none',
-          }
-        }}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'center',
-        }}
-      >
-        <MenuContainer>
+    <>
+      <SubMenu menu={menu} />
+      <Container>
 
-          <MenuOption
-            onClick={() => navigate('edit/')}
-            small
-          >
-            General Settings
-          </MenuOption>
-          <MenuOption
-            small
-            onClick={() => navigate('deploy-settings/')}
-          >
-            Deploy Settings
-          </MenuOption>
-        </MenuContainer>
-      </Popover>
+        <Popover
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          PaperProps={{
+            style: {
+              backgroundColor: '#0000',
+              boxShadow: 'none',
+            }
+          }}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'center',
+          }}
+        >
+          <MenuContainer>
 
-      <CoreButton onClick={() => setDeployDialog(true)} small >
-        Deploy
-      </CoreButton>
-    </Container>
+            <MenuOption
+              onClick={() => navigate('edit/')}
+              small
+            >
+              General Settings
+            </MenuOption>
+            <MenuOption
+              small
+              onClick={() => navigate('deploy-settings/')}
+            >
+              Deploy Settings
+            </MenuOption>
+          </MenuContainer>
+        </Popover>
+      </Container>
+    </>
   )
 }
 
