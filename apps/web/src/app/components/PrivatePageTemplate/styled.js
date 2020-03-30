@@ -4,20 +4,22 @@ import { getColor, getFont } from 'app/helpers/theme'
 
 export const GridContainer = styled.div`
   min-height: calc(100vh - 170px);
-  background: ${props => props.whiteBg ? getColor('white') : getColor('background')};
+  background: ${getColor('white')};
 `
-
+export const Header = styled.div`
+  position: sticky;
+  top: 0px;
+  z-index: 999;
+  background: ${getColor('white')};
+`
 export const MenuViewContainer = styled.div`
   display:flex ;
   flex-direction:column;
 `
 export const NavbarGrid = styled.div`
-  z-index: 999;
   align-items: center;
   border-bottom: 1px solid ${getColor('stroke')};
   padding: 0 2em;
-  position: sticky;
-  top: 0px;
   background-color: ${getColor('primary')};
 `
 
