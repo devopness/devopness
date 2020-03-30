@@ -41,7 +41,7 @@ export const initialState = {
   },
   servers: {
     data: null,
-    loading: false,
+    loading: true,
     error: null,
   }
 }
@@ -59,7 +59,9 @@ export default (state = initialState, action) => {
       return {
         ...state,
         servers: {
+          ...state.servers,
           data: action.payload,
+          loading: false,
         }
       }
     case FETCH_SERVERS_BY_PROJECT_ID:
