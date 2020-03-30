@@ -39,6 +39,7 @@ const theme = {
     stroke: '#dfe6ff',
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
+    avatarStroke: '#ff8700',
 
     counterColors: [
       '#786efd',
