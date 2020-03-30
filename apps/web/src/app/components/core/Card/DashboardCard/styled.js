@@ -42,6 +42,7 @@ export const ImageContainer = styled.div`
   display: flex;
   justify-content: center;
   padding: 0px 15px;
+  max-height: 150px;
 `
 
 export const Title = styled(Text)`

@@ -2,9 +2,10 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import { get } from 'lodash'
+import Lottie from 'react-lottie'
+import * as animationData from 'assets/images/test.json'
 
 import CircleCounter from 'app/components/core/CircleCounter'
-
 import {
   MiniCard,
   TitleContainer,
@@ -18,6 +19,17 @@ import {
 } from './styled'
 
 const DashboardCard = ({ data, ...restProps }) => {
+  console.log(data)
+  const value = false
+  const defaultOptions = {
+    loop: true,
+    autoplay: true,
+    animationData: animationData,
+    rendererSettings: {
+      preserveAspectRatio: 'xMidYMid slice'
+    }
+  }
+
   return (
     <MiniCard>
 
@@ -28,7 +40,10 @@ const DashboardCard = ({ data, ...restProps }) => {
       </TitleContainer>
 
       <ImageContainer>
-        <CircleCounter data={data} {...restProps} />
+        {value
+          ? <CircleCounter data={data} {...restProps} />
+          : <Lottie options={defaultOptions} height={'100%'} />
+        }
       </ImageContainer>
 
       <ActionContainer>
@@ -56,7 +71,7 @@ DashboardCard.propTypes = {
   data: PropTypes.shape({
     label: PropTypes.string.isRequired,
     counterTypes: PropTypes.array.isRequired
-  }).isRequired,
+  }),
 }
 
 export default DashboardCard
