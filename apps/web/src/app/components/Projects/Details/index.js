@@ -9,12 +9,12 @@ import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
 
+import SubMenu from 'app/components/core/SubMenu'
 import Card from 'app/components/core/Card'
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsZeroSate from './DeploymentsNoState'
 
 import editProject from 'assets/images/edit_project_black.svg'
-
 import {
   ComponentContainer,
   GridContainer,
@@ -23,9 +23,7 @@ import {
   Title,
   TitleContainer,
   GridItem,
-  SummaryHeader,
   Section,
-  Button,
 } from './styled'
 
 const ProjectSummary = () => {
@@ -157,26 +155,23 @@ const ProjectSummary = () => {
       fetchApplications(openedProject.id)
   }, [openedProject.id])
 
+  const menu = {
+    titles: [
+      'Summary'
+    ],
+    buttons: [
+      {
+        label: 'Edit Project',
+        icon: <img src={editProject} />,
+        variant: 'icon'
+
+      }
+    ]
+  }
   return (
     <ComponentContainer>
+      <SubMenu menu={menu} />
       <Section>
-
-        <TitleContainer>
-
-          <SummaryHeader>
-            <Title>
-              Summary
-            </Title>
-            <Button
-              icon={<img src={editProject} />}
-              variant='icon'
-              small
-            >
-              Edit Project
-            </Button>
-          </SummaryHeader>
-        </TitleContainer>
-
         <GridContainer>
           {
             schema.map((cardData, index) => (

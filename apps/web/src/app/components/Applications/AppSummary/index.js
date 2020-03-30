@@ -16,6 +16,7 @@ import {
   Button,
   ActionsControl,
 } from './styled'
+import SubMenu from 'app/components/core/SubMenu/index'
 
 const columns = [
   { id: 'name', name: 'Name' },
@@ -80,7 +81,13 @@ const AppSummary = (props) => {
   }
 
   if (!data) return null
-
+  const menu = {
+    titles: ['All Applications'],
+    buttons: [{
+      label: 'Create',
+      onClick: () => navigate('new/')
+    }]
+  }
   return (
     <>
       <DeleteDialog
@@ -96,8 +103,8 @@ const AppSummary = (props) => {
         modalIsVisible={deployDialogOpen}
         onConfirmClick={onDeploy}
       />
-
-      <TableLayout title='All Applications' buttonMessage='CREATE'>
+      <SubMenu menu={menu} />
+      <TableLayout>
         <Table
           {...props}
           lastOnRight
