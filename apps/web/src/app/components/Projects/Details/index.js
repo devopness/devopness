@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
@@ -32,9 +32,11 @@ const ProjectSummary = () => {
   const { network } = useNetwork()
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
-  const { openedProject } = useProjects()
+  const { openedProject, loading } = useProjects()
   const { projectDeployments } = useDeployments()
   const { fetchApplications, applications } = useApplications()
+
+  const [isLoading, setIsLoading] = useState(true)
 
   const zeroState = !(
     projectDeployments &&
@@ -168,6 +170,13 @@ const ProjectSummary = () => {
       }
     ]
   }
+  useEffect(() => {
+    const debouncer = setTimeout(() => {
+      setIsLoading(loading.project)
+    }, 500)
+    return () => { clearTimeout(debouncer) }
+  }, [loading])
+
   return (
     <ComponentContainer>
       <SubMenu menu={menu} />
@@ -176,7 +185,7 @@ const ProjectSummary = () => {
           {
             schema.map((cardData, index) => (
               <GridItem key={cardData.label + index}>
-                <Card variant={'dashboardCard'} data={cardData} />
+                <Card variant={'dashboardCard'} data={!isLoading && cardData} />
               </GridItem>
             ))
           }

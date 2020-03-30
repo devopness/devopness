@@ -3,8 +3,6 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
 import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
-import Loader from 'app/components/core/Loader'
-import { useLoading } from 'app/hooks/loading'
 
 import { useAuth } from 'app/redux/auth'
 import { useProviders } from 'app/redux/providers'
@@ -50,8 +48,6 @@ const PrivatePage = ({
     if (!isLogged) { navigate(authPath) }
   }
 
-  const { loading } = useLoading()
-
   useEffect(() => {
     handleRedirect()
     getInitialResources()
@@ -77,7 +73,6 @@ const PrivatePage = ({
 
   return (
     <>
-      {loading && <Loader />}
       <PrivatePageTemplate {...restProps} >
         {children}
       </PrivatePageTemplate>
