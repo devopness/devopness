@@ -27,17 +27,16 @@ const Form = (props) => {
   useEffect(() => {
     openedProject && openedProject.isNameValid && props.nextStep()
   }, [openedProject])
-  console.log(errors)
+
   return (
     <FormDisplay className={props.className}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           name='name'
           label='Project Name'
+          error={errors?.name}
           placeholder='Your project'
           variant='outlined'
-          errorMessage={errors && errors.name && errors.name.message}
-          hasError={Boolean(errors && errors.name)}
           inputref={register({ required: true })}
         />
 

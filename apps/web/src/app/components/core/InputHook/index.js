@@ -1,30 +1,30 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import get from 'lodash/get'
 
-import { Container } from './styled'
+import { defaultErrorMessages } from 'app/helpers/forms'
+
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
-const Input = ({ className, label, hasError, inputref, errorMessage, ...restProps }) => {
-  console.log(hasError, errorMessage)
-  return (
-    <Container className={className} hasError={hasError}>
-      {label && <label>{label}</label>}
-      <input type='text' {...restProps} ref={inputref} />
-      {hasError &&
+import { Container } from './styled'
+
+const Input = ({ className, label, inputref, error, ...restProps }) => (
+  <Container className={className} hasError={Boolean(error)}>
+    {label && <label>{label}</label>}
+    <input type='text' {...restProps} ref={inputref} />
+    {Boolean(error) &&
       <ErrorMessageComponent name={restProps.name}>
-        {errorMessage}
+        {get(defaultErrorMessages, error.type, '')}
       </ErrorMessageComponent>
-      }
-    </Container>
-  )
-}
+    }
+  </Container>
+)
 
 Input.propTypes = {
   label: PropTypes.string,
-  hasError: PropTypes.bool,
   className: PropTypes.string,
   inputref: PropTypes.func,
-  errorMessage: PropTypes.string,
+  error: PropTypes.object,
 }
 
 export default Input
