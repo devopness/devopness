@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { Link } from '@reach/router'
+import { navigate } from '@reach/router'
+
+import { useProjects } from 'app/redux/projects'
 
 import {
   Step,
@@ -15,17 +17,23 @@ import {
 } from '../styled'
 
 const ConfirmLogo = (props) => {
+  const { successResponse, setRequestSuccess } = useProjects()
   const handleBack = () => {
     props.resetImage()
     props.previousStep()
   }
-
   const subtext = `
     If the logo upload was a success please click on CONFIRM, 
     if you want to use another logo you can also go BACK.`
 
-  return (
+  useEffect(() => {
+    if (successResponse) {
+      setRequestSuccess(null)
+      navigate('/projects')
+    }
+  }, [successResponse])
 
+  return (
     <Step StepItem={LogoStepItem} {...props} >
       <Header variant='h4'>
         Confirm your project logo
@@ -45,9 +53,7 @@ const ConfirmLogo = (props) => {
             Back
           </Button>
 
-          <Link to={`/projects`}>
-            <Button onClick={props.handleImageConfirm}>Confirm</Button>
-          </Link>
+          <Button onClick={props.handleImageConfirm}>Confirm</Button>
         </ControlsContainer>
       </ContentContainer>
 
