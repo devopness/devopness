@@ -22,7 +22,7 @@ import {
 const Form = (props) => {
   const { addSSHKeys, sshKeys } = useSSHKeys()
   const { openedProject } = useProjects()
-  const { register, handleSubmit } = useForm()
+  const { register, handleSubmit, errors } = useForm()
   const { success } = sshKeys
 
   const onSubmit = data => {
@@ -49,6 +49,7 @@ const Form = (props) => {
           placeholder='Ex: MacBook'
           type='text'
           variant='outlined'
+          error={errors?.name}
           inputref={register({ required: true })}
         />
 

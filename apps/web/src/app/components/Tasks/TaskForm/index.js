@@ -24,7 +24,7 @@ import {
 const TaskForm = (props) => {
   const { notifyWarning } = useNotifications()
   const [userOptions, setUserOptions] = useState(undefined)
-  const { register, handleSubmit, control } = useForm()
+  const { register, handleSubmit, control, errors } = useForm()
 
   const { openedProject } = useProjects()
   const { addTasks, resetTasksError, tasks } = useTasks()
@@ -111,6 +111,7 @@ const TaskForm = (props) => {
           label='Command'
           variant='outlined'
           placeholder='echo devopness rocks! '
+          error={errors?.command}
           inputref={register({ required: true })}
         />
 

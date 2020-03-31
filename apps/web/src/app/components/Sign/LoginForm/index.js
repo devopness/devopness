@@ -32,7 +32,7 @@ const LoginForm = () => {
             label='Email Address'
             autoComplete='email'
             placeholder='name@project.com'
-            hasError={errors.email}
+            error={errors?.email}
             inputref={register({ required: true })}
           />
 
@@ -42,7 +42,7 @@ const LoginForm = () => {
             label='Password'
             placeholder='+5 characters'
             autoComplete='current-password'
-            hasError={errors.password}
+            error={errors?.password}
             inputref={register({ required: true })}
           />
 
