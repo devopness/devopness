@@ -18,7 +18,7 @@ const EmptyProjectCard = () => {
 
       <TitleContainer>
         <Title>
-          Sem Titulo
+          New project
         </Title>
       </TitleContainer>
     </>
