@@ -6,7 +6,8 @@ import Component from './component'
 
 export default styled(Component)`
   margin-right: 3%;
-
+  padding-top: 42px;
+  
   @media (max-width: 960px) {
     margin-left: 3%;
   }
