@@ -44,16 +44,6 @@ const ProjectSummary = () => {
     projectDeployments.data.length
   )
 
-  const getServerCounterTypes = () => {
-    const listLength = servers && servers.data && servers.data.length
-    return listLength
-      ? [{
-        label: 'Self Hosted',
-        count: servers.data.length
-      }]
-      : []
-  }
-
   const getApplicationsCounter = () => {
     const frameworkCounter = {}
 
@@ -76,29 +66,11 @@ const ProjectSummary = () => {
     return appCounter
   }
 
-  const getTasksCounter = () =>
-    tasks &&
-      tasks.data &&
-      tasks.data.length > 0
-      ? [{ label: 'Tasks', count: tasks.data.length }] : []
-
-  const getSshKeysCounter = () =>
-    sshKeys &&
-      sshKeys.data &&
-      sshKeys.data.length > 0
-      ? [{ label: 'SSH Keys', count: sshKeys.data.length }] : []
-
-  const getProcessesCounter = () =>
-    processes &&
-      processes.data &&
-      processes.data.length > 0
-      ? [{ label: 'Background Processes', count: processes.data.length }] : []
-
-  const getNetworkCounter = () =>
-    network &&
-      network.data &&
-      network.data.length > 0
-      ? [{ label: 'Rules', count: network.data.length }] : []
+  const getCounter = (model, label) => {
+    return model?.data && model.data.length
+      ? [{ label: label, count: model.data.length }]
+      : []
+  }
 
   const schema = [
     {
@@ -106,7 +78,7 @@ const ProjectSummary = () => {
       label: 'server',
       pathRight: `servers/`,
       pathLeft: `servers/new/`,
-      counterTypes: getServerCounterTypes()
+      counterTypes: getCounter(servers, 'Self Hosted')
     },
     {
       type: 'Apps',
@@ -125,28 +97,28 @@ const ProjectSummary = () => {
       label: 'SSH Keys',
       pathRight: `ssh-keys/`,
       pathLeft: `ssh-keys/new/`,
-      counterTypes: getSshKeysCounter()
+      counterTypes: getCounter(sshKeys, 'SSH Keys')
     },
     {
       type: 'Tasks',
       label: 'Tasks',
       pathRight: `tasks/`,
       pathLeft: `tasks/new/`,
-      counterTypes: getTasksCounter()
+      counterTypes: getCounter(tasks, 'Tasks')
     },
     {
       type: 'Daemons',
       label: 'Background process',
       pathRight: `processes/`,
       pathLeft: `processes/new/`,
-      counterTypes: getProcessesCounter()
+      counterTypes: getCounter(processes, 'Background Processes')
     },
     {
       type: 'Rules',
       label: 'Network / Rede',
       pathRight: `network/`,
       pathLeft: `network/new/`,
-      counterTypes: getNetworkCounter()
+      counterTypes: getCounter(network, 'Rules')
     },
   ]
 
@@ -177,6 +149,10 @@ const ProjectSummary = () => {
     return () => { clearTimeout(debouncer) }
   }, [loading])
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <ComponentContainer>
       <SubMenu menu={menu} />
@@ -185,7 +161,7 @@ const ProjectSummary = () => {
           {
             schema.map((cardData, index) => (
               <GridItem key={cardData.label + index}>
-                <Card variant={'dashboardCard'} data={!isLoading && cardData} />
+                <Card variant={'dashboardCard'} data={cardData} isLoading={isLoading} />
               </GridItem>
             ))
           }

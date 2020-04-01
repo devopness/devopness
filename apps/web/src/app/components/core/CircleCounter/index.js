@@ -11,7 +11,6 @@ import {
 
 const CircleCounter = ({ data, small }) => {
   const { type, counterTypes } = data
-
   return (
     <Container >
       <Circle data={counterTypes} small={small} title={type} />

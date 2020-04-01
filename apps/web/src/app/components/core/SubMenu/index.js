@@ -13,7 +13,7 @@ const SubMenu = ({ menu }) => {
           {
             menu.titles
               .map(title =>
-                <Title>
+                <Title key={title}>
                   {title}
                 </Title>
               )
@@ -28,6 +28,7 @@ const SubMenu = ({ menu }) => {
             menu.buttons
               .map(button =>
                 <Button
+                  key={button?.label}
                   variant={button.variant}
                   onClick={button.onClick}
                   icon={button.icon}
