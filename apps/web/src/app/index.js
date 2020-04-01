@@ -1,17 +1,20 @@
 import 'babel-polyfill'
 import 'typeface-roboto'
+
 import React from 'react'
 import ReactDOM from 'react-dom'
+import WebFont from 'webfontloader'
 import { Provider } from 'react-redux'
-import { ThemeProvider } from 'styled-components'
 import { SnackbarProvider } from 'notistack'
-import theme from 'app/helpers/theme'
-import Router from 'app/components/Router'
-import { preloadVideos } from 'app/helpers/preload'
+import { ThemeProvider } from 'styled-components'
+import ReactBreakpoints from 'react-breakpoints'
+
 import { generateStore } from 'app/redux/store'
 
-import WebFont from 'webfontloader'
-import ReactBreakpoints from 'react-breakpoints'
+import theme from 'app/helpers/theme'
+import { preloadVideos } from 'app/helpers/preload'
+
+import Router from 'app/components/Router'
 
 const store = generateStore()
 

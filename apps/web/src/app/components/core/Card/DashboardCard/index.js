@@ -18,7 +18,7 @@ import {
   Link,
 } from './styled'
 
-const DashboardCard = ({ data, ...restProps }) => {
+const DashboardCard = ({ data, isLoading, ...restProps }) => {
   const defaultOptions = {
     loop: true,
     autoplay: true,
@@ -27,7 +27,6 @@ const DashboardCard = ({ data, ...restProps }) => {
       preserveAspectRatio: 'xMidYMid meet'
     }
   }
-
   return (
     <MiniCard>
 
@@ -38,9 +37,13 @@ const DashboardCard = ({ data, ...restProps }) => {
       </TitleContainer>
 
       <ImageContainer>
-        {data
+        {!isLoading
           ? <CircleCounter data={data} {...restProps} />
-          : <Lottie options={defaultOptions} />
+          : <Lottie
+            options={defaultOptions}
+            style={{ height: '100px', width: '100px' }}
+            isClickToPauseDisabled
+          />
         }
       </ImageContainer>
 
@@ -68,8 +71,9 @@ const DashboardCard = ({ data, ...restProps }) => {
 DashboardCard.propTypes = {
   data: PropTypes.shape({
     label: PropTypes.string.isRequired,
-    counterTypes: PropTypes.array.isRequired
+    counterTypes: PropTypes.array
   }),
+  isLoading: PropTypes.bool,
 }
 
 export default DashboardCard

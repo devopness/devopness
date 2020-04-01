@@ -22,6 +22,7 @@ const ProjectsPage = () => {
 
   useEffect(() => {
     resetCurrentProject()
+    window.scrollTo(0, 0)
   }, [])
 
   useEffect(() => {
