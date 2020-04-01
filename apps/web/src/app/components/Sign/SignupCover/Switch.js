@@ -9,7 +9,7 @@ import 'animate.css/animate.min.css'
 const Switch = ({ className }) => {
   return (
     <div className={className}>
-      <video autoPlay loop muted playsinline >
+      <video autoPlay loop muted >
         <source src={videoSignUp} type='video/mp4' />
       </video>
     </div>
