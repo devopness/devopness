@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
+import { useNotifications } from 'app/hooks/notification'
 
 import {
   Step,
@@ -17,7 +18,9 @@ import {
 } from '../styled'
 
 const ConfirmLogo = (props) => {
+  const { notifySuccess } = useNotifications()
   const { successResponse, setRequestSuccess } = useProjects()
+
   const handleBack = () => {
     props.resetImage()
     props.previousStep()
@@ -28,6 +31,7 @@ const ConfirmLogo = (props) => {
 
   useEffect(() => {
     if (successResponse) {
+      notifySuccess(successResponse)
       setRequestSuccess(null)
       navigate('/projects')
     }

@@ -159,7 +159,7 @@ export default (state = initialState, action) => {
           isNameValid: true
         },
         projectsList: upsertListItem(action.payload, state),
-        successResponse: action.payload.image_url ? 'Project succefully created' : null
+        successResponse: action.payload?.name ? null : 'Project succefully created'
       }
 
     case RESET_PROJECTS:
