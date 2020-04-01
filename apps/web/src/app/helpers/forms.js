@@ -36,3 +36,7 @@ export const parseFetchErrors = error => {
 export const hasError = ({ touched, errors }, name) => (
   Boolean(touched[name] && errors[name])
 )
+
+export const defaultErrorMessages = {
+  required: 'This field is required',
+}

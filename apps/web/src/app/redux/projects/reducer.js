@@ -11,6 +11,7 @@ import {
   FETCH_PROJECT_ERROR,
   FETCH_PROJECTS_LIST_DONE,
   SET_ERRORS,
+  SET_SUCCESS,
   RESET_PROJECTS,
   RESET_CURRENT_PROJECT,
 } from './constants'
@@ -37,6 +38,7 @@ export const initialState = {
     project: false,
   },
   errorResponse: null,
+  successResponse: null,
 }
 
 const upsertListItem = (item, state) => {
@@ -126,6 +128,12 @@ export default (state = initialState, action) => {
         },
       }
 
+    case SET_SUCCESS:
+      return {
+        ...state,
+        successResponse: action.payload,
+      }
+
     case CHANGE_CURRENT_PROJECT:
       return {
         ...state,
@@ -151,6 +159,7 @@ export default (state = initialState, action) => {
           isNameValid: true
         },
         projectsList: upsertListItem(action.payload, state),
+        successResponse: action.payload?.name ? null : 'Project succefully created'
       }
 
     case RESET_PROJECTS:

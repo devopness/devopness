@@ -21,7 +21,7 @@ import {
 const NetworkForm = (props) => {
   const { openedProject } = useProjects()
   const { notifyWarning } = useNotifications()
-  const { register, handleSubmit } = useForm()
+  const { register, handleSubmit, errors } = useForm()
   const {
     addNetworkRule,
     fetchNetworkRulesByProjectId,
@@ -72,6 +72,7 @@ const NetworkForm = (props) => {
           name='name'
           label='Name'
           placeholder='ReactPHP'
+          error={errors?.name}
           inputref={register({ required: true })}
         />
 
@@ -81,6 +82,7 @@ const NetworkForm = (props) => {
           name='port'
           label='Port'
           placeholder='8080'
+          error={errors?.port}
           inputref={register({ required: true })}
         />
 
@@ -90,6 +92,7 @@ const NetworkForm = (props) => {
           name='ip'
           label='From IP Address (Optional)'
           placeholder='123.12.12.1'
+          error={errors?.ip}
           inputref={register()}
         />
 

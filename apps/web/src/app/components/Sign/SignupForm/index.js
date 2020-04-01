@@ -45,7 +45,7 @@ const SignupForm = () => {
             label='Email Address'
             autoComplete='email'
             placeholder='name@project.com'
-            hasError={errors.email}
+            error={errors?.email}
             inputref={register({ required: true })}
           />
 
@@ -55,7 +55,7 @@ const SignupForm = () => {
             label='Password'
             placeholder='+5 characters'
             autoComplete='current-password'
-            hasError={errors.password}
+            error={errors?.email}
             inputref={register({ required: true })}
           />
 

@@ -29,7 +29,7 @@ import {
 const ProcessesForm = (props) => {
   const { openedProject } = useProjects()
   const [userOptions, setUserOptions] = useState([])
-  const { register, handleSubmit, control } = useForm()
+  const { register, handleSubmit, control, errors } = useForm()
   const [numberSelectValue, setNumberSelectValue] = useState(1)
   const { addProcess, processes, resetProcessesError } = useProcesses()
   const { notifyWarning } = useNotifications()
@@ -94,6 +94,7 @@ const ProcessesForm = (props) => {
           label='Process Name'
           variant='outlined'
           placeholder='Name your process'
+          error={errors?.name}
           inputref={register({ required: true })}
 
         />
@@ -104,6 +105,7 @@ const ProcessesForm = (props) => {
           name='command'
           label='Command'
           placeholder='php artisan horizon'
+          error={errors?.command}
           inputref={register({ required: true })}
         />
 
@@ -121,6 +123,7 @@ const ProcessesForm = (props) => {
           name='directory'
           label='Directory'
           placeholder='/app'
+          error={errors?.directory}
           inputref={register({ required: true })}
         />
 

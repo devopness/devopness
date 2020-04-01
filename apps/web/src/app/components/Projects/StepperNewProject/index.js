@@ -36,7 +36,7 @@ const StepperNewProject = (props) => {
   }
 
   const handleImageSubmit = data => changeCurrentProject({ logo_image: data })
-  const resetImage = () => changeCurrentProject({ logo_image: imagePlaceholder })
+  const resetImage = () => changeCurrentProject({ logo_image: null })
   const handleImageConfirm = () => {
     upsertProject({
       ...openedProject,

@@ -1,49 +1,46 @@
 import React, { useEffect } from 'react'
-import pick from 'lodash/pick'
-import { withFormik } from 'formik'
+import PropTypes from 'prop-types'
+import { useForm } from 'react-hook-form'
 
-import Input from 'app/components/core/Input'
+import { useProjects } from 'app/redux/projects'
+import Input from 'app/components/core/InputHook'
 
-import { useWrappers } from 'app/helpers/redux'
-import {
-  isSubmitDisabled,
-  defaultFormikProps,
-} from 'app/helpers/forms'
-
-import { validationSchema, formFields } from './constants'
 import { Button, FormDisplay } from '../styled'
 
-const DATA_KEY = 'name'
-
-const mapPropsToValues = ({ data }) =>
-  pick({
-    ...formFields,
-    ...data[DATA_KEY],
-  }, Object.keys(formFields))
-
-const onSubmit = async (values, { props }) => {
-  props.addData(values)
-}
-
 const Form = (props) => {
-  const { handleSubmit, className } = props
+  const { register, handleSubmit, errors } = useForm()
+  const { upsertProject, changeCurrentProject, openedProject } = useProjects()
+
+  const addData = newData => {
+    changeCurrentProject({
+      ...newData,
+      logo_image: null,
+      logo_url: null,
+    })
+    upsertProject({ ...newData })
+  }
+
+  const onSubmit = (values) => {
+    addData(values)
+  }
 
   useEffect(() => {
-    props.data.isNameValid &&
-    props.nextStep()
-  }, [props.data.isNameValid])
+    openedProject && openedProject.isNameValid && props.nextStep()
+  }, [openedProject])
 
   return (
-    <FormDisplay className={className}>
-      <form onSubmit={handleSubmit}>
+    <FormDisplay className={props.className}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           name='name'
           label='Project Name'
+          error={errors?.name}
           placeholder='Your project'
-          hasError={props.errorResponse}
+          variant='outlined'
+          inputref={register({ required: true })}
         />
 
-        <Button fullWidth type='submit' disabled={isSubmitDisabled(props)}>
+        <Button fullWidth type='submit'>
           Next
         </Button>
       </form>
@@ -52,14 +49,8 @@ const Form = (props) => {
 }
 
 Form.propTypes = {
-  ...defaultFormikProps,
+  nextStep: PropTypes.func.isRequired,
+  className: PropTypes.string,
 }
 
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    handleSubmit: onSubmit,
-    validationSchema,
-    mapPropsToValues,
-  })
-)(Form)
+export default Form
