@@ -39,7 +39,11 @@ const DashboardCard = ({ data, isLoading, ...restProps }) => {
       <ImageContainer>
         {!isLoading
           ? <CircleCounter data={data} {...restProps} />
-          : <Lottie options={defaultOptions} isClickToPauseDisabled />
+          : <Lottie
+            options={defaultOptions}
+            style={{ height: '100px', width: '100px' }}
+            isClickToPauseDisabled
+          />
         }
       </ImageContainer>
 
