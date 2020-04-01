@@ -32,7 +32,7 @@ export const GridContainer = styled.div`
   display: grid;
   width: 100%;
   padding-top: 1em;
-  grid-template-columns: repeat(auto-fit , minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit , 250px);
   grid-auto-rows: 252px;
   grid-gap: 30px ;
   padding-top:42px;
