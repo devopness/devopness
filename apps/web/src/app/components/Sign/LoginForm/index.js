@@ -1,22 +1,29 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
-import Button from 'app/components/core/Button'
+import { useNotifications } from 'app/hooks/notification'
+import { useAuth } from 'app/redux/auth'
+
 // TODO: Change to Input
 import Input from 'app/components/core/InputHook'
+import Button from 'app/components/core/Button'
 import Link from 'app/components/core/Link'
-
-import { useAuth } from 'app/redux/auth'
 
 import { Container, Header } from './styled'
 
 const LoginForm = () => {
-  const { login } = useAuth()
+  const { login, setRequestErrors, errorResponse } = useAuth()
+  const { notifyWarning } = useNotifications()
   const { register, handleSubmit, errors } = useForm()
 
   const onSubmit = data => {
     login(data)
   }
+
+  useEffect(() => {
+    errorResponse && notifyWarning(errorResponse?.message)
+    setRequestErrors(null)
+  }, [errorResponse])
 
   return (
     <Container>
