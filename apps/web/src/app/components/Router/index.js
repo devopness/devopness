@@ -1,7 +1,9 @@
-import { useAuth } from 'app/redux/auth'
-
 import React, { useMemo, Suspense } from 'react'
 import { Router as ReachRouter, navigate } from '@reach/router'
+
+import { useAuth } from 'app/redux/auth'
+
+import Loader from 'app/components/core/Loader'
 
 // INFO Route Wrappers
 import BaseWrapper from './wrappers/Base'
@@ -10,12 +12,9 @@ import ApplicationWrapper from './wrappers/ApplicationWrapper'
 import DeploymentWrapper from './wrappers/DeploymentWrapper'
 
 // INFO Routes
-
 import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
-import Loader from 'app/components/core/Loader'
-
 import Profile from 'app/pages/Profile'
 import Applications from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
@@ -50,7 +49,6 @@ const Router = () => {
   }
 
   return (
-
     <Suspense fallback={<Loader />}>
       <ReachRouter>
 
