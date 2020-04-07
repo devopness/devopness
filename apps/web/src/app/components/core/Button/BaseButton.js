@@ -14,7 +14,7 @@ const Button = styled.button`
   border: none;
   font-family: ${getFont('robotoDefault')};
   cursor: pointer;
-  min-width: ${props => !props.small ? 168 : 80}px;
+  min-width:160px;
 
   ${mediaQueryUpTo('xLarge', `min-width: 160px;`)}
 
