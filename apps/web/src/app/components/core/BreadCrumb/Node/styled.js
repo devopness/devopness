@@ -1,10 +1,10 @@
 import styled from 'styled-components'
 
 import CoreText from 'app/components/core/Text'
-import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
+import { getColor } from 'app/helpers/theme'
 
 export const IconContainer = styled.div`
-  padding-left:10px;
+  padding-right:10px;
 `
 
 export const NodeIcon = styled.div`
@@ -25,16 +25,6 @@ export const NodeContent = styled.div`
   display:flex;
   align-items:center;
   width:max-content;
-  transform:translateX(42px);
-  padding-right:30px;
-
-  ${mediaQueryUpTo('medium',
-    `
-      padding-left:20px;
-      min-width:calc(100% + 30px);
-      max-width:calc(100% + 30px);
-    `
-  )}
 `
 
 export const Container = styled.div`
@@ -45,6 +35,19 @@ export const Container = styled.div`
   justify-items: end;
   align-items: center;
   background-color: ${getColor('white')};
+
+  > div{
+    &:first-child{
+      padding-left:60px;
+    }
+  }
+
+  &:first-child{
+    div{
+      padding-left:30px;
+    }
+  }
+
   &:hover{
     background-color: ${getColor('background')};
       &:after{
@@ -57,11 +60,12 @@ export const Container = styled.div`
   &:before{
     content: ' ';
     width: 100%;
-    height: 2px;
+    height: 1px;
     position: absolute;
     bottom: -1px;
-    background: ${getColor('white')} ;
-    display: ${props => props.last ? 'block' : 'none'}
+    left:3px;
+    background: ${props => !props.last ? getColor('stroke') : getColor('white')}
+    
   }
   &:after{
     z-index: ${props => props.z + 1};
@@ -77,17 +81,14 @@ export const Container = styled.div`
     border-bottom: 0px;
     border-left: 0px;
     background-color: ${getColor('white')};
-
   }
+  
 `
 
 export const Text = styled(CoreText)`
-  height: 27px;
-  
   &&{
     white-space: nowrap;
     overflow: hidden;
-    /* max-width:20ch; */
     text-overflow: ellipsis;
     font-weight: bold;
     font-size: 14px;

@@ -2,12 +2,16 @@ import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
+import ellipses from 'assets/images/ellipeses.png'
+import hoverEllipses from 'assets/images/ellipeses_hover.png'
+
 import {
   Container,
   NodeContent,
   Text,
   Popover,
   Item,
+  Background,
 } from './styled'
 
 const Node = ({ node, list, total, index, link }) => {
@@ -23,7 +27,9 @@ const Node = ({ node, list, total, index, link }) => {
       key={node.label + index}
       onClick={handleClick}
     >
+      <Background open={open} />
       <Popover open={open}>
+
         {list.map((item) => {
           return (
             <Item onClick={() => navigate(item.link)}>
@@ -32,11 +38,14 @@ const Node = ({ node, list, total, index, link }) => {
 
           )
         })}
+
       </Popover>
-      <NodeContent z={total - index} >
-        <Text>
-          {node.label}
-        </Text>
+      <NodeContent z={total - index}
+      >
+        {
+          !open
+            ? <img src={ellipses} />
+            : <img src={hoverEllipses} />}
       </NodeContent>
 
     </Container>

@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 import CoreText from 'app/components/core/Text'
-import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
+import { getColor } from 'app/helpers/theme'
 
 export const Item = styled.div`
   display:flex;
@@ -20,6 +20,15 @@ export const Item = styled.div`
     background-color:${getColor('background')}
   }
 `
+export const Background = styled.div`
+  cursor: default;
+  position:fixed;
+  top:0px;
+  left:0px;
+  height:100vh;
+  width:100vw;
+  display: ${props => !props.open && 'none'};
+`
 export const Popover = styled.div`
   border-radius:8px;
   position: absolute;
@@ -27,7 +36,7 @@ export const Popover = styled.div`
   display: ${props => !props.open && 'none'};
   width:220px;
   top:100%;
-  left:50%;
+  left:0%;
   background-color:${getColor('white')};
   box-shadow: 0 0 30px 0px rgba(0,0,0,0.15);
   border-radius:8px;
@@ -41,14 +50,8 @@ export const NodeContent = styled.div`
   width:max-content;
   transform:translateX(42px);
   padding-right:30px;
+  padding-left:20px;
 
-  ${mediaQueryUpTo('medium',
-    `
-      padding-left:20px;
-      min-width:calc(100% + 30px);
-      max-width:calc(100% + 30px);
-    `
-  )}
 `
 
 export const Container = styled.div`
@@ -64,18 +67,16 @@ export const Container = styled.div`
       &:after{
         background-color: ${getColor('background')};
       }
-  &:before{
-    background: ${getColor('background')};
-  }
+
   }
   &:before{
     content: ' ';
     width: 100%;
-    height: 2px;
+    height: 1px;
     position: absolute;
     bottom: -1px;
-    background: ${getColor('white')} ;
-    display: ${props => props.last ? 'block' : 'none'}
+    background: ${getColor('stroke')} ;
+    display:block;
   }
   &:after{
     z-index: ${props => props.z + 1};

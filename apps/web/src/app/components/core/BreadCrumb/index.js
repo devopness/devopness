@@ -33,14 +33,14 @@ const BreadCrumbs = () => {
               key={node.label + index}
               node={node}
               list={node.list}
-              total={pathList.length}
+              total={buildPaths().length}
               index={index}
             />
           ) : (
             <Node
               key={node.label + index}
               link={node.link}
-              total={pathList.length}
+              total={buildPaths().length}
               node={node}
               index={index}
             />
