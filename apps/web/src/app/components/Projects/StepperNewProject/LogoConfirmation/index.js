@@ -33,7 +33,7 @@ const ConfirmLogo = (props) => {
     if (successResponse) {
       notifySuccess(successResponse)
       setRequestSuccess(null)
-      navigate('/projects')
+      navigate('/projects/')
     }
   }, [successResponse])
 

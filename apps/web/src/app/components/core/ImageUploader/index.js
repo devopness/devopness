@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
-import { Link } from '@reach/router'
+import { navigate } from '@reach/router'
 
 import { useNotifications } from 'app/hooks/notification'
 
@@ -33,7 +33,7 @@ const validateImageDim = (file, dim = 512) =>
     img.src = URL.createObjectURL(file)
   })
 
-const ImageUploader = ({ maxSize, onChange, value }) => {
+const ImageUploader = ({ maxSize, onChange, value, editMode }) => {
   const { notifyWarning, notifySuccess } = useNotifications()
   const inputRef = useRef()
   const warningMessage = `
@@ -60,6 +60,11 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
       inputRef.current &&
       inputRef.current.click()
   }
+  const handleCancel = () => {
+    editMode
+      ? window.location.reload()
+      : navigate('/projects')
+  }
 
   return (
     <Container>
@@ -80,9 +85,9 @@ const ImageUploader = ({ maxSize, onChange, value }) => {
         </Text>
 
         <ControlsContainer>
-          <Link to={`/projects`}>
-            <Button variant='outlined'> Skip </Button>
-          </Link>
+          <Button variant='outlined' onClick={handleCancel}>
+            {editMode ? 'Cancel' : 'Skip'}
+          </Button>
 
           <Button onClick={handleClick}>
             Upload
@@ -98,6 +103,7 @@ ImageUploader.propTypes = {
   maxSize: PropTypes.number.isRequired,
   onChange: PropTypes.func.isRequired,
   value: PropTypes.string.isRequired,
+  editMode: PropTypes.bool,
 }
 
 export default ImageUploader

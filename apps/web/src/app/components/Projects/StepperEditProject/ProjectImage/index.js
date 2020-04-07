@@ -24,9 +24,9 @@ const ImageUploadStep = (props) => {
       <ImageContainer>
         <ImageUploader
           maxSize={512}
-
           value={props.currentImage}
           onChange={onChange}
+          editMode
         />
 
       </ImageContainer>
