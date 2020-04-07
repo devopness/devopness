@@ -11,6 +11,7 @@ import {
   Text,
   Popover,
   Item,
+  Background,
 } from './styled'
 
 const Node = ({ node, list, total, index, link }) => {
@@ -26,7 +27,9 @@ const Node = ({ node, list, total, index, link }) => {
       key={node.label + index}
       onClick={handleClick}
     >
+      <Background open={open} />
       <Popover open={open}>
+
         {list.map((item) => {
           return (
             <Item onClick={() => navigate(item.link)}>
@@ -35,6 +38,7 @@ const Node = ({ node, list, total, index, link }) => {
 
           )
         })}
+
       </Popover>
       <NodeContent z={total - index}
       >

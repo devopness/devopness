@@ -20,6 +20,15 @@ export const Item = styled.div`
     background-color:${getColor('background')}
   }
 `
+export const Background = styled.div`
+  cursor: default;
+  position:fixed;
+  top:0px;
+  left:0px;
+  height:100vh;
+  width:100vw;
+  display: ${props => !props.open && 'none'};
+`
 export const Popover = styled.div`
   border-radius:8px;
   position: absolute;
