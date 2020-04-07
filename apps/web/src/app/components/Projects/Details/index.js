@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-
+import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
@@ -137,7 +137,8 @@ const ProjectSummary = () => {
       {
         label: 'Edit Project',
         icon: <img src={editProject} />,
-        variant: 'icon'
+        variant: 'icon',
+        onClick: () => navigate('edit/')
 
       }
     ]
