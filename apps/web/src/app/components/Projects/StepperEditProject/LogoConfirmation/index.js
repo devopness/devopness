@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 import { useNotifications } from 'app/hooks/notification'
