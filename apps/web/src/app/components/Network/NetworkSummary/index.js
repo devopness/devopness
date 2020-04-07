@@ -17,7 +17,7 @@ const Network = () => {
   }
 
   const menu = {
-    titles: ['All processes'],
+    titles: ['All Network Rules'],
     buttons: [
       {
         label: 'Create',
