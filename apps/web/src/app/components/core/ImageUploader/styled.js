@@ -8,6 +8,7 @@ import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
 export const Image = styled.img`
   border-radius:15px;
   border: 1px solid ${getColor('stroke')};
+  max-height:157px;
 `
 export const ImageContainer = styled.div`
   padding-bottom:42px;
