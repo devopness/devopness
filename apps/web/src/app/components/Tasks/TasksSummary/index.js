@@ -11,7 +11,7 @@ import { Container } from './styled'
 
 const Tasks = () => {
   const menu = {
-    titles: ['All SSH Keys'],
+    titles: ['All Tasks'],
     buttons: [
       {
         label: 'Create',
