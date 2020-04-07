@@ -10,7 +10,7 @@
     "prestart": "yarn && rm -rf .cache",
     "start": "parcel src/assets/index.pug -p 9000 -d public --open",
     "build": "NODE_ENV=production parcel build src/assets/index.pug -d public --no-source-maps",
-    "serve": "serve -s ./public",
+    "serve": "serve -s ./public -l 9000",
     "analyzer": "yarn build && google-chrome-stable dist/report.html",
     "test:watch": "yarn test --watch",
     "test": "jest",
@@ -80,6 +80,7 @@
     "parcel-plugin-compress": "^1.1.0",
     "pug": "^2.0.4",
     "react-redux": "^7.1.0",
+    "serve": "^11.3.0",
     "standard": "^12.0.1",
     "styled-components": "^4.3.2",
     "yup": "^0.27.0"
