@@ -52,7 +52,7 @@ const Form = (props) => {
 
   const onBackToProject = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}`)
+    navigate(`/projects/${openedProject.id}/`)
   }
 
   useEffect(() => {
