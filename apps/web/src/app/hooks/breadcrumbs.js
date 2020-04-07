@@ -29,7 +29,6 @@ const breadCrumbs = () => {
     if (location.pathname.includes('servers')) {
       breadCrumbsList.push({
         label: 'servers',
-        imagePath: checkImageCache(openedProject),
         link: `/projects/${openedProject.id}/servers/`,
       })
     }
