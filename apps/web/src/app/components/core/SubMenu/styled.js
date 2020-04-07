@@ -7,7 +7,7 @@ export const Container = styled.div`
   display:flex;
   justify-content:space-between;
   align-items:center;
-  border: 1px solid ${getColor('stroke')};
+  border-bottom: 1px solid ${getColor('stroke')};
   height: 42px;
   padding: 0 30px;
   width:100%;
