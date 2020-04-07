@@ -44,7 +44,7 @@ Node.propTypes = {
   node: PropTypes.object,
   index: PropTypes.number,
   total: PropTypes.number,
-  link: PropTypes.string.isRequired,
+  link: PropTypes.string,
 }
 
 export default Node
