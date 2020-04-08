@@ -90,7 +90,7 @@ const ImageUploader = ({ maxSize, onChange, value, editMode }) => {
           </Button>
 
           <Button onClick={handleClick}>
-            Upload
+            {editMode ? 'Upload logo' : 'Upload'}
           </Button>
         </ControlsContainer>
 
