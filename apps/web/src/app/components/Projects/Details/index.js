@@ -155,8 +155,10 @@ const ProjectSummary = () => {
   }, [])
 
   useEffect(() => {
-    !servers.loading &&
-      !servers.data.length && navigate('servers/new')
+    if (!servers.loading && !servers.data.length) {
+      const debounce = setTimeout(() => navigate('servers/new/'), 500)
+      return () => clearTimeout(debounce)
+    }
   }, [servers])
 
   return (
