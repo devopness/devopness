@@ -1,8 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
-
-import EditProject from 'assets/images/edit_project.svg'
 
 import { getMiniCardBackground } from 'app/helpers/theme'
 
@@ -10,45 +8,59 @@ import {
   TitleContainer,
   Bottom,
   ImageContainer,
-  IconEditProject,
   Title,
   InitialLetter,
   ButtonContainer,
   HoverButton,
-  Link
+  Link,
+  Container,
 } from './styled'
 
 const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
+  const [hover, setHover] = useState(false)
   return (
-    <>
-      <ImageContainer backgroundImage={imagePath} backgroundColor={!imagePath && getMiniCardBackground(index)}>
-        {
-          !imagePath &&
-          (
-            <InitialLetter>
-              {title[0]}
-            </InitialLetter>
-          )
-        }
-      </ImageContainer>
+    <Container
+      onMouseEnter={() => { setHover(true) }}
+      onMouseLeave={() => { setHover(false) }}
+    >
+      {!hover
+        ? (
+          <ImageContainer backgroundImage={imagePath} backgroundColor={!imagePath && getMiniCardBackground(index)}>
+            {
+              !imagePath &&
+              (
+                <InitialLetter>
+                  {title[0]}
+                </InitialLetter>
+              )
+            }
+          </ImageContainer>
+        )
+        : (
+          <ImageContainer
+            backgroundImage={imagePath}
+            backgroundColor={!imagePath && getMiniCardBackground(index)}>
+            <ButtonContainer>
+
+              <Link onClick={() => navigate(`projects/${projectId}/`)} >
+                <HoverButton variant='outlined'>
+                  VIEW PROJECT
+                </HoverButton>
+              </Link >
+
+            </ButtonContainer>
+          </ImageContainer>
+        )
+      }
       <Bottom>
-        <IconEditProject src={EditProject} />
         <TitleContainer>
           <Title>
-            {title}
+            {title.length <= 20 ? title : `${title.slice(0, 20)}...`}
           </Title>
         </TitleContainer>
       </Bottom>
 
-      <ButtonContainer>
-        <Link onClick={() => navigate(`projects/${projectId}/`)} >
-          <HoverButton variant='outlined'>
-            VIEW PROJECT
-          </HoverButton>
-        </Link >
-
-      </ButtonContainer>
-    </>
+    </Container>
   )
 }
 
