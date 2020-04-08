@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
@@ -22,7 +22,7 @@ import {
 
 const Form = (props) => {
   const { notifySuccess } = useNotifications()
-
+  const [changed, setChanged] = useState(false)
   const { upsertProject,
     changeCurrentProject,
     openedProject,
@@ -48,6 +48,7 @@ const Form = (props) => {
 
   const onSave = (values) => {
     addData(values)
+    fetchProject(openedProject.id)
   }
 
   const onBackToProject = (event) => {
@@ -69,6 +70,10 @@ const Form = (props) => {
       openedProject && openedProject.id && fetchProject(openedProject.id)
     }
   }, [])
+
+  useEffect(() => {
+    setChanged(props.data.name !== openedProject.name)
+  }, [props])
 
   return (
     <Step StepItem={NameStepItem} {...props} >
@@ -100,21 +105,37 @@ const Form = (props) => {
             defaultValue={openedProject.name}
             variant='outlined'
             inputref={register({ required: true })}
+            onChange={(event) => {
+              setChanged(event.target.value !== openedProject.name)
+            }}
           />
           <ActionButtons>
 
+            {
+              changed
+                ? (<Button
+                  type='submit'
+                  variant='outlined'
+                >
+                  Save Name
+                </Button>)
+                : (
+                  <Button
+                    type='submit'
+                    variant='outlined'
+                    disabled
+                  >
+                    Save Name
+                  </Button>
+                )
+            }
+
             <Button
-              variant='outlined'
 
               onClick={onBackToProject} >
-              Cancel
+              Back to Project
             </Button>
 
-            <Button
-              type='submit'
-            >
-              Save
-            </Button>
           </ActionButtons>
 
         </FormContainer>
@@ -127,6 +148,7 @@ const Form = (props) => {
 Form.propTypes = {
   nextStep: PropTypes.func.isRequired,
   className: PropTypes.string,
+  data: PropTypes.object,
 }
 
 export default Form

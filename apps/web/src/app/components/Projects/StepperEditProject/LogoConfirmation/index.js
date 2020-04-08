@@ -56,7 +56,7 @@ const ConfirmLogo = (props) => {
             Back
           </Button>
 
-          <Button onClick={props.handleImageConfirm}>Confirm</Button>
+          <Button onClick={props.handleImageConfirm}>Select</Button>
         </ControlsContainer>
       </ContentContainer>
 

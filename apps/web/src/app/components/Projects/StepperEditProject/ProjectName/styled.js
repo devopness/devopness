@@ -31,8 +31,10 @@ export const ImageContainer = styled.div`
 export const Button = styled(CoreButton)`
   margin: 20px 0 0;
   width: ${props => props.fullWidth && '100%'};
-  max-width:50%;
+  max-width:100%;
   align-self: center;
+  height:unset;
+  padding: 10px 0px;
 
   
 `

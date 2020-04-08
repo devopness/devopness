@@ -7,7 +7,8 @@ import BaseButton from './BaseButton'
 
 const Button = styled(BaseButton)`
   /* Adapt the colors based on primary prop */
-  color: ${({ color = 'primary' }) => getColor(color)};
+  color: ${({ disabled, color = 'primary' }) => disabled ? getColor('stroke') : getColor(color)};
+  cursor:${({ disabled }) => disabled && 'default'};
   background: ${getPropsBackground()};
 
   border: 1px solid ${({ color = 'primary', borderOpacity = 0.40 }) =>
