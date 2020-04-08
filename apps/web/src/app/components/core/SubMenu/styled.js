@@ -13,7 +13,7 @@ export const Container = styled.div`
   width:100%;
   box-sizing:border-box;
   position:sticky;
-  top:106px;
+  top: 107px;
   z-index: 999;
   background-color: ${getColor('white')};
 `
