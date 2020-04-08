@@ -154,6 +154,13 @@ const ProjectSummary = () => {
     window.scrollTo(0, 0)
   }, [])
 
+  useEffect(() => {
+    if (!servers.loading && !servers.data.length) {
+      const debounce = setTimeout(() => navigate('servers/new/'), 500)
+      return () => clearTimeout(debounce)
+    }
+  }, [servers])
+
   return (
     <ComponentContainer>
       <SubMenu menu={menu} />
