@@ -154,6 +154,11 @@ const ProjectSummary = () => {
     window.scrollTo(0, 0)
   }, [])
 
+  useEffect(() => {
+    !servers.loading &&
+      !servers.data.length && navigate('servers/new')
+  }, [servers])
+
   return (
     <ComponentContainer>
       <SubMenu menu={menu} />
