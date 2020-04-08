@@ -17,14 +17,11 @@ import {
   fetchDeploymentsByAppIdError,
   addDeploymentDone,
   addDeploymentError,
-  fetchBranchesDone,
-  fetchBranchesError,
 
   // Types
   FETCH_DEPLOYMENTS_BY_PROJECT_ID,
   FETCH_DEPLOYMENTS_BY_APP_ID,
   ADD_DEPLOYMENTS,
-  FETCH_BRANCHES,
 } from './constants'
 
 export const fetchDeploymentsByProjectId = action$ => action$.pipe(
@@ -58,20 +55,9 @@ export const addDeployment = action$ => action$.pipe(
       addDeploymentError,
     )),
 )
-export const fetchBranches = action$ => action$.pipe(
-  ofType(FETCH_BRANCHES),
-  mergeMap(action =>
-    api.getRepositoryDetails(
-      action.payload.provider,
-      action.payload.repository,
-      fetchBranchesDone,
-      fetchBranchesError,
-    )),
-)
 
 export default combineEpics(
   fetchDeploymentsByProjectId,
   fetchDeploymentsByAppId,
   addDeployment,
-  fetchBranches,
 )
