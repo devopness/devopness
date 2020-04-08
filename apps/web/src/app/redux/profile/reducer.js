@@ -34,7 +34,7 @@ const setOnboardingFinished = id =>
 export const initialState = {
   onboardingIsFinished: false,
   onboardingSteps: STEPS,
-  selectedProvider: 'github', // TODO: change to use other providers
+  selectedProvider: null,
   profile: {
     data: null,
     loading: true,
@@ -183,6 +183,7 @@ export default (state = initialState, action) => {
             ...state.links.providers,
             [action.payload.provider]: true
           },
+          selectedProvider: action.payload.provider,
           loading: false,
           success: true,
         }
@@ -201,6 +202,7 @@ export default (state = initialState, action) => {
     case RESET_LINK_SUCCESS:
       return {
         ...state,
+        selectedProvider: initialState.selectedProvider,
         links: {
           ...state.links,
           success: initialState.links.success,
