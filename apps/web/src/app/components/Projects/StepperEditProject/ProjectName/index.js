@@ -23,7 +23,8 @@ import {
 const Form = (props) => {
   const { notifySuccess } = useNotifications()
   const [changed, setChanged] = useState(false)
-  const { upsertProject,
+  const {
+    upsertProject,
     changeCurrentProject,
     openedProject,
     fetchProject,
@@ -31,7 +32,12 @@ const Form = (props) => {
     setRequestSuccess,
   } = useProjects()
 
-  const { register, handleSubmit, errors } = useForm()
+  const {
+    register,
+    handleSubmit,
+    errors,
+    setValue
+  } = useForm()
 
   const addData = newData => {
     changeCurrentProject({
@@ -73,7 +79,13 @@ const Form = (props) => {
 
   useEffect(() => {
     setChanged(props.data.name !== openedProject.name)
-  }, [props])
+  }, [props, openedProject.name])
+
+  useEffect(() => {
+    setValue([{ name: openedProject.name }])
+  }, [
+    openedProject
+  ])
 
   return (
     <Step StepItem={NameStepItem} {...props} >
