@@ -53,9 +53,6 @@ export const Container = styled.div`
       &:after{
         background-color: ${getColor('background')};
       }
-  &:before{
-    background: ${getColor('background')};
-  }
   }
   &:before{
     content: ' ';
@@ -64,7 +61,8 @@ export const Container = styled.div`
     position: absolute;
     bottom: -1px;
     left:3px;
-    background: ${props => !props.last ? getColor('stroke') : getColor('white')}
+    background: ${props => !props.last ? getColor('stroke') : getColor('white')};
+
     
   }
   &:after{
