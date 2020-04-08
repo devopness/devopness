@@ -14,7 +14,8 @@ const ProjectMiniCard = (props) => {
     <MiniCard title={title}>
       {
         title
-          ? <ExistingProjectCard {...props} />
+          ? <ExistingProjectCard
+            {...props} />
           : <EmptyProjectCard />
       }
     </MiniCard>
