@@ -14,9 +14,6 @@ import {
   FETCH_PROVIDERS_ERROR,
   SET_ONBOARDING_FINISHED,
   CHECK_ONBOARDING_FINISHED,
-  FETCH_REPOSITORIES,
-  FETCH_REPOSITORIES_DONE,
-  FETCH_REPOSITORIES_ERROR,
   LINK_SOCIAL_PROVIDER,
   LINK_SOCIAL_PROVIDER_DONE,
   LINK_SOCIAL_PROVIDER_ERROR,
@@ -42,11 +39,6 @@ export const initialState = {
   },
   providers: {
     links: {},
-    loading: true,
-    errors: null,
-  },
-  repositories: {
-    providers: {},
     loading: true,
     errors: null,
   },
@@ -128,38 +120,6 @@ export default (state = initialState, action) => {
         ...state,
         providers: {
           ...state.providers,
-          loading: false,
-          errors: action.payload,
-        }
-      }
-
-    case FETCH_REPOSITORIES:
-      return {
-        ...state,
-        repositories: {
-          ...state.repositories,
-          loading: true,
-        }
-      }
-
-    case FETCH_REPOSITORIES_DONE:
-      return {
-        ...state,
-        repositories: {
-          ...state.repositories,
-          providers: {
-            ...state.repositories.providers,
-            [action.payload.provider]: action.payload.data
-          },
-          loading: false,
-        }
-      }
-
-    case FETCH_REPOSITORIES_ERROR:
-      return {
-        ...state,
-        repositories: {
-          ...state.repositories,
           loading: false,
           errors: action.payload,
         }

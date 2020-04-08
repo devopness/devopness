@@ -6,7 +6,6 @@ import { useNotificationWithEffect } from 'app/hooks/notification'
 import {
   fetchProfile,
   fetchProviders,
-  fetchRepositories,
   linkSocialProvider,
   setOnboardingFinished,
   checkOnboardingFinished,
@@ -40,7 +39,6 @@ export const useProfile = () => {
   const actions = { // set actions with dispatch
     fetchProfile: data => dispatch(fetchProfile(data)),
     fetchProviders: data => providers.map(provider => dispatch(fetchProviders(provider))),
-    fetchRepositories: data => providers.map(provider => dispatch(fetchRepositories(provider))),
     linkSocialProvider: (provider, code) => dispatch(linkSocialProvider({ provider, code })),
     setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
     checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
@@ -50,7 +48,6 @@ export const useProfile = () => {
   useNotificationWithEffect(() => dispatch(linkSocialProviderError(null)), state.links.errors)
 
   return {
-    selectedRepos: get(state, `repositories.providers.${selectedProvider}`),
     providerLink: get(state, `providers.links.${selectedProvider}`),
     ...state,
     ...actions,

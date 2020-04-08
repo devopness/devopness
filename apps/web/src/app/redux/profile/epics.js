@@ -15,15 +15,12 @@ import {
   fetchProfileError,
   fetchProvidersDone,
   fetchProvidersError,
-  fetchRepositoriesDone,
-  fetchRepositoriesError,
   linkSocialProviderDone,
   linkSocialProviderError,
 
   // Types
   FETCH_PROFILE,
   FETCH_PROVIDERS,
-  FETCH_REPOSITORIES,
   LINK_SOCIAL_PROVIDER,
 } from './constants'
 
@@ -46,16 +43,6 @@ export const fetchProviders = action$ => action$.pipe(
     )),
 )
 
-export const fetchRepositories = action$ => action$.pipe(
-  ofType(FETCH_REPOSITORIES),
-  mergeMap(action =>
-    api.getRepositories(
-      action.payload,
-      (data) => fetchRepositoriesDone({ provider: action.payload, data }),
-      fetchRepositoriesError,
-    )),
-)
-
 export const linkSocialProvider = action$ => action$.pipe(
   ofType(LINK_SOCIAL_PROVIDER),
   mergeMap(action =>
@@ -70,6 +57,5 @@ export const linkSocialProvider = action$ => action$.pipe(
 export default combineEpics(
   fetchProfile,
   fetchProviders,
-  fetchRepositories,
   linkSocialProvider,
 )

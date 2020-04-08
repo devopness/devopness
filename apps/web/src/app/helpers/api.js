@@ -195,17 +195,11 @@ export default {
     { method: 'POST', body: { provider: providerId, callback_code: code } },
     ...others
   ),
-  getRepositories: (providerId, ...others) => apiRequest(
-    `/social-providers/${providerId}/repositories`,
-    {},
-    ...others
-  ),
   getRepositoryDetails: (provider, repository, ...others) => apiRequest(
     `/social-providers/${provider}/repositories/${repository}`,
     {},
     ...others
   ),
-
   fetchApplications: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/applications`,
     {},
