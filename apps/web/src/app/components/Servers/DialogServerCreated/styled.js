@@ -1,16 +1,16 @@
 import styled from 'styled-components'
 
 import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
-import CoreDialog from 'app/components/core/Dialogs/BaseDialog'
 import CoreHeader from 'app/components/core/Header'
 import Text from 'app/components/core/Text'
 import BaseButtom from 'app/components/core/Button'
 import Grid from '@material-ui/core/Grid'
+import Hide from 'app/components/core/Hide'
 
-export const Dialog = styled(CoreDialog)`
-  position: relative;
-
+export const Dialog = styled(Hide)`
+  
   &&& {
+    position: relative;
     height: 720px;
     max-width: unset;
     overflow: hidden;
@@ -19,16 +19,19 @@ export const Dialog = styled(CoreDialog)`
   }
 `
 
+export const Video = styled.video`
+`
+
 export const ContainerGrid = styled(Grid)`
+  height: 720px;
+  width: 1280px;
   text-align: center;
   margin: 0 auto;
   position: absolute;
   overflow: hidden;
   z-index: 2;
-  right: 0;
-  left: 0;
-  top: 60px;
-  bottom: 0;
+  right: 50%;
+  transform:translateX(50%);
 
   & img {
     margin-top: 20px;
@@ -67,6 +70,8 @@ export const Buttom = styled(BaseButtom)`
 `
 
 export const VideoContainer = styled.div`
+  display: ${(props) => props.show ? 'initial' : 'none'};
+
   position: relative;
   height: 720px;
   width: 1280px;
@@ -74,11 +79,11 @@ export const VideoContainer = styled.div`
 
   & video {
     display: block;
-    position: absolute;
-    left: 40%;
+    position: absolute; 
+    left: 50%;
     top: 50%;
     width: 1280px;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, 0%);
   }
 `
 

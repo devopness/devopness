@@ -15,6 +15,7 @@ import {
   Buttom,
   ContainerGrid,
   Footer,
+  Video,
 } from './styled'
 
 import { VIDEOS } from './constants'
@@ -22,23 +23,25 @@ import { VIDEOS } from './constants'
 const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
   const { openedServer } = useServers()
+
   const handleNextVideo = () => {
     (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
   }
 
   const handleClick = () => window.open(`http://${openedServer.ip_address}`, '_blank')
 
-  const animate = (animation, delay, component) => (
-    <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex !== 0} animationInDelay={delay}>
-      {component}
-    </Animated>
+  const animate = (animation, delay, component) => {
+    return (
+      <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex !== 0} animationInDelay={delay}>
+        {component}
+      </Animated>
 
-  )
-
+    )
+  }
   return (
     <Dialog
-      isOpen={modalIsVisible}
-      handleClose={handleClose}
+      open={modalIsVisible}
+      close={handleClose}
     >
       <ContainerGrid >
 
@@ -78,15 +81,34 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
         </Footer>
       </ContainerGrid>
 
-      <VideoContainer>
-        <video
+      <VideoContainer
+        show={videoIndex === 0}
+      >
+
+        <Video
           autoPlay
           muted
-          src={VIDEOS[videoIndex]}
+          src={VIDEOS[0]}
           onEnded={handleNextVideo}
           alt='Loading...'
-          loop={videoIndex}
+          preload={'auto'}
         />
+
+      </VideoContainer>
+
+      <VideoContainer
+        show={videoIndex >= 1}
+      >
+        <Video
+          autoPlay
+          muted
+          src={VIDEOS[1]}
+          onEnded={handleNextVideo}
+          alt='Loading...'
+          loop
+          preload={'auto'}
+        />
+
       </VideoContainer>
     </Dialog>
   )
