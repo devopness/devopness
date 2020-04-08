@@ -185,19 +185,9 @@ export default {
     {},
     ...others
   ),
-  deleteProvider: (providerId, socialAccountId, ...others) => apiRequest(
-    `social-providers/${providerId}/unlink/${socialAccountId}`,
-    { method: 'DELETE' },
-    ...others
-  ),
   linkSocialProvider: (providerId, code, ...others) => apiRequest(
     `/social-accounts/`,
     { method: 'POST', body: { provider: providerId, callback_code: code } },
-    ...others
-  ),
-  getRepositoryDetails: (provider, repository, ...others) => apiRequest(
-    `/social-providers/${provider}/repositories/${repository}`,
-    {},
     ...others
   ),
   fetchApplications: (projectId, ...others) => apiRequest(
