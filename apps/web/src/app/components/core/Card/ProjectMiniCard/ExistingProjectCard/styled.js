@@ -31,7 +31,7 @@ export const ImageContainer = styled.div`
     ? `url(${props.backgroundImage})`
     : props.backgroundColor};   
   border-radius: 10px 10px 0px 0px;
-  background-size: contain;
+  background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
 `
@@ -45,6 +45,7 @@ export const ButtonContainer = styled.div`
 `
 
 export const HoverButton = styled(Button)`
+  border-radius: 20px 20px;
   display: none;
   background-color:#0000;
   color:${getColor('white')};
@@ -52,8 +53,8 @@ export const HoverButton = styled(Button)`
   min-height: minmax(30px, 60px);
   height: fit-content;
   width: calc(100% - 60px);
-  transform:translateY(-2em);
   padding:10px 15px;
+
 `
 
 export const Title = styled(Text)`
