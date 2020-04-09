@@ -9,6 +9,8 @@ import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 import ReactBreakpoints from 'react-breakpoints'
 
+import * as Sentry from '@sentry/browser'
+
 import { generateStore } from 'app/redux/store'
 
 import theme from 'app/helpers/theme'
@@ -32,6 +34,12 @@ WebFont.load({
     families: ['Roboto : 300,400,500', 'Montserrat: 300,400,500']
   }
 })
+
+if (process.env.NODE_ENV === 'production') {
+  Sentry.init({
+    dsn: process.env.SENTRY_DSN
+  })
+}
 
 const app = (
   <ThemeProvider theme={theme}>
