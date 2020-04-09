@@ -1,6 +1,9 @@
 import React from 'react'
+import get from 'lodash/get'
 import PropTypes from 'prop-types'
 import { components } from 'react-select'
+
+import { defaultErrorMessages } from 'app/helpers/forms'
 
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import { ReactSelect, Label, Container, SortIcon } from './styled'
@@ -11,7 +14,7 @@ const DropdownIndicator = props => (
   </components.DropdownIndicator>
 )
 
-const Select = ({ label, hasError, className, errorMessage, options, ...restProps }) => (
+const Select = ({ label, className, error, options, ...restProps }) => (
   <Container>
     {label && <Label>{label}</Label>}
 
@@ -20,11 +23,12 @@ const Select = ({ label, hasError, className, errorMessage, options, ...restProp
       className={className}
       options={options}
       components={{ DropdownIndicator }}
+      hasError={Boolean(error)}
       {...restProps}
     />
-    {hasError &&
+    {Boolean(error) &&
     <ErrorMessageComponent name={restProps.name}>
-      {errorMessage}
+      {get(defaultErrorMessages, error.type, '')}
     </ErrorMessageComponent>
     }
   </Container>
@@ -37,9 +41,8 @@ Select.propTypes = {
     label: PropTypes.string.isRequired,
   })),
   className: PropTypes.string,
-  hasError: PropTypes.bool,
   label: PropTypes.string,
-  errorMessage: PropTypes.string,
+  error: PropTypes.object,
 }
 
 export default Select
