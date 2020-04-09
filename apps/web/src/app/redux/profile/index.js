@@ -1,8 +1,7 @@
-import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { get } from 'lodash'
 
-import { useNotifications, useNotificationWithEffect } from 'app/hooks/notification'
+import { useNotificationWithEffect } from 'app/hooks/notification'
 
 import {
   fetchProfile,
@@ -12,6 +11,7 @@ import {
   setOnboardingFinished,
   checkOnboardingFinished,
   linkSocialProviderError,
+  resetLinkSuccess,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -34,7 +34,6 @@ const providers = [
 // Setup redux hook
 export const useProfile = () => {
   const state = useSelector(state => state.profile) // select duck from store
-  const { notifySuccess } = useNotifications()
   const { selectedProvider } = state
 
   const dispatch = useDispatch()
@@ -45,15 +44,8 @@ export const useProfile = () => {
     linkSocialProvider: (provider, code) => dispatch(linkSocialProvider({ provider, code })),
     setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
     checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
+    resetLinkSuccess: data => dispatch(resetLinkSuccess()),
   }
-
-  useEffect(() => {
-    const wasLinked = state.links.providers[state.selectedProvider]
-    if (wasLinked) {
-      notifySuccess(`Your ${state.selectedProvider} account was linked successfully!`)
-      actions.fetchRepositories(state.selectedProvider) // reload repositories
-    }
-  }, [state.links.providers])
 
   useNotificationWithEffect(() => dispatch(linkSocialProviderError(null)), state.links.errors)
 

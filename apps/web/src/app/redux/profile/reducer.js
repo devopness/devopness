@@ -20,6 +20,7 @@ import {
   LINK_SOCIAL_PROVIDER,
   LINK_SOCIAL_PROVIDER_DONE,
   LINK_SOCIAL_PROVIDER_ERROR,
+  RESET_LINK_SUCCESS,
 } from './constants'
 
 const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
@@ -33,7 +34,7 @@ const setOnboardingFinished = id =>
 export const initialState = {
   onboardingIsFinished: false,
   onboardingSteps: STEPS,
-  selectedProvider: 'github', // TODO: change to use other providers
+  selectedProvider: null,
   profile: {
     data: null,
     loading: true,
@@ -53,6 +54,7 @@ export const initialState = {
     providers: {},
     loading: true,
     errors: null,
+    success: false,
   }
 }
 
@@ -181,7 +183,9 @@ export default (state = initialState, action) => {
             ...state.links.providers,
             [action.payload.provider]: true
           },
+          selectedProvider: action.payload.provider,
           loading: false,
+          success: true,
         }
       }
 
@@ -192,6 +196,16 @@ export default (state = initialState, action) => {
           ...state.links,
           loading: false,
           errors: action.payload,
+        }
+      }
+
+    case RESET_LINK_SUCCESS:
+      return {
+        ...state,
+        selectedProvider: initialState.selectedProvider,
+        links: {
+          ...state.links,
+          success: initialState.links.success,
         }
       }
 

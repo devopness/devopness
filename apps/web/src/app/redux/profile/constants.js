@@ -47,6 +47,8 @@ export const LINK_SOCIAL_PROVIDER = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER`
 export const LINK_SOCIAL_PROVIDER_DONE = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER_DONE`
 export const LINK_SOCIAL_PROVIDER_ERROR = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER_ERROR`
 
+export const RESET_LINK_SUCCESS = `${duckNamePrefix}/RESET_LINK_SUCCESS`
+
 export const SET_ONBOARDING_FINISHED = `${duckNamePrefix}/SET_ONBOARDING_FINISHED`
 export const CHECK_ONBOARDING_FINISHED = `${duckNamePrefix}/CHECK_ONBOARDING_FINISHED`
 
@@ -66,6 +68,8 @@ export const fetchRepositoriesError = createAction(FETCH_REPOSITORIES_ERROR)
 export const linkSocialProvider = createAction(LINK_SOCIAL_PROVIDER)
 export const linkSocialProviderDone = createAction(LINK_SOCIAL_PROVIDER_DONE)
 export const linkSocialProviderError = createAction(LINK_SOCIAL_PROVIDER_ERROR)
+
+export const resetLinkSuccess = createAction(RESET_LINK_SUCCESS)
 
 export const setOnboardingFinished = createAction(SET_ONBOARDING_FINISHED)
 export const checkOnboardingFinished = createAction(CHECK_ONBOARDING_FINISHED)

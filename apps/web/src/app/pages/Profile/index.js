@@ -4,6 +4,8 @@ import { navigate } from '@reach/router'
 import * as Yup from 'yup'
 import { withFormik } from 'formik'
 
+import { useNotifications } from 'app/hooks/notification'
+
 import { useWrappers } from 'app/helpers/redux'
 import { useProfile } from 'app/redux/profile'
 
@@ -38,23 +40,30 @@ const providerOptions = [
 ]
 
 const ConnectSourceForm = () => {
-  const [selectedProvider, setSelectedProvider] = useState(providerOptions[0])
-  const { fetchProviders, providers } = useProfile()
+  const [optionsSelectedProvider, setOptionsSelectedProvider] = useState(providerOptions[0])
+
+  const { notifySuccess } = useNotifications()
+  const { fetchProviders, providers, links, resetLinkSuccess, selectedProvider } = useProfile()
+
   const avaiableLinks = providers.links
 
   const onSubmit = ev => {
     ev.preventDefault()
-    const selectedLink = avaiableLinks[selectedProvider.value]
+    const selectedLink = avaiableLinks[optionsSelectedProvider.value]
     selectedLink && window.location.replace(selectedLink)
   }
 
   const onCancel = ev => {
     ev.preventDefault()
-    navigate(`/projects`)
+    navigate(`/projects/`)
   }
 
   useEffect(() => {
     fetchProviders()
+    if (links?.success) {
+      notifySuccess(`Your ${selectedProvider} account was linked successfully!`)
+      resetLinkSuccess()
+    }
   }, [])
 
   return (
@@ -68,8 +77,8 @@ const ConnectSourceForm = () => {
 
         <Select
           label='Providers'
-          value={selectedProvider}
-          onChange={provider => setSelectedProvider(provider)}
+          value={optionsSelectedProvider}
+          onChange={provider => setOptionsSelectedProvider(provider)}
           options={providerOptions}
         />
         <ControlContainer>
