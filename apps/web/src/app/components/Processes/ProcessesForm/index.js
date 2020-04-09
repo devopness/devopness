@@ -115,6 +115,8 @@ const ProcessesForm = (props) => {
           label='User'
           control={control}
           options={userOptions}
+          error={errors?.user}
+          rules={{ required: true }}
         />
 
         <Input
@@ -147,6 +149,8 @@ const ProcessesForm = (props) => {
             defaultValue={serversOptions[0]}
             options={serversOptions}
             control={control}
+            error={errors?.server}
+            rules={{ required: true }}
           />
         </Row>
 
