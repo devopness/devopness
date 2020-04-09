@@ -122,6 +122,8 @@ const TaskForm = (props) => {
             label='User'
             control={control}
             options={userOptions}
+            error={errors?.user}
+            rules={{ required: true }}
           />
         }
 
@@ -131,6 +133,8 @@ const TaskForm = (props) => {
           label='Frequency'
           control={control}
           options={frequencyOptions}
+          error={errors?.frequency}
+          rules={{ required: true }}
         />
 
         <Controller
@@ -141,6 +145,8 @@ const TaskForm = (props) => {
           defaultValue={serversOptions[0]}
           options={serversOptions}
           control={control}
+          error={errors?.server}
+          rules={{ required: true }}
         />
 
         <ControlContainer>
