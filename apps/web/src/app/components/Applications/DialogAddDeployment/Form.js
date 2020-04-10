@@ -13,6 +13,7 @@ import {
 } from 'app/helpers/forms'
 
 const parseBranchesToOptions = (branches = []) =>
+  branches &&
   branches.map(branch => {
     const name = get(branch, 'name')
     const hash = get(branch, 'commit.hash')
