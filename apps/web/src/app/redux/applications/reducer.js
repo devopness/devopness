@@ -14,6 +14,12 @@ export const initialState = {
     loading: true,
   },
   openedApplication: null,
+  loading: {
+    openedApplication: false
+  },
+  error: {
+    openedApplication: false
+  },
   frameworks: {
     data: null,
     frameworkOptions: null,
@@ -53,6 +59,34 @@ export default (state = initialState, action) => {
           ...state.applications,
           loading: true,
         },
+      }
+
+    case actions.FETCH_APPLICATION:
+      return {
+        ...state,
+        loading: {
+          openedApplication: true
+        }
+      }
+
+    case actions.FETCH_APPLICATION_ERROR:
+      return {
+        ...state,
+        loading: {
+          openedApplication: false
+        },
+        error: {
+          openedApplication: action.payload
+        }
+      }
+
+    case actions.FETCH_APPLICATION_DONE:
+      return {
+        ...state,
+        loading: {
+          openedApplication: false
+        },
+        openedApplication: action.payload
       }
 
     case actions.SET_APPLICATIONS:

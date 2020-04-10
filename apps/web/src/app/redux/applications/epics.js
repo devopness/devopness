@@ -13,6 +13,8 @@ import {
   // Actions
   fetchApplicationsDone,
   fetchApplicationsError,
+  fetchApplicationDone,
+  fetchApplicationError,
   fetchApplicationFrameworksDone,
   fetchApplicationFrameworksError,
   upsertApplicationDone,
@@ -21,6 +23,7 @@ import {
   deleteApplicationError,
 
   // Types
+  FETCH_APPLICATION,
   FETCH_APPLICATIONS,
   FETCH_APPLICATION_FRAMEWORKS,
   UPSERT_APPLICATION,
@@ -34,6 +37,16 @@ export const fetchApplications = action$ => action$.pipe(
       action.payload.projectId,
       fetchApplicationsDone,
       fetchApplicationsError,
+    )),
+)
+
+export const fetchApplication = action$ => action$.pipe(
+  ofType(FETCH_APPLICATION),
+  mergeMap(action =>
+    api.fetchApplication(
+      action.payload,
+      fetchApplicationDone,
+      fetchApplicationError,
     )),
 )
 
@@ -69,6 +82,7 @@ export const deleteApplication = action$ => action$.pipe(
 
 export default combineEpics(
   fetchApplications,
+  fetchApplication,
   fetchApplicationFrameworks,
   upsertApplication,
   deleteApplication,
