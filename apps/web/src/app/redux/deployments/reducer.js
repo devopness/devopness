@@ -17,11 +17,6 @@ export const initialState = {
     error: null,
     loading: true,
   },
-  projectDetails: {
-    data: null,
-    error: null,
-    loading: true,
-  },
   creatingDeployment: {
     project: '',
     branch: '',
@@ -110,32 +105,6 @@ export default (state = initialState, action) => {
         projectDeployments: {
           ...state.projectDeployments,
           error: null,
-        }
-      }
-
-    case actions.FETCH_BRANCHES:
-      return {
-        ...state,
-        projectDetails: {
-          loading: true,
-        }
-      }
-
-    case actions.FETCH_BRANCHES_DONE:
-      return {
-        ...state,
-        projectDetails: {
-          data: action.payload,
-          loading: false,
-        }
-      }
-
-    case actions.FETCH_BRANCHES_ERROR:
-      return {
-        ...state,
-        projectDetails: {
-          error: action.payload,
-          loading: false,
         }
       }
 

@@ -1,7 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
-import { useProfile } from 'app/redux/profile'
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
 
@@ -18,7 +17,6 @@ export {
 // Setup redux hook
 export const useDeployments = () => {
   const state = useSelector(state => state.deployments) // select duck from store
-  const { selectedProvider } = useProfile()
   const { openedProject } = useProjects()
   const { openedApplication } = useApplications()
   const { projectDeployments } = state
@@ -30,7 +28,6 @@ export const useDeployments = () => {
     fetchDeploymentsByAppId: data => dispatch(actionCreators.fetchDeploymentsByAppId({ data, appId: openedApplication.id })),
     resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),
     updateCreatingDeployment: data => dispatch(actionCreators.updateCreatingDeployment(data)),
-    fetchBranches: repository => dispatch(actionCreators.fetchBranches({ repository, provider: selectedProvider })),
     selectDeployment: deploymentId => dispatch(actionCreators.selectDeployment(deploymentId)),
   }
 
