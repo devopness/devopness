@@ -27,7 +27,7 @@ const SignupForm = () => {
   if (signupDone) {
     setSignupDone(false)
     notifySuccess('Successfully sign up! You can login now :)')
-    redirectTo('/login')
+    redirectTo('/login/')
   }
 
   return (

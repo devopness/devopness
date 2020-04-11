@@ -6,7 +6,7 @@ import PublicMenu from 'app/components/core/PublicMenu'
 const LoginMenu = ({ className }) => (
   <PublicMenu
     text="Don't have an account?"
-    href='/signup'
+    href='/signup/'
     buttonText='Get started'
   />
 )
