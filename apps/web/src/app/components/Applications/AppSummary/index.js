@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
@@ -52,12 +52,10 @@ const AppSummary = (props) => {
 
   const closeDeleteDialog = () => {
     setDeleteDialog(false)
-    fetchApplications(openedProject.id)
   }
 
   const ondDelete = () => {
     deleteApplication(item.id)
-    fetchApplications(openedProject.id)
   }
 
   const openDeployDialog = (id) => {
@@ -80,6 +78,10 @@ const AppSummary = (props) => {
     fetchDeploymentsByAppId()
   }
 
+  useEffect(() => {
+    applications?.success && fetchApplications(openedProject.id)
+  }, [applications && applications.success])
+
   if (!data) return null
   const menu = {
     titles: ['All Applications'],
@@ -88,6 +90,7 @@ const AppSummary = (props) => {
       onClick: () => navigate('new/')
     }]
   }
+
   return (
     <>
       <DeleteDialog
