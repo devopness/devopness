@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Animated } from 'react-animated-css'
 
-import DevopnessSignature from 'app/components/core/DevopnessSignature'
 import { useServers } from 'app/redux/servers'
 
+import DevopnessSignature from 'app/components/core/DevopnessSignature'
 import imagePlaceholder from 'assets/images/box_logo.png'
 
 import {
@@ -22,7 +22,7 @@ import { VIDEOS } from './constants'
 
 const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
-  const { openedServer } = useServers()
+  const { openedServer, resetOpenedServer } = useServers()
 
   const handleNextVideo = () => {
     (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
@@ -38,6 +38,13 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
 
     )
   }
+
+  useEffect(() => {
+    return () => {
+      resetOpenedServer()
+    }
+  }, [])
+
   return (
     <Dialog
       open={modalIsVisible}

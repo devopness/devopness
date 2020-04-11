@@ -23,7 +23,7 @@ const CodeView = (props) => {
     if (shouldLoadConnectCommand) {
       getConnectionCommand(openedServer.id)
     }
-  }, [openedServer.connect_command])
+  }, [openedServer])
 
   return (
     <Step StepItem={WaitDeployItem} {...props}>
