@@ -12,7 +12,7 @@ import RepositoryForm from './RepositoryForm'
 
 const Component = () => {
   const { openedProject } = useProjects()
-  const { selectProvider, resetOpenedProvider } = useProviders()
+  const { selectProvider, resetOpenedProvider, providers } = useProviders()
   const { openedApplication, resetOpenedApplication } = useApplications()
   const { openedRepository, selectRepository, repositories, resetOpenedRepository } = useRepositories()
 
@@ -24,11 +24,12 @@ const Component = () => {
       openedApplication &&
       openedApplication.id &&
       openedApplication.source_provider &&
-      openedApplication.source_provider.id
+      openedApplication.source_provider.id &&
+      providers
     ) {
       selectProvider(openedApplication.source_provider.id)
     }
-  }, [openedApplication])
+  }, [openedApplication, providers])
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {

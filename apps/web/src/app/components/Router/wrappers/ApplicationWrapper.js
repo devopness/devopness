@@ -9,7 +9,6 @@ import ProjectsWrapper from './ProjectsWrapper'
 
 const ApplicationsWrapper = ({ children, components }) => {
   const {
-    applications,
     fetchApplication,
     openedApplication
   } = useApplications()
@@ -21,7 +20,7 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (params && params.applicationId) {
-      applications.data && fetchApplication(applicationId)
+      fetchApplication(applicationId)
     }
   }, [params && params.applicationId])
 
