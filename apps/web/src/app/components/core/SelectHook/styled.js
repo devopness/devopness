@@ -17,7 +17,7 @@ export const ReactSelect = styled(Select)`
     /* Adapt the colors based on primary prop */
     color: ${getPropsColor()};
     background: ${getPropsBackground()};
-    border: 2px solid ${getPropsBackground('stroke')};
+    border: 2px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
 
     &--is-focused,&:hover {
       border-color: ${getPropsColor()};
