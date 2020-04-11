@@ -13,8 +13,6 @@ import { useWrappers } from 'app/helpers/redux'
 import { ActionsControl } from 'app/components/core/Stepper'
 import Loader from 'app/components/core/Loader'
 
-import { languages } from '../constants'
-
 import {
   REQUIRED,
 } from 'app/helpers/forms'
@@ -55,9 +53,10 @@ const ConnectSourceForm = (props) => {
 
   // Loads form if in EditApplication page
   useEffect(() => {
-    if (openedApplication && openedApplication.id) {
-      const selectedLanguage = languages.find(lang =>
-        lang.value.language === openedApplication.programming_language
+    if (openedApplication?.id && frameworks?.frameworkOptions) {
+      const selectedLanguage = frameworks.frameworkOptions.find(framework =>
+        framework.value.language === openedApplication.programming_language &&
+        framework.value.framework === openedApplication.framework
       )
       setLanguageAndFramework(selectedLanguage)
       setName(openedApplication.name)

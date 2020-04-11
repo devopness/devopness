@@ -195,6 +195,11 @@ export default {
     {},
     ...others
   ),
+  fetchApplication: (applicationId, ...others) => apiRequest(
+    `/applications/${applicationId}`,
+    {},
+    ...others
+  ),
   fetchProcessesByProjectId: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/processes`,
     {},

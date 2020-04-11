@@ -9,8 +9,7 @@ import ProjectsWrapper from './ProjectsWrapper'
 
 const ApplicationsWrapper = ({ children, components }) => {
   const {
-    applications,
-    selectApplication,
+    fetchApplication,
     openedApplication
   } = useApplications()
   const params = useParams()
@@ -21,15 +20,15 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (params && params.applicationId) {
-      applications.data && selectApplication(applicationId)
+      fetchApplication(applicationId)
     }
-  }, [applications.data])
+  }, [params && params.applicationId])
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
       fetchDeploymentsByAppId()
     }
-  }, [openedApplication])
+  }, [openedApplication && openedApplication.id])
 
   if (isNaN(applicationId)) { return navigate('/404') }
 

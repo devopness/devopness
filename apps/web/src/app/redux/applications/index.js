@@ -26,6 +26,7 @@ export const useApplications = () => {
     upsertApplication: data => dispatch(actionCreators.upsertApplication({ data, projectId: openedProject.id })),
     setApplications: data => dispatch(actionCreators.setApplications({ data, projectId: openedProject.id })),
     fetchApplications: data => dispatch(actionCreators.fetchApplications({ data, projectId: openedProject.id })),
+    fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
     fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
     deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
     resetApplicationsError: data => dispatch(actionCreators.resetApplicationsError({ data })),

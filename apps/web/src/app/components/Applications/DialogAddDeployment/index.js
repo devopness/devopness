@@ -9,8 +9,15 @@ import Form from './Form'
 
 const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { fetchRepository, openedRepository, repositories } = useRepositories()
-  const { openedApplication } = useApplications()
+  const { openedApplication, fetchApplication } = useApplications()
   const { notifyWarning } = useNotifications()
+
+  useEffect(() => {
+    modalIsVisible &&
+      openedApplication?.id &&
+      fetchApplication(openedApplication.id)
+  }, [modalIsVisible])
+
   useEffect(() => {
     if (
       modalIsVisible &&
@@ -28,15 +35,15 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
     if (
       modalIsVisible &&
       (
-        !openedApplication ||
-        !openedApplication.source_provider ||
+        openedApplication &&
+        openedApplication.source_provider &&
         !openedApplication.source_provider.provider
       )
     ) {
       notifyWarning(`This application don't have a source provider connected`)
       handleClose()
     }
-  }, [modalIsVisible])
+  }, [openedApplication])
 
   return (
     <Dialog
