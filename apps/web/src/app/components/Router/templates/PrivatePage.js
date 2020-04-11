@@ -90,7 +90,7 @@ PrivatePage.propTypes = {
 }
 
 PrivatePage.defaultProps = {
-  authPath: '/login',
+  authPath: '/login/',
 }
 
 export default PrivatePage

@@ -63,7 +63,7 @@ const ImageUploader = ({ maxSize, onChange, value, editMode }) => {
   const handleCancel = () => {
     editMode
       ? window.location.reload()
-      : navigate('/projects')
+      : navigate('/projects/')
   }
 
   return (

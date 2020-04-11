@@ -32,20 +32,28 @@ const Page404 = () => <div>404</div>
 
 const Router = () => {
   const { validateAuthKey, loading, isLogged } = useAuth()
+
   useMemo(() => { validateAuthKey() }, [])
+
+  useMemo(() => {
+    if (location.pathname[location.pathname.length - 1] !== '/') {
+      location.replace(`${location.pathname}/`)
+    }
+  }, [location.pathname])
+
   const publicRoutes = [
-    '/login',
-    '/signup',
+    '/login/',
+    '/signup/',
   ]
 
   if (location.pathname === '/') navigate('/login')
   if (loading.authKey) return <Loader />
   if (isLogged && publicRoutes.includes(location.pathname)) {
-    navigate('/projects')
+    navigate('/projects/')
   }
 
   if (!isLogged && !publicRoutes.includes(location.pathname)) {
-    navigate('/login')
+    navigate('/login/')
   }
 
   return (

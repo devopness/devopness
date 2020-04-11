@@ -16,7 +16,7 @@ const breadCrumbs = () => {
   useEffect(() => {
     const breadCrumbsList = [{
       label: 'Projects',
-      link: '/projects',
+      link: '/projects/',
     }]
 
     if (openedProject.id) {

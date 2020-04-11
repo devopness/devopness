@@ -42,7 +42,7 @@ const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
             backgroundColor={!imagePath && getMiniCardBackground(index)}>
             <ButtonContainer>
 
-              <Link onClick={() => navigate(`projects/${projectId}/`)} >
+              <Link onClick={() => navigate(`${projectId}/`)} >
                 <HoverButton variant='outlined'>
                   VIEW PROJECT
                 </HoverButton>
