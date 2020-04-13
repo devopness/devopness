@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
-import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
+import imagePlaceholder from 'assets/images/upload_logo_512px-01.svg'
 
 import ImageUploader from 'app/components/core/ImageUploader'
 import { Step, Header, SubText, ImageStepItem } from '../styled'

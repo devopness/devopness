@@ -1,6 +1,6 @@
 import React from 'react'
 
-import imagePlaceholder from 'assets/images/uploadlogo_placeholder.jpeg'
+import imagePlaceholder from 'assets/images/upload_logo_512px-01.svg'
 
 import { useProjects } from 'app/redux/projects'
 
