@@ -54,7 +54,6 @@ export const Column = styled(column)`
 `
 
 export const Container = styled.div`
-  text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('background')};
   margin: 4em auto;
