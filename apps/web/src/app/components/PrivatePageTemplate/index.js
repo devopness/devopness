@@ -20,7 +20,7 @@ const PrivatePageTemplate = ({ children, whiteBg }) => {
         <NavbarGrid className='navbar' item xs={12}>
           <Menu
             leftSide={
-              <Link to={`/projects`}>
+              <Link to={`/projects/`}>
                 <Logo variant='white' height='21px' />
               </Link>
             }
