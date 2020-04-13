@@ -39,7 +39,8 @@ export const StatusButton = styled(Button)`
 `
 
 export const Table = styled(CoreTable)`
-  padding: 0 25px 15px 30px;
+  padding:20px;
+  
   background-color:${props => getColor(props.headerColor)};
   && {  
     height: 53px;;
