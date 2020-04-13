@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react'
-import last from 'lodash/last'
+import React, { useEffect } from 'react'
 
 import { useDeployments } from 'app/redux/deployments'
 import { useActions } from 'app/redux/actions'
@@ -10,121 +9,40 @@ import DeploymentsHeader from './DeploymentsHeader'
 import Loader from 'app/components/core/Loader'
 
 const AppDeploymentProcess = () => {
-  const [currentStep, setCurrentStep] = useState(null)
-  const [currentStatus, setCurrentStatus] = useState('pending')
-  const { openedDeployment } = useDeployments()
-  const { actions, getFilteredActionsByResource } = useActions()
-  const [stepData, setStepData] = useState([])
+  const { openedDeployment, fetchDeployment } = useDeployments()
+  const { getFilteredActionsByResource } = useActions()
   const pendingDeployments = getFilteredActionsByResource('deployment')
 
-  const currentDeploymentAction = () => {
-    return pendingDeployments &&
-      openedDeployment &&
-      last(pendingDeployments
-        .filter(deploy =>
-          deploy.resource.id === openedDeployment.id)
+  const [currentPendingAction] = openedDeployment?.data?.id && pendingDeployments
+    ? pendingDeployments.filter(action => action.resource.id === openedDeployment.data.id) : []
+
+  useEffect(() => {
+    if (
+      openedDeployment?.data?.id &&
+      !openedDeployment.loading &&
+      currentPendingAction &&
+      (
+        currentPendingAction.status !== openedDeployment.data.status ||
+        currentPendingAction.current_step !== openedDeployment.data.current_step
       )
-  }
-
-  const getCurrentStep = () => {
-    let currentStep
-    if (stepData) {
-      for (var i = 0; i < stepData.length; i++) {
-        if (stepData[i].status === 'failed') {
-          currentStep = (i + 1)
-          break
-        }
-        if (stepData[i].status === 'pending') {
-          currentStep = (i + 1)
-          break
-        }
-      }
-    }
-    return currentStep
-  }
-
-  const updateStepData = () => {
-    const newDatastep = stepData.map((step, index) => {
-      if (index < currentStep - 1) {
-        step.status = 'completed'
-      }
-      if (index === currentStep - 1) {
-        step.status = currentStatus === 'in-progress'
-          ? 'pending'
-          : currentStatus
-      }
-      return step
-    })
-    setStepData(newDatastep)
-  }
-
-  const getCurrentStatus = () => {
-    if (stepData && stepData.length > 0) {
-      if (stepData[stepData.length - 1].status === 'completed') {
-        return 'completed'
-      }
-    }
-    return (stepData.filter((step) => step.status === 'failed').length > 0)
-      ? 'failed'
-      : 'pending'
-  }
-
-  useEffect(() => {
-    openedDeployment && openedDeployment.steps && setStepData(openedDeployment.steps)
-  }, [openedDeployment])
-
-  useEffect(() => {
-    if (
-      stepData &&
-      stepData.length > 0
     ) {
-      setCurrentStep(getCurrentStep())
-      setCurrentStatus(getCurrentStatus())
+      fetchDeployment(openedDeployment.data.id)
     }
-  }, [stepData])
+  }, [currentPendingAction])
 
-  useEffect(() => {
-    if (
-      stepData &&
-      stepData.length > 0 &&
-      actions &&
-      actions.length > 0
-    ) {
-      const currentAction = currentDeploymentAction()
-      if (currentAction && currentAction.status && currentAction.current_step) {
-        if (
-          !(currentAction.status === 'in-progress' && currentStatus === 'pending') ||
-          currentAction.status !== currentStatus ||
-          currentAction.current_step !== currentStep
-        ) {
-          setCurrentStep(currentAction.current_step)
-          setCurrentStatus(
-            currentAction.status === 'in-progress'
-              ? 'pending'
-              : currentAction.status
-          )
-        }
-      }
-    }
-  }, [pendingDeployments])
-
-  useEffect(() => {
-    updateStepData()
-  }, [currentStatus, currentStep])
-
-  return currentStep
+  return openedDeployment && openedDeployment.data && openedDeployment.data.current_step
     ? (
       <TableLayout >
         <DeploymentsHeader
-          currentStatus={currentStatus}
-          label={openedDeployment && openedDeployment.commit && openedDeployment.commit.repository}
-          data={stepData}
-          currentStep={currentStep}
+          currentStatus={openedDeployment.data.status}
+          label={openedDeployment && openedDeployment.data && openedDeployment.data.commit && openedDeployment.data.commit.repository}
+          data={openedDeployment.data.steps}
+          currentStep={openedDeployment.data.current_step}
         />
         <DeploymentsTable
-          currentStatus={currentStatus}
-          data={stepData}
-          currentStep={currentStep}
+          currentStatus={openedDeployment.data.status}
+          data={openedDeployment.data.steps}
+          currentStep={openedDeployment.data.current_step}
         />
       </TableLayout>
     ) : <Loader variant='circle' text='Loading deployment steps...' />

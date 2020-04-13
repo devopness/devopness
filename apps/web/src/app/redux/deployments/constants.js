@@ -19,11 +19,18 @@ export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
 export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
 export const ADD_DEPLOYMENTS_ERROR = `${duckNamePrefix}/ADD_DEPLOYMENTS_ERROR`
 
+export const FETCH_DEPLOYMENT = `${duckNamePrefix}/FETCH_DEPLOYMENT`
+export const FETCH_DEPLOYMENT_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENT_DONE`
+export const FETCH_DEPLOYMENT_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENT_ERROR`
+
+export const RESET_APP_DEPLOYMENTS = `${duckNamePrefix}/RESET_APP_DEPLOYMENTS`
+
 export const SELECT_DEPLOYMENT = `${duckNamePrefix}/SELECT_SELECT_DEPLOYMENT`
 
 export const UPDATE_CREATING_DEPLOYMENT = `${duckNamePrefix}/UPDATE_CREATING_DEPLOYMENT`
 
 export const RESET_DEPLOYMENTS_ERROR = `${duckNamePrefix}/RESET_DEPLOYMENTS_ERROR`
+export const RESET_DEPLOYMENTS_SUCCESS = `${duckNamePrefix}/RESET_DEPLOYMENTS_SUCCESS`
 
 // Redux Actions (format: { type, payload })
 export const fetchDeploymentsByProjectId = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID)
@@ -34,12 +41,19 @@ export const fetchDeploymentsByAppId = createAction(FETCH_DEPLOYMENTS_BY_APP_ID)
 export const fetchDeploymentsByAppIdDone = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_DONE)
 export const fetchDeploymentsByAppIdError = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_ERROR)
 
+export const fetchDeployment = createAction(FETCH_DEPLOYMENT)
+export const fetchDeploymentDone = createAction(FETCH_DEPLOYMENT_DONE)
+export const fetchDeploymentError = createAction(FETCH_DEPLOYMENT_ERROR)
+
 export const addDeployment = createAction(ADD_DEPLOYMENTS)
 export const addDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
 export const addDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
+
+export const resetAppDeployments = createAction(RESET_APP_DEPLOYMENTS)
 
 export const selectDeployment = createAction(SELECT_DEPLOYMENT)
 
 export const updateCreatingDeployment = createAction(UPDATE_CREATING_DEPLOYMENT)
 
 export const resetDeploymentsError = createAction(RESET_DEPLOYMENTS_ERROR)
+export const resetDeploymentsSuccess = createAction(RESET_DEPLOYMENTS_SUCCESS)

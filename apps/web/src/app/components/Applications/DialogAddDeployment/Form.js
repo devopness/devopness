@@ -1,6 +1,8 @@
 import React from 'react'
 import { get, slice } from 'lodash'
 import { withFormik } from 'formik'
+import { useDeployments } from 'app/redux/deployments'
+import { useApplications } from 'app/redux/applications'
 
 import Grid from '@material-ui/core/Grid'
 import { FormContainer, Button, GridContainer } from './styled'
@@ -29,10 +31,13 @@ const parseBranchesToOptions = (branches = []) =>
 const Form = (props) => {
   const { values, onConfirmClick, setFieldValue, branches } = props
   const options = parseBranchesToOptions(branches)
+  const { openedApplication } = useApplications()
+  const { fetchDeploymentsByAppId } = useDeployments()
 
   const onSubmit = ev => {
     ev.preventDefault()
     values.githubBranch.value && onConfirmClick(values.githubBranch)
+    openedApplication?.id && fetchDeploymentsByAppId(openedApplication.id)
   }
 
   return (

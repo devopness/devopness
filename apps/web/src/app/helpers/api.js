@@ -158,6 +158,12 @@ export default {
       {},
       ...others
     ),
+  fetchDeployment: (deploymentId, ...others) =>
+    apiRequest(
+      `/deployments/${deploymentId}`,
+      {},
+      ...others
+    ),
   addDeployment: (appId, body, ...others) => {
     return apiRequest(
       `/applications/${appId}/deployments`,

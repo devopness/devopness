@@ -16,12 +16,17 @@ export const initialState = {
     data: null,
     error: null,
     loading: true,
+    success: null
   },
   creatingDeployment: {
     project: '',
     branch: '',
   },
-  openedDeployment: null
+  openedDeployment: {
+    data: null,
+    error: null,
+    loading: false,
+  }
 }
 
 export default (state = initialState, action) => {
@@ -42,6 +47,35 @@ export default (state = initialState, action) => {
         appDeployments: {
           ...state.appDeployments,
           loading: true,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENT:
+      return {
+        ...state,
+        openedDeployment: {
+          ...state.openedDeployment,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENT_DONE:
+      return {
+        ...state,
+        openedDeployment: {
+          ...state.openedDeployment,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENT_ERROR:
+      return {
+        ...state,
+        openedDeployment: {
+          ...state.openedDeployment,
+          loading: false,
+          error: action.payload
         }
       }
 
@@ -89,12 +123,9 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS_DONE:
       return {
         ...state,
-        projectDeployments: {
-          ...state.projectDeployments,
-          data: [
-            action.payload,
-            ...state.projectDeployments.data,
-          ],
+        appDeployments: {
+          ...state.appDeployments,
+          success: 'Application created with success ! ',
           loading: false,
         }
       }
@@ -102,9 +133,18 @@ export default (state = initialState, action) => {
     case actions.RESET_DEPLOYMENTS_ERROR:
       return {
         ...state,
-        projectDeployments: {
-          ...state.projectDeployments,
+        appDeployments: {
+          ...state.appDeployments,
           error: null,
+        }
+      }
+
+    case actions.RESET_DEPLOYMENTS_SUCCESS:
+      return {
+        ...state,
+        appDeployments: {
+          ...state.appDeployments,
+          success: null,
         }
       }
 
@@ -115,6 +155,14 @@ export default (state = initialState, action) => {
           ...state.creatingDeployment,
           ...action.payload,
         }
+      }
+
+    case actions.RESET_APP_DEPLOYMENTS:
+      console.log('reset app deployments')
+
+      return {
+        ...state,
+        appDeployments: initialState.appDeployments
       }
 
     case actions.SELECT_DEPLOYMENT:
