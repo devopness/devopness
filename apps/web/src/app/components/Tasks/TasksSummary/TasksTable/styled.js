@@ -10,7 +10,6 @@ export const Table = styled(CoreTable)`
 `
 export const Container = styled.div`
   border-radius:10px;
-  text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('white')};
 `
