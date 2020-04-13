@@ -22,36 +22,31 @@ const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
     <Container
       onMouseEnter={() => { setHover(true) }}
       onMouseLeave={() => { setHover(false) }}
+      backgroundColor={!imagePath && getMiniCardBackground(index)}
     >
-      {!hover
-        ? (
-          <ImageContainer backgroundImage={imagePath} backgroundColor={!imagePath && getMiniCardBackground(index)}>
-            {
-              !imagePath &&
-              (
-                <InitialLetter>
-                  {title[0]}
-                </InitialLetter>
-              )
-            }
-          </ImageContainer>
-        )
-        : (
-          <ImageContainer
-            backgroundImage={imagePath}
-            backgroundColor={!imagePath && getMiniCardBackground(index)}>
-            <ButtonContainer>
-
+      <ImageContainer backgroundImage={imagePath} >
+        {
+          !imagePath &&
+          (
+            <InitialLetter>
+              {title[0]}
+            </InitialLetter>
+          )
+        }
+        {
+          hover &&
+          (
+            <ButtonContainer backgroundImage={imagePath} >
               <Link onClick={() => navigate(`${projectId}/`)} >
                 <HoverButton variant='outlined'>
                   VIEW PROJECT
                 </HoverButton>
               </Link >
-
             </ButtonContainer>
-          </ImageContainer>
-        )
-      }
+          )
+        }
+      </ImageContainer>
+
       <Bottom>
         <TitleContainer>
           <Title>
