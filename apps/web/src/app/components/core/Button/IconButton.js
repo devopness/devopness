@@ -19,7 +19,7 @@ const Button = styled(BaseButton)`
   text-transform: none;
 
   &:hover {
-    border: 2px solid ${getPropsBackground('primary')};
+    border: 1px solid ${getPropsBackground('primary')};
     color: ${getPropsBackground('primary')};
   }
    & > * {

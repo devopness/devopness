@@ -15,7 +15,7 @@ const Button = styled(BaseButton)`
     getOpacity(getColor(color), borderOpacity)};
 
   &:hover, &:focus {
-    border: 2px solid ${props => getColor(props.color)};
+    border: 1px solid ${props => getColor(props.color)};
   }
 `
 
