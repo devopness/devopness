@@ -46,7 +46,7 @@ const Router = () => {
     '/signup/',
   ]
 
-  if (location.pathname === '/') navigate('/login')
+  if (location.pathname === '/') navigate('/login/')
   if (loading.authKey) return <Loader />
   if (isLogged && publicRoutes.includes(location.pathname)) {
     navigate('/projects/')
