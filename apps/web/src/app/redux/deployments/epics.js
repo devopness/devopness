@@ -15,12 +15,15 @@ import {
   fetchDeploymentsByProjectIdError,
   fetchDeploymentsByAppIdDone,
   fetchDeploymentsByAppIdError,
+  fetchDeploymentDone,
+  fetchDeploymentError,
   addDeploymentDone,
   addDeploymentError,
 
   // Types
   FETCH_DEPLOYMENTS_BY_PROJECT_ID,
   FETCH_DEPLOYMENTS_BY_APP_ID,
+  FETCH_DEPLOYMENT,
   ADD_DEPLOYMENTS,
 } from './constants'
 
@@ -45,6 +48,16 @@ export const fetchDeploymentsByAppId = action$ => action$.pipe(
     )),
 )
 
+export const fetchDeployment = action$ => action$.pipe(
+  ofType(FETCH_DEPLOYMENT),
+  mergeMap(action =>
+    api.fetchDeployment(
+      action.payload,
+      fetchDeploymentDone,
+      fetchDeploymentError,
+    )),
+)
+
 export const addDeployment = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   mergeMap(action =>
@@ -60,4 +73,5 @@ export default combineEpics(
   fetchDeploymentsByProjectId,
   fetchDeploymentsByAppId,
   addDeployment,
+  fetchDeployment
 )
