@@ -80,11 +80,13 @@ const breadCrumbs = () => {
           link: `/projects/${openedProject?.id}/applications/${openedApplication?.id}/`,
         })
       }
+      console.log(openedDeployment)
+
       if (location.pathname.includes('deployments')) {
         breadCrumbsList.push({
           label: `${
-            openedDeployment?.commit?.repository}`,
-          link: `/projects/${openedProject?.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.id}/`,
+            openedDeployment?.data?.commit?.repository}`,
+          link: `/projects/${openedProject?.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.data?.id}/`,
         })
       }
       if (location.pathname.match('/applications/[0-9]*/edit')) {
