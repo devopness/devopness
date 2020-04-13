@@ -6,7 +6,6 @@ import CoreTable, { Column as CoreColumn } from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Container = styled.div`
-  text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('background')};
   border-radius: 50%;
