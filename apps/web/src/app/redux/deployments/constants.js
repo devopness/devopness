@@ -23,6 +23,8 @@ export const FETCH_DEPLOYMENT = `${duckNamePrefix}/FETCH_DEPLOYMENT`
 export const FETCH_DEPLOYMENT_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENT_DONE`
 export const FETCH_DEPLOYMENT_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENT_ERROR`
 
+export const RESET_APP_DEPLOYMENTS = `${duckNamePrefix}/RESET_APP_DEPLOYMENTS`
+
 export const SELECT_DEPLOYMENT = `${duckNamePrefix}/SELECT_SELECT_DEPLOYMENT`
 
 export const UPDATE_CREATING_DEPLOYMENT = `${duckNamePrefix}/UPDATE_CREATING_DEPLOYMENT`
@@ -46,6 +48,8 @@ export const fetchDeploymentError = createAction(FETCH_DEPLOYMENT_ERROR)
 export const addDeployment = createAction(ADD_DEPLOYMENTS)
 export const addDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
 export const addDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
+
+export const resetAppDeployments = createAction(RESET_APP_DEPLOYMENTS)
 
 export const selectDeployment = createAction(SELECT_DEPLOYMENT)
 

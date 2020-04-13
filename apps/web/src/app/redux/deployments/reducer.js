@@ -157,6 +157,14 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.RESET_APP_DEPLOYMENTS:
+      console.log('reset app deployments')
+
+      return {
+        ...state,
+        appDeployments: initialState.appDeployments
+      }
+
     case actions.SELECT_DEPLOYMENT:
       return {
         ...state,
