@@ -31,7 +31,13 @@ const DeploymentsTable = (props) => {
   const [deployDialogOpen, setDeployDialog] = useState(false)
 
   const { openedApplication } = useApplications()
-  const { appDeployments, addDeployment, fetchDeploymentsByAppId, resetDeploymentsSuccess } = useDeployments()
+  const {
+    appDeployments,
+    addDeployment,
+    fetchDeploymentsByAppId,
+    resetDeploymentsSuccess,
+    resetAppDeployments
+  } = useDeployments()
 
   const onDeploy = (repositoryInfo) => {
     const data = {
@@ -78,6 +84,9 @@ const DeploymentsTable = (props) => {
       resetDeploymentsSuccess()
     }
   }, [success])
+  useEffect(() => {
+    return () => { resetAppDeployments() }
+  }, [])
 
   if (!data) return null
 

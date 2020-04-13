@@ -13,7 +13,7 @@ const AppDeploymentProcess = () => {
   const { getFilteredActionsByResource } = useActions()
   const pendingDeployments = getFilteredActionsByResource('deployment')
 
-  const [currentPendingAction] = openedDeployment?.data?.id
+  const [currentPendingAction] = openedDeployment?.data?.id && pendingDeployments
     ? pendingDeployments.filter(action => action.resource.id === openedDeployment.data.id) : []
 
   useEffect(() => {
