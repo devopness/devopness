@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import moment from 'moment'
 import { navigate } from '@reach/router'
+import { useNotifications } from 'app/hooks/notification'
 
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
@@ -30,7 +31,7 @@ const DeploymentsTable = (props) => {
   const [deployDialogOpen, setDeployDialog] = useState(false)
 
   const { openedApplication } = useApplications()
-  const { appDeployments, addDeployment, fetchDeploymentsByAppId } = useDeployments()
+  const { appDeployments, addDeployment, fetchDeploymentsByAppId, resetDeploymentsSuccess } = useDeployments()
 
   const onDeploy = (repositoryInfo) => {
     const data = {
@@ -43,10 +44,11 @@ const DeploymentsTable = (props) => {
     setDeployDialog(false)
   }
 
-  const { data } = appDeployments
-  if (!data) return null
+  const { notifySuccess } = useNotifications()
 
-  const tableItems = data.map(item => ({
+  const { data, success } = appDeployments
+
+  const tableItems = data && data.map(item => ({
     ...item,
     commitBy: item.commit.author_name,
     deployBy: item.triggered_by_user.name,
@@ -69,6 +71,15 @@ const DeploymentsTable = (props) => {
   const closeDeployDialog = () => {
     setDeployDialog(false)
   }
+  useEffect(() => {
+    if (success) {
+      notifySuccess(success)
+      fetchDeploymentsByAppId()
+      resetDeploymentsSuccess()
+    }
+  }, [success])
+
+  if (!data) return null
 
   return (
     <>

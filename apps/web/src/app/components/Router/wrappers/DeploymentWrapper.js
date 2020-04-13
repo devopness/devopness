@@ -13,8 +13,7 @@ const DeploymentWrapper = ({ children, components }) => {
   const params = useParams()
   const { deployId } = params
   const {
-    selectDeployment,
-    projectDeployments,
+    fetchDeployment,
     fetchDeploymentsByProjectId
   } = useDeployments()
   const { openedProject } = useProjects()
@@ -27,13 +26,8 @@ const DeploymentWrapper = ({ children, components }) => {
   }, [])
 
   useEffect(() => {
-    if (deployId &&
-      projectDeployments &&
-      projectDeployments.data &&
-      projectDeployments.data.length > 0) {
-      selectDeployment(deployId)
-    }
-  }, [deployId, projectDeployments.data])
+    if (deployId) { fetchDeployment(deployId) }
+  }, [deployId])
 
   if (!children) {
     return (

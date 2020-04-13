@@ -9,7 +9,6 @@ const breadCrumbs = () => {
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
-
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
@@ -50,10 +49,11 @@ const breadCrumbs = () => {
         breadCrumbsList.push({
           label: `${
             openedDeployment &&
-            openedDeployment.commit &&
-            openedDeployment.commit.repository &&
-            openedDeployment.commit.repository}`,
-          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}/deployments/${openedDeployment && openedDeployment.id && openedDeployment.id}/`,
+            openedDeployment.data &&
+            openedDeployment.data.commit &&
+            openedDeployment.data.commit.repository &&
+            openedDeployment.data.commit.repository}`,
+          link: `/projects/${openedProject && openedProject.id && openedProject.id}/applications/${openedApplication && openedApplication.id && openedApplication.id}/deployments/${openedDeployment.data && openedDeployment.data.id && openedDeployment.data.id}/`,
         })
       }
       if (location.pathname.match('/applications/[0-9]*/edit')) {
@@ -88,7 +88,7 @@ const breadCrumbs = () => {
       })
     }
     setPathList(breadCrumbsList)
-  }, [openedProject.name, location.pathname, openedApplication, openedDeployment])
+  }, [openedProject.name, location.pathname, openedApplication, openedDeployment.data])
 
   return { pathList }
 }
