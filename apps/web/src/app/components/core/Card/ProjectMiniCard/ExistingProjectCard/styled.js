@@ -1,43 +1,59 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import Button from 'app/components/core/Button'
 import Text from 'app/components/core/Text'
 
-import { getColor, getOpacity } from 'app/helpers/theme'
+import { getColor, getOpacity, getFont } from 'app/helpers/theme'
 
 export const Container = styled.div`
+  background: ${(props) => props.backgroundColor && props.backgroundColor};   
   grid-template-rows:1fr min-content;
   height: 252px;
   width: 100%;
   display:grid;
   padding: 0px;
   position:relative;
+  border-radius: 10px;
+  box-sizing:border-box;
 `
+
+const ButtonContainerWithImage = css`
+  height:calc(100% + 30px);
+  top:-15px;
+`
+
 export const TitleContainer = styled.div`
   max-width:100%;
 `
 export const Link = styled.div`
   cursor: pointer;
   border-radius: 20px 20px;
+  width:100%;
+  padding:  0px 30px;
+  height:fit-content;
+  box-sizing:border-box;
 
 `
 
 export const Bottom = styled.div`
   display: grid;
   border-top:1px solid ${getColor('stroke')};
-  padding:15px;
   min-width:0px;
   max-width:100%;
+  padding:15px;
+  background-color:${getColor('white')};
+  border-radius: 0px 0px 10px 10px ;
+  box-sizing:border-box;
 `
 
 export const ImageContainer = styled.div`
   padding:15px;
+  margin: ${(props) => props.backgroundImage && '15px 0px'};;
+  
   display: flex;
   position:relative;
   justify-content: center;
-  background: ${(props) => props.backgroundImage
-    ? `url(${props.backgroundImage})`
-    : props.backgroundColor};   
+  background: ${(props) => props.backgroundImage && `url(${props.backgroundImage})`};   
   border-radius: 10px 10px 0px 0px;
   background-size: contain;
   background-repeat: no-repeat;
@@ -50,20 +66,26 @@ export const ButtonContainer = styled.div`
   justify-content:center;
   align-items: center;
   width:100%;
-  height:100%;
   position:absolute;
-  top:0px;
+  box-sizing:border-box;
+  height:100%;
+  top:0;
+  ${props => props.backgroundImage && ButtonContainerWithImage}
 `
 
 export const HoverButton = styled(Button)`
   background-color:#0000;
   color:${getColor('white')};
   border-color:${getColor('white')};
-  min-height: minmax(30px, 60px);
-  height: fit-content;
-  width: calc(100% - 60px);
-  padding:10px 15px;
+  height:30px;
+  padding:0px;
+  width:100%;
+  box-sizing:border-box;
+  &&& {
+    font-family:${getFont('robotoDefault')};
+    font-size:11px;
 
+  }
 `
 
 export const Title = styled(Text)`
