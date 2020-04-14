@@ -3,10 +3,11 @@ import styled from 'styled-components'
 import { getColor, getFont } from 'app/helpers/theme'
 
 export const Container = styled.div`
-  padding-top:42px;
   display: grid;
   grid-template-columns: repeat(12 , 1fr);
   grid-gap:30px;
+  padding: 0px 30px;
+  padding-top:42px;
 `
 export const FormContainer = styled.div`
   font-family: ${getFont()};
