@@ -7,7 +7,7 @@ import CoreButton from 'app/components/core/Button'
 import CoreTable from 'app/components/core/Table'
 
 export const Table = styled(CoreTable)`
-  padding:20px;
+  padding:25px;
 `
 export const Container = styled.div`
   border-radius:10px;

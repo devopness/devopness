@@ -6,7 +6,7 @@ import CoreTable from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Table = styled(CoreTable)`
-  padding:20px;
+  padding:25px;
 `
 
 export const Container = styled.div`

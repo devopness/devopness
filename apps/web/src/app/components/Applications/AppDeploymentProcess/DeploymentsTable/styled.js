@@ -39,7 +39,7 @@ export const StatusButton = styled(Button)`
 `
 
 export const Table = styled(CoreTable)`
-  padding:20px;
+  padding:25px;
   
   background-color:${props => getColor(props.headerColor)};
   && {  

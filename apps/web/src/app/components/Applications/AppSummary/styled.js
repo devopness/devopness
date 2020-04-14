@@ -13,7 +13,7 @@ export const Text = styled(CoreText)`
 `
 
 export const Table = styled(CoreTable)`
-  padding:20px;
+  padding:25px;
 
   background-color: ${getColor('background')};
 
