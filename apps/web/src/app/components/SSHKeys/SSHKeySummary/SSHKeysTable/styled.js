@@ -6,12 +6,11 @@ import CoreTable from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Table = styled(CoreTable)`
-  padding:20px;
+  padding:25px;
 `
 
 export const Container = styled.div`
   border-radius:10px;
-  text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('white')};
 `

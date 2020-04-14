@@ -6,7 +6,8 @@ import table, { Column as column } from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Table = styled(table)`
-  padding: 0 25px 15px 30px;
+  padding:25px;
+  
 
   background-color: ${getColor('background')};
 
@@ -54,7 +55,6 @@ export const Column = styled(column)`
 `
 
 export const Container = styled.div`
-  text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('background')};
   margin: 4em auto;

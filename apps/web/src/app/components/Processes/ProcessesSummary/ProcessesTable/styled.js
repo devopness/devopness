@@ -7,10 +7,9 @@ import CoreButton from 'app/components/core/Button'
 import CoreTable from 'app/components/core/Table'
 
 export const Table = styled(CoreTable)`
-  padding:20px;
+  padding:25px;
 `
 export const Container = styled.div`
-  text-align: center;
   border-radius:10px;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('white')};

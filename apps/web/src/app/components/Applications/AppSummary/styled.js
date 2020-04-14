@@ -13,7 +13,7 @@ export const Text = styled(CoreText)`
 `
 
 export const Table = styled(CoreTable)`
-  padding: 0 25px 15px 30px;
+  padding:25px;
 
   background-color: ${getColor('background')};
 
@@ -57,7 +57,6 @@ export const Column = styled(CoreColumn)`
 `
 
 export const Container = styled.div`
-  text-align: center;
   border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('background')};
   margin: 4em auto;
