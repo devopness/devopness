@@ -30,7 +30,7 @@ const ApplicationsWrapper = ({ children, components }) => {
     }
   }, [openedApplication && openedApplication.id])
 
-  if (isNaN(applicationId)) { return navigate('/404') }
+  if (isNaN(applicationId)) { return navigate('/404/') }
 
   if (!children) {
     return (

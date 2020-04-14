@@ -19,7 +19,7 @@ const DeploymentWrapper = ({ children, components }) => {
   const { openedProject } = useProjects()
 
   const Components = components
-  if (isNaN(deployId)) { return navigate('/404') }
+  if (isNaN(deployId)) { return navigate('/404/') }
 
   useEffect(() => {
     openedProject && openedProject.id && fetchDeploymentsByProjectId()

@@ -10,7 +10,7 @@ const MenuView = () => {
   const { logout } = useAuth()
   return (
     <MenuViewContainer>
-      <Button onClick={() => navigate('/profile')} variant='outlined'>
+      <Button onClick={() => navigate('/profile/')} variant='outlined'>
         Profile
       </Button>
       <Button onClick={logout} variant='outlined'>
