@@ -3,7 +3,6 @@ import Text from 'app/components/core/Text'
 
 export const ComponentContainer = styled.div`
   grid-column: span 12;
-  padding-bottom: 42px;
   position:relative;
 `
 
@@ -11,6 +10,7 @@ export const Section = styled.div`
   display:grid;
   grid-template-rows: 1fr;
   padding:0 30px;
+  padding-top:42px;
 `
 
 export const Table = styled.div`
@@ -47,11 +47,9 @@ export const TableContainer = styled.div`
 export const GridContainer = styled.div`
   display: grid;
   width: 100%;
-  padding-top: 1em;
   grid-template-columns: repeat(12, 1fr) ;
   grid-auto-rows: 252px;
   grid-gap: 30px ;
-  padding-top:42px;
 
 `
 export const GridItem = styled.div`

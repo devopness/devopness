@@ -4,9 +4,7 @@ import Text from 'app/components/core/Text'
 export const ComponentContainer = styled.div`
   display:grid;
   grid-column: span 12;
-  grid-template-rows: 42px 1fr;
-  padding:0 30px;
-  padding-bottom: 42px;
+  grid-template-rows: min-content 1fr;
 
   & a{
     text-decoration: none;
@@ -31,9 +29,7 @@ export const Title = styled(Text)`
 export const GridContainer = styled.div`
   display: grid;
   width: 100%;
-  padding-top: 1em;
   grid-template-columns: repeat(auto-fill ,minmax(250px, 1fr));
   grid-auto-rows: 252px;
   grid-gap: 30px ;
-  padding-top:42px;
 `

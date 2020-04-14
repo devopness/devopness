@@ -2,6 +2,7 @@ import React from 'react'
 
 import StepperAddServer from 'app/components/Servers/StepperAddServer'
 import SubMenu from 'app/components/core/SubMenu'
+import Section from 'app/components/core/Section'
 import { ComponentContainer, GridContainer } from './styled'
 
 const AddServer = () => {
@@ -11,11 +12,14 @@ const AddServer = () => {
   return (
     <>
       <SubMenu menu={menu} />
-      <ComponentContainer>
-        <GridContainer>
-          <StepperAddServer />
-        </GridContainer>
-      </ComponentContainer>
+      <Section>
+
+        <ComponentContainer>
+          <GridContainer>
+            <StepperAddServer />
+          </GridContainer>
+        </ComponentContainer>
+      </Section>
     </>
   )
 }

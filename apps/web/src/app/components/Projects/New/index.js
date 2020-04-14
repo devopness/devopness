@@ -2,6 +2,8 @@ import React from 'react'
 
 import StepperNewProject from 'app/components/Projects/StepperNewProject'
 import SubMenu from 'app/components/core/SubMenu'
+import Section from 'app/components/core/Section'
+
 import {
   ComponentContainer,
   GridContainer,
@@ -16,12 +18,14 @@ const ProjectsPage = () => {
   return (
     <>
       <SubMenu menu={menu} />
-      <ComponentContainer>
+      <Section>
+        <ComponentContainer>
 
-        <GridContainer>
-          <StepperNewProject />
-        </GridContainer>
-      </ComponentContainer>
+          <GridContainer>
+            <StepperNewProject />
+          </GridContainer>
+        </ComponentContainer>
+      </Section>
     </>
   )
 }
