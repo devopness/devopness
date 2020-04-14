@@ -8,7 +8,7 @@ const getColumnSize = ({ size }) => size
   : 'unset'
 
 export const TableCell = styled.td`
-  padding: 0 20px;
+  padding: 0 25px;
   width: ${getColumnSize};
   && {
     font-size: 13px;
