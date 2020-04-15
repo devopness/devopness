@@ -14,7 +14,8 @@ import Card from 'app/components/core/Card'
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsZeroSate from './DeploymentsNoState'
 
-import editProject from 'assets/images/edit_project_black.svg'
+import Edit from 'app/components/core/icons/Edit'
+
 import {
   ComponentContainer,
   GridContainer,
@@ -136,8 +137,8 @@ const ProjectSummary = () => {
     buttons: [
       {
         label: 'Edit Project',
-        icon: <img src={editProject} />,
-        variant: 'icon',
+        icon: <Edit />,
+        variant: 'borderless',
         onClick: () => navigate('edit/')
 
       }

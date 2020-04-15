@@ -3,7 +3,7 @@ import Popover from '@material-ui/core/Popover'
 import PropTypes from 'prop-types'
 
 import SubMenu from 'app/components/core/SubMenu'
-
+import Edit from 'app/components/core/icons/Edit'
 import { Container, MenuContainer, MenuOption } from './styled'
 import { navigate } from '@reach/router'
 
@@ -25,8 +25,9 @@ const HeaderControls = ({ setDeployDialog }) => {
     buttons: [
       {
         label: 'Edit App',
+        icon: <Edit />,
         onClick: handleClick,
-        variant: 'icon'
+        variant: 'borderless'
       },
       {
         label: 'Deploy',
