@@ -35,14 +35,18 @@ const ProjectsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     const isProjectSummary = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/))
-
-    openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
-    openedProject.applications && setApplications(openedProject.applications)
-    openedProject.processes && setProcesses(openedProject.processes)
-    openedProject.tasks && setTasks(openedProject.tasks)
-    openedProject.id && setServers(openedProject.servers)
-    openedProject.id && setNetworkRules(openedProject.network_rules)
-    openedProject.id && isProjectSummary && fetchDeploymentsByProjectId()
+    const debouncer = setTimeout(() => {
+      openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
+      openedProject.applications && setApplications(openedProject.applications)
+      openedProject.processes && setProcesses(openedProject.processes)
+      openedProject.tasks && setTasks(openedProject.tasks)
+      openedProject.id && setServers(openedProject.servers)
+      openedProject.id && setNetworkRules(openedProject.network_rules)
+      openedProject.id && isProjectSummary && fetchDeploymentsByProjectId()
+    }, 500)
+    return () => {
+      clearTimeout(debouncer)
+    }
   }, [openedProject])
 
   if (!children) {

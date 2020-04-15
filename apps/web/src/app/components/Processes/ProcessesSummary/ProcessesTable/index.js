@@ -69,7 +69,7 @@ const ProcessesTable = ({
         <Table
           {...rest}
           lastOnRight
-          data={data}
+          data={data.reverse()}
           columns={columns}
         >
           <Column columnId='command' size={2} />
