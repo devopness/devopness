@@ -8,6 +8,7 @@ import {
   IconContainer,
   NodeIcon,
   Text,
+  LogoContainer,
 } from './styled'
 
 const Node = ({ node, total, index, link }) => {
@@ -25,9 +26,11 @@ const Node = ({ node, total, index, link }) => {
       <NodeContent z={total - index} imagePath={node.imagePath} >
         {
           node.imagePath &&
-          <IconContainer>
-            <NodeIcon imagePath={node.imagePath} />
-          </IconContainer>
+          <LogoContainer>
+            <IconContainer>
+              <NodeIcon imagePath={node.imagePath} />
+            </IconContainer>
+          </LogoContainer>
         }
         <Text>
           {node.label.length >= 20
