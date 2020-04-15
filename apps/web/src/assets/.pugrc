@@ -1,6 +1,6 @@
 {
   locals: {
-    title: "Devopness Web App - Docker Dev",
+    title: "Devopness",
     themeColor: "#786efd",
     favicon: "../assets/images/logo.png",
   }
