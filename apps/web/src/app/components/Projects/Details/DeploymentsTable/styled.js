@@ -27,15 +27,15 @@ export const Text = styled(CoreText)`
 `
 
 export const Table = styled(CoreTable)`
-  padding:25px;
   
-
+  padding:25px;
   background-color: ${getColor('background')};
 
   border-top: 1px solid ${getColor('stroke')};
-  && {  
-    height: 53px;;
+  &&& {  
+    height: 63px;
     max-height: 63px;
+    box-sizing:border-box;
   }
   &:first-child{
     padding-left:25px;
