@@ -10,10 +10,6 @@ export const NoStateText = styled(CoreText)`
 `
 // TODO ref me plsss | Turn into styled components|
 export const NoStateContainer = styled.div`
-    margin: 20px auto;
-
-    width: 50%;
-    padding-bottom: 50%;
 
     div {
         position: absolute;
@@ -36,7 +32,7 @@ export const NoStateContainer = styled.div`
         z-index:1;
     }
     .bgImg {
-        padding: 2em;
+        padding: 42px;
         height: 100%;
     }
 `

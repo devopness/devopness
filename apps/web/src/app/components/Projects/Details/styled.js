@@ -1,11 +1,18 @@
 import styled from 'styled-components'
 import Text from 'app/components/core/Text'
+import { getColor } from 'app/helpers/theme'
 
 export const ComponentContainer = styled.div`
   grid-column: span 12;
   position:relative;
 `
 
+export const ZeroStateContainer = styled.div`
+  grid-column: span 12;
+  height:420px;
+  border:1px solid ${getColor('stroke')};
+  position:relative;
+`
 export const Section = styled.div`
   display:grid;
   grid-template-rows: 1fr;
