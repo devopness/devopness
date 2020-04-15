@@ -5,6 +5,8 @@ import { Link, navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 
+import Section from 'app/components/core/Section'
+
 import {
   ComponentContainer,
   GridContainer,
@@ -34,29 +36,32 @@ const ProjectsPage = () => {
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
   if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
   return (
-    <ComponentContainer>
-      <TitleContainer>
-        <Title>All Projects</Title>
-      </TitleContainer>
-      <GridContainer>
+    <Section>
+      <ComponentContainer>
+        <TitleContainer>
+          <Title>All Projects</Title>
+        </TitleContainer>
+        <GridContainer>
 
-        {projectsList && projectsList.map((project, index) =>
-          <Card
-            key={project.id}
-            projectId={project.id}
-            variant='projectMiniCard'
-            index={index}
-            title={project.name}
-            imagePath={checkImageCache(project)}
-          />
+          {projectsList && projectsList.map((project, index) =>
+            <Card
+              key={project.id}
+              projectId={project.id}
+              variant='projectMiniCard'
+              index={index}
+              title={project.name}
+              imagePath={checkImageCache(project)}
+            />
 
-        )}
+          )}
 
-        <Link to={`/new-project`}>
-          <Card variant='projectMiniCard' />
-        </Link>
-      </GridContainer>
-    </ComponentContainer>
+          <Link to={`/new-project`}>
+            <Card variant='projectMiniCard' />
+          </Link>
+        </GridContainer>
+      </ComponentContainer>
+    </Section>
+
   )
 }
 
