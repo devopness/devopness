@@ -5,14 +5,23 @@ import { getColor } from 'app/helpers/theme'
 
 export const IconContainer = styled.div`
   padding-right:10px;
+  border:1px solid ${getColor('stroke')};
+  padding:7px;
+  height:36px;
+  width:36px;
+  box-sizing:border-box;
+  border-radius:10px;
+`
+
+export const LogoContainer = styled.div`
+  padding-right:10px;
 `
 
 export const NodeIcon = styled.div`
-  height:36px;
-  width:36px;
-  min-width:36px;
+  height:100%;
+  width:100%;
   border-radius:10px;
-  border:1px solid ${getColor('stroke')};
+  margin-right:10px;
   background-color:white;
   background: ${props => `url(${props.imagePath})`};
   background-position:center;
