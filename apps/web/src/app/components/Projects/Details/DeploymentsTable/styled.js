@@ -6,9 +6,8 @@ import CoreTable, { Column as CoreColumn } from 'app/components/core/Table'
 import { getColor } from 'app/helpers/theme'
 
 export const Container = styled.div`
-  border: 1px solid ${getColor('stroke')};
   background-color: ${getColor('background')};
-  border-radius: 50%;
+  width:100%;
 `
 export const ActionsContainer = styled.div`
   display: grid;
@@ -28,15 +27,15 @@ export const Text = styled(CoreText)`
 `
 
 export const Table = styled(CoreTable)`
-  padding:25px;
   
-
+  padding:25px;
   background-color: ${getColor('background')};
 
   border-top: 1px solid ${getColor('stroke')};
-  && {  
-    height: 53px;;
+  &&& {  
+    height: 63px;
     max-height: 63px;
+    box-sizing:border-box;
   }
   &:first-child{
     padding-left:25px;

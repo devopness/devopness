@@ -42,8 +42,9 @@ export const Table = styled(CoreTable)`
   padding:25px;
   
   background-color:${props => getColor(props.headerColor)};
-  && {  
-    height: 53px;;
+  &&& {  
+    height: 63px;
     max-height: 63px;
+    box-sizing:border-box;
   }
 `

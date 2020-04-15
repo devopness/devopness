@@ -25,6 +25,7 @@ import {
   TitleContainer,
   GridItem,
   Section,
+  ZeroStateContainer,
 } from './styled'
 
 const ProjectSummary = () => {
@@ -185,10 +186,14 @@ const ProjectSummary = () => {
 
         <TableContainer>
           <Table>
+            <DeploymentsTable data={projectDeployments.data} />
             {
-              zeroState
-                ? <DeploymentsZeroSate />
-                : <DeploymentsTable data={projectDeployments.data} />}
+              zeroState &&
+              <ZeroStateContainer>
+
+                <DeploymentsZeroSate />
+              </ZeroStateContainer>
+            }
           </Table>
         </TableContainer>
       </Section>

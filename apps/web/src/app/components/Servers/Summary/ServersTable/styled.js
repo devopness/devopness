@@ -12,9 +12,10 @@ export const Table = styled(table)`
   background-color: ${getColor('background')};
 
   border-top: 1px solid ${getColor('stroke')};
-  && {  
-    height: 53px;;
+  &&& {  
+    height: 63px;
     max-height: 63px;
+    box-sizing:border-box;
   }
   &:first-child{
     padding-left:25px;
