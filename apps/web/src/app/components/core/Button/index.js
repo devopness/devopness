@@ -5,12 +5,14 @@ import ContainedButton from './ContainedButton'
 import TextButton from './TextButton'
 import OutlinedButton from './OutlinedButton'
 import IconButton from './IconButton'
+import Borderless from './Borderless'
 
 const variants = {
   contained: ContainedButton,
   outlined: OutlinedButton,
   text: TextButton,
   icon: IconButton,
+  borderless: Borderless,
 }
 
 const Button = ({ icon, variant, children, ...restProps }) => {
