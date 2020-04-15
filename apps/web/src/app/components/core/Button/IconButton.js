@@ -21,6 +21,14 @@ const Button = styled(BaseButton)`
   &:hover {
     border: 1px solid ${getPropsBackground('primary')};
     color: ${getPropsBackground('primary')};
+    svg{
+      color: ${getPropsBackground('primary')};
+      fill: ${getPropsBackground('primary')};
+      path{
+        color: ${getPropsBackground('primary')};
+        fill: ${getPropsBackground('primary')};
+      }
+    }
   }
    & > * {
     margin: 0 10px;
