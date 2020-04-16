@@ -50,7 +50,7 @@ const Router = () => {
   ]
 
   const handleError = () => {
-    notifyWarning('ops... something is wrong')
+    notifyWarning('Oops... Something went wrong')
     navigate('/404/')
   }
 
