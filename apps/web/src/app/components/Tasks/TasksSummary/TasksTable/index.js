@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+
 import { useActions } from 'app/redux/actions'
 import { useTasks } from 'app/redux/tasks'
 
@@ -18,7 +19,8 @@ const columns = [
 
 const TaskTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
-  const [item, setDeleteItem] = useState()
+  const [item, setDeleteItem] = useState({})
+
   const { tasks: { data }, deleteTasks } = useTasks()
   const { getFilteredActionsByResource } = useActions()
 
@@ -27,14 +29,9 @@ const TaskTable = () => {
   const tasks = data &&
     data.map((task) => {
       taskActions.map(taskAction => {
-        if (
-          taskAction &&
-          taskAction.resource &&
-          taskAction.resource.id &&
-          taskAction.resource.id === task.id
-        ) {
-          task.actions = [taskAction]
-        }
+        taskAction?.resource?.id === task.id
+          ? task.actions = taskAction
+          : task.actions = { status: task.status }
       })
       return task
     })
@@ -52,7 +49,7 @@ const TaskTable = () => {
     tasks
       ? <Container>
         <DeleteDialog
-          label='You are about to delete this task'
+          label='You are about to delete this Task'
           isOpen={isOpen}
           item={item}
           onDelete={() => deleteTasks(item.id)}
@@ -71,20 +68,19 @@ const TaskTable = () => {
 
           <Column columnId='actions' size={2}>
             {(actions, id) => {
-              return (
-                actions && actions.filter((action) => action.status !== 'completed').length > 0
-                  ? <Loader variant='circle' />
-                  : <Button
-                    small
-                    borderOpacity={0.8}
-                    key={id}
-                    color={'error'}
-                    background={'white'}
-                    variant={'outlined'}
-                    onClick={() => handleDialogOpen(id)}
-                  >
-                    Delete
-                  </Button>
+              return (actions && actions?.status !== 'completed'
+                ? <Loader variant='circle' alignLeft />
+                : <Button
+                  small
+                  borderOpacity={0.8}
+                  key={id}
+                  color={'error'}
+                  background={'white'}
+                  variant={'outlined'}
+                  onClick={() => handleDialogOpen(id)}
+                >
+                  Delete
+                </Button>
               )
             }}
           </Column>
