@@ -1,9 +1,6 @@
 import React from 'react'
-import get from 'lodash/get'
 import PropTypes from 'prop-types'
 import { components } from 'react-select'
-
-import { defaultErrorMessages } from 'app/helpers/forms'
 
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import { ReactSelect, Label, Container, SortIcon } from './styled'
@@ -27,9 +24,7 @@ const Select = ({ label, className, error, options, ...restProps }) => (
       {...restProps}
     />
     {Boolean(error) &&
-    <ErrorMessageComponent name={restProps.name}>
-      {get(defaultErrorMessages, error.type, '')}
-    </ErrorMessageComponent>
+      <ErrorMessageComponent error={error} name={restProps.name} />
     }
   </Container>
 )

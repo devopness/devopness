@@ -1,14 +1,22 @@
-import styled from 'styled-components'
+import React from 'react'
+import PropTypes from 'prop-types'
 
-import { getColor } from 'app/helpers/theme'
+import { ErrorMessage } from './styled'
 
-const ErrorMessage = styled.span`
-  font-size: 0.6em;
-  font-weight: 400;
-  margin-top: 5px;
-  color: ${getColor('error')};
-  width: 100%;
-  display: ${({ children }) => children && children.length ? 'inline-block' : 'none'};
-`
+const ErrorMessageComponent = ({ name, error }) => {
+  return (
 
-export default ErrorMessage
+    <ErrorMessage>
+      {
+        error.type === 'api' ? error.message : 'Field is required!'
+      }
+    </ErrorMessage>
+  )
+}
+
+ErrorMessageComponent.propTypes = {
+  name: PropTypes.string,
+  error: PropTypes.object,
+}
+
+export default ErrorMessageComponent
