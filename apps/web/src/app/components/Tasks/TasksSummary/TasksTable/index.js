@@ -67,8 +67,8 @@ const TaskTable = () => {
           <Column columnId='command' size={2} />
 
           <Column columnId='actions' size={2}>
-            {(actions, id) => {
-              return (actions && actions?.status !== 'completed'
+            {(actions, id) => (
+              actions?.status !== 'completed'
                 ? <Loader variant='circle' alignLeft />
                 : <Button
                   small
@@ -81,8 +81,7 @@ const TaskTable = () => {
                 >
                   Delete
                 </Button>
-              )
-            }}
+            )}
           </Column>
         </Table>
 
