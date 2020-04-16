@@ -1,10 +1,16 @@
 import React, { useState } from 'react'
-import PropTypes from 'prop-types'
 
-import { Column } from 'app/components/core/Table'
+import sshKeyImage from 'assets/images/ssh_key.svg'
+
+import useActionsReconciliation from 'app/hooks/actionsReconciliation'
+
+import { useSSHKeys } from 'app/redux/ssh-keys'
+
 import Loader from 'app/components/core/Loader'
-
+import { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
+import SSHKeysTableNoValue from 'app/components/core/ZeroState'
+
 import { Table, Button, Container } from './styled'
 
 const columns = [
@@ -13,73 +19,65 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 
-const SSHKeysTable = ({
-  onDeleteKey,
-  data,
-  ...rest
-}) => {
+const SSHKeysTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
+  const { sshKeys: { data }, deleteSSHKeys } = useSSHKeys()
 
-  const handleDialogOpen = (id) =>
-    () => {
-      const sshKey = data.find(i => i.id === id)
-      setDeleteItem(sshKey)
-      setDialogOpen(true)
-    }
-  const handleDelete = () =>
-    onDeleteKey(item.id)
+  const sshKeys = useActionsReconciliation(data, 'sshkey')
 
-  const handleClose = () =>
-    setDialogOpen(false)
+  const handleDialogOpen = (id) => {
+    const sshKey = data.find(i => i.id === id)
+    setDeleteItem(sshKey)
+    setDialogOpen(true)
+  }
 
   return (
-    <>
-      <DeleteDialog
-        label='You are about to delete this key.'
-        isOpen={isOpen}
-        item={item}
-        onDelete={handleDelete}
-        handleClose={handleClose}
+    !sshKeys
+      ? <SSHKeysTableNoValue
+        src={sshKeyImage}
+        text={'Insert your SSH keys!'}
       />
+      : <>
+        <DeleteDialog
+          label='You are about to delete this key.'
+          isOpen={isOpen}
+          item={item}
+          onDelete={() => deleteSSHKeys(item.id)}
+          handleClose={() => setDialogOpen(false)}
+        />
 
-      <Container>
-        <Table
-          {...rest}
-          lastOnRight
-          data={data}
-          columns={columns}
-        >
-          <Column columnId='name' size={2} />
+        <Container>
+          <Table
+            lastOnRight
+            data={sshKeys}
+            columns={columns}
+          >
+            <Column columnId='name' size={2} />
 
-          <Column columnId='fingerprint' size={8} />
+            <Column columnId='fingerprint' size={8} />
 
-          <Column columnId='actions' size={2}>
-            {(actions, id) => (
-              actions
-                ? <Loader variant='circle' />
-                : <Button
-                  small
-                  borderOpacity={0.8}
-                  key={id}
-                  color={actions ? '' : 'error'}
-                  background={actions ? '' : 'white'}
-                  variant={actions ? 'contained' : 'outlined'}
-                  onClick={!actions && handleDialogOpen(id)}
-                >
-                  Delete
-                </Button>
-            )}
-          </Column>
-        </Table>
-      </Container>
-    </>
+            <Column columnId='actions' size={2}>
+              {(actions, id) => (
+                actions?.status !== 'completed'
+                  ? <Loader variant='circle' />
+                  : <Button
+                    small
+                    borderOpacity={0.8}
+                    key={id}
+                    color={'error'}
+                    background={'white'}
+                    variant={'outlined'}
+                    onClick={() => handleDialogOpen(id)}
+                  >
+                    Delete
+                  </Button>
+              )}
+            </Column>
+          </Table>
+        </Container>
+      </>
   )
-}
-
-SSHKeysTable.propTypes = {
-  onDeleteKey: PropTypes.func.isRequired,
-  data: PropTypes.array.isRequired,
 }
 
 export default SSHKeysTable
