@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 
-import { useActions } from 'app/redux/actions'
 import { useTasks } from 'app/redux/tasks'
+
+import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
@@ -22,22 +23,7 @@ const TaskTable = () => {
   const [item, setDeleteItem] = useState({})
 
   const { tasks: { data }, deleteTasks } = useTasks()
-  const { getFilteredActionsByResource } = useActions()
-
-  const taskActions = getFilteredActionsByResource('task')
-
-  const tasks = data &&
-    data.map((task) => {
-      taskActions.map(taskAction => {
-        taskAction?.resource?.id === task.id
-          ? task.actions = taskAction
-          : task.actions = { status: task.status }
-      })
-      return task
-    })
-      .sort((a, b) => (
-        new Date(b.created_at) - new Date(a.created_at)
-      ))
+  const tasks = useActionsReconciliation(data, 'task')
 
   const handleDialogOpen = (id) => {
     const task = data.find(task => task.id === id)

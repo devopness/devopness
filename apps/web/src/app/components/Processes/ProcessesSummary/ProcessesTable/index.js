@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 
-import { useActions } from 'app/redux/actions'
 import { useProcesses } from 'app/redux/processes'
+
+import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
@@ -23,31 +24,13 @@ const ProcessesTable = () => {
   const [item, setDeleteItem] = useState({})
 
   const { processes: { data }, deleteProcess } = useProcesses()
-  const { getFilteredActionsByResource } = useActions()
+  const processes = useActionsReconciliation(data, 'process')
 
-  const processActions = getFilteredActionsByResource('process')
-
-  const processes = data &&
-    data.map((process) => {
-      processActions.map(processAction => {
-        processActions?.resource?.id === process.id
-          ? process.actions = processActions
-          : process.actions = process.status
-            ? { status: process.status }
-            : { status: 'completed' }
-      })
-      return process
-    })
-      .sort((a, b) => (
-        new Date(b.created_at) - new Date(a.created_at)
-      ))
-
-  const handleDialogOpen = (id) =>
-    () => {
-      const process = data.find(i => i.id === id)
-      setDeleteItem(process)
-      setDialogOpen(true)
-    }
+  const handleDialogOpen = (id) => {
+    const process = data.find(i => i.id === id)
+    setDeleteItem(process)
+    setDialogOpen(true)
+  }
 
   return (
     processes
