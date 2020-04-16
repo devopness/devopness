@@ -5,9 +5,7 @@ import { navigate } from '@reach/router'
 
 import { useTasks } from 'app/redux/tasks'
 import { useProjects } from 'app/redux/projects'
-import { useNotifications } from 'app/hooks/notification'
-
-import { parseFetchErrors } from 'app/helpers/forms'
+import { useFormError } from 'app/hooks/useFormError'
 
 import Input from 'app/components/core/InputHook'
 import Select from 'app/components/core/SelectHook'
@@ -22,14 +20,14 @@ import {
 } from './styled'
 
 const TaskForm = (props) => {
-  const { notifyWarning } = useNotifications()
   const [userOptions, setUserOptions] = useState(undefined)
-  const { register, handleSubmit, control, errors } = useForm()
+  const { register, handleSubmit, control, errors, setError } = useForm()
 
   const { openedProject } = useProjects()
   const { addTasks, resetTasksError, tasks } = useTasks()
 
   const { error, success } = tasks
+
   const getUserOptions = () =>
     openedProject.os_users.map((user) => ({
       label: user.name,
@@ -38,19 +36,16 @@ const TaskForm = (props) => {
 
   const onSubmit = data => {
     addTasks({
-      'command': data.command,
-      'pattern': data.frequency.value,
-      'run_as_user': data.user.value,
+      'command': data?.command,
+      'pattern': data?.pattern?.value,
+      'run_as_user': data?.run_as_user?.value,
       'auto_generated': false
     })
   }
 
+  useFormError(error, setError, resetTasksError)
+
   useEffect(() => {
-    if (error) {
-      const errorMessages = parseFetchErrors(error)
-      resetTasksError()
-      errorMessages.map(message => notifyWarning(message))
-    }
     if (success) {
       navigate(`/projects/${openedProject.id}/tasks/`)
     }
@@ -113,28 +108,31 @@ const TaskForm = (props) => {
           placeholder='echo devopness rocks! '
           error={errors?.command}
           inputref={register({ required: true })}
+
         />
 
         {userOptions &&
           <Controller
             as={<Select />}
-            name='user'
+            name='run_as_user'
             label='User'
             control={control}
             options={userOptions}
-            error={errors?.user}
+            error={errors?.run_as_user}
             rules={{ required: true }}
+
           />
         }
 
         <Controller
           as={<Select />}
-          name='frequency'
+          name='pattern'
           label='Frequency'
           control={control}
           options={frequencyOptions}
-          error={errors?.frequency}
+          error={errors?.pattern}
           rules={{ required: true }}
+
         />
 
         <Controller

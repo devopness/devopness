@@ -24,7 +24,7 @@ const Component = () => {
       openedApplication &&
       openedApplication.id &&
       openedApplication.source_provider &&
-      openedApplication.source_provider.id &&
+      openedApplication.source_provider?.id &&
       providers
     ) {
       selectProvider(openedApplication.source_provider.id)
@@ -70,6 +70,11 @@ const Component = () => {
   const steps = [
     {
       component: <RepositoryForm data={data} />,
+      onCancel,
+      isInvalidForm,
+    },
+    {
+      component: <h1>oi</h1>,
       onCancel,
       isInvalidForm,
     },

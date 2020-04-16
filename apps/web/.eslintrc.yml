@@ -19,4 +19,5 @@ plugins:
   - react
 rules:
   comma-dangle: ["error", "only-multiline"]
+  camelcase: 0
 
