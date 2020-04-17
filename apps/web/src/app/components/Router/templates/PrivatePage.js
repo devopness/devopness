@@ -26,7 +26,7 @@ const PrivatePage = ({
   const actions = useActions()
   const repositories = useRepositories()
 
-  const { notifyWarning } = useNotifications()
+  const { notifyWarning, notifySuccess } = useNotifications()
 
   const getInitialResources = () => {
     profile.fetchProfile()
@@ -43,6 +43,11 @@ const PrivatePage = ({
     const error = params.get('error')
     provider && code && profile.linkSocialProvider(provider, code)
     error && notifyWarning(error)
+
+    if (profile?.links?.success) {
+      notifySuccess(`Your ${provider} account was linked successfully!`)
+      profile.resetLinkSuccess()
+    }
 
     if (provider || code || error) { navigate('/profile/') }
     if (!isLogged) { navigate(authPath) }
