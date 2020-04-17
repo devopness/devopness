@@ -34,8 +34,8 @@ export const loaderMargin = css`
 export const LoaderContainer = styled.div`
   display: flex;
   height: 42px;
-  justify-content: center;
-  align-items: center;
+  justify - content: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
+  align-items: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
 `
 
 export const CircleLoader = styled(BaseCircleLoader)`

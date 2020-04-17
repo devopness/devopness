@@ -1,5 +1,8 @@
 import React, { useState } from 'react'
-import PropTypes from 'prop-types'
+
+import { useNetwork } from 'app/redux/network'
+
+import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import Loader from 'app/components/core/Loader'
 import { Column } from 'app/components/core/Table'
@@ -15,35 +18,32 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 
-const NetworkRulesTable = ({
-  onDelete,
-  data,
-  ...rest
-}) => {
+const NetworkRulesTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
+  const { network: { data }, deleteNetworkRule } = useNetwork()
+  const networks = useActionsReconciliation(data, 'networkrule')
 
   const handleDialogOpen = (id) => {
-    const deleteItem = data.filter(network => network.id === id)
-
-    setDeleteItem(deleteItem[0])
+    const process = data.find(i => i.id === id)
+    setDeleteItem(process)
     setDialogOpen(true)
   }
+
   return (
-    data
+    networks
       ? <Container>
         <DeleteDialog
           label='You are about to delete this process'
           isOpen={isOpen}
           item={item}
-          onDelete={() => onDelete(item.id)}
+          onDelete={() => deleteNetworkRule(item.id)}
           handleClose={() => setDialogOpen(false)}
         />
 
         <Table
-          {...rest}
           lastOnRight
-          data={data.reverse()}
+          data={networks}
           columns={columns}
         >
           <Column columnId='name' size={2} />
@@ -55,18 +55,20 @@ const NetworkRulesTable = ({
           <Column columnId='protocol' size={2} />
 
           <Column columnId='actions' size={3}>
-            {(_, id) => (
-              <Button
-                small
-                borderOpacity={0.8}
-                key={id}
-                color={'error'}
-                background={'white'}
-                variant={'outlined'}
-                onClick={() => handleDialogOpen(id)}
-              >
-                Delete
-              </Button>
+            {(actions, id) => (
+              actions?.status !== 'completed'
+                ? <Loader variant='circle' />
+                : <Button
+                  small
+                  borderOpacity={0.8}
+                  key={id}
+                  color={'error'}
+                  background={'white'}
+                  variant={'outlined'}
+                  onClick={() => handleDialogOpen(id)}
+                >
+                  Delete
+                </Button>
             )}
           </Column>
         </Table>
@@ -74,11 +76,6 @@ const NetworkRulesTable = ({
       </Container>
       : <Loader variant='circle' />
   )
-}
-
-NetworkRulesTable.propTypes = {
-  onDelete: PropTypes.func.isRequired,
-  data: PropTypes.array,
 }
 
 export default NetworkRulesTable
