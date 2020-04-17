@@ -11,10 +11,10 @@ const NumberSelect = ({
   max,
   step,
   label,
-  hasError,
+  error,
   typing,
-  errorMessage,
   inputRef,
+  ...restProps
 }) => {
   const handleChange = (event) => {
     onChange(parseInt(event.target.value))
@@ -25,25 +25,24 @@ const NumberSelect = ({
     }
   }
   return (
-    <Container>
+    <Container
+      hasError={Boolean(error)}
+    >
       {label && <label>{label}</label>}
       <input
         type='number'
         onChange={handleChange}
-        id='quantity'
-        name='quantity'
         value={value}
         min={min}
         max={max}
         step={step}
         onKeyDown={handleKeyDown}
         ref={inputRef}
+        {...restProps}
       />
 
-      {hasError &&
-      <ErrorMessageComponent>
-        {errorMessage}
-      </ErrorMessageComponent>
+      {Boolean(error) &&
+        <ErrorMessageComponent error={error} name={restProps.name} />
       }
 
     </Container>
@@ -51,7 +50,7 @@ const NumberSelect = ({
 }
 
 NumberSelect.propTypes = {
-  hasError: PropTypes.bool,
+  error: PropTypes.object,
   typing: PropTypes.bool,
   label: PropTypes.string,
   value: PropTypes.number,
@@ -59,7 +58,6 @@ NumberSelect.propTypes = {
   max: PropTypes.number,
   step: PropTypes.number,
   onChange: PropTypes.func,
-  errorMessage: PropTypes.string,
   inputRef: PropTypes.func,
 }
 
