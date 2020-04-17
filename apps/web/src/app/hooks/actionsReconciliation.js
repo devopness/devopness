@@ -11,9 +11,7 @@ const useActionsReconciliation = (data, resource) => {
       resourceActions.map(resourceActions => {
             resourceActions?.resource?.id === resourceData.id
               ? resourceData.actions = resourceActions
-              : resourceData.actions = resourceData?.status
-                ? { status: resourceData.status }
-                : { status: 'completed' }
+              : resourceData.actions = { status: resourceData.status }
       })
       return resourceData
     }).sort((a, b) => (new Date(b.created_at) - new Date(a.created_at)))
