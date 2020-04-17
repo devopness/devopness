@@ -1,18 +1,14 @@
 import React from 'react'
 import { get, slice } from 'lodash'
-import { withFormik } from 'formik'
+import PropTypes from 'prop-types'
+import { useForm, Controller } from 'react-hook-form'
+
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 
 import Grid from '@material-ui/core/Grid'
 import { FormContainer, Button, GridContainer } from './styled'
-import Select from 'app/components/core/Select'
-
-import {
-  propsToValues,
-  defaultFormikProps,
-  hasError,
-} from 'app/helpers/forms'
+import Select from 'app/components/core/SelectHook'
 
 const parseBranchesToOptions = (branches = []) =>
   branches &&
@@ -28,27 +24,29 @@ const parseBranchesToOptions = (branches = []) =>
     }
   })
 
-const Form = (props) => {
-  const { values, onConfirmClick, setFieldValue, branches } = props
+const Form = ({ onConfirmClick, branches }) => {
+  const { handleSubmit, control, errors } = useForm()
+
   const options = parseBranchesToOptions(branches)
+
   const { openedApplication } = useApplications()
   const { fetchDeploymentsByAppId } = useDeployments()
 
-  const onSubmit = ev => {
-    ev.preventDefault()
-    values.githubBranch.value && onConfirmClick(values.githubBranch)
+  const onSubmit = data => {
+    data.branch && onConfirmClick(data.branch)
     openedApplication?.id && fetchDeploymentsByAppId(openedApplication.id)
   }
 
   return (
-    <FormContainer>
-      <Select
-        label='Branch'
+    <FormContainer onSubmit={handleSubmit(onSubmit)}>
+      <Controller
+        as={<Select />}
+        name='branch'
+        label='Select a branch'
         options={options}
-        placeholder='Select a branch'
-        value={values.githubBranch}
-        onChange={value => setFieldValue('githubBranch', value)}
-        hasError={hasError(props, 'githubBranch')}
+        control={control}
+        error={errors?.branch}
+        rules={{ required: true }}
       />
 
       <GridContainer>
@@ -65,15 +63,8 @@ const Form = (props) => {
 }
 
 Form.propTypes = {
-  ...defaultFormikProps,
+  onConfirmClick: PropTypes.func,
+  branches: PropTypes.array,
 }
 
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    githubBranch: null,
-  })
-
-export default withFormik({
-  enableReinitialize: true,
-  mapPropsToValues,
-})(Form)
+export default Form
