@@ -1,20 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
+import { useForm, Controller } from 'react-hook-form'
 
-import * as Yup from 'yup'
-import { withFormik } from 'formik'
-
-import { useNotifications } from 'app/hooks/notification'
-
-import { useWrappers } from 'app/helpers/redux'
 import { useProfile } from 'app/redux/profile'
 
-import {
-  propsToValues,
-  REQUIRED,
-} from 'app/helpers/forms'
-
-import Select from 'app/components/core/Select'
+import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
@@ -40,34 +30,27 @@ const providerOptions = [
 ]
 
 const ConnectSourceForm = () => {
-  const [optionsSelectedProvider, setOptionsSelectedProvider] = useState(providerOptions[0])
+  const { handleSubmit, control } = useForm()
 
-  const { notifySuccess } = useNotifications()
-  const { fetchProviders, providers, links, resetLinkSuccess, selectedProvider } = useProfile()
+  const { fetchProviders, providers } = useProfile()
 
   const avaiableLinks = providers.links
 
-  const onSubmit = ev => {
-    ev.preventDefault()
-    const selectedLink = avaiableLinks[optionsSelectedProvider.value]
+  const onSubmit = data => {
+    const selectedLink = avaiableLinks[data.providers.value]
     selectedLink && window.location.replace(selectedLink)
   }
 
-  const onCancel = ev => {
-    ev.preventDefault()
+  const onCancel = () => {
     navigate(`/projects/`)
   }
 
   useEffect(() => {
     fetchProviders()
-    if (links?.success) {
-      notifySuccess(`Your ${selectedProvider} account was linked successfully!`)
-      resetLinkSuccess()
-    }
   }, [])
 
   return (
-    <form onSubmit={onSubmit}>
+    <form onSubmit={handleSubmit(onSubmit)} >
       <FormLayout>
         <Header>Connect your code</Header>
         <SubText>
@@ -75,12 +58,17 @@ const ConnectSourceForm = () => {
           your account.
         </SubText>
 
-        <Select
-          label='Providers'
-          value={optionsSelectedProvider}
-          onChange={provider => setOptionsSelectedProvider(provider)}
-          options={providerOptions}
-        />
+        {providerOptions &&
+          <Controller
+            as={<Select />}
+            name='providers'
+            control={control}
+            rules={{ required: true }}
+            label='Providers'
+            options={providerOptions}
+          />
+        }
+
         <ControlContainer>
           <Button onClick={onCancel}>
             CANCEL
@@ -94,20 +82,4 @@ const ConnectSourceForm = () => {
   )
 }
 
-const validationSchema = Yup.object()
-  .shape({
-    command: Yup.string().required(REQUIRED),
-  })
-
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    command: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    validationSchema,
-    mapPropsToValues,
-  }),
-)(ConnectSourceForm)
+export default ConnectSourceForm
