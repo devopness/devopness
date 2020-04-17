@@ -1,43 +1,30 @@
-import React from 'react'
+import React, { useState } from 'react'
 import PropTypes from 'prop-types'
-import { withFormik } from 'formik'
-import * as Yup from 'yup'
-import { useWrappers } from 'app/helpers/redux'
-
-import {
-  hasError,
-  isSubmitDisabled,
-  propsToValues,
-  REQUIRED,
-} from 'app/helpers/forms'
+import { useForm } from 'react-hook-form'
 
 import { FormBody, Input, Button, CancelButton } from './styled'
 
-const Form = (props) => {
-  const {
-    values,
-    handleClose,
-    onDelete,
-  } = props
+const Form = ({ handleClose, onDelete }) => {
+  const { register, handleSubmit } = useForm()
+  const [deletedTyped, setDeletedTyped] = useState(false)
 
-  const onSubmit = ev => {
-    ev.preventDefault()
+  const onSubmit = () => {
     onDelete()
   }
-  const isDisabled = (
-    !values.delete ||
-    values.delete !== 'DELETE' ||
-    isSubmitDisabled(props)
-  )
 
   return (
-    <form onSubmit={onSubmit}>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <FormBody>
+
         <Input
-          className='input'
           name='delete'
-          hasError={hasError(props, 'delete')}
+          type='text'
           label='Type DELETE to confirm'
+          variant='outlined'
+          placeholder='echo devopness rocks! '
+          onChange={(ev) => setDeletedTyped(ev.target.value === 'DELETE')}
+          inputref={register()}
+
         />
 
         <CancelButton
@@ -50,7 +37,7 @@ const Form = (props) => {
 
         <Button
           type='submit'
-          disabled={isDisabled}
+          disabled={!deletedTyped}
         >
           Delete
         </Button>
@@ -62,24 +49,6 @@ const Form = (props) => {
 Form.propTypes = {
   onDelete: PropTypes.func,
   handleClose: PropTypes.func,
-  values: PropTypes.object,
 }
 
-const validationSchema = Yup.object()
-  .shape({
-    delete: Yup.string()
-      .oneOf(['DELETE'], 'The field text is incorrect!')
-      .required(REQUIRED),
-  })
-
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    delete: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    validationSchema,
-    mapPropsToValues,
-  }),
-)(Form)
+export default Form
