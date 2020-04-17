@@ -12,12 +12,17 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
 
       errors &&
         Object.entries(errors)
-          .map(([name, message]) =>
-            setError([{
+          .map(([name, message]) => {
+            const splitedName = name.split('.')
+            const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName
+            console.log(parsedName)
+
+            return setError([{
               type: 'api',
-              name: name,
+              name: parsedName,
               message: message[0],
             }])
+          }
           )
 
       cleanResourceError()
