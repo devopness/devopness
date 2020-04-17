@@ -26,19 +26,19 @@ import {
 const ProcessesForm = (props) => {
   const { openedProject } = useProjects()
   const [userOptions, setUserOptions] = useState([])
-  const { register, handleSubmit, control, errors, setError } = useForm()
-  const [numberSelectValue, setNumberSelectValue] = useState(1)
+  const { register, handleSubmit, control, errors, setError, setValue } = useForm()
   const { addProcess, processes, resetProcessesError } = useProcesses()
   const { success, error } = processes
 
   useFormError(error, setError, resetProcessesError)
 
   const onSubmit = data => {
+    console.log(data)
     addProcess({
       'command': data.command,
       'name': data.name,
-      'run_as_user': data.user.value,
-      'process_count': numberSelectValue,
+      'run_as_user': data.run_as_user.value,
+      'process_count': data.process_count,
       'auto_generated': false,
       'working_directory': data.working_directory,
     })
@@ -68,6 +68,8 @@ const ProcessesForm = (props) => {
   useEffect(() => {
     success && navigate(`/projects/${openedProject.id}/processes/`)
   }, [success])
+
+  useEffect(() => { setValue([{ process_count: 1 }]) }, [])
 
   return (
     <FormLayout>
@@ -121,15 +123,17 @@ const ProcessesForm = (props) => {
         />
 
         <Row>
-
-          <NumberSelect
-            min={0}
+          <Controller
+            as={<NumberSelect />}
+            min={1}
             max={99}
             label='Processes'
-            value={numberSelectValue}
-            onChange={setNumberSelectValue}
             typing={false}
-            inputref={register({ required: true })}
+            name='process_count'
+            defaultValue={1}
+            control={control}
+            error={errors?.process_count}
+            rules={{ required: true }}
           />
 
           <Controller
