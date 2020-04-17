@@ -4,25 +4,19 @@ import { navigate } from '@reach/router'
 import get from 'lodash/get'
 import slice from 'lodash/slice'
 
+import { useForm, Controller } from 'react-hook-form'
+import { useFormError } from 'app/hooks/useFormError'
+
 import { useApplications } from 'app/redux/applications'
 import { useProjects } from 'app/redux/projects'
 import { useRepositories } from 'app/redux/repositories'
 
-import { withFormik } from 'formik'
-
 import FormLayout from 'app/components/core/FormLayout'
-import Input from 'app/components/core/Input'
-import Select from 'app/components/core/Select'
-import NumberSelect from 'app/components/core/NumberSelect'
+import Input from 'app/components/core/InputHook'
+import Select from 'app/components/core/SelectHook'
+import NumberSelect from 'app/components/core/NumberSelectHook'
 import MultiSelect from 'app/components/core/MultiSelect'
 
-import { useWrappers } from 'app/helpers/redux'
-
-import {
-  propsToValues,
-  // hasError,
-  // isSubmitDisabled,
-} from 'app/helpers/forms'
 import { Header, SubText, ControlContainer, Button } from './styled'
 
 const dependenciesOptions = [
@@ -37,19 +31,34 @@ const dependenciesOptions = [
 ]
 
 const EditAppDeploymentForm = (props) => {
+  const {
+    register,
+    handleSubmit,
+    control,
+    errors,
+    setValue,
+    setError,
+  } = useForm()
+
   const { fetchRepository, openedRepository } = useRepositories()
-  const { fetchApplications, openedApplication, upsertApplication, applications } = useApplications()
+  const {
+    resetApplicationsError,
+    fetchApplications,
+    openedApplication,
+    upsertApplication,
+    applications
+  } = useApplications()
+
   const { openedProject } = useProjects()
 
-  const [dependencies, setDependencies] = useState(dependenciesOptions)
   const [deploySettings, setDeploySettings] = useState()
   const [isUpdatingApp, setIsUpdatingApp] = useState(false)
+  const [dependencies, setDependencies] = useState(dependenciesOptions)
+
   const [branchesOptions, setBranchesOptions] = useState([])
-  const [deploymentsKeep, setDeploymentsKeep] = useState(0)
-  const [buildCommand, setBuildCommand] = useState(null)
-  const [defaultBranch, setDefaultBranch] = useState(null)
-  const [initCommand, setInitCommand] = useState(null)
-  const [address, setAddress] = useState(null)
+  const { error } = applications
+
+  useFormError(error, setError, resetApplicationsError)
 
   const parseBranchesToOptions = (branches) =>
     branches.map(branch =>
@@ -67,8 +76,7 @@ const EditAppDeploymentForm = (props) => {
     }
   }
 
-  const onSubmit = (event) => {
-    event.preventDefault()
+  const onSubmit = (data) => {
     const getDependecyByLabel = (label) => {
       const [dependency] = dependencies.filter((dep) =>
         dep.label === label
@@ -79,13 +87,13 @@ const EditAppDeploymentForm = (props) => {
 
     const newDeploySettings = {
       ...deploySettings,
-      default_branch: defaultBranch.name,
-      deployments_keep: deploymentsKeep,
+      default_branch: data.default_branch.name,
+      deployments_keep: data.deployments_keep,
       install_dependencies_dev: getDependecyByLabel('Develop'),
       install_dependencies_prod: getDependecyByLabel('Production'),
-      build_command: buildCommand,
-      init_command: initCommand,
-      listening_address: address,
+      build_command: data.build_command,
+      init_command: data.init_command,
+      listening_address: data.listening_address,
     }
 
     const newApplication = {
@@ -101,21 +109,15 @@ const EditAppDeploymentForm = (props) => {
     navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
   }
 
-  const hasErrorTest = () => true
-
   useEffect(() => {
-    openedApplication &&
-      openedApplication.repository &&
-      openedApplication.source_provider &&
-      openedApplication.source_provider.provider &&
+    openedApplication?.source_provider?.provider &&
       fetchRepository({
         providerName: openedApplication.source_provider.provider,
         repositoryInfo: openedApplication.repository,
       })
 
     openedApplication &&
-      openedApplication.deployment_settings &&
-      openedApplication.deployment_settings.length > 0 &&
+      openedApplication?.deployment_settings?.length > 0 &&
       setDeploySettings(openedApplication.deployment_settings[0])
   }, [openedApplication])
 
@@ -125,8 +127,7 @@ const EditAppDeploymentForm = (props) => {
     }
   }, [])
   useEffect(() => {
-    openedRepository &&
-      openedRepository.branches &&
+    openedRepository?.branches &&
       setBranchesOptions(parseBranchesToOptions(openedRepository.branches))
   }, [openedRepository])
 
@@ -143,20 +144,15 @@ const EditAppDeploymentForm = (props) => {
   useEffect(() => {
     if (deploySettings) {
       const {
-        default_branch: defaultBranch,
-        deployments_keep: deploymentsKeep,
+        default_branch,
+        deployments_keep,
         install_dependencies_dev: installDepDev,
         install_dependencies_prod: installDepProd,
-        build_command: buildCommand,
-        init_command: initCommand,
-        listening_address: listeningAddress,
+        build_command,
+        init_command,
+        listening_address,
       } = deploySettings
 
-      setDeploymentsKeep(deploymentsKeep)
-      setBuildCommand(buildCommand)
-      setInitCommand(initCommand)
-      setDefaultBranch({ label: defaultBranch, value: defaultBranch, name: defaultBranch })
-      setAddress(listeningAddress)
       setDependencies([
         {
           label: 'Develop',
@@ -167,13 +163,29 @@ const EditAppDeploymentForm = (props) => {
           value: installDepProd,
         },
       ])
+
+      setValue(
+        [
+          {
+            default_branch: {
+              label: default_branch,
+              value: default_branch,
+              name: default_branch
+            },
+          },
+          { build_command },
+          { init_command },
+          { listening_address },
+          { deployments_keep },
+        ]
+      )
     }
   }, [deploySettings])
 
   return (
 
     <FormLayout>
-      <form>
+      <form onSubmit={handleSubmit(onSubmit)} >
         <Header>
           Deployment settings
         </Header>
@@ -181,21 +193,27 @@ const EditAppDeploymentForm = (props) => {
           You will edit the deployment settings.
         </SubText>
 
-        <Select
+        <Controller
           label='Default Brach'
-          value={defaultBranch}
-          onChange={user => setDefaultBranch(user)}
+          as={<Select />}
+          name='default_branch'
+          control={control}
           options={branchesOptions}
+          error={errors?.default_branch}
+          rules={{ required: true }}
         />
 
-        <NumberSelect
+        <Controller
+          as={<NumberSelect />}
+          name='deployments_keep'
           label='Deployments to keep'
-          value={deploymentsKeep}
-          onChange={setDeploymentsKeep}
-          min={0}
+          control={control}
+          min={1}
           max={99}
           typing={false}
-          hasError={hasErrorTest()}
+          error={errors?.deployments_keep}
+          rules={{ required: true }}
+
         />
 
         <MultiSelect
@@ -206,32 +224,33 @@ const EditAppDeploymentForm = (props) => {
 
         <Input
           label='Build command'
+          name='build_command'
           type='text'
           variant='outlined'
-          name='command'
-          value={buildCommand}
-          onChange={event => setBuildCommand(event.target.value)}
           placeholder='npm run production'
+          error={errors?.build_command}
+          inputref={register()}
         />
 
         <Input
           label='Init command'
+          name='init_command'
           type='text'
           variant='outlined'
-          name='command'
-          value={initCommand}
-          onChange={event => setInitCommand(event.target.value)}
           placeholder='php artisan serve'
+          error={errors?.init_command}
+          inputref={register()}
         />
 
         <Input
           label='Listening address'
+          name='listening_address'
           type='text'
           variant='outlined'
-          name='command'
-          value={address}
-          onChange={event => setAddress(event.target.value)}
           placeholder='http://localhost:32589'
+          error={errors?.listening_address}
+          inputref={register()}
+
         />
 
         <ControlContainer>
@@ -240,7 +259,7 @@ const EditAppDeploymentForm = (props) => {
             CANCEL
           </Button>
 
-          <Button onClick={onSubmit} >
+          <Button type='submit' >
             CONFIRM
           </Button>
 
@@ -252,16 +271,4 @@ const EditAppDeploymentForm = (props) => {
   )
 }
 
-const mapPropsToValues = propsToValues
-  .fromInitialState({
-    directory: '',
-    command: '',
-    name: '',
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    mapPropsToValues,
-  }),
-)(EditAppDeploymentForm)
+export default EditAppDeploymentForm
