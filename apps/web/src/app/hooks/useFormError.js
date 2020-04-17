@@ -15,7 +15,6 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
           .map(([name, message]) => {
             const splitedName = name.split('.')
             const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName
-            console.log(parsedName)
 
             return setError([{
               type: 'api',
