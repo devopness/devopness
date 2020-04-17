@@ -80,7 +80,6 @@ const breadCrumbs = () => {
           link: `/projects/${openedProject?.id}/applications/${openedApplication?.id}/`,
         })
       }
-      console.log(openedDeployment)
 
       if (location.pathname.includes('deployments')) {
         breadCrumbsList.push({
