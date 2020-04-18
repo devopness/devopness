@@ -12,6 +12,7 @@ export const NoStateText = styled(CoreText)`
 export const NoStateContainer = styled.div`
 
     div {
+        height:100%;
         position: absolute;
         top: 0;
         left: 0;
@@ -31,9 +32,10 @@ export const NoStateContainer = styled.div`
         position: relative;
         z-index:1;
     }
-    .bgImg {
-        padding: 42px;
+    svg{
         height: 100%;
+        padding: 42px;
+
     }
 `
 export const ContentContainer = styled.div`
