@@ -1,16 +1,13 @@
 import React, { useState, useEffect } from 'react'
-import { useForm, Controller } from 'react-hook-form'
-
 import { navigate } from '@reach/router'
+import { useForm, Controller } from 'react-hook-form'
 
 import { useProcesses } from 'app/redux/processes'
 import { useProjects } from 'app/redux/projects'
 
-import { useNotifications } from 'app/hooks/notification'
-import {
-  parseFetchErrors,
-  isSubmitDisabled,
-} from 'app/helpers/forms'
+import { useFormError } from 'app/hooks/useFormError'
+
+import { isSubmitDisabled } from 'app/helpers/forms'
 
 import Input from 'app/components/core/InputHook'
 import Select from 'app/components/core/SelectHook'
@@ -29,20 +26,21 @@ import {
 const ProcessesForm = (props) => {
   const { openedProject } = useProjects()
   const [userOptions, setUserOptions] = useState([])
-  const { register, handleSubmit, control, errors } = useForm()
-  const [numberSelectValue, setNumberSelectValue] = useState(1)
+  const { register, handleSubmit, control, errors, setError, setValue } = useForm()
   const { addProcess, processes, resetProcessesError } = useProcesses()
-  const { notifyWarning } = useNotifications()
   const { success, error } = processes
 
+  useFormError(error, setError, resetProcessesError)
+
   const onSubmit = data => {
+    console.log(data)
     addProcess({
       'command': data.command,
       'name': data.name,
-      'run_as_user': data.user.value,
-      'process_count': numberSelectValue,
+      'run_as_user': data.run_as_user.value,
+      'process_count': data.process_count,
       'auto_generated': false,
-      'working_directory': data.directory,
+      'working_directory': data.working_directory,
     })
   }
 
@@ -68,15 +66,10 @@ const ProcessesForm = (props) => {
   }, [openedProject])
 
   useEffect(() => {
-    if (error) {
-      const errorMessages = parseFetchErrors(error)
-      resetProcessesError()
-      errorMessages.map(message => notifyWarning(message))
-    }
-    if (success) {
-      navigate(`/projects/${openedProject.id}/processes/`)
-    }
-  }, [error, success])
+    success && navigate(`/projects/${openedProject.id}/processes/`)
+  }, [success])
+
+  useEffect(() => { setValue([{ process_count: 1 }]) }, [])
 
   return (
     <FormLayout>
@@ -111,34 +104,36 @@ const ProcessesForm = (props) => {
 
         <Controller
           as={<Select />}
-          name='user'
+          name='run_as_user'
           label='User'
           control={control}
           options={userOptions}
-          error={errors?.user}
+          error={errors?.run_as_user}
           rules={{ required: true }}
         />
 
         <Input
           type='text'
           variant='outlined'
-          name='directory'
+          name='working_directory'
           label='Directory'
           placeholder='/app'
-          error={errors?.directory}
+          error={errors?.working_directory}
           inputref={register({ required: true })}
         />
 
         <Row>
-
-          <NumberSelect
-            min={0}
+          <Controller
+            as={<NumberSelect />}
+            min={1}
             max={99}
             label='Processes'
-            value={numberSelectValue}
-            onChange={setNumberSelectValue}
             typing={false}
-            inputref={register({ required: true })}
+            name='process_count'
+            defaultValue={1}
+            control={control}
+            error={errors?.process_count}
+            rules={{ required: true }}
           />
 
           <Controller

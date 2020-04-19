@@ -7,14 +7,13 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
   useEffect(() => {
     if (resourceError) {
       const { message, errors } = resourceError
-
       message && notifyWarning(message)
 
       errors &&
         Object.entries(errors)
           .map(([name, message]) => {
             const splitedName = name.split('.')
-            const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName
+            const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : name
 
             return setError([{
               type: 'api',
