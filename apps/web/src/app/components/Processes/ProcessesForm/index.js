@@ -34,6 +34,8 @@ const ProcessesForm = (props) => {
 
   const onSubmit = data => {
     console.log(data)
+    console.log('submit?')
+
     addProcess({
       'command': data.command,
       'name': data.name,
@@ -44,7 +46,9 @@ const ProcessesForm = (props) => {
     })
   }
 
-  const onCancel = () => {
+  const onCancel = (event) => {
+    console.log(event)
+    event.preventDefault()
     navigate(`/projects/${openedProject.id}/processes/`)
   }
 

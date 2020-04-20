@@ -55,7 +55,8 @@ const Component = () => {
   const goToStep = (targetStepId) =>
     setCurrentStepIndex(targetStepId)
 
-  const onCancel = () => {
+  const onCancel = (event) => {
+    event.preventDefault()
     navigate(`/projects/${openedProject.id}/applications/`)
   }
 
