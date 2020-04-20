@@ -3,8 +3,9 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
 import { useForm } from 'react-hook-form'
-import { useNotifications } from 'app/hooks/notification'
 import { useProjects } from 'app/redux/projects'
+import { useNotifications } from 'app/hooks/notification'
+import { useFormError } from 'app/hooks/useFormError'
 
 import Input from 'app/components/core/InputHook'
 
@@ -30,14 +31,21 @@ const Form = (props) => {
     fetchProject,
     successResponse,
     setRequestSuccess,
+    setRequestErrors,
+    errorResponse,
   } = useProjects()
+
+  const resetProjectErrors = () => { setRequestErrors(null) }
 
   const {
     register,
     handleSubmit,
     errors,
-    setValue
+    setValue,
+    setError,
   } = useForm()
+
+  useFormError(errorResponse, setError, resetProjectErrors)
 
   const addData = newData => {
     changeCurrentProject({
