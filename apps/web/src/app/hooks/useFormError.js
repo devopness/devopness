@@ -6,8 +6,6 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
 
   useEffect(() => {
     if (resourceError) {
-      console.log('resourceError')
-      console.log(resourceError)
       const { message, errors } = resourceError
       message && notifyWarning(message)
 
@@ -24,7 +22,11 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
             }])
           }
           )
-      const debounceCleanError = () => { setTimeout(() => { cleanResourceError() }, 700) }
+      const debounceCleanError = () => {
+        setTimeout(() => {
+          cleanResourceError()
+        }, 1000)
+      }
 
       debounceCleanError()
 
