@@ -7,6 +7,7 @@ import {
   logout,
   signUp,
   setRequestErrors,
+  resetErrors,
   setSignupDone,
   validateAuthKey
 } from './constants'
@@ -38,6 +39,7 @@ export const useAuth = () => {
     },
     signUp: data => dispatch(signUp(data)),
     setRequestErrors: data => dispatch(setRequestErrors(data)),
+    resetErrors: data => dispatch(resetErrors(data)),
     setSignupDone: data => dispatch(setSignupDone(data)),
     validateAuthKey: data => dispatch(validateAuthKey(data)),
   }

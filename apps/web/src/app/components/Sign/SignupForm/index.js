@@ -15,7 +15,7 @@ import { Container, Header } from './styled'
 
 const SignupForm = () => {
   const { register, handleSubmit, errors, setError } = useForm()
-  const { errorResponse, signUp, signupDone, setSignupDone, setRequestErrors } = useAuth()
+  const { errorResponse, signUp, signupDone, setSignupDone, resetErrors } = useAuth()
   const { notifySuccess } = useNotifications()
 
   const termOfServices = <Link href='#'>Terms of service</Link>
@@ -31,7 +31,7 @@ const SignupForm = () => {
     redirectTo('/login/')
   }
 
-  useFormError(errorResponse, setError, setRequestErrors)
+  useFormError(errorResponse, setError, resetErrors)
 
   return (
     <Container>
