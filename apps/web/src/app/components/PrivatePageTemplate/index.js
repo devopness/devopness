@@ -7,16 +7,15 @@ import Logo from 'app/components/core/Logo'
 import Signature from 'app/components/core/Signature'
 import BreadCrumb from 'app/components/core/BreadCrumb'
 
-import { GridContainer, NavbarGrid, Header } from './styled'
+import { Container, GridContainer, NavbarGrid, Header } from './styled'
 import PopoverMenu from './PopoverMenu'
 
 const PrivatePageTemplate = ({ children, whiteBg }) => {
   const path = window.location.pathname
   const shouldRenderBreadCrumb = path !== '/onboarding/'
   return (
-    <>
+    <Container>
       <Header>
-
         <NavbarGrid className='navbar' item xs={12}>
           <Menu
             leftSide={
@@ -27,20 +26,19 @@ const PrivatePageTemplate = ({ children, whiteBg }) => {
             rightSide={<PopoverMenu />}
           />
         </NavbarGrid>
-        {shouldRenderBreadCrumb &&
-          <>
+
+        {
+          shouldRenderBreadCrumb &&
             <BreadCrumb />
-          </>
         }
       </Header>
 
       <GridContainer container whiteBg={whiteBg}>
-
         {children}
-
-        <Signature />
       </GridContainer >
-    </>
+
+      <Signature />
+    </Container>
   )
 }
 
