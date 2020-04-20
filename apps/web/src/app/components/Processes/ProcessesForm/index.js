@@ -33,7 +33,6 @@ const ProcessesForm = (props) => {
   useFormError(error, setError, resetProcessesError)
 
   const onSubmit = data => {
-    console.log(data)
     addProcess({
       'command': data.command,
       'name': data.name,
