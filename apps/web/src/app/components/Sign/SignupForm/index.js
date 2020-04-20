@@ -9,12 +9,13 @@ import Text from 'app/components/core/Text'
 
 import { useAuth } from 'app/redux/auth'
 import { useNotifications } from 'app/hooks/notification'
+import { useFormError } from 'app/hooks/useFormError'
 
 import { Container, Header } from './styled'
 
 const SignupForm = () => {
-  const { register, handleSubmit, errors } = useForm()
-  const { signUp, signupDone, setSignupDone } = useAuth()
+  const { register, handleSubmit, errors, setError } = useForm()
+  const { errorResponse, signUp, signupDone, setSignupDone, setRequestErrors } = useAuth()
   const { notifySuccess } = useNotifications()
 
   const termOfServices = <Link href='#'>Terms of service</Link>
@@ -30,8 +31,9 @@ const SignupForm = () => {
     redirectTo('/login/')
   }
 
-  return (
+  useFormError(errorResponse, setError, setRequestErrors)
 
+  return (
     <Container>
       <Header>
         Get started absolutely free.<br />
@@ -55,7 +57,7 @@ const SignupForm = () => {
             label='Password'
             placeholder='+5 characters'
             autoComplete='current-password'
-            error={errors?.email}
+            error={errors?.password}
             inputref={register({ required: true })}
           />
 
