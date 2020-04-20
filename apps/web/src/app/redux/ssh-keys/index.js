@@ -31,7 +31,6 @@ export const useSSHKeys = () => {
     resetSSHKeysSuccess: data => dispatch(actionCreators.resetSSHKeysSuccess({ data })),
   }
 
-  useNotificationWithEffect(() => actions.resetSSHKeysError(), sshKeys.error)
   useNotificationWithEffect(() => actions.resetSSHKeysSuccess(), sshKeys.success, 'success')
 
   return {

@@ -4,15 +4,14 @@ import PropTypes from 'prop-types'
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import { Container } from './styled'
 
-const Textarea = ({ className, label, hasError, errorMessage, inputref, ...restProps }) => (
-  <Container className={className}>
+const Textarea = ({ className, label, error, inputref, ...restProps }) => (
+  <Container className={className} hasError={Boolean(error)}>
     {label && <label>{label}</label>}
 
     <textarea ref={inputref} {...restProps} />
-    {hasError &&
-    <ErrorMessageComponent>
-      {errorMessage}
-    </ErrorMessageComponent>}
+    {Boolean(error) &&
+      <ErrorMessageComponent error={error} name={restProps.name} />
+    }
   </Container>
 )
 
@@ -21,7 +20,7 @@ Textarea.propTypes = {
   hasError: PropTypes.bool,
   className: PropTypes.string,
   inputref: PropTypes.func,
-  errorMessage: PropTypes.string,
+  error: PropTypes.object,
 }
 
 export default Textarea

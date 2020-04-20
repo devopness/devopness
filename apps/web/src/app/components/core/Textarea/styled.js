@@ -16,15 +16,15 @@ export const Container = styled.div`
   & textarea {
     resize: none;
     color: ${getPropsColor('secondary')};
-    border: 2px solid ${getPropsBackground('stroke')};
     font-family: ${getFont('robotoMontserrat')};
     background: ${({ hasError }) => getColor(!hasError ? 'background' : 'stroke')};
-
+    border: 2px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
     font-size: .8em;
     border-radius: 20px 20px;
     padding: 10px 20px;
 
     &:hover, &:focus {
+      outline: none;
       border-color: ${getPropsBackground('primary')};
     }
 
@@ -32,4 +32,5 @@ export const Container = styled.div`
       color: ${getPropsColor('secondaryVariant')};
     }
   }
+
 `

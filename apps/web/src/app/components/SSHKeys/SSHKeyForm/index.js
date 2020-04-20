@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-
 import { navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+
+import { useFormError } from 'app/hooks/useFormError'
 
 import Input from 'app/components/core/InputHook'
 import Button from 'app/components/core/Button'
@@ -20,16 +21,21 @@ import {
 } from './styled'
 
 const Form = (props) => {
-  const { addSSHKeys, sshKeys } = useSSHKeys()
+  const { addSSHKeys, sshKeys, resetSSHKeysError } = useSSHKeys()
   const { openedProject } = useProjects()
-  const { register, handleSubmit, errors } = useForm()
-  const { success } = sshKeys
+  const { register, handleSubmit, errors, setError } = useForm()
+  const { success, error } = sshKeys
 
   const onSubmit = data => {
     addSSHKeys(data)
   }
 
-  const onCancel = () => navigate(`/projects/${openedProject.id}/ssh-keys/`)
+  const onCancel = ev => {
+    ev.preventDefault()
+    navigate(`/projects/${openedProject.id}/ssh-keys/`)
+  }
+
+  useFormError(error, setError, resetSSHKeysError)
 
   useEffect(() => {
     success && navigate(`/projects/${openedProject.id}/ssh-keys/`)
@@ -60,6 +66,7 @@ const Form = (props) => {
           type='text'
           variant='outlined'
           rows='10'
+          error={errors?.public_key}
           inputref={register({ required: true })}
         />
 
