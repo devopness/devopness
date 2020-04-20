@@ -41,7 +41,10 @@ const NetworkForm = (props) => {
       'port_to': data.port_from,
     })
   }
-  const onCancel = () => navigate(`/projects/${openedProject.id}/network/`)
+  const onCancel = (event) => {
+    event.preventDefault()
+    navigate(`/projects/${openedProject.id}/network/`)
+  }
 
   useEffect(() => {
     if (success) {
