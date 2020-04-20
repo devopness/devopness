@@ -1,43 +1,36 @@
-import React, { useState, useEffect } from 'react'
-import { navigate } from '@reach/router'
-import * as Yup from 'yup'
-import { withFormik } from 'formik'
 import PropTypes from 'prop-types'
+import React, { useEffect } from 'react'
+import { navigate } from '@reach/router'
 
+import useFormError from 'app/hooks/useFormError'
 import { useProviders } from 'app/redux/providers'
+import { useForm, Controller } from 'react-hook-form'
+
 import { useRepositories } from 'app/redux/repositories'
 import { useApplications } from 'app/redux/applications'
 
-import { useWrappers } from 'app/helpers/redux'
-
-import { ActionsControl } from 'app/components/core/Stepper'
 import Loader from 'app/components/core/Loader'
+import Input from 'app/components/core/InputHook'
+import Select from 'app/components/core/SelectHook'
+import { ActionsControl } from 'app/components/core/Stepper'
 
-import {
-  REQUIRED,
-} from 'app/helpers/forms'
+import { Header, SubText } from './styled'
 
-import Select from 'app/components/core/Select'
-import Input from 'app/components/core/Input'
-
-import {
-  Header,
-  SubText,
-} from './styled'
-
-const ConnectSourceForm = (props) => {
-  const { data, values } = props
+const ConnectSourceForm = ({ data }) => {
+  console.log('renderizei')
+  const methods = useForm()
   const {
-    onCancel,
-    isInvalidForm,
-    openedProject,
-  } = data
+    register,
+    handleSubmit,
+    control,
+    errors,
+    setError,
+    setValue,
+    watch,
+  } = methods
 
-  const [name, setName] = useState('')
-  const [publicDirectory, setPublicDirectory] = useState('')
-  const [rootDirectory, setRootDirectory] = useState('')
-  const [entrypoint, setEntrypoint] = useState('')
-  const [languageAndFramework, setLanguageAndFramework] = useState('')
+  console.log('errors')
+  console.log(errors)
 
   const {
     openedApplication,
@@ -46,23 +39,92 @@ const ConnectSourceForm = (props) => {
     fetchApplicationFrameworks,
     frameworks,
     applications,
+    resetApplicationsError,
+    resetApplicationsSuccess,
   } = useApplications()
 
   const { providers, openedProvider, selectProvider } = useProviders()
   const { repositories, openedRepository, selectRepository } = useRepositories()
 
-  // Loads form if in EditApplication page
+  const { error, success } = applications
+
+  useFormError(error, setError, resetApplicationsError)
+
+  const watchlanguageAndFramework = watch('languageAndFramework')
+  const watchProvider = watch('currentProvider')
+  const watchRepository = watch('repository')
+
+  const {
+    onCancel,
+    isInvalidForm,
+    openedProject,
+  } = data
+
+  const providersOptions = providers?.map((provider) => ({ value: provider, label: provider.provider }))
+  const repositoriesOptions = repositories?.data?.map((repository) => ({ value: repository, label: repository.name }))
+
+  const onProviderChange = (newProvider) => selectProvider(newProvider.id) // DEV Cause unwanted re-render
+  const onRepositoryChange = (newRepository) => selectRepository(newRepository?.name) // DEV Cause unwanted re-render
+
+  const onConfirm = (data, event) => {
+    event.preventDefault()
+
+    const { language, framework, deploymentSettings } = data.languageAndFramework.value
+    if (openedApplication && openedApplication.id) {
+      const newApplicationData = {
+        ...openedApplication,
+        'name': data.name,
+        'framework': framework,
+        'programming_language': language,
+        'project_id': openedProject.id,
+        'public_directory': data.publicDirectory,
+        'root_directory': data.root_directory,
+        'source_provider_id': openedProvider.id,
+        'repository': data.repository.value.full_name,
+        'entrypoint': data.entrypoint,
+      }
+      upsertApplication(newApplicationData)
+    } else {
+      const newApplicationData = {
+        'name': data.name,
+        'framework': framework,
+        'programming_language': language,
+        'project_id': openedProject.id,
+        'public_directory': data.publicDirectory,
+        'root_directory': data.root_directory,
+        'source_provider_id': openedProvider.id,
+        'repository': openedRepository.full_name,
+        'data.entrypoint': data.entrypoint,
+        'deployment_settings': deploymentSettings,
+      }
+      upsertApplication(newApplicationData)
+    }
+  }
+
+  useEffect(() => {
+    if (success) {
+      navigate(`/projects/${openedProject.id}/applications/`)
+      resetApplicationsSuccess()
+      fetchApplications()
+    }
+  }, [success])
+
   useEffect(() => {
     if (openedApplication?.id && frameworks?.frameworkOptions) {
       const selectedLanguage = frameworks.frameworkOptions.find(framework =>
         framework.value.language === openedApplication.programming_language &&
         framework.value.framework === openedApplication.framework
       )
-      setLanguageAndFramework(selectedLanguage)
-      setName(openedApplication.name)
-      setPublicDirectory(openedApplication.public_directory)
-      setEntrypoint(openedApplication.entrypoint)
-      openedApplication.root_directory && setRootDirectory(openedApplication.root_directory)
+      setValue(
+        [
+          { languageAndFramework: selectedLanguage },
+          { name: openedApplication?.name },
+          { publicDirectory: openedApplication?.public_directory },
+          { publicDirectory: openedApplication?.public_directory },
+          { entrypoint: openedApplication?.entrypoint },
+          { root_directory: openedApplication?.root_directory },
+        ]
+      )
     }
   }, [openedApplication])
 
@@ -70,160 +132,129 @@ const ConnectSourceForm = (props) => {
     if (frameworks && !frameworks.data && !applications.loading) {
       fetchApplicationFrameworks()
     }
-    return () => {
-      setName('')
-      setPublicDirectory('')
-      setLanguageAndFramework('')
-    }
+    return () => { }
   }, [])
 
   useEffect(() => {
-    if (languageAndFramework && languageAndFramework.value && languageAndFramework.value.public_directory) {
-      setPublicDirectory(languageAndFramework.value.public_directory)
+    if (watchlanguageAndFramework?.value?.public_directory) {
+      setValue([{ publicDirectory: watchlanguageAndFramework?.value?.public_directory }])
     }
-  }, [languageAndFramework, frameworks])
+  }, [watchlanguageAndFramework, frameworks])
 
-  const onConfirm = () => {
-    const { language, framework, deploymentSettings } = languageAndFramework.value
-    if (openedApplication && openedApplication.id) {
-      const newApplicationData = {
-        ...openedApplication,
-        'name': name,
-        'framework': framework,
-        'programming_language': language,
-        'project_id': openedProject.id,
-        'public_directory': publicDirectory,
-        'root_directory': rootDirectory,
-        'source_provider_id': openedProvider.id,
-        'repository': openedRepository.full_name,
-        'entrypoint': entrypoint,
-      }
-      upsertApplication(newApplicationData)
-    } else {
-      const newApplicationData = {
-        'name': name,
-        'framework': framework,
-        'programming_language': language,
-        'project_id': openedProject.id,
-        'public_directory': publicDirectory,
-        'root_directory': rootDirectory,
-        'source_provider_id': openedProvider.id,
-        'repository': openedRepository.full_name,
-        'entrypoint': entrypoint,
-        'deployment_settings': deploymentSettings,
-      }
-      upsertApplication(newApplicationData)
+  useEffect(() => {
+    console.log('running for provider')
+    if (!Object.is(watchProvider?.value, openedProvider)) {
+      !watchProvider?.value &&
+        openedProvider &&
+        setValue([{ currentProvider: { value: openedProvider, label: openedProvider.provider } }])
+      watchProvider?.value &&
+        onProviderChange(watchProvider?.value)
     }
+  }, [watchProvider?.value, openedProvider?.provider])
 
-    navigate(`/projects/${openedProject.id}/applications/`)
-    fetchApplications()
-  }
+  useEffect(() => {
+    console.log('running for repository')
+    if (!Object.is(watchRepository?.value, openedRepository)) {
+      !watchRepository?.value &&
+        openedRepository &&
+        setValue([{ repository: { value: openedRepository, label: openedRepository.name } }])
 
-  const onProviderChange = (newProvider) => selectProvider(newProvider.id)
-
-  const providersOptions = providers && providers.map((provider) => {
-    return {
-      value: provider,
-      label: provider.provider
+      watchRepository?.value &&
+        onRepositoryChange(watchRepository?.value)
     }
-  })
-  const currentProvider = openedProvider && openedProvider.provider && {
-    label: openedProvider.provider,
-    value: openedProvider
-  }
-
-  const onRepositoryChange = (newRepository) =>
-    selectRepository(newRepository.name)
-
-  const repositoriesOptions = repositories && repositories.data && repositories.data.map((repository) => {
-    return {
-      value: repository,
-      label: repository.name
-    }
-  })
-
-  const currentRepository = openedRepository && openedRepository.name && {
-    label: openedRepository.name,
-    value: openedRepository
-  }
-  const headerText = openedApplication && openedApplication.id ? 'General settings' : 'Create application'
-  const headerSubtext = openedApplication && openedApplication.id
-    ? 'You will edit the general setting of your application'
-    : 'Enter details your applications'
+  }, [watchRepository, openedRepository])
 
   return applications.loading
     ? <Loader />
     : (
-      <form key='form' onSubmit={(event) => onConfirm(values, event)} >
 
-        <Header>{headerText}</Header>
+      <form key='form' onSubmit={handleSubmit(onConfirm)} >
+        <Header>
+          {
+            openedApplication?.id
+              ? 'General settings'
+              : 'Create application'
+          }
+        </Header>
         <SubText>
-          {headerSubtext}
+          {
+
+            openedApplication?.id
+              ? 'You will edit the general setting of your application'
+              : 'Enter details your applications'
+          }
         </SubText>
-        <Select
+
+        <Controller
+          as={<Select />}
           label='Provider'
-          value={currentProvider}
-          onChange={provider => onProviderChange(provider.value)}
-          options={providersOptions}
           placeholder='Select your provider'
+          name='currentProvider'
+          control={control}
+          options={providersOptions}
+          error={errors?.currentProvider}
+          rules={{ required: true }}
         />
 
-        <Select
+        <Controller
+          as={<Select />}
           label='Repository'
-          value={currentRepository}
-          onChange={repository => onRepositoryChange(repository.value)}
-          options={repositoriesOptions}
           placeholder='Select your repository'
+          name='repository'
+          control={control}
+          options={repositoriesOptions}
+          error={errors?.repository}
+          rules={{ required: true }}
         />
-
         <Input
+          name='name'
           type='text'
-          key='bla'
-          variant='outlined'
-          value={name}
-          onChange={event => setName(event.target.value)}
-          name='domain'
           label='Domain'
-          placeholder='www.myawesomewebsite.co '
+          variant='outlined'
+          placeholder='www.myawesomewebsite.com'
+          error={errors?.name}
+          inputref={register()}
         />
 
-        <Select
+        <Controller
+          as={<Select />}
           label='Language/Framework'
-          name='language'
-          options={frameworks.frameworkOptions}
-          value={languageAndFramework}
-          onChange={language => setLanguageAndFramework(language)}
           placeholder='Select your language'
+          name='languageAndFramework'
+          control={control}
+          options={frameworks?.frameworkOptions}
+          error={errors?.languageAndFramework}
+          rules={{ required: true }}
         />
 
         <Input
+          name='publicDirectory'
           type='text'
-          variant='outlined'
-          value={publicDirectory}
-          onChange={event => setPublicDirectory(event.target.value)}
-          name='public_directory'
           label='Web directory'
+          variant='outlined'
           placeholder='/public'
+          error={errors?.publicDirectory}
+          inputref={register({ required: true })}
         />
 
         <Input
-          type='text'
-          variant='outlined'
-          value={rootDirectory}
-          onChange={event => setRootDirectory(event.target.value)}
           name='root_directory'
+          type='text'
           label='Root directory (optional)'
+          variant='outlined'
           placeholder='/e..g.: /src or /lib/src'
+          error={errors?.root_directory}
+          inputref={register()}
         />
 
         <Input
-          type='text'
-          variant='outlined'
-          value={entrypoint}
-          onChange={event => setEntrypoint(event.target.value)}
           name='entrypoint'
+          type='text'
           label='Entrypoint'
+          variant='outlined'
           placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
+          error={errors?.entrypoint}
+          inputref={register({ required: true })}
         />
 
         <ActionsControl
@@ -232,23 +263,9 @@ const ConnectSourceForm = (props) => {
           isInvalidForm={isInvalidForm}
         />
       </form >
-
     )
 }
-
 ConnectSourceForm.propTypes = {
   data: PropTypes.object,
-  values: PropTypes.object,
 }
-
-const validationSchema = Yup.object()
-  .shape({
-    command: Yup.string().required(REQUIRED),
-  })
-
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    validationSchema,
-  }),
-)(ConnectSourceForm)
+export default ConnectSourceForm
