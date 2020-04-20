@@ -4,12 +4,15 @@ import { useForm } from 'react-hook-form'
 
 import { useProjects } from 'app/redux/projects'
 import Input from 'app/components/core/InputHook'
+import { useFormError } from 'app/hooks/useFormError'
 
 import { Button, FormDisplay } from '../styled'
 
 const Form = (props) => {
-  const { register, handleSubmit, errors } = useForm()
-  const { upsertProject, changeCurrentProject, openedProject } = useProjects()
+  const { register, handleSubmit, errors, setError } = useForm()
+  const { upsertProject, changeCurrentProject, openedProject, errorResponse, setRequestErrors } = useProjects()
+  const resetProjectError = () => setRequestErrors(null)
+  useFormError(errorResponse, setError, resetProjectError)
 
   const addData = newData => {
     changeCurrentProject({
