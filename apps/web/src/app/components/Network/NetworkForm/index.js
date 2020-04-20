@@ -2,9 +2,8 @@ import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
-import { useNotifications } from 'app/hooks/notification'
+import { useFormError } from 'app/hooks/useFormError'
 
-import { parseFetchErrors } from 'app/helpers/forms'
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
@@ -20,37 +19,34 @@ import {
 
 const NetworkForm = (props) => {
   const { openedProject } = useProjects()
-  const { notifyWarning } = useNotifications()
-  const { register, handleSubmit, errors } = useForm()
+  const { register, handleSubmit, errors, setError } = useForm()
   const {
     addNetworkRule,
     fetchNetworkRulesByProjectId,
     network,
     resetNetworkRulesError,
   } = useNetwork()
-
   const { success, error } = network
+
+  useFormError(error, setError, resetNetworkRulesError)
 
   const onSubmit = (data) => {
     addNetworkRule({
       'name': data.name,
       'type': 'inbound',
       'protocol': 'any',
-      'ip_address_from': data.ip,
-      'ip_address_to': data.ip,
-      'port_from': data.port,
-      'port_to': data.port,
+      'ip_address_from': data.ip_address_to,
+      'ip_address_to': data.ip_address_to,
+      'port_from': data.port_from,
+      'port_to': data.port_from,
     })
   }
-
-  const onCancel = () => navigate(`/projects/${openedProject.id}/network/`)
+  const onCancel = (event) => {
+    event.preventDefault()
+    navigate(`/projects/${openedProject.id}/network/`)
+  }
 
   useEffect(() => {
-    if (error) {
-      const errorMessages = parseFetchErrors(error)
-      resetNetworkRulesError()
-      errorMessages.map(message => notifyWarning(message))
-    }
     if (success) {
       navigate(`/projects/${openedProject.id}/network/`)
       fetchNetworkRulesByProjectId()
@@ -79,20 +75,20 @@ const NetworkForm = (props) => {
         <Input
           type='text'
           variant='outlined'
-          name='port'
+          name='port_from'
           label='Port'
           placeholder='8080'
-          error={errors?.port}
+          error={errors?.port_from}
           inputref={register({ required: true })}
         />
 
         <Input
           type='text'
           variant='outlined'
-          name='ip'
+          name='ip_address_to'
           label='From IP Address (Optional)'
           placeholder='123.12.12.1'
-          error={errors?.ip}
+          error={errors?.ip_address_to}
           inputref={register()}
         />
 
