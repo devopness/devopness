@@ -35,8 +35,6 @@ const TaskForm = (props) => {
     }))
 
   const onSubmit = data => {
-    console.log('onsubmit!')
-
     addTasks({
       'command': data?.command,
       'pattern': data?.pattern?.value,
@@ -54,7 +52,6 @@ const TaskForm = (props) => {
   }, [error, success])
 
   const onCancel = (event) => {
-    console.log(event)
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/tasks/`)
   }
