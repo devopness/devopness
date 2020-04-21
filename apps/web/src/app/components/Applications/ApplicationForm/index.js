@@ -32,12 +32,7 @@ const Component = () => {
       component: <RepositoryForm data={data} />,
       onCancel,
       isInvalidForm,
-    },
-    {
-      component: <h1>oi</h1>,
-      onCancel,
-      isInvalidForm,
-    },
+    }
   ]
 
   return (
