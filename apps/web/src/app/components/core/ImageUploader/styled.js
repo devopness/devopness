@@ -3,15 +3,13 @@ import styled from 'styled-components'
 import CoreButton from 'app/components/core/Button'
 import CoreText from 'app/components/core/Text'
 
-import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
+import { mediaQueryUpTo } from 'app/helpers/theme'
 
 export const Image = styled.img`
-  border-radius:15px;
-  border: 1px solid ${getColor('stroke')};
-  max-height:157px;
+  max-height: 157px;
 `
 export const ImageContainer = styled.div`
-  padding-bottom:42px;
+  padding-bottom: 42px;
 `
 
 export const Text = styled(CoreText)`
@@ -42,7 +40,7 @@ export const ControlsContainer = styled.div`
   grid-template-columns: 1fr 1fr;
   grid-gap: 1em;
 
-  & button {
+  button {
     min-width: 145px;
   }
 `
