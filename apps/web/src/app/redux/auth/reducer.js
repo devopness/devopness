@@ -8,6 +8,7 @@ import {
   SIGN_UP,
   SET_IS_LOGGED,
   SET_ERRORS,
+  RESET_ERRORS,
   SET_SIGNUP_DONE,
   VALIDATE_AUTH_KEY,
 } from './constants'
@@ -50,6 +51,12 @@ export default (state = initialState, action) => {
         loading: {
           authKey: false,
         },
+      }
+
+    case RESET_ERRORS:
+      return {
+        ...state,
+        errorResponse: initialState.errorResponse,
       }
 
     case SET_SIGNUP_DONE:
