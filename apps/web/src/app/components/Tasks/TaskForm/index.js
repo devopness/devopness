@@ -51,7 +51,8 @@ const TaskForm = (props) => {
     }
   }, [error, success])
 
-  const onCancel = () => {
+  const onCancel = (event) => {
+    event.preventDefault()
     navigate(`/projects/${openedProject.id}/tasks/`)
   }
 
