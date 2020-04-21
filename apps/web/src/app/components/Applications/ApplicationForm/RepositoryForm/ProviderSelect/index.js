@@ -1,18 +1,35 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
-
+import { navigate } from '@reach/router'
 import { Controller } from 'react-hook-form'
-import Select from 'app/components/core/SelectHook'
+
 import { useProviders } from 'app/redux/providers'
 import { useApplications } from 'app/redux/applications'
 import { useRepositories } from 'app/redux/repositories'
 
+import { Select } from './styled'
+
 const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   const { resetOpenedRepository, repositories, openedRepository, selectRepository } = useRepositories()
   const { resetOpenedProvider, providers, openedProvider, selectProvider } = useProviders()
-  const providersOptions = providers?.map((provider) => ({ value: provider, label: provider.provider }))
+
+  let providersOptions = providers
+    ? providers.map((provider) => ({ value: provider, label: provider.provider }))
+    : []
+
+  providersOptions = [
+    ...providersOptions,
+    { label: 'Connect another account', value: 'redirect' }
+  ]
+
   const onProviderChange = (newProvider) => selectProvider(newProvider.id) // DEV Cause unwanted re-render
   const { resetOpenedApplication, openedApplication } = useApplications()
+
+  const checkRedirect = ev => {
+    if (watchProvider?.value === 'redirect') {
+      navigate('/profile/')
+    }
+  }
 
   useEffect(() => {
     if (location.pathname.includes('new') && openedProvider) {
@@ -54,7 +71,7 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
 
   return (
     <Controller
-      as={<Select />}
+      as={<Select onChange={checkRedirect()} />}
       label='Provider'
       placeholder='Select your provider'
       name='currentProvider'
