@@ -7,15 +7,13 @@ import BaseButton from './BaseButton'
 
 const Button = styled(BaseButton)`
   /* Adapt the colors based on primary prop */
-  justify-content: center;
-  padding: 0px;
-  border-radius: 30px;
   display: flex;
+  justify-content: center;
   align-items: center;
+  padding: 0px;
   color: ${getPropsColor('secondary')};
   background-color: ${getPropsBackground('white')};
-  display: flex;
-  text-transform: none;
+  text-transform: uppercase;
 
   &:hover {
     color: ${getPropsBackground('primary')};
