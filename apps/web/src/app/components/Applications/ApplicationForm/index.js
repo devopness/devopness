@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 
 import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
