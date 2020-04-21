@@ -7,22 +7,26 @@ import bodyImage from 'assets/images/tetris-1p.gif'
 import SelectProviderForm from './Form'
 import { Step, SubText, Header, SelectProviderItem } from '../styled'
 
-const SelectProviderStep = (props) => (
-  <Step StepItem={SelectProviderItem} {...props}>
-    <Header variant='h4'>
-      What is you <Highlight>server provider</Highlight> credential?
-    </Header>
+const SelectProviderStep = (props) => {
+  console.log('props')
+  console.log(props)
+  return (
 
-    <SubText variant='subtitle2'>
-      Let's create your machine with <Highlight>php</Highlight> and <Highlight>Nginx</Highlight>.
-    </SubText>
+    <Step StepItem={SelectProviderItem} {...props}>
+      <Header variant='h4'>
+        What is you <Highlight>server provider</Highlight> credential?
+      </Header>
 
-    <img src={bodyImage} alt='Cloud Provider' />
+      <SubText variant='subtitle2'>
+        Let's create your machine with <Highlight>php</Highlight> and <Highlight>Nginx</Highlight>.
+      </SubText>
 
-    <SelectProviderForm {...props} />
-  </Step>
-)
+      <img src={bodyImage} alt='Cloud Provider' />
 
+      <SelectProviderForm {...props} />
+    </Step >
+  )
+}
 SelectProviderStep.propTypes = {
   values: PropTypes.object,
   errors: PropTypes.object,

@@ -1,74 +1,66 @@
 import React from 'react'
-import get from 'lodash/get'
-import pick from 'lodash/pick'
-import { withFormik } from 'formik'
+import PropTypes from 'prop-types'
 
-import { useWrappers } from 'app/helpers/redux'
-import Input from 'app/components/core/Input'
-import Select from 'app/components/core/Select'
+import Select from 'app/components/core/SelectHook'
+import Input from 'app/components/core/InputHook'
 
-import {
-  isSubmitDisabled,
-  defaultFormikProps,
-  hasError,
-} from 'app/helpers/forms'
-import {
-  validationSchema,
-  formFields,
-  providers,
-  options,
-} from './constants'
+import { useForm, Controller } from 'react-hook-form'
+
 import { Button, FormContainer } from '../styled'
+
+export const SELF_HOSTED = 'self-hosted'
+
+export const options = [
+  { label: 'Self Hosted (vps)', value: SELF_HOSTED },
+]
 
 const DATA_KEY = 'credentials'
 
-const mapPropsToValues = ({ data }) =>
-  pick({
-    ...formFields,
-    ...data[DATA_KEY],
-  }, Object.keys(formFields))
-
-const onSubmit = (values, { props }) => {
-  props.addData({
-    [DATA_KEY]: values
-  })
-  props.nextStep()
-}
-
 const Form = (props) => {
-  const {
-    values,
-    handleSubmit,
-    setFieldValue,
-    className,
-  } = props
-  const extraFields = (
-    values.provider &&
-    get(providers, values.provider.value)
-  )
+  const onSubmit = (values) => {
+    props.addData({
+      [DATA_KEY]: values
+    })
+    props.nextStep()
+  }
+
+  const { register, handleSubmit, control, errors } = useForm()
+
   return (
-    <FormContainer className={className}>
-      <form onSubmit={handleSubmit}>
-        <Select
-          label='What is your provider?'
+    <FormContainer >
+      <form onSubmit={handleSubmit(onSubmit)}>
+
+        <Controller
+          as={<Select />}
           name='provider'
-          value={values.provider}
-          onChange={value => setFieldValue('provider', value)}
-          hasError={hasError(props, 'provider')}
+          label='What is your provider?'
+          control={control}
           options={options}
+          error={errors?.provider}
+          rules={{ required: true }}
         />
 
-        {extraFields && extraFields
-          .map(input => (
-            <Input
-              key={input.name}
-              {...input}
-              hasError={hasError(props, input.name)}
-            />
-          ))
-        }
+        <Input
+          name='ip_address'
+          type='text'
+          label='Public IP Address'
+          variant='outlined'
+          placeholder='e.g: 188.1.2.3'
+          error={errors?.ip_address}
+          inputref={register({ required: true })}
+        />
 
-        <Button type='submit' disabled={isSubmitDisabled(props)}>
+        <Input
+          name='ssh_port'
+          type='text'
+          label='SSH port'
+          variant='outlined'
+          placeholder='22'
+          error={errors?.ssh_port}
+          inputref={register({ required: true })}
+        />
+
+        <Button type='submit'>
           Next
         </Button>
       </form>
@@ -77,14 +69,8 @@ const Form = (props) => {
 }
 
 Form.propTypes = {
-  ...defaultFormikProps,
+  nextStep: PropTypes.func,
+  addData: PropTypes.func,
 }
 
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    handleSubmit: onSubmit,
-    validationSchema,
-    mapPropsToValues,
-  })
-)(Form)
+export default Form

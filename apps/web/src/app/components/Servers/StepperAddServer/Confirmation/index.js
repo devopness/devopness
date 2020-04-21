@@ -26,8 +26,8 @@ const ConfirmationStep = (props) => {
 
     const data = {
       'hostname': serverSpecs.name,
-      'ip_address': credentials.ip,
-      'ssh_port': credentials.port,
+      'ip_address': credentials.ip_address,
+      'ssh_port': credentials.ssh_port,
       'user_id': profile.data.id,
       'active': false,
       blueprint: {
@@ -70,8 +70,8 @@ const ConfirmationStep = (props) => {
 
   useEffect(() => {
     openedServer &&
-    openedServer.id &&
-    navigate(`/projects/${openedProject.id}/servers/new/${openedServer.id}/`)
+      openedServer.id &&
+      navigate(`/projects/${openedProject.id}/servers/new/${openedServer.id}/`)
   }, [openedServer])
 
   return (
