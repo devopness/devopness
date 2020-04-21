@@ -36,7 +36,6 @@ export const useApplications = () => {
 
   }
 
-  useNotificationWithEffect(() => actions.resetApplicationsError(), applications.error)
   useNotificationWithEffect(() => actions.resetApplicationsSuccess(), applications.success, 'success')
 
   return {

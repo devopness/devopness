@@ -13,7 +13,7 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
         Object.entries(errors)
           .map(([name, message]) => {
             const splitedName = name.split('.')
-            const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : name
+            const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName[0]
 
             return setError([{
               type: 'api',
@@ -22,8 +22,15 @@ export const useFormError = (resourceError, setError, cleanResourceError) => {
             }])
           }
           )
+      const debounceCleanError = () => {
+        setTimeout(() => {
+          cleanResourceError()
+        }, 1000)
+      }
 
-      cleanResourceError()
+      debounceCleanError()
+
+      return () => clearTimeout(debounceCleanError)
     }
   }, [resourceError])
 }
