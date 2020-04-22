@@ -36,25 +36,29 @@ const PrivatePage = ({
   const startPolling = () => !actions.isPooling &&
     actions.startPolling()
 
-  const handleRedirect = () => {
-    const params = new URLSearchParams(restProps.location.search)
-    const provider = params.get('provider')
-    const code = params.get('code')
-    const error = params.get('error')
-    provider && code && profile.linkSocialProvider(provider, code)
-    error && notifyWarning(error)
-
-    if (profile?.links?.success) {
-      notifySuccess(`Your ${provider} account was linked successfully!`)
-      profile.resetLinkSuccess()
-    }
-
-    if (provider || code || error) { navigate('/profile/') }
-    if (!isLogged) { navigate(authPath) }
-  }
+  const params = new URLSearchParams(restProps.location.search)
 
   useEffect(() => {
-    handleRedirect()
+    const debouncer = setTimeout(() => {
+      const provider = params.get('provider')
+      const code = params.get('code')
+      const error = params.get('error')
+      if (provider || code || error) {
+        navigate('/profile/')
+        provider && code && profile.linkSocialProvider(provider, code)
+        error && notifyWarning(error)
+        if (profile?.links?.success) {
+          notifySuccess(`Your ${provider} account was linked successfully!`)
+          profile.resetLinkSuccess()
+        }
+      }
+    }, 5000)
+    return () => { clearTimeout(debouncer) }
+  }, [])
+
+  useEffect(() => {
+    if (!isLogged) { navigate(authPath) }
+
     getInitialResources()
     startPolling()
 
