@@ -109,7 +109,6 @@ const TaskForm = (props) => {
           placeholder='echo devopness rocks! '
           error={errors?.command}
           inputref={register({ required: true })}
-
         />
 
         {userOptions &&

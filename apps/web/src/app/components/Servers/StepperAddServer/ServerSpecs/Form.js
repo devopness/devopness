@@ -1,89 +1,50 @@
 import React from 'react'
-import pick from 'lodash/pick'
-import { withFormik } from 'formik'
+import PropTypes from 'prop-types'
 
-import Input from 'app/components/core/Input'
-import Select from 'app/components/core/Select'
+import { useForm } from 'react-hook-form'
 
-import { useWrappers } from 'app/helpers/redux'
-import {
-  isSubmitDisabled,
-  defaultFormikProps,
-  hasError,
-} from 'app/helpers/forms'
+import Input from 'app/components/core/InputHook'
 
-import { validationSchema, formFields } from './constants'
-import { SELF_HOSTED } from '../SelectProvider/constants'
 import { Button, FormContainer } from '../styled'
 
 const DATA_KEY = 'serverSpecs'
-const options = [
-  { label: 'small', value: 'small' },
-  { label: 'medium', value: 'medium' },
-  { label: 'big', value: 'big' },
-  { label: 'huge', value: 'huge' },
-]
-
-const mapPropsToValues = ({ data }) =>
-  pick({
-    ...formFields,
-    ...data[DATA_KEY],
-  }, Object.keys(formFields))
-
-const onSubmit = (values, { props }) => {
-  props.addData({
-    [DATA_KEY]: values
-  })
-  props.nextStep()
-}
 
 const Form = (props) => {
-  const {
-    data,
-    handleSubmit,
-    setFieldValue,
-    className,
-    values,
-  } = props
+  const { register, handleSubmit, errors } = useForm()
+
+  const onSubmit = (values) => {
+    props.addData({
+      [DATA_KEY]: values
+    })
+    props.nextStep()
+  }
+
   return (
-    <FormContainer className={className}>
-      <form onSubmit={handleSubmit}>
+    <FormContainer >
+      <form onSubmit={handleSubmit(onSubmit)}>
+
         <Input
           name='name'
+          type='text'
           label='Server name'
-          placeholder='name your server'
-          hasError={hasError(props, 'name')}
+          variant='outlined'
+          placeholder='name your server! '
+          error={errors?.name}
+          inputref={register({ required: true })}
         />
 
-        {data.credentials.provider.value !== SELF_HOSTED && (
-          <Select
-            name='size'
-            label='Select size'
-            value={values.size}
-            placeholder='Select your size'
-            onChange={value => setFieldValue('size', value)}
-            options={options}
-            hasError={hasError(props, 'size')}
-            required
-          />
-        )}
-
-        <Button type='submit' disabled={isSubmitDisabled(props)}>
+        <Button type='submit'>
           Next
         </Button>
+
       </form>
     </FormContainer>
   )
 }
 
 Form.propTypes = {
-  ...defaultFormikProps,
+  nextStep: PropTypes.func,
+  addData: PropTypes.func,
 }
-export default useWrappers(
-  withFormik({
-    enableReinitialize: true,
-    handleSubmit: onSubmit,
-    validationSchema,
-    mapPropsToValues,
-  })
-)(Form)
+
+export default Form

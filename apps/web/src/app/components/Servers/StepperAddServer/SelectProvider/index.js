@@ -8,6 +8,7 @@ import SelectProviderForm from './Form'
 import { Step, SubText, Header, SelectProviderItem } from '../styled'
 
 const SelectProviderStep = (props) => (
+
   <Step StepItem={SelectProviderItem} {...props}>
     <Header variant='h4'>
       What is you <Highlight>server provider</Highlight> credential?
@@ -20,7 +21,7 @@ const SelectProviderStep = (props) => (
     <img src={bodyImage} alt='Cloud Provider' />
 
     <SelectProviderForm {...props} />
-  </Step>
+  </Step >
 )
 
 SelectProviderStep.propTypes = {
