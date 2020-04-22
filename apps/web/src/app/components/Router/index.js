@@ -39,10 +39,10 @@ const Router = () => {
   useMemo(() => { validateAuthKey() }, [])
 
   useMemo(() => {
-    if (location.pathname[location.pathname.length - 1] !== '/') {
-      location.replace(`${location.pathname}/`)
+    if (location.href[location.href.length - 1] !== '/') {
+      location.replace(`${location.href}/`)
     }
-  }, [location.pathname])
+  }, [location.href])
 
   const publicRoutes = [
     '/login/',
