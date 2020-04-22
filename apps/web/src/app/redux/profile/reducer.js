@@ -47,6 +47,7 @@ export const initialState = {
     loading: true,
     errors: null,
     success: false,
+    selectedProvider: null,
   }
 }
 

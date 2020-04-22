@@ -49,12 +49,8 @@ const PrivatePage = ({
         const parsedProvider = provider?.replace('/', '')
         provider && code && profile.linkSocialProvider(parsedProvider, parsedCode)
         error && notifyWarning(error)
-        if (profile?.links?.success) {
-          notifySuccess(`Your ${provider} account was linked successfully!`)
-          profile.resetLinkSuccess()
-        }
       }
-    }, 5000)
+    }, 500)
     return () => { clearTimeout(debouncer) }
   }, [])
 
@@ -81,6 +77,16 @@ const PrivatePage = ({
       providers.openedProvider.id &&
       repositories.fetchRepositories()
   }, [providers.openedProvider])
+
+  useEffect(() => {
+    const debouncer = setTimeout(() => {
+      if (profile?.links?.success) {
+        notifySuccess(`Your ${profile?.links?.selectedProvider} account was linked successfully!`)
+        profile.resetLinkSuccess()
+      }
+    }, 500)
+    return () => { clearTimeout(debouncer) }
+  }, [profile?.links?.success])
 
   return (
     <>
