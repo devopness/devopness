@@ -15,13 +15,16 @@ const DeleteDialog = ({
   item,
   label,
 }) => {
+  const data = [item]
+
   const columns = [
-    { name: 'Name key', id: 'name' },
+    {
+      name: item.name ? 'Name key' : 'Command',
+      id: item.name ? 'name' : 'command',
+    },
     { name: 'Created', id: 'created_at' },
     { name: 'Last Update', id: 'updated_at' },
   ]
-
-  const data = [item]
 
   const handleDelete = () => {
     onDelete()
@@ -42,7 +45,7 @@ const DeleteDialog = ({
 
         <TableContainer>
           <Table columns={columns} data={data} bigHeader>
-            <Column columnId='name' size={4} />
+            <Column columnId={item.name ? 'name' : 'command'} size={4} />
 
             <Column columnId='created_at' size={4}>
               {value => moment(value).format('LL')}
