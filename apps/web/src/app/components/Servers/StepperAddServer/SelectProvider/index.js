@@ -8,8 +8,6 @@ import SelectProviderForm from './Form'
 import { Step, SubText, Header, SelectProviderItem } from '../styled'
 
 const SelectProviderStep = (props) => {
-  console.log('props')
-  console.log(props)
   return (
 
     <Step StepItem={SelectProviderItem} {...props}>
