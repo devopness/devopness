@@ -47,7 +47,7 @@ export const Title = styled(CoreText)`
 export const Button = styled(CoreButton)`
   &&&{
     height: 27px;
-    width: 120px;
+    width: fit-content;
     font-size: 13px;
     padding:0px;
   }
