@@ -34,7 +34,7 @@ const ProjectsPage = () => {
 
   useEffect(() => {
     resetCurrentProject()
-  }, [])
+  }, [openedProject?.id])
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
