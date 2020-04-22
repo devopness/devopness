@@ -45,7 +45,9 @@ const PrivatePage = ({
       const error = params.get('error')
       if (provider || code || error) {
         navigate('/profile/')
-        provider && code && profile.linkSocialProvider(provider, code)
+        const parsedCode = code?.replace('/', '')
+        const parsedProvider = provider?.replace('/', '')
+        provider && code && profile.linkSocialProvider(parsedProvider, parsedCode)
         error && notifyWarning(error)
         if (profile?.links?.success) {
           notifySuccess(`Your ${provider} account was linked successfully!`)
