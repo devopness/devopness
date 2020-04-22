@@ -14,6 +14,11 @@ const Button = styled(BaseButton)`
   color: ${getPropsColor('secondary')};
   background-color: ${getPropsBackground('white')};
   text-transform: uppercase;
+  &&&{
+    min-width: 0px;
+    width: fit-content;
+    padding:0px;
+  }
 
   &:hover {
     color: ${getPropsBackground('primary')};
