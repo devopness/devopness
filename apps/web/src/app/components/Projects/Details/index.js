@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
+import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
@@ -29,8 +29,9 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
+  const { projectId } = useParams()
   const { tasks } = useTasks()
-  const { servers } = useServers()
+  const { servers, setServers } = useServers()
   const { network } = useNetwork()
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
@@ -148,18 +149,26 @@ const ProjectSummary = () => {
   useEffect(() => {
     const debouncer = setTimeout(() => {
       setIsLoading(loading.project)
-    }, 500)
+    }, 1000)
     return () => { clearTimeout(debouncer) }
-  }, [loading])
+  }, [loading?.project])
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    return () => {
+      setServers([])
+    }
   }, [])
 
   useEffect(() => {
-    if (!servers.loading && !servers.data.length) {
-      const debounce = setTimeout(() => navigate('servers/new/'), 500)
-      return () => clearTimeout(debounce)
+    if (
+      openedProject?.id &&
+      openedProject?.id === parseInt(projectId) &&
+      !loading?.project &&
+      !servers?.loading &&
+      servers.data.length < 1
+    ) {
+      navigate('servers/new/')
     }
   }, [servers])
 

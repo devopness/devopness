@@ -32,6 +32,10 @@ const ProjectsPage = () => {
       resetCurrentProject()
   }, [openedProject.isNameValid])
 
+  useEffect(() => {
+    resetCurrentProject()
+  }, [])
+
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
   if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
