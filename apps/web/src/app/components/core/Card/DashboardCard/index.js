@@ -49,7 +49,7 @@ const DashboardCard = ({ data, isLoading, ...restProps }) => {
 
       <ActionContainer>
 
-        <Link onClick={() => data && navigate(get(data, 'pathLeft', ''))}>
+        <Link onClick={() => !isLoading && data && navigate(get(data, 'pathLeft', ''))}>
           <ActionButtonContainer>
             <ActionButton>
               +
@@ -57,7 +57,7 @@ const DashboardCard = ({ data, isLoading, ...restProps }) => {
           </ActionButtonContainer>
         </Link>
 
-        <Link onClick={() => data && navigate(get(data, 'pathRight', ''))}>
+        <Link onClick={() => !isLoading && data && navigate(get(data, 'pathRight', ''))}>
           <ActionText>
             VIEW ALL
           </ActionText>
