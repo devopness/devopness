@@ -42,7 +42,7 @@ const breadCrumbs = () => {
         imagePath: checkImageCache(openedProject),
         link: `/projects/${openedProject?.id}/`,
       })
-      if (openedProject.id && location.pathname.includes('edit')) {
+      if (openedProject.id && location.pathname.match('projects/[0-9]+/edit')) {
         breadCrumbsList.push({
           label: 'Edit Project',
           link: `/projects/${openedProject?.id}/edit/`,
