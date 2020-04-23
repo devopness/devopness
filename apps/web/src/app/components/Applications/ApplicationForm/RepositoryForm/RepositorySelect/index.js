@@ -44,7 +44,7 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
 RepositorySelect.propTypes = {
   errors: PropTypes.object,
   setValue: PropTypes.func,
-  control: PropTypes.func,
+  control: PropTypes.object,
   watchRepository: PropTypes.object,
 }
 
