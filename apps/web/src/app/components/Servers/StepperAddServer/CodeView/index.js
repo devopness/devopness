@@ -16,12 +16,17 @@ const CodeView = (props) => {
 
   // Load connection command
   useEffect(() => {
-    const shouldLoadConnectCommand = (
-      !openedServer.connect_command &&
-      openedServer.id
-    )
-    if (shouldLoadConnectCommand) {
-      getConnectionCommand(openedServer.id)
+    const debouncer = setTimeout(() => {
+      const shouldLoadConnectCommand = (
+        !openedServer.connect_command &&
+        openedServer.id
+      )
+      if (shouldLoadConnectCommand) {
+        getConnectionCommand(openedServer.id)
+      }
+    }, 500)
+    return () => {
+      clearTimeout(debouncer)
     }
   }, [openedServer])
 
