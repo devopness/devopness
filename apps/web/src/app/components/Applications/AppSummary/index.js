@@ -87,9 +87,6 @@ const AppSummary = (props) => {
     resetOpenedApplication()
     resetOpenedRepository()
     resetOpenedProvider()
-    console.log('reset openedApplication')
-    console.log('reset openedRepository')
-    console.log('reset openedProvider')
   }, [openedApplication])
 
   useEffect(() => {
