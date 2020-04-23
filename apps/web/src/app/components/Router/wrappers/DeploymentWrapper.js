@@ -24,10 +24,7 @@ const DeploymentWrapper = ({ children, components }) => {
   const Components = components
 
   useMemo(() => {
-    console.log('useMemo resetOpenedDeployment')
-
     if (params?.deployId && openedDeployment?.data?.id && parseInt(params.deployId) !== openedDeployment.data.id) {
-      console.log('resetOpenedDeployment')
       resetOpenedDeployment()
     }
   }, [openedDeployment, params?.deployId])
