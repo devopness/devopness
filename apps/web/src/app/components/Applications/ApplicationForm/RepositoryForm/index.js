@@ -6,6 +6,7 @@ import { useForm, Controller } from 'react-hook-form'
 
 import useFormError from 'app/hooks/useFormError'
 
+import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useApplicationsHook } from 'app/hooks/applications'
 
@@ -21,6 +22,7 @@ import { Header, SubText } from './styled'
 
 const ConnectSourceForm = ({ data }) => {
   const { applicationId } = useParams()
+  const { openedProject } = useProjects()
   const { upsertApp } = useApplicationsHook()
 
   const {
@@ -54,7 +56,6 @@ const ConnectSourceForm = ({ data }) => {
   const {
     onCancel,
     isInvalidForm,
-    openedProject,
   } = data
 
   const onConfirm = (data, event) => {

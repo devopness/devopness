@@ -4,6 +4,8 @@ import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
+import { useRepositories } from 'app/redux/repositories'
+import { useProviders } from 'app/redux/providers'
 
 import TableLayout from 'app/components/core/TableLayout'
 import DeleteDialog from 'app/components/core/DeleteDialog'
@@ -31,6 +33,8 @@ const AppSummary = (props) => {
   const [deployDialogOpen, setDeployDialog] = useState(false)
   const [item, setDeleteItem] = useState({})
 
+  const { resetOpenedRepository } = useRepositories()
+  const { resetOpenedProvider } = useProviders()
   const { openedProject } = useProjects()
   const { addDeployment, fetchDeploymentsByAppId } = useDeployments()
 
@@ -40,6 +44,7 @@ const AppSummary = (props) => {
     deleteApplication,
     fetchApplications,
     selectApplication,
+    resetOpenedApplication
   } = useApplications()
 
   const data = applications && applications.data
@@ -79,10 +84,15 @@ const AppSummary = (props) => {
   }
 
   useEffect(() => {
+    resetOpenedApplication()
+    resetOpenedRepository()
+    resetOpenedProvider()
+  }, [openedApplication])
+
+  useEffect(() => {
     applications?.success && fetchApplications(openedProject.id)
   }, [applications && applications.success])
 
-  if (!data) return null
   const menu = {
     titles: ['All Applications'],
     buttons: [{
@@ -90,6 +100,8 @@ const AppSummary = (props) => {
       onClick: () => navigate('new/')
     }]
   }
+
+  if (!data) return null
 
   return (
     <>
