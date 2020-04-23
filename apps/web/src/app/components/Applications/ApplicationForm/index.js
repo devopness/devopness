@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import SubMenu from 'app/components/core/SubMenu'
 
 import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
@@ -35,15 +36,20 @@ const Component = () => {
       isInvalidForm,
     }
   ]
+  const menu = {
+    titles: ['Application Settings'],
+    buttons: []
+  }
 
   return (
-
-    <Stepper
-      currentStepIndex={currentStepIndex}
-      steps={steps}
-      goToStep={goToStep}
-    />
-
+    <>
+      <SubMenu menu={menu} />
+      <Stepper
+        currentStepIndex={currentStepIndex}
+        steps={steps}
+        goToStep={goToStep}
+      />
+    </>
   )
 }
 
