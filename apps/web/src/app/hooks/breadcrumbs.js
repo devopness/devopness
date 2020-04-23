@@ -56,7 +56,7 @@ const breadCrumbs = () => {
       })
       if (location.pathname.includes('new')) {
         breadCrumbsList.push({
-          label: 'New Serve',
+          label: 'New Server',
           link: `/projects/${openedProject?.id}/servers/new`,
         })
       }
