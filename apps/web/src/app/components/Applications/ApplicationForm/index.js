@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 
 import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
+import { useApplications } from 'app/redux/applications'
 
 import Stepper from 'app/components/core/Stepper'
 
@@ -9,7 +10,7 @@ import RepositoryForm from './RepositoryForm'
 
 const Component = () => {
   const { openedProject } = useProjects()
-
+  const { openedApplication } = useApplications()
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
 
   const goToStep = (targetStepId) =>
@@ -17,7 +18,11 @@ const Component = () => {
 
   const onCancel = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/applications/`)
+    if (openedApplication?.id) {
+      navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
+    } else {
+      navigate(`/projects/${openedProject.id}/applications/`)
+    }
   }
 
   const isInvalidForm = false
