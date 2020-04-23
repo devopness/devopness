@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
@@ -14,11 +14,21 @@ const DeploymentWrapper = ({ children, components }) => {
   const { deployId } = params
   const {
     fetchDeployment,
-    fetchDeploymentsByProjectId
+    fetchDeploymentsByProjectId,
+    openedDeployment,
+    resetOpenedDeployment,
   } = useDeployments()
+
   const { openedProject } = useProjects()
 
   const Components = components
+
+  useMemo(() => {
+    if (params?.deployId && openedDeployment?.data?.id && parseInt(params.deployId) !== openedDeployment.data.id) {
+      resetOpenedDeployment()
+    }
+  }, [openedDeployment, params?.deployId])
+
   if (isNaN(deployId)) { return navigate('/404/') }
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
@@ -10,13 +10,22 @@ import ProjectsWrapper from './ProjectsWrapper'
 const ApplicationsWrapper = ({ children, components }) => {
   const {
     fetchApplication,
-    openedApplication
+    openedApplication,
+    resetOpenedApplication,
   } = useApplications()
+
   const params = useParams()
+
   const { fetchDeploymentsByAppId } = useDeployments()
 
   const { applicationId } = params
   const Components = components
+
+  useMemo(() => {
+    if (openedApplication?.id && params?.applicationId && parseInt(params?.applicationId) !== openedApplication?.id) {
+      resetOpenedApplication()
+    }
+  }, [openedApplication, params?.applicationId])
 
   useEffect(() => {
     if (params && params.applicationId) {
