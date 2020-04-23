@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
@@ -12,6 +12,16 @@ import { useNetwork } from 'app/redux/network'
 import { useTasks } from 'app/redux/tasks'
 
 const ProjectsWrapper = ({ children, components }) => {
+  const params = useParams()
+
+  const { fetchProject, openedProject, resetCurrentProject } = useProjects()
+
+  useMemo(() => {
+    if (params?.projectId && openedProject?.id && parseInt(params.projectId) !== openedProject.id) {
+      resetCurrentProject()
+    }
+  }, [openedProject, params?.projectId])
+
   const { setSSHKeys } = useSSHKeys()
   const { setNetworkRules } = useNetwork()
   const { fetchDeploymentsByProjectId } = useDeployments()
@@ -19,8 +29,6 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
   const { setTasks } = useTasks()
-  const { fetchProject, openedProject } = useProjects()
-  const params = useParams()
   const Components = components
 
   useEffect(() => {
