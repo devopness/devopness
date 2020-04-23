@@ -18,6 +18,7 @@ const DeploymentsTable = ({ data, currentStep, currentStatus }) => {
 
   const getHeaderColor = () => {
     const highlightColors = {
+      'in-progress': 'primary',
       pending: 'primary',
       completed: 'success',
       failed: 'error',

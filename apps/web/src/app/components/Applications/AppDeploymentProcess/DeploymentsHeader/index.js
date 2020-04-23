@@ -7,8 +7,8 @@ import LoadingImage from 'assets/images/DeploymentLoadingSpaceship.svg'
 
 const DeploymentsHeader = ({ label, data, currentStep, currentStatus }) => {
   const totalSteps = data && data.length + 1
-  const isInProgress = () =>
-    currentStatus === 'in-progress' || currentStatus === 'pending'
+  const isInProgress = () => currentStatus === 'in-progress' || currentStatus === 'pending'
+
   const getHeaderColor = () => {
     const highlightColors = {
       pending: 'primary',
@@ -26,7 +26,7 @@ const DeploymentsHeader = ({ label, data, currentStep, currentStatus }) => {
         </Text>
       </LeftHeader>
       {
-        currentStatus === 'pending' &&
+        isInProgress() &&
         <AnimationDiv
           step={currentStep || 1}
           maxSteps={totalSteps || 2}
