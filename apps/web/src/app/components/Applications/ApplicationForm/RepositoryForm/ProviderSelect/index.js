@@ -86,7 +86,7 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
 ProviderSelect.propTypes = {
   errors: PropTypes.object,
   setValue: PropTypes.func,
-  control: PropTypes.func,
+  control: PropTypes.object,
   watchProvider: PropTypes.object,
 }
 
