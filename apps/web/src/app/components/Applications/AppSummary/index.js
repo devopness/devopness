@@ -36,7 +36,12 @@ const AppSummary = (props) => {
   const { resetOpenedRepository } = useRepositories()
   const { resetOpenedProvider } = useProviders()
   const { openedProject } = useProjects()
-  const { addDeployment, fetchDeploymentsByAppId } = useDeployments()
+  const {
+    addDeployment,
+    fetchDeploymentsByAppId,
+    resetAppDeployments,
+    appDeployments
+  } = useDeployments()
 
   const {
     applications,
@@ -88,6 +93,10 @@ const AppSummary = (props) => {
     resetOpenedRepository()
     resetOpenedProvider()
   }, [openedApplication])
+
+  useEffect(() => {
+    resetAppDeployments()
+  }, [appDeployments?.data])
 
   useEffect(() => {
     applications?.success && fetchApplications(openedProject.id)
