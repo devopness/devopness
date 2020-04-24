@@ -39,6 +39,9 @@ const StepperContainer = () => {
     resetOpenedServer,
   } = useServers()
 
+  const path = location.pathname.split('/')
+  const serverInfo = path[path.length - 2]
+
   const openedServerActions = find(
     getFilteredActionsByResource('server'), action => action.server_id === openedServer.id
   )
@@ -60,9 +63,6 @@ const StepperContainer = () => {
   // Set opened server for configure cases.
   // :serverInfo can be both a string === 'new' or a string === 'integer'
   useEffect(() => {
-    const path = location.pathname.split('/')
-    const serverInfo = path[path.length - 2]
-
     if (!isNaN(serverInfo) && serverInfo !== 'new') {
       servers.data && selectOpenedServer(parseInt(serverInfo))
     } else {
@@ -80,6 +80,7 @@ const StepperContainer = () => {
     <StepManager
       withManager
       data={data}
+      serverInfo={serverInfo}
       steps={steps}
       addData={addData}
       handleClose={() => handleDialogClose()}
