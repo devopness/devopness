@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import moment from 'moment'
+import Loader from 'app/components/core/Loader'
 import { navigate } from '@reach/router'
 import { useNotifications } from 'app/hooks/notification'
 
@@ -53,6 +54,8 @@ const DeploymentsTable = (props) => {
   const { notifySuccess } = useNotifications()
 
   const { data, success } = appDeployments
+  console.log('data')
+  console.log(data)
 
   const tableItems = data && data.map(item => ({
     ...item,
@@ -88,9 +91,7 @@ const DeploymentsTable = (props) => {
     return () => { resetAppDeployments() }
   }, [])
 
-  if (!data) return null
-
-  return (
+  return data ? (
     <>
 
       <DialogAddDeploymentBranch
@@ -103,7 +104,7 @@ const DeploymentsTable = (props) => {
         <Table
           {...props}
           lastOnRight
-          data={tableItems}
+          data={tableItems || []}
           columns={columns}
         >
           <Column columnId='created_at' size={3}>
@@ -173,6 +174,8 @@ const DeploymentsTable = (props) => {
         </Table>
       </TableLayout>
     </>
+  ) : (
+    <Loader />
   )
 }
 
