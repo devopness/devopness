@@ -23,8 +23,7 @@ const ApplicationsWrapper = ({ children, components }) => {
   useMemo(() => {
     if (
       applicationId &&
-      appDeployments &&
-      appDeployments.data &&
+      appDeployments?.data &&
       appDeployments.data[0] &&
       appDeployments.data[0].application_id &&
       (parseInt(applicationId) !== appDeployments.data[0].application_id)
