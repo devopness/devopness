@@ -152,8 +152,11 @@ const DeploymentsTable = (props) => {
           <Column columnId='actions' size={2}>
             {(value, id) => (
               <ActionsContainer>
-                <Button small onClick={() => {
-                }} color='primary' background='white'>
+                <Button
+                  small
+                  color='primary'
+                  background='white'
+                >
                   Re-Deploy
                 </Button>
 
@@ -171,9 +174,7 @@ const DeploymentsTable = (props) => {
         </Table>
       </TableLayout>
     </>
-  ) : (
-    <Loader />
-  )
+  ) : <Loader />
 }
 
 export default DeploymentsTable
