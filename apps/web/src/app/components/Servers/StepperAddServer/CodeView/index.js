@@ -16,12 +16,17 @@ const CodeView = (props) => {
 
   // Load connection command
   useEffect(() => {
-    const shouldLoadConnectCommand = (
-      !openedServer.connect_command &&
-      openedServer.id
-    )
-    if (shouldLoadConnectCommand) {
-      getConnectionCommand(openedServer.id)
+    const debouncer = setTimeout(() => {
+      const shouldLoadConnectCommand = (
+        !openedServer.connect_command &&
+        openedServer.id
+      )
+      if (shouldLoadConnectCommand) {
+        getConnectionCommand(openedServer.id)
+      }
+    }, 500)
+    return () => {
+      clearTimeout(debouncer)
     }
   }, [openedServer])
 
@@ -32,15 +37,13 @@ const CodeView = (props) => {
         Getting connection command...
       </Header>
 
-      {openedServer.connect_command && (
-        <CommandView
-          connectionCommand={openedServer.connect_command}
-        />
-      )}
-
-      {!openedServer.connect_command && (
-        <Loader variant='circle' text='Loading...' />
-      )}
+      {
+        openedServer.id === parseInt(props.serverInfo)
+          ? openedServer.connect_command
+            ? <CommandView connectionCommand={openedServer.connect_command} />
+            : <Loader variant='circle' text='Loading...' />
+          : <Loader variant='circle' text='Loading...' />
+      }
     </Step>
   )
 }
@@ -48,6 +51,7 @@ const CodeView = (props) => {
 CodeView.propTypes = {
   data: PropTypes.object.isRequired,
   handleClose: PropTypes.func.isRequired,
+  serverInfo: PropTypes.string,
 }
 
 export default CodeView

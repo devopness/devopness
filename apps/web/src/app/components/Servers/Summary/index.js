@@ -20,7 +20,7 @@ const ServerSummary = () => {
     ]
   }
 
-  const { servers } = useServers()
+  const { servers, resetOpenedServer, openedServer } = useServers()
 
   useEffect(() => {
     if (!servers.loading && !servers.data.length) {
@@ -28,6 +28,10 @@ const ServerSummary = () => {
       return () => clearTimeout(debounce)
     }
   }, [servers])
+
+  useEffect(() => {
+    openedServer?.id && resetOpenedServer()
+  }, [openedServer?.id])
 
   return (
     <>
