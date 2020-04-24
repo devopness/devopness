@@ -7,10 +7,10 @@ import { getColor } from 'app/helpers/theme'
 
 export const ContainerInfo = styled.div`
   display:grid;
-  grid-template-columns: repeat(auto-fit, 100px);
-  grid-gap:1em;
-`
+  grid-template-columns: max-content max-content;
+  grid-gap:30px;
 
+`
 export const Image = styled.img`
   margin-bottom: 1em;
 `
@@ -23,15 +23,14 @@ export const Text = styled(CoreText)`
 `
 
 export const Button = styled(CoreButton)`
-  min-width: unset;
-  width: 100px;
+  min-width: min-content;
+  width: min-content;
   height: 24px;
-  padding: 5px 24px;
-
-  &:hover, &:focus {
-    background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
-    color: ${props => props.highlight && getColor('white')}
+  padding: 5px 15px;
+  &:hover{
+    color:${getColor('secondary')}
   }
+
 `
 
 export const StatusButton = styled(Button)`
@@ -40,7 +39,6 @@ export const StatusButton = styled(Button)`
 
 export const Table = styled(CoreTable)`
   padding:25px;
-  
   background-color:${props => getColor(props.headerColor)};
   &&& {  
     height: 63px;

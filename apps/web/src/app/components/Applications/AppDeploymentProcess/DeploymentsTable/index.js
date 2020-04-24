@@ -103,7 +103,7 @@ const DeploymentsTable = ({ data, currentStep, currentStatus }) => {
             </ContainerInfo>
           )}
         </Column>
-        <Column columnId='stage' size={2}>
+        <Column columnId='stage' size={3}>
           {(value, id) => {
             const highlight = getItemHighlightById(id)
             return (
@@ -121,9 +121,7 @@ const DeploymentsTable = ({ data, currentStep, currentStatus }) => {
                   withoutHover
                   borderOpacity={0.8}
                   key={id}
-                  color={'white'}
-                  background={highlight ? 'running' : 'primary'}
-                  variant={highlight ? 'contained' : 'outlined'}
+                  variant='borderless'
                 >
                   {value.status}
                 </Button>
