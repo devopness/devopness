@@ -31,7 +31,7 @@ const ServerSummary = () => {
 
   useEffect(() => {
     openedServer?.id && resetOpenedServer()
-  }, [])
+  }, [openedServer?.id])
 
   return (
     <>
