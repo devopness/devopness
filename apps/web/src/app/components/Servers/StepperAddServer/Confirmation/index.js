@@ -85,7 +85,7 @@ const ConfirmationStep = (props) => {
           ? (
             <Grid item xs={12}>
               <LoaderContainer>
-                <Loader variant='circle' text='Trying to create server...' />
+                <Loader variant='circle' text='Trying to reach your server...' />
               </LoaderContainer>
             </Grid>
           )
