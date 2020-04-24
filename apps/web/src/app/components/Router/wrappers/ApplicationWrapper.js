@@ -16,9 +16,23 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   const params = useParams()
 
-  const { fetchDeploymentsByAppId } = useDeployments()
+  const { fetchDeploymentsByAppId, appDeployments, resetAppDeployments } = useDeployments()
 
   const { applicationId } = params
+
+  useMemo(() => {
+    if (
+      applicationId &&
+      appDeployments &&
+      appDeployments.data &&
+      appDeployments.data[0] &&
+      appDeployments.data[0].application_id &&
+      (parseInt(applicationId) !== appDeployments.data[0].application_id)
+    ) {
+      resetAppDeployments()
+    }
+  }, [appDeployments, applicationId])
+
   const Components = components
 
   useMemo(() => {
