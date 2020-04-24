@@ -54,9 +54,6 @@ const DeploymentsTable = (props) => {
   const { notifySuccess } = useNotifications()
 
   const { data, success } = appDeployments
-  console.log('data')
-  console.log(data)
-
   const tableItems = data && data.map(item => ({
     ...item,
     commitBy: item.commit.author_name,
