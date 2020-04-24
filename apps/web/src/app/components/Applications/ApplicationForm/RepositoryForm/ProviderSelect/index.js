@@ -40,13 +40,7 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   }, [location])
 
   useEffect(() => {
-    if (
-      openedApplication &&
-      openedApplication.id &&
-      openedApplication.source_provider &&
-      openedApplication.source_provider?.id &&
-      providers
-    ) {
+    if (openedApplication?.source_provider?.id && providers) {
       selectProvider(openedApplication.source_provider.id)
     }
   }, [openedApplication, providers])
