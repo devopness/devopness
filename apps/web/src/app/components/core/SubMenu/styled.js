@@ -14,7 +14,7 @@ export const Container = styled.div`
   box-sizing:border-box;
   position:sticky;
   top: 107px;
-  z-index: 999;
+  z-index: 998;
   background-color: ${getColor('white')};
 `
 export const Titles = styled.div`

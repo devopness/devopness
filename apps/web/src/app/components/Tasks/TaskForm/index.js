@@ -7,6 +7,7 @@ import { useTasks } from 'app/redux/tasks'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
 
+import SubMenu from 'app/components/core/SubMenu'
 import Input from 'app/components/core/InputHook'
 import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
@@ -89,76 +90,81 @@ const TaskForm = (props) => {
       openedProject.os_users &&
       setUserOptions(getUserOptions())
   }, [openedProject])
-
+  const menu = {
+    titles: ['New Task'],
+    buttons: []
+  }
   return (
-    <FormLayout>
-      <form onSubmit={handleSubmit(onSubmit)}>
+    <>
+      <SubMenu menu={menu} />
+      <FormLayout>
+        <form onSubmit={handleSubmit(onSubmit)}>
 
-        <Header>New scheduled tasks</Header>
-        <SubText>
-          Schedule all the tasks you need to perform.
-          We have several patterns avaiable, or if you prefer
-          to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
-        </SubText>
+          <Header>New scheduled tasks</Header>
+          <SubText>
+            Schedule all the tasks you need to perform.
+            We have several patterns avaiable, or if you prefer
+            to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
+          </SubText>
 
-        <Input
-          name='command'
-          type='text'
-          label='Command'
-          variant='outlined'
-          placeholder='echo devopness rocks! '
-          error={errors?.command}
-          inputref={register({ required: true })}
-        />
+          <Input
+            name='command'
+            type='text'
+            label='Command'
+            variant='outlined'
+            placeholder='echo devopness rocks! '
+            error={errors?.command}
+            inputref={register({ required: true })}
+          />
 
-        {userOptions &&
+          {userOptions &&
+            <Controller
+              as={<Select />}
+              name='run_as_user'
+              label='User'
+              control={control}
+              options={userOptions}
+              error={errors?.run_as_user}
+              rules={{ required: true }}
+
+            />
+          }
+
           <Controller
             as={<Select />}
-            name='run_as_user'
-            label='User'
+            name='pattern'
+            label='Frequency'
             control={control}
-            options={userOptions}
-            error={errors?.run_as_user}
+            options={frequencyOptions}
+            error={errors?.pattern}
             rules={{ required: true }}
 
           />
-        }
 
-        <Controller
-          as={<Select />}
-          name='pattern'
-          label='Frequency'
-          control={control}
-          options={frequencyOptions}
-          error={errors?.pattern}
-          rules={{ required: true }}
+          <Controller
+            as={<Select />}
+            name='server'
+            label='Servers'
+            value={serversOptions[0]}
+            defaultValue={serversOptions[0]}
+            options={serversOptions}
+            control={control}
+            error={errors?.server}
+            rules={{ required: true }}
+          />
 
-        />
+          <ControlContainer>
+            <Button onClick={onCancel}>
+              CANCEL
+            </Button>
+            <Button type='submit'>
+              CONFIRM
+            </Button>
+          </ControlContainer>
 
-        <Controller
-          as={<Select />}
-          name='server'
-          label='Servers'
-          value={serversOptions[0]}
-          defaultValue={serversOptions[0]}
-          options={serversOptions}
-          control={control}
-          error={errors?.server}
-          rules={{ required: true }}
-        />
-
-        <ControlContainer>
-          <Button onClick={onCancel}>
-            CANCEL
-          </Button>
-          <Button type='submit'>
-            CONFIRM
-          </Button>
-        </ControlContainer>
-
-      </form>
-    </FormLayout>
-
+        </form>
+      </FormLayout>
+    </>
   )
 }
 
