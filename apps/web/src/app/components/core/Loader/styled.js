@@ -31,10 +31,14 @@ export const loaderMargin = css`
   }
 `
 
+export const ContainerCometSpinLoader = styled.div`
+  padding-top:30px;
+`
 export const LoaderContainer = styled.div`
+  padding-top:30px;
   display: flex;
   height: 42px;
-  justify - content: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
+  justify-content: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
   align-items: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
 `
 
