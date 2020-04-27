@@ -5,13 +5,14 @@ import { getColor, getFont } from 'app/helpers/theme'
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100%;
+
 `
 
 export const PageContainer = styled.div`
   position:relative;
   width:100%;
-  height:100vh;
+  
   box-sizing:border-box;
 `
 export const GridContainer = styled.div`
