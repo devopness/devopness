@@ -79,7 +79,7 @@ const ProjectSummary = () => {
 
   const schema = [
     {
-      type: 'Environments',
+      type: 'Env',
       label: 'Environments',
       pathRight: `environments/`,
       pathLeft: `environments/new/`,
