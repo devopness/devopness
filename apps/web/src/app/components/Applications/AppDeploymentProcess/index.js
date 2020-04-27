@@ -53,7 +53,7 @@ const AppDeploymentProcess = () => {
           />
         </TableLayout>
       </>
-    ) : <Loader variant='circle' text='Loading deployment steps...' />
+    ) : <Loader variant='circle' text='Loading deployment steps...' paddingTop='42px' />
 }
 
 export default AppDeploymentProcess
