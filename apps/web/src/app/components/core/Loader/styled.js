@@ -44,7 +44,9 @@ export const LoaderContainer = styled.div`
 `
 
 export const CircleLoader = styled(BaseCircleLoader)`
-  ${loaderMargin}
+  &&& {
+    margin: 10px;
+  }
 `
 
 export const PageLoader = styled(BasePageLoader)`
