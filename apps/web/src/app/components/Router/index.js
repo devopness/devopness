@@ -76,9 +76,9 @@ const Router = () => {
 
             <Page404 default />
 
-            <Onboarding path='onboarding' whiteBg />
-            <Projects.New path='new-project-onboarding' />
-            <Profile path='profile' />
+              <Onboarding path='onboarding' whiteBg />
+              <Projects.New path='/projects/new/' />
+              <Profile path='profile' />
 
             <BaseWrapper path='projects'>
 
@@ -138,15 +138,13 @@ const Router = () => {
                       <Page404 default />
                     </BaseWrapper>
 
+                    </BaseWrapper>
                   </BaseWrapper>
                 </BaseWrapper>
               </BaseWrapper>
-            </BaseWrapper>
 
-            <Projects.New path='new-project' />
-
-            <Page404 default />
-          </PrivatePage>
+              <Page404 default />
+            </PrivatePage>
 
         </ReachRouter>
       </ErrorBoundary>

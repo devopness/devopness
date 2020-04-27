@@ -64,7 +64,7 @@ const ProjectsPage = () => {
 
             )}
 
-            <Link to={`/new-project`}>
+            <Link to={`/projects/new/`}>
               <Card variant='projectMiniCard' />
             </Link>
           </GridContainer>
