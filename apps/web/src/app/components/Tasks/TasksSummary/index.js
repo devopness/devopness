@@ -1,5 +1,4 @@
 import React from 'react'
-import { navigate } from '@reach/router'
 
 import TableLayout from 'app/components/core/TableLayout'
 
@@ -15,5 +14,4 @@ const Tasks = () => (
     </TableLayout>
   </Container>
 )
-
 export default Tasks
