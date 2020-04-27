@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
+import { useEnvironments } from 'app/redux/environments/index'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
 import { useSSHKeys } from 'app/redux/ssh-keys'
@@ -32,6 +33,7 @@ const ProjectSummary = () => {
   const { projectId } = useParams()
   const { tasks } = useTasks()
   const { servers, setServers } = useServers()
+  const { environments } = useEnvironments()
   const { network } = useNetwork()
   const { sshKeys } = useSSHKeys()
   const { processes } = useProcesses()
@@ -76,6 +78,13 @@ const ProjectSummary = () => {
   }
 
   const schema = [
+    {
+      type: 'Environments',
+      label: 'Environments',
+      pathRight: `environments/`,
+      pathLeft: `environments/new/`,
+      counterTypes: getCounter(environments, 'Environments')
+    },
     {
       type: 'machines',
       label: 'server',
