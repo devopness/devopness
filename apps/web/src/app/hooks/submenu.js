@@ -1,0 +1,255 @@
+import React, { useState, useMemo } from 'react'
+import { navigate } from '@reach/router'
+import { useRoutes } from 'app/redux/routes'
+import { useUI } from 'app/redux/ui'
+import Edit from 'app/components/core/icons/Edit'
+
+export const useSubmenu = () => {
+  const { setAppDeployDialog, setAnchorEditApp } = useUI()
+  const [subMenu, setSubMenu] = useState({})
+  const { routes } = useRoutes()
+  const { path } = routes
+  const privateRoutes = [
+    {
+      regex: '/',
+      menu: {
+        titles: [`Devopness `],
+        buttons: []
+      },
+    },
+    {
+      regex: '/profile/',
+      menu: {
+        titles: ['Connect Source Provider'],
+        buttons: []
+      },
+    },
+    {
+      regex: '/onboarding/',
+      menu: {
+        titles: ['Welcome'],
+        buttons: []
+      },
+    },
+    {
+      regex: '/projects/',
+      menu: {
+        titles: ['All Projects'],
+        buttons: []
+      },
+    },
+    {
+      regex: '/projects/new/',
+      menu: {
+        titles: ['Project setup'],
+        buttons: []
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/',
+      menu: {
+        titles: [
+          'Summary'
+        ],
+        buttons: [
+          {
+            label: 'Edit Project',
+            icon: <Edit />,
+            variant: 'borderless',
+            onClick: () => navigate('edit/')
+
+          }
+        ]
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/edit/',
+      menu: {
+        titles: ['Project setup'],
+        buttons: []
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/servers/',
+      menu: {
+        titles: [
+          'All Servers'
+        ],
+        buttons: [
+          {
+            label: 'Create',
+            onClick: () => navigate('new/')
+          }
+        ]
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/servers/new/',
+      menu: {
+        titles: [
+          'Server Setup'
+        ],
+        buttons: []
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/tasks/',
+      menu: {
+        titles: ['All Tasks'],
+        buttons: [
+          {
+            label: 'Create',
+            onClick: () => navigate('new/')
+          }
+        ]
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/tasks/new/',
+      menu: {
+        titles: ['New Task'],
+        buttons: []
+      },
+    },
+    {
+      regex: '/projects/[0-9]+/processes/',
+      menu: {
+        titles: ['All processes'],
+        buttons: [
+          {
+            label: 'Create',
+            onClick: () => navigate('new/')
+          }
+        ]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/processes/new/',
+      menu: {
+        titles: ['New Background Process'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/network/',
+      menu: {
+        titles: ['All Network Rules'],
+        buttons: [
+          {
+            label: 'Create',
+            onClick: () => navigate('new/')
+          }
+        ]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/network/',
+      menu: {
+        titles: ['New Network Rule'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/ssh-keys/',
+      menu: {
+        titles: ['All SSH Keys'],
+        buttons: [
+          {
+            label: 'Create',
+            onClick: () => navigate('new/')
+          }
+        ]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/ssh-keys/new/',
+      menu: {
+        titles: ['New SSH Key'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/',
+      menu: {
+        titles: ['All Applications'],
+        buttons: [{
+          label: 'Create',
+          onClick: () => navigate('new/')
+        }]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/new',
+      menu: {
+        titles: ['Application Settings'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/',
+      menu: {
+        titles: ['Last Deployments'],
+        buttons: [
+          {
+            label: 'Edit App',
+            icon: <Edit />,
+            onClick: (event) => {
+              console.log('editApp Clicked')
+              setAnchorEditApp(event.currentTarget)
+            },
+            variant: 'borderless'
+          },
+          {
+            label: 'Deploy',
+            onClick: () => {
+              console.log('deploy! Clicked')
+              setAppDeployDialog(true)
+            },
+          }
+        ]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/deploy-settings/',
+      menu: {
+        titles: ['Deployment Settings'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/edit/',
+      menu: {
+        titles: ['Application Settings'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+/',
+      menu: {
+        titles: ['Deployment Details'],
+        buttons: []
+      }
+    },
+
+  ]
+
+  const location = window.location.href
+  const getCurrentSubmenu = () => {
+    let currentMenu = privateRoutes[0].menu
+    privateRoutes.map(route => {
+      if (location.match(route.regex)) {
+        currentMenu = route.menu
+      }
+    })
+    return currentMenu
+  }
+  useMemo(() => {
+    setSubMenu(getCurrentSubmenu())
+  }, [path])
+
+  return (
+    {
+      menu: subMenu,
+    }
+  )
+}
