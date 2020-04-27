@@ -1,4 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { useProjects } from 'app/redux/projects'
 import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
@@ -14,6 +15,9 @@ export {
 // Setup redux hook
 export const useEnvironments = () => {
   const state = useSelector(state => state.environments);
+  const { openedProject } = useProjects()
+
+  const { environments } = state
 
   const dispatch = useDispatch();
   const actions = {

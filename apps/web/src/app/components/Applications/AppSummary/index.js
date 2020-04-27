@@ -112,6 +112,8 @@ const AppSummary = (props) => {
 
   if (!data) return null
 
+  console.log(data);
+
   return (
     <>
       <DeleteDialog

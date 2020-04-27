@@ -40,6 +40,7 @@ const theme = {
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
     avatarStroke: '#ff8700',
+    basic: '#9498a2',
 
     counterColors: [
       '#786efd',
