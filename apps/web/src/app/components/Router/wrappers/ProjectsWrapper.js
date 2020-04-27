@@ -14,7 +14,7 @@ import { useTasks } from 'app/redux/tasks'
 const ProjectsWrapper = ({ children, components }) => {
   const params = useParams()
 
-  const { fetchProject, openedProject, resetCurrentProject } = useProjects()
+  const { fetchProject, openedProject, resetCurrentProject, success } = useProjects()
 
   useMemo(() => {
     if (params?.projectId && openedProject?.id && parseInt(params.projectId) !== openedProject.id) {
@@ -44,18 +44,20 @@ const ProjectsWrapper = ({ children, components }) => {
   useEffect(() => {
     const isProjectSummary = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/))
     const debouncer = setTimeout(() => {
-      openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
-      openedProject.applications && setApplications(openedProject.applications)
-      openedProject.processes && setProcesses(openedProject.processes)
-      openedProject.tasks && setTasks(openedProject.tasks)
-      openedProject.id && setServers(openedProject.servers)
-      openedProject.id && setNetworkRules(openedProject.network_rules)
-      openedProject.id && isProjectSummary && fetchDeploymentsByProjectId()
+      if (success.project) {
+        openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
+        openedProject.applications && setApplications(openedProject.applications)
+        openedProject.processes && setProcesses(openedProject.processes)
+        openedProject.tasks && setTasks(openedProject.tasks)
+        openedProject.id && setServers(openedProject.servers)
+        openedProject.id && setNetworkRules(openedProject.network_rules)
+        openedProject.id && isProjectSummary && fetchDeploymentsByProjectId()
+      }
     }, 500)
     return () => {
       clearTimeout(debouncer)
     }
-  }, [openedProject])
+  }, [success.project])
 
   if (!children) {
     return (
