@@ -60,7 +60,7 @@ const SSHKeysTable = () => {
             <Column columnId='actions' size={2}>
               {(actions, id) => (
                 actions?.status !== 'completed'
-                  ? <Loader variant='circle' />
+                  ? <Loader variant='circle' alignLeft />
                   : <Button
                     small
                     borderOpacity={0.8}
