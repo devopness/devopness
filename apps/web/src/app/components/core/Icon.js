@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
-
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 const Icon = (props) => {
@@ -15,7 +14,7 @@ const Icon = (props) => {
 }
 
 Icon.propTypes = {
-  brand: PropTypes.boolean,
+  brand: PropTypes.bool,
   name: PropTypes.string.isRequired,
   size: PropTypes.number,
   color: PropTypes.oneOfType([
