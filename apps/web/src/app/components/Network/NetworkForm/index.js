@@ -7,7 +7,6 @@ import { useFormError } from 'app/hooks/useFormError'
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
-import SubMenu from 'app/components/core/SubMenu'
 import Input from 'app/components/core/InputHook'
 import FormLayout from 'app/components/core/FormLayout'
 
@@ -53,13 +52,9 @@ const NetworkForm = (props) => {
       fetchNetworkRulesByProjectId()
     }
   }, [error, success])
-  const menu = {
-    titles: ['New Network Rule'],
-    buttons: []
-  }
+
   return (
     <>
-      <SubMenu menu={menu} />
       <FormLayout>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Header>New firewall rule</Header>

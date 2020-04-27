@@ -9,8 +9,6 @@ import { useApplications } from 'app/redux/applications'
 import TableLayout from 'app/components/core/TableLayout'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 
-import HeaderControls from './HeaderControls'
-
 import {
   StatusButton,
   Button,
@@ -96,7 +94,6 @@ const DeploymentsTable = (props) => {
         modalIsVisible={deployDialogOpen}
         onConfirmClick={onDeploy}
       />
-      <HeaderControls setDeployDialog={setDeployDialog} />
       <TableLayout>
         <Table
           {...props}
