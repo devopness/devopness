@@ -6,13 +6,12 @@ import BaseCircleLoader from './CircleLoader'
 import { getColor } from 'app/helpers/theme'
 
 export const PageContainer = styled.div`
-  position: fixed;
+  position: absolute;
   top: 0;
-  bottom: 0;
   left: 0;
   right: 0;
   z-index:999;
-  background-color:${getColor('white')}
+  background-color:${getColor('white')};
 
   & > div {
     margin: 40vh auto;
