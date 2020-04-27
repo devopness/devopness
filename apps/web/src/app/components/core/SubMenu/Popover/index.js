@@ -9,11 +9,6 @@ import { Container, MenuContainer, MenuOption } from './styled'
 import { navigate } from '@reach/router'
 
 const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDialog }) => {
-  console.log('################################')
-  console.log('deployDialogOpen')
-  console.log(deployDialogOpen)
-  console.log('################################')
-
   const {
     addDeployment,
     fetchDeploymentsByAppId,

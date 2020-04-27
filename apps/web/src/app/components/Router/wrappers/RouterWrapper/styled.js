@@ -10,7 +10,6 @@ export const Container = styled.div`
 
 export const PageContainer = styled.div`
   position:relative;
-  border:5px dotted red;
   width:100%;
   height:100vh;
   box-sizing:border-box;
@@ -20,7 +19,6 @@ export const GridContainer = styled.div`
   background: ${getColor('white')};
 `
 export const Header = styled.div`
-  border:10px dotted blue;
   position: sticky;
   top: 0px;
   z-index: 999;

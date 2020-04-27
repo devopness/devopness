@@ -193,18 +193,12 @@ export const useSubmenu = () => {
           {
             label: 'Edit App',
             icon: <Edit />,
-            onClick: (event) => {
-              console.log('editApp Clicked')
-              setAnchorEditApp(event.currentTarget)
-            },
+            onClick: (event) => { setAnchorEditApp(event.currentTarget) },
             variant: 'borderless'
           },
           {
             label: 'Deploy',
-            onClick: () => {
-              console.log('deploy! Clicked')
-              setAppDeployDialog(true)
-            },
+            onClick: () => { setAppDeployDialog(true) },
           }
         ]
       }
