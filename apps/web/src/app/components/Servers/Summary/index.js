@@ -7,18 +7,6 @@ import TableLayout from 'app/components/core/TableLayout'
 import ServersTable from './ServersTable'
 
 const ServerSummary = () => {
-  const menu = {
-    titles: [
-      'All Servers'
-    ],
-    buttons: [
-      {
-        label: 'Create',
-        onClick: () => navigate('new/')
-      }
-    ]
-  }
-
   const { servers, resetOpenedServer, openedServer } = useServers()
 
   useEffect(() => {
