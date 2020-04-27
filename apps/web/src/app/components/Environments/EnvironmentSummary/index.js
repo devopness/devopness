@@ -7,7 +7,7 @@ import TableLayout from 'app/components/core/TableLayout'
 import EnvironmentTable from './EnvironmentTable'
 import { Container } from './styled'
 
-const Environment = () => {
+const EnvironmentSummary = () => {
   const menu = {
     titles: ['View all'],
     buttons: [
@@ -20,16 +20,13 @@ const Environment = () => {
   return (
     <>
       <SubMenu menu={menu} />
-
       <Container>
-        {
-          <TableLayout>
-            <EnvironmentTable />
-          </TableLayout>
-        }
+        <TableLayout>
+          <EnvironmentTable />
+        </TableLayout>
       </Container>
     </>
   )
 }
 
-export default Environment
+export default EnvironmentSummary
