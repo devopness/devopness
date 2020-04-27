@@ -79,14 +79,15 @@ export const Button = styled(CoreButton)`
   min-width: unset;
   width: 100px;
   height: 24px;
-  padding: 5px 24px;
+  padding: 0;
 
   &:hover, &:focus {
     background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
-    color: ${props => props.highlight && getColor('white')}
+    color: ${getColor('white')}
   }
 `
 
 export const StatusButton = styled(Button)`
   margin-right: 10px;
+  padding: 0;
 `
