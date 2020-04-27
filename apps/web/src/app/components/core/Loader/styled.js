@@ -32,10 +32,11 @@ export const loaderMargin = css`
 `
 
 export const ContainerCometSpinLoader = styled.div`
-  padding-top:30px;
+  padding-top: ${({ paddingTop }) => paddingTop && paddingTop};
 `
+
 export const LoaderContainer = styled.div`
-  padding-top:30px;
+  padding-top: ${({ paddingTop }) => paddingTop && paddingTop};
   display: flex;
   height: 42px;
   justify-content: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
