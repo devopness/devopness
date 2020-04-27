@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
+import { useEnvironments } from 'app/redux/environments'
 import { useServers } from 'app/redux/servers'
 import { useDeployments } from 'app/redux/deployments'
 import { useSSHKeys } from 'app/redux/ssh-keys'
@@ -25,6 +26,7 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setSSHKeys } = useSSHKeys()
   const { setNetworkRules } = useNetwork()
   const { fetchDeploymentsByProjectId } = useDeployments()
+  const { setEnvironments } = useEnvironments()
   const { setServers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
@@ -48,6 +50,7 @@ const ProjectsWrapper = ({ children, components }) => {
       openedProject.applications && setApplications(openedProject.applications)
       openedProject.processes && setProcesses(openedProject.processes)
       openedProject.tasks && setTasks(openedProject.tasks)
+      openedProject.id && setEnvironments(openedProject.environments)
       openedProject.id && setServers(openedProject.servers)
       openedProject.id && setNetworkRules(openedProject.network_rules)
       openedProject.id && isProjectSummary && fetchDeploymentsByProjectId()
