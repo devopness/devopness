@@ -40,21 +40,15 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   }, [location])
 
   useEffect(() => {
-    if (
-      openedApplication &&
-      openedApplication.id &&
-      openedApplication.source_provider &&
-      openedApplication.source_provider?.id &&
-      providers
-    ) {
+    if (openedApplication?.source_provider?.id && providers) {
       selectProvider(openedApplication.source_provider.id)
     }
   }, [openedApplication, providers])
 
   useEffect(() => {
-    if (openedApplication?.id) {
+    if (openedApplication?.repository) {
       if (repositories?.data?.length > 0 && !openedRepository) {
-        selectRepository(openedApplication?.repository?.split('/')[1])
+        selectRepository(openedApplication.repository.split('/')[1])
       }
     }
   }, [repositories])
