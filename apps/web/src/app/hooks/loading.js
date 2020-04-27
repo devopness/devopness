@@ -4,6 +4,7 @@ import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useProcesses } from 'app/redux/processes'
+import { useEnvironments } from 'app/redux/environments'
 
 export const useLoading = () => {
   const [loading, setLoading] = useState(true)
@@ -12,6 +13,7 @@ export const useLoading = () => {
   const servers = useServers()
   const processes = useProcesses()
   const location = useLocation()
+  const environments = useEnvironments()
 
   useEffect(() => {
     const isLoading = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/)) &&
@@ -22,7 +24,8 @@ export const useLoading = () => {
       projects.loading.projectApplication ||
       (projects.openedProject.id && projects.loading.projectApplication) ||
       servers.servers.loading ||
-      processes.loading
+      processes.loading ||
+      environments.environments.loading
     )
 
     if (loading) {
@@ -40,6 +43,7 @@ export const useLoading = () => {
     profile,
     servers,
     processes,
+    environments
   ])
 
   return (
