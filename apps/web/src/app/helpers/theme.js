@@ -41,6 +41,7 @@ const theme = {
     background: '#f8f9ff',
     avatarStroke: '#ff8700',
     basic: '#9498a2',
+    transparent: 'transparent',
 
     counterColors: [
       '#786efd',

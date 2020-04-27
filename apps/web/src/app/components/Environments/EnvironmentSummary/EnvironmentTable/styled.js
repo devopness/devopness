@@ -32,7 +32,7 @@ export const Button = styled(CoreButton)`
 `
 export const ButtonIcon = styled.button`
   color: ${getColor('basic')};
-  background-color: ${getColor('white')};
+  background-color: ${getColor('transparent')};
   min-width: 40px;
   font-size: 12px;
   opacity: 1;
