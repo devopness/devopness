@@ -9,12 +9,9 @@ import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
 
-import SubMenu from 'app/components/core/SubMenu'
 import Card from 'app/components/core/Card'
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsZeroSate from './DeploymentsNoState'
-
-import Edit from 'app/components/core/icons/Edit'
 
 import {
   ComponentContainer,
@@ -132,20 +129,6 @@ const ProjectSummary = () => {
       fetchApplications(openedProject.id)
   }, [openedProject.id])
 
-  const menu = {
-    titles: [
-      'Summary'
-    ],
-    buttons: [
-      {
-        label: 'Edit Project',
-        icon: <Edit />,
-        variant: 'borderless',
-        onClick: () => navigate('edit/')
-
-      }
-    ]
-  }
   useEffect(() => {
     const debouncer = setTimeout(() => {
       setIsLoading(loading.project)
@@ -174,7 +157,6 @@ const ProjectSummary = () => {
 
   return (
     <ComponentContainer>
-      <SubMenu menu={menu} />
       <Section>
         <GridContainer>
           {

@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
 
 import { useServers } from 'app/redux/servers'
-import SubMenu from 'app/components/core/SubMenu/index'
 import TableLayout from 'app/components/core/TableLayout'
 
 import ServersTable from './ServersTable'
@@ -35,7 +34,6 @@ const ServerSummary = () => {
 
   return (
     <>
-      <SubMenu menu={menu} />
       <TableLayout>
         <ServersTable />
       </TableLayout>

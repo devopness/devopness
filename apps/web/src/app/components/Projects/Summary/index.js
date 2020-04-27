@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import SubMenu from 'app/components/core/SubMenu'
 
 import Card from 'app/components/core/Card'
 import { Link, navigate } from '@reach/router'
@@ -13,11 +12,6 @@ import {
   GridContainer,
 
 } from './styled'
-
-const menu = {
-  titles: ['All Projects'],
-  buttons: []
-}
 
 const ProjectsPage = () => {
   const {
@@ -46,7 +40,6 @@ const ProjectsPage = () => {
   if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
   return (
     <>
-      <SubMenu menu={menu} />
       <Section>
 
         <ComponentContainer>

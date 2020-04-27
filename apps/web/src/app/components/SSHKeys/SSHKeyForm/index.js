@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
-import SubMenu from 'app/components/core/SubMenu'
 
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
@@ -41,13 +40,9 @@ const Form = (props) => {
   useEffect(() => {
     success && navigate(`/projects/${openedProject.id}/ssh-keys/`)
   }, [success])
-  const menu = {
-    titles: ['New SSH Key'],
-    buttons: []
-  }
+
   return (
     <>
-      <SubMenu menu={menu} />
       <FormLayout>
         <Header>New SSH Key</Header>
         <SubText>

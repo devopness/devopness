@@ -5,31 +5,15 @@ import TableLayout from 'app/components/core/TableLayout'
 
 import TaskTable from './TasksTable'
 
-import SubMenu from 'app/components/core/SubMenu'
-
 import { Container } from './styled'
 
-const Tasks = () => {
-  const menu = {
-    titles: ['All Tasks'],
-    buttons: [
-      {
-        label: 'Create',
-        onClick: () => navigate('new/')
-      }
-    ]
-  }
-  return (
-    <>
-      <SubMenu menu={menu} />
-      <Container>
+const Tasks = () => (
+  <Container>
 
-        <TableLayout>
-          <TaskTable />
-        </TableLayout>
-      </Container>
-    </>
-  )
-}
+    <TableLayout>
+      <TaskTable />
+    </TableLayout>
+  </Container>
+)
 
 export default Tasks
