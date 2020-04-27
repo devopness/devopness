@@ -3,6 +3,7 @@ import Popover from '@material-ui/core/Popover'
 import PropTypes from 'prop-types'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
+
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 
 import { Container, MenuContainer, MenuOption } from './styled'
@@ -59,14 +60,20 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
           <MenuContainer>
 
             <MenuOption
-              onClick={() => navigate('edit/')}
+              onClick={() => {
+                setAnchorEl(null)
+                navigate('edit/')
+              }}
               small
             >
               General Settings
             </MenuOption>
             <MenuOption
               small
-              onClick={() => navigate('deploy-settings/')}
+              onClick={() => {
+                setAnchorEl(null)
+                navigate('deploy-settings/')
+              }}
             >
               Deploy Settings
             </MenuOption>
