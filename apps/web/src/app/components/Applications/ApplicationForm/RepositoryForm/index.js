@@ -72,10 +72,10 @@ const ConnectSourceForm = ({ data }) => {
   }, [success])
 
   useEffect(() => {
-    if (applicationId && openedApplication?.id && frameworks?.frameworkOptions) {
+    if (applicationId && frameworks?.frameworkOptions) {
       const selectedLanguage = frameworks.frameworkOptions.find(framework =>
-        framework.value.language === openedApplication.programming_language &&
-        framework.value.framework === openedApplication.framework
+        framework?.value?.language === openedApplication?.programming_language &&
+        framework?.value?.framework === openedApplication?.framework
       )
 
       setValue(
