@@ -83,6 +83,10 @@ export default (state = initialState, action) => {
     case actions.RESET_OPENED_REPOSITORY:
       return {
         ...state,
+        repositories: {
+          ...state.repositories,
+          loading: true,
+        },
         openedRepository: initialState.openedRepository,
       }
 
