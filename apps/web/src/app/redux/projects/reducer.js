@@ -37,6 +37,9 @@ export const initialState = {
     projectApplication: false,
     project: false,
   },
+  success: {
+    project: false,
+  },
   errorResponse: null,
   successResponse: null,
 }
@@ -87,6 +90,10 @@ export default (state = initialState, action) => {
           ...state.loading,
           project: true
         },
+        success: {
+          ...state.success,
+          project: false,
+        },
       }
     case FETCH_PROJECT_ERROR:
       return {
@@ -104,7 +111,11 @@ export default (state = initialState, action) => {
         loading: {
           ...state.loading,
           project: false,
-        }
+        },
+        success: {
+          ...state.success,
+          project: true,
+        },
       }
 
     case FETCH_PROJECTS_LIST_DONE:
