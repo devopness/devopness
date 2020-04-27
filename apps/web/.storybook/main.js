@@ -5,5 +5,6 @@ module.exports = {
     '@storybook/addon-links',
     '@storybook/addon-notes/register',
     '@storybook/addon-knobs/register',
+    '@storybook/addon-docs'
   ],
 };
