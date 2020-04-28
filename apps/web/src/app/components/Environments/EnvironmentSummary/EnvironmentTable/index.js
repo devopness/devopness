@@ -27,16 +27,16 @@ const columns = [
 ];
 
 const EnvironmentTable = () => {
-  const [isOpen, setDialogOpen] = useState(false)
-  const [item, setDeleteItem] = useState({})
+  const [isOpen, setDialogOpen] = useState(false);
+  const [item, setDeleteItem] = useState({});
 
   const { environments: { data }, deleteEnvironment } = useEnvironments();
 
   const environmentsData = useActionsReconciliation(data, 'environments');
 
   const handleDialogOpen = (id) => {
-    const process = data.find(i => i.id === id)
-    setDeleteItem(process)
+    const environment = data.find(env => env.id === id);
+    setDeleteItem(environment)
     setDialogOpen(true)
   }
 
