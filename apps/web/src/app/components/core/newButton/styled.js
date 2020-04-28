@@ -7,7 +7,7 @@ export const BaseButton = styled.button`
   cursor: pointer;
   padding: ${props => props.small ? '10px' : '10px 25px'};
   border-radius: 20px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Roboto', sans-serif;
   text-transform: uppercase;
   font-size: ${props => props.small ? 12 : 16}px;
   font-weight: 600;
@@ -16,10 +16,12 @@ export const BaseButton = styled.button`
   border-color: ${props => getPropsColor(props.color)};
   color: ${props => props.type ? getPropsColor(props.color) : 'white'};
   background-color: ${props => !props.type ? getPropsColor(props.color) : 'transparent'};
-  transition: filter 0.3s;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
 
   &:hover:enabled {
-    filter: brightness(80%);
+    color: ${props => props.type && '#2e364e'};
+    border-color: #2e364e;
+    background-color: ${props => !props.type && '#2e364e'};
   }
 
   &:disabled {

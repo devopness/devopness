@@ -16,10 +16,10 @@ const Grid = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-family: 'Roboto', sans-serif;
 
   b {
     font-size: 18px;
-    font-family: 'Montserrat', sans-serif;
     padding: 20px 0;
   }
 
