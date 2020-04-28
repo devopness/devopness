@@ -12,6 +12,7 @@ import {
   selectOpenedServer,
   resetOpenedServer,
   setServers,
+  resetServers,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -39,7 +40,8 @@ export const useServers = () => {
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
     fetchServersByProjectId: () => dispatch(fetchServersByProjectId(openedProject.id)),
-    resetOpenedServer: data => dispatch(resetOpenedServer())
+    resetOpenedServer: data => dispatch(resetOpenedServer()),
+    resetServers: data => dispatch(resetServers()),
   }
 
   useNotificationWithEffect(() => actions.createServerError(null), state.createServerReq.error)

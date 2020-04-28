@@ -177,9 +177,9 @@ const ProjectSummary = () => {
 
         <TableContainer>
           <Table>
-            <DeploymentsTable data={projectDeployments.data} />
+            <DeploymentsTable data={!isLoading && !projectDeployments.loading && projectDeployments.data} />
             {
-              zeroState &&
+              (zeroState || isLoading) &&
               <ZeroStateContainer>
 
                 <DeploymentsZeroSate />
