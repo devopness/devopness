@@ -143,7 +143,7 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/network/',
+      regex: '/projects/[0-9]+/network/new/',
       menu: {
         titles: ['New Network Rule'],
         buttons: []
