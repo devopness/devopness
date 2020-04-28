@@ -46,6 +46,7 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   }, [])
 
   return (
+
     <Dialog
       open={modalIsVisible}
       close={handleClose}
@@ -118,6 +119,7 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
 
       </VideoContainer>
     </Dialog>
+
   )
 }
 

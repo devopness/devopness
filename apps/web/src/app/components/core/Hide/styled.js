@@ -15,7 +15,7 @@ export const Container = styled.div`
   border-radius:20px;
   position:absolute;
   z-index:999;
-  top: 152px;
+  top: 0px;
   right: 50%;
   height: 720px;
   width: 1280px;
@@ -24,6 +24,7 @@ export const Container = styled.div`
 
   video{
     border-radius:20px;
+
   }
 `
 export const CloseContainer = styled.div`
