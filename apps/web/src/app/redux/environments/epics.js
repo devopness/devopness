@@ -6,6 +6,4 @@
  */
 import { combineEpics } from 'redux-observable'
 
-import api from 'app/helpers/api'
-
 export default combineEpics()

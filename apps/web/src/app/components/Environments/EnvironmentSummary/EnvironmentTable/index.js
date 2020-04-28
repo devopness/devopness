@@ -17,36 +17,36 @@ import {
   ActionsControl
 } from './styled'
 
-import { FiXCircle, FiEdit3 } from "react-icons/fi"
+import { FiXCircle, FiEdit3 } from 'react-icons/fi'
 
 const columns = [
   { id: 'type', name: 'Type' },
   { id: 'name', name: 'Name' },
   { id: 'created_at', name: 'Create date' },
   { id: 'actions', name: 'Actions' },
-];
+]
 
 const EnvironmentTable = () => {
-  const [isOpen, setDialogOpen] = useState(false);
-  const [item, setDeleteItem] = useState({});
+  const [isOpen, setDialogOpen] = useState(false)
+  const [item, setDeleteItem] = useState({})
 
-  const { environments: { data }, deleteEnvironment } = useEnvironments();
+  const { environments: { data }, deleteEnvironment } = useEnvironments()
 
-  const environmentsData = useActionsReconciliation(data, 'environments');
+  const environmentsData = useActionsReconciliation(data, 'environments')
 
   const handleDialogOpen = (id) => {
-    const environment = data.find(env => env.id === id);
+    const environment = data.find(env => env.id === id)
     setDeleteItem(environment)
     setDialogOpen(true)
   }
 
   if (!environmentsData) {
-    return null;
+    return null
   }
 
   return (
     environmentsData
-    ? <Container>
+      ? <Container>
         <DeleteDialog
           label='You are about to delete this environment'
           isOpen={isOpen}
@@ -77,14 +77,14 @@ const EnvironmentTable = () => {
                     background={'white'}
                     onClick={() => handleDialogOpen(id)}
                   >
-                    <FiXCircle fontSize={20}/>
+                    <FiXCircle fontSize={20} />
                   </ButtonIcon>
 
                   <ButtonIcon
                     color={'secondaryVariant'}
                     background={'white'}
                   >
-                    <FiEdit3 fontSize={20}/>
+                    <FiEdit3 fontSize={20} />
                   </ButtonIcon>
 
                   <Button
@@ -103,7 +103,7 @@ const EnvironmentTable = () => {
           </Column>
         </Table>
       </Container>
-    : <Loader variant='circle' />
+      : <Loader variant='circle' />
   )
 }
 

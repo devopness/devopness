@@ -15,8 +15,8 @@ export const initialState = {
 
 export default (state = initialState, action) => {
   switch (action.type) {
-      case actions.DELETE_ENVIRONMENTS:
-      case actions.SET_ENVIRONMENTS:
+    case actions.DELETE_ENVIRONMENTS:
+    case actions.SET_ENVIRONMENTS:
       return {
         ...state,
         environments: {
