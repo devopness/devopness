@@ -22,6 +22,7 @@ export const useEnvironments = () => {
   const dispatch = useDispatch();
   const actions = {
     setEnvironments: environments => dispatch(actionCreators.setEnvironments(environments)),
+    deleteEnvironment: environmentId => dispatch(actionCreators.deleteEnvironment(environmentId)),
   }
 
   return {

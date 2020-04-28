@@ -1,12 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import moment from 'moment'
 
 import { useEnvironments } from 'app/redux/environments'
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import Loader from 'app/components/core/Loader'
+import DeleteDialog from 'app/components/core/DeleteDialog'
 
 import { Column } from 'app/components/core/Table'
+
 import {
   Table,
   Button,
@@ -25,9 +27,18 @@ const columns = [
 ];
 
 const EnvironmentTable = () => {
-  const { environments: { data } } = useEnvironments();
+  const [isOpen, setDialogOpen] = useState(false)
+  const [item, setDeleteItem] = useState({})
+
+  const { environments: { data }, deleteEnvironment } = useEnvironments();
 
   const environmentsData = useActionsReconciliation(data, 'environments');
+
+  const handleDialogOpen = (id) => {
+    const process = data.find(i => i.id === id)
+    setDeleteItem(process)
+    setDialogOpen(true)
+  }
 
   if (!environmentsData) {
     return null;
@@ -35,7 +46,15 @@ const EnvironmentTable = () => {
 
   return (
     environmentsData
-      ? <Container>
+    ? <Container>
+        <DeleteDialog
+          label='You are about to delete this environment'
+          isOpen={isOpen}
+          item={item}
+          onDelete={() => deleteEnvironment(item.id)}
+          handleClose={() => setDialogOpen(false)}
+        />
+
         <Table
           lastOnRight
           data={environmentsData}
@@ -54,21 +73,16 @@ const EnvironmentTable = () => {
               return (
                 <ActionsControl key={id} >
                   <ButtonIcon
-                    small
-                    borderOpacity={0.8}
                     color={'secondaryVariant'}
                     background={'white'}
-                    variant={'outlined'}
+                    onClick={() => handleDialogOpen(id)}
                   >
-                   <FiXCircle fontSize={20}/>
+                    <FiXCircle fontSize={20}/>
                   </ButtonIcon>
 
                   <ButtonIcon
-                    small
-                    borderOpacity={0.8}
                     color={'secondaryVariant'}
                     background={'white'}
-                    variant={'outlined'}
                   >
                     <FiEdit3 fontSize={20}/>
                   </ButtonIcon>
@@ -88,9 +102,8 @@ const EnvironmentTable = () => {
             }
           </Column>
         </Table>
-
       </Container>
-      : <Loader variant='circle' />
+    : <Loader variant='circle' />
   )
 }
 

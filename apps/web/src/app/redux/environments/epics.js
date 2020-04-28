@@ -4,17 +4,8 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap } from 'rxjs/operators'
+import { combineEpics } from 'redux-observable'
 
 import api from 'app/helpers/api'
-
-import {
-  // Actions
-  setEnvironments,
-
-  // Types
-  SET_ENVIRONMENTS,
-} from './constants'
 
 export default combineEpics()
