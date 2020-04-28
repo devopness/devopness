@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import { useRepositories } from 'app/redux/repositories'
@@ -14,7 +14,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { openedApplication, fetchApplication } = useApplications()
   const { notifyWarning } = useNotifications()
 
-  useMemo(() => {
+  useEffect(() => {
     openedRepository?.full_name !== openedApplication?.repository &&
     resetOpenedRepository()
   }, [openedApplication])

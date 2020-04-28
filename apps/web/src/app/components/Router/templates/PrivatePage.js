@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { navigate, useLocation } from '@reach/router'
 
@@ -41,7 +41,7 @@ const PrivatePage = ({
 
   const params = new URLSearchParams(restProps.location.search)
 
-  useMemo(() => {
+  useEffect(() => {
     setPath(href)
   }, [href])
 

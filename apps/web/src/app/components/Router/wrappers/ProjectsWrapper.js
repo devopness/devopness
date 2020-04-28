@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
@@ -22,7 +22,7 @@ const ProjectsWrapper = ({ children, components }) => {
     loading
   } = useProjects()
 
-  useMemo(() => {
+  useEffect(() => {
     if (params?.projectId) {
       if (
         !loading.project &&
@@ -51,7 +51,7 @@ const ProjectsWrapper = ({ children, components }) => {
     navigate('/404')
   }
 
-  useMemo(() => {
+  useEffect(() => {
     const debouncer = setTimeout(() => {
       if (success.project) {
         if ((parseInt(params.projectId) === openedProject.id)) {

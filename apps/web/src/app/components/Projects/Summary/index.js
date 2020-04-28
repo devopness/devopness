@@ -17,7 +17,7 @@ import {
 
 } from './styled'
 
-const ProjectsPage = () => {
+const SummaryProjectsPage = () => {
   const {
     projectsList,
     resetCurrentProject,
@@ -76,4 +76,4 @@ const ProjectsPage = () => {
   )
 }
 
-export default ProjectsPage
+export default SummaryProjectsPage

@@ -7,7 +7,7 @@ import {
   GridContainer,
 } from './styled'
 
-const ProjectsPage = () => {
+const EditProjectsPage = () => {
   return (
     <>
       <Section>
@@ -22,4 +22,4 @@ const ProjectsPage = () => {
   )
 }
 
-export default ProjectsPage
+export default EditProjectsPage
