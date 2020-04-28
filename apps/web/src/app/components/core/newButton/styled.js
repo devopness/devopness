@@ -5,13 +5,14 @@ import { getPropsColor } from 'app/helpers/theme'
 export const BaseButton = styled.button`
   outline: none;
   cursor: pointer;
-  padding: 10px 20px;
+  padding: ${props => props.small ? '10px' : '10px 25px'};
   border-radius: 20px;
-  font-family: 'Montserrat' sans-serif;
+  font-family: 'Montserrat', sans-serif;
   text-transform: uppercase;
-  font-size: 16px;
+  font-size: ${props => props.small ? 12 : 16}px;
   font-weight: 600;
-  border: ${props => props.type === 'borderless' ? 'none' : `2px solid white`};
+  border-style: ${props => props.type === 'borderless' ? 'none' : 'solid'};
+  border-width: ${props => props.small ? 1 : 2}px;
   border-color: ${props => getPropsColor(props.color)};
   color: ${props => props.type ? getPropsColor(props.color) : 'white'};
   background-color: ${props => !props.type ? getPropsColor(props.color) : 'transparent'};

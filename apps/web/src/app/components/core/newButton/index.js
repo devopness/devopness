@@ -9,13 +9,14 @@ const types = {
 }
 
 const Button = (props) => (
-  <BaseButton color={props.color} type={props.type} disabled={props.disabled}>
+  <BaseButton small={props.small} color={props.color} type={props.type} disabled={props.disabled}>
     { props.children }
   </BaseButton>
 )
 
 Button.propTypes = {
   children: PropTypes.string.isRequired,
+  small: PropTypes.bool,
   type: PropTypes.oneOf(Object.keys(types)),
   color: PropTypes.string,
   disabled: PropTypes.bool
