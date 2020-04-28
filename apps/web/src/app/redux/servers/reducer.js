@@ -18,6 +18,7 @@ import {
   FETCH_SERVERS_BY_PROJECT_ID_ERROR,
   SELECT_OPENED_SERVER,
   RESET_OPENED_SERVER,
+  RESET_SERVERS,
 } from './constants'
 
 export const initialState = {
@@ -59,6 +60,11 @@ export default (state = initialState, action) => {
         createServerReq: {
           loading: true,
         },
+      }
+    case RESET_SERVERS:
+      return {
+        ...state,
+        servers: initialState.servers
       }
     case SET_SERVERS:
       return {
