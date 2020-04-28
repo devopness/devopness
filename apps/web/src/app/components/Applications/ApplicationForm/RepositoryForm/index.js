@@ -23,7 +23,7 @@ import { Header, SubText } from './styled'
 const ConnectSourceForm = ({ data }) => {
   const { applicationId } = useParams()
   const { openedProject } = useProjects()
-  const { upsertApp } = useApplicationsHook()
+  const { upsertApp, resetApp } = useApplicationsHook()
 
   const {
     register,
@@ -99,6 +99,7 @@ const ConnectSourceForm = ({ data }) => {
     if (frameworks && !frameworks.data && !applications.loading) {
       fetchApplicationFrameworks()
     }
+    resetApp()
     return () => { }
   }, [])
 
