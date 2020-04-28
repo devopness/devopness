@@ -32,6 +32,7 @@ export const useDeployments = () => {
     updateCreatingDeployment: data => dispatch(actionCreators.updateCreatingDeployment(data)),
     resetAppDeployments: data => dispatch(actionCreators.resetAppDeployments(data)),
     resetOpenedDeployment: data => dispatch(actionCreators.resetOpenedDeployment(data)),
+    resetProjectDeployments: data => dispatch(actionCreators.resetProjectDeployments(data)),
     selectDeployment: deploymentId => dispatch(actionCreators.selectDeployment(deploymentId)),
   }
 

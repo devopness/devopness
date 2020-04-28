@@ -101,6 +101,9 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE:
+      console.log('FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE - action.payload')
+      console.log(action.payload)
+
       return {
         ...state,
         projectDeployments: {
@@ -167,6 +170,12 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedDeployment: initialState.openedDeployment
+      }
+
+    case actions.RESET_PROJECT_DEPLOYMENTS:
+      return {
+        ...state,
+        projectDeployments: initialState.projectDeployments
       }
 
     case actions.SELECT_DEPLOYMENT:
