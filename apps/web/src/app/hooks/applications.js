@@ -42,13 +42,6 @@ export const useApplicationsHook = () => {
       upsertApplication(newApplicationData)
     }
   }
-  console.log('openedApplication')
-  console.log(openedApplication)
-  console.log('openedRepository')
-  console.log(openedRepository)
-  console.log('openedProvider')
-  console.log(openedProvider)
-
   const resetApp = () => {
     if (location.pathname.includes('new') && openedProvider) {
       openedApplication && resetOpenedApplication()
