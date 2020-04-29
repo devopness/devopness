@@ -55,6 +55,7 @@ const ProjectsWrapper = ({ children, components }) => {
     const debouncer = setTimeout(() => {
       if (success.project) {
         if ((parseInt(params.projectId) === openedProject.id)) {
+          const { href } = window.location
           resetProjectDeployments()
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
@@ -62,7 +63,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject.tasks && setTasks(openedProject.tasks)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
-          openedProject.id && fetchDeploymentsByProjectId()
+          href.match('projects/[0-9]+/$') && openedProject.id && fetchDeploymentsByProjectId()
         }
       } else {
         resetProjectDeployments()
