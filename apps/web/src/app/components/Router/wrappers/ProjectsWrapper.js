@@ -24,17 +24,20 @@ const ProjectsWrapper = ({ children, components }) => {
   } = useProjects()
 
   useEffect(() => {
-    if (parseInt(params?.projectId) !== openedProject?.id) {
-      resetCurrentProject()
-      resetProjectDeployments()
-    }
+    const { href } = window.location
+    if (href.match('projects/[0-9]+/$')) {
+      if (parseInt(params?.projectId) !== openedProject?.id) {
+        resetCurrentProject()
+        resetProjectDeployments()
+      }
 
-    const debouncer = setTimeout(() => {
-      params?.projectId && fetchProject(params.projectId)
-    }, 500)
+      const debouncer = setTimeout(() => {
+        params?.projectId && fetchProject(params.projectId)
+      }, 500)
 
-    return () => {
-      clearTimeout(debouncer)
+      return () => {
+        clearTimeout(debouncer)
+      }
     }
   }, [routes?.path])
 
@@ -55,14 +58,16 @@ const ProjectsWrapper = ({ children, components }) => {
     const debouncer = setTimeout(() => {
       if (success.project) {
         const { href } = window.location
-        resetProjectDeployments()
-        openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
-        openedProject.applications && setApplications(openedProject.applications)
-        openedProject.processes && setProcesses(openedProject.processes)
-        openedProject.tasks && setTasks(openedProject.tasks)
-        openedProject.id && setServers(openedProject.servers)
-        openedProject.id && setNetworkRules(openedProject.network_rules)
-        href.match('projects/[0-9]+/$') && openedProject.id && fetchDeploymentsByProjectId()
+        if (href.match('projects/[0-9]+/$')) {
+          resetProjectDeployments()
+          openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
+          openedProject.applications && setApplications(openedProject.applications)
+          openedProject.processes && setProcesses(openedProject.processes)
+          openedProject.tasks && setTasks(openedProject.tasks)
+          openedProject.id && setServers(openedProject.servers)
+          openedProject.id && setNetworkRules(openedProject.network_rules)
+          openedProject.id && fetchDeploymentsByProjectId()
+        }
       }
     }, 500)
 
