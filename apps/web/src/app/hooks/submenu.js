@@ -70,6 +70,18 @@ export const useSubmenu = () => {
       },
     },
     {
+      regex: '/projects/[0-9]+/environments/',
+      menu: {
+        titles: ['View all'],
+        buttons: [
+          {
+            label: 'New Environment',
+            onClick: () => navigate('new/')
+          }
+        ]
+      }
+    },
+    {
       regex: '/projects/[0-9]+/servers/',
       menu: {
         titles: [
