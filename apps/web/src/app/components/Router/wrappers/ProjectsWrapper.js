@@ -24,20 +24,17 @@ const ProjectsWrapper = ({ children, components }) => {
   } = useProjects()
 
   useEffect(() => {
-    const { href } = window.location
-    if (href.match('projects/[0-9]+/$')) {
-      if (parseInt(params?.projectId) !== openedProject?.id) {
-        resetCurrentProject()
-        resetProjectDeployments()
-      }
+    if (parseInt(params?.projectId) !== openedProject?.id) {
+      resetCurrentProject()
+      resetProjectDeployments()
+    }
 
-      const debouncer = setTimeout(() => {
+    const debouncer = setTimeout(() => {
         params?.projectId && fetchProject(params.projectId)
-      }, 500)
+    }, 500)
 
-      return () => {
-        clearTimeout(debouncer)
-      }
+    return () => {
+      clearTimeout(debouncer)
     }
   }, [routes?.path])
 
