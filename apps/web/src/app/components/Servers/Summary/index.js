@@ -7,7 +7,10 @@ import TableLayout from 'app/components/core/TableLayout'
 import ServersTable from './ServersTable'
 
 const ServerSummary = () => {
-  const { servers, resetOpenedServer, openedServer } = useServers()
+  const { servers, resetOpenedServer, openedServer, fetchServersByProjectId } = useServers()
+  useEffect(() => {
+    fetchServersByProjectId()
+  }, [])
 
   useEffect(() => {
     if (!servers.loading && !servers.data.length) {
