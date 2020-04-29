@@ -77,13 +77,31 @@ const ProjectSummary = () => {
       : []
   }
 
+  const getEnvironmentCounter = (model) => {
+    const CountByType = (data, type, label) => {
+      let dataFiltred = data.filter(item => (item.type === type))
+
+      return { label: label, count: dataFiltred.length }
+    }
+
+    const testing = () => CountByType(model.data, 'testing', 'Testing')
+    const staging = () => CountByType(model.data, 'staging', 'Staging')
+    const production = () => CountByType(model.data, 'production', 'Production')
+
+    return model?.data ? [
+      production(),
+      staging(),
+      testing(),
+    ] : []
+  }
+
   const schema = [
     {
       type: 'Env',
       label: 'Environments',
       pathRight: `environments/`,
       pathLeft: `environments/new/`,
-      counterTypes: getCounter(environments, 'Environments')
+      counterTypes: getEnvironmentCounter(environments)
     },
     {
       type: 'machines',
