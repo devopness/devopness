@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
-import last from 'lodash/last'
 import find from 'lodash/find'
 
 import StepManager from 'app/components/core/MultiStepForm/StepManager'
@@ -31,8 +30,17 @@ const StepperContainer = () => {
   const [isClosed, setIsClosed] = useState(true)
 
   const { openedProject } = useProjects()
-  const { fetchServersByProjectId, openedServer, selectOpenedServer, servers } = useServers()
   const { getFilteredActionsByResource } = useActions()
+  const {
+    fetchServersByProjectId,
+    openedServer,
+    selectOpenedServer,
+    servers,
+    resetOpenedServer,
+  } = useServers()
+
+  const path = location.pathname.split('/')
+  const serverInfo = path[path.length - 2]
 
   const openedServerActions = find(
     getFilteredActionsByResource('server'), action => action.server_id === openedServer.id
@@ -52,11 +60,13 @@ const StepperContainer = () => {
     }
   }
 
-  // Set opened server for configure cases
+  // Set opened server for configure cases.
+  // :serverInfo can be both a string === 'new' or a string === 'integer'
   useEffect(() => {
-    const path = last(location.pathname.split('/'))
-    if (!isNaN(path) && path !== '') {
-      servers.data && selectOpenedServer(parseInt(path))
+    if (!isNaN(serverInfo) && serverInfo !== 'new') {
+      servers.data && selectOpenedServer(parseInt(serverInfo))
+    } else {
+      resetOpenedServer()
     }
   }, [servers.data])
 
@@ -70,6 +80,7 @@ const StepperContainer = () => {
     <StepManager
       withManager
       data={data}
+      serverInfo={serverInfo}
       steps={steps}
       addData={addData}
       handleClose={() => handleDialogClose()}

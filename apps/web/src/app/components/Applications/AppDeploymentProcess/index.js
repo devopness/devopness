@@ -32,20 +32,22 @@ const AppDeploymentProcess = () => {
 
   return openedDeployment && openedDeployment.data && openedDeployment.data.current_step
     ? (
-      <TableLayout >
-        <DeploymentsHeader
-          currentStatus={openedDeployment.data.status}
-          label={openedDeployment && openedDeployment.data && openedDeployment.data.commit && openedDeployment.data.commit.repository}
-          data={openedDeployment.data.steps}
-          currentStep={openedDeployment.data.current_step}
-        />
-        <DeploymentsTable
-          currentStatus={openedDeployment.data.status}
-          data={openedDeployment.data.steps}
-          currentStep={openedDeployment.data.current_step}
-        />
-      </TableLayout>
-    ) : <Loader variant='circle' text='Loading deployment steps...' />
+      <>
+        <TableLayout >
+          <DeploymentsHeader
+            currentStatus={openedDeployment.data.status}
+            label={openedDeployment && openedDeployment.data && openedDeployment.data.commit && openedDeployment.data.commit.repository}
+            data={openedDeployment.data.steps}
+            currentStep={openedDeployment.data.current_step}
+          />
+          <DeploymentsTable
+            currentStatus={openedDeployment.data.status}
+            data={openedDeployment.data.steps}
+            currentStep={openedDeployment.data.current_step}
+          />
+        </TableLayout>
+      </>
+    ) : <Loader variant='circle' text='Loading deployment steps...' paddingTop='42px' />
 }
 
 export default AppDeploymentProcess

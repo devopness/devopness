@@ -159,7 +159,9 @@ export default (state = initialState, action) => {
             action.payload || null,
           ],
           loading: false,
-          success: 'Adding new application, please wait',
+          success: action?.payload?.id
+            ? 'New application created successfully'
+            : `Application's general settings updated`,
         },
       }
 

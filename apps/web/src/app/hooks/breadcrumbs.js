@@ -22,17 +22,16 @@ const breadCrumbs = () => {
         })
       }
 
+      if (location.pathname.includes('onboarding')) {
+        breadCrumbsList.push({
+          label: 'Onboarding',
+          link: '',
+        })
+      }
       if (location.pathname.includes('profile')) {
         breadCrumbsList.push({
           label: 'Profile',
           link: '/profile/',
-        })
-      }
-
-      if (location.pathname.includes('new-project')) {
-        breadCrumbsList.push({
-          label: 'New Project',
-          link: '/new-project/',
         })
       }
 
@@ -49,6 +48,14 @@ const breadCrumbs = () => {
           })
         }
       }
+
+      if (location.pathname.includes('/projects/new/')) {
+        breadCrumbsList.push({
+          label: 'New Project',
+          link: '/projects/new/',
+        })
+      }
+
       if (location.pathname.includes('servers')) {
         breadCrumbsList.push({
           label: 'Servers',
@@ -126,12 +133,12 @@ const breadCrumbs = () => {
       }
       if (location.pathname.includes('ssh-keys')) {
         breadCrumbsList.push({
-          label: 'Ssh-keys',
+          label: 'SSH Keys',
           link: `/projects/${openedProject?.id}/ssh-keys/`,
         })
         if (location.pathname.includes('new')) {
           breadCrumbsList.push({
-            label: 'New Ssh-keys',
+            label: 'New SSH Keys',
             link: `/projects/${openedProject?.id}/ssh-keys/new/`,
           })
         }

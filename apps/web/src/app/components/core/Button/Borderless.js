@@ -12,9 +12,9 @@ const Button = styled(BaseButton)`
   align-items: center;
   padding: 0px;
   color: ${getPropsColor('secondary')};
-  background-color: ${getPropsBackground('white')};
   text-transform: uppercase;
   &&&{
+    background-color: transparent;
     min-width: 0px;
     width: fit-content;
     padding:0px;

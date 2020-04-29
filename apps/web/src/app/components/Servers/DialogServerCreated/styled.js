@@ -81,7 +81,7 @@ export const VideoContainer = styled.div`
     display: block;
     position: absolute; 
     left: 50%;
-    top: 50%;
+    top: 0px;
     width: 1280px;
     transform: translate(-50%, 0%);
   }

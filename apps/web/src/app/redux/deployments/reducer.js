@@ -11,6 +11,7 @@ export const initialState = {
     data: null,
     error: null,
     loading: true,
+    senderPath: '',
   },
   appDeployments: {
     data: null,
@@ -37,6 +38,7 @@ export default (state = initialState, action) => {
         ...state,
         projectDeployments: {
           ...state.projectDeployments,
+          senderPath: window.location.href,
           loading: true,
         }
       }
@@ -81,14 +83,17 @@ export default (state = initialState, action) => {
 
     case actions.ADD_DEPLOYMENTS_ERROR:
     case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR:
-      return {
-        ...state,
-        projectDeployments: {
-          ...state.projectDeployments,
-          error: action.payload,
-          loading: false,
+      if (state.projectDeployments.senderPath === window.location.href) {
+        return {
+          ...state,
+          projectDeployments: {
+            ...state.projectDeployments,
+            error: action.payload,
+            loading: false,
+          }
         }
       }
+      return state
 
     case actions.FETCH_DEPLOYMENTS_BY_APP_ID_ERROR:
       return {
@@ -101,14 +106,17 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE:
-      return {
-        ...state,
-        projectDeployments: {
-          ...state.projectDeployments,
-          data: action.payload,
-          loading: false,
+      if (state.projectDeployments.senderPath === window.location.href) {
+        return {
+          ...state,
+          projectDeployments: {
+            ...state.projectDeployments,
+            data: action.payload,
+            loading: false,
+          }
         }
       }
+      return state
 
     case actions.FETCH_DEPLOYMENTS_BY_APP_ID_DONE:
       return {
@@ -167,6 +175,12 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedDeployment: initialState.openedDeployment
+      }
+
+    case actions.RESET_PROJECT_DEPLOYMENTS:
+      return {
+        ...state,
+        projectDeployments: initialState.projectDeployments
       }
 
     case actions.SELECT_DEPLOYMENT:

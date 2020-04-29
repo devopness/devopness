@@ -21,6 +21,8 @@ import * as applications from './applications'
 import * as providers from './providers'
 import * as repositories from './repositories'
 import * as network from './network'
+import * as routes from './routes'
+import * as ui from './ui'
 
 import { RESET_STATE } from './constants'
 
@@ -40,6 +42,8 @@ export const initialState = {
   tasks: tasks.initialState,
   applications: applications.initialState,
   network: network.initialState,
+  routes: routes.initialState,
+  ui: ui.initialState,
 }
 
 // Reducers
@@ -58,6 +62,8 @@ const combinedReducer = combineReducers({
   tasks: tasks.reducer,
   applications: applications.reducer,
   network: network.reducer,
+  routes: routes.reducer,
+  ui: ui.reducer,
 })
 
 export const rootReducer = (state = initialState, action) =>

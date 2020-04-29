@@ -23,7 +23,7 @@ import { Header, SubText } from './styled'
 const ConnectSourceForm = ({ data }) => {
   const { applicationId } = useParams()
   const { openedProject } = useProjects()
-  const { upsertApp } = useApplicationsHook()
+  const { upsertApp, resetApp } = useApplicationsHook()
 
   const {
     register,
@@ -72,10 +72,10 @@ const ConnectSourceForm = ({ data }) => {
   }, [success])
 
   useEffect(() => {
-    if (applicationId && openedApplication?.id && frameworks?.frameworkOptions) {
+    if (applicationId && frameworks?.frameworkOptions) {
       const selectedLanguage = frameworks.frameworkOptions.find(framework =>
-        framework.value.language === openedApplication.programming_language &&
-        framework.value.framework === openedApplication.framework
+        framework?.value?.language === openedApplication?.programming_language &&
+        framework?.value?.framework === openedApplication?.framework
       )
 
       setValue(
@@ -99,6 +99,7 @@ const ConnectSourceForm = ({ data }) => {
     if (frameworks && !frameworks.data && !applications.loading) {
       fetchApplicationFrameworks()
     }
+    resetApp()
     return () => { }
   }, [])
 

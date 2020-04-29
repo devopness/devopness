@@ -42,45 +42,47 @@ const Form = (props) => {
   }, [success])
 
   return (
-    <FormLayout>
-      <Header>New SSH Key</Header>
-      <SubText>
-        Create a new <PurpleText>ssh-key</PurpleText> to be added in your servers!.
-      </SubText>
+    <>
+      <FormLayout>
+        <Header>New SSH Key</Header>
+        <SubText>
+          Create a new <PurpleText>ssh-key</PurpleText> to be added in your servers!.
+        </SubText>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Input
-          name='name'
-          label='SSH key name'
-          placeholder='Ex: MacBook'
-          type='text'
-          variant='outlined'
-          error={errors?.name}
-          inputref={register({ required: true })}
-        />
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Input
+            name='name'
+            label='SSH key name'
+            placeholder='Ex: MacBook'
+            type='text'
+            variant='outlined'
+            error={errors?.name}
+            inputref={register({ required: true })}
+          />
 
-        <Textarea
-          label='Public Key SSH'
-          placeholder='Add your public key'
-          name='public_key'
-          type='text'
-          variant='outlined'
-          rows='10'
-          error={errors?.public_key}
-          inputref={register({ required: true })}
-        />
+          <Textarea
+            label='Public Key SSH'
+            placeholder='Add your public key'
+            name='public_key'
+            type='text'
+            variant='outlined'
+            rows='10'
+            error={errors?.public_key}
+            inputref={register({ required: true })}
+          />
 
-        <ControlContainer>
-          <Button onClick={onCancel}>
-            CANCEL
-          </Button>
-          <Button type='submit'>
-            Add key
-          </Button>
-        </ControlContainer>
+          <ControlContainer>
+            <Button onClick={onCancel}>
+              CANCEL
+            </Button>
+            <Button type='submit'>
+              Add key
+            </Button>
+          </ControlContainer>
 
-      </form>
-    </FormLayout>
+        </form>
+      </FormLayout>
+    </>
   )
 }
 

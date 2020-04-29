@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import moment from 'moment'
+import Loader from 'app/components/core/Loader'
 import { navigate } from '@reach/router'
 import { useNotifications } from 'app/hooks/notification'
 
@@ -7,8 +8,6 @@ import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import TableLayout from 'app/components/core/TableLayout'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
-
-import HeaderControls from './HeaderControls'
 
 import {
   StatusButton,
@@ -53,7 +52,6 @@ const DeploymentsTable = (props) => {
   const { notifySuccess } = useNotifications()
 
   const { data, success } = appDeployments
-
   const tableItems = data && data.map(item => ({
     ...item,
     commitBy: item.commit.author_name,
@@ -88,9 +86,7 @@ const DeploymentsTable = (props) => {
     return () => { resetAppDeployments() }
   }, [])
 
-  if (!data) return null
-
-  return (
+  return data ? (
     <>
 
       <DialogAddDeploymentBranch
@@ -98,12 +94,11 @@ const DeploymentsTable = (props) => {
         modalIsVisible={deployDialogOpen}
         onConfirmClick={onDeploy}
       />
-      <HeaderControls setDeployDialog={setDeployDialog} />
       <TableLayout>
         <Table
           {...props}
           lastOnRight
-          data={tableItems}
+          data={tableItems || []}
           columns={columns}
         >
           <Column columnId='created_at' size={3}>
@@ -154,8 +149,11 @@ const DeploymentsTable = (props) => {
           <Column columnId='actions' size={2}>
             {(value, id) => (
               <ActionsContainer>
-                <Button small onClick={() => {
-                }} color='primary' background='white'>
+                <Button
+                  small
+                  color='primary'
+                  background='white'
+                >
                   Re-Deploy
                 </Button>
 
@@ -173,7 +171,7 @@ const DeploymentsTable = (props) => {
         </Table>
       </TableLayout>
     </>
-  )
+  ) : <Loader />
 }
 
 export default DeploymentsTable

@@ -3,6 +3,7 @@
  * redux state.
  */
 import last from 'lodash/last'
+import get from 'lodash/get'
 
 import {
   SET_SERVERS,
@@ -17,9 +18,8 @@ import {
   FETCH_SERVERS_BY_PROJECT_ID_ERROR,
   SELECT_OPENED_SERVER,
   RESET_OPENED_SERVER,
+  RESET_SERVERS,
 } from './constants'
-
-import { pick } from 'lodash'
 
 export const initialState = {
   openedServer: {
@@ -46,6 +46,12 @@ export const initialState = {
   }
 }
 
+// TODO check with backend the return of server id within connection command entity GET
+// Parse connection command returning server id.
+const parseConnectionCommand = (connectionCommand) => {
+  return parseInt(connectionCommand.match(/servers\/[0-9]*/g)[0].split('/')[1])
+}
+
 export default (state = initialState, action) => {
   switch (action.type) {
     case CREATE_SERVER:
@@ -54,6 +60,11 @@ export default (state = initialState, action) => {
         createServerReq: {
           loading: true,
         },
+      }
+    case RESET_SERVERS:
+      return {
+        ...state,
+        servers: initialState.servers
       }
     case SET_SERVERS:
       return {
@@ -128,17 +139,18 @@ export default (state = initialState, action) => {
       }
 
     case GET_CONNECTION_COMMAND_DONE:
-      return {
-        ...state,
-        connectionCommand: {
-          data: action.payload,
-          loading: false,
-        },
-        openedServer: {
-          ...state.openedServer,
-          ...pick(action.payload, ['connect_command'])
-        },
+      const connect_command = get(action.payload, 'connect_command')
+      const serverId = parseConnectionCommand(connect_command)
+      if (serverId === state.openedServer.id) {
+        return {
+          ...state,
+          openedServer: {
+            ...state.openedServer,
+            connect_command: connect_command,
+          },
+        }
       }
+      return state
 
     case GET_CONNECTION_COMMAND_ERROR:
       return {
@@ -147,10 +159,6 @@ export default (state = initialState, action) => {
           error: action.payload,
           loading: false,
         },
-        openedServer: {
-          ...state.openedServer,
-          ...pick(action.payload, ['connect_command'])
-        },
       }
 
     case SELECT_OPENED_SERVER:
@@ -158,6 +166,7 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedServer: {
+          ...state.openedServer,
           ...selectedServer
         }
       }

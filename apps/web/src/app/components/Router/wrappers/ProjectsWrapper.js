@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
@@ -15,17 +15,33 @@ import { useTasks } from 'app/redux/tasks'
 const ProjectsWrapper = ({ children, components }) => {
   const params = useParams()
 
-  const { fetchProject, openedProject, resetCurrentProject } = useProjects()
+  const {
+    fetchProject,
+    openedProject,
+    resetCurrentProject,
+    success,
+    loading
+  } = useProjects()
 
-  useMemo(() => {
-    if (params?.projectId && openedProject?.id && parseInt(params.projectId) !== openedProject.id) {
-      resetCurrentProject()
+  useEffect(() => {
+    if (params?.projectId) {
+      if (
+        !loading.project &&
+        openedProject?.id &&
+        parseInt(params.projectId) !== openedProject.id
+      ) {
+        resetCurrentProject()
+      } else {
+        !loading.project &&
+          !openedProject.id &&
+          fetchProject(params.projectId)
+      }
     }
   }, [openedProject, params?.projectId])
 
   const { setSSHKeys } = useSSHKeys()
   const { setNetworkRules } = useNetwork()
-  const { fetchDeploymentsByProjectId } = useDeployments()
+  const { fetchDeploymentsByProjectId, resetProjectDeployments } = useDeployments()
   const { setEnvironments } = useEnvironments()
   const { setServers } = useServers()
   const { setApplications } = useApplications()
@@ -33,32 +49,35 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setTasks } = useTasks()
   const Components = components
 
-  useEffect(() => {
-    if (params && params.projectId) {
-      fetchProject(params.projectId)
-    }
-  }, [params.projectId])
-
   if (params && params.projectId && isNaN(params.projectId)) {
     navigate('/404')
   }
 
   useEffect(() => {
-    const isProjectSummary = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/))
     const debouncer = setTimeout(() => {
-      openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
-      openedProject.applications && setApplications(openedProject.applications)
-      openedProject.processes && setProcesses(openedProject.processes)
-      openedProject.tasks && setTasks(openedProject.tasks)
-      openedProject.id && setEnvironments(openedProject.environments)
-      openedProject.id && setServers(openedProject.servers)
-      openedProject.id && setNetworkRules(openedProject.network_rules)
-      openedProject.id && isProjectSummary && fetchDeploymentsByProjectId()
+      if (success.project) {
+        if ((parseInt(params.projectId) === openedProject.id)) {
+          const { href } = window.location
+          resetProjectDeployments()
+          openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
+          openedProject.applications && setApplications(openedProject.applications)
+          openedProject.processes && setProcesses(openedProject.processes)
+          openedProject.tasks && setTasks(openedProject.tasks)
+          openedProject.id && setEnvironments(openedProject.environments)
+          openedProject.id && setServers(openedProject.servers)
+          openedProject.id && setNetworkRules(openedProject.network_rules)
+          href.match('projects/[0-9]+/$') && openedProject.id && fetchDeploymentsByProjectId()
+        }
+      } else {
+        resetProjectDeployments()
+        !loading.project && fetchProject(params.projectId)
+      }
     }, 500)
+
     return () => {
       clearTimeout(debouncer)
     }
-  }, [openedProject])
+  }, [success.project])
 
   if (!children) {
     return (

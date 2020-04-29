@@ -5,68 +5,75 @@ import { Link, navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 
+import { useServers } from 'app/redux/servers'
+
+import { useDeployments } from 'app/redux/deployments'
+
 import Section from 'app/components/core/Section'
 
 import {
   ComponentContainer,
   GridContainer,
-  TitleContainer,
-  Title,
+
 } from './styled'
 
-const ProjectsPage = () => {
+const SummaryProjectsPage = () => {
   const {
     projectsList,
     resetCurrentProject,
     openedProject,
     imageCache,
   } = useProjects()
+  const { resetProjectDeployments, projectDeployments } = useDeployments()
+  const { servers, resetServers } = useServers()
 
   useEffect(() => {
-    resetCurrentProject()
     window.scrollTo(0, 0)
   }, [])
 
   useEffect(() => {
-    openedProject.isNameValid &&
-      resetCurrentProject()
-  }, [openedProject.isNameValid])
+    openedProject?.id && resetCurrentProject()
+  }, [openedProject?.id])
 
   useEffect(() => {
-    resetCurrentProject()
-  }, [openedProject?.id])
+    resetServers()
+  }, [servers])
+
+  useEffect(() => {
+    resetProjectDeployments()
+  }, [projectDeployments.data])
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
   if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
   return (
-    <Section>
-      <ComponentContainer>
-        <TitleContainer>
-          <Title>All Projects</Title>
-        </TitleContainer>
-        <GridContainer>
+    <>
+      <Section>
 
-          {projectsList && projectsList.map((project, index) =>
-            <Card
-              key={project.id}
-              projectId={project.id}
-              variant='projectMiniCard'
-              index={index}
-              title={project.name}
-              imagePath={checkImageCache(project)}
-            />
+        <ComponentContainer>
+          <GridContainer>
 
-          )}
+            {projectsList && projectsList.map((project, index) =>
+              <Card
+                key={project.id}
+                projectId={project.id}
+                variant='projectMiniCard'
+                index={index}
+                title={project.name}
+                imagePath={checkImageCache(project)}
+              />
 
-          <Link to={`/new-project`}>
-            <Card variant='projectMiniCard' />
-          </Link>
-        </GridContainer>
-      </ComponentContainer>
-    </Section>
+            )}
+
+            <Link to={`/projects/new/`}>
+              <Card variant='projectMiniCard' />
+            </Link>
+          </GridContainer>
+        </ComponentContainer>
+      </Section>
+    </>
 
   )
 }
 
-export default ProjectsPage
+export default SummaryProjectsPage

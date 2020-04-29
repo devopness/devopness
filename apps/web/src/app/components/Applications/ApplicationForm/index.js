@@ -42,13 +42,13 @@ const Component = () => {
   ]
 
   return (
-
-    <Stepper
-      currentStepIndex={currentStepIndex}
-      steps={steps}
-      goToStep={goToStep}
-    />
-
+    <>
+      <Stepper
+        currentStepIndex={currentStepIndex}
+        steps={steps}
+        goToStep={goToStep}
+      />
+    </>
   )
 }
 

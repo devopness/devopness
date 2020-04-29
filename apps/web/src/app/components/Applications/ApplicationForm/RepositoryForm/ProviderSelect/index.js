@@ -10,8 +10,8 @@ import { useRepositories } from 'app/redux/repositories'
 import { Select } from './styled'
 
 const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
-  const { resetOpenedRepository, repositories, openedRepository, selectRepository } = useRepositories()
-  const { resetOpenedProvider, providers, openedProvider, selectProvider } = useProviders()
+  const { repositories, openedRepository, selectRepository } = useRepositories()
+  const { providers, openedProvider, selectProvider } = useProviders()
 
   let providersOptions = providers
     ? providers.map((provider) => ({ value: provider, label: provider.provider }))
@@ -23,7 +23,7 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   ]
 
   const onProviderChange = (newProvider) => selectProvider(newProvider.id) // DEV Cause unwanted re-render
-  const { resetOpenedApplication, openedApplication } = useApplications()
+  const { openedApplication } = useApplications()
 
   const checkRedirect = ev => {
     if (watchProvider?.value === 'redirect') {
@@ -32,29 +32,15 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   }
 
   useEffect(() => {
-    if (location.pathname.includes('new') && openedProvider) {
-      resetOpenedApplication()
-      resetOpenedRepository()
-      resetOpenedProvider()
-    }
-  }, [location])
-
-  useEffect(() => {
-    if (
-      openedApplication &&
-      openedApplication.id &&
-      openedApplication.source_provider &&
-      openedApplication.source_provider?.id &&
-      providers
-    ) {
+    if (openedApplication?.source_provider?.id && providers) {
       selectProvider(openedApplication.source_provider.id)
     }
   }, [openedApplication, providers])
 
   useEffect(() => {
-    if (openedApplication?.id) {
+    if (openedApplication?.repository) {
       if (repositories?.data?.length > 0 && !openedRepository) {
-        selectRepository(openedApplication?.repository?.split('/')[1])
+        selectRepository(openedApplication.repository.split('/')[1])
       }
     }
   }, [repositories])

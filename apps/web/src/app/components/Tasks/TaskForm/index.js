@@ -158,7 +158,6 @@ const TaskForm = (props) => {
 
       </form>
     </FormLayout>
-
   )
 }
 

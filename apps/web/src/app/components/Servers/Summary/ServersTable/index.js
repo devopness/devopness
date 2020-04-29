@@ -60,7 +60,7 @@ const DeploymentsTable = (props) => {
   }
 
   const onConfigureClick = (id) => {
-    navigate(`/projects/${openedProject.id}/servers/new/${id}`)
+    navigate(`/projects/${openedProject.id}/servers/new/${id}/`)
   }
 
   return (

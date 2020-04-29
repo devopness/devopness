@@ -21,6 +21,7 @@ export const GET_CONNECTION_COMMAND_ERROR = `${duckNamePrefix}/GET_CONNECTION_CO
 
 export const SELECT_OPENED_SERVER = `${duckNamePrefix}/SELECT_OPENED_SERVER`
 export const RESET_OPENED_SERVER = `${duckNamePrefix}/RESET_OPENED_SERVER`
+export const RESET_SERVERS = `${duckNamePrefix}/RESET_SERVERS`
 
 // Redux Actions (format: { type, payload })
 export const setServers = createAction(SET_SERVERS)
@@ -39,3 +40,4 @@ export const getConnectionCommandError = createAction(GET_CONNECTION_COMMAND_ERR
 
 export const selectOpenedServer = createAction(SELECT_OPENED_SERVER)
 export const resetOpenedServer = createAction(RESET_OPENED_SERVER)
+export const resetServers = createAction(RESET_SERVERS)

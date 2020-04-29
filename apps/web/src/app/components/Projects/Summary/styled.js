@@ -1,28 +1,12 @@
 import styled from 'styled-components'
-import Text from 'app/components/core/Text'
 
 export const ComponentContainer = styled.div`
   display:grid;
   grid-column: span 12;
-  grid-template-rows: min-content 1fr;
+  grid-template-rows: 1fr;
 
   & a{
     text-decoration: none;
-  }
-`
-export const TitleContainer = styled.div`
-  height:100%;
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-`
-
-export const Title = styled(Text)`
-  &&{
-    font-weight: bold;
-    font-size: 16px;
-    color: #2E374E;
   }
 `
 

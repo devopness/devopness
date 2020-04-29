@@ -183,91 +183,91 @@ const EditAppDeploymentForm = (props) => {
   }, [deploySettings])
 
   return (
+    <>
+      <FormLayout>
+        <form onSubmit={handleSubmit(onSubmit)} >
+          <Header>
+            Deployment settings
+          </Header>
+          <SubText>
+            You will edit the deployment settings.
+          </SubText>
 
-    <FormLayout>
-      <form onSubmit={handleSubmit(onSubmit)} >
-        <Header>
-          Deployment settings
-        </Header>
-        <SubText>
-          You will edit the deployment settings.
-        </SubText>
+          <Controller
+            label='Default Brach'
+            as={<Select />}
+            name='default_branch'
+            control={control}
+            options={branchesOptions}
+            error={errors?.default_branch}
+            rules={{ required: true }}
+          />
 
-        <Controller
-          label='Default Brach'
-          as={<Select />}
-          name='default_branch'
-          control={control}
-          options={branchesOptions}
-          error={errors?.default_branch}
-          rules={{ required: true }}
-        />
+          <Controller
+            as={<NumberSelect />}
+            name='deployments_keep'
+            label='Deployments to keep'
+            control={control}
+            min={1}
+            max={99}
+            typing={false}
+            error={errors?.deployments_keep}
+            rules={{ required: true }}
 
-        <Controller
-          as={<NumberSelect />}
-          name='deployments_keep'
-          label='Deployments to keep'
-          control={control}
-          min={1}
-          max={99}
-          typing={false}
-          error={errors?.deployments_keep}
-          rules={{ required: true }}
+          />
 
-        />
+          <MultiSelect
+            label='Install dependencies'
+            value={dependencies}
+            onChange={selection => setDependencies(selection)}
+          />
 
-        <MultiSelect
-          label='Install dependencies'
-          value={dependencies}
-          onChange={selection => setDependencies(selection)}
-        />
+          <Input
+            label='Build command'
+            name='build_command'
+            type='text'
+            variant='outlined'
+            placeholder='npm run production'
+            error={errors?.build_command}
+            inputref={register()}
+          />
 
-        <Input
-          label='Build command'
-          name='build_command'
-          type='text'
-          variant='outlined'
-          placeholder='npm run production'
-          error={errors?.build_command}
-          inputref={register()}
-        />
+          <Input
+            label='Init command'
+            name='init_command'
+            type='text'
+            variant='outlined'
+            placeholder='php artisan serve'
+            error={errors?.init_command}
+            inputref={register()}
+          />
 
-        <Input
-          label='Init command'
-          name='init_command'
-          type='text'
-          variant='outlined'
-          placeholder='php artisan serve'
-          error={errors?.init_command}
-          inputref={register()}
-        />
+          <Input
+            label='Listening address'
+            name='listening_address'
+            type='text'
+            variant='outlined'
+            placeholder='http://localhost:32589'
+            error={errors?.listening_address}
+            inputref={register()}
 
-        <Input
-          label='Listening address'
-          name='listening_address'
-          type='text'
-          variant='outlined'
-          placeholder='http://localhost:32589'
-          error={errors?.listening_address}
-          inputref={register()}
+          />
 
-        />
+          <ControlContainer>
 
-        <ControlContainer>
+            <Button onClick={onCancel}>
+              CANCEL
+            </Button>
 
-          <Button onClick={onCancel}>
-            CANCEL
-          </Button>
+            <Button type='submit' >
+              CONFIRM
+            </Button>
 
-          <Button type='submit' >
-            CONFIRM
-          </Button>
+          </ControlContainer>
 
-        </ControlContainer>
-
-      </form>
-    </FormLayout >
-
+        </form>
+      </FormLayout >
+    </>
   )
 }
 

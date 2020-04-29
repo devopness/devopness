@@ -18,7 +18,6 @@ import {
   Button,
   ActionsControl,
 } from './styled'
-import SubMenu from 'app/components/core/SubMenu/index'
 
 const columns = [
   { id: 'name', name: 'Name' },
@@ -34,7 +33,7 @@ const AppSummary = (props) => {
   const [item, setDeleteItem] = useState({})
 
   const { resetOpenedRepository } = useRepositories()
-  const { resetOpenedProvider } = useProviders()
+  const { resetOpenedProvider, openedProvider } = useProviders()
   const { openedProject } = useProjects()
   const {
     addDeployment,
@@ -49,7 +48,6 @@ const AppSummary = (props) => {
     deleteApplication,
     fetchApplications,
     selectApplication,
-    resetOpenedApplication
   } = useApplications()
 
   const data = applications && applications.data
@@ -89,26 +87,17 @@ const AppSummary = (props) => {
   }
 
   useEffect(() => {
-    resetOpenedApplication()
     resetOpenedRepository()
     resetOpenedProvider()
-  }, [openedApplication])
+  }, [openedProvider])
 
   useEffect(() => {
     resetAppDeployments()
-  }, [appDeployments?.data])
+  }, [appDeployments])
 
   useEffect(() => {
     applications?.success && fetchApplications(openedProject.id)
   }, [applications && applications.success])
-
-  const menu = {
-    titles: ['All Applications'],
-    buttons: [{
-      label: 'Create',
-      onClick: () => navigate('new/')
-    }]
-  }
 
   if (!data) return null
 
@@ -127,7 +116,6 @@ const AppSummary = (props) => {
         modalIsVisible={deployDialogOpen}
         onConfirmClick={onDeploy}
       />
-      <SubMenu menu={menu} />
       <TableLayout>
         <Table
           {...props}
