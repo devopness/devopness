@@ -48,7 +48,9 @@ const EnvironmentTable = () => {
     environmentsData
       ? <Container>
         <DeleteDialog
-          label='You are about to delete this environment'
+          hearderTitle='Do you really want to delete this Environment?'
+          label='This environment has no link with any entity.'
+          labelFormDelete='Type the name of the key to be DELETED and click confirm'
           isOpen={isOpen}
           item={item}
           onDelete={() => deleteEnvironment(item.id)}
