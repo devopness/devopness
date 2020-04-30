@@ -72,7 +72,6 @@ const EnvironmentForm = (props) => {
             as={<Select />}
             name='type'
             label='Type'
-            placeholder='Select your type'
             control={control}
             options={typeOptions}
             error={errors?.type}
