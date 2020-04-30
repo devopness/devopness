@@ -162,7 +162,7 @@ const breadCrumbs = () => {
         })
         if (location.pathname.includes('new')) {
           breadCrumbsList.push({
-            label: 'New Environments',
+            label: 'Environments setup',
             link: `/projects/${openedProject?.id}/environments/new`,
           })
         }
