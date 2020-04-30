@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
-import { useEnvironments } from 'app/redux/environments/index'
+import { useEnvironments } from 'app/redux/environments'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
 import { useSSHKeys } from 'app/redux/ssh-keys'
