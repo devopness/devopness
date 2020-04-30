@@ -8,7 +8,7 @@ const ErrorMessageComponent = ({ name, error }) => {
 
     <ErrorMessage>
       {
-        error.type === 'api' ? error.message : 'Field is required!'
+        error.type === 'api' || error.message.length > 0 ? error.message : 'Field is required!'
       }
     </ErrorMessage>
   )

@@ -38,6 +38,10 @@ const EnvironmentForm = (props) => {
 
   useFormError(error, setError, resetEnvironmentError)
 
+  if (errors.type) {
+    errors.type.message = '*You need to select this field'
+  }
+
   const typeOptions = [
     {
       label: 'Testing',
