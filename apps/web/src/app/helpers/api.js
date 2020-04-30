@@ -76,6 +76,16 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
+  fetchEnvironmentsByProjectId: (projectId, ...others) => apiRequest(
+    `/projects/${projectId}/environments`,
+    {},
+    ...others
+  ),
+  createEnvironment: (projectId, body, ...others) => apiRequest(
+    `/projects/${projectId}/environments`,
+    { method: 'POST', body },
+    ...others
+  ),
   createServer: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/servers`,
     { method: 'POST', body },

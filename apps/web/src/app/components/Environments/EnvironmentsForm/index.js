@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import { useForm, Controller } from 'react-hook-form'
 import { navigate } from '@reach/router'
@@ -31,10 +31,12 @@ const EnvironmentForm = (props) => {
 
   const {
     environments,
+    addEnvironment,
     resetEnvironmentError,
+    fetchEnvironmentsByProjectId
   } = useEnvironments()
 
-  const { error } = environments
+  const { success, error } = environments
 
   useFormError(error, setError, resetEnvironmentError)
 
@@ -55,12 +57,25 @@ const EnvironmentForm = (props) => {
     },
   ]
 
-  const onSubmit = (data) => {}
+  const onSubmit = (data) => {
+    const { name, type } = data
+    addEnvironment({
+      'name': name,
+      'type': type.value,
+    })
+  }
 
   const onCancel = (event) => {
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/environments/`)
   }
+
+  useEffect(() => {
+    if (success) {
+      navigate(`/projects/${openedProject.id}/environments/`)
+      fetchEnvironmentsByProjectId()
+    }
+  }, [error, success])
 
   return (
     <>
