@@ -30,7 +30,7 @@ const ProjectsWrapper = ({ children, components }) => {
     }
 
     const debouncer = setTimeout(() => {
-        params?.projectId && fetchProject(params.projectId)
+      params?.projectId && fetchProject(params.projectId)
     }, 500)
 
     return () => {
@@ -50,20 +50,22 @@ const ProjectsWrapper = ({ children, components }) => {
   if (params && params.projectId && isNaN(params.projectId)) {
     navigate('/404')
   }
-
   useEffect(() => {
     const debouncer = setTimeout(() => {
       if (success.project) {
         const { href } = window.location
         if (href.match('projects/[0-9]+/$')) {
           resetProjectDeployments()
+          openedProject.servers.length < 1 && navigate(`/projects/${openedProject?.id}/servers/new/`)
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
           openedProject.processes && setProcesses(openedProject.processes)
           openedProject.tasks && setTasks(openedProject.tasks)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
-          openedProject.id && fetchDeploymentsByProjectId()
+          href.match('projects/[0-9]+/$') &&
+            openedProject.id &&
+            fetchDeploymentsByProjectId()
         }
       }
     }, 500)
