@@ -11,33 +11,53 @@ export const initialState = {
     data: [],
     error: null,
     success: null,
+    loading: false,
+  },
+  openedRepository: {
+    data: [],
+    error: null,
+    success: null,
     loading: true,
   },
-  openedRepository: null
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.FETCH_REPOSITORIES:
-    case actions.FETCH_REPOSITORY:
       return {
         ...state,
         repositories: {
           ...state.repositories,
+          loading: true,
+        },
+      }
+    case actions.FETCH_REPOSITORY:
+      return {
+        ...state,
+        openedRepository: {
+          ...state.openedRepository,
           data: initialState.data,
           loading: true,
         }
       }
 
     case actions.FETCH_REPOSITORIES_ERROR:
-    case actions.FETCH_REPOSITORY_ERROR:
       return {
         ...state,
         repositories: {
           ...state.repositories,
           error: action.payload,
           loading: false,
-        }
+        },
+      }
+    case actions.FETCH_REPOSITORY_ERROR:
+      return {
+        ...state,
+        openedRepository: {
+          ...state.openedRepository,
+          loading: false,
+          error: action.payload,
+        },
       }
 
     case actions.FETCH_REPOSITORIES_DONE:
@@ -53,11 +73,11 @@ export default (state = initialState, action) => {
     case actions.FETCH_REPOSITORY_DONE:
       return {
         ...state,
-        repositories: {
-          ...state.repositories,
+        openedRepository: {
+          ...state.openedRepository,
           loading: false,
+          data: action.payload,
         },
-        openedRepository: action.payload,
       }
 
     case actions.SELECT_REPOSITORY:
@@ -76,17 +96,14 @@ export default (state = initialState, action) => {
           success: null,
         },
         openedRepository: {
-          ...selectedRepository
+          ...state.openedRepository,
+          data: selectedRepository
         }
       }
 
     case actions.RESET_OPENED_REPOSITORY:
       return {
         ...state,
-        repositories: {
-          ...state.repositories,
-          loading: true,
-        },
         openedRepository: initialState.openedRepository,
       }
 

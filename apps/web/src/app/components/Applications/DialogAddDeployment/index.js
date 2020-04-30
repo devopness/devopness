@@ -15,8 +15,8 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
   const { notifyWarning } = useNotifications()
 
   useEffect(() => {
-    openedRepository?.full_name !== openedApplication?.repository &&
-    resetOpenedRepository()
+    openedRepository?.data?.full_name !== openedApplication?.repository &&
+      resetOpenedRepository()
   }, [openedApplication])
 
   useEffect(() => {
@@ -63,9 +63,9 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
         Select your commit:
       </Text>
 
-      {repositories.loading && !openedRepository
+      {repositories.loading && !openedRepository?.data
         ? <Loader variant='circle' text='Loading branches...' />
-        : <Form {...props} branches={openedRepository && openedRepository.branches} />}
+        : <Form {...props} branches={openedRepository?.data?.branches} />}
     </Dialog>
   )
 }

@@ -56,7 +56,7 @@ const ProjectsWrapper = ({ children, components }) => {
         const { href } = window.location
         if (href.match('projects/[0-9]+/$')) {
           resetProjectDeployments()
-          openedProject.servers.length < 1 && navigate(`/projects/${openedProject?.id}/servers/new/`)
+          openedProject?.servers?.length < 1 && navigate(`/projects/${openedProject?.id}/servers/new/`)
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
           openedProject.processes && setProcesses(openedProject.processes)
