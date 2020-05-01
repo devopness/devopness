@@ -35,7 +35,7 @@ export const useApplicationsHook = () => {
         'public_directory': data?.publicDirectory,
         'root_directory': data?.root_directory,
         'source_provider_id': openedProvider?.id,
-        'repository': openedRepository?.full_name,
+        'repository': openedRepository?.data?.full_name,
         'entrypoint': data?.entrypoint,
         'deployment_settings': deploymentSettings,
       }
@@ -45,7 +45,7 @@ export const useApplicationsHook = () => {
   const resetApp = () => {
     if (location.pathname.includes('new') && openedProvider) {
       openedApplication && resetOpenedApplication()
-      openedRepository && resetOpenedRepository()
+      openedRepository?.data && resetOpenedRepository()
       openedProvider && resetOpenedProvider()
     }
   }

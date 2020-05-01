@@ -23,6 +23,9 @@ export const initialState = {
   frameworks: {
     data: null,
     frameworkOptions: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
@@ -55,10 +58,10 @@ export default (state = initialState, action) => {
     case actions.FETCH_APPLICATION_FRAMEWORKS:
       return {
         ...state,
-        applications: {
-          ...state.applications,
+        frameworks: {
+          ...state.frameworks,
           loading: true,
-        },
+        }
       }
 
     case actions.FETCH_APPLICATION:
@@ -105,10 +108,10 @@ export default (state = initialState, action) => {
     case actions.FETCH_APPLICATION_FRAMEWORKS_ERROR:
       return {
         ...state,
-        applications: {
-          ...state.applications,
-          error: action.payload,
+        frameworks: {
+          ...state.frameworks,
           loading: false,
+          error: action.payload
         },
       }
 
@@ -125,14 +128,11 @@ export default (state = initialState, action) => {
     case actions.FETCH_APPLICATION_FRAMEWORKS_DONE:
       return {
         ...state,
-        applications: {
-          ...state.applications,
-          loading: false,
-        },
         frameworks: {
           ...state.frameworks,
           data: action.payload,
           frameworkOptions: setApplicationsFormFrameworkOptions(action.payload),
+          loading: false,
         }
       }
 
@@ -154,10 +154,6 @@ export default (state = initialState, action) => {
         ...state,
         applications: {
           ...state.applications,
-          data: [
-            ...state.applications.data,
-            action.payload || null,
-          ],
           loading: false,
           success: action?.payload?.id
             ? 'New application created successfully'

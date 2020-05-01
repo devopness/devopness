@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProjects } from 'app/redux/projects'
+import { useParams } from '@reach/router'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 
@@ -28,18 +28,18 @@ export {
 // Setup redux hook
 export const useServers = () => {
   const state = useSelector(state => state.servers) // select duck from store
-  const { openedProject } = useProjects()
+  const { projectId } = useParams()
 
   const dispatch = useDispatch()
 
   const actions = { // set actions with dispatch
     setServers: servers => dispatch(setServers(servers)),
     selectOpenedServer: id => dispatch(selectOpenedServer(id)),
-    createServer: (data) => dispatch(createServer({ data, projectId: openedProject.id })),
+    createServer: (data) => dispatch(createServer({ data, projectId: projectId })),
     createServerError: data => dispatch(createServerError(data)),
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
-    fetchServersByProjectId: () => dispatch(fetchServersByProjectId(openedProject.id)),
+    fetchServersByProjectId: () => dispatch(fetchServersByProjectId(projectId)),
     resetOpenedServer: data => dispatch(resetOpenedServer()),
     resetServers: data => dispatch(resetServers()),
   }

@@ -14,19 +14,19 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
   const onRepositoryChange = (newRepository) => selectRepository(newRepository?.name) // DEV Cause unwanted re-render
 
   useEffect(() => {
-    if (watchRepository?.value?.name !== openedRepository?.name) {
+    if (watchRepository?.value?.name !== openedRepository?.data?.name) {
       if (
         !watchRepository?.value &&
-        openedRepository
+        openedRepository?.data
       ) {
-        setValue([{ repository: { value: openedRepository, label: openedRepository.name } }])
+        setValue([{ repository: { value: openedRepository?.data, label: openedRepository?.data.name } }])
       }
 
       if (watchRepository?.value) {
         onRepositoryChange(watchRepository?.value)
       }
     }
-  }, [watchRepository, openedRepository])
+  }, [watchRepository, openedRepository?.data])
 
   return (
     <Controller

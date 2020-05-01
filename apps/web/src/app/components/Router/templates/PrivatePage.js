@@ -80,8 +80,8 @@ const PrivatePage = ({
   }, [profile.profile.data])
 
   useEffect(() => {
-    providers.openedProvider &&
-      providers.openedProvider.id &&
+    providers?.openedProvider?.id &&
+      !repositories.repositories.loading &&
       repositories.fetchRepositories()
   }, [providers.openedProvider])
 
