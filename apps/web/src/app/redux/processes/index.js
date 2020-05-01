@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProjects } from 'app/redux/projects'
+import { useParams } from '@reach/router'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
@@ -17,15 +17,14 @@ export {
 // Setup redux hook
 export const useProcesses = () => {
   const state = useSelector(state => state.processes) // select duck from store
-  const { openedProject } = useProjects()
-
+  const { projectId } = useParams()
   const { processes } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     setProcesses: processes => dispatch(actionCreators.setProcesses(processes)),
-    addProcess: data => dispatch(actionCreators.addProcess({ data, projectId: openedProject.id })),
-    fetchProcessesByProjectId: data => dispatch(actionCreators.fetchProcessesByProjectId(data)),
+    addProcess: data => dispatch(actionCreators.addProcess({ data, projectId: projectId })),
+    fetchProcessesByProjectId: data => dispatch(actionCreators.fetchProcessesByProjectId(projectId)),
     deleteProcess: processId => dispatch(actionCreators.deleteProcess(processId)),
     resetProcessesError: data => dispatch(actionCreators.resetProcessesError({ data })),
     resetProcessesSuccess: data => dispatch(actionCreators.resetProcessesSuccess({ data })),

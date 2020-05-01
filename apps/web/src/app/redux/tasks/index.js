@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProjects } from 'app/redux/projects'
+import { useParams } from '@reach/router'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
@@ -17,16 +17,15 @@ export {
 // Setup redux hook
 export const useTasks = () => {
   const state = useSelector(state => state.tasks) // select duck from store
-  const { openedProject } = useProjects()
-
+  const { projectId } = useParams()
   const { tasks } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     setTasks: tasks => dispatch(actionCreators.setTasks(tasks)),
-    addTasks: data => dispatch(actionCreators.addTasks({ data, projectId: openedProject.id })),
-    fetchTasksByProjectId: data => dispatch(actionCreators.fetchTasksByProjectId({ data, projectId: openedProject.id })),
-    deleteTasks: keyId => dispatch(actionCreators.deleteTasks({ keyId, projectId: openedProject.id })),
+    addTasks: data => dispatch(actionCreators.addTasks({ data, projectId: projectId })),
+    fetchTasksByProjectId: data => dispatch(actionCreators.fetchTasksByProjectId({ data, projectId: projectId })),
+    deleteTasks: keyId => dispatch(actionCreators.deleteTasks({ keyId, projectId: projectId })),
     resetTasksError: data => dispatch(actionCreators.resetTasksError({ data })),
     resetTasksSuccess: data => dispatch(actionCreators.resetTasksSuccess({ data })),
   }

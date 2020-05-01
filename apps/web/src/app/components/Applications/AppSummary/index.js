@@ -85,6 +85,9 @@ const AppSummary = (props) => {
     navigate(`${openedApplication.id}/`)
     fetchDeploymentsByAppId()
   }
+  useEffect(() => {
+    fetchApplications()
+  }, [])
 
   useEffect(() => {
     resetOpenedRepository()

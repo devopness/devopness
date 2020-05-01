@@ -127,9 +127,9 @@ const EditAppDeploymentForm = (props) => {
     }
   }, [])
   useEffect(() => {
-    openedRepository?.branches &&
-      setBranchesOptions(parseBranchesToOptions(openedRepository.branches))
-  }, [openedRepository])
+    openedRepository?.data?.branches &&
+      setBranchesOptions(parseBranchesToOptions(openedRepository?.data.branches))
+  }, [openedRepository?.data])
 
   useEffect(() => {
     if (isUpdatingApp &&

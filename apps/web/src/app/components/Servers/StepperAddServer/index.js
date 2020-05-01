@@ -59,6 +59,9 @@ const StepperContainer = () => {
       setSkipTo({ step: 5 })
     }
   }
+  useEffect(() => {
+    fetchServersByProjectId()
+  }, [])
 
   // Set opened server for configure cases.
   // :serverInfo can be both a string === 'new' or a string === 'integer'

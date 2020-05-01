@@ -67,10 +67,6 @@ export default (state = initialState, action) => {
       return {
         processes: {
           ...state.processes,
-          data: [
-            ...state.processes.data,
-            action.payload,
-          ],
           loading: false,
           success: 'Adding background process, please wait',
         }

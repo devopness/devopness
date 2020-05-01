@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProjects } from 'app/redux/projects'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
@@ -17,15 +16,18 @@ export {
 // Setup redux hook
 export const useApplications = () => {
   const state = useSelector(state => state.applications) // select duck from store
-  const { openedProject } = useProjects()
-
   const { applications } = state
+
+  const href = window.location.href
+  const matchProjectId = href.match('/projects/[0-9]+')
+  const splitedMatch = matchProjectId ? matchProjectId[0].split('/') : []
+  const projectId = splitedMatch[splitedMatch.length - 1]
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    upsertApplication: data => dispatch(actionCreators.upsertApplication({ data, projectId: openedProject.id })),
-    setApplications: data => dispatch(actionCreators.setApplications({ data, projectId: openedProject.id })),
-    fetchApplications: data => dispatch(actionCreators.fetchApplications({ data, projectId: openedProject.id })),
+    upsertApplication: data => dispatch(actionCreators.upsertApplication({ data, projectId: projectId })),
+    setApplications: data => dispatch(actionCreators.setApplications({ data, projectId: projectId })),
+    fetchApplications: data => dispatch(actionCreators.fetchApplications({ data, projectId: projectId })),
     fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
     fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
     deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
