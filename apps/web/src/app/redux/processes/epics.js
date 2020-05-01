@@ -24,7 +24,7 @@ import {
   FETCH_PROCESSES_BY_PROJECT_ID,
 } from './constants'
 
-export const fetchProcesses = action$ => action$.pipe(
+export const fetchProcessesByProjectId = action$ => action$.pipe(
   ofType(FETCH_PROCESSES_BY_PROJECT_ID),
   mergeMap(action =>
     api.fetchProcessesByProjectId(
@@ -56,7 +56,7 @@ export const deleteProcess = action$ => action$.pipe(
 )
 
 export default combineEpics(
-  fetchProcesses,
+  fetchProcessesByProjectId,
   addProcess,
   deleteProcess,
 )

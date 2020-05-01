@@ -67,10 +67,6 @@ export default (state = initialState, action) => {
       return {
         sshKeys: {
           ...state.sshKeys,
-          data: [
-            ...state.sshKeys.data,
-            action.payload,
-          ],
           loading: false,
           success: 'Adding new key, please wait',
         }

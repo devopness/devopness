@@ -43,6 +43,7 @@ const ConnectSourceForm = ({ data }) => {
     applications,
     resetApplicationsError,
     resetApplicationsSuccess,
+    loading,
   } = useApplications()
 
   const { error, success } = applications
@@ -96,11 +97,13 @@ const ConnectSourceForm = ({ data }) => {
   ])
 
   useEffect(() => {
-    if (frameworks && !frameworks.data && !applications.loading) {
+    resetApp()
+  }, [])
+
+  useEffect(() => {
+    if (!frameworks?.data && !frameworks?.loading) {
       fetchApplicationFrameworks()
     }
-    resetApp()
-    return () => { }
   }, [])
 
   useEffect(() => {
@@ -109,7 +112,7 @@ const ConnectSourceForm = ({ data }) => {
     }
   }, [watchlanguageAndFramework, frameworks])
 
-  return applications.loading
+  return loading.openedApplication
     ? <Loader />
     : (
 

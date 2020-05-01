@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 import { useTasks } from 'app/redux/tasks'
 
@@ -22,7 +22,7 @@ const TaskTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
 
-  const { tasks: { data }, deleteTasks } = useTasks()
+  const { tasks: { data }, deleteTasks, fetchTasksByProjectId } = useTasks()
   const tasks = useActionsReconciliation(data, 'task')
 
   const handleDialogOpen = (id) => {
@@ -30,6 +30,10 @@ const TaskTable = () => {
     setDeleteItem(task)
     setDialogOpen(true)
   }
+
+  useEffect(() => {
+    fetchTasksByProjectId()
+  }, [])
 
   return (
     tasks
