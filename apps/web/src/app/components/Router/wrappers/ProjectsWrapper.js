@@ -10,7 +10,6 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
 import { useEnvironments } from 'app/redux/environments'
-import { useServers } from 'app/redux/servers'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 
