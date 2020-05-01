@@ -55,6 +55,14 @@ export default (state = initialState, action) => {
     case actions.UPSERT_APPLICATION:
     case actions.FETCH_APPLICATIONS:
     case actions.DELETE_APPLICATION:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: true,
+        }
+      }
+
     case actions.FETCH_APPLICATION_FRAMEWORKS:
       return {
         ...state,
@@ -105,6 +113,15 @@ export default (state = initialState, action) => {
     case actions.UPSERT_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
     case actions.DELETE_APPLICATION_ERROR:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: false,
+          error: action.payload
+        },
+      }
+
     case actions.FETCH_APPLICATION_FRAMEWORKS_ERROR:
       return {
         ...state,
