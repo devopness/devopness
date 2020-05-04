@@ -1,11 +1,11 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { useParams } from '@reach/router'
 
 import * as actionCreators from './constants'
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
-import { useProjects } from 'app/redux/projects'
 
 export {
   epics,
@@ -17,17 +17,17 @@ export {
 export const useEnvironments = () => {
   const state = useSelector(state => state.environments)
   const { environments } = state
-  const { openedProject } = useProjects()
+  const { projectId } = useParams()
 
   const dispatch = useDispatch()
 
   const actions = {
     setEnvironments: environments => dispatch(actionCreators.setEnvironments(environments)),
-    addEnvironment: data => dispatch(actionCreators.addEnvironment({ data, projectId: openedProject.id })),
+    addEnvironment: data => dispatch(actionCreators.addEnvironment({ data, projectId })),
     deleteEnvironment: environmentId => dispatch(actionCreators.deleteEnvironment(environmentId)),
     resetEnvironmentError: data => dispatch(actionCreators.resetEnvironmentError({ data })),
     resetEnvironmentSuccess: data => dispatch(actionCreators.resetEnvironmentSuccess({ data })),
-    fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId(openedProject.id))
+    fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId }))
   }
 
   useNotificationWithEffect(() => actions.resetEnvironmentSuccess(), environments.success, 'success')

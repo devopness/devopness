@@ -37,7 +37,7 @@ export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
   ofType(FETCH_ENVIRONMENTS_BY_PROJECT_ID),
   mergeMap(action =>
     api.fetchEnvironmentsByProjectId(
-      action.payload,
+      action.payload.projectId,
       fetchEnvironmentsByProjectIdDone,
       fetchEnvironmentsByProjectIdError,
     )

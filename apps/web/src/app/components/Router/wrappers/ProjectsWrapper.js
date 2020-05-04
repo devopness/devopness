@@ -63,7 +63,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject.applications && setApplications(openedProject.applications)
           openedProject.processes && setProcesses(openedProject.processes)
           openedProject.tasks && setTasks(openedProject.tasks)
-          openedProject.id && setEnvironments(openedProject.environments)
+          openedProject.environments && setEnvironments(openedProject.environments)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
           href.match('projects/[0-9]+/$') &&

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import moment from 'moment'
 
 import { useEnvironments } from 'app/redux/environments'
@@ -30,9 +30,9 @@ const EnvironmentTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
 
-  const { environments: { data }, deleteEnvironment } = useEnvironments()
+  const { environments: { data }, deleteEnvironment, fetchEnvironmentsByProjectId } = useEnvironments()
 
-  const environmentsData = useActionsReconciliation(data, 'environments')
+  const environments = useActionsReconciliation(data, 'environments')
 
   const handleDialogOpen = (id) => {
     const environment = data.find(env => env.id === id)
@@ -40,12 +40,12 @@ const EnvironmentTable = () => {
     setDialogOpen(true)
   }
 
-  if (!environmentsData) {
-    return null
-  }
+  useEffect(() => {
+    fetchEnvironmentsByProjectId()
+  }, [])
 
   return (
-    environmentsData
+    environments
       ? <Container>
         <DeleteDialog
           hearderTitle='Do you really want to delete this Environment?'
@@ -59,7 +59,7 @@ const EnvironmentTable = () => {
 
         <Table
           lastOnRight
-          data={environmentsData}
+          data={environments}
           columns={columns}
         >
           <Column columnId='type' size={2} />
