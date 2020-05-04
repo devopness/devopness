@@ -15,16 +15,69 @@ export const initialState = {
 
 export default (state = initialState, action) => {
   switch (action.type) {
+    case actions.ADD_ENVIRONMENTS:
     case actions.DELETE_ENVIRONMENTS:
-    case actions.SET_ENVIRONMENTS:
+    case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID:
       return {
-        ...state,
+        environments: {
+          ...state.environments,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE:
+      return {
         environments: {
           ...state.environments,
           data: action.payload,
           loading: false,
+          success: null
         }
       }
+
+    case actions.SET_ENVIRONMENTS:
+      return {
+        environments: {
+          ...state.environments,
+          data: action.payload,
+        }
+      }
+
+    case actions.ADD_ENVIRONMENTS_DONE:
+      return {
+        environments: {
+          ...state.environments,
+          loading: false,
+          success: 'New environments added',
+        }
+      }
+
+    case actions.ADD_ENVIRONMENTS_ERROR:
+    case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR:
+      return {
+        environments: {
+          ...state.environments,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.RESET_ENVIRONMENTS_ERROR:
+      return {
+        environments: {
+          ...state.environments,
+          error: null,
+        }
+      }
+
+    case actions.RESET_ENVIRONMENTS_SUCCESS:
+      return {
+        environments: {
+          ...state.environments,
+          success: null,
+        }
+      }
+
     default:
       return state
   }

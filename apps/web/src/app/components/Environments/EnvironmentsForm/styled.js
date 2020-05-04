@@ -1,16 +1,27 @@
 import styled from 'styled-components'
-
+import { BubbleLoader } from 'react-css-loaders'
 import CoreButton from 'app/components/core/Button'
 import { getColor, getBgColor } from 'app/helpers/theme'
 
 export const Button = styled(CoreButton)`
-  &:hover, &:focus {
-    background-color: ${getBgColor('secondary')};
-    color: ${getColor('white')};
-    border: 0;
-  }
+  ${(props) => props.createLoading && `
+    border-color: ${getColor('secondaryVariant')};
+    background: ${getBgColor('background')};
+    color: ${getColor('secondaryVariant')};
+    cursor: not-allowed;
+    pointer-events: none;
+    transition: 0.5s;
+  `}
 
+  display: flex;
+  justify-content: center;
   width: 100%;
+  &:hover, &:focus {
+    background-color: ${(props) => props.createLoading ? getBgColor('background') : getBgColor('secondary')};
+    color: ${(props) => props.createLoading ? getColor('secondaryVariant') : getColor('white')};
+    border: ${(props) => props.createLoading ? `1px solid ${getColor('secondaryVariant')}` : 0};
+    transition: 0.5s;
+  }
 `
 
 export const Header = styled.h1`
@@ -34,4 +45,12 @@ export const ControlContainer = styled.div`
   grid-gap: 15px;
   padding:  40px 0px;
   justify-items: center;
+`
+
+export const BubbleLoaders = styled(BubbleLoader)`
+  &&& {
+    margin: 0;
+    margin-left: 12px;
+    color: ${getColor('secondaryVariant')}
+  }
 `
