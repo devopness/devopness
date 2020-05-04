@@ -20,7 +20,7 @@ import {
 } from './styled'
 
 const TaskForm = (props) => {
-  const [userOptions, setUserOptions] = useState(undefined)
+  const [userOptions, setUserOptions] = useState([])
   const { register, handleSubmit, control, errors, setError } = useForm()
 
   const { openedProject } = useProjects()

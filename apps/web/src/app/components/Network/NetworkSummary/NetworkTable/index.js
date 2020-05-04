@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 import { useNetwork } from 'app/redux/network'
 
@@ -21,7 +21,7 @@ const columns = [
 const NetworkRulesTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
-  const { network: { data }, deleteNetworkRule } = useNetwork()
+  const { network: { data }, deleteNetworkRule, fetchNetworkRulesByProjectId } = useNetwork()
   const networks = useActionsReconciliation(data, 'networkrule')
 
   const handleDialogOpen = (id) => {
@@ -29,6 +29,10 @@ const NetworkRulesTable = () => {
     setDeleteItem(process)
     setDialogOpen(true)
   }
+
+  useEffect(() => {
+    fetchNetworkRulesByProjectId()
+  }, [])
 
   return (
     networks

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments/index'
 import { useServers } from 'app/redux/servers'
@@ -27,7 +26,6 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
-  const { projectId } = useParams()
   const { tasks } = useTasks()
   const { servers, setServers } = useServers()
   const { environments } = useEnvironments()
@@ -169,18 +167,6 @@ const ProjectSummary = () => {
       setServers([])
     }
   }, [])
-
-  useEffect(() => {
-    if (
-      openedProject?.id &&
-      openedProject?.id === parseInt(projectId) &&
-      !loading?.project &&
-      !servers?.loading &&
-      servers.data.length < 1
-    ) {
-      navigate('servers/new/')
-    }
-  }, [servers])
 
   return (
     <ComponentContainer>
