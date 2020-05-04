@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-
+import { BubbleLoader } from 'react-css-loaders'
 import CoreButton from 'app/components/core/Button'
 import { getColor, getBgColor } from 'app/helpers/theme'
 
@@ -47,26 +47,10 @@ export const ControlContainer = styled.div`
   justify-items: center;
 `
 
-export const DotWrapper = styled.div`
-  display: flex;
-  align-items: flex-end;
-  height: 20px;
-`
-
-export const Dot = styled.div`
-  background-color: #FFF;
-  border: 1px solid #8080805e;
-  border-radius: 50%;
-  width: 5px;
-  height: 5px;
-  margin: 0 2px;
-
-  /* Animation area */
-  @keyframes bounceAnimation {
-    0% { margin-bottom: 0; }
-    50% { margin-bottom: 5px }
-    100% { margin-bottom: 0 }
+export const BubbleLoaders = styled(BubbleLoader)`
+  &&& {
+    margin: 0;
+    margin-left: 12px;
+    color: ${getColor('secondaryVariant')}
   }
-  animation: bounceAnimation 0.5s linear infinite;
-  animation-delay: ${props => props.delay};
 `

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 
 import { useForm, Controller } from 'react-hook-form'
 import { navigate } from '@reach/router'
+import { getColor } from 'app/helpers/theme'
 
 import { useFormError } from 'app/hooks/useFormError'
 
@@ -17,8 +18,7 @@ import {
   SubText,
   ControlContainer,
   Button,
-  DotWrapper,
-  Dot
+  BubbleLoaders,
 } from './styled'
 
 const EnvironmentForm = (props) => {
@@ -134,11 +134,7 @@ const EnvironmentForm = (props) => {
             >
               { createLoading ? 'CREATING' : 'CREATE' }
               { createLoading
-                ? <DotWrapper>
-                  <Dot delay='0s' />
-                  <Dot delay='.1s' />
-                  <Dot delay='.2s' />
-                </DotWrapper>
+                ? <BubbleLoaders color={getColor('secondaryVariant')} size={3} />
                 : <></>}
             </Button>
           </ControlContainer>
