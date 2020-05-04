@@ -4,7 +4,6 @@ import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 import styled from 'styled-components'
 
 import Button from 'app/components/core/newButton'
-import Icon from 'app/components/core/Icon'
 
 export default {
   title: 'New Button',
@@ -63,13 +62,6 @@ export const Default = () => (
     >
       Running
     </Button>
-    <Button
-      disabled={boolean('Disabled', false)}
-      small={boolean('Small', false)}
-      onClick={action('clicked')}
-    >
-      <Icon brand size={1} name='github' /> Github
-    </Button>
   </Grid>
 )
 
@@ -111,14 +103,6 @@ export const Outlined = () => (
     >
       Running
     </Button>
-    <Button
-      type='outlined'
-      disabled={boolean('Disabled', false)}
-      small={boolean('Small', false)}
-      onClick={action('clicked')}
-    >
-      <Icon brand size={1} name='github' /> Github
-    </Button>
   </Grid>
 )
 
@@ -159,14 +143,6 @@ export const Borderless = () => (
       onClick={action('clicked')}
     >
       Running
-    </Button>
-    <Button
-      type='borderless'
-      disabled={boolean('Disabled', false)}
-      small={boolean('Small', false)}
-      onClick={action('clicked')}
-    >
-      <Icon brand size={1} name='github' /> Github
     </Button>
   </Grid>
 )
