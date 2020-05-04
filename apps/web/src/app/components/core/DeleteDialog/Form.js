@@ -21,7 +21,7 @@ const Form = ({ handleClose, onDelete, labelDelete }) => {
           type='text'
           label={labelDelete || 'Type DELETE to confirm'}
           variant='outlined'
-          placeholder='echo devopness rocks! '
+          placeholder='Type DELETE'
           onChange={(ev) => setDeletedTyped(ev.target.value === 'DELETE')}
           inputref={register()}
 
