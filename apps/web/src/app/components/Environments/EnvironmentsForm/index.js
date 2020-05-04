@@ -1,12 +1,15 @@
-import React, { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import React, { useEffect, useState } from 'react'
+
+import { useForm, Controller } from 'react-hook-form'
 import { navigate } from '@reach/router'
+import { getColor } from 'app/helpers/theme'
 
 import { useFormError } from 'app/hooks/useFormError'
 
-import { useNetwork } from 'app/redux/network'
+import { useEnvironments } from 'app/redux/environments'
 import { useProjects } from 'app/redux/projects'
 
+import Select from 'app/components/core/SelectHook'
 import Input from 'app/components/core/InputHook'
 import FormLayout from 'app/components/core/FormLayout'
 
@@ -15,93 +18,126 @@ import {
   SubText,
   ControlContainer,
   Button,
+  BubbleLoaders,
 } from './styled'
 
 const EnvironmentForm = (props) => {
+  const [createLoading, setCreateLoading] = useState(false)
   const { openedProject } = useProjects()
-  const { register, handleSubmit, errors, setError } = useForm()
   const {
-    addNetworkRule,
-    fetchNetworkRulesByProjectId,
-    network,
-    resetNetworkRulesError,
-  } = useNetwork()
-  const { success, error } = network
+    register,
+    handleSubmit,
+    errors,
+    setError,
+    control
+  } = useForm()
 
-  useFormError(error, setError, resetNetworkRulesError)
+  const {
+    environments,
+    addEnvironment,
+    resetEnvironmentError,
+    fetchEnvironmentsByProjectId
+  } = useEnvironments()
+
+  const { success, error } = environments
+
+  useFormError(error, setError, resetEnvironmentError)
+
+  if (errors.type) {
+    errors.type.message = '*You need to select this field'
+  }
+
+  const typeOptions = [
+    {
+      label: 'Testing',
+      value: 'testing',
+    }, {
+      label: 'Staging',
+      value: 'staging',
+    }, {
+      label: 'Production',
+      value: 'production',
+    },
+  ]
 
   const onSubmit = (data) => {
-    addNetworkRule({
-      'name': data.name,
-      'type': 'inbound',
-      'protocol': 'any',
-      'ip_address_from': data.ip_address_to,
-      'ip_address_to': data.ip_address_to,
-      'port_from': data.port_from,
-      'port_to': data.port_from,
+    const { name, type } = data
+    addEnvironment({
+      'name': name,
+      'type': type.value,
     })
+    setCreateLoading(true)
   }
+
   const onCancel = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/network/`)
+    navigate(`/projects/${openedProject.id}/environments/`)
   }
 
   useEffect(() => {
     if (success) {
-      navigate(`/projects/${openedProject.id}/network/`)
-      fetchNetworkRulesByProjectId()
+      navigate(`/projects/${openedProject.id}/environments/`)
+      fetchEnvironmentsByProjectId()
     }
+    setCreateLoading(false)
   }, [error, success])
 
   return (
-    <FormLayout>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Header>New firewall rule</Header>
-        <SubText>
-          If you do not provide a "From IP Address", the specified port will be open to any IP
-          address on the internet
-        </SubText>
+    <>
+      <FormLayout>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Header>Create a new environment</Header>
+          <SubText>
+            An Environment seeks to organize relationships within its
+            project, to put it into operation in different configurations.
+          </SubText>
 
-        <Input
-          type='text'
-          variant='outlined'
-          name='name'
-          label='Name'
-          placeholder='ReactPHP'
-          error={errors?.name}
-          inputref={register({ required: true })}
-        />
+          <Controller
+            as={<Select />}
+            name='type'
+            label='Type'
+            control={control}
+            options={typeOptions}
+            error={errors?.type}
+            rules={{ required: true }}
+          />
 
-        <Input
-          type='text'
-          variant='outlined'
-          name='port_from'
-          label='Port'
-          placeholder='8080'
-          error={errors?.port_from}
-          inputref={register({ required: true })}
-        />
+          <Input
+            type='text'
+            variant='outlined'
+            name='name'
+            label='Name'
+            placeholder='Environment name'
+            error={errors?.name}
+            inputref={register({ required: true })}
+          />
 
-        <Input
-          type='text'
-          variant='outlined'
-          name='ip_address_to'
-          label='From IP Address (Optional)'
-          placeholder='123.12.12.1'
-          error={errors?.ip_address_to}
-          inputref={register()}
-        />
-
-        <ControlContainer>
-          <Button onClick={onCancel}>
-            CANCEL
-          </Button>
-          <Button type='submit'>
-            CONFIRM
-          </Button>
-        </ControlContainer>
-      </form>
-    </FormLayout>
+          <ControlContainer>
+            <Button
+              createLoading={createLoading}
+              onClick={onCancel}
+              borderOpacity={0.8}
+              color={'primary'}
+              background={'transparent'}
+              variant={'outlined'}
+            >
+              CANCEL
+            </Button>
+            <Button
+              createLoading={createLoading}
+              type='submit'
+              borderOpacity={0.8}
+              color={'white'}
+              background={'primary'}
+              variant={'outlined'}
+            >
+              { createLoading ? 'CREATING' : 'CREATE' }
+              { createLoading && <BubbleLoaders color={getColor('secondaryVariant')} size={3} />}
+            </Button>
+          </ControlContainer>
+        </form>
+      </FormLayout>
+    </>
   )
 }
 export default EnvironmentForm

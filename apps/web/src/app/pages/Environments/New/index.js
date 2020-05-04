@@ -1,10 +1,8 @@
 import React from 'react'
-
+import EnvironmentsForm from 'app/components/Environments/EnvironmentsForm'
 const NewEnvironment = () => {
   return (
-    <div>
-      <h3>NEW</h3>
-    </div>
+    <EnvironmentsForm />
   )
 }
 

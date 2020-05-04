@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useProjects } from 'app/redux/projects'
-import { useEnvironments } from 'app/redux/environments/index'
+import { useEnvironments } from 'app/redux/environments'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
 import { useSSHKeys } from 'app/redux/ssh-keys'
@@ -73,21 +73,23 @@ const ProjectSummary = () => {
   }
 
   const getEnvironmentCounter = (model) => {
-    const CountByType = (data, type, label) => {
+    const typeEnvironments = [
+      { type: 'testing', label: 'Testing' },
+      { type: 'staging', label: 'Staging' },
+      { type: 'production', label: 'Production' }
+    ]
+
+    const countByType = (data, type, label) => {
       let dataFiltred = data.filter(item => (item.type === type))
 
       return { label: label, count: dataFiltred.length }
     }
 
-    const testing = () => CountByType(model.data, 'testing', 'Testing')
-    const staging = () => CountByType(model.data, 'staging', 'Staging')
-    const production = () => CountByType(model.data, 'production', 'Production')
+    const countOfEnvironments = () => {
+      return typeEnvironments.map(item => (countByType(model.data, item.type, item.label)))
+    }
 
-    return model?.data ? [
-      production(),
-      staging(),
-      testing(),
-    ] : []
+    return model?.data ? countOfEnvironments() : []
   }
 
   const schema = [
