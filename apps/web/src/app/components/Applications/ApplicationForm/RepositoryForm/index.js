@@ -112,7 +112,7 @@ const ConnectSourceForm = ({ data }) => {
     }
   }, [watchlanguageAndFramework, frameworks])
 
-  return loading.openedApplication
+  return loading.openedApplication || applications.loading
     ? <Loader />
     : (
 
