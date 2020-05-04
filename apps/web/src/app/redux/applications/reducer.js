@@ -11,7 +11,7 @@ export const initialState = {
     data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   },
   openedApplication: null,
   loading: {
