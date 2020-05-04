@@ -4,14 +4,14 @@ import PropTypes from 'prop-types'
 
 import { BaseTable } from './styled'
 
-const Table = (props) => {
+const Table = ({ headers, data }) => {
   const {
     getTableProps,
     getTableBodyProps,
     headerGroups,
     rows,
     prepareRow
-  } = useTable({ columns: props.headers, data: props.rows })
+  } = useTable({ columns: headers, data: data })
 
   return (
     <BaseTable {...getTableProps()}>
@@ -47,7 +47,7 @@ const Table = (props) => {
 
 Table.propTypes = {
   headers: PropTypes.array.isRequired,
-  rows: PropTypes.array.isRequired
+  data: PropTypes.array.isRequired
 }
 
 export default Table

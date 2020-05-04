@@ -8,9 +8,9 @@ const types = {
   outlined: 'outlined'
 }
 
-const Button = (props) => (
-  <BaseButton small={props.small} color={props.color} type={props.type} disabled={props.disabled}>
-    { props.children }
+const Button = ({ children, small, color, type, disabled }) => (
+  <BaseButton small={small} color={color} type={type} disabled={disabled}>
+    { children }
   </BaseButton>
 )
 
