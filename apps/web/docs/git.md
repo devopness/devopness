@@ -1,3 +1,10 @@
+# TL;DR
+This repo adopts the `git-flow` branching model and naming conventions.
+
+If you are not familiar with the `git-flow` branching model, please read:
+1. [The original full article from Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/)
+2. [This tutorial from Atlassian team](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) that also does a great job explaining how `git-flow` branching model works
+
 # Git
 
 Esta doc busca definir os principais padrões git do projeto e definir as principais guidelines que um desenvolvedor deve
