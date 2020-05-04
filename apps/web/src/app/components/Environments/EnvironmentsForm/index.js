@@ -133,9 +133,7 @@ const EnvironmentForm = (props) => {
               variant={'outlined'}
             >
               { createLoading ? 'CREATING' : 'CREATE' }
-              { createLoading
-                ? <BubbleLoaders color={getColor('secondaryVariant')} size={3} />
-                : <></>}
+              { createLoading && <BubbleLoaders color={getColor('secondaryVariant')} size={3} />}
             </Button>
           </ControlContainer>
         </form>
