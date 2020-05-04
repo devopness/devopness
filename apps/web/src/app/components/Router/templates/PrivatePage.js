@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { navigate } from '@reach/router'
+import { navigate, useLocation } from '@reach/router'
 
 import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
 
@@ -10,6 +10,7 @@ import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
 import { useRepositories } from 'app/redux/repositories'
+import { useRoutes } from 'app/redux/routes'
 import { useNotifications } from 'app/hooks/notification'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
@@ -19,6 +20,8 @@ const PrivatePage = ({
   children,
   ...restProps
 }) => {
+  const { href } = useLocation()
+  const { setPath } = useRoutes()
   const { isLogged } = useAuth()
   const profile = useProfile()
   const providers = useProviders()
@@ -37,6 +40,10 @@ const PrivatePage = ({
     actions.startPolling()
 
   const params = new URLSearchParams(restProps.location.search)
+
+  useEffect(() => {
+    setPath(href)
+  }, [href])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
@@ -73,8 +80,8 @@ const PrivatePage = ({
   }, [profile.profile.data])
 
   useEffect(() => {
-    providers.openedProvider &&
-      providers.openedProvider.id &&
+    providers?.openedProvider?.id &&
+      !repositories.repositories.loading &&
       repositories.fetchRepositories()
   }, [providers.openedProvider])
 

@@ -7,16 +7,18 @@ import { getColor } from 'app/helpers/theme'
 
 export const PageContainer = styled.div`
   position: fixed;
-  top: 0;
-  bottom: 0;
+  top: 150px;
   left: 0;
   right: 0;
   z-index:999;
-  background-color:${getColor('white')}
-
+  background-color:${getColor('white')};
+  height:calc(100% - 150px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align: center;
+  box-sizing: border-box;
   & > div {
-    margin: 40vh auto;
-    text-align: center;
 
     & > img {
       margin: 0 auto;
@@ -32,10 +34,11 @@ export const loaderMargin = css`
 `
 
 export const ContainerCometSpinLoader = styled.div`
-  padding-top:30px;
+  padding-top: ${({ paddingTop }) => paddingTop && paddingTop};
 `
+
 export const LoaderContainer = styled.div`
-  padding-top:30px;
+  padding-top: ${({ paddingTop }) => paddingTop && paddingTop};
   display: flex;
   height: 42px;
   justify-content: ${({ alignLeft }) => alignLeft ? 'left' : 'center'};
@@ -43,7 +46,9 @@ export const LoaderContainer = styled.div`
 `
 
 export const CircleLoader = styled(BaseCircleLoader)`
-  ${loaderMargin}
+  &&& {
+    margin: 10px;
+  }
 `
 
 export const PageLoader = styled(BasePageLoader)`

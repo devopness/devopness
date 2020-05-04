@@ -6,7 +6,6 @@ import { useProfile } from 'app/redux/profile'
 
 import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
-import SubMenu from 'app/components/core/SubMenu'
 
 import {
   Header,
@@ -41,10 +40,6 @@ const ConnectSourceForm = () => {
     const selectedLink = avaiableLinks[data.providers.value]
     selectedLink && window.location.replace(selectedLink)
   }
-  const menu = {
-    titles: ['Connect Source Provider '],
-    buttons: []
-  }
 
   const onCancel = () => {
     navigate(`/projects/`)
@@ -55,39 +50,36 @@ const ConnectSourceForm = () => {
   }, [])
 
   return (
-    <>
-      <SubMenu menu={menu} />
 
-      <form onSubmit={handleSubmit(onSubmit)} >
-        <FormLayout>
-          <Header>Connect your code</Header>
-          <SubText>
-            To start you need to connect source code providers to
-            your account.
-          </SubText>
+    <form onSubmit={handleSubmit(onSubmit)} >
+      <FormLayout>
+        <Header>Connect your code</Header>
+        <SubText>
+          To start you need to connect source code providers to
+          your account.
+        </SubText>
 
-          {providerOptions &&
-            <Controller
-              as={<Select />}
-              name='providers'
-              control={control}
-              rules={{ required: true }}
-              label='Providers'
-              options={providerOptions}
-            />
-          }
+        {providerOptions &&
+          <Controller
+            as={<Select />}
+            name='providers'
+            control={control}
+            rules={{ required: true }}
+            label='Providers'
+            options={providerOptions}
+          />
+        }
 
-          <ControlContainer>
-            <Button onClick={onCancel}>
-              CANCEL
-            </Button>
-            <Button type='submit'>
-              CONFIRM
-            </Button>
-          </ControlContainer>
-        </FormLayout>
-      </form>
-    </>
+        <ControlContainer>
+          <Button onClick={onCancel}>
+            CANCEL
+          </Button>
+          <Button type='submit'>
+            CONFIRM
+          </Button>
+        </ControlContainer>
+      </FormLayout>
+    </form>
   )
 }
 

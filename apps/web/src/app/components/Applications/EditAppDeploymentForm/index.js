@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
-import SubMenu from 'app/components/core/SubMenu'
 
 import get from 'lodash/get'
 import slice from 'lodash/slice'
@@ -40,10 +39,7 @@ const EditAppDeploymentForm = (props) => {
     setValue,
     setError,
   } = useForm()
-  const menu = {
-    titles: ['Deployment Settings'],
-    buttons: []
-  }
+
   const { fetchRepository, openedRepository } = useRepositories()
   const {
     resetApplicationsError,
@@ -131,9 +127,9 @@ const EditAppDeploymentForm = (props) => {
     }
   }, [])
   useEffect(() => {
-    openedRepository?.branches &&
-      setBranchesOptions(parseBranchesToOptions(openedRepository.branches))
-  }, [openedRepository])
+    openedRepository?.data?.branches &&
+      setBranchesOptions(parseBranchesToOptions(openedRepository?.data.branches))
+  }, [openedRepository?.data])
 
   useEffect(() => {
     if (isUpdatingApp &&
@@ -188,8 +184,6 @@ const EditAppDeploymentForm = (props) => {
 
   return (
     <>
-      <SubMenu menu={menu} />
-
       <FormLayout>
         <form onSubmit={handleSubmit(onSubmit)} >
           <Header>

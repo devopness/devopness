@@ -1,10 +1,13 @@
 import React, { useEffect } from 'react'
-import SubMenu from 'app/components/core/SubMenu'
 
 import Card from 'app/components/core/Card'
 import { Link, navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
+
+import { useServers } from 'app/redux/servers'
+
+import { useDeployments } from 'app/redux/deployments'
 
 import Section from 'app/components/core/Section'
 
@@ -14,39 +17,37 @@ import {
 
 } from './styled'
 
-const menu = {
-  titles: ['All Projects'],
-  buttons: []
-}
-
-const ProjectsPage = () => {
+const SummaryProjectsPage = () => {
   const {
     projectsList,
     resetCurrentProject,
     openedProject,
     imageCache,
   } = useProjects()
+  const { resetProjectDeployments, projectDeployments } = useDeployments()
+  const { servers, resetServers } = useServers()
 
   useEffect(() => {
-    resetCurrentProject()
     window.scrollTo(0, 0)
   }, [])
 
   useEffect(() => {
-    openedProject.isNameValid &&
-      resetCurrentProject()
-  }, [openedProject.isNameValid])
+    openedProject?.id && resetCurrentProject()
+  }, [openedProject?.id])
 
   useEffect(() => {
-    resetCurrentProject()
-  }, [openedProject?.id])
+    resetServers()
+  }, [servers])
+
+  useEffect(() => {
+    resetProjectDeployments()
+  }, [projectDeployments.data])
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
   if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
   return (
     <>
-      <SubMenu menu={menu} />
       <Section>
 
         <ComponentContainer>
@@ -64,7 +65,7 @@ const ProjectsPage = () => {
 
             )}
 
-            <Link to={`/new-project`}>
+            <Link to={`/projects/new/`}>
               <Card variant='projectMiniCard' />
             </Link>
           </GridContainer>
@@ -75,4 +76,4 @@ const ProjectsPage = () => {
   )
 }
 
-export default ProjectsPage
+export default SummaryProjectsPage

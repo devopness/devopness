@@ -60,12 +60,8 @@ export default (state = initialState, action) => {
       return {
         network: {
           ...state.network,
-          data: [
-            ...state.network.data,
-            action.payload,
-          ],
           loading: false,
-          success: 'New network rule added',
+          success: 'Adding network rule, please wait',
         }
       }
 

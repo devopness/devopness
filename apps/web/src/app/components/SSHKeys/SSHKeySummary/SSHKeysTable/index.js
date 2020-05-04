@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 import sshKeyImage from 'assets/images/ssh_key.svg'
 
@@ -22,7 +22,7 @@ const columns = [
 const SSHKeysTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
-  const { sshKeys: { data }, deleteSSHKeys } = useSSHKeys()
+  const { sshKeys: { data }, deleteSSHKeys, fetchSSHKeys } = useSSHKeys()
 
   const sshKeys = useActionsReconciliation(data, 'sshkey')
 
@@ -31,6 +31,10 @@ const SSHKeysTable = () => {
     setDeleteItem(sshKey)
     setDialogOpen(true)
   }
+
+  useEffect(() => {
+    fetchSSHKeys()
+  }, [])
 
   return (
     !sshKeys
@@ -60,7 +64,7 @@ const SSHKeysTable = () => {
             <Column columnId='actions' size={2}>
               {(actions, id) => (
                 actions?.status !== 'completed'
-                  ? <Loader variant='circle' />
+                  ? <Loader variant='circle' alignLeft />
                   : <Button
                     small
                     borderOpacity={0.8}

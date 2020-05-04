@@ -9,7 +9,6 @@ import { useFormError } from 'app/hooks/useFormError'
 
 import { isSubmitDisabled } from 'app/helpers/forms'
 
-import SubMenu from 'app/components/core/SubMenu'
 import Input from 'app/components/core/InputHook'
 import Select from 'app/components/core/SelectHook'
 import NumberSelect from 'app/components/core/NumberSelectHook'
@@ -71,13 +70,9 @@ const ProcessesForm = (props) => {
   }, [success])
 
   useEffect(() => { setValue([{ process_count: 1 }]) }, [])
-  const menu = {
-    titles: ['New Background Process'],
-    buttons: []
-  }
+
   return (
     <>
-      <SubMenu menu={menu} />
 
       <FormLayout>
         <form onSubmit={handleSubmit(onSubmit)}>

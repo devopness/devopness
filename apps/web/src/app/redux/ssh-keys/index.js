@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProjects } from 'app/redux/projects'
+import { useParams } from '@reach/router'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
@@ -17,15 +17,15 @@ export {
 // Setup redux hook
 export const useSSHKeys = () => {
   const state = useSelector(state => state.sshKeys) // select duck from store
-  const { openedProject } = useProjects()
+  const { projectId } = useParams()
 
   const { sshKeys } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     setSSHKeys: sshKeys => dispatch(actionCreators.setSSHKeys(sshKeys)),
-    addSSHKeys: data => dispatch(actionCreators.addSSHKeys({ data, projectId: openedProject.id })),
-    fetchSSHKeys: data => dispatch(actionCreators.fetchSSHKeys({ data, projectId: openedProject.id })),
+    addSSHKeys: data => dispatch(actionCreators.addSSHKeys({ data, projectId: projectId })),
+    fetchSSHKeys: data => dispatch(actionCreators.fetchSSHKeys({ data, projectId: projectId })),
     deleteSSHKeys: keyId => dispatch(actionCreators.deleteSSHKeys(keyId)),
     resetSSHKeysError: data => dispatch(actionCreators.resetSSHKeysError({ data })),
     resetSSHKeysSuccess: data => dispatch(actionCreators.resetSSHKeysSuccess({ data })),

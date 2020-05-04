@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 import { useProcesses } from 'app/redux/processes'
 
@@ -23,7 +23,7 @@ const ProcessesTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
 
-  const { processes: { data }, deleteProcess } = useProcesses()
+  const { processes: { data }, deleteProcess, fetchProcessesByProjectId } = useProcesses()
   const processes = useActionsReconciliation(data, 'process')
 
   const handleDialogOpen = (id) => {
@@ -31,6 +31,10 @@ const ProcessesTable = () => {
     setDeleteItem(process)
     setDialogOpen(true)
   }
+
+  useEffect(() => {
+    fetchProcessesByProjectId()
+  }, [])
 
   return (
     processes
@@ -61,7 +65,7 @@ const ProcessesTable = () => {
           <Column columnId='actions' size={2}>
             {(actions, id) => (
               actions?.status !== 'completed'
-                ? <Loader variant='circle' />
+                ? <Loader variant='circle' alignLeft />
                 : <Button
                   small
                   borderOpacity={0.8}
@@ -78,7 +82,7 @@ const ProcessesTable = () => {
         </Table>
 
       </Container>
-      : <Loader variant='circle' />
+      : <Loader variant='circle' alignLeft />
   )
 }
 

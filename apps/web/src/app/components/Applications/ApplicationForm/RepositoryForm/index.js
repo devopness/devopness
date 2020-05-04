@@ -23,7 +23,7 @@ import { Header, SubText } from './styled'
 const ConnectSourceForm = ({ data }) => {
   const { applicationId } = useParams()
   const { openedProject } = useProjects()
-  const { upsertApp } = useApplicationsHook()
+  const { upsertApp, resetApp } = useApplicationsHook()
 
   const {
     register,
@@ -43,6 +43,7 @@ const ConnectSourceForm = ({ data }) => {
     applications,
     resetApplicationsError,
     resetApplicationsSuccess,
+    loading,
   } = useApplications()
 
   const { error, success } = applications
@@ -72,10 +73,10 @@ const ConnectSourceForm = ({ data }) => {
   }, [success])
 
   useEffect(() => {
-    if (applicationId && openedApplication?.id && frameworks?.frameworkOptions) {
+    if (applicationId && frameworks?.frameworkOptions) {
       const selectedLanguage = frameworks.frameworkOptions.find(framework =>
-        framework.value.language === openedApplication.programming_language &&
-        framework.value.framework === openedApplication.framework
+        framework?.value?.language === openedApplication?.programming_language &&
+        framework?.value?.framework === openedApplication?.framework
       )
 
       setValue(
@@ -96,10 +97,13 @@ const ConnectSourceForm = ({ data }) => {
   ])
 
   useEffect(() => {
-    if (frameworks && !frameworks.data && !applications.loading) {
+    resetApp()
+  }, [])
+
+  useEffect(() => {
+    if (!frameworks?.data && !frameworks?.loading) {
       fetchApplicationFrameworks()
     }
-    return () => { }
   }, [])
 
   useEffect(() => {
@@ -108,7 +112,7 @@ const ConnectSourceForm = ({ data }) => {
     }
   }, [watchlanguageAndFramework, frameworks])
 
-  return applications.loading
+  return loading.openedApplication || applications.loading
     ? <Loader />
     : (
 

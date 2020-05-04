@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { navigate, useParams } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { useTasks } from 'app/redux/tasks'
@@ -9,12 +8,9 @@ import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
 
-import SubMenu from 'app/components/core/SubMenu'
 import Card from 'app/components/core/Card'
 import DeploymentsTable from './DeploymentsTable'
 import DeploymentsZeroSate from './DeploymentsNoState'
-
-import Edit from 'app/components/core/icons/Edit'
 
 import {
   ComponentContainer,
@@ -29,7 +25,6 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
-  const { projectId } = useParams()
   const { tasks } = useTasks()
   const { servers, setServers } = useServers()
   const { network } = useNetwork()
@@ -132,20 +127,6 @@ const ProjectSummary = () => {
       fetchApplications(openedProject.id)
   }, [openedProject.id])
 
-  const menu = {
-    titles: [
-      'Summary'
-    ],
-    buttons: [
-      {
-        label: 'Edit Project',
-        icon: <Edit />,
-        variant: 'borderless',
-        onClick: () => navigate('edit/')
-
-      }
-    ]
-  }
   useEffect(() => {
     const debouncer = setTimeout(() => {
       setIsLoading(loading.project)
@@ -160,21 +141,8 @@ const ProjectSummary = () => {
     }
   }, [])
 
-  useEffect(() => {
-    if (
-      openedProject?.id &&
-      openedProject?.id === parseInt(projectId) &&
-      !loading?.project &&
-      !servers?.loading &&
-      servers.data.length < 1
-    ) {
-      navigate('servers/new/')
-    }
-  }, [servers])
-
   return (
     <ComponentContainer>
-      <SubMenu menu={menu} />
       <Section>
         <GridContainer>
           {
@@ -195,9 +163,9 @@ const ProjectSummary = () => {
 
         <TableContainer>
           <Table>
-            <DeploymentsTable data={projectDeployments.data} />
+            <DeploymentsTable data={!isLoading && !projectDeployments.loading && projectDeployments.data} />
             {
-              zeroState &&
+              (zeroState || isLoading) &&
               <ZeroStateContainer>
 
                 <DeploymentsZeroSate />

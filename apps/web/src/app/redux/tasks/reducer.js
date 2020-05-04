@@ -68,10 +68,6 @@ export default (state = initialState, action) => {
       return {
         tasks: {
           ...state.tasks,
-          data: [
-            ...state.tasks.data,
-            action.payload,
-          ],
           loading: false,
           success: 'Adding new task, please wait',
         }

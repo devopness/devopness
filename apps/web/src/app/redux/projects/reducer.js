@@ -37,8 +37,17 @@ export const initialState = {
     projectApplication: false,
     project: false,
   },
+  success: {
+    project: false,
+  },
   errorResponse: null,
   successResponse: null,
+}
+
+const parseProjectIdfromURL = () => {
+  const locationList = window.location.href.split('/')
+  const projectsIndex = locationList.indexOf('projects')
+  return locationList[projectsIndex + 1]
 }
 
 const upsertListItem = (item, state) => {
@@ -87,7 +96,12 @@ export default (state = initialState, action) => {
           ...state.loading,
           project: true
         },
+        success: {
+          ...state.success,
+          project: false,
+        },
       }
+
     case FETCH_PROJECT_ERROR:
       return {
         ...state,
@@ -96,15 +110,30 @@ export default (state = initialState, action) => {
           project: false,
         }
       }
+
     case FETCH_PROJECT_DONE:
+      const projectId = parseProjectIdfromURL()
+      if (action?.payload?.id === parseInt(projectId)) {
+        return {
+          ...state,
+          openedProject: action.payload,
+          imageCache: checkImageUpload(action.payload, state.openedProject),
+          loading: {
+            ...state.loading,
+            project: false,
+          },
+          success: {
+            ...state.success,
+            project: true,
+          },
+        }
+      }
       return {
         ...state,
-        openedProject: action.payload,
-        imageCache: checkImageUpload(action.payload, state.openedProject),
-        loading: {
-          ...state.loading,
-          project: false,
-        }
+        success: {
+          ...state.success,
+          project: false
+        },
       }
 
     case FETCH_PROJECTS_LIST_DONE:

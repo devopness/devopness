@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
@@ -23,7 +23,7 @@ const DeploymentWrapper = ({ children, components }) => {
 
   const Components = components
 
-  useMemo(() => {
+  useEffect(() => {
     if (params?.deployId && openedDeployment?.data?.id && parseInt(params.deployId) !== openedDeployment.data.id) {
       resetOpenedDeployment()
     }

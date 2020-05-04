@@ -11,7 +11,7 @@ export const initialState = {
     data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   },
   openedApplication: null,
   loading: {
@@ -23,6 +23,9 @@ export const initialState = {
   frameworks: {
     data: null,
     frameworkOptions: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
@@ -52,13 +55,21 @@ export default (state = initialState, action) => {
     case actions.UPSERT_APPLICATION:
     case actions.FETCH_APPLICATIONS:
     case actions.DELETE_APPLICATION:
-    case actions.FETCH_APPLICATION_FRAMEWORKS:
       return {
         ...state,
         applications: {
           ...state.applications,
           loading: true,
-        },
+        }
+      }
+
+    case actions.FETCH_APPLICATION_FRAMEWORKS:
+      return {
+        ...state,
+        frameworks: {
+          ...state.frameworks,
+          loading: true,
+        }
       }
 
     case actions.FETCH_APPLICATION:
@@ -102,13 +113,22 @@ export default (state = initialState, action) => {
     case actions.UPSERT_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
     case actions.DELETE_APPLICATION_ERROR:
-    case actions.FETCH_APPLICATION_FRAMEWORKS_ERROR:
       return {
         ...state,
         applications: {
           ...state.applications,
-          error: action.payload,
           loading: false,
+          error: action.payload
+        },
+      }
+
+    case actions.FETCH_APPLICATION_FRAMEWORKS_ERROR:
+      return {
+        ...state,
+        frameworks: {
+          ...state.frameworks,
+          loading: false,
+          error: action.payload
         },
       }
 
@@ -125,14 +145,11 @@ export default (state = initialState, action) => {
     case actions.FETCH_APPLICATION_FRAMEWORKS_DONE:
       return {
         ...state,
-        applications: {
-          ...state.applications,
-          loading: false,
-        },
         frameworks: {
           ...state.frameworks,
           data: action.payload,
           frameworkOptions: setApplicationsFormFrameworkOptions(action.payload),
+          loading: false,
         }
       }
 
@@ -154,12 +171,10 @@ export default (state = initialState, action) => {
         ...state,
         applications: {
           ...state.applications,
-          data: [
-            ...state.applications.data,
-            action.payload || null,
-          ],
           loading: false,
-          success: 'Adding new application, please wait',
+          success: action?.payload?.id
+            ? 'New application created successfully'
+            : `Application's general settings updated`,
         },
       }
 

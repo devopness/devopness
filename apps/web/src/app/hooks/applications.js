@@ -4,11 +4,11 @@ import { useApplications } from 'app/redux/applications'
 import { useProjects } from 'app/redux/projects'
 
 export const useApplicationsHook = () => {
-  const { openedApplication, upsertApplication } = useApplications()
+  const { openedApplication, upsertApplication, resetOpenedApplication } = useApplications()
 
   const { openedProject } = useProjects()
-  const { openedProvider } = useProviders()
-  const { openedRepository } = useRepositories()
+  const { openedProvider, resetOpenedProvider } = useProviders()
+  const { openedRepository, resetOpenedRepository } = useRepositories()
 
   const upsertApp = (data) => {
     const { language, framework, deploymentSettings } = data.languageAndFramework.value
@@ -35,15 +35,22 @@ export const useApplicationsHook = () => {
         'public_directory': data?.publicDirectory,
         'root_directory': data?.root_directory,
         'source_provider_id': openedProvider?.id,
-        'repository': openedRepository?.full_name,
+        'repository': openedRepository?.data?.full_name,
         'entrypoint': data?.entrypoint,
         'deployment_settings': deploymentSettings,
       }
       upsertApplication(newApplicationData)
     }
   }
+  const resetApp = () => {
+    if (location.pathname.includes('new') && openedProvider) {
+      openedApplication && resetOpenedApplication()
+      openedRepository?.data && resetOpenedRepository()
+      openedProvider && resetOpenedProvider()
+    }
+  }
   return (
-    { upsertApp }
+    { upsertApp, resetApp }
   )
 }
 
