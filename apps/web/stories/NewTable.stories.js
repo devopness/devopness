@@ -55,5 +55,5 @@ const rows = [
 ]
 
 export const Default = () => (
-  <Table headers={headers} rows={rows} />
+  <Table headers={headers} data={rows} />
 )
