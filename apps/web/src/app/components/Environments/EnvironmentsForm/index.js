@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { useForm, Controller } from 'react-hook-form'
 import { navigate } from '@reach/router'
+import { getColor } from 'app/helpers/theme'
 
 import { useFormError } from 'app/hooks/useFormError'
 
@@ -17,9 +18,11 @@ import {
   SubText,
   ControlContainer,
   Button,
+  BubbleLoaders,
 } from './styled'
 
 const EnvironmentForm = (props) => {
+  const [createLoading, setCreateLoading] = useState(false)
   const { openedProject } = useProjects()
   const {
     register,
@@ -63,6 +66,7 @@ const EnvironmentForm = (props) => {
       'name': name,
       'type': type.value,
     })
+    setCreateLoading(true)
   }
 
   const onCancel = (event) => {
@@ -75,6 +79,7 @@ const EnvironmentForm = (props) => {
       navigate(`/projects/${openedProject.id}/environments/`)
       fetchEnvironmentsByProjectId()
     }
+    setCreateLoading(false)
   }, [error, success])
 
   return (
@@ -110,6 +115,7 @@ const EnvironmentForm = (props) => {
 
           <ControlContainer>
             <Button
+              createLoading={createLoading}
               onClick={onCancel}
               borderOpacity={0.8}
               color={'primary'}
@@ -119,13 +125,15 @@ const EnvironmentForm = (props) => {
               CANCEL
             </Button>
             <Button
+              createLoading={createLoading}
               type='submit'
               borderOpacity={0.8}
               color={'white'}
               background={'primary'}
               variant={'outlined'}
             >
-              CREATE
+              { createLoading ? 'CREATING' : 'CREATE' }
+              { createLoading && <BubbleLoaders color={getColor('secondaryVariant')} size={3} />}
             </Button>
           </ControlContainer>
         </form>
