@@ -4,11 +4,12 @@ import { useTasks } from 'app/redux/tasks'
 
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
+import Button from 'app/components/core/Button'
 import { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
-import { Table, Button, Container } from './styled'
+import { Table, Container } from './styled'
 
 const columns = [
   { id: 'pattern_human_readable', name: 'Frequency' },
@@ -62,11 +63,10 @@ const TaskTable = () => {
                 ? <Loader variant='circle' alignLeft />
                 : <Button
                   small
-                  borderOpacity={0.8}
-                  key={id}
-                  color={'error'}
-                  background={'white'}
-                  variant={'outlined'}
+                  variant='outlined'
+                  color='error'
+                  background='white'
+                  borderOpacity='0.8'
                   onClick={() => handleDialogOpen(id)}
                 >
                   Delete

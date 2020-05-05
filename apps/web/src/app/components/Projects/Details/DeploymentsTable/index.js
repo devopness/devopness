@@ -3,10 +3,10 @@ import moment from 'moment'
 
 import { useDeployments } from 'app/redux/deployments'
 
+import Button from 'app/components/core/Button'
+
 import {
   Container,
-  StatusButton,
-  Button,
   Text,
   Table,
   Column,
@@ -41,10 +41,18 @@ const DeploymentsTable = (props) => {
 
   const statusButton = (itemId) => {
     const status = getItemById(itemId).status
+
     return (
-      <StatusButton small>
+      <Button
+        medium
+        background={
+          status === 'completed'
+            ? 'success'
+            : 'error'
+        }
+      >
         {status.toUpperCase()}
-      </StatusButton>
+      </Button>
     )
   }
 
@@ -104,10 +112,14 @@ const DeploymentsTable = (props) => {
         <Column columnId='actions' size={2}>
           {(value, id) => (
             <ActionsContainer>
-              <Button small color='primary' background='white'>
+              <Button
+                medium
+                variant='text'
+                color='primary'
+              >
                 Re-Deploy
               </Button>
-              <Button small>
+              <Button medium>
                 Logs
               </Button>
             </ActionsContainer>
