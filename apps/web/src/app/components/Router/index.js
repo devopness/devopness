@@ -21,6 +21,7 @@ import Onboarding from 'app/pages/Onboarding'
 import Profile from 'app/pages/Profile'
 import Applications from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
+import Environments from 'app/pages/Environments'
 import Servers from 'app/pages/Servers'
 import Projects from 'app/pages/Projects'
 import Processes from 'app/pages/Processes'
@@ -93,6 +94,13 @@ const Router = () => {
                   <ProjectsWrapper path='/' components={Projects.Details} />
                   <ProjectsWrapper path='edit' components={Projects.Edit} />
                   <Page404 default />
+
+                  <BaseWrapper path='environments'>
+                    <ProjectsWrapper path='/' components={Environments.Summary} />
+                    <ProjectsWrapper path='new' components={Environments.New} />
+                    <ProjectsWrapper path='new/:environmentId' components={Environments.New} />
+                    <Page404 default />
+                  </BaseWrapper>
 
                   <BaseWrapper path='servers'>
                     <ProjectsWrapper path='/' components={Servers.Summary} />

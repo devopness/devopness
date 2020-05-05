@@ -9,6 +9,7 @@ import { useNetwork } from 'app/redux/network'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProjects } from 'app/redux/projects'
 import { useProcesses } from 'app/redux/processes'
+import { useEnvironments } from 'app/redux/environments'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 
@@ -41,6 +42,7 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setSSHKeys } = useSSHKeys()
   const { setNetworkRules } = useNetwork()
   const { fetchDeploymentsByProjectId, resetProjectDeployments } = useDeployments()
+  const { setEnvironments } = useEnvironments()
   const { setServers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
@@ -61,6 +63,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject.applications && setApplications(openedProject.applications)
           openedProject.processes && setProcesses(openedProject.processes)
           openedProject.tasks && setTasks(openedProject.tasks)
+          openedProject.environments && setEnvironments(openedProject.environments)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
           href.match('projects/[0-9]+/$') &&

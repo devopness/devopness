@@ -31,6 +31,7 @@ Button.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.string.isRequired,
     PropTypes.object.isRequired,
+    PropTypes.node,
   ]).isRequired,
   variant: PropTypes.oneOf(Object.keys(variants)),
 }

@@ -14,6 +14,8 @@ const DeleteDialog = ({
   handleClose,
   item,
   label,
+  hearderTitle,
+  labelFormDelete
 }) => {
   const data = [item]
 
@@ -40,7 +42,7 @@ const DeleteDialog = ({
       title='Delete'
     >
       <Container>
-        <Header>Are you sure?</Header>
+        <Header>{hearderTitle || 'Are you sure?'}</Header>
         <SubText>{label}</SubText>
 
         <TableContainer>
@@ -60,6 +62,7 @@ const DeleteDialog = ({
         <Form
           onDelete={handleDelete}
           handleClose={handleClose}
+          labelDelete={labelFormDelete}
         />
       </Container>
     </Dialog>
@@ -72,5 +75,7 @@ DeleteDialog.propTypes = {
   onDelete: PropTypes.func.isRequired,
   item: PropTypes.object.isRequired,
   label: PropTypes.string.isRequired,
+  hearderTitle: PropTypes.string,
+  labelFormDelete: PropTypes.string
 }
 export default DeleteDialog

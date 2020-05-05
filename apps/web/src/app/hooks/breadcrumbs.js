@@ -156,7 +156,18 @@ const breadCrumbs = () => {
           }
         }
       }
-
+      if (location.pathname.includes('environments')) {
+        breadCrumbsList.push({
+          label: 'Environments',
+          link: `/projects/${openedProject?.id}/environments/`,
+        })
+        if (location.pathname.includes('new')) {
+          breadCrumbsList.push({
+            label: 'Environments setup',
+            link: `/projects/${openedProject?.id}/environments/new`,
+          })
+        }
+      }
       setPathList(breadCrumbsList)
     }, 200)
     return () => { clearTimeout(debouncer) }

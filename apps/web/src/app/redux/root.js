@@ -9,6 +9,7 @@ import { combineEpics } from 'redux-observable'
 
 import * as auth from './auth'
 import * as projects from './projects'
+import * as environments from './environments'
 import * as servers from './servers'
 import * as profile from './profile'
 import * as sshKeys from './ssh-keys'
@@ -31,6 +32,7 @@ export const initialState = {
   repositories: repositories.initialState,
   providers: providers.initialState,
   projects: projects.initialState,
+  environments: environments.initialState,
   servers: servers.initialState,
   profile: profile.initialState,
   sshKeys: sshKeys.initialState,
@@ -50,6 +52,7 @@ const combinedReducer = combineReducers({
   repositories: repositories.reducer,
   providers: providers.reducer,
   projects: projects.reducer,
+  environments: environments.reducer,
   servers: servers.reducer,
   profile: profile.reducer,
   sshKeys: sshKeys.reducer,
@@ -74,6 +77,7 @@ export const rootEpic = combineEpics(
   repositories.epics,
   auth.epics,
   projects.epics,
+  environments.epics,
   servers.epics,
   profile.epics,
   sshKeys.epics,

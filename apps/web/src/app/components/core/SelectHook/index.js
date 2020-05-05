@@ -11,7 +11,7 @@ const DropdownIndicator = props => (
   </components.DropdownIndicator>
 )
 
-const Select = ({ label, className, error, options, ...restProps }) => (
+const Select = ({ label, className, error, options, placeholder, ...restProps }) => (
   <Container>
     {label && <Label>{label}</Label>}
 
@@ -19,6 +19,7 @@ const Select = ({ label, className, error, options, ...restProps }) => (
       classNamePrefix='devopness'
       className={className}
       options={options}
+      placeholder={placeholder}
       components={{ DropdownIndicator }}
       hasError={Boolean(error)}
       {...restProps}
@@ -38,6 +39,7 @@ Select.propTypes = {
   className: PropTypes.string,
   label: PropTypes.string,
   error: PropTypes.object,
+  placeholder: PropTypes.string,
 }
 
 export default Select
