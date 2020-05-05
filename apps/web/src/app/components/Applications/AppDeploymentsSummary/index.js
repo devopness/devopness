@@ -8,13 +8,12 @@ import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import TableLayout from 'app/components/core/TableLayout'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
+import Table, { Column } from 'app/components/core/Table'
 
 import {
   StatusButton,
   Button,
   Text,
-  Table,
-  Column,
   ActionsContainer,
 } from './styled'
 

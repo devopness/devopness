@@ -7,11 +7,11 @@ import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import Loader from 'app/components/core/Loader'
-import { Column } from 'app/components/core/Table'
+import Table, { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 import SSHKeysTableNoValue from 'app/components/core/ZeroState'
 
-import { Table, Button, Container } from './styled'
+import { Button, Container } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name key' },

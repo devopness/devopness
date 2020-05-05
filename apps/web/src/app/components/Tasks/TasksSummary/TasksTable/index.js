@@ -4,11 +4,11 @@ import { useTasks } from 'app/redux/tasks'
 
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
-import { Column } from 'app/components/core/Table'
+import Table, { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
-import { Table, Button, Container } from './styled'
+import { Button, Container } from './styled'
 
 const columns = [
   { id: 'pattern_human_readable', name: 'Frequency' },

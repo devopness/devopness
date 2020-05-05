@@ -10,10 +10,9 @@ import { useProviders } from 'app/redux/providers'
 import TableLayout from 'app/components/core/TableLayout'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
+import Table, { Column } from 'app/components/core/Table'
 
 import {
-  Table,
-  Column,
   Text,
   Button,
   ActionsControl,

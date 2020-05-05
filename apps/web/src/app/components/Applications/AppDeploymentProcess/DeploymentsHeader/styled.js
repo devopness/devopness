@@ -39,6 +39,8 @@ export const ContainerGrid = styled(Grid)`
   background-color: ${props => getColor(props.background)}; 
   position: relative;
   border-radius:10px 10px 0px 0px;
+  box-sizing:border-box;
+  transform:translateY(2px);
 `
 
 export const LeftHeader = styled.div`
