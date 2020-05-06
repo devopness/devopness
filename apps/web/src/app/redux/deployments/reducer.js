@@ -133,7 +133,7 @@ export default (state = initialState, action) => {
         ...state,
         appDeployments: {
           ...state.appDeployments,
-          success: 'Application created with success ! ',
+          success: 'Deployment process initialized',
           loading: false,
         }
       }
