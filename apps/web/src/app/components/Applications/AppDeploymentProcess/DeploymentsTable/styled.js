@@ -15,6 +15,12 @@ export const Image = styled.img`
   margin-bottom: 1em;
 `
 
+export const Table = styled(CoreTable)`
+  &&&{
+    border-radius: 1px;
+  }
+`
+
 export const Text = styled(CoreText)`
   &&& {
     font-size: 0.9rem;
@@ -35,14 +41,4 @@ export const Button = styled(CoreButton)`
 
 export const StatusButton = styled(Button)`
   margin-right: 10px;
-`
-
-export const Table = styled(CoreTable)`
-  padding:25px;
-  background-color:${props => getColor(props.headerColor)};
-  &&& {  
-    height: 63px;
-    max-height: 63px;
-    box-sizing:border-box;
-  }
 `

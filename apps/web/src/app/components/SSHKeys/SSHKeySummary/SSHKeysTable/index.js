@@ -8,11 +8,11 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import Button from 'app/components/core/Button'
 import Loader from 'app/components/core/Loader'
-import { Column } from 'app/components/core/Table'
+import Table, { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 import SSHKeysTableNoValue from 'app/components/core/ZeroState'
 
-import { Table, Container } from './styled'
+import { Container } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name key' },

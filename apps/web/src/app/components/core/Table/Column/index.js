@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import range from 'lodash/range'
 import isFunction from 'lodash/isFunction'
-
+import Text from 'app/components/core/Text'
 import { TableCell, MAX_COLUMNS } from './styled'
 
 const Column = ({
@@ -19,7 +19,16 @@ const Column = ({
     >
       {isFunction(children)
         ? children(value, itemId)
-        : children}
+        : (
+          <Text
+            small
+            variant='span'
+            color='secondVariant'
+          >
+            children
+          </Text>
+        )
+      }
     </TableCell>
   )
 }

@@ -2,14 +2,13 @@ import React from 'react'
 import moment from 'moment'
 
 import { useDeployments } from 'app/redux/deployments'
+import Table, { Column } from 'app/components/core/Table'
 
 import Button from 'app/components/core/Button'
 
 import {
   Container,
   Text,
-  Table,
-  Column,
   ActionsContainer,
 } from './styled'
 

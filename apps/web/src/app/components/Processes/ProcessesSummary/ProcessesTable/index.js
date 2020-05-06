@@ -4,12 +4,11 @@ import { useProcesses } from 'app/redux/processes'
 
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
-import Button from 'app/components/core/Button'
-import { Column } from 'app/components/core/Table'
+import Table, { Column } from 'app/components/core/Table'
 import Loader from 'app/components/core/Loader'
 import DeleteDialog from 'app/components/core/DeleteDialog'
-
-import { Table, Container } from './styled'
+import Button from 'app/components/core/Button'
+import { Container } from './styled'
 
 const columns = [
   { id: 'command', name: 'Command' },

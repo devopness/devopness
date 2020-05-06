@@ -10,11 +10,10 @@ import Button from 'app/components/core/Button'
 import Loader from 'app/components/core/Loader'
 import TableLayout from 'app/components/core/TableLayout'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
+import Table, { Column } from 'app/components/core/Table'
 
 import {
   Text,
-  Table,
-  Column,
   ActionsContainer,
 } from './styled'
 

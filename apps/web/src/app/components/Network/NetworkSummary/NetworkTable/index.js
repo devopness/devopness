@@ -6,10 +6,10 @@ import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import Button from 'app/components/core/Button'
 import Loader from 'app/components/core/Loader'
-import { Column } from 'app/components/core/Table'
+import Table, { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
-import { Table, Container } from './styled'
+import { Container } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name' },
