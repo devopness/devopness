@@ -32,7 +32,6 @@ const Form = (props) => {
     successResponse,
     setRequestSuccess,
     setRequestErrors,
-    errorResponse,
   } = useProjects()
 
   const resetProjectErrors = () => { setRequestErrors(null) }
@@ -45,7 +44,7 @@ const Form = (props) => {
     setError,
   } = useForm()
 
-  useFormError(errorResponse, setError, resetProjectErrors)
+  useFormError(props.errorResponse, setError, resetProjectErrors)
 
   const addData = newData => {
     changeCurrentProject({
@@ -160,6 +159,7 @@ Form.propTypes = {
   nextStep: PropTypes.func.isRequired,
   className: PropTypes.string,
   data: PropTypes.object,
+  errorResponse: PropTypes.object,
 }
 
 export default Form

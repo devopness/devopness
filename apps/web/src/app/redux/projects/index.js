@@ -26,7 +26,7 @@ export {
 // Setup redux hook
 export const useProjects = () => {
   const state = useSelector(state => state.projects) // select duck from store
-  const { errorResponse } = state
+  const { errors: { fetchProjectsList: fetchProjectsListerrors } } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
@@ -43,7 +43,7 @@ export const useProjects = () => {
     resetProjects: () => dispatch(resetProjects()),
   }
 
-  useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
+  useNotificationWithEffect(() => actions.setRequestErrors(null), fetchProjectsListerrors)
 
   return {
     ...state,
