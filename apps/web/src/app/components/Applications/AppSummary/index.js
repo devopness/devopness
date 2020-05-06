@@ -47,6 +47,7 @@ const AppSummary = (props) => {
     deleteApplication,
     fetchApplications,
     selectApplication,
+    resetApplications,
   } = useApplications()
 
   const data = applications && applications.data
@@ -61,7 +62,8 @@ const AppSummary = (props) => {
     setDeleteDialog(false)
   }
 
-  const ondDelete = () => {
+  const onDelete = () => {
+    resetApplications()
     deleteApplication(item.id)
   }
 
@@ -109,7 +111,7 @@ const AppSummary = (props) => {
         isOpen={deleteDialogOpen}
         label='You are about to delete this application.'
         item={item}
-        onDelete={ondDelete}
+        onDelete={onDelete}
         handleClose={closeDeleteDialog}
       />
 
