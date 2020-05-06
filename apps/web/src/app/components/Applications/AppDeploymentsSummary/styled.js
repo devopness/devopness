@@ -1,7 +1,6 @@
 import styled from 'styled-components'
-import CoreText from 'app/components/core/Text'
-import CoreButton from 'app/components/core/Button'
 
+import CoreText from 'app/components/core/Text'
 import { getColor } from 'app/helpers/theme'
 
 export const Container = styled.div`
@@ -13,8 +12,8 @@ export const Container = styled.div`
 `
 export const ActionsContainer = styled.div`
   display: grid;
-  grid-template-columns:1fr 1fr;
-  grid-gap:1em;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1em;
 `
 
 export const Image = styled.img`
@@ -26,21 +25,4 @@ export const Text = styled(CoreText)`
     font-size: 0.9rem;
     color: ${props => getColor(props.highlight ? 'white' : props.color || 'secondary')};
   }
-`
-
-export const Button = styled(CoreButton)`
-  min-width: unset;
-  width: 100px;
-  height: 24px;
-  padding: 0;
-
-  &:hover, &:focus {
-    background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
-    color: ${getColor('white')}
-  }
-`
-
-export const StatusButton = styled(Button)`
-  margin-right: 10px;
-  padding: 0;
 `

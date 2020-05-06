@@ -1,17 +1,17 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import ContainedButton from './ContainedButton'
-import TextButton from './TextButton'
-import OutlinedButton from './OutlinedButton'
-import IconButton from './IconButton'
+import Contained from './Contained'
+import Text from './Text'
+import Outlined from './Outlined'
+import Icon from './Icon'
 import Borderless from './Borderless'
 
 const variants = {
-  contained: ContainedButton,
-  outlined: OutlinedButton,
-  text: TextButton,
-  icon: IconButton,
+  contained: Contained,
+  outlined: Outlined,
+  text: Text,
+  icon: Icon,
   borderless: Borderless,
 }
 

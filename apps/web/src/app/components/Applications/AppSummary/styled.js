@@ -1,6 +1,5 @@
 import styled from 'styled-components'
 import CoreText from 'app/components/core/Text'
-import CoreButton from 'app/components/core/Button'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -20,17 +19,6 @@ export const Container = styled.div`
 
 export const Image = styled.img`
   margin-bottom: 1em;
-`
-
-export const Button = styled(CoreButton)`
-  &:hover, &:focus {
-    background-color: ${props => getColor(props.color)};
-    color: ${getColor('white')};
-  }
-  &&&{
-    min-width:50px;
-    padding:0px;
-  }
 `
 
 export const ActionsControl = styled.div`

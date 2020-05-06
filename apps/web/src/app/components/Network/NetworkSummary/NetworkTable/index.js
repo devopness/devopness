@@ -4,11 +4,12 @@ import { useNetwork } from 'app/redux/network'
 
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
+import Button from 'app/components/core/Button'
 import Loader from 'app/components/core/Loader'
 import Table, { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
-import { Button, Container } from './styled'
+import { Container } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name' },
@@ -64,11 +65,10 @@ const NetworkRulesTable = () => {
                 ? <Loader variant='circle' alignLeft />
                 : <Button
                   small
-                  borderOpacity={0.8}
-                  key={id}
-                  color={'error'}
-                  background={'white'}
-                  variant={'outlined'}
+                  variant='outlined'
+                  color='error'
+                  background='white'
+                  borderOpacity='0.8'
                   onClick={() => handleDialogOpen(id)}
                 >
                   Delete
