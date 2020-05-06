@@ -1,8 +1,8 @@
 import React from 'react'
-import EnvironmentsForm from 'app/components/Environments/EnvironmentsForm'
+import New from 'app/components/Environments/New'
 const NewEnvironment = () => {
   return (
-    <EnvironmentsForm />
+    <New />
   )
 }
 
