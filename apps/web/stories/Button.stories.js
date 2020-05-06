@@ -54,6 +54,39 @@ export const Contained = () => (
       small={boolean('Small', false)}
       onClick={action('clicked')}
       opacity={number('opacity', 1, options)}
+      background='error'
+    >
+      Default
+    </Button>
+
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+      background='success'
+    >
+      Default
+    </Button>
+
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+      background='running'
+    >
+      Default
+    </Button>
+
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
     >
       Default
     </Button>
@@ -71,6 +104,7 @@ export const Contained = () => (
     >
       Small
     </Button>
+
   </Container>
 )
 
