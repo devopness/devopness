@@ -167,6 +167,12 @@ const breadCrumbs = () => {
             link: `/projects/${openedProject?.id}/environments/new`,
           })
         }
+        if (location.pathname.includes('edit')) {
+          breadCrumbsList.push({
+            label: 'Environment setup',
+            link: '',
+          })
+        }
       }
       setPathList(breadCrumbsList)
     }, 200)
