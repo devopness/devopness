@@ -16,7 +16,9 @@ export const Image = styled.img`
 `
 
 export const Table = styled(CoreTable)`
-  border-radius:1px !important;
+  &&&{
+    border-radius: 1px;
+  }
 `
 
 export const Text = styled(CoreText)`

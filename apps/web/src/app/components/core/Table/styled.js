@@ -9,6 +9,7 @@ const borderStyles = css`
 export const Table = styled.table`
   width: 100%;
   border-spacing: 0;
+
   &&& {
     font-family: ${getFont('robotoDefault')};
     color: ${getColor('secondary')};
@@ -41,19 +42,18 @@ export const TableHeaderRow = styled(TableRow)`
 export const TableHeaderCell = styled.td`
   vertical-align: bottom;
   border-top: 1px solid ${getColor('stroke')};
-  padding:25px;
-  background-color:${props => getColor(props.headerColor)};
+  padding: 25px;
+  background-color: ${({ headerColor }) => getColor(headerColor)};
 
-    &:first-child{
-    text-align: left;
-    border-left: 1px solid ${props => props.headerColor
-    ? getColor(props.headerColor)
-    : getColor('stroke')};
-    border-radius: 10px 0px 0px  0px;
+    &:first-child {
+      text-align: left;
+      border-left: 1px solid ${({ headerColor }) => getColor(headerColor || 'stroke')};
+      border-radius: 10px 0px 0px  0px;
   }
-  &:last-child{
-    border-right: 1px solid ${props => props.headerColor
-    ? getColor(props.headerColor)
+
+  &:last-child {
+    border-right: 1px solid ${({ headerColor }) => headerColor
+    ? getColor(headerColor)
     : getColor('stroke')};
     border-radius: 0px 10px 0px  0px;
   } 

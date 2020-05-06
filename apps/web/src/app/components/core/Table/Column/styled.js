@@ -16,11 +16,12 @@ export const TableCell = styled.td`
     font-size: 13px;
     font-family:${getFont('robotoDefault')}
   }
+  
   &:first-child{
     border-left: 1px solid ${getColor('stroke')};
   }
+
   &:last-child{
     border-right: 1px solid ${getColor('stroke')};
-
   }
 `
