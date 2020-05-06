@@ -66,6 +66,6 @@ export const Image = styled.img`
 
 export const ActionsControl = styled.div`
   display:grid;
-  grid-template-columns: repeat( auto-fit, minmax(50px, 1fr) );
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
   grid-gap: 1rem;
 `
