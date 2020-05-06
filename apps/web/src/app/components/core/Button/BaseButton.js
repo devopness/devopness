@@ -16,11 +16,11 @@ const Button = styled.button`
   cursor: pointer;
 
   ${({ small }) => small && `
-    min-width: unset;
-    width: 80px;
+    min-width: 60px;
+    max-width: 80px;
     height: 28px;
     font-size: 12px;
-    padding: 0 15px;
+    padding: 0;
   `}
 
   ${({ medium }) => medium && `
