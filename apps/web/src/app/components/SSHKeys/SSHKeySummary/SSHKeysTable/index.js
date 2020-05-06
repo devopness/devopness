@@ -6,12 +6,13 @@ import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
+import Button from 'app/components/core/Button'
 import Loader from 'app/components/core/Loader'
 import { Column } from 'app/components/core/Table'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 import SSHKeysTableNoValue from 'app/components/core/ZeroState'
 
-import { Table, Button, Container } from './styled'
+import { Table, Container } from './styled'
 
 const columns = [
   { id: 'name', name: 'Name key' },
@@ -67,11 +68,10 @@ const SSHKeysTable = () => {
                   ? <Loader variant='circle' alignLeft />
                   : <Button
                     small
-                    borderOpacity={0.8}
-                    key={id}
-                    color={'error'}
-                    background={'white'}
-                    variant={'outlined'}
+                    variant='outlined'
+                    color='error'
+                    background='white'
+                    borderOpacity='0.8'
                     onClick={() => handleDialogOpen(id)}
                   >
                     Delete

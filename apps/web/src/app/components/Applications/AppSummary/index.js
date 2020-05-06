@@ -7,6 +7,7 @@ import { useDeployments } from 'app/redux/deployments'
 import { useRepositories } from 'app/redux/repositories'
 import { useProviders } from 'app/redux/providers'
 
+import Button from 'app/components/core/Button'
 import TableLayout from 'app/components/core/TableLayout'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
@@ -15,7 +16,6 @@ import {
   Table,
   Column,
   Text,
-  Button,
   ActionsControl,
 } from './styled'
 
@@ -180,10 +180,10 @@ const AppSummary = (props) => {
               >
                 <Button
                   small
-                  borderOpacity={0.8}
-                  variant={'outlined'}
+                  variant='outlined'
                   color='error'
-                  background={'white'}
+                  background='white'
+                  borderOpacity='0.8'
                   onClick={() => openDeleteDialog(id)}
                 >
                   Delete
@@ -191,10 +191,10 @@ const AppSummary = (props) => {
 
                 <Button
                   small
-                  borderOpacity={0.8}
-                  background={'white'}
-                  variant={'outlined'}
+                  variant='outlined'
                   color='primary'
+                  background='white'
+                  borderOpacity='0.8'
                   onClick={() => navigate(`${id}/`)}
                 >
                   Details
@@ -202,7 +202,7 @@ const AppSummary = (props) => {
 
                 <Button
                   small
-                  borderOpacity={0.8}
+                  borderOpacity='0.8'
                   onClick={() => openDeployDialog(id)}
                 >
                   Deploy

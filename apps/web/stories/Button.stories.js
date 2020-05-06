@@ -1,6 +1,7 @@
 import React from 'react'
+import styled from 'styled-components'
 import { action } from '@storybook/addon-actions'
-import { withKnobs, text, boolean, number } from '@storybook/addon-knobs'
+import { withKnobs, boolean, number } from '@storybook/addon-knobs'
 
 import Button from 'app/components/core/Button'
 import Copy from 'app/components/core/icons/Copy'
@@ -30,62 +31,225 @@ const options = {
   step: 0.1,
 }
 
-export const Common = () => (
-  <Button
-    disabled={boolean('Disabled', false)}
-    small={boolean('Small', false)}
-    onClick={action('clicked')}
-    opacity={number('opacity', 1, options)}
-  >
-    {text('Label', 'Common Button')}
-  </Button>
+const Section = styled.div`
+  display: flex;
+  justify-content: center;
+`
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  button {
+    margin: 20px 0;
+  }
+`
+
+export const Contained = () => (
+  <Container>
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+      background='error'
+    >
+      Default
+    </Button>
+
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+      background='success'
+    >
+      Default
+    </Button>
+
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+      background='running'
+    >
+      Default
+    </Button>
+
+    <Button
+      variant='contained'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+    >
+      Default
+    </Button>
+
+    <Button
+      medium
+      variant='contained'
+    >
+      Medium
+    </Button>
+
+    <Button
+      small
+      variant='contained'
+    >
+      Small
+    </Button>
+
+  </Container>
 )
 
 export const Borderless = () => (
-  <Button
-    variant='borderless'
-    disabled={boolean('Disabled', false)}
-    small={boolean('Small', false)}
-    onClick={action('clicked')}
-    opacity={number('opacity', 1, options)}
-  >
-    {text('Label', 'Borderless Button')}
-  </Button>
+  <Section>
+    <Container>
+      <Button
+        variant='borderless'
+        disabled={boolean('Disabled', false)}
+        small={boolean('Small', false)}
+        onClick={action('clicked')}
+        opacity={number('opacity', 1, options)}
+      >
+        Default
+      </Button>
+
+      <Button
+        medium
+        variant='borderless'
+      >
+        Medium
+      </Button>
+
+      <Button
+        small
+        variant='borderless'
+      >
+        Small
+      </Button>
+    </Container>
+
+    <Container>
+      <Button
+        variant='borderless'
+        disabled={boolean('Disabled', false)}
+        small={boolean('Small', false)}
+        icon={<Copy />}
+        onClick={action('clicked')}
+        opacity={number('opacity', 1, options)}
+      >
+        Default
+      </Button>
+
+      <Button
+        medium
+        variant='borderless'
+        icon={<Copy />}
+      >
+        Medium
+      </Button>
+
+      <Button
+        small
+        variant='borderless'
+        icon={<Copy />}
+      >
+        Small
+      </Button>
+    </Container>
+  </Section>
 )
 
 export const Outlined = () => (
-  <Button
-    variant='outlined'
-    disabled={boolean('Disabled', false)}
-    small={boolean('Small', false)}
-    onClick={action('clicked')}
-    opacity={number('opacity', 1, options)}
-  >
-    {text('Label', 'Outlined Button')}
-  </Button>
+  <Container>
+    <Button
+      variant='outlined'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+    >
+      Default
+    </Button>
+
+    <Button
+      medium
+      variant='outlined'
+    >
+      Medium
+    </Button>
+
+    <Button
+      small
+      variant='outlined'
+    >
+      Small
+    </Button>
+  </Container>
 )
 
 export const Text = () => (
-  <Button
-    variant='text'
-    disabled={boolean('Disabled', false)}
-    small={boolean('Small', false)}
-    onClick={action('clicked')}
-    opacity={number('opacity', 1, options)}
-  >
-    {text('Label', 'Text Button')}
-  </Button>
+  <Container>
+    <Button
+      variant='text'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+    >
+      Default
+    </Button>
+
+    <Button
+      medium
+      variant='text'
+    >
+      Medium
+    </Button>
+
+    <Button
+      small
+      variant='text'
+    >
+      Small
+    </Button>
+  </Container>
 )
 
 export const Icon = () => (
-  <Button
-    variant='icon'
-    disabled={boolean('Disabled', false)}
-    small={boolean('Small', false)}
-    icon={<Copy />}
-    onClick={action('clicked')}
-    opacity={number('opacity', 1, options)}
-  >
-    {text('Label', 'Icon Button')}
-  </Button>
+  <Container>
+    <Button
+      variant='icon'
+      disabled={boolean('Disabled', false)}
+      small={boolean('Small', false)}
+      icon={<Copy />}
+      onClick={action('clicked')}
+      opacity={number('opacity', 1, options)}
+    >
+      Default
+    </Button>
+
+    <Button
+      medium
+      variant='icon'
+      icon={<Copy />}
+    >
+      Medium
+    </Button>
+
+    <Button
+      small
+      variant='icon'
+      icon={<Copy />}
+    >
+      Small
+    </Button>
+  </Container>
 )

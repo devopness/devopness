@@ -1,18 +1,19 @@
 import styled from 'styled-components'
+
 import CoreText from 'app/components/core/Text'
-import CoreButton from 'app/components/core/Button'
 import CoreTable, { Column as CoreColumn } from 'app/components/core/Table'
 
 import { getColor } from 'app/helpers/theme'
 
 export const Container = styled.div`
+  width: 100%;
   background-color: ${getColor('background')};
-  width:100%;
 `
+
 export const ActionsContainer = styled.div`
   display: grid;
-  grid-template-columns:1fr 1fr;
-  grid-gap:1em;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1em;
 `
 
 export const Image = styled.img`
@@ -27,63 +28,48 @@ export const Text = styled(CoreText)`
 `
 
 export const Table = styled(CoreTable)`
-  
-  padding:25px;
+  padding: 25px;
   background-color: ${getColor('background')};
-
   border-top: 1px solid ${getColor('stroke')};
+
   &&& {  
     height: 63px;
     max-height: 63px;
-    box-sizing:border-box;
+    box-sizing: border-box;
   }
-  &:first-child{
-    padding-left:25px;
+
+  &:first-child {
+    padding-left: 25px;
     border-left: 1px solid ${getColor('stroke')};
     border-radius: 10px 0px 0px  0px;
   }
-  &:last-child{
-    padding-right:25px;
 
+  &:last-child {
+    padding-right: 25px;
     border-right: 1px solid ${getColor('stroke')};
     border-radius: 0px 10px 0px  0px;
   }
 `
 
 export const Column = styled(CoreColumn)`
-  
   padding-left: 25px;
-
-  padding-right:30px;
-
-  grid-column:${props => props.column};
+  padding-right: 30px;
+  grid-column: ${props => props.column};
   background-color: ${getColor('white')};
   border-bottom: 1px solid ${getColor('stroke')};
-  &:first-child{
-    padding-left:25px;
+
+  &:first-child {
+    padding-left: 25px;
     text-align: left;
     border-left: 1px solid ${getColor('stroke')};
   }
-  &:last-child{
-    padding-right:25px;
 
+  &:last-child {
+    padding-right: 25px;
     border-right: 1px solid ${getColor('stroke')};
   }
-`
 
-export const Button = styled(CoreButton)`
-  min-width: unset;
-  width: 100px;
-  height: 24px;
-  padding: 0;
-
-  &:hover, &:focus {
-    background-color: ${props => !props.withoutHover && getColor((props.color || props.background))};
-    color: ${getColor('white')}
+  span {
+    padding-left: 20px;
   }
-`
-
-export const StatusButton = styled(Button)`
-  margin-right: 10px;
-  padding: 0;
 `
