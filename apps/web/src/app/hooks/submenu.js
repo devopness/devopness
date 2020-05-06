@@ -11,42 +11,42 @@ export const useSubmenu = () => {
   const { path } = routes
   const privateRoutes = [
     {
-      regex: '/',
+      regex: '/$',
       menu: {
         titles: [`Devopness `],
         buttons: []
       },
     },
     {
-      regex: '/profile/',
+      regex: '/profile/$',
       menu: {
         titles: ['Connect Source Provider'],
         buttons: []
       },
     },
     {
-      regex: '/onboarding/',
+      regex: '/onboarding/$',
       menu: {
         titles: ['Welcome'],
         buttons: []
       },
     },
     {
-      regex: '/projects/',
+      regex: '/projects/$',
       menu: {
         titles: ['All Projects'],
         buttons: []
       },
     },
     {
-      regex: '/projects/new/',
+      regex: '/projects/new/$',
       menu: {
         titles: ['Project setup'],
         buttons: []
       },
     },
     {
-      regex: '/projects/[0-9]+/',
+      regex: '/projects/[0-9]+/$',
       menu: {
         titles: [
           'Summary'
@@ -63,14 +63,14 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/edit/',
+      regex: '/projects/[0-9]+/edit/$',
       menu: {
         titles: ['Project setup'],
         buttons: []
       },
     },
     {
-      regex: '/projects/[0-9]+/environments/',
+      regex: '/projects/[0-9]+/environments/$',
       menu: {
         titles: ['View all'],
         buttons: [
@@ -82,14 +82,21 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/environments/new/',
+      regex: '/projects/[0-9]+/environments/[0-9]+/edit/$',
+      menu: {
+        titles: ['Edit environment'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/environments/new/$',
       menu: {
         titles: ['New environment'],
         buttons: []
       }
     },
     {
-      regex: '/projects/[0-9]+/servers/',
+      regex: '/projects/[0-9]+/servers/$',
       menu: {
         titles: [
           'All Servers'
@@ -103,7 +110,7 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/servers/new/',
+      regex: '/projects/[0-9]+/servers/new/$',
       menu: {
         titles: [
           'Server Setup'
@@ -112,7 +119,7 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/tasks/',
+      regex: '/projects/[0-9]+/tasks/$',
       menu: {
         titles: ['All Tasks'],
         buttons: [
@@ -124,14 +131,14 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/tasks/new/',
+      regex: '/projects/[0-9]+/tasks/new/$',
       menu: {
         titles: ['New Task'],
         buttons: []
       },
     },
     {
-      regex: '/projects/[0-9]+/processes/',
+      regex: '/projects/[0-9]+/processes/$',
       menu: {
         titles: ['All processes'],
         buttons: [
@@ -143,14 +150,14 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/processes/new/',
+      regex: '/projects/[0-9]+/processes/new/$',
       menu: {
         titles: ['New Background Process'],
         buttons: []
       }
     },
     {
-      regex: '/projects/[0-9]+/network/',
+      regex: '/projects/[0-9]+/network/$',
       menu: {
         titles: ['All Network Rules'],
         buttons: [
@@ -162,14 +169,14 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/network/new/',
+      regex: '/projects/[0-9]+/network/new/$',
       menu: {
         titles: ['New Network Rule'],
         buttons: []
       }
     },
     {
-      regex: '/projects/[0-9]+/ssh-keys/',
+      regex: '/projects/[0-9]+/ssh-keys/$',
       menu: {
         titles: ['All SSH Keys'],
         buttons: [
@@ -181,14 +188,14 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/ssh-keys/new/',
+      regex: '/projects/[0-9]+/ssh-keys/new/$',
       menu: {
         titles: ['New SSH Key'],
         buttons: []
       }
     },
     {
-      regex: '/projects/[0-9]+/applications/',
+      regex: '/projects/[0-9]+/applications/$',
       menu: {
         titles: ['All Applications'],
         buttons: [{
@@ -205,7 +212,7 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/applications/[0-9]+/',
+      regex: '/projects/[0-9]+/applications/[0-9]+/$',
       menu: {
         titles: ['Last Deployments'],
         buttons: [
@@ -223,27 +230,26 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/applications/[0-9]+/deploy-settings/',
+      regex: '/projects/[0-9]+/applications/[0-9]+/deploy-settings/$',
       menu: {
         titles: ['Deployment Settings'],
         buttons: []
       }
     },
     {
-      regex: '/projects/[0-9]+/applications/[0-9]+/edit/',
+      regex: '/projects/[0-9]+/applications/[0-9]+/edit/$',
       menu: {
         titles: ['Application Settings'],
         buttons: []
       }
     },
     {
-      regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+/',
+      regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+/$',
       menu: {
         titles: ['Deployment Details'],
         buttons: []
       }
     },
-
   ]
 
   const location = window.location.href
@@ -256,6 +262,7 @@ export const useSubmenu = () => {
     })
     return currentMenu
   }
+
   useMemo(() => {
     setSubMenu(getCurrentSubmenu())
   }, [path])
