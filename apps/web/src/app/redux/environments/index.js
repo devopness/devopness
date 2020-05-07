@@ -24,10 +24,13 @@ export const useEnvironments = () => {
   const actions = {
     setEnvironments: environments => dispatch(actionCreators.setEnvironments(environments)),
     addEnvironment: data => dispatch(actionCreators.addEnvironment({ data, projectId })),
+    updateEnvironment: data => dispatch(actionCreators.updateEnvironment({ data })),
     deleteEnvironment: environmentId => dispatch(actionCreators.deleteEnvironment(environmentId)),
     resetEnvironmentError: data => dispatch(actionCreators.resetEnvironmentError({ data })),
     resetEnvironmentSuccess: data => dispatch(actionCreators.resetEnvironmentSuccess({ data })),
-    fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId }))
+    resetEnvironmentData: () => dispatch(actionCreators.resetEnvironmentData()),
+    fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId })),
+    fetchEnvironmentsById: environmentId => dispatch(actionCreators.fetchEnvironmentsById(environmentId))
   }
 
   useNotificationWithEffect(() => actions.resetEnvironmentSuccess(), environments.success, 'success')
