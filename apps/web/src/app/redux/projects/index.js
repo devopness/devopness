@@ -47,7 +47,7 @@ export const useProjects = () => {
     resetProjects: () => dispatch(resetProjects()),
   }
 
-  useNotificationWithEffect(() => actions.setRequestErrors(null), fetchProjectsListerrors)
+  useNotificationWithEffect(() => actions.setProjectListErrors(null), fetchProjectsListerrors)
 
   return {
     ...state,
