@@ -8,6 +8,7 @@ import { useAuth } from 'app/redux/auth'
 import { useProviders } from 'app/redux/providers'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
+import { useApplications } from 'app/redux/applications'
 import { useActions } from 'app/redux/actions'
 import { useRepositories } from 'app/redux/repositories'
 import { useRoutes } from 'app/redux/routes'
@@ -28,6 +29,7 @@ const PrivatePage = ({
   const projects = useProjects()
   const actions = useActions()
   const repositories = useRepositories()
+  const applications = useApplications()
 
   const { notifyWarning, notifySuccess } = useNotifications()
 
@@ -80,10 +82,16 @@ const PrivatePage = ({
   }, [profile.profile.data])
 
   useEffect(() => {
-    providers?.openedProvider?.id &&
-      !repositories.repositories.loading &&
+    repositories?.resetOpenedRepository?.data?.length > 0 &&
+      repositories.resetOpenedRepository()
+
+    if (
+      providers?.openedProvider?.id &&
+      !repositories.repositories.loading) {
+      repositories.resetRepositories()
       repositories.fetchRepositories()
-  }, [providers.openedProvider])
+    }
+  }, [providers.openedProvider, applications?.openedApplication])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
