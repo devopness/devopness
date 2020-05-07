@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import * as actionCreators from './constants'
-
+import { resetState } from 'app/redux/constants'
 // Make easy to import all important ducks information
 import reducer, { initialState } from './reducer'
 
@@ -16,6 +16,7 @@ export const useRoutes = () => {
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     setPath: path => dispatch(actionCreators.setPath(path)),
+    resetRoot: () => dispatch(resetState()),
   }
 
   return {
