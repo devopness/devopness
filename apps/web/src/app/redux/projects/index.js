@@ -6,6 +6,8 @@ import {
   changeCurrentProject,
   fetchProjectsList,
   fetchProject,
+  setProjectError,
+  setProjectListErrors,
   upsertProject,
   setRequestErrors,
   setRequestSuccess,
@@ -40,6 +42,8 @@ export const useProjects = () => {
     fetchProject: data => dispatch(fetchProject(data)),
     setRequestErrors: data => dispatch(setRequestErrors(data)),
     setRequestSuccess: data => dispatch(setRequestSuccess(data)),
+    setProjectError: data => dispatch(setProjectError(data)),
+    setProjectListErrors: data => dispatch(setProjectListErrors(data)),
     resetProjects: () => dispatch(resetProjects()),
   }
 

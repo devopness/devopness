@@ -14,6 +14,8 @@ import {
   FETCH_PROJECTS_LIST_ERROR,
   SET_SUCCESS,
   RESET_PROJECTS,
+  SET_PROJECT_ERRORS,
+  SET_PROJECT_LIST_ERRORS,
   RESET_CURRENT_PROJECT,
 } from './constants'
 
@@ -179,6 +181,21 @@ export default (state = initialState, action) => {
       return {
         ...state,
         successResponse: action.payload,
+      }
+
+    case SET_PROJECT_ERRORS:
+      return {
+        ...state,
+        errors: {
+          ...state.errors,
+          newProject: action.payload,
+        },
+      }
+
+    case SET_PROJECT_LIST_ERRORS:
+      return {
+        ...state,
+        fetchProjectList: action.payload,
       }
 
     case CHANGE_CURRENT_PROJECT:
