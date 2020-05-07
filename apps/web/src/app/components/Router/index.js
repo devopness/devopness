@@ -28,11 +28,10 @@ import Processes from 'app/pages/Processes'
 import Tasks from 'app/pages/Tasks'
 import SSHKey from 'app/pages/SSHKey'
 import Networks from 'app/pages/Network'
+import Page404 from 'app/pages/404'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
-
-const Page404 = () => <div>404</div>
 
 const Router = () => {
   const { validateAuthKey, loading, isLogged } = useAuth()
