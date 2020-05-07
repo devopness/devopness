@@ -31,10 +31,10 @@ const Form = (props) => {
     fetchProject,
     successResponse,
     setRequestSuccess,
-    setRequestErrors,
+    setProjectError,
   } = useProjects()
 
-  const resetProjectErrors = () => { setRequestErrors(null) }
+  const resetProjectError = () => setProjectError(null)
 
   const {
     register,
@@ -44,7 +44,7 @@ const Form = (props) => {
     setError,
   } = useForm()
 
-  useFormError(props.errorResponse, setError, resetProjectErrors)
+  useFormError(props.errorResponse, setError, resetProjectError)
 
   const addData = newData => {
     changeCurrentProject({

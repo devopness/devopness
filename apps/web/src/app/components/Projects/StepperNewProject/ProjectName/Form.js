@@ -10,8 +10,9 @@ import { Button, FormDisplay } from '../styled'
 
 const Form = (props) => {
   const { register, handleSubmit, errors, setError } = useForm()
-  const { upsertProject, changeCurrentProject, openedProject, setRequestErrors } = useProjects()
-  const resetProjectError = () => setRequestErrors(null)
+  const { upsertProject, changeCurrentProject, openedProject, setProjectError } = useProjects()
+  const resetProjectError = () => setProjectError(null)
+
   useFormError(props.errorResponse, setError, resetProjectError)
 
   const addData = newData => {
