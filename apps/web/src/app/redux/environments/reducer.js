@@ -69,7 +69,7 @@ export default (state = initialState, action) => {
         environments: {
           ...state.environments,
           loading: true,
-          success: 'Environments updated',
+          success: 'The environment was update successfully',
         }
       }
 
