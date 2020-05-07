@@ -27,6 +27,7 @@ export const FETCH_APPLICATION_FRAMEWORKS = `${duckNamePrefix}/FETCH_APPLICATION
 export const FETCH_APPLICATION_FRAMEWORKS_DONE = `${duckNamePrefix}/FETCH_APPLICATION_FRAMEWORKS_DONE`
 export const FETCH_APPLICATION_FRAMEWORKS_ERROR = `${duckNamePrefix}/FETCH_APPLICATION_FRAMEWORKS_ERROR`
 
+export const RESET_APPLICATIONS = `${duckNamePrefix}/RESET_APPLICATIONS`
 export const RESET_APPLICATIONS_ERROR = `${duckNamePrefix}/RESET_APPLICATIONS_ERROR`
 export const RESET_OPENED_APPLICATION = `${duckNamePrefix}/RESET_OPENED_APPLICATION`
 export const RESET_APPLICATIONS_SUCCESS = `${duckNamePrefix}/RESET_APPLICATIONS_SUCCESS`
@@ -56,6 +57,7 @@ export const fetchApplicationFrameworks = createAction(FETCH_APPLICATION_FRAMEWO
 export const fetchApplicationFrameworksDone = createAction(FETCH_APPLICATION_FRAMEWORKS_DONE)
 export const fetchApplicationFrameworksError = createAction(FETCH_APPLICATION_FRAMEWORKS_ERROR)
 
+export const resetApplications = createAction(RESET_APPLICATIONS)
 export const resetApplicationsError = createAction(RESET_APPLICATIONS_ERROR)
 export const resetOpenedApplication = createAction(RESET_OPENED_APPLICATION)
 export const resetApplicationsSuccess = createAction(RESET_APPLICATIONS_SUCCESS)
