@@ -25,6 +25,8 @@ export const ActionsControl = styled.div`
 `
 
 export const Button = styled(CoreButton)`
+  min-width: 120px;
+
   &:hover, &:focus {
     background-color: ${getColor('secondary')};
     color: ${getColor('white')};
