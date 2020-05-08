@@ -44,6 +44,7 @@ const PrivatePage = ({
   const params = new URLSearchParams(restProps.location.search)
 
   useEffect(() => {
+    profile.fetchProfile()
     setPath(href)
   }, [href])
 
