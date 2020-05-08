@@ -58,7 +58,10 @@ const SignupForm = () => {
             placeholder='+5 characters'
             autoComplete='current-password'
             error={errors?.password}
-            inputref={register({ required: true })}
+            inputref={register({
+              required: true,
+              minLength: { value: 5, message: 'Your password must be at least 5 characters long.' },
+            })}
           />
 
           <Button
