@@ -16,6 +16,12 @@ const breadCrumbs = () => {
     const debouncer = setTimeout(() => {
       const breadCrumbsList = []
 
+      if (location.pathname === '/404/') {
+        breadCrumbsList.push({
+          label: 'Projects',
+          link: '/projects/',
+        })
+      }
       if (location.pathname.includes('onboarding')) {
         breadCrumbsList.push({
           label: 'Onboarding',
