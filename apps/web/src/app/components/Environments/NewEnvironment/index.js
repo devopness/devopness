@@ -21,7 +21,7 @@ import {
   BubbleLoaders,
 } from './styled'
 
-const EnvironmentForm = (props) => {
+const NewEnvironment = (props) => {
   const [createLoading, setCreateLoading] = useState(false)
   const { openedProject } = useProjects()
   const {
@@ -140,4 +140,5 @@ const EnvironmentForm = (props) => {
     </>
   )
 }
-export default EnvironmentForm
+
+export default NewEnvironment

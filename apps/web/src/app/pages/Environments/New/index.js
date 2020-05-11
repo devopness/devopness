@@ -1,9 +1,9 @@
 import React from 'react'
-import EnvironmentsForm from 'app/components/Environments/EnvironmentsForm'
-const NewEnvironment = () => {
+import NewEnvironment from 'app/components/Environments/NewEnvironment'
+const New = () => {
   return (
-    <EnvironmentsForm />
+    <NewEnvironment />
   )
 }
 
-export default NewEnvironment
+export default New
