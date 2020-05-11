@@ -53,11 +53,13 @@ const PrivatePage = ({
       const code = params.get('code')
       const error = params.get('error')
       if (provider || code || error) {
-        navigate('/profile/')
         const parsedCode = code?.replace('/', '')
         const parsedProvider = provider?.replace('/', '')
         provider && code && profile.linkSocialProvider(parsedProvider, parsedCode)
-        error && notifyWarning(error)
+        if (error) {
+          notifyWarning(error)
+          navigate('/profile/')
+        }
       }
     }, 500)
     return () => { clearTimeout(debouncer) }
@@ -97,11 +99,23 @@ const PrivatePage = ({
     const debouncer = setTimeout(() => {
       if (profile?.links?.success) {
         notifySuccess(`Your ${profile?.links?.selectedProvider} account was linked successfully!`)
+        navigate('/profile/')
         profile.resetLinkSuccess()
       }
     }, 500)
     return () => { clearTimeout(debouncer) }
   }, [profile?.links?.success])
+
+  useEffect(() => {
+    const debouncer = setTimeout(() => {
+      if (profile?.links?.errors) {
+        notifyWarning(profile?.links?.errors?.provider[0])
+        navigate('/profile/')
+        profile.resetLinkError()
+      }
+    }, 500)
+    return () => { clearTimeout(debouncer) }
+  }, [profile?.links?.errors])
 
   return (
     <>
