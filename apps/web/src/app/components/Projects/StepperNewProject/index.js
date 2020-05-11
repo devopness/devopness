@@ -21,8 +21,10 @@ const StepperNewProject = (props) => {
     openedProject,
     upsertProject,
     changeCurrentProject,
-    errorResponse,
+    errors,
   } = useProjects()
+
+  const { newProject } = errors
 
   const currentImage = (
     openedProject.logo_image ||
@@ -62,7 +64,7 @@ const StepperNewProject = (props) => {
       handleImageSubmit={handleImageSubmit}
       currentImage={currentImage}
       resetImage={resetImage}
-      errorResponse={errorResponse}
+      errorResponse={newProject}
       handleImageConfirm={handleImageConfirm}
     />
   )

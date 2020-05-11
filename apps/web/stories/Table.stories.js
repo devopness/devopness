@@ -1,5 +1,7 @@
 import React from 'react'
+import styled from 'styled-components'
 
+import Button from 'app/components/core/Button'
 import Table, { Column } from 'app/components/core/Table'
 import TableLayout from 'app/components/core/TableLayout/index'
 
@@ -34,31 +36,82 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 
+const Grid = styled.div`
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-gap:1em;
+`
+
+const Buttons = (
+  <Grid>
+    <Button
+      small
+      borderOpacity={0.8}
+      variant={'outlined'}
+      color='error'
+      background={'white'}
+    >
+      Delete
+    </Button>
+    <Button
+      small
+      borderOpacity={0.8}
+      background={'white'}
+      variant={'outlined'}
+      color='primary'
+    >
+      Details
+    </Button>
+    <Button
+      small
+      borderOpacity={0.8}
+    >
+      Deploy
+    </Button>
+  </Grid>
+)
+
 const rows = [
-  { name: 'value.com.br', framework: 'none', lang: 'nodejs', directory: '/public' },
-  { name: 'domain.com.br', framework: 'none', lang: 'golang', directory: '/public' },
-  { name: 'address.org', framework: 'none', lang: 'ruby', directory: '/public' },
-  { name: 'reference.gov.uk', framework: 'none', lang: 'python', directory: '/public' },
+  {
+    name: 'value.com.br',
+    framework: 'none',
+    programming_language: 'nodejs',
+    public_directory: '/public',
+    actions: Buttons
+  },
+  {
+    name: 'domain.com.br',
+    framework: 'none',
+    programming_language: 'golang',
+    public_directory: '/public',
+    actions: Buttons
+  },
+  {
+    name: 'address.org',
+    framework: 'none',
+    programming_language: 'ruby',
+    public_directory: '/public',
+    actions: Buttons
+  },
+  {
+    name: 'reference.gov.uk',
+    framework: 'none',
+    programming_language: 'python',
+    public_directory: '/public',
+    actions: Buttons
+  },
 ]
 
 export const Common = () => (
   <TableLayout>
     <Table columns={columns} data={rows}>
-      <Column>
-        Column One
-      </Column>
-      <Column>
-        Column Two
-      </Column>
-      <Column>
-        Column Three
-      </Column>
-      <Column>
-        Column Four
-      </Column>
-      <Column>
-        Column Five
-      </Column>
+      {
+        columns.map((colum) => (
+          <Column size={2} columnId={colum.id}>
+            {value => value}
+          </Column>
+        ))
+      }
     </Table>
   </TableLayout>
 )

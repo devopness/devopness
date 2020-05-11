@@ -5,14 +5,15 @@ import { getColor, getPropsBackground, getOpacity } from 'app/helpers/theme'
 
 import BaseButton from './BaseButton'
 
-const Button = styled(BaseButton)`
-  /* Adapt the colors based on primary prop */
-  color: ${({ disabled, color = 'primary' }) => disabled ? getColor('stroke') : getColor(color)};
-  cursor:${({ disabled }) => disabled && 'default'};
-  background: ${getPropsBackground()};
+const handleBorderColor = () =>
+  ({ color = 'primary', borderOpacity = 0.40 }) =>
+    getOpacity(getColor(color), borderOpacity)
 
-  border: 1px solid ${({ color = 'primary', borderOpacity = 0.40 }) =>
-    getOpacity(getColor(color), borderOpacity)};
+const Button = styled(BaseButton)`
+  color: ${({ disabled, color = 'primary' }) => disabled ? getColor('stroke') : getColor(color)};
+  background: ${getPropsBackground()};
+  border: 1px solid ${handleBorderColor()};
+  cursor: ${({ disabled }) => disabled && 'default'};
 
   &:hover, &:focus {
     border: 1px solid ${props => getColor(props.color)};

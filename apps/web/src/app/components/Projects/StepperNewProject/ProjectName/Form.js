@@ -10,9 +10,10 @@ import { Button, FormDisplay } from '../styled'
 
 const Form = (props) => {
   const { register, handleSubmit, errors, setError } = useForm()
-  const { upsertProject, changeCurrentProject, openedProject, errorResponse, setRequestErrors } = useProjects()
-  const resetProjectError = () => setRequestErrors(null)
-  useFormError(errorResponse, setError, resetProjectError)
+  const { upsertProject, changeCurrentProject, openedProject, setProjectError } = useProjects()
+  const resetProjectError = () => setProjectError(null)
+
+  useFormError(props.errorResponse, setError, resetProjectError)
 
   const addData = newData => {
     changeCurrentProject({
@@ -54,6 +55,7 @@ const Form = (props) => {
 Form.propTypes = {
   nextStep: PropTypes.func.isRequired,
   className: PropTypes.string,
+  errorResponse: PropTypes.object,
 }
 
 export default Form

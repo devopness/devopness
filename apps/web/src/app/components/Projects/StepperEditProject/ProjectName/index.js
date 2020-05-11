@@ -31,11 +31,10 @@ const Form = (props) => {
     fetchProject,
     successResponse,
     setRequestSuccess,
-    setRequestErrors,
-    errorResponse,
+    setProjectError,
   } = useProjects()
 
-  const resetProjectErrors = () => { setRequestErrors(null) }
+  const resetProjectError = () => setProjectError(null)
 
   const {
     register,
@@ -45,7 +44,7 @@ const Form = (props) => {
     setError,
   } = useForm()
 
-  useFormError(errorResponse, setError, resetProjectErrors)
+  useFormError(props.errorResponse, setError, resetProjectError)
 
   const addData = newData => {
     changeCurrentProject({
@@ -75,9 +74,7 @@ const Form = (props) => {
       notifySuccess('Name edited with sucess!')
       setRequestSuccess(null)
     }
-  }, [
-    successResponse
-  ])
+  }, [successResponse])
 
   useEffect(() => {
     return () => {
@@ -91,18 +88,15 @@ const Form = (props) => {
 
   useEffect(() => {
     setValue([{ name: openedProject.name }])
-  }, [
-    openedProject
-  ])
+  }, [openedProject])
 
   return (
     <Step StepItem={NameStepItem} {...props} >
-
       <FormDisplay className={props.className}>
         <FormContainer onSubmit={handleSubmit(onSave)}>
           <ImageContainer>
-            <Image imagePath={openedProject.logo_url}>
 
+            <Image imagePath={openedProject.logo_url}>
               <ProjectInitial>
                 {openedProject && openedProject.name && !openedProject.logo_url && openedProject.name[0]}
               </ProjectInitial>
@@ -130,7 +124,6 @@ const Form = (props) => {
             }}
           />
           <ActionButtons>
-
             {
               changed
                 ? (<Button
@@ -149,15 +142,12 @@ const Form = (props) => {
                   </Button>
                 )
             }
-
             <Button
-
               onClick={onBackToProject} >
               Back to Project
             </Button>
 
           </ActionButtons>
-
         </FormContainer>
       </FormDisplay>
     </Step>
@@ -169,6 +159,7 @@ Form.propTypes = {
   nextStep: PropTypes.func.isRequired,
   className: PropTypes.string,
   data: PropTypes.object,
+  errorResponse: PropTypes.object,
 }
 
 export default Form

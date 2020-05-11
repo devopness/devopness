@@ -4,15 +4,18 @@
  */
 import {
   UPSERT_PROJECT_DONE,
+  UPSERT_PROJECT_ERROR,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECT,
   FETCH_PROJECT_DONE,
   FETCH_PROJECT_ERROR,
   FETCH_PROJECTS_LIST_DONE,
-  SET_ERRORS,
+  FETCH_PROJECTS_LIST_ERROR,
   SET_SUCCESS,
   RESET_PROJECTS,
+  SET_PROJECT_ERRORS,
+  SET_PROJECT_LIST_ERRORS,
   RESET_CURRENT_PROJECT,
 } from './constants'
 
@@ -40,7 +43,10 @@ export const initialState = {
   success: {
     project: false,
   },
-  errorResponse: null,
+  errors: {
+    newProject: null,
+    fetchProjectList: null,
+  },
   successResponse: null,
 }
 
@@ -147,10 +153,24 @@ export default (state = initialState, action) => {
         },
       }
 
-    case SET_ERRORS:
+    case FETCH_PROJECTS_LIST_ERROR:
       return {
         ...state,
-        errorResponse: action.payload,
+        errors: {
+          newProject: action.payload,
+        },
+        loading: {
+          ...state.loading,
+          projectsList: false,
+        },
+      }
+
+    case UPSERT_PROJECT_ERROR:
+      return {
+        ...state,
+        errors: {
+          newProject: action.payload,
+        },
         loading: {
           ...state.loading,
           projectsList: false,
@@ -161,6 +181,21 @@ export default (state = initialState, action) => {
       return {
         ...state,
         successResponse: action.payload,
+      }
+
+    case SET_PROJECT_ERRORS:
+      return {
+        ...state,
+        errors: {
+          ...state.errors,
+          newProject: action.payload,
+        },
+      }
+
+    case SET_PROJECT_LIST_ERRORS:
+      return {
+        ...state,
+        fetchProjectList: action.payload,
       }
 
     case CHANGE_CURRENT_PROJECT:

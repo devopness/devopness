@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from 'react'
 import moment from 'moment'
-import Loader from 'app/components/core/Loader'
 import { navigate } from '@reach/router'
-import { useNotifications } from 'app/hooks/notification'
 
+import { useNotifications } from 'app/hooks/notification'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
+
+import Button from 'app/components/core/Button'
+import Loader from 'app/components/core/Loader'
 import TableLayout from 'app/components/core/TableLayout'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
+import Table, { Column } from 'app/components/core/Table'
 
 import {
-  StatusButton,
-  Button,
   Text,
-  Table,
-  Column,
   ActionsContainer,
 } from './styled'
 
@@ -65,10 +64,18 @@ const DeploymentsTable = (props) => {
 
   const statusButton = (itemId) => {
     const status = getItemById(itemId).status
+
     return (
-      <StatusButton small>
+      <Button
+        medium
+        background={
+          status === 'completed'
+            ? 'success'
+            : 'error'
+        }
+      >
         {status.toUpperCase()}
-      </StatusButton>
+      </Button>
     )
   }
 
@@ -150,20 +157,19 @@ const DeploymentsTable = (props) => {
             {(value, id) => (
               <ActionsContainer>
                 <Button
-                  small
+                  medium
+                  variant='text'
                   color='primary'
-                  background='white'
                 >
                   Re-Deploy
                 </Button>
 
-                <Button onClick={() => {
-                  navigate(`deployments/${id}/`)
-                }} small>
-
+                <Button
+                  medium
+                  onClick={() => navigate(`deployments/${id}/`)}
+                >
                   Logs
                 </Button>
-
               </ActionsContainer>
             )}
           </Column>

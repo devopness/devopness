@@ -6,8 +6,9 @@ import {
   changeCurrentProject,
   fetchProjectsList,
   fetchProject,
+  setProjectError,
+  setProjectListErrors,
   upsertProject,
-  setRequestErrors,
   setRequestSuccess,
   resetCurrentProject,
   resetProjects
@@ -26,7 +27,7 @@ export {
 // Setup redux hook
 export const useProjects = () => {
   const state = useSelector(state => state.projects) // select duck from store
-  const { errorResponse } = state
+  const { errors: { fetchProjectsList: fetchProjectsListerrors } } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
@@ -38,12 +39,13 @@ export const useProjects = () => {
       dispatch(fetchProjectsList(data))
     },
     fetchProject: data => dispatch(fetchProject(data)),
-    setRequestErrors: data => dispatch(setRequestErrors(data)),
     setRequestSuccess: data => dispatch(setRequestSuccess(data)),
+    setProjectError: data => dispatch(setProjectError(data)),
+    setProjectListErrors: data => dispatch(setProjectListErrors(data)),
     resetProjects: () => dispatch(resetProjects()),
   }
 
-  useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
+  useNotificationWithEffect(() => actions.setProjectListErrors(null), fetchProjectsListerrors)
 
   return {
     ...state,

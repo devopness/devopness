@@ -6,33 +6,29 @@ import { getPropsColor, getPropsBackground } from 'app/helpers/theme'
 import BaseButton from './BaseButton'
 
 const Button = styled(BaseButton)`
-  /* Adapt the colors based on primary prop */
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0px;
+  background-color: transparent;
+  padding: 0;
   color: ${getPropsColor('secondary')};
-  text-transform: uppercase;
-  &&&{
-    background-color: transparent;
-    min-width: 0px;
-    width: fit-content;
-    padding:0px;
+  
+  svg {
+    margin-right: 10px;
   }
 
   &:hover {
     color: ${getPropsBackground('primary')};
-    svg{
+
+    svg {
       color: ${getPropsBackground('primary')};
       fill: ${getPropsBackground('primary')};
-      path{
+
+      path {
         color: ${getPropsBackground('primary')};
         fill: ${getPropsBackground('primary')};
       }
     }
-  }
-   & > * {
-    margin: 0 10px;
   }
 `
 

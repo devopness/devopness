@@ -13,12 +13,15 @@ import {
   // constants
   ADD_ENVIRONMENTS,
   FETCH_ENVIRONMENTS_BY_PROJECT_ID,
+  DELETE_ENVIRONMENT_BY_ID,
 
   // actionCreators
   addEnvironmentDone,
   addEnvironmentError,
   fetchEnvironmentsByProjectIdDone,
   fetchEnvironmentsByProjectIdError,
+  deleteEnvironmentByIdDone,
+  deleteEnvironmentByIdError,
 } from './constants'
 
 export const addEnvironment = action$ => action$.pipe(
@@ -30,7 +33,7 @@ export const addEnvironment = action$ => action$.pipe(
       addEnvironmentDone,
       addEnvironmentError,
     )
-  ),
+  )
 )
 
 export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
@@ -41,10 +44,21 @@ export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
       fetchEnvironmentsByProjectIdDone,
       fetchEnvironmentsByProjectIdError,
     )
-  ),
+  )
+)
+
+export const deleteEnvironmentById = action$ => action$.pipe(
+  ofType(DELETE_ENVIRONMENT_BY_ID),
+  mergeMap(action => api.deleteEnvironmentById(
+    action.payload,
+    () => deleteEnvironmentByIdDone(action.payload),
+    deleteEnvironmentByIdError,
+  )
+  )
 )
 
 export default combineEpics(
   addEnvironment,
-  fetchEnvironmentsByProjectId
+  fetchEnvironmentsByProjectId,
+  deleteEnvironmentById
 )
