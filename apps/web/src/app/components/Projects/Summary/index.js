@@ -23,11 +23,15 @@ const SummaryProjectsPage = () => {
     resetCurrentProject,
     openedProject,
     imageCache,
+    resetProjects,
+    fetchProjectsList,
   } = useProjects()
   const { resetProjectDeployments, projectDeployments } = useDeployments()
   const { servers, resetServers } = useServers()
 
   useEffect(() => {
+    resetProjects()
+    fetchProjectsList()
     window.scrollTo(0, 0)
   }, [])
 
