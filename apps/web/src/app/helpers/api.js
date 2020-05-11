@@ -81,9 +81,19 @@ export default {
     {},
     ...others
   ),
+  fetchEnvironmentById: (environmentId, ...others) => apiRequest(
+    `/environments/${environmentId}`,
+    { method: 'GET' },
+    ...others
+  ),
   createEnvironment: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/environments`,
     { method: 'POST', body },
+    ...others
+  ),
+  updateEnvironment: (body, ...others) => apiRequest(
+    `/environments/${body.id}`,
+    { method: 'PUT', body },
     ...others
   ),
   deleteEnvironmentById: (environmentId, ...others) => apiRequest(

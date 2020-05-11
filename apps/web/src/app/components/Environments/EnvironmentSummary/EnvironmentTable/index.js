@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import moment from 'moment'
+import { navigate, useParams } from '@reach/router'
 
 import { useEnvironments } from 'app/redux/environments'
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
@@ -28,8 +29,8 @@ const columns = [
 
 const EnvironmentTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
+  const { projectId } = useParams()
   const [environment, setDeleteEnvironment] = useState({})
-
   const { environments: { data }, deleteEnvironmentById, fetchEnvironmentsByProjectId } = useEnvironments()
 
   const environments = useActionsReconciliation(data, 'environments')
@@ -85,6 +86,7 @@ const EnvironmentTable = () => {
                   <ButtonIcon
                     color={'secondaryVariant'}
                     background={'white'}
+                    onClick={() => navigate(`/projects/${projectId}/environments/${id}/edit/`)}
                   >
                     <FiEdit3 fontSize={20} />
                   </ButtonIcon>
