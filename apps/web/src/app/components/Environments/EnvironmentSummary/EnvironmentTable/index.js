@@ -31,7 +31,6 @@ const EnvironmentTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const { projectId } = useParams()
   const [environment, setDeleteEnvironment] = useState({})
-  
   const { environments: { data }, deleteEnvironmentById, fetchEnvironmentsByProjectId } = useEnvironments()
 
   const environments = useActionsReconciliation(data, 'environments')
