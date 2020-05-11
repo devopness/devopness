@@ -42,6 +42,6 @@ export const ButtonIcon = styled.button`
   cursor: pointer;
 
   &:hover, &:focus {
-    color: ${getColor('lightHighlight')};
+    color: ${({ hoverColor }) => hoverColor ? getColor(hoverColor) : getColor('lightHighlight')};
   }
 `

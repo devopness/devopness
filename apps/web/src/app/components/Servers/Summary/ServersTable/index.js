@@ -4,6 +4,8 @@ import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 
+import Table, { Column } from 'app/components/core/Table'
+
 import Aws from 'app/components/core/icons/Aws'
 import Server from 'app/components/core/icons/Server'
 import DigitalOcean from 'app/components/core/icons/DigitalOcean'
@@ -13,8 +15,6 @@ import find from 'lodash/find'
 import {
   Text,
   Button,
-  Table,
-  Column,
 } from './styled'
 
 const icons = {
