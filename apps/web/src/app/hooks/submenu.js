@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react'
 import { navigate } from '@reach/router'
 import { useRoutes } from 'app/redux/routes'
 import { useUI } from 'app/redux/ui'
-import Edit from 'app/components/core/icons/Edit'
+import { FaCog } from 'react-icons/fa'
 
 export const useSubmenu = () => {
   const { setAppDeployDialog, setAnchorEditApp } = useUI()
@@ -54,10 +54,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Edit Project',
-            icon: <Edit />,
+            icon: <FaCog style={{ paddingRight: 10 }} />,
             variant: 'borderless',
-            onClick: () => navigate('edit/')
-
+            onClick: () => navigate('edit/'),
+            color: 'black'
           }
         ]
       },
@@ -76,7 +76,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'New Environment',
-            onClick: () => navigate('new/')
+            onClick: () => navigate('new/'),
+            color: 'environment'
           }
         ]
       }
@@ -104,7 +105,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Create',
-            onClick: () => navigate('new/')
+            onClick: () => navigate('new/'),
+            color: 'server'
           }
         ]
       },
@@ -125,7 +127,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Create',
-            onClick: () => navigate('new/')
+            onClick: () => navigate('new/'),
+            color: 'cronJob'
           }
         ]
       },
@@ -144,7 +147,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Create',
-            onClick: () => navigate('new/')
+            onClick: () => navigate('new/'),
+            color: 'daemon'
           }
         ]
       }
@@ -163,7 +167,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Create',
-            onClick: () => navigate('new/')
+            onClick: () => navigate('new/'),
+            color: 'network'
           }
         ]
       }
@@ -182,7 +187,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Create',
-            onClick: () => navigate('new/')
+            onClick: () => navigate('new/'),
+            color: 'sshKey'
           }
         ]
       }
@@ -218,7 +224,8 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Edit App',
-            icon: <Edit />,
+            color: 'black',
+            icon: <FaCog style={{ paddingRight: 10 }} />,
             onClick: (event) => { setAnchorEditApp(event.currentTarget) },
             variant: 'borderless'
           },

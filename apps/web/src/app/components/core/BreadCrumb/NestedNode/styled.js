@@ -40,7 +40,6 @@ export const Popover = styled.div`
   background-color:${getColor('white')};
   box-shadow: 0 0 30px 0px rgba(0,0,0,0.15);
   border-radius:8px;
-
 `
 
 export const NodeContent = styled.div`
@@ -51,7 +50,6 @@ export const NodeContent = styled.div`
   transform:translateX(42px);
   padding-right:30px;
   padding-left:20px;
-
 `
 
 export const Container = styled.div`
@@ -62,13 +60,24 @@ export const Container = styled.div`
   justify-items: end;
   align-items: center;
   background-color: ${getColor('white')};
+  transition: background-color 0.3s;
+
+  @media screen and (min--moz-device-pixel-ratio:0) {
+    margin-left: -29px;
+
+    &:first-child {
+      padding-left: 30px;
+    }
+  }
+
   &:hover{
     background-color: ${getColor('background')};
+
       &:after{
         background-color: ${getColor('background')};
       }
-
   }
+
   &:before{
     content: ' ';
     width: 100%;
@@ -78,13 +87,14 @@ export const Container = styled.div`
     background: ${getColor('stroke')} ;
     display:block;
   }
+
   &:after{
     z-index: ${props => props.z + 1};
     content: '';
     position: absolute;
     right: -25px;
-    height: 46px;
-    width: 46px;
+    height: 44px;
+    width: 44px;
     transform-origin: 50% 50%;
     transform: rotate(45deg);
     border-radius: 0px 16px 0px 0px ;
@@ -92,13 +102,13 @@ export const Container = styled.div`
     border-bottom: 0px;
     border-left: 0px;
     background-color: ${getColor('white')};
-
+    transition: background-color 0.3s;
   }
 `
 
 export const Text = styled(CoreText)`
   height: 27px;
-  
+
   &&{
     white-space: nowrap;
     overflow: hidden;

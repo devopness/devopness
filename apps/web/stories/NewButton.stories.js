@@ -67,7 +67,7 @@ export const Default = () => (
 
 export const Outlined = () => (
   <Grid>
-    <b>Any colors from the theme can be passed as a "color" property</b>
+    <b>Default outlined button</b>
     <Button
       type='outlined'
       disabled={boolean('Disabled', false)}
@@ -75,33 +75,6 @@ export const Outlined = () => (
       onClick={action('clicked')}
     >
       {text('Label', 'Default')}
-    </Button>
-    <Button
-      color='error'
-      type='outlined'
-      disabled={boolean('Disabled', false)}
-      small={boolean('Small', false)}
-      onClick={action('clicked')}
-    >
-      Danger
-    </Button>
-    <Button
-      color='success'
-      type='outlined'
-      disabled={boolean('Disabled', false)}
-      small={boolean('Small', false)}
-      onClick={action('clicked')}
-    >
-      Success
-    </Button>
-    <Button
-      color='running'
-      type='outlined'
-      disabled={boolean('Disabled', false)}
-      small={boolean('Small', false)}
-      onClick={action('clicked')}
-    >
-      Running
     </Button>
   </Grid>
 )

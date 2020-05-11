@@ -8,8 +8,8 @@ const types = {
   outlined: 'outlined'
 }
 
-const Button = ({ children, small, color, type, disabled }) => (
-  <BaseButton small={small} color={color} type={type} disabled={disabled}>
+const Button = ({ children, small, color, type, disabled, onClick }) => (
+  <BaseButton small={small} color={color} type={type} disabled={disabled} onClick={onClick}>
     { children }
   </BaseButton>
 )
@@ -19,7 +19,8 @@ Button.propTypes = {
   small: PropTypes.bool,
   type: PropTypes.oneOf(Object.keys(types)),
   color: PropTypes.string,
-  disabled: PropTypes.bool
+  disabled: PropTypes.bool,
+  onClick: PropTypes.func
 }
 
 export default Button
