@@ -1,10 +1,10 @@
 import React from 'react'
-import Edit from 'app/components/Environments/Edit'
+import EditEnvironment from 'app/components/Environments/EditEnvironment'
 
-const EditEnvironment = () => {
+const Edit = () => {
   return (
-    <Edit />
+    <EditEnvironment />
   )
 }
 
-export default EditEnvironment
+export default Edit

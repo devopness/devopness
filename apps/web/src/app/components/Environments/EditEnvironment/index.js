@@ -21,7 +21,7 @@ import {
   BubbleLoaders,
 } from './styled'
 
-const Edit = (props) => {
+const EditEnvironment = (props) => {
   const [createLoading, setCreateLoading] = useState(false)
   const { openedProject } = useProjects()
 
@@ -131,4 +131,4 @@ const Edit = (props) => {
   )
 }
 
-export default Edit
+export default EditEnvironment
