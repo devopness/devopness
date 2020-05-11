@@ -21,7 +21,7 @@ import {
   BubbleLoaders,
 } from './styled'
 
-const New = (props) => {
+const NewEnvironment = (props) => {
   const [createLoading, setCreateLoading] = useState(false)
   const { openedProject } = useProjects()
   const {
@@ -141,4 +141,4 @@ const New = (props) => {
   )
 }
 
-export default New
+export default NewEnvironment
