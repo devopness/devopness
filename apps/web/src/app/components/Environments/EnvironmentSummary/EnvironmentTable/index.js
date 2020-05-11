@@ -28,15 +28,15 @@ const columns = [
 
 const EnvironmentTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
-  const [item, setDeleteItem] = useState({})
+  const [environment, setDeleteEnvironment] = useState({})
 
-  const { environments: { data }, deleteEnvironment, fetchEnvironmentsByProjectId } = useEnvironments()
+  const { environments: { data }, deleteEnvironmentById, fetchEnvironmentsByProjectId } = useEnvironments()
 
   const environments = useActionsReconciliation(data, 'environments')
 
   const handleDialogOpen = (id) => {
     const environment = data.find(env => env.id === id)
-    setDeleteItem(environment)
+    setDeleteEnvironment(environment)
     setDialogOpen(true)
   }
 
@@ -50,10 +50,9 @@ const EnvironmentTable = () => {
         <DeleteDialog
           hearderTitle='Do you really want to delete this Environment?'
           label='This environment has no link with any entity.'
-          labelFormDelete='Type the name of the key to be DELETED and click confirm'
           isOpen={isOpen}
-          item={item}
-          onDelete={() => deleteEnvironment(item.id)}
+          item={environment}
+          onDelete={() => deleteEnvironmentById(environment.id)}
           handleClose={() => setDialogOpen(false)}
         />
 
@@ -75,6 +74,7 @@ const EnvironmentTable = () => {
               return (
                 <ActionsControl key={id} >
                   <ButtonIcon
+                    hoverColor={'error'}
                     color={'secondaryVariant'}
                     background={'white'}
                     onClick={() => handleDialogOpen(id)}

@@ -9,7 +9,9 @@ export const ADD_ENVIRONMENTS = `${duckNamePrefix}/ADD_ENVIRONMENTS`
 export const ADD_ENVIRONMENTS_DONE = `${duckNamePrefix}/ADD_ENVIRONMENTS_DONE`
 export const ADD_ENVIRONMENTS_ERROR = `${duckNamePrefix}/ADD_ENVIRONMENTS_ERROR`
 
-export const DELETE_ENVIRONMENTS = `${duckNamePrefix}/DELETE_ENVIRONMENTS`
+export const DELETE_ENVIRONMENT_BY_ID = `${duckNamePrefix}/DELETE_ENVIRONMENT_BY_ID`
+export const DELETE_ENVIRONMENT_BY_ID_DONE = `${duckNamePrefix}/DELETE_ENVIRONMENT_BY_ID_DONE`
+export const DELETE_ENVIRONMENT_BY_ID_ERROR = `${duckNamePrefix}/DELETE_ENVIRONMENT_BY_ID_ERROR`
 
 export const RESET_ENVIRONMENTS_ERROR = `${duckNamePrefix}/RESET_ENVIRONMENTS_ERROR`
 export const RESET_ENVIRONMENTS_SUCCESS = `${duckNamePrefix}/RESET_ENVIRONMENTS_SUCCESS`
@@ -25,7 +27,9 @@ export const addEnvironment = createAction(ADD_ENVIRONMENTS)
 export const addEnvironmentDone = createAction(ADD_ENVIRONMENTS_DONE)
 export const addEnvironmentError = createAction(ADD_ENVIRONMENTS_ERROR)
 
-export const deleteEnvironment = createAction(DELETE_ENVIRONMENTS)
+export const deleteEnvironmentById = createAction(DELETE_ENVIRONMENT_BY_ID)
+export const deleteEnvironmentByIdDone = createAction(DELETE_ENVIRONMENT_BY_ID_DONE)
+export const deleteEnvironmentByIdError = createAction(DELETE_ENVIRONMENT_BY_ID_ERROR)
 
 export const resetEnvironmentError = createAction(RESET_ENVIRONMENTS_ERROR)
 export const resetEnvironmentSuccess = createAction(RESET_ENVIRONMENTS_SUCCESS)
