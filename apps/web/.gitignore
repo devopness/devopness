@@ -2,3 +2,4 @@ node_modules
 public
 yarn-error.log
 .cache
+storybook-static

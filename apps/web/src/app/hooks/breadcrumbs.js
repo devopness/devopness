@@ -65,6 +65,7 @@ const breadCrumbs = () => {
             breadCrumbsList.push({
               label: 'Servers',
               link: `/projects/${openedProject?.id}/servers/`,
+              icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
@@ -78,6 +79,7 @@ const breadCrumbs = () => {
             breadCrumbsList.push({
               label: 'Applications',
               link: `/projects/${openedProject?.id}/applications/`,
+              icon: 'aws'
             })
 
             if (location.pathname.includes('/new')) {
@@ -116,6 +118,7 @@ const breadCrumbs = () => {
             breadCrumbsList.push({
               label: 'Tasks',
               link: `/projects/${openedProject?.id}/tasks/`,
+              icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
@@ -128,6 +131,7 @@ const breadCrumbs = () => {
             breadCrumbsList.push({
               label: 'Processes',
               link: `/projects/${openedProject?.id}/processes/`,
+              icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
@@ -140,6 +144,7 @@ const breadCrumbs = () => {
             breadCrumbsList.push({
               label: 'SSH Keys',
               link: `/projects/${openedProject?.id}/ssh-keys/`,
+              icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
@@ -152,6 +157,7 @@ const breadCrumbs = () => {
             breadCrumbsList.push({
               label: 'Network',
               link: `/projects/${openedProject?.id}/network/`,
+              icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
@@ -166,6 +172,7 @@ const breadCrumbs = () => {
         breadCrumbsList.push({
           label: 'Environments',
           link: `/projects/${openedProject?.id}/environments/`,
+          icon: 'aws'
         })
         if (location.pathname.includes('new')) {
           breadCrumbsList.push({

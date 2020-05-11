@@ -1,9 +1,10 @@
 import React from 'react'
-import { Container, Titles, Title, Buttons, Button } from './styled'
+import { Container, Titles, Title, Buttons } from './styled'
 import Popover from './Popover'
 import PropTypes from 'prop-types'
 
 import { useUI } from 'app/redux/ui'
+import Button from '../newButton'
 
 const SubMenu = ({ menu }) => {
   const { ui, setAppDeployDialog, setAnchorEditApp } = useUI()
@@ -36,13 +37,14 @@ const SubMenu = ({ menu }) => {
             menu.buttons
               .map(button =>
                 <Button
+                  small
                   key={button?.label}
-                  variant={button.variant}
+                  type={button.variant}
                   onClick={button.onClick}
-                  icon={button.icon}
+                  color={button.color}
                   {...button}
                 >
-                  {button.label}
+                  { button.icon } { button.label }
                 </Button>
               )
           }
