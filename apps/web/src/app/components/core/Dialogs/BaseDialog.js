@@ -2,7 +2,6 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
 import Text from 'app/components/core/Text'
-import { isMobile } from 'app/helpers/theme'
 
 import { Header, Body, CloseIcon, ReturnState, Dialog } from './styled'
 
@@ -27,7 +26,6 @@ const BaseDialog = ({
       disableBackdropClick
       disableEscapeKeyDown
       scroll='body'
-      fullScreen={isMobile()}
       {...restProps}
     >
       {title && (

@@ -4,14 +4,19 @@ import PropTypes from 'prop-types'
 
 import Select from 'app/components/core/SelectHook'
 import { useRepositories } from 'app/redux/repositories'
-// import { useApplications } from 'app/redux/applications'
+import { useProviders } from 'app/redux/providers'
 
 const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
-  // const { openedApplication } = useApplications()
-  const { repositories, openedRepository, selectRepository } = useRepositories()
+  const { repositories, openedRepository, selectRepository, resetOpenedRepository } = useRepositories()
+  const { openedProvider } = useProviders()
   const repositoriesOptions = repositories?.data?.map((repository) => ({ value: repository, label: repository.name }))
 
-  const onRepositoryChange = (newRepository) => selectRepository(newRepository?.name) // DEV Cause unwanted re-render
+  const onRepositoryChange = (newRepository) => selectRepository(newRepository?.name)
+
+  useEffect(() => {
+    resetOpenedRepository()
+    setValue([{ repository: null }])
+  }, [openedProvider])
 
   useEffect(() => {
     if (watchRepository?.value?.name !== openedRepository?.data?.name) {

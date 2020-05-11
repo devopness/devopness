@@ -21,7 +21,7 @@ import {
   BubbleLoaders,
 } from './styled'
 
-const Edit = (props) => {
+const EditEnvironment = (props) => {
   const [createLoading, setCreateLoading] = useState(false)
   const [isReactSelectLoad, setIsReactSelectLoad] = useState(true)
   const { environmentId } = useParams()
@@ -162,4 +162,4 @@ const Edit = (props) => {
   )
 }
 
-export default Edit
+export default EditEnvironment

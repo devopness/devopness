@@ -216,6 +216,16 @@ export default (state = initialState, action) => {
         ...state,
         openedApplication: initialState.openedApplication
       }
+
+    case actions.RESET_APPLICATIONS:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          data: [],
+        }
+      }
+
     default:
       return state
   }

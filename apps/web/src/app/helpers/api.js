@@ -96,6 +96,11 @@ export default {
     { method: 'PUT', body },
     ...others
   ),
+  deleteEnvironmentById: (environmentId, ...others) => apiRequest(
+    `/environments/${environmentId}`,
+    { method: 'DELETE' },
+    ...others
+  ),
   createServer: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/servers`,
     { method: 'POST', body },

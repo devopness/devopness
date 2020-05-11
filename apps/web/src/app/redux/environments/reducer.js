@@ -20,6 +20,7 @@ export default (state = initialState, action) => {
     case actions.DELETE_ENVIRONMENTS:
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID:
     case actions.FETCH_ENVIRONMENTS_BY_ID:
+    case actions.DELETE_ENVIRONMENT_BY_ID:
       return {
         environments: {
           ...state.environments,
@@ -73,10 +74,22 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.DELETE_ENVIRONMENT_BY_ID_DONE:
+      return {
+        environments: {
+          ...state.environments,
+          data: state.environments.data
+            .filter(environment => environment.id !== action.payload),
+          loading: false,
+          success: 'Environment successfully deleted',
+        }
+      }
+
     case actions.ADD_ENVIRONMENTS_ERROR:
     case actions.UPDATE_ENVIRONMENT_ERROR:
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR:
     case actions.FETCH_ENVIRONMENTS_BY_ID_ERROR:
+    case actions.DELETE_ENVIRONMENT_BY_ID_ERROR:
       return {
         environments: {
           ...state.environments,

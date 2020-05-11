@@ -14,9 +14,10 @@ import {
   // Actions
   upsertProjectDone,
   fetchProjectsListDone,
-  setRequestErrors,
+  fetchProjectsListError,
   fetchProjectDone,
   fetchProjectError,
+  upsertProjectError,
   // Types
   UPSERT_PROJECT,
   FETCH_PROJECTS_LIST,
@@ -28,7 +29,7 @@ export const fetchProjectsList = action$ => action$.pipe(
   mergeMap(action =>
     api.getProjects(
       fetchProjectsListDone,
-      setRequestErrors,
+      fetchProjectsListError,
     )),
 )
 
@@ -39,7 +40,7 @@ export const upsertProject = action$ => action$.pipe(
     api.upsertProject(
       body,
       upsertProjectDone,
-      setRequestErrors,
+      upsertProjectError,
     ))
 )
 
