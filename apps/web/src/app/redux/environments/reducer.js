@@ -16,7 +16,10 @@ export const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.ADD_ENVIRONMENTS:
+    case actions.UPDATE_ENVIRONMENT:
+    case actions.DELETE_ENVIRONMENTS:
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID:
+    case actions.FETCH_ENVIRONMENTS_BY_ID:
     case actions.DELETE_ENVIRONMENT_BY_ID:
       return {
         environments: {
@@ -30,6 +33,16 @@ export default (state = initialState, action) => {
         environments: {
           ...state.environments,
           data: action.payload,
+          loading: false,
+          success: null
+        }
+      }
+
+    case actions.FETCH_ENVIRONMENTS_BY_ID_DONE:
+      return {
+        environments: {
+          ...state.environments,
+          data: [action.payload],
           loading: false,
           success: null
         }
@@ -52,6 +65,15 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.UPDATE_ENVIRONMENT_DONE:
+      return {
+        environments: {
+          ...state.environments,
+          loading: true,
+          success: 'The environment was update successfully',
+        }
+      }
+
     case actions.DELETE_ENVIRONMENT_BY_ID_DONE:
       return {
         environments: {
@@ -64,7 +86,9 @@ export default (state = initialState, action) => {
       }
 
     case actions.ADD_ENVIRONMENTS_ERROR:
+    case actions.UPDATE_ENVIRONMENT_ERROR:
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR:
+    case actions.FETCH_ENVIRONMENTS_BY_ID_ERROR:
     case actions.DELETE_ENVIRONMENT_BY_ID_ERROR:
       return {
         environments: {
@@ -86,6 +110,15 @@ export default (state = initialState, action) => {
       return {
         environments: {
           ...state.environments,
+          success: null,
+        }
+      }
+
+    case actions.RESET_ENVIRONMENTS_DATA:
+      return {
+        environments: {
+          ...state.environments,
+          data: null,
           success: null,
         }
       }
