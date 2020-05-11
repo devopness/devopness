@@ -25,14 +25,14 @@ const BreadCrumbs = ({ test, routes, stroke, background }) => {
   }
 
   const paths = buildPaths(test ? routes : pathList)
-  const color = paths[paths.length - 1] && paths[paths.length - 1].label
 
   return (
-    <Container stroke={stroke} background={background} color={color}>
+    <Container stroke={stroke} background={background}>
       {paths.map((node, index) => {
         return node.list
           ? (
             <NestedNode
+              stroke={stroke}
               key={node.label + index}
               node={node}
               list={node.list}
@@ -42,7 +42,6 @@ const BreadCrumbs = ({ test, routes, stroke, background }) => {
           ) : (
             <Node
               stroke={stroke}
-              currentRoute={paths[paths.length - 1].label}
               key={node.label + index}
               link={node.link}
               total={paths.length}
