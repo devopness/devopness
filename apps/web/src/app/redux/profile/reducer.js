@@ -18,6 +18,7 @@ import {
   LINK_SOCIAL_PROVIDER_DONE,
   LINK_SOCIAL_PROVIDER_ERROR,
   RESET_LINK_SUCCESS,
+  RESET_LINK_ERROR,
 } from './constants'
 
 const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
@@ -156,7 +157,7 @@ export default (state = initialState, action) => {
         links: {
           ...state.links,
           loading: false,
-          errors: action.payload,
+          ...action.payload,
         }
       }
 
@@ -167,6 +168,16 @@ export default (state = initialState, action) => {
         links: {
           ...state.links,
           success: initialState.links.success,
+        }
+      }
+
+    case RESET_LINK_ERROR:
+      return {
+        ...state,
+        selectedProvider: initialState.selectedProvider,
+        links: {
+          ...state.links,
+          errors: initialState.links.errors,
         }
       }
 

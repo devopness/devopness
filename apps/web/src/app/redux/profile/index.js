@@ -1,16 +1,14 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { get } from 'lodash'
 
-import { useNotificationWithEffect } from 'app/hooks/notification'
-
 import {
   fetchProfile,
   fetchProviders,
   linkSocialProvider,
   setOnboardingFinished,
   checkOnboardingFinished,
-  linkSocialProviderError,
   resetLinkSuccess,
+  resetLinkError,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -43,9 +41,8 @@ export const useProfile = () => {
     setOnboardingFinished: data => dispatch(setOnboardingFinished(data)),
     checkOnboardingFinished: data => dispatch(checkOnboardingFinished(data)),
     resetLinkSuccess: data => dispatch(resetLinkSuccess()),
+    resetLinkError: data => dispatch(resetLinkError()),
   }
-
-  useNotificationWithEffect(() => dispatch(linkSocialProviderError(null)), state.links.errors)
 
   return {
     providerLink: get(state, `providers.links.${selectedProvider}`),
