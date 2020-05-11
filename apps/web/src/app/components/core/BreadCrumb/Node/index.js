@@ -11,14 +11,13 @@ import {
   LogoContainer,
 } from './styled'
 
-const Node = ({ node, total, index, link, currentRoute, stroke }) => {
+const Node = ({ node, total, index, link, stroke }) => {
   const handleClick = () => {
     navigate(link)
   }
 
   return (
     <Container
-      color={currentRoute}
       stroke={stroke}
       last={total - 1 === index}
       zIndex={total - index}
@@ -29,7 +28,7 @@ const Node = ({ node, total, index, link, currentRoute, stroke }) => {
         {
           node.icon &&
           <LogoContainer>
-            <IconContainer color={currentRoute} stroke={stroke}>
+            <IconContainer stroke={stroke} last={total - 1 === index}>
               {iconLoader(node.icon)}
             </IconContainer>
           </LogoContainer>
@@ -50,7 +49,6 @@ Node.propTypes = {
   index: PropTypes.number,
   total: PropTypes.number,
   link: PropTypes.string,
-  currentRoute: PropTypes.string,
   stroke: PropTypes.string,
 }
 

@@ -8,7 +8,7 @@ export const IconContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  color: ${props => props.stroke ? props.stroke : currentRoute(props.color).stroke};
+  color: ${props => !props.last ? getColor('stroke') : props.stroke ? props.stroke : currentRoute().stroke};
   width: 36px;
   height: 36px;
   border: 1px solid ${getColor('stroke')};
@@ -71,7 +71,7 @@ export const Container = styled.div`
     position: absolute;
     bottom: -1px;
     z-index: ${props => props.zIndex + 2};
-    background-color: ${props => !props.last ? props.stroke ? props.stroke : currentRoute(props.color).stroke : 'white'};
+    background-color: ${props => props.last ? 'white' : props.stroke ? props.stroke : currentRoute().stroke};
 
     @media screen and (min--moz-device-pixel-ratio:0) {
       left: -2px;

@@ -14,7 +14,7 @@ import {
   Background,
 } from './styled'
 
-const Node = ({ node, list, total, index, link }) => {
+const Node = ({ node, list, total, index, stroke }) => {
   const [open, setOpen] = useState(false)
 
   const handleClick = () =>
@@ -26,6 +26,7 @@ const Node = ({ node, list, total, index, link }) => {
       z={total - index}
       key={node.label + index}
       onClick={handleClick}
+      stroke={stroke}
     >
       <Background open={open} />
       <Popover open={open}>
@@ -57,7 +58,7 @@ Node.propTypes = {
   index: PropTypes.number,
   total: PropTypes.number,
   list: PropTypes.array,
-  link: PropTypes.string.isRequired,
+  stroke: PropTypes.string,
 }
 
 export default Node

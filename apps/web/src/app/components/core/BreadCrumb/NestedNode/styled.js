@@ -2,14 +2,15 @@ import styled from 'styled-components'
 
 import CoreText from 'app/components/core/Text'
 import { getColor } from 'app/helpers/theme'
+import currentRoute from 'app/helpers/currentRoute'
 
 export const Item = styled.div`
-  display:flex;
-  align-items:center;
-  height:42px;
-  padding:0em 1em;
-  border-bottom:1px solid ${getColor('stroke')};
-  border-radius:8px 8px 0px 0px ;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0em 1em;
+  border-bottom: 1px solid ${getColor('stroke')};
+  border-radius: 8px 8px 0px 0px ;
 
   &:last-child{
     border-bottom: none;
@@ -17,39 +18,39 @@ export const Item = styled.div`
 
   }
   &:hover{
-    background-color:${getColor('background')}
+    background-color: ${getColor('background')}
   }
 `
 export const Background = styled.div`
   cursor: default;
-  position:fixed;
-  top:0px;
-  left:0px;
-  height:100vh;
-  width:100vw;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  height: 100vh;
+  width: 100vw;
   display: ${props => !props.open && 'none'};
 `
 export const Popover = styled.div`
-  border-radius:8px;
+  border-radius: 8px;
   position: absolute;
-  z-index:999;
+  z-index: 999;
   display: ${props => !props.open && 'none'};
-  width:220px;
-  top:100%;
-  left:0%;
-  background-color:${getColor('white')};
+  width: 220px;
+  top: 100%;
+  left: 0%;
+  background-color: ${getColor('white')};
   box-shadow: 0 0 30px 0px rgba(0,0,0,0.15);
-  border-radius:8px;
+  border-radius: 8px;
 `
 
 export const NodeContent = styled.div`
   z-index: ${props => props.z + 5};
-  display:flex;
-  align-items:center;
-  width:max-content;
-  transform:translateX(42px);
-  padding-right:30px;
-  padding-left:20px;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  transform: translateX(42px);
+  padding-right: 30px;
+  padding-left: 20px;
 `
 
 export const Container = styled.div`
@@ -84,8 +85,8 @@ export const Container = styled.div`
     height: 1px;
     position: absolute;
     bottom: -1px;
-    background: ${getColor('stroke')} ;
-    display:block;
+    background: ${props => props.stroke ? props.stroke : currentRoute().stroke};
+    display: block;
   }
 
   &:after{
