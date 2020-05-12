@@ -72,24 +72,24 @@ const ProjectSummary = () => {
       : []
   }
 
-  const getEnvironmentCounter = (model) => {
-    const typeEnvironments = [
+  const getCountOfEnvironments = ({ data }) => {
+    const environmentTypes = [
       { type: 'testing', label: 'Testing' },
       { type: 'staging', label: 'Staging' },
       { type: 'production', label: 'Production' }
     ]
 
-    const countByType = (data, type, label) => {
-      let dataFiltred = data.filter(item => (item.type === type))
+    const counter = () => {
+      const countByType = (type) => (data.filter(item => (item.type === type)).length)
 
-      return { label: label, count: dataFiltred.length }
+      return (
+        environmentTypes
+          .map(({ type, label }) => ({ label, count: countByType(type) }))
+          .filter(environment => (environment.count > 0))
+      )
     }
 
-    const countOfEnvironments = () => {
-      return typeEnvironments.map(item => (countByType(model.data, item.type, item.label)))
-    }
-
-    return model?.data ? countOfEnvironments() : []
+    return data ? counter() : []
   }
 
   const schema = [
@@ -98,7 +98,7 @@ const ProjectSummary = () => {
       label: 'Environments',
       pathRight: `environments/`,
       pathLeft: `environments/new/`,
-      counterTypes: getEnvironmentCounter(environments)
+      counterTypes: getCountOfEnvironments(environments)
     },
     {
       type: 'machines',
