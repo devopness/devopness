@@ -53,11 +53,14 @@ const ProjectsWrapper = ({ children, components }) => {
     navigate('/404')
   }
   useEffect(() => {
+    resetProjectDeployments()
+  }, [])
+
+  useEffect(() => {
     const debouncer = setTimeout(() => {
       if (success.project) {
         const { href } = window.location
         if (href.match('projects/[0-9]+/$')) {
-          resetProjectDeployments()
           openedProject?.servers?.length < 1 && navigate(`/projects/${openedProject?.id}/servers/new/`)
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
