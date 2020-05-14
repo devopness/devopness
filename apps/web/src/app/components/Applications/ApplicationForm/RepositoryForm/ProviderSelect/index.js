@@ -38,8 +38,13 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   }, [openedApplication, providers])
 
   useEffect(() => {
-    if (openedApplication?.repository && repositories?.data.length > 0 && openedRepository?.data.length < 1) {
-      selectRepository(openedApplication.repository.split('/')[1])
+    if (
+      openedApplication?.repository &&
+      repositories?.data?.length > 0 &&
+      openedRepository?.data?.length < 1
+    ) {
+      const repoName = openedApplication.repository.split('/')[1]
+      selectRepository(repoName)
     }
   }, [repositories])
 
