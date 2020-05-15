@@ -60,7 +60,10 @@ const SignupForm = () => {
             error={errors?.password}
             inputref={register({
               required: true,
-              minLength: { value: 5, message: 'Your password must be at least 5 characters long.' },
+              minLength: {
+                value: 6,
+                message: 'Your password must be longer than 5 characters.'
+              },
             })}
           />
 
