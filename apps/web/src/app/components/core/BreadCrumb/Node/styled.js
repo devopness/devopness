@@ -8,7 +8,7 @@ export const IconContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  color: ${props => !props.last ? getColor('stroke') : props.stroke ? props.stroke : currentRoute().stroke};
+  color: ${props => props.stroke ? props.stroke : currentRoute().stroke};
   width: 36px;
   height: 36px;
   border: 1px solid ${getColor('stroke')};
