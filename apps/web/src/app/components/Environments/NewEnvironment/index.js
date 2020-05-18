@@ -114,7 +114,8 @@ const NewEnvironment = (props) => {
           <ControlContainer>
             <Button
               createLoading={createLoading}
-              onClick={() => onCancel}
+              type='button'
+              onClick={() => onCancel()}
               borderOpacity={0.8}
               color={'primary'}
               background={'transparent'}
