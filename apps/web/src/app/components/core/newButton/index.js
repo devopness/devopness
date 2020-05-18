@@ -3,11 +3,6 @@ import PropTypes from 'prop-types'
 
 import { BaseButton } from './styled'
 
-const types = {
-  boderless: 'borderless',
-  outlined: 'outlined'
-}
-
 const Button = ({ children, small, color, type, disabled, onClick }) => (
   <BaseButton small={small} color={color} type={type} disabled={disabled} onClick={onClick}>
     { children }
@@ -15,9 +10,9 @@ const Button = ({ children, small, color, type, disabled, onClick }) => (
 )
 
 Button.propTypes = {
-  children: PropTypes.string.isRequired,
+  children: PropTypes.any,
   small: PropTypes.bool,
-  type: PropTypes.oneOf(Object.keys(types)),
+  type: PropTypes.string,
   color: PropTypes.string,
   disabled: PropTypes.bool,
   onClick: PropTypes.func
