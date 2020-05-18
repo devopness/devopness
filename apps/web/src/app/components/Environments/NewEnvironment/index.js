@@ -69,7 +69,8 @@ const NewEnvironment = (props) => {
     setCreateLoading(true)
   }
 
-  const onCancel = () => {
+  const onCancel = (event) => {
+    event.preventDefault()
     navigate(`/projects/${openedProject.id}/environments/`)
   }
 
@@ -115,7 +116,7 @@ const NewEnvironment = (props) => {
             <Button
               createLoading={createLoading}
               type='button'
-              onClick={() => onCancel()}
+              onClick={(event) => onCancel(event)}
               borderOpacity={0.8}
               color={'primary'}
               background={'transparent'}
