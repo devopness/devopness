@@ -4,7 +4,7 @@ import CoreButton from 'app/components/core/Button'
 import { getColor, getBgColor } from 'app/helpers/theme'
 
 export const Button = styled(CoreButton)`
-  ${(props) => props.createLoading && `
+  ${(props) => props.disabled && `
     border-color: ${getColor('secondaryVariant')};
     background: ${getBgColor('background')};
     color: ${getColor('secondaryVariant')};

@@ -28,6 +28,7 @@ import Processes from 'app/pages/Processes'
 import Tasks from 'app/pages/Tasks'
 import SSHKey from 'app/pages/SSHKey'
 import Networks from 'app/pages/Network'
+import LinkServers from 'app/pages/LinkServers'
 import Page404 from 'app/pages/404'
 
 // INFO Template
@@ -99,6 +100,7 @@ const Router = () => {
                     <ProjectsWrapper path='new' components={Environments.New} />
                     <BaseWrapper path=':environmentId'>
                       <ProjectsWrapper path='edit' components={Environments.Edit} />
+                      <ProjectsWrapper path='/link-servers/' components={LinkServers.Summary} />
                     </BaseWrapper>
                     <Page404 default />
                   </BaseWrapper>
