@@ -16,6 +16,7 @@ import {
   FETCH_ENVIRONMENTS_BY_PROJECT_ID,
   FETCH_ENVIRONMENTS_BY_ID,
   DELETE_ENVIRONMENT_BY_ID,
+  LINK_SERVERS,
 
   // actionCreators
   addEnvironmentDone,
@@ -28,6 +29,8 @@ import {
   fetchEnvironmentsByIdError,
   deleteEnvironmentByIdDone,
   deleteEnvironmentByIdError,
+  linkServersDone,
+  linkServersError,
 } from './constants'
 
 export const addEnvironment = action$ => action$.pipe(
@@ -84,10 +87,23 @@ export const fetchEnvironmentById = action$ => action$.pipe(
     )),
 )
 
+export const linkServers = action$ => action$.pipe(
+  ofType(LINK_SERVERS),
+  mergeMap(action =>
+    api.setServerLinkedToTheEnvironment(
+      action.payload.environmentId,
+      action.payload.data,
+      linkServersDone,
+      linkServersError,
+    )
+  )
+)
+
 export default combineEpics(
   addEnvironment,
   updateEnvironment,
   fetchEnvironmentsByProjectId,
   fetchEnvironmentById,
-  deleteEnvironmentById
+  deleteEnvironmentById,
+  linkServers,
 )

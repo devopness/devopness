@@ -101,6 +101,11 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
+  setServerLinkedToTheEnvironment: (environmentId, body, ...others) => apiRequest(
+    `/environments/${environmentId}/servers/replace-linked-servers`,
+    { method: 'POST', body },
+    ...others
+  ),
   createServer: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/servers`,
     { method: 'POST', body },

@@ -3,12 +3,15 @@ import { useState, useEffect } from 'react'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
+import { useEnvironments } from 'app/redux/environments'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
+  const { openedEnvironment } = useEnvironments()
+
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
 
@@ -61,7 +64,7 @@ const breadCrumbs = () => {
             })
           }
 
-          if (location.pathname.includes('servers')) {
+          if (location.pathname.includes('/servers/')) {
             breadCrumbsList.push({
               label: 'Servers',
               link: `/projects/${openedProject?.id}/servers/`,
@@ -186,11 +189,31 @@ const breadCrumbs = () => {
             link: '',
           })
         }
+        if (location.pathname.includes('link-servers')) {
+          if (openedEnvironment.data) {
+            const { name, type } = openedEnvironment.data
+            breadCrumbsList.push({
+              label: `${type} [${name}]`,
+              link: '',
+            })
+          }
+
+          breadCrumbsList.push({
+            label: 'Link servers',
+            link: '',
+          })
+        }
       }
       setPathList(breadCrumbsList)
     }, 200)
     return () => { clearTimeout(debouncer) }
-  }, [openedProject.name, location.pathname, openedApplication, openedDeployment.data])
+  }, [
+    openedProject.name,
+    location.pathname,
+    openedApplication,
+    openedDeployment.data,
+    openedEnvironment.data
+  ])
 
   return { pathList }
 }

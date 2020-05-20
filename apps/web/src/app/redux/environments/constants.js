@@ -30,6 +30,10 @@ export const FETCH_ENVIRONMENTS_BY_ID = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY
 export const FETCH_ENVIRONMENTS_BY_ID_DONE = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_ID_DONE`
 export const FETCH_ENVIRONMENTS_BY_ID_ERROR = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_ID_ERROR`
 
+export const LINK_SERVERS = `${duckNamePrefix}/LINK_SERVERS`
+export const LINK_SERVERS_DONE = `${duckNamePrefix}/LINK_SERVERS_DONE`
+export const LINK_SERVERS_ERROR = `${duckNamePrefix}/LINK_SERVERS_ERROR`
+
 // Redux Actions (format: { type, payload })
 export const setEnvironments = createAction(SET_ENVIRONMENTS)
 
@@ -57,3 +61,7 @@ export const fetchEnvironmentsByProjectIdError = createAction(FETCH_ENVIRONMENTS
 export const fetchEnvironmentsById = createAction(FETCH_ENVIRONMENTS_BY_ID)
 export const fetchEnvironmentsByIdDone = createAction(FETCH_ENVIRONMENTS_BY_ID_DONE)
 export const fetchEnvironmentsByIdError = createAction(FETCH_ENVIRONMENTS_BY_ID_ERROR)
+
+export const linkServers = createAction(LINK_SERVERS)
+export const linkServersDone = createAction(LINK_SERVERS_DONE)
+export const linkServersError = createAction(LINK_SERVERS_ERROR)

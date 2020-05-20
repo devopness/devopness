@@ -25,7 +25,7 @@ const Column = ({
             variant='span'
             color='secondVariant'
           >
-            children
+            {children}
           </Text>
         )
       }

@@ -11,6 +11,9 @@ export const initialState = {
     success: null,
     loading: true,
   },
+  openedEnvironment: {
+    data: null
+  }
 }
 
 export default (state = initialState, action) => {
@@ -21,15 +24,20 @@ export default (state = initialState, action) => {
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID:
     case actions.FETCH_ENVIRONMENTS_BY_ID:
     case actions.DELETE_ENVIRONMENT_BY_ID:
+    case actions.LINK_SERVERS:
       return {
         environments: {
           ...state.environments,
           loading: true,
+        },
+        openedEnvironment: {
+          ...state.openedEnvironment
         }
       }
 
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE:
       return {
+        ...state,
         environments: {
           ...state.environments,
           data: action.payload,
@@ -40,16 +48,20 @@ export default (state = initialState, action) => {
 
     case actions.FETCH_ENVIRONMENTS_BY_ID_DONE:
       return {
+        ...state,
         environments: {
           ...state.environments,
-          data: [action.payload],
           loading: false,
           success: null
+        },
+        openedEnvironment: {
+          data: action.payload,
         }
       }
 
     case actions.SET_ENVIRONMENTS:
       return {
+        ...state,
         environments: {
           ...state.environments,
           data: action.payload,
@@ -58,6 +70,7 @@ export default (state = initialState, action) => {
 
     case actions.ADD_ENVIRONMENTS_DONE:
       return {
+        ...state,
         environments: {
           ...state.environments,
           loading: false,
@@ -67,6 +80,7 @@ export default (state = initialState, action) => {
 
     case actions.UPDATE_ENVIRONMENT_DONE:
       return {
+        ...state,
         environments: {
           ...state.environments,
           loading: true,
@@ -76,6 +90,7 @@ export default (state = initialState, action) => {
 
     case actions.DELETE_ENVIRONMENT_BY_ID_DONE:
       return {
+        ...state,
         environments: {
           ...state.environments,
           data: state.environments.data
@@ -85,12 +100,24 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.LINK_SERVERS_DONE:
+      return {
+        ...state,
+        environments: {
+          ...state.environments,
+          loading: false,
+          success: 'Servers were successfully linked',
+        }
+      }
+
     case actions.ADD_ENVIRONMENTS_ERROR:
     case actions.UPDATE_ENVIRONMENT_ERROR:
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR:
     case actions.FETCH_ENVIRONMENTS_BY_ID_ERROR:
     case actions.DELETE_ENVIRONMENT_BY_ID_ERROR:
+    case actions.LINK_SERVERS_ERROR:
       return {
+        ...state,
         environments: {
           ...state.environments,
           error: action.payload,
@@ -100,6 +127,7 @@ export default (state = initialState, action) => {
 
     case actions.RESET_ENVIRONMENTS_ERROR:
       return {
+        ...state,
         environments: {
           ...state.environments,
           error: null,
@@ -108,6 +136,7 @@ export default (state = initialState, action) => {
 
     case actions.RESET_ENVIRONMENTS_SUCCESS:
       return {
+        ...state,
         environments: {
           ...state.environments,
           success: null,
@@ -116,6 +145,7 @@ export default (state = initialState, action) => {
 
     case actions.RESET_ENVIRONMENTS_DATA:
       return {
+        ...state,
         environments: {
           ...state.environments,
           data: null,

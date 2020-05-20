@@ -24,6 +24,8 @@ import {
 const EditEnvironment = (props) => {
   const [createLoading, setCreateLoading] = useState(false)
   const [isReactSelectLoad, setIsReactSelectLoad] = useState(true)
+  const [changedValues, setChangedValues] = useState(false)
+
   const { environmentId } = useParams()
   const { openedProject } = useProjects()
 
@@ -34,10 +36,12 @@ const EditEnvironment = (props) => {
     handleSubmit,
     errors,
     setError,
+    watch,
   } = useForm()
 
   const {
     environments,
+    openedEnvironment,
     updateEnvironment,
     resetEnvironmentError,
     fetchEnvironmentsByProjectId,
@@ -45,7 +49,8 @@ const EditEnvironment = (props) => {
     resetEnvironmentData,
   } = useEnvironments()
 
-  const { success, error, data } = environments
+  const { success, error } = environments
+  const { data } = openedEnvironment
 
   useFormError(error, setError, resetEnvironmentError)
 
@@ -67,9 +72,7 @@ const EditEnvironment = (props) => {
     return filteredType
   }
 
-  const setEnvironmentData = (environmentData) => {
-    const [environment] = environmentData.filter(environment => (Number(environment.id) === Number(environmentId)))
-
+  const setEnvironmentData = (environment) => {
     setIsReactSelectLoad(false)
     setValue('type', filterType(environment.type))
     setValue('name', environment.name)
@@ -85,6 +88,22 @@ const EditEnvironment = (props) => {
     navigate(`/projects/${openedProject.id}/environments/`)
   }
 
+  const watchAllFields = watch()
+
+  useEffect(() => {
+    let elementValue = {
+      select: false,
+      input: false
+    }
+
+    if (watchAllFields.name || watchAllFields.type) {
+      elementValue.select = watchAllFields.type.value !== data.type
+      elementValue.input = watchAllFields.name !== data.name
+    }
+
+    setChangedValues(elementValue.select || elementValue.input)
+  }, [watchAllFields.name, watchAllFields.type])
+
   useEffect(() => {
     if (success) {
       resetEnvironmentData()
@@ -96,12 +115,14 @@ const EditEnvironment = (props) => {
   }, [error, success])
 
   useEffect(() => {
-    if (data === null) {
-      fetchEnvironmentsById(environmentId)
-    } else {
+    if (data !== null) {
       setEnvironmentData(data)
     }
   }, [data])
+
+  useEffect(() => {
+    fetchEnvironmentsById(environmentId)
+  }, [])
 
   return (
     <>
@@ -135,7 +156,7 @@ const EditEnvironment = (props) => {
 
           <ControlContainer>
             <Button
-              createLoading={createLoading}
+              disabled={createLoading}
               type='button'
               onClick={(event) => onCancel(event)}
               borderOpacity={0.8}
@@ -146,7 +167,7 @@ const EditEnvironment = (props) => {
               CANCEL
             </Button>
             <Button
-              createLoading={createLoading}
+              disabled={createLoading || !changedValues}
               type='submit'
               borderOpacity={0.8}
               color={'white'}

@@ -97,6 +97,7 @@ const EnvironmentTable = () => {
                     color={'white'}
                     background={'primary'}
                     variant={'outlined'}
+                    onClick={() => navigate(`/projects/${projectId}/environments/${id}/link-servers/`)}
                   >
                     LINK SERVERS
                   </Button>
