@@ -25,7 +25,7 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
                     callbackSuccess,
                     () => {
                       setIsLogged(false)
-                      callbackError(err.message)
+                      callbackError({ ...err.message, status: err.status })
                     }
                   )
                 }
@@ -34,17 +34,20 @@ export const apiRequest = (url, options, callbackSuccess, callbackError) => {
                   // NOTE: if fail to refresh token, logout user
                   deleteCookies()
                   return of(
-                    callbackError(err.message),
+                    callbackError({ ...err.message, status: err.status }),
                     setIsLogged(false)
                   )
                 }),
               )
 
+        case 403:
+          return of(callbackError({ ...err.message, status: err.status }))
+
         case 404:
           return navigate('/404/')
 
         default:
-          return of(callbackError(err.message))
+          return of(callbackError({ ...err.message, status: err.status }))
       }
     }),
   )

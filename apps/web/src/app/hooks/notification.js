@@ -45,11 +45,18 @@ export const useNotifications = () => {
     )
   }
 
+  const notifyError403 = ({ message }) =>
+    enqueueSnackbar(message, {
+      variant: 'error',
+      ...notificationOptions,
+    })
+
   return {
     notifyWarning,
     notifyError,
     notifySuccess,
     notifyResponseErrors,
+    notifyError403
   }
 }
 
@@ -59,6 +66,7 @@ export const useNotificationWithEffect = (callback, notification, notificationTy
     notifySuccess,
     notifyWarning,
     notifyError,
+    notifyError403
   } = useNotifications()
 
   const timeout = 500 // tempo em ms
@@ -68,6 +76,7 @@ export const useNotificationWithEffect = (callback, notification, notificationTy
     success: notifySuccess,
     Warning: notifyWarning,
     Error: notifyError,
+    Forbidden: notifyError403
   }
   const method = notificationHandlers[notificationType] || notificationHandlers.responseError
 

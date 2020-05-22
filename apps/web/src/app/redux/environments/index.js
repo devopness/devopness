@@ -34,7 +34,7 @@ export const useEnvironments = () => {
     addEnvironment: data => dispatch(actionCreators.addEnvironment({ data, projectId })),
     updateEnvironment: data => dispatch(actionCreators.updateEnvironment({ data })),
     deleteEnvironmentById: environmentId => dispatch(actionCreators.deleteEnvironmentById(environmentId)),
-    resetEnvironmentError: data => dispatch(actionCreators.resetEnvironmentError({ data })),
+    resetEnvironmentError: () => dispatch(actionCreators.resetEnvironmentError()),
     resetEnvironmentSuccess: data => dispatch(actionCreators.resetEnvironmentSuccess({ data })),
     resetEnvironmentData: () => dispatch(actionCreators.resetEnvironmentData()),
     fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId })),
@@ -42,7 +42,14 @@ export const useEnvironments = () => {
     linkServers: (environmentId, data) => dispatch(actionCreators.linkServers({ data, environmentId })),
   }
 
-  useNotificationWithEffect(() => actions.resetEnvironmentError(), environments.error)
+  const getTypeError = (error) => {
+    if (error && error.status === 403) {
+      return 'Forbidden'
+    }
+    return null
+  }
+
+  useNotificationWithEffect(() => actions.resetEnvironmentError(), environments.error, getTypeError(environments.error))
   useNotificationWithEffect(() => actions.resetEnvironmentSuccess(), environments.success, 'success')
 
   return {
