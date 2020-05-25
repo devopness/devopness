@@ -48,8 +48,9 @@ export const login = (action$, state$) => action$.pipe(
     api.login(
       pick(action.payload, ['email', 'password']),
       loginHandler,
-      setRequestErrors,
-    ))
+      setRequestErrors
+    )
+  )
 )
 
 export const logout = (action$, state$) => action$.pipe(

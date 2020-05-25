@@ -1,72 +1,104 @@
-import { of } from 'rxjs'
+import { of, from } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
+import { DevopnessApiClient } from 'devopness-sdk-js'
 
 import { request, hasRefreshCookie, refreshHandler, deleteCookies } from 'app/helpers/request'
 import { setIsLogged } from 'app/redux/auth/constants'
 
+const BASE_URL = process.env.API_BASE_URL
+const devopnessApi = new DevopnessApiClient({ baseUrl: BASE_URL })
+
+export const errorControll = (error, callbackSuccess, callbackError, promise) => {
+  switch (error.status) {
+    case 401:
+      if (!hasRefreshCookie()) {
+        return of(callbackError(error), setIsLogged(false))
+      } else {
+        return refreshHandler()
+          .pipe(
+            switchMap(() => {
+              return handleApiResponse(
+                promise,
+                callbackSuccess, () => {
+                  setIsLogged(false)
+                  callbackError(error)
+                }
+              )
+            }),
+            catchError(error => {
+            // NOTE: if fail to refresh token, logout user
+              deleteCookies()
+              return of(
+                callbackError(error),
+                setIsLogged(false)
+              )
+            }),
+          )
+      }
+
+    case 403:
+      return of(callbackError(error))
+
+    case 404:
+      return navigate('/404/')
+
+    default:
+      return of(callbackError(error))
+  }
+}
+
+export const getSavedAccessToken = () => {
+  if (document.cookie.length) {
+    const start = 'access_token='
+    const end = 'refresh_token='
+
+    return document.cookie.split(start)[1].split(end)[0]
+  }
+}
+
+export const setApiAccessToken = (newToken) => {
+  devopnessApi.accessToken = newToken
+}
+
+export const handleApiResponse = (promise, callbackSuccess, callbackError) => {
+  setApiAccessToken(getSavedAccessToken())
+  // returns the result of the promise if no process callback is informed
+  if (!(callbackSuccess && callbackError)) {
+    return from(promise)
+  } else {
+    return from(promise)
+      .pipe(
+        map((item) => callbackSuccess(item.data)),
+        catchError(error => errorControll(error, callbackSuccess, callbackError, promise))
+      )
+  }
+}
+
 export const apiRequest = (url, options, callbackSuccess, callbackError) => {
   return request(url, options).pipe(
     map(callbackSuccess),
-    catchError(err => {
-      switch (err.status) {
-        case 401:
-          return !hasRefreshCookie()
-            ? of(
-              callbackError(err.message),
-              setIsLogged(false)
-            )
-            : refreshHandler()
-              .pipe(
-                switchMap(() => {
-                  return apiRequest(
-                    url,
-                    options,
-                    callbackSuccess,
-                    () => {
-                      setIsLogged(false)
-                      callbackError({ ...err.message, status: err.status })
-                    }
-                  )
-                }
-                ),
-                catchError(err => {
-                  // NOTE: if fail to refresh token, logout user
-                  deleteCookies()
-                  return of(
-                    callbackError({ ...err.message, status: err.status }),
-                    setIsLogged(false)
-                  )
-                }),
-              )
-
-        case 403:
-          return of(callbackError({ ...err.message, status: err.status }))
-
-        case 404:
-          return navigate('/404/')
-
-        default:
-          return of(callbackError({ ...err.message, status: err.status }))
-      }
-    }),
+    catchError(error => errorControll(error, callbackSuccess, callbackError, null)),
   )
 }
 
 export default {
-  signUp: (body, ...others) => apiRequest(
-    '/users',
-    { method: 'POST', body },
+  signUp: (body, ...others) => handleApiResponse(
+    devopnessApi.users.addUser(body),
     ...others
   ),
-  login: (body, ...others) => apiRequest(
-    '/users/login',
-    { method: 'POST', body },
-    ...others
+  login: (body, callbackSuccess, callbackError) => handleApiResponse(
+    devopnessApi.users.login({ email: body.email, password: body.password }),
+    (response) => {
+      if (response && response.data) {
+        setApiAccessToken(response.data.access_token)
+      }
+      return callbackSuccess(response)
+    },
+    callbackError
   ),
-  logout: (...others) => apiRequest(
-    '/users/logout',
-    { xhrFields: { withCredentials: true } },
+  logout: (...others) => handleApiResponse(
+    devopnessApi.users.logout(),
     ...others
   ),
   getProjects: (...others) => apiRequest(
@@ -124,9 +156,8 @@ export default {
     {},
     ...others
   ),
-  getMyProfile: (...others) => apiRequest(
-    `/users/me`,
-    {},
+  getMyProfile: (...others) => handleApiResponse(
+    devopnessApi.users.getUser('me'),
     ...others
   ),
   getServerDetails: (body, ...others) => apiRequest(
@@ -273,5 +304,9 @@ export default {
     `/static/language-runtimes`,
     {},
     ...others,
+  ),
+  refreshToken: (options, ...others) => handleApiResponse(
+    devopnessApi.users.refreshToken(options),
+    ...others
   )
 }
