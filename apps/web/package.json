@@ -34,6 +34,7 @@
     "babel-polyfill": "^6.26.0",
     "chart.js": "^2.8.0",
     "classnames": "^2.2.6",
+    "devopness-sdk-js": "^0.1.13",
     "highlight.js": "^9.15.10",
     "lodash": "^4.17.15",
     "moment": "^2.24.0",
