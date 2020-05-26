@@ -3,6 +3,7 @@ import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
 import { DevopnessApiClient } from 'devopness-sdk-js'
 
+import { getCookie } from 'app/helpers/cookie'
 import { request, hasRefreshCookie, refreshHandler, deleteCookies } from 'app/helpers/request'
 import { setIsLogged } from 'app/redux/auth/constants'
 
@@ -48,21 +49,12 @@ export const errorControll = (error, callbackSuccess, callbackError, promise) =>
   }
 }
 
-export const getSavedAccessToken = () => {
-  if (document.cookie.length) {
-    const start = 'access_token='
-    const end = 'refresh_token='
-
-    return document.cookie.split(start)[1].split(end)[0]
-  }
-}
-
 export const setApiAccessToken = (newToken) => {
   devopnessApi.accessToken = newToken
 }
 
 export const handleApiResponse = (promise, callbackSuccess, callbackError) => {
-  setApiAccessToken(getSavedAccessToken())
+  setApiAccessToken(getCookie('access_token'))
   // returns the result of the promise if no process callback is informed
   if (!(callbackSuccess && callbackError)) {
     return from(promise)
