@@ -28,7 +28,7 @@ const Node = ({ node, total, index, link, stroke }) => {
         {
           node.icon &&
           <LogoContainer>
-            <IconContainer stroke={stroke} last={total - 1 === index}>
+            <IconContainer stroke={stroke}>
               {iconLoader(node.icon)}
             </IconContainer>
           </LogoContainer>

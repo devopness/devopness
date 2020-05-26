@@ -1,14 +1,14 @@
 import { of, from } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
-import { DevopnessApiClient } from 'devopness-sdk-js'
+import { DevopnessApiClient } from '@devopness/sdk-js'
 
 import { getCookie } from 'app/helpers/cookie'
 import { request, hasRefreshCookie, refreshHandler, deleteCookies } from 'app/helpers/request'
 import { setIsLogged } from 'app/redux/auth/constants'
 
 const BASE_URL = process.env.API_BASE_URL
-const devopnessApi = new DevopnessApiClient({ baseUrl: BASE_URL })
+const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
 
 export const errorControll = (error, callbackSuccess, callbackError, promise) => {
   switch (error.status) {

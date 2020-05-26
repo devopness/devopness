@@ -9,6 +9,7 @@ export const BaseButton = styled.button`
   cursor: pointer;
   padding: ${props => props.small || props.type === 'borderless' ? '5px 15px' : '8px 22px'};
   margin: 0 15px;
+  z-index: 5;
   border-radius: 25px;
   font-family: 'Roboto', sans-serif;
   text-transform: uppercase;

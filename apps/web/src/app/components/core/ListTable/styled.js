@@ -1,0 +1,259 @@
+import styled from 'styled-components'
+import { getColor } from 'app/helpers/theme'
+
+const stroke = getColor('stroke')
+
+const getMaxWidth = (size) => {
+  switch (size) {
+    case 2: return '400px'
+    case 3: return '300px'
+    case 4: return '200px'
+    case 5: return '150px'
+    default: return '100px'
+  }
+}
+
+const TableWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: white;
+  padding-top: 42px;
+`
+
+const BaseTable = styled.table`
+  width: 93%;
+  border-spacing: 0;
+  font-size: 13px;
+  font-family: 'Roboto', sans-serif;
+  position: relative;
+  color: #2e364e;
+
+  thead {
+    &:after {
+      position: absolute;
+      border-bottom: 1px solid ${stroke};
+      left: -3.7%;
+      width: 107.4%;
+      content: '';
+    }
+  }
+
+  th {
+    opacity: ${props => props.empty && 0.1};
+    padding: 10px 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    position: relative;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+      width: ${props => props.buttons && 200}px;
+    }
+  }
+
+  tr {
+    td {
+      padding: 0 15px;
+      height: 42px;
+      border-bottom: 1px solid ${stroke};
+      max-width: ${props => getMaxWidth(props.columns)};
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      &:last-child {
+        padding-right: 0;
+      }
+    }
+
+    &:first-child {
+      td {
+        border-top: 1px solid ${stroke};
+      }
+    }
+
+    &:hover {
+      td {
+        background-color: ${props => !JSON.parse(props.loading) && props.hoverColor};
+        position: relative;
+
+        &:first-child {
+          &:before {
+            visibility: visible;
+            position: absolute;
+            top: -1px;
+            left: -26px;
+            height: 100%;
+            width: 25px;
+            background-color: ${props => !JSON.parse(props.loading) && props.hoverColor};
+            border-radius: 25px 0 0 25px;
+            border-top: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            border-left: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            border-bottom: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            content: " "
+          }
+        }
+
+        &:last-child {
+          &:before {
+            visibility: visible;
+            position: absolute;
+            top: -1px;
+            right: -26px;
+            height: 100%;
+            width: 25px;
+            background-color: ${props => !JSON.parse(props.loading) && props.hoverColor};
+            border-radius: 0 25px 25px 0;
+            border-top: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            border-right: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            border-bottom: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            content: " "
+          }
+        }
+      }
+    }
+  }
+`
+
+const BodyRow = styled.tr`
+  background-color: ${props => props.selected && props.hoverColor};
+
+  td {
+    position: relative;
+
+    &:first-child {
+      &:before {
+        visibility: ${props => props.selected ? 'visible' : 'hidden'};
+        position: absolute;
+        top: -1px;
+        left: -26px;
+        height: 100%;
+        width: 25px;
+        background-color: ${props => props.hoverColor && props.hoverColor};
+        border-radius: 25px 0 0 25px;
+        border-top: 1px solid ${stroke};
+        border-left: 1px solid ${stroke};
+        border-bottom: 1px solid ${stroke};
+        content: '';
+      }
+    }
+
+    &:last-child {
+      &:before {
+        visibility: ${props => props.selected ? 'visible' : 'hidden'};
+        position: absolute;
+        top: -1px;
+        right: -26px;
+        height: 100%;
+        width: 25px;
+        background-color: ${props => props.hoverColor && props.hoverColor};
+        border-radius: 0 25px 25px 0;
+        border-top: 1px solid ${stroke};
+        border-right: 1px solid ${stroke};
+        border-bottom: 1px solid ${stroke};
+        content: '';
+      }
+    }
+  }
+`
+
+const CellIcon = styled.div`
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: ${props => props.color && props.color};
+  color: white;
+`
+
+const FirstCellWrapper = styled.div`
+  display: flex;
+  align-items: center;
+`
+
+const CellValue = styled.div`
+  padding-left: 10px;
+`
+
+const EmptyTable = styled.div`
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 100px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+`
+
+const PlaceholderSquare = styled.div`
+  width: 170px;
+  height: 170px;
+  margin-bottom: 40px;
+  background-color: ${props => props.color && props.color};
+`
+
+const EmptyTableText = styled.div`
+  width: 330px;
+  text-align: center;
+`
+
+const LoadingWrapper = styled.div`
+  display: flex;
+  align-items: center;
+`
+
+const LoadingIcon = styled.div`
+  width: 20px;
+  height: 20px;
+  background-color: #DFE4FD;
+  border-radius: 5px;
+  margin-right: 10px;
+`
+
+const ButtonWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+`
+
+const LoadingButton = styled.div`
+  width: 80px;
+  height: 25px;
+  background-color: #DFE4FD;
+  border-radius: 25px;
+`
+
+const LoadingBar = styled.div`
+  width: 60%;
+  background-color: #DFE4FD;
+  height: 12px;
+  border-radius: 2px;
+`
+
+export {
+  TableWrapper,
+  BaseTable,
+  BodyRow,
+  CellIcon,
+  FirstCellWrapper,
+  CellValue,
+  EmptyTable,
+  PlaceholderSquare,
+  EmptyTableText,
+  LoadingWrapper,
+  LoadingIcon,
+  LoadingBar,
+  ButtonWrapper,
+  LoadingButton
+}
