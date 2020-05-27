@@ -62,6 +62,4 @@ export const request = (url, options) => {
 }
 
 export const refreshHandler = () => api.refreshToken({ 'refresh_token': getCookie(COOKIE_REFRESH_KEY) })
-  .pipe(
-    map(cookieHandler)
-  )
+  .pipe(map(item => cookieHandler(item.data)))

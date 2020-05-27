@@ -10,7 +10,7 @@ import { setIsLogged } from 'app/redux/auth/constants'
 const BASE_URL = process.env.API_BASE_URL
 const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
 
-export const errorControll = (error, callbackSuccess, callbackError, promise) => {
+export const errorControll = (error, callbackSuccess, callbackError, promise, url, options) => {
   switch (error.status) {
     case 401:
       if (!hasRefreshCookie()) {
@@ -19,13 +19,19 @@ export const errorControll = (error, callbackSuccess, callbackError, promise) =>
         return refreshHandler()
           .pipe(
             switchMap(() => {
-              return handleApiResponse(
-                promise,
-                callbackSuccess, () => {
-                  setIsLogged(false)
-                  callbackError(error)
-                }
-              )
+              if (promise) {
+                return handleApiResponse(promise, callbackSuccess, callbackError)
+              } else {
+                return apiRequest(
+                  url,
+                  options,
+                  callbackSuccess,
+                  () => {
+                    callbackError(error)
+                    setIsLogged(false)
+                  }
+                )
+              }
             }),
             catchError(error => {
             // NOTE: if fail to refresh token, logout user
@@ -61,17 +67,19 @@ export const handleApiResponse = (promise, callbackSuccess, callbackError) => {
   } else {
     return from(promise)
       .pipe(
-        map((item) => callbackSuccess(item.data)),
+        map(item => callbackSuccess(item.data)),
         catchError(error => errorControll(error, callbackSuccess, callbackError, promise))
       )
   }
 }
 
 export const apiRequest = (url, options, callbackSuccess, callbackError) => {
-  return request(url, options).pipe(
-    map(callbackSuccess),
-    catchError(error => errorControll(error, callbackSuccess, callbackError, null)),
-  )
+  setApiAccessToken(getCookie('access_token'))
+  return request(url, options)
+    .pipe(
+      map(callbackSuccess),
+      catchError(error => errorControll(error, callbackSuccess, callbackError, null, url, options)),
+    )
 }
 
 export default {
