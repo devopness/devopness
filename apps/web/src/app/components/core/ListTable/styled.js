@@ -83,7 +83,7 @@ const BaseTable = styled.table`
 
     &:hover {
       td {
-        background-color: ${props => !JSON.parse(props.loading) && props.hoverColor};
+        background-color: ${props => !props.loading && props.hoverColor};
         position: relative;
 
         &:first-child {
@@ -94,11 +94,11 @@ const BaseTable = styled.table`
             left: -26px;
             height: 100%;
             width: 25px;
-            background-color: ${props => !JSON.parse(props.loading) && props.hoverColor};
+            background-color: ${props => !props.loading && props.hoverColor};
             border-radius: 25px 0 0 25px;
-            border-top: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
-            border-left: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
-            border-bottom: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            border-top: ${props => !props.loading && `1px solid ${stroke}`};
+            border-left: ${props => !props.loading && `1px solid ${stroke}`};
+            border-bottom: ${props => !props.loading && `1px solid ${stroke}`};
             content: " "
           }
         }
@@ -111,11 +111,11 @@ const BaseTable = styled.table`
             right: -26px;
             height: 100%;
             width: 25px;
-            background-color: ${props => !JSON.parse(props.loading) && props.hoverColor};
+            background-color: ${props => !props.loading && props.hoverColor};
             border-radius: 0 25px 25px 0;
-            border-top: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
-            border-right: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
-            border-bottom: ${props => !JSON.parse(props.loading) && `1px solid ${stroke}`};
+            border-top: ${props => !props.loading && `1px solid ${stroke}`};
+            border-right: ${props => !props.loading && `1px solid ${stroke}`};
+            border-bottom: ${props => !props.loading && `1px solid ${stroke}`};
             content: " "
           }
         }
