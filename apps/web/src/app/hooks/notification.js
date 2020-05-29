@@ -10,7 +10,7 @@ export const useNotifications = () => {
   const notificationOptions = {
     anchorOrigin: {
       vertical: 'bottom',
-      horizontal: 'right',
+      horizontal: 'left',
     }
   }
 

@@ -2,13 +2,14 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import CheckboxBase from '@material-ui/core/Checkbox'
 
-const MaterialCheckbox = ({ isChecked, onClick, stroke }) => {
+const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled }) => {
   return (
     <CheckboxBase
-      style={{ color: '#786efd' }}
+      style={{ color: disabled ? '#786efd75' : '#786efd' }}
       checked={isChecked}
       onChange={onClick}
       indeterminate={stroke && isChecked}
+      disabled={disabled}
     />
   )
 }
@@ -16,7 +17,8 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke }) => {
 MaterialCheckbox.propTypes = {
   isChecked: PropTypes.bool,
   onClick: PropTypes.func,
-  stroke: PropTypes.bool
+  stroke: PropTypes.bool,
+  disabled: PropTypes.bool
 }
 
 export default MaterialCheckbox

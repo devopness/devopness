@@ -32,7 +32,7 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
     <TableWrapper>
       <BaseTable
         {...getTableProps()}
-        loading={`${loading}`}
+        loading={loading ? 1 : 0}
         hoverColor={hoverColor}
         buttons={buttons}
         empty={emptyData}

@@ -13,6 +13,7 @@ export const BaseButton = styled.button`
   border-radius: 25px;
   font-family: 'Roboto', sans-serif;
   text-transform: uppercase;
+  height: ${props => props.btnfooter ? '34px' : 'auto'};
   font-size: ${props => props.small ? 13 : 18}px;
   font-weight: ${props => props.small ? 400 : 500};
   border-style: ${props => props.type === 'borderless' ? 'none' : 'solid'};
