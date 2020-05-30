@@ -13,7 +13,7 @@ const FirstCell = ({ icon, value, color }) => (
 
 FirstCell.propTypes = {
   icon: PropTypes.string,
-  value: PropTypes.string,
+  value: PropTypes.any,
   color: PropTypes.string
 }
 

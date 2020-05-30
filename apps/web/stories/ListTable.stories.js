@@ -6,6 +6,9 @@ import ListTable from 'app/components/core/ListTable'
 import Button from 'app/components/core/newButton'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbox/tableCheckbox'
+import Tooltip from 'app/components/core/Tooltip'
+
+import { getColor } from 'app/helpers/theme'
 
 export default {
   title: 'List Table',
@@ -118,6 +121,113 @@ export const CheckboxTable = () => {
       color={text('Color', '#786efd')}
       hoverColor={text('Hover Color', '#f8f9ff')}
       selected={checkedRows}
+    />
+  )
+}
+
+const BoxList = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+`
+
+const BoxItem = styled.span`
+  width: 100%;
+  font-size: 11px;
+  padding: 2px;
+  color: ${getColor('white')};
+  letter-spacing: 0;
+`
+
+const CircleText = styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 24px;
+    height: 24px;
+    background-color: ${getColor('white')};
+    border: 1px solid ${getColor('stroke')};
+    border-radius: 50%;
+    cursor: pointer;
+`
+
+export const TooltipTable = () => {
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
+
+  const setCustomTooltip = (data) => (<>
+    <Tooltip
+      disabled={!data.length}
+      styles={{
+        backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
+        color: text('TooltipColor', getColor('white')),
+      }}
+      title={customItem(data)}
+    >
+      <CircleText>{data.length}</CircleText>
+    </Tooltip>
+  </>)
+
+  const customItem = (servers) => <>
+    <BoxList>
+      { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
+    </BoxList>
+  </>
+
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'framework', Header: 'Framework', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'lang', Header: 'Language', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'directory', Header: 'Public Directory', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'servers', Header: 'Servers', Cell: data => setCustomTooltip(data.value) },
+  ]
+
+  const rows = [
+    {
+      name: { value: 'value.com.br', icon: 'aws' },
+      framework: 'none',
+      lang: 'nodejs',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]', 'server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'domain.com.br', icon: 'digitalOcean' },
+      framework: 'none',
+      lang: 'golang',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'address.org', icon: 'aws' },
+      framework: 'none',
+      lang: 'ruby',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
+      framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      lang: 'python',
+      directory: '/public',
+      servers: []
+    },
+  ]
+
+  return (
+    <ListTable
+      loading={false}
+      columns={columns}
+      data={rows}
+      buttons
+      color={text('Color', '#786efd')}
+      hoverColor={text('Hover Color', '#f8f9ff')}
     />
   )
 }
