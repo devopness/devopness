@@ -7,6 +7,7 @@ import Button from 'app/components/core/newButton'
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import MaterialCheckbox from 'app/components/core/MaterialCheckbox'
+import Tooltip from 'app/components/core/Tooltip'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -16,7 +17,10 @@ import { useProjects } from 'app/redux/projects'
 import {
   ActionContainer,
   ButtonsContainer,
-  BubbleLoaders
+  BubbleLoaders,
+  CircleText,
+  BoxList,
+  BoxItem
 } from './styled'
 
 const LinkServersTable = () => {
@@ -106,21 +110,36 @@ const LinkServersTable = () => {
     setListOfNewServersToLink(serversLinkedData)
   }
 
-  const handleTableServers = (projectServers, environment) => {
-    if (projectServers && environment) {
+  const getServerLinkedEnvironment = (serverId, environments) => {
+    if (environments) {
+      const environmentsData = environments
+        .map(env => ({
+          id: env.id,
+          name: env.name,
+          type: env.type,
+          servers: env.servers.map(server => (server.id)),
+        }))
+        .filter(env => env.servers.includes(serverId))
+
+      return environmentsData
+    }
+  }
+
+  const handleTableServers = (projectServers, environment, environments) => {
+    if (projectServers && environment && environments) {
       const linkedServersID = environment.servers.map(server => (server.id))
 
-      const tableServers = projectServers.map((server) => (
-        {
+      const tableServers = projectServers.map((server) => {
+        return ({
           provider: 'Self-hosting',
           name: server.hostname,
           ip: server.ip_address,
           id: server.id,
           ssh_port: server.ssh_port,
-          environments: '1',
+          environments: getServerLinkedEnvironment(server.id, environments),
           linked: (linkedServersID.indexOf(server.id) !== -1),
         })
-      )
+      })
 
       handleServers(tableServers)
       setTableServersOriginal(tableServers)
@@ -142,16 +161,52 @@ const LinkServersTable = () => {
     </ActionContainer>
   )
 
+  const setTooltipOfText = (data) => (<>
+    <Tooltip title={data.value} onlyWithEllipsisPoints>{data.value}</Tooltip>
+  </>)
+
+  const setCustomTooltip = (data) => {
+    const listItems = data.value.map(({ type, name }) => (`${type} [${name}]`))
+
+    const boxItems = <BoxList>
+      {
+        listItems.map((item, index) => (
+          <BoxItem key={index}>{item}</BoxItem>)
+        )
+      }
+    </BoxList>
+
+    return (<>
+      <Tooltip
+        title={boxItems}
+        disabled={!listItems.length}
+        styles={{
+          backgroundColor: getColor('environment'),
+          color: getColor('white'),
+          minWidth: '100px',
+          padding: '10px'
+        }}
+      >
+        <CircleText>{listItems.length}</CircleText>
+      </Tooltip>
+    </>)
+  }
+
   const columns = [
     {
       accessor: 'provider',
       Header: 'PROVIDER',
-      Cell: data => <FirstCell key={data.row.id} color={getColor('server')} icon={'selfHosted'} value={data.value} />
+      Cell: data => <FirstCell
+        key={data.row.id}
+        color={getColor('server')}
+        icon={'selfHosted'}
+        value={setTooltipOfText(data)}
+      />
     },
-    { accessor: 'name', Header: 'NAME' },
-    { accessor: 'ip', Header: 'IP ADDRESS' },
-    { accessor: 'ssh_port', Header: 'SSH PORT' },
-    { accessor: 'environments', Header: 'ENVIRONMENTS' },
+    { accessor: 'name', Header: 'NAME', Cell: data => setTooltipOfText(data) },
+    { accessor: 'ip', Header: 'IP ADDRESS', Cell: data => setTooltipOfText(data) },
+    { accessor: 'ssh_port', Header: 'SSH PORT', Cell: data => setTooltipOfText(data) },
+    { accessor: 'environments', Header: 'ENVIRONMENTS', Cell: data => setCustomTooltip(data) },
     {
       accessor: 'action',
       Header: <>
@@ -187,8 +242,8 @@ const LinkServersTable = () => {
   }, [listOfProjectServersIndexes, listOfNewServersToLink])
 
   useMemo(() => {
-    handleTableServers(openedProject.servers, openedEnvironment.data)
-  }, [openedProject.servers, openedEnvironment.data])
+    handleTableServers(openedProject.servers, openedEnvironment.data, environments.data)
+  }, [openedProject.servers, openedEnvironment.data, environments.data])
 
   useEffect(() => {
     if (environments.success) {

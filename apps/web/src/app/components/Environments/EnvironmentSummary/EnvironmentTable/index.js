@@ -6,10 +6,16 @@ import { useEnvironments } from 'app/redux/environments'
 
 import Button from 'app/components/core/newButton'
 import ListTable from 'app/components/core/ListTable'
+import Tooltip from 'app/components/core/Tooltip'
 
 import { getColor } from 'app/helpers/theme'
 
-import { ActionsContainer } from './styled'
+import {
+  ActionsContainer,
+  CircleText,
+  BoxList,
+  BoxItem
+} from './styled'
 
 const EnvironmentTable = () => {
   const { projectId } = useParams()
@@ -24,17 +30,56 @@ const EnvironmentTable = () => {
       id: env.id,
       name: env.name,
       type: env.type,
+      servers: env.servers,
       created_at: env.created_at
     }))
     : []
 
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
+
+  const setCustomTooltip = (value) => {
+    const listItems = value ? value.map(({ hostname }) => (`Self-hosting [${hostname}]`)) : []
+
+    const boxItems = <BoxList>{ listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }</BoxList>
+
+    return (<>
+      <Tooltip
+        title={boxItems}
+        disabled={!listItems.length}
+        styles={{
+          backgroundColor: getColor('environment'),
+          color: getColor('white'),
+          minWidth: '100px',
+          padding: '10px'
+        }}
+      >
+        <CircleText>{listItems.length}</CircleText>
+      </Tooltip>
+    </>)
+  }
+
   const columns = [
-    { accessor: 'type', Header: 'Type' },
-    { accessor: 'name', Header: 'Name' },
+    {
+      accessor: 'type',
+      Header: 'Type',
+      Cell: data => setTooltipOfText(data.value)
+    },
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: data => setTooltipOfText(data.value)
+    },
     {
       accessor: 'created_at',
       Header: 'CREATE DATE',
-      Cell: data => moment(data.created_at).format('DD MMM YYYY, HH:mm a')
+      Cell: data => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+    },
+    {
+      accessor: 'servers',
+      Header: 'Servers',
+      Cell: data => setCustomTooltip(data.value)
     },
     {
       accessor: 'action',
