@@ -4,11 +4,11 @@ import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
-import { Children } from './styled'
+import { DivChildren, SpanChildren } from './styled'
 
 const useStylesBootstrap = styles => makeStyles(theme => ({ tooltip: styles }))(Tooltip)
 
-const TooltipComponent = ({ children, styles, disabled, onlyWithEllipsisPoints, ...restProps }) => {
+const TooltipComponent = ({ children, styles, disabled, simpleText, onlyWithEllipsisPoints, ...restProps }) => {
   const [isOverflowed, setIsOverflow] = useState(false)
   const textElementRef = useRef()
 
@@ -28,7 +28,11 @@ const TooltipComponent = ({ children, styles, disabled, onlyWithEllipsisPoints, 
       placement='bottom-start'
       {...restProps}
     >
-      <Children ref={textElementRef} >{children}</Children>
+      {
+        simpleText
+          ? <SpanChildren ref={textElementRef} >{children}</SpanChildren>
+          : <DivChildren ref={textElementRef} >{children}</DivChildren>
+      }
     </Tooltip>
   )
 }
@@ -38,6 +42,7 @@ TooltipComponent.propTypes = {
   styles: PropTypes.object,
   disabled: PropTypes.bool,
   onlyWithEllipsisPoints: PropTypes.boll,
+  simpleText: PropTypes.boll,
 }
 
 export default TooltipComponent

@@ -134,8 +134,6 @@ const BoxList = styled.div`
 
 const BoxItem = styled.span`
   width: 100%;
-  font-size: 11px;
-  padding: 2px;
   color: ${getColor('white')};
   letter-spacing: 0;
 `

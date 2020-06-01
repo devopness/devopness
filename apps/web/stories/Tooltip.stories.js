@@ -114,17 +114,13 @@ export const CustomTooltip = () => {
   const BoxList = styled.div`
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
   `
 
   const BoxItem = styled.span`
     width: 100%;
-    font-size: 11px;
-    padding: 2px;
     color: ${getColor('white')};
     font-family: Roboto;
-    letter-spacing: 0;
   `
 
   const tooltipHtml = <>

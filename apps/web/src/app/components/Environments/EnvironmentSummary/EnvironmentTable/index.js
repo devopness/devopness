@@ -42,17 +42,15 @@ const EnvironmentTable = () => {
   const setCustomTooltip = (value) => {
     const listItems = value ? value.map(({ hostname }) => (`Self-hosting [${hostname}]`)) : []
 
-    const boxItems = <BoxList>{ listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }</BoxList>
+    const tooltipHtml = <BoxList>{ listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }</BoxList>
 
     return (<>
       <Tooltip
-        title={boxItems}
+        title={tooltipHtml}
         disabled={!listItems.length}
         styles={{
-          backgroundColor: getColor('environment'),
+          backgroundColor: getColor('server'),
           color: getColor('white'),
-          minWidth: '100px',
-          padding: '10px'
         }}
       >
         <CircleText>{listItems.length}</CircleText>

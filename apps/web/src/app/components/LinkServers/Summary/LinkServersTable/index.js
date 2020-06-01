@@ -168,23 +168,23 @@ const LinkServersTable = () => {
   const setCustomTooltip = (data) => {
     const listItems = data.value.map(({ type, name }) => (`${type} [${name}]`))
 
-    const boxItems = <BoxList>
-      {
-        listItems.map((item, index) => (
-          <BoxItem key={index}>{item}</BoxItem>)
-        )
-      }
-    </BoxList>
+    const tooltipHtml = <>
+      <BoxList>
+        {
+          listItems.map((item, index) => (
+            <BoxItem key={index}>{item}</BoxItem>)
+          )
+        }
+      </BoxList>
+    </>
 
     return (<>
       <Tooltip
-        title={boxItems}
+        title={tooltipHtml}
         disabled={!listItems.length}
         styles={{
           backgroundColor: getColor('environment'),
           color: getColor('white'),
-          minWidth: '100px',
-          padding: '10px'
         }}
       >
         <CircleText>{listItems.length}</CircleText>
