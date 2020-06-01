@@ -99,11 +99,10 @@ export const Container = styled.div`
 
 export const Text = styled(CoreText)`
   && {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: 100px;
     font-weight: bold;
     font-size: 14px;
     color: #2E374E;
+    line-height: 1;
   }
 `

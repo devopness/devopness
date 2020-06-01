@@ -28,7 +28,6 @@ export const BoxList = styled.div`
 
 export const BoxItem = styled.span`
   width: 100%;
-  padding: 2px;
   color: ${getColor('white')};
   font-family: Roboto;
   letter-spacing: 0;

@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
+import Tooltip from 'app/components/core/Tooltip'
 
 import iconLoader from 'app/helpers/iconLoader'
 import {
@@ -15,6 +16,8 @@ const Node = ({ node, total, index, link, stroke }) => {
   const handleClick = () => {
     navigate(link)
   }
+
+  const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints simpleText>{value}</Tooltip>)
 
   return (
     <Container
@@ -33,11 +36,7 @@ const Node = ({ node, total, index, link, stroke }) => {
             </IconContainer>
           </LogoContainer>
         }
-        <Text>
-          {node.label.length >= 20
-            ? `${node.label.slice(0, 20)}...`
-            : node.label}
-        </Text>
+        <Text>{ setTooltipOfText(node.label) }</Text>
       </NodeContent>
 
     </Container>

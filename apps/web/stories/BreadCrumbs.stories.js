@@ -53,3 +53,52 @@ export const Default = () => {
     />
   )
 }
+
+const defaultRoutes2 = [
+  {
+    label: 'Route 1',
+    link: '',
+  },
+  {
+    label: 'Route with long text',
+    link: '',
+  },
+]
+
+export const BreadCrumbsTooltip = () => {
+  const [routes, setRoutes] = useState(defaultRoutes2)
+
+  const addRoute = useCallback((name) => {
+    defaultRoutes2.push({ label: name })
+
+    setRoutes(defaultRoutes2)
+  }, [routes])
+
+  const removeRoute = useCallback(() => {
+    if (routes.length > 1) {
+      defaultRoutes2.pop()
+
+      setRoutes(defaultRoutes2)
+    }
+  }, [routes])
+
+  const addIcon = useCallback(() => {
+    defaultRoutes2[defaultRoutes2.length - 1] = { ...defaultRoutes2[defaultRoutes2.length - 1], icon: 'aws' }
+
+    setRoutes(defaultRoutes2)
+  }, [routes])
+
+  button('Go Back Route', removeRoute)
+  const route = text('Route Name', 'Route 2')
+  button('Advance Route', () => addRoute(route))
+  button('Add Icon', addIcon)
+
+  return (
+    <Breadcrumbs
+      test
+      routes={routes}
+      stroke={text('Stroke Color', '#dfe6ff')}
+      background={text('Background Color', '#ffffff')}
+    />
+  )
+}
