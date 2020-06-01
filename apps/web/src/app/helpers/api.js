@@ -1,16 +1,14 @@
-import { of, from } from 'rxjs'
+import { of } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
-import { DevopnessApiClient } from '@devopness/sdk-js'
+
+import { setApiAccessToken, refreshHandler } from 'app/services/devopness/api'
 
 import { getCookie } from 'app/helpers/cookie'
-import { request, hasRefreshCookie, refreshHandler, deleteCookies } from 'app/helpers/request'
+import { request, hasRefreshCookie, deleteCookies } from 'app/helpers/request'
 import { setIsLogged } from 'app/redux/auth/constants'
 
-const BASE_URL = process.env.API_BASE_URL
-const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
-
-export const errorControll = (error, callbackSuccess, callbackError, promise, url, options) => {
+export const errorControl = (error, callbackSuccess, callbackError, url, options) => {
   switch (error.status) {
     case 401:
       if (!hasRefreshCookie()) {
@@ -18,21 +16,15 @@ export const errorControll = (error, callbackSuccess, callbackError, promise, ur
       } else {
         return refreshHandler()
           .pipe(
-            switchMap(() => {
-              if (promise) {
-                return handleApiResponse(promise, callbackSuccess, callbackError)
-              } else {
-                return apiRequest(
-                  url,
-                  options,
-                  callbackSuccess,
-                  () => {
-                    callbackError(error)
-                    setIsLogged(false)
-                  }
-                )
+            switchMap(() => apiRequest(
+              url,
+              options,
+              callbackSuccess,
+              () => {
+                callbackError(error)
+                setIsLogged(false)
               }
-            }),
+            )),
             catchError(error => {
             // NOTE: if fail to refresh token, logout user
               deleteCookies()
@@ -55,52 +47,16 @@ export const errorControll = (error, callbackSuccess, callbackError, promise, ur
   }
 }
 
-export const setApiAccessToken = (newToken) => {
-  devopnessApi.accessToken = newToken
-}
-
-export const handleApiResponse = (promise, callbackSuccess, callbackError) => {
-  setApiAccessToken(getCookie('access_token'))
-  // returns the result of the promise if no process callback is informed
-  if (!(callbackSuccess && callbackError)) {
-    return from(promise)
-  } else {
-    return from(promise)
-      .pipe(
-        map(item => callbackSuccess(item.data)),
-        catchError(error => errorControll(error, callbackSuccess, callbackError, promise))
-      )
-  }
-}
-
 export const apiRequest = (url, options, callbackSuccess, callbackError) => {
   setApiAccessToken(getCookie('access_token'))
   return request(url, options)
     .pipe(
       map(callbackSuccess),
-      catchError(error => errorControll(error, callbackSuccess, callbackError, null, url, options)),
+      catchError(error => errorControl(error, callbackSuccess, callbackError, url, options)),
     )
 }
 
 export default {
-  signUp: (body, ...others) => handleApiResponse(
-    devopnessApi.users.addUser(body),
-    ...others
-  ),
-  login: (body, callbackSuccess, callbackError) => handleApiResponse(
-    devopnessApi.users.login({ email: body.email, password: body.password }),
-    (response) => {
-      if (response && response.data) {
-        setApiAccessToken(response.data.access_token)
-      }
-      return callbackSuccess(response)
-    },
-    callbackError
-  ),
-  logout: (...others) => handleApiResponse(
-    devopnessApi.users.logout(),
-    ...others
-  ),
   getProjects: (...others) => apiRequest(
     '/projects',
     {},
@@ -154,10 +110,6 @@ export default {
   getServerPendingCommands: (body, ...others) => apiRequest(
     `/servers/${body.id}/commands`,
     {},
-    ...others
-  ),
-  getMyProfile: (...others) => handleApiResponse(
-    devopnessApi.users.getUser('me'),
     ...others
   ),
   getServerDetails: (body, ...others) => apiRequest(
@@ -305,8 +257,4 @@ export default {
     {},
     ...others,
   ),
-  refreshToken: (options, ...others) => handleApiResponse(
-    devopnessApi.users.refreshToken(options),
-    ...others
-  )
 }

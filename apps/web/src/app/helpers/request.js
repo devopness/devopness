@@ -3,7 +3,7 @@ import { fromFetch } from 'rxjs/fetch'
 import { map, switchMap } from 'rxjs/operators'
 
 import { getCookie, setCookie, eraseCookie, COOKIE_KEY, COOKIE_REFRESH_KEY } from 'app/helpers/cookie'
-import api from 'app/helpers/api'
+import { users } from 'app/services/devopness'
 
 const cookies = [COOKIE_KEY, COOKIE_REFRESH_KEY]
 const BASE_URL = process.env.API_BASE_URL
@@ -61,5 +61,5 @@ export const request = (url, options) => {
   )
 }
 
-export const refreshHandler = () => api.refreshToken({ 'refresh_token': getCookie(COOKIE_REFRESH_KEY) })
+export const refreshHandler = () => users.refreshToken({ 'refresh_token': getCookie(COOKIE_REFRESH_KEY) })
   .pipe(map(item => cookieHandler(item.data)))

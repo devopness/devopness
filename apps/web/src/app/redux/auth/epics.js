@@ -9,7 +9,7 @@ import { ofType, combineEpics } from 'redux-observable'
 import { map, mergeMap } from 'rxjs/operators'
 
 import { cookieHandler, hasRefreshCookie, deleteCookies } from 'app/helpers/request'
-import api from 'app/helpers/api'
+import { users } from 'app/services/devopness'
 
 import {
   // Actions
@@ -35,7 +35,7 @@ const logoutHandler = response => {
 export const signup = action$ => action$.pipe(
   ofType(SIGN_UP),
   mergeMap(action =>
-    api.signUp(
+    users.signUp(
       pick(action.payload, ['email', 'name', 'password']),
       () => setSignupDone(true),
       setRequestErrors,
@@ -45,7 +45,7 @@ export const signup = action$ => action$.pipe(
 export const login = (action$, state$) => action$.pipe(
   ofType(LOGIN),
   mergeMap(action =>
-    api.login(
+    users.login(
       pick(action.payload, ['email', 'password']),
       loginHandler,
       setRequestErrors
@@ -55,7 +55,7 @@ export const login = (action$, state$) => action$.pipe(
 
 export const logout = (action$, state$) => action$.pipe(
   ofType(LOGOUT),
-  mergeMap(action => api.logout(
+  mergeMap(action => users.logout(
     logoutHandler,
     setRequestErrors,
   )),

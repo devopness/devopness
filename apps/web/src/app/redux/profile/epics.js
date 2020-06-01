@@ -8,6 +8,7 @@ import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import api from 'app/helpers/api'
+import { users } from 'app/services/devopness'
 
 import {
   // Actions
@@ -27,7 +28,7 @@ import {
 export const fetchProfile = action$ => action$.pipe(
   ofType(FETCH_PROFILE),
   mergeMap(action =>
-    api.getMyProfile(
+    users.getMyProfile(
       fetchProfileDone,
       fetchProfileError,
     )),
