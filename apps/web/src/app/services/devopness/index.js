@@ -2,10 +2,12 @@ import users from 'app/services/devopness/users'
 import environments from 'app/services/devopness/environments'
 import networkRules from 'app/services/devopness/network-rules'
 import servers from 'app/services/devopness/servers'
+import sshKeys from 'app/services/devopness/ssh-keys'
 
 export {
   users,
   environments,
   networkRules,
   servers,
+  sshKeys,
 }

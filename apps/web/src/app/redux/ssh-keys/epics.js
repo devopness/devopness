@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { sshKeys } from 'app/services/devopness'
 
 import {
   // Actions
@@ -27,7 +27,7 @@ import {
 export const fetchSSHKeys = action$ => action$.pipe(
   ofType(FETCH_SSH_KEYS),
   mergeMap(action =>
-    api.fetchSSHKeys(
+    sshKeys.fetchSSHKeys(
       action.payload.projectId,
       fetchSSHKeysDone,
       fetchSSHKeysError,
@@ -37,7 +37,7 @@ export const fetchSSHKeys = action$ => action$.pipe(
 export const addSSHKeys = action$ => action$.pipe(
   ofType(ADD_SSH_KEYS),
   mergeMap(action =>
-    api.addSSHKeys(
+    sshKeys.addSSHKeys(
       action.payload.projectId,
       action.payload.data,
       addSSHKeysDone,
@@ -48,7 +48,7 @@ export const addSSHKeys = action$ => action$.pipe(
 export const deleteSSHKeys = action$ => action$.pipe(
   ofType(DELETE_SSH_KEYS),
   mergeMap(action =>
-    api.deleteSSHKeys(
+    sshKeys.deleteSSHKeys(
       action.payload,
       () => deleteSSHKeysDone(action.payload),
       deleteSSHKeysError,

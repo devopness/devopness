@@ -67,21 +67,6 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-  fetchSSHKeys: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/ssh-keys`,
-    {},
-    ...others
-  ),
-  addSSHKeys: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/ssh-keys`,
-    { method: 'POST', body },
-    ...others
-  ),
-  deleteSSHKeys: (keyId, ...others) => apiRequest(
-    `/ssh-keys/${keyId}`,
-    { method: 'DELETE' },
-    ...others
-  ),
   upsertApplication: (projectId, body, ...others) => apiRequest(
     body.id ? `/applications/${body.id}` : `/projects/${projectId}/applications/`,
     { method: body.id ? 'PUT' : 'POST', body },
