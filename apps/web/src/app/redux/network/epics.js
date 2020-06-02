@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { networkRules } from 'app/services/devopness'
 
 import {
   // Actions
@@ -27,7 +27,7 @@ import {
 export const fetchNetworkRules = action$ => action$.pipe(
   ofType(FETCH_NETWORK_RULES_BY_PROJECT_ID),
   mergeMap(action =>
-    api.fetchNetworRuleskByProjectId(
+    networkRules.fetchNetworRuleskByProjectId(
       action.payload,
       fetchNetworkRulesByProjectIdDone,
       fetchNetworkRulesByProjectIdError,
@@ -37,7 +37,7 @@ export const fetchNetworkRules = action$ => action$.pipe(
 export const addNetworkRule = action$ => action$.pipe(
   ofType(ADD_NETWORK_RULE),
   mergeMap(action =>
-    api.addNetworkRule(
+    networkRules.addNetworkRule(
       action.payload.projectId,
       action.payload.data,
       addNetworkRuleDone,
@@ -48,7 +48,7 @@ export const addNetworkRule = action$ => action$.pipe(
 export const deleteNetworkRule = action$ => action$.pipe(
   ofType(DELETE_NETWORK_RULE),
   mergeMap(action =>
-    api.deleteNetworkRule(
+    networkRules.deleteNetworkRule(
       action.payload,
       () => deleteNetworkRuleDone(action.payload),
       deleteNetworkRuleError,
