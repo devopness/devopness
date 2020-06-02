@@ -14,7 +14,7 @@ import {
   map,
 } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { servers } from 'app/services/devopness'
 
 import {
   // Actions
@@ -34,7 +34,7 @@ import {
 export const createServer = action$ => action$.pipe(
   ofType(CREATE_SERVER),
   mergeMap(action =>
-    api.createServer(
+    servers.createServer(
       action.payload.projectId,
       action.payload.data,
       createServerDone,
@@ -46,7 +46,7 @@ export const fetchServersByProjectId = action$ => action$.pipe(
   ofType(FETCH_SERVERS_BY_PROJECT_ID),
   map(action => action.payload),
   mergeMap(projectId =>
-    api.getServersById(
+    servers.getServersByProjectId(
       projectId,
       fetchServersByProjectIdDone,
       fetchServersByProjectIdError,
@@ -58,7 +58,7 @@ export const getServerCommand = action$ => action$.pipe(
   ofType(GET_CONNECTION_COMMAND),
   debounceTime(300),
   mergeMap((action) =>
-    api.getServerPendingCommands({
+    servers.getServerPendingCommands({
       id: action.payload
     },
     getConnectionCommandDone,

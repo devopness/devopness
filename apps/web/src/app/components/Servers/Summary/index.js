@@ -46,7 +46,9 @@ const ServerSummary = () => {
   }
 
   const detailNavigation = (id) => {
-    if (isSetupCompleted(id)) { onConfigureClick(id) }
+    if (isSetupCompleted(id)) {
+      onConfigureClick(id)
+    }
   }
 
   const actions = (data) => (

@@ -67,26 +67,6 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-  createServer: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/servers`,
-    { method: 'POST', body },
-    ...others
-  ),
-  getServersById: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/servers`,
-    {},
-    ...others
-  ),
-  getServerPendingCommands: (body, ...others) => apiRequest(
-    `/servers/${body.id}/commands`,
-    {},
-    ...others
-  ),
-  getServerDetails: (body, ...others) => apiRequest(
-    `/servers/${body.id}`,
-    {},
-    ...others
-  ),
   fetchSSHKeys: (projectId, ...others) => apiRequest(
     `/projects/${projectId}/ssh-keys`,
     {},
