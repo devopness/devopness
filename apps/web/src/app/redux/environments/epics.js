@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { environments } from 'app/services/devopness'
 
 import {
   // constants
@@ -36,7 +36,7 @@ import {
 export const addEnvironment = action$ => action$.pipe(
   ofType(ADD_ENVIRONMENTS),
   mergeMap(action =>
-    api.createEnvironment(
+    environments.addEnvironment(
       action.payload.projectId,
       action.payload.data,
       addEnvironmentDone,
@@ -48,7 +48,7 @@ export const addEnvironment = action$ => action$.pipe(
 export const updateEnvironment = action$ => action$.pipe(
   ofType(UPDATE_ENVIRONMENT),
   mergeMap(action =>
-    api.updateEnvironment(
+    environments.updateEnvironment(
       action.payload.data,
       updateEnvironmentDone,
       updateEnvironmentError,
@@ -59,7 +59,7 @@ export const updateEnvironment = action$ => action$.pipe(
 export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
   ofType(FETCH_ENVIRONMENTS_BY_PROJECT_ID),
   mergeMap(action =>
-    api.fetchEnvironmentsByProjectId(
+    environments.fetchEnvironmentsByProjectId(
       action.payload.projectId,
       fetchEnvironmentsByProjectIdDone,
       fetchEnvironmentsByProjectIdError,
@@ -69,7 +69,7 @@ export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
 
 export const deleteEnvironmentById = action$ => action$.pipe(
   ofType(DELETE_ENVIRONMENT_BY_ID),
-  mergeMap(action => api.deleteEnvironmentById(
+  mergeMap(action => environments.deleteEnvironmentById(
     action.payload,
     () => deleteEnvironmentByIdDone(action.payload),
     deleteEnvironmentByIdError,
@@ -80,7 +80,7 @@ export const deleteEnvironmentById = action$ => action$.pipe(
 export const fetchEnvironmentById = action$ => action$.pipe(
   ofType(FETCH_ENVIRONMENTS_BY_ID),
   mergeMap(action =>
-    api.fetchEnvironmentById(
+    environments.fetchEnvironmentById(
       action.payload,
       fetchEnvironmentsByIdDone,
       fetchEnvironmentsByIdError,
@@ -90,7 +90,7 @@ export const fetchEnvironmentById = action$ => action$.pipe(
 export const linkServers = action$ => action$.pipe(
   ofType(LINK_SERVERS),
   mergeMap(action =>
-    api.setServerLinkedToTheEnvironment(
+    environments.setServerLinkedToTheEnvironment(
       action.payload.environmentId,
       action.payload.data,
       linkServersDone,
