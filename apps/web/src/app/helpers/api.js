@@ -67,36 +67,6 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-  fetchEnvironmentsByProjectId: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/environments`,
-    {},
-    ...others
-  ),
-  fetchEnvironmentById: (environmentId, ...others) => apiRequest(
-    `/environments/${environmentId}`,
-    { method: 'GET' },
-    ...others
-  ),
-  createEnvironment: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/environments`,
-    { method: 'POST', body },
-    ...others
-  ),
-  updateEnvironment: (body, ...others) => apiRequest(
-    `/environments/${body.id}`,
-    { method: 'PUT', body },
-    ...others
-  ),
-  deleteEnvironmentById: (environmentId, ...others) => apiRequest(
-    `/environments/${environmentId}`,
-    { method: 'DELETE' },
-    ...others
-  ),
-  setServerLinkedToTheEnvironment: (environmentId, body, ...others) => apiRequest(
-    `/environments/${environmentId}/servers/replace-linked-servers`,
-    { method: 'POST', body },
-    ...others
-  ),
   createServer: (projectId, body, ...others) => apiRequest(
     `/projects/${projectId}/servers`,
     { method: 'POST', body },
