@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { sourceProviders } from 'app/services/devopness'
 
 import {
   // Actions
@@ -24,7 +24,7 @@ import {
 export const fetchRepositories = action$ => action$.pipe(
   ofType(FETCH_REPOSITORIES),
   mergeMap(action =>
-    api.fetchRepositories(
+    sourceProviders.fetchRepositories(
       action.payload,
       fetchRepositoriesDone,
       fetchRepositoriesError,
@@ -34,7 +34,7 @@ export const fetchRepositories = action$ => action$.pipe(
 export const fetchRepository = action$ => action$.pipe(
   ofType(FETCH_REPOSITORY),
   mergeMap(action =>
-    api.fetchRepository(
+    sourceProviders.fetchRepository(
       action.payload,
       fetchRepositoryDone,
       fetchRepositoryError,

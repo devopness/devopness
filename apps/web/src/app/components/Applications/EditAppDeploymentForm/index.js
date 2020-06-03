@@ -113,7 +113,8 @@ const EditAppDeploymentForm = (props) => {
     openedApplication?.source_provider?.provider &&
       fetchRepository({
         providerName: openedApplication.source_provider.provider,
-        repositoryInfo: openedApplication.repository,
+        repositoryOwner: openedApplication.repository_owner,
+        repositoryName: openedApplication.repository_name,
       })
 
     openedApplication &&
