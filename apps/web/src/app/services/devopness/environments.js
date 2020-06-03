@@ -1,7 +1,5 @@
 import devopnessApi, { handleApiResponse } from 'app/services/devopness/api'
 
-import { apiRequest } from 'app/helpers/api'
-
 export default {
   fetchEnvironmentsByProjectId: (projectId, ...others) => handleApiResponse(
     devopnessApi.projects.environments.listProjectEnvironments(projectId),
@@ -19,14 +17,12 @@ export default {
     devopnessApi.environments.deleteEnvironment(environmentId),
     ...others
   ),
-  fetchEnvironmentById: (environmentId, ...others) => apiRequest(
-    `/environments/${environmentId}`,
-    { method: 'GET' },
+  fetchEnvironmentById: (environmentId, ...others) => handleApiResponse(
+    devopnessApi.environments.getEnvironment(environmentId),
     ...others
   ),
-  updateEnvironment: (body, ...others) => apiRequest(
-    `/environments/${body.id}`,
-    { method: 'PUT', body },
+  updateEnvironment: (environmentId, environment, ...others) => handleApiResponse(
+    devopnessApi.environments.updateEnvironment(environmentId, environment),
     ...others
   ),
 }
