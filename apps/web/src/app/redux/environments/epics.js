@@ -49,6 +49,7 @@ export const updateEnvironment = action$ => action$.pipe(
   ofType(UPDATE_ENVIRONMENT),
   mergeMap(action =>
     environments.updateEnvironment(
+      action.payload.data.id,
       action.payload.data,
       updateEnvironmentDone,
       updateEnvironmentError,
