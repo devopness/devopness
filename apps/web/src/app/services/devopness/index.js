@@ -3,6 +3,7 @@ import environments from 'app/services/devopness/environments'
 import networkRules from 'app/services/devopness/network-rules'
 import servers from 'app/services/devopness/servers'
 import sshKeys from 'app/services/devopness/ssh-keys'
+import daemonProcess from 'app/services/devopness/daemon-process'
 
 export {
   users,
@@ -10,4 +11,5 @@ export {
   networkRules,
   servers,
   sshKeys,
+  daemonProcess,
 }

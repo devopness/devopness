@@ -157,21 +157,6 @@ export default {
     {},
     ...others
   ),
-  fetchProcessesByProjectId: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/processes`,
-    {},
-    ...others
-  ),
-  addProcess: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/processes`,
-    { method: 'POST', body },
-    ...others
-  ),
-  deleteProcess: (processId, ...others) => apiRequest(
-    `/processes/${processId}`,
-    { method: 'DELETE' },
-    ...others
-  ),
   fetchStaticFrameworks: (...others) => apiRequest(
     `/static/language-runtimes`,
     {},
