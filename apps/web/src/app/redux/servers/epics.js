@@ -58,11 +58,10 @@ export const getServerCommand = action$ => action$.pipe(
   ofType(GET_CONNECTION_COMMAND),
   debounceTime(300),
   mergeMap((action) =>
-    servers.getServerPendingCommands({
-      id: action.payload
-    },
-    getConnectionCommandDone,
-    getConnectionCommandError,
+    servers.getServerPendingCommands(
+      action.payload,
+      getConnectionCommandDone,
+      getConnectionCommandError,
     )
   )
 )

@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { daemonProcess } from 'app/services/devopness'
 
 import {
   // Actions
@@ -27,7 +27,7 @@ import {
 export const fetchProcessesByProjectId = action$ => action$.pipe(
   ofType(FETCH_PROCESSES_BY_PROJECT_ID),
   mergeMap(action =>
-    api.fetchProcessesByProjectId(
+    daemonProcess.fetchProcessesByProjectId(
       action.payload,
       fetchProcessesByProjectIdDone,
       fetchProcessesByProjectIdError,
@@ -37,7 +37,7 @@ export const fetchProcessesByProjectId = action$ => action$.pipe(
 export const addProcess = action$ => action$.pipe(
   ofType(ADD_PROCESS),
   mergeMap(action =>
-    api.addProcess(
+    daemonProcess.addProcess(
       action.payload.projectId,
       action.payload.data,
       addProcessDone,
@@ -48,7 +48,7 @@ export const addProcess = action$ => action$.pipe(
 export const deleteProcess = action$ => action$.pipe(
   ofType(DELETE_PROCESS),
   mergeMap(action =>
-    api.deleteProcess(
+    daemonProcess.deleteProcess(
       action.payload,
       () => deleteProcessDone(action.payload),
       deleteProcessError,
