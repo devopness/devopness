@@ -41,8 +41,8 @@ TooltipComponent.propTypes = {
   children: PropTypes.any,
   styles: PropTypes.object,
   disabled: PropTypes.bool,
-  onlyWithEllipsisPoints: PropTypes.boll,
-  simpleText: PropTypes.boll,
+  onlyWithEllipsisPoints: PropTypes.bool,
+  simpleText: PropTypes.bool,
 }
 
 export default TooltipComponent

@@ -35,7 +35,8 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
     ) {
       fetchRepository({
         providerName: openedApplication.source_provider.provider,
-        repositoryInfo: openedApplication.repository,
+        repositoryOwner: openedApplication.repository_owner,
+        repositoryName: openedApplication.repository_name,
       })
     }
 

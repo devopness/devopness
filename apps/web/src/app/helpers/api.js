@@ -132,16 +132,6 @@ export default {
     {},
     ...others
   ),
-  fetchRepositories: (providerName, ...others) => apiRequest(
-    `/source-providers/${providerName}/repositories`,
-    {},
-    ...others
-  ),
-  fetchRepository: ({ providerName, repositoryInfo }, ...others) => apiRequest(
-    `/source-providers/${providerName}/repositories/${repositoryInfo}`,
-    {},
-    ...others
-  ),
   linkSocialProvider: (providerId, code, ...others) => apiRequest(
     `/social-accounts/`,
     { method: 'POST', body: { provider: providerId, callback_code: code } },
