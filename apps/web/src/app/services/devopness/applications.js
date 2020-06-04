@@ -1,7 +1,5 @@
 import devopnessApi, { handleApiResponse } from 'app/services/devopness/api'
 
-import { apiRequest } from 'app/helpers/api'
-
 export default {
   addApplication: (projectId, application, ...others) => handleApiResponse(
     devopnessApi.projects.applications.addApplicationToProject(projectId, application),
@@ -25,9 +23,8 @@ export default {
     devopnessApi.applications.deleteApplication(applicationId),
     ...others
   ),
-  fetchStaticFrameworks: (...others) => apiRequest(
-    `/static/language-runtimes`,
-    {},
-    ...others,
+  fetchStaticFrameworks: (...others) => handleApiResponse(
+    devopnessApi.static.listLanguageRuntimes(),
+    ...others
   ),
 }
