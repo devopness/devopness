@@ -67,25 +67,9 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-  fetchTasksByProjectId: (projectId, ...others) =>
-    apiRequest(
-      `/projects/${projectId}/tasks`,
-      {},
-      ...others
-    ),
   fetchProjectById: (projectId, others) => apiRequest(
     `/projects/${projectId}`,
     {},
-    ...others
-  ),
-  addTasks: (projectId, body, ...others) => apiRequest(
-    `/projects/${projectId}/tasks`,
-    { method: 'POST', body },
-    ...others
-  ),
-  deleteTasks: (keyId, ...others) => apiRequest(
-    `/tasks/${keyId}`,
-    { method: 'DELETE' },
     ...others
   ),
   getActions: (...others) => apiRequest(

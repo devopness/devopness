@@ -19,7 +19,7 @@ const currentRoute = () => {
       stroke: '#F67771',
       background: '#FFF3F3'
     }
-  } else if (location.pathname.includes('tasks')) {
+  } else if (location.pathname.includes('cron-jobs')) {
     return {
       stroke: '#A39015',
       background: '#F6F4E7'

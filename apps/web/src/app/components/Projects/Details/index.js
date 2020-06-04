@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
 import { useServers } from 'app/redux/servers'
-import { useTasks } from 'app/redux/tasks'
+import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProcesses } from 'app/redux/processes'
 import { useApplications } from 'app/redux/applications'
@@ -26,7 +26,7 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
-  const { tasks } = useTasks()
+  const { cronJobs } = useCronJobs()
   const { servers, setServers } = useServers()
   const { environments } = useEnvironments()
   const { network } = useNetwork()
@@ -127,11 +127,11 @@ const ProjectSummary = () => {
       counterTypes: getCounter(sshKeys, 'SSH Keys')
     },
     {
-      type: 'Tasks',
-      label: 'Tasks',
-      pathRight: `tasks/`,
-      pathLeft: `tasks/new/`,
-      counterTypes: getCounter(tasks, 'Tasks')
+      type: 'Jobs',
+      label: 'Cron Jobs',
+      pathRight: `cron-jobs/`,
+      pathLeft: `cron-jobs/new/`,
+      counterTypes: getCounter(cronJobs, 'Cron Jobs')
     },
     {
       type: 'Daemons',

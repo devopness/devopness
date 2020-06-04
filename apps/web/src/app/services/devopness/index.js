@@ -7,6 +7,7 @@ import daemonProcess from 'app/services/devopness/daemon-process'
 import sourceProviders from 'app/services/devopness/source-providers'
 import applications from 'app/services/devopness/applications'
 import deployments from 'app/services/devopness/deployments'
+import cronJobs from 'app/services/devopness/cron-jobs'
 
 export {
   users,
@@ -18,4 +19,5 @@ export {
   sourceProviders,
   applications,
   deployments,
+  cronJobs,
 }

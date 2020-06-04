@@ -128,9 +128,9 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/tasks/$',
+      regex: '/projects/[0-9]+/cron-jobs/$',
       menu: {
-        titles: ['All Tasks'],
+        titles: ['All Cron Jobs'],
         buttons: [
           {
             label: 'Create',
@@ -141,9 +141,9 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/tasks/new/$',
+      regex: '/projects/[0-9]+/cron-jobs/new/$',
       menu: {
-        titles: ['New Task'],
+        titles: ['New Cron Jobs'],
         buttons: []
       },
     },

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { navigate, useParams } from '@reach/router'
 
-import { useTasks } from 'app/redux/tasks'
+import { useCronJobs } from 'app/redux/cron-jobs'
 import { useRoutes } from 'app/redux/routes'
 import { useServers } from 'app/redux/servers'
 import { useNetwork } from 'app/redux/network'
@@ -46,7 +46,7 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setServers } = useServers()
   const { setApplications } = useApplications()
   const { setProcesses } = useProcesses()
-  const { setTasks } = useTasks()
+  const { setCronJobs } = useCronJobs()
   const Components = components
 
   if (params && params.projectId && isNaN(params.projectId)) {
@@ -65,7 +65,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
           openedProject.processes && setProcesses(openedProject.processes)
-          openedProject.tasks && setTasks(openedProject.tasks)
+          openedProject.cronJobs && setCronJobs(openedProject.cronJobs)
           openedProject.environments && setEnvironments(openedProject.environments)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
