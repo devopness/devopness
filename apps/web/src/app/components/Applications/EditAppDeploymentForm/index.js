@@ -45,7 +45,7 @@ const EditAppDeploymentForm = (props) => {
     resetApplicationsError,
     fetchApplications,
     openedApplication,
-    upsertApplication,
+    updateApplication,
     applications
   } = useApplications()
 
@@ -78,11 +78,9 @@ const EditAppDeploymentForm = (props) => {
 
   const onSubmit = (data) => {
     const getDependecyByLabel = (label) => {
-      const [dependency] = dependencies.filter((dep) =>
-        dep.label === label
-      )
-      const { value } = dependency
-      return (value)
+      const [dependency] = dependencies.filter(dependence => dependence.label === label)
+
+      return dependency.value
     }
 
     const newDeploySettings = {
@@ -100,7 +98,8 @@ const EditAppDeploymentForm = (props) => {
       ...openedApplication,
       deployment_settings: [newDeploySettings]
     }
-    upsertApplication(newApplication)
+
+    updateApplication(newApplication)
     setIsUpdatingApp(true)
   }
 
@@ -117,9 +116,9 @@ const EditAppDeploymentForm = (props) => {
         repositoryName: openedApplication.repository_name,
       })
 
-    openedApplication &&
-      openedApplication?.deployment_settings?.length > 0 &&
+    if (openedApplication && openedApplication?.deployment_settings?.length > 0) {
       setDeploySettings(openedApplication.deployment_settings[0])
+    }
   }, [openedApplication])
 
   useEffect(() => {
@@ -127,15 +126,15 @@ const EditAppDeploymentForm = (props) => {
       fetchApplications()
     }
   }, [])
+
   useEffect(() => {
-    openedRepository?.data?.branches &&
+    if (openedRepository?.data?.branches) {
       setBranchesOptions(parseBranchesToOptions(openedRepository?.data.branches))
+    }
   }, [openedRepository?.data])
 
   useEffect(() => {
-    if (isUpdatingApp &&
-      !applications.loading &&
-      applications.success) {
+    if (isUpdatingApp && !applications.loading && applications.success) {
       setIsUpdatingApp(false)
 
       navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)

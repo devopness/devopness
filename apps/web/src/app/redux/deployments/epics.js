@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap, throttleTime } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { deployments } from 'app/services/devopness'
 
 import {
   // Actions
@@ -31,7 +31,7 @@ export const fetchDeploymentsByProjectId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_PROJECT_ID),
   throttleTime(2000),
   mergeMap(action =>
-    api.fetchDeploymentsByProjectId(
+    deployments.fetchDeploymentsByProjectId(
       action.payload.projectId,
       fetchDeploymentsByProjectIdDone,
       fetchDeploymentsByProjectIdError,
@@ -41,7 +41,7 @@ export const fetchDeploymentsByProjectId = action$ => action$.pipe(
 export const fetchDeploymentsByAppId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_APP_ID),
   mergeMap(action =>
-    api.fetchDeploymentsByAppId(
+    deployments.fetchDeploymentsByAppId(
       action.payload.appId,
       fetchDeploymentsByAppIdDone,
       fetchDeploymentsByAppIdError,
@@ -51,7 +51,7 @@ export const fetchDeploymentsByAppId = action$ => action$.pipe(
 export const fetchDeployment = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENT),
   mergeMap(action =>
-    api.fetchDeployment(
+    deployments.fetchDeployment(
       action.payload,
       fetchDeploymentDone,
       fetchDeploymentError,
@@ -61,7 +61,7 @@ export const fetchDeployment = action$ => action$.pipe(
 export const addDeployment = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   mergeMap(action =>
-    api.addDeployment(
+    deployments.addDeployment(
       action.payload.appId,
       action.payload.data,
       addDeploymentDone,

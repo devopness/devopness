@@ -5,6 +5,8 @@ import servers from 'app/services/devopness/servers'
 import sshKeys from 'app/services/devopness/ssh-keys'
 import daemonProcess from 'app/services/devopness/daemon-process'
 import sourceProviders from 'app/services/devopness/source-providers'
+import applications from 'app/services/devopness/applications'
+import deployments from 'app/services/devopness/deployments'
 
 export {
   users,
@@ -14,4 +16,6 @@ export {
   sshKeys,
   daemonProcess,
   sourceProviders,
+  applications,
+  deployments,
 }

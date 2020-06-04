@@ -67,16 +67,6 @@ export default {
     { method: body.id ? 'PUT' : 'POST', body },
     ...others
   ),
-  upsertApplication: (projectId, body, ...others) => apiRequest(
-    body.id ? `/applications/${body.id}` : `/projects/${projectId}/applications/`,
-    { method: body.id ? 'PUT' : 'POST', body },
-    ...others
-  ),
-  deleteApplication: (keyId, ...others) => apiRequest(
-    `/applications/${keyId}`,
-    { method: 'DELETE' },
-    ...others
-  ),
   fetchTasksByProjectId: (projectId, ...others) =>
     apiRequest(
       `/projects/${projectId}/tasks`,
@@ -98,30 +88,6 @@ export default {
     { method: 'DELETE' },
     ...others
   ),
-  fetchDeploymentsByProjectId: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/deployments`,
-    {},
-    ...others
-  ),
-  fetchDeploymentsByAppId: (appId, ...others) =>
-    apiRequest(
-      `/applications/${appId}/deployments`,
-      {},
-      ...others
-    ),
-  fetchDeployment: (deploymentId, ...others) =>
-    apiRequest(
-      `/deployments/${deploymentId}`,
-      {},
-      ...others
-    ),
-  addDeployment: (appId, body, ...others) => {
-    return apiRequest(
-      `/applications/${appId}/deployments`,
-      { method: 'POST', body },
-      ...others
-    )
-  },
   getActions: (...others) => apiRequest(
     `/actions`,
     {},
@@ -136,20 +102,5 @@ export default {
     `/social-accounts/`,
     { method: 'POST', body: { provider: providerId, callback_code: code } },
     ...others
-  ),
-  fetchApplications: (projectId, ...others) => apiRequest(
-    `/projects/${projectId}/applications`,
-    {},
-    ...others
-  ),
-  fetchApplication: (applicationId, ...others) => apiRequest(
-    `/applications/${applicationId}`,
-    {},
-    ...others
-  ),
-  fetchStaticFrameworks: (...others) => apiRequest(
-    `/static/language-runtimes`,
-    {},
-    ...others,
   ),
 }
