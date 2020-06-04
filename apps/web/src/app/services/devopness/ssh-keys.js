@@ -1,5 +1,4 @@
 import devopnessApi, { handleApiResponse } from 'app/services/devopness/api'
-import { apiRequest } from 'app/helpers/api'
 
 export default {
   fetchSSHKeys: (projectId, ...others) => handleApiResponse(
@@ -10,9 +9,8 @@ export default {
     devopnessApi.projects.sshKeys.addSshKeyToProject(projectId, sshKey),
     ...others
   ),
-  deleteSSHKeys: (keyId, ...others) => apiRequest(
-    `/ssh-keys/${keyId}`,
-    { method: 'DELETE' },
+  deleteSSHKeys: (sshKeyId, ...others) => handleApiResponse(
+    devopnessApi.sshKeys.deleteSshKey(sshKeyId),
     ...others
   ),
 }
