@@ -6,24 +6,19 @@ import {
   Content,
 } from './styled'
 
-const TaskForm = ({ children }) => {
+const FormLayout = ({ children }) => {
   return (
     <Container>
       <FormContainer>
         <Content>
-
           {children}
-
         </Content>
-
       </FormContainer>
-
     </Container>
-
   )
 }
 
-TaskForm.propTypes = {
+FormLayout.propTypes = {
   children: PropTypes.oneOfType([
     PropTypes.string.isRequired,
     PropTypes.object.isRequired,
@@ -32,4 +27,4 @@ TaskForm.propTypes = {
   ]).isRequired,
 }
 
-export default TaskForm
+export default FormLayout

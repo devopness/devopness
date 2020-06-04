@@ -2,10 +2,10 @@ import React from 'react'
 
 import ProcessesSummary from 'app/components/Processes/ProcessesSummary'
 
-const Tasks = () => {
+const Summary = () => {
   return (
     <ProcessesSummary />
   )
 }
 
-export default Tasks
+export default Summary

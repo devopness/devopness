@@ -3,7 +3,7 @@ import { useForm, Controller } from 'react-hook-form'
 
 import { navigate } from '@reach/router'
 
-import { useTasks } from 'app/redux/tasks'
+import { useCronJobs } from 'app/redux/cron-jobs'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
 
@@ -19,14 +19,14 @@ import {
   Button
 } from './styled'
 
-const TaskForm = (props) => {
+const CronJobsForm = (props) => {
   const [userOptions, setUserOptions] = useState([])
   const { register, handleSubmit, control, errors, setError } = useForm()
 
   const { openedProject } = useProjects()
-  const { addTasks, resetTasksError, tasks } = useTasks()
+  const { addCronJobs, resetCronJobsError, cronJobs } = useCronJobs()
 
-  const { error, success } = tasks
+  const { error, success } = cronJobs
 
   const getUserOptions = () =>
     openedProject.os_users.map((user) => ({
@@ -35,7 +35,7 @@ const TaskForm = (props) => {
     }))
 
   const onSubmit = data => {
-    addTasks({
+    addCronJobs({
       'command': data?.command,
       'pattern': data?.pattern?.value,
       'run_as_user': data?.run_as_user?.value,
@@ -43,17 +43,17 @@ const TaskForm = (props) => {
     })
   }
 
-  useFormError(error, setError, resetTasksError)
+  useFormError(error, setError, resetCronJobsError)
 
   useEffect(() => {
     if (success) {
-      navigate(`/projects/${openedProject.id}/tasks/`)
+      navigate(`/projects/${openedProject.id}/cron-jobs/`)
     }
   }, [error, success])
 
   const onCancel = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/tasks/`)
+    navigate(`/projects/${openedProject.id}/cron-jobs/`)
   }
 
   const serversOptions = [{
@@ -161,4 +161,4 @@ const TaskForm = (props) => {
   )
 }
 
-export default TaskForm
+export default CronJobsForm

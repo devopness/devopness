@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 
-import { useTasks } from 'app/redux/tasks'
+import { useCronJobs } from 'app/redux/cron-jobs'
 
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
@@ -19,37 +19,37 @@ const columns = [
   { id: 'actions', name: 'Actions' },
 ]
 
-const TaskTable = () => {
+const CronJobsTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
 
-  const { tasks: { data }, deleteTasks, fetchTasksByProjectId } = useTasks()
-  const tasks = useActionsReconciliation(data, 'task')
+  const { cronJobs: { data }, deleteCronJobs, fetchCronJobsByProjectId } = useCronJobs()
+  const cronJobsData = useActionsReconciliation(data, 'cronJobs')
 
   const handleDialogOpen = (id) => {
-    const task = data.find(task => task.id === id)
-    setDeleteItem(task)
+    const cronJob = data.find(cronJob => cronJob.id === id)
+    setDeleteItem(cronJob)
     setDialogOpen(true)
   }
 
   useEffect(() => {
-    fetchTasksByProjectId()
+    fetchCronJobsByProjectId()
   }, [])
 
   return (
-    tasks
+    cronJobsData
       ? <Container>
         <DeleteDialog
-          label='You are about to delete this Task'
+          label='You are about to delete this Cron Job'
           isOpen={isOpen}
           item={item}
-          onDelete={() => deleteTasks(item.id)}
+          onDelete={() => deleteCronJobs(item.id)}
           handleClose={() => setDialogOpen(false)}
         />
 
         <Table
           lastOnRight
-          data={tasks}
+          data={cronJobsData}
           columns={columns}
         >
           <Column columnId='pattern_human_readable' size={2} />
@@ -81,4 +81,4 @@ const TaskTable = () => {
   )
 }
 
-export default TaskTable
+export default CronJobsTable

@@ -117,16 +117,16 @@ const breadCrumbs = () => {
               }
             }
           }
-          if (location.pathname.includes('tasks')) {
+          if (location.pathname.includes('cron-jobs')) {
             breadCrumbsList.push({
-              label: 'Tasks',
-              link: `/projects/${openedProject?.id}/tasks/`,
+              label: 'Cron Jobs',
+              link: `/projects/${openedProject?.id}/cron-jobs/`,
               icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
-                label: 'New Tasks',
-                link: `/projects/${openedProject?.id}/tasks/new/`,
+                label: 'New Cron Jobs',
+                link: `/projects/${openedProject?.id}/cron-jobs/new/`,
               })
             }
           }

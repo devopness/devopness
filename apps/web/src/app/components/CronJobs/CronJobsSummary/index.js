@@ -2,16 +2,15 @@ import React from 'react'
 
 import TableLayout from 'app/components/core/TableLayout'
 
-import TaskTable from './TasksTable'
+import CronJobsTable from './CronJobsTable'
 
 import { Container } from './styled'
 
-const Tasks = () => (
+const CronJobs = () => (
   <Container>
-
     <TableLayout>
-      <TaskTable />
+      <CronJobsTable />
     </TableLayout>
   </Container>
 )
-export default Tasks
+export default CronJobs
