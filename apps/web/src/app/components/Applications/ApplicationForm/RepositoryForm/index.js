@@ -23,7 +23,7 @@ import { Header, SubText } from './styled'
 const ConnectSourceForm = ({ data }) => {
   const { applicationId } = useParams()
   const { openedProject } = useProjects()
-  const { upsertApp, resetApp } = useApplicationsHook()
+  const { upsertApplication, resetApplication } = useApplicationsHook()
 
   const {
     register,
@@ -61,7 +61,7 @@ const ConnectSourceForm = ({ data }) => {
 
   const onConfirm = (data, event) => {
     event.preventDefault()
-    upsertApp(data)
+    upsertApplication(data)
   }
 
   useEffect(() => {
@@ -97,7 +97,7 @@ const ConnectSourceForm = ({ data }) => {
   ])
 
   useEffect(() => {
-    resetApp()
+    resetApplication()
   }, [])
 
   useEffect(() => {

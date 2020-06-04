@@ -52,7 +52,8 @@ const setApplicationsFormFrameworkOptions = (frameworks) => {
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.UPSERT_APPLICATION:
+    case actions.ADD_APPLICATION:
+    case actions.UPDATE_APPLICATION:
     case actions.FETCH_APPLICATIONS:
     case actions.DELETE_APPLICATION:
       return {
@@ -110,7 +111,8 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.UPSERT_APPLICATION_ERROR:
+    case actions.ADD_APPLICATION_ERROR:
+    case actions.UPDATE_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
     case actions.DELETE_APPLICATION_ERROR:
       return {
@@ -166,7 +168,8 @@ export default (state = initialState, action) => {
         openedApplication: initialState.openedApplication
       }
 
-    case actions.UPSERT_APPLICATION_DONE:
+    case actions.ADD_APPLICATION_DONE:
+    case actions.UPDATE_APPLICATION_DONE:
       return {
         ...state,
         applications: {

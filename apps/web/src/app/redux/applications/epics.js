@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { applications } from 'app/services/devopness'
 
 import {
   // Actions
@@ -17,8 +17,10 @@ import {
   fetchApplicationError,
   fetchApplicationFrameworksDone,
   fetchApplicationFrameworksError,
-  upsertApplicationDone,
-  upsertApplicationError,
+  addApplicationDone,
+  addApplicationError,
+  updateApplicationDone,
+  updateApplicationError,
   deleteApplicationDone,
   deleteApplicationError,
 
@@ -26,14 +28,15 @@ import {
   FETCH_APPLICATION,
   FETCH_APPLICATIONS,
   FETCH_APPLICATION_FRAMEWORKS,
-  UPSERT_APPLICATION,
+  ADD_APPLICATION,
+  UPDATE_APPLICATION,
   DELETE_APPLICATION,
 } from './constants'
 
 export const fetchApplications = action$ => action$.pipe(
   ofType(FETCH_APPLICATIONS),
   mergeMap(action =>
-    api.fetchApplications(
+    applications.fetchApplications(
       action.payload.projectId,
       fetchApplicationsDone,
       fetchApplicationsError,
@@ -43,7 +46,7 @@ export const fetchApplications = action$ => action$.pipe(
 export const fetchApplication = action$ => action$.pipe(
   ofType(FETCH_APPLICATION),
   mergeMap(action =>
-    api.fetchApplication(
+    applications.fetchApplication(
       action.payload,
       fetchApplicationDone,
       fetchApplicationError,
@@ -53,27 +56,37 @@ export const fetchApplication = action$ => action$.pipe(
 export const fetchApplicationFrameworks = action$ => action$.pipe(
   ofType(FETCH_APPLICATION_FRAMEWORKS),
   mergeMap(action =>
-    api.fetchStaticFrameworks(
+    applications.fetchStaticFrameworks(
       fetchApplicationFrameworksDone,
       fetchApplicationFrameworksError,
     )),
 )
 
-export const upsertApplication = action$ => action$.pipe(
-  ofType(UPSERT_APPLICATION),
+export const addApplication = action$ => action$.pipe(
+  ofType(ADD_APPLICATION),
   mergeMap(action =>
-    api.upsertApplication(
+    applications.addApplication(
       action.payload.projectId,
-      action.payload.data,
-      upsertApplicationDone,
-      upsertApplicationError,
+      action.payload.application,
+      addApplicationDone,
+      addApplicationError,
+    )),
+)
+
+export const updateApplication = action$ => action$.pipe(
+  ofType(UPDATE_APPLICATION),
+  mergeMap(action =>
+    applications.updateApplication(
+      action.payload.application,
+      updateApplicationDone,
+      updateApplicationError,
     )),
 )
 
 export const deleteApplication = action$ => action$.pipe(
   ofType(DELETE_APPLICATION),
   mergeMap(action =>
-    api.deleteApplication(
+    applications.deleteApplication(
       action.payload,
       () => deleteApplicationDone(action.payload.appId),
       deleteApplicationError,
@@ -84,6 +97,7 @@ export default combineEpics(
   fetchApplications,
   fetchApplication,
   fetchApplicationFrameworks,
-  upsertApplication,
+  addApplication,
+  updateApplication,
   deleteApplication,
 )
