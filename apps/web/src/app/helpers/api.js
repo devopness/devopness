@@ -82,14 +82,4 @@ export default {
     {},
     ...others
   ),
-  getProviderUrl: (providerId, ...others) => apiRequest(
-    `/social-accounts/${providerId}/status`,
-    {},
-    ...others
-  ),
-  linkSocialProvider: (providerId, code, ...others) => apiRequest(
-    `/social-accounts/`,
-    { method: 'POST', body: { provider: providerId, callback_code: code } },
-    ...others
-  ),
 }
