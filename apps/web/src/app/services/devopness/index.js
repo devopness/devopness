@@ -8,6 +8,7 @@ import sourceProviders from 'app/services/devopness/source-providers'
 import applications from 'app/services/devopness/applications'
 import deployments from 'app/services/devopness/deployments'
 import cronJobs from 'app/services/devopness/cron-jobs'
+import socialAccounts from 'app/services/devopness/social-accounts'
 
 export {
   users,
@@ -20,4 +21,5 @@ export {
   applications,
   deployments,
   cronJobs,
+  socialAccounts,
 }
