@@ -62,9 +62,14 @@ export default {
     {},
     ...others
   ),
-  upsertProject: (body, ...others) => apiRequest(
-    `/projects/${body.id ? body.id : ''}`,
-    { method: body.id ? 'PUT' : 'POST', body },
+  addProject: (body, ...others) => apiRequest(
+    '/projects',
+    { method: 'POST', body },
+    ...others
+  ),
+  updateProject: (body, ...others) => apiRequest(
+    `/projects/${body.id}`,
+    { method: 'PUT', body },
     ...others
   ),
   fetchProjectById: (projectId, others) => apiRequest(

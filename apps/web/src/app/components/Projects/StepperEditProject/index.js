@@ -16,10 +16,10 @@ const steps = [
   LogoConfirmation,
 ]
 
-const StepperNewProject = (props) => {
+const StepperEditProject = (props) => {
   const {
     openedProject,
-    upsertProject,
+    updateProject,
     changeCurrentProject,
     errors: { newProject },
   } = useProjects()
@@ -30,15 +30,10 @@ const StepperNewProject = (props) => {
     imagePlaceholder
   )
 
-  const handleSubmit = (values) => {
-    addData(values)
-    upsertProject({ ...openedProject })
-  }
-
   const handleImageSubmit = data => changeCurrentProject({ logo_image: data })
   const resetImage = () => changeCurrentProject({ logo_image: null })
   const handleImageConfirm = () => {
-    upsertProject({
+    updateProject({
       ...openedProject,
       logo_url: null,
     })
@@ -50,7 +45,8 @@ const StepperNewProject = (props) => {
       logo_image: null,
       logo_url: null
     })
-    upsertProject({ ...newData })
+
+    updateProject({ ...openedProject, ...newData })
   }
 
   return (
@@ -58,7 +54,6 @@ const StepperNewProject = (props) => {
       steps={steps}
       data={openedProject}
       addData={addData}
-      handleSubmit={handleSubmit}
       handleImageSubmit={handleImageSubmit}
       currentImage={currentImage}
       resetImage={resetImage}
@@ -68,4 +63,4 @@ const StepperNewProject = (props) => {
   )
 }
 
-export default StepperNewProject
+export default StepperEditProject

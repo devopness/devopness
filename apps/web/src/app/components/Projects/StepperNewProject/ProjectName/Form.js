@@ -8,32 +8,29 @@ import { useFormError } from 'app/hooks/useFormError'
 
 import { Button, FormDisplay } from '../styled'
 
-const Form = (props) => {
+const Form = ({ errorResponse, nextStep, className, addData }) => {
   const { register, handleSubmit, errors, setError } = useForm()
-  const { upsertProject, changeCurrentProject, openedProject, setProjectError } = useProjects()
+  const { changeCurrentProject, openedProject, setProjectError } = useProjects()
   const resetProjectError = () => setProjectError(null)
 
-  useFormError(props.errorResponse, setError, resetProjectError)
+  useFormError(errorResponse, setError, resetProjectError)
 
-  const addData = newData => {
+  const onSubmit = (newData) => {
     changeCurrentProject({
       ...newData,
       logo_image: null,
       logo_url: null,
     })
-    upsertProject({ ...newData })
-  }
 
-  const onSubmit = (values) => {
-    addData(values)
+    addData({ ...newData })
   }
 
   useEffect(() => {
-    openedProject && openedProject.isNameValid && props.nextStep()
+    openedProject && openedProject.isNameValid && nextStep()
   }, [openedProject])
 
   return (
-    <FormDisplay className={props.className}>
+    <FormDisplay className={className}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           name='name'
@@ -44,9 +41,7 @@ const Form = (props) => {
           inputref={register({ required: true })}
         />
 
-        <Button fullWidth type='submit'>
-          Next
-        </Button>
+        <Button fullWidth type='submit'>Next</Button>
       </form>
     </FormDisplay>
   )
@@ -56,6 +51,7 @@ Form.propTypes = {
   nextStep: PropTypes.func.isRequired,
   className: PropTypes.string,
   errorResponse: PropTypes.object,
+  addData: PropTypes.func
 }
 
 export default Form

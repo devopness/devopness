@@ -14,9 +14,13 @@ export const FETCH_PROJECT = `${duckNamePrefix}/FETCH_PROJECT`
 export const FETCH_PROJECT_DONE = `${duckNamePrefix}/FETCH_PROJECT_DONE`
 export const FETCH_PROJECT_ERROR = `${duckNamePrefix}/FETCH_PROJECT_ERROR`
 
-export const UPSERT_PROJECT = `${duckNamePrefix}/UPSERT_PROJECT`
-export const UPSERT_PROJECT_DONE = `${duckNamePrefix}/UPSERT_PROJECT_DONE`
-export const UPSERT_PROJECT_ERROR = `${duckNamePrefix}/UPSERT_PROJECT_ERROR`
+export const ADD_PROJECT = `${duckNamePrefix}/ADD_PROJECT`
+export const ADD_PROJECT_DONE = `${duckNamePrefix}/ADD_PROJECT_DONE`
+export const ADD_PROJECT_ERROR = `${duckNamePrefix}/ADD_PROJECT_ERROR`
+
+export const UPDATE_PROJECT = `${duckNamePrefix}/UPDATE_PROJECT`
+export const UPDATE_PROJECT_DONE = `${duckNamePrefix}/UPDATE_PROJECT_DONE`
+export const UPDATE_PROJECT_ERROR = `${duckNamePrefix}/UPDATE_PROJECT_ERROR`
 
 export const RESET_PROJECTS = `${duckNamePrefix}/RESET_PROJECTS`
 
@@ -25,9 +29,13 @@ export const SET_PROJECT_ERRORS = `${duckNamePrefix}/SET_PROJECT_ERRORS`
 export const SET_PROJECT_LIST_ERRORS = `${duckNamePrefix}/SET_PROJECT_LIST_ERRORS`
 
 // Redux Actions (format: { type, payload })
-export const upsertProject = createAction(UPSERT_PROJECT)
-export const upsertProjectDone = createAction(UPSERT_PROJECT_DONE)
-export const upsertProjectError = createAction(UPSERT_PROJECT_ERROR)
+export const addProject = createAction(ADD_PROJECT)
+export const addProjectDone = createAction(ADD_PROJECT_DONE)
+export const addProjectError = createAction(ADD_PROJECT_ERROR)
+
+export const updateProject = createAction(UPDATE_PROJECT)
+export const updateProjectDone = createAction(UPDATE_PROJECT_DONE)
+export const updateProjectError = createAction(UPDATE_PROJECT_ERROR)
 
 export const changeCurrentProject = createAction(CHANGE_CURRENT_PROJECT)
 
