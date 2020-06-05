@@ -77,9 +77,4 @@ export default {
     {},
     ...others
   ),
-  getActions: (...others) => apiRequest(
-    `/actions`,
-    {},
-    ...others
-  ),
 }

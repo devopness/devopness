@@ -2,14 +2,8 @@
  * This duck epic will implement actions polling to get events updates of any
  * entity running on the server.
  */
-import {
-  from,
-  timer,
-} from 'rxjs'
-import {
-  ofType,
-  combineEpics
-} from 'redux-observable'
+import { from, timer } from 'rxjs'
+import { ofType, combineEpics } from 'redux-observable'
 import {
   mergeMap,
   map,
@@ -17,7 +11,7 @@ import {
   takeUntil
 } from 'rxjs/operators'
 
-import api from 'app/helpers/api'
+import { actions } from 'app/services/devopness'
 
 import {
   POLLING_INTERVAL,
@@ -39,7 +33,7 @@ export const poolingApiActions = action$ => {
       timer(0, POLLING_INTERVAL).pipe(
         takeUntil(stopPolling$),
         switchMap(() => from(
-          api.getActions(setActionList, setErrorList)
+          actions.getActions(setActionList, setErrorList)
         )),
       )
     )
