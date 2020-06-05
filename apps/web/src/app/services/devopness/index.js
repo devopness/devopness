@@ -9,6 +9,7 @@ import applications from 'app/services/devopness/applications'
 import deployments from 'app/services/devopness/deployments'
 import cronJobs from 'app/services/devopness/cron-jobs'
 import socialAccounts from 'app/services/devopness/social-accounts'
+import actions from 'app/services/devopness/actions'
 
 export {
   users,
@@ -22,4 +23,5 @@ export {
   deployments,
   cronJobs,
   socialAccounts,
+  actions,
 }
