@@ -15,8 +15,27 @@ export const useApplicationsHook = () => {
   const { openedProvider, resetOpenedProvider } = useProviders()
   const { openedRepository, resetOpenedRepository } = useRepositories()
 
-  const upsertApplication = (data) => {
+  const createApp = (data) => {
     const { language, framework, deploymentSettings } = data.languageAndFramework.value
+
+    const newApplicationData = {
+      'name': data.name,
+      'framework': framework,
+      'programming_language': language,
+      'project_id': openedProject?.id,
+      'public_directory': data?.publicDirectory,
+      'root_directory': data?.root_directory,
+      'source_provider_id': openedProvider?.id,
+      'repository': openedRepository?.data?.full_name,
+      'entrypoint': data?.entrypoint,
+      'deployment_settings': deploymentSettings,
+    }
+
+    addApplication(newApplicationData)
+  }
+
+  const updateApp = (data) => {
+    const { language, framework } = data.languageAndFramework.value
 
     if (openedApplication && openedApplication.id) {
       const newApplicationData = {
@@ -33,21 +52,6 @@ export const useApplicationsHook = () => {
       }
 
       updateApplication(newApplicationData)
-    } else {
-      const newApplicationData = {
-        'name': data.name,
-        'framework': framework,
-        'programming_language': language,
-        'project_id': openedProject?.id,
-        'public_directory': data?.publicDirectory,
-        'root_directory': data?.root_directory,
-        'source_provider_id': openedProvider?.id,
-        'repository': openedRepository?.data?.full_name,
-        'entrypoint': data?.entrypoint,
-        'deployment_settings': deploymentSettings,
-      }
-
-      addApplication(newApplicationData)
     }
   }
 
@@ -59,7 +63,7 @@ export const useApplicationsHook = () => {
     }
   }
 
-  return { upsertApplication, resetApplication }
+  return { createApp, updateApp, resetApplication }
 }
 
 export default useApplicationsHook

@@ -11,10 +11,6 @@ export const FETCH_APPLICATION = `${duckNamePrefix}/FETCH_APPLICATION`
 export const FETCH_APPLICATION_DONE = `${duckNamePrefix}/FETCH_APPLICATION_DONE`
 export const FETCH_APPLICATION_ERROR = `${duckNamePrefix}/FETCH_APPLICATION_ERROR`
 
-export const UPSERT_APPLICATION = `${duckNamePrefix}/UPSERT_APPLICATION`
-export const UPSERT_APPLICATION_DONE = `${duckNamePrefix}/UPSERT_APPLICATION_DONE`
-export const UPSERT_APPLICATION_ERROR = `${duckNamePrefix}/UPSERT_APPLICATION_ERROR`
-
 export const ADD_APPLICATION = `${duckNamePrefix}/ADD_APPLICATION`
 export const ADD_APPLICATION_DONE = `${duckNamePrefix}/ADD_APPLICATION_DONE`
 export const ADD_APPLICATION_ERROR = `${duckNamePrefix}/ADD_APPLICATION_ERROR`
