@@ -3,8 +3,10 @@
  * redux state.
  */
 import {
-  UPSERT_PROJECT_DONE,
-  UPSERT_PROJECT_ERROR,
+  ADD_PROJECT_DONE,
+  ADD_PROJECT_ERROR,
+  UPDATE_PROJECT_DONE,
+  UPDATE_PROJECT_ERROR,
   CHANGE_CURRENT_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECT,
@@ -165,7 +167,8 @@ export default (state = initialState, action) => {
         },
       }
 
-    case UPSERT_PROJECT_ERROR:
+    case ADD_PROJECT_ERROR:
+    case UPDATE_PROJECT_ERROR:
       return {
         ...state,
         errors: {
@@ -214,7 +217,8 @@ export default (state = initialState, action) => {
         openedProject: initialState.openedProject,
       }
 
-    case UPSERT_PROJECT_DONE:
+    case ADD_PROJECT_DONE:
+    case UPDATE_PROJECT_DONE:
       return {
         ...state,
         openedProject: {

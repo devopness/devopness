@@ -12,7 +12,6 @@ const EditProjectsPage = () => {
     <>
       <Section>
         <ComponentContainer>
-
           <GridContainer>
             <StepperEditProject />
           </GridContainer>

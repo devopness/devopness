@@ -23,7 +23,7 @@ import { Header, SubText } from './styled'
 const ConnectSourceForm = ({ data }) => {
   const { applicationId } = useParams()
   const { openedProject } = useProjects()
-  const { upsertApplication, resetApplication } = useApplicationsHook()
+  const { createApp, updateApp, resetApplication } = useApplicationsHook()
 
   const {
     register,
@@ -61,7 +61,9 @@ const ConnectSourceForm = ({ data }) => {
 
   const onConfirm = (data, event) => {
     event.preventDefault()
-    upsertApplication(data)
+    data.hasOwnProperty('id')
+      ? updateApp(data)
+      : createApp(data)
   }
 
   useEffect(() => {
@@ -114,8 +116,7 @@ const ConnectSourceForm = ({ data }) => {
 
   return loading.openedApplication || applications.loading
     ? <Loader />
-    : (
-
+    : <>
       <form key='form' onSubmit={handleSubmit(onConfirm)} >
         <Header>
           {
@@ -126,7 +127,6 @@ const ConnectSourceForm = ({ data }) => {
         </Header>
         <SubText>
           {
-
             openedApplication?.id
               ? 'You will edit the general setting of your application'
               : 'Enter details your applications'
@@ -203,10 +203,12 @@ const ConnectSourceForm = ({ data }) => {
           onCancel={onCancel}
           isInvalidForm={isInvalidForm}
         />
-      </form >
-    )
+      </form>
+    </>
 }
+
 ConnectSourceForm.propTypes = {
   data: PropTypes.object,
 }
+
 export default ConnectSourceForm

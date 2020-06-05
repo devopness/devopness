@@ -12,14 +12,17 @@ import api from 'app/helpers/api'
 
 import {
   // Actions
-  upsertProjectDone,
+  addProjectDone,
+  updateProjectDone,
   fetchProjectsListDone,
   fetchProjectsListError,
   fetchProjectDone,
   fetchProjectError,
-  upsertProjectError,
+  addProjectError,
+  updateProjectError,
   // Types
-  UPSERT_PROJECT,
+  ADD_PROJECT,
+  UPDATE_PROJECT,
   FETCH_PROJECTS_LIST,
   FETCH_PROJECT
 } from './constants'
@@ -33,14 +36,25 @@ export const fetchProjectsList = action$ => action$.pipe(
     )),
 )
 
-export const upsertProject = action$ => action$.pipe(
-  ofType(UPSERT_PROJECT),
+export const addProject = action$ => action$.pipe(
+  ofType(ADD_PROJECT),
   map(action => pickBy(action.payload, value => Boolean(value))),
-  mergeMap(body =>
-    api.upsertProject(
-      body,
-      upsertProjectDone,
-      upsertProjectError,
+  mergeMap(project =>
+    api.addProject(
+      project,
+      addProjectDone,
+      addProjectError,
+    ))
+)
+
+export const updateProject = action$ => action$.pipe(
+  ofType(UPDATE_PROJECT),
+  map(action => pickBy(action.payload, value => Boolean(value))),
+  mergeMap(project =>
+    api.updateProject(
+      project,
+      updateProjectDone,
+      updateProjectError,
     ))
 )
 
@@ -58,6 +72,7 @@ export const fetchProject = action$ => action$.pipe(
 
 export default combineEpics(
   fetchProjectsList,
-  upsertProject,
+  addProject,
+  updateProject,
   fetchProject,
 )

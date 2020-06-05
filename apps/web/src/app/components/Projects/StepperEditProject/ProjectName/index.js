@@ -25,7 +25,6 @@ const Form = (props) => {
   const { notifySuccess } = useNotifications()
   const [changed, setChanged] = useState(false)
   const {
-    upsertProject,
     changeCurrentProject,
     openedProject,
     fetchProject,
@@ -46,21 +45,19 @@ const Form = (props) => {
 
   useFormError(props.errorResponse, setError, resetProjectError)
 
-  const addData = newData => {
-    changeCurrentProject({
-      ...openedProject,
-      ...newData,
-    })
-    upsertProject({ ...openedProject, ...newData })
-  }
-
   const onChangeImage = () => {
     event.preventDefault()
     props.nextStep()
   }
 
   const onSave = (values) => {
-    addData(values)
+    changeCurrentProject({
+      ...openedProject,
+      ...values,
+    })
+
+    props.addData({ ...values })
+
     fetchProject(openedProject.id)
   }
 
@@ -123,35 +120,20 @@ const Form = (props) => {
               setChanged(event.target.value !== openedProject.name)
             }}
           />
+
           <ActionButtons>
-            {
-              changed
-                ? (<Button
-                  type='submit'
-                  variant='outlined'
-                >
-                  Save Name
-                </Button>)
-                : (
-                  <Button
-                    type='submit'
-                    variant='outlined'
-                    disabled
-                  >
-                    Save Name
-                  </Button>
-                )
-            }
             <Button
-              onClick={onBackToProject} >
+              type='submit'
+              variant='outlined'
+              disabled={!changed}
+            >Save Name</Button>
+            <Button onClick={onBackToProject} >
               Back to Project
             </Button>
-
           </ActionButtons>
         </FormContainer>
       </FormDisplay>
     </Step>
-
   )
 }
 
@@ -160,6 +142,7 @@ Form.propTypes = {
   className: PropTypes.string,
   data: PropTypes.object,
   errorResponse: PropTypes.object,
+  addData: PropTypes.func,
 }
 
 export default Form

@@ -19,7 +19,8 @@ const steps = [
 const StepperNewProject = (props) => {
   const {
     openedProject,
-    upsertProject,
+    addProject,
+    updateProject,
     changeCurrentProject,
     errors,
   } = useProjects()
@@ -34,13 +35,13 @@ const StepperNewProject = (props) => {
 
   const handleSubmit = (values) => {
     addData(values)
-    upsertProject({ ...openedProject })
+    updateProject({ ...openedProject })
   }
 
   const handleImageSubmit = data => changeCurrentProject({ logo_image: data })
   const resetImage = () => changeCurrentProject({ logo_image: null })
   const handleImageConfirm = () => {
-    upsertProject({
+    updateProject({
       ...openedProject,
       logo_url: null,
     })
@@ -52,7 +53,8 @@ const StepperNewProject = (props) => {
       logo_image: null,
       logo_url: null
     })
-    upsertProject({ ...newData })
+
+    addProject({ ...newData })
   }
 
   return (
