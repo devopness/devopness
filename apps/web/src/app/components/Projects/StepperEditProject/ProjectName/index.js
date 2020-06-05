@@ -57,8 +57,6 @@ const Form = (props) => {
     })
 
     props.addData({ ...values })
-
-    fetchProject(openedProject.id)
   }
 
   const onBackToProject = (event) => {
@@ -70,6 +68,7 @@ const Form = (props) => {
     if (successResponse) {
       notifySuccess('Name edited with sucess!')
       setRequestSuccess(null)
+      fetchProject(openedProject.id)
     }
   }, [successResponse])
 
@@ -127,7 +126,7 @@ const Form = (props) => {
               variant='outlined'
               disabled={!changed}
             >Save Name</Button>
-            <Button onClick={onBackToProject} >
+            <Button onClick={() => onBackToProject} >
               Back to Project
             </Button>
           </ActionButtons>

@@ -59,10 +59,6 @@ const parseProjectIdfromURL = () => {
 }
 
 const upsertListItem = (item, state) => {
-  if (!Object.keys(item).length) {
-    return state.projectsList
-  }
-
   const hasItem = state.projectsList
     .map(item => item.id)
     .includes(item.id)
@@ -219,6 +215,10 @@ export default (state = initialState, action) => {
 
     case ADD_PROJECT_DONE:
     case UPDATE_PROJECT_DONE:
+      const projects = action.payload
+        ? upsertListItem(action.payload, state)
+        : state.projectsList
+
       return {
         ...state,
         openedProject: {
@@ -226,7 +226,7 @@ export default (state = initialState, action) => {
           ...action.payload,
           isNameValid: true
         },
-        projectsList: upsertListItem(action.payload, state),
+        projectsList: projects,
         successResponse: action.payload?.name ? null : 'Project succefully created'
       }
 
