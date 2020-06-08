@@ -3,7 +3,7 @@ import { useLocation } from '@reach/router'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
-import { useProcesses } from 'app/redux/processes'
+import { useDaemons } from 'app/redux/daemons'
 import { useEnvironments } from 'app/redux/environments'
 
 export const useLoading = () => {
@@ -11,7 +11,7 @@ export const useLoading = () => {
   const profile = useProfile()
   const projects = useProjects()
   const servers = useServers()
-  const processes = useProcesses()
+  const daemons = useDaemons()
   const location = useLocation()
   const environments = useEnvironments()
 
@@ -24,7 +24,7 @@ export const useLoading = () => {
       projects.loading.projectApplication ||
       (projects.openedProject.id && projects.loading.projectApplication) ||
       servers.servers.loading ||
-      processes.loading ||
+      daemons.loading ||
       environments.environments.loading
     )
 
@@ -42,7 +42,7 @@ export const useLoading = () => {
     projects,
     profile,
     servers,
-    processes,
+    daemons,
     environments
   ])
 

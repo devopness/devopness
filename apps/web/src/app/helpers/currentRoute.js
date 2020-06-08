@@ -24,7 +24,7 @@ const currentRoute = () => {
       stroke: '#A39015',
       background: '#F6F4E7'
     }
-  } else if (location.pathname.includes('processes')) {
+  } else if (location.pathname.includes('daemons')) {
     return {
       stroke: '#537E8C',
       background: '#EDF2F3'
