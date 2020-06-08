@@ -148,9 +148,9 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/processes/$',
+      regex: '/projects/[0-9]+/daemons/$',
       menu: {
-        titles: ['All processes'],
+        titles: ['All daemons'],
         buttons: [
           {
             label: 'Create',
@@ -161,9 +161,9 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/processes/new/$',
+      regex: '/projects/[0-9]+/daemons/new/$',
       menu: {
-        titles: ['New Background Process'],
+        titles: ['New Daemons'],
         buttons: []
       }
     },

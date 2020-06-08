@@ -130,16 +130,16 @@ const breadCrumbs = () => {
               })
             }
           }
-          if (location.pathname.includes('processes')) {
+          if (location.pathname.includes('daemons')) {
             breadCrumbsList.push({
-              label: 'Processes',
-              link: `/projects/${openedProject?.id}/processes/`,
+              label: 'Daemons',
+              link: `/projects/${openedProject?.id}/daemons/`,
               icon: 'aws'
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
-                label: 'New Processes',
-                link: `/projects/${openedProject?.id}/processes/new/`,
+                label: 'New Daemons',
+                link: `/projects/${openedProject?.id}/daemons/new/`,
               })
             }
           }

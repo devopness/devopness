@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 
-import { useProcesses } from 'app/redux/processes'
+import { useDaemons } from 'app/redux/daemons'
 import { useProjects } from 'app/redux/projects'
 
 import { useFormError } from 'app/hooks/useFormError'
@@ -23,17 +23,17 @@ import {
   Row,
 } from './styled'
 
-const ProcessesForm = (props) => {
+const DaemonsForm = (props) => {
   const { openedProject } = useProjects()
   const [userOptions, setUserOptions] = useState([])
   const { register, handleSubmit, control, errors, setError, setValue } = useForm()
-  const { addProcess, processes, resetProcessesError } = useProcesses()
-  const { success, error } = processes
+  const { addDaemons, daemons, resetDaemonsError } = useDaemons()
+  const { success, error } = daemons
 
-  useFormError(error, setError, resetProcessesError)
+  useFormError(error, setError, resetDaemonsError)
 
   const onSubmit = data => {
-    addProcess({
+    addDaemons({
       'command': data.command,
       'name': data.name,
       'run_as_user': data.run_as_user.value,
@@ -45,7 +45,7 @@ const ProcessesForm = (props) => {
 
   const onCancel = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/processes/`)
+    navigate(`/projects/${openedProject.id}/daemons/`)
   }
 
   const serversOptions = [{
@@ -66,7 +66,7 @@ const ProcessesForm = (props) => {
   }, [openedProject])
 
   useEffect(() => {
-    success && navigate(`/projects/${openedProject.id}/processes/`)
+    success && navigate(`/projects/${openedProject.id}/daemons/`)
   }, [success])
 
   useEffect(() => { setValue([{ process_count: 1 }]) }, [])
@@ -76,7 +76,7 @@ const ProcessesForm = (props) => {
 
       <FormLayout>
         <form onSubmit={handleSubmit(onSubmit)}>
-          <Header>New background process</Header>
+          <Header>New Daemons</Header>
           <SubText>
             When creating a <PurpleText>daemon</PurpleText>, Devopness will configure Supervisor to
             make sure the script stays running. For instance, you could start a daemon to keep a
@@ -86,9 +86,9 @@ const ProcessesForm = (props) => {
           <Input
             name='name'
             type='text'
-            label='Process Name'
+            label='Daemon Name'
             variant='outlined'
-            placeholder='Name your process'
+            placeholder='Name your daemon'
             error={errors?.name}
             inputref={register({ required: true })}
 
@@ -129,7 +129,7 @@ const ProcessesForm = (props) => {
               as={<NumberSelect />}
               min={1}
               max={99}
-              label='Processes'
+              label='Daemons'
               typing={false}
               name='process_count'
               defaultValue={1}
@@ -167,4 +167,4 @@ const ProcessesForm = (props) => {
   )
 }
 
-export default ProcessesForm
+export default DaemonsForm

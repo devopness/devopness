@@ -4,7 +4,7 @@ import { useEnvironments } from 'app/redux/environments'
 import { useServers } from 'app/redux/servers'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
-import { useProcesses } from 'app/redux/processes'
+import { useDaemons } from 'app/redux/daemons'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
@@ -31,7 +31,7 @@ const ProjectSummary = () => {
   const { environments } = useEnvironments()
   const { network } = useNetwork()
   const { sshKeys } = useSSHKeys()
-  const { processes } = useProcesses()
+  const { daemons } = useDaemons()
   const { openedProject, loading } = useProjects()
   const { projectDeployments } = useDeployments()
   const { fetchApplications, applications } = useApplications()
@@ -135,10 +135,10 @@ const ProjectSummary = () => {
     },
     {
       type: 'Daemons',
-      label: 'Background process',
-      pathRight: `processes/`,
-      pathLeft: `processes/new/`,
-      counterTypes: getCounter(processes, 'Background Processes')
+      label: 'Daemons',
+      pathRight: `daemons/`,
+      pathLeft: `daemons/new/`,
+      counterTypes: getCounter(daemons, 'Daemons')
     },
     {
       type: 'Rules',

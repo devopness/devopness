@@ -24,7 +24,7 @@ import AppDeployments from 'app/pages/Applications/Deployments'
 import Environments from 'app/pages/Environments'
 import Servers from 'app/pages/Servers'
 import Projects from 'app/pages/Projects'
-import Processes from 'app/pages/Processes'
+import Daemons from 'app/pages/Daemons'
 import CronJobs from 'app/pages/CronJobs'
 import SSHKey from 'app/pages/SSHKey'
 import Networks from 'app/pages/Network'
@@ -118,9 +118,9 @@ const Router = () => {
                     <Page404 default />
                   </BaseWrapper>
 
-                  <BaseWrapper path='processes'>
-                    <ProjectsWrapper path='/' components={Processes.Summary} />
-                    <ProjectsWrapper path='new' components={Processes.New} />
+                  <BaseWrapper path='daemons'>
+                    <ProjectsWrapper path='/' components={Daemons.Summary} />
+                    <ProjectsWrapper path='new' components={Daemons.New} />
                     <Page404 default />
                   </BaseWrapper>
 

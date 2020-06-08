@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 
-import { useProcesses } from 'app/redux/processes'
+import { useDaemons } from 'app/redux/daemons'
 
 import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
@@ -13,43 +13,43 @@ import { Container } from './styled'
 const columns = [
   { id: 'command', name: 'Command' },
   { id: 'working_directory', name: 'Directory' },
-  { id: 'process_count', name: 'Process' },
+  { id: 'process_count', name: 'Daemon' },
   { id: 'run_as_user', name: 'User' },
   { id: 'servers', name: 'Servers' },
   { id: 'actions', name: 'Actions' },
 ]
 
-const ProcessesTable = () => {
+const DaemonsTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
 
-  const { processes: { data }, deleteProcess, fetchProcessesByProjectId } = useProcesses()
-  const processes = useActionsReconciliation(data, 'process')
+  const { daemons: { data }, deleteDaemons, fetchDaemonsByProjectId } = useDaemons()
+  const daemons = useActionsReconciliation(data, 'daemons')
 
   const handleDialogOpen = (id) => {
-    const process = data.find(i => i.id === id)
-    setDeleteItem(process)
+    const daemons = data.find(daemon => daemon.id === id)
+    setDeleteItem(daemons)
     setDialogOpen(true)
   }
 
   useEffect(() => {
-    fetchProcessesByProjectId()
+    fetchDaemonsByProjectId()
   }, [])
 
   return (
-    processes
+    daemons
       ? <Container>
         <DeleteDialog
-          label='You are about to delete this process'
+          label='You are about to delete this daemon'
           isOpen={isOpen}
           item={item}
-          onDelete={() => deleteProcess(item.id)}
+          onDelete={() => deleteDaemons(item.id)}
           handleClose={() => setDialogOpen(false)}
         />
 
         <Table
           lastOnRight
-          data={processes}
+          data={daemons}
           columns={columns}
         >
           <Column columnId='command' size={2} />
@@ -85,4 +85,4 @@ const ProcessesTable = () => {
   )
 }
 
-export default ProcessesTable
+export default DaemonsTable

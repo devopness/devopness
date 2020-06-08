@@ -8,7 +8,7 @@ import { useServers } from 'app/redux/servers'
 import { useNetwork } from 'app/redux/network'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProjects } from 'app/redux/projects'
-import { useProcesses } from 'app/redux/processes'
+import { useDaemons } from 'app/redux/daemons'
 import { useEnvironments } from 'app/redux/environments'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
@@ -45,7 +45,7 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setEnvironments } = useEnvironments()
   const { setServers } = useServers()
   const { setApplications } = useApplications()
-  const { setProcesses } = useProcesses()
+  const { setDaemons } = useDaemons()
   const { setCronJobs } = useCronJobs()
   const Components = components
 
@@ -64,7 +64,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject?.servers?.length < 1 && navigate(`/projects/${openedProject?.id}/servers/new/`)
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
-          openedProject.processes && setProcesses(openedProject.processes)
+          openedProject.daemons && setDaemons(openedProject.daemons)
           openedProject.cronJobs && setCronJobs(openedProject.cronJobs)
           openedProject.environments && setEnvironments(openedProject.environments)
           openedProject.id && setServers(openedProject.servers)

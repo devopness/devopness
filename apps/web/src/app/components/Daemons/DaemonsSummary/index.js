@@ -2,20 +2,20 @@ import React from 'react'
 
 import TableLayout from 'app/components/core/TableLayout'
 
-import ProcessesTable from './ProcessesTable'
+import DaemonsTable from './DaemonsTable'
 
 import { Container } from './styled'
 
-const Processes = () => {
+const Daemons = () => {
   return (
     <>
       <Container>
         <TableLayout>
-          <ProcessesTable />
+          <DaemonsTable />
         </TableLayout>
       </Container>
     </>
   )
 }
 
-export default Processes
+export default Daemons
