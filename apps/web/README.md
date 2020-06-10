@@ -12,6 +12,7 @@ This project is the `Devopness` frontend web application.
 
 - In a terminal window run `yarn -v` to make sure you have `Node.js®` and `yarn` installed
 - Clone this repo
+- In the project root folder run `yarn` or `npm install` in order to install all dependencies
 - In the project root folder copy the contents of `.env.example` file to a new `.env` file
 - In the `.env` file set the URL of the API server to be used by your instance of this web app
 
