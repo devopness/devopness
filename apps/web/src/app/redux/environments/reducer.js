@@ -150,6 +150,9 @@ export default (state = initialState, action) => {
           ...state.environments,
           data: null,
           success: null,
+        },
+        openedEnvironment: {
+          data: null
         }
       }
 

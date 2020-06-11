@@ -5,6 +5,10 @@ import { getColor } from 'app/helpers/theme'
 export const ActionsContainer = styled.div`
   display: flex;
   justify-content: flex-end;
+
+  > Button {
+    margin: 0 5px;
+  }
 `
 export const CircleText = styled.div`
     display: flex;

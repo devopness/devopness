@@ -58,6 +58,11 @@ const theme = {
     service: '#B5A7A2',
     lightService: '#FAF8F1',
 
+    viewDetailsSecondary: '#2E374E',
+    viewDetailsText: '#ABB4C5',
+
+    loadingSkeleton: '#DFE4FD',
+
     counterColors: [
       '#786efd',
       '#fcc139',

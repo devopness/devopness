@@ -1,6 +1,6 @@
 import React from 'react'
 
-import LinkServersTable from './LinkServersTable'
+import LinkServersTable from '../LinkServersTable'
 import { Container } from './styled'
 
 const Summary = () => {

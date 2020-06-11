@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 import moment from 'moment'
 
 import { useEnvironments } from 'app/redux/environments'
 
 import Button from 'app/components/core/newButton'
+import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 import Tooltip from 'app/components/core/Tooltip'
 
@@ -18,8 +19,6 @@ import {
 } from './styled'
 
 const EnvironmentTable = () => {
-  const { projectId } = useParams()
-
   const { environments, fetchEnvironmentsByProjectId } = useEnvironments()
 
   const loadingData = (environments && environments.data && environments.data.length > 0) || false
@@ -62,7 +61,7 @@ const EnvironmentTable = () => {
     {
       accessor: 'type',
       Header: 'Type',
-      Cell: data => setTooltipOfText(data.value)
+      Cell: data => <FirstCell color={getColor('environment')} icon={'selfHosted'} value={setTooltipOfText(data.value)} />
     },
     {
       accessor: 'name',
@@ -92,7 +91,15 @@ const EnvironmentTable = () => {
       <ActionsContainer key={row.id} >
         <Button
           small
-          onClick={() => navigate(`/projects/${projectId}/environments/${row.original.id}/link-servers/`)}
+          type='outlined'
+          onClick={() => navigate(`${row.original.id}/details/`)}
+        >
+          Details
+        </Button>
+
+        <Button
+          small
+          onClick={() => navigate(`${row.original.id}/link-servers/`)}
         >
           LINK SERVERS
         </Button>
@@ -109,8 +116,8 @@ const EnvironmentTable = () => {
       <ListTable
         columns={columns}
         data={data}
-        loading={!loadingData}
         buttons
+        loading={!loadingData}
         color={getColor('environment')}
         hoverColor={getColor('lightEnvironment')}
       />
