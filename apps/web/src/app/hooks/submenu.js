@@ -97,6 +97,13 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/environments/[0-9]+/details/$',
+      menu: {
+        titles: ['View details'],
+        buttons: []
+      }
+    },
+    {
       regex: '/projects/[0-9]+/environments/[0-9]+/link-servers/$',
       menu: {
         titles: ['All linked servers'],

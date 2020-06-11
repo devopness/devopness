@@ -203,6 +203,16 @@ const breadCrumbs = () => {
             link: '',
           })
         }
+
+        if (location.pathname.includes('details')) {
+          if (openedEnvironment.data) {
+            const { name } = openedEnvironment.data
+            breadCrumbsList.push({
+              label: name,
+              link: '',
+            })
+          }
+        }
       }
       setPathList(breadCrumbsList)
     }, 200)
