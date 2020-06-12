@@ -9,9 +9,9 @@ import { useProviders } from 'app/redux/providers'
 const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
   const { repositories, openedRepository, selectRepository, resetOpenedRepository } = useRepositories()
   const { openedProvider } = useProviders()
-  const repositoriesOptions = repositories?.data?.map((repository) => ({ value: repository, label: repository.name }))
+  const repositoriesOptions = repositories?.data?.map((repository) => ({ value: repository, label: repository.full_name }))
 
-  const onRepositoryChange = (newRepository) => selectRepository(newRepository?.name)
+  const onRepositoryChange = (newRepository) => selectRepository(newRepository?.full_name)
 
   useEffect(() => {
     resetOpenedRepository()
@@ -19,12 +19,12 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
   }, [openedProvider])
 
   useEffect(() => {
-    if (watchRepository?.value?.name !== openedRepository?.data?.name) {
+    if (watchRepository?.value?.full_name !== openedRepository?.data?.full_name) {
       if (
         !watchRepository?.value &&
         openedRepository?.data
       ) {
-        setValue([{ repository: { value: openedRepository?.data, label: openedRepository?.data.name } }])
+        setValue([{ repository: { value: openedRepository?.data, label: openedRepository?.data.full_name } }])
       }
 
       if (watchRepository?.value) {
