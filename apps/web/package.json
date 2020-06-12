@@ -19,6 +19,11 @@
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook"
   },
+  "husky": {
+    "hooks": {
+      "pre-commit": "yarn lint"
+    }
+  },
   "dependencies": {
     "@babel/register": "^7.6.2",
     "@devopness/sdk-js": "^1.14.1",
@@ -86,6 +91,7 @@
     "eslint-plugin-promise": "^4.1.1",
     "eslint-plugin-react": "^7.13.0",
     "eslint-plugin-standard": "^4.0.0",
+    "husky": "^4.2.5",
     "jest": "^24.8.0",
     "notistack": "^0.8.9",
     "parcel-bundler": "^1.12.4",

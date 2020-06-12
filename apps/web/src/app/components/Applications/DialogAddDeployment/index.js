@@ -31,10 +31,10 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
       openedApplication &&
       openedApplication.repository &&
       openedApplication.source_provider &&
-      openedApplication.source_provider.provider
+      openedApplication.source_provider.id
     ) {
       fetchRepository({
-        providerName: openedApplication.source_provider.provider,
+        providerId: openedApplication.source_provider.id,
         repositoryOwner: openedApplication.repository_owner,
         repositoryName: openedApplication.repository_name,
       })
@@ -45,7 +45,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
       (
         openedApplication &&
         openedApplication.source_provider &&
-        !openedApplication.source_provider.provider
+        !openedApplication.source_provider.id
       )
     ) {
       notifyWarning(`This application don't have a source provider connected`)
@@ -61,7 +61,7 @@ const DialogContainer = ({ handleClose, modalIsVisible, ...props }) => {
       overflow
     >
       <Text color='secondary' variant='h4'>
-        Select your commit:
+        Choose the branch to be deployed:
       </Text>
 
       {repositories.loading && !openedRepository?.data
