@@ -1,12 +1,12 @@
 import devopnessApi, { handleApiResponse } from 'app/services/devopness/api'
 
 export default {
-  fetchRepositories: (providerName, ...others) => handleApiResponse(
-    devopnessApi.sourceProviders.repositories.listRepositories(providerName),
+  fetchRepositories: (providerId, ...others) => handleApiResponse(
+    devopnessApi.sourceProviders.repositories.listRepositories(providerId),
     ...others
   ),
-  fetchRepository: ({ providerName, repositoryOwner, repositoryName }, ...others) => handleApiResponse(
-    devopnessApi.sourceProviders.repositories.getRepository(providerName, repositoryOwner, repositoryName),
+  fetchRepository: ({ providerId, repositoryOwner, repositoryName }, ...others) => handleApiResponse(
+    devopnessApi.sourceProviders.repositories.getRepository(providerId, repositoryOwner, repositoryName),
     ...others
   ),
 }

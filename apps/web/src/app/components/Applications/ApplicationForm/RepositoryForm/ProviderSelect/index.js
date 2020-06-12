@@ -9,12 +9,20 @@ import { useRepositories } from 'app/redux/repositories'
 
 import { Select } from './styled'
 
+function getProviderDisplayName (provider) {
+  return `${provider.provider} (${provider.provider_user_nickname})`
+}
+
 const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   const { repositories, openedRepository, selectRepository } = useRepositories()
   const { providers, openedProvider, selectProvider } = useProviders()
 
   let providersOptions = providers
-    ? providers.map((provider) => ({ value: provider, label: provider.provider }))
+    ? providers.map((provider) => (
+      {
+        value: provider,
+        label: getProviderDisplayName(provider)
+      }))
     : []
 
   providersOptions = [
@@ -52,7 +60,14 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
     if (!Object.is(watchProvider?.value, openedProvider)) {
       !watchProvider?.value &&
         openedProvider &&
-        setValue([{ currentProvider: { value: openedProvider, label: openedProvider.provider } }])
+        setValue([
+          {
+            currentProvider: {
+              value: openedProvider,
+              label: getProviderDisplayName(openedProvider)
+            }
+          }
+        ])
       watchProvider?.value &&
         onProviderChange(watchProvider?.value)
     }
