@@ -20,7 +20,6 @@ export default (state = initialState, action) => {
   switch (action.type) {
     case actions.ADD_ENVIRONMENTS:
     case actions.UPDATE_ENVIRONMENT:
-    case actions.DELETE_ENVIRONMENTS:
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID:
     case actions.FETCH_ENVIRONMENTS_BY_ID:
     case actions.DELETE_ENVIRONMENT_BY_ID:
