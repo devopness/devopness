@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from '@reach/router'
 
-import ViewDetail from '../../../components/ViewDetails'
 import { useEnvironments } from 'app/redux/environments'
+import ViewDetails from '../../../components/ViewDetails'
 
 const EnvironmentDetails = (props) => {
   const [environmentDetail, setEnvironmentDetail] = useState([])
@@ -50,7 +50,7 @@ const EnvironmentDetails = (props) => {
     }
   }, [])
 
-  return (<ViewDetail data={environmentDetail} />)
+  return (<ViewDetails data={environmentDetail} />)
 }
 
 export default EnvironmentDetails
