@@ -1,7 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Animated } from 'react-animated-css'
 import moment from 'moment'
+
+import LoadingSkeleton from './LoadingSkeleton'
 
 import {
   Grid,
@@ -12,40 +13,7 @@ import {
   ItemLabel,
   ItemText,
   ItemUrl,
-  LineLoadingSkeleton
 } from './styled'
-
-export const LoadingSkeleton = () => {
-  return (
-    <Grid>
-      <Card>
-        <Animated
-          style={{ animationIterationCount: 'infinite' }}
-          animationIn='flash'
-          animationOut='flash'
-          animationInDuration={3000}
-        >
-          <Row><LineLoadingSkeleton percent={50} /></Row>
-          <Row><LineLoadingSkeleton small percent={30} /></Row>
-          <Row><LineLoadingSkeleton small percent={50} /></Row>
-        </Animated>
-      </Card>
-      <Card>
-        <Animated
-          style={{ animationIterationCount: 'infinite' }}
-          animationIn='flash'
-          animationOut='flash'
-          animationInDuration={3000}
-        >
-          <Row><LineLoadingSkeleton percent={50} /></Row>
-          <Row><LineLoadingSkeleton small percent={30} /></Row>
-          <Row><LineLoadingSkeleton small percent={50} /></Row>
-          <Row><LineLoadingSkeleton small percent={50} /></Row>
-        </Animated>
-      </Card>
-    </Grid>
-  )
-}
 
 const ViewDetails = ({ data }) => {
   const formatDate = (value) => {
