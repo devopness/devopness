@@ -7,7 +7,7 @@ import { useProjects } from 'app/redux/projects'
 import { useNotifications } from 'app/hooks/notification'
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from 'app/components/core/InputHook'
+import Input from 'app/components/core/Forms/InputHook'
 
 import {
   Button,

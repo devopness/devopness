@@ -3,9 +3,9 @@ import PropTypes from 'prop-types'
 
 import { ErrorMessage } from './styled'
 
-const ErrorMessageComponent = ({ name, error }) => (
+const ErrorMessageComponent = ({ name, error, className }) => (
 
-  <ErrorMessage>
+  <ErrorMessage className={className}>
     {
       error.message.length > 0 ? error.message : 'Field is required!'
     }
@@ -15,6 +15,7 @@ const ErrorMessageComponent = ({ name, error }) => (
 ErrorMessageComponent.propTypes = {
   name: PropTypes.string,
   error: PropTypes.object,
+  className: PropTypes.string
 }
 
 export default ErrorMessageComponent

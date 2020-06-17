@@ -10,7 +10,7 @@ import { useEnvironments } from 'app/redux/environments'
 import { useProjects } from 'app/redux/projects'
 
 import Select from 'app/components/core/SelectHook'
-import Input from 'app/components/core/InputHook'
+import Input from 'app/components/core/Forms/InputHook'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
