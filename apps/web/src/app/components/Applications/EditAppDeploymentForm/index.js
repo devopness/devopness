@@ -12,7 +12,7 @@ import { useProjects } from 'app/redux/projects'
 import { useRepositories } from 'app/redux/repositories'
 
 import FormLayout from 'app/components/core/FormLayout'
-import Input from 'app/components/core/InputHook'
+import Input from 'app/components/core/Forms/InputHook'
 import Select from 'app/components/core/SelectHook'
 import NumberSelect from 'app/components/core/NumberSelectHook'
 import MultiSelect from 'app/components/core/MultiSelect'

@@ -3,7 +3,7 @@ import { redirectTo } from '@reach/router'
 import { useForm } from 'react-hook-form'
 
 import Button from 'app/components/core/Button'
-import Input from 'app/components/core/InputHook'
+import Input from 'app/components/core/Forms/InputHook'
 import Link from 'app/components/core/Link'
 import Text from 'app/components/core/Text'
 

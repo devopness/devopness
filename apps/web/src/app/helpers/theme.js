@@ -33,11 +33,12 @@ const theme = {
     running: '#f89532',
     success: '#00d756',
     error: '#fd595c',
+    lightError: '#FFDEDE',
     alert: '#fff793',
     white: '#FFFFFF',
     black: '#000000',
     none: 'none',
-    stroke: '#dfe6ff',
+    stroke: '#E3E8F9',
     modalHeader: '#F3F7FE',
     background: '#f8f9ff',
     avatarStroke: '#ff8700',
@@ -57,9 +58,9 @@ const theme = {
     lightCronJob: '#F6F4E7',
     service: '#B5A7A2',
     lightService: '#FAF8F1',
-
-    viewDetailsSecondary: '#2E374E',
-    viewDetailsText: '#ABB4C5',
+    gray: '#ABB4C5',
+    grayBackground: '#F5F6FF',
+    darkGray: '#2E374E',
 
     loadingSkeleton: '#DFE4FD',
 

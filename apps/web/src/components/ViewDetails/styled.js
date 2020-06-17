@@ -25,7 +25,7 @@ export const CategoryTitle = styled.h2`
   font-family: ${getFont('robotoMontserrat')};
   font-size: 18px;
   font-weight: 600;
-  color: ${getColor('viewDetailsSecondary')};
+  color: ${getColor('darkGray')};
 `
 
 export const Row = styled.div`
@@ -43,14 +43,14 @@ export const Paragraph = styled.p`
 
 export const ItemLabel = styled.label`
   white-space: nowrap;
-  color: ${getColor('viewDetailsText')};
+  color: ${getColor('gray')};
 `
 
 export const ItemText = styled.span`
   word-break: break-all;
   font-size: 13px;
   margin-left: 5px;
-  color: ${({ ligthColor }) => ligthColor ? getColor('viewDetailsText') : getColor('viewDetailsSecondary')};
+  color: ${({ ligthColor }) => ligthColor ? getColor('gray') : getColor('darkGray')};
 `
 
 export const ItemUrl = styled.a.attrs({ target: '_blank' })`
