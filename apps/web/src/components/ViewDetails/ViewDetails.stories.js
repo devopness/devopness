@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import { withKnobs, text, select, button, boolean } from '@storybook/addon-knobs'
 
-import ViewDetails from './index'
+import ViewDetails from 'components/ViewDetails'
 
 export default {
   title: 'ViewDetails',

@@ -1,0 +1,19 @@
+import styled from 'styled-components'
+
+export const Container = styled.div`
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-column-gap: 30px;
+  grid-row-gap: 30px;
+
+  height: calc(100vh - 192px);
+  margin-top: 42px;
+  margin-left: 30px;
+  margin-right: 30px;
+`
+
+export const WrapperContent = styled.section`
+  grid-column: 4 / 10;
+  background: ${({ styles }) => styles && styles.bgWrapperContent && styles.bgWrapperContent};
+  height: ${({ styles }) => styles && styles.height && styles.height}px;
+`
