@@ -273,13 +273,13 @@ const LinkServersTable = () => {
       <ButtonsContainer>
         <Button
           type={'white'}
-          btnfooter
+          btnForm
           small
           disabled={!hasChange || createLoading}
           onClick={handleCancel}
         >CANCEL</Button>
         <Button
-          btnfooter
+          btnForm
           small
           disabled={!hasChange || createLoading}
           onClick={handleSubmit}
