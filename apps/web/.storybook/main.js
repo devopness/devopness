@@ -1,4 +1,12 @@
 module.exports = {
+  webpackFinal: async (config, { configType }) => {
+    config.optimization = {
+      minimize: false,
+      minimizer: [],
+    };
+
+    return config;
+  },
   stories: ['../**/*.stories.js'],
   addons: [
     '@storybook/addon-actions',

@@ -17,9 +17,8 @@
     "lint": "eslint src",
     "fix": "eslint --fix src",
     "storybook": "start-storybook -p 6006",
-    "storybook-build": "yarn storybook-prod",
-    "storybook-prod": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",
-    "storybook-serve": "serve -l 4000 ./storybook-static"
+    "storybook-static-build": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",
+    "storybook-static-serve": "serve -l 4000 ./storybook-static"
   },
   "husky": {
     "hooks": {
