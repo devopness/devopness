@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 
 import { useForm } from 'react-hook-form'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../../components/Forms/InputHook'
 
 import { Button, FormContainer } from '../styled'
 

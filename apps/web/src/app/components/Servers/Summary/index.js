@@ -7,7 +7,7 @@ import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
 import { getColor } from 'app/helpers/theme'
 import { ActionsContainer } from './styled'
-import Button from 'app/components/core/newButton'
+import Button from '../../../../components/Buttons'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 
 const ServerSummary = () => {
@@ -53,7 +53,7 @@ const ServerSummary = () => {
 
   const actions = (data) => (
     <ActionsContainer>
-      <Button small onClick={() => detailNavigation(data.row && data.row.original && data.row.original.id)}>
+      <Button typeSize={'medium'} onClick={() => detailNavigation(data.row && data.row.original && data.row.original.id)}>
         Configure
       </Button>
     </ActionsContainer>

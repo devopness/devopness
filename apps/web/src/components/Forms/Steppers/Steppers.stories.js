@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 import { withKnobs, text, button } from '@storybook/addon-knobs'
 
-import { Container, WrapperContent } from './styled'
+import Container from '../Container'
 import Steppers from '.'
 
 export default {
@@ -12,6 +12,7 @@ export default {
 }
 
 export const Default = () => {
+  const [loadingSubmit, setLoadingSubmit] = useState(false)
   const [steppersData, setSteppers] = useState([
     { label: 'Step', component: (<></>) },
     { label: 'Very large label', component: (<></>) }
@@ -37,7 +38,7 @@ export const Default = () => {
   }
 
   const onSubmit = (data) => {
-    alert('Confirmed!!!')
+    setLoadingSubmit(!loadingSubmit)
   }
 
   const label = text('New Step', 'Very large label')
@@ -47,12 +48,11 @@ export const Default = () => {
 
   return (
     <Container>
-      <WrapperContent>
-        <Steppers
-          steppersData={steppersData}
-          onSubmit={onSubmit}
-        />
-      </WrapperContent>
+      <Steppers
+        steppersData={steppersData}
+        onSubmit={onSubmit}
+        loadingSubmit={loadingSubmit}
+      />
     </Container>
   )
 }

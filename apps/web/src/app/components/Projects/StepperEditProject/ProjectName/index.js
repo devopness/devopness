@@ -7,7 +7,7 @@ import { useProjects } from 'app/redux/projects'
 import { useNotifications } from 'app/hooks/notification'
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../../components/Forms/InputHook'
 
 import {
   Button,
@@ -60,8 +60,8 @@ const Form = (props) => {
   }
 
   const onBackToProject = (event) => {
-    event.preventDefault()
     navigate(`/projects/${openedProject.id}/`)
+    event.preventDefault()
   }
 
   useEffect(() => {

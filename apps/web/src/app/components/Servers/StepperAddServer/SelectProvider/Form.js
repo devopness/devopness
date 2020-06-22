@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import Select from 'app/components/core/SelectHook'
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../../components/Forms/InputHook'
 
 import { useForm, Controller } from 'react-hook-form'
 

@@ -4,11 +4,13 @@ import {
   FaDigitalOcean,
   FaServer,
   FaSort,
-  FaGithub
+  FaGithub,
+  FaCog
 } from 'react-icons/fa'
 import { GoKey } from 'react-icons/go'
 import { IoLogoBitbucket } from 'react-icons/io'
 import { AiOutlineGitlab } from 'react-icons/ai'
+import { FiChevronLeft } from 'react-icons/fi'
 
 const iconLoader = (icon, fontSize) => {
   switch (icon) {
@@ -20,7 +22,8 @@ const iconLoader = (icon, fontSize) => {
     case 'gitHub': return <FaGithub fontSize={fontSize} />
     case 'gitlab': return <AiOutlineGitlab fontSize={fontSize} />
     case 'bitbucket': return <IoLogoBitbucket fontSize={fontSize} />
-    default: return <FaAws fontSize={fontSize} />
+    case 'leftArrow': return <FiChevronLeft fontSize={fontSize} />
+    case 'config': return <FaCog fontSize={fontSize} />
   }
 }
 

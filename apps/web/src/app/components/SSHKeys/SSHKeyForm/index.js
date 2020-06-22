@@ -7,7 +7,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../components/Forms/InputHook'
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
 

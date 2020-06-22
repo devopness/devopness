@@ -9,7 +9,7 @@ import { useFormError } from 'app/hooks/useFormError'
 
 import { isSubmitDisabled } from 'app/helpers/forms'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../components/Forms/InputHook'
 import Select from 'app/components/core/SelectHook'
 import NumberSelect from 'app/components/core/NumberSelectHook'
 import FormLayout from 'app/components/core/FormLayout'

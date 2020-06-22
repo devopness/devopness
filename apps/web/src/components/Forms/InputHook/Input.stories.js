@@ -1,9 +1,9 @@
 import React from 'react'
 
 import { withKnobs, text, boolean } from '@storybook/addon-knobs'
-import styled from 'styled-components'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Container from '../Container'
+import Input from '.'
 
 export default {
   title: 'Forms/Inputs',
@@ -11,13 +11,8 @@ export default {
   decorators: [withKnobs],
 }
 
-const Grid = styled.div`
-  display: flex;
-  flex-direction: column;
-`
-
 export const InputDefault = () => (
-  <Grid>
+  <Container>
     <Input
       name='name'
       type='text'
@@ -25,7 +20,7 @@ export const InputDefault = () => (
       variant='outlined'
       placeholder={text('Placeholder', 'www.devopness.com')}
     />
-  </Grid>
+  </Container>
 )
 
 export const InputError = () => {
@@ -36,7 +31,7 @@ export const InputError = () => {
   }
 
   return (
-    <Grid>
+    <Container>
       <Input
         name='name'
         type='text'
@@ -45,13 +40,13 @@ export const InputError = () => {
         placeholder={text('Placeholder', 'www.devopness.com')}
         error={withErrorState && defaultError}
       />
-    </Grid>
+    </Container>
   )
 }
 
 export const InputHelp = () => {
   return (
-    <Grid>
+    <Container>
       <Input
         name='name'
         type='text'
@@ -60,6 +55,6 @@ export const InputHelp = () => {
         tooltip
         tooltipDescription={text('Tooltip Text', 'Help here!')}
       />
-    </Grid>
+    </Container>
   )
 }

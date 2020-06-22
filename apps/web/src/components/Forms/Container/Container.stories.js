@@ -3,7 +3,7 @@ import { withKnobs, text } from '@storybook/addon-knobs'
 
 import { getColor } from 'app/helpers/theme'
 
-import Container from './index'
+import Container from '.'
 import Forms from '../index'
 
 export default {
@@ -12,7 +12,7 @@ export default {
   decorators: [withKnobs],
 }
 
-export const ContainerDefault = () => (
+export const Default = () => (
   <Container
     styles={{
       bgWrapperContent: text('Background Color', getColor('server')),

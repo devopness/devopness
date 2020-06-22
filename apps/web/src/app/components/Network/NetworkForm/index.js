@@ -7,7 +7,7 @@ import { useFormError } from 'app/hooks/useFormError'
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../components/Forms/InputHook'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {

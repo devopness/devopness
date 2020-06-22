@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { withKnobs, text } from '@storybook/addon-knobs'
 
 import ListTable from 'app/components/core/ListTable'
-import Button from 'app/components/core/newButton'
+import Button from '../src/components/Buttons'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbox/tableCheckbox'
 import Tooltip from 'app/components/core/Tooltip'
@@ -34,8 +34,8 @@ const FrameworkCell = styled.div`
 
 const buttons = (
   <Grid>
-    <Button small type='outlined'>details</Button>
-    <Button small>deploy</Button>
+    <Button typeSize={'medium'} typeButton='outlinedSecondary'>details</Button>
+    <Button typeSize={'medium'}>deploy</Button>
   </Grid>
 )
 

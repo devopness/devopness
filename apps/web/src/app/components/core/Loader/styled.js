@@ -3,7 +3,8 @@ import styled, { css } from 'styled-components'
 import BaseBarLoader from './BarLoader'
 import BasePageLoader from './PageLoader'
 import BaseCircleLoader from './CircleLoader'
-import BaseCircleBubbleSpinLoader from './CircleBubbleSpinLoader'
+
+import BaseCircleBubble from './CircleBubble'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -61,6 +62,6 @@ export const BarLoader = styled(BaseBarLoader)`
   ${loaderMargin}
 `
 
-export const BubbleSpinLoader = styled(BaseCircleBubbleSpinLoader)`
-  ${loaderMargin}
+export const CircleBubble = styled(BaseCircleBubble)`
+  margin: 5px auto;
 `
