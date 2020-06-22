@@ -5,7 +5,7 @@ import { useNotifications } from 'app/hooks/notification'
 import { useAuth } from 'app/redux/auth'
 
 // TODO: Change to Input
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../components/Forms/InputHook'
 import Button from 'app/components/core/Button'
 import Link from 'app/components/core/Link'
 

@@ -3,19 +3,7 @@ import { makeStyles, withStyles } from '@material-ui/core/styles'
 import StepperCore from '@material-ui/core/Stepper'
 import StepLabelCore from '@material-ui/core/StepLabel'
 
-import { getPropsColor } from 'app/helpers/theme'
-
-export const Container = styled.div`
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-column-gap: 30px;
-  grid-row-gap: 30px;
-
-  height: calc(100vh - 192px);
-  margin-top: 42px;
-  margin-left: 30px;
-  margin-right: 30px;
-`
+import { getColor, getPropsColor } from 'app/helpers/theme'
 
 export const WrapperContent = styled.section`
   grid-column: 4 / 10;
@@ -108,7 +96,7 @@ export const useStylesMain = makeStyles((theme) => ({
     letterSpacing: 0,
     fontWeight: 'normal',
     fontSize: '11px',
-    color: '#abb4c5',
+    color: `${getColor('gray')}`,
   },
   active: {
     color: '#786EFD',
@@ -127,7 +115,7 @@ export const useStyleStepIconStyles = makeStyles({
     height: 11,
     margin: 0,
     padding: 0,
-    color: '#abb4c5',
+    color: `${getColor('gray')}`,
     backgroundColor: '#F5F6FF',
     border: '1px solid #E3E8F9',
     borderRadius: '50%',

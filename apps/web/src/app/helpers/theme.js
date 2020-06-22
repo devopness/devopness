@@ -61,6 +61,7 @@ const theme = {
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',
     darkGray: '#2E374E',
+    lightGray: '#E3E8F9',
 
     loadingSkeleton: '#DFE4FD',
 

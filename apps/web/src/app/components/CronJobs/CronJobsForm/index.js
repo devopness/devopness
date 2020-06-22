@@ -7,7 +7,7 @@ import { useCronJobs } from 'app/redux/cron-jobs'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../components/Forms/InputHook'
 import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
 

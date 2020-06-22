@@ -4,7 +4,7 @@ import Popover from './Popover'
 import PropTypes from 'prop-types'
 
 import { useUI } from 'app/redux/ui'
-import Button from '../newButton'
+import Button from '../../../../components/Buttons'
 
 const SubMenu = ({ menu }) => {
   const { ui, setAppDeployDialog, setAnchorEditApp } = useUI()
@@ -37,14 +37,17 @@ const SubMenu = ({ menu }) => {
             menu.buttons
               .map(button =>
                 <Button
-                  small
+                  typeSize={'medium'}
+                  typeButton={button.typeButton}
                   key={button?.label}
-                  type={button.variant}
                   onClick={button.onClick}
                   color={button.color}
+                  backgroundColor={button.backgroundColor}
+                  borderColor={button.borderColor}
+                  icon={button.icon}
                   {...button}
                 >
-                  { button.icon } { button.label }
+                  { button.label }
                 </Button>
               )
           }

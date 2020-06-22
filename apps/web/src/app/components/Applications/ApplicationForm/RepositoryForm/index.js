@@ -11,7 +11,7 @@ import { useApplications } from 'app/redux/applications'
 import { useApplicationsHook } from 'app/hooks/applications'
 
 import Loader from 'app/components/core/Loader'
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../../components/Forms/InputHook'
 import Select from 'app/components/core/SelectHook'
 import { ActionsControl } from 'app/components/core/Stepper'
 

@@ -4,7 +4,7 @@ import moment from 'moment'
 
 import { useEnvironments } from 'app/redux/environments'
 
-import Button from 'app/components/core/newButton'
+import Button from '../../../../components/Buttons'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 import Tooltip from 'app/components/core/Tooltip'
@@ -90,15 +90,15 @@ const EnvironmentTable = () => {
     return (
       <ActionsContainer key={row.id} >
         <Button
-          small
-          type='outlined'
+          typeSize={'medium'}
+          typeButton='outlinedSecondary'
           onClick={() => navigate(`${row.original.id}/details/`)}
         >
           Details
         </Button>
 
         <Button
-          small
+          typeSize={'medium'}
           onClick={() => navigate(`${row.original.id}/link-servers/`)}
         >
           LINK SERVERS

@@ -1,9 +1,8 @@
 import React, { useMemo, useState, useEffect } from 'react'
 
-// import get from 'lodash/get'
 import { navigate } from '@reach/router'
 
-import Button from 'app/components/core/newButton'
+import Button from '../../../components/Buttons'
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import MaterialCheckbox from 'app/components/core/MaterialCheckbox'
@@ -17,7 +16,6 @@ import { useProjects } from 'app/redux/projects'
 import {
   ActionContainer,
   ButtonsContainer,
-  BubbleLoaders,
   CircleText,
   BoxList,
   BoxItem
@@ -272,20 +270,16 @@ const LinkServersTable = () => {
       />
       <ButtonsContainer>
         <Button
-          type={'white'}
-          btnForm
-          small
+          typeButton='outlinedSecondary'
           disabled={!hasChange || createLoading}
           onClick={handleCancel}
         >CANCEL</Button>
         <Button
-          btnForm
-          small
           disabled={!hasChange || createLoading}
           onClick={handleSubmit}
+          loading={createLoading}
         >
           { (createLoading ? 'CONFIRMING' : 'CONFIRM') }
-          { createLoading && <BubbleLoaders color={'secondaryVariant'} size={2} />}
         </Button>
       </ButtonsContainer>
     </>

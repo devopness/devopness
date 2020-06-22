@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { useForm } from 'react-hook-form'
 
 import { useProjects } from 'app/redux/projects'
-import Input from 'app/components/core/Forms/InputHook'
+import Input from '../../../../../components/Forms/InputHook'
 import { useFormError } from 'app/hooks/useFormError'
 
 import { Button, FormDisplay } from '../styled'

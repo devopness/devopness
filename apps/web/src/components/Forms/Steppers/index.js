@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 
-import { FiChevronLeft } from 'react-icons/fi'
-
 import clsx from 'clsx'
 import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
+
+import Button from '../Buttons'
 
 import {
   GridButtons,
@@ -14,7 +14,6 @@ import {
   BackButtons,
   FirstNextButton,
   SecondNextButton,
-  Button,
 
   useStylesMain,
   useStyleStepIconStyles,
@@ -36,7 +35,14 @@ StyleStepIcon.propTypes = {
   icon: PropTypes.any
 }
 
-const StepForm = ({ steppersData, disabledNext, disabledConfirm, onSubmit, onCancel }) => {
+const StepForm = ({
+  steppersData,
+  disabledNext,
+  disabledConfirm,
+  onSubmit,
+  onCancel,
+  loadingSubmit
+}) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
 
@@ -60,24 +66,39 @@ const StepForm = ({ steppersData, disabledNext, disabledConfirm, onSubmit, onCan
     }
   }
   // Shows the component and buttons
-  const handleStepsBody = (step) => {
+  const handleStepsBody = (step, loadingSubmit) => {
     return (<>
       { steppersData[step] && steppersData[step].component }
 
       <GridButtons>
         <BackButtons>
-          <Button btnForm small type='outlined' onClick={handlePrev} disabled={step === 0} >
-            <FiChevronLeft fontSize={13} /> <span>Back</span>
+          <Button
+            typeButton='outlinedAuxiliary'
+            icon='leftArrow'
+            onClick={handlePrev}
+            disabled={step === 0}
+          >
+            Back
           </Button>
         </BackButtons>
         <FirstNextButton>
-          <Button btnForm small type='outlined' onClick={onCancel} >Cancel</Button>
+          <Button
+            typeButton='outlinedSecondary'
+            onClick={onCancel}
+          >Cancel</Button>
         </FirstNextButton>
         <SecondNextButton>
           {
             (step === (steppersData.length - 1) || steppersData.length === 1)
-              ? <Button btnForm small onClick={onSubmit} disabled={disabledConfirm} >Confirm</Button>
-              : <Button btnForm small onClick={handleNext} disabled={disabledNext}>Next</Button>
+              ? <Button
+                onClick={onSubmit}
+                disabled={disabledConfirm}
+                loading={loadingSubmit}
+              >Confirm</Button>
+              : <Button
+                onClick={handleNext}
+                disabled={disabledNext}
+              >Next</Button>
           }
         </SecondNextButton>
       </GridButtons>
@@ -115,7 +136,7 @@ const StepForm = ({ steppersData, disabledNext, disabledConfirm, onSubmit, onCan
         </Stepper>
       }
       {
-        handleStepsBody(steps)
+        handleStepsBody(steps, loadingSubmit)
       }
     </div>
   )
@@ -126,7 +147,8 @@ StepForm.defaultProps = {
   disabledNext: false,
   disabledConfirm: false,
   onSubmit: () => { /** is a callback */ },
-  onCancel: () => { /** is a callback */ }
+  onCancel: () => { /** is a callback */ },
+  loadingSubmit: false
 }
 
 StepForm.propTypes = {
@@ -134,7 +156,8 @@ StepForm.propTypes = {
   disabledNext: PropTypes.bool,
   disabledConfirm: PropTypes.bool,
   onSubmit: PropTypes.func,
-  onCancel: PropTypes.func
+  onCancel: PropTypes.func,
+  loadingSubmit: PropTypes.bool,
 }
 
 export default StepForm
