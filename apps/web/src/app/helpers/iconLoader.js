@@ -11,6 +11,7 @@ import { GoKey } from 'react-icons/go'
 import { IoLogoBitbucket } from 'react-icons/io'
 import { AiOutlineGitlab } from 'react-icons/ai'
 import { FiChevronLeft } from 'react-icons/fi'
+import { MdCheckCircle, MdError, MdWarning } from 'react-icons/md'
 
 const iconLoader = (icon, fontSize) => {
   switch (icon) {
@@ -24,6 +25,9 @@ const iconLoader = (icon, fontSize) => {
     case 'bitbucket': return <IoLogoBitbucket fontSize={fontSize} />
     case 'leftArrow': return <FiChevronLeft fontSize={fontSize} />
     case 'config': return <FaCog fontSize={fontSize} />
+    case 'error': return <MdError fontSize={fontSize} />
+    case 'warning': return <MdWarning fontSize={fontSize} />
+    case 'success': return <MdCheckCircle fontSize={fontSize} />
   }
 }
 

@@ -1,0 +1,72 @@
+import styled from 'styled-components'
+
+import { getColor, getFont } from 'app/helpers/theme'
+
+const handleIconColor = (typeAlert) => {
+  switch (typeAlert) {
+    case 'error':
+      return getColor('failed50')
+    case 'warning':
+      return getColor('progress50')
+    case 'success':
+      return getColor('success50')
+  }
+}
+
+const handleColor = (typeAlert) => {
+  switch (typeAlert) {
+    case 'error':
+      return getColor('failed40')
+    case 'warning':
+      return getColor('progress40')
+    case 'success':
+      return getColor('success40')
+  }
+}
+
+const handleBackgroundColor = (typeAlert) => {
+  switch (typeAlert) {
+    case 'error':
+      return getColor('failed20')
+    case 'warning':
+      return getColor('progress20')
+    case 'success':
+      return getColor('success20')
+  }
+}
+
+export const Wrapper = styled.div`
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 126px;
+`
+
+export const WrapperContent = styled.div`
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  background-color: ${({ type }) => handleBackgroundColor(type)};
+  color: ${({ type }) => handleColor(type)};
+  border: 1px solid ${({ type }) => handleColor(type)};
+  border-radius: 50px;
+  padding: 9px 15px 8px;
+`
+
+export const Icon = styled.div`
+  height: 13px;
+  width: 13px;
+  padding: 0px;
+  margin-right: 15px;
+  color: ${({ type }) => handleIconColor(type)};
+`
+
+export const Label = styled.label`
+  color: ${getColor('secondary')};
+  font-family: ${getFont('robotoDefault')};
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.5;
+`
