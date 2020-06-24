@@ -17,7 +17,7 @@ import {
   BodyRow
 } from './styled'
 
-const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selected }) => {
+const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selected, formsListTable }) => {
   const {
     getTableProps,
     getTableBodyProps,
@@ -25,6 +25,83 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
     rows,
     prepareRow,
   } = useTable({ columns, data })
+
+  const getEffectLoaderBody = (index, columns) => {
+    const loadingComponents = {
+      loadingIcon: <LoadingIcon />,
+      loadingButtons: <>
+        <ButtonWrapper>
+          <LoadingButton style={{ marginRight: 15 }} />
+          <LoadingButton />
+        </ButtonWrapper>
+      </>,
+      loadingBar: <LoadingBar />
+    }
+
+    const lastColumn = index === columns.length - 1
+
+    let loadingComponent = loadingComponents.loadingIcon
+
+    if (lastColumn) {
+      const { loadingButtons, loadingIcon } = loadingComponents
+      loadingComponent = buttons ? loadingButtons : loadingIcon
+    } else {
+      loadingComponent = (<>
+        { index === 0 && loadingComponents.loadingIcon }
+        { loadingComponents.loadingBar }
+      </>
+      )
+    }
+
+    return <LoadingWrapper end={lastColumn}>{ loadingComponent }</LoadingWrapper>
+  }
+
+  const handleHeader = (column, lastColumn) => {
+    if (loading && !buttons && lastColumn) {
+      return <LoadingWrapper end><LoadingIcon /></LoadingWrapper>
+    } else {
+      return column.render('Header')
+    }
+  }
+
+  const handleLoading = () => {
+    const loadItems = formsListTable ? [1, 2, 3] : [1, 2, 3, 4, 5]
+
+    return loadItems.map((item) =>
+      <tr key={item}>
+        {
+          columns.map((_, index) =>
+            <td key={index}>
+              <Animated
+                style={{ animationIterationCount: 'infinite' }}
+                animationIn='flash'
+                animationOut='flash'
+                animationInDuration={3000}
+              >
+                { getEffectLoaderBody(index, columns) }
+              </Animated>
+            </td>)
+        }
+      </tr>)
+  }
+
+  const handleRows = (rowsTable) => {
+    return rowsTable.map(row => {
+      prepareRow(row)
+
+      return (
+        <BodyRow
+          {...row.getRowProps()}
+          hoverColor={hoverColor}
+          selected={selected && selected.find(e => e === row.id)}
+        >
+          {
+            row.cells.map(cell => <td {...cell.getCellProps()}> {cell.render('Cell')} </td>)
+          }
+        </BodyRow>
+      )
+    })
+  }
 
   const emptyData = data.length === 0
 
@@ -37,71 +114,50 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
         buttons={buttons}
         empty={emptyData}
         columns={columns.length}
+        formsListTable={formsListTable}
       >
         <thead>
           {
             headerGroups.map(headerGroup => (
               <tr {...headerGroup.getHeaderGroupProps()}>
-                {headerGroup.headers.map(column => (
-                  <th {...column.getHeaderProps()}> {column.render('Header')} </th>
-                ))}
+                {
+                  headerGroup.headers.map((column, index) => (
+                    <th {...column.getHeaderProps()}>
+                      {
+                        handleHeader(column, (index === columns.length - 1))
+                      }
+                    </th>
+                  ))
+                }
               </tr>
             ))
           }
         </thead>
 
         <tbody {...getTableBodyProps()}>
-          {
-            loading
-              ? [1, 2, 3, 4, 5].map((item) =>
-                <tr key={item}>
-                  {
-                    columns.map((_, index) =>
-                      <td key={index}>
-                        <Animated
-                          style={{ animationIterationCount: 'infinite' }}
-                          animationIn='flash'
-                          animationOut='flash'
-                          animationInDuration={3000}
-                        >
-                          <LoadingWrapper>
-                            { index === 0 && <LoadingIcon /> }
-                            {
-                              buttons && index === columns.length - 1
-                                ? <ButtonWrapper>
-                                  <LoadingButton style={{ marginRight: 15 }} />
-                                  <LoadingButton />
-                                </ButtonWrapper>
-                                : <LoadingBar />
-                            }
-                          </LoadingWrapper>
-                        </Animated>
-                      </td>)
-                  }
-                </tr>)
-              : rows.map(row => {
-                prepareRow(row)
-                return (
-                  <BodyRow {...row.getRowProps()} hoverColor={hoverColor} selected={selected && selected.find(e => e === row.id)}>
-                    {row.cells.map(cell => {
-                      return <td {...cell.getCellProps()}> {cell.render('Cell')} </td>
-                    })}
-                  </BodyRow>
-                )
-              })
-          }
+          { loading ? handleLoading() : handleRows(rows) }
         </tbody>
 
       </BaseTable>
       {
         emptyData && !loading &&
-          <EmptyTable>
-            <PlaceholderSquare color={color} />
+          <EmptyTable formsListTable={formsListTable}>
+            <PlaceholderSquare color={color} formsListTable={formsListTable} />
             <EmptyTableText>You do not have any items created for this module. To create use the Add button above.</EmptyTableText>
           </EmptyTable>
       }
     </TableWrapper>
   )
+}
+ListTable.defaultProps = {
+  columns: [],
+  data: [],
+  color: '',
+  hoverColor: '',
+  buttons: false,
+  loading: false,
+  selected: [],
+  formsListTable: false,
 }
 
 ListTable.propTypes = {
@@ -111,7 +167,8 @@ ListTable.propTypes = {
   hoverColor: PropTypes.string,
   buttons: PropTypes.bool,
   loading: PropTypes.bool,
-  selected: PropTypes.array
+  selected: PropTypes.array,
+  formsListTable: PropTypes.bool,
 }
 
 export default ListTable

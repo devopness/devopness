@@ -1,13 +1,15 @@
-import React from 'react'
-
 import Container from './Container'
+import Button from './Buttons'
+import Input from './InputHook'
+import Select from './SelectHook'
+import Steppers from './Steppers'
+import Text from './Text'
 
-const Forms = () => {
-  return (<React.Fragment>
-    <Container>
-      <h2>Forms</h2>
-    </Container>
-  </React.Fragment>)
+export {
+  Container,
+  Button,
+  Input,
+  Select,
+  Steppers,
+  Text
 }
-
-export default Forms

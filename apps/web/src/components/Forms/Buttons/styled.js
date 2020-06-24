@@ -65,6 +65,14 @@ const getTypeSize = (typeSize) => {
   }
 }
 
+export const WrapperButtons = styled.div`
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 126px;
+`
+
 export const BaseButton = styled.button`
   display: flex;
   justify-content: center;

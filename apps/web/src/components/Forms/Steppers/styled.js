@@ -46,8 +46,6 @@ export const GridButtons = styled.div`
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   grid-column-gap: 30px;
-
-  margin-top: 42px;
 `
 
 export const BackButtons = styled.div`
@@ -136,7 +134,6 @@ export const useStylesStep = makeStyles((theme) => ({
     alignItems: 'center',
 
     border: 0,
-    borderTop: '1px solid #E3E8F9',
     width: '100%',
     height: '100%',
     fontSize: 11,

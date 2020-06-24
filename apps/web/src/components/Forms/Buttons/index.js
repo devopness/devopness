@@ -5,6 +5,7 @@ import CircleBubble from 'app/components/core/Loader/CircleBubble'
 import iconLoader from 'app/helpers/iconLoader'
 
 import {
+  WrapperButtons,
   BaseButton,
   SmallWrapper,
 } from './styled'
@@ -32,20 +33,22 @@ const Button = ({
   }
 
   return (
-    <BaseButton
-      typeSize={typeSize}
-      typeButton={typeButton}
-      custom={{
-        color: color,
-        backgroundColor: backgroundColor,
-        borderColor: borderColor
-      }}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      { (loading || icon) && handleLoadingAndIcons() }
-      { children }
-    </BaseButton>
+    <WrapperButtons>
+      <BaseButton
+        typeSize={typeSize}
+        typeButton={typeButton}
+        custom={{
+          color: color,
+          backgroundColor: backgroundColor,
+          borderColor: borderColor
+        }}
+        disabled={disabled}
+        onClick={onClick}
+      >
+        { (loading || icon) && handleLoadingAndIcons() }
+        { children }
+      </BaseButton>
+    </WrapperButtons>
   )
 }
 
