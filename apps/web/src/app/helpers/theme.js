@@ -32,6 +32,22 @@ const theme = {
     lightHighlight: ' #d6d3fd',
     running: '#f89532',
     success: '#00d756',
+
+    success50: '#0CD356',
+    success40: '#9EEDBB',
+    success30: '#B6F2CC',
+    success20: '#CEF6DD',
+
+    progress50: '#FDB762',
+    progress40: '#FEE2C0',
+    progress30: '#FEE9D0',
+    progress20: '#FFF1E0',
+
+    failed50: '#FD595C',
+    failed40: '#FEBDBE',
+    failed30: '#FECDCE',
+    failed20: '#FFDEDE',
+
     error: '#fd595c',
     lightError: '#FFDEDE',
     alert: '#fff793',
