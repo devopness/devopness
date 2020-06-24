@@ -41,7 +41,8 @@ const BaseTable = styled.table`
 
   th {
     opacity: ${props => props.empty && 0.1};
-    padding: 10px 15px;
+    padding: ${({ formsListTable }) => formsListTable ? '0px 15px' : '10px 15px'};
+    height: ${({ formsListTable }) => formsListTable ? '42px' : 'auto'};
     text-align: left;
     text-transform: uppercase;
     font-weight: normal;
@@ -55,7 +56,7 @@ const BaseTable = styled.table`
 
     &:last-child {
       padding-right: 0;
-      min-width: ${props => props.buttons && 200}px;
+      min-width: ${props => props.buttons ? '200px' : 'auto'};
     }
   }
 
@@ -191,15 +192,15 @@ const EmptyTable = styled.div`
   align-items: center;
   flex-direction: column;
   width: 100%;
-  padding-top: 100px;
+  padding-top: ${({ formsListTable }) => formsListTable ? 42 : 100}px;
   font-family: 'Roboto', sans-serif;
   font-size: 14px;
 `
 
 const PlaceholderSquare = styled.div`
-  width: 170px;
-  height: 170px;
-  margin-bottom: 40px;
+  width: ${({ formsListTable }) => formsListTable ? '60' : '170'}px;
+  height: ${({ formsListTable }) => formsListTable ? '60' : '170'}px;
+  margin-bottom: ${({ formsListTable }) => formsListTable ? '22' : '40'}px;
   background-color: ${props => props.color && props.color};
 `
 
@@ -210,6 +211,7 @@ const EmptyTableText = styled.div`
 
 const LoadingWrapper = styled.div`
   display: flex;
+  justify-content: ${(props) => props.end && 'flex-end'};
   align-items: center;
 `
 

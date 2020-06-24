@@ -5,8 +5,8 @@ export const Container = styled.div`
   grid-template-columns: repeat(12, 1fr);
   grid-column-gap: 30px;
   grid-row-gap: 30px;
-
-  height: calc(100vh - 192px);
+  border-top: 1px solid #E3E8F9;
+  min-height: calc(100vh - 192px);
   margin-top: 42px;
   margin-left: 30px;
   margin-right: 30px;

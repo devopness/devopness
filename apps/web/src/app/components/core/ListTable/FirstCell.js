@@ -6,7 +6,7 @@ import iconLoader from 'app/helpers/iconLoader'
 
 const FirstCell = ({ icon, value, color }) => (
   <FirstCellWrapper>
-    <CellIcon color={color}>{ iconLoader(icon) }</CellIcon>
+    <CellIcon color={color}>{ iconLoader(icon, 12) }</CellIcon>
     <CellValue>{ value }</CellValue>
   </FirstCellWrapper>
 )

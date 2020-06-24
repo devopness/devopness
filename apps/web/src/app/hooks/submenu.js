@@ -77,7 +77,8 @@ export const useSubmenu = () => {
           {
             label: 'New Environment',
             onClick: () => navigate('new/'),
-            backgroundColor: getColor('environment')
+            backgroundColor: getColor('environment'),
+            borderColor: getColor('environment')
           }
         ]
       }
@@ -120,7 +121,8 @@ export const useSubmenu = () => {
           {
             label: 'Create',
             onClick: () => navigate('new/'),
-            backgroundColor: getColor('server')
+            backgroundColor: getColor('server'),
+            borderColor: getColor('server')
           }
         ]
       },
@@ -142,7 +144,8 @@ export const useSubmenu = () => {
           {
             label: 'Create',
             onClick: () => navigate('new/'),
-            backgroundColor: getColor('cronJob')
+            backgroundColor: getColor('cronJob'),
+            borderColor: getColor('cronJob')
           }
         ]
       },
@@ -162,7 +165,8 @@ export const useSubmenu = () => {
           {
             label: 'Create',
             onClick: () => navigate('new/'),
-            backgroundColor: getColor('daemon')
+            backgroundColor: getColor('daemon'),
+            borderColor: getColor('daemon')
           }
         ]
       }
@@ -182,7 +186,8 @@ export const useSubmenu = () => {
           {
             label: 'Create',
             onClick: () => navigate('new/'),
-            backgroundColor: getColor('network')
+            backgroundColor: getColor('network'),
+            borderColor: getColor('network')
           }
         ]
       }
@@ -202,7 +207,8 @@ export const useSubmenu = () => {
           {
             label: 'Create',
             onClick: () => navigate('new/'),
-            backgroundColor: getColor('sshKey')
+            backgroundColor: getColor('sshKey'),
+            borderColor: getColor('sshKey')
           }
         ]
       }

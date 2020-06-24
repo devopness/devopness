@@ -16,4 +16,5 @@ export const SpanChildren = styled.span`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  line-height: 2;
 `

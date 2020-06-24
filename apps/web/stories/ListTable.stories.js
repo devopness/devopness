@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
-import { withKnobs, text } from '@storybook/addon-knobs'
+import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
 import ListTable from 'app/components/core/ListTable'
 import Button from '../src/components/Buttons'
+import Container from '../src/components/Forms/Container'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbox/tableCheckbox'
 import Tooltip from 'app/components/core/Tooltip'
@@ -63,6 +64,108 @@ const rows = [
     directory: '/public'
   },
 ]
+
+export const TooltipTable = () => {
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
+
+  const setCustomTooltip = (data) => (<>
+    <Tooltip
+      disabled={!data.length}
+      styles={{
+        backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
+        color: text('TooltipColor', getColor('white')),
+      }}
+      title={customItem(data)}
+    >
+      <CircleText>{data.length}</CircleText>
+    </Tooltip>
+  </>)
+
+  const customItem = (servers) => <>
+    <BoxList>
+      { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
+    </BoxList>
+  </>
+
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'framework', Header: 'Framework', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'lang', Header: 'Language', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'directory', Header: 'Public Directory', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'servers', Header: 'Servers', Cell: data => setCustomTooltip(data.value) },
+  ]
+
+  const rows = [
+    {
+      name: { value: 'value.com.br', icon: 'aws' },
+      framework: 'none',
+      lang: 'nodejs',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]', 'server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'domain.com.br', icon: 'digitalOcean' },
+      framework: 'none',
+      lang: 'golang',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'address.org', icon: 'aws' },
+      framework: 'none',
+      lang: 'ruby',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
+      framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      lang: 'python',
+      directory: '/public',
+      servers: []
+    },
+  ]
+
+  return (
+    <ListTable
+      loading={false}
+      columns={columns}
+      data={rows}
+      buttons
+      color={text('Color', '#786efd')}
+      hoverColor={text('Hover Color', '#f8f9ff')}
+    />
+  )
+}
+
+const setTooltipOfText = (value) => (<>
+  <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+</>)
+
+const setCustomTooltip = (data) => (<>
+  <Tooltip
+    disabled={!data.length}
+    styles={{
+      backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
+      color: text('TooltipColor', getColor('white')),
+    }}
+    title={customItem(data)}
+  >
+    <CircleText>{data.length}</CircleText>
+  </Tooltip>
+</>)
+
+const customItem = (servers) => <>
+  <BoxList>
+    { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
+  </BoxList>
+</>
 
 export const Default = () => (
   <ListTable
@@ -151,81 +254,109 @@ const CircleText = styled.div`
     cursor: pointer;
 `
 
-export const TooltipTable = () => {
-  const setTooltipOfText = (value) => (<>
-    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
-  </>)
+const minimumTableRows = [
+  {
+    name: { value: 'Maquina 1', icon: 'aws' },
+    environments: ['env [test]']
+  }, {
+    name: { value: 'Maquina 2', icon: 'selfHosted' },
+    environments: ['env [test]', 'env [test]', 'env [test]']
+  }, {
+    name: { value: 'Maquina 3', icon: 'digitalOcean' },
+    environments: ['env [test]']
+  }, {
+    name: { value: 'Maquina 4', icon: 'selfHosted' },
+    environments: ['env [test]', 'env [test]', 'env [test]']
+  },
+]
 
-  const setCustomTooltip = (data) => (<>
-    <Tooltip
-      disabled={!data.length}
-      styles={{
-        backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
-        color: text('TooltipColor', getColor('white')),
-      }}
-      title={customItem(data)}
-    >
-      <CircleText>{data.length}</CircleText>
-    </Tooltip>
-  </>)
-
-  const customItem = (servers) => <>
-    <BoxList>
-      { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
-    </BoxList>
-  </>
+export const MinimumTableDefault = () => {
+  const [checkedRows, setCheckedRows] = useState([])
 
   const columns = [
     {
       accessor: 'name',
-      Header: 'Name',
+      Header: 'Servers name',
       Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
     },
-    { accessor: 'framework', Header: 'Framework', Cell: row => setTooltipOfText(row.value) },
-    { accessor: 'lang', Header: 'Language', Cell: row => setTooltipOfText(row.value) },
-    { accessor: 'directory', Header: 'Public Directory', Cell: row => setTooltipOfText(row.value) },
-    { accessor: 'servers', Header: 'Servers', Cell: data => setCustomTooltip(data.value) },
-  ]
-
-  const rows = [
+    { accessor: 'environments', Header: 'Environments', Cell: data => setCustomTooltip(data.value) },
     {
-      name: { value: 'value.com.br', icon: 'aws' },
-      framework: 'none',
-      lang: 'nodejs',
-      directory: '/public',
-      servers: ['server [test]', 'server [test]', 'server [test]', 'server [test]']
-    },
-    {
-      name: { value: 'domain.com.br', icon: 'digitalOcean' },
-      framework: 'none',
-      lang: 'golang',
-      directory: '/public',
-      servers: ['server [test]', 'server [test]', 'server [test]']
-    },
-    {
-      name: { value: 'address.org', icon: 'aws' },
-      framework: 'none',
-      lang: 'ruby',
-      directory: '/public',
-      servers: ['server [test]', 'server [test]']
-    },
-    {
-      name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
-      framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      lang: 'python',
-      directory: '/public',
-      servers: []
+      accessor: 'actions',
+      Header: data => <CheckboxFather data={data} selected={checkedRows} setSelected={setCheckedRows} />,
+      Cell: data => <CheckboxRow data={data} selected={checkedRows} setSelected={setCheckedRows} />
     },
   ]
 
   return (
-    <ListTable
-      loading={false}
-      columns={columns}
-      data={rows}
-      buttons
-      color={text('Color', '#786efd')}
-      hoverColor={text('Hover Color', '#f8f9ff')}
-    />
+    <Container>
+      <ListTable
+        formsListTable
+        columns={columns}
+        data={minimumTableRows}
+        color={text('Icon Color', '#786efd')}
+        hoverColor={text('Hover Color', '#f8f9ff')}
+        selected={checkedRows}
+      />
+    </Container>
+  )
+}
+
+export const MinimumTableLoading = () => {
+  const [checkedRows, setCheckedRows] = useState([])
+
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Servers name',
+      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'environments', Header: 'Environments', Cell: data => setCustomTooltip(data.value) },
+    {
+      accessor: 'actions',
+      Header: data => <CheckboxFather data={data} selected={checkedRows} setSelected={setCheckedRows} />,
+      Cell: data => <CheckboxRow data={data} selected={checkedRows} setSelected={setCheckedRows} />
+    },
+  ]
+
+  return (
+    <Container>
+      <ListTable
+        formsListTable
+        loading={boolean('Loading', true)}
+        columns={columns}
+        data={minimumTableRows}
+        color={text('Color', '#786efd')}
+        hoverColor={text('Hover Color', '#f8f9ff')}
+      />
+    </Container>
+  )
+}
+
+export const MinimumTableEmptyResults = () => {
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Servers name',
+      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'environments', Header: 'Environments', Cell: data => setCustomTooltip(data.value) },
+    {
+      accessor: 'actions',
+      Header: data => <CheckboxFather data={data} />,
+      Cell: data => <CheckboxRow data={data} />
+    },
+  ]
+
+  return (
+    <Container>
+      <ListTable
+        formsListTable
+        columns={columns}
+        data={[]}
+        buttons
+        color={text('Color', '#786efd')}
+        hoverColor={text('Hover Color', '#f8f9ff')}
+      />
+    </Container>
   )
 }

@@ -4,11 +4,10 @@ import { withKnobs, text } from '@storybook/addon-knobs'
 import { getColor } from 'app/helpers/theme'
 
 import Container from '.'
-import Forms from '../index'
 
 export default {
   title: 'Forms/Container',
-  component: Forms,
+  component: Container,
   decorators: [withKnobs],
 }
 

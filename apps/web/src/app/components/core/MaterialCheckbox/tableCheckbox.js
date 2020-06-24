@@ -21,7 +21,7 @@ export const CheckboxFather = ({ data, selected, setSelected }) => {
   }
 
   return (
-    <Grid>
+    <Grid header>
       <MaterialCheckbox stroke onClick={() => checkboxFatherHandler(data.rows)} isChecked={checkboxFatherSelected(data.rows)} />
     </Grid>
   )

@@ -30,11 +30,6 @@ const Button = ({
       return <SmallWrapper icon>{iconLoader(icon, 13)}</SmallWrapper>
     }
   }
-  console.log({
-    color: color,
-    backgroundColor: backgroundColor,
-    borderColor: borderColor
-  })
 
   return (
     <BaseButton

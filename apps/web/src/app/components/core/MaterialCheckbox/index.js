@@ -1,11 +1,39 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import clsx from 'clsx'
+import { makeStyles } from '@material-ui/core/styles'
 import CheckboxBase from '@material-ui/core/Checkbox'
 
-const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled }) => {
+import { getColor } from 'app/helpers/theme'
+
+const useStyles = styles => makeStyles({
+  root: {
+    '&:hover': {
+      backgroundColor: 'transparent',
+    }
+  },
+  checkedIcon: {
+    color: styles.color,
+    '&:hover': {
+      backgroundColor: 'transparent',
+    }
+  }
+})()
+
+const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size }) => {
+  const styles = {
+    color: disabled ? getColor('lightPrimary') : getColor('primary'),
+  }
+
+  const classes = useStyles(styles)
+
   return (
     <CheckboxBase
-      style={{ color: disabled ? '#786efd75' : '#786efd' }}
+      size={size}
+      color={styles.color}
+      className={
+        clsx(classes.root, classes.checkedIcon)
+      }
       checked={isChecked}
       onChange={onClick}
       indeterminate={stroke && isChecked}
@@ -14,11 +42,20 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled }) => {
   )
 }
 
+MaterialCheckbox.defaultProps = {
+  isChecked: false,
+  onClick: () => {},
+  stroke: false,
+  disabled: false,
+  size: 'medium'
+}
+
 MaterialCheckbox.propTypes = {
   isChecked: PropTypes.bool,
   onClick: PropTypes.func,
   stroke: PropTypes.bool,
-  disabled: PropTypes.bool
+  disabled: PropTypes.bool,
+  size: PropTypes.oneOf(['small', 'medium']),
 }
 
 export default MaterialCheckbox
