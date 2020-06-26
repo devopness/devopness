@@ -15,7 +15,6 @@ import SecondStep from './SecondStep'
 const CronJobsForm = () => {
   const [userOptions, setUserOptions] = useState([])
   const [loadingSubmit, setLoadingSubmit] = useState(false)
-
   const [fieldsData, setFieldsData] = useState({
     command: null,
     pattern: null,
@@ -31,6 +30,7 @@ const CronJobsForm = () => {
     triggerValidation,
     control,
   } = useForm({ mode: 'onBlur' })
+
   const { openedProject } = useProjects()
   const { addCronJobs, resetCronJobsError, cronJobs } = useCronJobs()
 
@@ -87,10 +87,14 @@ const CronJobsForm = () => {
   }, [error, success])
 
   useEffect(() => {
-    openedProject &&
-      openedProject.os_users &&
+    if (openedProject && openedProject.os_users) {
       setUserOptions(getUserOptions())
+    }
   }, [openedProject])
+
+  useEffect(() => {
+    console.log(fieldsData)
+  }, [fieldsData])
 
   const steppers = [
     {
@@ -120,6 +124,7 @@ const CronJobsForm = () => {
   return (
     <Container>
       <Steppers
+        errors={errors}
         validateStepForm={triggerValidation}
         steppersData={steppers}
         onSubmit={onSubmit}

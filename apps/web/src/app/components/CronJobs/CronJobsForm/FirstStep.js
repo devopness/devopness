@@ -8,7 +8,14 @@ import {
   Text
 } from '../../../../components/Forms'
 
-const FirstStep = ({ fieldsData, handleChange, register, control, errors, userOptions }) => {
+const FirstStep = ({
+  fieldsData,
+  handleChange,
+  register,
+  control,
+  errors,
+  userOptions
+}) => {
   const frequencyOptions = [
     {
       label: 'Every Minute',

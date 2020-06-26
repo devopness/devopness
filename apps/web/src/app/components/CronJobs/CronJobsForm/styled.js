@@ -36,3 +36,29 @@ export const ControlContainer = styled.div`
   padding: 42px 0px;
   justify-items:center;
 `
+
+export const BoxList = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+`
+
+export const BoxItem = styled.span`
+  width: 100%;
+  color: ${getColor('white')};
+  letter-spacing: 0;
+`
+
+export const CircleText = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 20px;
+  height: 20px;
+  background-color: ${getColor('white')};
+  border: 1px solid ${getColor('stroke')};
+  border-radius: 50%;
+  cursor: pointer;
+`
