@@ -17,6 +17,7 @@ export const ReactSelect = styled(Select)`
     overflow: hidden;
     padding: 0 9px;
     cursor: pointer;
+    font-size: 13px;
 
     /* Adapt the colors based on primary prop */
     color: ${getPropsColor()};

@@ -80,7 +80,6 @@ export const BaseButton = styled.button`
 
   cursor: pointer;
   outline: none;
-  z-index: 5;
   border: 1px;
   border-radius: 25px;
   font-family: ${getFont('robotoDefault')};

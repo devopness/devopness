@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 
 import { navigate } from '@reach/router'
 
@@ -7,40 +7,75 @@ import { useCronJobs } from 'app/redux/cron-jobs'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from '../../../../components/Forms/InputHook'
-import Select from 'app/components/core/SelectHook'
-import FormLayout from 'app/components/core/FormLayout'
+import { Container, Steppers } from '../../../../components/Forms'
 
-import {
-  Header,
-  SubText,
-  PurpleText,
-  ControlContainer,
-  Button
-} from './styled'
+import FirstStep from './FirstStep'
+import SecondStep from './SecondStep'
 
-const CronJobsForm = (props) => {
+const CronJobsForm = () => {
   const [userOptions, setUserOptions] = useState([])
-  const { register, handleSubmit, control, errors, setError } = useForm()
+  const [loadingSubmit, setLoadingSubmit] = useState(false)
 
+  const [fieldsData, setFieldsData] = useState({
+    command: null,
+    pattern: null,
+    run_as_user: null,
+    environment: null,
+  })
+
+  const {
+    setValue,
+    setError,
+    errors,
+    register,
+    triggerValidation,
+    control,
+  } = useForm({ mode: 'onBlur' })
   const { openedProject } = useProjects()
   const { addCronJobs, resetCronJobsError, cronJobs } = useCronJobs()
 
   const { error, success } = cronJobs
 
-  const getUserOptions = () =>
-    openedProject.os_users.map((user) => ({
+  // handle fields change
+  const handleChange = (fieldName, typeInput) => {
+    switch (typeInput) {
+      case 'select':
+        return (event) => {
+          const [selected] = event
+          setValue(fieldName, selected)
+          setFieldsData({ ...fieldsData, [fieldName]: selected })
+          return selected
+        }
+      default:
+        return (event) => {
+          const value = event.target.value
+          setValue(fieldName, value)
+          setFieldsData({ ...fieldsData, [fieldName]: event.target.value })
+        }
+    }
+  }
+
+  const getUserOptions = () => {
+    return openedProject.os_users.map((user) => ({
       label: user.name,
       value: user.name,
     }))
+  }
 
-  const onSubmit = data => {
+  const onSubmit = () => {
+    setLoadingSubmit()
+
     addCronJobs({
-      'command': data?.command,
-      'pattern': data?.pattern?.value,
-      'run_as_user': data?.run_as_user?.value,
-      'auto_generated': false
+    //   command: fieldsData.command,
+    //   run_as_user: fieldsData.run_as_user?.value,
+    //   pattern: fieldsData.pattern?.value,
+    //   auto_generated: false
     })
+  }
+
+  const onCancel = (event) => {
+    event.preventDefault()
+    navigate(`/projects/${openedProject.id}/cron-jobs/`)
   }
 
   useFormError(error, setError, resetCronJobsError)
@@ -51,113 +86,47 @@ const CronJobsForm = (props) => {
     }
   }, [error, success])
 
-  const onCancel = (event) => {
-    event.preventDefault()
-    navigate(`/projects/${openedProject.id}/cron-jobs/`)
-  }
-
-  const serversOptions = [{
-    label: 'All Servers',
-    value: 'All Servers'
-  }]
-
-  const frequencyOptions = [
-    {
-      label: 'Every Minute',
-      value: '* * * * *'
-    },
-    {
-      label: 'Hourly',
-      value: '0 * * * *'
-    },
-    {
-      label: 'Nightly',
-      value: '0 0 * * *'
-    },
-    {
-      label: 'Weekly',
-      value: '0 0 * * 0'
-    },
-    {
-      label: 'Monthly',
-      value: '0 0 1 * *'
-    },
-  ]
-
   useEffect(() => {
     openedProject &&
       openedProject.os_users &&
       setUserOptions(getUserOptions())
   }, [openedProject])
 
+  const steppers = [
+    {
+      label: 'Building',
+      component: <FirstStep
+        fieldsData={fieldsData}
+        handleChange={handleChange}
+        register={register}
+        control={control}
+        errors={errors}
+        userOptions={userOptions}
+      />
+    },
+    {
+      label: 'Environment',
+      component: <SecondStep
+        fieldsData={fieldsData}
+        handleChange={handleChange}
+        register={register}
+        control={control}
+        errors={errors}
+        userOptions={userOptions}
+      />
+    }
+  ]
+
   return (
-    <FormLayout>
-      <form onSubmit={handleSubmit(onSubmit)}>
-
-        <Header>New scheduled tasks</Header>
-        <SubText>
-          Schedule all the tasks you need to perform.
-          We have several patterns avaiable, or if you prefer
-          to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
-        </SubText>
-
-        <Input
-          name='command'
-          type='text'
-          label='Command'
-          variant='outlined'
-          placeholder='echo devopness rocks! '
-          error={errors?.command}
-          inputref={register({ required: true })}
-        />
-
-        {userOptions &&
-          <Controller
-            as={<Select />}
-            name='run_as_user'
-            label='User'
-            control={control}
-            options={userOptions}
-            error={errors?.run_as_user}
-            rules={{ required: true }}
-
-          />
-        }
-
-        <Controller
-          as={<Select />}
-          name='pattern'
-          label='Frequency'
-          control={control}
-          options={frequencyOptions}
-          error={errors?.pattern}
-          rules={{ required: true }}
-
-        />
-
-        <Controller
-          as={<Select />}
-          name='server'
-          label='Servers'
-          value={serversOptions[0]}
-          defaultValue={serversOptions[0]}
-          options={serversOptions}
-          control={control}
-          error={errors?.server}
-          rules={{ required: true }}
-        />
-
-        <ControlContainer>
-          <Button onClick={onCancel}>
-            CANCEL
-          </Button>
-          <Button type='submit'>
-            CONFIRM
-          </Button>
-        </ControlContainer>
-
-      </form>
-    </FormLayout>
+    <Container>
+      <Steppers
+        validateStepForm={triggerValidation}
+        steppersData={steppers}
+        onSubmit={onSubmit}
+        onCancel={onCancel}
+        loadingSubmit={loadingSubmit}
+      />
+    </Container>
   )
 }
 

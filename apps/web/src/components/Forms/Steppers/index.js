@@ -41,7 +41,8 @@ const StepForm = ({
   disabledConfirm,
   onSubmit,
   onCancel,
-  loadingSubmit
+  loadingSubmit,
+  validateStepForm
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
@@ -49,10 +50,35 @@ const StepForm = ({
   // Step controls
   const [steps, setSteps] = useState(0)
 
-  // Go back to nex step
-  const handleNext = () => setSteps(steps + 1)
+  const validateController = async (action) => {
+    const isValid = await validateStepForm()
+
+    if (isValid) {
+      action()
+    }
+  }
+
+  // Go to next step
+  const handleNext = (event) => {
+    event.preventDefault()
+    const next = () => setSteps(steps + 1)
+
+    validateController(next)
+  }
   // Go back to prev step
-  const handlePrev = () => setSteps(steps - 1)
+  const handlePrev = (event) => {
+    event.preventDefault()
+    setSteps(steps - 1)
+  }
+  // Submit action
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const submit = () => {
+      onSubmit()
+    }
+
+    validateController(submit)
+  }
   // Enables and disables steps
   const handleActiveSteps = (steps) => {
     try {
@@ -91,7 +117,7 @@ const StepForm = ({
           {
             (step === (steppersData.length - 1) || steppersData.length === 1)
               ? <Button
-                onClick={onSubmit}
+                onClick={handleSubmit}
                 disabled={disabledConfirm}
                 loading={loadingSubmit}
               >Confirm</Button>
@@ -148,7 +174,8 @@ StepForm.defaultProps = {
   disabledConfirm: false,
   onSubmit: () => { /** is a callback */ },
   onCancel: () => { /** is a callback */ },
-  loadingSubmit: false
+  loadingSubmit: false,
+  validateStepForm: () => {}
 }
 
 StepForm.propTypes = {
@@ -158,6 +185,7 @@ StepForm.propTypes = {
   onSubmit: PropTypes.func,
   onCancel: PropTypes.func,
   loadingSubmit: PropTypes.bool,
+  validateStepForm: PropTypes.func
 }
 
 export default StepForm
