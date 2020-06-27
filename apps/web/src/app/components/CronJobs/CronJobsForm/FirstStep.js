@@ -9,8 +9,8 @@ import {
 } from '../../../../components/Forms'
 
 const FirstStep = ({
+  handleFieldChange,
   fieldsData,
-  handleChange,
   register,
   control,
   errors,
@@ -43,6 +43,22 @@ const FirstStep = ({
     }
   ]
 
+  const handleChange = (fieldName, typeInput) => {
+    switch (typeInput) {
+      case 'select':
+        return (event) => {
+          const [selected] = event
+          handleFieldChange(fieldName, selected)
+          return selected
+        }
+      default:
+        return (event) => {
+          const value = event.target.value
+          handleFieldChange(fieldName, value)
+        }
+    }
+  }
+
   return (<>
     <Text
       title='Schedule Tasks to automate your routine'
@@ -50,13 +66,27 @@ const FirstStep = ({
     />
 
     <Input
-      name='command'
       type='text'
-      label='Command'
+      name='name'
+      label='Name'
+      placeholder='Ex: cron with env'
+      defaultValue={fieldsData.name}
+      onChange={handleChange('name')}
+
       variant='outlined'
-      placeholder='echo devopness rocks!'
+      error={errors?.name}
+      inputref={register({ required: true })}
+    />
+
+    <Input
+      type='text'
+      name='command'
+      label='Command'
+      placeholder='Ex: echo devopness rocks!'
       defaultValue={fieldsData.command}
       onChange={handleChange('command')}
+
+      variant='outlined'
       error={errors?.command}
       inputref={register({ required: true })}
     />
@@ -66,9 +96,11 @@ const FirstStep = ({
       <Controller
         as={<Select />}
         name='run_as_user'
-        label='User'
+        label='Run as'
         options={userOptions}
+        placeholder='Select a user'
         onChange={handleChange('run_as_user', 'select')}
+
         defaultValue={fieldsData.run_as_user}
         error={errors?.run_as_user}
         rules={{ required: true }}
@@ -77,10 +109,13 @@ const FirstStep = ({
     }
 
     <Controller
-      as={<Select options={frequencyOptions} />}
+      as={<Select />}
       name='pattern'
       label='Frequency'
+      options={frequencyOptions}
+      placeholder='Select a frequency'
       onChange={handleChange('pattern', 'select')}
+
       defaultValue={fieldsData.pattern}
       error={errors?.pattern}
       rules={{ required: true }}
@@ -91,7 +126,7 @@ const FirstStep = ({
 
 FirstStep.propTypes = {
   fieldsData: PropTypes.any,
-  handleChange: PropTypes.any,
+  handleFieldChange: PropTypes.any,
   register: PropTypes.any,
   control: PropTypes.any,
   errors: PropTypes.any,

@@ -62,3 +62,10 @@ export const CircleText = styled.div`
   border-radius: 50%;
   cursor: pointer;
 `
+
+export const Grid = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: ${({ header }) => header ? '10px' : '100%'};
+`
