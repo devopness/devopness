@@ -8,7 +8,7 @@ import {
   Text
 } from '../../../../components/Forms'
 
-const FirstStep = ({
+const BuildingStep = ({
   handleFieldChange,
   fieldsData,
   register,
@@ -124,7 +124,7 @@ const FirstStep = ({
   </>)
 }
 
-FirstStep.propTypes = {
+BuildingStep.propTypes = {
   fieldsData: PropTypes.any,
   handleFieldChange: PropTypes.any,
   register: PropTypes.any,
@@ -133,4 +133,4 @@ FirstStep.propTypes = {
   userOptions: PropTypes.any,
 }
 
-export default FirstStep
+export default BuildingStep

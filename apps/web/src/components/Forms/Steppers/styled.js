@@ -85,6 +85,12 @@ export const StepLabel = styled(StepLabelCore)`
   }
 `
 
+export const ControllStep = styled.div`
+  display: ${({ disabled }) => disabled && 'none'};
+  margin: 0;
+  padding: 0;
+`
+
 export const useStylesMain = makeStyles((theme) => ({
   root: {
     width: '100%',

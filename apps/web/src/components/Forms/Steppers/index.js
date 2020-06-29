@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 import clsx from 'clsx'
 import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
+import { useForm } from 'react-hook-form'
 
 import Button from '../Buttons'
 
@@ -14,6 +15,7 @@ import {
   BackButtons,
   FirstNextButton,
   SecondNextButton,
+  ControllStep,
 
   useStylesMain,
   useStyleStepIconStyles,
@@ -37,21 +39,21 @@ StyleStepIcon.propTypes = {
 
 const StepForm = ({
   steppersData,
-  disabledNext,
-  disabledConfirm,
   onSubmit,
   onCancel,
-  loadingSubmit,
-  validateStepForm
+  disabledNext,
+  disabledConfirm,
+  submitting
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
-
   // Step controls
   const [steps, setSteps] = useState(0)
 
-  const validateController = async (action) => {
-    const isValid = await validateStepForm()
+  const { handleSubmit, triggerValidation } = useForm()
+
+  const validateController = async (action, stepData) => {
+    const isValid = await triggerValidation(stepData.fieldsRequired)
 
     if (isValid) {
       action()
@@ -63,22 +65,22 @@ const StepForm = ({
     event.preventDefault()
     const next = () => setSteps(steps + 1)
 
-    validateController(next)
+    validateController(next, steppersData[steps])
   }
+
   // Go back to prev step
   const handlePrev = (event) => {
     event.preventDefault()
     setSteps(steps - 1)
   }
-  // Submit action
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    const submit = () => {
-      onSubmit()
-    }
 
-    validateController(submit)
+  // Submit action
+  const onSubmitValidate = (data) => {
+    const submit = () => onSubmit(data)
+
+    validateController(submit, steppersData[steps])
   }
+
   // Enables and disables steps
   const handleActiveSteps = (steps) => {
     try {
@@ -91,101 +93,105 @@ const StepForm = ({
       return error
     }
   }
-  // Shows the component and buttons
-  const handleStepsBody = (step, loadingSubmit) => {
-    return (<>
-      { steppersData[step] && steppersData[step].component }
 
-      <GridButtons>
-        <BackButtons>
-          <Button
-            typeButton='outlinedAuxiliary'
-            icon='leftArrow'
-            onClick={handlePrev}
-            disabled={step === 0}
-          >
-            Back
-          </Button>
-        </BackButtons>
-        <FirstNextButton>
-          <Button
-            typeButton='outlinedSecondary'
-            onClick={onCancel}
-          >Cancel</Button>
-        </FirstNextButton>
-        <SecondNextButton>
-          {
-            (step === (steppersData.length - 1) || steppersData.length === 1)
-              ? <Button
-                onClick={handleSubmit}
-                disabled={disabledConfirm}
-                loading={loadingSubmit}
-              >Confirm</Button>
-              : <Button
-                onClick={handleNext}
-                disabled={disabledNext}
-              >Next</Button>
-          }
-        </SecondNextButton>
-      </GridButtons>
-    </>)
+  // Shows the component and buttons
+  const handleStepsBody = (stepCurr) => {
+    if (steppersData[stepCurr]) {
+      return steppersData
+        .map((step, index) => {
+          return (<ControllStep disabled={index !== stepCurr}>{step.component}</ControllStep>)
+        })
+    }
   }
 
   return (
     <div className={classesMain.root}>
-      {
-        (steppersData.length > 1) &&
-        <Stepper activeStep={handleActiveSteps(steps)}>
-          {
-            steppersData.map((item, index) => (
-              <Step
-                key={item.label}
-                className={
-                  clsx(classesStep.root, { [classesStep.active]: (index === steps) })
-                }
-              >
-                <StepLabel
-                  alternativeLabel
-                  StepIconComponent={StyleStepIcon}
+      <form onSubmit={handleSubmit(onSubmitValidate)} >
+        {
+          (steppersData.length > 1) &&
+          <Stepper activeStep={handleActiveSteps(steps)}>
+            {
+              steppersData.map((item, index) => (
+                <Step
+                  key={item.label}
+                  className={
+                    clsx(classesStep.root, { [classesStep.active]: (index === steps) })
+                  }
                 >
-                  <Typography
-                    className={
-                      clsx(classesMain.labelContainer, { [classesMain.active]: (index === steps) })
-                    }
+                  <StepLabel
+                    alternativeLabel
+                    StepIconComponent={StyleStepIcon}
                   >
-                    {item.label}
-                  </Typography>
-                </StepLabel>
-              </Step>
-            ))
-          }
-        </Stepper>
-      }
-      {
-        handleStepsBody(steps, loadingSubmit)
-      }
+                    <Typography
+                      className={
+                        clsx(classesMain.labelContainer, { [classesMain.active]: (index === steps) })
+                      }
+                    >
+                      {item.label}
+                    </Typography>
+                  </StepLabel>
+                </Step>
+              ))
+            }
+          </Stepper>
+        }
+        {
+          handleStepsBody(steps, submitting)
+        }
+        <GridButtons>
+          <BackButtons>
+            <Button
+              typeButton='outlinedAuxiliary'
+              icon='leftArrow'
+              onClick={handlePrev}
+              disabled={steps === 0}
+            >
+              Back
+            </Button>
+          </BackButtons>
+          <FirstNextButton>
+            <Button
+              typeButton='outlinedSecondary'
+              onClick={onCancel}
+            >Cancel</Button>
+          </FirstNextButton>
+          <SecondNextButton>
+            {
+              (steps === (steppersData.length - 1) || steppersData.length === 1)
+                ? <Button
+                  type='submit'
+                  // onClick={handleSubmit}
+                  disabled={disabledConfirm}
+                  loading={submitting}
+                >Confirm</Button>
+                : <Button
+                  onClick={handleNext}
+                  disabled={disabledNext}
+                >Next</Button>
+            }
+          </SecondNextButton>
+        </GridButtons>
+      </form>
     </div>
   )
 }
 
 StepForm.defaultProps = {
   steppersData: [],
-  disabledNext: false,
-  disabledConfirm: false,
   onSubmit: () => { /** is a callback */ },
   onCancel: () => { /** is a callback */ },
-  loadingSubmit: false,
-  validateStepForm: () => {}
+  disabledNext: false,
+  disabledConfirm: false,
+  submitting: false,
 }
 
 StepForm.propTypes = {
   steppersData: PropTypes.array,
-  disabledNext: PropTypes.bool,
-  disabledConfirm: PropTypes.bool,
   onSubmit: PropTypes.func,
   onCancel: PropTypes.func,
-  loadingSubmit: PropTypes.bool,
-  validateStepForm: PropTypes.func
+  disabledNext: PropTypes.bool,
+  disabledConfirm: PropTypes.bool,
+  submitting: PropTypes.bool,
 }
 
 export default StepForm

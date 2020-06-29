@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-
 import { navigate } from '@reach/router'
 
 import { useCronJobs } from 'app/redux/cron-jobs'
@@ -9,12 +8,12 @@ import { useFormError } from 'app/hooks/useFormError'
 
 import { Container, Steppers } from '../../../../components/Forms'
 
-import FirstStep from './FirstStep'
-import SecondStep from './SecondStep'
+import BuildingStep from './BuildingStep'
+import EnvironmentStep from './EnvironmentStep'
 
 const CronJobsForm = () => {
   const [userOptions, setUserOptions] = useState([])
-  const [loadingSubmit, setLoadingSubmit] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [fieldsData, setFieldsData] = useState({
     name: null,
     command: null,
@@ -26,7 +25,6 @@ const CronJobsForm = () => {
   const {
     setError,
     register,
-    triggerValidation,
     errors,
     control,
   } = useForm({ mode: 'onBlur' })
@@ -45,15 +43,8 @@ const CronJobsForm = () => {
     setFieldsData({ ...fieldsData, [fieldName]: value })
   }
 
-  const getUserOptions = () => {
-    return openedProject.os_users.map((user) => ({
-      label: user.name,
-      value: user.name,
-    }))
-  }
-
   const onSubmit = () => {
-    setLoadingSubmit(true)
+    setSubmitting(true)
     console.log(fieldsData)
     // addCronJobs({
     //   name: 'cron with env',
@@ -74,13 +65,14 @@ const CronJobsForm = () => {
     navigate(`/projects/${openedProject.id}/cron-jobs/`)
   }
 
-  useFormError(error, setError, resetCronJobsError)
+  const getUserOptions = () => {
+    return openedProject.os_users.map(({ name }) => ({
+      label: name,
+      value: name,
+    }))
+  }
 
-  useEffect(() => {
-    if (success) {
-      navigate(`/projects/${openedProject.id}/cron-jobs/`)
-    }
-  }, [error, success])
+  useFormError(error, setError, resetCronJobsError)
 
   useEffect(() => {
     if (openedProject && openedProject.os_users) {
@@ -88,39 +80,44 @@ const CronJobsForm = () => {
     }
   }, [openedProject])
 
+  useEffect(() => {
+    success && navigate(`/projects/${openedProject.id}/cron-jobs/`)
+  }, [error, success])
+
   const steppers = [
     {
       label: 'Building',
-      component: <FirstStep
+      component: <BuildingStep
         fieldsData={fieldsData}
         handleFieldChange={handleFieldChange}
         register={register}
         control={control}
         errors={errors}
         userOptions={userOptions}
-      />
+      />,
+      fieldsRequired: ['name', 'command', 'pattern', 'run_as_user']
     },
     {
       label: 'Environment',
-      component: <SecondStep
+      component: <EnvironmentStep
         fieldsData={fieldsData}
         handleFieldChange={handleFieldChange}
         register={register}
         control={control}
         errors={errors}
         userOptions={userOptions}
-      />
+      />,
+      fieldsRequired: ['environment']
     }
   ]
 
   return (
     <Container>
       <Steppers
+        steppersData={steppers}
         onSubmit={onSubmit}
         onCancel={onCancel}
-        steppersData={steppers}
-        loadingSubmit={loadingSubmit}
-        validateStepForm={triggerValidation}
+        submitting={submitting}
       />
     </Container>
   )

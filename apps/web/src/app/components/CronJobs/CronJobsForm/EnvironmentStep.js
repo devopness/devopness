@@ -19,7 +19,7 @@ import {
   Grid
 } from './styled'
 
-const SecondStep = ({ handleFieldChange, fieldsData, control, errors }) => {
+const EnvironmentStep = ({ handleFieldChange, fieldsData, control, errors }) => {
   const [environments, setEnvironments] = useState(fieldsData.environments)
   const [rows, setRows] = useState([])
   const [allChecked, setAllChecked] = useState(false)
@@ -194,11 +194,11 @@ const SecondStep = ({ handleFieldChange, fieldsData, control, errors }) => {
   </>)
 }
 
-SecondStep.propTypes = {
+EnvironmentStep.propTypes = {
   handleFieldChange: PropTypes.any,
   control: PropTypes.any,
   errors: PropTypes.any,
   fieldsData: PropTypes.any,
 }
 
-export default SecondStep
+export default EnvironmentStep
