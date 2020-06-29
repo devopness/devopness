@@ -25,13 +25,14 @@ const CronJobsForm = () => {
   const {
     setError,
     register,
+    triggerValidation,
     errors,
     control,
   } = useForm({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
   const {
-    // addCronJobs,
+    addCronJobs,
     resetCronJobsError,
     cronJobs
   } = useCronJobs()
@@ -45,19 +46,19 @@ const CronJobsForm = () => {
 
   const onSubmit = () => {
     setSubmitting(true)
-    console.log(fieldsData)
-    // addCronJobs({
-    //   name: 'cron with env',
-    //   command: 'touch /tmp/cron-test-root-touch-1.txt',
-    //   pattern: '* * * * *',
-    //   run_as_user: 'devopness',
-    //   environments: [
-    //     {
-    //       'id': 268,
-    //       'servers': []
-    //     }
-    //   ]
-    // })
+
+    const data = {
+      name: fieldsData.name,
+      command: fieldsData.command,
+      pattern: fieldsData.pattern.value,
+      run_as_user: fieldsData.run_as_user.value,
+      environments: [{
+        id: fieldsData.environments.value,
+        servers: fieldsData.environments.servers.map(server => (server.id))
+      }]
+    }
+
+    addCronJobs(data)
   }
 
   const onCancel = (event) => {
@@ -118,6 +119,7 @@ const CronJobsForm = () => {
         onSubmit={onSubmit}
         onCancel={onCancel}
         submitting={submitting}
+        triggerValidation={triggerValidation}
       />
     </Container>
   )

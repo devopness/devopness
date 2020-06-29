@@ -43,14 +43,15 @@ const StepForm = ({
   onCancel,
   disabledNext,
   disabledConfirm,
-  submitting
+  submitting,
+  triggerValidation
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
   // Step controls
   const [steps, setSteps] = useState(0)
 
-  const { handleSubmit, triggerValidation } = useForm()
+  const { handleSubmit } = useForm()
 
   const validateController = async (action, stepData) => {
     const isValid = await triggerValidation(stepData.fieldsRequired)
@@ -76,7 +77,7 @@ const StepForm = ({
 
   // Submit action
   const onSubmitValidate = (data) => {
-    const submit = () => onSubmit(data)
+    const submit = () => onSubmit()
 
     validateController(submit, steppersData[steps])
   }
@@ -150,24 +151,13 @@ const StepForm = ({
             </Button>
           </BackButtons>
           <FirstNextButton>
-            <Button
-              typeButton='outlinedSecondary'
-              onClick={onCancel}
-            >Cancel</Button>
+            <Button typeButton='outlinedSecondary' onClick={onCancel}>Cancel</Button>
           </FirstNextButton>
           <SecondNextButton>
             {
               (steps === (steppersData.length - 1) || steppersData.length === 1)
-                ? <Button
-                  type='submit'
-                  // onClick={handleSubmit}
-                  disabled={disabledConfirm}
-                  loading={submitting}
-                >Confirm</Button>
-                : <Button
-                  onClick={handleNext}
-                  disabled={disabledNext}
-                >Next</Button>
+                ? <Button type='submit' disabled={disabledConfirm} loading={submitting}>Confirm</Button>
+                : <Button onClick={handleNext} disabled={disabledNext}>Next</Button>
             }
           </SecondNextButton>
         </GridButtons>
@@ -183,6 +173,7 @@ StepForm.defaultProps = {
   disabledNext: false,
   disabledConfirm: false,
   submitting: false,
+  triggerValidation: () => {}
 }
 
 StepForm.propTypes = {
@@ -192,6 +183,7 @@ StepForm.propTypes = {
   disabledNext: PropTypes.bool,
   disabledConfirm: PropTypes.bool,
   submitting: PropTypes.bool,
+  triggerValidation: PropTypes.func,
 }
 
 export default StepForm

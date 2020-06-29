@@ -99,28 +99,31 @@ const BuildingStep = ({
         label='Run as'
         options={userOptions}
         placeholder='Select a user'
+        defaultValue={fieldsData.run_as_user}
         onChange={handleChange('run_as_user', 'select')}
 
-        defaultValue={fieldsData.run_as_user}
         error={errors?.run_as_user}
         rules={{ required: true }}
         control={control}
       />
     }
 
-    <Controller
-      as={<Select />}
-      name='pattern'
-      label='Frequency'
-      options={frequencyOptions}
-      placeholder='Select a frequency'
-      onChange={handleChange('pattern', 'select')}
+    {
+      frequencyOptions &&
+      <Controller
+        as={<Select />}
+        name='pattern'
+        label='Frequency'
+        options={frequencyOptions}
+        placeholder='Select a frequency'
+        defaultValue={fieldsData.pattern}
+        onChange={handleChange('pattern', 'select')}
 
-      defaultValue={fieldsData.pattern}
-      error={errors?.pattern}
-      rules={{ required: true }}
-      control={control}
-    />
+        error={errors?.pattern}
+        rules={{ required: true }}
+        control={control}
+      />
+    }
   </>)
 }
 

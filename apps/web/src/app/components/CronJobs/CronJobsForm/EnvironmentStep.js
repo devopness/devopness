@@ -7,6 +7,10 @@ import ListTable from 'app/components/core/ListTable'
 import MaterialCheckbox from 'app/components/core/MaterialCheckbox'
 import Tooltip from 'app/components/core/Tooltip'
 import { getColor } from 'app/helpers/theme'
+
+import { useProjects } from 'app/redux/projects'
+import { useEnvironments } from 'app/redux/environments'
+
 import {
   Select,
   Text
@@ -20,83 +24,61 @@ import {
 } from './styled'
 
 const EnvironmentStep = ({ handleFieldChange, fieldsData, control, errors }) => {
-  const [environments, setEnvironments] = useState(fieldsData.environments)
+  const [selectEnvironments, setSelectEnvironments] = useState([])
+  const [environment, setEnvironment] = useState()
   const [rows, setRows] = useState([])
   const [allChecked, setAllChecked] = useState(false)
-  const environmentOptions = [
-    {
-      label: 'Env 01',
-      value: 1,
-      servers: [
-        {
-          name: { value: 'Maquina 1', icon: 'aws' },
-          environments: ['env [test]'],
-          checked: false,
-          id: 0,
-        }, {
-          name: { value: 'Maquina 2', icon: 'selfHosted' },
-          environments: ['env [test]', 'env [test]', 'env [test]'],
-          checked: false,
-          id: 1,
-        }, {
-          name: { value: 'Maquina 3', icon: 'digitalOcean' },
-          environments: ['env [test]'],
-          checked: false,
-          id: 2,
-        }, {
-          name: { value: 'Maquina 4', icon: 'selfHosted' },
-          environments: ['env [test]', 'env [test]', 'env [test]'],
-          checked: false,
-          id: 3,
-        },
-      ]
-    },
-    {
-      label: 'Env 02',
-      value: 2,
-      servers: [
-        {
-          name: { value: 'Maquina 4', icon: 'digitalOcean' },
-          environments: ['env [test]'],
-          checked: false,
-          id: 4,
-        }, {
-          name: { value: 'Maquina 5', icon: 'selfHosted' },
-          environments: ['env [test]', 'env [test]', 'env [test]'],
-          checked: false,
-          id: 5,
-        },
-      ]
-    }
-  ]
+
+  const { openedProject } = useProjects()
+
+  const {
+    fetchEnvironmentsByProjectId,
+    fetchEnvironmentsById,
+    openedEnvironment,
+    environments
+  } = useEnvironments()
 
   const setTooltipOfText = (value) => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
 
-  const setCustomTooltip = (data) => (<Tooltip
-    styles={{ backgroundColor: getColor('environment'), color: getColor('white') }}
-    disabled={!data.length}
-    title={handleCustomItemList(data)}
-  >
-    <CircleText>{data.length}</CircleText>
-  </Tooltip>)
+  const setCustomTooltip = (data) => {
+    return (<Tooltip
+      styles={{
+        backgroundColor: getColor('environment'),
+        color: getColor('white')
+      }}
+      disabled={!data.value.length}
+      title={handleCustomItemList(data.value)}
+    >
+      <CircleText>{data.value.length}</CircleText>
+    </Tooltip>)
+  }
 
-  const handleCustomItemList = (servers) => (<BoxList>{ servers.map(server => (<BoxItem>{server}</BoxItem>)) }</BoxList>)
+  const handleCustomItemList = (items) => (<BoxList>
+    { items.map(item => (<BoxItem>{item.label}</BoxItem>)) }
+  </BoxList>)
+
+  const handleChange = (option) => {
+    fetchEnvironmentsById(option.value)
+    setEnvironment(option)
+
+    return option
+  }
 
   const handleCheckboxFather = () => {
-    const newRows = rows.map(row => ({
+    const newServers = rows.map(row => ({
       ...row,
       checked: !allChecked
     }))
 
-    setRows(newRows)
-    setEnvironments({
-      ...environments,
-      servers: newRows
+    setRows(newServers)
+    setEnvironment({
+      ...environment,
+      servers: newServers
     })
   }
 
   const handleCheckboxRow = (rowChanged) => {
-    const newRows = rows.map(row => {
+    const serversChecked = rows.map(row => {
       if (rowChanged.original.id === row.id) {
         return {
           ...row,
@@ -107,17 +89,79 @@ const EnvironmentStep = ({ handleFieldChange, fieldsData, control, errors }) => 
       return row
     })
 
-    setRows(newRows)
-    setEnvironments({
-      ...environments,
-      servers: newRows
+    setRows(serversChecked)
+    setEnvironment({
+      ...environment,
+      servers: serversChecked.filter(server => server.checked)
     })
   }
-  const handleChange = (option) => {
-    setEnvironments(option)
-    setRows(option.servers)
-    return option
+
+  const getServerLinkedEnvironment = (serverId, environments) => {
+    if (environments) {
+      const environmentsData = environments
+        .map(env => ({
+          value: env.id,
+          label: `${env.name}[${env.type}]`,
+          type: env.type,
+          servers: env.servers.map(server => (server.id)),
+        }))
+        .filter(env => env.servers.includes(serverId))
+
+      return environmentsData
+    }
   }
+
+  const handleTableRows = (projectServers, openedEnvironmentData, environments) => {
+    if (projectServers && openedEnvironmentData && environments) {
+      const servers = projectServers.map(server => ({
+        id: server.id,
+        name: { value: server.hostname, icon: 'aws' },
+        environments: getServerLinkedEnvironment(server.id, environments),
+        checked: false,
+      }))
+
+      setRows(servers)
+    }
+  }
+
+  useEffect(() => {
+    if (rows.map(row => (row.checked)).indexOf(false) !== -1) {
+      setAllChecked(false)
+    } else {
+      setAllChecked(true)
+    }
+
+    handleFieldChange('environments', environment)
+  }, [rows])
+
+  useEffect(() => {
+    handleTableRows(openedProject.servers, openedEnvironment.data, environments.data)
+
+    if (openedProject.environments) {
+      const selectEnvironment = openedProject.environments.map(({ id, name }) => ({
+        label: name,
+        value: id,
+        servers: []
+      }))
+
+      setSelectEnvironments(selectEnvironment)
+    }
+  }, [
+    openedProject.environments,
+    openedProject.servers,
+    openedEnvironment.data,
+    environments.data
+  ])
+
+  useEffect(() => {
+    fetchEnvironmentsByProjectId()
+    return () => {
+      setSelectEnvironments([])
+      setEnvironment(null)
+      setRows([])
+      setAllChecked(false)
+    }
+  }, [])
 
   const columns = [
     {
@@ -128,7 +172,7 @@ const EnvironmentStep = ({ handleFieldChange, fieldsData, control, errors }) => 
     {
       accessor: 'environments',
       Header: 'Environments',
-      Cell: data => setCustomTooltip(data.value)
+      Cell: data => setCustomTooltip(data)
     },
     {
       accessor: 'actions',
@@ -153,16 +197,6 @@ const EnvironmentStep = ({ handleFieldChange, fieldsData, control, errors }) => 
     },
   ]
 
-  useEffect(() => {
-    if (rows.map(row => (row.checked)).indexOf(false) !== -1) {
-      setAllChecked(false)
-    } else {
-      setAllChecked(true)
-    }
-
-    handleFieldChange('environments', environments)
-  }, [rows])
-
   return (<>
     <Text
       title='Choose the servers you want to run this Cron Job'
@@ -173,11 +207,11 @@ const EnvironmentStep = ({ handleFieldChange, fieldsData, control, errors }) => 
       as={<Select />}
       name='environment'
       label='Environments'
-      options={environmentOptions}
+      options={selectEnvironments}
       placeholder='Select a Environment'
       onChange={([option]) => handleChange(option)}
 
-      defaultValue={fieldsData.environments}
+      defaultValue={environment}
       error={errors?.environment}
       rules={{ required: true }}
       control={control}
