@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import clsx from 'clsx'
@@ -44,7 +44,9 @@ const StepForm = ({
   disabledNext,
   disabledConfirm,
   submitting,
-  triggerValidation
+  triggerValidation,
+  error,
+  success,
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
@@ -104,6 +106,10 @@ const StepForm = ({
         })
     }
   }
+
+  useEffect(() => {
+    setSteps(0)
+  }, [error])
 
   return (
     <div className={classesMain.root}>
@@ -184,6 +190,8 @@ StepForm.propTypes = {
   disabledConfirm: PropTypes.bool,
   submitting: PropTypes.bool,
   triggerValidation: PropTypes.func,
+  error: PropTypes.any,
+  success: PropTypes.any,
 }
 
 export default StepForm

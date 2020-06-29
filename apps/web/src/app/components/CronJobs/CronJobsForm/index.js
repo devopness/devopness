@@ -82,7 +82,10 @@ const CronJobsForm = () => {
   }, [openedProject])
 
   useEffect(() => {
-    success && navigate(`/projects/${openedProject.id}/cron-jobs/`)
+    if (success) {
+      navigate(`/projects/${openedProject.id}/cron-jobs/`)
+    }
+    setSubmitting(false)
   }, [error, success])
 
   const steppers = [
@@ -120,6 +123,8 @@ const CronJobsForm = () => {
         onCancel={onCancel}
         submitting={submitting}
         triggerValidation={triggerValidation}
+        error={error}
+        success={success}
       />
     </Container>
   )
