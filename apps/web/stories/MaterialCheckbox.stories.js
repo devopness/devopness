@@ -24,6 +24,9 @@ export const Default = () => {
 
       <h2>Stroked Checkbox</h2>
       <MaterialCheckbox stroke isChecked={isActive} onClick={() => setActive(!isActive)} />
+
+      <h2>Check box with error</h2>
+      <MaterialCheckbox error />
     </Grid>
   )
 }
