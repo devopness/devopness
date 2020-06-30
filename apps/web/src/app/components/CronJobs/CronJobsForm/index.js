@@ -56,7 +56,7 @@ const CronJobsForm = () => {
         run_as_user: run_as_user.value,
         environments: [{
           id: environment.value,
-          servers: environment.servers.map(server => (server.id))
+          servers: environment.servers
         }]
       })
       setSubmitting(true)

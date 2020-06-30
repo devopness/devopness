@@ -53,7 +53,7 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
       )
     }
 
-    return <LoadingWrapper end={lastColumn}>{ loadingComponent }</LoadingWrapper>
+    return <LoadingWrapper end={lastColumn ? 1 : 0}>{ loadingComponent }</LoadingWrapper>
   }
 
   const handleHeader = (column, lastColumn) => {

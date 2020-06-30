@@ -186,8 +186,9 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     {
       accessor: 'actions',
       Header: data => <>
-        <Grid header>
+        <Grid key='0' header>
           <MaterialCheckbox
+            key='0'
             control={control}
             onChange={() => handleCheckbox(null, true)}
             isChecked={allChecked}
@@ -199,6 +200,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
       Cell: data => (
         <Grid key={data.row.original.id}>
           <MaterialCheckbox
+            key={data.row.original.id}
             control={control}
             onChange={() => handleCheckbox(data.row.original.id, false)}
             isChecked={environment.servers && environment.servers.includes(data.row.original.id)}
