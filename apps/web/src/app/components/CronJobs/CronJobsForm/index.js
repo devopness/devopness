@@ -82,10 +82,11 @@ const CronJobsForm = () => {
   }, [openedProject])
 
   useEffect(() => {
+    setSubmitting(false)
+
     if (success) {
       navigate(`/projects/${openedProject.id}/cron-jobs/`)
     }
-    setSubmitting(false)
   }, [error, success])
 
   const steppers = [

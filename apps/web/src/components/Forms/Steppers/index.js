@@ -7,6 +7,7 @@ import Typography from '@material-ui/core/Typography'
 import { useForm } from 'react-hook-form'
 
 import Button from '../Buttons'
+import Alert from '../Alert'
 
 import {
   GridButtons,
@@ -52,6 +53,7 @@ const StepForm = ({
   const classesStep = useStylesStep()
   // Step controls
   const [steps, setSteps] = useState(0)
+  const [errors, setErrors] = useState(null)
 
   const { handleSubmit } = useForm()
 
@@ -108,8 +110,13 @@ const StepForm = ({
   }
 
   useEffect(() => {
-    setSteps(0)
-  }, [error])
+    if (error !== null) {
+      setSteps(0)
+      setErrors(error)
+    } else if (success !== null) {
+      setErrors(null)
+    }
+  }, [error, success])
 
   return (
     <div className={classesMain.root}>
@@ -142,9 +149,10 @@ const StepForm = ({
             }
           </Stepper>
         }
-        {
-          handleStepsBody(steps, submitting)
-        }
+        {/* Errors Alert */}
+        { errors && errors.message && <Alert type='error' alertDescription={errors.message} /> }
+        {/* Steps body */}
+        { handleStepsBody(steps, submitting) }
         <GridButtons>
           <BackButtons>
             <Button
