@@ -14,18 +14,13 @@ import EnvironmentStep from './EnvironmentStep'
 const CronJobsForm = () => {
   const [userOptions, setUserOptions] = useState([])
   const [submitting, setSubmitting] = useState(false)
-  const [fieldsData, setFieldsData] = useState({
-    name: null,
-    command: null,
-    pattern: null,
-    run_as_user: null,
-    environments: null
-  })
 
   const {
+    setValue,
     setError,
     register,
     triggerValidation,
+    handleSubmit,
     errors,
     control,
   } = useForm({ mode: 'onBlur' })
@@ -39,26 +34,21 @@ const CronJobsForm = () => {
 
   const { error, success } = cronJobs
 
-  // handle fields change
-  const handleFieldChange = (fieldName, value) => {
-    setFieldsData({ ...fieldsData, [fieldName]: value })
-  }
-
-  const onSubmit = () => {
+  const onSubmit = (data) => {
     setSubmitting(true)
 
-    const data = {
-      name: fieldsData.name,
-      command: fieldsData.command,
-      pattern: fieldsData.pattern.value,
-      run_as_user: fieldsData.run_as_user.value,
-      environments: [{
-        id: fieldsData.environments.value,
-        servers: fieldsData.environments.servers.map(server => (server.id))
-      }]
-    }
+    const { name, command, pattern, run_as_user, environment } = data
 
-    addCronJobs(data)
+    addCronJobs({
+      name: name,
+      command: command,
+      pattern: pattern.value,
+      run_as_user: run_as_user.value,
+      environments: [{
+        id: environment.value,
+        servers: environment.servers.map(server => (server.id))
+      }]
+    })
   }
 
   const onCancel = (event) => {
@@ -93,8 +83,7 @@ const CronJobsForm = () => {
     {
       label: 'Building',
       component: <BuildingStep
-        fieldsData={fieldsData}
-        handleFieldChange={handleFieldChange}
+        // fieldsData={fieldsData}
         register={register}
         control={control}
         errors={errors}
@@ -105,8 +94,8 @@ const CronJobsForm = () => {
     {
       label: 'Environment',
       component: <EnvironmentStep
-        fieldsData={fieldsData}
-        handleFieldChange={handleFieldChange}
+        // fieldsData={fieldsData}
+        setValue={setValue}
         register={register}
         control={control}
         errors={errors}
@@ -124,6 +113,7 @@ const CronJobsForm = () => {
         onCancel={onCancel}
         submitting={submitting}
         triggerValidation={triggerValidation}
+        handleSubmit={handleSubmit}
         error={error}
         success={success}
       />

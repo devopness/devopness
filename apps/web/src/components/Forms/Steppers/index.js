@@ -4,7 +4,6 @@ import PropTypes from 'prop-types'
 import clsx from 'clsx'
 import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
-import { useForm } from 'react-hook-form'
 
 import Button from '../Buttons'
 import Alert from '../Alert'
@@ -46,6 +45,7 @@ const StepForm = ({
   disabledConfirm,
   submitting,
   triggerValidation,
+  handleSubmit,
   error,
   success,
 }) => {
@@ -54,8 +54,6 @@ const StepForm = ({
   // Step controls
   const [steps, setSteps] = useState(0)
   const [errors, setErrors] = useState(null)
-
-  const { handleSubmit } = useForm()
 
   const validateController = async (action, stepData) => {
     const isValid = await triggerValidation(stepData.fieldsRequired)
@@ -81,7 +79,7 @@ const StepForm = ({
 
   // Submit action
   const onSubmitValidate = (data) => {
-    const submit = () => onSubmit()
+    const submit = () => onSubmit(data)
 
     validateController(submit, steppersData[steps])
   }
@@ -198,6 +196,7 @@ StepForm.propTypes = {
   disabledConfirm: PropTypes.bool,
   submitting: PropTypes.bool,
   triggerValidation: PropTypes.func,
+  handleSubmit: PropTypes.func,
   error: PropTypes.any,
   success: PropTypes.any,
 }

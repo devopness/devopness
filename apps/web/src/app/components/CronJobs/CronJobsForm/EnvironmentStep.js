@@ -23,7 +23,7 @@ import {
   Grid
 } from './styled'
 
-const EnvironmentStep = ({ handleFieldChange, control, errors }) => {
+const EnvironmentStep = ({ setValue, control, errors }) => {
   const [allChecked, setAllChecked] = useState(false)
   const [rows, setRows] = useState([])
   const [selectEnvironments, setSelectEnvironments] = useState([])
@@ -133,7 +133,7 @@ const EnvironmentStep = ({ handleFieldChange, control, errors }) => {
       setAllChecked(true)
     }
 
-    handleFieldChange('environments', environment)
+    setValue('environment', environment)
   }, [rows])
 
   useEffect(() => {
@@ -211,11 +211,10 @@ const EnvironmentStep = ({ handleFieldChange, control, errors }) => {
       as={<Select />}
       name='environment'
       label='Environments'
-      options={selectEnvironments}
+      options={selectEnvironments || []}
       placeholder='Select a Environment'
       onChange={([option]) => handleChangeOption(option)}
 
-      defaultValue={environment}
       error={errors?.environment}
       rules={{ required: true }}
       control={control}
@@ -232,9 +231,15 @@ const EnvironmentStep = ({ handleFieldChange, control, errors }) => {
   </>)
 }
 
+EnvironmentStep.defaultProps = {
+  setValue: () => {},
+  control: () => {},
+  errors: null,
+}
+
 EnvironmentStep.propTypes = {
-  handleFieldChange: PropTypes.any,
-  control: PropTypes.any,
+  setValue: PropTypes.func,
+  control: PropTypes.func,
   errors: PropTypes.any,
 }
 

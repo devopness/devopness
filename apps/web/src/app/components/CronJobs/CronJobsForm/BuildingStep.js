@@ -9,8 +9,6 @@ import {
 } from '../../../../components/Forms'
 
 const BuildingStep = ({
-  handleFieldChange,
-  fieldsData,
   register,
   control,
   errors,
@@ -43,22 +41,6 @@ const BuildingStep = ({
     }
   ]
 
-  const handleChange = (fieldName, typeInput) => {
-    switch (typeInput) {
-      case 'select':
-        return (event) => {
-          const [selected] = event
-          handleFieldChange(fieldName, selected)
-          return selected
-        }
-      default:
-        return (event) => {
-          const value = event.target.value
-          handleFieldChange(fieldName, value)
-        }
-    }
-  }
-
   return (<>
     <Text
       title='Schedule Tasks to automate your routine'
@@ -70,8 +52,6 @@ const BuildingStep = ({
       name='name'
       label='Name'
       placeholder='Ex: cron with env'
-      defaultValue={fieldsData.name}
-      onChange={handleChange('name')}
 
       variant='outlined'
       error={errors?.name}
@@ -83,8 +63,6 @@ const BuildingStep = ({
       name='command'
       label='Command'
       placeholder='Ex: echo devopness rocks!'
-      defaultValue={fieldsData.command}
-      onChange={handleChange('command')}
 
       variant='outlined'
       error={errors?.command}
@@ -99,8 +77,6 @@ const BuildingStep = ({
         label='Run as'
         options={userOptions}
         placeholder='Select a user'
-        defaultValue={fieldsData.run_as_user}
-        onChange={handleChange('run_as_user', 'select')}
 
         error={errors?.run_as_user}
         rules={{ required: true }}
@@ -116,8 +92,6 @@ const BuildingStep = ({
         label='Frequency'
         options={frequencyOptions}
         placeholder='Select a frequency'
-        defaultValue={fieldsData.pattern}
-        onChange={handleChange('pattern', 'select')}
 
         error={errors?.pattern}
         rules={{ required: true }}
@@ -127,13 +101,18 @@ const BuildingStep = ({
   </>)
 }
 
+BuildingStep.defaultProps = {
+  register: () => {},
+  control: () => {},
+  errors: null,
+  userOptions: [],
+}
+
 BuildingStep.propTypes = {
-  fieldsData: PropTypes.any,
-  handleFieldChange: PropTypes.any,
-  register: PropTypes.any,
-  control: PropTypes.any,
+  register: PropTypes.func,
+  control: PropTypes.func,
   errors: PropTypes.any,
-  userOptions: PropTypes.any,
+  userOptions: PropTypes.array,
 }
 
 export default BuildingStep
