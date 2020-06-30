@@ -35,9 +35,8 @@ const Input = ({ className,
       </FlexBox>
 
       <InputText type='text' {...restProps} ref={inputref} hasError={Boolean(error)} />
-      {Boolean(error) &&
-        <ErrorMessage error={error} name={restProps.name} />
-      }
+
+      {Boolean(error) && <ErrorMessage error={error} name={restProps.name} />}
     </Container>
   )
 }

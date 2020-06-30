@@ -5,7 +5,6 @@ import { components } from 'react-select'
 import iconLoader from 'app/helpers/iconLoader'
 import { getColor } from 'app/helpers/theme'
 
-import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import Loader from 'app/components/core/Loader'
 
 import {
@@ -19,7 +18,8 @@ import {
   OptionLabel,
   Wrapper,
   BoxLoader,
-  NoOption
+  NoOption,
+  ErrorMessage
 } from './styled'
 
 const LoadingMessage = () => (
@@ -58,23 +58,23 @@ const SingleValue = (props) => (
   </OptionSelected>
 )
 
-const customStyles = {
-  menuList: (provided, state) => ({
-    ...provided,
-    paddingTop: 0,
-    paddingBottom: 0,
-    fontSize: '13px',
-  }),
-  placeholder: (provided, state) => ({
-    ...provided,
-    color: '#9198A5',
-    height: '13px',
-    fontFamily: 'Roboto',
-    fontSize: '13px',
-  })
-}
-
 const Select = ({ label, className, error, options, placeholder, ...restProps }) => {
+  const customStyles = {
+    menuList: (provided, state) => ({
+      ...provided,
+      paddingTop: 0,
+      paddingBottom: 0,
+      fontSize: '13px',
+    }),
+    placeholder: (provided, state) => ({
+      ...provided,
+      color: error ? '#9198A5' : '#ABB4C5',
+      height: '13px',
+      fontFamily: 'Roboto',
+      fontSize: '13px',
+    })
+  }
+
   const componentConfiguration = {
     Option,
     SingleValue,
@@ -98,7 +98,8 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
         hasError={Boolean(error)}
         {...restProps}
       />
-      {Boolean(error) && <ErrorMessageComponent error={error} name={restProps.name} />}
+
+      {Boolean(error) && <ErrorMessage error={error} name={restProps.name} />}
     </Container>
   )
 }

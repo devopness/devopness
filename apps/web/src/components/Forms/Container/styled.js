@@ -8,8 +8,8 @@ export const Container = styled.div`
   border-top: 1px solid #E3E8F9;
   min-height: calc(100vh - 192px);
   margin-top: 42px;
-  margin-left: 30px;
-  margin-right: 30px;
+  padding-left: 30px;
+  padding-right: 30px;
 `
 
 export const WrapperContent = styled.section`

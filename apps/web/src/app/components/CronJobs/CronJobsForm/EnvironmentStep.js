@@ -23,11 +23,12 @@ import {
   Grid
 } from './styled'
 
-const EnvironmentStep = ({ setValue, control, errors }) => {
-  const [allChecked, setAllChecked] = useState(false)
-  const [rows, setRows] = useState([])
+const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
+  const [rows, setRows] = useState([])
   const [environment, setEnvironment] = useState(null)
+  const [allChecked, setAllChecked] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   const { openedProject } = useProjects()
 
@@ -41,39 +42,7 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
   const handleChangeOption = option => {
     setEnvironment(option)
     fetchEnvironmentsById(option.value)
-    return option
-  }
-
-  const handleCheckboxHeader = () => {
-    const newServers = rows.map(row => ({
-      ...row,
-      checked: !allChecked
-    }))
-
-    setRows(newServers)
-    setEnvironment({
-      ...environment,
-      servers: newServers
-    })
-  }
-
-  const handleCheckboxRow = (rowChanged) => {
-    const serversChecked = rows.map(row => {
-      if (rowChanged.original.id === row.id) {
-        return {
-          ...row,
-          checked: !rowChanged.original.checked
-        }
-      }
-
-      return row
-    })
-
-    setRows(serversChecked)
-    setEnvironment({
-      ...environment,
-      servers: serversChecked.filter(server => server.checked)
-    })
+    setLoading(true)
   }
 
   const handleTableRows = (projectServers, openedEnvironmentData, environments) => {
@@ -89,19 +58,18 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
       }))
 
       setRows(servers)
+      setLoading(false)
     }
   }
 
   const getOnlyServerLinkedEnvironments = (serverId, environments) => {
     if (environments) {
       return environments
-        .map(environment => ({
-          value: environment.id,
-          label: `${environment.name}[${environment.type}]`,
-          type: environment.type,
-          servers: environment.servers
-            ? environment.servers.map(({ id }) => id)
-            : [],
+        .map(({ id, name, type, servers }) => ({
+          value: id,
+          label: `${name}[${type}]`,
+          type: type,
+          servers: servers ? servers.map(({ id }) => id) : [],
         }))
         .filter(environment => environment.servers.includes(serverId))
     }
@@ -125,6 +93,49 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
       items.map(item => (<BoxItem>{item.label}</BoxItem>))
     }
   </BoxList>)
+
+  const handleCheckbox = (checkedId, stroke) => {
+    clearError('environment')
+
+    const checkedIdServers = environment.servers?.includes(checkedId)
+      ? environment.servers?.filter(id => id !== checkedId)
+      : [...(environment.servers || []), checkedId]
+
+    const setValues = (newEnvironment, allChecked) => {
+      setAllChecked(allChecked)
+      setEnvironment(newEnvironment)
+      setValue('environment', newEnvironment)
+    }
+
+    if (stroke || (checkedIdServers.length === rows.length)) {
+      let newEnvironment = {
+        ...environment,
+        servers: !allChecked ? rows.map(row => row.id) : []
+      }
+
+      setValues(newEnvironment, !allChecked)
+    } else {
+      let newEnvironment = {
+        ...environment,
+        servers: checkedIdServers
+      }
+
+      setValues(newEnvironment, false)
+    }
+
+    clearError('servers')
+
+    return checkedIdServers
+  }
+
+  const clearState = () => {
+    clearError('servers')
+
+    setAllChecked(false)
+    setRows([])
+    setSelectEnvironments([])
+    setEnvironment(null)
+  }
 
   useEffect(() => {
     if (rows.map(row => (row.checked)).indexOf(false) !== -1) {
@@ -157,14 +168,8 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
   }, [openedProject.environments])
 
   useEffect(() => {
+    clearState()
     fetchEnvironmentsByProjectId()
-
-    return () => {
-      setSelectEnvironments([])
-      setEnvironment(null)
-      setRows([])
-      setAllChecked(false)
-    }
   }, [])
 
   const columns = [
@@ -183,18 +188,21 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
       Header: data => <>
         <Grid header>
           <MaterialCheckbox
-            onClick={() => handleCheckboxHeader(data)}
+            control={control}
+            onChange={() => handleCheckbox(null, true)}
             isChecked={allChecked}
             stroke
+            error={errors?.servers}
           />
         </Grid>
       </>,
       Cell: data => (
-        <Grid>
+        <Grid key={data.row.original.id}>
           <MaterialCheckbox
-            key={data.row.id}
-            onClick={() => handleCheckboxRow(data.row)}
-            isChecked={data.row.original.checked}
+            control={control}
+            onChange={() => handleCheckbox(data.row.original.id, false)}
+            isChecked={environment.servers && environment.servers.includes(data.row.original.id)}
+            error={errors?.servers}
           />
         </Grid>
       )
@@ -211,9 +219,12 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
       as={<Select />}
       name='environment'
       label='Environments'
-      options={selectEnvironments || []}
+      options={selectEnvironments}
       placeholder='Select a Environment'
-      onChange={([option]) => handleChangeOption(option)}
+      onChange={([selected]) => {
+        handleChangeOption(selected)
+        return selected
+      }}
 
       error={errors?.environment}
       rules={{ required: true }}
@@ -226,7 +237,7 @@ const EnvironmentStep = ({ setValue, control, errors }) => {
       color='#786efd'
       hoverColor='#f8f9ff'
       formsListTable
-      buttons
+      loading={loading}
     />
   </>)
 }
@@ -235,12 +246,14 @@ EnvironmentStep.defaultProps = {
   setValue: () => {},
   control: () => {},
   errors: null,
+  clearError: () => {},
 }
 
 EnvironmentStep.propTypes = {
   setValue: PropTypes.func,
   control: PropTypes.func,
   errors: PropTypes.any,
+  clearError: PropTypes.func,
 }
 
 export default EnvironmentStep

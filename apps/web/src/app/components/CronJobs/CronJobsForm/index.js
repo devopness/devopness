@@ -18,12 +18,21 @@ const CronJobsForm = () => {
   const {
     setValue,
     setError,
+    clearError,
     register,
     triggerValidation,
     handleSubmit,
     errors,
     control,
-  } = useForm({ mode: 'onBlur' })
+  } = useForm({
+    defaultValues: {
+      name: null,
+      command: null,
+      pattern: null,
+      run_as_user: null,
+      environment: null,
+    }
+  })
 
   const { openedProject } = useProjects()
   const {
@@ -35,20 +44,23 @@ const CronJobsForm = () => {
   const { error, success } = cronJobs
 
   const onSubmit = (data) => {
-    setSubmitting(true)
-
     const { name, command, pattern, run_as_user, environment } = data
 
-    addCronJobs({
-      name: name,
-      command: command,
-      pattern: pattern.value,
-      run_as_user: run_as_user.value,
-      environments: [{
-        id: environment.value,
-        servers: environment.servers.map(server => (server.id))
-      }]
-    })
+    if (!environment.servers.length) {
+      setError('servers', 'empty', 'This field is required.')
+    } else {
+      addCronJobs({
+        name: name,
+        command: command,
+        pattern: pattern.value,
+        run_as_user: run_as_user.value,
+        environments: [{
+          id: environment.value,
+          servers: environment.servers.map(server => (server.id))
+        }]
+      })
+      setSubmitting(true)
+    }
   }
 
   const onCancel = (event) => {
@@ -83,7 +95,6 @@ const CronJobsForm = () => {
     {
       label: 'Building',
       component: <BuildingStep
-        // fieldsData={fieldsData}
         register={register}
         control={control}
         errors={errors}
@@ -94,11 +105,11 @@ const CronJobsForm = () => {
     {
       label: 'Environment',
       component: <EnvironmentStep
-        // fieldsData={fieldsData}
         setValue={setValue}
         register={register}
         control={control}
         errors={errors}
+        clearError={clearError}
         userOptions={userOptions}
       />,
       fieldsRequired: ['environment']

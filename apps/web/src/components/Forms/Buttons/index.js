@@ -21,6 +21,7 @@ const Button = ({
   borderColor,
   icon,
   loading,
+  ...restProps
 }) => {
   const handleLoadingAndIcons = () => {
     if (loading) {
@@ -33,7 +34,7 @@ const Button = ({
   }
 
   return (
-    <WrapperButtons>
+    <WrapperButtons {...restProps}>
       <BaseButton
         typeSize={typeSize}
         typeButton={typeButton}
@@ -44,6 +45,7 @@ const Button = ({
         }}
         disabled={disabled}
         onClick={onClick}
+        {...restProps}
       >
         { (loading || icon) && handleLoadingAndIcons() }
         { children }

@@ -67,6 +67,7 @@ const getTypeSize = (typeSize) => {
 
 export const WrapperButtons = styled.div`
   display: flex;
+  justify-content: ${({ alingEnd }) => alingEnd && 'flex-end'};
   align-items: center;
 
   width: 100%;

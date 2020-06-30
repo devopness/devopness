@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import Select from 'react-select'
 
+import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import {
   getColor,
   getFont,
@@ -71,19 +72,20 @@ export const ReactSelect = styled(Select)`
   }
 `
 
-export const Label = styled.label`
-  color: ${getColor('darkGray')};
-  padding: 10px 0;
-  font-size: 13px;
-  color: ${getColor('secondary')};
-  font-family: ${getFont('robotoDefault')};
-`
-
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
   font-family: ${getFont('robotoDefault')};
   text-align: left;
+  font-size: 16px;
+  position: relative;
+  ${removeBlueMark}
+`
+
+export const Label = styled.label`
+  color: ${getPropsColor('secondary')};
+  padding: 14px 0 10px;
+  font-size: 13px;
 `
 
 export const OptionSelected = styled.div`
@@ -93,9 +95,8 @@ export const OptionSelected = styled.div`
 
   color: ${getColor('darkGray')};
 `
-export const OptionSelectedLabel = styled.span`
 
-`
+export const OptionSelectedLabel = styled.span``
 
 export const OptionValue = styled.div`
   display: flex;
@@ -134,4 +135,8 @@ export const BoxLoader = styled.div`
 
 export const NoOption = styled.div`
   color: ${getColor('darkGray')};
+`
+export const ErrorMessage = styled(ErrorMessageComponent)`
+  position: absolute;
+  bottom: -20px;
 `

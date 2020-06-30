@@ -51,6 +51,7 @@ export const Default = () => {
       <Steppers
         steppersData={steppersData}
         onSubmit={onSubmit}
+        handleSubmit={() => {}}
         loadingSubmit={loadingSubmit}
       />
     </Container>

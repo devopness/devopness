@@ -168,8 +168,8 @@ const StepForm = ({
           <SecondNextButton>
             {
               (steps === (steppersData.length - 1) || steppersData.length === 1)
-                ? <Button type='submit' disabled={disabledConfirm} loading={submitting}>Confirm</Button>
-                : <Button onClick={handleNext} disabled={disabledNext}>Next</Button>
+                ? <Button alingEnd type='submit' disabled={disabledConfirm} loading={submitting}>Confirm</Button>
+                : <Button alingEnd onClick={handleNext} disabled={disabledNext}>Next</Button>
             }
           </SecondNextButton>
         </GridButtons>
