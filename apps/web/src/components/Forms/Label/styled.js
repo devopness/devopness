@@ -6,7 +6,7 @@ import { getColor, getFont } from 'app/helpers/theme'
 
 export const LabelElement = styled.label`
   color: ${getColor('secondary')};
-  padding: 14px 0 10px;
+  padding: 10px 10px 10px 0px;
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
 `
@@ -15,7 +15,6 @@ export const FlexBox = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
 `
 
 export const QuestionIcon = styled(BsQuestionCircleFill)`

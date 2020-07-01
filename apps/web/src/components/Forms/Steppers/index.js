@@ -153,14 +153,17 @@ const StepForm = ({
         { handleStepsBody(steps, submitting) }
         <GridButtons>
           <BackButtons>
-            <Button
-              typeButton='outlinedAuxiliary'
-              icon='leftArrow'
-              onClick={handlePrev}
-              disabled={steps === 0}
-            >
-              Back
-            </Button>
+            {
+              (steps > 0) &&
+              <Button
+                typeButton='outlinedAuxiliary'
+                icon='leftArrow'
+                onClick={handlePrev}
+                disabled={submitting}
+              >
+                Back
+              </Button>
+            }
           </BackButtons>
           <FirstNextButton>
             <Button typeButton='outlinedSecondary' onClick={onCancel}>Cancel</Button>

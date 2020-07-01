@@ -64,6 +64,7 @@ const Select = ({ className, error, options, placeholder, ...restProps }) => {
       paddingTop: 0,
       paddingBottom: 0,
       fontSize: '13px',
+      maxHeight: 120,
     }),
     placeholder: (provided, state) => ({
       ...provided,
