@@ -6,6 +6,7 @@ import iconLoader from 'app/helpers/iconLoader'
 import { getColor } from 'app/helpers/theme'
 
 import Loader from 'app/components/core/Loader'
+import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
 import {
   ReactSelect,
@@ -18,7 +19,6 @@ import {
   Wrapper,
   BoxLoader,
   NoOption,
-  ErrorMessage
 } from './styled'
 
 const LoadingMessage = () => (
@@ -96,7 +96,7 @@ const Select = ({ className, error, options, placeholder, ...restProps }) => {
         {...restProps}
       />
 
-      {Boolean(error) && <ErrorMessage error={error} name={restProps.name} />}
+      {Boolean(error) && <ErrorMessageComponent error={error} name={restProps.name} />}
     </Container>
   )
 }

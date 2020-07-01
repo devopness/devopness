@@ -1,7 +1,6 @@
 import styled from 'styled-components'
 import Select from 'react-select'
 
-import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import {
   getColor,
   getFont,
@@ -53,7 +52,8 @@ export const ReactSelect = styled(Select)`
       color: ${getColor('white')};
     }
     &--is-focused {
-      opacity: 0.6;
+      background-color: rgba(120, 110, 253, 0.6);
+      color: ${getColor('white')};
     }
   }
 
@@ -135,8 +135,4 @@ export const BoxLoader = styled.div`
 
 export const NoOption = styled.div`
   color: ${getColor('darkGray')};
-`
-export const ErrorMessage = styled(ErrorMessageComponent)`
-  position: absolute;
-  bottom: -20px;
 `
