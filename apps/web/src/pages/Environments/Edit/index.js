@@ -10,7 +10,10 @@ import { useEnvironments } from 'app/redux/environments'
 import { useProjects } from 'app/redux/projects'
 
 import Select from 'app/components/core/SelectHook'
-import Input from '../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../components/Forms'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
@@ -144,11 +147,11 @@ const EditEnvironment = (props) => {
             rules={{ required: true }}
           />
 
+          <Label value='Name' />
           <Input
             type='text'
             variant='outlined'
             name='name'
-            label='Name'
             placeholder='Environment name'
             error={errors?.name}
             inputref={register({ required: true })}

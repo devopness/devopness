@@ -9,7 +9,10 @@ import { useFormError } from 'app/hooks/useFormError'
 
 import { isSubmitDisabled } from 'app/helpers/forms'
 
-import Input from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import Select from 'app/components/core/SelectHook'
 import NumberSelect from 'app/components/core/NumberSelectHook'
 import FormLayout from 'app/components/core/FormLayout'
@@ -73,7 +76,6 @@ const DaemonsForm = (props) => {
 
   return (
     <>
-
       <FormLayout>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Header>New Daemons</Header>
@@ -83,10 +85,10 @@ const DaemonsForm = (props) => {
             <PurpleText>ReactPHP</PurpleText> application running.
           </SubText>
 
+          <Label value='Daemon Name' />
           <Input
             name='name'
             type='text'
-            label='Daemon Name'
             variant='outlined'
             placeholder='Name your daemon'
             error={errors?.name}
@@ -94,11 +96,11 @@ const DaemonsForm = (props) => {
 
           />
 
+          <Label value='Command' />
           <Input
             type='text'
             variant='outlined'
             name='command'
-            label='Command'
             placeholder='php artisan horizon'
             error={errors?.command}
             inputref={register({ required: true })}
@@ -114,11 +116,11 @@ const DaemonsForm = (props) => {
             rules={{ required: true }}
           />
 
+          <Label value='Directory' />
           <Input
             type='text'
             variant='outlined'
             name='working_directory'
-            label='Directory'
             placeholder='/app'
             error={errors?.working_directory}
             inputref={register({ required: true })}
@@ -163,7 +165,6 @@ const DaemonsForm = (props) => {
         </form>
       </FormLayout>
     </>
-
   )
 }
 

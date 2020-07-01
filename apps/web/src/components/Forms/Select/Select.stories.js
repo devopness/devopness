@@ -4,6 +4,7 @@ import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
 import Select from '.'
+import Label from '../Label'
 
 export default {
   title: 'Forms/Selects',
@@ -13,13 +14,14 @@ export default {
 
 export const SelectDefault = () => (
   <Container>
+    <Label value={text('Label', 'Providers')} />
     <Select
+      label={text('Label', 'Providers')}
       options={[
         { value: 'GitHub', label: 'GitHub' },
         { value: 'Gitlab', label: 'Gitlab' },
         { value: 'Bitbucket', label: 'Bitbucket' }
       ]}
-      label={text('Label', 'Providers')}
       placeholder={text('Placeholder', 'Select...')}
     />
   </Container>
@@ -34,9 +36,9 @@ export const SelectError = () => {
 
   return (
     <Container>
+      <Label value={text('Label', 'Providers')} />
       <Select
         options={[]}
-        label={'Providers'}
         placeholder='Select...'
         error={withErrorState && defaultError}
       />
@@ -46,13 +48,13 @@ export const SelectError = () => {
 
 export const SelectIcon = () => (
   <Container>
+    <Label value={text('Label', 'Providers')} />
     <Select
       options={[
         { icon: 'gitHub', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
         { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' }
       ]}
-      label={'Providers'}
       placeholder='Select...'
     />
   </Container>
@@ -63,13 +65,22 @@ export const SelectLoading = () => {
 
   return (
     <Container>
+      <Label value={text('Label', 'Providers')} />
       <Select
         options={[]}
-        label={'Providers'}
         placeholder='Select...'
         isLoading={withLoadingState}
       />
     </Container>
-
   )
 }
+
+export const SelectHelp = () => (
+  <Container>
+    <Label value={text('Label', 'Providers')} help={boolean('Help ', true)} helpValue={text('Tooltip Text', 'Help here!')} />
+    <Select
+      options={[]}
+      placeholder='Select...'
+    />
+  </Container>
+)

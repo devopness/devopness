@@ -9,7 +9,6 @@ import Loader from 'app/components/core/Loader'
 
 import {
   ReactSelect,
-  Label,
   Container,
   OptionSelected,
   OptionSelectedLabel,
@@ -58,7 +57,7 @@ const SingleValue = (props) => (
   </OptionSelected>
 )
 
-const Select = ({ label, className, error, options, placeholder, ...restProps }) => {
+const Select = ({ className, error, options, placeholder, ...restProps }) => {
   const customStyles = {
     menuList: (provided, state) => ({
       ...provided,
@@ -86,8 +85,6 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
 
   return (
     <Container>
-      {label && <Label>{label}</Label>}
-
       <ReactSelect
         classNamePrefix='devopness'
         className={className}
@@ -109,11 +106,9 @@ Select.propTypes = {
     PropTypes.shape({
       icon: PropTypes.node,
       value: PropTypes.string.isRequired,
-      label: PropTypes.string.isRequired,
     })
   ),
   className: PropTypes.string,
-  label: PropTypes.string,
   error: PropTypes.object,
   placeholder: PropTypes.string,
 }

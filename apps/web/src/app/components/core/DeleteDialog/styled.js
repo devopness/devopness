@@ -1,6 +1,9 @@
 import styled from 'styled-components'
 import CoreButton from 'app/components/core/Button'
-import CoreInput from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import { getFont, getColor } from 'app/helpers/theme'
 
 export const FormBody = styled.div`
@@ -11,13 +14,12 @@ export const CancelButton = styled(CoreButton)`
   margin-right: 30px;
 `
 
-export const Input = styled(CoreInput)`
+export const InputStyled = styled(Input)`
   margin-bottom: 30px;
-
-  > label {
-    font-size: 18px;
-    font-weight: bold;
-  }
+`
+export const LabelStyled = styled(Label)`
+  font-size: 18px;
+  font-weight: bold;
 `
 
 export const Container = styled.div`

@@ -5,7 +5,8 @@ import { Controller } from 'react-hook-form'
 import {
   Input,
   Select,
-  Text
+  Text,
+  Label
 } from '../../../components/Forms'
 
 const BuildingStep = ({
@@ -47,10 +48,10 @@ const BuildingStep = ({
       subTitle='A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed.'
     />
 
+    <Label value='Name' />
     <Input
       type='text'
       name='name'
-      label='Name'
       placeholder='Ex: cron with env'
 
       variant='outlined'
@@ -58,10 +59,10 @@ const BuildingStep = ({
       inputref={register({ required: true })}
     />
 
+    <Label value='Command' />
     <Input
       type='text'
       name='command'
-      label='Command'
       placeholder='Ex: echo devopness rocks!'
 
       variant='outlined'
@@ -70,33 +71,43 @@ const BuildingStep = ({
     />
 
     {
-      userOptions &&
-      <Controller
-        as={<Select />}
-        name='run_as_user'
-        label='Run as'
-        options={userOptions}
-        placeholder='Select a user'
+      userOptions && (<>
+        <Label value='Run as' />
+        <Controller
+          as={<Select />}
+          name='run_as_user'
+          options={userOptions}
+          placeholder='Select a user'
 
-        error={errors?.run_as_user}
-        rules={{ required: true }}
-        control={control}
-      />
+          error={errors?.run_as_user}
+          rules={{ required: true }}
+          control={control}
+        />
+      </>)
     }
 
     {
       frequencyOptions &&
-      <Controller
-        as={<Select />}
-        name='pattern'
-        label='Frequency'
-        options={frequencyOptions}
-        placeholder='Select a frequency'
+      (<>
+        <Label
+          value='Frequency'
+          help
+          helpValue={`
+          All daily basis tasks run at 00:00,
+          machines configurated by devopness use
+          the UTC+00 timezone by default.`}
+        />
+        <Controller
+          as={<Select />}
+          name='pattern'
+          options={frequencyOptions}
+          placeholder='Select a frequency'
 
-        error={errors?.pattern}
-        rules={{ required: true }}
-        control={control}
-      />
+          error={errors?.pattern}
+          rules={{ required: true }}
+          control={control}
+        />
+      </>)
     }
   </>)
 }

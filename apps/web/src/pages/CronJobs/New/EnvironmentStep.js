@@ -11,7 +11,11 @@ import { getColor } from 'app/helpers/theme'
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
 
-import { Select, Text } from '../../../components/Forms'
+import {
+  Select,
+  Text,
+  Label
+} from '../../../components/Forms'
 
 import {
   BoxList,
@@ -196,10 +200,10 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
       subTitle='Select at least one server of your environments for the sync of that cron.'
     />
 
+    <Label value='Environments' />
     <Controller
       as={<Select />}
       name='environment'
-      label='Environments'
       options={selectEnvironments}
       placeholder='Select a Environment'
       onChange={([selected]) => {

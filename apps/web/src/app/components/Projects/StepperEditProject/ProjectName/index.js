@@ -7,7 +7,10 @@ import { useProjects } from 'app/redux/projects'
 import { useNotifications } from 'app/hooks/notification'
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from '../../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../../components/Forms'
 
 import {
   Button,
@@ -107,9 +110,9 @@ const Form = (props) => {
             CHANGE LOGO
           </Button>
 
+          <Label value='Project Name' />
           <Input
             name='name'
-            label='Project Name'
             error={errors?.name}
             placeholder='Your project'
             defaultValue={openedProject.name}
