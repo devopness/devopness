@@ -19,7 +19,6 @@ const Label = ({ value, helpValue, help }) => {
           <Tooltip
             title={helpValue}
             placement={'right-start'}
-            simpleText
             styles={{
               backgroundColor: getColor('darkGray'),
               color: getColor('white'),
