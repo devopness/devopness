@@ -24,7 +24,7 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size, error, .
   const styles = {
     color: disabled
       ? getColor('lightPrimary')
-      : error ? getColor('failed40') : getColor('primary')
+      : getColor(!error ? 'primary' : 'failed50')
   }
 
   const classes = useStyles(styles)

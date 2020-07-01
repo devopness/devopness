@@ -93,6 +93,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
 
   const handleCheckbox = (checkedId, stroke) => {
     clearError('environment')
+    clearError('servers')
 
     const checkedIdServers = environment.servers?.includes(checkedId)
       ? environment.servers?.filter(id => id !== checkedId)
@@ -120,36 +121,18 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
       setValues(newEnvironment, false)
     }
 
-    clearError('servers')
-
     return checkedIdServers
   }
 
-  const clearState = () => {
-    clearError('servers')
-
-    setAllChecked(false)
-    setRows([])
-    setSelectEnvironments([])
-    setEnvironment(null)
-  }
-
   useEffect(() => {
-    if (rows.map(row => (row.checked)).indexOf(false) !== -1) {
-      setAllChecked(false)
-    } else {
-      setAllChecked(true)
+    if (environment) {
+      handleTableRows(openedProject.servers, openedEnvironment.data, environments.data)
     }
-
-    setValue('environment', environment)
-  }, [rows])
-
-  useEffect(() => {
-    handleTableRows(openedProject.servers, openedEnvironment.data, environments.data)
   }, [
     openedProject.servers,
     openedEnvironment.data,
-    environments.data
+    environments.data,
+    environment
   ])
 
   useEffect(() => {
@@ -165,7 +148,6 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
   }, [openedProject.environments])
 
   useEffect(() => {
-    clearState()
     fetchEnvironmentsByProjectId()
   }, [])
 
