@@ -200,7 +200,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
             key={data.row.original.id}
             control={control}
             onChange={() => handleCheckbox(data.row.original.id, false)}
-            isChecked={environment.servers && environment.servers.includes(data.row.original.id)}
+            isChecked={environment && environment.servers && environment.servers.includes(data.row.original.id)}
             error={errors?.servers}
           />
         </Grid>
