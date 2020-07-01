@@ -3,7 +3,10 @@ import PropTypes from 'prop-types'
 import { useForm } from 'react-hook-form'
 
 import { useProjects } from 'app/redux/projects'
-import Input from '../../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../../components/Forms'
 import { useFormError } from 'app/hooks/useFormError'
 
 import { Button, FormDisplay } from '../styled'
@@ -32,9 +35,9 @@ const Form = ({ errorResponse, nextStep, className, addData }) => {
   return (
     <FormDisplay className={className}>
       <form onSubmit={handleSubmit(onSubmit)}>
+        <Label value='Project Name' />
         <Input
           name='name'
-          label='Project Name'
           error={errors?.name}
           placeholder='Your project'
           variant='outlined'

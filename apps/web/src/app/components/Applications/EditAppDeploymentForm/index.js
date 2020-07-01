@@ -12,7 +12,10 @@ import { useProjects } from 'app/redux/projects'
 import { useRepositories } from 'app/redux/repositories'
 
 import FormLayout from 'app/components/core/FormLayout'
-import Input from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import Select from 'app/components/core/SelectHook'
 import NumberSelect from 'app/components/core/NumberSelectHook'
 import MultiSelect from 'app/components/core/MultiSelect'
@@ -213,7 +216,6 @@ const EditAppDeploymentForm = (props) => {
             typing={false}
             error={errors?.deployments_keep}
             rules={{ required: true }}
-
           />
 
           <MultiSelect
@@ -222,8 +224,8 @@ const EditAppDeploymentForm = (props) => {
             onChange={selection => setDependencies(selection)}
           />
 
+          <Label value='Build command' />
           <Input
-            label='Build command'
             name='build_command'
             type='text'
             variant='outlined'
@@ -232,8 +234,8 @@ const EditAppDeploymentForm = (props) => {
             inputref={register()}
           />
 
+          <Label value='Init command' />
           <Input
-            label='Init command'
             name='init_command'
             type='text'
             variant='outlined'
@@ -242,8 +244,8 @@ const EditAppDeploymentForm = (props) => {
             inputref={register()}
           />
 
+          <Label value='Listening address' />
           <Input
-            label='Listening address'
             name='listening_address'
             type='text'
             variant='outlined'

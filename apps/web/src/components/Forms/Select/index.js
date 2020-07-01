@@ -10,7 +10,6 @@ import Loader from 'app/components/core/Loader'
 
 import {
   ReactSelect,
-  Label,
   Container,
   OptionSelected,
   OptionSelectedLabel,
@@ -74,7 +73,7 @@ const customStyles = {
   })
 }
 
-const Select = ({ label, className, error, options, placeholder, ...restProps }) => {
+const Select = ({ className, error, options, placeholder, ...restProps }) => {
   const componentConfiguration = {
     Option,
     SingleValue,
@@ -86,8 +85,6 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
 
   return (
     <Container>
-      {label && <Label>{label}</Label>}
-
       <ReactSelect
         classNamePrefix='devopness'
         className={className}
@@ -112,7 +109,6 @@ Select.propTypes = {
     })
   ),
   className: PropTypes.string,
-  label: PropTypes.string,
   error: PropTypes.object,
   placeholder: PropTypes.string,
 }

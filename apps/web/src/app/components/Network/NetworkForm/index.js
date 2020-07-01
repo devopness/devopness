@@ -7,7 +7,10 @@ import { useFormError } from 'app/hooks/useFormError'
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
-import Input from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import FormLayout from 'app/components/core/FormLayout'
 
 import {
@@ -63,31 +66,31 @@ const NetworkForm = (props) => {
             address on the internet
           </SubText>
 
+          <Label value='Name' />
           <Input
             type='text'
             variant='outlined'
             name='name'
-            label='Name'
             placeholder='ReactPHP'
             error={errors?.name}
             inputref={register({ required: true })}
           />
 
+          <Label value='Port' />
           <Input
             type='text'
             variant='outlined'
             name='port_from'
-            label='Port'
             placeholder='8080'
             error={errors?.port_from}
             inputref={register({ required: true })}
           />
 
+          <Label value='From IP Address (Optional)' />
           <Input
             type='text'
             variant='outlined'
             name='ip_address_to'
-            label='From IP Address (Optional)'
             placeholder='123.12.12.1'
             error={errors?.ip_address_to}
             inputref={register()}

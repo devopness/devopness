@@ -2,11 +2,8 @@ import styled from 'styled-components'
 
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
-import { BsQuestionCircleFill } from 'react-icons/bs'
-
 import {
   getColor,
-  getPropsColor,
   getPropsBackground,
   getFont,
 } from 'app/helpers/theme'
@@ -15,17 +12,11 @@ import { removeBlueMark } from 'app/helpers/styles'
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
   text-align: left;
+  font-family: ${getFont('robotoDefault')};
   font-size: 16px;
   position: relative;
   ${removeBlueMark}
-`
-
-export const Label = styled.label`
-  color: ${getPropsColor('secondary')};
-  padding: 14px 0 10px;
-  font-size: 13px;
 `
 
 export const InputText = styled.input`
@@ -50,22 +41,4 @@ export const InputText = styled.input`
 export const ErrorMessage = styled(ErrorMessageComponent)`
   position: absolute;
   bottom: -20px;
-`
-
-export const FlexBox = styled.div`
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-`
-
-export const QuestionIcon = styled(BsQuestionCircleFill)`
-  fill: #ABB4C5;
-  width: 13px;
-  height: 13px;
-  transition: fill 0.2s ease-out;
-
-  &:hover {
-    fill: #2E374E;
-  }
 `
