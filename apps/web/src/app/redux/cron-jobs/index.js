@@ -16,8 +16,8 @@ export {
 
 // Setup redux hook
 export const useCronJobs = () => {
-  const state = useSelector(state => state.cronJobs) // select duck from store
-  const { cronJobs } = state
+  const state = useSelector(state => state.cron_jobs) // select duck from store
+  const { cron_jobs } = state
   const { projectId } = useParams()
 
   const dispatch = useDispatch()
@@ -30,7 +30,7 @@ export const useCronJobs = () => {
     resetCronJobsSuccess: data => dispatch(actionCreators.resetCronJobsSuccess({ data })),
   }
 
-  useNotificationWithEffect(() => actions.resetCronJobsSuccess(), cronJobs.success, 'success')
+  useNotificationWithEffect(() => actions.resetCronJobsSuccess(), cron_jobs.success, 'success')
 
   return {
     ...state,

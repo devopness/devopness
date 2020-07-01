@@ -14,7 +14,7 @@ import * as servers from './servers'
 import * as profile from './profile'
 import * as sshKeys from './ssh-keys'
 import * as deployments from './deployments'
-import * as cronJobs from './cron-jobs'
+import * as cron_jobs from './cron-jobs'
 import * as daemons from './daemons'
 import * as actions from './actions'
 import * as applications from './applications'
@@ -39,7 +39,7 @@ export const initialState = {
   deployments: deployments.initialState,
   daemons: daemons.initialState,
   actions: actions.initialState,
-  cronJobs: cronJobs.initialState,
+  cron_jobs: cron_jobs.initialState,
   applications: applications.initialState,
   network: network.initialState,
   routes: routes.initialState,
@@ -59,7 +59,7 @@ const combinedReducer = combineReducers({
   deployments: deployments.reducer,
   daemons: daemons.reducer,
   actions: actions.reducer,
-  cronJobs: cronJobs.reducer,
+  cron_jobs: cron_jobs.reducer,
   applications: applications.reducer,
   network: network.reducer,
   routes: routes.reducer,
@@ -83,7 +83,7 @@ export const rootEpic = combineEpics(
   sshKeys.epics,
   deployments.epics,
   actions.epics,
-  cronJobs.epics,
+  cron_jobs.epics,
   daemons.epics,
   applications.epics,
   network.epics,

@@ -6,12 +6,12 @@ import { useCronJobs } from 'app/redux/cron-jobs'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
 
-import { Container, Steppers } from '../../../../components/Forms'
+import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStep from './EnvironmentStep'
 
-const CronJobsForm = () => {
+const NewCronJobs = () => {
   const [userOptions, setUserOptions] = useState([])
   const [submitting, setSubmitting] = useState(false)
 
@@ -38,10 +38,10 @@ const CronJobsForm = () => {
   const {
     addCronJobs,
     resetCronJobsError,
-    cronJobs
+    cron_jobs
   } = useCronJobs()
 
-  const { error, success } = cronJobs
+  const { error, success } = cron_jobs
 
   const onSubmit = (data) => {
     const { name, command, pattern, run_as_user, environment } = data
@@ -132,4 +132,4 @@ const CronJobsForm = () => {
   )
 }
 
-export default CronJobsForm
+export default NewCronJobs

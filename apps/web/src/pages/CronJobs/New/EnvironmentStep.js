@@ -11,10 +11,7 @@ import { getColor } from 'app/helpers/theme'
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
 
-import {
-  Select,
-  Text
-} from '../../../../components/Forms'
+import { Select, Text } from '../../../components/Forms'
 
 import {
   BoxList,

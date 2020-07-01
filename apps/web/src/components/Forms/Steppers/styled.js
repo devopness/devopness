@@ -44,7 +44,7 @@ export const Button = styled.button`
 
 export const GridButtons = styled.div`
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: auto 1fr 1fr 1fr auto auto;
   grid-column-gap: 30px;
 `
 

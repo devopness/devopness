@@ -6,7 +6,7 @@ import {
   Input,
   Select,
   Text
-} from '../../../../components/Forms'
+} from '../../../components/Forms'
 
 const BuildingStep = ({
   register,
