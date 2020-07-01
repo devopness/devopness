@@ -6,8 +6,10 @@ import { navigate } from '@reach/router'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
-
-import Input from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
 
@@ -101,10 +103,10 @@ const CronJobsForm = (props) => {
           to insert a customized <PurpleText>CRON programming</PurpleText>, fell free.
         </SubText>
 
+        <Label value='Command' />
         <Input
           name='command'
           type='text'
-          label='Command'
           variant='outlined'
           placeholder='echo devopness rocks! '
           error={errors?.command}

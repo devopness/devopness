@@ -3,7 +3,10 @@ import PropTypes from 'prop-types'
 
 import { useForm } from 'react-hook-form'
 
-import Input from '../../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../../components/Forms'
 
 import { Button, FormContainer } from '../styled'
 
@@ -22,11 +25,10 @@ const Form = (props) => {
   return (
     <FormContainer >
       <form onSubmit={handleSubmit(onSubmit)}>
-
+        <Label value='Server name' />
         <Input
           name='name'
           type='text'
-          label='Server name'
           variant='outlined'
           placeholder='name your server! '
           error={errors?.name}

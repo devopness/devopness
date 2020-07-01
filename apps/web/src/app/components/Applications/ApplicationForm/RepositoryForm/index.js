@@ -11,7 +11,11 @@ import { useApplications } from 'app/redux/applications'
 import { useApplicationsHook } from 'app/hooks/applications'
 
 import Loader from 'app/components/core/Loader'
-import Input from '../../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../../components/Forms'
+
 import Select from 'app/components/core/SelectHook'
 import { ActionsControl } from 'app/components/core/Stepper'
 
@@ -147,10 +151,10 @@ const ConnectSourceForm = ({ data }) => {
           watchRepository={watchRepository}
         />
 
+        <Label value='Domain' />
         <Input
           name='name'
           type='text'
-          label='Domain'
           variant='outlined'
           placeholder='www.myawesomewebsite.com'
           error={errors?.name}
@@ -168,30 +172,30 @@ const ConnectSourceForm = ({ data }) => {
           rules={{ required: true }}
         />
 
+        <Label value='Web directory' />
         <Input
           name='publicDirectory'
           type='text'
-          label='Web directory'
           variant='outlined'
           placeholder='/public'
           error={errors?.publicDirectory}
           inputref={register({ required: true })}
         />
 
+        <Label value='Root directory (optional)' />
         <Input
           name='root_directory'
           type='text'
-          label='Root directory (optional)'
           variant='outlined'
           placeholder='/e..g.: /src or /lib/src'
           error={errors?.root_directory}
           inputref={register()}
         />
 
+        <Label value='Entrypoint' />
         <Input
           name='entrypoint'
           type='text'
-          label='Entrypoint'
           variant='outlined'
           placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
           error={errors?.entrypoint}

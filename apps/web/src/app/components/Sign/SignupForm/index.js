@@ -3,7 +3,10 @@ import { redirectTo } from '@reach/router'
 import { useForm } from 'react-hook-form'
 
 import Button from 'app/components/core/Button'
-import Input from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import Link from 'app/components/core/Link'
 import Text from 'app/components/core/Text'
 
@@ -41,20 +44,20 @@ const SignupForm = () => {
       </Header>
       <Container>
         <form onSubmit={handleSubmit(onSubmit)}>
+          <Label value='Email Address' />
           <Input
             name='email'
             type='email'
-            label='Email Address'
             autoComplete='email'
             placeholder='name@project.com'
             error={errors?.email}
             inputref={register({ required: true })}
           />
 
+          <Label value='Password' />
           <Input
             name='password'
             type='password'
-            label='Password'
             placeholder='+5 characters'
             autoComplete='current-password'
             error={errors?.password}

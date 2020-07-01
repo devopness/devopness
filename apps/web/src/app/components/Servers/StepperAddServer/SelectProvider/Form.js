@@ -2,7 +2,10 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 import Select from 'app/components/core/SelectHook'
-import Input from '../../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../../components/Forms'
 
 import { useForm, Controller } from 'react-hook-form'
 
@@ -40,20 +43,20 @@ const Form = (props) => {
           rules={{ required: true }}
         />
 
+        <Label value='Public IP Address' />
         <Input
           name='ip_address'
           type='text'
-          label='Public IP Address'
           variant='outlined'
           placeholder='e.g: 188.1.2.3'
           error={errors?.ip_address}
           inputref={register({ required: true })}
         />
 
+        <Label value='SSH port' />
         <Input
           name='ssh_port'
           type='text'
-          label='SSH port'
           variant='outlined'
           placeholder='22'
           error={errors?.ssh_port}

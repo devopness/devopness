@@ -2,7 +2,13 @@ import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useForm } from 'react-hook-form'
 
-import { FormBody, Input, Button, CancelButton } from './styled'
+import {
+  FormBody,
+  Button,
+  CancelButton,
+  InputStyled,
+  LabelStyled
+} from './styled'
 
 const Form = ({ handleClose, onDelete, labelDelete }) => {
   const { register, handleSubmit } = useForm()
@@ -16,10 +22,10 @@ const Form = ({ handleClose, onDelete, labelDelete }) => {
     <form onSubmit={handleSubmit(onSubmit)}>
       <FormBody>
 
-        <Input
+        <LabelStyled value={labelDelete || 'Type DELETE to confirm'} />
+        <InputStyled
           name='delete'
           type='text'
-          label={labelDelete || 'Type DELETE to confirm'}
           variant='outlined'
           placeholder='Type DELETE'
           onChange={(ev) => setDeletedTyped(ev.target.value === 'DELETE')}

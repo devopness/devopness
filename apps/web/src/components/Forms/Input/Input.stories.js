@@ -3,6 +3,7 @@ import React from 'react'
 import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
+import Label from '../Label'
 import Input from '.'
 
 export default {
@@ -13,10 +14,10 @@ export default {
 
 export const InputDefault = () => (
   <Container>
+    <Label value='Site' />
     <Input
       name='name'
       type='text'
-      label={text('Label', 'Site')}
       variant='outlined'
       placeholder={text('Placeholder', 'www.devopness.com')}
     />
@@ -32,10 +33,10 @@ export const InputError = () => {
 
   return (
     <Container>
+      <Label value='Site' />
       <Input
         name='name'
         type='text'
-        label={text('Label', 'Site')}
         variant='outlined'
         placeholder={text('Placeholder', 'www.devopness.com')}
         error={withErrorState && defaultError}
@@ -47,13 +48,11 @@ export const InputError = () => {
 export const InputHelp = () => {
   return (
     <Container>
+      <Label value={text('Label', 'Providers')} help={boolean('Help ', true)} helpValue={text('Tooltip Text', 'Help here!')} />
       <Input
         name='name'
         type='text'
-        label={text('Label', 'Site')}
         placeholder={text('Placeholder', 'www.devopness.com')}
-        tooltip
-        tooltipDescription={text('Tooltip Text', 'Help here!')}
       />
     </Container>
   )

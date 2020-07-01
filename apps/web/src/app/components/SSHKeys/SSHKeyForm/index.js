@@ -7,7 +7,10 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import { useFormError } from 'app/hooks/useFormError'
 
-import Input from '../../../../components/Forms/InputHook'
+import {
+  Input,
+  Label
+} from '../../../../components/Forms'
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
 
@@ -50,9 +53,9 @@ const Form = (props) => {
         </SubText>
 
         <form onSubmit={handleSubmit(onSubmit)}>
+          <Label vaue='SSH key name' />
           <Input
             name='name'
-            label='SSH key name'
             placeholder='Ex: MacBook'
             type='text'
             variant='outlined'
