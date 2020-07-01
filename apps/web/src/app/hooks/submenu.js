@@ -142,7 +142,7 @@ export const useSubmenu = () => {
         titles: ['All Cron Jobs'],
         buttons: [
           {
-            label: 'Create',
+            label: 'ADD CRON JOB',
             onClick: () => navigate('new/'),
             backgroundColor: getColor('cronJob'),
             borderColor: getColor('cronJob')

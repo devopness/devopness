@@ -125,7 +125,7 @@ const breadCrumbs = () => {
             })
             if (location.pathname.includes('new')) {
               breadCrumbsList.push({
-                label: 'New Cron Jobs',
+                label: 'Add',
                 link: `/projects/${openedProject?.id}/cron-jobs/new/`,
               })
             }
