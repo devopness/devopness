@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 
-const New = lazy(() => import('./New'))
+const New = lazy(() => import('./CronJobsForm'))
 const Summary = lazy(() => import('./Summary'))
 
 export default {

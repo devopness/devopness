@@ -3,12 +3,14 @@ import CoreText from 'app/components/core/Text'
 
 import { getColor } from 'app/helpers/theme'
 
-export const Container = styled.div`
-  border-radius: 10px;
-  border: 1px solid ${getColor('stroke')};
-  background-color: ${getColor('white')};
-`
+export const ActionsContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
 
+  > Button {
+    margin: 0 5px;
+  }
+`
 export const Image = styled.img`
   margin-bottom: 1em;
 `

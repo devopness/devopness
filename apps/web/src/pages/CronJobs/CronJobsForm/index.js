@@ -9,7 +9,7 @@ import { useFormError } from 'app/hooks/useFormError'
 import {
   Input,
   Label
-} from '../../../../components/Forms'
+} from '../../../components/Forms'
 import Select from 'app/components/core/SelectHook'
 import FormLayout from 'app/components/core/FormLayout'
 
