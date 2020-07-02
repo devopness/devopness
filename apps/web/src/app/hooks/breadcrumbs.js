@@ -131,7 +131,7 @@ const breadCrumbs = () => {
                 link: `/projects/${openedProject?.id}/cron-jobs/new/`,
               })
             }
-            console.log('BERAD', openedCronJob.data)
+
             if (location.pathname.includes('details')) {
               if (openedCronJob.data) {
                 const { name } = openedCronJob.data
