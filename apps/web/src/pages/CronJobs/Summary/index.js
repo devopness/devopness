@@ -1,9 +1,7 @@
-import React, { useEffect, useState, useMemo, useCallback } from 'react'
+import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
 import { useCronJobs } from 'app/redux/cron-jobs'
-
-import useActionsReconciliation from 'app/hooks/actionsReconciliation'
 
 import Button from '../../../components/Buttons'
 import ListTable from 'app/components/core/ListTable'
@@ -14,10 +12,10 @@ import { getColor } from 'app/helpers/theme'
 import { ActionsContainer } from './styled'
 
 const CronJobsSummary = () => {
-  const [loadingData, setLoadingData] = useState(false)
-
+  const [loadingData, setLoadingData] = useState(true)
   const { cronJobs, fetchCronJobsByProjectId } = useCronJobs()
-  const cronJobsData = useActionsReconciliation(cronJobs.data, 'cron_jobs')
+
+  const cronJobsData = loadingData ? [] : cronJobs.data
 
   const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
 
@@ -62,7 +60,7 @@ const CronJobsSummary = () => {
         <Button
           typeSize={'medium'}
           typeButton='outlinedSecondary'
-          onClick={() => useCallback(navigate(`${row.original.id}/details/`), [])}
+          onClick={() => navigate(`${row.original.id}/details/`)}
         >
           Details
         </Button>
@@ -70,13 +68,15 @@ const CronJobsSummary = () => {
     )
   }
 
-  useMemo(() => {
-    setLoadingData(false)
+  useEffect(() => {
+    if (cronJobs && cronJobs.data && cronJobs.data.length > 0) {
+      setLoadingData(false)
+    }
   }, [cronJobs.data])
 
   useEffect(() => {
-    setLoadingData(true)
     fetchCronJobsByProjectId()
+    setLoadingData(true)
   }, [])
 
   return (

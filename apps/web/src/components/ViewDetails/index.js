@@ -29,7 +29,7 @@ const ViewDetails = ({ data }) => {
   }
 
   const formatRow = (detail, indexDetails) => {
-    if (!detail.value) {
+    if (detail.value === null) {
       return (<>
         <Paragraph key={`paragraph${indexDetails}`}>
           <ItemLabel>{detail.label}:</ItemLabel>

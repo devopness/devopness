@@ -13,6 +13,8 @@ import {
   // Actions
   fetchCronJobsByProjectIdDone,
   fetchCronJobsByProjectIdError,
+  fetchCronJobsByIdDone,
+  fetchCronJobsByIdError,
   addCronJobsDone,
   addCronJobsError,
   deleteCronJobsDone,
@@ -20,6 +22,7 @@ import {
 
   // Types
   FETCH_CRON_JOBS_BY_PROJECT_ID,
+  FETCH_CRON_JOBS_BY_ID,
   ADD_CRON_JOBS,
   DELETE_CRON_JOBS,
 } from './constants'
@@ -31,6 +34,16 @@ export const fetchCronJobsByProjectId = action$ => action$.pipe(
       action.payload.projectId,
       fetchCronJobsByProjectIdDone,
       fetchCronJobsByProjectIdError,
+    )),
+)
+
+export const fetchCronJobsById = action$ => action$.pipe(
+  ofType(FETCH_CRON_JOBS_BY_ID),
+  mergeMap(action =>
+    cronJobs.fetchCronJobsById(
+      action.payload.cronJobId,
+      fetchCronJobsByIdDone,
+      fetchCronJobsByIdError,
     )),
 )
 
@@ -59,4 +72,5 @@ export default combineEpics(
   fetchCronJobsByProjectId,
   addCronJobs,
   deleteCronJobs,
+  fetchCronJobsById
 )

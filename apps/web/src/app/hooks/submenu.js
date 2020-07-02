@@ -158,6 +158,13 @@ export const useSubmenu = () => {
       },
     },
     {
+      regex: '/projects/[0-9]+/cron-jobs/[0-9]+/details/$',
+      menu: {
+        titles: ['View details'],
+        buttons: []
+      }
+    },
+    {
       regex: '/projects/[0-9]+/daemons/$',
       menu: {
         titles: ['All daemons'],

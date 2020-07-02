@@ -116,6 +116,9 @@ const Router = () => {
                   <BaseWrapper path='cron-jobs'>
                     <ProjectsWrapper path='/' components={CronJobs.Summary} />
                     <ProjectsWrapper path='new' components={CronJobs.New} />
+                    <BaseWrapper path=':cronJobId'>
+                      <ProjectsWrapper path='details' components={CronJobs.Details} />
+                    </BaseWrapper>
                     <Page404 default />
                   </BaseWrapper>
 

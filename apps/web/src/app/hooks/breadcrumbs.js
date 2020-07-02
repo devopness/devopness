@@ -4,6 +4,7 @@ import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useEnvironments } from 'app/redux/environments'
+import { useCronJobs } from 'app/redux/cron-jobs'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
@@ -11,6 +12,7 @@ const breadCrumbs = () => {
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
   const { openedEnvironment } = useEnvironments()
+  const { openedCronJob } = useCronJobs()
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
@@ -129,6 +131,16 @@ const breadCrumbs = () => {
                 link: `/projects/${openedProject?.id}/cron-jobs/new/`,
               })
             }
+            console.log('BERAD', openedCronJob.data)
+            if (location.pathname.includes('details')) {
+              if (openedCronJob.data) {
+                const { name } = openedCronJob.data
+                breadCrumbsList.push({
+                  label: name,
+                  link: '',
+                })
+              }
+            }
           }
           if (location.pathname.includes('daemons')) {
             breadCrumbsList.push({
@@ -222,7 +234,8 @@ const breadCrumbs = () => {
     location.pathname,
     openedApplication,
     openedDeployment.data,
-    openedEnvironment.data
+    openedEnvironment.data,
+    openedCronJob.data
   ])
 
   return { pathList }
