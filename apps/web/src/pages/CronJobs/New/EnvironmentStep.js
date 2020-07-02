@@ -29,7 +29,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
   const [rows, setRows] = useState([])
   const [environment, setEnvironment] = useState(null)
   const [allChecked, setAllChecked] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [loadingTable, setLoadingTable] = useState(false)
 
   const { openedProject } = useProjects()
 
@@ -39,42 +39,6 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     openedEnvironment,
     environments
   } = useEnvironments()
-
-  const handleChangeOption = option => {
-    setEnvironment(option)
-    fetchEnvironmentsById(option.value)
-    setLoading(true)
-  }
-
-  const handleTableRows = (projectServers, openedEnvironmentData, environments) => {
-    if (projectServers && openedEnvironmentData && environments) {
-      const servers = projectServers.map(({ id, hostname }) => ({
-        id: id,
-        name: {
-          value: hostname,
-          icon: 'aws'
-        },
-        environments: getOnlyServerLinkedEnvironments(id, environments),
-        checked: false,
-      }))
-
-      setRows(servers)
-      setLoading(false)
-    }
-  }
-
-  const getOnlyServerLinkedEnvironments = (serverId, environments) => {
-    if (environments) {
-      return environments
-        .map(({ id, name, type, servers }) => ({
-          value: id,
-          label: `${name}[${type}]`,
-          type: type,
-          servers: servers ? servers.map(({ id }) => id) : [],
-        }))
-        .filter(environment => environment.servers.includes(serverId))
-    }
-  }
 
   const setTooltipInTextTable = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
 
@@ -95,8 +59,44 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     }
   </BoxList>)
 
+  const handleChangeOption = option => {
+    setEnvironment(option)
+    fetchEnvironmentsById(option.value)
+    setLoadingTable(true)
+  }
+
+  const handleTableRows = (listData, environmentSelected) => {
+    const {
+      allServersOfProject,
+      openedEnvironmentData,
+      allEnvironmentsOfProject
+    } = listData
+
+    const [environments] = allEnvironmentsOfProject.filter(environment => (environment.id === environmentSelected.value))
+
+    if (allServersOfProject && openedEnvironmentData && allEnvironmentsOfProject) {
+      const servers = environments.servers.map(server => ({
+        id: server.id,
+        name: {
+          value: server.hostname,
+          icon: 'selfHosted'
+        },
+        environments: allEnvironmentsOfProject
+          .map(({ id, name, type, servers }) => ({
+            value: id,
+            label: `${name}[${type}]`,
+            type: type,
+            servers: servers ? servers.map(({ id }) => id) : [],
+          }))
+          .filter(environment => environment.servers.includes(server.id))
+      }))
+
+      setRows(servers)
+      setLoadingTable(false)
+    }
+  }
+
   const handleCheckbox = (checkedId, stroke) => {
-    clearError('environment')
     clearError('servers')
 
     const checkedIdServers = environment.servers?.includes(checkedId)
@@ -129,15 +129,16 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
   }
 
   useEffect(() => {
-    if (environment) {
-      handleTableRows(openedProject.servers, openedEnvironment.data, environments.data)
+    if (openedEnvironment.data && environment) {
+      const projectData = {
+        allServersOfProject: openedProject.servers,
+        openedEnvironmentData: openedEnvironment.data,
+        allEnvironmentsOfProject: environments.data
+      }
+
+      handleTableRows(projectData, environment)
     }
-  }, [
-    openedProject.servers,
-    openedEnvironment.data,
-    environments.data,
-    environment
-  ])
+  }, [openedEnvironment.data, environment])
 
   useEffect(() => {
     if (openedProject.environments) {
@@ -222,7 +223,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
       color='#786efd'
       hoverColor='#f8f9ff'
       formsListTable
-      loading={loading}
+      loading={loadingTable}
     />
   </>)
 }

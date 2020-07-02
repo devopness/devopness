@@ -129,8 +129,8 @@ const ProjectSummary = () => {
     {
       type: 'Jobs',
       label: 'Cron Jobs',
-      pathRight: `cron-jobs/`,
-      pathLeft: `cron-jobs/new/`,
+      pathRight: `cronjobs/`,
+      pathLeft: `cronjobs/add/`,
       counterTypes: getCounter(cron_jobs, 'Cron Jobs')
     },
     {

@@ -65,7 +65,7 @@ const NewCronJobs = () => {
 
   const onCancel = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/cron-jobs/`)
+    navigate(`/projects/${openedProject.id}/cronjobs/`)
   }
 
   const getUserOptions = () => {
@@ -87,7 +87,7 @@ const NewCronJobs = () => {
     setSubmitting(false)
 
     if (success) {
-      navigate(`/projects/${openedProject.id}/cron-jobs/`)
+      navigate(`/projects/${openedProject.id}/cronjobs/`)
     }
   }, [error, success])
 
