@@ -193,7 +193,11 @@ const StepForm = ({
             }
           </BackButtons>
           <CancelButton>
-            <Button typeButton='outlinedSecondary' onClick={handleCancel}>Cancel</Button>
+            <Button
+              typeButton='outlinedSecondary'
+              onClick={handleCancel}
+              disabled={submitting}
+            >Cancel</Button>
           </CancelButton>
           <NextAndConfirmButton>
             {
