@@ -90,7 +90,7 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
   }
 
   const handleRows = (rowsTable) => {
-    return rowsTable.map(row => {
+    return rowsTable.map((row, indexRow) => {
       prepareRow(row)
 
       return (
@@ -98,9 +98,10 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
           {...row.getRowProps()}
           hoverColor={hoverColor}
           selected={selected && selected.find(e => e === row.id)}
+          key={indexRow}
         >
           {
-            row.cells.map(cell => <td {...cell.getCellProps()}> {cell.render('Cell')} </td>)
+            row.cells.map((cell, indexTd) => <td key={indexTd} {...cell.getCellProps()}> {cell.render('Cell')} </td>)
           }
         </BodyRow>
       )

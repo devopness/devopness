@@ -58,6 +58,7 @@ const BuildingStep = ({
     <Label value='Name' />
     <Input
       type='text'
+      key='name'
       name='name'
       placeholder='Ex: cron with env'
 
@@ -69,6 +70,7 @@ const BuildingStep = ({
     <Label value='Command' />
     <Input
       type='text'
+      key='command'
       name='command'
       placeholder='Ex: echo devopness rocks!'
 
@@ -92,6 +94,7 @@ const BuildingStep = ({
         />
         <Controller
           as={<Select />}
+          key='run_as_user'
           name='run_as_user'
           options={userOptions}
           placeholder='Select a user'
@@ -116,6 +119,7 @@ const BuildingStep = ({
         />
         <Controller
           as={<Select />}
+          key='pattern'
           name='pattern'
           options={frequencyOptions}
           placeholder='Select a frequency'
@@ -129,15 +133,10 @@ const BuildingStep = ({
   </>)
 }
 
-BuildingStep.defaultProps = {
-  errors: null,
-  userOptions: [],
-}
-
 BuildingStep.propTypes = {
-  setValue: PropTypes.func,
-  register: PropTypes.func,
-  control: PropTypes.func,
+  setValue: PropTypes.any,
+  register: PropTypes.any,
+  control: PropTypes.any,
   errors: PropTypes.any,
   userOptions: PropTypes.array,
 }

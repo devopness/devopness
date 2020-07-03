@@ -45,24 +45,21 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
   </>)
 
-  const setCustomTooltip = items => (<>
-    <Tooltip
-      styles={{
-        backgroundColor: getColor('environment'),
-        color: getColor('white')
-      }}
-      disabled={!items.value.length}
-      title={setCustomItemList(items.value)}
-    >
-      <CircleText>{items.value.length}</CircleText>
-    </Tooltip>
-  </>)
+  const setCustomTooltip = items => (<Tooltip
+    key={items.row.original.id}
+    styles={{
+      backgroundColor: getColor('environment'),
+      color: getColor('white')
+    }}
+    disabled={!items.value.length}
+    title={setCustomItemList(items.value)}
+  >
+    <CircleText>{items.value.length}</CircleText>
+  </Tooltip>)
 
-  const setCustomItemList = items => (<>
-    <BoxList>
-      { items.map(item => (<BoxItem>{item.label}</BoxItem>)) }
-    </BoxList>
-  </>)
+  const setCustomItemList = items => (<BoxList>
+    { items.map((item, index) => (<BoxItem key={index}>{item.label}</BoxItem>)) }
+  </BoxList>)
 
   const handleChangeOption = option => {
     setAllChecked(false)
@@ -179,20 +176,18 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     },
     {
       accessor: 'actions',
-      Header: data => <>
-        <Grid key='0' header>
-          <MaterialCheckbox
-            key='0'
-            control={control}
-            onChange={() => handleCheckbox(null, true)}
-            isChecked={allChecked}
-            stroke
-            error={errors?.servers}
-          />
-        </Grid>
-      </>,
+      Header: data => (<Grid key={'gridHeader'} header>
+        <MaterialCheckbox
+          key={'checkboxHeader'}
+          control={control}
+          onChange={() => handleCheckbox(null, true)}
+          isChecked={allChecked}
+          stroke
+          error={errors?.servers}
+        />
+      </Grid>),
       Cell: data => (
-        <Grid key={data.row.original.id}>
+        <Grid key={data.row.index}>
           <MaterialCheckbox
             key={data.row.original.id}
             control={control}
@@ -214,6 +209,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     <Label value='Environments' />
     <Controller
       as={<Select />}
+      key='environment'
       name='environment'
       options={selectEnvironments}
       placeholder='Select a Environment'
@@ -230,7 +226,7 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     <ListTable
       columns={columns}
       data={rows}
-      color={errors?.servers ? getColor('failed50') : '#786efd'}
+      color={(environment && !rows.length) ? getColor('failed50') : '#786efd'}
       hoverColor='#f8f9ff'
       formsListTable
       loading={loadingTable}
@@ -240,18 +236,11 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
   </>)
 }
 
-EnvironmentStep.defaultProps = {
-  setValue: () => {},
-  control: () => {},
-  errors: null,
-  clearError: () => {},
-}
-
 EnvironmentStep.propTypes = {
-  setValue: PropTypes.func,
-  control: PropTypes.func,
+  setValue: PropTypes.any,
+  control: PropTypes.any,
   errors: PropTypes.any,
-  clearError: PropTypes.func,
+  clearError: PropTypes.any,
 }
 
 export default EnvironmentStep

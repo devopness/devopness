@@ -64,8 +64,7 @@ const NewCronJobs = () => {
     }
   }
 
-  const onCancel = (event) => {
-    event.preventDefault()
+  const onCancel = () => {
     navigate(`/projects/${openedProject.id}/cronjobs/`)
   }
 
@@ -123,7 +122,7 @@ const NewCronJobs = () => {
       <Steppers
         steppersData={steppers}
         onSubmit={onSubmit}
-        onCancel={onCancel}
+        onCancel={() => onCancel()}
         submitting={submitting}
         triggerValidation={triggerValidation}
         handleSubmit={handleSubmit}

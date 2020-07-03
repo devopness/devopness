@@ -79,7 +79,6 @@ const StepForm = ({
   const handleNext = (event) => {
     event.preventDefault()
     const next = () => setSteps(steps + 1)
-
     validateController(next, steppersData[steps])
   }
 
@@ -87,6 +86,11 @@ const StepForm = ({
   const handlePrev = (event) => {
     event.preventDefault()
     setSteps(steps - 1)
+  }
+
+  const handleCancel = (event) => {
+    event.preventDefault()
+    onCancel()
   }
 
   // Submit action
@@ -119,6 +123,12 @@ const StepForm = ({
     }
   }
 
+  const handleKeyPress = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      handleNext(event)
+    }
+  }
+
   useEffect(() => {
     if (error?.message) {
       setSteps(0)
@@ -130,14 +140,17 @@ const StepForm = ({
 
   return (
     <div className={classesMain.root}>
-      <form onSubmit={handleSubmit(onSubmitValidate)} >
+      <form
+        onSubmit={handleSubmit(onSubmitValidate)}
+        onKeyPress={handleKeyPress}
+      >
         {
           (steppersData.length > 1) &&
           <Stepper activeStep={handleActiveSteps(steps)}>
             {
               steppersData.map((item, index) => (
                 <Step
-                  key={item.label}
+                  key={index}
                   className={
                     clsx(classesStep.root, { [classesStep.active]: (index === steps) })
                   }
@@ -170,7 +183,7 @@ const StepForm = ({
               <Button
                 typeButton='outlinedAuxiliary'
                 icon='leftArrow'
-                onClick={(e) => handlePrev(e)}
+                onClick={handlePrev}
                 disabled={submitting}
               >
                 Back
@@ -178,13 +191,25 @@ const StepForm = ({
             }
           </BackButtons>
           <FirstNextButton>
-            <Button typeButton='outlinedSecondary' onClick={(e) => onCancel(e)}>Cancel</Button>
+            <Button
+              typeButton='outlinedSecondary'
+              onClick={handleCancel}
+            >Cancel</Button>
           </FirstNextButton>
           <SecondNextButton>
             {
               (steps === (steppersData.length - 1) || steppersData.length === 1)
-                ? <Button alingEnd type='submit' disabled={disabledConfirm} loading={submitting}>Confirm</Button>
-                : <Button alingEnd onClick={(e) => handleNext(e)} disabled={disabledNext}>Next</Button>
+                ? <Button
+                  alingEnd
+                  type='submit'
+                  disabled={disabledConfirm}
+                  loading={submitting}
+                >Confirm</Button>
+                : <Button
+                  alingEnd
+                  onClick={handleNext}
+                  disabled={disabledNext}
+                >Next</Button>
             }
           </SecondNextButton>
         </GridButtons>

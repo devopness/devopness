@@ -8,6 +8,7 @@ import { getColor } from 'app/helpers/theme'
 
 const useStyles = styles => makeStyles({
   root: {
+    backgroundColor: 'transparent',
     '&:hover': {
       backgroundColor: 'transparent',
     }
