@@ -201,7 +201,7 @@ const StepForm = ({
           </CancelButton>
           <NextAndConfirmButton>
             {
-              (steps === (steppersData.length - 1) || steppersData.length === 1)
+              ((steps + 1) === steppersData.length || steppersData.length === 1)
                 ? <Button alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
                 : <Button alingEnd onClick={handleNext} disabled={disabledNext} >Next</Button>
             }
