@@ -14,9 +14,9 @@ import {
   Stepper,
   StepLabel,
   BackButtons,
-  FirstNextButton,
-  SecondNextButton,
-  ControllStep,
+  CancelButton,
+  NextAndConfirmButton,
+  DisplayStep,
 
   useStylesMain,
   useStyleStepIconStyles,
@@ -45,6 +45,7 @@ const StepForm = ({
   disabledNext,
   disabledConfirm,
   submitting,
+  /** react hook form */
   triggerValidation,
   handleSubmit,
   error,
@@ -52,7 +53,7 @@ const StepForm = ({
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
-  // Step controls
+  /** Step controls */
   const [steps, setSteps] = useState(0)
   const [errors, setErrors] = useState(null)
 
@@ -75,14 +76,13 @@ const StepForm = ({
     }
   }
 
-  // Go to next step
   const handleNext = (event) => {
     event.preventDefault()
     const next = () => setSteps(steps + 1)
+
     validateController(next, steppersData[steps])
   }
 
-  // Go back to prev step
   const handlePrev = (event) => {
     event.preventDefault()
     setSteps(steps - 1)
@@ -93,39 +93,32 @@ const StepForm = ({
     onCancel()
   }
 
-  // Submit action
   const onSubmitValidate = (data) => {
     const submit = () => onSubmit(data)
 
     validateController(submit, steppersData[steps])
   }
 
-  // Enables and disables steps
-  const handleActiveSteps = (steps) => {
-    try {
-      if (steppersData.length > 6) {
-        throw new Error('This component has a limit of 6 steps')
-      }
-
-      return steps
-    } catch (error) {
-      return error
-    }
-  }
-
-  // Shows the component and buttons
-  const handleStepsBody = (stepCurr) => {
-    if (steppersData[stepCurr]) {
-      return steppersData
-        .map((step, index) => {
-          return (<ControllStep disabled={index !== stepCurr}>{step.component}</ControllStep>)
-        })
-    }
-  }
-
   const handleKeyPress = (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       handleNext(event)
+    }
+  }
+
+  const handleDisplaySteps = (stepCurrent) => {
+    if (steppersData[stepCurrent]) {
+      return steppersData
+        .map((step, index) => (<>
+          <DisplayStep disabled={index !== stepCurrent}>
+            {step.component}
+          </DisplayStep>
+        </>))
+    }
+  }
+
+  const handleDisplayAlert = (errors) => {
+    if (errors && errors?.message) {
+      return (<Alert type='error' alertDescription={errors?.message} />)
     }
   }
 
@@ -138,6 +131,12 @@ const StepForm = ({
     }
   }, [error, success])
 
+  useEffect(() => {
+    if (steppersData.length > 6) {
+      return new Error('This component has a limit of 6 steps.')
+    }
+  }, [])
+
   return (
     <div className={classesMain.root}>
       <form
@@ -146,7 +145,7 @@ const StepForm = ({
       >
         {
           (steppersData.length > 1) &&
-          <Stepper activeStep={handleActiveSteps(steps)}>
+          <Stepper activeStep={steps}>
             {
               steppersData.map((item, index) => (
                 <Step
@@ -155,13 +154,12 @@ const StepForm = ({
                     clsx(classesStep.root, { [classesStep.active]: (index === steps) })
                   }
                 >
-                  <StepLabel
-                    alternativeLabel
-                    StepIconComponent={StyleStepIcon}
-                  >
+                  <StepLabel alternativeLabel StepIconComponent={StyleStepIcon} >
                     <Typography
                       className={
-                        clsx(classesMain.labelContainer, { [classesMain.active]: (index === steps) })
+                        clsx(classesMain.labelContainer, {
+                          [classesMain.active]: (index === steps)
+                        })
                       }
                     >
                       {item.label}
@@ -172,10 +170,14 @@ const StepForm = ({
             }
           </Stepper>
         }
-        {/* general error alert */}
-        { errors && errors.message && <Alert type='error' alertDescription={errors.message} /> }
-        {/* Steps body */}
-        { handleStepsBody(steps, submitting) }
+
+        {/* general error alert area */}
+        { handleDisplayAlert(errors) }
+
+        {/* Steps body area */}
+        { handleDisplaySteps(steps) }
+
+        {/* Button area */}
         <GridButtons>
           <BackButtons>
             {
@@ -190,28 +192,16 @@ const StepForm = ({
               </Button>
             }
           </BackButtons>
-          <FirstNextButton>
-            <Button
-              typeButton='outlinedSecondary'
-              onClick={handleCancel}
-            >Cancel</Button>
-          </FirstNextButton>
-          <SecondNextButton>
+          <CancelButton>
+            <Button typeButton='outlinedSecondary' onClick={handleCancel}>Cancel</Button>
+          </CancelButton>
+          <NextAndConfirmButton>
             {
               (steps === (steppersData.length - 1) || steppersData.length === 1)
-                ? <Button
-                  alingEnd
-                  type='submit'
-                  disabled={disabledConfirm}
-                  loading={submitting}
-                >Confirm</Button>
-                : <Button
-                  alingEnd
-                  onClick={handleNext}
-                  disabled={disabledNext}
-                >Next</Button>
+                ? <Button alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
+                : <Button alingEnd onClick={handleNext} disabled={disabledNext} >Next</Button>
             }
-          </SecondNextButton>
+          </NextAndConfirmButton>
         </GridButtons>
       </form>
     </div>
@@ -220,23 +210,24 @@ const StepForm = ({
 
 StepForm.defaultProps = {
   steppersData: [],
-  onSubmit: () => { /** is a callback */ },
-  onCancel: () => { /** is a callback */ },
+  onSubmit: () => {},
+  onCancel: () => {},
   disabledNext: false,
   disabledConfirm: false,
   submitting: false,
-  triggerValidation: () => {}
 }
 
 StepForm.propTypes = {
-  steppersData: PropTypes.array,
-  onSubmit: PropTypes.func,
-  onCancel: PropTypes.func,
+  steppersData: PropTypes.array.required,
+  onSubmit: PropTypes.func.required,
+  onCancel: PropTypes.func.required,
+
   disabledNext: PropTypes.bool,
   disabledConfirm: PropTypes.bool,
   submitting: PropTypes.bool,
-  triggerValidation: PropTypes.func,
-  handleSubmit: PropTypes.func,
+
+  triggerValidation: PropTypes.any.required,
+  handleSubmit: PropTypes.any.required,
   error: PropTypes.any,
   success: PropTypes.any,
 }

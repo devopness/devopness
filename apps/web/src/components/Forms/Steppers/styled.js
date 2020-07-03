@@ -56,11 +56,11 @@ export const BackButtons = styled.div`
   grid-column: 1 / 2;
 `
 
-export const FirstNextButton = styled.div`
+export const CancelButton = styled.div`
   grid-column: 5 / 6;
 `
 
-export const SecondNextButton = styled.div`
+export const NextAndConfirmButton = styled.div`
   grid-column: 6 / 7;
 `
 
@@ -85,7 +85,7 @@ export const StepLabel = styled(StepLabelCore)`
   }
 `
 
-export const ControllStep = styled.div`
+export const DisplayStep = styled.div`
   display: ${({ disabled }) => disabled && 'none'};
   margin: 0;
   padding: 0;

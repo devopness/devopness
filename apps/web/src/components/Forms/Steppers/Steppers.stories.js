@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { withKnobs, text, button } from '@storybook/addon-knobs'
+import { withKnobs, text, button, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
 import Steppers from '.'
@@ -57,10 +57,14 @@ export const Default = () => {
       <Steppers
         steppersData={steppersData}
         onSubmit={onSubmit}
-        handleSubmit={handleSubmit}
-        submitting={loadingSubmit}
         onCancel={() => {}}
+
+        disabledNext={boolean('Disabled Next', false)}
+        disabledConfirm={boolean('Disabled Confirm', false)}
+        submitting={loadingSubmit}
+
         triggerValidation={triggerValidation}
+        handleSubmit={handleSubmit}
         error={null}
         success={null}
       />
