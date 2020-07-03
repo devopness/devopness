@@ -98,10 +98,14 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
           {...row.getRowProps()}
           hoverColor={hoverColor}
           selected={selected && selected.find(e => e === row.id)}
-          key={indexRow}
+          key={`row${indexRow}`}
         >
           {
-            row.cells.map((cell, indexTd) => <td key={indexTd} {...cell.getCellProps()}> {cell.render('Cell')} </td>)
+            row.cells.map((cell, indexTd) => (<>
+              <td key={`td${indexTd}`} {...cell.getCellProps()}>
+                {cell.render('Cell')}
+              </td>
+            </>))
           }
         </BodyRow>
       )

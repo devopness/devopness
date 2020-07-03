@@ -106,6 +106,7 @@ const NewCronJobs = () => {
     {
       label: 'Environment',
       component: <EnvironmentStep
+        setError={setError}
         setValue={setValue}
         register={register}
         control={control}

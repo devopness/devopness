@@ -25,7 +25,7 @@ import {
   ErrorMessage
 } from './styled'
 
-const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
+const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
   const [rows, setRows] = useState([])
   const [environment, setEnvironment] = useState(null)
@@ -98,6 +98,10 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
           .filter(environment => environment.servers.includes(server.id))
       }))
 
+      if ((environment && !servers.length)) {
+        setError('environment', 'empty', 'A environment must have at least one server checked.')
+      }
+
       setRows(servers)
       setLoadingTable(false)
     }
@@ -106,33 +110,45 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
   const handleCheckbox = (checkedId, stroke) => {
     clearError('servers')
 
-    const checkedIdServers = environment.servers?.includes(checkedId)
-      ? environment.servers?.filter(id => id !== checkedId)
-      : [...(environment.servers || []), checkedId]
+    const checkedIdServers = (() => {
+      if (checkedId !== null) {
+        return environment.servers?.includes(checkedId)
+          ? environment.servers?.filter(id => id !== checkedId)
+          : [...(environment.servers || []), checkedId]
+      } else {
+        return []
+      }
+    })()
 
-    const setValues = (newEnvironment, allChecked) => {
+    const setValues = (allChecked) => {
       setAllChecked(allChecked)
+
+      const newEnvironment = {
+        ...environment,
+        servers: allChecked ? rows.map(row => row.id) : checkedIdServers
+      }
+
       setEnvironment(newEnvironment)
       setValue('environment', newEnvironment)
     }
 
-    if (stroke || (checkedIdServers.length === rows.length)) {
-      let newEnvironment = {
-        ...environment,
-        servers: !allChecked ? rows.map(row => row.id) : []
-      }
-
-      setValues(newEnvironment, !allChecked)
+    if (stroke) {
+      setValues(!allChecked)
     } else {
-      let newEnvironment = {
-        ...environment,
-        servers: checkedIdServers
-      }
-
-      setValues(newEnvironment, false)
+      setValues((checkedIdServers.length === rows.length))
     }
 
     return checkedIdServers
+  }
+
+  const noServerCheckedError = (errors) => {
+    if (errors?.servers) {
+      if (rows.length) {
+        return <ErrorMessage error={errors?.servers} name='servers' />
+      } else {
+        setError('environment', 'empty', 'A environment must have at least one server checked.')
+      }
+    }
   }
 
   useEffect(() => {
@@ -176,22 +192,23 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     },
     {
       accessor: 'actions',
-      Header: data => (<Grid key={'gridHeader'} header>
-        <MaterialCheckbox
-          key={'checkboxHeader'}
-          control={control}
-          onChange={() => handleCheckbox(null, true)}
-          isChecked={allChecked}
-          stroke
-          error={errors?.servers}
-        />
-      </Grid>),
+      Header: data => (
+        <Grid key={'gridHeader'} header>
+          <MaterialCheckbox
+            id='header'
+            onClick={() => handleCheckbox(null, true)}
+            isChecked={allChecked}
+            error={errors?.servers}
+            disabled={!rows.length}
+            stroke
+          />
+        </Grid>
+      ),
       Cell: data => (
         <Grid key={data.row.index}>
           <MaterialCheckbox
-            key={data.row.original.id}
-            control={control}
-            onChange={() => handleCheckbox(data.row.original.id, false)}
+            id={data.row.original.id}
+            onClick={() => handleCheckbox(data.row.original.id, false)}
             isChecked={environment && environment.servers && environment.servers.includes(data.row.original.id)}
             error={errors?.servers}
           />
@@ -232,11 +249,13 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
       loading={loadingTable}
       emptyTableMessage={environment && `This Environment has no servers to be linked.`}
     />
-    {Boolean(errors?.servers) && <ErrorMessage error={errors?.servers} name='servers' />}
+
+    { noServerCheckedError(errors) }
   </>)
 }
 
 EnvironmentStep.propTypes = {
+  setError: PropTypes.any,
   setValue: PropTypes.any,
   control: PropTypes.any,
   errors: PropTypes.any,

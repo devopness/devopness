@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import PropTypes from 'prop-types'
 import clsx from 'clsx'
 import { makeStyles } from '@material-ui/core/styles'
@@ -9,15 +9,9 @@ import { getColor } from 'app/helpers/theme'
 const useStyles = styles => makeStyles({
   root: {
     backgroundColor: 'transparent',
-    '&:hover': {
-      backgroundColor: 'transparent',
-    }
   },
   checkedIcon: {
     color: styles.color,
-    '&:hover': {
-      backgroundColor: 'transparent',
-    }
   }
 })()
 
@@ -63,4 +57,4 @@ MaterialCheckbox.propTypes = {
   error: PropTypes.any
 }
 
-export default MaterialCheckbox
+export default memo(MaterialCheckbox)
