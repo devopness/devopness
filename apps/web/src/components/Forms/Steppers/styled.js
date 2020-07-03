@@ -115,8 +115,8 @@ export const useStyleStepIconStyles = makeStyles({
 
     fontFamily: 'Roboto',
     fontSize: 11,
-    width: 11,
-    height: 11,
+    width: 12,
+    height: 12,
     margin: 0,
     padding: 0,
     color: `${getColor('gray')}`,
