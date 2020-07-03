@@ -1,8 +1,9 @@
 import styled from 'styled-components'
 
 import CoreButton from 'app/components/core/Button'
+import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, getFont } from 'app/helpers/theme'
 
 export const Button = styled(CoreButton)`
   &&&{
@@ -68,4 +69,8 @@ export const Grid = styled.div`
   justify-content: flex-end;
   align-items: center;
   height: ${({ header }) => header ? '10px' : '100%'};
+`
+
+export const ErrorMessage = styled(ErrorMessageComponent)`
+  font-family: ${getFont('robotoDefault')}
 `

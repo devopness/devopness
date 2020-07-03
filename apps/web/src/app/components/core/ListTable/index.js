@@ -17,7 +17,11 @@ import {
   BodyRow
 } from './styled'
 
-const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selected, formsListTable }) => {
+const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selected, formsListTable, emptyTableMessage }) => {
+  const emptyTableDefaultMessage = `
+    You do not have any items created for this module.
+    To create use the Add button above.
+  `
   const {
     getTableProps,
     getTableBodyProps,
@@ -143,7 +147,9 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
         emptyData && !loading &&
           <EmptyTable formsListTable={formsListTable}>
             <PlaceholderSquare color={color} formsListTable={formsListTable} />
-            <EmptyTableText>You do not have any items created for this module. To create use the Add button above.</EmptyTableText>
+            <EmptyTableText>
+              { emptyTableMessage || emptyTableDefaultMessage }
+            </EmptyTableText>
           </EmptyTable>
       }
     </TableWrapper>
@@ -158,6 +164,7 @@ ListTable.defaultProps = {
   loading: false,
   selected: [],
   formsListTable: false,
+  emptyTableMessage: ''
 }
 
 ListTable.propTypes = {
@@ -169,6 +176,7 @@ ListTable.propTypes = {
   loading: PropTypes.bool,
   selected: PropTypes.array,
   formsListTable: PropTypes.bool,
+  emptyTableMessage: PropTypes.string
 }
 
 export default ListTable

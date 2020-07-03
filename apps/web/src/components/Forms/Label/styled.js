@@ -19,8 +19,8 @@ export const FlexBox = styled.div`
 
 export const QuestionIcon = styled(BsQuestionCircleFill)`
   fill: #ABB4C5;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   transition: fill 0.2s ease-out;
   cursor: pointer;
 

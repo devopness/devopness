@@ -31,7 +31,8 @@ const NewCronJobs = () => {
       pattern: null,
       run_as_user: null,
       environment: null,
-    }
+    },
+    mode: 'onBlur'
   })
 
   const { openedProject } = useProjects()
@@ -47,7 +48,7 @@ const NewCronJobs = () => {
     const { name, command, pattern, run_as_user, environment } = data
 
     if (!environment.servers.length) {
-      setError('servers', 'empty', 'This field is required.')
+      setError('servers', 'empty', 'You need to select a server!')
     } else {
       addCronJobs({
         name: name,
@@ -95,6 +96,7 @@ const NewCronJobs = () => {
     {
       label: 'Building',
       component: <BuildingStep
+        setValue={setValue}
         register={register}
         control={control}
         errors={errors}
@@ -117,7 +119,7 @@ const NewCronJobs = () => {
   ]
 
   return (
-    <Container>
+    <Container noTopMargin>
       <Steppers
         steppersData={steppers}
         onSubmit={onSubmit}

@@ -7,8 +7,7 @@ export const Container = styled.div`
   grid-column-gap: 30px;
   grid-row-gap: 30px;
 
-  border-top: 1px solid #E3E8F9;
-  margin-top: 42px;
+  margin-top: ${({ noTopMargin }) => noTopMargin ? '0px' : '42px'};
   padding-left: 30px;
   padding-right: 30px;
 `

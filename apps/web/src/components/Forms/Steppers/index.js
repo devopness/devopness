@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
+import difference from 'lodash/difference'
 
 import clsx from 'clsx'
 import Step from '@material-ui/core/Step'
@@ -55,10 +56,21 @@ const StepForm = ({
   const [steps, setSteps] = useState(0)
   const [errors, setErrors] = useState(null)
 
+  const clearAllErrors = (fieldsRequired) => {
+    if (fieldsRequired && errors?.errors) {
+      const fieldsErrors = Object.keys(errors?.errors)
+
+      if (!(difference(fieldsErrors, fieldsRequired).length)) {
+        setErrors(null)
+      }
+    }
+  }
+
   const validateController = async (action, stepData) => {
     const isValid = await triggerValidation(stepData.fieldsRequired)
 
     if (isValid) {
+      clearAllErrors(stepData.fieldsRequired)
       action()
     }
   }
@@ -108,7 +120,7 @@ const StepForm = ({
   }
 
   useEffect(() => {
-    if (error !== null) {
+    if (error?.message) {
       setSteps(0)
       setErrors(error)
     } else if (success !== null) {
@@ -147,7 +159,7 @@ const StepForm = ({
             }
           </Stepper>
         }
-        {/* Errors Alert */}
+        {/* general error alert */}
         { errors && errors.message && <Alert type='error' alertDescription={errors.message} /> }
         {/* Steps body */}
         { handleStepsBody(steps, submitting) }
@@ -158,7 +170,7 @@ const StepForm = ({
               <Button
                 typeButton='outlinedAuxiliary'
                 icon='leftArrow'
-                onClick={handlePrev}
+                onClick={(e) => handlePrev(e)}
                 disabled={submitting}
               >
                 Back
@@ -166,13 +178,13 @@ const StepForm = ({
             }
           </BackButtons>
           <FirstNextButton>
-            <Button typeButton='outlinedSecondary' onClick={onCancel}>Cancel</Button>
+            <Button typeButton='outlinedSecondary' onClick={(e) => onCancel(e)}>Cancel</Button>
           </FirstNextButton>
           <SecondNextButton>
             {
               (steps === (steppersData.length - 1) || steppersData.length === 1)
                 ? <Button alingEnd type='submit' disabled={disabledConfirm} loading={submitting}>Confirm</Button>
-                : <Button alingEnd onClick={handleNext} disabled={disabledNext}>Next</Button>
+                : <Button alingEnd onClick={(e) => handleNext(e)} disabled={disabledNext}>Next</Button>
             }
           </SecondNextButton>
         </GridButtons>

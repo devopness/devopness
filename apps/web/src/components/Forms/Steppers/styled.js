@@ -148,7 +148,7 @@ export const useStylesStep = makeStyles((theme) => ({
     paddingTop: 6,
     paddingBottom: 8,
     paddingLeft: 15,
-    paddingRight: 15
+    paddingRight: 15,
   },
   active: {
     borderTop: '1px solid #786EFD',

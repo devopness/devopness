@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
 
@@ -10,6 +10,7 @@ import {
 } from '../../../components/Forms'
 
 const BuildingStep = ({
+  setValue,
   register,
   control,
   errors,
@@ -42,6 +43,12 @@ const BuildingStep = ({
     }
   ]
 
+  useEffect(() => {
+    if (userOptions) {
+      setValue('run_as_user', userOptions[0])
+    }
+  }, [userOptions])
+
   return (<>
     <Text
       title='Schedule Tasks to automate your routine'
@@ -72,7 +79,17 @@ const BuildingStep = ({
 
     {
       userOptions && (<>
-        <Label value='Run as' />
+        <Label
+          value='Run as'
+          help
+          helpValue={`
+          We recommend running your Cron jobs
+          under a system user account that has
+          only the required privileges for the task.
+          Using root for a Cron job should be very
+          rare and avoided whenever possible.
+          `}
+        />
         <Controller
           as={<Select />}
           name='run_as_user'
@@ -113,13 +130,12 @@ const BuildingStep = ({
 }
 
 BuildingStep.defaultProps = {
-  register: () => {},
-  control: () => {},
   errors: null,
   userOptions: [],
 }
 
 BuildingStep.propTypes = {
+  setValue: PropTypes.func,
   register: PropTypes.func,
   control: PropTypes.func,
   errors: PropTypes.any,

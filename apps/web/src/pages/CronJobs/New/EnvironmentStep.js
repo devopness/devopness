@@ -21,7 +21,8 @@ import {
   BoxList,
   BoxItem,
   CircleText,
-  Grid
+  Grid,
+  ErrorMessage
 } from './styled'
 
 const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
@@ -40,29 +41,38 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     environments
   } = useEnvironments()
 
-  const setTooltipInTextTable = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
+  const setTooltipInTextTable = value => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
 
-  const setCustomTooltip = items => (<Tooltip
-    styles={{
-      backgroundColor: getColor('environment'),
-      color: getColor('white')
-    }}
-    disabled={!items.value.length}
-    title={setCustomItemList(items.value)}
-  >
-    <CircleText>{items.value.length}</CircleText>
-  </Tooltip>)
+  const setCustomTooltip = items => (<>
+    <Tooltip
+      styles={{
+        backgroundColor: getColor('environment'),
+        color: getColor('white')
+      }}
+      disabled={!items.value.length}
+      title={setCustomItemList(items.value)}
+    >
+      <CircleText>{items.value.length}</CircleText>
+    </Tooltip>
+  </>)
 
-  const setCustomItemList = items => (<BoxList>
-    {
-      items.map(item => (<BoxItem>{item.label}</BoxItem>))
-    }
-  </BoxList>)
+  const setCustomItemList = items => (<>
+    <BoxList>
+      { items.map(item => (<BoxItem>{item.label}</BoxItem>)) }
+    </BoxList>
+  </>)
 
   const handleChangeOption = option => {
+    setAllChecked(false)
+    setEnvironment(null)
+
     setEnvironment(option)
     fetchEnvironmentsById(option.value)
     setLoadingTable(true)
+
+    clearError('servers')
   }
 
   const handleTableRows = (listData, environmentSelected) => {
@@ -220,11 +230,13 @@ const EnvironmentStep = ({ setValue, control, errors, clearError }) => {
     <ListTable
       columns={columns}
       data={rows}
-      color='#786efd'
+      color={errors?.servers ? getColor('failed50') : '#786efd'}
       hoverColor='#f8f9ff'
       formsListTable
       loading={loadingTable}
+      emptyTableMessage={environment && `This Environment has no servers to be linked.`}
     />
+    {Boolean(errors?.servers) && <ErrorMessage error={errors?.servers} name='servers' />}
   </>)
 }
 
