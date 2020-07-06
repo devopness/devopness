@@ -40,7 +40,8 @@ export const Wrapper = styled.div`
   align-items: center;
 
   width: 100%;
-  min-height: 126px;
+  padding-top: 42px;
+  padding-bottom: 20px;
 `
 
 export const WrapperContent = styled.div`

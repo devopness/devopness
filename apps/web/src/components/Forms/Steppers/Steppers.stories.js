@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
+import { useForm } from 'react-hook-form'
 
-import { withKnobs, text, button } from '@storybook/addon-knobs'
+import { withKnobs, text, button, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
 import Steppers from '.'
@@ -17,6 +18,11 @@ export const Default = () => {
     { label: 'Step', component: (<></>) },
     { label: 'Very large label', component: (<></>) }
   ])
+
+  const {
+    handleSubmit,
+    triggerValidation
+  } = useForm()
 
   const addStep = (label) => {
     if (steppersData.length < 6) {
@@ -51,7 +57,16 @@ export const Default = () => {
       <Steppers
         steppersData={steppersData}
         onSubmit={onSubmit}
-        loadingSubmit={loadingSubmit}
+        onCancel={() => {}}
+
+        disabledNext={boolean('Disabled Next', false)}
+        disabledConfirm={boolean('Disabled Confirm', false)}
+        submitting={loadingSubmit}
+
+        triggerValidation={triggerValidation}
+        handleSubmit={handleSubmit}
+        error={null}
+        success={null}
       />
     </Container>
   )

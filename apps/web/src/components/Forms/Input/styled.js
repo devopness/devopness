@@ -1,7 +1,5 @@
 import styled from 'styled-components'
 
-import ErrorMessageComponent from 'app/components/core/ErrorMessage'
-
 import {
   getColor,
   getPropsBackground,
@@ -36,9 +34,4 @@ export const InputText = styled.input`
     font-size: 13px;
     color: ${({ hasError }) => !hasError ? getPropsBackground('gray') : '#9198A5'};
   }
-`
-
-export const ErrorMessage = styled(ErrorMessageComponent)`
-  position: absolute;
-  bottom: -20px;
 `

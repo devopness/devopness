@@ -195,6 +195,7 @@ export const EmptyResults = () => (
     buttons
     color={text('Color', '#786efd')}
     hoverColor={text('Hover Color', '#f8f9ff')}
+    emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
   />
 )
 
@@ -356,6 +357,7 @@ export const MinimumTableEmptyResults = () => {
         buttons
         color={text('Color', '#786efd')}
         hoverColor={text('Hover Color', '#f8f9ff')}
+        emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
       />
     </Container>
   )

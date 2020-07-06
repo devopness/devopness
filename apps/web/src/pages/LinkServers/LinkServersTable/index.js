@@ -123,9 +123,9 @@ const LinkServersTable = () => {
     }
   }
 
-  const handleTableServers = (projectServers, environment, environments) => {
-    if (projectServers && environment && environments) {
-      const linkedServersID = environment.servers.map(server => (server.id))
+  const handleTableServers = (projectServers, openedEnvironmentData, environments) => {
+    if (projectServers && openedEnvironmentData && environments) {
+      const linkedServersID = openedEnvironmentData.servers.map(server => (server.id))
 
       const tableServers = projectServers.map((server) => {
         return ({

@@ -44,7 +44,7 @@ export const Button = styled.button`
 
 export const GridButtons = styled.div`
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: auto 1fr 1fr 1fr auto auto;
   grid-column-gap: 30px;
 `
 
@@ -56,11 +56,11 @@ export const BackButtons = styled.div`
   grid-column: 1 / 2;
 `
 
-export const FirstNextButton = styled.div`
+export const CancelButton = styled.div`
   grid-column: 5 / 6;
 `
 
-export const SecondNextButton = styled.div`
+export const NextAndConfirmButton = styled.div`
   grid-column: 6 / 7;
 `
 
@@ -83,6 +83,12 @@ export const StepLabel = styled(StepLabelCore)`
   .MuiStepLabel-label.MuiStepLabel-alternativeLabel {
     margin-top: 5px;
   }
+`
+
+export const DisplayStep = styled.div`
+  display: ${({ disabled }) => disabled && 'none'};
+  margin: 0;
+  padding: 0;
 `
 
 export const useStylesMain = makeStyles((theme) => ({
@@ -109,8 +115,8 @@ export const useStyleStepIconStyles = makeStyles({
 
     fontFamily: 'Roboto',
     fontSize: 11,
-    width: 11,
-    height: 11,
+    width: 12,
+    height: 12,
     margin: 0,
     padding: 0,
     color: `${getColor('gray')}`,
@@ -142,7 +148,7 @@ export const useStylesStep = makeStyles((theme) => ({
     paddingTop: 6,
     paddingBottom: 8,
     paddingLeft: 15,
-    paddingRight: 15
+    paddingRight: 15,
   },
   active: {
     borderTop: '1px solid #786EFD',
