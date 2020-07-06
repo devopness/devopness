@@ -1,5 +1,5 @@
 import React from 'react'
-import { withKnobs, text } from '@storybook/addon-knobs'
+import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -13,6 +13,7 @@ export default {
 
 export const Default = () => (
   <Container
+    noTopMargin={boolean('borderless at the top', false)}
     styles={{
       bgWrapperContent: text('Background Color', getColor('server')),
       height: text('Background Height', '200'),

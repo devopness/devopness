@@ -67,6 +67,7 @@ const getTypeSize = (typeSize) => {
 
 export const WrapperButtons = styled.div`
   display: flex;
+  justify-content: ${({ alingEnd }) => alingEnd && 'flex-end'};
   align-items: center;
 
   width: 100%;
@@ -80,7 +81,6 @@ export const BaseButton = styled.button`
 
   cursor: pointer;
   outline: none;
-  z-index: 5;
   border: 1px;
   border-radius: 25px;
   font-family: ${getFont('robotoDefault')};

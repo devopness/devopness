@@ -17,8 +17,8 @@ export {
 // Setup redux hook
 export const useCronJobs = () => {
   const state = useSelector(state => state.cronJobs) // select duck from store
-  const { projectId } = useParams()
   const { cronJobs } = state
+  const { projectId } = useParams()
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch

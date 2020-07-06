@@ -17,6 +17,7 @@ export const ReactSelect = styled(Select)`
     overflow: hidden;
     padding: 0 9px;
     cursor: pointer;
+    font-size: 13px;
 
     /* Adapt the colors based on primary prop */
     color: ${getPropsColor()};
@@ -51,7 +52,8 @@ export const ReactSelect = styled(Select)`
       color: ${getColor('white')};
     }
     &--is-focused {
-      opacity: 0.6;
+      background-color: rgba(120, 110, 253, 0.6);
+      color: ${getColor('white')};
     }
   }
 
@@ -70,19 +72,20 @@ export const ReactSelect = styled(Select)`
   }
 `
 
-export const Label = styled.label`
-  color: ${getColor('darkGray')};
-  padding: 10px 0;
-  font-size: 13px;
-  color: ${getColor('secondary')};
-  font-family: ${getFont('robotoDefault')};
-`
-
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
   font-family: ${getFont('robotoDefault')};
   text-align: left;
+  font-size: 16px;
+  position: relative;
+  ${removeBlueMark}
+`
+
+export const Label = styled.label`
+  color: ${getPropsColor('secondary')};
+  padding: 14px 0 10px;
+  font-size: 13px;
 `
 
 export const OptionSelected = styled.div`
@@ -92,9 +95,8 @@ export const OptionSelected = styled.div`
 
   color: ${getColor('darkGray')};
 `
-export const OptionSelectedLabel = styled.span`
 
-`
+export const OptionSelectedLabel = styled.span``
 
 export const OptionValue = styled.div`
   display: flex;

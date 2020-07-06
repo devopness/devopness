@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import PropTypes from 'prop-types'
 import clsx from 'clsx'
 import { makeStyles } from '@material-ui/core/styles'
@@ -8,21 +8,18 @@ import { getColor } from 'app/helpers/theme'
 
 const useStyles = styles => makeStyles({
   root: {
-    '&:hover': {
-      backgroundColor: 'transparent',
-    }
+    backgroundColor: 'transparent',
   },
   checkedIcon: {
     color: styles.color,
-    '&:hover': {
-      backgroundColor: 'transparent',
-    }
   }
 })()
 
-const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size }) => {
+const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size, error, ...restProps }) => {
   const styles = {
-    color: disabled ? getColor('lightPrimary') : getColor('primary'),
+    color: disabled
+      ? getColor('lightPrimary')
+      : getColor(!error ? 'primary' : 'failed50')
   }
 
   const classes = useStyles(styles)
@@ -38,6 +35,7 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size }) => {
       onChange={onClick}
       indeterminate={stroke && isChecked}
       disabled={disabled}
+      {...restProps}
     />
   )
 }
@@ -56,6 +54,7 @@ MaterialCheckbox.propTypes = {
   stroke: PropTypes.bool,
   disabled: PropTypes.bool,
   size: PropTypes.oneOf(['small', 'medium']),
+  error: PropTypes.any
 }
 
-export default MaterialCheckbox
+export default memo(MaterialCheckbox)

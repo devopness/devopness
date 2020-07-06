@@ -137,13 +137,13 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/cron-jobs/$',
+      regex: '/projects/[0-9]+/cronjobs/$',
       menu: {
         titles: ['All Cron Jobs'],
         buttons: [
           {
-            label: 'Create',
-            onClick: () => navigate('new/'),
+            label: 'ADD CRON JOB',
+            onClick: () => navigate('add/'),
             backgroundColor: getColor('cronJob'),
             borderColor: getColor('cronJob')
           }
@@ -151,9 +151,9 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/[0-9]+/cron-jobs/new/$',
+      regex: '/projects/[0-9]+/cronjobs/add/$',
       menu: {
-        titles: ['New Cron Jobs'],
+        titles: ['Setup'],
         buttons: []
       },
     },

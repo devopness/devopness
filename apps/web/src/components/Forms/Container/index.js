@@ -6,17 +6,23 @@ import {
   WrapperContent,
 } from './styled'
 
-const ContainerComponent = ({ children, ...restProps }) => (<React.Fragment>
-  <Container {...restProps}>
+const ContainerComponent = ({ children, noTopMargin, ...restProps }) => (<React.Fragment>
+  <Container noTopMargin={noTopMargin} >
     <WrapperContent {...restProps}>
       {children}
     </WrapperContent>
   </Container>
 </React.Fragment>)
 
+ContainerComponent.defaultProps = {
+  styles: {},
+  noTopMargin: false,
+}
+
 ContainerComponent.propTypes = {
   children: PropTypes.any,
-  styles: PropTypes.object
+  styles: PropTypes.object,
+  noTopMargin: PropTypes.bool,
 }
 
 export default ContainerComponent

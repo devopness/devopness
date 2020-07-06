@@ -65,7 +65,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject.ssh_keys && setSSHKeys(openedProject.ssh_keys)
           openedProject.applications && setApplications(openedProject.applications)
           openedProject.daemons && setDaemons(openedProject.daemons)
-          openedProject.cronJobs && setCronJobs(openedProject.cronJobs)
+          openedProject.cron_jobs && setCronJobs(openedProject.cron_jobs)
           openedProject.environments && setEnvironments(openedProject.environments)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
