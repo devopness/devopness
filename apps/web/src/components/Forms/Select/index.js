@@ -79,6 +79,15 @@ const Select = ({ className, error, options, placeholder, ...restProps }) => {
     })
   }
 
+  const customTheme = theme => ({
+    ...theme,
+    colors: {
+      ...theme.colors,
+      primary50: '#786efdcc',
+      primary: '#786efdcc',
+    },
+  })
+
   const componentConfiguration = {
     Option,
     SingleValue,
@@ -94,6 +103,7 @@ const Select = ({ className, error, options, placeholder, ...restProps }) => {
         classNamePrefix='devopness'
         className={className}
         styles={customStyles}
+        theme={customTheme}
         options={options}
         placeholder={placeholder}
         components={componentConfiguration}
