@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
+import {
+  useForm,
+  FormContext,
+  useFormContext
+} from 'react-hook-form'
 
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useProjects } from 'app/redux/projects'
@@ -15,16 +19,7 @@ const NewCronJobs = () => {
   const [userOptions, setUserOptions] = useState([])
   const [submitting, setSubmitting] = useState(false)
 
-  const {
-    setValue,
-    setError,
-    clearError,
-    register,
-    triggerValidation,
-    handleSubmit,
-    errors,
-    control,
-  } = useForm({
+  const useFormMethods = useForm({
     defaultValues: {
       name: null,
       command: null,
@@ -48,7 +43,7 @@ const NewCronJobs = () => {
     const { name, command, pattern, run_as_user, environment } = data
 
     if (!environment.servers.length) {
-      setError('servers', 'empty', 'You need to select a server!')
+      useFormMethods.setError('servers', 'empty', 'You need to select a server!')
     } else {
       addCronJobs({
         name: name,
@@ -75,7 +70,7 @@ const NewCronJobs = () => {
     }))
   }
 
-  useFormError(error, setError, resetCronJobsError)
+  useFormError(error, useFormMethods.setError, resetCronJobsError)
 
   useEffect(() => {
     if (openedProject && openedProject.os_users) {
@@ -95,10 +90,7 @@ const NewCronJobs = () => {
     {
       label: 'Building',
       component: <BuildingStep
-        setValue={setValue}
-        register={register}
-        control={control}
-        errors={errors}
+        useFormContext={useFormContext}
         userOptions={userOptions}
       />,
       fieldsRequired: ['name', 'command', 'pattern', 'run_as_user']
@@ -106,12 +98,7 @@ const NewCronJobs = () => {
     {
       label: 'Environment',
       component: <EnvironmentStep
-        setError={setError}
-        setValue={setValue}
-        register={register}
-        control={control}
-        errors={errors}
-        clearError={clearError}
+        useFormContext={useFormContext}
         userOptions={userOptions}
       />,
       fieldsRequired: ['environment']
@@ -120,16 +107,17 @@ const NewCronJobs = () => {
 
   return (
     <Container noTopMargin>
-      <Steppers
-        steppersData={steppers}
-        onSubmit={onSubmit}
-        onCancel={() => onCancel()}
-        submitting={submitting}
-        triggerValidation={triggerValidation}
-        handleSubmit={handleSubmit}
-        error={error}
-        success={success}
-      />
+      <FormContext {...useFormMethods}>
+        <Steppers
+          useFormMethods={useFormMethods}
+          steppersData={steppers}
+          onSubmit={onSubmit}
+          onCancel={() => onCancel()}
+          submitting={submitting}
+          error={error}
+          success={success}
+        />
+      </FormContext>
     </Container>
   )
 }

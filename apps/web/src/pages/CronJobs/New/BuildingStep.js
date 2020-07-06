@@ -9,13 +9,14 @@ import {
   Label
 } from '../../../components/Forms'
 
-const BuildingStep = ({
-  setValue,
-  register,
-  control,
-  errors,
-  userOptions
-}) => {
+const BuildingStep = ({ useFormContext, userOptions }) => {
+  const {
+    setValue,
+    register,
+    control,
+    errors,
+  } = useFormContext()
+
   const frequencyOptions = [
     {
       label: 'Every Minute',
@@ -44,7 +45,7 @@ const BuildingStep = ({
   ]
 
   useEffect(() => {
-    if (userOptions) {
+    if (userOptions && userOptions.length > 0) {
       setValue('run_as_user', userOptions[0])
     }
   }, [userOptions])
@@ -134,11 +135,8 @@ const BuildingStep = ({
 }
 
 BuildingStep.propTypes = {
-  setValue: PropTypes.any,
-  register: PropTypes.any,
-  control: PropTypes.any,
-  errors: PropTypes.any,
-  userOptions: PropTypes.array,
+  useFormContext: PropTypes.any.required,
+  userOptions: PropTypes.array.required,
 }
 
 export default BuildingStep

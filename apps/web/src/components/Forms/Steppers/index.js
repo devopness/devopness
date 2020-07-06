@@ -45,9 +45,7 @@ const StepForm = ({
   disabledNext,
   disabledConfirm,
   submitting,
-  /** react hook form */
-  triggerValidation,
-  handleSubmit,
+  useFormMethods,
   error,
   success,
 }) => {
@@ -56,6 +54,8 @@ const StepForm = ({
   /** Step controls */
   const [steps, setSteps] = useState(0)
   const [errors, setErrors] = useState(null)
+
+  const { triggerValidation, handleSubmit } = useFormMethods
 
   const clearAllErrors = (fieldsRequired) => {
     if (fieldsRequired && errors?.errors) {
@@ -222,6 +222,7 @@ StepForm.defaultProps = {
 }
 
 StepForm.propTypes = {
+  useFormMethods: PropTypes.any.required,
   steppersData: PropTypes.array.required,
   onSubmit: PropTypes.func.required,
   onCancel: PropTypes.func.required,
@@ -230,8 +231,6 @@ StepForm.propTypes = {
   disabledConfirm: PropTypes.bool,
   submitting: PropTypes.bool,
 
-  triggerValidation: PropTypes.any.required,
-  handleSubmit: PropTypes.any.required,
   error: PropTypes.any,
   success: PropTypes.any,
 }

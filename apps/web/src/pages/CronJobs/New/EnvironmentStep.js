@@ -25,12 +25,20 @@ import {
   ErrorMessage
 } from './styled'
 
-const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) => {
+const EnvironmentStep = ({ useFormContext }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
   const [rows, setRows] = useState([])
   const [environment, setEnvironment] = useState(null)
   const [allChecked, setAllChecked] = useState(false)
   const [loadingTable, setLoadingTable] = useState(false)
+
+  const {
+    setValue,
+    control,
+    errors,
+    clearError,
+    triggerValidation
+  } = useFormContext()
 
   const { openedProject } = useProjects()
 
@@ -60,6 +68,11 @@ const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) =>
   const setCustomItemList = items => (<BoxList>
     { items.map((item, index) => (<BoxItem key={index}>{item.label}</BoxItem>)) }
   </BoxList>)
+
+  const verifyValidationEnvironment = async () => {
+    const isValid = await triggerValidation('environment')
+    return isValid
+  }
 
   const handleChangeOption = option => {
     setAllChecked(false)
@@ -97,10 +110,6 @@ const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) =>
           }))
           .filter(environment => environment.servers.includes(server.id))
       }))
-
-      if ((environment && !servers.length)) {
-        setError('environment', 'empty', 'A environment must have at least one server checked.')
-      }
 
       setRows(servers)
       setLoadingTable(false)
@@ -142,12 +151,8 @@ const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) =>
   }
 
   const noServerCheckedError = (errors) => {
-    if (errors?.servers) {
-      if (rows.length) {
-        return <ErrorMessage error={errors?.servers} name='servers' />
-      } else {
-        setError('environment', 'empty', 'A environment must have at least one server checked.')
-      }
+    if (errors?.servers && rows.length) {
+      return <ErrorMessage error={errors?.servers} name='servers' />
     }
   }
 
@@ -174,6 +179,12 @@ const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) =>
       setSelectEnvironments(selectEnvironment)
     }
   }, [openedProject.environments])
+
+  useEffect(() => {
+    if (environment) {
+      verifyValidationEnvironment()
+    }
+  }, [rows])
 
   useEffect(() => {
     fetchEnvironmentsByProjectId()
@@ -235,8 +246,23 @@ const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) =>
         return selected
       }}
 
-      error={errors?.environment}
-      rules={{ required: true }}
+      error={(() => {
+        if ((errors?.environment?.type && errors?.environment?.type === 'servers')) {
+          return {
+            ...errors?.environment,
+            message: 'A environment must have at least one server checked.',
+          }
+        } else if (errors?.environment) {
+          return errors?.environment
+        }
+      })()}
+
+      rules={{
+        required: true,
+        validate: {
+          servers: _ => (rows.length > 0)
+        }
+      }}
       control={control}
     />
 
@@ -250,16 +276,12 @@ const EnvironmentStep = ({ setError, setValue, control, errors, clearError }) =>
       emptyTableMessage={environment && `This Environment has no servers to be linked.`}
     />
 
-    { noServerCheckedError(errors) }
+    { errors && noServerCheckedError(errors) }
   </>)
 }
 
 EnvironmentStep.propTypes = {
-  setError: PropTypes.any,
-  setValue: PropTypes.any,
-  control: PropTypes.any,
-  errors: PropTypes.any,
-  clearError: PropTypes.any,
+  useFormContext: PropTypes.any.required,
 }
 
 export default EnvironmentStep
