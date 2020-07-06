@@ -4,6 +4,7 @@ import { navigate } from '@reach/router'
 import { useCronJobs } from 'app/redux/cron-jobs'
 
 import Button from '../../../components/Buttons'
+import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 import Tooltip from 'app/components/core/Tooltip'
 
@@ -23,7 +24,7 @@ const CronJobsSummary = () => {
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: data => setTooltipOfText(data.value)
+      Cell: data => <FirstCell color={getColor('cronJob')} icon={'alarmOn'} value={setTooltipOfText(data.value)} />
     },
     {
       accessor: 'command',
