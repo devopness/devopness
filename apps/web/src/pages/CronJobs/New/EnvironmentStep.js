@@ -281,7 +281,7 @@ const EnvironmentStep = ({ useFormContext }) => {
 }
 
 EnvironmentStep.propTypes = {
-  useFormContext: PropTypes.any.required,
+  useFormContext: PropTypes.any,
 }
 
 export default EnvironmentStep

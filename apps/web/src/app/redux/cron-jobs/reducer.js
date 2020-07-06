@@ -5,7 +5,7 @@
 import * as actions from './constants'
 
 export const initialState = {
-  cron_jobs: {
+  cronJobs: {
     data: [],
     error: null,
     success: null,
@@ -19,16 +19,16 @@ export default (state = initialState, action) => {
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID:
     case actions.DELETE_CRON_JOBS:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           loading: true,
         }
       }
 
     case actions.SET_CRON_JOBS:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           data: action.payload
         }
       }
@@ -37,8 +37,8 @@ export default (state = initialState, action) => {
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR:
     case actions.DELETE_CRON_JOBS_ERROR:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           error: action.payload,
           loading: false,
         }
@@ -46,8 +46,8 @@ export default (state = initialState, action) => {
 
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_DONE:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           data: action.payload,
           loading: false,
         }
@@ -55,9 +55,9 @@ export default (state = initialState, action) => {
 
     case actions.DELETE_CRON_JOBS_DONE:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
-          data: state.cron_jobs.data
+        cronJobs: {
+          ...state.cronJobs,
+          data: state.cronJobs.data
             .filter(cronJob => cronJob.id !== action.payload),
           loading: false,
           success: 'Cron successfully deleted'
@@ -66,8 +66,8 @@ export default (state = initialState, action) => {
 
     case actions.ADD_CRON_JOBS_DONE:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           loading: false,
           success: 'Adding new cron job, please wait',
         }
@@ -75,16 +75,16 @@ export default (state = initialState, action) => {
 
     case actions.RESET_CRON_JOBS_ERROR:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           error: null,
         }
       }
 
     case actions.RESET_CRON_JOBS_SUCCESS:
       return {
-        cron_jobs: {
-          ...state.cron_jobs,
+        cronJobs: {
+          ...state.cronJobs,
           success: null,
         }
       }

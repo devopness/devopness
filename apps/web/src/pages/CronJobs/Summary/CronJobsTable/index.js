@@ -23,8 +23,8 @@ const CronJobsTable = () => {
   const [isOpen, setDialogOpen] = useState(false)
   const [item, setDeleteItem] = useState({})
 
-  const { cron_jobs: { data }, deleteCronJobs, fetchCronJobsByProjectId } = useCronJobs()
-  const cronJobsData = useActionsReconciliation(data, 'cron_jobs')
+  const { cronJobs: { data }, deleteCronJobs, fetchCronJobsByProjectId } = useCronJobs()
+  const cronJobsData = useActionsReconciliation(data, 'cronJobs')
 
   const handleDialogOpen = (id) => {
     const cronJob = data.find(cronJob => cronJob.id === id)

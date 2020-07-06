@@ -34,10 +34,10 @@ const NewCronJobs = () => {
   const {
     addCronJobs,
     resetCronJobsError,
-    cron_jobs
+    cronJobs
   } = useCronJobs()
 
-  const { error, success } = cron_jobs
+  const { error, success } = cronJobs
 
   const onSubmit = (data) => {
     const { name, command, pattern, run_as_user, environment } = data

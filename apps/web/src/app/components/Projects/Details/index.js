@@ -26,7 +26,7 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
-  const { cron_jobs } = useCronJobs()
+  const { cronJobs } = useCronJobs()
   const { servers, setServers } = useServers()
   const { environments } = useEnvironments()
   const { network } = useNetwork()
@@ -131,7 +131,7 @@ const ProjectSummary = () => {
       label: 'Cron Jobs',
       pathRight: `cronjobs/`,
       pathLeft: `cronjobs/add/`,
-      counterTypes: getCounter(cron_jobs, 'Cron Jobs')
+      counterTypes: getCounter(cronJobs, 'Cron Jobs')
     },
     {
       type: 'Daemons',

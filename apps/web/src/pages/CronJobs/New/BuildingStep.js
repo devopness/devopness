@@ -135,8 +135,8 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
 }
 
 BuildingStep.propTypes = {
-  useFormContext: PropTypes.any.required,
-  userOptions: PropTypes.array.required,
+  useFormContext: PropTypes.any,
+  userOptions: PropTypes.array,
 }
 
 export default BuildingStep
