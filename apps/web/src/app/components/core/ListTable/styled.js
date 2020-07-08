@@ -170,7 +170,7 @@ const CellIcon = styled.div`
 
 const FirstCellWrapper = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 `
 
 const CellValue = styled.div`
