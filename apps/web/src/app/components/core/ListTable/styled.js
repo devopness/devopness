@@ -47,7 +47,6 @@ const BaseTable = styled.table`
 
     &:last-child {
       padding-right: 0;
-      min-width: ${props => props.buttons ? '200px' : 'auto'};
     }
   }
 

@@ -33,8 +33,8 @@ const Button = ({
 
   return (
     <BaseButton
-      typeSize={typeSize}
-      typeButton={typeButton}
+      typeSize={typeSize} /** typeSize: default, medium */
+      typeButton={typeButton} /** typeButton: default(primary), borderless, outlinedSecondary, outlinedAuxiliary) */
       custom={{
         color: color,
         backgroundColor: backgroundColor,
