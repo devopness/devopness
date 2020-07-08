@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 export const DivChildren = styled.div`
   width: 100%;
-  display: inline-block;
+  display: block;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -10,7 +10,7 @@ export const DivChildren = styled.div`
 
 export const SpanChildren = styled.span`
   width: 100%;
-  display: inline-block;
+  display: block;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
