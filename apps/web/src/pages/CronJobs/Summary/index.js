@@ -18,13 +18,17 @@ const CronJobsSummary = () => {
 
   const cronJobsData = loadingData ? [] : cronJobs.data
 
-  const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
+  const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints simpleText>{value}</Tooltip>)
 
   const columns = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: data => <FirstCell color={getColor('cronJob')} icon={'alarmOn'} value={setTooltipOfText(data.value)} />
+      Cell: data => <FirstCell
+        color={getColor('cronJob')}
+        icon={'alarmOn'}
+        value={setTooltipOfText(data.value)}
+      />
     },
     {
       accessor: 'command',
@@ -88,7 +92,7 @@ const CronJobsSummary = () => {
         loading={loadingData}
         color={getColor('cronJob')}
         hoverColor={getColor('lightCronJob')}
-        buttons
+        // buttons
       />
     </>
   )
