@@ -82,9 +82,7 @@ const CronJobsSummary = () => {
   }
 
   useEffect(() => {
-    if (cronJobs && cronJobs.data && cronJobs.data.length > 0) {
-      setLoadingData(false)
-    }
+    setLoadingData(false)
   }, [cronJobs.data])
 
   useEffect(() => {
