@@ -92,7 +92,6 @@ const CronJobsSummary = () => {
         loading={loadingData}
         color={getColor('cronJob')}
         hoverColor={getColor('lightCronJob')}
-        // buttons
       />
     </>
   )
