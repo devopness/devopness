@@ -5,7 +5,6 @@ import { makeStyles } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
 import {
-  DivChildren,
   SpanChildren,
   Wrapper
 } from './styled'
@@ -32,13 +31,13 @@ const TooltipComponent = ({ children, styles, disabled, simpleText, onlyWithElli
       placement='bottom-start'
       {...restProps}
     >
-      <Wrapper>
-        {
-          simpleText
-            ? <SpanChildren ref={textElementRef} >{children}</SpanChildren>
-            : <DivChildren ref={textElementRef} >{children}</DivChildren>
-        }
-      </Wrapper>
+      {
+        simpleText
+          ? <Wrapper>
+            <SpanChildren ref={textElementRef} >{children}</SpanChildren>
+          </Wrapper>
+          : <SpanChildren ref={textElementRef} >{children}</SpanChildren>
+      }
     </Tooltip>
   )
 }
