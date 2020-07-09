@@ -1,0 +1,96 @@
+import React from 'react'
+
+import { withKnobs, radios } from '@storybook/addon-knobs'
+
+import styled from 'styled-components'
+
+import Container from '../Container'
+import Illustration from '.'
+
+import logoPNG from 'assets/images/logo.png'
+import repoConnect from 'assets/images/repo-connect.png'
+import logoDevopnessAlfa from 'assets/images/logo_devopness_alfa.png'
+
+import tetrisGif from 'assets/images/loader.gif'
+import launchGif from 'assets/images/launch.gif'
+import tetrisLoader from 'assets/images/tetris-loader.gif'
+
+import ubuntuSVG from 'assets/images/ubuntu_dvpn.svg'
+import imagePlaceholderSVG from 'assets/images/upload_logo_512px-01.svg'
+import wolfSVG from 'assets/images/wolf_avatar.svg'
+
+export default {
+  title: 'Forms/Illustration',
+  component: Illustration,
+  decorators: [withKnobs],
+}
+
+const Img = styled.img`
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  height: auto;
+`
+
+export const Default = () => {
+  const optionsImages = {
+    image1: logoPNG,
+    image2: repoConnect,
+    image3: logoDevopnessAlfa
+  }
+
+  const imageSelected = radios('Images:', optionsImages, optionsImages.image1)
+
+  return (
+    <Container>
+      <Illustration>
+        <Img src={imageSelected} />
+      </Illustration>
+    </Container>
+  )
+}
+
+export const Gifs = () => {
+  const optionsImages = {
+    image1: tetrisGif,
+    image2: launchGif,
+    image3: tetrisLoader
+  }
+
+  const imageSelected = radios('Images:', optionsImages, optionsImages.image1)
+
+  return (
+    <Container>
+      <Illustration>
+        <Img src={imageSelected} />
+      </Illustration>
+    </Container>
+  )
+}
+
+const ImageSVG = styled.div`
+  background :${props => `url(${props.imagePath})`};
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+  height: 84px;
+  width: 84px;
+`
+
+export const SVG = () => {
+  const optionsImages = {
+    image1: ubuntuSVG,
+    image2: imagePlaceholderSVG,
+    image3: wolfSVG
+  }
+
+  const imageSelected = radios('Images:', optionsImages, optionsImages.image1)
+
+  return (
+    <Container>
+      <Illustration>
+        <ImageSVG imagePath={imageSelected} />
+      </Illustration>
+    </Container>
+  )
+}
