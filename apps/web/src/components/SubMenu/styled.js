@@ -2,6 +2,8 @@ import styled from 'styled-components'
 import CoreText from 'app/components/core/Text'
 import { getColor } from 'app/helpers/theme'
 
+import ButtonComponent from '../../components/Buttons'
+
 export const Container = styled.div`
   display: grid;
   grid-template-columns: auto auto auto;
@@ -43,4 +45,12 @@ export const Buttons = styled.div`
   display: flex;
   justify-content: flex-end;
   align-items: center;
+`
+
+export const Button = styled(ButtonComponent)`
+    margin-right: 15px;
+
+    &:last-child {
+    margin-right: 0px;
+  }
 `

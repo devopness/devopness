@@ -20,6 +20,7 @@ const Button = ({
   borderColor,
   icon,
   loading,
+  ...restProps
 }) => {
   const handleLoadingAndIcons = () => {
     if (loading) {
@@ -42,6 +43,7 @@ const Button = ({
       }}
       disabled={disabled}
       onClick={onClick}
+      {...restProps}
     >
       { (loading || icon) && handleLoadingAndIcons() }
       { children }

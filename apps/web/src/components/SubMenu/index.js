@@ -3,13 +3,13 @@ import {
   Container,
   Titles,
   Title,
-  Buttons
+  Buttons,
+  Button
 } from './styled'
 import Popover from './Popover'
 import PropTypes from 'prop-types'
 
 import { useUI } from 'app/redux/ui'
-import Button from '../../components/Buttons'
 
 const SubMenu = ({ menu, storybook }) => {
   const {
@@ -54,6 +54,7 @@ const SubMenu = ({ menu, storybook }) => {
 
                 return (
                   <Button
+                    noMargin
                     typeSize={'medium'}
                     typeButton={typeButton}
                     onClick={onClick}
