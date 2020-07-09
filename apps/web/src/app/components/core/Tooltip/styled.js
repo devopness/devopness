@@ -1,20 +1,15 @@
 import styled from 'styled-components'
 
-export const DivChildren = styled.div`
-  display: inline-block;
+export const SpanChildren = styled.span`
   max-width: 100%;
-  min-width: 0px;
+  min-height: 15px;
+  display: inline-block;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 `
 
-export const SpanChildren = styled.span`
-  display: inline-block;
+export const Wrapper = styled.div`
   max-width: 100%;
   min-width: 0px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  line-height: 2;
 `

@@ -17,7 +17,7 @@ const Node = ({ node, total, index, link, stroke }) => {
     navigate(link)
   }
 
-  const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints simpleText>{value}</Tooltip>)
+  const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints >{value}</Tooltip>)
 
   return (
     <Container

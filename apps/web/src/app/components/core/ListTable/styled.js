@@ -3,22 +3,13 @@ import { getColor } from 'app/helpers/theme'
 
 const stroke = getColor('stroke')
 
-const getMaxWidth = (size) => {
-  switch (size) {
-    case 2: return '400px'
-    case 3: return '300px'
-    case 4: return '200px'
-    case 5: return '150px'
-    default: return '100px'
-  }
-}
-
 const TableWrapper = styled.div`
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   background-color: white;
   padding-top: 42px;
+  padding-bottom: 42px;
 `
 
 const BaseTable = styled.table`
@@ -56,7 +47,6 @@ const BaseTable = styled.table`
 
     &:last-child {
       padding-right: 0;
-      min-width: ${props => props.buttons ? '200px' : 'auto'};
     }
   }
 
@@ -65,7 +55,7 @@ const BaseTable = styled.table`
       padding: 0 15px;
       height: 42px;
       border-bottom: 1px solid ${stroke};
-      max-width: ${props => getMaxWidth(props.columns)};
+      max-width: ${props => (100 / props.columns)}vmax;
 
       &:first-child {
         padding-left: 0;
@@ -168,8 +158,8 @@ const BodyRow = styled.tr`
 `
 
 const CellIcon = styled.div`
-  width: 20px;
-  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
   border-radius: 5px;
   display: flex;
   justify-content: center;
@@ -180,11 +170,12 @@ const CellIcon = styled.div`
 
 const FirstCellWrapper = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 `
 
 const CellValue = styled.div`
   padding-left: 10px;
+  overflow: hidden;
 `
 
 const EmptyTable = styled.div`

@@ -5,6 +5,10 @@ export default {
     devopnessApi.projects.cronjobs.listProjectCronJobs(projectId),
     ...others
   ),
+  fetchCronJobsById: (cronJobId, ...others) => handleApiResponse(
+    devopnessApi.cronjobs.getCronJob(cronJobId),
+    ...others
+  ),
   addCronJobs: (projectId, cronJobCreate, ...others) => handleApiResponse(
     devopnessApi.projects.cronjobs.addCronJobToProject(projectId, cronJobCreate),
     ...others

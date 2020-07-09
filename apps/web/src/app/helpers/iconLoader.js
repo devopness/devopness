@@ -10,7 +10,13 @@ import {
 import { GoKey } from 'react-icons/go'
 import { IoLogoBitbucket } from 'react-icons/io'
 import { AiOutlineGitlab } from 'react-icons/ai'
-import { MdKeyboardArrowLeft, MdCheckCircle, MdError, MdWarning } from 'react-icons/md'
+import {
+  MdKeyboardArrowLeft,
+  MdCheckCircle,
+  MdError,
+  MdWarning,
+  MdAlarmOn
+} from 'react-icons/md'
 
 const iconLoader = (icon, fontSize) => {
   switch (icon) {
@@ -27,6 +33,7 @@ const iconLoader = (icon, fontSize) => {
     case 'error': return <MdError fontSize={fontSize} />
     case 'warning': return <MdWarning fontSize={fontSize} />
     case 'success': return <MdCheckCircle fontSize={fontSize} />
+    case 'alarmOn': return <MdAlarmOn fontSize={fontSize} />
   }
 }
 

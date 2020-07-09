@@ -99,9 +99,9 @@ const Router = () => {
                     <ProjectsWrapper path='/' components={Environments.Summary} />
                     <ProjectsWrapper path='new' components={Environments.New} />
                     <BaseWrapper path=':environmentId'>
+                      <ProjectsWrapper path='/' components={Environments.Details} />
                       <ProjectsWrapper path='edit' components={Environments.Edit} />
                       <ProjectsWrapper path='/link-servers/' components={LinkServers.Summary} />
-                      <ProjectsWrapper path='details' components={Environments.Details} />
                     </BaseWrapper>
                     <Page404 default />
                   </BaseWrapper>
@@ -116,6 +116,9 @@ const Router = () => {
                   <BaseWrapper path='cronjobs'>
                     <ProjectsWrapper path='/' components={CronJobs.Summary} />
                     <ProjectsWrapper path='add' components={CronJobs.New} />
+                    <BaseWrapper path=':cronJobId'>
+                      <ProjectsWrapper path='/' components={CronJobs.Details} />
+                    </BaseWrapper>
                     <Page404 default />
                   </BaseWrapper>
 
