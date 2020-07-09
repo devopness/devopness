@@ -1,4 +1,7 @@
 import React from 'react'
+import { GoKey } from 'react-icons/go'
+import { IoLogoBitbucket } from 'react-icons/io'
+import { AiOutlineGitlab } from 'react-icons/ai'
 import {
   FaAws,
   FaDigitalOcean,
@@ -7,9 +10,6 @@ import {
   FaGithub,
   FaCog
 } from 'react-icons/fa'
-import { GoKey } from 'react-icons/go'
-import { IoLogoBitbucket } from 'react-icons/io'
-import { AiOutlineGitlab } from 'react-icons/ai'
 import {
   MdKeyboardArrowLeft,
   MdCheckCircle,
@@ -18,23 +18,29 @@ import {
   MdAlarmOn
 } from 'react-icons/md'
 
-const iconLoader = (icon, fontSize) => {
-  switch (icon) {
-    case 'aws': return <FaAws fontSize={fontSize} />
-    case 'digitalOcean': return <FaDigitalOcean fontSize={fontSize} />
-    case 'key': return <GoKey fontSize={fontSize} />
-    case 'selfHosted': return <FaServer fontSize={fontSize} />
-    case 'sortIcon': return <FaSort fontSize={fontSize} />
-    case 'gitHub': return <FaGithub fontSize={fontSize} />
-    case 'gitlab': return <AiOutlineGitlab fontSize={fontSize} />
-    case 'bitbucket': return <IoLogoBitbucket fontSize={fontSize} />
-    case 'leftArrow': return <MdKeyboardArrowLeft fontSize={fontSize} />
-    case 'config': return <FaCog fontSize={fontSize} />
-    case 'error': return <MdError fontSize={fontSize} />
-    case 'warning': return <MdWarning fontSize={fontSize} />
-    case 'success': return <MdCheckCircle fontSize={fontSize} />
-    case 'alarmOn': return <MdAlarmOn fontSize={fontSize} />
-  }
+export const iconList = [
+  { icon: 'aws', component: FaAws },
+  { icon: 'digitalOcean', component: FaDigitalOcean },
+  { icon: 'key', component: GoKey },
+  { icon: 'selfHosted', component: FaServer },
+  { icon: 'sortIcon', component: FaSort },
+  { icon: 'gitHub', component: FaGithub },
+  { icon: 'gitlab', component: AiOutlineGitlab },
+  { icon: 'bitbucket', component: IoLogoBitbucket },
+  { icon: 'leftArrow', component: MdKeyboardArrowLeft },
+  { icon: 'config', component: FaCog },
+  { icon: 'error', component: MdError },
+  { icon: 'warning', component: MdWarning },
+  { icon: 'success', component: MdCheckCircle },
+  { icon: 'alarmOn', component: MdAlarmOn }
+]
+
+const iconLoader = (iconName, fontSize) => {
+  const [Icon] = iconList
+    .filter(({ icon }) => (icon === iconName))
+    .map(({ component }) => (component))
+
+  return Icon ? <Icon fontSize={fontSize} /> : <></>
 }
 
 export default iconLoader

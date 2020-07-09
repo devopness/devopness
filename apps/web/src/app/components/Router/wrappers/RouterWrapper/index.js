@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 
-import Submenu from 'app/components/core/SubMenu'
+import Submenu from '../../../../../components/SubMenu'
 import BreadCrumb from 'app/components/core/BreadCrumb'
 import PropTypes from 'prop-types'
 import { Link } from '@reach/router'
