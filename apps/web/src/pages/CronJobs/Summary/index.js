@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
 
 import { useCronJobs } from 'app/redux/cron-jobs'
@@ -13,10 +13,10 @@ import { getColor } from 'app/helpers/theme'
 import { ActionsContainer } from './styled'
 
 const CronJobsSummary = () => {
-  const [loadingData, setLoadingData] = useState(true)
   const { cronJobs, fetchCronJobsByProjectId } = useCronJobs()
 
-  const cronJobsData = loadingData ? [] : cronJobs.data
+  const loadedData = (cronJobs && cronJobs.data && cronJobs.data.length > 0) || false
+  const cronJobsData = loadedData ? cronJobs.data : []
 
   const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints simpleText>{value}</Tooltip>)
 
@@ -82,12 +82,7 @@ const CronJobsSummary = () => {
   }
 
   useEffect(() => {
-    setLoadingData(false)
-  }, [cronJobs.data])
-
-  useEffect(() => {
     fetchCronJobsByProjectId()
-    setLoadingData(true)
   }, [])
 
   return (
@@ -95,7 +90,7 @@ const CronJobsSummary = () => {
       <ListTable
         columns={columns}
         data={cronJobsData}
-        loading={loadingData}
+        loading={!loadedData}
         color={getColor('cronJob')}
         hoverColor={getColor('lightCronJob')}
         buttons

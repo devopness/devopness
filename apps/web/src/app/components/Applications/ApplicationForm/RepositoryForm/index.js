@@ -65,9 +65,11 @@ const ConnectSourceForm = ({ data }) => {
 
   const onConfirm = (data, event) => {
     event.preventDefault()
-    data.hasOwnProperty('id')
-      ? updateApp(data)
-      : createApp(data)
+    if (applicationId) {
+      updateApp(data)
+    } else {
+      createApp(data)
+    }
   }
 
   useEffect(() => {

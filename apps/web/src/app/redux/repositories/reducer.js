@@ -4,8 +4,6 @@
  */
 import * as actions from './constants'
 
-import last from 'lodash/last'
-
 export const initialState = {
   repositories: {
     data: [],
@@ -81,13 +79,8 @@ export default (state = initialState, action) => {
       }
 
     case actions.SELECT_REPOSITORY:
-      const selectedRepository = last(
-        state.repositories.data
-          .filter(repo => {
-            const filteredRepo = repo.name === action.payload
-            return filteredRepo
-          }
-          ))
+      const [selectedRepository] = state.repositories.data
+        .filter(repo => repo.full_name === action.payload)
 
       return {
         ...state,
