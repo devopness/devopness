@@ -35,7 +35,7 @@ const FrameworkCell = styled.div`
 
 const buttons = (
   <Grid>
-    <Button typeSize={'medium'} typeButton='outlinedSecondary'>details</Button>
+    <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
     <Button typeSize={'medium'}>deploy</Button>
   </Grid>
 )

@@ -191,16 +191,9 @@ const breadCrumbs = () => {
             if (location.pathname.includes('environments')) {
               breadCrumbsList.push({
                 label: 'Environments',
-                link: `/projects/${openedProject.id}/environments/`,
+                link: `/projects/${openedProject?.id}/environments/`,
                 icon: 'aws'
               })
-
-              if (location.pathname.includes('new')) {
-                breadCrumbsList.push({
-                  label: 'Environments setup',
-                  link: `/projects/${openedProject.id}/environments/new`,
-                })
-              }
 
               if (location.pathname.match('environments/[0-9]+/')) {
                 if (openedEnvironment.data) {
@@ -227,6 +220,7 @@ const breadCrumbs = () => {
           }
         }
       }
+
       setPathList(breadCrumbsList)
     }, 200)
     return () => { clearTimeout(debouncer) }

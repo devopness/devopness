@@ -35,7 +35,7 @@ export const Default = () => {
 
   const typeSize = radios('Size', optionsSize, typeSizeDefault)
 
-  const typeButtonDefault = ''
+  const buttonTypeDefault = ''
   const optionsTypeSize = {
     'Default': '',
     'Outlined Secondary': 'outlinedSecondary',
@@ -43,7 +43,7 @@ export const Default = () => {
     'Border Less': 'borderless',
   }
 
-  const typeButton = radios('Type Button', optionsTypeSize, typeButtonDefault)
+  const buttonType = radios('Type Button', optionsTypeSize, buttonTypeDefault)
 
   const defaultValue = ''
   const optionsIconOrLoading = {
@@ -54,7 +54,7 @@ export const Default = () => {
 
   const iconOrLoading = radios('Add icon or loading', optionsIconOrLoading, defaultValue)
 
-  const enableCustomization = typeButton.length === 0
+  const enableCustomization = buttonType.length === 0
 
   const color = enableCustomization && text('Color', getColor('white'))
   const backgroundColor = enableCustomization && text('Background color', getColor('primary'))
@@ -66,7 +66,7 @@ export const Default = () => {
         <Grid container justify='center' className={classes.root}>
           <Button
             typeSize={typeSize}
-            typeButton={typeButton}
+            buttonType={buttonType}
             disabled={isDisabled}
             onClick={action('clicked')}
             icon={iconOrLoading === 'icon' && 'leftArrow'}
@@ -94,7 +94,7 @@ export const OutlinedSecondary = () => {
       <Grid item xs={6}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            typeButton='outlinedSecondary'
+            buttonType='outlinedSecondary'
             disabled={isDisabled}
             onClick={action('clicked')}
           >
@@ -103,7 +103,7 @@ export const OutlinedSecondary = () => {
         </Grid>
         <Grid container justify='center' className={classes.root}>
           <Button
-            typeButton='outlinedSecondary'
+            buttonType='outlinedSecondary'
             typeSize='medium'
             disabled={isDisabled}
             onClick={action('clicked')}
@@ -126,7 +126,7 @@ export const OutlinedAuxiliary = () => {
       <Grid item xs={6}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            typeButton='outlinedAuxiliary'
+            buttonType='outlinedAuxiliary'
             disabled={isDisabled}
             onClick={action('clicked')}
           >
@@ -135,7 +135,7 @@ export const OutlinedAuxiliary = () => {
         </Grid>
         <Grid container justify='center' className={classes.root}>
           <Button
-            typeButton='outlinedAuxiliary'
+            buttonType='outlinedAuxiliary'
             typeSize='medium'
             disabled={isDisabled}
             onClick={action('clicked')}
@@ -158,7 +158,7 @@ export const BorderLess = () => {
       <Grid item xs={6}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            typeButton='borderless'
+            buttonType='borderless'
             disabled={isDisabled}
             onClick={action('clicked')}
           >
@@ -168,7 +168,7 @@ export const BorderLess = () => {
         <Grid container justify='center' className={classes.root}>
           <Button
             typeSize='medium'
-            typeButton='borderless'
+            buttonType='borderless'
             disabled={isDisabled}
             onClick={action('clicked')}
           >

@@ -97,7 +97,7 @@ const ProjectSummary = () => {
       type: 'Env',
       label: 'Environments',
       pathRight: `environments/`,
-      pathLeft: `environments/new/`,
+      pathLeft: `environments/add/`,
       counterTypes: getCountOfEnvironments(environments)
     },
     {

@@ -2,8 +2,8 @@ import styled from 'styled-components'
 
 import { getColor, getFont } from 'app/helpers/theme'
 
-const backgroundColor = (typeButton, custom) => {
-  switch (typeButton) {
+const backgroundColor = (buttonType, custom) => {
+  switch (buttonType) {
     case 'borderless':
       return 'transparent'
     case 'outlinedSecondary':
@@ -14,8 +14,8 @@ const backgroundColor = (typeButton, custom) => {
   }
 }
 
-const getTextColor = (typeButton, custom) => {
-  switch (typeButton) {
+const getTextColor = (buttonType, custom) => {
+  switch (buttonType) {
     case 'borderless':
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
@@ -25,8 +25,8 @@ const getTextColor = (typeButton, custom) => {
   }
 }
 
-const getBorderStyle = (typeButton) => {
-  switch (typeButton) {
+const getBorderStyle = (buttonType) => {
+  switch (buttonType) {
     case 'borderless':
       return 'none'
     default:
@@ -34,8 +34,8 @@ const getBorderStyle = (typeButton) => {
   }
 }
 
-const getBorderColor = (typeButton, custom) => {
-  switch (typeButton) {
+const getBorderColor = (buttonType, custom) => {
+  switch (buttonType) {
     case 'borderless':
       return ''
     case 'outlinedSecondary':
@@ -81,10 +81,10 @@ export const BaseButton = styled.button`
   margin: 0 15px;
 
   border-width: ${({ typeSize }) => getBorderWidth(typeSize)};
-  border-style: ${({ typeButton }) => getBorderStyle(typeButton)};
-  border-color: ${({ typeButton, custom }) => getBorderColor(typeButton, custom)};
-  color: ${({ typeButton, custom }) => getTextColor(typeButton, custom)};
-  background-color: ${({ typeButton, custom }) => backgroundColor(typeButton, custom)};
+  border-style: ${({ buttonType }) => getBorderStyle(buttonType)};
+  border-color: ${({ buttonType, custom }) => getBorderColor(buttonType, custom)};
+  color: ${({ buttonType, custom }) => getTextColor(buttonType, custom)};
+  background-color: ${({ buttonType, custom }) => backgroundColor(buttonType, custom)};
   height: ${({ typeSize }) => getTypeSize(typeSize)};
 
   transition: filter 0.3s;
