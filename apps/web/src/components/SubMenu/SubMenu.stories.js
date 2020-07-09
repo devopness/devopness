@@ -46,8 +46,8 @@ export const Default = () => {
     },
     {
       onClick: () => {},
-      icon: 'key',
-      label: 'SSH',
+      icon: 'lockHttps',
+      label: 'SSL',
       typeButton: 'outlinedAuxiliary'
     },
     {

@@ -17,7 +17,8 @@ import {
   MdWarning,
   MdAlarmOn,
   MdDelete,
-  MdBorderColor
+  MdBorderColor,
+  MdHttps
 } from 'react-icons/md'
 
 export const iconList = [
@@ -37,6 +38,7 @@ export const iconList = [
   { icon: 'alarmOn', component: MdAlarmOn },
   { icon: 'delete', component: MdDelete },
   { icon: 'editLine', component: MdBorderColor },
+  { icon: 'lockHttps', component: MdHttps },
 ]
 
 const iconLoader = (iconName, fontSize) => {
