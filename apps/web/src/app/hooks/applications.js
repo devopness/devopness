@@ -22,13 +22,12 @@ export const useApplicationsHook = () => {
       'name': data.name,
       'framework': framework,
       'programming_language': language,
-      'project_id': openedProject?.id,
       'public_directory': data?.publicDirectory,
       'root_directory': data?.root_directory,
       'source_provider_id': openedProvider?.id,
       'repository': openedRepository?.data?.full_name,
-      'entrypoint': data?.entrypoint,
       'deployment_settings': deploymentSettings,
+      'entrypoint': data?.entrypoint,
     }
 
     addApplication(newApplicationData)

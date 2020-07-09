@@ -11,7 +11,9 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
   const { openedProvider } = useProviders()
   const repositoriesOptions = repositories?.data?.map((repository) => ({ value: repository, label: repository.full_name }))
 
-  const onRepositoryChange = (newRepository) => selectRepository(newRepository?.full_name)
+  const onRepositoryChange = (newRepository) => {
+    selectRepository(newRepository?.full_name)
+  }
 
   useEffect(() => {
     resetOpenedRepository()
