@@ -4,7 +4,7 @@ import { getColor } from 'app/helpers/theme'
 
 export const Container = styled.div`
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto auto auto;
   align-items: center;
 
   width: 100%;
@@ -37,7 +37,7 @@ export const Title = styled(CoreText)`
 `
 
 export const Buttons = styled.div`
-  grid-column: 2 / 3;
+  grid-column: 3 / 4;
 
   height: 42px;
   display: flex;

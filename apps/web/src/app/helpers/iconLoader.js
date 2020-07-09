@@ -8,7 +8,8 @@ import {
   FaServer,
   FaSort,
   FaGithub,
-  FaCog
+  FaCog,
+  FaLock
 } from 'react-icons/fa'
 import {
   MdKeyboardArrowLeft,
@@ -17,8 +18,7 @@ import {
   MdWarning,
   MdAlarmOn,
   MdDelete,
-  MdBorderColor,
-  MdHttps
+  MdEdit,
 } from 'react-icons/md'
 
 export const iconList = [
@@ -37,8 +37,8 @@ export const iconList = [
   { icon: 'success', component: MdCheckCircle },
   { icon: 'alarmOn', component: MdAlarmOn },
   { icon: 'delete', component: MdDelete },
-  { icon: 'editLine', component: MdBorderColor },
-  { icon: 'lockHttps', component: MdHttps },
+  { icon: 'edit', component: MdEdit },
+  { icon: 'lock', component: FaLock },
 ]
 
 const iconLoader = (iconName, fontSize) => {

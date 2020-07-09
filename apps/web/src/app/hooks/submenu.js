@@ -255,7 +255,9 @@ export const useSubmenu = () => {
             label: 'Edit App',
             color: getColor('black'),
             icon: 'config',
-            onClick: (event) => { setAnchorEditApp(event.currentTarget) },
+            onClick: (event) => {
+              setAnchorEditApp(event.currentTarget)
+            },
             typeButton: 'borderless'
           },
           {

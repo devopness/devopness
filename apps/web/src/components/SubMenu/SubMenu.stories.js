@@ -40,13 +40,13 @@ export const Default = () => {
     },
     {
       color: '#9198A5',
-      icon: 'editLine',
+      icon: 'edit',
       label: 'EDIT',
       typeButton: 'outlinedAuxiliary',
     },
     {
       onClick: () => {},
-      icon: 'lockHttps',
+      icon: 'lock',
       label: 'SSL',
       typeButton: 'outlinedAuxiliary'
     },
