@@ -59,16 +59,11 @@ const SingleValue = (props) => (
 
 const Select = ({ className, error, options, placeholder, ...restProps }) => {
   const customStyles = {
-    control: (base) => ({
-      ...base,
-      boxShadow: 'none'
-    }),
     menuList: (provided, state) => ({
       ...provided,
       paddingTop: 0,
       paddingBottom: 0,
       fontSize: '13px',
-      maxHeight: 120,
     }),
     placeholder: (provided, state) => ({
       ...provided,

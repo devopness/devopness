@@ -13,7 +13,7 @@ const Button = ({
   children,
   onClick,
   typeSize,
-  typeButton,
+  buttonType,
   disabled,
   color,
   backgroundColor,
@@ -35,7 +35,7 @@ const Button = ({
   return (
     <BaseButton
       typeSize={typeSize} /** typeSize: default, medium */
-      typeButton={typeButton} /** typeButton: default(primary), borderless, outlinedSecondary, outlinedAuxiliary) */
+      buttonType={buttonType} /** buttonType: default(primary), borderless, outlinedSecondary, outlinedAuxiliary) */
       custom={{
         color: color,
         backgroundColor: backgroundColor,
@@ -56,7 +56,7 @@ Button.defaultProps = {
   loading: false,
   loadingColor: '',
   typeSize: '',
-  typeButton: '',
+  buttonType: '',
   color: '',
   backgroundColor: '',
   borderColor: '',
@@ -69,7 +69,7 @@ Button.propTypes = {
   loading: PropTypes.bool,
   icon: PropTypes.string,
   typeSize: PropTypes.string,
-  typeButton: PropTypes.string,
+  buttonType: PropTypes.string,
   color: PropTypes.string,
   backgroundColor: PropTypes.string,
   borderColor: PropTypes.string,

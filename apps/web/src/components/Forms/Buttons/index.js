@@ -14,7 +14,7 @@ const Button = ({
   children,
   onClick,
   typeSize,
-  typeButton,
+  buttonType,
   disabled,
   color,
   backgroundColor,
@@ -37,7 +37,7 @@ const Button = ({
     <WrapperButtons {...restProps}>
       <BaseButton
         typeSize={typeSize}
-        typeButton={typeButton}
+        buttonType={buttonType}
         custom={{
           color: color,
           backgroundColor: backgroundColor,
@@ -59,7 +59,7 @@ Button.defaultProps = {
   loading: false,
   loadingColor: '',
   typeSize: '',
-  typeButton: '',
+  buttonType: '',
   color: '',
   backgroundColor: '',
   borderColor: '',
@@ -72,7 +72,7 @@ Button.propTypes = {
   loading: PropTypes.bool,
   icon: PropTypes.string,
   typeSize: PropTypes.string,
-  typeButton: PropTypes.string,
+  buttonType: PropTypes.string,
   color: PropTypes.string,
   backgroundColor: PropTypes.string,
   borderColor: PropTypes.string,

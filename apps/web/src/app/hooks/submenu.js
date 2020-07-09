@@ -57,7 +57,7 @@ export const useSubmenu = () => {
           {
             label: 'Edit Project',
             icon: 'config',
-            typeButton: 'borderless',
+            buttonType: 'borderless',
             onClick: () => navigate('edit/'),
             color: getColor('black')
           }
@@ -77,8 +77,8 @@ export const useSubmenu = () => {
         titles: ['View all'],
         buttons: [
           {
-            label: 'New Environment',
-            onClick: () => navigate('new/'),
+            label: 'ADD ENVIRONMENT',
+            onClick: () => navigate('add/'),
             backgroundColor: getColor('environment'),
             borderColor: getColor('environment')
           }
@@ -93,9 +93,9 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/environments/new/$',
+      regex: '/projects/[0-9]+/environments/add/$',
       menu: {
-        titles: ['New environment'],
+        titles: ['Setup'],
         buttons: []
       }
     },
@@ -255,10 +255,8 @@ export const useSubmenu = () => {
             label: 'Edit App',
             color: getColor('black'),
             icon: 'config',
-            onClick: (event) => {
-              setAnchorEditApp(event.currentTarget)
-            },
-            typeButton: 'borderless'
+            onClick: (event) => { setAnchorEditApp(event.currentTarget) },
+            buttonType: 'borderless'
           },
           {
             label: 'Deploy',

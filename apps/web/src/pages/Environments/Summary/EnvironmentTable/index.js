@@ -91,7 +91,7 @@ const EnvironmentTable = () => {
       <ActionsContainer key={row.id} >
         <Button
           typeSize={'medium'}
-          typeButton='outlinedSecondary'
+          buttonType='outlinedSecondary'
           onClick={() => navigate(`${row.original.id}/`)}
         >
           Details

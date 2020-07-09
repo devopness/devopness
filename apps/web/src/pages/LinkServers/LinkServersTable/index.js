@@ -270,8 +270,8 @@ const LinkServersTable = () => {
       />
       <ButtonsContainer>
         <Button
-          typeButton='outlinedSecondary'
-          disabled={!hasChange || createLoading}
+          buttonType='outlinedSecondary'
+          disabled={createLoading}
           onClick={handleCancel}
         >CANCEL</Button>
         <Button
