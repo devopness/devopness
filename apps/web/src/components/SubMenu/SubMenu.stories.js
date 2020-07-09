@@ -5,7 +5,7 @@ import styled from 'styled-components'
 import { withKnobs, text, button, select, boolean, radios } from '@storybook/addon-knobs'
 import { action } from '@storybook/addon-actions'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor, getFont } from 'app/helpers/theme'
 import { generateStore } from 'app/redux/store'
 import { iconList } from 'app/helpers/iconLoader'
 import Button from '../../components/Buttons'
@@ -25,6 +25,9 @@ const Wrapper = styled.div`
 
 const WrapperContent = styled.div`
   margin-top: 140px;
+  display: flex;
+  align-items: center;
+  font-family: ${getFont('robotoMontserrat')}
 `
 
 export const Default = () => {
@@ -92,6 +95,7 @@ export const Default = () => {
       <Wrapper>
         <SubMenu menu={menu} storybook />
         <WrapperContent>
+          <strong>Button preview: </strong>
           <Button
             typeSize={'medium'}
 
