@@ -2,30 +2,29 @@ import React, { useEffect, useState } from 'react'
 
 import { useForm, Controller } from 'react-hook-form'
 import { navigate } from '@reach/router'
-import { getColor } from 'app/helpers/theme'
 
 import { useFormError } from 'app/hooks/useFormError'
 
 import { useEnvironments } from 'app/redux/environments'
 import { useProjects } from 'app/redux/projects'
 
-import Select from 'app/components/core/SelectHook'
 import {
+  Label,
   Input,
-  Label
+  Select,
+  Text,
+  Container,
+  Button
 } from '../../../components/Forms'
-import FormLayout from 'app/components/core/FormLayout'
 
 import {
-  Header,
-  SubText,
-  ControlContainer,
-  Button,
-  BubbleLoaders,
+  GridButtons,
+  BackButton,
+  ConfirmButton,
 } from './styled'
 
 const NewEnvironment = (props) => {
-  const [createLoading, setCreateLoading] = useState(false)
+  const [loading, setLoading] = useState(false)
   const { openedProject } = useProjects()
   const {
     register,
@@ -64,12 +63,13 @@ const NewEnvironment = (props) => {
   ]
 
   const onSubmit = (data) => {
-    const { name, type } = data
+    const { type, name } = data
+
     addEnvironment({
-      'name': name,
       'type': type.value,
+      'name': name,
     })
-    setCreateLoading(true)
+    setLoading(true)
   }
 
   const onCancel = (event) => {
@@ -82,23 +82,35 @@ const NewEnvironment = (props) => {
       navigate(`/projects/${openedProject.id}/environments/`)
       fetchEnvironmentsByProjectId()
     }
-    setCreateLoading(false)
+    setLoading(false)
   }, [error, success])
 
   return (
     <>
-      <FormLayout>
+      <Container noLine>
         <form onSubmit={handleSubmit(onSubmit)}>
-          <Header>Create a new environment</Header>
-          <SubText>
-            An Environment seeks to organize relationships within its
-            project, to put it into operation in different configurations.
-          </SubText>
+          <Text
+            title='Ease your project management by gathering its resources by environments'
+            subTitle={`
+              With Devopness, you can organize project resources
+              by as many environments as you wish, possibiliting a
+              reduction of mean time to repair and better organizational
+              control and migration.
+            `}
+          />
 
+          <Label
+            value='Type'
+            help
+            helpValue={`
+              The environment type doesn't apply any changes in your configuration,
+              it's just a tag that will help in organizing
+            `}
+          />
           <Controller
             as={<Select />}
             name='type'
-            label='Type'
+            placeholder='Select a Environment type'
             control={control}
             options={typeOptions}
             error={errors?.type}
@@ -115,32 +127,29 @@ const NewEnvironment = (props) => {
             inputref={register({ required: true })}
           />
 
-          <ControlContainer>
-            <Button
-              createLoading={createLoading}
-              type='button'
-              onClick={(event) => onCancel(event)}
-              borderOpacity={0.8}
-              color={'primary'}
-              background={'transparent'}
-              variant={'outlined'}
-            >
-              CANCEL
-            </Button>
-            <Button
-              createLoading={createLoading}
-              type='submit'
-              borderOpacity={0.8}
-              color={'white'}
-              background={'primary'}
-              variant={'outlined'}
-            >
-              { createLoading ? 'CREATING' : 'CREATE' }
-              { createLoading && <BubbleLoaders color={getColor('secondaryVariant')} size={3} />}
-            </Button>
-          </ControlContainer>
+          <GridButtons>
+            <BackButton>
+              <Button
+                buttonType='outlinedSecondary'
+                onClick={(event) => onCancel(event)}
+                disabled={loading}
+              >
+                CANCEL
+              </Button>
+            </BackButton>
+            <ConfirmButton>
+              <Button
+                type='submit'
+                disabled={loading}
+                loading={loading}
+              >
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+
         </form>
-      </FormLayout>
+      </Container>
     </>
   )
 }

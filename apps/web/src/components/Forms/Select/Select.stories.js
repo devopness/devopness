@@ -16,7 +16,6 @@ export const SelectDefault = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
-      label={text('Label', 'Providers')}
       options={[
         { value: 'GitHub', label: 'GitHub' },
         { value: 'Gitlab', label: 'Gitlab' },

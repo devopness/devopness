@@ -183,7 +183,7 @@ const StepForm = ({
             {
               (steps > 0) &&
               <Button
-                typeButton='outlinedAuxiliary'
+                buttonType='outlinedAuxiliary'
                 icon='leftArrow'
                 onClick={handlePrev}
                 disabled={submitting}
@@ -194,7 +194,7 @@ const StepForm = ({
           </BackButtons>
           <CancelButton>
             <Button
-              typeButton='outlinedSecondary'
+              buttonType='outlinedSecondary'
               onClick={handleCancel}
               disabled={submitting}
             >Cancel</Button>

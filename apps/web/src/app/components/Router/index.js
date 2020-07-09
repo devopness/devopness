@@ -97,7 +97,7 @@ const Router = () => {
 
                   <BaseWrapper path='environments'>
                     <ProjectsWrapper path='/' components={Environments.Summary} />
-                    <ProjectsWrapper path='new' components={Environments.New} />
+                    <ProjectsWrapper path='add' components={Environments.New} />
                     <BaseWrapper path=':environmentId'>
                       <ProjectsWrapper path='/' components={Environments.Details} />
                       <ProjectsWrapper path='edit' components={Environments.Edit} />

@@ -38,7 +38,7 @@ const SubMenu = ({ menu }) => {
               .map(button =>
                 <Button
                   typeSize={'medium'}
-                  typeButton={button.typeButton}
+                  buttonType={button.buttonType}
                   key={button?.label}
                   onClick={button.onClick}
                   color={button.color}
