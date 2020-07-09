@@ -4,7 +4,10 @@ import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
-import { DivChildren, SpanChildren } from './styled'
+import {
+  SpanChildren,
+  Wrapper
+} from './styled'
 
 const useStylesBootstrap = styles => makeStyles(theme => ({ tooltip: styles }))(Tooltip)
 
@@ -30,8 +33,10 @@ const TooltipComponent = ({ children, styles, disabled, simpleText, onlyWithElli
     >
       {
         simpleText
-          ? <SpanChildren ref={textElementRef} >{children}</SpanChildren>
-          : <DivChildren ref={textElementRef} >{children}</DivChildren>
+          ? <Wrapper>
+            <SpanChildren ref={textElementRef} >{children}</SpanChildren>
+          </Wrapper>
+          : <SpanChildren ref={textElementRef} >{children}</SpanChildren>
       }
     </Tooltip>
   )

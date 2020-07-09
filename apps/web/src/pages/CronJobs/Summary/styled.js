@@ -1,6 +1,20 @@
 import styled from 'styled-components'
+import CoreText from 'app/components/core/Text'
 
-export const Container = styled.div`
-  overflow: hidden;
-  grid-column: span 12;
+import { getColor } from 'app/helpers/theme'
+
+export const ActionsContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+
+  > Button {
+    margin: 0 5px;
+  }
+`
+export const Image = styled.img`
+  margin-bottom: 1em;
+`
+
+export const Text = styled(CoreText)`
+  color: ${getColor('secondaryVariant')};
 `

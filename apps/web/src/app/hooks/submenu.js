@@ -98,7 +98,7 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/environments/[0-9]+/details/$',
+      regex: '/projects/[0-9]+/environments/[0-9]+/$',
       menu: {
         titles: ['View details'],
         buttons: []
@@ -156,6 +156,13 @@ export const useSubmenu = () => {
         titles: ['Setup'],
         buttons: []
       },
+    },
+    {
+      regex: '/projects/[0-9]+/cronjobs/[0-9]+/$',
+      menu: {
+        titles: ['View details'],
+        buttons: []
+      }
     },
     {
       regex: '/projects/[0-9]+/daemons/$',
