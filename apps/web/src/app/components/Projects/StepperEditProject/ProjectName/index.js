@@ -48,12 +48,7 @@ const Form = (props) => {
 
   useFormError(props.errorResponse, setError, resetProjectError)
 
-  const onChangeImage = () => {
-    event.preventDefault()
-    props.nextStep()
-  }
-
-  const onSave = (values) => {
+  const onSubmit = (values) => {
     changeCurrentProject({
       ...openedProject,
       ...values,
@@ -62,9 +57,14 @@ const Form = (props) => {
     props.addData({ ...values })
   }
 
-  const onBackToProject = (event) => {
-    navigate(`/projects/${openedProject.id}/`)
+  const onChangeImage = (event) => {
     event.preventDefault()
+    props.nextStep()
+  }
+
+  const onBackToProject = (event) => {
+    event.preventDefault()
+    navigate(`/projects/${openedProject.id}/`)
   }
 
   useEffect(() => {
@@ -76,12 +76,6 @@ const Form = (props) => {
   }, [successResponse])
 
   useEffect(() => {
-    return () => {
-      openedProject && openedProject.id && fetchProject(openedProject.id)
-    }
-  }, [])
-
-  useEffect(() => {
     setChanged(props.data.name !== openedProject.name)
   }, [props, openedProject.name])
 
@@ -89,12 +83,17 @@ const Form = (props) => {
     setValue([{ name: openedProject.name }])
   }, [openedProject])
 
+  useEffect(() => {
+    return () => {
+      openedProject && openedProject.id && fetchProject(openedProject.id)
+    }
+  }, [])
+
   return (
     <Step StepItem={NameStepItem} {...props} >
       <FormDisplay className={props.className}>
-        <FormContainer onSubmit={handleSubmit(onSave)}>
+        <FormContainer onSubmit={handleSubmit(onSubmit)}>
           <ImageContainer>
-
             <Image imagePath={openedProject.logo_url}>
               <ProjectInitial>
                 {openedProject && openedProject.name && !openedProject.logo_url && openedProject.name[0]}
@@ -103,23 +102,25 @@ const Form = (props) => {
           </ImageContainer>
 
           <Button
-            variant='icon'
+            type='button'
             onClick={onChangeImage}
+            variant='icon'
             small
-          >
-            CHANGE LOGO
+          >CHANGE LOGO
           </Button>
 
           <Label value='Project Name' />
           <Input
             name='name'
-            error={errors?.name}
-            placeholder='Your project'
-            defaultValue={openedProject.name}
+            type='text'
             variant='outlined'
+            placeholder='Your project'
+            error={errors?.name}
+            defaultValue={openedProject.name}
             inputref={register({ required: true })}
             onChange={(event) => {
               setChanged(event.target.value !== openedProject.name)
+              return event
             }}
           />
 
@@ -129,9 +130,10 @@ const Form = (props) => {
               variant='outlined'
               disabled={!changed}
             >Save Name</Button>
-            <Button onClick={() => onBackToProject} >
-              Back to Project
-            </Button>
+            <Button
+              type='button'
+              onClick={onBackToProject}
+            >Back to Project</Button>
           </ActionButtons>
         </FormContainer>
       </FormDisplay>

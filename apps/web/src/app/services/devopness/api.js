@@ -67,7 +67,9 @@ export const errorControl = (error, callbackSuccess, callbackError, promise) => 
 }
 
 export const refreshHandler = () => {
-  return users.refreshToken({ 'refresh_token': getCookie(COOKIE_REFRESH_KEY) })
+  const promise = users.refreshToken({ 'refresh_token': getCookie(COOKIE_REFRESH_KEY) })
+
+  return from(promise)
     .pipe(
       map(item => cookieHandler(item.data))
     )
