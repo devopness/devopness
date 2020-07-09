@@ -1,19 +1,21 @@
 import { useState, useMemo } from 'react'
 import { navigate } from '@reach/router'
+
 import { useRoutes } from 'app/redux/routes'
 import { useUI } from 'app/redux/ui'
 import { getColor } from 'app/helpers/theme'
 
 export const useSubmenu = () => {
-  const { setAppDeployDialog, setAnchorEditApp } = useUI()
   const [subMenu, setSubMenu] = useState({})
+
   const { routes } = useRoutes()
-  const { path } = routes
+  const { setAppDeployDialog, setAnchorEditApp } = useUI()
+
   const privateRoutes = [
     {
       regex: '/$',
       menu: {
-        titles: [`Devopness `],
+        titles: [`Devopness`],
         buttons: []
       },
     },
@@ -287,23 +289,22 @@ export const useSubmenu = () => {
   ]
 
   const location = window.location.href
+
   const getCurrentSubmenu = () => {
     let currentMenu = privateRoutes[0].menu
+
     privateRoutes.map(route => {
       if (location.match(route.regex)) {
         currentMenu = route.menu
       }
     })
+
     return currentMenu
   }
 
   useMemo(() => {
     setSubMenu(getCurrentSubmenu())
-  }, [path])
+  }, [routes.path])
 
-  return (
-    {
-      menu: subMenu,
-    }
-  )
+  return ({ menu: subMenu })
 }

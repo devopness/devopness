@@ -78,7 +78,7 @@ export const BaseButton = styled.button`
   text-transform: uppercase;
   padding: 5px 15px;
   font-size: 13px;
-  margin: 0 15px;
+  margin: ${({ noMargin }) => noMargin ? '0' : '0 15px'};
 
   border-width: ${({ typeSize }) => getBorderWidth(typeSize)};
   border-style: ${({ buttonType }) => getBorderStyle(buttonType)};
