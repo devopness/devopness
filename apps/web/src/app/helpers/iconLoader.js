@@ -15,7 +15,9 @@ import {
   MdCheckCircle,
   MdError,
   MdWarning,
-  MdAlarmOn
+  MdAlarmOn,
+  MdDelete,
+  MdBorderColor
 } from 'react-icons/md'
 
 export const iconList = [
@@ -32,7 +34,9 @@ export const iconList = [
   { icon: 'error', component: MdError },
   { icon: 'warning', component: MdWarning },
   { icon: 'success', component: MdCheckCircle },
-  { icon: 'alarmOn', component: MdAlarmOn }
+  { icon: 'alarmOn', component: MdAlarmOn },
+  { icon: 'delete', component: MdDelete },
+  { icon: 'editLine', component: MdBorderColor },
 ]
 
 const iconLoader = (iconName, fontSize) => {

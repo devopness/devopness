@@ -27,11 +27,39 @@ const WrapperContent = styled.div`
   margin-top: 140px;
   display: flex;
   align-items: center;
-  font-family: ${getFont('robotoMontserrat')}
+  font-family: ${getFont('robotoMontserrat')};
 `
 
 export const Default = () => {
-  const [newButton, setNewButton] = useState([])
+  const [newButton, setNewButton] = useState([
+    {
+      color: '#9198A5',
+      icon: 'delete',
+      label: 'REMOVE',
+      typeButton: 'outlinedAuxiliary',
+    },
+    {
+      color: '#9198A5',
+      icon: 'editLine',
+      label: 'EDIT',
+      typeButton: 'outlinedAuxiliary',
+    },
+    {
+      onClick: () => {},
+      icon: 'key',
+      label: 'SSH',
+      typeButton: 'outlinedAuxiliary'
+    },
+    {
+      onClick: () => {},
+      label: 'ENVIRONMENTS VARIABLES',
+      typeButton: 'outlinedSecondary',
+    },
+    {
+      onClick: () => {},
+      label: 'DEPLOYMENTS'
+    },
+  ])
   const store = generateStore()
 
   const menu = {
@@ -54,7 +82,7 @@ export const Default = () => {
   const typeButton = radios('Type Button', optionsTypeSize, typeButtonDefault)
 
   const iconsSelect = [
-    { label: 'Default', value: '' },
+    { label: 'none', value: '' },
     ...iconList.map(({ icon }) => ({ label: icon, value: icon }))
   ]
 

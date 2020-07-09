@@ -3,31 +3,33 @@ import CoreText from 'app/components/core/Text'
 import { getColor } from 'app/helpers/theme'
 
 export const Container = styled.div`
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom: 1px solid ${getColor('stroke')};
-  height: 42px;
-  padding: 0 30px;
-  width:100%;
-  box-sizing:border-box;
-  position:sticky;
-  top: 107px;
-  z-index: 998;
-  background-color: ${getColor('white')};
-`
-export const Titles = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px,1fr));
-  grid-gap: 30px;
-  width: 50% ;
-  max-width: 360px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+
+  width: 100%;
+  height: 42px;
+  z-index: 998;
+  top: 107px;
+  box-sizing: border-box;
+  position: sticky;
+  padding: 0 30px;
+  background-color: ${getColor('white')};
+  border-bottom: 1px solid ${getColor('stroke')};
+`
+
+export const Titles = styled.div`
+  grid-column: 1 / 2;
+
+  display: flex;
+  align-items: center;
 `
 
 export const Title = styled(CoreText)`
   font-size:13px;
 
-  &:first-child{
+  &:first-child {
+    margin-right: 30px;
     color: #2E374E;
     font-size:14px;
     font-weight: bold;
@@ -35,6 +37,9 @@ export const Title = styled(CoreText)`
 `
 
 export const Buttons = styled.div`
+  grid-column: 2 / 3;
+
+  height: 42px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
