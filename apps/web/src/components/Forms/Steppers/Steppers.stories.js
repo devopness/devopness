@@ -19,10 +19,7 @@ export const Default = () => {
     { label: 'Very large label', component: (<></>) }
   ])
 
-  const {
-    handleSubmit,
-    triggerValidation
-  } = useForm()
+  const useFormMethods = useForm()
 
   const addStep = (label) => {
     if (steppersData.length < 6) {
@@ -63,8 +60,7 @@ export const Default = () => {
         disabledConfirm={boolean('Disabled Confirm', false)}
         submitting={loadingSubmit}
 
-        triggerValidation={triggerValidation}
-        handleSubmit={handleSubmit}
+        useFormMethods={useFormMethods}
         error={null}
         success={null}
       />

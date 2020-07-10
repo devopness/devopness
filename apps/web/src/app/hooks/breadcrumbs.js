@@ -209,6 +209,13 @@ const breadCrumbs = () => {
                   })
                 }
                 if (location.pathname.includes('edit')) {
+                  if (openedEnvironment.data) {
+                    const { name } = openedEnvironment.data
+                    breadCrumbsList.push({
+                      label: name,
+                      link: '',
+                    })
+                  }
                   breadCrumbsList.push({
                     label: 'Edit',
                     link: '',

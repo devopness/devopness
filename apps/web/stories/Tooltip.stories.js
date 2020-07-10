@@ -37,7 +37,7 @@ export const Default = () => {
   return (
     <GridCenter>
       <h2>Simple Tooltip</h2>
-      <Tooltip title={text} onlyWithEllipsisPoints >
+      <Tooltip title={text} onlyWithEllipsisPoints simpleText>
         {text}
       </Tooltip>
     </GridCenter>
