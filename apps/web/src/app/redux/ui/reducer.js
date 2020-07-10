@@ -8,6 +8,7 @@ export const initialState = {
   ui: {
     appDeployDialog: false,
     anchorEditApp: null,
+    deleteDialogOpen: false
   },
 }
 
@@ -25,6 +26,13 @@ export default (state = initialState, action) => {
         ui: {
           ...state.ui,
           anchorEditApp: action.payload
+        }
+      }
+    case actions.SET_DELETE_DIALOG:
+      return {
+        ui: {
+          ...state.ui,
+          deleteDialogOpen: action.payload
         }
       }
 

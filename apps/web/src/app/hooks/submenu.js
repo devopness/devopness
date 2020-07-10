@@ -9,7 +9,12 @@ export const useSubmenu = () => {
   const [subMenu, setSubMenu] = useState({})
 
   const { routes } = useRoutes()
-  const { setAppDeployDialog, setAnchorEditApp } = useUI()
+
+  const {
+    setAppDeployDialog,
+    setAnchorEditApp,
+    setDeleteDialog
+  } = useUI()
 
   const privateRoutes = [
     {
@@ -103,7 +108,28 @@ export const useSubmenu = () => {
       regex: '/projects/[0-9]+/environments/[0-9]+/$',
       menu: {
         titles: ['View details'],
-        buttons: []
+        buttons: [
+          {
+            color: '#9198A5',
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: 'outlinedAuxiliary',
+            onClick: () => setDeleteDialog(true),
+          },
+          {
+            color: '#9198A5',
+            icon: 'edit',
+            label: 'EDIT',
+            buttonType: 'outlinedAuxiliary',
+            onClick: () => navigate('edit/'),
+          },
+          {
+            onClick: () => navigate('link-servers/'),
+            label: 'LINK-SERVERS'
+          },
+        ],
+        module: 'environments',
+        label: 'You are about to delete this environment'
       }
     },
     {

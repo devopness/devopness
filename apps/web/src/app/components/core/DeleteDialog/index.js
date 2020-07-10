@@ -70,11 +70,11 @@ const DeleteDialog = ({
 }
 
 DeleteDialog.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  handleClose: PropTypes.func.isRequired,
-  onDelete: PropTypes.func.isRequired,
-  item: PropTypes.object.isRequired,
-  label: PropTypes.string.isRequired,
+  isOpen: PropTypes.bool,
+  handleClose: PropTypes.func,
+  onDelete: PropTypes.func,
+  item: PropTypes.object,
+  label: PropTypes.string,
   hearderTitle: PropTypes.string,
   labelFormDelete: PropTypes.string
 }
