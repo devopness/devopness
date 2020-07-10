@@ -43,7 +43,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/new/$',
       menu: {
-        titles: ['Project setup'],
+        titles: ['Setup'],
         buttons: []
       },
     },
@@ -67,7 +67,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/edit/$',
       menu: {
-        titles: ['Project setup'],
+        titles: ['Setup'],
         buttons: []
       },
     },
