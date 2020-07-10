@@ -55,11 +55,11 @@ export const useSubmenu = () => {
         ],
         buttons: [
           {
-            label: 'Edit Project',
-            icon: 'config',
-            buttonType: 'borderless',
             onClick: () => navigate('edit/'),
-            color: getColor('black')
+            color: getColor('gray50'),
+            icon: 'edit',
+            label: 'EDIT',
+            buttonType: 'outlinedAuxiliary',
           }
         ]
       },
@@ -88,7 +88,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/edit/$',
       menu: {
-        titles: ['Edit environment'],
+        titles: ['Setup'],
         buttons: []
       }
     },

@@ -65,7 +65,7 @@ const CronJobsSummary = () => {
         <Button
           type='button'
           typeSize={'medium'}
-          typeButton='outlinedSecondary'
+          buttonType='outlinedSecondary'
           onClick={() => navigate(`${row.original.id}/`)}
         >
           Details

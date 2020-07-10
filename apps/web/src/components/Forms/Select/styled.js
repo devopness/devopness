@@ -44,7 +44,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('darkGray')};
+    color: ${getColor('gray40')};
     height: 34px;
 
     &--is-selected, &--is-focused {
@@ -93,7 +93,7 @@ export const OptionSelected = styled.div`
   align-items: center;
   font-size: 13px;
 
-  color: ${getColor('darkGray')};
+  color: ${getColor('gray40')};
 `
 
 export const OptionSelectedLabel = styled.span``
@@ -134,5 +134,5 @@ export const BoxLoader = styled.div`
 `
 
 export const NoOption = styled.div`
-  color: ${getColor('darkGray')};
+  color: ${getColor('gray40')};
 `

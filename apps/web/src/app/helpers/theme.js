@@ -48,6 +48,12 @@ const theme = {
     failed30: '#FECDCE',
     failed20: '#FFDEDE',
 
+    gray50: '#9198A5',
+    gray40: '#2E374E',
+    gray20: '#E3E8F9',
+    gray: '#ABB4C5',
+    grayBackground: '#F5F6FF',
+
     error: '#fd595c',
     lightError: '#FFDEDE',
     alert: '#fff793',
@@ -74,10 +80,6 @@ const theme = {
     lightCronJob: '#F6F4E7',
     service: '#B5A7A2',
     lightService: '#FAF8F1',
-    gray: '#ABB4C5',
-    grayBackground: '#F5F6FF',
-    darkGray: '#2E374E',
-    lightGray: '#E3E8F9',
 
     loadingSkeleton: '#DFE4FD',
 

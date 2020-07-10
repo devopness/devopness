@@ -17,7 +17,7 @@ const Input = ({ className, label, inputref, error, tooltip, tooltipDescription,
             placement={'bottom-end'}
             simpleText
             styles={{
-              backgroundColor: getColor('darkGray'),
+              backgroundColor: getColor('gray40'),
               color: getColor('white'),
             }}
           >

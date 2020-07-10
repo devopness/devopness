@@ -43,7 +43,7 @@ const SubMenu = ({ menu, storybook }) => {
             menu.buttons
               .map(button => {
                 const {
-                  typeButton,
+                  buttonType,
                   onClick,
                   color,
                   backgroundColor,
@@ -56,7 +56,7 @@ const SubMenu = ({ menu, storybook }) => {
                   <Button
                     noMargin
                     typeSize={'medium'}
-                    typeButton={typeButton}
+                    buttonType={buttonType}
                     onClick={onClick}
                     icon={icon}
 

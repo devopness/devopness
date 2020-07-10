@@ -41,7 +41,7 @@ const getBorderColor = (buttonType, custom) => {
     case 'outlinedSecondary':
       return custom.borderColor || getColor('primary')
     case 'outlinedAuxiliary':
-      return custom.borderColor || getColor('lightGray')
+      return custom.borderColor || getColor('gray20')
     default:
       return custom.borderColor || getColor('primary')
   }

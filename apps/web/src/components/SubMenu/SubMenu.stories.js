@@ -36,24 +36,24 @@ export const Default = () => {
       color: '#9198A5',
       icon: 'delete',
       label: 'REMOVE',
-      typeButton: 'outlinedAuxiliary',
+      buttonType: 'outlinedAuxiliary',
     },
     {
       color: '#9198A5',
       icon: 'edit',
       label: 'EDIT',
-      typeButton: 'outlinedAuxiliary',
+      buttonType: 'outlinedAuxiliary',
     },
     {
       onClick: () => {},
       icon: 'lock',
       label: 'SSL',
-      typeButton: 'outlinedAuxiliary'
+      buttonType: 'outlinedAuxiliary'
     },
     {
       onClick: () => {},
       label: 'ENVIRONMENTS VARIABLES',
-      typeButton: 'outlinedSecondary',
+      buttonType: 'outlinedSecondary',
     },
     {
       onClick: () => {},
@@ -71,7 +71,7 @@ export const Default = () => {
 
   const label = text('Label Button', 'Default')
 
-  const typeButtonDefault = ''
+  const buttonTypeDefault = ''
   const optionsTypeSize = {
     'Default': '',
     'Outlined Secondary': 'outlinedSecondary',
@@ -79,7 +79,7 @@ export const Default = () => {
     'Border Less': 'borderless',
   }
 
-  const typeButton = radios('Type Button', optionsTypeSize, typeButtonDefault)
+  const buttonType = radios('Type Button', optionsTypeSize, buttonTypeDefault)
 
   const iconsSelect = [
     { label: 'none', value: '' },
@@ -101,7 +101,7 @@ export const Default = () => {
     backgroundColor: backgroundColor,
     borderColor: borderColor,
     label: label,
-    typeButton: typeButton,
+    buttonType: buttonType,
     icon: iconSelected.value,
   }
 
@@ -128,7 +128,7 @@ export const Default = () => {
             typeSize={'medium'}
 
             onClick={() => {}}
-            typeButton={typeButton}
+            buttonType={buttonType}
             color={color}
             backgroundColor={backgroundColor}
             borderColor={borderColor}
