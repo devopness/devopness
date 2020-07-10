@@ -9,15 +9,7 @@ import {
 import Popover from './Popover'
 import PropTypes from 'prop-types'
 
-import { useUI } from 'app/redux/ui'
-
 const SubMenu = ({ menu, storybook }) => {
-  const {
-    ui,
-    setAppDeployDialog,
-    setAnchorEditApp
-  } = useUI()
-
   return (
     menu &&
     <Container>
@@ -28,12 +20,7 @@ const SubMenu = ({ menu, storybook }) => {
         </Titles>
       }
       {
-        (!storybook) && <Popover
-          setDeployDialog={setAppDeployDialog}
-          setAnchorEl={setAnchorEditApp}
-          deployDialogOpen={ui.appDeployDialog}
-          anchorEl={ui.anchorEditApp}
-        />
+        (!storybook) && <Popover menu={menu} />
       }
 
       {

@@ -1,22 +1,40 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Popover from '@material-ui/core/Popover'
+import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
+
+import { useUI } from 'app/redux/ui'
+import { useProjects } from 'app/redux/projects'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
+import { useEnvironments } from 'app/redux/environments'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
+import DeleteDialog from 'app/components/core/DeleteDialog'
 
 import { Container, MenuContainer, MenuOption } from './styled'
-import { navigate } from '@reach/router'
 
-const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDialog }) => {
+const HeaderControls = ({ menu }) => {
+  const [moduleData, setModuleData] = useState({})
+
   const {
-    addDeployment,
-    fetchDeploymentsByAppId,
-  } = useDeployments()
+    ui,
+    setAppDeployDialog,
+    setAnchorEditApp,
+    setDeleteDialog
+  } = useUI()
+  const { openedProject } = useProjects()
+  const { addDeployment, fetchDeploymentsByAppId } = useDeployments()
   const { openedApplication } = useApplications()
+  const {
+    environments,
+    openedEnvironment,
+    deleteEnvironmentById,
+    resetEnvironmentData,
+    fetchEnvironmentsByProjectId
+  } = useEnvironments()
 
-  const open = Boolean(anchorEl)
+  const open = Boolean(ui.anchorEditApp)
 
   const onDeploy = (repositoryInfo) => {
     const data = {
@@ -26,17 +44,49 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
     }
     addDeployment(data, openedApplication.id)
     fetchDeploymentsByAppId()
-    setDeployDialog(false)
+    setAppDeployDialog(false)
   }
 
   const closeDeployDialog = () => {
-    setDeployDialog(false)
+    setAppDeployDialog(false)
   }
+
+  const handleDelete = () => {
+    moduleData?.id && deleteEnvironmentById(moduleData?.id)
+    setDeleteDialog(false)
+  }
+
+  const closeDeleteDialog = () => {
+    setDeleteDialog(false)
+  }
+
   const id = open ? 'simple-popover' : undefined
 
   const handleClose = () => {
-    setAnchorEl(null)
+    setAnchorEditApp(null)
   }
+
+  useEffect(() => {
+    switch (menu.module) {
+      case 'environments':
+        setModuleData(openedEnvironment.data)
+        break
+    }
+  }, [openedEnvironment.data])
+
+  useEffect(() => {
+    switch (menu.module) {
+      case 'environments':
+        if (environments.success) {
+          resetEnvironmentData()
+          fetchEnvironmentsByProjectId()
+          navigate(`/projects/${openedProject?.id}/environments/`)
+        }
+        break
+    }
+  }, [
+    environments.error, environments.success
+  ])
 
   return (
     <>
@@ -44,7 +94,7 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
         <Popover
           id={id}
           open={open}
-          anchorEl={anchorEl}
+          anchorEl={ui.anchorEditApp}
           onClose={handleClose}
           PaperProps={{
             style: {
@@ -61,7 +111,7 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
 
             <MenuOption
               onClick={() => {
-                setAnchorEl(null)
+                setAnchorEditApp(null)
                 navigate('edit/')
               }}
               small
@@ -71,7 +121,7 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
             <MenuOption
               small
               onClick={() => {
-                setAnchorEl(null)
+                setAnchorEditApp(null)
                 navigate('deploy-settings/')
               }}
             >
@@ -82,8 +132,17 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
 
         <DialogAddDeploymentBranch
           handleClose={closeDeployDialog}
-          modalIsVisible={deployDialogOpen}
+          modalIsVisible={ui.appDeployDialog}
           onConfirmClick={onDeploy}
+        />
+
+        <DeleteDialog
+          hearderTitle={menu?.hearderDeleteTitle}
+          label={menu?.label}
+          handleClose={closeDeleteDialog}
+          isOpen={ui.deleteDialogOpen}
+          onDelete={handleDelete}
+          item={moduleData || []}
         />
 
       </Container>
@@ -92,10 +151,7 @@ const HeaderControls = ({ anchorEl, setAnchorEl, deployDialogOpen, setDeployDial
 }
 
 HeaderControls.propTypes = {
-  setAnchorEl: PropTypes.func.isRequired,
-  anchorEl: PropTypes.object,
-  deployDialogOpen: PropTypes.bool,
-  setDeployDialog: PropTypes.func.isRequired,
+  menu: PropTypes.object,
 }
 
 export default HeaderControls
