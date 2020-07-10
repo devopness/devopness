@@ -20,7 +20,7 @@ const Label = ({ value, helpValue, help }) => {
             title={helpValue}
             placement={'right-start'}
             styles={{
-              backgroundColor: getColor('darkGray'),
+              backgroundColor: getColor('gray40'),
               color: getColor('white'),
             }}
           >

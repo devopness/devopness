@@ -38,7 +38,7 @@ export const addEnvironment = action$ => action$.pipe(
   mergeMap(action =>
     environments.addEnvironment(
       action.payload.projectId,
-      action.payload.data,
+      action.payload.environment,
       addEnvironmentDone,
       addEnvironmentError,
     )
@@ -49,8 +49,8 @@ export const updateEnvironment = action$ => action$.pipe(
   ofType(UPDATE_ENVIRONMENT),
   mergeMap(action =>
     environments.updateEnvironment(
-      action.payload.data.id,
-      action.payload.data,
+      action.payload.environment.id,
+      action.payload.environment,
       updateEnvironmentDone,
       updateEnvironmentError,
     )

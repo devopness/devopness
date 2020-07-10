@@ -62,8 +62,8 @@ const breadCrumbs = () => {
 
             if (location.pathname.match('projects/[0-9]+/edit')) {
               breadCrumbsList.push({
-                label: 'Edit Project',
-                link: `/projects/${openedProject.id}/edit/`,
+                label: 'Edit',
+                link: '',
               })
             }
 
@@ -194,7 +194,12 @@ const breadCrumbs = () => {
                 link: `/projects/${openedProject?.id}/environments/`,
                 icon: 'aws'
               })
-
+              if (location.pathname.includes('add')) {
+                breadCrumbsList.push({
+                  label: 'Add',
+                  link: '',
+                })
+              }
               if (location.pathname.match('environments/[0-9]+/')) {
                 if (openedEnvironment.data) {
                   const { id, name } = openedEnvironment.data
@@ -205,7 +210,7 @@ const breadCrumbs = () => {
                 }
                 if (location.pathname.includes('edit')) {
                   breadCrumbsList.push({
-                    label: 'Environment setup',
+                    label: 'Edit',
                     link: '',
                   })
                 }

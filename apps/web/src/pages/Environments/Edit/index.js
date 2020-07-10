@@ -2,44 +2,43 @@ import React, { useEffect, useState } from 'react'
 
 import { useForm, Controller } from 'react-hook-form'
 import { navigate, useParams } from '@reach/router'
-import { getColor } from 'app/helpers/theme'
 
 import { useFormError } from 'app/hooks/useFormError'
 
 import { useEnvironments } from 'app/redux/environments'
 import { useProjects } from 'app/redux/projects'
 
-import Select from 'app/components/core/SelectHook'
 import {
+  Label,
   Input,
-  Label
+  Select,
+  Text,
+  Container,
+  Button
 } from '../../../components/Forms'
-import FormLayout from 'app/components/core/FormLayout'
 
 import {
-  Header,
-  SubText,
-  ControlContainer,
-  Button,
-  BubbleLoaders,
+  GridButtons,
+  BackButton,
+  ConfirmButton,
 } from './styled'
 
 const EditEnvironment = (props) => {
-  const [createLoading, setCreateLoading] = useState(false)
-  const [isReactSelectLoad, setIsReactSelectLoad] = useState(true)
+  const [environment, setEnvironment] = useState({ name: '', type: '' })
+  const [loading, setLoading] = useState(false)
   const [changedValues, setChangedValues] = useState(false)
 
   const { environmentId } = useParams()
   const { openedProject } = useProjects()
 
   const {
-    register,
-    control,
     setValue,
-    handleSubmit,
-    errors,
     setError,
+    register,
+    handleSubmit,
     watch,
+    control,
+    errors,
   } = useForm()
 
   const {
@@ -57,7 +56,17 @@ const EditEnvironment = (props) => {
 
   useFormError(error, setError, resetEnvironmentError)
 
-  const optionsType = [
+  const onSubmit = ({ type, name }) => {
+    updateEnvironment({ id: environmentId, type: type.value, name })
+    setLoading(true)
+  }
+
+  const onCancel = (event) => {
+    event.preventDefault()
+    navigate(`/projects/${openedProject.id}/environments/`)
+  }
+
+  const typeOptions = [
     {
       label: 'Testing',
       value: 'testing',
@@ -71,30 +80,14 @@ const EditEnvironment = (props) => {
   ]
 
   const filterType = (type) => {
-    const [filteredType] = optionsType.filter(typeArg => (typeArg.value === type))
+    const [filteredType] = typeOptions.filter(typeArg => (typeArg.value === type))
     return filteredType
-  }
-
-  const setEnvironmentData = (environment) => {
-    setIsReactSelectLoad(false)
-    setValue('type', filterType(environment.type))
-    setValue('name', environment.name)
-  }
-
-  const onSubmit = ({ type, name }) => {
-    updateEnvironment({ id: environmentId, type: type.value, name })
-    setCreateLoading(true)
-  }
-
-  const onCancel = (event) => {
-    event.preventDefault()
-    navigate(`/projects/${openedProject.id}/environments/`)
   }
 
   const watchAllFields = watch()
 
   useEffect(() => {
-    let elementValue = {
+    const elementValue = {
       select: false,
       input: false
     }
@@ -114,12 +107,16 @@ const EditEnvironment = (props) => {
       navigate(`/projects/${openedProject.id}/environments/`)
     }
 
-    setCreateLoading(false)
+    setLoading(false)
   }, [error, success])
 
   useEffect(() => {
     if (data !== null) {
-      setEnvironmentData(data)
+      const { name, type } = data
+
+      setEnvironment({ name, type })
+      setValue('type', filterType(type))
+      setValue('name', name)
     }
   }, [data])
 
@@ -129,20 +126,32 @@ const EditEnvironment = (props) => {
 
   return (
     <>
-      <FormLayout>
+      <Container noLine>
         <form onSubmit={handleSubmit(onSubmit)}>
-          <Header>Do you want to edit your environment?</Header>
-          <SubText>
-            Below the possible fields for editing the environment:
-          </SubText>
+          <Text
+            title={`Edit Environment: ${environment.name}`}
+            subTitle={`
+              With Devopness, you can organize project resources
+              by as many environments as you wish, possibiliting a
+              reduction of mean time to repair and better organizational
+              control and migration.
+            `}
+          />
 
+          <Label
+            value='Type'
+            help
+            helpValue={`
+              The environment type doesn't apply any changes in your configuration,
+              it's just a tag that will help in organizing
+            `}
+          />
           <Controller
             as={<Select />}
             name='type'
-            label='Type'
+            placeholder='Select a Environment type'
             control={control}
-            isLoading={isReactSelectLoad}
-            options={optionsType}
+            options={typeOptions}
             error={errors?.type}
             rules={{ required: true }}
           />
@@ -157,32 +166,29 @@ const EditEnvironment = (props) => {
             inputref={register({ required: true })}
           />
 
-          <ControlContainer>
-            <Button
-              disabled={createLoading}
-              type='button'
-              onClick={(event) => onCancel(event)}
-              borderOpacity={0.8}
-              color={'primary'}
-              background={'transparent'}
-              variant={'outlined'}
-            >
-              CANCEL
-            </Button>
-            <Button
-              disabled={createLoading || !changedValues}
-              type='submit'
-              borderOpacity={0.8}
-              color={'white'}
-              background={'primary'}
-              variant={'outlined'}
-            >
-              {createLoading ? 'CONFIRMING' : 'CONFIRM'}
-              {createLoading && <BubbleLoaders color={getColor('secondaryVariant')} size={3} />}
-            </Button>
-          </ControlContainer>
+          <GridButtons>
+            <BackButton>
+              <Button
+                buttonType='outlinedSecondary'
+                onClick={(event) => onCancel(event)}
+                disabled={loading}
+              >
+                CANCEL
+              </Button>
+            </BackButton>
+            <ConfirmButton>
+              <Button
+                type='submit'
+                disabled={!changedValues}
+                loading={loading}
+              >
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+
         </form>
-      </FormLayout>
+      </Container>
     </>
   )
 }

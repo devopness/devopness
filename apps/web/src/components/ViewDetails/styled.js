@@ -25,7 +25,7 @@ export const CategoryTitle = styled.h2`
   font-family: ${getFont('robotoMontserrat')};
   font-size: 18px;
   font-weight: 600;
-  color: ${getColor('darkGray')};
+  color: ${getColor('gray40')};
 `
 
 export const Row = styled.div`
@@ -50,7 +50,7 @@ export const ItemText = styled.span`
   word-break: break-all;
   font-size: 13px;
   margin-left: 5px;
-  color: ${({ ligthColor }) => ligthColor ? getColor('gray') : getColor('darkGray')};
+  color: ${({ ligthColor }) => ligthColor ? getColor('gray') : getColor('gray40')};
 `
 
 export const ItemUrl = styled.a.attrs({ target: '_blank' })`
