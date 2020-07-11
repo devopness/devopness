@@ -21,16 +21,16 @@ import Onboarding from 'app/pages/Onboarding'
 import Profile from 'app/pages/Profile'
 import Applications from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
-import Environments from 'pages/Environments'
 import Servers from 'app/pages/Servers'
 import Projects from 'app/pages/Projects'
-import ProjectsPage from 'pages/Projects'
 import Daemons from 'app/pages/Daemons'
-import CronJobs from 'pages/CronJobs'
-import SSHKey from 'app/pages/SSHKey'
 import Networks from 'app/pages/Network'
-import LinkServers from 'pages/LinkServers'
 import Page404 from 'app/pages/404'
+import Environments from 'pages/Environments'
+import LinkServers from 'pages/LinkServers'
+import ProjectsPage from 'pages/Projects'
+import CronJobs from 'pages/CronJobs'
+import SSHKeys from 'pages/SSHKeys'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -136,8 +136,8 @@ const Router = () => {
                   </BaseWrapper>
 
                   <BaseWrapper path='ssh-keys'>
-                    <ProjectsWrapper path='/' components={SSHKey.Summary} />
-                    <ProjectsWrapper path='new' components={SSHKey.New} />
+                    <ProjectsWrapper path='/' components={SSHKeys.Summary} />
+                    <ProjectsWrapper path='add' components={SSHKeys.New} />
                     <Page404 default />
                   </BaseWrapper>
 

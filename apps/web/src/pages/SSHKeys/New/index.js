@@ -2,19 +2,16 @@ import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
+import { useFormError } from 'app/hooks/useFormError'
+
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
-import { useFormError } from 'app/hooks/useFormError'
-
-import {
-  Input,
-  Label
-} from '../../../../components/Forms'
 import Button from 'app/components/core/Button'
 import Textarea from 'app/components/core/Textarea'
-
 import FormLayout from 'app/components/core/FormLayout'
+
+import { Input, Label } from '../../../components/Forms'
 
 import {
   Header,
@@ -23,7 +20,7 @@ import {
   ControlContainer,
 } from './styled'
 
-const Form = (props) => {
+const New = (props) => {
   const { addSSHKeys, sshKeys, resetSSHKeysError } = useSSHKeys()
   const { openedProject } = useProjects()
   const { register, handleSubmit, errors, setError } = useForm()
@@ -89,4 +86,4 @@ const Form = (props) => {
   )
 }
 
-export default Form
+export default New

@@ -240,8 +240,8 @@ export const useSubmenu = () => {
         titles: ['All SSH Keys'],
         buttons: [
           {
-            label: 'Create',
-            onClick: () => navigate('new/'),
+            label: 'ADD SSH Key',
+            onClick: () => navigate('add/'),
             backgroundColor: getColor('sshKey'),
             borderColor: getColor('sshKey')
           }
@@ -249,9 +249,9 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/ssh-keys/new/$',
+      regex: '/projects/[0-9]+/ssh-keys/add/$',
       menu: {
-        titles: ['New SSH Key'],
+        titles: ['Setup'],
         buttons: []
       }
     },

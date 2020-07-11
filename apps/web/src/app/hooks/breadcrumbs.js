@@ -164,12 +164,12 @@ const breadCrumbs = () => {
               breadCrumbsList.push({
                 label: 'SSH Keys',
                 link: `/projects/${openedProject.id}/ssh-keys/`,
-                icon: 'aws'
+                icon: 'key'
               })
-              if (location.pathname.includes('new')) {
+              if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
                   label: 'New SSH Keys',
-                  link: `/projects/${openedProject.id}/ssh-keys/new/`,
+                  link: `/projects/${openedProject.id}/ssh-keys/add/`,
                 })
               }
             }
