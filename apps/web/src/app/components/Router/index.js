@@ -138,6 +138,9 @@ const Router = () => {
                   <BaseWrapper path='ssh-keys'>
                     <ProjectsWrapper path='/' components={SSHKeys.Summary} />
                     <ProjectsWrapper path='add' components={SSHKeys.New} />
+                    <BaseWrapper path=':sshKeyId'>
+                      <ProjectsWrapper path='/' components={SSHKeys.Details} />
+                    </BaseWrapper>
                     <Page404 default />
                   </BaseWrapper>
 

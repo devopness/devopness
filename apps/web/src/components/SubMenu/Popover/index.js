@@ -9,6 +9,7 @@ import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import { useEnvironments } from 'app/redux/environments'
 import { useCronJobs } from 'app/redux/cron-jobs'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 import DeleteDialog from 'app/components/core/DeleteDialog'
@@ -41,6 +42,13 @@ const HeaderControls = ({ menu }) => {
     resetCronJobData,
     fetchCronJobsByProjectId
   } = useCronJobs()
+  const {
+    fetchSSHKeysByProjectId,
+    deleteSSHKeys,
+    sshKeys,
+    openedSSHKey,
+    resetSSHKeysData,
+  } = useSSHKeys()
 
   const open = Boolean(ui.anchorEditApp)
 
@@ -62,12 +70,16 @@ const HeaderControls = ({ menu }) => {
   const handleDelete = () => {
     switch (menu.module) {
       case 'environments':
-        moduleData?.id && deleteEnvironmentById(moduleData?.id)
+        deleteEnvironmentById(moduleData?.id)
         break
       case 'cronjobs':
-        moduleData?.id && deleteCronJobs(moduleData?.id)
+        deleteCronJobs(moduleData?.id)
+        break
+      case 'sshkeys':
+        deleteSSHKeys(moduleData?.id)
         break
     }
+
     setDeleteDialog(false)
   }
 
@@ -89,10 +101,14 @@ const HeaderControls = ({ menu }) => {
       case 'cronjobs':
         setModuleData(openedCronJob.data)
         break
+      case 'sshkeys':
+        setModuleData(openedSSHKey.data)
+        break
     }
   }, [
     openedEnvironment.data,
-    openedCronJob.data
+    openedCronJob.data,
+    openedSSHKey.data,
   ])
 
   useEffect(() => {
@@ -111,10 +127,21 @@ const HeaderControls = ({ menu }) => {
           navigate(`/projects/${openedProject?.id}/cronjobs/`)
         }
         break
+      case 'sshkeys':
+        if (sshKeys.success) {
+          resetSSHKeysData()
+          fetchSSHKeysByProjectId()
+          navigate(`/projects/${openedProject?.id}/ssh-keys/`)
+        }
+        break
     }
   }, [
-    environments.error, environments.success,
-    cronJobs.error, cronJobs.success
+    environments.error,
+    environments.success,
+    cronJobs.error,
+    cronJobs.success,
+    sshKeys.error,
+    sshKeys.success,
   ])
 
   return (

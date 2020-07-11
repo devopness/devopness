@@ -1,8 +1,12 @@
 import devopnessApi, { handleApiResponse } from 'app/services/devopness/api'
 
 export default {
-  fetchSSHKeys: (projectId, ...others) => handleApiResponse(
+  fetchSSHKeysByProjectId: (projectId, ...others) => handleApiResponse(
     devopnessApi.projects.sshKeys.listProjectSshKeys(projectId),
+    ...others
+  ),
+  fetchSSHKeysById: (sshKeyId, ...others) => handleApiResponse(
+    devopnessApi.sshKeys.getSshKey(sshKeyId),
     ...others
   ),
   addSSHKeys: (projectId, sshKey, ...others) => handleApiResponse(
