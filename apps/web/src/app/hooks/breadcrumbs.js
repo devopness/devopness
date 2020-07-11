@@ -137,10 +137,10 @@ const breadCrumbs = () => {
 
               if (location.pathname.match('cronjobs/[0-9]+/')) {
                 if (openedCronJob.data) {
-                  const { id, name } = openedCronJob.data
+                  const { name } = openedCronJob.data
                   breadCrumbsList.push({
                     label: name,
-                    link: `/projects/${openedProject.id}/cronjobs/${id}/`,
+                    link: `/projects/${openedProject.id}/cronjobs/`,
                   })
                 }
               }

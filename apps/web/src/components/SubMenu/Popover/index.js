@@ -8,6 +8,7 @@ import { useProjects } from 'app/redux/projects'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import { useEnvironments } from 'app/redux/environments'
+import { useCronJobs } from 'app/redux/cron-jobs'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 import DeleteDialog from 'app/components/core/DeleteDialog'
@@ -33,6 +34,13 @@ const HeaderControls = ({ menu }) => {
     resetEnvironmentData,
     fetchEnvironmentsByProjectId
   } = useEnvironments()
+  const {
+    cronJobs,
+    openedCronJob,
+    deleteCronJobs,
+    resetCronJobData,
+    fetchCronJobsByProjectId
+  } = useCronJobs()
 
   const open = Boolean(ui.anchorEditApp)
 
@@ -52,7 +60,14 @@ const HeaderControls = ({ menu }) => {
   }
 
   const handleDelete = () => {
-    moduleData?.id && deleteEnvironmentById(moduleData?.id)
+    switch (menu.module) {
+      case 'environments':
+        moduleData?.id && deleteEnvironmentById(moduleData?.id)
+        break
+      case 'cronjobs':
+        moduleData?.id && deleteCronJobs(moduleData?.id)
+        break
+    }
     setDeleteDialog(false)
   }
 
@@ -71,8 +86,14 @@ const HeaderControls = ({ menu }) => {
       case 'environments':
         setModuleData(openedEnvironment.data)
         break
+      case 'cronjobs':
+        setModuleData(openedCronJob.data)
+        break
     }
-  }, [openedEnvironment.data])
+  }, [
+    openedEnvironment.data,
+    openedCronJob.data
+  ])
 
   useEffect(() => {
     switch (menu.module) {
@@ -83,9 +104,17 @@ const HeaderControls = ({ menu }) => {
           navigate(`/projects/${openedProject?.id}/environments/`)
         }
         break
+      case 'cronjobs':
+        if (cronJobs.success) {
+          resetCronJobData()
+          fetchCronJobsByProjectId()
+          navigate(`/projects/${openedProject?.id}/cronjobs/`)
+        }
+        break
     }
   }, [
-    environments.error, environments.success
+    environments.error, environments.success,
+    cronJobs.error, cronJobs.success
   ])
 
   return (
