@@ -5,6 +5,7 @@ import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useEnvironments } from 'app/redux/environments'
 import { useCronJobs } from 'app/redux/cron-jobs'
+import { useSSHKeys } from 'app/redux/ssh-keys'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
@@ -13,6 +14,7 @@ const breadCrumbs = () => {
   const { openedDeployment } = useDeployments()
   const { openedEnvironment } = useEnvironments()
   const { openedCronJob } = useCronJobs()
+  const { openedSSHKey } = useSSHKeys()
 
   const checkImageCache = (project) =>
     imageCache.name === project.name ? imageCache.logo_image : project.logo_url
@@ -172,6 +174,15 @@ const breadCrumbs = () => {
                   link: `/projects/${openedProject.id}/ssh-keys/add/`,
                 })
               }
+              if (location.pathname.match('ssh-keys/[0-9]+/')) {
+                if (openedSSHKey.data) {
+                  const { name, id } = openedSSHKey.data
+                  breadCrumbsList.push({
+                    label: name,
+                    link: `/projects/${openedProject.id}/ssh-keys/${id}/`,
+                  })
+                }
+              }
             }
 
             if (location.pathname.includes('network')) {
@@ -242,7 +253,8 @@ const breadCrumbs = () => {
     openedApplication,
     openedDeployment.data,
     openedEnvironment.data,
-    openedCronJob.data
+    openedCronJob.data,
+    openedSSHKey.data
   ])
 
   return { pathList }

@@ -13,7 +13,7 @@ const SSHPage = () => {
   const [loadData, setLoadData] = useState(true)
   const [tableData, setTableData] = useState([])
 
-  const { sshKeys, fetchSSHKeys } = useSSHKeys()
+  const { sshKeys, fetchSSHKeysByProjectId } = useSSHKeys()
 
   const actions = data => {
     const { row } = data
@@ -58,12 +58,12 @@ const SSHPage = () => {
   ]
 
   useEffect(() => {
-    setLoadData(false)
     setTableData(sshKeys.data)
+    setLoadData(false)
   }, [sshKeys.data])
 
   useEffect(() => {
-    fetchSSHKeys()
+    fetchSSHKeysByProjectId()
     setLoadData(true)
   }, [])
 

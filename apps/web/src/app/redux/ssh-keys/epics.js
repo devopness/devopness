@@ -9,28 +9,56 @@ import { mergeMap } from 'rxjs/operators'
 
 import { sshKeys } from 'app/services/devopness'
 
+// fetchCronJobsByProjectIdDone,
+// fetchCronJobsByProjectIdError,
+// fetchCronJobsByIdDone,
+// fetchCronJobsByIdError,
+// addCronJobsDone,
+// addCronJobsError,
+// deleteCronJobsDone,
+// deleteCronJobsError,
+
+// // Types
+// FETCH_CRON_JOBS_BY_PROJECT_ID,
+// FETCH_CRON_JOBS_BY_ID,
+// ADD_CRON_JOBS,
+// DELETE_CRON_JOBS,
+
 import {
   // Actions
-  fetchSSHKeysDone,
-  fetchSSHKeysError,
+  fetchSSHKeysByProjectIdDone,
+  fetchSSHKeysByProjectIdError,
+  fetchSSHKeysByIdDone,
+  fetchSSHKeysByIdError,
   addSSHKeysDone,
   addSSHKeysError,
   deleteSSHKeysDone,
   deleteSSHKeysError,
 
   // Types
-  FETCH_SSH_KEYS,
+  FETCH_SSH_KEYS_BY_PROJECT_ID,
   ADD_SSH_KEYS,
   DELETE_SSH_KEYS,
+  FETCH_SSH_KEYS_BY_ID
 } from './constants'
 
-export const fetchSSHKeys = action$ => action$.pipe(
-  ofType(FETCH_SSH_KEYS),
+export const fetchSSHKeysByProjectId = action$ => action$.pipe(
+  ofType(FETCH_SSH_KEYS_BY_PROJECT_ID),
   mergeMap(action =>
-    sshKeys.fetchSSHKeys(
+    sshKeys.fetchSSHKeysByProjectId(
       action.payload.projectId,
-      fetchSSHKeysDone,
-      fetchSSHKeysError,
+      fetchSSHKeysByProjectIdDone,
+      fetchSSHKeysByProjectIdError,
+    )),
+)
+
+export const fetchSSHKeysById = action$ => action$.pipe(
+  ofType(FETCH_SSH_KEYS_BY_ID),
+  mergeMap(action =>
+    sshKeys.fetchSSHKeysById(
+      action.payload.sshKeyId,
+      fetchSSHKeysByIdDone,
+      fetchSSHKeysByIdError,
     )),
 )
 
@@ -56,7 +84,8 @@ export const deleteSSHKeys = action$ => action$.pipe(
 )
 
 export default combineEpics(
-  fetchSSHKeys,
+  fetchSSHKeysByProjectId,
   addSSHKeys,
   deleteSSHKeys,
+  fetchSSHKeysById
 )
