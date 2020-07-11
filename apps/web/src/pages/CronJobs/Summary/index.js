@@ -95,7 +95,7 @@ const CronJobsSummary = () => {
     <>
       <ListTable
         columns={columns}
-        data={tableData}
+        data={tableData || []}
         loading={loadData}
         color={getColor('cronJob')}
         hoverColor={getColor('lightCronJob')}

@@ -21,8 +21,9 @@ const CronJobDetails = () => {
         items: [
           { label: 'Name', value: cronJobs.name, type: 'text' },
           { label: 'Command', value: cronJobs.command, type: 'text' },
-          { label: 'Frequency', value: `${cronJobs.pattern_human_readable} (${cronJobs.pattern})`, type: 'text' },
-          { label: 'Run as', value: cronJobs.run_as_user, type: 'text' },
+          { label: 'Frequency', value: cronJobs.pattern_human_readable, type: 'text' },
+          { label: 'Frequency (pattern)', value: cronJobs.pattern, type: 'text' },
+          { label: 'Run as user', value: cronJobs.run_as_user, type: 'text' },
           { label: 'Auto Generated', value: cronJobs.auto_generated, type: 'bool' },
         ]
       },
@@ -31,7 +32,7 @@ const CronJobDetails = () => {
         items: [
           { label: 'Last updated', value: cronJobs.updated_at, type: 'date' },
           { label: 'Created at', value: cronJobs.created_at, type: 'date' },
-          { label: 'Created by', value: cronJobs.created_by_user.created_at, type: 'date' },
+          { label: 'Created by', value: cronJobs.created_by_user.email, type: 'text' },
         ]
       },
     ]
