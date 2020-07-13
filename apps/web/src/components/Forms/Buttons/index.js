@@ -21,6 +21,7 @@ const Button = ({
   borderColor,
   icon,
   loading,
+  alingEnd,
   ...restProps
 }) => {
   const handleLoadingAndIcons = () => {
@@ -34,7 +35,7 @@ const Button = ({
   }
 
   return (
-    <WrapperButtons {...restProps}>
+    <WrapperButtons alingEnd={alingEnd}>
       <BaseButton
         typeSize={typeSize}
         buttonType={buttonType}
@@ -77,6 +78,7 @@ Button.propTypes = {
   backgroundColor: PropTypes.string,
   borderColor: PropTypes.string,
   disabled: PropTypes.bool,
+  alingEnd: PropTypes.bool,
 }
 
 export default Button

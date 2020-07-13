@@ -32,10 +32,9 @@ export const NoStateContainer = styled.div`
         position: relative;
         z-index:1;
     }
-    svg{
+    svg {
         height: 100%;
-        padding: 42px;
-
+        padding: 42px 0px;
     }
 `
 export const ContentContainer = styled.div`

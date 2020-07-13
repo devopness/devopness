@@ -7,6 +7,7 @@ import Text from './Text'
 import Label from './Label'
 import Illustration from './Illustration'
 import Alert from './Alert'
+import TextArea from './TextArea'
 
 export {
   Container,
@@ -17,5 +18,6 @@ export {
   Text,
   Label,
   Illustration,
-  Alert
+  Alert,
+  TextArea
 }
