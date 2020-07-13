@@ -123,7 +123,7 @@ const ProjectSummary = () => {
       type: 'Keys',
       label: 'SSH Keys',
       pathRight: `ssh-keys/`,
-      pathLeft: `ssh-keys/new/`,
+      pathLeft: `ssh-keys/add/`,
       counterTypes: getCounter(sshKeys, 'SSH Keys')
     },
     {

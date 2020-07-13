@@ -8,8 +8,8 @@ import { Provider } from 'react-redux'
 import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 import ReactBreakpoints from 'react-breakpoints'
-
 import * as Sentry from '@sentry/browser'
+import 'normalize.css'
 
 import { generateStore } from 'app/redux/store'
 
