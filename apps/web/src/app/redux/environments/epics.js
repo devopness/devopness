@@ -38,7 +38,7 @@ export const addEnvironment = action$ => action$.pipe(
   mergeMap(action =>
     environments.addEnvironment(
       action.payload.projectId,
-      action.payload.environment,
+      action.payload.data,
       addEnvironmentDone,
       addEnvironmentError,
     )
