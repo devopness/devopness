@@ -37,7 +37,7 @@ export const StyledTextarea = styled.textarea`
 
   &::placeholder {
     font-family: ${getFont('robotoDefault')};
-    color: ${({ error }) => error ? getColor('gray50') : getColor('gray')};
+    color: ${({ hasError }) => hasError ? getColor('gray50') : getColor('gray')};
     height: '13px';
     font-size: '13px';
     font-size: 13px;
