@@ -1,5 +1,5 @@
 import React from 'react'
-import NewNetworkForm from 'app/components/Network/NetworkForm'
+import NewNetworkForm from 'app/components/Network/New'
 
 const NewNetwork = () => {
   return (
