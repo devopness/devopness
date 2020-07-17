@@ -9,21 +9,6 @@ import { mergeMap } from 'rxjs/operators'
 
 import { sshKeys } from 'app/services/devopness'
 
-// fetchCronJobsByProjectIdDone,
-// fetchCronJobsByProjectIdError,
-// fetchCronJobsByIdDone,
-// fetchCronJobsByIdError,
-// addCronJobsDone,
-// addCronJobsError,
-// deleteCronJobsDone,
-// deleteCronJobsError,
-
-// // Types
-// FETCH_CRON_JOBS_BY_PROJECT_ID,
-// FETCH_CRON_JOBS_BY_ID,
-// ADD_CRON_JOBS,
-// DELETE_CRON_JOBS,
-
 import {
   // Actions
   fetchSSHKeysByProjectIdDone,

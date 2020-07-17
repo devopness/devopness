@@ -133,7 +133,7 @@ const breadCrumbs = () => {
               if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
                   label: 'Add',
-                  link: `/projects/${openedProject.id}/cronjobs/add/`,
+                  link: '',
                 })
               }
 
@@ -152,12 +152,12 @@ const breadCrumbs = () => {
               breadCrumbsList.push({
                 label: 'Daemons',
                 link: `/projects/${openedProject.id}/daemons/`,
-                icon: 'aws'
+                icon: 'eye2Line'
               })
-              if (location.pathname.includes('new')) {
+              if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
-                  label: 'New Daemons',
-                  link: `/projects/${openedProject.id}/daemons/new/`,
+                  label: 'Add',
+                  link: '',
                 })
               }
             }

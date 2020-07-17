@@ -125,7 +125,7 @@ const Router = () => {
 
                   <BaseWrapper path='daemons'>
                     <ProjectsWrapper path='/' components={Daemons.Summary} />
-                    <ProjectsWrapper path='new' components={Daemons.New} />
+                    <ProjectsWrapper path='add' components={Daemons.New} />
                     <Page404 default />
                   </BaseWrapper>
 
