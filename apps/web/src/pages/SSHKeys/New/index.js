@@ -13,7 +13,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
-import EnvironmentStep from './EnvironmentStep'
+import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 const NewSSHKey = () => {
   const [submitting, setSubmitting] = useState(false)
@@ -65,7 +65,11 @@ const NewSSHKey = () => {
     },
     {
       label: 'Environment',
-      component: <EnvironmentStep useFormContext={useFormContext} />,
+      component: <EnvironmentStepUtils
+        useFormContext={useFormContext}
+        headerTitle='In which environment this key will be inserted?'
+        headerSubTitle='Select at least one server for the chosen environment.'
+      />,
       fieldsRequired: ['environment']
     }
   ]
