@@ -229,10 +229,10 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/network/$',
       menu: {
-        titles: ['All Network Rules'],
+        titles: ['View all'],
         buttons: [
           {
-            label: 'Create',
+            label: 'ADD NETWORK RULE',
             onClick: () => navigate('new/'),
             backgroundColor: getColor('network'),
             borderColor: getColor('network')

@@ -94,7 +94,7 @@ export const BaseButton = styled.button`
   color: ${({ buttonType, custom }) => getTextColor(buttonType, custom)};
   background-color: ${({ buttonType, custom }) => backgroundColor(buttonType, custom)};
   height: ${({ typeSize }) => getTypeSize(typeSize)};
-
+  line-height: 1;
   transition: filter 0.3s;
 
   &:hover:enabled {

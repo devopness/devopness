@@ -187,9 +187,9 @@ const breadCrumbs = () => {
 
             if (location.pathname.includes('network')) {
               breadCrumbsList.push({
-                label: 'Network',
+                label: 'Network rules',
                 link: `/projects/${openedProject.id}/network/`,
-                icon: 'aws'
+                icon: 'security'
               })
               if (location.pathname.includes('new')) {
                 breadCrumbsList.push({
