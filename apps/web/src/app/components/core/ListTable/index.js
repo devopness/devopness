@@ -3,12 +3,11 @@ import { useTable } from 'react-table'
 import PropTypes from 'prop-types'
 import { Animated } from 'react-animated-css'
 
+import EmptyTable from './EmptyTable'
+
 import {
   BaseTable,
   TableWrapper,
-  EmptyTable,
-  PlaceholderSquare,
-  EmptyTableText,
   LoadingWrapper,
   LoadingIcon,
   LoadingButton,
@@ -19,11 +18,18 @@ import {
   CellValue
 } from './styled'
 
-const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selected, formsListTable, emptyTableMessage }) => {
-  const emptyTableDefaultMessage = `
-    You do not have any items created for this module.
-    To create use the Add button above.
-  `
+const ListTable = ({
+  columns,
+  data,
+  color,
+  hoverColor,
+  buttons,
+  loading,
+  selected,
+  formsListTable,
+  emptyTableMessage,
+  tableModule
+}) => {
   const {
     getTableProps,
     getTableBodyProps,
@@ -162,12 +168,12 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
       </BaseTable>
       {
         emptyData && !loading &&
-          <EmptyTable formsListTable={formsListTable}>
-            <PlaceholderSquare color={color} formsListTable={formsListTable} />
-            <EmptyTableText>
-              { emptyTableMessage || emptyTableDefaultMessage }
-            </EmptyTableText>
-          </EmptyTable>
+          <EmptyTable
+            color={color}
+            tableModule={tableModule}
+            formsListTable={formsListTable}
+            emptyTableMessage={emptyTableMessage}
+          />
       }
     </TableWrapper>
   )
@@ -193,7 +199,16 @@ ListTable.propTypes = {
   loading: PropTypes.bool,
   selected: PropTypes.array,
   formsListTable: PropTypes.bool,
-  emptyTableMessage: PropTypes.string
+  emptyTableMessage: PropTypes.string,
+  tableModule: PropTypes.oneOf([
+    'applications',
+    'cron_jobs',
+    'daemons',
+    'environments',
+    'network_rules',
+    'servers',
+    'ssh_keys',
+  ]),
 }
 
 export default ListTable

@@ -80,6 +80,7 @@ const SSHPage = () => {
         color={getColor('sshKey')}
         hoverColor={getColor('lightSshKey')}
         loading={loadData}
+        tableModule='ssh_keys'
         buttons
       />
     </>

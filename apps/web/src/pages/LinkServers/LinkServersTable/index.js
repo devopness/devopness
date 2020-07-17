@@ -267,6 +267,7 @@ const LinkServersTable = () => {
         loading={!loadingData}
         color={getColor('environment')}
         hoverColor={getColor('lightEnvironment')}
+        tableModule='environments'
       />
       <ButtonsContainer>
         <Button

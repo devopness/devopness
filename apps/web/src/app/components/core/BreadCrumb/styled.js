@@ -8,8 +8,8 @@ export const Container = styled.div`
   display: flex;
   grid-gap: 30px;
   border-bottom: 1px solid ${getColor('stroke')};
-  border-color: ${props => props.stroke ? props.stroke : currentRoute(props.color).stroke};
-  background-color: ${props => props.background ? props.background : currentRoute(props.color).background};
+  border-color: ${props => props.stroke ? props.stroke : currentRoute().stroke};
+  background-color: ${props => props.background ? props.background : currentRoute().background};
   padding-left: -50px;
 
   a {

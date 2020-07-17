@@ -75,6 +75,7 @@ const ServerSummary = () => {
         buttons
         color={getColor('server')}
         hoverColor={getColor('lightServer')}
+        tableModule='servers'
       />
     </>
   )

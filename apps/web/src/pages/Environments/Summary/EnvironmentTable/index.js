@@ -120,6 +120,7 @@ const EnvironmentTable = () => {
         loading={!loadingData}
         color={getColor('environment')}
         hoverColor={getColor('lightEnvironment')}
+        module='environments'
       />
     </>
   )
