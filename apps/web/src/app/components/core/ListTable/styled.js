@@ -168,13 +168,14 @@ const CellIcon = styled.div`
   color: white;
 `
 
-const FirstCellWrapper = styled.div`
+const CellWrapper = styled.div`
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: ${(props) => props.lastCell && 'flex-end'};
 `
 
 const CellValue = styled.div`
-  padding-left: 10px;
+  padding-left: ${(props) => props.isFirst && '10px'};
   overflow: hidden;
 `
 
@@ -239,7 +240,7 @@ export {
   BaseTable,
   BodyRow,
   CellIcon,
-  FirstCellWrapper,
+  CellWrapper,
   CellValue,
   EmptyTable,
   PlaceholderSquare,

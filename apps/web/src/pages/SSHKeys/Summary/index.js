@@ -4,6 +4,7 @@ import { navigate } from '@reach/router'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
+import Tooltip from 'app/components/core/Tooltip'
 import { getColor } from 'app/helpers/theme'
 
 import Button from '../../../components/Buttons'
@@ -39,6 +40,10 @@ const SSHPage = () => {
     )
   }
 
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
+
   const columns = [
     {
       accessor: 'name',
@@ -47,13 +52,13 @@ const SSHPage = () => {
         <>
           <FirstCell
             icon={'key'}
-            value={data.value}
+            value={setTooltipOfText(data.value)}
             color={getColor('sshKey')}
           />
         </>
       )
     },
-    { accessor: 'fingerprint', Header: 'Fingerprint' },
+    { accessor: 'fingerprint', Header: 'Fingerprint', Cell: data => setTooltipOfText(data.value) },
     { accessor: 'actions', Header: '', Cell: data => actions(data) },
   ]
 

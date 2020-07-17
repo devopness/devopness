@@ -14,7 +14,9 @@ import {
   LoadingButton,
   LoadingBar,
   ButtonWrapper,
-  BodyRow
+  BodyRow,
+  CellWrapper,
+  CellValue
 } from './styled'
 
 const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selected, formsListTable, emptyTableMessage }) => {
@@ -89,6 +91,14 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
       </tr>)
   }
 
+  const handleCellData = (cell) => {
+    if (cell.props.value === '' || cell.props.value === null) {
+      return '—'
+    }
+
+    return cell
+  }
+
   const handleRows = (rowsTable) => {
     return rowsTable.map((row, indexRow) => {
       prepareRow(row)
@@ -103,7 +113,9 @@ const ListTable = ({ columns, data, color, hoverColor, buttons, loading, selecte
           {
             row.cells.map((cell, indexTd) => (<>
               <td key={`td${indexTd}`} {...cell.getCellProps()}>
-                {cell.render('Cell')}
+                <CellWrapper lastCell={row.cells.length === (indexTd + 1)} >
+                  <CellValue>{ handleCellData(cell.render('Cell')) }</CellValue>
+                </CellWrapper>
               </td>
             </>))
           }

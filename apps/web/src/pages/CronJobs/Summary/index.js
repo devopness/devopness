@@ -18,7 +18,9 @@ const CronJobsSummary = () => {
 
   const { cronJobs, fetchCronJobsByProjectId } = useCronJobs()
 
-  const setTooltipOfText = value => (<Tooltip title={value} onlyWithEllipsisPoints simpleText>{value}</Tooltip>)
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
 
   const columns = [
     {

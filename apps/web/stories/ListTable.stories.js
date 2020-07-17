@@ -33,25 +33,6 @@ const FrameworkCell = styled.div`
   text-overflow: ellipsis;
 `
 
-const buttons = (
-  <Grid>
-    <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
-    <Button typeSize={'medium'}>deploy</Button>
-  </Grid>
-)
-
-const columns = [
-  {
-    accessor: 'name',
-    Header: 'Name',
-    Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
-  },
-  { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
-  { accessor: 'lang', Header: 'Language' },
-  { accessor: 'directory', Header: 'Public Directory' },
-  { accessor: 'actions', Header: '', Cell: buttons },
-]
-
 const rows = [
   { name: { value: 'value.com.br', icon: 'aws' }, framework: 'none', lang: 'nodejs', directory: '/public' },
   { name: { value: 'domain.com.br', icon: 'digitalOcean' }, framework: 'none', lang: 'golang', directory: '/public' },
@@ -88,7 +69,12 @@ export const TooltipTable = () => {
       { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
     </BoxList>
   </>
-
+  const buttons = (
+    <Grid>
+      <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
+      <Button typeSize={'medium'}>link servers</Button>
+    </Grid>
+  )
   const columns = [
     {
       accessor: 'name',
@@ -99,6 +85,7 @@ export const TooltipTable = () => {
     { accessor: 'lang', Header: 'Language', Cell: row => setTooltipOfText(row.value) },
     { accessor: 'directory', Header: 'Public Directory', Cell: row => setTooltipOfText(row.value) },
     { accessor: 'servers', Header: 'Servers', Cell: data => setCustomTooltip(data.value) },
+    { accessor: 'actions', Header: '', Cell: buttons },
   ]
 
   const rows = [
@@ -144,60 +131,100 @@ export const TooltipTable = () => {
   )
 }
 
-const setTooltipOfText = (value) => (<>
-  <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
-</>)
+export const Default = () => {
+  const buttons = (
+    <Grid>
+      <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
+      <Button typeSize={'medium'}>link servers</Button>
+    </Grid>
+  )
 
-const setCustomTooltip = (data) => (<>
-  <Tooltip
-    disabled={!data.length}
-    styles={{
-      backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
-      color: text('TooltipColor', getColor('white')),
-    }}
-    title={customItem(data)}
-  >
-    <CircleText>{data.length}</CircleText>
-  </Tooltip>
-</>)
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'lang', Header: 'Language' },
+    { accessor: 'directory', Header: 'Public Directory' },
+    { accessor: 'actions', Header: '', Cell: buttons },
+  ]
 
-const customItem = (servers) => <>
-  <BoxList>
-    { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
-  </BoxList>
-</>
+  return (
+    <ListTable
+      columns={columns}
+      data={rows}
+      buttons
+      color={text('Color', '#786efd')}
+      hoverColor={text('Hover Color', '#f8f9ff')}
+    />
+  )
+}
 
-export const Default = () => (
-  <ListTable
-    columns={columns}
-    data={rows}
-    buttons
-    color={text('Color', '#786efd')}
-    hoverColor={text('Hover Color', '#f8f9ff')}
-  />
-)
+export const Loading = () => {
+  const buttons = (
+    <Grid>
+      <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
+      <Button typeSize={'medium'}>deploy</Button>
+    </Grid>
+  )
 
-export const Loading = () => (
-  <ListTable
-    loading
-    columns={columns}
-    data={rows}
-    buttons
-    color={text('Color', '#786efd')}
-    hoverColor={text('Hover Color', '#f8f9ff')}
-  />
-)
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'lang', Header: 'Language' },
+    { accessor: 'directory', Header: 'Public Directory' },
+    { accessor: 'actions', Header: '', Cell: buttons },
+  ]
 
-export const EmptyResults = () => (
-  <ListTable
-    columns={columns}
-    data={[]}
-    buttons
-    color={text('Color', '#786efd')}
-    hoverColor={text('Hover Color', '#f8f9ff')}
-    emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
-  />
-)
+  return (
+    <ListTable
+      loading
+      columns={columns}
+      data={[]}
+      buttons
+      color={text('Color', '#786efd')}
+      hoverColor={text('Hover Color', '#f8f9ff')}
+    />
+  )
+}
+
+export const EmptyResults = () => {
+  const buttons = (
+    <Grid>
+      <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
+      <Button typeSize={'medium'}>deploy</Button>
+    </Grid>
+  )
+
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'lang', Header: 'Language' },
+    { accessor: 'directory', Header: 'Public Directory' },
+    { accessor: 'actions', Header: '', Cell: buttons },
+  ]
+
+  return (
+    <ListTable
+      columns={columns}
+      data={[]}
+      buttons
+      color={text('Color', '#786efd')}
+      hoverColor={text('Hover Color', '#f8f9ff')}
+      emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
+    />
+  )
+}
 
 export const CheckboxTable = () => {
   const [checkedRows, setCheckedRows] = useState([])
@@ -258,17 +285,14 @@ const CircleText = styled.div`
 const minimumTableRows = [
   {
     name: { value: 'Maquina 1', icon: 'aws' },
-    environments: ['env [test]']
+    environments: 'Front-end'
   }, {
     name: { value: 'Maquina 2', icon: 'selfHosted' },
-    environments: ['env [test]', 'env [test]', 'env [test]']
+    environments: 'Back-end'
   }, {
     name: { value: 'Maquina 3', icon: 'digitalOcean' },
-    environments: ['env [test]']
-  }, {
-    name: { value: 'Maquina 4', icon: 'selfHosted' },
-    environments: ['env [test]', 'env [test]', 'env [test]']
-  },
+    environments: 'Full-stack'
+  }
 ]
 
 export const MinimumTableDefault = () => {
@@ -278,9 +302,9 @@ export const MinimumTableDefault = () => {
     {
       accessor: 'name',
       Header: 'Servers name',
-      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+      Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'environments', Header: 'Environments', Cell: data => setCustomTooltip(data.value) },
+    { accessor: 'environments', Header: 'Environments' },
     {
       accessor: 'actions',
       Header: data => <CheckboxFather data={data} selected={checkedRows} setSelected={setCheckedRows} />,
@@ -309,9 +333,9 @@ export const MinimumTableLoading = () => {
     {
       accessor: 'name',
       Header: 'Servers name',
-      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+      Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'environments', Header: 'Environments', Cell: data => setCustomTooltip(data.value) },
+    { accessor: 'environments', Header: 'Environments' },
     {
       accessor: 'actions',
       Header: data => <CheckboxFather data={data} selected={checkedRows} setSelected={setCheckedRows} />,
@@ -338,9 +362,9 @@ export const MinimumTableEmptyResults = () => {
     {
       accessor: 'name',
       Header: 'Servers name',
-      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+      Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'environments', Header: 'Environments', Cell: data => setCustomTooltip(data.value) },
+    { accessor: 'environments', Header: 'Environments' },
     {
       accessor: 'actions',
       Header: data => <CheckboxFather data={data} />,

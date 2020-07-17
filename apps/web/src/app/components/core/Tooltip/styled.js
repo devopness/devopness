@@ -2,8 +2,7 @@ import styled from 'styled-components'
 
 export const SpanChildren = styled.span`
   max-width: 100%;
-  min-height: 15px;
-  display: inline-block;
+  display: block;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

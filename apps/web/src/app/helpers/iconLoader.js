@@ -19,6 +19,7 @@ import {
   MdAlarmOn,
   MdDelete,
   MdEdit,
+  MdSecurity
 } from 'react-icons/md'
 
 export const iconList = [
@@ -39,6 +40,7 @@ export const iconList = [
   { icon: 'delete', component: MdDelete },
   { icon: 'edit', component: MdEdit },
   { icon: 'lock', component: FaLock },
+  { icon: 'security', component: MdSecurity }
 ]
 
 const iconLoader = (iconName, fontSize) => {

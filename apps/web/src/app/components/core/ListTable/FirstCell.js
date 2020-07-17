@@ -1,15 +1,15 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import { FirstCellWrapper, CellIcon, CellValue } from './styled'
+import { CellWrapper, CellIcon, CellValue } from './styled'
 import iconLoader from 'app/helpers/iconLoader'
 import { getColor } from 'app/helpers/theme'
 
 const FirstCell = ({ icon, value, color }) => (
-  <FirstCellWrapper>
+  <CellWrapper>
     <CellIcon color={color || getColor('primary')}>{ iconLoader(icon, 12) }</CellIcon>
-    <CellValue>{ value }</CellValue>
-  </FirstCellWrapper>
+    <CellValue isFirst>{ value }</CellValue>
+  </CellWrapper>
 )
 
 FirstCell.propTypes = {
