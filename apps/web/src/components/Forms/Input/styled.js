@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import {
   getColor,
@@ -17,6 +17,13 @@ export const Container = styled.div`
   ${removeBlueMark}
 `
 
+const InputTypeNumber = css`
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+`
+
 export const InputText = styled.input`
   border: 1px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
   background: ${({ hasError }) => getColor(!hasError ? 'grayBackground' : 'lightError')};
@@ -25,6 +32,7 @@ export const InputText = styled.input`
   padding: 12px 15px;
   box-sizing: border-box;
   height: 34px;
+  ${(props) => (props.type === 'number') && InputTypeNumber}
 
   &:hover, &:focus {
     border-color: ${({ hasError }) => !hasError ? getPropsBackground('primary') : 'error'};
@@ -34,4 +42,5 @@ export const InputText = styled.input`
     font-size: 13px;
     color: ${({ hasError }) => !hasError ? getPropsBackground('gray') : '#9198A5'};
   }
+
 `

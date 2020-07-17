@@ -45,6 +45,19 @@ export const InputError = () => {
   )
 }
 
+export const InputNumber = () => {
+  return (
+    <Container>
+      <Label value={text('Label', 'Number of process to keep')} />
+      <Input
+        name='name'
+        type='number'
+        defaultValue={1}
+      />
+    </Container>
+  )
+}
+
 export const InputHelp = () => {
   return (
     <Container>

@@ -211,8 +211,8 @@ export const useSubmenu = () => {
         titles: ['All daemons'],
         buttons: [
           {
-            label: 'Create',
-            onClick: () => navigate('new/'),
+            label: 'ADD DAEMON',
+            onClick: () => navigate('add/'),
             backgroundColor: getColor('daemon'),
             borderColor: getColor('daemon')
           }
@@ -220,9 +220,9 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/daemons/new/$',
+      regex: '/projects/[0-9]+/daemons/add/$',
       menu: {
-        titles: ['New Daemons'],
+        titles: ['Setup'],
         buttons: []
       }
     },
@@ -364,6 +364,7 @@ export const useSubmenu = () => {
 
   useMemo(() => {
     setSubMenu(getCurrentSubmenu())
+    window.scrollTo({ top: 0 })
   }, [routes.path])
 
   return ({ menu: subMenu })

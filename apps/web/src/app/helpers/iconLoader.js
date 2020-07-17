@@ -21,6 +21,7 @@ import {
   MdEdit,
   MdSecurity
 } from 'react-icons/md'
+import { RiEye2Line } from 'react-icons/ri'
 
 export const iconList = [
   { icon: 'aws', component: FaAws },
@@ -40,6 +41,7 @@ export const iconList = [
   { icon: 'delete', component: MdDelete },
   { icon: 'edit', component: MdEdit },
   { icon: 'lock', component: FaLock },
+  { icon: 'eye2Line', component: RiEye2Line },
   { icon: 'security', component: MdSecurity }
 ]
 

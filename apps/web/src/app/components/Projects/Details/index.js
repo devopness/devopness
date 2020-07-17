@@ -137,7 +137,7 @@ const ProjectSummary = () => {
       type: 'Daemons',
       label: 'Daemons',
       pathRight: `daemons/`,
-      pathLeft: `daemons/new/`,
+      pathLeft: `daemons/add/`,
       counterTypes: getCounter(daemons, 'Daemons')
     },
     {
