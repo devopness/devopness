@@ -1,4 +1,5 @@
 import React from 'react'
+
 import { GoKey } from 'react-icons/go'
 import { IoLogoBitbucket } from 'react-icons/io'
 import { AiOutlineGitlab } from 'react-icons/ai'
@@ -9,7 +10,8 @@ import {
   FaSort,
   FaGithub,
   FaCog,
-  FaLock
+  FaLock,
+  FaCubes
 } from 'react-icons/fa'
 import {
   MdKeyboardArrowLeft,
@@ -19,15 +21,17 @@ import {
   MdAlarmOn,
   MdDelete,
   MdEdit,
-  MdSecurity
+  MdSecurity,
+  MdDevices
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
+import { BsGearWideConnected } from 'react-icons/bs'
 
 export const iconList = [
   { icon: 'aws', component: FaAws },
   { icon: 'digitalOcean', component: FaDigitalOcean },
   { icon: 'key', component: GoKey },
-  { icon: 'selfHosted', component: FaServer },
+  { icon: 'server', component: FaServer },
   { icon: 'sortIcon', component: FaSort },
   { icon: 'gitHub', component: FaGithub },
   { icon: 'gitlab', component: AiOutlineGitlab },
@@ -42,6 +46,10 @@ export const iconList = [
   { icon: 'edit', component: MdEdit },
   { icon: 'lock', component: FaLock },
   { icon: 'eye2Line', component: RiEye2Line },
+  { icon: 'cubes', component: FaCubes },
+  { icon: 'security', component: MdSecurity },
+  { icon: 'gearWideConnected', component: BsGearWideConnected },
+  { icon: 'devices', component: MdDevices },
   { icon: 'security', component: MdSecurity }
 ]
 

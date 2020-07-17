@@ -115,8 +115,10 @@ const ProjectSummary = () => {
       counterTypes: getApplicationsCounter()
     },
     {
-      type: 'Database',
-      label: 'Database',
+      type: 'Services',
+      label: 'Services',
+      pathRight: `services/`,
+      pathLeft: `services/new/`,
       counterTypes: []
     },
     {
@@ -142,7 +144,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Rules',
-      label: 'Network / Rede',
+      label: 'Network Rules',
       pathRight: `network/`,
       pathLeft: `network/add/`,
       counterTypes: getCounter(network, 'Rules')

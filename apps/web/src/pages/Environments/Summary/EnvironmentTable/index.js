@@ -61,7 +61,7 @@ const EnvironmentTable = () => {
     {
       accessor: 'type',
       Header: 'Type',
-      Cell: data => <FirstCell color={getColor('environment')} icon={'selfHosted'} value={setTooltipOfText(data.value)} />
+      Cell: data => <FirstCell color={getColor('environment')} icon={'cubes'} value={setTooltipOfText(data.value)} />
     },
     {
       accessor: 'name',
