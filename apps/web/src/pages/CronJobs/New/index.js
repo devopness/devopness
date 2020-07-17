@@ -13,7 +13,7 @@ import { useFormError } from 'app/hooks/useFormError'
 import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
-import EnvironmentStep from './EnvironmentStep'
+import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 const NewCronJobs = () => {
   const [userOptions, setUserOptions] = useState([])
@@ -97,9 +97,10 @@ const NewCronJobs = () => {
     },
     {
       label: 'Environment',
-      component: <EnvironmentStep
+      component: <EnvironmentStepUtils
         useFormContext={useFormContext}
-        userOptions={userOptions}
+        headerTitle='Choose the servers you want to run this Cron Job'
+        headerSubTitle='Select at least one server of your environments for the sync of that cron.'
       />,
       fieldsRequired: ['environment']
     }

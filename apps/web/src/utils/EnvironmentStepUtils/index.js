@@ -15,7 +15,7 @@ import {
   Select,
   Text,
   Label
-} from '../../../components/Forms'
+} from '../../components/Forms'
 
 import {
   BoxList,
@@ -25,7 +25,7 @@ import {
   ErrorMessage
 } from './styled'
 
-const EnvironmentStep = ({ useFormContext }) => {
+const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
   const [rows, setRows] = useState([])
   const [environment, setEnvironment] = useState(null)
@@ -49,25 +49,27 @@ const EnvironmentStep = ({ useFormContext }) => {
     environments
   } = useEnvironments()
 
-  const setTooltipInTextTable = value => (<>
-    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  const setTooltipInTextTable = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
+
+  const setCustomTooltip = items => (<>
+    <Tooltip
+      key={items.row.original.id}
+      styles={{
+        backgroundColor: getColor('environment'),
+        color: getColor('white')
+      }}
+      disabled={!items.value.length}
+      title={setCustomItemList(items.value)}
+    >
+      <CircleText>{items.value.length}</CircleText>
+    </Tooltip>
   </>)
 
-  const setCustomTooltip = items => (<Tooltip
-    key={items.row.original.id}
-    styles={{
-      backgroundColor: getColor('environment'),
-      color: getColor('white')
-    }}
-    disabled={!items.value.length}
-    title={setCustomItemList(items.value)}
-  >
-    <CircleText>{items.value.length}</CircleText>
-  </Tooltip>)
-
-  const setCustomItemList = items => (<BoxList>
-    { items.map((item, index) => (<BoxItem key={index}>{item.label}</BoxItem>)) }
-  </BoxList>)
+  const setCustomItemList = items => (<>
+    <BoxList>
+      { items.map((item, index) => (<BoxItem key={index}>{item.label}</BoxItem>)) }
+    </BoxList>
+  </>)
 
   const verifyValidationEnvironment = async () => {
     const isValid = await triggerValidation('environment')
@@ -230,8 +232,8 @@ const EnvironmentStep = ({ useFormContext }) => {
 
   return (<>
     <Text
-      title='In which environment this key will be inserted?'
-      subTitle='Select at least one server for the chosen environment.'
+      title={headerTitle}
+      subTitle={headerSubTitle}
     />
 
     <Label value='Environments' />
@@ -282,6 +284,8 @@ const EnvironmentStep = ({ useFormContext }) => {
 
 EnvironmentStep.propTypes = {
   useFormContext: PropTypes.any,
+  headerTitle: PropTypes.string,
+  headerSubTitle: PropTypes.string,
 }
 
 export default EnvironmentStep
