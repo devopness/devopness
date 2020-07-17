@@ -227,6 +227,27 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/daemons/[0-9]+/$',
+      menu: {
+        titles: ['View details'],
+        buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: 'outlinedAuxiliary',
+            onClick: () => setDeleteDialog(true),
+          },
+          {
+            onClick: () => navigate('sync/'),
+            label: 'SERVERS'
+          },
+        ],
+        module: 'daemons',
+        label: 'You are about to delete this daemon'
+      }
+    },
+    {
       regex: '/projects/[0-9]+/network/$',
       menu: {
         titles: ['View all'],

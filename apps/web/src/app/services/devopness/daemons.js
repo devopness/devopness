@@ -5,6 +5,10 @@ export default {
     devopnessApi.projects.daemons.listProjectDaemons(projectId),
     ...others
   ),
+  fetchDaemonsById: (processId, ...others) => handleApiResponse(
+    devopnessApi.daemons.getDaemon(processId),
+    ...others
+  ),
   addDaemons: (projectId, daemonsCreate, ...others) => handleApiResponse(
     devopnessApi.projects.daemons.addDaemonToProject(projectId, daemonsCreate),
     ...others
