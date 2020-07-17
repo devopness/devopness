@@ -11,6 +11,7 @@ import { useApplications } from 'app/redux/applications'
 import { useEnvironments } from 'app/redux/environments'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
@@ -52,6 +53,13 @@ const HeaderControls = ({ menu }) => {
     resetSSHKeysData,
   } = useSSHKeys()
   const {
+    daemons,
+    openedDaemons,
+    fetchDaemonsByProjectId,
+    deleteDaemons,
+    resetDaemonsData,
+  } = useDaemons()
+  const {
     fetchNetworkRulesByProjectId,
     deleteNetworkRule,
     network,
@@ -87,6 +95,9 @@ const HeaderControls = ({ menu }) => {
       case 'sshkeys':
         deleteSSHKeys(moduleData?.id)
         break
+      case 'daemons':
+        deleteDaemons(moduleData?.id)
+        break
       case 'network':
         deleteNetworkRule(moduleData?.id)
         break
@@ -116,6 +127,9 @@ const HeaderControls = ({ menu }) => {
       case 'sshkeys':
         setModuleData(openedSSHKey.data)
         break
+      case 'daemons':
+        setModuleData(openedDaemons.data)
+        break
       case 'network':
         setModuleData(openedNetworkRule.data)
         break
@@ -124,6 +138,7 @@ const HeaderControls = ({ menu }) => {
     openedEnvironment.data,
     openedCronJob.data,
     openedSSHKey.data,
+    openedDaemons.data,
     openedNetworkRule.data
   ])
 
@@ -150,6 +165,13 @@ const HeaderControls = ({ menu }) => {
           navigate(`/projects/${openedProject?.id}/ssh-keys/`)
         }
         break
+      case 'daemons':
+        if (daemons.success) {
+          resetDaemonsData()
+          fetchDaemonsByProjectId()
+          navigate(`/projects/${openedProject?.id}/daemons/`)
+        }
+        break
       case 'network':
         if (network.success) {
           resetNetworkData()
@@ -165,6 +187,8 @@ const HeaderControls = ({ menu }) => {
     cronJobs.success,
     sshKeys.error,
     sshKeys.success,
+    daemons.error,
+    daemons.success,
     network.error,
     network.success,
   ])

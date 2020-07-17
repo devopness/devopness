@@ -11,6 +11,9 @@ export const initialState = {
     success: null,
     loading: true,
   },
+  openedDaemons: {
+    data: null
+  }
 }
 
 export default (state = initialState, action) => {
@@ -18,10 +21,14 @@ export default (state = initialState, action) => {
     case actions.ADD_DAEMONS:
     case actions.DELETE_DAEMONS:
     case actions.FETCH_DAEMONS_BY_PROJECT_ID:
+    case actions.FETCH_DAEMONS_BY_ID:
       return {
         daemons: {
           ...state.daemons,
           loading: true,
+        },
+        openedDaemons: {
+          ...state.openedDaemons
         }
       }
     case actions.SET_DAEMONS:
@@ -29,17 +36,24 @@ export default (state = initialState, action) => {
         daemons: {
           ...state.daemons,
           data: action.payload
+        },
+        openedDaemons: {
+          ...state.openedDaemons
         }
       }
 
     case actions.ADD_DAEMONS_ERROR:
     case actions.FETCH_DAEMONS_BY_PROJECT_ID_ERROR:
+    case actions.FETCH_DAEMONS_BY_ID_ERROR:
     case actions.DELETE_DAEMONS_ERROR:
       return {
         daemons: {
           ...state.daemons,
           error: action.payload,
           loading: false,
+        },
+        openedDaemons: {
+          ...state.openedDaemons
         }
       }
 
@@ -49,6 +63,20 @@ export default (state = initialState, action) => {
           ...state.daemons,
           data: action.payload,
           loading: false,
+        },
+        openedDaemons: {
+          ...state.openedDaemons
+        }
+      }
+
+    case actions.FETCH_DAEMONS_BY_ID_DONE:
+      return {
+        daemons: {
+          ...state.daemons,
+          loading: false,
+        },
+        openedDaemons: {
+          data: action.payload,
         }
       }
 
@@ -56,10 +84,11 @@ export default (state = initialState, action) => {
       return {
         daemons: {
           ...state.daemons,
-          data: state.daemons.data
-            .filter(ssh => ssh.id !== action.payload),
           loading: false,
           success: 'Daemon successfully deleted'
+        },
+        openedDaemons: {
+          ...state.openedDaemons
         }
       }
 
@@ -69,6 +98,9 @@ export default (state = initialState, action) => {
           ...state.daemons,
           loading: false,
           success: 'Adding daemon, please wait',
+        },
+        openedDaemons: {
+          ...state.openedDaemons
         }
       }
 
@@ -77,6 +109,9 @@ export default (state = initialState, action) => {
         daemons: {
           ...state.daemons,
           error: null,
+        },
+        openedDaemons: {
+          ...state.openedDaemons
         }
       }
 
@@ -85,6 +120,22 @@ export default (state = initialState, action) => {
         daemons: {
           ...state.daemons,
           success: null,
+        },
+        openedDaemons: {
+          ...state.openedDaemons
+        }
+      }
+
+    case actions.RESET_DAEMONS_DATA:
+      return {
+        daemons: {
+          data: null,
+          error: null,
+          success: null,
+          loading: true,
+        },
+        openedDaemons: {
+          data: null
         }
       }
 

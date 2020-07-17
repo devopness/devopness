@@ -6,6 +6,7 @@ import { useDeployments } from 'app/redux/deployments'
 import { useEnvironments } from 'app/redux/environments'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
 
 const breadCrumbs = () => {
@@ -16,6 +17,7 @@ const breadCrumbs = () => {
   const { openedEnvironment } = useEnvironments()
   const { openedCronJob } = useCronJobs()
   const { openedSSHKey } = useSSHKeys()
+  const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
 
   const checkImageCache = (project) =>
@@ -161,6 +163,15 @@ const breadCrumbs = () => {
                   label: 'Add',
                   link: '',
                 })
+              }
+              if (location.pathname.match('daemons/[0-9]+/')) {
+                if (openedDaemons.data) {
+                  const { name } = openedDaemons.data
+                  breadCrumbsList.push({
+                    label: name,
+                    link: '',
+                  })
+                }
               }
             }
 
