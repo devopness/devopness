@@ -274,6 +274,7 @@ const EnvironmentStep = ({ useFormContext }) => {
       formsListTable
       loading={loadingTable}
       emptyTableMessage={environment && `This Environment has no servers to be linked.`}
+      tableModule='servers'
     />
 
     { errors && noServerCheckedError(errors) }

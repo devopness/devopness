@@ -179,7 +179,7 @@ const CellValue = styled.div`
   overflow: hidden;
 `
 
-const EmptyTable = styled.div`
+const EmptyTableWrapper = styled.div`
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -189,9 +189,16 @@ const EmptyTable = styled.div`
   font-size: 14px;
 `
 
-const PlaceholderSquare = styled.div`
-  width: ${({ formsListTable }) => formsListTable ? '60' : '170'}px;
-  height: ${({ formsListTable }) => formsListTable ? '60' : '170'}px;
+const EmptyTableImage = styled.img`
+  width: ${({ formsListTable }) => formsListTable ? '72' : '170'}px;
+  height: ${({ formsListTable }) => formsListTable ? '72' : '170'}px;
+  margin-bottom: ${({ formsListTable }) => formsListTable ? '22' : '40'}px;
+  object-fit: cover;
+`
+
+const EmptyTableLessImage = styled.div`
+  width: ${({ formsListTable }) => formsListTable ? '72' : '170'}px;
+  height: ${({ formsListTable }) => formsListTable ? '72' : '170'}px;
   margin-bottom: ${({ formsListTable }) => formsListTable ? '22' : '40'}px;
   background-color: ${props => props.color && props.color};
 `
@@ -242,12 +249,13 @@ export {
   CellIcon,
   CellWrapper,
   CellValue,
-  EmptyTable,
-  PlaceholderSquare,
+  EmptyTableWrapper,
+  EmptyTableImage,
+  EmptyTableLessImage,
   EmptyTableText,
   LoadingWrapper,
   LoadingIcon,
   LoadingBar,
   ButtonWrapper,
-  LoadingButton
+  LoadingButton,
 }

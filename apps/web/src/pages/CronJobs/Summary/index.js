@@ -101,6 +101,7 @@ const CronJobsSummary = () => {
         loading={loadData}
         color={getColor('cronJob')}
         hoverColor={getColor('lightCronJob')}
+        tableModule='cron_jobs'
         buttons
       />
     </>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
-import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { withKnobs, text, boolean, select } from '@storybook/addon-knobs'
 
 import ListTable from 'app/components/core/ListTable'
 import Button from '../src/components/Buttons'
@@ -195,6 +195,21 @@ export const Loading = () => {
 }
 
 export const EmptyResults = () => {
+  const imageDefault = ''
+  const optionsImage = {
+    'None': null,
+    'Applications': 'applications',
+    'Cron jobs': 'cron_jobs',
+    'Daemons': 'daemons',
+    'Environments': 'environments',
+    'Network_rules': 'network_rules',
+    'Servers': 'servers',
+    'Services': 'services',
+    'SSH-Keys': 'ssh_keys',
+  }
+
+  const emptyImage = select('Empty image', optionsImage, imageDefault)
+
   const buttons = (
     <Grid>
       <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
@@ -222,6 +237,7 @@ export const EmptyResults = () => {
       color={text('Color', '#786efd')}
       hoverColor={text('Hover Color', '#f8f9ff')}
       emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
+      tableModule={emptyImage}
     />
   )
 }
@@ -372,6 +388,21 @@ export const MinimumTableEmptyResults = () => {
     },
   ]
 
+  const imageDefault = ''
+  const optionsImage = {
+    'None': null,
+    'Applications': 'applications',
+    'Cron jobs': 'cron_jobs',
+    'Daemons': 'daemons',
+    'Environments': 'environments',
+    'Network_rules': 'network_rules',
+    'Servers': 'servers',
+    'Services': 'services',
+    'SSH-Keys': 'ssh_keys',
+  }
+
+  const emptyImage = select('Empty image', optionsImage, imageDefault)
+
   return (
     <Container>
       <ListTable
@@ -382,6 +413,7 @@ export const MinimumTableEmptyResults = () => {
         color={text('Color', '#786efd')}
         hoverColor={text('Hover Color', '#f8f9ff')}
         emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
+        tableModule={emptyImage}
       />
     </Container>
   )
