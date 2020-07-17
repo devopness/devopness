@@ -6,10 +6,19 @@ import Select from 'app/components/core/SelectHook'
 import { useRepositories } from 'app/redux/repositories'
 import { useProviders } from 'app/redux/providers'
 
-const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
-  const { repositories, openedRepository, selectRepository, resetOpenedRepository } = useRepositories()
+const RepositorySelect = ({ control, watchRepository, errors, setValue, repositoryApp }) => {
+  const {
+    repositories,
+    openedRepository,
+    selectRepository,
+    resetOpenedRepository
+  } = useRepositories()
   const { openedProvider } = useProviders()
-  const repositoriesOptions = repositories?.data?.map((repository) => ({ value: repository, label: repository.full_name }))
+
+  const repositoriesOptions = repositories?.data?.map((repository) => ({
+    value: repository,
+    label: repository.full_name
+  }))
 
   const onRepositoryChange = (newRepository) => {
     selectRepository(newRepository?.full_name)
@@ -17,15 +26,11 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
 
   useEffect(() => {
     resetOpenedRepository()
-    setValue([{ repository: null }])
   }, [openedProvider])
 
   useEffect(() => {
     if (watchRepository?.value?.full_name !== openedRepository?.data?.full_name) {
-      if (
-        !watchRepository?.value &&
-        openedRepository?.data
-      ) {
+      if (!watchRepository?.value && openedRepository?.data) {
         setValue([{ repository: { value: openedRepository?.data, label: openedRepository?.data.full_name } }])
       }
 
@@ -34,6 +39,19 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue }) => {
       }
     }
   }, [watchRepository, openedRepository?.data])
+
+  useEffect(() => {
+    if (repositoryApp) {
+      const repositoriesOptions = repositories?.data
+        .filter((repository) => (repository.full_name === repositoryApp))
+        .map((repository) => ({
+          value: repository,
+          label: repository.full_name
+        }))
+
+      setValue([{ repository: repositoriesOptions }])
+    }
+  }, [repositoryApp])
 
   return (
     <Controller
@@ -53,6 +71,7 @@ RepositorySelect.propTypes = {
   setValue: PropTypes.func,
   control: PropTypes.object,
   watchRepository: PropTypes.object,
+  repositoryApp: PropTypes.any
 }
 
 export default RepositorySelect

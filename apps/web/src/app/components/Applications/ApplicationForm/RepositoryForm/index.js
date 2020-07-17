@@ -1,5 +1,8 @@
 import PropTypes from 'prop-types'
-import React, { useEffect } from 'react'
+import React, {
+  useEffect,
+  useState
+} from 'react'
 import { navigate, useParams } from '@reach/router'
 
 import { useForm, Controller } from 'react-hook-form'
@@ -9,6 +12,7 @@ import useFormError from 'app/hooks/useFormError'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useApplicationsHook } from 'app/hooks/applications'
+import { useEnvironments } from 'app/redux/environments'
 
 import Loader from 'app/components/core/Loader'
 import {
@@ -25,9 +29,13 @@ import ProviderSelect from './ProviderSelect'
 import { Header, SubText } from './styled'
 
 const ConnectSourceForm = ({ data }) => {
+  const [selectEnvironments, setSelectEnvironments] = useState([])
+  const { environments } = useEnvironments()
+
   const { applicationId } = useParams()
-  const { openedProject } = useProjects()
   const { createApp, updateApp, resetApplication } = useApplicationsHook()
+
+  const { openedProject } = useProjects()
 
   const {
     register,
@@ -58,10 +66,7 @@ const ConnectSourceForm = ({ data }) => {
   const watchProvider = watch('currentProvider')
   const watchRepository = watch('repository')
 
-  const {
-    onCancel,
-    isInvalidForm,
-  } = data
+  const { onCancel, isInvalidForm } = data
 
   const onConfirm = (data, event) => {
     event.preventDefault()
@@ -69,6 +74,16 @@ const ConnectSourceForm = ({ data }) => {
       updateApp(data)
     } else {
       createApp(data)
+    }
+  }
+
+  const getEnvironment = (environments) => {
+    const [environment] = environments
+
+    return {
+      ...environment,
+      value: environment.id,
+      label: environment.name
     }
   }
 
@@ -94,6 +109,7 @@ const ConnectSourceForm = ({ data }) => {
           { publicDirectory: openedApplication?.public_directory },
           { entrypoint: openedApplication?.entrypoint },
           { root_directory: openedApplication?.root_directory },
+          { environment: getEnvironment(openedApplication?.environments) },
         ]
       )
     }
@@ -101,24 +117,34 @@ const ConnectSourceForm = ({ data }) => {
     openedApplication?.name,
     openedApplication?.public_directory,
     openedApplication?.root_directory,
-    frameworks?.frameworkOptions
+    frameworks?.frameworkOptions,
+    openedApplication?.environments
   ])
-
-  useEffect(() => {
-    resetApplication()
-  }, [])
-
-  useEffect(() => {
-    if (!frameworks?.data && !frameworks?.loading) {
-      fetchApplicationFrameworks()
-    }
-  }, [])
 
   useEffect(() => {
     if (watchlanguageAndFramework?.value?.public_directory) {
       setValue([{ publicDirectory: watchlanguageAndFramework?.value?.public_directory }])
     }
   }, [watchlanguageAndFramework, frameworks])
+
+  useEffect(() => {
+    resetApplication()
+
+    if (!frameworks?.data && !frameworks?.loading) {
+      fetchApplicationFrameworks()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (environments.data != null && !selectEnvironments.length) {
+      const selectOptions = environments.data.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      }))
+
+      setSelectEnvironments(selectOptions)
+    }
+  }, [environments])
 
   return loading.openedApplication || applications.loading
     ? <Loader />
@@ -151,6 +177,7 @@ const ConnectSourceForm = ({ data }) => {
           setValue={setValue}
           control={control}
           watchRepository={watchRepository}
+          repositoryApp={openedApplication?.repository}
         />
 
         <Label value='Domain' />
@@ -202,6 +229,17 @@ const ConnectSourceForm = ({ data }) => {
           placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
           error={errors?.entrypoint}
           inputref={register({ required: true })}
+        />
+
+        <Controller
+          as={<Select />}
+          label='Environments'
+          placeholder='Select your environment'
+          name='environment'
+          control={control}
+          options={selectEnvironments}
+          error={errors?.environment}
+          rules={{ required: true }}
         />
 
         <ActionsControl

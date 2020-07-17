@@ -1,8 +1,12 @@
-import React, { useState } from 'react'
+import React, {
+  useState,
+  useEffect
+} from 'react'
 
 import { navigate } from '@reach/router'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
+import { useEnvironments } from 'app/redux/environments'
 
 import Stepper from 'app/components/core/Stepper'
 
@@ -12,6 +16,8 @@ const Component = () => {
   const { openedProject } = useProjects()
   const { openedApplication } = useApplications()
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
+
+  const { fetchEnvironmentsByProjectId } = useEnvironments()
 
   const goToStep = (targetStepId) =>
     setCurrentStepIndex(targetStepId)
@@ -40,6 +46,10 @@ const Component = () => {
       isInvalidForm,
     }
   ]
+
+  useEffect(() => {
+    fetchEnvironmentsByProjectId()
+  }, [])
 
   return (
     <>
