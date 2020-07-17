@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useParams } from '@reach/router'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 
@@ -18,7 +17,15 @@ export {
 // Setup redux hook
 export const useNetwork = () => {
   const state = useSelector(state => state.network) // select duck from store
-  const { projectId } = useParams()
+  const getParameter = (entryPoint) => {
+    const href = window.location.href
+    const matchId = href.match(`${entryPoint}`)
+    const splitedMatch = matchId ? matchId[0].split('/') : []
+
+    return splitedMatch[splitedMatch.length - 1]
+  }
+
+  const projectId = getParameter('/projects/[0-9]+')
 
   const { network } = state
 
@@ -27,12 +34,14 @@ export const useNetwork = () => {
     setNetworkRules: data => dispatch(actionCreators.setNetworkRules(data)),
     addNetworkRule: data => dispatch(actionCreators.addNetworkRule({ data, projectId: projectId })),
     fetchNetworkRulesByProjectId: () => dispatch(actionCreators.fetchNetworkRulesByProjectId(projectId)),
+    fetchNetworkRulesById: ruleId => dispatch(actionCreators.fetchNetworkRulesById({ ruleId })),
     deleteNetworkRule: ruleId => dispatch(actionCreators.deleteNetworkRule(ruleId)),
     resetNetworkRulesError: data => dispatch(actionCreators.resetNetworkRulesError({ data })),
-    resetNetwrokRulesSuccess: data => dispatch(actionCreators.resetNetwrokRulesSuccess({ data })),
+    resetNetworkRulesSuccess: data => dispatch(actionCreators.resetNetworkRulesSuccess({ data })),
+    resetNetworkData: () => dispatch(actionCreators.resetNetworkData()),
   }
 
-  useNotificationWithEffect(() => actions.resetNetwrokRulesSuccess(), network.success, 'success')
+  useNotificationWithEffect(() => actions.resetNetworkRulesSuccess(), network.success, 'success')
 
   return {
     ...state,

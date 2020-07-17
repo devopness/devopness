@@ -248,6 +248,27 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/network/[0-9]+/$',
+      menu: {
+        titles: ['View details'],
+        buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: 'outlinedAuxiliary',
+            onClick: () => setDeleteDialog(true),
+          },
+          {
+            onClick: () => navigate('sync/'),
+            label: 'SERVERS'
+          },
+        ],
+        module: 'network',
+        label: 'You are about to delete this network'
+      }
+    },
+    {
       regex: '/projects/[0-9]+/ssh-keys/$',
       menu: {
         titles: ['All SSH Keys'],
