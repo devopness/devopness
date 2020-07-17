@@ -233,7 +233,7 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD NETWORK RULE',
-            onClick: () => navigate('new/'),
+            onClick: () => navigate('add/'),
             backgroundColor: getColor('network'),
             borderColor: getColor('network')
           }
@@ -241,9 +241,9 @@ export const useSubmenu = () => {
       }
     },
     {
-      regex: '/projects/[0-9]+/network/new/$',
+      regex: '/projects/[0-9]+/network/add/$',
       menu: {
-        titles: ['New Network Rule'],
+        titles: ['Setup'],
         buttons: []
       }
     },

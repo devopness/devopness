@@ -1,0 +1,115 @@
+import React, { useState, useEffect } from 'react'
+import { navigate } from '@reach/router'
+import {
+  useForm,
+  FormContext,
+  useFormContext
+} from 'react-hook-form'
+
+import { useNetwork } from 'app/redux/network'
+import { useProjects } from 'app/redux/projects'
+
+import { useFormError } from 'app/hooks/useFormError'
+
+import { Container, Steppers } from '../../../../components/Forms'
+
+import BuildingStep from './BuildingStep'
+import EnvironmentStep from './EnvironmentStep'
+
+const Network = () => {
+  const [submitting, setSubmitting] = useState(false)
+
+  const { openedProject } = useProjects()
+
+  const {
+    addNetworkRule,
+    resetNetworkRulesError,
+    network,
+  } = useNetwork()
+
+  const { success, error } = network
+
+  const useFormMethods = useForm({
+    defaultValues: {
+      name: null,
+      type: null,
+      protocol: null,
+      ip_address_from: null,
+      ip_address_to: null,
+      port_from: null,
+      port_to: null,
+      environment: null,
+    },
+    mode: 'onBlur'
+  })
+
+  const onSubmit = (data) => {
+    const { name, protocol, ip_address_to, port_from, environment } = data
+
+    if (!environment.servers.length) {
+      useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+    } else {
+      const networkModelData = {
+        name: name,
+        type: 'inbound',
+        protocol: protocol?.value,
+        ip_address_from: ip_address_to,
+        ip_address_to: ip_address_to,
+        port_from: port_from,
+        port_to: port_from,
+        environments: [{
+          id: environment.value,
+          servers: environment.servers
+        }]
+      }
+
+      addNetworkRule(networkModelData)
+      setSubmitting(true)
+    }
+  }
+
+  const onCancel = () => {
+    navigate(`/projects/${openedProject.id}/network/`)
+  }
+
+  useFormError(error, useFormMethods.setError, resetNetworkRulesError)
+
+  useEffect(() => {
+    setSubmitting(false)
+
+    if (success) {
+      navigate(`/projects/${openedProject.id}/network/`)
+    }
+  }, [error, success])
+
+  const steppers = [
+    {
+      label: 'Building',
+      component: <BuildingStep useFormContext={useFormContext} />,
+      fieldsRequired: ['name', 'port_from', 'protocol']
+    },
+    {
+      label: 'Environment',
+      component: <EnvironmentStep useFormContext={useFormContext} />,
+      fieldsRequired: ['environment']
+    }
+  ]
+
+  return (
+    <Container noTopMargin>
+      <FormContext {...useFormMethods}>
+        <Steppers
+          useFormMethods={useFormMethods}
+          steppersData={steppers}
+          onSubmit={onSubmit}
+          onCancel={() => onCancel()}
+          submitting={submitting}
+          error={error}
+          success={success}
+        />
+      </FormContext>
+    </Container>
+  )
+}
+
+export default Network

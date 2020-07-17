@@ -144,7 +144,7 @@ const ProjectSummary = () => {
       type: 'Rules',
       label: 'Network / Rede',
       pathRight: `network/`,
-      pathLeft: `network/new/`,
+      pathLeft: `network/add/`,
       counterTypes: getCounter(network, 'Rules')
     },
   ]
