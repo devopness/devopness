@@ -4,12 +4,14 @@ import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
 import { useUI } from 'app/redux/ui'
+
 import { useProjects } from 'app/redux/projects'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
 import { useEnvironments } from 'app/redux/environments'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useNetwork } from 'app/redux/network'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 import DeleteDialog from 'app/components/core/DeleteDialog'
@@ -49,6 +51,13 @@ const HeaderControls = ({ menu }) => {
     openedSSHKey,
     resetSSHKeysData,
   } = useSSHKeys()
+  const {
+    fetchNetworkRulesByProjectId,
+    deleteNetworkRule,
+    network,
+    openedNetworkRule,
+    resetNetworkData,
+  } = useNetwork()
 
   const open = Boolean(ui.anchorEditApp)
 
@@ -78,6 +87,9 @@ const HeaderControls = ({ menu }) => {
       case 'sshkeys':
         deleteSSHKeys(moduleData?.id)
         break
+      case 'network':
+        deleteNetworkRule(moduleData?.id)
+        break
     }
 
     setDeleteDialog(false)
@@ -104,11 +116,15 @@ const HeaderControls = ({ menu }) => {
       case 'sshkeys':
         setModuleData(openedSSHKey.data)
         break
+      case 'network':
+        setModuleData(openedNetworkRule.data)
+        break
     }
   }, [
     openedEnvironment.data,
     openedCronJob.data,
     openedSSHKey.data,
+    openedNetworkRule.data
   ])
 
   useEffect(() => {
@@ -134,6 +150,13 @@ const HeaderControls = ({ menu }) => {
           navigate(`/projects/${openedProject?.id}/ssh-keys/`)
         }
         break
+      case 'network':
+        if (network.success) {
+          resetNetworkData()
+          fetchNetworkRulesByProjectId()
+          navigate(`/projects/${openedProject?.id}/network/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -142,6 +165,8 @@ const HeaderControls = ({ menu }) => {
     cronJobs.success,
     sshKeys.error,
     sshKeys.success,
+    network.error,
+    network.success,
   ])
 
   return (

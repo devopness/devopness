@@ -15,6 +15,8 @@ import {
   addNetworkRuleError,
   fetchNetworkRulesByProjectIdDone,
   fetchNetworkRulesByProjectIdError,
+  fetchNetworkRulesByIdDone,
+  fetchNetworkRulesByIdError,
   deleteNetworkRuleDone,
   deleteNetworkRuleError,
 
@@ -22,15 +24,26 @@ import {
   ADD_NETWORK_RULE,
   DELETE_NETWORK_RULE,
   FETCH_NETWORK_RULES_BY_PROJECT_ID,
+  FETCH_NETWORK_RULES_BY_ID,
 } from './constants'
 
 export const fetchNetworkRules = action$ => action$.pipe(
   ofType(FETCH_NETWORK_RULES_BY_PROJECT_ID),
   mergeMap(action =>
-    networkRules.fetchNetworRuleskByProjectId(
+    networkRules.fetchNetworRulesByProjectId(
       action.payload,
       fetchNetworkRulesByProjectIdDone,
       fetchNetworkRulesByProjectIdError,
+    )),
+)
+
+export const fetchNetworkRulesById = action$ => action$.pipe(
+  ofType(FETCH_NETWORK_RULES_BY_ID),
+  mergeMap(action =>
+    networkRules.fetchNetworRulesById(
+      action.payload.ruleId,
+      fetchNetworkRulesByIdDone,
+      fetchNetworkRulesByIdError,
     )),
 )
 
@@ -59,4 +72,5 @@ export default combineEpics(
   fetchNetworkRules,
   addNetworkRule,
   deleteNetworkRule,
+  fetchNetworkRulesById,
 )
