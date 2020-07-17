@@ -18,6 +18,12 @@ export const useApplicationsHook = () => {
   const createApp = (data) => {
     const { language, framework, deploymentSettings } = data.languageAndFramework.value
 
+    const [newDeploymentSettings] = deploymentSettings
+
+    if (newDeploymentSettings) {
+      newDeploymentSettings.environment_id = data?.environment?.value
+    }
+
     const newApplicationData = {
       'name': data.name,
       'framework': framework,
@@ -26,8 +32,15 @@ export const useApplicationsHook = () => {
       'root_directory': data?.root_directory,
       'source_provider_id': openedProvider?.id,
       'repository': openedRepository?.data?.full_name,
-      'deployment_settings': deploymentSettings,
+      'deployment_settings': [newDeploymentSettings],
       'entrypoint': data?.entrypoint,
+      'environments': [
+        {
+          id: data?.environment?.value,
+          name: data?.environment?.label,
+          servers: []
+        }
+      ]
     }
 
     addApplication(newApplicationData)
