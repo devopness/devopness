@@ -208,7 +208,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/daemons/$',
       menu: {
-        titles: ['All daemons'],
+        titles: ['View all'],
         buttons: [
           {
             label: 'ADD DAEMON',

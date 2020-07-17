@@ -1,6 +1,6 @@
 import React from 'react'
 
-import DaemonsSummary from 'app/components/Daemons/DaemonsSummary'
+import DaemonsSummary from 'app/components/Daemons/Summary'
 
 const Summary = () => {
   return (
