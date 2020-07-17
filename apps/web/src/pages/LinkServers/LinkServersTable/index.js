@@ -197,7 +197,7 @@ const LinkServersTable = () => {
       Cell: data => <FirstCell
         key={data.row.id}
         color={getColor('server')}
-        icon={'selfHosted'}
+        icon={'server'}
         value={setTooltipOfText(data)}
       />
     },

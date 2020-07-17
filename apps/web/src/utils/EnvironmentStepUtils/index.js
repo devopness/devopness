@@ -101,7 +101,7 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
         id: server.id,
         name: {
           value: server.hostname,
-          icon: 'selfHosted'
+          icon: 'server'
         },
         environments: allEnvironmentsOfProject
           .map(({ id, name, type, servers }) => ({

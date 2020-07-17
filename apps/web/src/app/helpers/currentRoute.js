@@ -34,6 +34,11 @@ const currentRoute = () => {
       stroke: '#F8BF4D',
       background: '#FFF9F0'
     }
+  } else if (location.pathname.includes('services')) {
+    return {
+      stroke: '#B5A7A2',
+      background: '#FAF8F1'
+    }
   } else {
     return {
       stroke: '#dfe6ff',

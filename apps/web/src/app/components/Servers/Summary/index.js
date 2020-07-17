@@ -60,7 +60,7 @@ const ServerSummary = () => {
   )
 
   const columns = [
-    { accessor: 'name', Header: 'Name', Cell: data => <FirstCell color={getColor('server')} icon={'selfHosted'} value={data.value} /> },
+    { accessor: 'name', Header: 'Name', Cell: data => <FirstCell color={getColor('server')} icon={'server'} value={data.value} /> },
     { accessor: 'ip', Header: 'ip address' },
     { accessor: 'ssh', Header: 'SSH PORT' },
     { accessor: 'action', Header: '', Cell: data => actions(data) },

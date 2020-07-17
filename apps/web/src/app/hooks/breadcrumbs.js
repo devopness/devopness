@@ -75,7 +75,7 @@ const breadCrumbs = () => {
               breadCrumbsList.push({
                 label: 'Servers',
                 link: `/projects/${openedProject.id}/servers/`,
-                icon: 'aws'
+                icon: 'server'
               })
               if (location.pathname.includes('new')) {
                 breadCrumbsList.push({
@@ -89,7 +89,7 @@ const breadCrumbs = () => {
               breadCrumbsList.push({
                 label: 'Applications',
                 link: `/projects/${openedProject.id}/applications/`,
-                icon: 'aws'
+                icon: 'devices'
               })
 
               if (location.pathname.includes('/new')) {
@@ -214,7 +214,7 @@ const breadCrumbs = () => {
               breadCrumbsList.push({
                 label: 'Environments',
                 link: `/projects/${openedProject?.id}/environments/`,
-                icon: 'aws'
+                icon: 'cubes'
               })
               if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
@@ -249,6 +249,20 @@ const breadCrumbs = () => {
                     link: '',
                   })
                 }
+              }
+            }
+
+            if (location.pathname.includes('services')) {
+              breadCrumbsList.push({
+                label: 'Services',
+                link: `/projects/${openedProject.id}/services/`,
+                icon: 'gearWideConnected'
+              })
+              if (location.pathname.includes('new')) {
+                breadCrumbsList.push({
+                  label: 'New Service',
+                  link: '',
+                })
               }
             }
           }
