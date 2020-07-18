@@ -242,13 +242,6 @@ const breadCrumbs = () => {
                   })
                 }
                 if (location.pathname.includes('edit')) {
-                  if (openedEnvironment.data) {
-                    const { name } = openedEnvironment.data
-                    breadCrumbsList.push({
-                      label: name,
-                      link: '',
-                    })
-                  }
                   breadCrumbsList.push({
                     label: 'Edit',
                     link: '',
@@ -284,13 +277,15 @@ const breadCrumbs = () => {
     }, 200)
     return () => { clearTimeout(debouncer) }
   }, [
-    openedProject.name,
     location.pathname,
+    openedProject.name,
     openedApplication,
     openedDeployment.data,
     openedEnvironment.data,
     openedCronJob.data,
-    openedSSHKey.data
+    openedSSHKey.data,
+    openedDaemons.data,
+    openedNetworkRule.data,
   ])
 
   return { pathList }

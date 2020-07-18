@@ -103,6 +103,6 @@ export const Text = styled(CoreText)`
     font-weight: bold;
     font-size: 14px;
     color: #2E374E;
-    line-height: 1;
+    line-height: normal;
   }
 `

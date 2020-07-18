@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 
 import { useDaemons } from 'app/redux/daemons'
 
-import Button from '../../../../components/Buttons'
+import Button from '../../../components/Buttons'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 import Tooltip from 'app/components/core/Tooltip'
@@ -94,6 +94,7 @@ const DaemonsSummary = () => {
         loading={loadData}
         color={getColor('daemon')}
         hoverColor={getColor('lightDaemon')}
+        tableModule='daemons'
         buttons
       />
     </>

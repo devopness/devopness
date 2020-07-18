@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from '@reach/router'
 
 import { useNetwork } from 'app/redux/network'
-import ViewDetails from '../../../../components/ViewDetails'
+import ViewDetails from '../../../components/ViewDetails'
 
 const NetworkDetails = () => {
   const [networkRule, setNetworkRule] = useState([])

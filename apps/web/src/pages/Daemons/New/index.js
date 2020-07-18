@@ -10,10 +10,10 @@ import { useDaemons } from 'app/redux/daemons'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
 
-import { Container, Steppers } from '../../../../components/Forms'
+import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
-import EnvironmentStepUtils from '../../../../utils/EnvironmentStepUtils'
+import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 const NewDaemon = () => {
   const [userOptions, setUserOptions] = useState([])

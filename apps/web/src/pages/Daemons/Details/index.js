@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from '@reach/router'
 
 import { useDaemons } from 'app/redux/daemons'
-import ViewDetails from '../../../../components/ViewDetails'
+import ViewDetails from '../../../components/ViewDetails'
 
 const Daemon = () => {
   const [daemonData, setDaemonData] = useState([])

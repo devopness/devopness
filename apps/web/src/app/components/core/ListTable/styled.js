@@ -184,7 +184,7 @@ const EmptyTableWrapper = styled.div`
   align-items: center;
   flex-direction: column;
   width: 100%;
-  padding-top: ${({ formsListTable }) => formsListTable ? 42 : 100}px;
+  padding-top: ${({ formsListTable }) => formsListTable ? 42 : 63}px;
   font-family: 'Roboto', sans-serif;
   font-size: 14px;
 `
