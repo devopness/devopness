@@ -10,7 +10,7 @@ import { getColor } from 'app/helpers/theme'
 import Button from '../../../components/Buttons'
 import { ActionsContainer } from './styled'
 
-const SSHPage = () => {
+const SSHKeys = () => {
   const [loadData, setLoadData] = useState(true)
   const [tableData, setTableData] = useState([])
 
@@ -87,4 +87,4 @@ const SSHPage = () => {
   )
 }
 
-export default SSHPage
+export default SSHKeys

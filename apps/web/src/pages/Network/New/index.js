@@ -11,10 +11,10 @@ import { useProjects } from 'app/redux/projects'
 
 import { useFormError } from 'app/hooks/useFormError'
 
-import { Container, Steppers } from '../../../../components/Forms'
+import { Container, Steppers } from '../../../components/Forms'
+import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 import BuildingStep from './BuildingStep'
-import EnvironmentStep from './EnvironmentStep'
 
 const Network = () => {
   const [submitting, setSubmitting] = useState(false)
@@ -90,7 +90,11 @@ const Network = () => {
     },
     {
       label: 'Environment',
-      component: <EnvironmentStep useFormContext={useFormContext} />,
+      component: <EnvironmentStepUtils
+        useFormContext={useFormContext}
+        headerTitle='In which environment this Network Rules will be applied?'
+        headerSubTitle='Select at least one server for the chosen environment'
+      />,
       fieldsRequired: ['environment']
     }
   ]

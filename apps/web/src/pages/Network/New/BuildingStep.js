@@ -7,7 +7,7 @@ import {
   Select,
   Text,
   Label
-} from '../../../../components/Forms'
+} from '../../../components/Forms'
 
 const BuildingStep = ({ useFormContext }) => {
   const {

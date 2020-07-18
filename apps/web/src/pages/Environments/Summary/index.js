@@ -1,14 +1,123 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { navigate } from '@reach/router'
+import moment from 'moment'
 
-import EnvironmentTable from './EnvironmentTable'
-import { Container } from './styled'
+import { useEnvironments } from 'app/redux/environments'
+
+import Button from '../../../components/Buttons'
+import FirstCell from 'app/components/core/ListTable/FirstCell'
+import ListTable from 'app/components/core/ListTable'
+import Tooltip from 'app/components/core/Tooltip'
+
+import { getColor } from 'app/helpers/theme'
+
+import {
+  ActionsContainer,
+  CircleText,
+  BoxList,
+  BoxItem
+} from './styled'
 
 const EnvironmentSummary = () => {
+  const [loadData, setLoadData] = useState(true)
+  const [tableData, setTableData] = useState([])
+
+  const { environments, fetchEnvironmentsByProjectId } = useEnvironments()
+
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
+
+  const setCustomTooltip = (value) => {
+    const listItems = value ? value.map(({ hostname }) => (`Self-hosting [${hostname}]`)) : []
+
+    const tooltipHtml = <BoxList>{ listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }</BoxList>
+
+    return (<>
+      <Tooltip
+        title={tooltipHtml}
+        disabled={!listItems.length}
+        styles={{
+          backgroundColor: getColor('server'),
+          color: getColor('white'),
+        }}
+      >
+        <CircleText>{listItems.length}</CircleText>
+      </Tooltip>
+    </>)
+  }
+
+  const columns = [
+    {
+      accessor: 'type',
+      Header: 'Type',
+      Cell: data => <FirstCell color={getColor('environment')} icon={'cubes'} value={setTooltipOfText(data.value)} />
+    },
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: data => setTooltipOfText(data.value)
+    },
+    {
+      accessor: 'created_at',
+      Header: 'CREATE DATE',
+      Cell: data => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+    },
+    {
+      accessor: 'servers',
+      Header: 'Servers',
+      Cell: data => setCustomTooltip(data.value)
+    },
+    {
+      accessor: 'action',
+      Header: '',
+      Cell: data => actions(data)
+    },
+  ]
+
+  const actions = (data) => {
+    const { row } = data
+    return (
+      <ActionsContainer key={row.id} >
+        <Button
+          typeSize={'medium'}
+          buttonType='outlinedSecondary'
+          onClick={() => navigate(`${row.original.id}/`)}
+        >
+          Details
+        </Button>
+
+        <Button
+          typeSize={'medium'}
+          onClick={() => navigate(`${row.original.id}/link-servers/`)}
+        >
+          LINK SERVERS
+        </Button>
+      </ActionsContainer>
+    )
+  }
+
+  useEffect(() => {
+    setTableData(environments.data)
+    setLoadData(false)
+  }, [environments.data])
+
+  useEffect(() => {
+    fetchEnvironmentsByProjectId()
+    setLoadData(true)
+  }, [])
+
   return (
     <>
-      <Container>
-        <EnvironmentTable />
-      </Container>
+      <ListTable
+        columns={columns}
+        data={tableData || []}
+        buttons
+        loading={loadData}
+        color={getColor('environment')}
+        hoverColor={getColor('lightEnvironment')}
+        module='environments'
+      />
     </>
   )
 }

@@ -8,7 +8,7 @@ import Tooltip from 'app/components/core/Tooltip'
 
 import { getColor } from 'app/helpers/theme'
 
-import Button from '../../../../components/Buttons'
+import Button from '../../../components/Buttons'
 import { ActionsContainer } from './styled'
 
 const Network = () => {
@@ -83,6 +83,7 @@ const Network = () => {
         color={getColor('network')}
         hoverColor={getColor('lightNetwork')}
         loading={loadData}
+        tableModule='network_rules'
         buttons
       />
     </>

@@ -7,7 +7,6 @@ export const ActionContainer = styled.div`
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: 10px;
 `
 
 export const ButtonsContainer = styled.div`

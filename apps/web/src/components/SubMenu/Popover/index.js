@@ -213,7 +213,6 @@ const HeaderControls = ({ menu }) => {
           }}
         >
           <MenuContainer>
-
             <MenuOption
               onClick={() => {
                 setAnchorEditApp(null)
@@ -249,7 +248,6 @@ const HeaderControls = ({ menu }) => {
           onDelete={handleDelete}
           item={moduleData || []}
         />
-
       </Container>
     </>
   )
