@@ -3,10 +3,11 @@ import { BubbleLoader } from 'react-css-loaders'
 
 import { getColor } from 'app/helpers/theme'
 
-export const ActionContainer = styled.div`
+export const Grid = styled.div`
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  height: ${({ header }) => header ? '10px' : '100%'};
 `
 
 export const ButtonsContainer = styled.div`

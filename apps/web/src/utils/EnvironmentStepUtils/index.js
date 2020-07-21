@@ -17,13 +17,7 @@ import {
   Label
 } from '../../components/Forms'
 
-import {
-  BoxList,
-  BoxItem,
-  CircleText,
-  Grid,
-  ErrorMessage
-} from './styled'
+import { Grid, ErrorMessage } from './styled'
 
 const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
@@ -50,26 +44,6 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   } = useEnvironments()
 
   const setTooltipInTextTable = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
-
-  const setCustomTooltip = items => (<>
-    <Tooltip
-      key={items.row.original.id}
-      styles={{
-        backgroundColor: getColor('environment'),
-        color: getColor('white')
-      }}
-      disabled={!items.value.length}
-      title={setCustomItemList(items.value)}
-    >
-      <CircleText>{items.value.length}</CircleText>
-    </Tooltip>
-  </>)
-
-  const setCustomItemList = items => (<>
-    <BoxList>
-      { items.map((item, index) => (<BoxItem key={index}>{item.label}</BoxItem>)) }
-    </BoxList>
-  </>)
 
   const verifyValidationEnvironment = async () => {
     const isValid = await triggerValidation('environment')
@@ -102,15 +76,7 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
         name: {
           value: server.hostname,
           icon: 'server'
-        },
-        environments: allEnvironmentsOfProject
-          .map(({ id, name, type, servers }) => ({
-            value: id,
-            label: `${name}[${type}]`,
-            type: type,
-            servers: servers ? servers.map(({ id }) => id) : [],
-          }))
-          .filter(environment => environment.servers.includes(server.id))
+        }
       }))
 
       setRows(servers)
@@ -197,11 +163,6 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       accessor: 'name',
       Header: 'Servers',
       Cell: row => <FirstCell color={getColor('server')} icon={row.value.icon} value={setTooltipInTextTable(row.value.value)} />
-    },
-    {
-      accessor: 'environments',
-      Header: 'Environments',
-      Cell: data => setCustomTooltip(data)
     },
     {
       accessor: 'actions',
