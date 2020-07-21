@@ -14,7 +14,7 @@ import { useEnvironments } from 'app/redux/environments'
 import { useProjects } from 'app/redux/projects'
 
 import {
-  ActionContainer,
+  Grid,
   ButtonsContainer,
   CircleText,
   BoxList,
@@ -149,14 +149,14 @@ const LinkServersTable = () => {
   const data = loadingData ? tableServers : []
 
   const actions = data => (
-    <ActionContainer>
+    <Grid>
       <MaterialCheckbox
         key={data.row.id}
         isChecked={data.row.original.linked}
         onClick={() => handleCheckboxRow(data.row.original.id)}
         disabled={createLoading}
       />
-    </ActionContainer>
+    </Grid>
   )
 
   const setTooltipOfText = (data) => (<>
@@ -169,9 +169,7 @@ const LinkServersTable = () => {
     const tooltipHtml = <>
       <BoxList>
         {
-          listItems.map((item, index) => (
-            <BoxItem key={index}>{item}</BoxItem>)
-          )
+          listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>))
         }
       </BoxList>
     </>
@@ -208,14 +206,14 @@ const LinkServersTable = () => {
     {
       accessor: 'action',
       Header: <>
-        <ActionContainer>
+        <Grid header>
           <MaterialCheckbox
             isChecked={allChecked}
             onClick={() => handleCheckboxFather()}
             stroke
             disabled={createLoading}
           />
-        </ActionContainer>
+        </Grid>
       </>,
       Cell: data => actions(data)
     },
