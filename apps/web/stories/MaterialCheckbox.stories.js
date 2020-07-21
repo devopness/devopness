@@ -15,18 +15,20 @@ const Grid = styled.div`
 `
 
 export const Default = () => {
-  const [isActive, setActive] = useState(false)
+  const [isActiveFirst, setActiveFirst] = useState(false)
+  const [isActiveSecond, setActiveSecond] = useState(false)
+  const [isActiveError, setActiveError] = useState(false)
 
   return (
     <Grid>
       <h2>Normal Checkbox</h2>
-      <MaterialCheckbox />
+      <MaterialCheckbox isChecked={isActiveFirst} onClick={() => setActiveFirst(!isActiveFirst)} />
 
       <h2>Stroked Checkbox</h2>
-      <MaterialCheckbox stroke isChecked={isActive} onClick={() => setActive(!isActive)} />
+      <MaterialCheckbox stroke isChecked={isActiveSecond} onClick={() => setActiveSecond(!isActiveSecond)} />
 
       <h2>Check box with error</h2>
-      <MaterialCheckbox error />
+      <MaterialCheckbox error={!isActiveError} isChecked={isActiveError} onClick={() => setActiveError(!isActiveError)} />
     </Grid>
   )
 }

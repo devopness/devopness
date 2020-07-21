@@ -11,6 +11,7 @@ import { useNetwork } from 'app/redux/network'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
+
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
@@ -20,8 +21,7 @@ const breadCrumbs = () => {
   const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
 
-  const checkImageCache = (project) =>
-    imageCache.name === project.name ? imageCache.logo_image : project.logo_url
+  const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
@@ -275,7 +275,10 @@ const breadCrumbs = () => {
 
       setPathList(breadCrumbsList)
     }, 200)
-    return () => { clearTimeout(debouncer) }
+
+    return () => {
+      clearTimeout(debouncer)
+    }
   }, [
     location.pathname,
     openedProject.name,

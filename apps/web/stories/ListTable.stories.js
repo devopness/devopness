@@ -33,103 +33,55 @@ const FrameworkCell = styled.div`
   text-overflow: ellipsis;
 `
 
+const BoxList = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+`
+
+const BoxItem = styled.span`
+  width: 100%;
+  color: ${getColor('white')};
+  letter-spacing: 0;
+`
+
+const CircleText = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 24px;
+  height: 24px;
+  background-color: ${getColor('white')};
+  border: 1px solid ${getColor('stroke')};
+  border-radius: 50%;
+  cursor: pointer;
+`
+
+const optionsImage = {
+  'None': null,
+  'Applications': 'applications',
+  'Cron jobs': 'cron_jobs',
+  'Daemons': 'daemons',
+  'Environments': 'environments',
+  'Network_rules': 'network_rules',
+  'Servers': 'servers',
+  'Services': 'services',
+  'SSH-Keys': 'ssh_keys',
+}
+
 const rows = [
   { name: { value: 'value.com.br', icon: 'aws' }, framework: 'none', lang: 'nodejs', directory: '/public' },
   { name: { value: 'domain.com.br', icon: 'digitalOcean' }, framework: 'none', lang: 'golang', directory: '/public' },
   { name: { value: 'address.org', icon: 'aws' }, framework: 'none', lang: 'ruby', directory: '/public' },
   {
-    name:
-    { value: 'reference.gov.uk', icon: 'digitalOcean' },
+    name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
     framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     lang: 'python',
     directory: '/public'
   },
 ]
-
-export const TooltipTable = () => {
-  const setTooltipOfText = (value) => (<>
-    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
-  </>)
-
-  const setCustomTooltip = (data) => (<>
-    <Tooltip
-      disabled={!data.length}
-      styles={{
-        backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
-        color: text('TooltipColor', getColor('white')),
-      }}
-      title={customItem(data)}
-    >
-      <CircleText>{data.length}</CircleText>
-    </Tooltip>
-  </>)
-
-  const customItem = (servers) => <>
-    <BoxList>
-      { servers.map(server => (<BoxItem>{server}</BoxItem>)) }
-    </BoxList>
-  </>
-  const buttons = (
-    <Grid>
-      <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
-      <Button typeSize={'medium'}>link servers</Button>
-    </Grid>
-  )
-  const columns = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
-    },
-    { accessor: 'framework', Header: 'Framework', Cell: row => setTooltipOfText(row.value) },
-    { accessor: 'lang', Header: 'Language', Cell: row => setTooltipOfText(row.value) },
-    { accessor: 'directory', Header: 'Public Directory', Cell: row => setTooltipOfText(row.value) },
-    { accessor: 'servers', Header: 'Servers', Cell: data => setCustomTooltip(data.value) },
-    { accessor: 'actions', Header: '', Cell: buttons },
-  ]
-
-  const rows = [
-    {
-      name: { value: 'value.com.br', icon: 'aws' },
-      framework: 'none',
-      lang: 'nodejs',
-      directory: '/public',
-      servers: ['server [test]', 'server [test]', 'server [test]', 'server [test]']
-    },
-    {
-      name: { value: 'domain.com.br', icon: 'digitalOcean' },
-      framework: 'none',
-      lang: 'golang',
-      directory: '/public',
-      servers: ['server [test]', 'server [test]', 'server [test]']
-    },
-    {
-      name: { value: 'address.org', icon: 'aws' },
-      framework: 'none',
-      lang: 'ruby',
-      directory: '/public',
-      servers: ['server [test]', 'server [test]']
-    },
-    {
-      name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
-      framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      lang: 'python',
-      directory: '/public',
-      servers: []
-    },
-  ]
-
-  return (
-    <ListTable
-      loading={false}
-      columns={columns}
-      data={rows}
-      buttons
-      color={text('Color', '#786efd')}
-      hoverColor={text('Hover Color', '#f8f9ff')}
-    />
-  )
-}
 
 export const Default = () => {
   const buttons = (
@@ -196,17 +148,6 @@ export const Loading = () => {
 
 export const EmptyResults = () => {
   const imageDefault = ''
-  const optionsImage = {
-    'None': null,
-    'Applications': 'applications',
-    'Cron jobs': 'cron_jobs',
-    'Daemons': 'daemons',
-    'Environments': 'environments',
-    'Network_rules': 'network_rules',
-    'Servers': 'servers',
-    'Services': 'services',
-    'SSH-Keys': 'ssh_keys',
-  }
 
   const emptyImage = select('Empty image', optionsImage, imageDefault)
 
@@ -272,42 +213,96 @@ export const CheckboxTable = () => {
   )
 }
 
-const BoxList = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-`
+export const TooltipTable = () => {
+  const setTooltipOfText = (value) => (<>
+    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
+  </>)
 
-const BoxItem = styled.span`
-  width: 100%;
-  color: ${getColor('white')};
-  letter-spacing: 0;
-`
+  const setCustomTooltip = (data) => (<>
+    <Tooltip
+      disabled={!data.length}
+      styles={{
+        backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
+        color: text('TooltipColor', getColor('white')),
+      }}
+      title={customItem(data)}
+    >
+      <CircleText>{data.length}</CircleText>
+    </Tooltip>
+  </>)
 
-const CircleText = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  const customItem = (servers) => <BoxList>{ servers.map(server => (<BoxItem>{server}</BoxItem>)) }</BoxList>
 
-    width: 24px;
-    height: 24px;
-    background-color: ${getColor('white')};
-    border: 1px solid ${getColor('stroke')};
-    border-radius: 50%;
-    cursor: pointer;
-`
+  const buttons = (
+    <Grid>
+      <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
+      <Button typeSize={'medium'}>link servers</Button>
+    </Grid>
+  )
+
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: row => <FirstCell icon={row.value.icon} value={setTooltipOfText(row.value.value)} color={text('Color', '#786efd')} />
+    },
+    { accessor: 'framework', Header: 'Framework', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'lang', Header: 'Language', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'directory', Header: 'Public Directory', Cell: row => setTooltipOfText(row.value) },
+    { accessor: 'servers', Header: 'Servers', Cell: data => setCustomTooltip(data.value) },
+    { accessor: 'actions', Header: '', Cell: buttons },
+  ]
+
+  const rows = [
+    {
+      name: { value: 'value.com.br', icon: 'aws' },
+      framework: 'none',
+      lang: 'nodejs',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]', 'server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'domain.com.br', icon: 'digitalOcean' },
+      framework: 'none',
+      lang: 'golang',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'address.org', icon: 'aws' },
+      framework: 'none',
+      lang: 'ruby',
+      directory: '/public',
+      servers: ['server [test]', 'server [test]']
+    },
+    {
+      name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
+      framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      lang: 'python',
+      directory: '/public',
+      servers: []
+    },
+  ]
+
+  return (
+    <ListTable
+      loading={false}
+      columns={columns}
+      data={rows}
+      buttons
+      color={text('Color', '#786efd')}
+      hoverColor={text('Hover Color', '#f8f9ff')}
+    />
+  )
+}
 
 const minimumTableRows = [
   {
-    name: { value: 'Maquina 1', icon: 'aws' },
-    environments: 'Front-end'
+    name: { value: 'Machine 1', icon: 'aws' },
   }, {
-    name: { value: 'Maquina 2', icon: 'selfHosted' },
-    environments: 'Back-end'
+    name: { value: 'Machine 2', icon: 'server' },
   }, {
-    name: { value: 'Maquina 3', icon: 'digitalOcean' },
-    environments: 'Full-stack'
+    name: { value: 'Machine 3', icon: 'digitalOcean' },
   }
 ]
 
@@ -320,7 +315,6 @@ export const MinimumTableDefault = () => {
       Header: 'Servers name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'environments', Header: 'Environments' },
     {
       accessor: 'actions',
       Header: data => <CheckboxFather data={data} selected={checkedRows} setSelected={setCheckedRows} />,
@@ -351,7 +345,6 @@ export const MinimumTableLoading = () => {
       Header: 'Servers name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'environments', Header: 'Environments' },
     {
       accessor: 'actions',
       Header: data => <CheckboxFather data={data} selected={checkedRows} setSelected={setCheckedRows} />,
@@ -380,7 +373,6 @@ export const MinimumTableEmptyResults = () => {
       Header: 'Servers name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'environments', Header: 'Environments' },
     {
       accessor: 'actions',
       Header: data => <CheckboxFather data={data} />,
@@ -389,17 +381,6 @@ export const MinimumTableEmptyResults = () => {
   ]
 
   const imageDefault = ''
-  const optionsImage = {
-    'None': null,
-    'Applications': 'applications',
-    'Cron jobs': 'cron_jobs',
-    'Daemons': 'daemons',
-    'Environments': 'environments',
-    'Network_rules': 'network_rules',
-    'Servers': 'servers',
-    'Services': 'services',
-    'SSH-Keys': 'ssh_keys',
-  }
 
   const emptyImage = select('Empty image', optionsImage, imageDefault)
 
