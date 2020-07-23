@@ -3,11 +3,11 @@ import { createAction } from 'app/helpers/redux'
 const duckNamePrefix = 'PROVIDERS'
 
 // Redux Types
-export const SET_PROVIDERS = `${duckNamePrefix}/SET_PROVIDERS`
-export const SELECT_PROVIDER = `${duckNamePrefix}/SELECT_PROVIDER`
-export const RESET_OPENED_PROVIDER = `${duckNamePrefix}/RESET_OPENED_PROVIDER`
+export const FETCH_PROVIDERS = `${duckNamePrefix}/FETCH_PROVIDERS`
+export const FETCH_PROVIDERS_DONE = `${duckNamePrefix}/FETCH_PROVIDERS_DONE`
+export const FETCH_PROVIDERS_ERROR = `${duckNamePrefix}/FETCH_PROVIDERS_ERROR`
 
 // Redux Actions (format: { type, payload })
-export const setProviders = createAction(SET_PROVIDERS)
-export const selectProvider = createAction(SELECT_PROVIDER)
-export const resetOpenedProvider = createAction(RESET_OPENED_PROVIDER)
+export const fetchProviders = createAction(FETCH_PROVIDERS)
+export const fetchProvidersDone = createAction(FETCH_PROVIDERS_DONE)
+export const fetchProvidersError = createAction(FETCH_PROVIDERS_ERROR)

@@ -59,7 +59,7 @@ const PrivatePage = ({
         provider && code && profile.linkSocialProvider(parsedProvider, parsedCode)
         if (error) {
           notifyWarning(error)
-          navigate('/profile/')
+          navigate('/profile/source-providers/')
         }
       }
     }, 500)
@@ -79,8 +79,6 @@ const PrivatePage = ({
     const profileData = profile.profile.data
     if (profileData && profileData.id) {
       profile.checkOnboardingFinished()
-      profileData['social_accounts'] &&
-        providers.setProviders(profileData['social_accounts'])
     }
   }, [profile.profile.data])
 
@@ -89,18 +87,18 @@ const PrivatePage = ({
       repositories.resetOpenedRepository()
 
     if (
-      providers?.openedProvider?.id &&
+      providers?.openedProvider?.data?.id &&
       !repositories.repositories.loading) {
       repositories.resetRepositories()
       repositories.fetchRepositories()
     }
-  }, [providers.openedProvider, applications?.openedApplication])
+  }, [providers.openedProvider.data, applications?.openedApplication])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
       if (profile?.links?.success) {
         notifySuccess(`Your ${profile?.links?.selectedProvider} account was linked successfully!`)
-        navigate('/profile/')
+        navigate('/profile/source-providers/')
         profile.resetLinkSuccess()
       }
     }, 500)
@@ -111,7 +109,7 @@ const PrivatePage = ({
     const debouncer = setTimeout(() => {
       if (profile?.links?.errors) {
         notifyWarning(profile?.links?.errors?.provider[0])
-        navigate('/profile/')
+        navigate('/profile/source-providers/')
         profile.resetLinkError()
       }
     }, 500)

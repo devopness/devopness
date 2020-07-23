@@ -66,6 +66,12 @@ const currentRoute = () => {
       stroke: '#B5A7A2',
       background: '#FAF8F1'
     }
+  } else if (location.pathname.includes('profile')) {
+    return {
+      empty_module_table,
+      stroke: '#786efd',
+      background: '#f2f2fa',
+    }
   } else {
     return {
       empty_module_table,

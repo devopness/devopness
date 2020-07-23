@@ -9,4 +9,9 @@ export default {
     devopnessApi.sourceProviders.repositories.getRepository(providerId, repositoryOwner, repositoryName),
     ...others
   ),
+  listSourceProviders: (fetchProvidersDone, fetchProvidersError) => handleApiResponse(
+    devopnessApi.sourceProviders.listSourceProviders(),
+    fetchProvidersDone,
+    fetchProvidersError
+  )
 }

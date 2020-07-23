@@ -32,7 +32,7 @@ const AppSummary = (props) => {
   const [item, setDeleteItem] = useState({})
 
   const { resetOpenedRepository } = useRepositories()
-  const { resetOpenedProvider, openedProvider } = useProviders()
+  const { openedProvider } = useProviders()
   const { openedProject } = useProjects()
   const {
     addDeployment,
@@ -92,7 +92,6 @@ const AppSummary = (props) => {
 
   useEffect(() => {
     resetOpenedRepository()
-    resetOpenedProvider()
   }, [openedProvider])
 
   useEffect(() => {

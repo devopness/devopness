@@ -50,7 +50,7 @@ export const SelectIcon = () => (
     <Label value={text('Label', 'Providers')} />
     <Select
       options={[
-        { icon: 'gitHub', value: 'GitHub', label: 'GitHub' },
+        { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
         { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' }
       ]}

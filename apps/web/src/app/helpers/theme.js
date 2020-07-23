@@ -66,6 +66,7 @@ const theme = {
     avatarStroke: '#ff8700',
     basic: '#9498a2',
     transparent: 'transparent',
+
     environment: '#FF8700',
     lightEnvironment: '#FFF6F0',
     server: '#0496F5',
@@ -80,6 +81,8 @@ const theme = {
     lightCronJob: '#F6F4E7',
     service: '#B5A7A2',
     lightService: '#FAF8F1',
+    provider: '#786EFD',
+    lightProvider: '#F5F6FF',
 
     loadingSkeleton: '#DFE4FD',
 

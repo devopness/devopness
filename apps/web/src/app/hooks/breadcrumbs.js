@@ -33,18 +33,28 @@ const breadCrumbs = () => {
           link: '/projects/',
         })
       }
+
       if (location.pathname.includes('onboarding')) {
         breadCrumbsList.push({
           label: 'Onboarding',
           link: '',
         })
       }
+
       if (location.pathname.includes('profile')) {
         breadCrumbsList.push({
           label: 'Profile',
-          link: '/profile/',
+          link: '',
         })
+
+        if (location.pathname.includes('source-provider')) {
+          breadCrumbsList.push({
+            label: 'Source Providers',
+            link: '/profile/source-providers/',
+          })
+        }
       }
+
       if (location.pathname.includes('projects')) {
         breadCrumbsList.push({
           label: 'Projects',

@@ -35,7 +35,7 @@ const PopoverMenu = ({ className }) => {
     {
       label: 'Source Providers',
       icon: 'codeBadge',
-      onClick: () => navigate('/profile/')
+      onClick: () => navigate('/profile/source-providers/')
     },
     {
       label: 'Logout',
@@ -76,6 +76,14 @@ const PopoverMenu = ({ className }) => {
         onClose={handleClose}
         handleClickItem={handleDropdownClosure}
         items={options}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
       />
     </div>
   )

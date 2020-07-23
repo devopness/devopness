@@ -12,7 +12,7 @@ export const useApplicationsHook = () => {
   } = useApplications()
 
   const { openedProject } = useProjects()
-  const { openedProvider, resetOpenedProvider } = useProviders()
+  const { openedProvider } = useProviders()
   const { openedRepository, resetOpenedRepository } = useRepositories()
 
   const createApp = (data) => {
@@ -71,7 +71,6 @@ export const useApplicationsHook = () => {
     if (location.pathname.includes('new') && openedProvider) {
       openedApplication && resetOpenedApplication()
       openedRepository?.data && resetOpenedRepository()
-      openedProvider && resetOpenedProvider()
     }
   }
 

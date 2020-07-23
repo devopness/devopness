@@ -7,7 +7,7 @@ import coloredLogo from 'assets/images/zero_state.svg'
 
 const DashboardNoState = () => {
   const handleSocialConnection = (value) => {
-    navigate(`/profile/`)
+    navigate(`/profile/source-providers/`)
   }
 
   const noStateMessage = (

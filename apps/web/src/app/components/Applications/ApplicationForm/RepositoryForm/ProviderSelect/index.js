@@ -35,7 +35,7 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
 
   const checkRedirect = ev => {
     if (watchProvider?.value === 'redirect') {
-      navigate('/profile/')
+      navigate('/profile/source-providers/')
     }
   }
 
