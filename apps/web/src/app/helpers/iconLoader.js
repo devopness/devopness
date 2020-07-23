@@ -38,7 +38,7 @@ export const iconList = [
   { icon: 'key', component: GoKey },
   { icon: 'server', component: FaServer },
   { icon: 'sortIcon', component: FaSort },
-  { icon: 'gitHub', component: FaGithub },
+  { icon: 'github', component: FaGithub },
   { icon: 'gitlab', component: AiOutlineGitlab },
   { icon: 'bitbucket', component: IoLogoBitbucket },
   { icon: 'downArrow', component: MdKeyboardArrowDown },

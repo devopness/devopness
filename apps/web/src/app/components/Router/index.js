@@ -18,7 +18,6 @@ import RouterWrapper from './wrappers/RouterWrapper'
 import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
-import Profile from 'app/pages/Profile'
 import Applications from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
 import Servers from 'app/pages/Servers'
@@ -30,7 +29,8 @@ import ProjectsPage from 'pages/Projects'
 import CronJobs from 'pages/CronJobs'
 import SSHKeys from 'pages/SSHKeys'
 import Daemons from 'pages/Daemons'
-import Networks from 'pages/Network'
+import NetworkRules from 'pages/NetworkRules'
+import { SourceProviders } from 'pages/Profile'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -83,7 +83,11 @@ const Router = () => {
 
               <Onboarding path='onboarding' whiteBg />
               <Projects.New path='/projects/new/' />
-              <Profile path='profile' />
+
+              <BaseWrapper path='profile'>
+                <ProjectsWrapper path='/add' components={SourceProviders.New} />
+                <ProjectsWrapper path='/source-providers/' components={SourceProviders.Summary} />
+              </BaseWrapper>
 
               <BaseWrapper path='projects'>
 
@@ -133,10 +137,10 @@ const Router = () => {
                   </BaseWrapper>
 
                   <BaseWrapper path='network'>
-                    <ProjectsWrapper path='/' components={Networks.Summary} />
-                    <ProjectsWrapper path='add' components={Networks.New} />
+                    <ProjectsWrapper path='/' components={NetworkRules.Summary} />
+                    <ProjectsWrapper path='add' components={NetworkRules.New} />
                     <BaseWrapper path=':networkId'>
-                      <ProjectsWrapper path='/' components={Networks.Details} />
+                      <ProjectsWrapper path='/' components={NetworkRules.Details} />
                     </BaseWrapper>
                     <Page404 default />
                   </BaseWrapper>

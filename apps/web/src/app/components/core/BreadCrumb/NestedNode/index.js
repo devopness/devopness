@@ -52,6 +52,14 @@ const Node = ({ node, list, total, index, stroke }) => {
         onClose={handleClose}
         handleClickItem={handleDropdownClosure}
         items={options}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
       />
       <NodeContent
         z={total - index}

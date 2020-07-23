@@ -24,10 +24,35 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/profile/$',
+      regex: '/profile/source-providers/$',
       menu: {
-        titles: ['Connect Source Provider'],
-        buttons: []
+        titles: ['View all'],
+        buttons: [
+          {
+            label: 'ADD SOURCE PROVIDER',
+            onClick: () => navigate(''),
+            backgroundColor: getColor('provider'),
+            borderColor: getColor('provider'),
+            type: 'dropdown',
+            list: [
+              {
+                label: 'Bitbucket',
+                icon: 'bitbucket',
+                onClick: () => navigate('')
+              },
+              {
+                label: 'GitLab',
+                icon: 'gitlab',
+                onClick: () => navigate('')
+              },
+              {
+                label: 'GitHub',
+                icon: 'github',
+                onClick: () => navigate('')
+              }
+            ]
+          }
+        ]
       },
     },
     {

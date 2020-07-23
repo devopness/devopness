@@ -2,44 +2,59 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import last from 'lodash/last'
+// import last from 'lodash/last'
 
 import * as actions from './constants'
 
 export const initialState = {
-  providers: null,
-  openedProvider: null,
+  providers: {
+    data: null,
+    error: null,
+    success: null,
+    loading: true,
+  },
+  openedProvider: {
+    data: null,
+  },
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.SELECT_PROVIDER:
+    case actions.FETCH_PROVIDERS:
       return {
-        ...state,
+        providers: {
+          ...state.providers,
+          loading: true,
+        },
         openedProvider: {
           ...state.openedProvider,
-          ...last(
-            state.providers
-              .filter(provider => {
-                const filteredProvider = provider.id === parseInt(action.payload)
-                return filteredProvider
-              }
-              ))
-        }
+        },
       }
 
-    case actions.SET_PROVIDERS:
+    case actions.FETCH_PROVIDERS_DONE:
       return {
-        ...state,
-        providers: action.payload
+        providers: {
+          ...state.providers,
+          data: action.payload,
+          loading: false,
+          success: null,
+        },
+        openedProvider: {
+          ...state.openedProvider,
+        },
       }
 
-    case actions.RESET_OPENED_PROVIDER:
+    case actions.FETCH_PROVIDERS_ERROR:
       return {
-        ...state,
-        openedProvider: initialState.openedProvider
+        providers: {
+          ...state.providers,
+          loading: false,
+          error: action.payload
+        },
+        openedProvider: {
+          ...state.openedProvider,
+        },
       }
-
     default:
       return state
   }

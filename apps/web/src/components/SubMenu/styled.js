@@ -48,9 +48,13 @@ export const Buttons = styled.div`
 `
 
 export const Button = styled(ButtonComponent)`
-    margin-right: 15px;
+    &:first-child {
+      margin: ${({ marginOnTheFirstBtn }) => marginOnTheFirstBtn ? '0px 15px' : '0px'};
+    }
+
+    margin: 0 15px;
 
     &:last-child {
-    margin-right: 0px;
+    margin: 0px;
   }
 `

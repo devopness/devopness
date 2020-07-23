@@ -3,8 +3,10 @@ import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
 import reducer, { initialState } from './reducer'
+import epics from './epics'
 
 export {
+  epics,
   reducer,
   initialState,
 }
@@ -15,9 +17,7 @@ export const useProviders = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    setProviders: data => dispatch(actionCreators.setProviders(data)),
-    selectProvider: data => dispatch(actionCreators.selectProvider(data)),
-    resetOpenedProvider: () => dispatch(actionCreators.resetOpenedProvider())
+    fetchProviders: () => dispatch(actionCreators.fetchProviders())
   }
 
   return {

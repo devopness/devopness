@@ -32,6 +32,8 @@ const SubMenu = ({ menu, storybook }) => {
   }
 
   const handleButtons = (buttons) => {
+    const marginOnTheFirstBtn = buttons.length === 2
+
     return buttons.map((button, index) => {
       const { onClick, label, type, list, ...restProps } = button
 
@@ -44,6 +46,9 @@ const SubMenu = ({ menu, storybook }) => {
               noMargin
               onClick={handleClick}
               typeSize={'medium'}
+              revertOrientation
+              icon={open ? 'upArrow' : 'downArrow'}
+              marginOnTheFirstBtn={marginOnTheFirstBtn}
               {...restProps}
             >
               {label}
@@ -57,6 +62,14 @@ const SubMenu = ({ menu, storybook }) => {
               onClose={handleClose}
               handleClickItem={handleDropdownClosure}
               items={list}
+              anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'right',
+              }}
+              transformOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
             />
           </>)
         default:
@@ -66,6 +79,7 @@ const SubMenu = ({ menu, storybook }) => {
               noMargin
               onClick={onClick}
               typeSize={'medium'}
+              marginOnTheFirstBtn={marginOnTheFirstBtn}
               {...restProps}
             >
               {label}

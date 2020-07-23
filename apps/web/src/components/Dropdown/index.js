@@ -17,7 +17,8 @@ const Dropdown = ({
   anchorEl,
   onClose,
   items,
-  handleClickItem
+  handleClickItem,
+  ...others
 }) => {
   return (
     <>
@@ -36,10 +37,7 @@ const Dropdown = ({
               boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
             }
           }}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'left',
-          }}
+          {...others}
         >
           <MenuContainer>
             {

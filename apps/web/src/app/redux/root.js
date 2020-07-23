@@ -87,4 +87,5 @@ export const rootEpic = combineEpics(
   daemons.epics,
   applications.epics,
   network.epics,
+  providers.epics,
 )

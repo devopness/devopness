@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { withKnobs } from '@storybook/addon-knobs'
+import { withKnobs, radios } from '@storybook/addon-knobs'
 import { action } from '@storybook/addon-actions'
 
 import Button from '../Buttons'
@@ -42,16 +42,20 @@ export const Default = () => {
       onClick: () => action('clicked')
     },
     {
-      label: 'Gitlab',
+      label: 'GitLab',
       icon: 'gitlab',
       onClick: () => action('clicked')
     },
     {
       label: 'GitHub',
-      icon: 'gitHub',
+      icon: 'github',
       onClick: () => action('clicked')
     },
   ]
+
+  const typeOrientationDefault = false
+  const optionsOrientation = { 'Left': 'left', 'Right': 'right' }
+  const orientationDropdown = radios('Orientation', optionsOrientation, typeOrientationDefault)
 
   return (
     <Grid>
@@ -72,6 +76,14 @@ export const Default = () => {
           onClose={handleClose}
           handleClickItem={handleDropdownClosure}
           items={options}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: orientationDropdown,
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: orientationDropdown,
+          }}
         />
       </Wrapper>
     </Grid>
