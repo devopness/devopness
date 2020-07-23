@@ -12,7 +12,6 @@ export const useSubmenu = () => {
 
   const {
     setAppDeployDialog,
-    setAnchorEditApp,
     setDeleteDialog
   } = useUI()
 
@@ -55,16 +54,15 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/$',
       menu: {
-        titles: [
-          'Summary'
-        ],
+        titles: ['Summary'],
         buttons: [
           {
-            onClick: () => navigate('edit/'),
             color: getColor('gray50'),
             icon: 'edit',
             label: 'EDIT',
             buttonType: 'outlinedAuxiliary',
+            type: 'button',
+            onClick: () => navigate('edit/'),
           }
         ]
       },
@@ -83,9 +81,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD ENVIRONMENT',
-            onClick: () => navigate('add/'),
             backgroundColor: getColor('environment'),
-            borderColor: getColor('environment')
+            borderColor: getColor('environment'),
+            type: 'button',
+            onClick: () => navigate('add/'),
           }
         ]
       }
@@ -114,6 +113,7 @@ export const useSubmenu = () => {
             icon: 'delete',
             label: 'REMOVE',
             buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
             onClick: () => setDeleteDialog(true),
           },
           {
@@ -121,11 +121,13 @@ export const useSubmenu = () => {
             icon: 'edit',
             label: 'EDIT',
             buttonType: 'outlinedAuxiliary',
+            type: 'button',
             onClick: () => navigate('edit/'),
           },
           {
+            label: 'LINK SERVERS',
+            type: 'button',
             onClick: () => navigate('link-servers/'),
-            label: 'LINK SERVERS'
           },
         ],
         module: 'environments',
@@ -148,9 +150,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Create',
-            onClick: () => navigate('new/'),
             backgroundColor: getColor('server'),
-            borderColor: getColor('server')
+            borderColor: getColor('server'),
+            type: 'button',
+            onClick: () => navigate('new/'),
           }
         ]
       },
@@ -171,9 +174,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD CRON JOB',
-            onClick: () => navigate('add/'),
             backgroundColor: getColor('cronJob'),
-            borderColor: getColor('cronJob')
+            borderColor: getColor('cronJob'),
+            type: 'button',
+            onClick: () => navigate('add/'),
           }
         ]
       },
@@ -195,11 +199,13 @@ export const useSubmenu = () => {
             icon: 'delete',
             label: 'REMOVE',
             buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
             onClick: () => setDeleteDialog(true),
           },
           {
+            label: 'SERVERS',
+            type: 'button',
             onClick: () => navigate('sync/'),
-            label: 'SERVERS'
           }
         ],
         module: 'cronjobs'
@@ -212,9 +218,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD DAEMON',
-            onClick: () => navigate('add/'),
             backgroundColor: getColor('daemon'),
-            borderColor: getColor('daemon')
+            borderColor: getColor('daemon'),
+            type: 'button',
+            onClick: () => navigate('add/'),
           }
         ]
       }
@@ -236,11 +243,13 @@ export const useSubmenu = () => {
             icon: 'delete',
             label: 'REMOVE',
             buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
             onClick: () => setDeleteDialog(true),
           },
           {
+            label: 'SERVERS',
+            type: 'button',
             onClick: () => navigate('sync/'),
-            label: 'SERVERS'
           },
         ],
         module: 'daemons',
@@ -254,9 +263,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD NETWORK RULE',
-            onClick: () => navigate('add/'),
             backgroundColor: getColor('network'),
-            borderColor: getColor('network')
+            borderColor: getColor('network'),
+            type: 'button',
+            onClick: () => navigate('add/'),
           }
         ]
       }
@@ -278,11 +288,13 @@ export const useSubmenu = () => {
             icon: 'delete',
             label: 'REMOVE',
             buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
             onClick: () => setDeleteDialog(true),
           },
           {
+            label: 'SERVERS',
+            type: 'button',
             onClick: () => navigate('sync/'),
-            label: 'SERVERS'
           },
         ],
         module: 'network',
@@ -296,9 +308,10 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD SSH Key',
-            onClick: () => navigate('add/'),
             backgroundColor: getColor('sshKey'),
-            borderColor: getColor('sshKey')
+            borderColor: getColor('sshKey'),
+            type: 'button',
+            onClick: () => navigate('add/'),
           }
         ]
       }
@@ -320,11 +333,13 @@ export const useSubmenu = () => {
             icon: 'delete',
             label: 'REMOVE',
             buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
             onClick: () => setDeleteDialog(true),
           },
           {
+            label: 'SERVERS',
+            type: 'button',
             onClick: () => navigate('sync/'),
-            label: 'SERVERS'
           },
         ],
         module: 'sshkeys',
@@ -336,6 +351,7 @@ export const useSubmenu = () => {
       menu: {
         titles: ['All Applications'],
         buttons: [{
+          type: 'button',
           label: 'Create',
           onClick: () => navigate('new/')
         }]
@@ -354,13 +370,22 @@ export const useSubmenu = () => {
         titles: ['Last Deployments'],
         buttons: [
           {
+            buttonType: 'borderless',
             label: 'Edit App',
             color: getColor('black'),
             icon: 'config',
-            onClick: (event) => { setAnchorEditApp(event.currentTarget) },
-            buttonType: 'borderless'
+            type: 'dropdown',
+            list: [{
+              label: 'General Settings',
+              onClick: () => navigate('edit/')
+            },
+            {
+              label: 'Deploy Settings',
+              onClick: () => navigate('deploy-settings/')
+            }]
           },
           {
+            type: 'dialog',
             label: 'Deploy',
             onClick: () => { setAppDeployDialog(true) },
           }

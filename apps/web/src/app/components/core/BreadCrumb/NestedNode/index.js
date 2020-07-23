@@ -5,48 +5,60 @@ import { navigate } from '@reach/router'
 import ellipses from 'assets/images/ellipeses.png'
 import hoverEllipses from 'assets/images/ellipeses_hover.png'
 
+import Dropdown from '../../../../../components/Dropdown'
+
 import {
   Container,
-  NodeContent,
-  Text,
-  Popover,
-  Item,
-  Background,
+  NodeContent
 } from './styled'
 
 const Node = ({ node, list, total, index, stroke }) => {
-  const [open, setOpen] = useState(false)
+  const [anchorEl, setAnchorEl] = useState(null)
 
-  const handleClick = () =>
-    setOpen(!open)
+  const handleClick = (event) => setAnchorEl(event.currentTarget)
+
+  const handleClose = () => {
+    setAnchorEl(null)
+  }
+
+  const open = Boolean(anchorEl)
+  const id = open ? 'simple-popover' : undefined
+
+  const handleDropdownClosure = (callback) => {
+    handleClose()
+    if (callback) {
+      callback()
+    }
+  }
+
+  const options = list.map(item => ({
+    ...item,
+    onClick: () => {
+      navigate(item.link)
+    }
+  }))
 
   return (
     <Container
       last={total - 1 === index}
       z={total - index}
       key={node.label + index}
-      onClick={handleClick}
       stroke={stroke}
     >
-      <Background open={open} />
-      <Popover open={open}>
-
-        {list.map((item) => {
-          return (
-            <Item onClick={() => navigate(item.link)}>
-              <Text>{item.label}</Text>
-            </Item>
-
-          )
-        })}
-
-      </Popover>
-      <NodeContent z={total - index}
+      <Dropdown
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        handleClickItem={handleDropdownClosure}
+        items={options}
+      />
+      <NodeContent
+        z={total - index}
+        aria-describedby={id}
+        onClick={handleClick}
       >
-        {
-          !open
-            ? <img src={ellipses} />
-            : <img src={hoverEllipses} />}
+        { <img src={!open ? ellipses : hoverEllipses} /> }
       </NodeContent>
 
     </Container>

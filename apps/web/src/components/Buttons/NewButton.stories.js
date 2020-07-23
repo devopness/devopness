@@ -216,6 +216,10 @@ export const Icon = () => {
   const classes = useStyles()
   const isDisabled = boolean('Disabled', false)
 
+  const typeOrientationDefault = false
+  const optionsOrientation = { 'Left': false, 'Right': true }
+  const revertOrientation = radios('Orientation', optionsOrientation, typeOrientationDefault)
+
   const buttonLabel = text('Label', 'Default')
 
   return (
@@ -223,6 +227,7 @@ export const Icon = () => {
       <Grid item xs={6}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            revertOrientation={revertOrientation}
             disabled={isDisabled}
             onClick={action('clicked')}
             icon='leftArrow'
@@ -232,6 +237,7 @@ export const Icon = () => {
         </Grid>
         <Grid container justify='center' className={classes.root}>
           <Button
+            revertOrientation={revertOrientation}
             typeSize='medium'
             disabled={isDisabled}
             onClick={action('clicked')}

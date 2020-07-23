@@ -2,38 +2,25 @@ import styled from 'styled-components'
 
 import { getColor, getFont } from 'app/helpers/theme'
 
-export const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-
+export const NavbarGrid = styled.div`
+  align-items: center;
+  border-bottom: 1px solid ${getColor('stroke')};
+  padding: 0 2em;
+  background-color: ${getColor('primary')};
 `
 
-export const PageContainer = styled.div`
-  position:relative;
-  width:100%;
-  
-  box-sizing:border-box;
-`
-export const GridContainer = styled.div`
-  flex: 1;
-  background: ${getColor('white')};
-`
 export const Header = styled.div`
   position: sticky;
   top: 0px;
   z-index: 999;
   background: ${getColor('white')};
 `
-export const MenuViewContainer = styled.div`
-  display:flex ;
-  flex-direction:column;
-`
-export const NavbarGrid = styled.div`
-  align-items: center;
-  border-bottom: 1px solid ${getColor('stroke')};
-  padding: 0 2em;
-  background-color: ${getColor('primary')};
+
+export const PageContainer = styled.div`
+  position:relative;
+  width:100%;
+
+  box-sizing:border-box;
 `
 
 export const Avatar = styled.div`
@@ -51,13 +38,14 @@ export const Avatar = styled.div`
   font-size:12px;
   text-transform:uppercase;
   cursor: pointer;
-  
+
   :hover {
     background-color: black;
     color: white;
     border: 1px solid black
   }
 `
+
 export const Initials = styled.p`
   margin:0px;
 `

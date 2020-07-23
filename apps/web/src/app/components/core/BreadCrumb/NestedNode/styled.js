@@ -51,12 +51,14 @@ export const NodeContent = styled.div`
   transform: translateX(42px);
   padding-right: 30px;
   padding-left: 20px;
+  width: 100%;
+  height: 100%;
 `
 
 export const Container = styled.div`
   cursor: pointer;
   display: grid;
-  grid-template-columns: 1fr 40px;
+  grid-template-columns: 40px 40px;
   position: relative;
   justify-items: end;
   align-items: center;
