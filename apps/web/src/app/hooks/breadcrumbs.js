@@ -8,6 +8,7 @@ import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
+import { useProviders } from 'app/redux/providers'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
@@ -20,6 +21,7 @@ const breadCrumbs = () => {
   const { openedSSHKey } = useSSHKeys()
   const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
+  const { openedProvider } = useProviders()
 
   const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
 
@@ -47,11 +49,21 @@ const breadCrumbs = () => {
           link: '',
         })
 
-        if (location.pathname.includes('source-provider')) {
+        if (location.pathname.includes('source-providers')) {
           breadCrumbsList.push({
             label: 'Source Providers',
             link: '/profile/source-providers/',
           })
+
+          if (location.pathname.match('source-providers/[0-9]+/')) {
+            if (openedProvider.data) {
+              const { provider, id } = openedProvider.data
+              breadCrumbsList.push({
+                label: provider,
+                link: `/profile/source-providers/${id}/`,
+              })
+            }
+          }
         }
       }
 
@@ -299,6 +311,7 @@ const breadCrumbs = () => {
     openedSSHKey.data,
     openedDaemons.data,
     openedNetworkRule.data,
+    openedProvider.data,
   ])
 
   return { pathList }

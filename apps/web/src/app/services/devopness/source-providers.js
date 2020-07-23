@@ -13,5 +13,13 @@ export default {
     devopnessApi.sourceProviders.listSourceProviders(),
     fetchProvidersDone,
     fetchProvidersError
-  )
+  ),
+  getSourceProviderById: (sourceProviderId, ...others) => handleApiResponse(
+    devopnessApi.sourceProviders.getSourceProviderByName(sourceProviderId),
+    ...others,
+  ),
+  deleteProviderById: (sourceProviderId, ...others) => handleApiResponse(
+    devopnessApi.sourceProviders.deleteSourceProvider(sourceProviderId),
+    ...others,
+  ),
 }
