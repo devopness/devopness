@@ -56,6 +56,24 @@ export const useSubmenu = () => {
       },
     },
     {
+      regex: '/profile/source-providers/[0-9]+/$',
+      menu: {
+        titles: ['View details'],
+        buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
+            onClick: () => setDeleteDialog(true),
+          }
+        ],
+        module: 'provider',
+        label: 'You are about to delete this provider'
+      },
+    },
+    {
       regex: '/onboarding/$',
       menu: {
         titles: ['Welcome'],

@@ -12,6 +12,7 @@ import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
+import { useProviders } from 'app/redux/providers'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 import DeleteDialog from 'app/components/core/DeleteDialog'
@@ -64,6 +65,13 @@ const HeaderControls = ({ menu }) => {
     openedNetworkRule,
     resetNetworkData,
   } = useNetwork()
+  const {
+    fetchProviders,
+    deleteProviderById,
+    providers,
+    openedProvider,
+    resetProviderData,
+  } = useProviders()
 
   const onDeploy = (repositoryInfo) => {
     const data = {
@@ -97,6 +105,9 @@ const HeaderControls = ({ menu }) => {
       case 'network':
         deleteNetworkRule(moduleData?.id)
         break
+      case 'provider':
+        deleteProviderById(moduleData?.id)
+        break
     }
 
     setDeleteDialog(false)
@@ -123,13 +134,17 @@ const HeaderControls = ({ menu }) => {
       case 'network':
         setModuleData(openedNetworkRule.data)
         break
+      case 'provider':
+        openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
+        break
     }
   }, [
     openedEnvironment.data,
     openedCronJob.data,
     openedSSHKey.data,
     openedDaemons.data,
-    openedNetworkRule.data
+    openedNetworkRule.data,
+    openedProvider.data,
   ])
 
   useEffect(() => {
@@ -169,6 +184,13 @@ const HeaderControls = ({ menu }) => {
           navigate(`/projects/${openedProject?.id}/network/`)
         }
         break
+      case 'provider':
+        if (providers.success) {
+          resetProviderData()
+          fetchProviders()
+          navigate(`/profile/source-providers/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -181,6 +203,8 @@ const HeaderControls = ({ menu }) => {
     daemons.success,
     network.error,
     network.success,
+    providers.error,
+    providers.success,
   ])
 
   return (

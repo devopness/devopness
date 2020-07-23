@@ -85,8 +85,17 @@ const Router = () => {
               <Projects.New path='/projects/new/' />
 
               <BaseWrapper path='profile'>
-                <ProjectsWrapper path='/add' components={SourceProviders.New} />
-                <ProjectsWrapper path='/source-providers/' components={SourceProviders.Summary} />
+
+                <BaseWrapper path='/'>
+                  <BaseWrapper path='source-providers'>
+                    <SourceProviders.Summary path='/' />
+                    <SourceProviders.New path='add' />
+                    <BaseWrapper path=':sourceProviderId'>
+                      <SourceProviders.Details path='/' />
+                    </BaseWrapper>
+
+                  </BaseWrapper>
+                </BaseWrapper>
               </BaseWrapper>
 
               <BaseWrapper path='projects'>

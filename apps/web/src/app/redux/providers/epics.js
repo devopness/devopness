@@ -13,9 +13,15 @@ import {
   // Actions
   fetchProvidersDone,
   fetchProvidersError,
+  fetchProviderByIdDone,
+  fetchProviderByIdError,
+  deleteProviderByIdDone,
+  deleteProviderByIdError,
 
   // Types
   FETCH_PROVIDERS,
+  FETCH_PROVIDER_BY_ID,
+  DELETE_PROVIDER_BY_ID,
 } from './constants'
 
 export const fetchProviders = action$ => action$.pipe(
@@ -27,6 +33,27 @@ export const fetchProviders = action$ => action$.pipe(
     )),
 )
 
+export const fetchProviderById = action$ => action$.pipe(
+  ofType(FETCH_PROVIDER_BY_ID),
+  mergeMap(action =>
+    sourceProviders.getSourceProviderById(
+      action.payload,
+      fetchProviderByIdDone,
+      fetchProviderByIdError
+    )),
+)
+
+export const deleteProviderById = action$ => action$.pipe(
+  ofType(DELETE_PROVIDER_BY_ID),
+  mergeMap(action => sourceProviders.deleteProviderById(
+    action.payload,
+    deleteProviderByIdDone,
+    deleteProviderByIdError,
+  ))
+)
+
 export default combineEpics(
   fetchProviders,
+  fetchProviderById,
+  deleteProviderById
 )
