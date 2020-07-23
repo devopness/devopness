@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import Popover from '@material-ui/core/Popover'
 import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
@@ -17,7 +16,7 @@ import { useNetwork } from 'app/redux/network'
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
-import { Container, MenuContainer, MenuOption } from './styled'
+import { Container } from './styled'
 
 const HeaderControls = ({ menu }) => {
   const [moduleData, setModuleData] = useState({})
@@ -25,7 +24,6 @@ const HeaderControls = ({ menu }) => {
   const {
     ui,
     setAppDeployDialog,
-    setAnchorEditApp,
     setDeleteDialog
   } = useUI()
   const { openedProject } = useProjects()
@@ -67,8 +65,6 @@ const HeaderControls = ({ menu }) => {
     resetNetworkData,
   } = useNetwork()
 
-  const open = Boolean(ui.anchorEditApp)
-
   const onDeploy = (repositoryInfo) => {
     const data = {
       'type': 'deploy',
@@ -108,12 +104,6 @@ const HeaderControls = ({ menu }) => {
 
   const closeDeleteDialog = () => {
     setDeleteDialog(false)
-  }
-
-  const id = open ? 'simple-popover' : undefined
-
-  const handleClose = () => {
-    setAnchorEditApp(null)
   }
 
   useEffect(() => {
@@ -196,44 +186,6 @@ const HeaderControls = ({ menu }) => {
   return (
     <>
       <Container>
-        <Popover
-          id={id}
-          open={open}
-          anchorEl={ui.anchorEditApp}
-          onClose={handleClose}
-          PaperProps={{
-            style: {
-              backgroundColor: '#0000',
-              boxShadow: 'none',
-            }
-          }}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'center',
-          }}
-        >
-          <MenuContainer>
-            <MenuOption
-              onClick={() => {
-                setAnchorEditApp(null)
-                navigate('edit/')
-              }}
-              small
-            >
-              General Settings
-            </MenuOption>
-            <MenuOption
-              small
-              onClick={() => {
-                setAnchorEditApp(null)
-                navigate('deploy-settings/')
-              }}
-            >
-              Deploy Settings
-            </MenuOption>
-          </MenuContainer>
-        </Popover>
-
         <DialogAddDeploymentBranch
           handleClose={closeDeployDialog}
           modalIsVisible={ui.appDeployDialog}

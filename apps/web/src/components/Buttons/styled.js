@@ -69,6 +69,9 @@ export const BaseButton = styled.button`
   display: flex;
   justify-content: center;
   align-items: center;
+  ${({ revertOrientation }) => {
+    return revertOrientation && 'flex-direction: row-reverse;'
+  }}
 
   cursor: pointer;
   outline: none;
@@ -102,5 +105,11 @@ export const BaseButton = styled.button`
 export const SmallWrapper = styled.div`
   width: 13px;
   height: 13px;
-  margin-right: ${({ icon }) => icon ? '9px' : '10px'};
+  ${({ icon, revertOrientation }) => {
+    if (revertOrientation) {
+      return icon ? 'margin-left: 9px' : 'margin-left: 10px'
+    } else {
+      return icon ? 'margin-right: 9px' : 'margin-right: 10px'
+    }
+  }};
 `

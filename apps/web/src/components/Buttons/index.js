@@ -19,16 +19,19 @@ const Button = ({
   backgroundColor,
   borderColor,
   icon,
+  revertOrientation,
   loading,
   ...restProps
 }) => {
-  const handleLoadingAndIcons = () => {
+  const handleLoadingAndIcons = (revertOrientation) => {
     if (loading) {
-      return <SmallWrapper>
-        <CircleBubble color={color} size={2} />
-      </SmallWrapper>
+      return <>
+        <SmallWrapper revertOrientation={revertOrientation}>
+          <CircleBubble color={color} size={2} />
+        </SmallWrapper>
+      </>
     } else {
-      return <SmallWrapper icon>{iconLoader(icon, 13)}</SmallWrapper>
+      return <SmallWrapper icon revertOrientation={revertOrientation}>{iconLoader(icon, 13)}</SmallWrapper>
     }
   }
 
@@ -43,9 +46,10 @@ const Button = ({
       }}
       disabled={disabled}
       onClick={onClick}
+      revertOrientation={revertOrientation}
       {...restProps}
     >
-      { (loading || icon) && handleLoadingAndIcons() }
+      { (loading || icon) && handleLoadingAndIcons(revertOrientation) }
       { children }
     </BaseButton>
   )
@@ -61,6 +65,7 @@ Button.defaultProps = {
   backgroundColor: '',
   borderColor: '',
   disabled: false,
+  revertOrientation: false,
 }
 
 Button.propTypes = {
@@ -74,6 +79,7 @@ Button.propTypes = {
   backgroundColor: PropTypes.string,
   borderColor: PropTypes.string,
   disabled: PropTypes.bool,
+  revertOrientation: PropTypes.bool
 }
 
 export default Button

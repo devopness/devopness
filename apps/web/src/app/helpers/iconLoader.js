@@ -14,7 +14,10 @@ import {
   FaCubes
 } from 'react-icons/fa'
 import {
+  MdKeyboardArrowDown,
+  MdKeyboardArrowUp,
   MdKeyboardArrowLeft,
+  MdKeyboardArrowRight,
   MdCheckCircle,
   MdError,
   MdWarning,
@@ -26,6 +29,8 @@ import {
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsGearWideConnected } from 'react-icons/bs'
+import { FiLogOut } from 'react-icons/fi'
+import { DiCodeBadge } from 'react-icons/di'
 
 export const iconList = [
   { icon: 'aws', component: FaAws },
@@ -36,7 +41,10 @@ export const iconList = [
   { icon: 'gitHub', component: FaGithub },
   { icon: 'gitlab', component: AiOutlineGitlab },
   { icon: 'bitbucket', component: IoLogoBitbucket },
+  { icon: 'downArrow', component: MdKeyboardArrowDown },
+  { icon: 'upArrow', component: MdKeyboardArrowUp },
   { icon: 'leftArrow', component: MdKeyboardArrowLeft },
+  { icon: 'rightArrow', component: MdKeyboardArrowRight },
   { icon: 'config', component: FaCog },
   { icon: 'error', component: MdError },
   { icon: 'warning', component: MdWarning },
@@ -50,7 +58,9 @@ export const iconList = [
   { icon: 'security', component: MdSecurity },
   { icon: 'gearWideConnected', component: BsGearWideConnected },
   { icon: 'devices', component: MdDevices },
-  { icon: 'security', component: MdSecurity }
+  { icon: 'security', component: MdSecurity },
+  { icon: 'codeBadge', component: DiCodeBadge },
+  { icon: 'logout', component: FiLogOut }
 ]
 
 const iconLoader = (iconName, fontSize) => {
