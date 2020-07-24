@@ -1,11 +1,14 @@
 {
-  "name": "base-react-project",
+  "name": "devopness-web",
   "version": "1.0.0",
-  "description": "base react project",
-  "main": "index.js",
-  "repository": "git@gitlab.com:marco-souza/base-react-project.git",
-  "author": "Marco Antônio <ma.souza.junior@gmail.com>",
-  "license": "MIT",
+  "license": "UNLICENSED",
+  "private": true,
+  "description": "Devopness - Painless essential DevOps to everyone",
+  "homepage": "https://devopness.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/devopness/devopness-web-app.git"
+  },
   "scripts": {
     "prestart": "yarn && rm -rf .cache",
     "start": "parcel src/assets/index.pug -p 9000 -d public --open",
