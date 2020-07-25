@@ -28,7 +28,7 @@ export const useApplications = () => {
     addApplication: application => dispatch(actionCreators.addApplication({ application, projectId })),
     updateApplication: application => dispatch(actionCreators.updateApplication({ application, projectId: projectId })),
     setApplications: data => dispatch(actionCreators.setApplications({ data, projectId: projectId })),
-    fetchApplications: data => dispatch(actionCreators.fetchApplications({ data, projectId: projectId })),
+    fetchApplications: () => dispatch(actionCreators.fetchApplications({ projectId: projectId })),
     fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
     fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
     deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),

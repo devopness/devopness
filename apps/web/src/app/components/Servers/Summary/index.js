@@ -2,13 +2,18 @@ import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
 import find from 'lodash/find'
 
-import ListTable from 'app/components/core/ListTable'
+import empty_servers from 'assets/images/servers_module.svg'
+
 import { useProjects } from 'app/redux/projects'
 import { useServers } from 'app/redux/servers'
+
 import { getColor } from 'app/helpers/theme'
-import { ActionsContainer } from './styled'
+
+import ListTable from 'app/components/core/ListTable'
 import Button from '../../../../components/Buttons'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
+
+import { ActionsContainer } from './styled'
 
 const ServerSummary = () => {
   const { resetOpenedServer, openedServer, fetchServersByProjectId } = useServers()
@@ -75,7 +80,7 @@ const ServerSummary = () => {
         buttons
         color={getColor('server')}
         hoverColor={getColor('lightServer')}
-        tableModule='servers'
+        skeletonImage={empty_servers}
       />
     </>
   )

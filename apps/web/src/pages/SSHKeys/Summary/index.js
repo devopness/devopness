@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
+import empty_ssh_keys from 'assets/images/ssh_keys_module.svg'
+
 import { useSSHKeys } from 'app/redux/ssh-keys'
+
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import Tooltip from 'app/components/core/Tooltip'
+import Button from '../../../components/Buttons'
+
 import { getColor } from 'app/helpers/theme'
 
-import Button from '../../../components/Buttons'
 import { ActionsContainer } from './styled'
 
 const SSHKeys = () => {
@@ -80,7 +84,7 @@ const SSHKeys = () => {
         color={getColor('sshKey')}
         hoverColor={getColor('lightSshKey')}
         loading={loadData}
-        tableModule='ssh_keys'
+        skeletonImage={empty_ssh_keys}
         buttons
       />
     </>

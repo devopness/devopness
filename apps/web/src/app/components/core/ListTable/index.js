@@ -28,7 +28,7 @@ const ListTable = ({
   selected,
   formsListTable,
   emptyTableMessage,
-  tableModule
+  skeletonImage
 }) => {
   const {
     getTableProps,
@@ -170,7 +170,7 @@ const ListTable = ({
         emptyData && !loading &&
           <EmptyTable
             color={color}
-            tableModule={tableModule}
+            emptyImage={skeletonImage}
             formsListTable={formsListTable}
             emptyTableMessage={emptyTableMessage}
           />
@@ -200,17 +200,7 @@ ListTable.propTypes = {
   selected: PropTypes.array,
   formsListTable: PropTypes.bool,
   emptyTableMessage: PropTypes.string,
-  tableModule: PropTypes.oneOf([
-    'applications',
-    'cron_jobs',
-    'daemons',
-    'environments',
-    'network_rules',
-    'servers',
-    'ssh_keys',
-    'source_providers',
-    'services'
-  ]),
+  skeletonImage: PropTypes.node,
 }
 
 export default ListTable

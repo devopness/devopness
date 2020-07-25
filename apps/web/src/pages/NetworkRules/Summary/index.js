@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
+import empty_network_rules from 'assets/images/network_rules_module.svg'
+
 import { useNetwork } from 'app/redux/network'
+
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import Tooltip from 'app/components/core/Tooltip'
+import Button from '../../../components/Buttons'
 
 import { getColor } from 'app/helpers/theme'
 
-import Button from '../../../components/Buttons'
 import { ActionsContainer } from './styled'
 
 const Network = () => {
@@ -83,7 +86,7 @@ const Network = () => {
         color={getColor('network')}
         hoverColor={getColor('lightNetwork')}
         loading={loadData}
-        tableModule='network_rules'
+        skeletonImage={empty_network_rules}
         buttons
       />
     </>

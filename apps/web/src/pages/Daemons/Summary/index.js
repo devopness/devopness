@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
+import empty_daemons from 'assets/images/daemons_module.svg'
+
 import { useDaemons } from 'app/redux/daemons'
 
 import Button from '../../../components/Buttons'
@@ -94,7 +96,7 @@ const DaemonsSummary = () => {
         loading={loadData}
         color={getColor('daemon')}
         hoverColor={getColor('lightDaemon')}
-        tableModule='daemons'
+        skeletonImage={empty_daemons}
         buttons
       />
     </>

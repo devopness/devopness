@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
+import empty_cron_jobs from 'assets/images/cron_jobs_module.svg'
+
 import { useCronJobs } from 'app/redux/cron-jobs'
 
 import Button from '../../../components/Buttons'
@@ -101,7 +103,7 @@ const CronJobsSummary = () => {
         loading={loadData}
         color={getColor('cronJob')}
         hoverColor={getColor('lightCronJob')}
-        tableModule='cron_jobs'
+        skeletonImage={empty_cron_jobs}
         buttons
       />
     </>

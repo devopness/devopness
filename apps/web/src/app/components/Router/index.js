@@ -18,7 +18,7 @@ import RouterWrapper from './wrappers/RouterWrapper'
 import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
-import Applications from 'app/pages/Applications'
+import ApplicationsOldRemove from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
 import Servers from 'app/pages/Servers'
 import Projects from 'app/pages/Projects'
@@ -31,6 +31,7 @@ import SSHKeys from 'pages/SSHKeys'
 import Daemons from 'pages/Daemons'
 import NetworkRules from 'pages/NetworkRules'
 import { SourceProviders } from 'pages/Profile'
+import Applications from 'pages/Applications'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -165,13 +166,13 @@ const Router = () => {
                   <BaseWrapper path='applications'>
                     <Page404 default />
                     <ProjectsWrapper path='/' components={Applications.Summary} />
-                    <ProjectsWrapper path='new' components={Applications.New} />
+                    <ProjectsWrapper path='new' components={ApplicationsOldRemove.New} />
 
                     <BaseWrapper path=':applicationId'>
                       <Page404 default />
                       <ApplicationWrapper path='/' components={AppDeployments.Summary} />
                       <ApplicationWrapper path='deploy-settings' components={AppDeployments.Edit} />
-                      <ApplicationWrapper path='edit' components={Applications.Edit} />
+                      <ApplicationWrapper path='edit' components={ApplicationsOldRemove.Edit} />
 
                       <BaseWrapper path='deployments'>
                         <DeploymentWrapper path=':deployId' components={AppDeployments.Details} />

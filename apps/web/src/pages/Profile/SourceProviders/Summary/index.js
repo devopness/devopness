@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
-
 import { navigate } from '@reach/router'
+
+import empty_source_providers from 'assets/images/source_providers_module.svg'
 
 import { useProviders } from 'app/redux/providers'
 
@@ -73,7 +74,7 @@ const SourceProvidersSummary = () => {
         loading={loadData}
         color={getColor('provider')}
         hoverColor={getColor('lightProvider')}
-        tableModule='source_providers'
+        skeletonImage={empty_source_providers}
       />
     </>
   )
