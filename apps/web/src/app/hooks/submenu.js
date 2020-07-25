@@ -401,10 +401,10 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/applications/$',
       menu: {
-        titles: ['All Applications'],
+        titles: ['View all'],
         buttons: [{
           type: 'button',
-          label: 'Create',
+          label: 'ADD APPLICATION',
           onClick: () => navigate('new/')
         }]
       }

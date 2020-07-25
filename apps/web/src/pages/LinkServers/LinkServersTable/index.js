@@ -2,6 +2,8 @@ import React, { useMemo, useState, useEffect } from 'react'
 
 import { navigate } from '@reach/router'
 
+import empty_environments from 'assets/images/environments_module.svg'
+
 import Button from '../../../components/Buttons'
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
@@ -265,7 +267,7 @@ const LinkServersTable = () => {
         loading={!loadingData}
         color={getColor('environment')}
         hoverColor={getColor('lightEnvironment')}
-        tableModule='environments'
+        skeletonImage={empty_environments}
       />
       <ButtonsContainer>
         <Button

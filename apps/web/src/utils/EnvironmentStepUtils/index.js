@@ -2,20 +2,22 @@ import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
 
-import FirstCell from 'app/components/core/ListTable/FirstCell'
-import ListTable from 'app/components/core/ListTable'
-import MaterialCheckbox from 'app/components/core/MaterialCheckbox'
-import Tooltip from 'app/components/core/Tooltip'
-import { getColor } from 'app/helpers/theme'
+import empty_servers from '../../assets/images/servers_module.svg'
 
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
 
+import FirstCell from 'app/components/core/ListTable/FirstCell'
+import ListTable from 'app/components/core/ListTable'
+import MaterialCheckbox from 'app/components/core/MaterialCheckbox'
+import Tooltip from 'app/components/core/Tooltip'
 import {
   Select,
   Text,
   Label
 } from '../../components/Forms'
+
+import { getColor } from 'app/helpers/theme'
 
 import { Grid, ErrorMessage } from './styled'
 
@@ -237,7 +239,7 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       formsListTable
       loading={loadingTable}
       emptyTableMessage={environment && `This Environment has no servers to be linked.`}
-      tableModule='servers'
+      skeletonImage={empty_servers}
     />
 
     { errors && noServerCheckedError(errors) }

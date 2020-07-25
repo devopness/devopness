@@ -83,6 +83,8 @@ const theme = {
     lightService: '#FAF8F1',
     provider: '#786EFD',
     lightProvider: '#F5F6FF',
+    applications: '#786efd',
+    lightApplications: '#f2f2fa',
 
     loadingSkeleton: '#DFE4FD',
 

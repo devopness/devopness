@@ -6,6 +6,8 @@ import {
   useFormContext
 } from 'react-hook-form'
 
+import empty_servers from 'assets/images/servers_module.svg'
+
 import { useDaemons } from 'app/redux/daemons'
 import { useProjects } from 'app/redux/projects'
 import { useFormError } from 'app/hooks/useFormError'
@@ -98,6 +100,7 @@ const NewDaemon = () => {
         useFormContext={useFormContext}
         headerTitle='In which environment will this Daemon run?'
         headerSubTitle='Select at least one server for the chosen environment'
+        skeletonImage={empty_servers}
       />,
       fieldsRequired: ['environment']
     }

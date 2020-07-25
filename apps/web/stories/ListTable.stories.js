@@ -2,6 +2,16 @@ import React, { useState } from 'react'
 import styled from 'styled-components'
 import { withKnobs, text, boolean, select } from '@storybook/addon-knobs'
 
+import empty_applications from 'assets/images/applications_module.svg'
+import empty_cron_jobs from 'assets/images/cron_jobs_module.svg'
+import empty_daemons from 'assets/images/daemons_module.svg'
+import empty_environments from 'assets/images/environments_module.svg'
+import empty_network_rules from 'assets/images/network_rules_module.svg'
+import empty_servers from 'assets/images/servers_module.svg'
+import empty_ssh_keys from 'assets/images/ssh_keys_module.svg'
+import empty_services from 'assets/images/services_module.svg'
+import empty_source_providers from 'assets/images/source_providers_module.svg'
+
 import ListTable from 'app/components/core/ListTable'
 import Button from '../src/components/Buttons'
 import Container from '../src/components/Forms/Container'
@@ -61,14 +71,15 @@ const CircleText = styled.div`
 
 const optionsImage = {
   'None': null,
-  'Applications': 'applications',
-  'Cron jobs': 'cron_jobs',
-  'Daemons': 'daemons',
-  'Environments': 'environments',
-  'Network_rules': 'network_rules',
-  'Servers': 'servers',
-  'Services': 'services',
-  'SSH-Keys': 'ssh_keys',
+  'Applications': empty_applications,
+  'Cron jobs': empty_cron_jobs,
+  'Daemons': empty_daemons,
+  'Environments': empty_environments,
+  'Network_rules': empty_network_rules,
+  'Servers': empty_servers,
+  'Services': empty_services,
+  'SSH-Keys': empty_ssh_keys,
+  'Source providers': empty_source_providers
 }
 
 const rows = [
@@ -178,7 +189,7 @@ export const EmptyResults = () => {
       color={text('Color', '#786efd')}
       hoverColor={text('Hover Color', '#f8f9ff')}
       emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
-      tableModule={emptyImage}
+      skeletonImage={emptyImage}
     />
   )
 }
@@ -394,7 +405,7 @@ export const MinimumTableEmptyResults = () => {
         color={text('Color', '#786efd')}
         hoverColor={text('Hover Color', '#f8f9ff')}
         emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
-        tableModule={emptyImage}
+        skeletonImage={emptyImage}
       />
     </Container>
   )
