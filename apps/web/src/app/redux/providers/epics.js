@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { sourceProviders } from 'app/services/devopness'
+import { sourceProviders, socialAccounts } from 'app/services/devopness'
 
 import {
   // Actions
@@ -17,11 +17,17 @@ import {
   fetchProviderByIdError,
   deleteProviderByIdDone,
   deleteProviderByIdError,
+  fetchProviderLinkDone,
+  fetchProviderLinkError,
+  linkSocialProviderDone,
+  linkSocialProviderError,
 
   // Types
   FETCH_PROVIDERS,
   FETCH_PROVIDER_BY_ID,
   DELETE_PROVIDER_BY_ID,
+  FETCH_PROVIDERS_LINKS,
+  LINK_SOCIAL_PROVIDER
 } from './constants'
 
 export const fetchProviders = action$ => action$.pipe(
@@ -52,8 +58,31 @@ export const deleteProviderById = action$ => action$.pipe(
   ))
 )
 
+export const fetchProviderLink = action$ => action$.pipe(
+  ofType(FETCH_PROVIDERS_LINKS),
+  mergeMap(action =>
+    socialAccounts.getProviderUrl(
+      action.payload,
+      fetchProviderLinkDone,
+      fetchProviderLinkError,
+    )),
+)
+
+export const linkSocialProvider = action$ => action$.pipe(
+  ofType(LINK_SOCIAL_PROVIDER),
+  mergeMap(action =>
+    socialAccounts.linkSocialProvider(
+      action.payload.provider,
+      action.payload.code,
+      linkSocialProviderDone,
+      linkSocialProviderError,
+    )),
+)
+
 export default combineEpics(
   fetchProviders,
   fetchProviderById,
-  deleteProviderById
+  deleteProviderById,
+  fetchProviderLink,
+  linkSocialProvider
 )

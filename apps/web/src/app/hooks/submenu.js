@@ -5,10 +5,19 @@ import { useRoutes } from 'app/redux/routes'
 import { useUI } from 'app/redux/ui'
 import { getColor } from 'app/helpers/theme'
 
+import { useProviders } from 'app/redux/providers'
+
 export const useSubmenu = () => {
   const [subMenu, setSubMenu] = useState({})
 
   const { routes } = useRoutes()
+  const { providers } = useProviders()
+
+  const handleLinkProvider = providerName => {
+    const selectedLinkProvider = providers.links[providerName]
+
+    selectedLinkProvider && window.location.replace(selectedLinkProvider)
+  }
 
   const {
     setAppDeployDialog,
@@ -38,17 +47,17 @@ export const useSubmenu = () => {
               {
                 label: 'Bitbucket',
                 icon: 'bitbucket',
-                onClick: () => navigate('')
+                onClick: () => handleLinkProvider('bitbucket')
               },
               {
                 label: 'GitLab',
                 icon: 'gitlab',
-                onClick: () => navigate('')
+                onClick: () => handleLinkProvider('gitlab')
               },
               {
                 label: 'GitHub',
                 icon: 'github',
-                onClick: () => navigate('')
+                onClick: () => handleLinkProvider('github')
               }
             ]
           }
@@ -475,7 +484,10 @@ export const useSubmenu = () => {
   useMemo(() => {
     setSubMenu(getCurrentSubmenu())
     window.scrollTo({ top: 0 })
-  }, [routes.path])
+  }, [
+    routes.path,
+    providers.links
+  ])
 
   return ({ menu: subMenu })
 }

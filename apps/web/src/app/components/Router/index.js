@@ -89,7 +89,6 @@ const Router = () => {
                 <BaseWrapper path='/'>
                   <BaseWrapper path='source-providers'>
                     <SourceProviders.Summary path='/' />
-                    <SourceProviders.New path='add' />
                     <BaseWrapper path=':sourceProviderId'>
                       <SourceProviders.Details path='/' />
                     </BaseWrapper>

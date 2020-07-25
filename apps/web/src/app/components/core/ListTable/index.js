@@ -208,6 +208,8 @@ ListTable.propTypes = {
     'network_rules',
     'servers',
     'ssh_keys',
+    'source_providers',
+    'services'
   ]),
 }
 

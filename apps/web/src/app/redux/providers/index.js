@@ -1,4 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { get } from 'lodash'
+
 import * as actionCreators from './constants'
 import { useNotificationWithEffect } from 'app/hooks/notification'
 
@@ -12,12 +14,16 @@ export {
   initialState,
 }
 
+// NOTE Increment when more providers are available
+const providersList = ['github', 'bitbucket', 'gitlab']
+
 // Setup redux hook
 export const useProviders = () => {
   const state = useSelector(state => state.providers) // select duck from store
-  const { providers } = state
+  const { providers, selectedProvider } = state
 
   const dispatch = useDispatch()
+
   const actions = { // set actions with dispatch
     fetchProviders: () => dispatch(actionCreators.fetchProviders()),
     fetchProviderById: (sourceProviderId) => dispatch(actionCreators.fetchProviderById(sourceProviderId)),
@@ -25,6 +31,13 @@ export const useProviders = () => {
     resetProviderData: () => dispatch(actionCreators.resetProviderData()),
     resetProviderError: () => dispatch(actionCreators.resetProviderError()),
     resetProviderSuccess: () => dispatch(actionCreators.resetProviderSuccess()),
+    resetLinkError: () => dispatch(actionCreators.resetLinkError()),
+    resetLinkSuccess: () => dispatch(actionCreators.resetLinkSuccess()),
+    fetchProviderLink: () => providersList.map(provider => dispatch(actionCreators.fetchProviderLink(provider))),
+    linkSocialProvider: (provider, code) => dispatch(actionCreators.linkSocialProvider({ provider, code })),
+    setProviders: data => dispatch(actionCreators.setProviders(data)),
+    selectProvider: data => dispatch(actionCreators.selectProvider(data)),
+    resetOpenedProvider: () => dispatch(actionCreators.resetOpenedProvider()),
   }
 
   const getTypeError = (error) => {
@@ -38,6 +51,7 @@ export const useProviders = () => {
   useNotificationWithEffect(() => actions.resetProviderSuccess(), providers.success, 'success')
 
   return {
+    providerLink: get(state, `providers.links.${selectedProvider}`),
     ...state,
     ...actions,
   }
