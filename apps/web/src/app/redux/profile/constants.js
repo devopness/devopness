@@ -35,17 +35,6 @@ export const FETCH_PROFILE = `${duckNamePrefix}/FETCH_PROFILE`
 export const FETCH_PROFILE_DONE = `${duckNamePrefix}/FETCH_PROFILE_DONE`
 export const FETCH_PROFILE_ERROR = `${duckNamePrefix}/FETCH_PROFILE_ERROR`
 
-export const FETCH_PROVIDERS = `${duckNamePrefix}/FETCH_PROVIDERS`
-export const FETCH_PROVIDERS_DONE = `${duckNamePrefix}/FETCH_PROVIDERS_DONE`
-export const FETCH_PROVIDERS_ERROR = `${duckNamePrefix}/FETCH_PROVIDERS_ERROR`
-
-export const LINK_SOCIAL_PROVIDER = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER`
-export const LINK_SOCIAL_PROVIDER_DONE = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER_DONE`
-export const LINK_SOCIAL_PROVIDER_ERROR = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER_ERROR`
-
-export const RESET_LINK_SUCCESS = `${duckNamePrefix}/RESET_LINK_SUCCESS`
-export const RESET_LINK_ERROR = `${duckNamePrefix}/RESET_LINK_SUCCESS`
-
 export const SET_ONBOARDING_FINISHED = `${duckNamePrefix}/SET_ONBOARDING_FINISHED`
 export const CHECK_ONBOARDING_FINISHED = `${duckNamePrefix}/CHECK_ONBOARDING_FINISHED`
 
@@ -53,17 +42,6 @@ export const CHECK_ONBOARDING_FINISHED = `${duckNamePrefix}/CHECK_ONBOARDING_FIN
 export const fetchProfile = createAction(FETCH_PROFILE)
 export const fetchProfileDone = createAction(FETCH_PROFILE_DONE)
 export const fetchProfileError = createAction(FETCH_PROFILE_ERROR)
-
-export const fetchProviders = createAction(FETCH_PROVIDERS)
-export const fetchProvidersDone = createAction(FETCH_PROVIDERS_DONE)
-export const fetchProvidersError = createAction(FETCH_PROVIDERS_ERROR)
-
-export const linkSocialProvider = createAction(LINK_SOCIAL_PROVIDER)
-export const linkSocialProviderDone = createAction(LINK_SOCIAL_PROVIDER_DONE)
-export const linkSocialProviderError = createAction(LINK_SOCIAL_PROVIDER_ERROR)
-
-export const resetLinkSuccess = createAction(RESET_LINK_SUCCESS)
-export const resetLinkError = createAction(RESET_LINK_ERROR)
 
 export const setOnboardingFinished = createAction(SET_ONBOARDING_FINISHED)
 export const checkOnboardingFinished = createAction(CHECK_ONBOARDING_FINISHED)

@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProviders } from 'app/redux/providers'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
@@ -17,13 +16,12 @@ export {
 // Setup redux hook
 export const useRepositories = () => {
   const state = useSelector(state => state.repositories) // select duck from store
-  const { openedProvider } = useProviders()
   const { repositories } = state
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     fetchRepository: data => dispatch(actionCreators.fetchRepository(data)),
-    fetchRepositories: data => dispatch(actionCreators.fetchRepositories(openedProvider.id)),
+    fetchRepositories: providerId => dispatch(actionCreators.fetchRepositories(providerId)),
     selectRepository: data => dispatch(actionCreators.selectRepository(data)),
     resetOpenedRepository: data => dispatch(actionCreators.resetOpenedRepository(data)),
     resetRepositories: data => dispatch(actionCreators.resetRepositories(data)),

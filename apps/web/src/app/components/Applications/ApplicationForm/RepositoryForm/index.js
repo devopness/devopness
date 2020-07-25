@@ -13,6 +13,8 @@ import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useApplicationsHook } from 'app/hooks/applications'
 import { useEnvironments } from 'app/redux/environments'
+import { useProviders } from 'app/redux/providers'
+import { useRepositories } from 'app/redux/repositories'
 
 import Loader from 'app/components/core/Loader'
 import {
@@ -31,12 +33,13 @@ import { Header, SubText } from './styled'
 const ConnectSourceForm = ({ data }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
   const { environments } = useEnvironments()
+  const { fetchRepositories } = useRepositories()
 
   const { applicationId } = useParams()
   const { createApp, updateApp, resetApplication } = useApplicationsHook()
 
   const { openedProject } = useProjects()
-
+  const { fetchProviders } = useProviders()
   const {
     register,
     handleSubmit,
@@ -133,6 +136,7 @@ const ConnectSourceForm = ({ data }) => {
     if (!frameworks?.data && !frameworks?.loading) {
       fetchApplicationFrameworks()
     }
+    fetchProviders()
   }, [])
 
   useEffect(() => {
@@ -145,6 +149,14 @@ const ConnectSourceForm = ({ data }) => {
       setSelectEnvironments(selectOptions)
     }
   }, [environments])
+
+  useEffect(() => {
+    if (watchProvider && watchProvider?.value?.id) {
+      const providerId = watchProvider.value.id
+
+      fetchRepositories(providerId)
+    }
+  }, [watchProvider])
 
   return loading.openedApplication || applications.loading
     ? <Loader />

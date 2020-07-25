@@ -38,8 +38,11 @@ const PrivatePage = ({
     projects.fetchProjectsList()
   }
 
-  const startPolling = () => !actions.isPooling &&
-    actions.startPolling()
+  const startPolling = () => {
+    if (!actions.isPooling) {
+      actions.startPolling()
+    }
+  }
 
   const params = new URLSearchParams(restProps.location.search)
 
@@ -49,25 +52,9 @@ const PrivatePage = ({
   }, [href])
 
   useEffect(() => {
-    const debouncer = setTimeout(() => {
-      const provider = params.get('provider')
-      const code = params.get('code')
-      const error = params.get('error')
-      if (provider || code || error) {
-        const parsedCode = code?.replace('/', '')
-        const parsedProvider = provider?.replace('/', '')
-        provider && code && profile.linkSocialProvider(parsedProvider, parsedCode)
-        if (error) {
-          notifyWarning(error)
-          navigate('/profile/source-providers/')
-        }
-      }
-    }, 500)
-    return () => { clearTimeout(debouncer) }
-  }, [])
-
-  useEffect(() => {
-    if (!isLogged) { navigate(authPath) }
+    if (!isLogged) {
+      navigate(authPath)
+    }
 
     getInitialResources()
     startPolling()
@@ -77,52 +64,76 @@ const PrivatePage = ({
 
   useEffect(() => {
     const profileData = profile.profile.data
+
     if (profileData && profileData.id) {
       profile.checkOnboardingFinished()
     }
   }, [profile.profile.data])
 
   useEffect(() => {
-    repositories?.resetOpenedRepository?.data?.length > 0 &&
+    if (repositories?.resetOpenedRepository?.data?.length > 0) {
       repositories.resetOpenedRepository()
+    }
 
-    if (
-      providers?.openedProvider?.data?.id &&
-      !repositories.repositories.loading) {
+    if (providers?.openedProvider?.data?.id && !repositories.repositories.loading) {
       repositories.resetRepositories()
       repositories.fetchRepositories()
     }
-  }, [providers.openedProvider.data, applications?.openedApplication])
+  }, [
+    providers.openedProvider.data,
+    applications?.openedApplication
+  ])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
-      if (profile?.links?.success) {
-        notifySuccess(`Your ${profile?.links?.selectedProvider} account was linked successfully!`)
+      if (providers?.links?.success) {
+        providers.resetLinkSuccess()
+        providers.fetchProviders()
+        notifySuccess(`Your ${providers?.links?.selectedProvider} account was linked successfully!`)
         navigate('/profile/source-providers/')
-        profile.resetLinkSuccess()
       }
     }, 500)
-    return () => { clearTimeout(debouncer) }
-  }, [profile?.links?.success])
+
+    return () => clearTimeout(debouncer)
+  }, [providers?.links?.success])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
-      if (profile?.links?.errors) {
-        notifyWarning(profile?.links?.errors?.provider[0])
+      if (providers?.links?.errors) {
+        providers.resetLinkError()
+        notifyWarning(providers?.links?.errors?.provider[0])
         navigate('/profile/source-providers/')
-        profile.resetLinkError()
       }
     }, 500)
-    return () => { clearTimeout(debouncer) }
-  }, [profile?.links?.errors])
 
-  return (
-    <>
-      <PrivatePageTemplate {...restProps} >
-        {children}
-      </PrivatePageTemplate>
-    </>
-  )
+    return () => clearTimeout(debouncer)
+  }, [providers?.links?.errors])
+
+  useEffect(() => {
+    const debouncer = setTimeout(() => {
+      const provider = params.get('provider')
+      const code = params.get('code')
+      const error = params.get('error')
+
+      if (provider || code || error) {
+        if (provider && code) {
+          const parsedCode = code?.replace('/', '')
+          const parsedProvider = provider?.replace('/', '')
+
+          providers.linkSocialProvider(parsedProvider, parsedCode)
+        }
+
+        if (error) {
+          notifyWarning(error)
+          navigate('/profile/source-providers/')
+        }
+      }
+    }, 500)
+
+    return () => clearTimeout(debouncer)
+  }, [])
+
+  return (<PrivatePageTemplate {...restProps} >{children}</PrivatePageTemplate>)
 }
 
 PrivatePage.propTypes = {

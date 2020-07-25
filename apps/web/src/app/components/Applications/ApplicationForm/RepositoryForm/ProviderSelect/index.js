@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import { Controller } from 'react-hook-form'
@@ -14,26 +14,16 @@ function getProviderDisplayName (provider) {
 }
 
 const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
+  const [providersOptions, setProvidersOptions] = useState([])
+
   const { repositories, openedRepository, selectRepository } = useRepositories()
   const { providers, openedProvider, selectProvider } = useProviders()
-
-  let providersOptions = providers
-    ? providers.map((provider) => (
-      {
-        value: provider,
-        label: getProviderDisplayName(provider)
-      }))
-    : []
-
-  providersOptions = [
-    ...providersOptions,
-    { label: 'Connect another account', value: 'redirect' }
-  ]
-
-  const onProviderChange = (newProvider) => selectProvider(newProvider.id) // DEV Cause unwanted re-render
   const { openedApplication } = useApplications()
 
-  const checkRedirect = ev => {
+  // DEV Cause unwanted re-render
+  const onProviderChange = (newProvider) => selectProvider(newProvider.id)
+
+  const checkRedirect = _ => {
     if (watchProvider?.value === 'redirect') {
       navigate('/profile/source-providers/')
     }
@@ -58,20 +48,36 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
 
   useEffect(() => {
     if (!Object.is(watchProvider?.value, openedProvider)) {
-      !watchProvider?.value &&
-        openedProvider &&
-        setValue([
-          {
-            currentProvider: {
-              value: openedProvider,
-              label: getProviderDisplayName(openedProvider)
-            }
-          }
-        ])
-      watchProvider?.value &&
+      if (watchProvider?.value) {
         onProviderChange(watchProvider?.value)
+      } else if (!watchProvider?.value) {
+        if (openedProvider.data) {
+          setValue([
+            {
+              currentProvider: {
+                value: openedProvider,
+                label: getProviderDisplayName(openedProvider.data)
+              }
+            }
+          ])
+        }
+      }
     }
-  }, [watchProvider?.value, openedProvider?.provider])
+  }, [watchProvider?.value, openedProvider?.data])
+
+  useEffect(() => {
+    if (providers.data) {
+      const options = providers.data.map((provider) => (
+        {
+          value: provider,
+          label: getProviderDisplayName(provider)
+        })
+      )
+
+      const connectAnotherAccount = { label: 'Connect another account', value: 'redirect' }
+      setProvidersOptions([...options, connectAnotherAccount])
+    }
+  }, [providers.data])
 
   return (
     <Controller

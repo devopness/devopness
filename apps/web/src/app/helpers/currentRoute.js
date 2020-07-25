@@ -6,6 +6,7 @@ import network_rules from 'assets/images/network_rules_module.svg'
 import servers from 'assets/images/servers_module.svg'
 import ssh_keys from 'assets/images/ssh_keys_module.svg'
 import services from 'assets/images/services_module.svg'
+import source_providers from 'assets/images/source_providers_module.svg'
 
 const empty_module_table = {
   applications,
@@ -15,7 +16,8 @@ const empty_module_table = {
   network_rules,
   servers,
   ssh_keys,
-  services
+  services,
+  source_providers
 }
 
 const currentRoute = () => {
@@ -66,7 +68,7 @@ const currentRoute = () => {
       stroke: '#B5A7A2',
       background: '#FAF8F1'
     }
-  } else if (location.pathname.includes('profile')) {
+  } else if (location.pathname.includes('source-providers')) {
     return {
       empty_module_table,
       stroke: '#786efd',

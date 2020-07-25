@@ -16,7 +16,7 @@ const SourceProvidersSummary = () => {
   const [loadData, setLoadData] = useState(true)
   const [tableData, setTableData] = useState([])
 
-  const { providers, fetchProviders } = useProviders()
+  const { providers, fetchProviders, fetchProviderLink } = useProviders()
 
   const columns = [
     {
@@ -53,12 +53,15 @@ const SourceProvidersSummary = () => {
 
   useEffect(() => {
     setTableData(providers.data)
-    setLoadData(false)
   }, [providers.data])
 
   useEffect(() => {
+    setLoadData(providers.loading)
+  }, [providers.loading])
+
+  useEffect(() => {
     fetchProviders()
-    setLoadData(true)
+    fetchProviderLink()
   }, [])
 
   return (
@@ -70,7 +73,7 @@ const SourceProvidersSummary = () => {
         loading={loadData}
         color={getColor('provider')}
         hoverColor={getColor('lightProvider')}
-        module='providers'
+        tableModule='source_providers'
       />
     </>
   )
