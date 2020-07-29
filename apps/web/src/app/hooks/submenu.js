@@ -201,17 +201,17 @@ export const useSubmenu = () => {
         ],
         buttons: [
           {
-            label: 'Create',
+            label: 'Add Server',
             backgroundColor: getColor('server'),
             borderColor: getColor('server'),
             type: 'button',
-            onClick: () => navigate('new/'),
+            onClick: () => navigate('add/'),
           }
         ]
       },
     },
     {
-      regex: '/projects/[0-9]+/servers/new/$',
+      regex: '/projects/[0-9]+/servers/add/$',
       menu: {
         titles: [
           'Server Setup'
