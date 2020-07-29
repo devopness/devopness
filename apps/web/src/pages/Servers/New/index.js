@@ -1,6 +1,6 @@
 import React from 'react'
 
-import StepperAddServer from 'app/components/Servers/StepperAddServer'
+import StepperAddServer from './StepperAddServer'
 import Section from 'app/components/core/Section'
 import { ComponentContainer, GridContainer } from './styled'
 
