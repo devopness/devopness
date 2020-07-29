@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, ChangeEvent } from 'react'
 
 import { navigate } from '@reach/router'
 
 import { useForm } from 'react-hook-form'
-import { useProjects } from 'app/redux/projects'
-import { useNotifications } from 'app/hooks/notification'
-import { useFormError } from 'app/hooks/useFormError'
+import { useProjects } from '../../../app/redux/projects'
+import { useNotifications } from '../../../app/hooks/notification'
+import { useFormError } from '../../../app/hooks/useFormError'
 
 import {
   Label,
@@ -23,8 +23,8 @@ import {
 
 const EditProjects = () => {
   const { notifySuccess } = useNotifications()
-  const [changed, setChanged] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
+  const [changed, setChanged] = useState<boolean>(false)
+  const [submitting, setSubmitting] = useState<boolean>(false)
 
   const {
     changeCurrentProject,
@@ -49,14 +49,14 @@ const EditProjects = () => {
 
   useFormError(newProject, setError, resetProjectError)
 
-  const onSubmit = newData => {
+  const onSubmit = (newData: Record<string, any>) => {
     changeCurrentProject({ ...newData, logo_image: null, logo_url: null })
 
     updateProject({ ...openedProject, ...newData })
     setSubmitting(true)
   }
 
-  const onCancel = (event) => {
+  const onCancel = (event: ChangeEvent<HTMLInputElement>): void => {
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/`)
   }
@@ -83,7 +83,7 @@ const EditProjects = () => {
 
   return (
     <>
-      <Container noLine>
+      <Container noTopMargin>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Text
             title={`Edit project : ${openedProject.name || ''}`}
@@ -96,6 +96,7 @@ const EditProjects = () => {
 
           <Label value='Project Name' />
           <Input
+            className=""
             name='name'
             type='text'
             variant='outlined'
@@ -103,7 +104,7 @@ const EditProjects = () => {
             error={errors?.name}
             defaultValue={openedProject.name}
             inputref={register({ required: true })}
-            onChange={(event) => {
+            onChange={(event: ChangeEvent<HTMLInputElement>) => {
               setChanged(event.target.value !== openedProject.name)
               return event
             }}
@@ -112,16 +113,31 @@ const EditProjects = () => {
           <GridButtons>
             <BackButton>
               <Button
+                typeSize=""
+                backgroundColor=""
+                borderColor=""
+                icon=""
+                loading={false}
+                alingEnd={false}
+                color=""
                 type='button'
                 disabled={submitting}
                 buttonType='outlinedSecondary'
-                onClick={(event) => onCancel(event)}
+                onClick={(event: ChangeEvent<HTMLInputElement>) => onCancel(event)}
               >
                 CANCEL
               </Button>
             </BackButton>
             <ConfirmButton>
               <Button
+                typeSize=""
+                backgroundColor=""
+                borderColor=""
+                icon=""
+                alingEnd={false}
+                color=""
+                onClick={(event: ChangeEvent<HTMLInputElement>) => ''}
+                buttonType=""
                 type='submit'
                 disabled={!changed}
                 loading={submitting}

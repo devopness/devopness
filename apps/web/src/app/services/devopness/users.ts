@@ -1,0 +1,31 @@
+import devopnessApi, { setApiAccessToken, handleApiResponse } from './api'
+import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+
+export default {
+  signUp: (body: SdkModels.UserCreate, ...others: any) => handleApiResponse(
+    devopnessApi.users.addUser(body),
+    ...others
+  ),
+  login: (body: SdkModels.LoginCredentials, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.users.login({ email: body.email, password: body.password }),
+    (response: ApiResponse<SdkModels.UserTokens>) => {
+      if (response && response.data) {
+        setApiAccessToken(response.data.access_token)
+      }
+      return callbackSuccess(response)
+    },
+    callbackError
+  ),
+  logout: (...others: any) => handleApiResponse(
+    devopnessApi.users.logout(),
+    ...others
+  ),
+  getMyProfile: (...others: any) => handleApiResponse(
+    devopnessApi.users.getCurrentUser(),
+    ...others
+  ),
+  refreshToken: (options: SdkModels.UserRefreshTokenCreate, ...others: any) => handleApiResponse(
+    devopnessApi.users.refreshToken(options),
+    ...others
+  )
+}
