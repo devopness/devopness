@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 import find from 'lodash/find'
 
-import DialogServerCreated from 'app/components/Servers/DialogServerCreated'
+import DialogServerCreated from 'components/DialogServerCreated'
 
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
