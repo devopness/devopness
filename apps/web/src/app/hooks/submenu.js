@@ -189,16 +189,14 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/link-servers/$',
       menu: {
-        titles: ['All linked servers'],
+        titles: ['View all'],
         buttons: []
       }
     },
     {
       regex: '/projects/[0-9]+/servers/$',
       menu: {
-        titles: [
-          'All Servers'
-        ],
+        titles: ['View all'],
         buttons: [
           {
             label: 'Add Server',
@@ -222,7 +220,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/cronjobs/$',
       menu: {
-        titles: ['All Cron Jobs'],
+        titles: ['View all'],
         buttons: [
           {
             label: 'ADD CRON JOB',
@@ -356,7 +354,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/ssh-keys/$',
       menu: {
-        titles: ['All SSH Keys'],
+        titles: ['View all'],
         buttons: [
           {
             label: 'ADD SSH Key',
