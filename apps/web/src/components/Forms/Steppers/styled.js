@@ -48,7 +48,7 @@ export const GridButtons = styled.div`
   grid-column-gap: 30px;
 `
 
-export const BackButtons = styled.div`
+export const PreviousButtons = styled.div`
   display: flex;
   justify-content: flex-start;
   align-items: center;

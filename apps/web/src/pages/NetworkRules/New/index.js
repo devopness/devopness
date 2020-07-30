@@ -6,6 +6,8 @@ import {
   useFormContext
 } from 'react-hook-form'
 
+import empty_servers from 'assets/images/servers_module.svg'
+
 import { useNetwork } from 'app/redux/network'
 import { useProjects } from 'app/redux/projects'
 
@@ -94,6 +96,7 @@ const Network = () => {
         useFormContext={useFormContext}
         headerTitle='In which environment this Network Rules will be applied?'
         headerSubTitle='Select at least one server for the chosen environment'
+        skeletonImage={empty_servers}
       />,
       fieldsRequired: ['environment']
     }

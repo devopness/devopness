@@ -6,6 +6,8 @@ import {
   useFormContext
 } from 'react-hook-form'
 
+import empty_servers from 'assets/images/servers_module.svg'
+
 import { useFormError } from 'app/hooks/useFormError'
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
@@ -69,6 +71,7 @@ const NewSSHKey = () => {
         useFormContext={useFormContext}
         headerTitle='In which environment this key will be inserted?'
         headerSubTitle='Select at least one server for the chosen environment.'
+        skeletonImage={empty_servers}
       />,
       fieldsRequired: ['environment']
     }

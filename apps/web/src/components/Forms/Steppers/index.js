@@ -13,7 +13,7 @@ import {
   GridButtons,
   Stepper,
   StepLabel,
-  BackButtons,
+  PreviousButtons,
   CancelButton,
   NextAndConfirmButton,
   DisplayStep,
@@ -179,7 +179,7 @@ const StepForm = ({
 
         {/* Button area */}
         <GridButtons>
-          <BackButtons>
+          <PreviousButtons>
             {
               (steps > 0) &&
               <Button
@@ -188,10 +188,10 @@ const StepForm = ({
                 onClick={handlePrev}
                 disabled={submitting}
               >
-                Back
+                Previous
               </Button>
             }
-          </BackButtons>
+          </PreviousButtons>
           <CancelButton>
             <Button
               buttonType='outlinedSecondary'
