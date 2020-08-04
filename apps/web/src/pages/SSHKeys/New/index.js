@@ -31,6 +31,7 @@ const NewSSHKey = () => {
     const { name, public_key, environment } = data
 
     if (!environment.servers.length) {
+      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
       useFormMethods.setError('servers', 'empty', 'You need to select a server!')
     } else {
       addSSHKeys({
@@ -72,6 +73,7 @@ const NewSSHKey = () => {
         headerTitle='In which environment this key will be inserted?'
         headerSubTitle='Select at least one server for the chosen environment.'
         skeletonImage={empty_servers}
+        disabledTable={submitting}
       />,
       fieldsRequired: ['environment']
     }

@@ -28,7 +28,8 @@ const ListTable = ({
   selected,
   formsListTable,
   emptyTableMessage,
-  skeletonImage
+  skeletonImage,
+  disabledTable,
 }) => {
   const {
     getTableProps,
@@ -140,6 +141,7 @@ const ListTable = ({
         hoverColor={hoverColor}
         buttons={buttons}
         empty={emptyData}
+        disabled={disabledTable}
         columns={columns.length}
         formsListTable={formsListTable}
       >
@@ -201,6 +203,7 @@ ListTable.propTypes = {
   formsListTable: PropTypes.bool,
   emptyTableMessage: PropTypes.string,
   skeletonImage: PropTypes.node,
+  disabledTable: PropTypes.bool,
 }
 
 export default ListTable

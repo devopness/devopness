@@ -45,6 +45,7 @@ const NewCronJobs = () => {
     const { name, command, pattern, run_as_user, environment } = data
 
     if (!environment.servers.length) {
+      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
       useFormMethods.setError('servers', 'empty', 'You need to select a server!')
     } else {
       addCronJobs({
@@ -104,6 +105,7 @@ const NewCronJobs = () => {
         headerTitle='Choose the servers you want to run this Cron Job'
         headerSubTitle='Select at least one server of your environments for the sync of that cron.'
         skeletonImage={empty_servers}
+        disabledTable={submitting}
       />,
       fieldsRequired: ['environment']
     }

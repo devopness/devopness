@@ -121,6 +121,7 @@ export const Default = () => {
       buttons
       color={text('Color', '#786efd')}
       hoverColor={text('Hover Color', '#f8f9ff')}
+      disabledTable={boolean('Disabled table', false)}
     />
   )
 }

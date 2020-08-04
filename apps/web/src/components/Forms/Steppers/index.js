@@ -69,6 +69,8 @@ const StepForm = ({
 
   const validateController = async (action, stepData) => {
     const isValid = await triggerValidation(stepData.fieldsRequired)
+    console.log(isValid)
+    // console.log(stepData.fieldsRequired)
 
     if (isValid) {
       clearAllErrors(stepData.fieldsRequired)
@@ -95,7 +97,7 @@ const StepForm = ({
 
   const onSubmitValidate = (data) => {
     const submit = () => onSubmit(data)
-
+    console.log(data)
     validateController(submit, steppersData[steps])
   }
 

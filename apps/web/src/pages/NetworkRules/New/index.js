@@ -49,6 +49,7 @@ const Network = () => {
     const { name, protocol, ip_address_to, port_from, environment } = data
 
     if (!environment.servers.length) {
+      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
       useFormMethods.setError('servers', 'empty', 'You need to select a server!')
     } else {
       const networkModelData = {
@@ -97,6 +98,7 @@ const Network = () => {
         headerTitle='In which environment this Network Rules will be applied?'
         headerSubTitle='Select at least one server for the chosen environment'
         skeletonImage={empty_servers}
+        disabledTable={submitting}
       />,
       fieldsRequired: ['environment']
     }

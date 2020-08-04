@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
 
-import empty_servers from '../../assets/images/servers_module.svg'
-
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
 
@@ -21,7 +19,7 @@ import { getColor } from 'app/helpers/theme'
 
 import { Grid, ErrorMessage } from './styled'
 
-const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
+const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle, skeletonImage, disabledTable }) => {
   const [selectEnvironments, setSelectEnvironments] = useState([])
   const [rows, setRows] = useState([])
   const [environment, setEnvironment] = useState(null)
@@ -33,7 +31,6 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     control,
     errors,
     clearError,
-    triggerValidation
   } = useFormContext()
 
   const { openedProject } = useProjects()
@@ -46,11 +43,6 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   } = useEnvironments()
 
   const setTooltipInTextTable = value => (<Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>)
-
-  const verifyValidationEnvironment = async () => {
-    const isValid = await triggerValidation('environment')
-    return isValid
-  }
 
   const handleChangeOption = option => {
     setAllChecked(false)
@@ -99,7 +91,7 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       }
     })()
 
-    const setValues = (allChecked) => {
+    const setEnvironmentValues = (allChecked) => {
       setAllChecked(allChecked)
 
       const newEnvironment = {
@@ -112,9 +104,9 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     }
 
     if (stroke) {
-      setValues(!allChecked)
+      setEnvironmentValues(!allChecked)
     } else {
-      setValues((checkedIdServers.length === rows.length))
+      setEnvironmentValues((checkedIdServers.length === rows.length))
     }
 
     return checkedIdServers
@@ -149,12 +141,6 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       setSelectEnvironments(selectEnvironment)
     }
   }, [openedProject.environments])
-
-  useEffect(() => {
-    if (environment) {
-      verifyValidationEnvironment()
-    }
-  }, [rows])
 
   useEffect(() => {
     fetchEnvironmentsByProjectId()
@@ -205,29 +191,13 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       key='environment'
       name='environment'
       options={selectEnvironments}
-      placeholder='Select a Environment'
       onChange={([selected]) => {
         handleChangeOption(selected)
         return selected
       }}
 
-      error={(() => {
-        if ((errors?.environment?.type && errors?.environment?.type === 'servers')) {
-          return {
-            ...errors?.environment,
-            message: 'A environment must have at least one server checked.',
-          }
-        } else if (errors?.environment) {
-          return errors?.environment
-        }
-      })()}
-
-      rules={{
-        required: true,
-        validate: {
-          servers: _ => (rows.length > 0)
-        }
-      }}
+      error={errors?.environment}
+      rules={{ required: true }}
       control={control}
     />
 
@@ -238,8 +208,13 @@ const EnvironmentStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       hoverColor='#f8f9ff'
       formsListTable
       loading={loadingTable}
-      emptyTableMessage={environment && `This Environment has no servers to be linked.`}
-      skeletonImage={empty_servers}
+      emptyTableMessage={
+        environment
+          ? 'This Environment has no servers to be linked.'
+          : 'You need to choose a environment with servers in the field above.'
+      }
+      skeletonImage={skeletonImage}
+      disabledTable={disabledTable}
     />
 
     { errors && noServerCheckedError(errors) }
@@ -250,6 +225,8 @@ EnvironmentStep.propTypes = {
   useFormContext: PropTypes.any,
   headerTitle: PropTypes.string,
   headerSubTitle: PropTypes.string,
+  skeletonImage: PropTypes.string,
+  disabledTable: PropTypes.bool,
 }
 
 export default EnvironmentStep

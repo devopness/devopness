@@ -36,14 +36,6 @@ export const Container = styled.div`
   background-color: white;
   transition: background-color 0.3s;
 
-  @media screen and (min--moz-device-pixel-ratio:0) {
-    margin-left: -29px;
-
-    &:first-child {
-      padding-left: 30px;
-    }
-  }
-
   > div {
     &:first-child{
       padding-left: 60px;
