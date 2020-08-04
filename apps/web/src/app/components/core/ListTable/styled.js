@@ -51,6 +51,9 @@ const BaseTable = styled.table`
   }
 
   tr {
+    opacity: ${props => props.disabled && 0.1};
+    pointer-events: ${props => props.disabled && 'none'};
+
     td {
       padding: 0 15px;
       height: 42px;

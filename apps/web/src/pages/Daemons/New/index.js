@@ -40,6 +40,7 @@ const NewDaemon = () => {
     } = data
 
     if (!environment.servers.length) {
+      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
       useFormMethods.setError('servers', 'empty', 'You need to select a server!')
     } else {
       addDaemons({
@@ -101,6 +102,7 @@ const NewDaemon = () => {
         headerTitle='In which environment will this Daemon run?'
         headerSubTitle='Select at least one server for the chosen environment'
         skeletonImage={empty_servers}
+        disabledTable={submitting}
       />,
       fieldsRequired: ['environment']
     }
