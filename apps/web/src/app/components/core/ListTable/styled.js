@@ -9,7 +9,7 @@ const TableWrapper = styled.div`
   flex-wrap: wrap;
   background-color: white;
   padding-top: 42px;
-  padding-bottom: 42px;
+  padding-bottom: ${({ formsListTable }) => !formsListTable && '42px'};
 `
 
 const BaseTable = styled.table`

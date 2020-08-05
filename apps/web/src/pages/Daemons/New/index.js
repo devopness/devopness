@@ -28,6 +28,22 @@ const NewDaemon = () => {
 
   const { error, success } = daemons
 
+  const externalStepValidation = (stepNumber) => {
+    const { environment } = useFormMethods.getValues()
+
+    switch (stepNumber) {
+      case 1:
+        if (environment !== null && environment.servers.length === 0) {
+          useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
+          useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+          return false
+        }
+        return true
+      default:
+        return true
+    }
+  }
+
   const onSubmit = (data) => {
     const {
       name,
@@ -39,24 +55,19 @@ const NewDaemon = () => {
       environment
     } = data
 
-    if (!environment.servers.length) {
-      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
-      useFormMethods.setError('servers', 'empty', 'You need to select a server!')
-    } else {
-      addDaemons({
-        name: name,
-        command: command,
-        working_directory: working_directory,
-        process_count: process_count,
-        run_as_user: run_as_user?.value,
-        auto_generated: auto_generated,
-        environments: [{
-          id: environment.value,
-          servers: environment.servers
-        }]
-      })
-      setSubmitting(true)
-    }
+    addDaemons({
+      name: name,
+      command: command,
+      working_directory: working_directory,
+      process_count: process_count,
+      run_as_user: run_as_user?.value,
+      auto_generated: auto_generated,
+      environments: [{
+        id: environment.value,
+        servers: environment.servers
+      }]
+    })
+    setSubmitting(true)
   }
 
   const onCancel = () => {
@@ -119,6 +130,7 @@ const NewDaemon = () => {
           submitting={submitting}
           error={error}
           success={success}
+          externalStepValidation={externalStepValidation}
         />
       </FormContext>
     </Container>

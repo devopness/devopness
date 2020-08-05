@@ -166,7 +166,7 @@ const Router = () => {
                   <BaseWrapper path='applications'>
                     <Page404 default />
                     <ProjectsWrapper path='/' components={Applications.Summary} />
-                    <ProjectsWrapper path='new' components={ApplicationsOldRemove.New} />
+                    <ProjectsWrapper path='add' components={Applications.New} />
 
                     <BaseWrapper path=':applicationId'>
                       <Page404 default />

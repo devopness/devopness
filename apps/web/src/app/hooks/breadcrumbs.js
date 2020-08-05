@@ -116,10 +116,10 @@ const breadCrumbs = () => {
                 icon: 'devices'
               })
 
-              if (location.pathname.includes('/new')) {
+              if (location.pathname.includes('/add')) {
                 breadCrumbsList.push({
-                  label: `New Applications`,
-                  link: `/projects/${openedProject.id}/applications/new/`,
+                  label: `Add`,
+                  link: `/projects/${openedProject.id}/applications/add/`,
                 })
               }
 

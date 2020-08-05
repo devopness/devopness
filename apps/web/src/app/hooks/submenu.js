@@ -403,14 +403,14 @@ export const useSubmenu = () => {
         buttons: [{
           type: 'button',
           label: 'ADD APPLICATION',
-          onClick: () => navigate('new/')
+          onClick: () => navigate('add/')
         }]
       }
     },
     {
-      regex: '/projects/[0-9]+/applications/new',
+      regex: '/projects/[0-9]+/applications/add',
       menu: {
-        titles: ['Application Settings'],
+        titles: ['Setup'],
         buttons: []
       }
     },
