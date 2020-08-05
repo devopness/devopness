@@ -41,25 +41,36 @@ const NewCronJobs = () => {
 
   const { error, success } = cronJobs
 
+  const externalStepValidation = (stepNumber) => {
+    const { environment } = useFormMethods.getValues()
+
+    switch (stepNumber) {
+      case 1:
+        if (environment !== null && environment.servers.length === 0) {
+          useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
+          useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+          return false
+        }
+        return true
+      default:
+        return true
+    }
+  }
+
   const onSubmit = (data) => {
     const { name, command, pattern, run_as_user, environment } = data
 
-    if (!environment.servers.length) {
-      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
-      useFormMethods.setError('servers', 'empty', 'You need to select a server!')
-    } else {
-      addCronJobs({
-        name: name,
-        command: command,
-        pattern: pattern.value,
-        run_as_user: run_as_user.value,
-        environments: [{
-          id: environment.value,
-          servers: environment.servers
-        }]
-      })
-      setSubmitting(true)
-    }
+    addCronJobs({
+      name: name,
+      command: command,
+      pattern: pattern.value,
+      run_as_user: run_as_user.value,
+      environments: [{
+        id: environment.value,
+        servers: environment.servers
+      }]
+    })
+    setSubmitting(true)
   }
 
   const onCancel = () => {
@@ -122,6 +133,7 @@ const NewCronJobs = () => {
           submitting={submitting}
           error={error}
           success={success}
+          externalStepValidation={externalStepValidation}
         />
       </FormContext>
     </Container>

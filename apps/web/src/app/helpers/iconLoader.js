@@ -30,7 +30,16 @@ import {
 import { RiEye2Line } from 'react-icons/ri'
 import { BsGearWideConnected } from 'react-icons/bs'
 import { FiLogOut } from 'react-icons/fi'
-import { DiCodeBadge } from 'react-icons/di'
+import {
+  DiCodeBadge,
+  DiDotnet,
+  DiHtml5,
+  DiNodejs,
+  DiPhp,
+  DiLaravel,
+  DiPython,
+  DiDocker,
+} from 'react-icons/di'
 
 export const iconList = [
   { icon: 'aws', component: FaAws },
@@ -59,8 +68,16 @@ export const iconList = [
   { icon: 'gearWideConnected', component: BsGearWideConnected },
   { icon: 'devices', component: MdDevices },
   { icon: 'security', component: MdSecurity },
+  { icon: 'logout', component: FiLogOut },
   { icon: 'codeBadge', component: DiCodeBadge },
-  { icon: 'logout', component: FiLogOut }
+  { icon: 'docker', component: DiDocker },
+  { icon: 'dotnetcore', component: DiCodeBadge },
+  { icon: 'html', component: DiHtml5 },
+  { icon: 'nodejs', component: DiNodejs },
+  { icon: 'php', component: DiPhp },
+  { icon: 'python', component: DiPython },
+  { icon: 'aspnetcore', component: DiDotnet },
+  { icon: 'laravel', component: DiLaravel },
 ]
 
 const iconLoader = (iconName, fontSize) => {

@@ -48,6 +48,7 @@ const StepForm = ({
   useFormMethods,
   error,
   success,
+  externalStepValidation,
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
@@ -67,6 +68,16 @@ const StepForm = ({
     }
   }
 
+  const handleExternalStepValidation = (callback) => {
+    if (externalStepValidation) {
+      if (externalStepValidation(steps)) {
+        callback()
+      }
+    } else {
+      callback()
+    }
+  }
+
   const validateController = async (action, stepData) => {
     const isValid = await triggerValidation(stepData.fieldsRequired)
     console.log(isValid)
@@ -74,25 +85,18 @@ const StepForm = ({
 
     if (isValid) {
       clearAllErrors(stepData.fieldsRequired)
-      action()
+      handleExternalStepValidation(action)
     }
-  }
-
-  const handleNext = (event) => {
-    event.preventDefault()
-    const next = () => setSteps(steps + 1)
-
-    validateController(next, steppersData[steps])
-  }
-
-  const handlePrev = (event) => {
-    event.preventDefault()
-    setSteps(steps - 1)
   }
 
   const handleCancel = (event) => {
     event.preventDefault()
     onCancel()
+  }
+
+  const handlePrev = (event) => {
+    event.preventDefault()
+    setSteps(steps - 1)
   }
 
   const onSubmitValidate = (data) => {
@@ -101,10 +105,11 @@ const StepForm = ({
     validateController(submit, steppersData[steps])
   }
 
-  const handleKeyPress = (event) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
-      handleNext(event)
-    }
+  const handleNext = (event) => {
+    event.preventDefault()
+    const next = () => setSteps(steps + 1)
+
+    validateController(next, steppersData[steps])
   }
 
   const handleDisplaySteps = (stepCurrent) => {
@@ -141,10 +146,7 @@ const StepForm = ({
 
   return (
     <div className={classesMain.root}>
-      <form
-        onSubmit={handleSubmit(onSubmitValidate)}
-        onKeyPress={handleKeyPress}
-      >
+      <form onSubmit={handleSubmit(onSubmitValidate)}>
         {
           (steppersData.length > 1) &&
           <Stepper activeStep={steps}>
@@ -185,6 +187,7 @@ const StepForm = ({
             {
               (steps > 0) &&
               <Button
+                key='back'
                 buttonType='outlinedAuxiliary'
                 icon='leftArrow'
                 onClick={handlePrev}
@@ -196,6 +199,7 @@ const StepForm = ({
           </PreviousButtons>
           <CancelButton>
             <Button
+              key='cancel'
               buttonType='outlinedSecondary'
               onClick={handleCancel}
               disabled={submitting}
@@ -204,8 +208,8 @@ const StepForm = ({
           <NextAndConfirmButton>
             {
               ((steps + 1) === steppersData.length || steppersData.length === 1)
-                ? <Button alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
-                : <Button alingEnd onClick={handleNext} disabled={disabledNext} >Next</Button>
+                ? <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
+                : <Button key='next' alingEnd onClick={handleNext} disabled={disabledNext} >Next</Button>
             }
           </NextAndConfirmButton>
         </GridButtons>
@@ -224,10 +228,10 @@ StepForm.defaultProps = {
 }
 
 StepForm.propTypes = {
-  useFormMethods: PropTypes.any.required,
-  steppersData: PropTypes.array.required,
-  onSubmit: PropTypes.func.required,
-  onCancel: PropTypes.func.required,
+  useFormMethods: PropTypes.any,
+  steppersData: PropTypes.array,
+  onSubmit: PropTypes.func,
+  onCancel: PropTypes.func,
 
   disabledNext: PropTypes.bool,
   disabledConfirm: PropTypes.bool,
@@ -235,6 +239,7 @@ StepForm.propTypes = {
 
   error: PropTypes.any,
   success: PropTypes.any,
+  externalStepValidation: PropTypes.any,
 }
 
 export default StepForm

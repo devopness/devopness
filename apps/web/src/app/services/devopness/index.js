@@ -11,6 +11,7 @@ import deployments from 'app/services/devopness/deployments'
 import cronJobs from 'app/services/devopness/cron-jobs'
 import socialAccounts from 'app/services/devopness/social-accounts'
 import actions from 'app/services/devopness/actions'
+import staticData from 'app/services/devopness/static'
 
 export {
   users,
@@ -26,4 +27,5 @@ export {
   cronJobs,
   socialAccounts,
   actions,
+  staticData,
 }

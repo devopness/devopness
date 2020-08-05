@@ -11,6 +11,7 @@ import * as auth from './auth'
 import * as projects from './projects'
 import * as environments from './environments'
 import * as servers from './servers'
+import * as staticData from './static-data'
 import * as profile from './profile'
 import * as sshKeys from './ssh-keys'
 import * as deployments from './deployments'
@@ -34,6 +35,7 @@ export const initialState = {
   projects: projects.initialState,
   environments: environments.initialState,
   servers: servers.initialState,
+  staticData: staticData.initialState,
   profile: profile.initialState,
   sshKeys: sshKeys.initialState,
   deployments: deployments.initialState,
@@ -54,6 +56,7 @@ const combinedReducer = combineReducers({
   projects: projects.reducer,
   environments: environments.reducer,
   servers: servers.reducer,
+  staticData: staticData.reducer,
   profile: profile.reducer,
   sshKeys: sshKeys.reducer,
   deployments: deployments.reducer,
@@ -79,6 +82,7 @@ export const rootEpic = combineEpics(
   projects.epics,
   environments.epics,
   servers.epics,
+  staticData.epics,
   profile.epics,
   sshKeys.epics,
   deployments.epics,

@@ -134,7 +134,7 @@ const ListTable = ({
   const emptyData = data.length === 0
 
   return (
-    <TableWrapper>
+    <TableWrapper formsListTable >
       <BaseTable
         {...getTableProps()}
         loading={loading ? 1 : 0}

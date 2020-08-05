@@ -45,30 +45,41 @@ const Network = () => {
     mode: 'onBlur'
   })
 
+  const externalStepValidation = (stepNumber) => {
+    const { environment } = useFormMethods.getValues()
+
+    switch (stepNumber) {
+      case 1:
+        if (environment !== null && environment.servers.length === 0) {
+          useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
+          useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+          return false
+        }
+        return true
+      default:
+        return true
+    }
+  }
+
   const onSubmit = (data) => {
     const { name, protocol, ip_address_to, port_from, environment } = data
 
-    if (!environment.servers.length) {
-      useFormMethods.setError('environment', 'empty', 'A environment must have at least one linked server.')
-      useFormMethods.setError('servers', 'empty', 'You need to select a server!')
-    } else {
-      const networkModelData = {
-        name: name,
-        type: 'inbound',
-        protocol: protocol?.value,
-        ip_address_from: ip_address_to,
-        ip_address_to: ip_address_to,
-        port_from: port_from,
-        port_to: port_from,
-        environments: [{
-          id: environment.value,
-          servers: environment.servers
-        }]
-      }
-
-      addNetworkRule(networkModelData)
-      setSubmitting(true)
+    const networkModelData = {
+      name: name,
+      type: 'inbound',
+      protocol: protocol?.value,
+      ip_address_from: ip_address_to,
+      ip_address_to: ip_address_to,
+      port_from: port_from,
+      port_to: port_from,
+      environments: [{
+        id: environment.value,
+        servers: environment.servers
+      }]
     }
+
+    addNetworkRule(networkModelData)
+    setSubmitting(true)
   }
 
   const onCancel = () => {
@@ -115,6 +126,7 @@ const Network = () => {
           submitting={submitting}
           error={error}
           success={success}
+          externalStepValidation={externalStepValidation}
         />
       </FormContext>
     </Container>
