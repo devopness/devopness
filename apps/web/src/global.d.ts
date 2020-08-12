@@ -4,3 +4,4 @@
 // module can safely be removed from there
 
 declare module 'react-breakpoints'
+declare module 'react-lazylog'

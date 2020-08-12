@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap, throttleTime } from 'rxjs/operators'
+import { map, mergeMap, throttleTime } from 'rxjs/operators'
 
 import { deployments } from 'app/services/devopness'
 
@@ -19,12 +19,15 @@ import {
   fetchDeploymentError,
   addDeploymentDone,
   addDeploymentError,
+  fetchDeploymentStepLogDone,
+  fetchDeploymentStepLogError,
 
   // Types
   FETCH_DEPLOYMENTS_BY_PROJECT_ID,
   FETCH_DEPLOYMENTS_BY_APP_ID,
   FETCH_DEPLOYMENT,
   ADD_DEPLOYMENTS,
+  FETCH_DEPLOYMENT_STEP_LOG,
 } from './constants'
 
 export const fetchDeploymentsByProjectId = action$ => action$.pipe(
@@ -69,9 +72,23 @@ export const addDeployment = action$ => action$.pipe(
     )),
 )
 
+export const fetchDeploymentStepLog = action$ => action$.pipe(
+  ofType(FETCH_DEPLOYMENT_STEP_LOG),
+  map(action => action.payload),
+  mergeMap(({ deploymentId, deploymentStepId }) =>
+    deployments.fetchDeploymentStepLog(
+      deploymentId,
+      deploymentStepId,
+      (data) => fetchDeploymentStepLogDone({ deploymentId, deploymentStepId, ...data }),
+      fetchDeploymentStepLogError
+    ),
+  )
+)
+
 export default combineEpics(
   fetchDeploymentsByProjectId,
   fetchDeploymentsByAppId,
   addDeployment,
-  fetchDeployment
+  fetchDeployment,
+  fetchDeploymentStepLog
 )

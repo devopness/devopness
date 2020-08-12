@@ -22,16 +22,17 @@ import ApplicationsOldRemove from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
 import Projects from 'app/pages/Projects'
 import Page404 from 'app/pages/404'
-import Servers from 'pages/Servers'
-import Environments from 'pages/Environments'
-import LinkServers from 'pages/LinkServers'
+import Servers from '../../../pages/Servers'
+import Environments from '../../../pages/Environments'
+import LinkServers from '../../../pages/LinkServers'
 import ProjectsPage from '../../../pages/Projects'
-import CronJobs from 'pages/CronJobs'
-import SSHKeys from 'pages/SSHKeys'
-import Daemons from 'pages/Daemons'
-import NetworkRules from 'pages/NetworkRules'
-import { SourceProviders } from 'pages/Profile'
-import Applications from 'pages/Applications'
+import CronJobs from '../../../pages/CronJobs'
+import SSHKeys from '../../../pages/SSHKeys'
+import Daemons from '../../../pages/Daemons'
+import NetworkRules from '../../../pages/NetworkRules'
+import { SourceProviders } from '../../../pages/Profile'
+import Applications from '../../../pages/Applications'
+import Deployments from '../../../pages/Applications/Deployments'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -178,7 +179,7 @@ const Router = () => {
                       <ApplicationWrapper path='edit' components={ApplicationsOldRemove.Edit} />
 
                       <BaseWrapper path='deployments'>
-                        <DeploymentWrapper path=':deployId' components={AppDeployments.Details} />
+                        <DeploymentWrapper path=':deployId' components={Deployments.ProcessDeploy} />
                         <Page404 default />
                       </BaseWrapper>
 

@@ -120,6 +120,8 @@ const BaseTable = styled.table`
 
 const BodyRow = styled.tr`
   background-color: ${props => props.selected && props.hoverColor};
+  opacity: ${({ disabledRow }) => disabledRow ? '0.3' : 'none'};
+  pointer-events: ${({ disabledRow }) => disabledRow ? 'none' : 'normal'};
 
   td {
     position: relative;
@@ -179,7 +181,6 @@ const CellWrapper = styled.div`
 
 const CellValue = styled.div`
   padding-left: ${(props) => props.isFirst && '10px'};
-  overflow: hidden;
 `
 
 const EmptyTableWrapper = styled.div`

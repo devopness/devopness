@@ -54,6 +54,9 @@ const theme = {
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',
 
+    red40: '#F67771',
+    red20: '#FFF3F3',
+
     error: '#fd595c',
     lightError: '#FFDEDE',
     alert: '#fff793',

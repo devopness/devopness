@@ -25,7 +25,9 @@ import {
   MdDelete,
   MdEdit,
   MdSecurity,
-  MdDevices
+  MdDevices,
+  MdSnooze,
+  MdTimerOff,
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsGearWideConnected } from 'react-icons/bs'
@@ -70,6 +72,9 @@ export const iconList = [
   { icon: 'security', component: MdSecurity },
   { icon: 'logout', component: FiLogOut },
   { icon: 'codeBadge', component: DiCodeBadge },
+  { icon: 'logout', component: FiLogOut },
+  { icon: 'snooze', component: MdSnooze },
+  { icon: 'timeroff', component: MdTimerOff },
   { icon: 'docker', component: DiDocker },
   { icon: 'dotnetcore', component: DiCodeBadge },
   { icon: 'html', component: DiHtml5 },

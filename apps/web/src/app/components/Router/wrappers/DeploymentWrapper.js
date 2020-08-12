@@ -11,6 +11,7 @@ import ApplicationWrapper from './ApplicationWrapper'
 const DeploymentWrapper = ({ children, components }) => {
   // Load and set Project state (openedProject)
   const params = useParams()
+
   const { deployId } = params
   const {
     fetchDeployment,
@@ -23,21 +24,29 @@ const DeploymentWrapper = ({ children, components }) => {
 
   const Components = components
 
+  if (isNaN(deployId)) {
+    return navigate('/404/')
+  }
+
   useEffect(() => {
-    if (params?.deployId && openedDeployment?.data?.id && parseInt(params.deployId) !== openedDeployment.data.id) {
-      resetOpenedDeployment()
+    if (params?.deployId && openedDeployment?.data?.id) {
+      if (parseInt(params.deployId) !== openedDeployment.data.id) {
+        resetOpenedDeployment()
+      }
     }
   }, [openedDeployment, params?.deployId])
 
-  if (isNaN(deployId)) { return navigate('/404/') }
-
   useEffect(() => {
-    openedProject && openedProject.id && fetchDeploymentsByProjectId()
-  }, [])
-
-  useEffect(() => {
-    if (deployId) { fetchDeployment(deployId) }
+    if (deployId) {
+      fetchDeployment(deployId)
+    }
   }, [deployId])
+
+  useEffect(() => {
+    if (openedProject && openedProject.id) {
+      fetchDeploymentsByProjectId()
+    }
+  }, [])
 
   if (!children) {
     return (
