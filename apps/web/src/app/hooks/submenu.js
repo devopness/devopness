@@ -218,6 +218,24 @@ export const useSubmenu = () => {
       },
     },
     {
+      regex: '/projects/[0-9]+/servers/[0-9]+/$',
+      menu: {
+        titles: ['View details'],
+        buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: 'outlinedAuxiliary',
+            type: 'dialog',
+            onClick: () => setDeleteDialog(true),
+          }
+        ],
+        module: 'servers',
+        label: 'You are about to delete this server'
+      }
+    },
+    {
       regex: '/projects/[0-9]+/cronjobs/$',
       menu: {
         titles: ['View all'],

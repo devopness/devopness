@@ -19,6 +19,12 @@ import {
   SELECT_OPENED_SERVER,
   RESET_OPENED_SERVER,
   RESET_SERVERS,
+  FETCH_SERVER_BY_ID,
+  SET_OPENED_SERVER,
+  FETCH_SERVER_BY_ID_ERROR,
+  DELETE_SERVERS,
+  DELETE_SERVERS_ERROR,
+  DELETE_SERVERS_DONE,
 } from './constants'
 
 export const initialState = {
@@ -94,6 +100,7 @@ export default (state = initialState, action) => {
         },
       }
 
+    case FETCH_SERVER_BY_ID_ERROR:
     case FETCH_SERVERS_BY_PROJECT_ID_ERROR:
       return {
         ...state,
@@ -159,6 +166,40 @@ export default (state = initialState, action) => {
           error: action.payload,
           loading: false,
         },
+      }
+
+    case DELETE_SERVERS:
+    case FETCH_SERVER_BY_ID:
+      return {
+        ...state,
+        servers: {
+          ...state.servers,
+          loading: true,
+        }
+      }
+    case DELETE_SERVERS_ERROR:
+      return {
+        ...state,
+        servers: {
+          ...state.servers,
+          error: action.payload,
+          loading: false
+        }
+      }
+    case DELETE_SERVERS_DONE:
+      return {
+        servers: {
+          ...state.servers,
+          loading: false,
+          success: 'Server successfully deleted'
+        }
+      }
+    case SET_OPENED_SERVER:
+      return {
+        ...state,
+        openedServer: {
+          ...action.payload
+        }
       }
 
     case SELECT_OPENED_SERVER:

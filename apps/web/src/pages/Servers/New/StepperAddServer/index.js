@@ -52,10 +52,10 @@ const StepperContainer = () => {
   })
 
   const setSkipStep = () => {
-    if (openedServer.status === 'pending') {
+    if (openedServer?.status === 'pending') {
       setSkipTo({ step: 4 })
     }
-    if (openedServer.status === 'in-progress' || openedServerActions) {
+    if (openedServer?.status === 'in-progress' || openedServerActions) {
       setSkipTo({ step: 5 })
     }
   }

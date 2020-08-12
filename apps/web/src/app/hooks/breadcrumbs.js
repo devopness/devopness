@@ -9,10 +9,12 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
 import { useProviders } from 'app/redux/providers'
+import { useServers } from 'app/redux/servers'
+import useLocation from 'app/hooks/useLocation'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
-
+  const { location } = useLocation()
   const { openedProject, imageCache } = useProjects()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
@@ -22,6 +24,7 @@ const breadCrumbs = () => {
   const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
   const { openedProvider } = useProviders()
+  const { openedServer } = useServers()
 
   const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
 
@@ -101,11 +104,20 @@ const breadCrumbs = () => {
                 link: `/projects/${openedProject.id}/servers/`,
                 icon: 'server'
               })
-              if (location.pathname.includes('new')) {
+              if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
                   label: 'New Server',
-                  link: `/projects/${openedProject.id}/servers/new`,
+                  link: `/projects/${openedProject.id}/servers/add`,
                 })
+              }
+              if (location.pathname.match('servers/[0-9]+/')) {
+                if (openedServer.id) {
+                  const { hostname } = openedServer
+                  breadCrumbsList.push({
+                    label: hostname,
+                    link: '',
+                  })
+                }
               }
             }
 
@@ -312,6 +324,7 @@ const breadCrumbs = () => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
+    openedServer
   ])
 
   return { pathList }
