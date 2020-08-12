@@ -17,4 +17,8 @@ export default {
     devopnessApi.servers.getServer(serverId),
     ...others
   ),
+  deleteServer: (serverId, ...others) => handleApiResponse(
+    devopnessApi.servers.deleteServer(serverId),
+    ...others
+  ),
 }

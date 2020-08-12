@@ -3,12 +3,11 @@ import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 import find from 'lodash/find'
 
-import DialogServerCreated from 'components/DialogServerCreated'
-
 import { useProjects } from 'app/redux/projects'
 import { useActions } from 'app/redux/actions'
 import { useServers } from 'app/redux/servers'
 
+import DialogServerCreated from '../DialogServerCreated'
 import SetupLoaderView from '../SetupLoaderView'
 import { Header, WaitDeployItem, Step } from '../../styled'
 

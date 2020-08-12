@@ -24,7 +24,7 @@ const WaitStep = ({ onSuccessClick, step, maxSteps, message }) => {
 
   const { getFilteredActionsByResource } = useActions()
   const { openedServer } = useServers()
-  const openedServerActions = find(getFilteredActionsByResource('server'), action => action.server_id === openedServer.id)
+  const openedServerActions = find(getFilteredActionsByResource('server'), action => action.server_id === openedServer.id) || {}
 
   return (
     <>

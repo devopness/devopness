@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
-import find from 'lodash/find'
 
 import empty_servers from 'assets/images/servers_module.svg'
 
@@ -38,25 +37,13 @@ const ServerSummary = () => {
     }
   ))
 
-  const isSetupCompleted = (id) => {
-    const server = find(serversData, server => server.id === id)
-    return server.status !== 'completed'
-  }
-
-  const isSetupPending = (id) => {
-    const server = find(serversData, server => server.id === id)
-    return server.status !== 'pending'
-  }
-
-  const onConfigureClick = (id) => {
-    navigate(`/projects/${openedProject.id}/servers/new/${id}/`)
-  }
-
   const detailNavigation = (id) => {
-    if (isSetupCompleted(id)) {
-      onConfigureClick(id)
-    } else if (isSetupPending(id)) {
+    const server = serversData.find(server => server.id === id)
+
+    if (server?.status === 'completed') {
       navigate(`${id}/`)
+    } else {
+      navigate(`/projects/${openedProject.id}/servers/add/${id}/`)
     }
   }
 

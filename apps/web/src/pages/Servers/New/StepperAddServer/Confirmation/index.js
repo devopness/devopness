@@ -71,7 +71,7 @@ const ConfirmationStep = (props) => {
   useEffect(() => {
     openedServer &&
       openedServer.id &&
-      navigate(`/projects/${openedProject.id}/servers/new/${openedServer.id}/`)
+      navigate(`/projects/${openedProject.id}/servers/add/${openedServer.id}/`)
   }, [openedServer])
 
   return (

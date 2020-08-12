@@ -104,7 +104,7 @@ const ProjectSummary = () => {
       type: 'machines',
       label: 'server',
       pathRight: `servers/`,
-      pathLeft: `servers/new/`,
+      pathLeft: `servers/add/`,
       counterTypes: getCounter(servers, 'Self Hosted')
     },
     {
