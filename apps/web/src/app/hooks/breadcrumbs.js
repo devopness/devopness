@@ -140,11 +140,19 @@ const breadCrumbs = () => {
                   label: `${openedApplication?.name}`,
                   link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/`,
                 })
-                if (location.pathname.includes('deployments') && openedDeployment?.data?.commit?.repository) {
+                if (location.pathname.includes('deployments')) {
                   breadCrumbsList.push({
-                    label: `${openedDeployment?.data?.commit?.repository}`,
-                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.data?.id}/`,
+                    label: 'Last deployments',
+                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/`,
                   })
+                  if (location.pathname.match('/deployments/[0-9]*/')) {
+                    if (openedDeployment?.data?.commit?.repository) {
+                      breadCrumbsList.push({
+                        label: `${openedDeployment?.data?.commit?.repository}`,
+                        link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.data?.id}/`,
+                      })
+                    }
+                  }
                 }
                 if (location.pathname.match('/applications/[0-9]*/edit')) {
                   breadCrumbsList.push({

@@ -1,11 +1,11 @@
 import { lazy } from 'react'
 
-export const Deployments = lazy(() => import('./Deployments'))
-
 const Summary = lazy(() => import('./Summary'))
 const New = lazy(() => import('./New'))
+const Details = lazy(() => import('./Details'))
 
 export default {
   Summary,
-  New
+  New,
+  Details
 }

@@ -21,15 +21,15 @@ const ViewDetails = ({ data }) => {
   }
 
   const formatBoolean = (value) => {
-    if (['true', 'false'].indexOf(`${value}`) !== -1) {
-      return `${value}` === 'true' ? 'Yes' : 'No'
+    if (['true', 'false', '1', '0'].indexOf(`${value}`) !== -1) {
+      return (['true', '1'].indexOf(`${value}`) !== -1) ? 'Yes' : 'No'
     }
 
     return 'Invalid boolean'
   }
 
   const formatRow = (detail, indexDetails) => {
-    if (detail.value === null) {
+    if (detail.value === null || detail.value.length === 0) {
       return (<>
         <Paragraph key={`paragraph${indexDetails}`}>
           <ItemLabel>{detail.label}:</ItemLabel>

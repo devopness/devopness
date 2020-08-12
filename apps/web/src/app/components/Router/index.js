@@ -26,6 +26,7 @@ import Servers from '../../../pages/Servers'
 import Environments from '../../../pages/Environments'
 import LinkServers from '../../../pages/LinkServers'
 import ProjectsPage from '../../../pages/Projects'
+
 import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'
 import Daemons from '../../../pages/Daemons'
@@ -174,11 +175,12 @@ const Router = () => {
 
                     <BaseWrapper path=':applicationId'>
                       <Page404 default />
-                      <ApplicationWrapper path='/' components={AppDeployments.Summary} />
+                      <ProjectsWrapper path='/' components={Applications.Details} />
                       <ApplicationWrapper path='deploy-settings' components={AppDeployments.Edit} />
                       <ApplicationWrapper path='edit' components={ApplicationsOldRemove.Edit} />
 
                       <BaseWrapper path='deployments'>
+                        <ApplicationWrapper path='/' components={AppDeployments.Summary} />
                         <DeploymentWrapper path=':deployId' components={Deployments.ProcessDeploy} />
                         <Page404 default />
                       </BaseWrapper>
