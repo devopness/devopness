@@ -30,8 +30,18 @@ const HeaderControls = ({ menu }) => {
     setDeleteDialog
   } = useUI()
   const { openedProject } = useProjects()
-  const { addDeployment, fetchDeploymentsByAppId } = useDeployments()
-  const { openedApplication } = useApplications()
+  const {
+    addDeployment,
+    fetchDeploymentsByAppId,
+    appDeployments
+  } = useDeployments()
+  const {
+    applications,
+    openedApplication,
+    deleteApplication,
+    resetOpenedApplication,
+    fetchApplications
+  } = useApplications()
   const {
     environments,
     openedEnvironment,
@@ -119,6 +129,9 @@ const HeaderControls = ({ menu }) => {
       case 'provider':
         deleteProviderById(moduleData?.id)
         break
+      case 'applications':
+        deleteApplication(moduleData?.id)
+        break
     }
 
     setDeleteDialog(false)
@@ -154,6 +167,9 @@ const HeaderControls = ({ menu }) => {
       case 'provider':
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
+      case 'applications':
+        setModuleData(openedApplication)
+        break
     }
   }, [
     openedEnvironment.data,
@@ -163,6 +179,7 @@ const HeaderControls = ({ menu }) => {
     openedNetworkRule.data,
     openedProvider.data,
     openedServer,
+    openedApplication,
   ])
 
   useEffect(() => {
@@ -216,6 +233,13 @@ const HeaderControls = ({ menu }) => {
           navigate(`/profile/source-providers/`)
         }
         break
+      case 'applications':
+        if (applications.success) {
+          resetOpenedApplication()
+          fetchApplications()
+          navigate(`/projects/${openedProject?.id}/applications/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -230,9 +254,17 @@ const HeaderControls = ({ menu }) => {
     network.success,
     providers.error,
     providers.success,
+    applications.error,
+    applications.success,
     servers.success,
     servers.error
   ])
+
+  useEffect(() => {
+    if (appDeployments.success && appDeployments.loading === false) {
+      navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/deployments/`)
+    }
+  }, [appDeployments.error, appDeployments.success])
 
   return (
     <>

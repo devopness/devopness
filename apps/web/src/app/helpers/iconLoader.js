@@ -2,7 +2,10 @@ import React from 'react'
 
 import { GoKey } from 'react-icons/go'
 import { IoLogoBitbucket } from 'react-icons/io'
-import { AiOutlineGitlab } from 'react-icons/ai'
+import {
+  AiOutlineGitlab,
+  AiOutlineDeploymentUnit
+} from 'react-icons/ai'
 import {
   FaAws,
   FaDigitalOcean,
@@ -26,6 +29,7 @@ import {
   MdEdit,
   MdSecurity,
   MdDevices,
+  MdSettings,
   MdSnooze,
   MdTimerOff,
 } from 'react-icons/md'
@@ -83,6 +87,8 @@ export const iconList = [
   { icon: 'python', component: DiPython },
   { icon: 'aspnetcore', component: DiDotnet },
   { icon: 'laravel', component: DiLaravel },
+  { icon: 'deploy', component: AiOutlineDeploymentUnit },
+  { icon: 'settings', component: MdSettings }
 ]
 
 const iconLoader = (iconName, fontSize) => {

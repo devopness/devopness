@@ -3,13 +3,13 @@ import PropTypes from 'prop-types'
 
 import Popover from './Popover'
 import Dropdown from '../Dropdown'
+import Button from '../Buttons'
 
 import {
   Container,
   Titles,
   Title,
   Buttons,
-  Button
 } from './styled'
 
 const SubMenu = ({ menu, storybook }) => {

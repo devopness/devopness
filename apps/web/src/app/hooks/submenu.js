@@ -435,7 +435,43 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/applications/[0-9]+/$',
       menu: {
-        titles: ['Last Deployments'],
+        titles: ['View details'],
+        buttons: [
+          {
+            color: '#9198A5',
+            label: 'SETTINGS',
+            buttonType: 'outlinedAuxiliary',
+            type: 'dropdown',
+            list: [
+              { label: 'Pipeline', onClick: () => {} },
+              { label: 'Variables', onClick: () => {} },
+              { label: 'Remove', onClick: () => setDeleteDialog(true) },
+            ],
+          },
+          {
+            onClick: () => {},
+            icon: 'lock',
+            label: 'SSL',
+            buttonType: 'outlinedAuxiliary'
+          },
+          {
+            onClick: () => navigate('deployments/'),
+            label: 'LAST DEPLOYMENTS',
+            buttonType: 'outlinedSecondary',
+          },
+          {
+            onClick: () => { setAppDeployDialog(true) },
+            label: 'DEPLOY'
+          },
+        ],
+        module: 'applications',
+        label: 'You are about to delete this application'
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/deployments/$',
+      menu: {
+        titles: ['View all'],
         buttons: [
           {
             buttonType: 'borderless',

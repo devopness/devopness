@@ -166,7 +166,7 @@ const DeploymentsTable = (props) => {
 
                 <Button
                   medium
-                  onClick={() => navigate(`deployments/${id}/`)}
+                  onClick={() => navigate(`${id}/`)}
                 >
                   Logs
                 </Button>

@@ -160,8 +160,6 @@ export default (state = initialState, action) => {
         ...state,
         applications: {
           ...state.applications,
-          data: state.applications.data
-            .filter(applications => applications.id !== action.payload),
           loading: false,
           success: 'Application successfully deleted'
         },
