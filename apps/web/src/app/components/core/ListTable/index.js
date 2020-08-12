@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTable } from 'react-table'
+import { useTable, useExpanded } from 'react-table'
 import PropTypes from 'prop-types'
 import { Animated } from 'react-animated-css'
 
@@ -25,11 +25,12 @@ const ListTable = ({
   hoverColor,
   buttons,
   loading,
-  selected,
   formsListTable,
   emptyTableMessage,
   skeletonImage,
   disabledTable,
+  disabledRowAfter,
+  renderRowSubComponent,
 }) => {
   const {
     getTableProps,
@@ -37,7 +38,8 @@ const ListTable = ({
     headerGroups,
     rows,
     prepareRow,
-  } = useTable({ columns, data })
+    visibleColumns,
+  } = useTable({ columns, data }, useExpanded)
 
   const getEffectLoaderBody = (index, columns) => {
     const loadingComponents = {
@@ -107,26 +109,45 @@ const ListTable = ({
   }
 
   const handleRows = (rowsTable) => {
-    return rowsTable.map((row, indexRow) => {
+    return rowsTable.map((row, index) => {
       prepareRow(row)
 
+      const rowProps = { ...row.getRowProps() }
+
+      if (rowProps.hasOwnProperty('role')) {
+        delete rowProps.role
+      }
+
       return (
-        <BodyRow
-          {...row.getRowProps()}
-          hoverColor={hoverColor}
-          selected={selected && selected.find(e => e === row.id)}
-          key={`row${indexRow}`}
-        >
+        <React.Fragment {...rowProps} key={`fragment${index}`}>
+          <BodyRow
+            key={`bodyrow${index}`}
+            disabledRow={(index + 1) > disabledRowAfter}
+          >
+            {
+              row.cells.map((cell, indexTd) => (<>
+                <td key={`td${indexTd}`} {...cell.getCellProps()}>
+                  <CellWrapper lastCell={row.cells.length === (indexTd + 1)} >
+                    <CellValue>
+                      {
+                        handleCellData(cell.render('Cell'))
+                      }
+                    </CellValue>
+                  </CellWrapper>
+                </td>
+              </>))
+            }
+          </BodyRow>
           {
-            row.cells.map((cell, indexTd) => (<>
-              <td key={`td${indexTd}`} {...cell.getCellProps()}>
-                <CellWrapper lastCell={row.cells.length === (indexTd + 1)} >
-                  <CellValue>{ handleCellData(cell.render('Cell')) }</CellValue>
-                </CellWrapper>
-              </td>
-            </>))
+            row.isExpanded ? (
+              <BodyRow key={`bodyrowlog${index}`}>
+                <td colSpan={visibleColumns.length}>
+                  {renderRowSubComponent({ row })}
+                </td>
+              </BodyRow>
+            ) : null
           }
-        </BodyRow>
+        </React.Fragment>
       )
     })
   }
@@ -187,7 +208,6 @@ ListTable.defaultProps = {
   hoverColor: '',
   buttons: false,
   loading: false,
-  selected: [],
   formsListTable: false,
   emptyTableMessage: ''
 }
@@ -199,11 +219,12 @@ ListTable.propTypes = {
   hoverColor: PropTypes.string,
   buttons: PropTypes.bool,
   loading: PropTypes.bool,
-  selected: PropTypes.array,
   formsListTable: PropTypes.bool,
   emptyTableMessage: PropTypes.string,
   skeletonImage: PropTypes.node,
   disabledTable: PropTypes.bool,
+  renderRowSubComponent: PropTypes.any,
+  disabledRowAfter: PropTypes.any
 }
 
 export default ListTable

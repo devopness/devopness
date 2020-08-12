@@ -27,6 +27,11 @@ export const initialState = {
     data: null,
     error: null,
     loading: false,
+  },
+  stepLogger: {
+    data: null,
+    loading: false,
+    error: null,
   }
 }
 
@@ -194,6 +199,35 @@ export default (state = initialState, action) => {
                 return filteredDeployment
               }
               ))
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENT_STEP_LOG:
+      return {
+        ...state,
+        stepLogger: {
+          ...state.stepLogger,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENT_STEP_LOG_DONE:
+      return {
+        ...state,
+        stepLogger: {
+          ...state.stepLogger,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENT_STEP_LOG_ERROR:
+      return {
+        ...state,
+        stepLogger: {
+          ...state.stepLogger,
+          error: action.payload,
+          loading: false,
         }
       }
 

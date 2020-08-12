@@ -31,9 +31,10 @@ export const useDeployments = () => {
     resetDeploymentsSuccess: data => dispatch(actionCreators.resetDeploymentsSuccess({ data })),
     updateCreatingDeployment: data => dispatch(actionCreators.updateCreatingDeployment(data)),
     resetAppDeployments: data => dispatch(actionCreators.resetAppDeployments(data)),
-    resetOpenedDeployment: data => dispatch(actionCreators.resetOpenedDeployment(data)),
+    resetOpenedDeployment: () => dispatch(actionCreators.resetOpenedDeployment()),
     resetProjectDeployments: data => dispatch(actionCreators.resetProjectDeployments(data)),
     selectDeployment: deploymentId => dispatch(actionCreators.selectDeployment(deploymentId)),
+    fetchDeploymentStepLog: (deploymentId, deploymentStepId) => dispatch(actionCreators.fetchDeploymentStepLog({ deploymentId, deploymentStepId })),
   }
 
   useNotificationWithEffect(() => actions.resetDeploymentsError(), projectDeployments.error)

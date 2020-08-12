@@ -15,13 +15,17 @@ export const FETCH_DEPLOYMENTS_BY_APP_ID = `${duckNamePrefix}/FETCH_DEPLOYMENTS_
 export const FETCH_DEPLOYMENTS_BY_APP_ID_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID_DONE`
 export const FETCH_DEPLOYMENTS_BY_APP_ID_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID_ERROR`
 
-export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
-export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
-export const ADD_DEPLOYMENTS_ERROR = `${duckNamePrefix}/ADD_DEPLOYMENTS_ERROR`
-
 export const FETCH_DEPLOYMENT = `${duckNamePrefix}/FETCH_DEPLOYMENT`
 export const FETCH_DEPLOYMENT_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENT_DONE`
 export const FETCH_DEPLOYMENT_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENT_ERROR`
+
+export const FETCH_DEPLOYMENT_STEP_LOG = `${duckNamePrefix}/FETCH_DEPLOYMENT_STEP_LOG`
+export const FETCH_DEPLOYMENT_STEP_LOG_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENT_STEP_LOG_DONE`
+export const FETCH_DEPLOYMENT_STEP_LOG_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENT_STEP_LOG_ERROR`
+
+export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
+export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
+export const ADD_DEPLOYMENTS_ERROR = `${duckNamePrefix}/ADD_DEPLOYMENTS_ERROR`
 
 export const RESET_APP_DEPLOYMENTS = `${duckNamePrefix}/RESET_APP_DEPLOYMENTS`
 export const RESET_PROJECT_DEPLOYMENTS = `${duckNamePrefix}/RESET_PROJECT_DEPLOYMENTS`
@@ -46,6 +50,10 @@ export const fetchDeploymentsByAppIdError = createAction(FETCH_DEPLOYMENTS_BY_AP
 export const fetchDeployment = createAction(FETCH_DEPLOYMENT)
 export const fetchDeploymentDone = createAction(FETCH_DEPLOYMENT_DONE)
 export const fetchDeploymentError = createAction(FETCH_DEPLOYMENT_ERROR)
+
+export const fetchDeploymentStepLog = createAction(FETCH_DEPLOYMENT_STEP_LOG)
+export const fetchDeploymentStepLogDone = createAction(FETCH_DEPLOYMENT_STEP_LOG_DONE)
+export const fetchDeploymentStepLogError = createAction(FETCH_DEPLOYMENT_STEP_LOG_ERROR)
 
 export const addDeployment = createAction(ADD_DEPLOYMENTS)
 export const addDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
