@@ -1,0 +1,111 @@
+import React from 'react'
+import { GoKey } from 'react-icons/go'
+import { AiOutlineDeploymentUnit } from 'react-icons/ai'
+import {
+  FaAws,
+  FaDigitalOcean,
+  FaServer,
+  FaSort,
+  FaCog,
+  FaLock,
+  FaCubes
+} from 'react-icons/fa'
+import {
+  MdKeyboardArrowDown,
+  MdKeyboardArrowUp,
+  MdKeyboardArrowLeft,
+  MdKeyboardArrowRight,
+  MdCheckCircle,
+  MdError,
+  MdWarning,
+  MdAlarmOn,
+  MdDelete,
+  MdEdit,
+  MdSecurity,
+  MdDevices,
+  MdSettings,
+  MdSnooze,
+  MdTimerOff,
+} from 'react-icons/md'
+import { RiEye2Line } from 'react-icons/ri'
+import { BsGearWideConnected } from 'react-icons/bs'
+import { FiLogOut } from 'react-icons/fi'
+import { DiCodeBadge } from 'react-icons/di'
+
+import bitbucketSVG from '../../assets/images/icons_svgs/bitbucket.svg'
+import githubSVG from '../../assets/images/icons_svgs/github.svg'
+import gitlabSVG from '../../assets/images/icons_svgs/gitlab.svg'
+import c_sharpSVGsvg from '../../assets/images/icons_svgs/c_sharp.svg'
+import dockerSVG from '../../assets/images/icons_svgs/docker.svg'
+import dotnetSVG from '../../assets/images/icons_svgs/dotnet.svg'
+import htmlSVG from '../../assets/images/icons_svgs/html.svg'
+import laravelSVG from '../../assets/images/icons_svgs/laravel.svg'
+import nodejsSVG from '../../assets/images/icons_svgs/nodejs.svg'
+import phpSVG from '../../assets/images/icons_svgs/php.svg'
+import pythonSVG from '../../assets/images/icons_svgs/python.svg'
+
+interface IconList {
+  type: string;
+  accessor: string;
+  component: any;
+}
+
+export const iconList: IconList[] = [
+  { type: 'icon', accessor: 'key', component: GoKey },
+  { type: 'icon', accessor: 'server', component: FaServer },
+  { type: 'icon', accessor: 'sortIcon', component: FaSort },
+  { type: 'icon', accessor: 'downArrow', component: MdKeyboardArrowDown },
+  { type: 'icon', accessor: 'upArrow', component: MdKeyboardArrowUp },
+  { type: 'icon', accessor: 'leftArrow', component: MdKeyboardArrowLeft },
+  { type: 'icon', accessor: 'rightArrow', component: MdKeyboardArrowRight },
+  { type: 'icon', accessor: 'config', component: FaCog },
+  { type: 'icon', accessor: 'error', component: MdError },
+  { type: 'icon', accessor: 'warning', component: MdWarning },
+  { type: 'icon', accessor: 'success', component: MdCheckCircle },
+  { type: 'icon', accessor: 'alarmOn', component: MdAlarmOn },
+  { type: 'icon', accessor: 'delete', component: MdDelete },
+  { type: 'icon', accessor: 'edit', component: MdEdit },
+  { type: 'icon', accessor: 'lock', component: FaLock },
+  { type: 'icon', accessor: 'eye2Line', component: RiEye2Line },
+  { type: 'icon', accessor: 'cubes', component: FaCubes },
+  { type: 'icon', accessor: 'security', component: MdSecurity },
+  { type: 'icon', accessor: 'gearWideConnected', component: BsGearWideConnected },
+  { type: 'icon', accessor: 'devices', component: MdDevices },
+  { type: 'icon', accessor: 'security', component: MdSecurity },
+  { type: 'icon', accessor: 'logout', component: FiLogOut },
+  { type: 'icon', accessor: 'codeBadge', component: DiCodeBadge },
+  { type: 'icon', accessor: 'logout', component: FiLogOut },
+  { type: 'icon', accessor: 'snooze', component: MdSnooze },
+  { type: 'icon', accessor: 'timeroff', component: MdTimerOff },
+  { type: 'icon', accessor: 'deploy', component: AiOutlineDeploymentUnit },
+  { type: 'icon', accessor: 'settings', component: MdSettings },
+  { type: 'icon', accessor: 'aws', component: FaAws },
+  { type: 'icon', accessor: 'digitalOcean', component: FaDigitalOcean },
+
+  { type: 'image', accessor: 'github', component: githubSVG },
+  { type: 'image', accessor: 'gitlab', component: gitlabSVG },
+  { type: 'image', accessor: 'bitbucket', component: bitbucketSVG },
+  { type: 'image', accessor: 'docker', component: dockerSVG },
+  { type: 'image', accessor: 'dotnetcore', component: c_sharpSVGsvg },
+  { type: 'image', accessor: 'html', component: htmlSVG },
+  { type: 'image', accessor: 'nodejs', component: nodejsSVG },
+  { type: 'image', accessor: 'php', component: phpSVG },
+  { type: 'image', accessor: 'python', component: pythonSVG },
+  { type: 'image', accessor: 'aspnetcore', component: dotnetSVG },
+  { type: 'image', accessor: 'laravel', component: laravelSVG },
+]
+
+const iconLoader = (accessorName?: string, fontSize?: number): JSX.Element => {
+  const [Icon] = iconList.filter(({ accessor }) => (accessor === accessorName))
+
+  switch (Icon.type) {
+    case 'icon':
+      return <Icon.component fontSize={fontSize} />
+    case 'image':
+      return <img width={`${fontSize || 12}px`} height={`${fontSize || 12}px`} src={Icon.component} />
+    default:
+      return <></>
+  }
+}
+
+export default iconLoader

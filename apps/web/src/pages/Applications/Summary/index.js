@@ -70,12 +70,15 @@ const ApplicationSummary = () => {
     {
       accessor: 'programming_language',
       Header: 'Stack',
-      Cell: data => setTooltipOfText(data.value)
+      Cell: data => <FirstCell icon={data.value.toLowerCase()} value={setTooltipOfText(data.value)} />
     },
     {
       accessor: 'repository',
       Header: 'Repository',
-      Cell: data => setTooltipOfText(data.value)
+      Cell: data => {
+        const values = data.row.original
+        return <FirstCell icon={values?.source_provider.provider.toLowerCase()} value={setTooltipOfText(data.value)} />
+      }
     },
     {
       accessor: 'action',
