@@ -19,11 +19,43 @@ const SourceProvidersSummary = () => {
 
   const { providers, fetchProviders, fetchProviderLink } = useProviders()
 
+  const handleColorsAndIconToProvider = (data) => {
+    const providerName = data.value.toLowerCase()
+    const modelResponse = {
+      icon: providerName,
+      color: getColor('provider')
+    }
+
+    switch (providerName) {
+      case 'github':
+        modelResponse.icon = 'github_white'
+        modelResponse.color = getColor('provider_gitHub')
+        break
+      case 'gitlab':
+        modelResponse.icon = 'gitlab'
+        modelResponse.color = getColor('provider_gitLab')
+        break
+      case 'bitbucket':
+        modelResponse.icon = 'bitbucket_white'
+        modelResponse.color = getColor('provider_bitbucket')
+        break
+    }
+
+    return modelResponse
+  }
+
   const columns = [
     {
       accessor: 'provider',
       Header: 'Provider',
-      Cell: data => <FirstCell color={getColor('provider')} icon={data.value.toLowerCase()} value={data.value} />
+      Cell: data => {
+        const { color, icon } = handleColorsAndIconToProvider(data)
+        return <FirstCell
+          color={color}
+          icon={icon}
+          value={data.value}
+        />
+      }
     },
     {
       accessor: 'provider_user_nickname',
