@@ -159,13 +159,12 @@ const breadCrumbs = () => {
                     label: 'Variables',
                     link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`,
                   })
-                  if (location.pathname.match('/deployments/[0-9]*/')) {
-                    if (openedDeployment?.data?.commit?.repository) {
-                      breadCrumbsList.push({
-                        label: `${openedDeployment?.data?.commit?.repository}`,
-                        link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.data?.id}/`,
-                      })
-                    }
+
+                  if (location.pathname.includes('/add')) {
+                    breadCrumbsList.push({
+                      label: `Add`,
+                      link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/add/`,
+                    })
                   }
                 }
                 if (location.pathname.includes('ssl')) {

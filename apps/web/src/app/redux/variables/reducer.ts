@@ -33,12 +33,45 @@ export const initialState: InitialState = {
 export default (state = initialState, action: CreateActionProps): InitialState => {
   switch (action.type) {
     case actions.FETCH_APPLICATION_VARIABLE:
+    case actions.ADD_VARIABLE_APPLICATION:
     case actions.DELETE_APPLICATION_VARIABLE:
       return {
         ...state,
         variables: {
           ...state.variables,
           loading: true
+        },
+        openedVariable: {
+          ...state.openedVariable
+        }
+      }
+    case actions.ADD_VARIABLE_APPLICATION_DONE:
+      return {
+        variables: {
+          ...state.variables,
+          loading: false,
+          success: 'New application variable added',
+        },
+        openedVariable: {
+          ...state.openedVariable
+        }
+      }
+    case actions.FETCH_APPLICATION_VARIABLE:
+      return {
+        variables: {
+          ...state.variables,
+          loading: true
+        },
+        openedVariable: {
+          ...state.openedVariable
+        }
+      }
+    case actions.FETCH_APPLICATION_VARIABLE_DONE:
+      return {
+        variables: {
+          ...state.variables,
+          data: action.payload,
+          loading: false
         },
         openedVariable: {
           ...state.openedVariable
@@ -68,6 +101,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         }
       }
     case actions.FETCH_APPLICATION_VARIABLE_ERROR:
+    case actions.ADD_VARIABLE_APPLICATION_ERROR:
     case actions.DELETE_APPLICATION_VARIABLE_ERROR:
       return {
         ...state,
