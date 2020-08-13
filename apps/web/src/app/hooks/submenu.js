@@ -6,12 +6,14 @@ import { useUI } from 'app/redux/ui'
 import { getColor } from 'app/helpers/theme'
 
 import { useProviders } from 'app/redux/providers'
+import { useApplications } from 'app/redux/applications'
 
 export const useSubmenu = () => {
   const [subMenu, setSubMenu] = useState({})
 
   const { routes } = useRoutes()
   const { providers } = useProviders()
+  const { openedApplication } = useApplications()
 
   const handleLinkProvider = providerName => {
     const selectedLinkProvider = providers.links[providerName]
@@ -449,10 +451,11 @@ export const useSubmenu = () => {
             ],
           },
           {
-            onClick: () => {},
+            onClick: () => navigate('ssl/'),
             icon: 'lock',
             label: 'SSL',
-            buttonType: 'outlinedAuxiliary'
+            buttonType: 'outlinedAuxiliary',
+            notAppear: openedApplication?.type !== 'web'
           },
           {
             onClick: () => navigate('deployments/'),
@@ -504,6 +507,13 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/applications/[0-9]+/ssl/$',
+      menu: {
+        titles: ['Setup'],
+        buttons: []
+      }
+    },
+    {
       regex: '/projects/[0-9]+/applications/[0-9]+/edit/$',
       menu: {
         titles: ['Application Settings'],
@@ -538,7 +548,8 @@ export const useSubmenu = () => {
     window.scrollTo({ top: 0 })
   }, [
     routes.path,
-    providers.links
+    providers.links,
+    openedApplication
   ])
 
   return ({ menu: subMenu })

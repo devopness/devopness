@@ -35,7 +35,11 @@ const SubMenu = ({ menu, storybook }) => {
     const marginOnTheFirstBtn = buttons.length === 2
 
     return buttons.map((button, index) => {
-      const { onClick, label, type, list, ...restProps } = button
+      const { onClick, label, type, list, notAppear, ...restProps } = button
+
+      if (notAppear) {
+        return <></>
+      }
 
       switch (type) {
         case 'dropdown':

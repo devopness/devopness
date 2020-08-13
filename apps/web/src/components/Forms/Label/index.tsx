@@ -1,8 +1,7 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 
-import Tooltip from 'app/components/core/Tooltip'
-import { getColor } from 'app/helpers/theme'
+import Tooltip from '../../../app/components/core/Tooltip'
+import { getColor } from '../../../app/helpers/theme'
 
 import {
   LabelElement,
@@ -10,7 +9,13 @@ import {
   QuestionIcon
 } from './styled'
 
-const Label = ({ value, helpValue, help }) => {
+interface LabelProps {
+  value: string;
+  help?: boolean;
+  helpValue?: string;
+}
+
+const Label: React.FC<LabelProps> = ({ value, helpValue, help }) => {
   return (
     <FlexBox>
       <LabelElement>{value}</LabelElement>
@@ -23,6 +28,9 @@ const Label = ({ value, helpValue, help }) => {
               backgroundColor: getColor('gray40'),
               color: getColor('white'),
             }}
+            disabled={false}
+            onlyWithEllipsisPoints={false}
+            simpleText={false}
           >
             <QuestionIcon />
           </Tooltip>
@@ -30,12 +38,6 @@ const Label = ({ value, helpValue, help }) => {
       }
     </FlexBox>
   )
-}
-
-Label.propTypes = {
-  value: PropTypes.string,
-  helpValue: PropTypes.string,
-  help: PropTypes.bool,
 }
 
 export default Label

@@ -5,8 +5,12 @@ import {
   getColor,
   getFont,
   getPropsColor
-} from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+} from '../../../app/helpers/theme'
+import { removeBlueMark } from '../../../app/helpers/styles'
+
+interface PropsStyled {
+  optionSelected?: boolean
+}
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
@@ -21,11 +25,11 @@ export const ReactSelect = styled(Select)`
 
     /* Adapt the colors based on primary prop */
     color: ${getPropsColor()};
-    background: ${({ hasError }) => getColor(!hasError ? 'grayBackground' : 'lightError')};
-    border: 1px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
+    background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
+    border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
 
     &--is-focused,&:hover {
-      border-color: ${({ hasError }) => getColor(!hasError ? 'primary' : 'error')};
+      border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
       box-shadow: none;
     }
   }
@@ -108,11 +112,11 @@ export const OptionValue = styled.div`
   }
 `
 
-export const Icon = styled.span`
+export const Icon = styled.span<PropsStyled>`
   font-size: 20px;
   line-height: 0;
-  margin-left: ${props => props.noSelected && '6px'};
-  margin-right: ${props => !props.noSelected && '6px'};
+  margin-left: ${({ optionSelected }) => !optionSelected && '6px'};
+  margin-right: ${({ optionSelected }) => optionSelected && '6px'};
 `
 
 export const OptionLabel = styled.span`

@@ -96,10 +96,8 @@ const EditProjects = () => {
 
           <Label value='Project Name' />
           <Input
-            className=""
             name='name'
             type='text'
-            variant='outlined'
             placeholder='Your project'
             error={errors?.name}
             defaultValue={openedProject.name}

@@ -1,12 +1,11 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 import { components } from 'react-select'
 
-import iconLoader from 'app/helpers/iconLoader'
-import { getColor } from 'app/helpers/theme'
+import iconLoader from '../../../app/helpers/iconLoader'
+import { getColor } from '../../../app/helpers/theme'
 
-import Loader from 'app/components/core/Loader'
-import ErrorMessageComponent from 'app/components/core/ErrorMessage'
+import Loader from '../../../app/components/core/Loader'
+import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
 
 import {
   ReactSelect,
@@ -21,10 +20,33 @@ import {
   NoOption,
 } from './styled'
 
+interface Option {
+  icon?: any;
+  value: string;
+}
+
+interface SelectProps {
+  options?: Option[];
+  className?: string;
+  placeholder?: string;
+  name?: string;
+  type?: string;
+  inputref?: React.RefObject<HTMLInputElement> | any;
+  error?: Record<string, any>;
+  disabled?: boolean;
+  defaultValue?: string;
+  restProps?: any;
+}
+
 const LoadingMessage = () => (
   <Wrapper>
     <BoxLoader>
-      <Loader variant='circleBubble' color={getColor('primary')} size={5} />
+      <Loader
+        variant='circleBubble'
+        color={getColor('primary')}
+        size={5}
+        text=''
+      />
     </BoxLoader>
   </Wrapper>
 )
@@ -35,42 +57,42 @@ const NoOptionsMessage = () => (
   </Wrapper>
 )
 
-const DropdownIndicator = props => (
+const DropdownIndicator = (props: any) => (
   <components.DropdownIndicator {...props}>
     {iconLoader('sortIcon')}
   </components.DropdownIndicator>
 )
 
-const Option = (props) => (
+const Option = (props: any) => (
   <components.Option {...props}>
     <OptionValue>
-      {props.data?.icon && <Icon noSelected>{iconLoader(props.data.icon, 18)}</Icon>}
+      {props.data?.icon && <Icon>{iconLoader(props.data.icon, 18)}</Icon>}
       <OptionLabel>{props.data.label}</OptionLabel>
     </OptionValue>
   </components.Option>
 )
 
-const SingleValue = (props) => (
+const SingleValue = (props: any) => (
   <OptionSelected>
-    {props.data?.icon && <Icon>{iconLoader(props.data.icon, 18)}</Icon>}
+    {props.data?.icon && <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>}
     <OptionSelectedLabel>{props.data.label}</OptionSelectedLabel>
   </OptionSelected>
 )
 
-const Select = ({ className, error, options, placeholder, ...restProps }) => {
+const Select: React.FC<SelectProps> = ({ className, error, options, placeholder, ...restProps }) => {
   const customStyles = {
-    control: (base) => ({
+    control: (base: any) => ({
       ...base,
       boxShadow: 'none'
     }),
-    menuList: (provided, state) => ({
+    menuList: (provided: any) => ({
       ...provided,
       paddingTop: 0,
       paddingBottom: 0,
       fontSize: '13px',
       maxHeight: 120,
     }),
-    placeholder: (provided, state) => ({
+    placeholder: (provided: any, state: any) => ({
       ...provided,
       color: error ? '#9198A5' : '#ABB4C5',
       height: '13px',
@@ -79,7 +101,7 @@ const Select = ({ className, error, options, placeholder, ...restProps }) => {
     })
   }
 
-  const customTheme = theme => ({
+  const customTheme = (theme: any) => ({
     ...theme,
     colors: {
       ...theme.colors,
@@ -114,26 +136,6 @@ const Select = ({ className, error, options, placeholder, ...restProps }) => {
       {Boolean(error) && <ErrorMessageComponent error={error} name={restProps.name} />}
     </Container>
   )
-}
-
-Select.propTypes = {
-  options: PropTypes.arrayOf(
-    PropTypes.shape({
-      icon: PropTypes.node,
-      value: PropTypes.string.isRequired,
-    })
-  ),
-  className: PropTypes.string,
-  error: PropTypes.object,
-  placeholder: PropTypes.string,
-}
-
-Option.propTypes = {
-  data: PropTypes.any
-}
-
-SingleValue.propTypes = {
-  data: PropTypes.any
 }
 
 export default Select

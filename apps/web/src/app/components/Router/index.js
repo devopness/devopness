@@ -31,9 +31,10 @@ import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'
 import Daemons from '../../../pages/Daemons'
 import NetworkRules from '../../../pages/NetworkRules'
-import { SourceProviders } from '../../../pages/Profile'
+import SourceProviders from '../../../pages/Profile/SourceProviders'
 import Applications from '../../../pages/Applications'
 import Deployments from '../../../pages/Applications/Deployments'
+import SSL from '../../../pages/Applications/SSL'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -182,6 +183,11 @@ const Router = () => {
                       <BaseWrapper path='deployments'>
                         <ApplicationWrapper path='/' components={AppDeployments.Summary} />
                         <DeploymentWrapper path=':deployId' components={Deployments.ProcessDeploy} />
+                        <Page404 default />
+                      </BaseWrapper>
+
+                      <BaseWrapper path='ssl'>
+                        <ApplicationWrapper path='/' components={SSL.New} />
                         <Page404 default />
                       </BaseWrapper>
 
