@@ -52,7 +52,7 @@ export const WrapperContent = styled.div`
   background-color: ${({ type }) => handleBackgroundColor(type)};
   color: ${({ type }) => handleColor(type)};
   border: 1px solid ${({ type }) => handleColor(type)};
-  border-radius: 50px;
+  border-radius: 20px;
   padding: 9px 15px 8px;
 `
 

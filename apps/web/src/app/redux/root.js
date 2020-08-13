@@ -24,6 +24,7 @@ import * as repositories from './repositories'
 import * as network from './network'
 import * as routes from './routes'
 import * as ui from './ui'
+import * as ssl from './ssl'
 
 import { RESET_STATE } from './constants'
 
@@ -46,6 +47,7 @@ export const initialState = {
   network: network.initialState,
   routes: routes.initialState,
   ui: ui.initialState,
+  ssl: ssl.initialState,
 }
 
 // Reducers
@@ -67,6 +69,7 @@ const combinedReducer = combineReducers({
   network: network.reducer,
   routes: routes.reducer,
   ui: ui.reducer,
+  ssl: ssl.reducer,
 })
 
 export const rootReducer = (state = initialState, action) =>
@@ -92,4 +95,5 @@ export const rootEpic = combineEpics(
   applications.epics,
   network.epics,
   providers.epics,
+  ssl.epics,
 )

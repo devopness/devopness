@@ -154,6 +154,12 @@ const breadCrumbs = () => {
                     }
                   }
                 }
+                if (location.pathname.includes('ssl')) {
+                  breadCrumbsList.push({
+                    label: 'SSL',
+                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/ssl/`,
+                  })
+                }
                 if (location.pathname.match('/applications/[0-9]*/edit')) {
                   breadCrumbsList.push({
                     label: 'General Settings',
