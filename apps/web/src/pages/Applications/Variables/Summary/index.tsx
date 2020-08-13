@@ -1,0 +1,126 @@
+import React, { useEffect, useState } from 'react'
+import moment from 'moment'
+
+import { useVariables } from '../../../../app/redux/variables'
+
+import ListTable from '../../../../app/components/core/ListTable'
+import Tooltip from '../../../../app/components/core/Tooltip'
+import Button from '../../../../components/Buttons'
+import DeleteDialog from '../../../../app/components/core/DeleteDialog'
+
+import { getColor } from '../../../../app/helpers/theme'
+
+import empty_applications from 'assets/images/applications_module.svg'
+
+import { ActionsContainer } from './styled'
+
+interface Variable {
+  id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+const Variables = () => {
+  const [loadData, setLoadData] = useState(true)
+  const [tableData, setTableData] = useState([])
+
+  const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState(false)
+  const [deleteItemData, setDeleteItemData] = useState<Variable | null>()
+
+  const { fetchApplicationVariables, variables, deleteVariable } = useVariables()
+
+  const handleDeleteDialog = (variableData: Record<string, any>): void => {
+    const deleteItem = {
+      id: variableData.id,
+      name: variableData.key,
+      created_at: variableData.created_at,
+      updated_at: variableData.updated_at
+    }
+
+    setDeleteDialogIsOpen(true)
+    setDeleteItemData(deleteItem);
+  }
+
+  const handleDeleteVariable = (): void => {
+    deleteVariable(deleteItemData?.id);
+    setDeleteDialogIsOpen(false)
+    setDeleteItemData(null)
+  }
+
+  const actions = (data: any) => {
+    const { row } = data
+
+    return (
+      <ActionsContainer key={row.id} >
+        <Button
+          type='button'
+          typeSize={'medium'}
+          color={getColor('gray50')}
+          icon='delete'
+          buttonType={'outlinedAuxiliary'}
+          onClick={() => handleDeleteDialog(row?.original)}
+        >
+          REMOVE
+        </Button>
+      </ActionsContainer>
+    )
+  }
+
+  const setTooltipOfText = (value: string) => (<>
+    <Tooltip
+      styles={null}
+      disabled={false}
+      simpleText={false}
+      title={value}
+      onlyWithEllipsisPoints
+    >{value}</Tooltip>
+  </>)
+
+  const columns = [
+    { accessor: 'key', Header: 'Key' },
+    { accessor: 'value', Header: 'Value', Cell: (data: any) => setTooltipOfText(data.value) },
+    {
+      accessor: 'created_at',
+      Header: 'Create At',
+      Cell: (data: any) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+    },
+    { accessor: 'actions', Header: '', Cell: (data: any) => actions(data) },
+  ]
+
+  useEffect(() => {
+    if (variables.data) {
+      setTableData(variables.data)
+    }
+
+    setLoadData(false)
+  }, [variables.data])
+
+  useEffect(() => {
+    fetchApplicationVariables()
+    setLoadData(true)
+  }, [])
+
+  return (
+    <>
+      <DeleteDialog
+        label='You are about to delete this variable'
+        handleClose={() => setDeleteDialogIsOpen(false)}
+        isOpen={deleteDialogIsOpen}
+        onDelete={handleDeleteVariable}
+        item={deleteItemData || []}
+      />
+      <ListTable
+        columns={columns}
+        data={tableData || []}
+        color={getColor('applications')}
+        hoverColor={getColor('lightApplications')}
+        loading={loadData}
+        skeletonImage={empty_applications}
+        buttons
+      />
+    </>
+  )
+}
+
+export default Variables

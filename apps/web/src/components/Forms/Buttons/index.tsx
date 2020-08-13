@@ -1,0 +1,59 @@
+import React from 'react'
+
+import CircleBubble from '../../../app/components/core/Loader/CircleBubble'
+import iconLoader from '../../../app/helpers/iconLoader'
+
+import {
+  WrapperButtons,
+  BaseButton,
+  SmallWrapper,
+} from './styled'
+
+interface ButtonProps {
+  typeSize?: string;
+  buttonType?: string;
+  icon?: string;
+  loading?: boolean;
+  alingEnd?: boolean;
+  color?: string;
+  backgroundColor?: string;
+  borderColor?: string;
+
+  type?: string;
+  disabled?: boolean;
+  onClick: Function;
+  children: any;
+}
+
+const Button: React.FC<ButtonProps> = (props): JSX.Element => {
+  const handleLoadingAndIcons = () => {
+    if (props.loading) {
+      return <SmallWrapper>
+        <CircleBubble color={props.color || 'white'} size={2} />
+      </SmallWrapper>
+    } else {
+      return <SmallWrapper icon>{iconLoader(props.icon, 13)}</SmallWrapper>
+    }
+  }
+
+  return (
+    <WrapperButtons alingEnd={props.alingEnd}>
+      <BaseButton
+        typeSize={props.typeSize}
+        buttonType={props.buttonType}
+        custom={{
+          color: props.color,
+          backgroundColor: props.backgroundColor,
+          borderColor: props.borderColor
+        }}
+        disabled={props.disabled}
+        onClick={(event) => props.onClick(event)}
+      >
+        { (props.loading || props.icon) && handleLoadingAndIcons() }
+        { props.children }
+      </BaseButton>
+    </WrapperButtons>
+  )
+}
+
+export default Button

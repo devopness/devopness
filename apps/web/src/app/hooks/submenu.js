@@ -446,7 +446,7 @@ export const useSubmenu = () => {
             type: 'dropdown',
             list: [
               { label: 'Pipeline', onClick: () => {} },
-              { label: 'Variables', onClick: () => {} },
+              { label: 'Variables', onClick: () => navigate('variables/') },
               { label: 'Remove', onClick: () => setDeleteDialog(true) },
             ],
           },
@@ -504,6 +504,17 @@ export const useSubmenu = () => {
       menu: {
         titles: ['Deployment Settings'],
         buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/variables/$',
+      menu: {
+        titles: ['View all'],
+        buttons: [{
+          type: 'button',
+          label: 'ADD VARIABLES',
+          onClick: () => {}
+        }]
       }
     },
     {

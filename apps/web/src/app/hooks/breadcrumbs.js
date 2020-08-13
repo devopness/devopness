@@ -154,6 +154,20 @@ const breadCrumbs = () => {
                     }
                   }
                 }
+                if (location.pathname.includes('variables')) {
+                  breadCrumbsList.push({
+                    label: 'Variables',
+                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`,
+                  })
+                  if (location.pathname.match('/deployments/[0-9]*/')) {
+                    if (openedDeployment?.data?.commit?.repository) {
+                      breadCrumbsList.push({
+                        label: `${openedDeployment?.data?.commit?.repository}`,
+                        link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.data?.id}/`,
+                      })
+                    }
+                  }
+                }
                 if (location.pathname.includes('ssl')) {
                   breadCrumbsList.push({
                     label: 'SSL',
