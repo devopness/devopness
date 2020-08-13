@@ -34,6 +34,7 @@ import NetworkRules from '../../../pages/NetworkRules'
 import SourceProviders from '../../../pages/Profile/SourceProviders'
 import Applications from '../../../pages/Applications'
 import Deployments from '../../../pages/Applications/Deployments'
+import Variables from '../../../pages/Applications/Variables'
 import SSL from '../../../pages/Applications/SSL'
 
 // INFO Template
@@ -186,6 +187,9 @@ const Router = () => {
                         <Page404 default />
                       </BaseWrapper>
 
+                      <BaseWrapper path='variables'>
+                        <ApplicationWrapper path='/' components={Variables.Summary} />
+                      </BaseWrapper>
                       <BaseWrapper path='ssl'>
                         <ApplicationWrapper path='/' components={SSL.New} />
                         <Page404 default />

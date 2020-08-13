@@ -32,8 +32,6 @@ const SubMenu = ({ menu, storybook }) => {
   }
 
   const handleButtons = (buttons) => {
-    const marginOnTheFirstBtn = buttons.length === 2
-
     return buttons.map((button, index) => {
       const { onClick, label, type, list, notAppear, ...restProps } = button
 
@@ -52,7 +50,6 @@ const SubMenu = ({ menu, storybook }) => {
               typeSize={'medium'}
               revertOrientation
               icon={open ? 'upArrow' : 'downArrow'}
-              marginOnTheFirstBtn={marginOnTheFirstBtn}
               {...restProps}
             >
               {label}
@@ -83,7 +80,6 @@ const SubMenu = ({ menu, storybook }) => {
               noMargin
               onClick={onClick}
               typeSize={'medium'}
-              marginOnTheFirstBtn={marginOnTheFirstBtn}
               {...restProps}
             >
               {label}
