@@ -33,7 +33,9 @@ import { FiLogOut } from 'react-icons/fi'
 import { DiCodeBadge } from 'react-icons/di'
 
 import bitbucketSVG from '../../assets/images/icons_svgs/bitbucket.svg'
+import bitbucketWhiteSVG from '../../assets/images/icons_svgs/bitbucket_white.svg'
 import githubSVG from '../../assets/images/icons_svgs/github.svg'
+import githubWhiteSVG from '../../assets/images/icons_svgs/github_white.svg'
 import gitlabSVG from '../../assets/images/icons_svgs/gitlab.svg'
 import c_sharpSVGsvg from '../../assets/images/icons_svgs/c_sharp.svg'
 import dockerSVG from '../../assets/images/icons_svgs/docker.svg'
@@ -83,8 +85,10 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'digitalOcean', component: FaDigitalOcean },
 
   { type: 'image', accessor: 'github', component: githubSVG },
+  { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
   { type: 'image', accessor: 'gitlab', component: gitlabSVG },
   { type: 'image', accessor: 'bitbucket', component: bitbucketSVG },
+  { type: 'image', accessor: 'bitbucket_white', component: bitbucketWhiteSVG },
   { type: 'image', accessor: 'docker', component: dockerSVG },
   { type: 'image', accessor: 'dotnetcore', component: c_sharpSVGsvg },
   { type: 'image', accessor: 'html', component: htmlSVG },
@@ -97,15 +101,13 @@ export const iconList: IconList[] = [
 
 const iconLoader = (accessorName?: string, fontSize?: number): JSX.Element => {
   const [Icon] = iconList.filter(({ accessor }) => (accessor === accessorName))
-
-  switch (Icon.type) {
+  switch (Icon?.type) {
     case 'icon':
       return <Icon.component fontSize={fontSize} />
     case 'image':
       return <img width={`${fontSize || 12}px`} height={`${fontSize || 12}px`} src={Icon.component} />
-    default:
-      return <></>
   }
+  return <></>
 }
 
 export default iconLoader

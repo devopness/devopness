@@ -91,6 +91,10 @@ const theme = {
 
     loadingSkeleton: '#DFE4FD',
 
+    provider_gitHub: '#221E1B',
+    provider_gitLab: '#694DBF',
+    provider_bitbucket: '#0747A6',
+
     counterColors: [
       '#786efd',
       '#fcc139',
