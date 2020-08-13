@@ -7,7 +7,7 @@ import { getColor } from 'app/helpers/theme'
 
 const FirstCell = ({ icon, value, color }) => (
   <CellWrapper>
-    <CellIcon color={color || getColor('primary')}>{ iconLoader(icon, 12) }</CellIcon>
+    <CellIcon color={color || getColor('transparent')}>{ iconLoader(icon, 12) }</CellIcon>
     <CellValue isFirst>{ value }</CellValue>
   </CellWrapper>
 )
