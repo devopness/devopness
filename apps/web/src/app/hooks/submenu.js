@@ -513,8 +513,15 @@ export const useSubmenu = () => {
         buttons: [{
           type: 'button',
           label: 'ADD VARIABLES',
-          onClick: () => {}
+          onClick: () => navigate('add/')
         }]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/variables/add/$',
+      menu: {
+        titles: ['Setup'],
+        buttons: []
       }
     },
     {

@@ -1,4 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { SdkModels } from '@devopness/sdk-js'
 
 import * as actionCreators from './constants'
 import { useNotificationWithEffect } from '../../hooks/notification'
@@ -30,6 +31,7 @@ export const useVariables = () => {
   const dispatch = useDispatch()
   const actions = {
     fetchApplicationVariables: () => dispatch(actionCreators.fetchApplicationVariables({ applicationId })),
+    addVariableToApplication: (applicationVariableCreate: SdkModels.ApplicationVariableCreate) => dispatch(actionCreators.addVariableToApplication({ applicationId, applicationVariableCreate })),
     resetApplicationVariablesDone: () => dispatch(actionCreators.resetApplicationVariablesDone()),
     resetApplicationVariablesError: () => dispatch(actionCreators.resetApplicationVariablesError()),
     deleteVariable: (variableId: number) => dispatch(actionCreators.deleteApplicationVariables({ variableId })),

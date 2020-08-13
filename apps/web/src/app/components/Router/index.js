@@ -189,6 +189,7 @@ const Router = () => {
 
                       <BaseWrapper path='variables'>
                         <ApplicationWrapper path='/' components={Variables.Summary} />
+                        <ApplicationWrapper path='add' components={Variables.New} />
                       </BaseWrapper>
                       <BaseWrapper path='ssl'>
                         <ApplicationWrapper path='/' components={SSL.New} />
