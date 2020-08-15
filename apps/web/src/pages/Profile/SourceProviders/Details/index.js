@@ -15,7 +15,7 @@ const SourceProviderDetails = (props) => {
       {
         category: 'Source Provider',
         items: [
-          { label: 'Provider', value: sourceProvider.provider, type: 'text' },
+          { label: 'Provider', value: sourceProvider.displayable_name, type: 'text' },
           { label: 'User name', value: sourceProvider.provider_user_nickname, type: 'text' },
         ]
       },

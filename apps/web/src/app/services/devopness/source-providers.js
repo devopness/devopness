@@ -15,7 +15,7 @@ export default {
     fetchProvidersError
   ),
   getSourceProviderById: (sourceProviderId, ...others) => handleApiResponse(
-    devopnessApi.sourceProviders.getSourceProviderByName(sourceProviderId),
+    devopnessApi.sourceProviders.getSourceProvider(sourceProviderId),
     ...others,
   ),
   deleteProviderById: (sourceProviderId, ...others) => handleApiResponse(
