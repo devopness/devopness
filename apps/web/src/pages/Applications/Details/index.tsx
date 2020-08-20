@@ -104,10 +104,10 @@ const ApplicationDetails = () => {
   }, [openedApplication])
 
   useEffect(() => {
+    resetOpenedApplication()
     fetchApplication(applicationId)
 
     return () => {
-      resetOpenedApplication()
       setApplicationDetail([])
     }
   }, [])

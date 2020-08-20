@@ -39,6 +39,7 @@ const LinkServersTable = () => {
     openedEnvironment,
     fetchEnvironmentsByProjectId,
     fetchEnvironmentsById,
+    resetEnvironmentData,
     linkServers
   } = useEnvironments()
 
@@ -241,7 +242,11 @@ const LinkServersTable = () => {
 
   useMemo(() => {
     handleTableServers(openedProject.servers, openedEnvironment.data, environments.data)
-  }, [openedProject.servers, openedEnvironment.data, environments.data])
+  }, [
+    openedProject.servers,
+    openedEnvironment.data,
+    environments.data
+  ])
 
   useEffect(() => {
     if (environments.success) {
@@ -253,8 +258,8 @@ const LinkServersTable = () => {
   }, [environments.error, environments.success])
 
   useEffect(() => {
+    resetEnvironmentData()
     const environmentId = Number(getParameter('/environments/[0-9]+'))
-
     fetchEnvironmentsById(environmentId)
     fetchEnvironmentsByProjectId()
   }, [])

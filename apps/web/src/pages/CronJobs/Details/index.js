@@ -51,10 +51,10 @@ const CronJobDetails = () => {
   }, [openedCronJob.data])
 
   useEffect(() => {
+    resetCronJobData()
     fetchCronJobsById(cronJobId)
 
     return () => {
-      resetCronJobData()
       setCronJobDetail([])
     }
   }, [])
