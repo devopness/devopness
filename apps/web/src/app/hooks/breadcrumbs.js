@@ -142,7 +142,7 @@ const breadCrumbs = () => {
                 })
                 if (location.pathname.includes('deployments')) {
                   breadCrumbsList.push({
-                    label: 'Last deployments',
+                    label: 'Deployments',
                     link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/`,
                   })
                   if (location.pathname.match('/deployments/[0-9]*/')) {

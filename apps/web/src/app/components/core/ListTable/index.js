@@ -119,33 +119,26 @@ const ListTable = ({
       }
 
       return (
-        <React.Fragment {...rowProps} key={`fragment${index}`}>
-          <BodyRow
-            key={`bodyrow${index}`}
-            disabledRow={(index + 1) > disabledRowAfter}
-          >
+        <React.Fragment key={rowProps.key}>
+          <BodyRow key={index} disabledRow={(index + 1) > disabledRowAfter}>
             {
-              row.cells.map((cell, indexTd) => (<>
-                <td key={`td${indexTd}`} {...cell.getCellProps()}>
-                  <CellWrapper lastCell={row.cells.length === (indexTd + 1)} >
-                    <CellValue>
-                      {
-                        handleCellData(cell.render('Cell'))
-                      }
-                    </CellValue>
-                  </CellWrapper>
-                </td>
-              </>))
+              row.cells.map((cell, indexTd) => (<td key={indexTd} {...cell.getCellProps()}>
+                <CellWrapper key={`cell-wrapper-${indexTd}`} lastCell={row.cells.length === (indexTd + 1)} >
+                  <CellValue key={`cell-value-${indexTd}`} >
+                    { handleCellData(cell.render('Cell')) }
+                  </CellValue>
+                </CellWrapper>
+              </td>))
             }
           </BodyRow>
           {
             row.isExpanded ? (
-              <BodyRow key={`bodyrowlog${index}`}>
-                <td colSpan={visibleColumns.length}>
+              <BodyRow key={`${rowProps.key}-expanded-${index}`}>
+                <td colSpan={visibleColumns.length} key={`${rowProps.key}-log-${index}`}>
                   {renderRowSubComponent({ row })}
                 </td>
               </BodyRow>
-            ) : null
+            ) : <></>
           }
         </React.Fragment>
       )
@@ -167,21 +160,13 @@ const ListTable = ({
         formsListTable={formsListTable}
       >
         <thead>
-          {
-            headerGroups.map(headerGroup => (
-              <tr {...headerGroup.getHeaderGroupProps()}>
-                {
-                  headerGroup.headers.map((column, index) => (
-                    <th {...column.getHeaderProps()}>
-                      {
-                        handleHeader(column, (index === columns.length - 1))
-                      }
-                    </th>
-                  ))
-                }
-              </tr>
-            ))
-          }
+          {headerGroups.map(headerGroup => (
+            <tr {...headerGroup.getHeaderGroupProps()}>
+              {headerGroup.headers.map((column, index) => (
+                <th {...column.getHeaderProps()}>{ handleHeader(column, (index === columns.length - 1))}</th>
+              ))}
+            </tr>
+          ))}
         </thead>
 
         <tbody {...getTableBodyProps()}>

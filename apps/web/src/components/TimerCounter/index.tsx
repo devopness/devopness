@@ -6,7 +6,7 @@ import Tooltip from '../../app/components/core/Tooltip'
 import { Container } from './styled'
 
 interface CounterProps {
-  timerStartDate: string;
+  timerStartDate?: string;
   timerFinalDate?: string;
   resetTimer?: boolean;
   stopTimer?: boolean;

@@ -474,23 +474,8 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/applications/[0-9]+/deployments/$',
       menu: {
-        titles: ['View all'],
+        titles: ['View All'],
         buttons: [
-          {
-            buttonType: 'borderless',
-            label: 'Edit App',
-            color: getColor('black'),
-            icon: 'config',
-            type: 'dropdown',
-            list: [{
-              label: 'General Settings',
-              onClick: () => navigate('edit/')
-            },
-            {
-              label: 'Deploy Settings',
-              onClick: () => navigate('deploy-settings/')
-            }]
-          },
           {
             type: 'dialog',
             label: 'Deploy',

@@ -6,7 +6,7 @@ export default {
     devopnessApi.projects.deployments.listProjectDeployments(projectId),
     ...others
   ),
-  fetchDeploymentsByAppId: (applicationId: number, ...others: any) => handleApiResponse(
+  fetchDeploymentsByAppId: (applicationId: number, ...others: any): SdkModels.Deployment[] => handleApiResponse(
     devopnessApi.applications.listApplicationDeployments(applicationId),
     ...others
   ),
