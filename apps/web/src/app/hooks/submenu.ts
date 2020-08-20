@@ -1,37 +1,76 @@
 import { useState, useMemo } from 'react'
 import { navigate } from '@reach/router'
 
-import { useRoutes } from 'app/redux/routes'
-import { useUI } from 'app/redux/ui'
-import { getColor } from 'app/helpers/theme'
+import { useRoutes } from '../../app/redux/routes'
+import { useUI } from '../../app/redux/ui'
+import { getColor } from '../../app/helpers/theme'
 
-import { useProviders } from 'app/redux/providers'
-import { useApplications } from 'app/redux/applications'
+import { useProviders } from '../../app/redux/providers'
+import { useApplications } from '../../app/redux/applications'
+
+interface ButtonProps {
+  label?: string;
+  icon?: string;
+  onClick?: Function;
+  color?: string;
+  backgroundColor?: string;
+  borderColor?: string;
+  buttonType?: string;
+  notAppear?: boolean;
+}
+
+interface ButtonsProps extends ButtonProps {
+  type: string;
+  list?: ButtonProps[];
+}
+
+interface MenuProps {
+  titles?: string[];
+  buttons?: ButtonsProps[];
+  module?: string;
+  label?: string;
+}
+
+interface SubMenuProps {
+  regex: string;
+  menu: MenuProps;
+}
 
 export const useSubmenu = () => {
-  const [subMenu, setSubMenu] = useState({})
+  const [subMenu, setSubMenu] = useState<MenuProps>()
 
   const { routes } = useRoutes()
   const { providers } = useProviders()
   const { openedApplication } = useApplications()
 
-  const handleLinkProvider = providerName => {
+  const location = window.location.href
+
+  const handleLinkProvider = (providerName: string): void => {
     const selectedLinkProvider = providers.links[providerName]
 
     selectedLinkProvider && window.location.replace(selectedLinkProvider)
   }
 
-  const {
-    setAppDeployDialog,
-    setDeleteDialog
-  } = useUI()
+  const getCurrentSubmenu = (): MenuProps => {
+    let currentMenu = privateRoutes[0].menu
 
-  const privateRoutes = [
+    privateRoutes.map(route => {
+      if (location.match(route.regex)) {
+        currentMenu = route.menu
+      }
+    })
+
+    return currentMenu
+  }
+
+  const { setAppDeployDialog, setDeleteDialog } = useUI()
+
+  const privateRoutes: SubMenuProps[] = [
     {
       regex: '/$',
       menu: {
         titles: [`Devopness`],
-        buttons: []
+        buttons: [],
       },
     },
     {
@@ -41,26 +80,13 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'ADD SOURCE PROVIDER',
-            onClick: () => navigate(''),
             backgroundColor: getColor('provider'),
             borderColor: getColor('provider'),
             type: 'dropdown',
             list: [
-              {
-                label: 'Bitbucket',
-                icon: 'bitbucket',
-                onClick: () => handleLinkProvider('bitbucket')
-              },
-              {
-                label: 'GitLab',
-                icon: 'gitlab',
-                onClick: () => handleLinkProvider('gitlab')
-              },
-              {
-                label: 'GitHub',
-                icon: 'github',
-                onClick: () => handleLinkProvider('github')
-              }
+              { label: 'Bitbucket', icon: 'bitbucket', onClick: () => handleLinkProvider('bitbucket') },
+              { label: 'GitLab', icon: 'gitlab', onClick: () => handleLinkProvider('gitlab') },
+              { label: 'GitHub', icon: 'github', onClick: () => handleLinkProvider('github') }
             ]
           }
         ]
@@ -115,8 +141,8 @@ export const useSubmenu = () => {
             icon: 'edit',
             label: 'EDIT',
             buttonType: 'outlinedAuxiliary',
-            type: 'button',
-            onClick: () => navigate('edit/'),
+            type: 'link',
+            onClick: () => navigate(`${location}edit/`),
           }
         ]
       },
@@ -137,8 +163,8 @@ export const useSubmenu = () => {
             label: 'ADD ENVIRONMENT',
             backgroundColor: getColor('environment'),
             borderColor: getColor('environment'),
-            type: 'button',
-            onClick: () => navigate('add/'),
+            type: 'link',
+            onClick: () => navigate(`${location}add/`),
           }
         ]
       }
@@ -175,13 +201,13 @@ export const useSubmenu = () => {
             icon: 'edit',
             label: 'EDIT',
             buttonType: 'outlinedAuxiliary',
-            type: 'button',
-            onClick: () => navigate('edit/'),
+            type: 'link',
+            onClick: () => navigate(`${location}edit/`),
           },
           {
             label: 'LINK SERVERS',
-            type: 'button',
-            onClick: () => navigate('link-servers/'),
+            type: 'link',
+            onClick: () => navigate(`${location}link-servers/`),
           },
         ],
         module: 'environments',
@@ -204,8 +230,8 @@ export const useSubmenu = () => {
             label: 'Add Server',
             backgroundColor: getColor('server'),
             borderColor: getColor('server'),
-            type: 'button',
-            onClick: () => navigate('add/'),
+            type: 'link',
+            onClick: () => navigate(`${location}add/`),
           }
         ]
       },
@@ -213,9 +239,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/servers/add/$',
       menu: {
-        titles: [
-          'Server Setup'
-        ],
+        titles: ['Server Setup'],
         buttons: []
       },
     },
@@ -246,8 +270,8 @@ export const useSubmenu = () => {
             label: 'ADD CRON JOB',
             backgroundColor: getColor('cronJob'),
             borderColor: getColor('cronJob'),
-            type: 'button',
-            onClick: () => navigate('add/'),
+            type: 'link',
+            onClick: () => navigate(`${location}add/`),
           }
         ]
       },
@@ -274,8 +298,8 @@ export const useSubmenu = () => {
           },
           {
             label: 'SERVERS',
-            type: 'button',
-            onClick: () => navigate('sync/'),
+            type: 'link',
+            onClick: () => navigate(`${location}sync/`),
           }
         ],
         module: 'cronjobs'
@@ -290,8 +314,8 @@ export const useSubmenu = () => {
             label: 'ADD DAEMON',
             backgroundColor: getColor('daemon'),
             borderColor: getColor('daemon'),
-            type: 'button',
-            onClick: () => navigate('add/'),
+            type: 'link',
+            onClick: () => navigate(`${location}add/`),
           }
         ]
       }
@@ -318,8 +342,8 @@ export const useSubmenu = () => {
           },
           {
             label: 'SERVERS',
-            type: 'button',
-            onClick: () => navigate('sync/'),
+            type: 'link',
+            onClick: () => navigate(`${location}sync/`),
           },
         ],
         module: 'daemons',
@@ -335,8 +359,8 @@ export const useSubmenu = () => {
             label: 'ADD NETWORK RULE',
             backgroundColor: getColor('network'),
             borderColor: getColor('network'),
-            type: 'button',
-            onClick: () => navigate('add/'),
+            type: 'link',
+            onClick: () => navigate(`${location}add/`),
           }
         ]
       }
@@ -363,8 +387,8 @@ export const useSubmenu = () => {
           },
           {
             label: 'SERVERS',
-            type: 'button',
-            onClick: () => navigate('sync/'),
+            type: 'link',
+            onClick: () => navigate(`${location}sync/`),
           },
         ],
         module: 'network',
@@ -380,8 +404,8 @@ export const useSubmenu = () => {
             label: 'ADD SSH Key',
             backgroundColor: getColor('sshKey'),
             borderColor: getColor('sshKey'),
-            type: 'button',
-            onClick: () => navigate('add/'),
+            type: 'link',
+            onClick: () => navigate(`${location}add/`),
           }
         ]
       }
@@ -408,8 +432,8 @@ export const useSubmenu = () => {
           },
           {
             label: 'SERVERS',
-            type: 'button',
-            onClick: () => navigate('sync/'),
+            type: 'link',
+            onClick: () => navigate(`${location}sync/`),
           },
         ],
         module: 'sshkeys',
@@ -421,9 +445,9 @@ export const useSubmenu = () => {
       menu: {
         titles: ['View all'],
         buttons: [{
-          type: 'button',
           label: 'ADD APPLICATION',
-          onClick: () => navigate('add/')
+          type: 'link',
+          onClick: () => navigate(`${location}add/`)
         }]
       }
     },
@@ -440,31 +464,34 @@ export const useSubmenu = () => {
         titles: ['View details'],
         buttons: [
           {
-            color: '#9198A5',
+            color: getColor('gray50'),
             label: 'SETTINGS',
             buttonType: 'outlinedAuxiliary',
             type: 'dropdown',
             list: [
               { label: 'Pipeline', onClick: () => {} },
-              { label: 'Variables', onClick: () => navigate('variables/') },
+              { label: 'Variables', onClick: () => navigate(`${location}variables/`) },
               { label: 'Remove', onClick: () => setDeleteDialog(true) },
             ],
           },
           {
-            onClick: () => navigate('ssl/'),
             icon: 'lock',
             label: 'SSL',
             buttonType: 'outlinedAuxiliary',
-            notAppear: openedApplication?.type !== 'web'
+            notAppear: openedApplication?.type !== 'web',
+            type: 'link',
+            onClick: () => navigate(`${location}ssl/`),
           },
           {
-            onClick: () => navigate('deployments/'),
             label: 'DEPLOYMENTS',
             buttonType: 'outlinedSecondary',
+            type: 'link',
+            onClick: () => navigate(`${location}deployments/`),
           },
           {
-            onClick: () => { setAppDeployDialog(true) },
-            label: 'DEPLOY'
+            label: 'DEPLOY',
+            type: 'dialog',
+            onClick: () => setAppDeployDialog(true)
           },
         ],
         module: 'applications',
@@ -477,9 +504,20 @@ export const useSubmenu = () => {
         titles: ['View All'],
         buttons: [
           {
-            type: 'dialog',
+            buttonType: 'borderless',
+            label: 'Edit App',
+            color: getColor('black'),
+            icon: 'config',
+            type: 'dropdown',
+            list: [
+              { label: 'General Settings', onClick: () => navigate(`${location}edit/`) },
+              { label: 'Deploy Settings', onClick: () => navigate(`${location}deploy-ettings/`) }
+            ]
+          },
+          {
             label: 'Deploy',
-            onClick: () => { setAppDeployDialog(true) },
+            type: 'dialog',
+            onClick: () => setAppDeployDialog(true),
           }
         ]
       }
@@ -496,9 +534,9 @@ export const useSubmenu = () => {
       menu: {
         titles: ['View all'],
         buttons: [{
-          type: 'button',
           label: 'ADD VARIABLES',
-          onClick: () => navigate('add/')
+          type: 'link',
+          onClick: () => navigate(`${location}add/`)
         }]
       }
     },
@@ -531,20 +569,6 @@ export const useSubmenu = () => {
       }
     },
   ]
-
-  const location = window.location.href
-
-  const getCurrentSubmenu = () => {
-    let currentMenu = privateRoutes[0].menu
-
-    privateRoutes.map(route => {
-      if (location.match(route.regex)) {
-        currentMenu = route.menu
-      }
-    })
-
-    return currentMenu
-  }
 
   useMemo(() => {
     setSubMenu(getCurrentSubmenu())
