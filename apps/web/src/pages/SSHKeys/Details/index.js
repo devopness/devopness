@@ -6,9 +6,13 @@ import ViewDetails from '../../../components/ViewDetails'
 
 const SSHKeyss = (props) => {
   const [sshKeys, setSSHKeys] = useState([])
-  const { sshKeyId } = useParams()
 
-  const { fetchSSHKeysById, openedSSHKey } = useSSHKeys()
+  const { sshKeyId } = useParams()
+  const {
+    fetchSSHKeysById,
+    openedSSHKey,
+    resetSSHKeysData
+  } = useSSHKeys()
 
   const formatDetailsToComponent = (sshKey) => {
     const detailsToComponent = [
@@ -41,6 +45,7 @@ const SSHKeyss = (props) => {
   }, [openedSSHKey.data])
 
   useEffect(() => {
+    resetSSHKeysData()
     fetchSSHKeysById(sshKeyId)
 
     return () => {

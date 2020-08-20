@@ -8,7 +8,7 @@ const Server = () => {
   const [serverData, setServerData] = useState([])
   const { serverId } = useParams()
 
-  const { openedServer, fetchServerById } = useServers()
+  const { openedServer, fetchServerById, resetOpenedServer } = useServers()
 
   const formatDetailsToComponent = (server) => {
     const detailsToComponent = [
@@ -44,6 +44,7 @@ const Server = () => {
   }, [openedServer.id])
 
   useEffect(() => {
+    resetOpenedServer()
     fetchServerById(serverId)
 
     return () => {

@@ -14,23 +14,37 @@ import useLocation from 'app/hooks/useLocation'
 
 const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
+
   const { location } = useLocation()
   const { openedProject, imageCache } = useProjects()
+  const { openedEnvironment } = useEnvironments()
+  const { openedServer } = useServers()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
-  const { openedEnvironment } = useEnvironments()
   const { openedCronJob } = useCronJobs()
   const { openedSSHKey } = useSSHKeys()
   const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
   const { openedProvider } = useProviders()
-  const { openedServer } = useServers()
 
   const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
       const breadCrumbsList = []
+
+      const moduleData = {
+        project: openedProject,
+        deployment: openedDeployment.data,
+        environment: openedEnvironment.data,
+        cronjob: openedCronJob.data,
+        sshkey: openedSSHKey.data,
+        daemons: openedDaemons.data,
+        networkrule: openedNetworkRule.data,
+        provider: openedProvider.data,
+        application: openedApplication,
+        server: openedServer,
+      }
 
       if (location.pathname === '/404/') {
         breadCrumbsList.push({
@@ -59,11 +73,11 @@ const breadCrumbs = () => {
           })
 
           if (location.pathname.match('source-providers/[0-9]+/')) {
-            if (openedProvider.data) {
-              const { provider, id } = openedProvider.data
+            const { provider } = moduleData
+            if (provider) {
               breadCrumbsList.push({
-                label: provider,
-                link: `/profile/source-providers/${id}/`,
+                label: provider.name,
+                link: `/profile/source-providers/${provider.id}/`,
               })
             }
           }
@@ -83,38 +97,40 @@ const breadCrumbs = () => {
           })
         }
 
-        if (openedProject?.id) {
-          if (openedProject?.name && location.pathname.match('projects/[0-9]+/')) {
+        const { project } = moduleData
+        if (project) {
+          if (project.id && project.name && location.pathname.match('projects/[0-9]+/')) {
             breadCrumbsList.push({
-              label: openedProject?.name,
-              imagePath: checkImageCache(openedProject),
-              link: `/projects/${openedProject.id}/`,
+              label: project.name,
+              imagePath: checkImageCache(project),
+              link: `/projects/${project.id}/`,
             })
 
-            if (location.pathname.match('projects/[0-9]+/edit')) {
+            if (location.pathname.match('projects/[0-9]+/edit/')) {
               breadCrumbsList.push({
                 label: 'Edit',
                 link: '',
               })
             }
 
-            if (location.pathname.includes('/servers/')) {
+            if (location.pathname.includes('servers')) {
               breadCrumbsList.push({
                 label: 'Servers',
-                link: `/projects/${openedProject.id}/servers/`,
+                link: `/projects/${project.id}/servers/`,
                 icon: 'server'
               })
               if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
                   label: 'New Server',
-                  link: `/projects/${openedProject.id}/servers/add`,
+                  link: `/projects/${project.id}/servers/add/`,
                 })
               }
               if (location.pathname.match('servers/[0-9]+/')) {
-                if (openedServer.id) {
-                  const { hostname } = openedServer
+                const { server } = moduleData
+
+                if (server) {
                   breadCrumbsList.push({
-                    label: hostname,
+                    label: server.hostname,
                     link: '',
                   })
                 }
@@ -124,66 +140,70 @@ const breadCrumbs = () => {
             if (location.pathname.includes('applications')) {
               breadCrumbsList.push({
                 label: 'Applications',
-                link: `/projects/${openedProject.id}/applications/`,
+                link: `/projects/${project.id}/applications/`,
                 icon: 'devices'
               })
 
               if (location.pathname.includes('/add')) {
                 breadCrumbsList.push({
                   label: `Add`,
-                  link: `/projects/${openedProject.id}/applications/add/`,
+                  link: `/projects/${project.id}/applications/add/`,
                 })
               }
-
-              if (location.pathname.match('/applications/[0-9]*/') && openedApplication?.name) {
-                breadCrumbsList.push({
-                  label: `${openedApplication?.name}`,
-                  link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/`,
-                })
-                if (location.pathname.includes('deployments')) {
+              const { application, deployment } = moduleData
+              if (application) {
+                if (location.pathname.match('/applications/[0-9]*/') && application.name) {
                   breadCrumbsList.push({
-                    label: 'Deployments',
-                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/`,
+                    label: `${application.name}`,
+                    link: `/projects/${project.id}/applications/${application.id}/`,
                   })
-                  if (location.pathname.match('/deployments/[0-9]*/')) {
-                    if (openedDeployment?.data?.commit?.repository) {
+                  if (location.pathname.includes('deployments')) {
+                    breadCrumbsList.push({
+                      label: 'Deployments',
+                      link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/`,
+                    })
+                    if (location.pathname.match('/deployments/[0-9]*/')) {
+                      if (deployment) {
+                        if (deployment.commit?.repository) {
+                          breadCrumbsList.push({
+                            label: `${deployment.commit?.repository}`,
+                            link: `/projects/${project.id}/applications/${application.id}/deployments/${deployment.id}/`,
+                          })
+                        }
+                      }
+                    }
+                  }
+                  if (location.pathname.includes('variables')) {
+                    breadCrumbsList.push({
+                      label: 'Variables',
+                      link: `/projects/${project.id}/applications/${application.id}/variables/`,
+                    })
+
+                    if (location.pathname.includes('/add')) {
                       breadCrumbsList.push({
-                        label: `${openedDeployment?.data?.commit?.repository}`,
-                        link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/${openedDeployment?.data?.id}/`,
+                        label: `Add`,
+                        link: `/projects/${project.id}/applications/${application.id}/variables/add/`,
                       })
                     }
                   }
-                }
-                if (location.pathname.includes('variables')) {
-                  breadCrumbsList.push({
-                    label: 'Variables',
-                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`,
-                  })
-
-                  if (location.pathname.includes('/add')) {
+                  if (location.pathname.includes('ssl')) {
                     breadCrumbsList.push({
-                      label: `Add`,
-                      link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/add/`,
+                      label: 'SSL',
+                      link: `/projects/${project.id}/applications/${application.id}/ssl/`,
                     })
                   }
-                }
-                if (location.pathname.includes('ssl')) {
-                  breadCrumbsList.push({
-                    label: 'SSL',
-                    link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/ssl/`,
-                  })
-                }
-                if (location.pathname.match('/applications/[0-9]*/edit')) {
-                  breadCrumbsList.push({
-                    label: 'General Settings',
-                    link: '',
-                  })
-                }
-                if (location.pathname.match('/applications/[0-9]*/deploy-settings')) {
-                  breadCrumbsList.push({
-                    label: 'Deploy Settings',
-                    link: '',
-                  })
+                  if (location.pathname.match('/applications/[0-9]*/edit')) {
+                    breadCrumbsList.push({
+                      label: 'General Settings',
+                      link: '',
+                    })
+                  }
+                  if (location.pathname.match('/applications/[0-9]*/deploy-settings')) {
+                    breadCrumbsList.push({
+                      label: 'Deploy Settings',
+                      link: '',
+                    })
+                  }
                 }
               }
             }
@@ -191,7 +211,7 @@ const breadCrumbs = () => {
             if (location.pathname.includes('cronjobs')) {
               breadCrumbsList.push({
                 label: 'Cron Jobs',
-                link: `/projects/${openedProject.id}/cronjobs/`,
+                link: `/projects/${project.id}/cronjobs/`,
                 icon: 'alarmOn'
               })
 
@@ -202,12 +222,12 @@ const breadCrumbs = () => {
                 })
               }
 
-              if (location.pathname.match('cronjobs/[0-9]+/')) {
-                if (openedCronJob.data) {
-                  const { name } = openedCronJob.data
+              const { cronjob } = moduleData
+              if (cronjob) {
+                if (location.pathname.match('cronjobs/[0-9]+/')) {
                   breadCrumbsList.push({
-                    label: name,
-                    link: `/projects/${openedProject.id}/cronjobs/`,
+                    label: cronjob.name,
+                    link: `/projects/${project.id}/cronjobs/`,
                   })
                 }
               }
@@ -216,7 +236,7 @@ const breadCrumbs = () => {
             if (location.pathname.includes('daemons')) {
               breadCrumbsList.push({
                 label: 'Daemons',
-                link: `/projects/${openedProject.id}/daemons/`,
+                link: `/projects/${project.id}/daemons/`,
                 icon: 'eye2Line'
               })
               if (location.pathname.includes('add')) {
@@ -226,10 +246,10 @@ const breadCrumbs = () => {
                 })
               }
               if (location.pathname.match('daemons/[0-9]+/')) {
-                if (openedDaemons.data) {
-                  const { name } = openedDaemons.data
+                const { daemons } = moduleData
+                if (daemons) {
                   breadCrumbsList.push({
-                    label: name,
+                    label: daemons.name,
                     link: '',
                   })
                 }
@@ -239,21 +259,21 @@ const breadCrumbs = () => {
             if (location.pathname.includes('ssh-keys')) {
               breadCrumbsList.push({
                 label: 'SSH Keys',
-                link: `/projects/${openedProject.id}/ssh-keys/`,
+                link: `/projects/${project.id}/ssh-keys/`,
                 icon: 'key'
               })
               if (location.pathname.includes('add')) {
                 breadCrumbsList.push({
                   label: 'New SSH Keys',
-                  link: `/projects/${openedProject.id}/ssh-keys/add/`,
+                  link: `/projects/${project.id}/ssh-keys/add/`,
                 })
               }
               if (location.pathname.match('ssh-keys/[0-9]+/')) {
-                if (openedSSHKey.data) {
-                  const { name, id } = openedSSHKey.data
+                const { sshkey } = moduleData
+                if (sshkey) {
                   breadCrumbsList.push({
-                    label: name,
-                    link: `/projects/${openedProject.id}/ssh-keys/${id}/`,
+                    label: sshkey.name,
+                    link: `/projects/${project.id}/ssh-keys/${sshkey.id}/`,
                   })
                 }
               }
@@ -262,7 +282,7 @@ const breadCrumbs = () => {
             if (location.pathname.includes('network')) {
               breadCrumbsList.push({
                 label: 'Network rules',
-                link: `/projects/${openedProject.id}/network/`,
+                link: `/projects/${project.id}/network/`,
                 icon: 'security'
               })
               if (location.pathname.includes('add')) {
@@ -272,11 +292,11 @@ const breadCrumbs = () => {
                 })
               }
               if (location.pathname.match('network/[0-9]+/')) {
-                if (openedNetworkRule.data) {
-                  const { name, id } = openedNetworkRule.data
+                const { networkrule } = moduleData
+                if (networkrule) {
                   breadCrumbsList.push({
-                    label: name,
-                    link: `/projects/${openedProject.id}/network/${id}/`,
+                    label: networkrule.name,
+                    link: `/projects/${project.id}/network/${networkrule.id}/`,
                   })
                 }
               }
@@ -285,7 +305,7 @@ const breadCrumbs = () => {
             if (location.pathname.includes('environments')) {
               breadCrumbsList.push({
                 label: 'Environments',
-                link: `/projects/${openedProject?.id}/environments/`,
+                link: `/projects/${project.id}/environments/`,
                 icon: 'cubes'
               })
               if (location.pathname.includes('add')) {
@@ -295,11 +315,11 @@ const breadCrumbs = () => {
                 })
               }
               if (location.pathname.match('environments/[0-9]+/')) {
-                if (openedEnvironment.data) {
-                  const { id, name } = openedEnvironment.data
+                const { environment } = moduleData
+                if (environment) {
                   breadCrumbsList.push({
-                    label: name,
-                    link: `/projects/${openedProject.id}/environments/${id}/`,
+                    label: environment.name,
+                    link: `/projects/${project.id}/environments/${environment.id}/`,
                   })
                 }
                 if (location.pathname.includes('edit')) {
@@ -320,7 +340,7 @@ const breadCrumbs = () => {
             if (location.pathname.includes('services')) {
               breadCrumbsList.push({
                 label: 'Services',
-                link: `/projects/${openedProject.id}/services/`,
+                link: `/projects/${project.id}/services/`,
                 icon: 'gearWideConnected'
               })
               if (location.pathname.includes('new')) {
@@ -336,14 +356,12 @@ const breadCrumbs = () => {
 
       setPathList(breadCrumbsList)
     }, 200)
-
     return () => {
       clearTimeout(debouncer)
     }
   }, [
     location.pathname,
     openedProject.name,
-    openedApplication,
     openedDeployment.data,
     openedEnvironment.data,
     openedCronJob.data,
@@ -351,6 +369,7 @@ const breadCrumbs = () => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
+    openedApplication,
     openedServer
   ])
 

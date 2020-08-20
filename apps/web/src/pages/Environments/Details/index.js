@@ -8,7 +8,7 @@ const EnvironmentDetails = (props) => {
   const [environmentDetail, setEnvironmentDetail] = useState([])
   const { environmentId } = useParams()
 
-  const { openedEnvironment, fetchEnvironmentsById } = useEnvironments()
+  const { openedEnvironment, fetchEnvironmentsById, resetEnvironmentData } = useEnvironments()
 
   const formatDetailsToComponent = (environment) => {
     const detailsToComponent = [
@@ -42,6 +42,7 @@ const EnvironmentDetails = (props) => {
   }, [openedEnvironment.data])
 
   useEffect(() => {
+    resetEnvironmentData()
     fetchEnvironmentsById(environmentId)
 
     return () => {
