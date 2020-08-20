@@ -75,7 +75,7 @@ const ApplicationDetails = () => {
         category: 'Deployment',
         items: [
           { label: 'Entrypoint / Startup command', value: application.entrypoint, type: 'text' },
-          { label: 'Public listening address', value: application.listening_address, type: 'text' },
+          { label: 'Private listening address', value: application.listening_address, type: 'text' },
           { label: 'Push to deploy', value: application.push_to_deploy, type: 'bool' },
           { label: 'Default branch', value: application.default_branch, type: 'text' },
           { label: 'Deployments to keep', value: application.deployments_keep, type: 'text' },

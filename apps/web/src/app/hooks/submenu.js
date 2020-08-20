@@ -459,7 +459,7 @@ export const useSubmenu = () => {
           },
           {
             onClick: () => navigate('deployments/'),
-            label: 'LAST DEPLOYMENTS',
+            label: 'DEPLOYMENTS',
             buttonType: 'outlinedSecondary',
           },
           {
