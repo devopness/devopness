@@ -1,0 +1,207 @@
+import React, { useEffect, useState } from 'react'
+import { navigate } from '@reach/router'
+import moment from 'moment'
+import { SdkModels } from '@devopness/sdk-js'
+
+import empty_applications from 'assets/images/applications_module.svg'
+
+import Button from '../../../../components/Buttons'
+import ListTable from '../../../../app/components/core/ListTable'
+import Tooltip from '../../../../app/components/core/Tooltip'
+import TimerCounter from '../../../../components/TimerCounter'
+
+import { useDeployments } from '../../../../app/redux/deployments'
+
+import iconLoader from '../../../../app/helpers/iconLoader'
+import { getColor } from '../../../../app/helpers/theme'
+
+import {
+  ActionsContainer,
+  StatusContent,
+  IconContent,
+  Link
+} from './styled'
+
+const Summary = () => {
+  const [loadData, setLoadData] = useState(false)
+  const [tableData, setTableData] = useState<SdkModels.Deployment[]>([])
+
+  const {
+    appDeployments,
+    fetchDeploymentsByAppId,
+    resetDeploymentsSuccess,
+    resetAppDeployments
+  } = useDeployments()
+
+  const { success, error } = appDeployments
+
+  const getStatusColor = (statusName: string) => {
+    const statusList = [
+      { icon: 'success', status: 'completed', label: 'Success', color: 'success' },
+      { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
+      { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
+      { icon: 'timeroff', status: 'in-progress', label: 'In progress', color: 'progress50' }
+    ]
+
+    const [statusObject] = statusList.filter(({ status }) => (status === statusName))
+
+    return statusObject
+  }
+
+  const handleFormatData = (date: string) => moment(date).format('DD MMM YYYY, HH:mm a')
+
+  const handleTableData = () => {
+    const deploymentList: SdkModels.Deployment[] = appDeployments.data
+
+    const sortsAndInvertsTheList = deploymentList
+      .sort((a, b) => {
+        if (a.updated_at && b.updated_at) {
+          return new Date(a.updated_at).getTime() - new Date(b.updated_at).getTime()
+        }
+        return 0
+      })
+
+    sortsAndInvertsTheList.reverse()
+
+    const tableListData = deploymentList.map((deploy) => {
+      const branchCommit = `${deploy.commit?.branch} (${deploy.commit?.hash?.slice(deploy.commit?.hash?.length - 7)})`
+      return { ...deploy, branchCommit }
+    })
+
+
+    setTableData(tableListData)
+  }
+
+  const counterComponent = (data: any) => {
+    const deploy: SdkModels.Deployment = data.row.original
+    const {
+      id,
+      started_at,
+      completed_at,
+      status
+    } = deploy
+
+    const resetTimer = status === 'failed' || status === 'pending'
+    const stopTimer = status === 'successful'
+
+    return (<>
+      <TimerCounter
+        key={id}
+        timerStartDate={started_at}
+        timerFinalDate={completed_at}
+        resetTimer={resetTimer}
+        stopTimer={stopTimer}
+      />
+    </>)
+  }
+
+  const handleStatusContent = (data: any) => {
+    const deploy: SdkModels.Deployment = data.row.original
+    if (deploy.status) {
+      const { icon, label, color } = getStatusColor(deploy.status)
+
+      return (<>
+        <StatusContent key={deploy.id}>
+          <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
+          <span>{label}</span>
+        </StatusContent>
+      </>)
+    }
+
+    return (<></>)
+  }
+
+  const columns = [
+    {
+      accessor: 'status',
+      Header: 'Status',
+      Cell: (data: any) => handleStatusContent(data)
+    },
+    {
+      accessor: 'created_at',
+      Header: 'Start Time',
+      Cell: (data: any) => {
+        const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user.name})`
+        return (<Tooltip
+          styles={null}
+          disabled={false}
+          simpleText={false}
+          title={createAtTooltip}
+          onlyWithEllipsisPoints
+        >{createAtTooltip}</Tooltip>)
+      }
+    },
+    {
+      accessor: 'duration',
+      Header: 'Duration',
+      Cell: (data: any) => counterComponent(data)
+    },
+    {
+      accessor: 'branchCommit',
+      Header: 'Branch',
+      Cell: (data: any) => {
+        return (
+          <Tooltip
+            key={data.row.id}
+            styles={null}
+            disabled={false}
+            simpleText={false}
+            onlyWithEllipsisPoints={false}
+            title={data.row.original.commit.message}
+          >
+            <Link href={data.row.original?.commit?.url} target='_blank'>
+              {data.value}
+            </Link>
+          </Tooltip>
+        )
+      }
+    },
+    {
+      accessor: 'action',
+      Header: '',
+      Cell: (data: any) => (<ActionsContainer key={data.row.id}>
+        <Button typeSize={'medium'} onClick={() => navigate(`${data.row.original?.id}/`)}>
+          LOGS
+        </Button>
+      </ActionsContainer>)
+    },
+  ]
+
+  useEffect(() => {
+    if (success) {
+      fetchDeploymentsByAppId()
+      resetDeploymentsSuccess()
+    }
+  }, [success, error])
+
+  useEffect(() => {
+    if (appDeployments.data) {
+      handleTableData()
+      setLoadData(false)
+    }
+  }, [appDeployments.data])
+
+  useEffect(() => {
+    fetchDeploymentsByAppId()
+    setLoadData(true)
+    return () => {
+      resetAppDeployments()
+    }
+  }, [])
+
+  return (
+    <>
+      <ListTable
+        columns={columns}
+        data={tableData || []}
+        buttons
+        loading={loadData}
+        color={getColor('applications')}
+        hoverColor={getColor('lightApplications')}
+        skeletonImage={empty_applications}
+      />
+    </>
+  )
+}
+
+export default Summary

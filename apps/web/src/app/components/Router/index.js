@@ -182,7 +182,7 @@ const Router = () => {
                       <ApplicationWrapper path='edit' components={ApplicationsOldRemove.Edit} />
 
                       <BaseWrapper path='deployments'>
-                        <ApplicationWrapper path='/' components={AppDeployments.Summary} />
+                        <ApplicationWrapper path='/' components={Deployments.Summary} />
                         <DeploymentWrapper path=':deployId' components={Deployments.ProcessDeploy} />
                         <Page404 default />
                       </BaseWrapper>
