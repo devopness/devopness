@@ -469,7 +469,7 @@ export const useSubmenu = () => {
             buttonType: 'outlinedAuxiliary',
             type: 'dropdown',
             list: [
-              { label: 'Pipeline', onClick: () => {} },
+              { label: 'Pipeline', onClick: () => navigate(`${location}pipeline/`) },
               { label: 'Variables', onClick: () => navigate(`${location}variables/`) },
               { label: 'Remove', onClick: () => setDeleteDialog(true) },
             ],
@@ -526,6 +526,24 @@ export const useSubmenu = () => {
       regex: '/projects/[0-9]+/applications/[0-9]+/deploy-settings/$',
       menu: {
         titles: ['Deployment Settings'],
+        buttons: []
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/$',
+      menu: {
+        titles: ['View all'],
+        buttons: [{
+          type: 'button',
+          label: 'ADD STEP',
+          onClick: () => navigate('add/')
+        }]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/add/$',
+      menu: {
+        titles: ['Setup'],
         buttons: []
       }
     },

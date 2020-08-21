@@ -186,6 +186,18 @@ const breadCrumbs = () => {
                       })
                     }
                   }
+                  if (location.pathname.includes('pipeline')) {
+                    breadCrumbsList.push({
+                      label: 'Pipeline',
+                      link: `/projects/${project.id}/applications/${application?.id}/pipeline/`,
+                    })
+                    if (location.pathname.includes('add')) {
+                      breadCrumbsList.push({
+                        label: `Add`,
+                        link: `/projects/${project.id}/applications/${application?.id}/pipeline/add/`,
+                      })
+                    }
+                  }
                   if (location.pathname.includes('ssl')) {
                     breadCrumbsList.push({
                       label: 'SSL',

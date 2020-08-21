@@ -21,7 +21,7 @@ interface ButtonProps {
 
   type?: string;
   disabled?: boolean;
-  onClick: Function;
+  onClick?: Function;
   children: any;
 }
 
@@ -47,7 +47,11 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
           borderColor: props.borderColor
         }}
         disabled={props.disabled}
-        onClick={(event) => props.onClick(event)}
+        onClick={(event) => {
+          if (props.onClick) {
+            props.onClick(event)
+          }
+        }}
       >
         { (props.loading || props.icon) && handleLoadingAndIcons() }
         { props.children }

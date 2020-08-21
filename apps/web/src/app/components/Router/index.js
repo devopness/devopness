@@ -36,6 +36,7 @@ import Applications from '../../../pages/Applications'
 import Deployments from '../../../pages/Applications/Deployments'
 import Variables from '../../../pages/Applications/Variables'
 import SSL from '../../../pages/Applications/SSL'
+import Pipeline from '../../../pages/Applications/Pipeline'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -187,10 +188,16 @@ const Router = () => {
                         <Page404 default />
                       </BaseWrapper>
 
+                      <BaseWrapper path='pipeline'>
+                        <ApplicationWrapper path='/' components={Pipeline.Summary} />
+                        <ApplicationWrapper path='add' components={Pipeline.New} />
+                      </BaseWrapper>
+
                       <BaseWrapper path='variables'>
                         <ApplicationWrapper path='/' components={Variables.Summary} />
                         <ApplicationWrapper path='add' components={Variables.New} />
                       </BaseWrapper>
+
                       <BaseWrapper path='ssl'>
                         <ApplicationWrapper path='/' components={SSL.New} />
                         <Page404 default />

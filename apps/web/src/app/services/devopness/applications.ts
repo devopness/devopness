@@ -30,4 +30,16 @@ export default {
     devopnessApi.static.listLanguageRuntimes(),
     ...others
   ),
+  listApplicationScripts: (applicationId: number, ...others: any) => handleApiResponse(
+    devopnessApi.applications.listApplicationScripts(applicationId),
+    ...others
+  ),
+  addScriptToApplication: (applicationId: number, applicationScriptCreate: SdkModels.ApplicationScriptCreate, ...others: any): SdkModels.ApplicationScriptCreate => handleApiResponse(
+    devopnessApi.applications.addScriptToApplication(applicationId, applicationScriptCreate),
+    ...others
+  ),
+  deleteScript: (scriptId: number, ...others: any): void => handleApiResponse(
+    devopnessApi.scripts.deleteScript(scriptId),
+    ...others
+  ),
 }
