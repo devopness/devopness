@@ -9,7 +9,7 @@ import {
   SmallWrapper,
 } from './styled'
 
-interface ButtonProps {
+interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   typeSize?: string;
   buttonType?: string;
   icon?: string;
@@ -18,10 +18,7 @@ interface ButtonProps {
   color?: string;
   backgroundColor?: string;
   borderColor?: string;
-
-  type?: string;
-  disabled?: boolean;
-  onClick?: Function;
+  type?: any;
   children: any;
 }
 
@@ -47,6 +44,7 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
           borderColor: props.borderColor
         }}
         disabled={props.disabled}
+        type={props.type}
         onClick={(event) => {
           if (props.onClick) {
             props.onClick(event)

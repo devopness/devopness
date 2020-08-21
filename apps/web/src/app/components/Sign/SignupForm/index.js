@@ -70,11 +70,7 @@ const SignupForm = () => {
             })}
           />
 
-          <Button
-            type='submit'
-          >
-            Sign Up
-          </Button>
+          <Button type='submit'>Sign Up</Button>
 
           <Text variant='span'>
             By signing up you're agreeing to the Devopness {termOfServices} & {privacyPolicy}.

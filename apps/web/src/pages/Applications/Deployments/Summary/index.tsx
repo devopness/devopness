@@ -160,7 +160,7 @@ const Summary = () => {
       accessor: 'action',
       Header: '',
       Cell: (data: any) => (<ActionsContainer key={data.row.id}>
-        <Button typeSize={'medium'} onClick={() => navigate(`${data.row.original?.id}/`)}>
+        <Button type='button' typeSize={'medium'} onClick={() => navigate(`${data.row.original?.id}/`)}>
           LOGS
         </Button>
       </ActionsContainer>)

@@ -180,35 +180,37 @@ const StepForm = ({
 
         {/* Button area */}
         <GridButtons>
+          <NextAndConfirmButton>
+            {
+              ((steps + 1) === steppersData.length || steppersData.length === 1)
+                ? <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
+                : <Button key='next' alingEnd type='button' onClick={(event) => handleNext(event)} disabled={disabledNext} >Next</Button>
+            }
+          </NextAndConfirmButton>
+          <CancelButton>
+            <Button
+              key='cancel'
+              type='button'
+              buttonType='outlinedSecondary'
+              onClick={(event) => handleCancel(event)}
+              disabled={submitting}
+            >Cancel</Button>
+          </CancelButton>
           <PreviousButtons>
             {
               (steps > 0) &&
               <Button
                 key='back'
+                type='button'
                 buttonType='outlinedAuxiliary'
                 icon='leftArrow'
-                onClick={handlePrev}
+                onClick={(event) => handlePrev(event)}
                 disabled={submitting}
               >
                 Previous
               </Button>
             }
           </PreviousButtons>
-          <CancelButton>
-            <Button
-              key='cancel'
-              buttonType='outlinedSecondary'
-              onClick={handleCancel}
-              disabled={submitting}
-            >Cancel</Button>
-          </CancelButton>
-          <NextAndConfirmButton>
-            {
-              ((steps + 1) === steppersData.length || steppersData.length === 1)
-                ? <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
-                : <Button key='next' alingEnd onClick={handleNext} disabled={disabledNext} >Next</Button>
-            }
-          </NextAndConfirmButton>
         </GridButtons>
       </form>
     </div>

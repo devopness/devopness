@@ -51,7 +51,7 @@ const NewVariable = () => {
     setSubmitting(true)
   }
 
-  const onCancel = (event: ChangeEvent<HTMLInputElement>): void => {
+  const onCancel = (event: any): void => {
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`)
   }
@@ -127,23 +127,12 @@ const NewVariable = () => {
           />
           <GridButtons>
             <CancelButton>
-              <Button
-                type='button'
-                disabled={submitting}
-                buttonType='outlinedSecondary'
-                onClick={(event: ChangeEvent<HTMLInputElement>) => onCancel(event)}
-              >
+              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
                 CANCEL
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button
-                onClick={() => {}}
-                type='submit'
-                loading={submitting}
-              >
-                CONFIRM
-              </Button>
+              <Button type='submit' loading={submitting}>CONFIRM</Button>
             </ConfirmButton>
           </GridButtons>
         </form>

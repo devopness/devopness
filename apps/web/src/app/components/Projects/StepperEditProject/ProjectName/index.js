@@ -125,15 +125,8 @@ const Form = (props) => {
           />
 
           <ActionButtons>
-            <Button
-              type='submit'
-              variant='outlined'
-              disabled={!changed}
-            >Save Name</Button>
-            <Button
-              type='button'
-              onClick={onBackToProject}
-            >Back to Project</Button>
+            <Button type='submit' variant='outlined' disabled={!changed}>Save Name</Button>
+            <Button type='button' onClick={(event) => onBackToProject(event)}>Back to Project</Button>
           </ActionButtons>
         </FormContainer>
       </FormDisplay>

@@ -106,7 +106,7 @@ const EditAppDeploymentForm = (props) => {
     setIsUpdatingApp(true)
   }
 
-  const onCancel = () => {
+  const onCancel = (event) => {
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
   }
@@ -256,15 +256,12 @@ const EditAppDeploymentForm = (props) => {
           />
 
           <ControlContainer>
-
-            <Button onClick={onCancel}>
+            <Button type='button' onClick={(event) => onCancel(event)}>
               CANCEL
             </Button>
-
             <Button type='submit' >
               CONFIRM
             </Button>
-
           </ControlContainer>
 
         </form>

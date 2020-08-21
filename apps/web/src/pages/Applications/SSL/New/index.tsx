@@ -21,7 +21,7 @@ import {
 
 import {
   GridButtons,
-  BackButton,
+  CancelButton,
   ConfirmButton,
 } from './styled'
 
@@ -89,7 +89,7 @@ const NewSSL: React.FC = (): JSX.Element => {
     addSSL(openedApplication.id, newCertificateSSL)
   }
 
-  const onCancel = (event: ChangeEvent<HTMLInputElement>): void => {
+  const onCancel = (event: any): void => {
     event.preventDefault()
     navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/`)
   }
@@ -137,7 +137,6 @@ const NewSSL: React.FC = (): JSX.Element => {
             type='text'
             inputref={register({ required: true })}
             defaultValue={openedApplicationData?.domain_name}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => event}
           />
           <Label
             key='issuer_label'
@@ -161,37 +160,13 @@ const NewSSL: React.FC = (): JSX.Element => {
           />
 
           <GridButtons>
-            <BackButton>
-              <Button
-                typeSize=''
-                backgroundColor=''
-                borderColor=''
-                icon=''
-                loading={false}
-                alingEnd={false}
-                color=''
-                type='button'
-                disabled={submitting}
-                buttonType='outlinedSecondary'
-                onClick={(event: ChangeEvent<HTMLInputElement>) => onCancel(event)}
-              >
+            <CancelButton>
+              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
                 CANCEL
               </Button>
-            </BackButton>
+            </CancelButton>
             <ConfirmButton>
-              <Button
-                typeSize=''
-                backgroundColor=''
-                borderColor=''
-                icon=''
-                alingEnd={false}
-                color=''
-                onClick={(event: ChangeEvent<HTMLInputElement>) => ''}
-                buttonType=''
-                type='submit'
-                disabled={submitting}
-                loading={submitting}
-              >
+              <Button type='submit' disabled={submitting} loading={submitting}>
                 CONFIRM
               </Button>
             </ConfirmButton>

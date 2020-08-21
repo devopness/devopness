@@ -33,18 +33,10 @@ const Form = ({ handleClose, onDelete, labelDelete }) => {
 
         />
 
-        <CancelButton
-          variant='outlined'
-          type='button'
-          onClick={handleClose}
-        >
+        <CancelButton variant='outlined' type='button' onClick={(event) => handleClose(event)}>
           Cancel
         </CancelButton>
-
-        <Button
-          type='submit'
-          disabled={!deletedTyped}
-        >
+        <Button type='submit' disabled={!deletedTyped}>
           Delete
         </Button>
       </FormBody>
