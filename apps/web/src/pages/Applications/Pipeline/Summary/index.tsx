@@ -25,7 +25,7 @@ interface Pipeline {
   updated_at?: string;
 }
 
-const Pipelines = () => {
+const Pipelines: React.FC = (): JSX.Element => {
   const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<Pipeline[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
