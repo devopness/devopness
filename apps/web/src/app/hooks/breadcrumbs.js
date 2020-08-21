@@ -68,8 +68,9 @@ const breadCrumbs = () => {
 
         if (location.pathname.includes('source-providers')) {
           breadCrumbsList.push({
-            label: 'Source Providers',
+            label: 'Sources',
             link: '/profile/source-providers/',
+            icon: 'codeBadge'
           })
 
           if (location.pathname.match('source-providers/[0-9]+/')) {
@@ -160,7 +161,7 @@ const breadCrumbs = () => {
                   if (location.pathname.includes('deployments')) {
                     breadCrumbsList.push({
                       label: 'Deployments',
-                      link: `/projects/${openedProject.id}/applications/${openedApplication?.id}/deployments/`,
+                      link: `/projects/${project.id}/applications/${application?.id}/deployments/`,
                     })
                     if (location.pathname.match('/deployments/[0-9]*/')) {
                       if (deployment) {
