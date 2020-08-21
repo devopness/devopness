@@ -8,21 +8,19 @@ import {
   SmallWrapper
 } from './styled'
 
-interface ButtonProps {
+interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   revertOrientation?: boolean;
   noMargin?: boolean;
   typeSize?: string;
   buttonType?: string;
   icon?: string;
+  loading?: boolean;
+  alingEnd?: boolean;
   color?: string;
   backgroundColor?: string;
   borderColor?: string;
-  loading?: boolean;
-
-  type?: string;
-  disabled?: boolean;
-  onClick: Function;
-  children: ReactNode;
+  type?: any;
+  children: any;
 }
 
 const Button: React.FC<ButtonProps> = (props): JSX.Element => {
@@ -47,10 +45,15 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
         backgroundColor: props.backgroundColor,
         borderColor: props.borderColor
       }}
-      disabled={props.disabled}
       revertOrientation={props.revertOrientation}
       noMargin={props.noMargin}
-      onClick={(event) => props.onClick(event)}
+      disabled={props.disabled}
+      type={props.type}
+      onClick={(event) => {
+        if (props.onClick) {
+          props.onClick(event)
+        }
+      }}
     >
       { (props.loading || props.icon) && handleLoadingAndIcons(props?.revertOrientation) }
       { props.children }

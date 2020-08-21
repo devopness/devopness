@@ -17,7 +17,7 @@ import {
 
 import {
   GridButtons,
-  BackButton,
+  CancelButton,
   ConfirmButton,
 } from './styled'
 
@@ -56,7 +56,7 @@ const EditProjects = () => {
     setSubmitting(true)
   }
 
-  const onCancel = (event: ChangeEvent<HTMLInputElement>): void => {
+  const onCancel = (event: any): void => {
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/`)
   }
@@ -102,49 +102,24 @@ const EditProjects = () => {
             error={errors?.name}
             defaultValue={openedProject.name}
             inputref={register({ required: true })}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => {
+            onChange={(event: any) => {
               setChanged(event.target.value !== openedProject.name)
               return event
             }}
           />
 
           <GridButtons>
-            <BackButton>
-              <Button
-                typeSize=""
-                backgroundColor=""
-                borderColor=""
-                icon=""
-                loading={false}
-                alingEnd={false}
-                color=""
-                type='button'
-                disabled={submitting}
-                buttonType='outlinedSecondary'
-                onClick={(event: ChangeEvent<HTMLInputElement>) => onCancel(event)}
-              >
+            <CancelButton>
+              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
                 CANCEL
               </Button>
-            </BackButton>
+            </CancelButton>
             <ConfirmButton>
-              <Button
-                typeSize=""
-                backgroundColor=""
-                borderColor=""
-                icon=""
-                alingEnd={false}
-                color=""
-                onClick={(event: ChangeEvent<HTMLInputElement>) => ''}
-                buttonType=""
-                type='submit'
-                disabled={!changed}
-                loading={submitting}
-              >
+              <Button type='submit' disabled={!changed} loading={submitting}>
                 SAVE
               </Button>
             </ConfirmButton>
           </GridButtons>
-
         </form>
       </Container>
     </>

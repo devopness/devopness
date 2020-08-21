@@ -19,7 +19,7 @@ import {
 
 import {
   GridButtons,
-  BackButton,
+  CancelButton,
   ConfirmButton,
 } from './styled'
 
@@ -167,21 +167,18 @@ const EditEnvironment = (props) => {
           />
 
           <GridButtons>
-            <BackButton>
+            <CancelButton>
               <Button
+                type='button'
                 buttonType='outlinedSecondary'
                 onClick={(event) => onCancel(event)}
                 disabled={loading}
               >
                 CANCEL
               </Button>
-            </BackButton>
+            </CancelButton>
             <ConfirmButton>
-              <Button
-                type='submit'
-                disabled={!changedValues}
-                loading={loading}
-              >
+              <Button type='submit' disabled={!changedValues} loading={loading}>
                 CONFIRM
               </Button>
             </ConfirmButton>

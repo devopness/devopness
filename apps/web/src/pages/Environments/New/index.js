@@ -19,7 +19,7 @@ import {
 
 import {
   GridButtons,
-  BackButton,
+  CancelButton,
   ConfirmButton,
 } from './styled'
 
@@ -126,28 +126,23 @@ const NewEnvironment = (props) => {
             error={errors?.name}
             inputref={register({ required: true })}
           />
-
           <GridButtons>
-            <BackButton>
+            <CancelButton>
               <Button
+                type='button'
                 buttonType='outlinedSecondary'
                 onClick={(event) => onCancel(event)}
                 disabled={loading}
               >
                 CANCEL
               </Button>
-            </BackButton>
+            </CancelButton>
             <ConfirmButton>
-              <Button
-                type='submit'
-                disabled={loading}
-                loading={loading}
-              >
+              <Button type='submit' disabled={loading} loading={loading}>
                 CONFIRM
               </Button>
             </ConfirmButton>
           </GridButtons>
-
         </form>
       </Container>
     </>

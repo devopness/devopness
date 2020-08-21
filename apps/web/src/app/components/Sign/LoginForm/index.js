@@ -57,12 +57,8 @@ const LoginForm = () => {
             inputref={register({ required: true })}
           />
 
-          <Button type='submit'>
-            Login
-          </Button>
-          <Link href='#' small>
-            Forgot your password?
-          </Link>
+          <Button type='submit'>Login</Button>
+          <Link href='#' small>Forgot your password?</Link>
         </form>
       </Container>
     </Container>

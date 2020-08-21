@@ -64,7 +64,7 @@ const NewPipeline = () => {
     setSubmitting(true)
   }
 
-  const onCancel = (event: ChangeEvent<HTMLInputElement>): void => {
+  const onCancel = (event: any): void => {
     event.preventDefault()
     navigate(`/projects/${openedProject.id}/applications/${openedApplication?.id}/pipeline/`)
   }
@@ -140,19 +140,14 @@ const NewPipeline = () => {
             control={control}
           />
           <GridButtons>
-            <ConfirmButton>
-              <Button type='submit' loading={submitting}>CONFIRM</Button>
-            </ConfirmButton>
             <CancelButton>
-              <Button
-                type='button'
-                disabled={submitting}
-                buttonType='outlinedSecondary'
-                onClick={(event: ChangeEvent<HTMLInputElement>) => onCancel(event)}
-              >
+              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
                 CANCEL
               </Button>
             </CancelButton>
+            <ConfirmButton>
+              <Button type='submit' loading={submitting}>CONFIRM</Button>
+            </ConfirmButton>
           </GridButtons>
         </form>
       </Container>

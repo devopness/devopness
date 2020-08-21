@@ -18,8 +18,10 @@ export const GridButtons = styled.div`
 
 export const CancelButton = styled.div`
   grid-column: 5 / 6;
+  grid-row: 1 / 2;
 `
 
 export const ConfirmButton = styled.div`
   grid-column: 6 / 7;
+  grid-row: 1 / 2;
 `

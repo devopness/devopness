@@ -49,7 +49,7 @@ const ServerSummary = () => {
 
   const actions = (data) => (
     <ActionsContainer>
-      <Button typeSize={'medium'} onClick={() => detailNavigation(data.row?.original?.id)}>
+      <Button type='button' typeSize={'medium'} onClick={() => detailNavigation(data.row?.original?.id)}>
         Details
       </Button>
     </ActionsContainer>

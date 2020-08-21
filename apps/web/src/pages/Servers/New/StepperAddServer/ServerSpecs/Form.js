@@ -35,9 +35,7 @@ const Form = (props) => {
           inputref={register({ required: true })}
         />
 
-        <Button type='submit'>
-          Next
-        </Button>
+        <Button type='submit'>Next</Button>
 
       </form>
     </FormContainer>

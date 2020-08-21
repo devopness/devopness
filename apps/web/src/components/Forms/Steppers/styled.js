@@ -54,14 +54,17 @@ export const PreviousButtons = styled.div`
   align-items: center;
 
   grid-column: 1 / 2;
+  grid-row: 1 / 2;
 `
 
 export const CancelButton = styled.div`
   grid-column: 5 / 6;
+  grid-row: 1 / 2;
 `
 
 export const NextAndConfirmButton = styled.div`
   grid-column: 6 / 7;
+  grid-row: 1 / 2;
 `
 
 export const Stepper = withStyles({
