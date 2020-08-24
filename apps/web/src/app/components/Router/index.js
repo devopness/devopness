@@ -15,7 +15,6 @@ import DeploymentWrapper from './wrappers/DeploymentWrapper'
 import RouterWrapper from './wrappers/RouterWrapper'
 
 // INFO Routes
-import Login from 'app/pages/Login'
 import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
 import ApplicationsOldRemove from 'app/pages/Applications'
@@ -26,6 +25,8 @@ import Servers from '../../../pages/Servers'
 import Environments from '../../../pages/Environments'
 import LinkServers from '../../../pages/LinkServers'
 import ProjectsPage from '../../../pages/Projects'
+
+import Login from '../../../pages/Account/Login'
 
 import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'

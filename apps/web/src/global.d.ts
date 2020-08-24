@@ -6,7 +6,7 @@
 declare module 'react-breakpoints'
 declare module 'react-lazylog'
 
-declare module "*.svg" {
-  const content: any;
-  export default content;
-}
+declare module '*.png'
+declare module '*.jpg'
+declare module '*.svg'
+declare module '*.gif'

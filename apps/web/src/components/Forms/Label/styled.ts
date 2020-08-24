@@ -12,7 +12,7 @@ export const LabelElement = styled.label`
   padding-right: 10px;
 `
 
-export const FlexBox = styled.div`
+export const ContentFlex = styled.div`
   display: flex;
   flex-direction: row;
   align-items: flex-end;

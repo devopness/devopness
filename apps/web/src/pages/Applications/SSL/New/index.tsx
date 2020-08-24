@@ -161,12 +161,21 @@ const NewSSL: React.FC = (): JSX.Element => {
 
           <GridButtons>
             <CancelButton>
-              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
+              <Button
+                type='button'
+                disabled={submitting}
+                buttonType='outlinedSecondary'
+                onClick={(event) => onCancel(event)}
+              >
                 CANCEL
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type='submit' disabled={submitting} loading={submitting}>
+              <Button
+                type='submit'
+                disabled={submitting}
+                loading={submitting}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>
