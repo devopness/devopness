@@ -100,8 +100,12 @@ const PrivatePage = ({
   useEffect(() => {
     const debouncer = setTimeout(() => {
       if (providers?.links?.errors) {
+        if (providers?.links?.errors?.provider) {
+          notifyWarning(providers?.links?.errors?.provider[0])
+        } else if (providers?.links?.errors?.provider_user_id) {
+          notifyWarning(providers?.links?.errors?.provider_user_id[0])
+        }
         providers.resetLinkError()
-        notifyWarning(providers?.links?.errors?.provider[0])
         navigate('/profile/source-providers/')
       }
     }, 500)
@@ -120,7 +124,7 @@ const PrivatePage = ({
           const parsedCode = code?.replace('/', '')
           const parsedProvider = provider?.replace('/', '')
 
-          providers.linkSocialProvider(parsedProvider, parsedCode)
+          providers.addSourceProvider(parsedProvider, parsedCode)
         }
 
         if (error) {

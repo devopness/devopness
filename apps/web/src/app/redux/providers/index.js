@@ -34,7 +34,7 @@ export const useProviders = () => {
     resetLinkError: () => dispatch(actionCreators.resetLinkError()),
     resetLinkSuccess: () => dispatch(actionCreators.resetLinkSuccess()),
     fetchProviderLink: () => providersList.map(provider => dispatch(actionCreators.fetchProviderLink(provider))),
-    linkSocialProvider: (provider, code) => dispatch(actionCreators.linkSocialProvider({ provider, code })),
+    addSourceProvider: (provider, callback_code) => dispatch(actionCreators.addSourceProvider({ provider, callback_code })),
     setProviders: data => dispatch(actionCreators.setProviders(data)),
     selectProvider: data => dispatch(actionCreators.selectProvider(data)),
     resetOpenedProvider: () => dispatch(actionCreators.resetOpenedProvider()),

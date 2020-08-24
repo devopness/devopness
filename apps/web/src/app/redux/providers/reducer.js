@@ -171,7 +171,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.LINK_SOCIAL_PROVIDER:
+    case actions.ADD_SOCIAL_PROVIDER:
       return {
         ...state,
         links: {
@@ -180,7 +180,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.LINK_SOCIAL_PROVIDER_DONE:
+    case actions.ADD_SOCIAL_PROVIDER_DONE:
       return {
         ...state,
         links: {
@@ -195,7 +195,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.LINK_SOCIAL_PROVIDER_ERROR:
+    case actions.ADD_SOCIAL_PROVIDER_ERROR:
       return {
         ...state,
         links: {
