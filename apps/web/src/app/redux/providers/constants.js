@@ -19,9 +19,9 @@ export const FETCH_PROVIDERS_LINKS = `${duckNamePrefix}/FETCH_PROVIDERS_LINKS`
 export const FETCH_PROVIDERS_LINKS_DONE = `${duckNamePrefix}/FETCH_PROVIDERS_LINKS_DONE`
 export const FETCH_PROVIDERS_LINKS_ERROR = `${duckNamePrefix}/FETCH_PROVIDERS_LINKS_ERROR`
 
-export const LINK_SOCIAL_PROVIDER = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER`
-export const LINK_SOCIAL_PROVIDER_DONE = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER_DONE`
-export const LINK_SOCIAL_PROVIDER_ERROR = `${duckNamePrefix}/LINK_SOCIAL_PROVIDER_ERROR`
+export const ADD_SOCIAL_PROVIDER = `${duckNamePrefix}/ADD_SOCIAL_PROVIDER`
+export const ADD_SOCIAL_PROVIDER_DONE = `${duckNamePrefix}/ADD_SOCIAL_PROVIDER_DONE`
+export const ADD_SOCIAL_PROVIDER_ERROR = `${duckNamePrefix}/ADD_SOCIAL_PROVIDER_ERROR`
 
 export const RESET_PROVIDER_DATA = `${duckNamePrefix}/RESET_PROVIDER_DATA`
 
@@ -52,9 +52,9 @@ export const fetchProviderLink = createAction(FETCH_PROVIDERS_LINKS)
 export const fetchProviderLinkDone = createAction(FETCH_PROVIDERS_LINKS_DONE)
 export const fetchProviderLinkError = createAction(FETCH_PROVIDERS_LINKS_ERROR)
 
-export const linkSocialProvider = createAction(LINK_SOCIAL_PROVIDER)
-export const linkSocialProviderDone = createAction(LINK_SOCIAL_PROVIDER_DONE)
-export const linkSocialProviderError = createAction(LINK_SOCIAL_PROVIDER_ERROR)
+export const addSourceProvider = createAction(ADD_SOCIAL_PROVIDER)
+export const addSourceProviderDone = createAction(ADD_SOCIAL_PROVIDER_DONE)
+export const addSourceProviderError = createAction(ADD_SOCIAL_PROVIDER_ERROR)
 
 export const resetProviderData = createAction(RESET_PROVIDER_DATA)
 

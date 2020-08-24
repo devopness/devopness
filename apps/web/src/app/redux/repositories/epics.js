@@ -35,7 +35,9 @@ export const fetchRepository = action$ => action$.pipe(
   ofType(FETCH_REPOSITORY),
   mergeMap(action =>
     sourceProviders.fetchRepository(
-      action.payload,
+      action.payload?.providerId,
+      action.payload?.repositoryOwner,
+      action.payload?.repositoryName,
       fetchRepositoryDone,
       fetchRepositoryError,
     )),

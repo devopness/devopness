@@ -19,15 +19,15 @@ import {
   deleteProviderByIdError,
   fetchProviderLinkDone,
   fetchProviderLinkError,
-  linkSocialProviderDone,
-  linkSocialProviderError,
+  addSourceProviderDone,
+  addSourceProviderError,
 
   // Types
   FETCH_PROVIDERS,
   FETCH_PROVIDER_BY_ID,
   DELETE_PROVIDER_BY_ID,
   FETCH_PROVIDERS_LINKS,
-  LINK_SOCIAL_PROVIDER
+  ADD_SOCIAL_PROVIDER
 } from './constants'
 
 export const fetchProviders = action$ => action$.pipe(
@@ -42,7 +42,7 @@ export const fetchProviders = action$ => action$.pipe(
 export const fetchProviderById = action$ => action$.pipe(
   ofType(FETCH_PROVIDER_BY_ID),
   mergeMap(action =>
-    sourceProviders.getSourceProviderById(
+    sourceProviders.getSourceProvider(
       action.payload,
       fetchProviderByIdDone,
       fetchProviderByIdError
@@ -68,14 +68,14 @@ export const fetchProviderLink = action$ => action$.pipe(
     )),
 )
 
-export const linkSocialProvider = action$ => action$.pipe(
-  ofType(LINK_SOCIAL_PROVIDER),
+export const addSourceProvider = action$ => action$.pipe(
+  ofType(ADD_SOCIAL_PROVIDER),
   mergeMap(action =>
-    socialAccounts.linkSocialProvider(
+    sourceProviders.addSourceProvider(
       action.payload.provider,
-      action.payload.code,
-      linkSocialProviderDone,
-      linkSocialProviderError,
+      action.payload.callback_code,
+      addSourceProviderDone,
+      addSourceProviderError,
     )),
 )
 
@@ -84,5 +84,5 @@ export default combineEpics(
   fetchProviderById,
   deleteProviderById,
   fetchProviderLink,
-  linkSocialProvider
+  addSourceProvider
 )
