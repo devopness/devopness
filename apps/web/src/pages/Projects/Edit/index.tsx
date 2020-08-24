@@ -110,7 +110,12 @@ const EditProjects = () => {
 
           <GridButtons>
             <CancelButton>
-              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
+              <Button
+                type='button'
+                disabled={submitting}
+                buttonType='outlinedSecondary'
+                onClick={(event) => onCancel(event)}
+              >
                 CANCEL
               </Button>
             </CancelButton>

@@ -5,7 +5,7 @@ import { getColor } from '../../../app/helpers/theme'
 
 import {
   LabelElement,
-  FlexBox,
+  ContentFlex,
   QuestionIcon
 } from './styled'
 
@@ -15,9 +15,9 @@ interface LabelProps {
   helpValue?: string;
 }
 
-const Label: React.FC<LabelProps> = ({ value, helpValue, help }) => {
+const Label: React.FC<LabelProps> = ({ children, value, helpValue, help }) => {
   return (
-    <FlexBox>
+    <ContentFlex>
       <LabelElement>{value}</LabelElement>
       {
         help && (
@@ -36,7 +36,7 @@ const Label: React.FC<LabelProps> = ({ value, helpValue, help }) => {
           </Tooltip>
         )
       }
-    </FlexBox>
+    </ContentFlex>
   )
 }
 

@@ -9,8 +9,6 @@ import {
 } from './styled'
 
 interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
-  revertOrientation?: boolean;
-  noMargin?: boolean;
   typeSize?: string;
   buttonType?: string;
   icon?: string;
@@ -19,6 +17,8 @@ interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   color?: string;
   backgroundColor?: string;
   borderColor?: string;
+  revertOrientation?: boolean;
+  noMargin?: boolean;
   type?: any;
   children: any;
 }

@@ -1,0 +1,95 @@
+import React, { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { Grid } from '@material-ui/core'
+
+import Cover from '../../../components/Cover'
+import {
+  Input,
+  Label,
+  Button,
+  Text,
+  Container
+} from '../../../components/Forms'
+
+import {
+  MainContainer,
+  ContainerForm,
+  Link,
+  ContentFlex,
+  GridButtons,
+  LeftButton,
+  RightButton,
+} from './styled'
+
+import { useNotifications } from '../../../app/hooks/notification'
+import { useAuth } from '../../../app/redux/auth'
+
+import loginStarship from 'assets/images/login_starship.gif'
+
+const Login: React.FC = (): JSX.Element => {
+  const { login, setRequestErrors, errorResponse } = useAuth()
+
+  const { notifyWarning } = useNotifications()
+
+  const {
+    register,
+    handleSubmit,
+    errors
+  } = useForm()
+
+  const onSubmit = (data: Record<string, string>) => login(data)
+
+  useEffect(() => {
+    errorResponse && notifyWarning(errorResponse?.message)
+    setRequestErrors(null)
+  }, [errorResponse])
+
+  return (<MainContainer>
+    <Grid container spacing={0}>
+      <Grid item lg={4} md={4} xs={12} sm={12}>
+        <Cover background='primary' logo='white'>
+          <img src={loginStarship} alt='' className='starship' />
+        </Cover>
+      </Grid>
+      <Grid item lg={8} md={8} xs={12} sm={12}>
+        <ContainerForm>
+          <Container>
+            <form onSubmit={handleSubmit(onSubmit)}>
+              <Text title='Sign in to Devopness' />
+              <Label value='Email Address' />
+              <Input
+                name='email'
+                autoComplete='email'
+                placeholder='your@mail.com'
+                error={errors?.email}
+                inputref={register({ required: true })}
+              />
+              <ContentFlex>
+                <Label value='Password' />
+                <Link href="/forgot-password/">Forgot password?</Link>
+              </ContentFlex>
+              <Input
+                name='password'
+                type='password'
+                autoComplete='current-password'
+                placeholder='+5 characters'
+                error={errors?.password}
+                inputref={register({ required: true })}
+              />
+              <GridButtons>
+                <RightButton>
+                  <Button type='submit'>Sign in</Button>
+                </RightButton>
+                <LeftButton>
+                  <Link href='/signup/'>Create an account</Link>
+                </LeftButton>
+              </GridButtons>
+            </form>
+          </Container>
+        </ContainerForm>
+      </Grid>
+    </Grid>
+  </MainContainer>)
+}
+
+export default Login

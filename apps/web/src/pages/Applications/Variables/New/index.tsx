@@ -127,12 +127,19 @@ const NewVariable = () => {
           />
           <GridButtons>
             <CancelButton>
-              <Button type='button' disabled={submitting} buttonType='outlinedSecondary' onClick={(event) => onCancel(event)}>
+              <Button
+                type='button'
+                disabled={submitting}
+                buttonType='outlinedSecondary'
+                onClick={(event) => onCancel(event)}
+              >
                 CANCEL
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type='submit' loading={submitting}>CONFIRM</Button>
+              <Button type='submit' loading={submitting}>
+                CONFIRM
+              </Button>
             </ConfirmButton>
           </GridButtons>
         </form>

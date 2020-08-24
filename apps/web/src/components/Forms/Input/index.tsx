@@ -15,6 +15,7 @@ interface InputProps {
   disabled?: boolean;
   defaultValue?: string;
   placeholder?: string;
+  autoComplete?: string;
   onChange?: any;
   restProps?: any;
 }
