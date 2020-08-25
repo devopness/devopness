@@ -82,7 +82,7 @@ const Summary = () => {
     } = deploy
 
     const resetTimer = status === 'failed' || status === 'pending'
-    const stopTimer = status === 'successful'
+    const stopTimer = status === 'completed'
 
     return (<>
       <TimerCounter
