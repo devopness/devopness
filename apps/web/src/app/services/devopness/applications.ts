@@ -8,7 +8,7 @@ export default {
       ...others
     )
   },
-  updateApplication: (application: SdkModels.Application, ...others: any) => {
+  updateApplication: (application: SdkModels.ApplicationUpdate, ...others: any) => {
     return handleApiResponse(
       devopnessApi.applications.updateApplication(application.id, application),
       ...others

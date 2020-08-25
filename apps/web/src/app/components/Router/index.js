@@ -15,7 +15,6 @@ import DeploymentWrapper from './wrappers/DeploymentWrapper'
 import RouterWrapper from './wrappers/RouterWrapper'
 
 // INFO Routes
-import Signup from 'app/pages/Signup'
 import Onboarding from 'app/pages/Onboarding'
 import ApplicationsOldRemove from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
@@ -27,6 +26,7 @@ import LinkServers from '../../../pages/LinkServers'
 import ProjectsPage from '../../../pages/Projects'
 
 import Login from '../../../pages/Account/Login'
+import SignUp from '../../../pages/Account/SignUp'
 
 import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'
@@ -82,7 +82,7 @@ const Router = () => {
           <ReachRouter>
 
             <Login path='/login' />
-            <Signup path='/signup' />
+            <SignUp path='/signup' />
 
             <PrivatePage path='/' >
 
