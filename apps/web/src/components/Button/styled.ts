@@ -2,41 +2,28 @@ import styled from 'styled-components'
 
 import { getColor, getFont } from '../../app/helpers/theme'
 
-interface CustomButton {
-  backgroundColor?: string;
-  color?: string;
-  borderColor?: string;
-}
+import { ButtonProps } from './index'
 
-interface StyledProps {
-  revertOrientation?: boolean;
-  noMargin?: boolean;
-  typeSize?: string;
-  buttonType?: string;
-  custom?: CustomButton;
-  icon?: boolean;
-}
-
-const backgroundColor = (buttonType?: string, custom?: CustomButton) => {
+const backgroundColor = (buttonType?: string, value?: string) => {
   switch (buttonType) {
     case 'borderless':
       return 'transparent'
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
-      return custom?.backgroundColor || getColor('white')
+      return value || getColor('white')
     default:
-      return custom?.backgroundColor || getColor('primary')
+      return value || getColor('primary')
   }
 }
 
-const getTextColor = (buttonType?: string, custom?: CustomButton) => {
+const getTextColor = (buttonType?: string, value?: string) => {
   switch (buttonType) {
     case 'borderless':
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
-      return custom?.color || getColor('primary')
+      return value || getColor('primary')
     default:
-      return custom?.color || getColor('white')
+      return value || getColor('white')
   }
 }
 
@@ -49,16 +36,16 @@ const getBorderStyle = (buttonType?: string) => {
   }
 }
 
-const getBorderColor = (buttonType?: string, custom?: CustomButton) => {
+const getBorderColor = (buttonType?: string, value?: string) => {
   switch (buttonType) {
     case 'borderless':
-      return ''
+      return getColor('transparent')
     case 'outlinedSecondary':
-      return custom?.borderColor || getColor('primary')
+      return value || getColor('primary')
     case 'outlinedAuxiliary':
-      return custom?.borderColor || getColor('gray20')
+      return value || getColor('gray20')
     default:
-      return custom?.borderColor || getColor('primary')
+      return value || getColor('primary')
   }
 }
 
@@ -80,7 +67,7 @@ const getTypeSize = (typeSize?: string) => {
   }
 }
 
-export const BaseButton = styled.button<StyledProps>`
+export const BaseButton = styled.button<ButtonProps>`
   display: flex;
   justify-content: center;
   align-items: center;
@@ -98,9 +85,9 @@ export const BaseButton = styled.button<StyledProps>`
 
   border-width: ${(props) => getBorderWidth(props.typeSize)};
   border-style: ${(props) => getBorderStyle(props.buttonType)};
-  border-color: ${(props) => getBorderColor(props.buttonType, props.custom)};
-  color: ${(props) => getTextColor(props.buttonType, props.custom)};
-  background-color: ${(props) => backgroundColor(props.buttonType, props.custom)};
+  border-color: ${(props) => getBorderColor(props.buttonType, props.borderColor)};
+  color: ${(props) => getTextColor(props.buttonType, props.color)};
+  background-color: ${(props) => backgroundColor(props.buttonType, props.backgroundColor)};
   height: ${(props) => getTypeSize(props.typeSize)};
   line-height: 1;
   transition: filter 0.3s;
@@ -115,7 +102,7 @@ export const BaseButton = styled.button<StyledProps>`
   }
 `
 
-export const SmallWrapper = styled.div<StyledProps>`
+export const SmallWrapper = styled.div<ButtonProps>`
   width: 13px;
   height: 13px;
   ${(props) => {

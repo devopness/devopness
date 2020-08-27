@@ -5,20 +5,39 @@ import {
   FormContext,
   useFormContext
 } from 'react-hook-form'
+import { SdkModels } from '@devopness/sdk-js'
 
-import empty_servers from 'assets/images/servers_module.svg'
+import emptyServers from 'assets/images/servers_module.svg'
 
-import { useNetwork } from 'app/redux/network'
-import { useProjects } from 'app/redux/projects'
+import { useNetwork } from '../../../app/redux/network'
+import { useProjects } from '../../../app/redux/projects'
 
-import { useFormError } from 'app/hooks/useFormError'
+import { useFormError } from '../../../app/hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 import BuildingStep from './BuildingStep'
 
-const Network = () => {
+export type TNetworkRules = {
+  name: string;
+  type: string;
+  protocol: {
+    label: string;
+    value: any;
+  };
+  ip_address_from: string;
+  ip_address_to: string;
+  port_from: number;
+  port_to: number;
+  environment: {
+    label: number,
+    value: any,
+    servers: Array<number>
+  };
+}
+
+const NetworkRulesForm = () => {
   const [submitting, setSubmitting] = useState(false)
 
   const { openedProject } = useProjects()
@@ -31,26 +50,26 @@ const Network = () => {
 
   const { success, error } = network
 
-  const useFormMethods = useForm({
+  const useFormMethods = useForm<TNetworkRules>({
     defaultValues: {
-      name: null,
-      type: null,
-      protocol: null,
-      ip_address_from: null,
-      ip_address_to: null,
-      port_from: null,
-      port_to: null,
-      environment: null,
+      name: undefined,
+      type: undefined,
+      protocol: undefined,
+      ip_address_from: undefined,
+      ip_address_to: undefined,
+      port_from: undefined,
+      port_to: undefined,
+      environment: undefined,
     },
     mode: 'onBlur'
   })
 
-  const externalStepValidation = (stepNumber) => {
-    const { environment } = useFormMethods.getValues()
+  const externalStepValidation = (stepNumber: number) => {
+    const formValues: Record<string, any> = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:
-        if (environment !== null && environment.servers.length === 0) {
+        if (formValues?.environment?.servers.length === 0) {
           useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
           useFormMethods.setError('servers', 'empty', 'You need to select a server!')
           return false
@@ -61,20 +80,20 @@ const Network = () => {
     }
   }
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: TNetworkRules) => {
     const { name, protocol, ip_address_to, port_from, environment } = data
 
-    const networkModelData = {
+    const networkModelData: SdkModels.NetworkRuleCreate = {
       name: name,
-      type: 'inbound',
+      type: SdkModels.NetworkRuleCreateTypeEnum.Inbound,
       protocol: protocol?.value,
       ip_address_from: ip_address_to,
       ip_address_to: ip_address_to,
       port_from: port_from,
       port_to: port_from,
       environments: [{
-        id: environment.value,
-        servers: environment.servers
+        id: environment?.value,
+        servers: environment?.servers
       }]
     }
 
@@ -108,7 +127,7 @@ const Network = () => {
         useFormContext={useFormContext}
         headerTitle='In which environment this Network Rules will be applied?'
         headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={empty_servers}
+        skeletonImage={emptyServers}
         disabledTable={submitting}
       />,
       fieldsRequired: ['environment']
@@ -133,4 +152,4 @@ const Network = () => {
   )
 }
 
-export default Network
+export default NetworkRulesForm

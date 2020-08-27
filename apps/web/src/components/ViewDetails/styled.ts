@@ -1,5 +1,10 @@
 import styled from 'styled-components'
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont } from '../../app/helpers/theme'
+
+type ILineLoadingSkeleton = {
+  percent: number;
+  small: boolean;
+}
 
 export const Grid = styled.div`
   display: grid;
@@ -50,7 +55,11 @@ export const ItemText = styled.span`
   word-break: break-all;
   font-size: 13px;
   margin-left: 5px;
-  color: ${({ ligthColor }) => ligthColor ? getColor('gray') : getColor('gray40')};
+  color: ${getColor('gray40')};
+`
+
+export const ItemTextBasic = styled(ItemText)`
+  color: ${getColor('gray')};
 `
 
 export const ItemUrl = styled.a.attrs({ target: '_blank' })`
@@ -60,10 +69,10 @@ export const ItemUrl = styled.a.attrs({ target: '_blank' })`
   text-decoration: none;
 `
 
-export const LineLoadingSkeleton = styled.div`
+export const LineLoadingSkeleton = styled.div<ILineLoadingSkeleton>`
   width: ${props => props.percent}%;
   height: ${props => props.small ? 12 : 20}px;
+  margin-top: ${props => props.small ? '5px' : '20px'};
   background: ${getColor('loadingSkeleton')};
   border-radius: 2px;
-  margin-top: ${props => props.small ? '5px' : '20px'};
 `

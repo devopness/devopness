@@ -5,7 +5,7 @@ import empty_source_providers from 'assets/images/source_providers_module.svg'
 
 import { useProviders } from 'app/redux/providers'
 
-import Button from '../../../../components/Buttons'
+import Button from '../../../../components/Button'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 

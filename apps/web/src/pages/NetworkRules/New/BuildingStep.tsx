@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react'
-import PropTypes from 'prop-types'
+import React from 'react'
 import { Controller } from 'react-hook-form'
 
 import {
@@ -9,13 +8,13 @@ import {
   Label
 } from '../../../components/Forms'
 
-const BuildingStep = ({ useFormContext }) => {
+const BuildingStep: React.FC<Record<string, any>> = (props) => {
   const {
     setValue,
     register,
     control,
     errors,
-  } = useFormContext()
+  } = props.useFormContext()
 
   const protocolOptions = [
     {
@@ -32,9 +31,10 @@ const BuildingStep = ({ useFormContext }) => {
     },
   ]
 
-  useEffect(() => {
-    setValue('protocol', protocolOptions[0])
-  }, [])
+  setValue('protocol', {
+    label: 'Any',
+    value: 'any'
+  })
 
   return (<>
     <Text
@@ -53,7 +53,6 @@ const BuildingStep = ({ useFormContext }) => {
     <Label value='Name' />
     <Input
       type='text'
-      variant='outlined'
       name='name'
       placeholder='Ex: Node'
       error={errors?.name}
@@ -63,7 +62,6 @@ const BuildingStep = ({ useFormContext }) => {
     <Label value='Port' />
     <Input
       type='text'
-      variant='outlined'
       name='port_from'
       placeholder='Ex: 8080'
       error={errors?.port_from}
@@ -80,7 +78,6 @@ const BuildingStep = ({ useFormContext }) => {
     />
     <Input
       type='text'
-      variant='outlined'
       name='ip_address_to'
       placeholder='Ex: 123.12.12.1'
     />
@@ -101,10 +98,6 @@ const BuildingStep = ({ useFormContext }) => {
       control={control}
     />
   </>)
-}
-
-BuildingStep.propTypes = {
-  useFormContext: PropTypes.any,
 }
 
 export default BuildingStep

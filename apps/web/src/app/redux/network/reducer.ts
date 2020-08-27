@@ -2,11 +2,26 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
+import { SdkModels } from '@devopness/sdk-js'
+import { CreateActionProps } from '../../helpers/redux'
+
 import * as actions from './constants'
 
-export const initialState = {
+export interface InitialState {
   network: {
-    data: null,
+    data: SdkModels.NetworkRule[];
+    error?: string | object | undefined | null;
+    success?: string | object | undefined | null;
+    loading: boolean;
+  },
+  openedNetworkRule: {
+    data: SdkModels.NetworkRule | null
+  }
+}
+
+export const initialState: InitialState = {
+  network: {
+    data: [],
     error: null,
     success: null,
     loading: true,
@@ -16,7 +31,7 @@ export const initialState = {
   }
 }
 
-export default (state = initialState, action) => {
+export default (state = initialState, action: CreateActionProps) => {
   switch (action.type) {
     case actions.ADD_NETWORK_RULE:
     case actions.DELETE_NETWORK_RULE:

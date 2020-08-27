@@ -8,7 +8,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import Tooltip from 'app/components/core/Tooltip'
-import Button from '../../../components/Buttons'
+import Button from '../../../components/Button'
 
 import { getColor } from 'app/helpers/theme'
 

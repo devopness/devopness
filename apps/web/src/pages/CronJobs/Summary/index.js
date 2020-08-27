@@ -5,7 +5,7 @@ import empty_cron_jobs from 'assets/images/cron_jobs_module.svg'
 
 import { useCronJobs } from 'app/redux/cron-jobs'
 
-import Button from '../../../components/Buttons'
+import Button from '../../../components/Button'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 import Tooltip from 'app/components/core/Tooltip'
