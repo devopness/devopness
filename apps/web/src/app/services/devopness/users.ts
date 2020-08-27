@@ -2,7 +2,7 @@ import devopnessApi, { setApiAccessToken, handleApiResponse } from './api'
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 
 export default {
-  signUp: (body: SdkModels.UserCreate, ...others: any) => handleApiResponse(
+  signUp: (body: SdkModels.UserCreate, ...others: any): void => handleApiResponse(
     devopnessApi.users.addUser(body),
     ...others
   ),
@@ -16,7 +16,7 @@ export default {
     },
     callbackError
   ),
-  logout: (...others: any) => handleApiResponse(
+  logout: (...others: any): void => handleApiResponse(
     devopnessApi.users.logout(),
     ...others
   ),
@@ -24,7 +24,7 @@ export default {
     devopnessApi.users.getCurrentUser(),
     ...others
   ),
-  refreshToken: (options: SdkModels.UserRefreshTokenCreate, ...others: any) => handleApiResponse(
+  refreshToken: (options: SdkModels.UserRefreshTokenCreate, ...others: any): SdkModels.UserTokens => handleApiResponse(
     devopnessApi.users.refreshToken(options),
     ...others
   )

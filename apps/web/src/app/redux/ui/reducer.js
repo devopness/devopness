@@ -21,13 +21,6 @@ export default (state = initialState, action) => {
           appDeployDialog: action.payload
         }
       }
-    case actions.SET_ANCHOR_EDIT_APP:
-      return {
-        ui: {
-          ...state.ui,
-          anchorEditApp: action.payload
-        }
-      }
     case actions.SET_DELETE_DIALOG:
       return {
         ui: {
