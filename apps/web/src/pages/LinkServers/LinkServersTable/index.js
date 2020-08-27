@@ -4,7 +4,7 @@ import { navigate } from '@reach/router'
 
 import empty_environments from 'assets/images/environments_module.svg'
 
-import Button from '../../../components/Buttons'
+import Button from '../../../components/Button'
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import MaterialCheckbox from 'app/components/core/MaterialCheckbox'

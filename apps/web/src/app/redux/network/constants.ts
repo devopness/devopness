@@ -1,4 +1,4 @@
-import { createAction } from 'app/helpers/redux'
+import { createAction, CreateActionProps } from '../../helpers/redux'
 
 const duckNamePrefix = 'NETWORK_RULES'
 
@@ -47,3 +47,5 @@ export const deleteNetworkRuleError = createAction(DELETE_NETWORK_RULE_ERROR)
 export const resetNetworkRulesError = createAction(RESET_NETWORK_RULES_ERROR)
 export const resetNetworkRulesSuccess = createAction(RESET_NETWORK_RULES_SUCCESS)
 export const resetNetworkData = createAction(RESET_NETWORK_RULES_DATA)
+
+export type Actions = CreateActionProps

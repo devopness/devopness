@@ -4,10 +4,14 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { ofType, combineEpics } from 'redux-observable'
+import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { networkRules } from 'app/services/devopness'
+import { CreateActionProps } from '../../helpers/redux'
+
+import { Actions } from './constants'
+
+import { networkRules } from '../../services/devopness'
 
 import {
   // Actions
@@ -27,19 +31,19 @@ import {
   FETCH_NETWORK_RULES_BY_ID,
 } from './constants'
 
-export const fetchNetworkRules = action$ => action$.pipe(
+export const fetchNetworkRules = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_NETWORK_RULES_BY_PROJECT_ID),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     networkRules.fetchNetworRulesByProjectId(
-      action.payload,
+      action.payload.projectId,
       fetchNetworkRulesByProjectIdDone,
       fetchNetworkRulesByProjectIdError,
     )),
 )
 
-export const fetchNetworkRulesById = action$ => action$.pipe(
+export const fetchNetworkRulesById = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_NETWORK_RULES_BY_ID),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     networkRules.fetchNetworRulesById(
       action.payload.ruleId,
       fetchNetworkRulesByIdDone,
@@ -47,9 +51,9 @@ export const fetchNetworkRulesById = action$ => action$.pipe(
     )),
 )
 
-export const addNetworkRule = action$ => action$.pipe(
+export const addNetworkRule = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(ADD_NETWORK_RULE),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     networkRules.addNetworkRule(
       action.payload.projectId,
       action.payload.data,
@@ -58,11 +62,11 @@ export const addNetworkRule = action$ => action$.pipe(
     )),
 )
 
-export const deleteNetworkRule = action$ => action$.pipe(
+export const deleteNetworkRule = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(DELETE_NETWORK_RULE),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     networkRules.deleteNetworkRule(
-      action.payload,
+      action.payload.ruleId,
       () => deleteNetworkRuleDone(action.payload),
       deleteNetworkRuleError,
     )),

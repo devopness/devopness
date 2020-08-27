@@ -13,7 +13,7 @@ import empty_services from 'assets/images/services_module.svg'
 import empty_source_providers from 'assets/images/source_providers_module.svg'
 
 import ListTable from 'app/components/core/ListTable'
-import Button from '../src/components/Buttons'
+import Button from '../src/components/Button'
 import Container from '../src/components/Forms/Container'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbox/tableCheckbox'

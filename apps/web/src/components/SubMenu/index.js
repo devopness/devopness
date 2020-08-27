@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 
 import Popover from './Popover'
 import Dropdown from '../Dropdown'
-import Button from '../Buttons'
+import Button from '../Button'
 
 import {
   Container,

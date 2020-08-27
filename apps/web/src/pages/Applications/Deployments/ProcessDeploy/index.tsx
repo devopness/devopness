@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
 import ListTable from '../../../../app/components/core/ListTable'
-import Button from '../../../../components/Buttons'
+import Button from '../../../../components/Button'
 import TimerCounter from '../../../../components/TimerCounter'
 // import Logger from './Logger'
 

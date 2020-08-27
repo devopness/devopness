@@ -8,7 +8,7 @@ import { useProviders } from 'app/redux/providers'
 
 import empty_applications from 'assets/images/applications_module.svg'
 
-import Button from '../../../components/Buttons'
+import Button from '../../../components/Button'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import ListTable from 'app/components/core/ListTable'
 import Tooltip from 'app/components/core/Tooltip'

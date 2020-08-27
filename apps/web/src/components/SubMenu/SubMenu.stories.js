@@ -8,7 +8,7 @@ import { action } from '@storybook/addon-actions'
 import { getColor, getFont } from 'app/helpers/theme'
 import { generateStore } from 'app/redux/store'
 import { iconList } from 'app/helpers/iconLoader'
-import Button from '../../components/Buttons'
+import Button from '../../components/Button'
 
 import SubMenu from '.'
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { withKnobs, radios } from '@storybook/addon-knobs'
 import { action } from '@storybook/addon-actions'
 
-import Button from '../Buttons'
+import Button from '../Button'
 
 import Dropdown from '.'
 import {

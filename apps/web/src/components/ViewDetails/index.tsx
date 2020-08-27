@@ -1,5 +1,4 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 import moment from 'moment'
 
 import LoadingSkeleton from './LoadingSkeleton'
@@ -12,33 +11,57 @@ import {
   Paragraph,
   ItemLabel,
   ItemText,
+  ItemTextBasic,
   ItemUrl,
 } from './styled'
 
-const ViewDetails = ({ data }) => {
-  const formatDate = (value) => {
+export enum DetailsItemTypes {
+  Boolean = "bool",
+  Text = "text",
+  Date = "date",
+  Url = "url",
+}
+
+export type DetailsItem = {
+  label: string;
+  value: any;
+  type: DetailsItemTypes;
+}
+
+export type Details = {
+  category: string;
+  items: DetailsItem[];
+}
+
+export interface ViewDetailsProps {
+  data: Details[];
+  loadingActive?: boolean;
+}
+
+const ViewDetails: React.FC<ViewDetailsProps> = (props): JSX.Element => {
+  const formatDate = (value: string) => {
     return moment(value).format('MMMM DD, YYYY, HH:mm:ss')
   }
 
-  const formatBoolean = (value) => {
-    if (['true', 'false', '1', '0'].indexOf(`${value}`) !== -1) {
-      return (['true', '1'].indexOf(`${value}`) !== -1) ? 'Yes' : 'No'
+  const formatBoolean = (value: any) => {
+    if ([true, false, 1, 0].includes(value)) {
+      return value ? 'Yes' : 'No'
     }
 
     return 'Invalid boolean'
   }
 
-  const formatRow = (detail, indexDetails) => {
+  const formatRow = (detail: DetailsItem, indexDetails: number) => {
     if (detail.value === null || detail.value.length === 0) {
       return (<>
         <Paragraph key={`paragraph${indexDetails}`}>
           <ItemLabel>{detail.label}:</ItemLabel>
-          <ItemText ligthColor >—</ItemText>
+          <ItemTextBasic>—</ItemTextBasic>
         </Paragraph>
       </>)
     }
 
-    const formatUrl = (value) => {
+    const formatUrl = (value: string) => {
       if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
         return `https://${value}`
       }
@@ -80,32 +103,28 @@ const ViewDetails = ({ data }) => {
     }
   }
 
-  return (<>
-    {
-      data.length
-        ? <Grid>
-          {
-            data.map((information, index) => (
-              <Card key={index}>
-                <Row><CategoryTitle>{ information.category }</CategoryTitle></Row>
-                {
-                  information.items.map((detail, indexDetails) => (
-                    <Row key={`row${indexDetails}`}>
-                      { formatRow(detail, indexDetails) }
-                    </Row>
-                  ))
-                }
-              </Card>
-            ))
-          }
-        </Grid>
-        : <LoadingSkeleton />
-    }
-  </>)
-}
 
-ViewDetails.propTypes = {
-  data: PropTypes.array
+  if (props.data.length === 0) {
+    return <LoadingSkeleton />
+  }
+
+  return (
+    <Grid>
+      {
+        props.data.map((detail, indexDetail) => (
+          <Card key={indexDetail}>
+            <Row><CategoryTitle>{ detail.category }</CategoryTitle></Row>
+            {
+              detail.items.map((item, indexItem) => (<Row key={`row${indexItem}`}>
+                  { formatRow(item, indexItem) }
+                </Row>)
+              )
+            }
+          </Card>
+        ))
+      }
+    </Grid>
+  )
 }
 
 export default ViewDetails

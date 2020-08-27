@@ -1,5 +1,11 @@
 import styled from 'styled-components'
-import { getColor } from 'app/helpers/theme'
+
+import { getColor } from '../../../app/helpers/theme'
+
+export interface LoadingSkeleton {
+  percent?: number;
+  small?: boolean;
+}
 
 export const Grid = styled.div`
   display: grid;
@@ -25,7 +31,7 @@ export const Row = styled.div`
   min-height: 42px;
 `
 
-export const LineLoadingSkeleton = styled.div`
+export const LineLoadingSkeleton = styled.div<LoadingSkeleton>`
   width: ${props => props.percent}%;
   height: ${props => props.small ? 12 : 20}px;
   background: ${getColor('loadingSkeleton')};

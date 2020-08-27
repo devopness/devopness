@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import { withKnobs, text, select, button, boolean } from '@storybook/addon-knobs'
 
-import ViewDetails from 'components/ViewDetails'
+import ViewDetails, { Details, DetailsItemTypes } from '.'
 
 export default {
   title: 'ViewDetails',
@@ -9,19 +9,19 @@ export default {
   decorators: [withKnobs],
 }
 
-const defaultData = [
+const defaultData: Details[] = [
   {
     category: 'Environments',
     items: [
       {
         label: 'Type environment',
         value: 'Testing',
-        type: 'text'
+        type: DetailsItemTypes.Text
       },
       {
         label: 'Name',
         value: 'Devopness - ENV 1',
-        type: 'text'
+        type: DetailsItemTypes.Text
       }
     ]
   },
@@ -29,10 +29,10 @@ const defaultData = [
     category: 'Details',
     items: [
       {
-        label: 'Created at', value: '2020-01-19 01:15:33', type: 'date'
+        label: 'Created at', value: '2020-01-19 01:15:33', type: DetailsItemTypes.Date
       },
       {
-        label: 'Updated at', value: '2020-02-19 14:15:33', type: 'date'
+        label: 'Updated at', value: '2020-02-19 14:15:33', type: DetailsItemTypes.Date
       }
     ]
   }
@@ -122,19 +122,19 @@ export const Default = () => {
 }
 
 export const LoadingSkeleton = () => {
-  const defaultValue = [{
+  const defaultValue: Details[] = [{
     category: 'Details',
     items: [
       {
-        label: 'Type environment', value: 'Testing', type: 'text'
+        label: 'Type environment', value: 'Testing', type: DetailsItemTypes.Text
       },
       {
-        label: 'Name', value: 'Devopness - ENV 1', type: 'text'
+        label: 'Name', value: 'Devopness - ENV 1', type: DetailsItemTypes.Text
       }
     ]
   }]
 
   let loadingActive = boolean('Loading controll', true)
 
-  return (<ViewDetails data={loadingActive ? [] : defaultValue} />)
+  return (<ViewDetails data={defaultValue} loadingActive={loadingActive} />)
 }

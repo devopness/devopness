@@ -5,7 +5,7 @@ import { useVariables } from '../../../../app/redux/variables'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Tooltip from '../../../../app/components/core/Tooltip'
-import Button from '../../../../components/Buttons'
+import Button, { ButtonType } from '../../../../components/Button'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
 
 import { getColor } from '../../../../app/helpers/theme'
@@ -58,7 +58,7 @@ const Variables = () => {
           typeSize={'medium'}
           color={getColor('gray50')}
           icon='delete'
-          buttonType={'outlinedAuxiliary'}
+          buttonType={ButtonType.OutlinedAuxiliary}
           onClick={() => handleDeleteDialog(row?.original)}
         >
           REMOVE

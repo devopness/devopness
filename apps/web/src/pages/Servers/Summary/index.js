@@ -10,7 +10,7 @@ import { getColor } from 'app/helpers/theme'
 
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
-import Button from '../../../components/Buttons'
+import Button from '../../../components/Button'
 
 import { ActionsContainer } from './styled'
 
