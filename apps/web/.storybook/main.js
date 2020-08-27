@@ -1,13 +1,30 @@
+const path = require('path')
+
 module.exports = {
-  webpackFinal: async (config, { configType }) => {
+  webpackFinal: async (config) => {
     config.optimization = {
       minimize: false,
       minimizer: [],
     };
 
+    config.module.rules.push({
+      test: /\.(ts|tsx)$/,
+      use: [
+        {
+          loader: require.resolve('ts-loader'),
+        },
+      ],
+    });
+    config.resolve.extensions.push('.ts', '.tsx');
+    config.resolve.modules = [
+      ...(config.resolve.modules || []),
+
+      path.resolve(__dirname, "../src")
+    ];
+
     return config;
   },
-  stories: ['../**/*.stories.js'],
+  stories: ['../**/*.stories.@(js|jsx|ts|tsx)'],
   addons: [
     '@storybook/addon-actions',
     '@storybook/addon-links',
@@ -15,4 +32,13 @@ module.exports = {
     '@storybook/addon-knobs/register',
     '@storybook/addon-docs'
   ],
+  typescript: {
+    check: false,
+    checkOptions: {},
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      shouldExtractLiteralValuesFromEnum: true,
+      propFilter: (prop) => (prop.parent ? !/node_modules/.test(prop.parent.fileName) : true),
+    },
+  },
 };

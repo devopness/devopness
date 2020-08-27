@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "rootDir": "src",
     "outDir": "./dist",
     "target": "esnext",
     "lib": [
@@ -18,9 +19,14 @@
     "moduleResolution": "node",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "react"
+    "jsx": "react",
+    "baseUrl": ".",
+    "paths": {
+      "app": ["src/app/*"],
+      "assets": ["src/assets/*"]
+    }
   },
   "include": [
-    "src/**/*"
+    "src"
   ]
 }
