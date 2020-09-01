@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { navigate, useLocation } from '@reach/router'
 
-import PrivatePageTemplate from 'app/components/PrivatePageTemplate'
+import PrivatePageTemplate from '../../../../pages/PrivatePageTemplate'
 
 import { useAuth } from 'app/redux/auth'
 import { useProviders } from 'app/redux/providers'
