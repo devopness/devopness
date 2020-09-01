@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Grid } from '@material-ui/core'
 
@@ -8,7 +8,8 @@ import {
   Label,
   Button,
   Text,
-  Container
+  Container,
+  Alert
 } from '../../../components/Forms'
 
 import {
@@ -25,9 +26,18 @@ import { useNotifications } from '../../../app/hooks/notification'
 import { useAuth } from '../../../app/redux/auth'
 
 import loginStarship from 'assets/images/login_starship.gif'
+import { SdkModels } from '@devopness/sdk-js'
 
 const Login: React.FC = (): JSX.Element => {
-  const { login, setRequestErrors, errorResponse } = useAuth()
+  const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+
+  const {
+    login,
+    setRequestErrors,
+    errorResponse,
+    passwordResetLink,
+    resetPassword,
+  } = useAuth()
 
   const { notifyWarning } = useNotifications()
 
@@ -35,14 +45,36 @@ const Login: React.FC = (): JSX.Element => {
     register,
     handleSubmit,
     errors
-  } = useForm()
+  } = useForm<SdkModels.LoginCredentials>()
 
-  const onSubmit = (data: Record<string, string>) => login(data)
+  const onSubmit = (data: SdkModels.LoginCredentials) => login(data)
+
+  const handleDisplayAlert = (alertErrors: any) => {
+    if (alertErrors) {
+      const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
+      const alertType = (alertErrors?.success?.message ? 'success' : 'error' )
+
+      return (<Alert type={alertType} alertDescription={alertMessage} />)
+    }
+  }
 
   useEffect(() => {
     errorResponse && notifyWarning(errorResponse?.message)
     setRequestErrors(null)
   }, [errorResponse])
+
+  useEffect(() => {
+    if (resetPassword.success || resetPassword.error) {
+      setDisplayAlertErrors(resetPassword)
+    } else if (passwordResetLink.success || passwordResetLink.error) {
+      setDisplayAlertErrors(passwordResetLink)
+    }
+  }, [
+    passwordResetLink.success,
+    passwordResetLink.error,
+    resetPassword.success,
+    resetPassword.error,
+  ])
 
   return (<MainContainer>
     <Grid container spacing={0}>
@@ -54,7 +86,14 @@ const Login: React.FC = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            { handleDisplayAlert(displayAlertErrors) }
+
+            <form onSubmit={
+                handleSubmit((data) => {
+                  onSubmit(data)
+                })
+              }
+            >
               <Text title='Sign in to Devopness' />
               <Label value='Email Address' />
               <Input
@@ -72,7 +111,7 @@ const Login: React.FC = (): JSX.Element => {
                 name='password'
                 type='password'
                 autoComplete='current-password'
-                placeholder='+5 characters'
+                placeholder='+8 characters'
                 error={errors?.password}
                 inputref={register({ required: true })}
               />

@@ -16,6 +16,7 @@ export const Container = styled.div`
   font-family: ${getFont('robotoDefault')};
   font-size: 16px;
   position: relative;
+  min-height: 53px;
   ${removeBlueMark}
 `
 

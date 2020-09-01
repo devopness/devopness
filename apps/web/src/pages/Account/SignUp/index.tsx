@@ -1,8 +1,9 @@
 import React from 'react'
 import { Grid } from '@material-ui/core'
-import { useForm } from 'react-hook-form'
+import { useForm, OnSubmit } from 'react-hook-form'
 import { redirectTo } from '@reach/router'
 import 'animate.css/animate.min.css'
+import { SdkModels } from '@devopness/sdk-js'
 
 import {
   Input,
@@ -36,7 +37,7 @@ const SingUp: React.FC = (): JSX.Element => {
     handleSubmit,
     errors,
     setError
-  } = useForm()
+  } = useForm<SdkModels.UserCreate>()
 
   const {
     errorResponse,
@@ -48,7 +49,7 @@ const SingUp: React.FC = (): JSX.Element => {
 
   const { notifySuccess } = useNotifications()
 
-  const onSubmit = (data: Record<string, string>) => signUp(data)
+  const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
 
   if (signupDone) {
     setSignupDone(false)
@@ -78,7 +79,12 @@ const SingUp: React.FC = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={
+                handleSubmit((data) => {
+                  onSubmit(data)
+                })
+              }
+            >
               <Text title='Sign up to Devopness' subTitle='' />
               <Label value='Email Address' />
               <Input
@@ -92,7 +98,7 @@ const SingUp: React.FC = (): JSX.Element => {
                 name='password'
                 type='password'
                 autoComplete='current-password'
-                placeholder='+5 characters'
+                placeholder='+8 characters'
                 error={errors?.password}
                 inputref={register({ required: true })}
               />

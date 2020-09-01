@@ -1,13 +1,16 @@
 import { useEffect } from 'react'
 import { useNotifications } from 'app/hooks/notification'
 
-export const useFormError = (resourceError, setError, cleanResourceError) => {
+export const useFormError = (resourceError, setError, cleanResourceError, notification = true) => {
   const { notifyWarning } = useNotifications()
 
   useEffect(() => {
     if (resourceError) {
       const { message, errors } = resourceError
-      message && notifyWarning(message)
+
+      if (notification) {
+        message && notifyWarning(message)
+      }
 
       errors &&
         Object.entries(errors)

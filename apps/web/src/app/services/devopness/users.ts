@@ -27,5 +27,13 @@ export default {
   refreshToken: (options: SdkModels.UserRefreshTokenCreate, ...others: any): SdkModels.UserTokens => handleApiResponse(
     devopnessApi.users.refreshToken(options),
     ...others
-  )
+  ),
+  sendPasswordResetLink: (userPasswordSendResetLink: SdkModels.UserPasswordSendResetLink, ...others: any): void => handleApiResponse(
+    devopnessApi.users.sendUserPasswordResetLink(userPasswordSendResetLink),
+    ...others
+  ),
+  resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset, ...others: any): void => handleApiResponse(
+    devopnessApi.users.resetUserPassword(userPasswordReset),
+    ...others
+  ),
 }
