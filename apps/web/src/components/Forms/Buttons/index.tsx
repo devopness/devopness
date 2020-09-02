@@ -19,6 +19,7 @@ interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   backgroundColor?: string;
   borderColor?: string;
   type?: any;
+  tabIndex?: number;
   children: any;
 }
 
@@ -50,6 +51,7 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
             props.onClick(event)
           }
         }}
+        tabIndex={props.tabIndex}
       >
         { (props.loading || props.icon) && handleLoadingAndIcons() }
         { props.children }

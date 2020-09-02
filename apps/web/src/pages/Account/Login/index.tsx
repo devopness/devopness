@@ -97,6 +97,7 @@ const Login: React.FC = (): JSX.Element => {
               <Text title='Sign in to Devopness' />
               <Label value='Email Address' />
               <Input
+                tabIndex={1}
                 name='email'
                 autoComplete='email'
                 placeholder='your@mail.com'
@@ -105,9 +106,10 @@ const Login: React.FC = (): JSX.Element => {
               />
               <ContentFlex>
                 <Label value='Password' />
-                <Link href="/forgot-password/">Forgot password?</Link>
+                <Link href="/forgot-password/" tabIndex={4}>Forgot password?</Link>
               </ContentFlex>
               <Input
+                tabIndex={2}
                 name='password'
                 type='password'
                 autoComplete='current-password'
@@ -117,10 +119,10 @@ const Login: React.FC = (): JSX.Element => {
               />
               <GridButtons>
                 <RightButton>
-                  <Button type='submit'>Sign in</Button>
+                  <Button type='submit' tabIndex={3}>Sign in</Button>
                 </RightButton>
                 <LeftButton>
-                  <Link href='/signup/'>Create an account</Link>
+                  <Link href='/signup/' tabIndex={5}>Create an account</Link>
                 </LeftButton>
               </GridButtons>
             </form>
