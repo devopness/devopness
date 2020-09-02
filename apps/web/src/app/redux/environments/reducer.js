@@ -73,7 +73,10 @@ export default (state = initialState, action) => {
         environments: {
           ...state.environments,
           loading: false,
-          success: 'New environments added',
+          success: 'New environment added, link the servers of your choices.',
+        },
+        openedEnvironment: {
+          data: action.payload,
         }
       }
 
@@ -88,12 +91,13 @@ export default (state = initialState, action) => {
       }
 
     case actions.DELETE_ENVIRONMENT_BY_ID_DONE:
+      const environmentsList = state?.environments?.data
+
       return {
         ...state,
         environments: {
           ...state.environments,
-          data: state.environments.data
-            .filter(environment => environment.id !== action.payload),
+          data: environmentsList?.filter(environment => environment.id !== action.payload),
           loading: false,
           success: 'Environment successfully deleted',
         }

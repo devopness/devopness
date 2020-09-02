@@ -37,8 +37,8 @@ const NewEnvironment = (props) => {
   const {
     environments,
     addEnvironment,
+    openedEnvironment,
     resetEnvironmentError,
-    fetchEnvironmentsByProjectId
   } = useEnvironments()
 
   const { success, error } = environments
@@ -51,8 +51,8 @@ const NewEnvironment = (props) => {
 
   const typeOptions = [
     {
-      label: 'Testing',
-      value: 'testing',
+      label: 'Development',
+      value: 'development',
     }, {
       label: 'Staging',
       value: 'staging',
@@ -78,75 +78,70 @@ const NewEnvironment = (props) => {
   }
 
   useEffect(() => {
-    if (success) {
-      navigate(`/projects/${openedProject.id}/environments/`)
-      fetchEnvironmentsByProjectId()
+    if (success && openedEnvironment?.data?.id) {
+      navigate(`/projects/${openedProject?.id}/environments/${openedEnvironment?.data?.id}/link-servers/`)
     }
     setLoading(false)
   }, [error, success])
 
-  return (
-    <>
-      <Container noLine>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Text
-            title='Ease your project management by gathering its resources by environments'
-            subTitle={`
-              With Devopness, you can organize project resources
-              by as many environments as you wish, possibiliting a
-              reduction of mean time to repair and better organizational
-              control and migration.
-            `}
-          />
+  return (<Container noLine>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <Text
+        title='Ease your project management by gathering its resources by environments'
+        subTitle={`
+          With Devopness, you can organize project resources
+          by as many environments as you wish, possibiliting a
+          reduction of mean time to repair and better organizational
+          control and migration.
+        `}
+      />
 
-          <Label
-            value='Type'
-            help
-            helpValue={`
-              The environment type doesn't apply any changes in your configuration,
-              it's just a tag that will help in organizing
-            `}
-          />
-          <Controller
-            as={<Select />}
-            name='type'
-            placeholder='Select a Environment type'
-            control={control}
-            options={typeOptions}
-            error={errors?.type}
-            rules={{ required: true }}
-          />
+      <Label
+        value='Type'
+        help
+        helpValue={`
+          The environment type doesn't apply any changes in your configuration,
+          it's just a tag that will help in organizing
+        `}
+      />
+      <Controller
+        as={<Select />}
+        name='type'
+        placeholder='Select a Environment type'
+        control={control}
+        options={typeOptions}
+        error={errors?.type}
+        rules={{ required: true }}
+      />
 
-          <Label value='Name' />
-          <Input
-            type='text'
-            variant='outlined'
-            name='name'
-            placeholder='Environment name'
-            error={errors?.name}
-            inputref={register({ required: true })}
-          />
-          <GridButtons>
-            <CancelButton>
-              <Button
-                type='button'
-                buttonType='outlinedSecondary'
-                onClick={(event) => onCancel(event)}
-                disabled={loading}
-              >
-                CANCEL
-              </Button>
-            </CancelButton>
-            <ConfirmButton>
-              <Button type='submit' disabled={loading} loading={loading}>
-                CONFIRM
-              </Button>
-            </ConfirmButton>
-          </GridButtons>
-        </form>
-      </Container>
-    </>
-  )
+      <Label value='Name' />
+      <Input
+        type='text'
+        variant='outlined'
+        name='name'
+        placeholder='Environment name'
+        error={errors?.name}
+        inputref={register({ required: true })}
+      />
+      <GridButtons>
+        <CancelButton>
+          <Button
+            type='button'
+            buttonType='outlinedSecondary'
+            onClick={(event) => onCancel(event)}
+            disabled={loading}
+          >
+            CANCEL
+          </Button>
+        </CancelButton>
+        <ConfirmButton>
+          <Button type='submit' disabled={loading} loading={loading}>
+            CONFIRM
+          </Button>
+        </ConfirmButton>
+      </GridButtons>
+    </form>
+  </Container>)
 }
 
 export default NewEnvironment

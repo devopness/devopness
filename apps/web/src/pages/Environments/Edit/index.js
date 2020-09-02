@@ -68,8 +68,8 @@ const EditEnvironment = (props) => {
 
   const typeOptions = [
     {
-      label: 'Testing',
-      value: 'testing',
+      label: 'Development',
+      value: 'development',
     }, {
       label: 'Staging',
       value: 'staging',
