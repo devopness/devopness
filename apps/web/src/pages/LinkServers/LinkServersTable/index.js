@@ -107,40 +107,40 @@ const LinkServersTable = () => {
       .filter(server => (server.linked))
       .map(server => (server.id))
 
-    setListOfProjectServersIndexes(servers.map(server => (server.id)))
+    setListOfProjectServersIndexes(servers?.map(server => (server.id)))
     setListOfNewServersToLink(serversLinkedData)
   }
 
   const getServerLinkedEnvironment = (serverId, environments) => {
     if (environments) {
       const environmentsData = environments
-        .map(env => ({
-          id: env.id,
-          name: env.name,
-          type: env.type,
-          servers: env.servers.map(server => (server.id)),
+        .map(environment => ({
+          id: environment?.id,
+          name: environment?.name,
+          type: environment?.type,
+          servers: environment?.servers?.map(server => (server?.id)),
         }))
-        .filter(env => env.servers.includes(serverId))
+        .filter(environment => {
+          return environment?.servers?.find(server => (server.id === serverId))
+        })
 
       return environmentsData
     }
   }
 
   const handleTableServers = (projectServers, openedEnvironmentData, environments) => {
-    if (projectServers && openedEnvironmentData && environments) {
-      const linkedServersID = openedEnvironmentData.servers.map(server => (server.id))
+    if (projectServers && openedEnvironmentData?.servers) {
+      const linkedServersID = openedEnvironmentData.servers?.map(server => (server.id))
 
-      const tableServers = projectServers.map((server) => {
-        return ({
-          provider: 'Self-hosting',
-          name: server.hostname,
-          ip: server.ip_address,
-          id: server.id,
-          ssh_port: server.ssh_port,
-          environments: getServerLinkedEnvironment(server.id, environments),
-          linked: (linkedServersID.indexOf(server.id) !== -1),
-        })
-      })
+      const tableServers = projectServers?.map(server => ({
+        provider: 'Self-hosting',
+        name: server.hostname,
+        ip: server.ip_address,
+        id: server.id,
+        ssh_port: server.ssh_port,
+        environments: getServerLinkedEnvironment(server.id, environments),
+        linked: linkedServersID?.includes(server.id),
+      }))
 
       handleServers(tableServers)
       setTableServersOriginal(tableServers)
@@ -162,33 +162,30 @@ const LinkServersTable = () => {
     </Grid>
   )
 
-  const setTooltipOfText = (data) => (<>
-    <Tooltip title={data.value} onlyWithEllipsisPoints>{data.value}</Tooltip>
-  </>)
+  const setTooltipOfText = (data) => (<Tooltip
+    title={data.value}
+    onlyWithEllipsisPoints
+  >
+    {data.value}
+  </Tooltip>)
 
   const setCustomTooltip = (data) => {
     const listItems = data.value.map(({ type, name }) => (`${type} [${name}]`))
 
-    const tooltipHtml = <>
-      <BoxList>
-        {
-          listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>))
-        }
-      </BoxList>
-    </>
+    const tooltipHtml = <BoxList>
+      { listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }
+    </BoxList>
 
-    return (<>
-      <Tooltip
-        title={tooltipHtml}
-        disabled={!listItems.length}
-        styles={{
-          backgroundColor: getColor('environment'),
-          color: getColor('white'),
-        }}
-      >
-        <CircleText>{listItems.length}</CircleText>
-      </Tooltip>
-    </>)
+    return (<Tooltip
+      title={tooltipHtml}
+      disabled={!listItems.length}
+      styles={{
+        backgroundColor: getColor('environment'),
+        color: getColor('white'),
+      }}
+    >
+      <CircleText>{listItems.length}</CircleText>
+    </Tooltip>)
   }
 
   const columns = [
@@ -208,16 +205,14 @@ const LinkServersTable = () => {
     { accessor: 'environments', Header: 'ENVIRONMENTS', Cell: data => setCustomTooltip(data) },
     {
       accessor: 'action',
-      Header: <>
-        <Grid header>
-          <MaterialCheckbox
-            isChecked={allChecked}
-            onClick={() => handleCheckboxFather()}
-            stroke
-            disabled={createLoading}
-          />
-        </Grid>
-      </>,
+      Header: <Grid header>
+        <MaterialCheckbox
+          isChecked={allChecked}
+          onClick={() => handleCheckboxFather()}
+          stroke
+          disabled={createLoading}
+        />
+      </Grid>,
       Cell: data => actions(data)
     },
   ]
@@ -238,10 +233,17 @@ const LinkServersTable = () => {
 
     setAllChecked(isSameSize)
     setHasChange(getDiff)
-  }, [listOfProjectServersIndexes, listOfNewServersToLink])
+  }, [
+    listOfProjectServersIndexes,
+    listOfNewServersToLink
+  ])
 
   useMemo(() => {
-    handleTableServers(openedProject.servers, openedEnvironment.data, environments.data)
+    if (openedEnvironment?.data !== null && environments?.data !== null) {
+      if (openedProject?.servers !== null) {
+        handleTableServers(openedProject.servers, openedEnvironment.data, environments.data)
+      }
+    }
   }, [
     openedProject.servers,
     openedEnvironment.data,
@@ -255,7 +257,10 @@ const LinkServersTable = () => {
     }
 
     setCreateLoading(false)
-  }, [environments.error, environments.success])
+  }, [
+    environments.error,
+    environments.success
+  ])
 
   useEffect(() => {
     resetEnvironmentData()
