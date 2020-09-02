@@ -96,7 +96,6 @@ export const BaseButton = styled.button<StyledProps>`
   align-items: center;
 
   cursor: pointer;
-  outline: none;
   border: 1px;
   border-radius: 25px;
   font-family: ${getFont('robotoDefault')};

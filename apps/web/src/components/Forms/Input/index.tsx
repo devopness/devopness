@@ -18,6 +18,7 @@ interface InputProps {
   autoComplete?: string;
   onChange?: any;
   restProps?: any;
+  tabIndex?: number;
 }
 
 const Input: React.FC<InputProps> = ({
