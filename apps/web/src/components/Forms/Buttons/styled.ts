@@ -112,7 +112,7 @@ export const BaseButton = styled.button<StyledProps>`
   line-height: 1;
   transition: filter 0.3s;
 
-  &:hover:enabled {
+  &:hover:enabled, &:focus {
     filter: brightness(75%);
   }
 

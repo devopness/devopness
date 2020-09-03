@@ -50,7 +50,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
 
   const { notifySuccess } = useNotifications()
 
-  const { success, error } = resetPassword
+  const { success, error, loading } = resetPassword
 
   const onSubmit = (data: SdkModels.UserPasswordReset) => {
     const resetData: SdkModels.UserPasswordReset = {
@@ -139,10 +139,15 @@ const ResetPassword: React.FC = (): JSX.Element => {
               />
               <GridButtons>
                 <RightButton>
-                  <Button type='submit'>Reset password</Button>
+                  <Button
+                    type='submit'
+                    loading={loading}
+                    disabled={loading}
+                  >Reset password</Button>
                 </RightButton>
                 <LeftButton>
                   <Button
+                    type='button'
                     buttonType='outlinedAuxiliary'
                     onClick={() => navigate('/login/')}
                     icon='leftArrow'

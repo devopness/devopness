@@ -7,7 +7,6 @@ export const useFormError = (resourceError, setError, cleanResourceError, notifi
   useEffect(() => {
     if (resourceError) {
       const { message, errors } = resourceError
-
       if (notification) {
         message && notifyWarning(message)
       }

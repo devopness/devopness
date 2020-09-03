@@ -22,7 +22,6 @@ import {
   RightButton,
 } from './styled'
 
-import { useNotifications } from '../../../app/hooks/notification'
 import { useAuth } from '../../../app/redux/auth'
 
 import loginStarship from 'assets/images/login_starship.gif'
@@ -37,9 +36,8 @@ const Login: React.FC = (): JSX.Element => {
     errorResponse,
     passwordResetLink,
     resetPassword,
+    loading,
   } = useAuth()
-
-  const { notifyWarning } = useNotifications()
 
   const {
     register,
@@ -59,8 +57,10 @@ const Login: React.FC = (): JSX.Element => {
   }
 
   useEffect(() => {
-    errorResponse && notifyWarning(errorResponse?.message)
-    setRequestErrors(null)
+    if (errorResponse) {
+      setDisplayAlertErrors({ error: errorResponse })
+      setRequestErrors(null)
+    }
   }, [errorResponse])
 
   useEffect(() => {
@@ -106,7 +106,7 @@ const Login: React.FC = (): JSX.Element => {
               />
               <ContentFlex>
                 <Label value='Password' />
-                <Link href="/forgot-password/" tabIndex={4}>Forgot password?</Link>
+                <Link to="/forgot-password/" tabIndex={4}>Forgot password?</Link>
               </ContentFlex>
               <Input
                 tabIndex={2}
@@ -119,10 +119,15 @@ const Login: React.FC = (): JSX.Element => {
               />
               <GridButtons>
                 <RightButton>
-                  <Button type='submit' tabIndex={3}>Sign in</Button>
+                  <Button
+                    type='submit'
+                    loading={loading.authKey}
+                    disabled={loading.authKey}
+                    tabIndex={3}
+                  >Sign in</Button>
                 </RightButton>
                 <LeftButton>
-                  <Link href='/signup/' tabIndex={5}>Create an account</Link>
+                  <Link to='/signup/' tabIndex={5}>Create an account</Link>
                 </LeftButton>
               </GridButtons>
             </form>

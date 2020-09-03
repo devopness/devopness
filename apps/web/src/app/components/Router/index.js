@@ -45,7 +45,7 @@ import Pipeline from '../../../pages/Applications/Pipeline'
 import PrivatePage from './templates/PrivatePage'
 
 const Router = () => {
-  const { validateAuthKey, loading, isLogged } = useAuth()
+  const { validateAuthKey, isLogged } = useAuth()
   const { notifyWarning } = useNotifications()
 
   useMemo(() => {
@@ -70,12 +70,10 @@ const Router = () => {
     navigate('/404/')
   }
 
-  if (location.pathname === '/') {
-    navigate('/login/')
-  }
+  if (location.pathname === '/') navigate('/login/')
 
-  if (loading.authKey) {
-    return <Loader />
+  if (isLogged && publicRoutes.includes(location.pathname)) {
+    navigate('/projects/')
   }
 
   if (!isLogged && !publicRoutes.includes(location.pathname)) {
