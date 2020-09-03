@@ -59,8 +59,6 @@ export const useAuth = () => {
     resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset) => dispatch(resetUserPassword({ userPasswordReset }))
   }
 
-  useNotificationWithEffect(() => actions.setRequestErrors(null), errorResponse)
-
   return {
     ...state,
     ...actions,

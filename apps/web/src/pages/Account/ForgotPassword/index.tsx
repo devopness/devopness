@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { isEmpty } from 'lodash'
 import { Grid } from '@material-ui/core'
@@ -16,6 +16,7 @@ import {
   Button,
   Text,
   Container,
+  Alert,
 } from '../../../components/Forms'
 
 import {
@@ -28,13 +29,18 @@ import {
 
 import loginStarship from 'assets/images/login_starship.gif'
 
+type FormInputs = {
+  email: string;
+};
+
 const ForgotPassword: React.FC = (): JSX.Element => {
   const {
     register,
-    handleSubmit,
     errors,
-    setError
-  } = useForm<SdkModels.UserPasswordSendResetLink>()
+    handleSubmit,
+    setError,
+    clearError
+  } = useForm<FormInputs>()
 
   const {
     sendPasswordResetLink,
@@ -42,9 +48,9 @@ const ForgotPassword: React.FC = (): JSX.Element => {
     resetPasswordResetLinkError,
   } = useAuth()
 
-  const { success, error } = passwordResetLink
+  const { success, error, loading } = passwordResetLink
 
-  const onSubmit = (data: SdkModels.UserPasswordSendResetLink) => {
+  const onSubmit = (data: FormInputs) => {
     sendPasswordResetLink(data.email)
   }
 
@@ -55,6 +61,10 @@ const ForgotPassword: React.FC = (): JSX.Element => {
       navigate('/login/')
     }
   }, [success])
+
+  useEffect(() => {
+    return () => clearError('email')
+  }, [])
 
   return (<MainContainer>
     <Grid container spacing={0}>
@@ -91,10 +101,15 @@ const ForgotPassword: React.FC = (): JSX.Element => {
               />
               <GridButtons>
                 <RightButton>
-                  <Button type='submit'>Send recovery link</Button>
+                  <Button
+                    type='submit'
+                    loading={loading}
+                    disabled={loading}
+                  >Send recovery link</Button>
                 </RightButton>
                 <LeftButton>
                   <Button
+                    type='button'
                     buttonType='outlinedAuxiliary'
                     onClick={() => navigate('/login/')}
                     icon='leftArrow'

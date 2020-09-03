@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Grid } from '@material-ui/core'
 import { useForm, OnSubmit } from 'react-hook-form'
 import { redirectTo } from '@reach/router'
@@ -10,7 +10,8 @@ import {
   Label,
   Button,
   Text,
-  Container
+  Container,
+  Alert,
 } from '../../../components/Forms'
 
 import Cover from '../../../components/Cover'
@@ -32,6 +33,8 @@ import { useFormError } from '../../../app/hooks/useFormError'
 import videoSignUp from 'assets/images/signup_devopness.mp4'
 
 const SingUp: React.FC = (): JSX.Element => {
+  const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+
   const {
     register,
     handleSubmit,
@@ -44,12 +47,23 @@ const SingUp: React.FC = (): JSX.Element => {
     signUp,
     signupDone,
     setSignupDone,
-    resetErrors
+    setRequestErrors,
+    resetErrors,
+    loading
   } = useAuth()
 
   const { notifySuccess } = useNotifications()
 
   const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
+
+  const handleDisplayAlert = (alertErrors: any) => {
+    if (alertErrors) {
+      const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
+      const alertType = (alertErrors?.success?.message ? 'success' : 'error' )
+
+      return (<Alert type={alertType} alertDescription={alertMessage} />)
+    }
+  }
 
   if (signupDone) {
     setSignupDone(false)
@@ -57,7 +71,14 @@ const SingUp: React.FC = (): JSX.Element => {
     redirectTo('/login/')
   }
 
-  useFormError(errorResponse, setError, resetErrors)
+  useFormError(errorResponse, setError, resetErrors, false)
+
+  useEffect(() => {
+    if (errorResponse) {
+      setDisplayAlertErrors({ error: errorResponse })
+      setRequestErrors(null)
+    }
+  }, [errorResponse])
 
   return (<MainContainer>
     <Grid container spacing={0}>
@@ -79,6 +100,8 @@ const SingUp: React.FC = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
+            { handleDisplayAlert(displayAlertErrors) }
+
             <form onSubmit={
                 handleSubmit((data) => {
                   onSubmit(data)
@@ -89,7 +112,8 @@ const SingUp: React.FC = (): JSX.Element => {
               <Label value='Email Address' />
               <Input
                 name='email'
-                autoComplete='email'
+                type='email'
+                placeholder='your@mail.com'
                 error={errors?.email}
                 inputref={register({ required: true })}
               />
@@ -104,10 +128,14 @@ const SingUp: React.FC = (): JSX.Element => {
               />
               <GridButtons>
                 <RightButton>
-                  <Button type='submit'>Sign Up</Button>
+                  <Button
+                    type='submit'
+                    loading={loading.authKey}
+                    disabled={loading.authKey}
+                  >Sign Up</Button>
                 </RightButton>
                 <LeftButton>
-                  <Link href='/login/'>Sing in instead</Link>
+                  <Link to='/login/'>Sing in instead</Link>
                 </LeftButton>
               </GridButtons>
             </form>

@@ -1,6 +1,6 @@
 import styled from 'styled-components'
+import { Link as LinkReachRouter } from '@reach/router'
 
-import CoreHeader from '../../../app/components/core/Header'
 import { getFont, getColor, mediaQueryUpTo } from '../../../app/helpers/theme'
 
 export const MainContainer = styled.div`
@@ -25,7 +25,7 @@ export const ContentFlex = styled.div`
   align-items: flex-end;
 `
 
-export const Link = styled.a`
+export const Link = styled(LinkReachRouter)`
   cursor: pointer;
   color: ${getColor('primary')};
   font-family: ${getFont('robotoDefault')};

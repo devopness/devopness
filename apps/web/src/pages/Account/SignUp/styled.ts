@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { Link as LinkReachRouter } from '@reach/router'
 
 import {
   getFont,
@@ -23,7 +24,7 @@ export const ContainerForm = styled.div`
   height: 100%;
 `
 
-export const Link = styled.a`
+export const Link = styled(LinkReachRouter)`
   cursor: pointer;
   color: ${getColor('primary')};
   font-family: ${getFont('robotoDefault')};

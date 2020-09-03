@@ -74,7 +74,6 @@ export const BaseButton = styled.button<ButtonProps>`
   ${(props) => props.revertOrientation && 'flex-direction: row-reverse;'}
 
   cursor: pointer;
-  outline: none;
   border: 1px;
   border-radius: 25px;
   font-family: ${getFont('robotoDefault')};
@@ -92,7 +91,7 @@ export const BaseButton = styled.button<ButtonProps>`
   line-height: 1;
   transition: filter 0.3s;
 
-  &:hover:enabled {
+  &:hover:enabled, &:focus {
     filter: brightness(75%);
   }
 
