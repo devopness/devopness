@@ -64,7 +64,7 @@ const Summary = () => {
     sortsAndInvertsTheList.reverse()
 
     const tableListData = deploymentList.map((deploy) => {
-      const branchCommit = `${deploy.commit?.branch} (${deploy.commit?.hash?.slice(deploy.commit?.hash?.length - 7)})`
+      const branchCommit = `${deploy.commit?.branch} (${deploy.commit?.hash?.slice(0, 8)})`
       return { ...deploy, branchCommit }
     })
 
@@ -74,15 +74,12 @@ const Summary = () => {
 
   const counterComponent = (data: any) => {
     const deploy: SdkModels.Deployment = data.row.original
-    const {
-      id,
-      started_at,
-      completed_at,
-      status
-    } = deploy
+    const { id, started_at, completed_at, status } = deploy
 
-    const resetTimer = status === 'failed' || status === 'pending'
-    const stopTimer = status === 'completed'
+    const { Failed, Pending, Completed } = SdkModels.DeploymentStatusEnum
+
+    const resetTimer = [Failed, Pending].includes(status)
+    const stopTimer = [Completed].includes(status)
 
     return (<>
       <TimerCounter
@@ -100,12 +97,10 @@ const Summary = () => {
     if (deploy.status) {
       const { icon, label, color } = getStatusColor(deploy.status)
 
-      return (<>
-        <StatusContent key={deploy.id}>
-          <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
-          <span>{label}</span>
-        </StatusContent>
-      </>)
+      return (<StatusContent key={deploy.id}>
+        <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
+        <span>{label}</span>
+      </StatusContent>)
     }
 
     return (<></>)
@@ -140,20 +135,21 @@ const Summary = () => {
       accessor: 'branchCommit',
       Header: 'Branch',
       Cell: (data: any) => {
-        return (
-          <Tooltip
-            key={data.row.id}
-            styles={null}
-            disabled={false}
-            simpleText={false}
-            onlyWithEllipsisPoints={false}
-            title={data.row.original.commit.message}
+        return (<Tooltip
+          key={data.row.id}
+          styles={null}
+          disabled={false}
+          simpleText={false}
+          onlyWithEllipsisPoints={false}
+          title={data.row.original.commit.message}
+        >
+          <Link
+            href={data.row.original?.commit?.url}
+            target='_blank'
           >
-            <Link href={data.row.original?.commit?.url} target='_blank'>
-              {data.value}
-            </Link>
-          </Tooltip>
-        )
+            {data.value}
+          </Link>
+        </Tooltip>)
       }
     },
     {
@@ -189,19 +185,15 @@ const Summary = () => {
     }
   }, [])
 
-  return (
-    <>
-      <ListTable
-        columns={columns}
-        data={tableData || []}
-        buttons
-        loading={loadData}
-        color={getColor('applications')}
-        hoverColor={getColor('lightApplications')}
-        skeletonImage={empty_applications}
-      />
-    </>
-  )
+  return (<ListTable
+    columns={columns}
+    data={tableData}
+    buttons
+    loading={loadData}
+    color={getColor('applications')}
+    hoverColor={getColor('lightApplications')}
+    skeletonImage={empty_applications}
+  />)
 }
 
 export default Summary
