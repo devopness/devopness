@@ -204,11 +204,10 @@ export default (state = initialState, action) => {
           ...state.selectApplication,
           ...last(
             state.applications.data
-              .filter(app => {
-                const filteredApp = app.id === parseInt(action.payload)
-                return filteredApp
-              }
-              ))
+              ?.filter(application => {
+                return (application.id === parseInt(action.payload))
+              })
+          )
         }
       }
 

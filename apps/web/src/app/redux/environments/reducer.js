@@ -91,13 +91,14 @@ export default (state = initialState, action) => {
       }
 
     case actions.DELETE_ENVIRONMENT_BY_ID_DONE:
-      const environmentsList = state?.environments?.data
-
       return {
         ...state,
         environments: {
           ...state.environments,
-          data: environmentsList?.filter(environment => environment.id !== action.payload),
+          data: state.environments.data
+            ?.filter(environment => {
+              return environment.id !== action.payload
+            }),
           loading: false,
           success: 'Environment successfully deleted',
         }

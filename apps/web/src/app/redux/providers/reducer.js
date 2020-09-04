@@ -207,9 +207,8 @@ export default (state = initialState, action) => {
 
     case actions.SELECT_PROVIDER:
       const [provider] = state.providers.data
-        .filter(provider => {
-          const filteredProvider = provider.id === parseInt(action.payload)
-          return filteredProvider
+        ?.filter(provider => {
+          return provider.id === parseInt(action.payload)
         })
 
       return {

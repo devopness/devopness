@@ -80,7 +80,9 @@ export default (state = initialState, action) => {
 
     case actions.SELECT_REPOSITORY:
       const [selectedRepository] = state.repositories.data
-        .filter(repo => repo.full_name === action.payload)
+        ?.filter(repository => {
+          return repository.full_name === action.payload
+        })
 
       return {
         ...state,

@@ -85,7 +85,9 @@ export default (state = initialState, action) => {
         sshKeys: {
           ...state.sshKeys,
           data: state.sshKeys.data
-            .filter(ssh => ssh.id !== action.payload),
+            ?.filter(ssh => {
+              return ssh.id !== action.payload
+            }),
           loading: false,
           success: 'Key successfully deleted'
         },
