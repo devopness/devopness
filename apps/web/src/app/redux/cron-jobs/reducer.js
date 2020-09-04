@@ -88,7 +88,9 @@ export default (state = initialState, action) => {
         cronJobs: {
           ...state.cronJobs,
           data: state.cronJobs.data
-            .filter(cronJob => cronJob.id !== action.payload),
+            ?.filter(cronJob => {
+              return (cronJob.id !== parseInt(action.payload))
+            }),
           loading: false,
           success: 'Cron successfully deleted'
         },

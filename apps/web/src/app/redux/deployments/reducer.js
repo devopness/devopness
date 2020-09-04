@@ -194,11 +194,10 @@ export default (state = initialState, action) => {
         openedDeployment: {
           ...last(
             state.projectDeployments.data
-              .filter(deployment => {
-                const filteredDeployment = deployment.id === parseInt(action.payload)
-                return filteredDeployment
-              }
-              ))
+              ?.filter(deployment => {
+                return (deployment.id === parseInt(action.payload))
+              })
+          )
         }
       }
 

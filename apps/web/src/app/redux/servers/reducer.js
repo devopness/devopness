@@ -203,12 +203,16 @@ export default (state = initialState, action) => {
       }
 
     case SELECT_OPENED_SERVER:
-      const selectedServer = last(state.servers.data.filter(server => server.id === action.payload))
       return {
         ...state,
         openedServer: {
           ...state.openedServer,
-          ...selectedServer
+          ...last(
+            state.servers.data
+              ?.filter(server => {
+                return server.id === action.payload
+              })
+          )
         }
       }
 
