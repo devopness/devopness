@@ -14,12 +14,12 @@ export {
 }
 
 export const useSSL = () => {
-  const state = useSelector<InitialState, any>(state => state.ssl)
+  const state = useSelector<any, InitialState>(state => state.ssl)
   const { ssl } = state
 
   const dispatch = useDispatch()
   const actions = {
-    addSSL: (applicationId: number, sslCertificateCreate: SdkModels.SslCertificate) => dispatch(actionCreators.addSSL({ applicationId, sslCertificateCreate })),
+    addSSL: (applicationId: number, sslCertificateCreate: SdkModels.SslCertificateCreate) => dispatch(actionCreators.addSSL({ applicationId, sslCertificateCreate })),
     resetSSLDone: () => dispatch(actionCreators.resetSSLDone()),
     resetSSLError: () => dispatch(actionCreators.resetSSLError()),
   }

@@ -26,10 +26,6 @@ export default {
     devopnessApi.applications.deleteApplication(applicationId),
     ...others
   ),
-  fetchStaticFrameworks: (...others: any) => handleApiResponse(
-    devopnessApi.static.listLanguageRuntimes(),
-    ...others
-  ),
   listApplicationScripts: (applicationId: number, ...others: any) => handleApiResponse(
     devopnessApi.applications.listApplicationScripts(applicationId),
     ...others

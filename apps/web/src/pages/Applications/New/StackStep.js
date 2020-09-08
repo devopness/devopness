@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
 
-import { useLanguageRuntimes } from 'app/redux/static-data'
+import { useStaticData } from 'app/redux/static-data'
 
 import {
   Text,
@@ -14,7 +14,11 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState([])
   const [programmingLanguageSelected, setProgrammingLanguageSelected] = useState({})
 
-  const { fetchStaticData, staticData } = useLanguageRuntimes()
+  const {
+    fetchApplicationOptions,
+    staticData,
+    resetOptions,
+  } = useStaticData()
 
   const {
     errors,
@@ -22,6 +26,8 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     watch,
     setValue
   } = useFormContext()
+
+  const { applications } = staticData
 
   const watchProgrammingLanguage = watch('programming_language')
 
@@ -76,18 +82,19 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   }, [watchProgrammingLanguage])
 
   useEffect(() => {
-    if (staticData.data) {
-      const languagesAndFrameworks = handleFormatLanguageRuntimes(staticData.data)
+    if (applications.language_runtimes) {
+      const languagesAndFrameworks = handleFormatLanguageRuntimes(applications.language_runtimes)
       setLanguagesAndFrameworks(languagesAndFrameworks.map(item => ({
         icon: item.name,
         label: item.displayable_name,
         value: item,
       })))
     }
-  }, [staticData.data])
+  }, [applications.language_runtimes])
 
   useEffect(() => {
-    fetchStaticData()
+    fetchApplicationOptions()
+
     const installDependence = {
       label: 'Production',
       value: 1,
@@ -96,6 +103,8 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     }
 
     setValue('install_dependence', installDependence)
+
+    return () => resetOptions()
   }, [])
 
   return (<>
