@@ -1,4 +1,4 @@
-import React, { useEffect, useState, ChangeEvent } from 'react'
+import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
@@ -29,7 +29,7 @@ interface FormData {
   domain: string;
   issuer: {
     label: string;
-    value: string
+    value: SdkModels.SslCertificateCreateIssuerEnum
   };
 };
 
@@ -42,7 +42,6 @@ const NewSSL: React.FC = (): JSX.Element => {
   const {
     addSSL,
     ssl,
-    fetchSSLCertificate,
     resetSSLError
   } = useSSL()
 
@@ -64,35 +63,36 @@ const NewSSL: React.FC = (): JSX.Element => {
     const [environment] = environments
     const serversListId = servers.map((server: any) => (server.id))
 
-    const submitData: Record<string, any> = {
-      'environment_id': environment.id,
-      'domains': [],
-      'issuer': '',
-      'type': 'single-domain',
-      'validation_level': 'DV',
-      'environments': [
-          {
-              'id': environment.id,
-              'name': environment.name,
-              'servers': serversListId
-          }
+    const sslCertificateCreate: SdkModels.SslCertificateCreate = {
+      environment_id: environment.id,
+      domains: [data.domain],
+      issuer: data.issuer.value,
+      type: SdkModels.SslCertificateCreateTypeEnum.SingleDomain,
+      validation_level: SdkModels.SslCertificateCreateValidationLevelEnum.DV,
+      environments: [
+        {
+          id: environment.id,
+          name: environment.name,
+          servers: serversListId
+        }
       ]
     }
 
-    const newCertificateSSL = {
-      ...submitData,
-      issuer: data.issuer.value,
-      domains: [data.domain],
-    }
-
     setSubmitting(true)
-    addSSL(openedApplication.id, newCertificateSSL)
+    addSSL(openedApplication.id, sslCertificateCreate)
   }
 
   const onCancel = (event: any): void => {
     event.preventDefault()
     navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/`)
   }
+
+  const SSLCertificateIssuers = [
+    {
+      label: `Let's Encrypt`,
+      value: SdkModels.SslCertificateCreateIssuerEnum.LetsEncrypt
+    }
+  ]
 
   useEffect(() => {
     if (success) {
@@ -106,7 +106,6 @@ const NewSSL: React.FC = (): JSX.Element => {
     if (openedApplication !== null) {
       setOpenedApplicationData(openedApplication)
     }
-
   }, [openedApplication])
 
   return (
@@ -152,8 +151,8 @@ const NewSSL: React.FC = (): JSX.Element => {
             as={<Select />}
             key='issuer'
             name='issuer'
-            options={[{ label: `Let's Encrypt`, value: 'lets-encrypt' }]}
-            defaultValue={{ label: `Let's Encrypt`, value: 'lets-encrypt' }}
+            options={SSLCertificateIssuers}
+            defaultValue={SSLCertificateIssuers[0]}
             error={errors?.issuer}
             rules={{ required: true }}
             control={control}

@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
+import { useStaticData } from 'app/redux/static-data'
 
 import {
   Input,
@@ -10,6 +11,8 @@ import {
 } from '../../../components/Forms'
 
 const BuildingStep = ({ useFormContext, userOptions }) => {
+  const [frequencyOptions, setFrequencyOptions] = useState([])
+
   const {
     setValue,
     register,
@@ -17,38 +20,37 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
     errors,
   } = useFormContext()
 
-  const frequencyOptions = [
-    {
-      label: 'Every Minute',
-      value: '* * * * *'
-    },
-    {
-      label: 'Hourly',
-      value: '0 * * * *'
-    },
-    {
-      label: 'Nightly',
-      value: '0 0 * * *'
-    },
-    {
-      label: 'Weekly',
-      value: '0 0 * * 0'
-    },
-    {
-      label: 'Monthly',
-      value: '0 0 1 * *'
-    },
-    {
-      label: 'Yearly',
-      value: '0 0 1 1 *'
-    }
-  ]
+  const {
+    fetchCronJobOptions,
+    staticData,
+    resetOptions,
+  } = useStaticData()
 
   useEffect(() => {
     if (userOptions && userOptions.length > 0) {
       setValue('run_as_user', userOptions[0])
     }
   }, [userOptions])
+
+  useEffect(() => {
+    if (staticData.cronjobs.frequencies) {
+      const { cronjobs } = staticData
+
+      const frequencyOptionsData = cronjobs.frequencies
+        .map((frequency) => ({
+          ...frequency,
+          label: frequency.displayable
+        }))
+
+      setFrequencyOptions(frequencyOptionsData)
+    }
+  }, [staticData.cronjobs.frequencies])
+
+  useEffect(() => {
+    fetchCronJobOptions()
+
+    return () => resetOptions()
+  }, [])
 
   return (<>
     <Text

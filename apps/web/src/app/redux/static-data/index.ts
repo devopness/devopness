@@ -1,0 +1,29 @@
+import { useSelector, useDispatch } from 'react-redux'
+
+import * as actionCreators from './constants'
+
+import reducer, { initialState, InitialState } from './reducer'
+import epics from './epics'
+export {
+  epics,
+  reducer,
+  initialState,
+}
+
+// Setup redux hook
+export const useStaticData = () => {
+  const state = useSelector<any, InitialState>(state => state.staticData) // select duck from store
+  const dispatch = useDispatch()
+
+  const actions = { // set actions with dispatch
+    fetchApplicationOptions: () => dispatch(actionCreators.fetchApplicationOptions()),
+    fetchCronJobOptions: () => dispatch(actionCreators.fetchCronJobOptions()),
+    fetchEnvironmentOptions: () => dispatch(actionCreators.fetchEnvironmentOptions()),
+    resetOptions: () => dispatch(actionCreators.resetOptions()),
+  }
+
+  return {
+    ...state,
+    ...actions,
+  }
+}

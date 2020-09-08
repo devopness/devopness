@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { navigate, useParams } from '@reach/router'
 
+import { useStaticData } from 'app/redux/static-data'
+
 import { useFormError } from 'app/hooks/useFormError'
 
 import { useEnvironments } from 'app/redux/environments'
@@ -23,9 +25,9 @@ import {
   ConfirmButton,
 } from './styled'
 
-const EditEnvironment = (props) => {
-  const [environment, setEnvironment] = useState({ name: '', type: '' })
+const EditEnvironment = () => {
   const [loading, setLoading] = useState(false)
+  const [typeOptions, setTypeOptions] = useState([])
   const [changedValues, setChangedValues] = useState(false)
 
   const { environmentId } = useParams()
@@ -51,8 +53,13 @@ const EditEnvironment = (props) => {
     resetEnvironmentData,
   } = useEnvironments()
 
+  const {
+    fetchEnvironmentOptions,
+    staticData,
+    resetOptions
+  } = useStaticData()
+
   const { success, error } = environments
-  const { data } = openedEnvironment
 
   useFormError(error, setError, resetEnvironmentError)
 
@@ -66,38 +73,42 @@ const EditEnvironment = (props) => {
     navigate(`/projects/${openedProject.id}/environments/`)
   }
 
-  const typeOptions = [
-    {
-      label: 'Development',
-      value: 'development',
-    }, {
-      label: 'Staging',
-      value: 'staging',
-    }, {
-      label: 'Production',
-      value: 'production',
-    },
-  ]
+  const handleTypeOptions = () => {
+    const { environments } = staticData
 
-  const filterType = (type) => {
-    const [filteredType] = typeOptions.filter(typeArg => (typeArg.value === type))
-    return filteredType
+    const typeOptionsOptionsData = environments.types
+      .map((type) => ({ ...type, label: type.displayable }))
+
+    setTypeOptions(typeOptionsOptionsData)
+
+    if (openedEnvironment.data !== null) {
+      handleEnvironmentData(typeOptionsOptionsData)
+    }
+  }
+
+  const handleEnvironmentData = (typeOptionsOptionsData) => {
+    const [typeOption] = typeOptionsOptionsData
+      .filter(typeOption => (typeOption.value === openedEnvironment.data.type))
+
+    setValue('type', typeOption)
+    setValue('name', openedEnvironment.data.name)
+  }
+
+  const handleFormChanges = () => {
+    const elementValue = {
+      select: watchAllFields.type?.value !== openedEnvironment.data.type,
+      input: watchAllFields.name !== openedEnvironment.data.name,
+    }
+
+    setChangedValues(elementValue.select || elementValue.input)
   }
 
   const watchAllFields = watch()
 
   useEffect(() => {
-    const elementValue = {
-      select: false,
-      input: false
-    }
-
     if (watchAllFields.name || watchAllFields.type) {
-      elementValue.select = watchAllFields.type.value !== data.type
-      elementValue.input = watchAllFields.name !== data.name
+      handleFormChanges()
     }
-
-    setChangedValues(elementValue.select || elementValue.input)
   }, [watchAllFields.name, watchAllFields.type])
 
   useEffect(() => {
@@ -111,82 +122,81 @@ const EditEnvironment = (props) => {
   }, [error, success])
 
   useEffect(() => {
-    if (data !== null) {
-      const { name, type } = data
-
-      setEnvironment({ name, type })
-      setValue('type', filterType(type))
-      setValue('name', name)
+    if (staticData.environments.types) {
+      handleTypeOptions()
     }
-  }, [data])
+  }, [
+    openedEnvironment.data,
+    staticData.environments.types,
+  ])
 
   useEffect(() => {
     fetchEnvironmentsById(environmentId)
+    fetchEnvironmentOptions()
+
+    return () => resetOptions()
   }, [])
 
-  return (
-    <>
-      <Container noLine>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Text
-            title={`Edit Environment: ${environment.name}`}
-            subTitle={`
-              With Devopness, you can organize project resources
-              by as many environments as you wish, possibiliting a
-              reduction of mean time to repair and better organizational
-              control and migration.
-            `}
-          />
+  return (<Container noLine>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <Text
+        title={`Edit Environment: ${openedEnvironment.data?.name || '-'}`}
+        subTitle={`
+          With Devopness, you can organize project resources
+          by as many environments as you wish, possibiliting a
+          reduction of mean time to repair and better organizational
+          control and migration.
+        `}
+      />
 
-          <Label
-            value='Type'
-            help
-            helpValue={`
-              The environment type doesn't apply any changes in your configuration,
-              it's just a tag that will help in organizing
-            `}
-          />
-          <Controller
-            as={<Select />}
-            name='type'
-            placeholder='Select a Environment type'
-            control={control}
-            options={typeOptions}
-            error={errors?.type}
-            rules={{ required: true }}
-          />
+      <Label
+        value='Type'
+        help
+        helpValue={`
+          The environment type doesn't apply any changes in your configuration,
+          it's just a tag that will help in organizing
+        `}
+      />
+      <Controller
+        as={<Select />}
+        name='type'
+        placeholder='Select a Environment type'
+        control={control}
+        options={typeOptions}
+        error={errors?.type}
+        rules={{ required: true }}
+      />
 
-          <Label value='Name' />
-          <Input
-            type='text'
-            variant='outlined'
-            name='name'
-            placeholder='Environment name'
-            error={errors?.name}
-            inputref={register({ required: true })}
-          />
+      <Label value='Name' />
+      <Input
+        type='text'
+        variant='outlined'
+        name='name'
+        placeholder='Environment name'
+        error={errors?.name}
+        inputref={register({ required: true })}
+      />
 
-          <GridButtons>
-            <CancelButton>
-              <Button
-                type='button'
-                buttonType='outlinedSecondary'
-                onClick={(event) => onCancel(event)}
-                disabled={loading}
-              >
-                CANCEL
-              </Button>
-            </CancelButton>
-            <ConfirmButton>
-              <Button type='submit' disabled={!changedValues} loading={loading}>
-                CONFIRM
-              </Button>
-            </ConfirmButton>
-          </GridButtons>
+      <GridButtons>
+        <CancelButton>
+          <Button
+            type='button'
+            buttonType='outlinedSecondary'
+            onClick={(event) => onCancel(event)}
+            disabled={loading}
+          >
+            CANCEL
+          </Button>
+        </CancelButton>
+        <ConfirmButton>
+          <Button type='submit' disabled={!changedValues} loading={loading}>
+            CONFIRM
+          </Button>
+        </ConfirmButton>
+      </GridButtons>
 
-        </form>
-      </Container>
-    </>
+    </form>
+  </Container>
   )
 }
 

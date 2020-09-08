@@ -1,0 +1,114 @@
+/**
+ * NOTE: this file is the reducer, function which effectively changes
+ * redux state.
+ */
+import * as actions from './constants'
+import { SdkModels } from '@devopness/sdk-js'
+
+export interface InitialState {
+  staticData: {
+    applications: {
+      language_runtimes: SdkModels.ApplicationOptions | null,
+    },
+    cronjobs: {
+      frequencies: SdkModels.CronJobOptions | null,
+    },
+    environments: {
+      types: SdkModels.EnvironmentOptions | null,
+    },
+    error: Record<string, any> | null,
+    success: Record<string, any> | null,
+    loading: boolean,
+  }
+}
+
+export const initialState: InitialState = {
+  staticData: {
+    applications: {
+      language_runtimes: null,
+    },
+    cronjobs: {
+      frequencies: null,
+    },
+    environments: {
+      types: null,
+    },
+    error: null,
+    success: null,
+    loading: false,
+  }
+}
+
+export interface ActionProps {
+  type: string;
+  payload: any;
+}
+
+export default (state = initialState, action: ActionProps): InitialState => {
+  switch (action.type) {
+    case actions.FETCH_APPLICATION_OPTIONS:
+    case actions.FETCH_CRONJOB_OPTIONS:
+    case actions.FETCH_ENVIRONMENT_OPTIONS:
+      return {
+        staticData: {
+          ...state.staticData,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_APPLICATION_OPTIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          applications: {
+            language_runtimes: action.payload.language_runtimes
+          },
+          success: null,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_CRONJOB_OPTIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          cronjobs: {
+            frequencies: action.payload.frequencies
+          },
+          success: null,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_ENVIRONMENT_OPTIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          environments: {
+            types: action.payload.types
+          },
+          success: null,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_APPLICATION_OPTIONS_ERROR:
+    case actions.FETCH_APPLICATION_OPTIONS_ERROR:
+    case actions.FETCH_APPLICATION_OPTIONS_ERROR:
+      return {
+        staticData: {
+          ...state.staticData,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.RESET_OPTIONS:
+      return {
+        staticData: initialState.staticData
+      }
+
+    default:
+      return state
+  }
+}

@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { applications } from 'app/services/devopness'
+import { applications, staticData } from 'app/services/devopness'
 
 import {
   // Actions
@@ -56,7 +56,7 @@ export const fetchApplication = action$ => action$.pipe(
 export const fetchApplicationFrameworks = action$ => action$.pipe(
   ofType(FETCH_APPLICATION_FRAMEWORKS),
   mergeMap(action =>
-    applications.fetchStaticFrameworks(
+    staticData.listApplicationOptions(
       fetchApplicationFrameworksDone,
       fetchApplicationFrameworksError,
     )),
