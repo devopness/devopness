@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
-import find from 'lodash/find'
+import { find } from 'lodash'
 
 import StepManager from 'app/components/core/MultiStepForm/StepManager'
 
@@ -46,22 +46,17 @@ const StepperContainer = () => {
     getFilteredActionsByResource('server'), action => action.server_id === openedServer.id
   )
 
-  const addData = newData => setData({
-    ...data,
-    ...newData,
-  })
+  const addData = newData => setData({ ...data, ...newData })
 
-  const setSkipStep = () => {
+  const handleSetSkipStep = () => {
     if (openedServer?.status === 'pending') {
-      setSkipTo({ step: 4 })
-    }
-    if (openedServer?.status === 'in-progress' || openedServerActions) {
-      setSkipTo({ step: 5 })
+      if (openedServerActions?.status === 'in-progress') {
+        setSkipTo({ step: 5 })
+      } else if (!openedServerActions) {
+        setSkipTo({ step: 4 })
+      }
     }
   }
-  useEffect(() => {
-    fetchServersByProjectId()
-  }, [])
 
   // Set opened server for configure cases.
   // :serverInfo can be both a string === 'new' or a string === 'integer'
@@ -74,11 +69,26 @@ const StepperContainer = () => {
   }, [servers.data])
 
   useEffect(() => {
-    openedServer && setSkipStep()
-  }, [openedServer, openedServerActions])
+    if (openedServer) {
+      handleSetSkipStep()
+    }
+  }, [
+    openedServer,
+    openedServerActions
+  ])
 
-  const handleDialogClose = () => fetchServersByProjectId() && setIsClosed(false)
-  if (!isClosed) navigate(`/projects/${openedProject.id}/`)
+  useEffect(() => {
+    fetchServersByProjectId()
+  }, [])
+
+  const handleDialogClose = () => {
+    return fetchServersByProjectId() && setIsClosed(false)
+  }
+
+  if (!isClosed) {
+    navigate(`/projects/${openedProject.id}/`)
+  }
+
   return (
     <StepManager
       withManager

@@ -45,12 +45,9 @@ const LoaderView = (props) => {
 
       <SetupLoaderView
         onSuccessClick={handleSuccessClick}
-        step={openedServerActions ? openedServerActions.current_step : openedServer.current_step}
-        maxSteps={openedServerActions ? openedServerActions.total_steps : openedServer.total_steps}
-        message={openedServerActions
-          ? openedServerActions.current_step_message
-          : openedServer.current_step_message
-        }
+        step={openedServerActions?.current_step || openedServer?.current_step}
+        maxSteps={openedServerActions?.total_steps || openedServer?.total_steps}
+        message={openedServerActions?.current_step_message || openedServer?.current_step_message}
       />
     </Step>
   )
