@@ -19,21 +19,21 @@ export const useActions = () => {
 
   const helpers = {
     getPendingFilteredActions: data => stateActions.filter(item => (
-      item.status !== 'completed' && item.resource_entity === data
+      item.status !== 'completed' && item.resource_type === data
     )),
 
     listCompletedServers: stateActions
       .filter(item => (
-        item.resource_entity === 'server' && item.status === 'completed'
+        item.resource_type === 'server' && item.status === 'completed'
       )),
 
     hasPendingServer: Boolean(stateActions
       .filter(item => (
-        item.resource_entity === 'server' && item.status === 'in-progress'
+        item.resource_type === 'server' && item.status === 'in-progress'
       )).length),
 
     getFilteredActionsByResource: data => { // TODO get action by server
-      const filtedActions = stateActions.filter(item => (item.resource_entity === data))
+      const filtedActions = stateActions.filter(item => (item.resource_type === data))
       return filtedActions
     }
   }
