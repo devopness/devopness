@@ -3,13 +3,13 @@ import { navigate } from '@reach/router'
 
 import empty_source_providers from 'assets/images/source_providers_module.svg'
 
-import { useProviders } from 'app/redux/providers'
+import { useProviders } from '../../../../app/redux/providers'
 
-import Button from '../../../../components/Button'
-import FirstCell from 'app/components/core/ListTable/FirstCell'
-import ListTable from 'app/components/core/ListTable'
+import Button, { ButtonType } from '../../../../components/Button'
+import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
+import ListTable from '../../../../app/components/core/ListTable'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from '../../../../app/helpers/theme'
 
 import { ActionsContainer } from './styled'
 
@@ -19,25 +19,25 @@ const SourceProvidersSummary = () => {
 
   const { providers, fetchProviders, fetchProviderLink } = useProviders()
 
-  const handleColorsAndIconToProvider = (data) => {
+  const handleColorsAndIconToProvider = (data: any) => {
     const providerName = data.value.toLowerCase()
-    const modelResponse = {
+    const modelResponse: Record<string, string> = {
       icon: providerName,
       color: getColor('provider')
     }
 
     switch (providerName) {
       case 'github':
-        modelResponse.icon = 'github_white'
-        modelResponse.color = getColor('provider_gitHub')
+        modelResponse.icon = 'github'
+        modelResponse.color = getColor('transparent')
         break
       case 'gitlab':
         modelResponse.icon = 'gitlab'
-        modelResponse.color = getColor('provider_gitLab')
+        modelResponse.color = getColor('transparent')
         break
       case 'bitbucket':
-        modelResponse.icon = 'bitbucket_white'
-        modelResponse.color = getColor('provider_bitbucket')
+        modelResponse.icon = 'bitbucket'
+        modelResponse.color = getColor('transparent')
         break
     }
 
@@ -46,9 +46,9 @@ const SourceProvidersSummary = () => {
 
   const columns = [
     {
-      accessor: 'provider',
+      accessor: 'displayable_name',
       Header: 'Provider',
-      Cell: data => {
+      Cell: (data: any) => {
         const { color, icon } = handleColorsAndIconToProvider(data)
         return <FirstCell
           color={color}
@@ -60,22 +60,22 @@ const SourceProvidersSummary = () => {
     {
       accessor: 'provider_user_nickname',
       Header: 'Account',
-      Cell: data => data.value
+      Cell: (data: any) => data.value
     },
     {
       accessor: 'action',
       Header: '',
-      Cell: data => actions(data)
+      Cell: (data: any) => actions(data)
     },
   ]
 
-  const actions = (data) => {
+  const actions = (data: any) => {
     const { row } = data
     return (
       <ActionsContainer key={row.id} >
         <Button
           typeSize={'medium'}
-          buttonType='outlinedSecondary'
+          buttonType={ButtonType.OutlinedSecondary}
           onClick={() => navigate(`${row.original.id}/`)}
         >
           Details

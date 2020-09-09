@@ -14,7 +14,7 @@ export default {
     devopnessApi.sourceProviders.listSourceProviders(),
     ...others
   ),
-  addSourceProvider: (provider: SdkModels.SourceProviderCreateProviderEnum, callback_code: string, ...others: any): SdkModels.SourceProvider => {
+  addSourceProvider: (provider: SdkModels.SourceProviderName, callback_code: string, ...others: any): SdkModels.SourceProvider => {
     const sourceProviderCreate: SdkModels.SourceProviderCreate = { provider, callback_code }
 
     return handleApiResponse(

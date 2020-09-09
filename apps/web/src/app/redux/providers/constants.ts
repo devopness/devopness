@@ -1,4 +1,4 @@
-import { createAction } from 'app/helpers/redux'
+import { createAction, CreateActionProps } from '../../../app/helpers/redux'
 
 const duckNamePrefix = 'PROVIDERS'
 
@@ -67,3 +67,5 @@ export const resetLinkError = createAction(RESET_LINK_ERROR)
 export const setProviders = createAction(SET_PROVIDERS)
 export const selectProvider = createAction(SELECT_PROVIDER)
 export const resetOpenedProvider = createAction(RESET_OPENED_PROVIDER)
+
+export type Actions = CreateActionProps
