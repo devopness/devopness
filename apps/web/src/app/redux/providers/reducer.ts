@@ -6,7 +6,29 @@
 
 import * as actions from './constants'
 
-export const initialState = {
+import { SdkModels } from '@devopness/sdk-js'
+
+export interface InitialState {
+  providers: {
+    data: SdkModels.SourceProvider[] | null,
+    links: SdkModels.SocialAccountStatus,
+    error: any,
+    success: any,
+    loading: boolean,
+  },
+  openedProvider: {
+    data: SdkModels.SourceProvider | null,
+  },
+  links: {
+    loading: boolean,
+    errors: any,
+    success: boolean,
+    selectedProvider: string | null,
+  },
+  selectedProvider: any
+}
+
+export const initialState: InitialState = {
   providers: {
     data: null,
     links: {},
@@ -18,7 +40,6 @@ export const initialState = {
     data: null,
   },
   links: {
-    providers: {},
     loading: true,
     errors: null,
     success: false,
@@ -27,7 +48,12 @@ export const initialState = {
   selectedProvider: null
 }
 
-export default (state = initialState, action) => {
+export interface ActionProps {
+  type: string;
+  payload?: any;
+}
+
+export default (state = initialState, action: ActionProps): InitialState => {
   switch (action.type) {
     case actions.FETCH_PROVIDERS:
     case actions.FETCH_PROVIDER_BY_ID:
@@ -124,7 +150,6 @@ export default (state = initialState, action) => {
           data: null,
         },
         links: {
-          providers: {},
           loading: true,
           errors: null,
           success: false,
@@ -185,10 +210,6 @@ export default (state = initialState, action) => {
         ...state,
         links: {
           ...state.links,
-          providers: {
-            ...state.links.providers,
-            [action.payload.provider]: true
-          },
           selectedProvider: action.payload.provider,
           loading: false,
           success: true,
@@ -206,10 +227,8 @@ export default (state = initialState, action) => {
       }
 
     case actions.SELECT_PROVIDER:
-      const [provider] = state.providers.data
-        ?.filter(provider => {
-          return provider.id === parseInt(action.payload)
-        })
+      const provider = state.providers.data
+        ?.find(provider => provider.id === parseInt(action.payload)) || null
 
       return {
         ...state,

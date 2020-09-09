@@ -29,7 +29,7 @@ interface FormData {
   domain: string;
   issuer: {
     label: string;
-    value: SdkModels.SslCertificateCreateIssuerEnum
+    value: SdkModels.SslCertificateIssuer
   };
 };
 
@@ -67,8 +67,8 @@ const NewSSL: React.FC = (): JSX.Element => {
       environment_id: environment.id,
       domains: [data.domain],
       issuer: data.issuer.value,
-      type: SdkModels.SslCertificateCreateTypeEnum.SingleDomain,
-      validation_level: SdkModels.SslCertificateCreateValidationLevelEnum.DV,
+      type: SdkModels.SslCertificateType.SingleDomain,
+      validation_level: SdkModels.SslCertificateValidationLevel.DV,
       environments: [
         {
           id: environment.id,
@@ -90,7 +90,7 @@ const NewSSL: React.FC = (): JSX.Element => {
   const SSLCertificateIssuers = [
     {
       label: `Let's Encrypt`,
-      value: SdkModels.SslCertificateCreateIssuerEnum.LetsEncrypt
+      value: SdkModels.SslCertificateIssuer.LetsEncrypt
     }
   ]
 

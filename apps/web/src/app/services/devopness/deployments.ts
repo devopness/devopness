@@ -14,8 +14,8 @@ export default {
     devopnessApi.deployments.getDeployment(deploymentId),
     ...others
   ),
-  addDeployment: (applicationId: number, applicationToDeploy: SdkModels.ExtraBodyParams, ...others: any) => handleApiResponse(
-    devopnessApi.applications.deployApplication(applicationId, applicationToDeploy),
+  addDeployment: (applicationId: number, applicationDeploymentCreate: SdkModels.ApplicationDeploymentCreate, ...others: any) => handleApiResponse(
+    devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),
     ...others
   ),
   fetchDeploymentStepLog: (deploymentId: number, deploymentStepId: number, ...others: any) => handleApiResponse(

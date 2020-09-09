@@ -77,7 +77,7 @@ const breadCrumbs = () => {
             const { provider } = moduleData
             if (provider) {
               breadCrumbsList.push({
-                label: provider.name,
+                label: provider.displayable_name,
                 link: `/profile/source-providers/${provider.id}/`,
               })
             }

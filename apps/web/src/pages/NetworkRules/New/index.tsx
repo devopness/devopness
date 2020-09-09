@@ -85,7 +85,7 @@ const NetworkRulesForm = () => {
 
     const networkModelData: SdkModels.NetworkRuleCreate = {
       name: name,
-      type: SdkModels.NetworkRuleCreateTypeEnum.Inbound,
+      type: SdkModels.NetworkRuleType.Inbound,
       protocol: protocol?.value,
       ip_address_from: ip_address_to,
       ip_address_to: ip_address_to,

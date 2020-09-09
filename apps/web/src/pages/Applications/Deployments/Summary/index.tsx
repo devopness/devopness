@@ -76,7 +76,7 @@ const Summary = () => {
     const deploy: SdkModels.Deployment = data.row.original
     const { id, started_at, completed_at, status } = deploy
 
-    const { Failed, Pending, Completed } = SdkModels.DeploymentStatusEnum
+    const { Failed, Pending, Completed } = SdkModels.ActionStatus
 
     const resetTimer = [Failed, Pending].includes(status)
     const stopTimer = [Completed].includes(status)
