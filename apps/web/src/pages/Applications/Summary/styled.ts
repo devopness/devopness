@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { getColor } from '../../../app/helpers/theme'
 
 export const ActionsContainer = styled.div`
   display: flex;
@@ -7,4 +8,8 @@ export const ActionsContainer = styled.div`
   > Button {
     margin: 0 5px;
   }
+`
+export const Link = styled.a`
+  text-decoration: none;
+  color: ${getColor('primary')};
 `

@@ -50,20 +50,24 @@ const Summary = () => {
 
   const handleFormatData = (date: string) => moment(date).format('DD MMM YYYY, HH:mm a')
 
-  const handleTableData = () => {
-    const deploymentList: SdkModels.Deployment[] = appDeployments.data
-
-    const sortsAndInvertsTheList = deploymentList
+  const handleSortDeploymentList = (unorderedDeploymentList: SdkModels.Deployment[], order?: 'asc' | 'desc') => {
+    const sortDeploymentListAscending = unorderedDeploymentList
       .sort((a, b) => {
-        if (a.updated_at && b.updated_at) {
-          return new Date(a.updated_at).getTime() - new Date(b.updated_at).getTime()
+        if (a.created_at && b.created_at) {
+          return new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
         }
         return 0
       })
 
-    sortsAndInvertsTheList.reverse()
+      return (order === 'desc') ? sortDeploymentListAscending.reverse() : sortDeploymentListAscending
+  }
 
-    const tableListData = deploymentList.map((deploy) => {
+  const handleTableData = () => {
+    const deploymentList: SdkModels.Deployment[] = appDeployments.data
+
+    const orderedDeploymentList = handleSortDeploymentList(deploymentList, 'desc')
+
+    const tableListData = orderedDeploymentList.map((deploy) => {
       const branchCommit = `${deploy.commit?.branch} (${deploy.commit?.hash?.slice(0, 8)})`
       return { ...deploy, branchCommit }
     })
