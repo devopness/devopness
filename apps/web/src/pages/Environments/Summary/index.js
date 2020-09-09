@@ -29,7 +29,7 @@ const EnvironmentSummary = () => {
   </>)
 
   const setCustomTooltip = (value) => {
-    const listItems = value ? value.map(({ hostname }) => (`Self-hosting [${hostname}]`)) : []
+    const listItems = value ? value.map(({ hostname }) => (`${hostname} [Self-hosting]`)) : []
 
     const tooltipHtml = <BoxList>{ listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }</BoxList>
 

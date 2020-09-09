@@ -115,7 +115,6 @@ const breadCrumbs = () => {
             }
 
             if (location.pathname.includes('/servers/')) {
-              console.log(location.pathname)
               breadCrumbsList.push({
                 label: 'Servers',
                 link: `/projects/${project.id}/servers/`,
