@@ -112,17 +112,18 @@ const LinkServersTable = () => {
   }
 
   const getServerLinkedEnvironment = (serverId, environments) => {
-    if (environments) {
+    if (environments !== null) {
       const environmentsData = environments
+        .filter(environmentData => {
+          const environment = environmentData.servers.find(server => (server.id === serverId))
+          return environment
+        })
         .map(environment => ({
           id: environment?.id,
           name: environment?.name,
           type: environment?.type,
           servers: environment?.servers?.map(server => (server?.id)),
         }))
-        .filter(environment => {
-          return environment?.servers?.find(server => (server.id === serverId))
-        })
 
       return environmentsData
     }
@@ -170,7 +171,7 @@ const LinkServersTable = () => {
   </Tooltip>)
 
   const setCustomTooltip = (data) => {
-    const listItems = data.value.map(({ type, name }) => (`${type} [${name}]`))
+    const listItems = data.value.map(({ type, name }) => (`${name} [${type}]`))
 
     const tooltipHtml = <BoxList>
       { listItems.map((item, index) => (<BoxItem key={index}>{item}</BoxItem>)) }
