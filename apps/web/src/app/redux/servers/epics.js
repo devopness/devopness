@@ -14,7 +14,7 @@ import {
   map,
 } from 'rxjs/operators'
 
-import { servers } from 'app/services/devopness'
+import { servers } from '../../../services/devopness'
 
 import {
   // Actions

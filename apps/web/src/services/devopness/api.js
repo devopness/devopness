@@ -4,7 +4,7 @@ import { of, from } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
 
-import { users } from 'app/services/devopness'
+import { users } from '../../services/devopness'
 
 import { getCookie, COOKIE_REFRESH_KEY } from 'app/helpers/cookie'
 import { hasRefreshCookie, deleteCookies, cookieHandler } from 'app/helpers/request'

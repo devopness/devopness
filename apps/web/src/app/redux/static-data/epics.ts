@@ -8,7 +8,7 @@ import { mergeMap } from 'rxjs/operators'
 import { ActionProps } from './reducer'
 import { Actions } from './constants'
 
-import { staticData } from '../../../app/services/devopness'
+import { staticData } from '../../../services/devopness'
 
 import {
   FETCH_APPLICATION_OPTIONS,

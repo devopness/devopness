@@ -1,4 +1,4 @@
-import devopnessApi, { handleApiResponse } from '../../../app/services/devopness/api'
+import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {

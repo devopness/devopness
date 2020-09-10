@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { daemons } from 'app/services/devopness'
+import { daemons } from '../../../services/devopness'
 
 import {
   // Actions

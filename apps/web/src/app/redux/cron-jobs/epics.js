@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { cronJobs } from 'app/services/devopness'
+import { cronJobs } from '../../../services/devopness'
 
 import {
   // Actions

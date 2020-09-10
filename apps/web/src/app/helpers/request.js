@@ -3,7 +3,7 @@ import { fromFetch } from 'rxjs/fetch'
 import { map, switchMap } from 'rxjs/operators'
 
 import { getCookie, setCookie, eraseCookie, COOKIE_KEY, COOKIE_REFRESH_KEY } from 'app/helpers/cookie'
-import { users } from 'app/services/devopness'
+import { users } from '../../services/devopness'
 
 const cookies = [COOKIE_KEY, COOKIE_REFRESH_KEY]
 const BASE_URL = process.env.API_BASE_URL

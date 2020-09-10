@@ -12,7 +12,7 @@ import { ActionProps } from './reducer'
 import { Actions } from './constants'
 
 import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../helpers/request'
-import { users } from '../../services/devopness'
+import { users } from '../../../services/devopness'
 
 import {
   // Actions
