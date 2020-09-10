@@ -4,7 +4,7 @@ import { mergeMap } from 'rxjs/operators'
 import { ActionProps } from './reducer'
 import { Actions } from './constants'
 
-import { ssl } from '../../services/devopness'
+import { ssl } from '../../../services/devopness'
 
 import {
   // Actions

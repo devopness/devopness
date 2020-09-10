@@ -8,7 +8,7 @@ import pickBy from 'lodash/pickBy'
 import { ofType, combineEpics } from 'redux-observable'
 import { map, mergeMap } from 'rxjs/operators'
 
-import { projects } from 'app/services/devopness'
+import { projects } from '../../../services/devopness'
 
 import {
   // Actions

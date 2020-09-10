@@ -11,7 +11,7 @@ import {
   takeUntil
 } from 'rxjs/operators'
 
-import { actions } from 'app/services/devopness'
+import { actions } from '../../../services/devopness'
 
 import {
   POLLING_INTERVAL,

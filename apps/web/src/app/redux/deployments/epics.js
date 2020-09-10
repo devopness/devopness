@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { map, mergeMap, throttleTime } from 'rxjs/operators'
 
-import { deployments } from 'app/services/devopness'
+import { deployments } from '../../../services/devopness'
 
 import {
   // Actions

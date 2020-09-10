@@ -4,7 +4,7 @@ import { CreateActionProps } from '../../helpers/redux'
 
 import { Actions } from './constants'
 
-import { variables } from '../../services/devopness'
+import { variables } from '../../../services/devopness'
 
 import {
   // Actions
