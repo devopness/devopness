@@ -11,7 +11,7 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { ActionProps } from './reducer'
 import { Actions } from './constants'
 
-import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../helpers/request'
+import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../helpers/cookie'
 import { users } from '../../../services/devopness'
 
 import {

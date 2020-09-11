@@ -1,0 +1,54 @@
+import { SdkModels } from '@devopness/sdk-js'
+
+export const COOKIE_KEY = 'access_token'
+export const COOKIE_REFRESH_KEY = 'refresh_token'
+
+const cookies = [COOKIE_KEY, COOKIE_REFRESH_KEY]
+
+const setCookie = (cookieName: string, cookieValue: string, expiresDays?: number) => {
+  let expires = ''
+
+  if (expiresDays) {
+    const DAY = 24 * 60 * 60 * 1000
+    const date = new Date()
+
+    date.setTime(date.getTime() + (expiresDays * DAY))
+    expires = date.toUTCString()
+  }
+
+  document.cookie = `${cookieName}=${cookieValue}; expires=${expires}; path=/`
+}
+
+export const getCookie = (cookieName: string) => {
+  const cookieParameterName = `${cookieName}=`
+  const cookieList = document.cookie.split(';')
+
+  for(let count = 0; count < cookieList.length; count++) {
+    let cookie = cookieList[count]
+
+    while (cookie.charAt(0) == ' ') {
+      cookie = cookie.substring(1)
+    }
+
+    if (cookie.indexOf(cookieParameterName) == 0) {
+      return cookie.substring(cookieParameterName.length, cookie.length)
+    }
+  }
+
+  return ''
+}
+
+export const hasRefreshCookie = () => {
+  return getCookie(COOKIE_REFRESH_KEY)
+}
+
+export const deleteCookies = () => {
+  cookies.map((name) => {
+    document.cookie = `${name}=; Max-Age=-99999999; path=/`
+  })
+}
+
+export const cookieHandler = (response: SdkModels.UserTokens) => {
+  setCookie(COOKIE_KEY, response.access_token)
+  setCookie(COOKIE_REFRESH_KEY, response.refresh_token)
+}

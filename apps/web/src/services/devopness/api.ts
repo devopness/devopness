@@ -5,8 +5,13 @@ import { navigate } from '@reach/router'
 
 import { users } from '../../services/devopness'
 
-import { getCookie, COOKIE_REFRESH_KEY } from '../../app/helpers/cookie'
-import { hasRefreshCookie, deleteCookies, cookieHandler } from '../../app/helpers/request'
+import {
+  hasRefreshCookie,
+  deleteCookies,
+  cookieHandler,
+  getCookie,
+  COOKIE_REFRESH_KEY
+} from '../../app/helpers/cookie'
 
 import { setIsLogged } from '../../app/redux/auth/constants'
 
