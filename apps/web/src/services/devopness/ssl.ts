@@ -2,11 +2,15 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  addSSL: (applicationId: number, sslCertificateCreate: SdkModels.SslCertificateCreate, ...others: any) => handleApiResponse(
+  addSSL: (
+    applicationId: number,
+    sslCertificateCreate: SdkModels.SslCertificateCreate,
+    ...others: Function[]
+  ) => handleApiResponse(
     devopnessApi.applications.addSslCertificateToApplication(applicationId, sslCertificateCreate),
     ...others
   ),
-  fetchSSLCertificate: (sslCertificateId: number, ...others: any) => handleApiResponse(
+  fetchSSLCertificate: (sslCertificateId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.sslCertificates.getSslCertificate(sslCertificateId),
     ...others
   ),

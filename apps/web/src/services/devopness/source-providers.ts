@@ -2,19 +2,24 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  fetchRepositories: (providerId: number, ...others: any): SdkModels.Repository[] => handleApiResponse(
+  fetchRepositories: (providerId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.sourceProviders.repositories.listRepositories(providerId),
     ...others
   ),
-  fetchRepository: (sourceProviderId: number, repositoryOwner: string, repositoryName: string, ...others: any): SdkModels.Repository => handleApiResponse(
+  fetchRepository: (
+    sourceProviderId: number,
+    repositoryOwner: string,
+    repositoryName: string,
+    ...others: Function[]
+  ) => handleApiResponse(
     devopnessApi.sourceProviders.repositories.getRepository(sourceProviderId, repositoryOwner, repositoryName),
     ...others
   ),
-  listSourceProviders: (...others: any): SdkModels.SourceProvider[] => handleApiResponse(
+  listSourceProviders: (...others: Function[]) => handleApiResponse(
     devopnessApi.sourceProviders.listSourceProviders(),
     ...others
   ),
-  addSourceProvider: (provider: SdkModels.SourceProviderName, callback_code: string, ...others: any): SdkModels.SourceProvider => {
+  addSourceProvider: (provider: SdkModels.SourceProviderName, callback_code: string, ...others: Function[]) => {
     const sourceProviderCreate: SdkModels.SourceProviderCreate = { provider, callback_code }
 
     return handleApiResponse(
@@ -22,11 +27,11 @@ export default {
       ...others
     )
   },
-  getSourceProvider: (sourceProviderId: number, ...others: any): SdkModels.SourceProvider => handleApiResponse(
+  getSourceProvider: (sourceProviderId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.sourceProviders.getSourceProvider(sourceProviderId),
     ...others,
   ),
-  deleteProviderById: (sourceProviderId: number, ...others: any): void => handleApiResponse(
+  deleteProviderById: (sourceProviderId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.sourceProviders.deleteSourceProvider(sourceProviderId),
     ...others,
   ),
