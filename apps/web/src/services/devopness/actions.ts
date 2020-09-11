@@ -1,7 +1,7 @@
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  getActions: (...others) => handleApiResponse(
+  getActions: (...others: Function[]) => handleApiResponse(
     devopnessApi.actions.listActions(),
     ...others
   ),
