@@ -64,10 +64,8 @@ export const fetchProject = action$ => action$.pipe(
   mergeMap(action =>
     projects.fetchProjectById(
       action.payload,
-      [
-        fetchProjectDone,
-        fetchProjectError,
-      ]
+      fetchProjectDone,
+      fetchProjectError,
     )),
 )
 

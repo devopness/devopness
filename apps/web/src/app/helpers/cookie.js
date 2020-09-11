@@ -20,7 +20,7 @@ export const getCookie = name => {
     .map(item => item.split('='))
     .filter(([key, val]) => key === name)
 
-  if (!listKeys.length) return null
+  if (!listKeys.length) return ''
   const [, value] = listKeys[0]
 
   return value
