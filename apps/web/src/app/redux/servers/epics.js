@@ -32,9 +32,6 @@ import {
   FETCH_SERVER_BY_ID,
   setOpenedServer,
   fetchServerByIdError,
-  DELETE_SERVERS,
-  deleteServersDone,
-  deleteServersError,
 } from './constants'
 
 export const createServer = action$ => action$.pipe(
@@ -83,20 +80,9 @@ export const getServerById = action$ => action$.pipe(
   )
 )
 
-export const deleteServers = action$ => action$.pipe(
-  ofType(DELETE_SERVERS),
-  mergeMap(action =>
-    servers.deleteServer(
-      action.payload,
-      () => deleteServersDone(action.payload),
-      deleteServersError,
-    )),
-)
-
 export default combineEpics(
   createServer,
   getServerCommand,
   getServerById,
-  deleteServers,
   fetchServersByProjectId
 )

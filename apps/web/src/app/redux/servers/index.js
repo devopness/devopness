@@ -13,7 +13,6 @@ import {
   setServers,
   resetServers,
   fetchServerById,
-  deleteServers,
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -50,9 +49,8 @@ export const useServers = () => {
     getConnectionCommand: data => dispatch(getConnectionCommand(data)),
     getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
     fetchServersByProjectId: () => dispatch(fetchServersByProjectId(projectId)),
-    resetOpenedServer: data => dispatch(resetOpenedServer()),
-    resetServers: data => dispatch(resetServers()),
-    deleteServers: id => dispatch(deleteServers()),
+    resetOpenedServer: () => dispatch(resetOpenedServer()),
+    resetServers: () => dispatch(resetServers()),
   }
 
   useNotificationWithEffect(() => actions.createServerError(null), state.createServerReq.error)

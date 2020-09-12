@@ -13,13 +13,11 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
 import { useProviders } from 'app/redux/providers'
-import { useServers } from 'app/redux/servers'
 
 import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
 import DeleteDialog from 'app/components/core/DeleteDialog'
 
 import { Container } from './styled'
-import { fetchServersByProjectId } from '../../../app/redux/servers/constants'
 
 const HeaderControls = ({ menu }) => {
   const [moduleData, setModuleData] = useState({})
@@ -84,12 +82,6 @@ const HeaderControls = ({ menu }) => {
     openedProvider,
     resetProviderData,
   } = useProviders()
-  const {
-    deleteServers,
-    servers,
-    openedServer,
-    resetServerData,
-  } = useServers()
 
   const onDeploy = (repositoryInfo) => {
     const data = {
@@ -123,9 +115,6 @@ const HeaderControls = ({ menu }) => {
       case 'network':
         deleteNetworkRule(moduleData?.id)
         break
-      case 'servers':
-        deleteServers(moduleData?.id)
-        break
       case 'provider':
         deleteProviderById(moduleData?.id)
         break
@@ -158,12 +147,6 @@ const HeaderControls = ({ menu }) => {
       case 'network':
         setModuleData(openedNetworkRule.data)
         break
-      case 'servers':
-        setModuleData({
-          ...openedServer,
-          name: openedServer.hostname
-        })
-        break
       case 'provider':
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
@@ -178,7 +161,6 @@ const HeaderControls = ({ menu }) => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
-    openedServer,
     openedApplication,
   ])
 
@@ -210,13 +192,6 @@ const HeaderControls = ({ menu }) => {
           resetDaemonsData()
           fetchDaemonsByProjectId()
           navigate(`/projects/${openedProject?.id}/daemons/`)
-        }
-        break
-      case 'servers':
-        if (servers.success) {
-          resetServerData()
-          fetchServersByProjectId()
-          navigate(`/projects/${openedProject?.id}/servers/`)
         }
         break
       case 'network':
@@ -256,8 +231,6 @@ const HeaderControls = ({ menu }) => {
     providers.success,
     applications.error,
     applications.success,
-    servers.success,
-    servers.error
   ])
 
   useEffect(() => {
