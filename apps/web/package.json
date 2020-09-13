@@ -25,8 +25,13 @@
   },
   "husky": {
     "hooks": {
-      "pre-commit": "yarn lint"
+      "pre-commit": "lint-staged"
     }
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "tsc --noEmit && eslint src"
+    ]
   },
   "dependencies": {
     "@babel/register": "^7.6.2",
@@ -113,6 +118,7 @@
     "eslint-plugin-standard": "^4.0.0",
     "husky": "^4.2.5",
     "jest": "^24.8.0",
+    "lint-staged": "^10.3.0",
     "notistack": "^0.8.9",
     "parcel-bundler": "^1.12.4",
     "parcel-plugin-bundle-visualiser": "^1.2.0",
