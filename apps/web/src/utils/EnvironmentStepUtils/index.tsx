@@ -246,6 +246,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       error={errors?.environment}
       rules={{ required: true }}
       control={control}
+      blurInputOnSelect
     />
 
     <ListTable
