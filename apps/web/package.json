@@ -29,8 +29,8 @@
     }
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}": [
-      "tsc --noEmit && eslint src"
+    "*.{js,jsx,ts,tsx}, !*.d.{ts}": [
+      "yarn run lint"
     ]
   },
   "dependencies": {

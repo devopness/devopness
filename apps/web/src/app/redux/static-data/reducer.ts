@@ -8,13 +8,13 @@ import { SdkModels } from '@devopness/sdk-js'
 export interface InitialState {
   staticData: {
     applications: {
-      language_runtimes: SdkModels.ApplicationOptions | null,
+      language_runtimes?: Array<SdkModels.LanguageRuntime> | null,
     },
     cronjobs: {
-      frequencies: SdkModels.CronJobOptions | null,
+      frequencies?: Array<SdkModels.CronJobFrequency> | null,
     },
     environments: {
-      types: SdkModels.EnvironmentOptions | null,
+      types?: Array<SdkModels.EnvironmentOptionType> | null,
     },
     error: Record<string, any> | null,
     success: Record<string, any> | null,
