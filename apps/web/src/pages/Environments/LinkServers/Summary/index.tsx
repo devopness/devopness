@@ -4,18 +4,19 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import empty_environments from 'assets/images/environments_module.svg'
 
-import Button, { ButtonType } from '../../../components/Button'
-import ListTable from '../../../app/components/core/ListTable'
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import MaterialCheckbox from '../../../app/components/core/MaterialCheckbox'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Button, { ButtonType } from '../../../../components/Button'
+import ListTable from '../../../../app/components/core/ListTable'
+import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
+import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
+import Tooltip from '../../../../app/components/core/Tooltip'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../../app/helpers/theme'
 
-import { useEnvironments } from '../../../app/redux/environments'
-import { useProjects } from '../../../app/redux/projects'
+import { useEnvironments } from '../../../../app/redux/environments'
+import { useProjects } from '../../../../app/redux/projects'
 
 import {
+  Container,
   Grid,
   ButtonsContainer,
   CircleText,
@@ -40,7 +41,7 @@ type TableProps = {
   linked: boolean;
 }
 
-const LinkServersTable = () => {
+const Summary = () => {
   const [tableData, setTableData] = useState<TableProps[]>([])
   const [loadData, setLoadData] = useState(true)
   const [savedLinkedServers, setSavedLinkedServers] = useState<TableProps[]>([])
@@ -328,11 +329,11 @@ const LinkServersTable = () => {
           />
         </Grid>
       )
-    },
+    }
   ]
 
   return (
-    <>
+    <Container>
       <ListTable
         columns={columns}
         data={tableData}
@@ -355,8 +356,8 @@ const LinkServersTable = () => {
           { (createLoading ? 'CONFIRMING' : 'CONFIRM') }
         </Button>
       </ButtonsContainer>
-    </>
+    </Container>
   )
 }
 
-export default LinkServersTable
+export default Summary

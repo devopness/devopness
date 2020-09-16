@@ -3,18 +3,19 @@
  * redux state.
  */
 import * as actions from './constants'
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkModels, SdkExceptions, ApiResponse } from '@devopness/sdk-js'
+
 import { CreateActionProps } from '../../helpers/redux'
 
 export interface InitialState {
   pipelines: {
-    data: SdkModels.ApplicationVariable[] | undefined | null;
-    error?: string | object | undefined | null;
-    success?: string | object | undefined | null;
+    data: SdkModels.Script[] | null;
+    error: SdkExceptions.ApiError<SdkModels.Script> | null;
+    success: ApiResponse<SdkModels.Script> | string | null;
     loading: boolean;
   },
   openedPipeline: {
-    data: SdkModels.ApplicationVariable | null
+    data: SdkModels.Script | null
   }
 }
 
@@ -28,6 +29,12 @@ export const initialState: InitialState = {
   openedPipeline: {
     data: null,
   }
+}
+
+const removeScriptOfThePipelines = (scripts: SdkModels.Script[], scriptId: number) => {
+  return scripts?.filter(pipeline => {
+    return pipeline.id !== scriptId
+  })
 }
 
 export default (state = initialState, action: CreateActionProps): InitialState => {
@@ -45,6 +52,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedPipeline
         }
       }
+
     case actions.ADD_PIPELINE_APPLICATION_DONE:
       return {
         pipelines: {
@@ -56,6 +64,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedPipeline
         }
       }
+
     case actions.FETCH_APPLICATION_PIPELINES_DONE:
       return {
         pipelines: {
@@ -67,18 +76,24 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedPipeline
         }
       }
+
     case actions.DELETE_SCRIPT_DONE:
+      const pipelineData = state.pipelines.data
+        ? removeScriptOfThePipelines(state.pipelines.data, action.payload?.scriptId)
+        : null
+
       return {
         pipelines: {
           ...state.pipelines,
           loading: false,
-          data: state.pipelines.data?.filter(pipeline => (pipeline.id !== action.payload.scriptId)),
+          data: pipelineData,
           success: 'Pipeline script successfully deleted',
         },
         openedPipeline: {
           ...state.openedPipeline
         }
       }
+
     case actions.FETCH_APPLICATION_PIPELINES_ERROR:
     case actions.ADD_PIPELINE_APPLICATION_ERROR:
     case actions.DELETE_SCRIPT_ERROR:
@@ -93,6 +108,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedPipeline
         }
       }
+
     case actions.RESET_APPLICATION_PIPELINES_ERROR:
       return {
         pipelines: {
@@ -103,6 +119,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedPipeline
         }
       }
+
     case actions.RESET_APPLICATION_PIPELINES_SUCCESS:
       return {
         pipelines: {
@@ -113,6 +130,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedPipeline
         }
       }
+
     default:
       return state
   }

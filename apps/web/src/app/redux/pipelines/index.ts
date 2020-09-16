@@ -31,7 +31,7 @@ export const usePipelines = () => {
   const dispatch = useDispatch()
   const actions = {
     fetchApplicationPipelines: () => dispatch(actionCreators.fetchApplicationPipelines(applicationId)),
-    addPipelineToApplication: (applicationScriptCreate: SdkModels.ApplicationScriptCreate) => dispatch(actionCreators.addPipelineToApplication({ applicationId, applicationScriptCreate })),
+    addPipelineToApplication: (applicationScriptCreate: SdkModels.ScriptCreate) => dispatch(actionCreators.addPipelineToApplication({ applicationId, applicationScriptCreate })),
     resetApplicationPipelinesDone: () => dispatch(actionCreators.resetApplicationPipelinesDone()),
     resetApplicationPipelinesError: () => dispatch(actionCreators.resetApplicationPipelinesError()),
     deleteScript: (scriptId: number) => dispatch(actionCreators.deleteScript({ scriptId }))

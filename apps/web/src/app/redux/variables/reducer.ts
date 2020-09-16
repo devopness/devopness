@@ -8,13 +8,13 @@ import { CreateActionProps } from '../../helpers/redux'
 
 export interface InitialState {
   variables: {
-    data: SdkModels.ApplicationVariable[] | undefined | null;
-    error?: string | object | undefined | null;
-    success?: string | object | undefined | null;
+    data: SdkModels.Variable[] | null;
+    error?: string | object | null;
+    success?: string | object | null;
     loading: boolean;
   },
   openedVariable: {
-    data: SdkModels.ApplicationVariable | null
+    data: SdkModels.Variable | null
   }
 }
 
@@ -28,6 +28,12 @@ export const initialState: InitialState = {
   openedVariable: {
     data: null,
   }
+}
+
+const removeVariableOfTheList = (variables: SdkModels.Variable[], variableId: number) => {
+  return variables?.filter(variable => {
+    return variable.id !== variableId
+  })
 }
 
 export default (state = initialState, action: CreateActionProps): InitialState => {
@@ -45,6 +51,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.ADD_VARIABLE_APPLICATION_DONE:
       return {
         variables: {
@@ -56,6 +63,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.FETCH_APPLICATION_VARIABLE:
       return {
         variables: {
@@ -66,6 +74,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.FETCH_APPLICATION_VARIABLE_DONE:
       return {
         variables: {
@@ -77,6 +86,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.FETCH_APPLICATION_VARIABLE_DONE:
       return {
         variables: {
@@ -88,11 +98,16 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.DELETE_APPLICATION_VARIABLE_DONE:
+      const variableData = state.variables.data
+        ? removeVariableOfTheList(state.variables.data, action.payload?.variableId)
+        : null
+
       return {
         variables: {
           ...state.variables,
-          data: state.variables.data?.filter(variable => (variable.id !== action.payload.variableId)),
+          data: variableData,
           success: 'application variable successfully removed',
           loading: false
         },
@@ -100,6 +115,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.FETCH_APPLICATION_VARIABLE_ERROR:
     case actions.ADD_VARIABLE_APPLICATION_ERROR:
     case actions.DELETE_APPLICATION_VARIABLE_ERROR:
@@ -114,6 +130,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.RESET_APPLICATION_VARIABLE_ERROR:
       return {
         variables: {
@@ -124,6 +141,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     case actions.RESET_APPLICATION_VARIABLE_SUCCESS:
       return {
         variables: {
@@ -134,6 +152,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.openedVariable
         }
       }
+
     default:
       return state
   }

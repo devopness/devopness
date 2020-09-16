@@ -25,7 +25,7 @@ import {
 
 const NewPipeline = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
-  const [scriptsCurrent, setScriptsCurrent] = useState<SdkModels.ApplicationScript[]>([])
+  const [scriptsCurrent, setScriptsCurrent] = useState<SdkModels.Script[]>([])
   const [newScriptOrder, setNewScriptOrder] = useState<number>(0)
 
   const staticSteps = [

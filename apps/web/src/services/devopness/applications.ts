@@ -32,7 +32,7 @@ export default {
   ),
   addScriptToApplication: (
     applicationId: number,
-    applicationScriptCreate: SdkModels.ApplicationScriptCreate,
+    applicationScriptCreate: SdkModels.ScriptCreate,
     ...others: Function[]
   ) => handleApiResponse(
     devopnessApi.applications.addScriptToApplication(applicationId, applicationScriptCreate),

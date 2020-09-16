@@ -1,11 +1,19 @@
 import styled from 'styled-components'
 import { BubbleLoader } from 'react-css-loaders'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../../app/helpers/theme'
 
 interface GridProps {
   header?: boolean;
 }
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: calc(100vh - 192px);
+`
 
 export const Grid = styled.div<GridProps>`
   display: flex;

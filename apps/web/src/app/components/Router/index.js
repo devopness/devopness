@@ -28,7 +28,7 @@ import ResetPassword from '../../../pages/Account/ResetPassword'
 
 import Servers from '../../../pages/Servers'
 import Environments from '../../../pages/Environments'
-import LinkServers from '../../../pages/LinkServers'
+import LinkServers from '../../../pages/Environments/LinkServers'
 import ProjectsPage from '../../../pages/Projects'
 import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'
