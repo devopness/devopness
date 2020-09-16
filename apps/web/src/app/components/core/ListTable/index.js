@@ -73,7 +73,7 @@ const ListTable = ({
 
   const handleHeader = (column, lastColumn) => {
     if (loading && !buttons && lastColumn) {
-      return <LoadingWrapper end><LoadingIcon /></LoadingWrapper>
+      return <LoadingWrapper end={1}><LoadingIcon /></LoadingWrapper>
     } else {
       return column.render('Header')
     }

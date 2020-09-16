@@ -5,11 +5,9 @@ import { Container } from './styled'
 
 const Summary = () => {
   return (
-    <>
-      <Container>
-        <LinkServersTable />
-      </Container>
-    </>
+    <Container>
+      <LinkServersTable />
+    </Container>
   )
 }
 

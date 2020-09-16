@@ -20,4 +20,4 @@ plugins:
 rules:
   comma-dangle: ["error", "only-multiline"]
   camelcase: 0
-
+  space-infix-ops: 0
