@@ -5,18 +5,19 @@ import {
   WrapperContent,
 } from './styled'
 
-interface Props {
+interface ContainerProps {
   noTopMargin?: boolean;
   styles?: {
     bgWrapperContent?: string;
     height?: string;
-  }
+  },
+  children: React.ReactNode
 }
 
-const Container: React.FC<Props> = ({ children, noTopMargin, styles }) => (<React.Fragment>
-  <ContainerStyled noTopMargin={noTopMargin} >
-    <WrapperContent styles={styles}>
-      {children}
+const Container = (props: ContainerProps) => (<React.Fragment>
+  <ContainerStyled noTopMargin={props?.noTopMargin} >
+    <WrapperContent styles={props?.styles}>
+      {props.children}
     </WrapperContent>
   </ContainerStyled>
 </React.Fragment>)

@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from '../../../app/helpers/theme'
 
 export const ActionsContainer = styled.div`
   display: flex;
