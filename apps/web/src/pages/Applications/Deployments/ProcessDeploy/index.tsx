@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
+import find from 'lodash/find'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Button from '../../../../components/Button'
 import TimerCounter from '../../../../components/TimerCounter'
-// import Logger from './Logger'
 
 import iconLoader from '../../../../app/helpers/iconLoader'
 import { getColor } from '../../../../app/helpers/theme'
@@ -39,15 +39,15 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
   } = useDeployments()
   const { getFilteredActionsByResource } = useActions()
 
-  const getStatusColor = (statusName: string) => {
-    const statusList = [
-      { icon: 'success', status: 'completed', label: 'Success', color: 'success' },
-      { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
-      { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
-      { icon: 'timeroff', status: 'in-progress', label: 'In progress', color: 'progress50' }
+  const getStatusColor = (statusName: SdkModels.ActionStatus) => {
+    const statusColorList = [
+      { icon: 'success', status: SdkModels.ActionStatus.Completed, label: 'Success', color: 'success' },
+      { icon: 'error', status: SdkModels.ActionStatus.Failed, label: 'Failed', color: 'failed50' },
+      { icon: 'snooze', status: SdkModels.ActionStatus.Pending, label: 'Waiting', color: 'gray50' },
+      { icon: 'timeroff', status: SdkModels.ActionStatus.InProgress, label: 'In progress', color: 'progress50' }
     ]
 
-    const [statusObject] = statusList.filter(({ status }) => (status === statusName))
+    const statusObject = statusColorList.find(({ status }) => (status === statusName))
 
     return statusObject
   }
@@ -57,7 +57,7 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
       const deploymentId: number = row.original.deploy_id
       const deploymentStepId: number = row.original.id
 
-      const [isLoaded] = loggerList.filter((log) => {
+      const isLoaded = loggerList.find((log) => {
         return (log.deploymentId === deploymentId && log.deploymentStepId === deploymentStepId)
       })
 
@@ -67,18 +67,15 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
     }
   }
 
-  // Open and close logger
-  const handleOpeningTheLogger = (row: any) => {
+  const handleOpeningAndClosingTheLogger = (row: any) => {
     const { onClick } = row.getToggleRowExpandedProps()
     onClick && onClick()
   }
 
-  // Create a function that will render our row sub components
   const renderRowSubComponentLogger = (data: any) => {
-    const [logger] = loggerList.filter((log) => (log.deploymentStepId === data.row.original.id))
+    const logger = loggerList.find(({ deploymentStepId }) => (deploymentStepId === data.row.original.id))
 
     return (<div><pre>{logger?.output}</pre></div>)
-    // return (<Logger text={logger?.output || ' '} />)
   }
 
   const counterComponent = (data: any): JSX.Element => {
@@ -89,11 +86,13 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
       status
     } = data?.row?.original
 
-    const resetTimer = status === 'failed' || status === 'pending'
-    const stopTimer = status === 'completed'
-    const startTimer = status === 'in-progress'
+    const { Completed, Failed, Pending, InProgress } = SdkModels.ActionStatus
 
-    return (<>
+    const resetTimer = [Failed, Pending].includes(status)
+    const stopTimer = [Completed].includes(status)
+    const startTimer = [InProgress].includes(status)
+
+    return (
       <TimerCounter
         key={id}
         timerStartDate={started_at}
@@ -102,12 +101,12 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
         stopTimer={stopTimer}
         startTimer={startTimer}
       />
-    </>)
+    )
   }
 
   const actions = (data: any): JSX.Element => {
 
-    return (<>
+    return (
       <ActionsContainer key={data?.row.index}>
         <Button
           type='button'
@@ -117,20 +116,20 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
           icon={data?.row.isExpanded ? 'upArrow' : 'downArrow'}
           onClick={() => {
             handleLoggerSearch(data?.row)
-            handleOpeningTheLogger(data?.row)
+            handleOpeningAndClosingTheLogger(data?.row)
           }}
           disabled={handleDisabledRowStepButton(data?.row)}
         >LOG</Button>
       </ActionsContainer>
-    </>)
+    )
   }
 
   const handleDisabledRowStepButton = (row: any): boolean => {
-    return (['completed', 'failed'].indexOf(row?.original?.status) !== -1) ? false : true
+    return !['completed', 'failed'].includes(row?.original?.status)
   }
 
   const handleDisabledRowAfterStep = (): number => {
-    if (['completed', 'failed', 'in-progress'].indexOf(openedDeployment?.data?.status) !== -1) {
+    if (['completed', 'failed', 'in-progress'].includes(openedDeployment?.data?.status)) {
       return (openedDeployment?.data?.current_step || -1)
     }
 
@@ -139,35 +138,30 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
 
   const handleStatusContent = (data: any): JSX.Element => {
     if (data.row.original.status) {
-      const { icon, label, color } = getStatusColor(data.row.original.status)
+      const statusColor = getStatusColor(data.row.original.status)
 
-      return (<>
+      return (
         <StatusContent key={data.row.original.id}>
-          <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
-          <span>{label}</span>
+          <IconContent color={statusColor?.color} >{iconLoader(statusColor?.icon, 13)}</IconContent>
+          <span>{statusColor?.label}</span>
         </StatusContent>
-      </>)
+      )
     }
 
     return (<></>)
   }
 
-  const pendingDeployments = getFilteredActionsByResource('deployment')
-
-  const [currentPendingAction] = (() => {
-    if (openedDeployment?.data?.id && pendingDeployments) {
-      return pendingDeployments
-        .filter((action: any) => action.resource !== null)
-        .filter((action: any) => action.resource.id === openedDeployment.data.id)
-    }
-
-    return []
-  })()
+  const currentPendingAction = find(
+    getFilteredActionsByResource('deployment'),
+    action => action.resource_id === openedDeployment.data?.id
+  )
 
   useEffect(() => {
-    if (openedDeployment.data?.id && !openedDeployment.loading && currentPendingAction) {
-      if (currentPendingAction?.status !== openedDeployment.data.status || currentPendingAction?.current_step !== openedDeployment.data.current_step) {
-        fetchDeployment(openedDeployment.data.id)
+    if (openedDeployment.data && !openedDeployment.loading && currentPendingAction) {
+      const { status, current_step } = openedDeployment.data
+
+      if (currentPendingAction.servers[0].status !== status || currentPendingAction.servers[0].current_step !== current_step) {
+        fetchDeployment(openedDeployment.data?.id)
       }
     }
   }, [currentPendingAction])
@@ -175,12 +169,13 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
   useEffect(() => {
     if (openedDeployment && openedDeployment.data != null) {
       const deploymentData = openedDeployment.data
-      const deploymentSteps = deploymentData.steps.map((step: any) => ({ deploy_id: deploymentData.id, ...step }))
+      const deploymentSteps = deploymentData.steps.map((step: any) => ({
+        deploy_id: deploymentData.id, ...step
+      }))
 
       setTableData(deploymentSteps)
+      setLoadData(false)
     }
-
-    setLoadData(false)
   }, [openedDeployment.data])
 
   useEffect(() => {
@@ -198,6 +193,7 @@ const ProcessDeploy: React.FC = (): JSX.Element => {
 
 
   useEffect(() => {
+    setLoadData(true)
     return () => {
       resetOpenedDeployment()
     }

@@ -43,14 +43,15 @@ const StepperContainer = () => {
   const serverInfo = path[path.length - 2]
 
   const openedServerActions = find(
-    getFilteredActionsByResource('server'), action => action.server_id === openedServer.id
+    getFilteredActionsByResource('server'),
+    action => action.servers[0].server_id === openedServer.id
   )
 
   const addData = newData => setData({ ...data, ...newData })
 
   const handleSetSkipStep = () => {
-    if (openedServer?.status === 'pending') {
-      if (openedServerActions?.status === 'in-progress') {
+    if (['in-progress', 'pending', 'completed'].includes(openedServer?.status)) {
+      if (['in-progress', 'completed'].includes(openedServerActions?.servers[0].status)) {
         setSkipTo({ step: 5 })
       } else if (!openedServerActions) {
         setSkipTo({ step: 4 })

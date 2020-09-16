@@ -12,21 +12,23 @@ import SetupLoaderView from '../SetupLoaderView'
 import { Header, WaitDeployItem, Step } from '../../styled'
 
 const LoaderView = (props) => {
-  const [newModalIsVisible, SetNewModalIsVisible] = useState(false)
+  const [newModalIsVisible, setNewModalIsVisible] = useState(false)
+
   const { openedProject, projectsList } = useProjects()
   const { getFilteredActionsByResource } = useActions()
   const { openedServer } = useServers()
 
   const openedServerActions = find(
-    getFilteredActionsByResource('server'), action => action.server_id === openedServer.id
+    getFilteredActionsByResource('server'),
+    action => action.servers[0].server_id === openedServer.id
   )
 
   const handleSuccessClick = () => {
-    SetNewModalIsVisible(true)
+    setNewModalIsVisible(true)
   }
 
   const handleClose = () => {
-    SetNewModalIsVisible(false)
+    setNewModalIsVisible(false)
     props.handleClose()
     navigate(`/projects/${openedProject.id}/`)
   }
@@ -45,9 +47,9 @@ const LoaderView = (props) => {
 
       <SetupLoaderView
         onSuccessClick={handleSuccessClick}
-        step={openedServerActions?.current_step || openedServer?.current_step}
-        maxSteps={openedServerActions?.total_steps || openedServer?.total_steps}
-        message={openedServerActions?.current_step_message || openedServer?.current_step_message}
+        step={openedServerActions?.servers[0].current_step || openedServer?.current_step}
+        maxSteps={openedServerActions?.servers[0].total_steps || openedServer?.total_steps}
+        message={openedServerActions?.servers[0].current_step_message || openedServer?.current_step_message}
       />
     </Step>
   )

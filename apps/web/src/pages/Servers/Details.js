@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from '@reach/router'
 
 import { useServers } from 'app/redux/servers'
+
 import ViewDetails from '../../components/ViewDetails'
 
 const Server = () => {
