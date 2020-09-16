@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
 import empty_servers from 'assets/images/servers_module.svg'
@@ -15,33 +15,23 @@ import Button from '../../../components/Button'
 import { ActionsContainer } from './styled'
 
 const ServerSummary = () => {
-  const { resetOpenedServer, openedServer, fetchServersByProjectId, servers } = useServers()
+  const [loadData, setLoadData] = useState(true)
+  const [tableData, setTableData] = useState([])
 
-  useEffect(() => {
-    fetchServersByProjectId()
-  }, [])
-
-  useEffect(() => {
-    openedServer?.id && resetOpenedServer()
-  }, [openedServer?.id])
+  const {
+    resetOpenedServer,
+    openedServer,
+    fetchServersByProjectId,
+    servers
+  } = useServers()
 
   const { openedProject } = useProjects()
-  const serversData = servers?.data || []
-
-  const data = serversData.map(server => (
-    {
-      id: server.id,
-      name: server.hostname,
-      ip: server.ip_address,
-      ssh: server.ssh_port,
-    }
-  ))
 
   const detailNavigation = (id) => {
-    const server = serversData.find(server => server.id === id)
+    const server = tableData.find(server => (server.id === id))
 
-    if (server?.status === 'completed') {
-      navigate(`${id}/`)
+    if (['completed', 'failed'].includes(server?.status)) {
+      navigate(`/projects/${openedProject.id}/servers/${id}/`)
     } else {
       navigate(`/projects/${openedProject.id}/servers/add/${id}/`)
     }
@@ -49,7 +39,11 @@ const ServerSummary = () => {
 
   const actions = (data) => (
     <ActionsContainer>
-      <Button type='button' typeSize={'medium'} onClick={() => detailNavigation(data.row?.original?.id)}>
+      <Button
+        type='button'
+        typeSize={'medium'}
+        onClick={() => detailNavigation(data.row?.original?.id)}
+      >
         Details
       </Button>
     </ActionsContainer>
@@ -59,33 +53,44 @@ const ServerSummary = () => {
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: data =>
-        <FirstCell
-          color={getColor('server')}
-          icon={'server'}
-          value={data.value}
-        />
+      Cell: data => <FirstCell color={getColor('server')} icon={'server'} value={data.value} />
     },
-    {
-      accessor: 'ip',
-      Header: 'ip address'
-    },
-    {
-      accessor: 'ssh',
-      Header: 'SSH PORT'
-    },
-    {
-      accessor: 'action',
-      Header: '',
-      Cell: data => actions(data)
-    },
+    { accessor: 'ip', Header: 'ip address' },
+    { accessor: 'ssh', Header: 'SSH PORT' },
+    { accessor: 'action', Header: '', Cell: data => actions(data) },
   ]
+
+  useEffect(() => {
+    openedServer?.id && resetOpenedServer()
+  }, [openedServer?.id])
+
+  useEffect(() => {
+    if (servers?.data) {
+      const formatServersData = servers?.data?.map(server => (
+        {
+          id: server.id,
+          name: server.hostname,
+          ip: server.ip_address,
+          ssh: server.ssh_port,
+          status: server.status,
+        }
+      ))
+
+      setTableData(formatServersData)
+      setLoadData(false)
+    }
+  }, [servers?.data])
+
+  useEffect(() => {
+    fetchServersByProjectId()
+    setLoadData(true)
+  }, [])
 
   return (
     <ListTable
       columns={columns}
-      data={data}
-      loading={!serversData.length}
+      data={tableData}
+      loading={loadData}
       buttons
       color={getColor('server')}
       hoverColor={getColor('lightServer')}

@@ -6,16 +6,13 @@ import { ComponentContainer, GridContainer } from './styled'
 
 const AddServer = () => {
   return (
-    <>
-      <Section>
-
-        <ComponentContainer>
-          <GridContainer>
-            <StepperAddServer />
-          </GridContainer>
-        </ComponentContainer>
-      </Section>
-    </>
+    <Section>
+      <ComponentContainer>
+        <GridContainer>
+          <StepperAddServer />
+        </GridContainer>
+      </ComponentContainer>
+    </Section>
   )
 }
 
