@@ -31,7 +31,7 @@ export const useVariables = () => {
   const dispatch = useDispatch()
   const actions = {
     fetchApplicationVariables: () => dispatch(actionCreators.fetchApplicationVariables({ applicationId })),
-    addVariableToApplication: (applicationVariableCreate: SdkModels.ApplicationVariableCreate) => dispatch(actionCreators.addVariableToApplication({ applicationId, applicationVariableCreate })),
+    addVariableToApplication: (applicationVariableCreate: SdkModels.VariableCreate) => dispatch(actionCreators.addVariableToApplication({ applicationId, applicationVariableCreate })),
     resetApplicationVariablesDone: () => dispatch(actionCreators.resetApplicationVariablesDone()),
     resetApplicationVariablesError: () => dispatch(actionCreators.resetApplicationVariablesError()),
     deleteVariable: (variableId: number) => dispatch(actionCreators.deleteApplicationVariables({ variableId })),

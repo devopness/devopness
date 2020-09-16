@@ -8,7 +8,7 @@ export default {
   ),
   addVariableToApplication: (
     applicationId: number,
-    applicationVariableCreate: SdkModels.ApplicationVariableCreate,
+    applicationVariableCreate: SdkModels.VariableCreate,
     ...others: Function[]
   ) => handleApiResponse(
     devopnessApi.applications.addVariableToApplication(applicationId, applicationVariableCreate),
