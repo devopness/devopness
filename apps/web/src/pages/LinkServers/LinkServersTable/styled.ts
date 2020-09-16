@@ -1,13 +1,17 @@
 import styled from 'styled-components'
 import { BubbleLoader } from 'react-css-loaders'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from '../../../app/helpers/theme'
 
-export const Grid = styled.div`
+interface GridProps {
+  header?: boolean;
+}
+
+export const Grid = styled.div<GridProps>`
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: ${({ header }) => header ? '10px' : '100%'};
+  height: ${(props) => props?.header ? '10px' : '100%'};
 `
 
 export const ButtonsContainer = styled.div`

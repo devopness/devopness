@@ -1,6 +1,5 @@
-import React, { memo } from 'react'
+import React, { memo, createRef } from 'react'
 import PropTypes from 'prop-types'
-import clsx from 'clsx'
 import { makeStyles } from '@material-ui/core/styles'
 import CheckboxBase from '@material-ui/core/Checkbox'
 
@@ -8,9 +7,12 @@ import { getColor } from 'app/helpers/theme'
 
 const useStyles = styles => makeStyles({
   root: {
-    backgroundColor: 'transparent',
+    color: styles.color,
+    '&$checked': {
+      color: styles.color,
+    },
   },
-  checkedIcon: {
+  checked: {
     color: styles.color,
   }
 })()
@@ -19,18 +21,21 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size, error, .
   const styles = {
     color: disabled
       ? getColor('lightPrimary')
-      : getColor(!error ? 'primary' : 'failed50')
+      : getColor(!error ? 'primary' : 'failed50'),
   }
 
   const classes = useStyles(styles)
 
+  const checkboxRef = createRef()
+
   return (
     <CheckboxBase
+      ref={checkboxRef}
       size={size}
-      color={styles.color}
-      className={
-        clsx(classes.root, classes.checkedIcon)
-      }
+      classes={{
+        root: classes.root,
+        checked: classes.checked,
+      }}
       checked={isChecked}
       onChange={onClick}
       indeterminate={stroke && isChecked}

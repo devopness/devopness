@@ -29,7 +29,7 @@
     }
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}, !*.d.{ts}": [
+    "*.{ts,tsx,js,jsx}, !*.d.{ts}": [
       "yarn run lint"
     ]
   },
