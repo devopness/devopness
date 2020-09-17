@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
 import {
   useForm,
   FormContext,
@@ -8,29 +9,37 @@ import {
 
 import empty_servers from 'assets/images/servers_module.svg'
 
-import { useCronJobs } from 'app/redux/cron-jobs'
-import { useProjects } from 'app/redux/projects'
-import { useFormError } from 'app/hooks/useFormError'
+import { useCronJobs } from '../../../app/redux/cron-jobs'
+import { useProjects } from '../../../app/redux/projects'
+import { useFormError } from '../../../app/hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
-const NewCronJobs = () => {
-  const [userOptions, setUserOptions] = useState([])
+export type SelectOption = {
+  label: string;
+  value: any;
+}
+
+export type CronJobsFormProps = {
+  name: string;
+  command: string;
+  pattern: SelectOption;
+  run_as_user: SelectOption;
+  environment: {
+    label: number;
+    value: any;
+    servers: Array<number>;
+  };
+}
+
+const CronJobsForm = () => {
+  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
   const [submitting, setSubmitting] = useState(false)
 
-  const useFormMethods = useForm({
-    defaultValues: {
-      name: null,
-      command: null,
-      pattern: null,
-      run_as_user: null,
-      environment: null,
-    },
-    mode: 'onBlur'
-  })
+  const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
   const {
@@ -41,12 +50,12 @@ const NewCronJobs = () => {
 
   const { error, success } = cronJobs
 
-  const externalStepValidation = (stepNumber) => {
-    const { environment } = useFormMethods.getValues()
+  const externalStepValidation = (stepNumber: number) => {
+    const formValues: Record<string, any> = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:
-        if (environment !== null && environment.servers.length === 0) {
+        if (formValues?.environment?.servers.length === 0) {
           useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
           useFormMethods.setError('servers', 'empty', 'You need to select a server!')
           return false
@@ -57,19 +66,19 @@ const NewCronJobs = () => {
     }
   }
 
-  const onSubmit = (data) => {
-    const { name, command, pattern, run_as_user, environment } = data
-
-    addCronJobs({
-      name: name,
-      command: command,
-      pattern: pattern.value,
-      run_as_user: run_as_user.value,
+  const onSubmit = (cronjob: CronJobsFormProps) => {
+    const cronJobCreate: SdkModels.CronJobCreate = {
+      name: cronjob.name,
+      command: cronjob.command,
+      pattern: cronjob.pattern.value,
+      run_as_user: cronjob.run_as_user.value,
       environments: [{
-        id: environment.value,
-        servers: environment.servers
+        id: cronjob.environment.value,
+        servers: cronjob.environment.servers
       }]
-    })
+    }
+
+    addCronJobs(cronJobCreate)
     setSubmitting(true)
   }
 
@@ -77,18 +86,22 @@ const NewCronJobs = () => {
     navigate(`/projects/${openedProject.id}/cronjobs/`)
   }
 
-  const getUserOptions = () => {
-    return openedProject.os_users.map(({ name }) => ({
-      label: name,
-      value: name,
+  const handleSetProjectUserOptions = () => {
+    const openedProjectUsers = openedProject.os_users
+
+    const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
+      label: props.name,
+      value: props.name,
     }))
+
+    setUserOptions(projectUserOptions)
   }
 
   useFormError(error, useFormMethods.setError, resetCronJobsError)
 
   useEffect(() => {
     if (openedProject && openedProject.os_users) {
-      setUserOptions(getUserOptions())
+      handleSetProjectUserOptions()
     }
   }, [openedProject])
 
@@ -140,4 +153,4 @@ const NewCronJobs = () => {
   )
 }
 
-export default NewCronJobs
+export default CronJobsForm
