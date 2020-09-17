@@ -1,7 +1,7 @@
 import styled from 'styled-components'
-import CoreText from 'app/components/core/Text'
+import CoreText from '../../../app/components/core/Text'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from '../../../app/helpers/theme'
 
 export const ActionsContainer = styled.div`
   display: flex;

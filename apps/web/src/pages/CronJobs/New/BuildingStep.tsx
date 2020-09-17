@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
-import { useStaticData } from 'app/redux/static-data'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { useStaticData } from '../../../app/redux/static-data'
 
 import {
   Input,
@@ -10,15 +11,29 @@ import {
   Label
 } from '../../../components/Forms'
 
-const BuildingStep = ({ useFormContext, userOptions }) => {
-  const [frequencyOptions, setFrequencyOptions] = useState([])
+type SelectOption = {
+  label: string;
+  value: any;
+}
+
+type BuildingStepProps = {
+  useFormContext: any;
+  userOptions: SelectOption[];
+}
+
+interface CronJobFrequency extends SdkModels.CronJobFrequency {
+  label?: SdkModels.CronJobPattern;
+}
+
+const BuildingStep = (props: BuildingStepProps) => {
+  const [frequencyOptions, setFrequencyOptions] = useState<CronJobFrequency[]>([])
 
   const {
     setValue,
     register,
     control,
     errors,
-  } = useFormContext()
+  } = props.useFormContext()
 
   const {
     fetchCronJobOptions,
@@ -26,17 +41,15 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
     resetOptions,
   } = useStaticData()
 
-  useEffect(() => {
-    if (userOptions && userOptions.length > 0) {
-      setValue('run_as_user', userOptions[0])
-    }
-  }, [userOptions])
+  const handleSetOptionDefault = (field: string, option: Record<string, any>) => {
+    setValue(field, option)
+  }
 
-  useEffect(() => {
-    if (staticData.cronjobs.frequencies) {
-      const { cronjobs } = staticData
+  const handleSetFrequencyOptions = () => {
+    if (staticData.cronjobs.frequencies !== null) {
+      const { frequencies } = staticData.cronjobs
 
-      const frequencyOptionsData = cronjobs.frequencies
+      let frequencyOptionsData: CronJobFrequency[] = frequencies
         .map((frequency) => ({
           ...frequency,
           label: frequency.displayable
@@ -44,12 +57,25 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
 
       setFrequencyOptions(frequencyOptionsData)
     }
+  }
+
+  useEffect(() => {
+    const [firstOption] = props.userOptions
+    if (firstOption) {
+      handleSetOptionDefault('run_as_user', firstOption)
+    }
+  }, [props.userOptions])
+
+  useEffect(() => {
+    handleSetFrequencyOptions()
   }, [staticData.cronjobs.frequencies])
 
   useEffect(() => {
     fetchCronJobOptions()
 
-    return () => resetOptions()
+    return () => {
+      resetOptions()
+    }
   }, [])
 
   return (<>
@@ -64,8 +90,6 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
       key='name'
       name='name'
       placeholder='Ex: cron with env'
-
-      variant='outlined'
       error={errors?.name}
       inputref={register({ required: true })}
     />
@@ -76,14 +100,12 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
       key='command'
       name='command'
       placeholder='Ex: echo devopness rocks!'
-
-      variant='outlined'
       error={errors?.command}
       inputref={register({ required: true })}
     />
 
     {
-      userOptions && (<>
+      props.userOptions && (<>
         <Label
           value='Run as'
           help
@@ -99,7 +121,7 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
           as={<Select />}
           key='run_as_user'
           name='run_as_user'
-          options={userOptions}
+          options={props.userOptions}
           placeholder='Select a user'
 
           error={errors?.run_as_user}
@@ -126,7 +148,6 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
           name='pattern'
           options={frequencyOptions}
           placeholder='Select a frequency'
-
           error={errors?.pattern}
           rules={{ required: true }}
           control={control}
@@ -134,11 +155,6 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
       </>)
     }
   </>)
-}
-
-BuildingStep.propTypes = {
-  useFormContext: PropTypes.any,
-  userOptions: PropTypes.array,
 }
 
 export default BuildingStep
