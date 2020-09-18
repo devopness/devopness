@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import PropTypes from 'prop-types'
 import { Controller } from 'react-hook-form'
 
 import {
@@ -14,19 +13,34 @@ import {
   RowItem
 } from './styled'
 
-const BuildingStep = ({ useFormContext, userOptions }) => {
+type SelectOption = {
+  label: string;
+  value: any;
+}
+
+type BuildingStepProps = {
+  useFormContext: any;
+  userOptions: SelectOption[];
+}
+
+const BuildingStep = (props: BuildingStepProps) => {
   const {
     setValue,
     register,
     control,
     errors,
-  } = useFormContext()
+  } = props.useFormContext()
+
+  const handleSetOptionDefault = (field: string, option: Record<string, any>) => {
+    setValue(field, option)
+  }
 
   useEffect(() => {
-    if (userOptions && userOptions.length > 0) {
-      setValue('run_as_user', userOptions[0])
+    const [firstOption] = props.userOptions
+    if (firstOption) {
+      handleSetOptionDefault('run_as_user', firstOption)
     }
-  }, [userOptions])
+  }, [props.userOptions])
 
   return (<>
     <Text
@@ -45,8 +59,6 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
       key='name'
       name='name'
       placeholder='Name your daemon'
-
-      variant='outlined'
       error={errors?.name}
       inputref={register({ required: true })}
     />
@@ -54,15 +66,13 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
     <Label
       value='Command'
       help
-      helpValue={`The command-line usually used to run the process`}
+      helpValue='The command-line usually used to run the process'
     />
     <Input
       type='text'
       key='command'
       name='command'
       placeholder='php artisan horizon'
-
-      variant='outlined'
       error={errors?.command}
       inputref={register({ required: true })}
     />
@@ -70,22 +80,20 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
     <Label
       value='Working Directory'
       help
-      helpValue={`The directory where the user need to be to run the command`}
+      helpValue='The directory where the user need to be to run the command'
     />
     <Input
       type='text'
       key='working_directory'
       name='working_directory'
       placeholder='/app'
-
-      variant='outlined'
       error={errors?.working_directory}
       inputref={register({ required: true })}
     />
     <Row>
       <RowItem>
         {
-          userOptions && (<>
+          props.userOptions && (<>
             <Label
               value='Run as'
               help
@@ -101,7 +109,7 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
               as={<Select />}
               key='run_as_user'
               name='run_as_user'
-              options={userOptions}
+              options={props.userOptions}
               placeholder='Select a user'
 
               error={errors?.run_as_user}
@@ -115,7 +123,7 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
         <Label
           value='Process to keep'
           help
-          helpValue={`The minimum number required process you need to maintain running`}
+          helpValue='The minimum number required process you need to maintain running'
         />
         <Input
           type='number'
@@ -123,19 +131,13 @@ const BuildingStep = ({ useFormContext, userOptions }) => {
           name='process_count'
           min={1}
           max={99}
-          defaultValue={1}
-          variant='outlined'
+          defaultValue='1'
           error={errors?.process_count}
           inputref={register({ required: true })}
         />
       </RowItem>
     </Row>
   </>)
-}
-
-BuildingStep.propTypes = {
-  useFormContext: PropTypes.any,
-  userOptions: PropTypes.array,
 }
 
 export default BuildingStep

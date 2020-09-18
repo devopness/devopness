@@ -97,6 +97,7 @@ const Login: React.FC = (): JSX.Element => {
               <Text title='Sign in to Devopness' />
               <Label value='Email Address' />
               <Input
+                type='text'
                 tabIndex={1}
                 name='email'
                 autoComplete='email'

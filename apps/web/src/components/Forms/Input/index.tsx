@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { InputHTMLAttributes } from 'react'
 
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
 import {
@@ -6,49 +6,28 @@ import {
   InputText,
 } from './styled'
 
-interface InputProps {
-  name?: string;
-  type?: string;
-  className?: string;
-  inputref?: React.RefObject<HTMLInputElement> | any;
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  type: string;
+  disabled: boolean;
   error?: Record<string, any>;
-  disabled?: boolean;
-  defaultValue?: string;
-  placeholder?: string;
-  autoComplete?: string;
-  onChange?: any;
-  restProps?: any;
-  tabIndex?: number;
+  inputref?: any;
 }
 
-const Input: React.FC<InputProps> = ({
-  className,
-  inputref,
-  error,
-  name,
-  type,
-  disabled,
-  defaultValue,
-  placeholder,
-  onChange,
-  ...restProps
-}) => {
+const Input = (props: InputProps) => {
   return (
-    <Container className={className}>
+    <Container>
       <InputText
-        type={type || 'text'}
-        name={name}
-        ref={inputref}
-        hasError={Boolean(error)}
-        disabled={disabled || false}
-        defaultValue={defaultValue}
-        placeholder={placeholder}
-        onChange={onChange}
-        {...restProps}
+        ref={props.inputref}
+        hasError={Boolean(props.error)}
+        {...props}
       />
-      {Boolean(error) && <ErrorMessageComponent error={error} name={name} />}
+      {Boolean(props.error) && <ErrorMessageComponent error={props.error} name={props.name} />}
     </Container>
   )
+}
+
+Input.defaultProps = {
+  disabled: false
 }
 
 export default Input
