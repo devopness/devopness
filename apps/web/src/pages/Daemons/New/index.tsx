@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
 import {
   useForm,
   FormContext,
@@ -8,30 +9,50 @@ import {
 
 import empty_servers from 'assets/images/servers_module.svg'
 
-import { useDaemons } from 'app/redux/daemons'
-import { useProjects } from 'app/redux/projects'
-import { useFormError } from 'app/hooks/useFormError'
+import { useDaemons } from '../../../app/redux/daemons'
+import { useProjects } from '../../../app/redux/projects'
+import { useFormError } from '../../../app/hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
-const NewDaemon = () => {
-  const [userOptions, setUserOptions] = useState([])
+export type SelectOption = {
+  label: string;
+  value: string | number;
+  servers: SdkModels.EnvironmentLinkItem;
+}
+
+interface CronJobsFormProps {
+  name: string;
+  command: string;
+  working_directory: string;
+  process_count: number;
+  run_as_user: SelectOption;
+  auto_generated?: boolean;
+  environment: SelectOption
+}
+
+const DaemonForm = () => {
+  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
   const [submitting, setSubmitting] = useState(false)
 
   const useFormMethods = useForm({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
-  const { addDaemons, daemons, resetDaemonsError } = useDaemons()
+  const {
+    addDaemons,
+    daemons,
+    resetDaemonsError
+  } = useDaemons()
 
   const { error, success } = daemons
 
-  const externalStepValidation = (stepNumber) => {
+  const externalStepValidation = (step: number) => {
     const { environment } = useFormMethods.getValues()
 
-    switch (stepNumber) {
+    switch (step) {
       case 1:
         if (environment !== null && environment.servers.length === 0) {
           useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
@@ -44,14 +65,14 @@ const NewDaemon = () => {
     }
   }
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: CronJobsFormProps) => {
     const {
       name,
       command,
       working_directory,
       process_count,
-      run_as_user,
       auto_generated,
+      run_as_user,
       environment
     } = data
 
@@ -74,18 +95,22 @@ const NewDaemon = () => {
     navigate(`/projects/${openedProject.id}/daemons/`)
   }
 
-  const getUserOptions = () => {
-    return openedProject.os_users.map(({ name }) => ({
-      label: name,
-      value: name,
+  const handleSetProjectUserOptions = () => {
+    const openedProjectUsers = openedProject.os_users
+
+    const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
+      label: props.name,
+      value: props.name,
     }))
+
+    setUserOptions(projectUserOptions)
   }
 
   useFormError(error, useFormMethods.setError, resetDaemonsError)
 
   useEffect(() => {
-    if (openedProject && openedProject.os_users) {
-      setUserOptions(getUserOptions())
+    if (openedProject?.os_users) {
+      handleSetProjectUserOptions()
     }
   }, [openedProject])
 
@@ -137,4 +162,4 @@ const NewDaemon = () => {
   )
 }
 
-export default NewDaemon
+export default DaemonForm
