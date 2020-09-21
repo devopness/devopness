@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont } from '../../app/helpers/theme'
 
 export const Container = styled.div`
   display: flex;

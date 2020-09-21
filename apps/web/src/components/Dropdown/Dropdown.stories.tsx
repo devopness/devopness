@@ -17,23 +17,16 @@ export default {
 }
 
 export const Default = () => {
-  const [anchorEl, setAnchorEl] = useState(null)
+  const [anchorEl, setAnchorEl] = useState<Element | null>(null)
 
-  const handleClick = (event) => setAnchorEl(event.currentTarget)
-
-  const handleClose = () => {
-    setAnchorEl(null)
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget)
   }
+
+  const handleClose = () => setAnchorEl(null)
 
   const open = Boolean(anchorEl)
-  const id = open ? 'simple-popover' : undefined
-
-  const handleDropdownClosure = (callback) => {
-    handleClose()
-    if (callback) {
-      callback()
-    }
-  }
+  const id = open ? 'simple-popover' : ''
 
   const options = [
     {
@@ -53,9 +46,14 @@ export const Default = () => {
     },
   ]
 
-  const typeOrientationDefault = false
-  const optionsOrientation = { 'Left': 'left', 'Right': 'right' }
-  const orientationDropdown = radios('Orientation', optionsOrientation, typeOrientationDefault)
+  const typeOrientationDefault = 'left'
+  const optionsOrientation: Record<string | number, number | "left" | "right" | "center"> = {
+    'default': 0,
+    'left': 'left',
+    'right': 'right',
+    'center': 'center'
+  }
+  const orientationDropdown = radios<number | "left" | "right" | "center">('Orientation', optionsOrientation, typeOrientationDefault)
 
   return (
     <Grid>
@@ -74,7 +72,6 @@ export const Default = () => {
           open={open}
           anchorEl={anchorEl}
           onClose={handleClose}
-          handleClickItem={handleDropdownClosure}
           items={options}
           anchorOrigin={{
             vertical: 'bottom',

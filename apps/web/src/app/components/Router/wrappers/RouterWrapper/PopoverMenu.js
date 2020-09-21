@@ -24,13 +24,6 @@ const PopoverMenu = ({ className }) => {
   const open = Boolean(anchorEl)
   const id = open ? 'simple-popover' : undefined
 
-  const handleDropdownClosure = (callback) => {
-    handleClose()
-    if (callback) {
-      callback()
-    }
-  }
-
   const options = [
     {
       label: 'Source Providers',
@@ -74,7 +67,6 @@ const PopoverMenu = ({ className }) => {
         open={open}
         anchorEl={anchorEl}
         onClose={handleClose}
-        handleClickItem={handleDropdownClosure}
         items={options}
         anchorOrigin={{
           vertical: 'bottom',

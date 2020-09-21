@@ -24,13 +24,6 @@ const Node = ({ node, list, total, index, stroke }) => {
   const open = Boolean(anchorEl)
   const id = open ? 'simple-popover' : undefined
 
-  const handleDropdownClosure = (callback) => {
-    handleClose()
-    if (callback) {
-      callback()
-    }
-  }
-
   const options = list.map(item => ({
     ...item,
     onClick: () => {
@@ -50,7 +43,6 @@ const Node = ({ node, list, total, index, stroke }) => {
         open={open}
         anchorEl={anchorEl}
         onClose={handleClose}
-        handleClickItem={handleDropdownClosure}
         items={options}
         anchorOrigin={{
           vertical: 'bottom',
