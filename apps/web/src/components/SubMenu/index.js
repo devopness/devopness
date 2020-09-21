@@ -24,13 +24,6 @@ const SubMenu = ({ menu, storybook }) => {
   const open = Boolean(anchorEl)
   const id = open ? 'simple-popover' : undefined
 
-  const handleDropdownClosure = (callback) => {
-    handleClose()
-    if (callback) {
-      callback()
-    }
-  }
-
   const handleButtons = (buttons) => {
     return buttons.map((button, index) => {
       const { onClick, label, type, list, notAppear, ...restProps } = button
@@ -61,7 +54,6 @@ const SubMenu = ({ menu, storybook }) => {
               open={open}
               anchorEl={anchorEl}
               onClose={handleClose}
-              handleClickItem={handleDropdownClosure}
               items={list}
               anchorOrigin={{
                 vertical: 'bottom',
