@@ -59,7 +59,7 @@ const Summary = () => {
         return 0
       })
 
-      return (order === 'desc') ? sortDeploymentListAscending.reverse() : sortDeploymentListAscending
+    return (order === 'desc') ? sortDeploymentListAscending.reverse() : sortDeploymentListAscending
   }
 
   const handleTableData = () => {
@@ -71,7 +71,6 @@ const Summary = () => {
       const branchCommit = `${deploy.commit?.branch} (${deploy.commit?.hash?.slice(0, 8)})`
       return { ...deploy, branchCommit }
     })
-
 
     setTableData(tableListData)
   }
@@ -182,7 +181,6 @@ const Summary = () => {
   }, [appDeployments.data])
 
   useEffect(() => {
-    fetchDeploymentsByAppId()
     setLoadData(true)
     return () => {
       resetAppDeployments()
