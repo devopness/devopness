@@ -52,7 +52,7 @@ const Form = ({ onConfirmClick, branches }) => {
       <GridContainer>
         <Grid container spacing={1}>
           <Grid item xs={12} sm={12}>
-            <Button onClick={onSubmit}>
+            <Button type='submit'>
               Deploy
             </Button>
           </Grid>
