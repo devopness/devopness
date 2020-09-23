@@ -1,26 +1,43 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
-import PropTypes from 'prop-types'
+import { SdkModels } from '@devopness/sdk-js'
 
-import { useUI } from 'app/redux/ui'
+import { MenuProps } from '../../../app/hooks/submenu'
 
-import { useProjects } from 'app/redux/projects'
-import { useDeployments } from 'app/redux/deployments'
-import { useApplications } from 'app/redux/applications'
-import { useEnvironments } from 'app/redux/environments'
-import { useCronJobs } from 'app/redux/cron-jobs'
-import { useSSHKeys } from 'app/redux/ssh-keys'
-import { useDaemons } from 'app/redux/daemons'
-import { useNetwork } from 'app/redux/network'
-import { useProviders } from 'app/redux/providers'
+import { useUI } from '../../../app/redux/ui'
 
-import DialogAddDeploymentBranch from 'app/components/Applications/DialogAddDeployment'
-import DeleteDialog from 'app/components/core/DeleteDialog'
+import { useProjects } from '../../../app/redux/projects'
+import { useDeployments } from '../../../app/redux/deployments'
+import { useApplications } from '../../../app/redux/applications'
+import { useEnvironments } from '../../../app/redux/environments'
+import { useCronJobs } from '../../../app/redux/cron-jobs'
+import { useSSHKeys } from '../../../app/redux/ssh-keys'
+import { useDaemons } from '../../../app/redux/daemons'
+import { useNetwork } from '../../../app/redux/network'
+import { useProviders } from '../../../app/redux/providers'
+
+import DialogAddDeploymentBranch from '../../../app/components/Applications/DialogAddDeployment'
+import DeleteDialog from '../../../app/components/core/DeleteDialog'
 
 import { Container } from './styled'
 
-const HeaderControls = ({ menu }) => {
-  const [moduleData, setModuleData] = useState({})
+type PopoverProps = {
+  /**
+   * menu of data to be worked on in the component
+   * */
+  menu: MenuProps;
+}
+
+type RepositoryProps = {
+  branch: string;
+  commit: {
+    hash: string;
+  }
+}
+
+
+const Popover = (props: PopoverProps) => {
+  const [moduleData, setModuleData] = useState<any>({})
 
   const {
     ui,
@@ -83,12 +100,13 @@ const HeaderControls = ({ menu }) => {
     resetProviderData,
   } = useProviders()
 
-  const onDeploy = (repositoryInfo) => {
-    const data = {
-      'type': 'deploy',
-      'branch': repositoryInfo.branch,
-      'hash': repositoryInfo.commit.hash
+  const onDeploy = (repository: RepositoryProps) => {
+    const data: SdkModels.ApplicationDeploymentCreate = {
+      type: 'deploy',
+      branch: repository.branch,
+      hash: repository.commit.hash
     }
+
     addDeployment(data, openedApplication.id)
     fetchDeploymentsByAppId()
     setAppDeployDialog(false)
@@ -99,7 +117,7 @@ const HeaderControls = ({ menu }) => {
   }
 
   const handleDelete = () => {
-    switch (menu.module) {
+    switch (props.menu?.module) {
       case 'environments':
         deleteEnvironmentById(moduleData?.id)
         break
@@ -131,7 +149,7 @@ const HeaderControls = ({ menu }) => {
   }
 
   useEffect(() => {
-    switch (menu.module) {
+    switch (props.menu?.module) {
       case 'environments':
         setModuleData(openedEnvironment.data)
         break
@@ -165,7 +183,7 @@ const HeaderControls = ({ menu }) => {
   ])
 
   useEffect(() => {
-    switch (menu.module) {
+    switch (props.menu?.module) {
       case 'environments':
         if (environments.success) {
           resetEnvironmentData()
@@ -240,29 +258,22 @@ const HeaderControls = ({ menu }) => {
   }, [appDeployments.error, appDeployments.success])
 
   return (
-    <>
-      <Container>
-        <DialogAddDeploymentBranch
-          handleClose={closeDeployDialog}
-          modalIsVisible={ui.appDeployDialog}
-          onConfirmClick={onDeploy}
-        />
+    <Container>
+      <DialogAddDeploymentBranch
+        handleClose={closeDeployDialog}
+        modalIsVisible={ui.appDeployDialog}
+        onConfirmClick={onDeploy}
+      />
 
-        <DeleteDialog
-          hearderTitle={menu?.hearderDeleteTitle}
-          label={menu?.label}
-          handleClose={closeDeleteDialog}
-          isOpen={ui.deleteDialogOpen}
-          onDelete={handleDelete}
-          item={moduleData || []}
-        />
-      </Container>
-    </>
+      <DeleteDialog
+        label={props.menu?.label}
+        handleClose={closeDeleteDialog}
+        isOpen={ui.deleteDialogOpen}
+        onDelete={handleDelete}
+        item={moduleData}
+      />
+    </Container>
   )
 }
 
-HeaderControls.propTypes = {
-  menu: PropTypes.object,
-}
-
-export default HeaderControls
+export default memo(Popover)

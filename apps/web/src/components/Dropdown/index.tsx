@@ -10,16 +10,22 @@ import {
   Text
 } from './styled'
 
-type DropdownItemsProps = {
-  /** Icon of the option. */
+export type DropdownOption = {
+  /**
+   * Icon of the option.
+   * */
   icon?: string;
-  /** Description of the option. */
+  /**
+   * Description of the option.
+   * */
   label: string;
-  /** Callback is triggered when the option is clicked.*/
+  /**
+   * Callback is triggered when the option is clicked.
+   * */
   onClick?: Function;
 }
 
-interface DropdownProps extends PopoverProps {
+export interface DropdownProps extends PopoverProps {
   /**
    * The id attribute is used to identify the element that activated the component.
    * */
@@ -27,7 +33,7 @@ interface DropdownProps extends PopoverProps {
   /**
    * Options listed in the component.
    * */
-  items: DropdownItemsProps[];
+  items?: DropdownOption[];
   /**
    * Callback fired when the component requests to be closed.
    * */
@@ -49,24 +55,27 @@ const Dropdown = (props: DropdownProps) => {
         }}
         {...props}
       >
-        <MenuContainer>
-          {
-            props.items.map((item, index: number) => (
-              <MenuOption
-                key={`option${index}`}
-                onClick={() => {
-                  if (item?.onClick) {
-                    item.onClick()
-                    props.onClose()
-                  }
-                }}
-              >
-                {item?.icon && iconLoader(item.icon, 18)}
-                <Text key={`text${index}`}>{item.label}</Text>
-              </MenuOption>
-            ))
-          }
-        </MenuContainer>
+        {
+          props.items &&
+          <MenuContainer>
+            {
+              props.items.map((option, index: number) => (
+                <MenuOption
+                  key={`option${index}`}
+                  onClick={() => {
+                    if (option?.onClick) {
+                      option.onClick()
+                      props.onClose()
+                    }
+                  }}
+                >
+                  {option?.icon && iconLoader(option.icon, 18)}
+                  <Text key={`text${index}`}>{option.label}</Text>
+                </MenuOption>
+              ))
+            }
+          </MenuContainer>
+        }
       </Popover>
     </Container>
   )
