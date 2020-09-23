@@ -1,5 +1,7 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, MouseEvent } from 'react'
 import { navigate } from '@reach/router'
+
+import { ButtonType } from '../../components/Button'
 
 import { useRoutes } from '../../app/redux/routes'
 import { useUI } from '../../app/redux/ui'
@@ -8,30 +10,38 @@ import { getColor } from '../../app/helpers/theme'
 import { useProviders } from '../../app/redux/providers'
 import { useApplications } from '../../app/redux/applications'
 
-interface ButtonProps {
-  label?: string;
+import { DropdownOption } from '../../components/Dropdown'
+
+export enum SubMenuButtonType {
+  Link = "link",
+  Dialog = "dialog",
+  Dropdown = "dropdown",
+}
+
+export type SubMenuButtonProps = {
+  /**
+   * Supported button types
+   * */
+  type: SubMenuButtonType;
+  list?: DropdownOption[];
+  label: string;
   icon?: string;
   onClick?: Function;
   color?: string;
   backgroundColor?: string;
   borderColor?: string;
-  buttonType?: string;
+  buttonType?: ButtonType;
   notAppear?: boolean;
 }
 
-interface ButtonsProps extends ButtonProps {
-  type: string;
-  list?: ButtonProps[];
-}
-
-interface MenuProps {
-  titles?: string[];
-  buttons?: ButtonsProps[];
+export interface MenuProps {
+  titles: string[];
+  buttons?: SubMenuButtonProps[];
   module?: string;
   label?: string;
 }
 
-interface SubMenuProps {
+export interface SubMenuProps {
   regex: string;
   menu: MenuProps;
 }
@@ -82,7 +92,7 @@ export const useSubmenu = () => {
             label: 'ADD SOURCE PROVIDER',
             backgroundColor: getColor('provider'),
             borderColor: getColor('provider'),
-            type: 'dropdown',
+            type: SubMenuButtonType.Dropdown,
             list: [
               { label: 'Bitbucket', icon: 'bitbucket', onClick: () => handleLinkProvider('bitbucket') },
               { label: 'GitLab', icon: 'gitlab', onClick: () => handleLinkProvider('gitlab') },
@@ -101,8 +111,8 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'REMOVE',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dialog',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
           }
         ],
@@ -140,8 +150,8 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'edit',
             label: 'EDIT',
-            buttonType: 'outlinedAuxiliary',
-            type: 'link',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}edit/`),
           }
         ]
@@ -163,7 +173,7 @@ export const useSubmenu = () => {
             label: 'ADD ENVIRONMENT',
             backgroundColor: getColor('environment'),
             borderColor: getColor('environment'),
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}add/`),
           }
         ]
@@ -192,21 +202,21 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'REMOVE',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dialog',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
           },
           {
             color: getColor('gray50'),
             icon: 'edit',
             label: 'EDIT',
-            buttonType: 'outlinedAuxiliary',
-            type: 'link',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}edit/`),
           },
           {
             label: 'LINK SERVERS',
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}link-servers/`),
           },
         ],
@@ -230,7 +240,7 @@ export const useSubmenu = () => {
             label: 'Add Server',
             backgroundColor: getColor('server'),
             borderColor: getColor('server'),
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}add/`),
           }
         ]
@@ -261,7 +271,7 @@ export const useSubmenu = () => {
             label: 'ADD CRON JOB',
             backgroundColor: getColor('cronJob'),
             borderColor: getColor('cronJob'),
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}add/`),
           }
         ]
@@ -283,13 +293,13 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'REMOVE',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dialog',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
           },
           {
             label: 'SERVERS',
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}sync/`),
           }
         ],
@@ -305,7 +315,7 @@ export const useSubmenu = () => {
             label: 'ADD DAEMON',
             backgroundColor: getColor('daemon'),
             borderColor: getColor('daemon'),
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}add/`),
           }
         ]
@@ -327,13 +337,13 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'REMOVE',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dialog',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
           },
           {
             label: 'SERVERS',
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}sync/`),
           },
         ],
@@ -350,7 +360,7 @@ export const useSubmenu = () => {
             label: 'ADD NETWORK RULE',
             backgroundColor: getColor('network'),
             borderColor: getColor('network'),
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}add/`),
           }
         ]
@@ -372,13 +382,13 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'REMOVE',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dialog',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
           },
           {
             label: 'SERVERS',
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}sync/`),
           },
         ],
@@ -395,7 +405,7 @@ export const useSubmenu = () => {
             label: 'ADD SSH Key',
             backgroundColor: getColor('sshKey'),
             borderColor: getColor('sshKey'),
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}add/`),
           }
         ]
@@ -417,13 +427,13 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'REMOVE',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dialog',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
           },
           {
             label: 'SERVERS',
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}sync/`),
           },
         ],
@@ -437,7 +447,7 @@ export const useSubmenu = () => {
         titles: ['View all'],
         buttons: [{
           label: 'ADD APPLICATION',
-          type: 'link',
+          type: SubMenuButtonType.Link,
           onClick: () => navigate(`${location}add/`)
         }]
       }
@@ -457,8 +467,8 @@ export const useSubmenu = () => {
           {
             color: getColor('gray50'),
             label: 'SETTINGS',
-            buttonType: 'outlinedAuxiliary',
-            type: 'dropdown',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dropdown,
             list: [
               { label: 'Pipeline', onClick: () => navigate(`${location}pipeline/`) },
               { label: 'Variables', onClick: () => navigate(`${location}variables/`) },
@@ -468,20 +478,20 @@ export const useSubmenu = () => {
           {
             icon: 'lock',
             label: 'SSL',
-            buttonType: 'outlinedAuxiliary',
+            buttonType: ButtonType.OutlinedAuxiliary,
             notAppear: openedApplication?.type !== 'web',
-            type: 'link',
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}ssl/`),
           },
           {
             label: 'DEPLOYMENTS',
-            buttonType: 'outlinedSecondary',
-            type: 'link',
+            buttonType: ButtonType.OutlinedSecondary,
+            type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}deployments/`),
           },
           {
             label: 'DEPLOY',
-            type: 'dialog',
+            type: SubMenuButtonType.Dialog,
             onClick: () => setAppDeployDialog(true)
           },
         ],
@@ -496,7 +506,7 @@ export const useSubmenu = () => {
         buttons: [
           {
             label: 'Deploy',
-            type: 'dialog',
+            type: SubMenuButtonType.Dialog,
             onClick: () => setAppDeployDialog(true),
           }
         ]
@@ -514,7 +524,7 @@ export const useSubmenu = () => {
       menu: {
         titles: ['View all'],
         buttons: [{
-          type: 'button',
+          type: SubMenuButtonType.Link,
           label: 'ADD STEP',
           onClick: () => navigate('add/')
         }]
@@ -533,7 +543,7 @@ export const useSubmenu = () => {
         titles: ['View all'],
         buttons: [{
           label: 'ADD VARIABLES',
-          type: 'link',
+          type: SubMenuButtonType.Link,
           onClick: () => navigate(`${location}add/`)
         }]
       }

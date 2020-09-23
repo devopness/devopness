@@ -1,6 +1,6 @@
 import styled from 'styled-components'
-import CoreText from 'app/components/core/Text'
-import { getColor } from 'app/helpers/theme'
+import CoreText from '../../app/components/core/Text'
+import { getColor, getPropsColor, getFont } from '../../app/helpers/theme'
 
 export const Container = styled.div`
   display: grid;
@@ -25,12 +25,14 @@ export const Titles = styled.div`
   align-items: center;
 `
 
-export const Title = styled(CoreText)`
+export const Title = styled.span`
+  color: ${getPropsColor('secondaryVariant')};
+  font-family: ${getFont('robotoDefault')};
   font-size:13px;
 
   &:first-child {
     margin-right: 30px;
-    color: #2E374E;
+    color: ${getColor('gray40')};
     font-size:14px;
     font-weight: bold;
   }
