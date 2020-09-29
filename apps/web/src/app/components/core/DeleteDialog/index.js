@@ -21,8 +21,8 @@ const DeleteDialog = ({
 
   const columns = [
     {
-      name: item.name ? 'Name key' : 'Command',
-      id: item.name ? 'name' : 'command',
+      name: item?.name ? 'Name key' : 'Command',
+      id: item?.name ? 'name' : 'command',
     },
     { name: 'Created', id: 'created_at' },
     { name: 'Last Update', id: 'updated_at' },
@@ -47,7 +47,7 @@ const DeleteDialog = ({
 
         <TableContainer>
           <Table columns={columns} data={data} bigHeader>
-            <Column columnId={item.name ? 'name' : 'command'} size={4} />
+            <Column columnId={item?.name ? 'name' : 'command'} size={4} />
 
             <Column columnId='created_at' size={4}>
               {value => moment(value).format('LL')}
