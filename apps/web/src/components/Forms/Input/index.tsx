@@ -9,7 +9,7 @@ import {
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   type: string;
   disabled: boolean;
-  error?: Record<string, any>;
+  error?: object | null;
   inputref?: any;
 }
 
