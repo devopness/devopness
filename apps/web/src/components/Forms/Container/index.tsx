@@ -11,7 +11,7 @@ interface ContainerProps {
     bgWrapperContent?: string;
     height?: string;
   },
-  children: React.ReactNode
+  children?: React.ReactNode
 }
 
 const Container = (props: ContainerProps) => (<React.Fragment>
