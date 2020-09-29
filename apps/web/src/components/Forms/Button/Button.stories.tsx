@@ -1,18 +1,13 @@
 import React from 'react'
+
+import { storiesOf } from "@storybook/react";
 import { action } from '@storybook/addon-actions'
 import { withKnobs, boolean, text, radios } from '@storybook/addon-knobs'
-
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from '../../../app/helpers/theme'
 import Button from '.'
-
-export default {
-  title: 'Forms/Buttons',
-  component: Button,
-  decorators: [withKnobs],
-}
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -56,20 +51,27 @@ export const Default = () => {
 
   const enableCustomization = buttonType.length === 0
 
-  const color = enableCustomization && text('Color', getColor('white'))
-  const backgroundColor = enableCustomization && text('Background color', getColor('primary'))
-  const borderColor = enableCustomization && text('Border color', getColor('primary'))
+  let color,
+    backgroundColor,
+    borderColor
+
+  if (enableCustomization) {
+    color = text('Color', getColor('white'))
+    backgroundColor = text('Background color', getColor('primary'))
+    borderColor = text('Border color', getColor('primary'))
+  }
 
   return (
     <Grid container className={classes.root}>
       <Grid item xs={3}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
             typeSize={typeSize}
             buttonType={buttonType}
             disabled={isDisabled}
             onClick={action('clicked')}
-            icon={iconOrLoading === 'icon' && 'leftArrow'}
+            icon={iconOrLoading === 'icon' ? 'leftArrow' : undefined}
             loading={iconOrLoading === 'loading'}
 
             color={color}
@@ -93,6 +95,7 @@ export const Back = () => {
       <Grid item xs={3}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
             buttonType='outlinedAuxiliary'
             disabled={isDisabled}
             onClick={action('clicked')}
@@ -115,6 +118,7 @@ export const Cancel = () => {
       <Grid item xs={3}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
             buttonType='outlinedSecondary'
             disabled={isDisabled}
             onClick={action('clicked')}
@@ -136,6 +140,7 @@ export const Next = () => {
       <Grid item xs={3}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
             disabled={isDisabled}
             onClick={action('clicked')}
           >
@@ -157,6 +162,7 @@ export const Confirm = () => {
       <Grid item xs={3}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
             disabled={isDisabled}
             onClick={action('clicked')}
             loading={isLoading}
@@ -168,3 +174,11 @@ export const Confirm = () => {
     </Grid>
   )
 }
+
+storiesOf("Forms/Button", module)
+  .addDecorator(withKnobs)
+  .add("Default", () => <Default />)
+  .add("Back", () => <Back />)
+  .add("Cancel", () => <Cancel />)
+  .add("Next", () => <Next />)
+  .add("Confirm", () => <Confirm />)

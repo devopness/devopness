@@ -6,7 +6,7 @@ import clsx from 'clsx'
 import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
 
-import Button from '../Buttons'
+import Button from '../Button'
 import Alert from '../Alert'
 
 import {
@@ -173,10 +173,10 @@ const StepForm = ({
         }
 
         {/* general error alert area */}
-        { handleDisplayAlert(errors) }
+        {handleDisplayAlert(errors)}
 
         {/* Steps body area */}
-        { handleDisplaySteps(steps) }
+        {handleDisplaySteps(steps)}
 
         {/* Button area */}
         <GridButtons>
@@ -219,8 +219,8 @@ const StepForm = ({
 
 StepForm.defaultProps = {
   steppersData: [],
-  onSubmit: () => {},
-  onCancel: () => {},
+  onSubmit: () => { },
+  onCancel: () => { },
   disabledNext: false,
   disabledConfirm: false,
   submitting: false,

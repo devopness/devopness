@@ -23,7 +23,7 @@ interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   children: any;
 }
 
-const Button: React.FC<ButtonProps> = (props): JSX.Element => {
+const Button = (props: ButtonProps): JSX.Element => {
   const handleLoadingAndIcons = () => {
     if (props.loading) {
       return <SmallWrapper>
@@ -53,8 +53,8 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
         }}
         tabIndex={props.tabIndex}
       >
-        { (props.loading || props.icon) && handleLoadingAndIcons() }
-        { props.children }
+        {(props.loading || props.icon) && handleLoadingAndIcons()}
+        {props.children}
       </BaseButton>
     </WrapperButtons>
   )
