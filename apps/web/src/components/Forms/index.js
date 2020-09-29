@@ -1,5 +1,5 @@
 import Container from './Container'
-import Button from './Buttons'
+import Button from './Button'
 import Input from './Input'
 import Select from './Select'
 import Steppers from './Steppers'
