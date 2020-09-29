@@ -92,14 +92,19 @@ const EditEnvironment = () => {
   const handleTypeOptions = () => {
     const { environments } = staticData
 
-    const typeOptionsData = environments.types?.map((type) => {
-      return { ...type, label: type.displayable }
-    })
+    if (environments.types) {
+      const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => {
+        return {
+          label: type.displayable,
+          ...type
+        }
+      })
 
-    typeOptionsData && setTypeOptions(typeOptionsData)
+      setTypeOptions(typeOptionsData)
 
-    if (openedEnvironment.data !== null) {
-      typeOptionsData && handleEnvironmentData(typeOptionsData)
+      if (openedEnvironment.data !== null) {
+        handleEnvironmentData(typeOptionsData)
+      }
     }
   }
 

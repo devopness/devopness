@@ -16,7 +16,7 @@ export default {
   ),
   addDeployment: (
     applicationId: number,
-    applicationDeploymentCreate: SdkModels.ApplicationDeploymentCreate,
+    applicationDeploymentCreate: SdkModels.DeploymentCreate,
     ...others: Function[]
   ) => handleApiResponse(
     devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),

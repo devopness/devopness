@@ -50,9 +50,9 @@ const BuildingStep = (props: BuildingStepProps) => {
       const { frequencies } = staticData.cronjobs
 
       let frequencyOptionsData: CronJobFrequency[] = frequencies
-        .map((frequency) => ({
-          ...frequency,
-          label: frequency.displayable
+        .map((frequency: SdkModels.CronJobFrequency) => ({
+          label: frequency.displayable,
+          ...frequency
         }))
 
       setFrequencyOptions(frequencyOptionsData)

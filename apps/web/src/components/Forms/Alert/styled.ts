@@ -1,8 +1,12 @@
 import styled from 'styled-components'
 
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont } from '../../../app/helpers/theme'
 
-const handleIconColor = (typeAlert) => {
+type StyledProps = {
+  type: string;
+}
+
+const handleIconColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
       return getColor('failed50')
@@ -13,7 +17,7 @@ const handleIconColor = (typeAlert) => {
   }
 }
 
-const handleColor = (typeAlert) => {
+const handleColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
       return getColor('failed40')
@@ -24,7 +28,7 @@ const handleColor = (typeAlert) => {
   }
 }
 
-const handleBackgroundColor = (typeAlert) => {
+const handleBackgroundColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
       return getColor('failed20')
@@ -38,30 +42,28 @@ const handleBackgroundColor = (typeAlert) => {
 export const Wrapper = styled.div`
   display: flex;
   align-items: center;
-
   width: 100%;
   padding-top: 42px;
   padding-bottom: 20px;
 `
 
-export const WrapperContent = styled.div`
+export const WrapperContent = styled.div<StyledProps>`
   display: flex;
   align-items: center;
-
   width: 100%;
-  background-color: ${({ type }) => handleBackgroundColor(type)};
-  color: ${({ type }) => handleColor(type)};
-  border: 1px solid ${({ type }) => handleColor(type)};
+  background-color: ${(props) => handleBackgroundColor(props.type)};
+  color: ${(props) => handleColor(props.type)};
+  border: 1px solid ${(props) => handleColor(props.type)};
   border-radius: 20px;
   padding: 9px 15px 8px;
 `
 
-export const Icon = styled.div`
+export const Icon = styled.div<StyledProps>`
   height: 13px;
   width: 13px;
   padding: 0px;
   margin-right: 15px;
-  color: ${({ type }) => handleIconColor(type)};
+  color: ${(props) => handleIconColor(props.type)};
 `
 
 export const Label = styled.label`
