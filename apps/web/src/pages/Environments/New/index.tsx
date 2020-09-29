@@ -67,7 +67,7 @@ const NewEnvironment = () => {
 
   useFormError(error, setError, resetEnvironmentError)
 
-  const onSubmit = (data: FormData): void  => {
+  const onSubmit = (data: FormData): void => {
     addEnvironment({
       type: data.type.value,
       name: data.name,
@@ -83,14 +83,16 @@ const NewEnvironment = () => {
   const handleTypeOptions = () => {
     const { environments } = staticData
 
-    const typeOptionsData = environments.types?.map((type) => {
-      return {
-        ...type,
-        label: type.displayable
-      }
-    })
+    if (environments.types) {
+      const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => {
+        return {
+          label: type.displayable,
+          ...type
+        }
+      })
 
-    typeOptionsData && setTypeOptions(typeOptionsData)
+      setTypeOptions(typeOptionsData)
+    }
   }
 
   useEffect(() => {

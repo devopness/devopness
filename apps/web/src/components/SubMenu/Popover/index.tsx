@@ -101,8 +101,8 @@ const Popover = (props: PopoverProps) => {
   } = useProviders()
 
   const onDeploy = (repository: RepositoryProps) => {
-    const data: SdkModels.ApplicationDeploymentCreate = {
-      type: 'deploy',
+    const data: SdkModels.DeploymentCreate = {
+      type: SdkModels.DeploymentType.Deploy,
       branch: repository.branch,
       hash: repository.commit.hash
     }

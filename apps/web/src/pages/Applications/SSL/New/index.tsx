@@ -58,24 +58,16 @@ const NewSSL: React.FC = (): JSX.Element => {
   useFormError(error, setError, resetSSLError)
 
   const onSubmit = (data: FormData): void => {
-    const { environments, servers }  = openedApplication
+    const { environments, servers } = openedApplication
 
     const [environment] = environments
     const serversListId = servers.map((server: any) => (server.id))
 
     const sslCertificateCreate: SdkModels.SslCertificateCreate = {
-      environment_id: environment.id,
       domains: [data.domain],
       issuer: data.issuer.value,
       type: SdkModels.SslCertificateType.SingleDomain,
-      validation_level: SdkModels.SslCertificateValidationLevel.DV,
-      environments: [
-        {
-          id: environment.id,
-          name: environment.name,
-          servers: serversListId
-        }
-      ]
+      validation_level: SdkModels.SslCertificateValidationLevel.DV
     }
 
     setSubmitting(true)
