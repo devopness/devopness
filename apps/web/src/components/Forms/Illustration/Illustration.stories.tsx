@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { storiesOf } from "@storybook/react";
 import { withKnobs, radios } from '@storybook/addon-knobs'
 
 import styled from 'styled-components'
@@ -19,10 +20,8 @@ import ubuntuSVG from 'assets/images/ubuntu_dvpn.svg'
 import imagePlaceholderSVG from 'assets/images/upload_logo_512px-01.svg'
 import wolfSVG from 'assets/images/wolf_avatar.svg'
 
-export default {
-  title: 'Forms/Illustration',
-  component: Illustration,
-  decorators: [withKnobs],
+type StyledProps = {
+  imagePath: string;
 }
 
 const Img = styled.img`
@@ -30,6 +29,15 @@ const Img = styled.img`
   padding: 0;
   max-width: 100%;
   height: auto;
+`
+
+const ImageSVG = styled.div<StyledProps>`
+  background :${props => `url(${props.imagePath})`};
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+  height: 84px;
+  width: 84px;
 `
 
 export const Default = () => {
@@ -68,15 +76,6 @@ export const Gifs = () => {
   )
 }
 
-const ImageSVG = styled.div`
-  background :${props => `url(${props.imagePath})`};
-  background-position:center;
-  background-size:contain;
-  background-repeat:no-repeat;
-  height: 84px;
-  width: 84px;
-`
-
 export const SVG = () => {
   const optionsImages = {
     image1: ubuntuSVG,
@@ -94,3 +93,9 @@ export const SVG = () => {
     </Container>
   )
 }
+
+storiesOf("Forms/Illustration", module)
+  .addDecorator(withKnobs)
+  .add("Default", () => <Default />)
+  .add("Gifs", () => <Gifs />)
+  .add("SVG", () => <SVG />)
