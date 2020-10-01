@@ -1,10 +1,10 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { SdkModels } from '@devopness/sdk-js'
 
 import * as actionCreators from './constants'
 
 import reducer, { initialState, InitialState } from './reducer'
 import epics from './epics'
-import { SdkModels } from '@devopness/sdk-js'
 
 export {
   epics,
@@ -29,10 +29,15 @@ export const useServices = () => {
   const dispatch = useDispatch()
 
   const actions = {
+    fetchServicesByProjectId: () => dispatch(actionCreators.fetchServicesByProjectId({ projectId })),
+    reloadServiceById: (serviceId: number) => dispatch(actionCreators.reloadServiceById({ serviceId })),
+    restartServiceById: (serviceId: number) => dispatch(actionCreators.restartServiceById({ serviceId })),
+    updateStatusServiceById: (serviceId: number) => dispatch(actionCreators.updateStatusServiceById({ serviceId })),
     addServiceToProject: (serviceCreate: SdkModels.ServiceCreate) => {
       return dispatch(actionCreators.addServiceToProject({ projectId, serviceCreate }))
     },
     resetServicesData: () => dispatch(actionCreators.resetServicesData()),
+    resetServiceActions: () => dispatch(actionCreators.resetServiceActions()),
   }
 
   return {

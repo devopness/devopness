@@ -8,6 +8,7 @@ import { useDaemons } from 'app/redux/daemons'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 import { useNetwork } from 'app/redux/network'
+import { useServices } from '../../../../redux/services'
 
 import Card from 'app/components/core/Card'
 import DeploymentsTable from './DeploymentsTable'
@@ -35,6 +36,7 @@ const ProjectSummary = () => {
   const { openedProject, loading } = useProjects()
   const { projectDeployments } = useDeployments()
   const { fetchApplications, applications } = useApplications()
+  const { services } = useServices()
 
   const [isLoading, setIsLoading] = useState(true)
 
@@ -119,7 +121,7 @@ const ProjectSummary = () => {
       label: 'Services',
       pathRight: `services/`,
       pathLeft: `services/add/`,
-      counterTypes: []
+      counterTypes: getCounter(services, 'Services')
     },
     {
       type: 'Keys',

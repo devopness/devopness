@@ -28,7 +28,7 @@ import {
   MdTimerOff,
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
-import { BsGearWideConnected } from 'react-icons/bs'
+import { BsFillGearFill } from 'react-icons/bs'
 import { FiLogOut } from 'react-icons/fi'
 import { DiCodeBadge } from 'react-icons/di'
 
@@ -71,7 +71,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'eye2Line', component: RiEye2Line },
   { type: 'icon', accessor: 'cubes', component: FaCubes },
   { type: 'icon', accessor: 'security', component: MdSecurity },
-  { type: 'icon', accessor: 'gearWideConnected', component: BsGearWideConnected },
+  { type: 'icon', accessor: 'fillGearFill', component: BsFillGearFill },
   { type: 'icon', accessor: 'devices', component: MdDevices },
   { type: 'icon', accessor: 'security', component: MdSecurity },
   { type: 'icon', accessor: 'logout', component: FiLogOut },

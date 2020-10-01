@@ -66,7 +66,7 @@ const errorControl = <T>(
           .pipe(
             switchMap(() => handleApiResponse(promise, callbackSuccess, callbackError)),
             catchError((error: SdkExceptions.ApiError<T>) => {
-            // NOTE: if fail to refresh token, logout user
+              // NOTE: if fail to refresh token, logout user
               deleteCookies()
               return of(
                 callbackError(error),
