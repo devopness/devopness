@@ -576,6 +576,13 @@ export const useSubmenu = () => {
         buttons: []
       }
     },
+    {
+      regex: '/projects/[0-9]+/services/add/$',
+      menu: {
+        titles: ['Setup'],
+        buttons: []
+      },
+    },
   ]
 
   useMemo(() => {

@@ -15,6 +15,10 @@ export const FETCH_ENVIRONMENT_OPTIONS = `${duckNamePrefix}/FETCH_ENVIRONMENT_OP
 export const FETCH_ENVIRONMENT_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_ENVIRONMENT_OPTIONS_SUCCESS`
 export const FETCH_ENVIRONMENT_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_ENVIRONMENT_OPTIONS_ERROR`
 
+export const FETCH_SERVICE_OPTIONS = `${duckNamePrefix}/FETCH_SERVICE_OPTIONS`
+export const FETCH_SERVICE_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_SERVICE_OPTIONS_SUCCESS`
+export const FETCH_SERVICE_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_SERVICE_OPTIONS_ERROR`
+
 export const RESET_OPTIONS = `${duckNamePrefix}/RESET_OPTIONS`
 
 export const fetchApplicationOptions = createAction(FETCH_APPLICATION_OPTIONS)
@@ -28,6 +32,10 @@ export const fetchCronJobOptionsError = createAction(FETCH_CRONJOB_OPTIONS_ERROR
 export const fetchEnvironmentOptions = createAction(FETCH_ENVIRONMENT_OPTIONS)
 export const fetchEnvironmentOptionsSuccess = createAction(FETCH_ENVIRONMENT_OPTIONS_SUCCESS)
 export const fetchEnvironmentOptionsError = createAction(FETCH_ENVIRONMENT_OPTIONS_ERROR)
+
+export const fetchServiceOptions = createAction(FETCH_SERVICE_OPTIONS)
+export const fetchServiceOptionsSuccess = createAction(FETCH_SERVICE_OPTIONS_SUCCESS)
+export const fetchServiceOptionsError = createAction(FETCH_SERVICE_OPTIONS_ERROR)
 
 export const resetOptions = createAction(RESET_OPTIONS)
 

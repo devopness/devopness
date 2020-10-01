@@ -14,6 +14,7 @@ import actions from './actions'
 import staticData from './static-data'
 import variables from './variables'
 import ssl from './ssl'
+import services from './services'
 
 export {
   users,
@@ -32,4 +33,5 @@ export {
   staticData,
   variables,
   ssl,
+  services,
 }

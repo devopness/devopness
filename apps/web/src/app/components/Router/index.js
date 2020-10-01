@@ -40,6 +40,7 @@ import Deployments from '../../../pages/Applications/Deployments'
 import Variables from '../../../pages/Applications/Variables'
 import SSL from '../../../pages/Applications/SSL'
 import Pipeline from '../../../pages/Applications/Pipeline'
+import Services from '../../../pages/Services'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -238,6 +239,12 @@ const Router = () => {
                       </BaseWrapper>
 
                     </BaseWrapper>
+
+                  </BaseWrapper>
+
+                  <BaseWrapper path='services'>
+                    <Page404 default />
+                    <ProjectsWrapper path='add' components={Services.New} />
 
                   </BaseWrapper>
 

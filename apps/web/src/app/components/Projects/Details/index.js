@@ -118,7 +118,7 @@ const ProjectSummary = () => {
       type: 'Services',
       label: 'Services',
       pathRight: `services/`,
-      pathLeft: `services/new/`,
+      pathLeft: `services/add/`,
       counterTypes: []
     },
     {
