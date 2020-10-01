@@ -16,6 +16,9 @@ export interface InitialState {
     environments: {
       types: Array<SdkModels.EnvironmentOptionType> | null,
     },
+    services: {
+      types: Array<SdkModels.ServiceType> | null
+    }
     error: Record<string, any> | null,
     success: Record<string, any> | null,
     loading: boolean,
@@ -31,6 +34,9 @@ export const initialState: InitialState = {
       frequencies: null,
     },
     environments: {
+      types: null,
+    },
+    services: {
       types: null,
     },
     error: null,
@@ -49,6 +55,7 @@ export default (state = initialState, action: ActionProps): InitialState => {
     case actions.FETCH_APPLICATION_OPTIONS:
     case actions.FETCH_CRONJOB_OPTIONS:
     case actions.FETCH_ENVIRONMENT_OPTIONS:
+    case actions.FETCH_SERVICE_OPTIONS:
       return {
         staticData: {
           ...state.staticData,
@@ -92,9 +99,22 @@ export default (state = initialState, action: ActionProps): InitialState => {
         }
       }
 
+    case actions.FETCH_SERVICE_OPTIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          services: {
+            types: action.payload.types
+          },
+          success: null,
+          loading: false,
+        }
+      }
+
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
+    case actions.FETCH_SERVICE_OPTIONS_ERROR:
       return {
         staticData: {
           ...state.staticData,

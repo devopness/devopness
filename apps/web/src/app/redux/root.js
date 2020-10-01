@@ -27,6 +27,7 @@ import * as ui from './ui'
 import * as variables from './variables'
 import * as ssl from './ssl'
 import * as pipelines from './pipelines'
+import * as services from '../../redux/services'
 
 import { RESET_STATE } from './constants'
 
@@ -52,6 +53,7 @@ export const initialState = {
   variables: variables.initialState,
   ssl: ssl.initialState,
   pipelines: pipelines.initialState,
+  services: services.initialState,
 }
 
 // Reducers
@@ -75,7 +77,8 @@ const combinedReducer = combineReducers({
   ui: ui.reducer,
   variables: variables.reducer,
   ssl: ssl.reducer,
-  pipelines: pipelines.reducer
+  pipelines: pipelines.reducer,
+  services: services.reducer,
 })
 
 export const rootReducer = (state = initialState, action) =>
@@ -104,4 +107,5 @@ export const rootEpic = combineEpics(
   variables.epics,
   ssl.epics,
   pipelines.epics,
+  services.epics,
 )
