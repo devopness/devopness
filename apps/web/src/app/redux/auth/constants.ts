@@ -23,6 +23,10 @@ export const RESET_USER_PASSWORD = `${duckNamePrefix}/RESET_USER_PASSWORD`
 export const RESET_USER_PASSWORD_DONE = `${duckNamePrefix}/RESET_USER_PASSWORD_DONE`
 export const RESET_USER_PASSWORD_ERROR = `${duckNamePrefix}/RESET_USER_PASSWORD_ERROR`
 
+export const ACTIVE_USER_ACCOUNT = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT`
+export const ACTIVE_USER_ACCOUNT_DONE = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT_DONE`
+export const ACTIVE_USER_ACCOUNT_ERROR = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT_ERROR`
+
 // Redux Actions (format: { type, payload })
 export const login = createAction(LOGIN)
 export const logout = createAction(LOGOUT)
@@ -44,5 +48,9 @@ export const setRequestErrors = createAction(SET_ERRORS)
 export const resetErrors = createAction(RESET_ERRORS)
 export const setSignupDone = createAction(SET_SIGNUP_DONE)
 export const validateAuthKey = createAction(VALIDATE_AUTH_KEY)
+
+export const activeUserAccount = createAction(ACTIVE_USER_ACCOUNT)
+export const activeUserAccountDone = createAction(ACTIVE_USER_ACCOUNT_DONE)
+export const activeUserAccountError = createAction(ACTIVE_USER_ACCOUNT_ERROR)
 
 export type Actions = CreateActionProps

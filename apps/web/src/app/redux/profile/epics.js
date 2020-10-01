@@ -20,11 +20,9 @@ import {
 
 export const fetchProfile = action$ => action$.pipe(
   ofType(FETCH_PROFILE),
-  mergeMap(action =>
-    users.getMyProfile(
-      fetchProfileDone,
-      fetchProfileError,
-    )),
+  mergeMap(() =>
+    users.getMyProfile(fetchProfileDone, fetchProfileError)
+  ),
 )
 
 export default combineEpics(

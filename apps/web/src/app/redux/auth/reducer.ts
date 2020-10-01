@@ -21,6 +21,11 @@ export interface InitialState {
     success: Record<string, any> | null;
     error: Record<string, any> | null;
   },
+  confirmSubscription: {
+    loading: boolean;
+    success: Record<string, any> | null;
+    error: Record<string, any> | null;
+  },
 }
 
 export interface ActionProps {
@@ -41,6 +46,11 @@ export const initialState: InitialState = {
     error: null,
   },
   resetPassword: {
+    loading: false,
+    success: null,
+    error: null,
+  },
+  confirmSubscription: {
     loading: false,
     success: null,
     error: null,
@@ -169,6 +179,38 @@ export default (state = initialState, action: ActionProps) => {
           ...state.resetPassword,
           error: action.payload,
           loading: false
+        }
+      }
+
+    case actions.ACTIVE_USER_ACCOUNT:
+      return {
+        ...state,
+        confirmSubscription: {
+          ...state.confirmSubscription,
+          loading: true,
+        }
+      }
+
+    case actions.ACTIVE_USER_ACCOUNT_ERROR:
+      return {
+        ...state,
+        confirmSubscription: {
+          ...state.confirmSubscription,
+          loading: false,
+          error: action.payload,
+        }
+      }
+
+    case actions.ACTIVE_USER_ACCOUNT_DONE:
+      return {
+        ...state,
+        confirmSubscription: {
+          ...state.confirmSubscription,
+          loading: false,
+          success: {
+            message: 'Your activation was sucessful and you may now sign in at any time!',
+            ...action.payload,
+          },
         }
       }
 
