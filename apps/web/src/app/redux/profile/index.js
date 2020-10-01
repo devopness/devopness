@@ -18,7 +18,7 @@ export const useProfile = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    fetchProfile: data => dispatch(actionCreators.fetchProfile(data)),
+    fetchProfile: () => dispatch(actionCreators.fetchProfile()),
     setOnboardingFinished: data => dispatch(actionCreators.setOnboardingFinished(data)),
     checkOnboardingFinished: data => dispatch(actionCreators.checkOnboardingFinished(data)),
   }

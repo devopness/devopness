@@ -1,21 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNotificationWithEffect } from '../../hooks/notification'
-
-import {
-  login,
-  logout,
-  signUp,
-  setRequestErrors,
-  resetErrors,
-  setSignupDone,
-  validateAuthKey,
-  sendPasswordResetLink,
-  resetPasswordResetLinkError,
-  resetPasswordResetLinkSuccess,
-  resetUserPassword,
-} from './constants'
+import * as actionCreators from './constants'
 // Make easy to import all important ducks information
 import reducer, { initialState, InitialState } from './reducer'
 import epics from './epics'
@@ -29,34 +15,40 @@ export {
   initialState,
 }
 
+interface ActiveUserAccountData {
+  userId: number;
+  activationHash: string;
+  expires: number;
+  signature: string;
+}
+
 // Setup redux hook
 export const useAuth = () => {
   // select duck from store
   const state = useSelector<any, InitialState>(state => state.auth)
   const dispatch = useDispatch()
 
-  const { errorResponse } = state
-
   // set actions with dispatch
   const actions = {
-    login: (data: SdkModels.LoginCredentials) => dispatch(login(data)),
+    login: (data: SdkModels.LoginCredentials) => dispatch(actionCreators.login(data)),
     logout: () => {
       dispatch(stopPolling())
-      dispatch(logout())
+      dispatch(actionCreators.logout())
       // reset initial state
       dispatch(resetState())
     },
-    signUp: (data: SdkModels.UserCreate) => dispatch(signUp(data)),
-    setRequestErrors: (data: any) => dispatch(setRequestErrors(data)),
-    resetErrors: (data: any) => dispatch(resetErrors(data)),
-    setSignupDone: (data: any) => dispatch(setSignupDone(data)),
-    validateAuthKey: (data: any) => dispatch(validateAuthKey(data)),
+    signUp: (data: SdkModels.UserCreate) => dispatch(actionCreators.signUp(data)),
+    setRequestErrors: (data: any) => dispatch(actionCreators.setRequestErrors(data)),
+    resetErrors: (data: any) => dispatch(actionCreators.resetErrors(data)),
+    setSignupDone: (data: any) => dispatch(actionCreators.setSignupDone(data)),
+    validateAuthKey: (data: any) => dispatch(actionCreators.validateAuthKey(data)),
     sendPasswordResetLink: (email: string) => dispatch(
-      sendPasswordResetLink({ userPasswordSendResetLink: { email }})
+      actionCreators.sendPasswordResetLink({ userPasswordSendResetLink: { email } })
     ),
-    resetPasswordResetLinkError: () => dispatch(resetPasswordResetLinkError()),
-    resetPasswordResetLinkSuccess: () => dispatch(resetPasswordResetLinkSuccess()),
-    resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset) => dispatch(resetUserPassword({ userPasswordReset }))
+    resetPasswordResetLinkError: () => dispatch(actionCreators.resetPasswordResetLinkError()),
+    resetPasswordResetLinkSuccess: () => dispatch(actionCreators.resetPasswordResetLinkSuccess()),
+    resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset) => dispatch(actionCreators.resetUserPassword({ userPasswordReset })),
+    activeUserAccount: (activeUserAccountData: ActiveUserAccountData) => dispatch(actionCreators.activeUserAccount(activeUserAccountData)),
   }
 
   return {

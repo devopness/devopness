@@ -23,6 +23,8 @@ import {
   sendPasswordResetLinkError,
   resetUserPasswordDone,
   resetUserPasswordError,
+  activeUserAccountDone,
+  activeUserAccountError,
   // Types
   LOGIN,
   LOGOUT,
@@ -30,6 +32,7 @@ import {
   VALIDATE_AUTH_KEY,
   SEND_PASSWORD_RESET_LINK,
   RESET_USER_PASSWORD,
+  ACTIVE_USER_ACCOUNT
 } from './constants'
 
 const loginHandler = (response: any) => {
@@ -98,6 +101,18 @@ export const validateAuthKey = (action$: ActionsObservable<Actions>) => action$.
   map(isValidKey => setIsLogged(Boolean(isValidKey))),
 )
 
+export const activeUserAccount = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(ACTIVE_USER_ACCOUNT),
+  mergeMap<ActionProps, any>(action => users.activeUserAccount(
+    action.payload.userId,
+    action.payload.activationHash,
+    action.payload.expires,
+    action.payload.signature,
+    activeUserAccountDone,
+    activeUserAccountError
+  ))
+)
+
 export default combineEpics(
   validateAuthKey,
   logout,
@@ -105,4 +120,5 @@ export default combineEpics(
   signup,
   sendPasswordResetLink,
   resetUserPassword,
+  activeUserAccount
 )

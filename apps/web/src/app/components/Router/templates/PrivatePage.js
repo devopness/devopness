@@ -46,21 +46,58 @@ const PrivatePage = ({
 
   const params = new URLSearchParams(restProps.location.search)
 
-  useEffect(() => {
-    profile.fetchProfile()
-    setPath(href)
-  }, [href])
+  const handleProvider = () => {
+    const provider = params.get('provider')
+    const code = params.get('code')
+    const error = params.get('error')
 
-  useEffect(() => {
-    if (!isLogged) {
-      navigate(authPath)
+    if (provider || code || error) {
+      if (provider && code) {
+        const parsedCode = code.replace('/', '')
+        const parsedProvider = provider.replace('/', '')
+
+        providers.addSourceProvider(parsedProvider, parsedCode)
+      }
+
+      if (error) {
+        notifyWarning(error)
+        navigate('/profile/source-providers/')
+      }
+    }
+  }
+
+  const handleProvidersLinksErrors = () => {
+    if (providers?.links?.errors) {
+      if (providers?.links?.errors?.provider) {
+        notifyWarning(providers?.links?.errors?.provider[0])
+      } else if (providers?.links?.errors?.provider_user_id) {
+        notifyWarning(providers?.links?.errors?.provider_user_id[0])
+      }
+      providers.resetLinkError()
+      navigate('/profile/source-providers/')
+    }
+  }
+
+  const handleProvidersLinksSuccess = () => {
+    if (providers?.links?.success) {
+      providers.resetLinkSuccess()
+      providers.fetchProviders()
+
+      notifySuccess(`Your ${providers?.links?.selectedProvider} account was linked successfully!`)
+      navigate('/profile/source-providers/')
+    }
+  }
+
+  const handleRepositories = () => {
+    if (repositories?.resetOpenedRepository?.data?.length > 0) {
+      repositories.resetOpenedRepository()
     }
 
-    getInitialResources()
-    startPolling()
-
-    return () => actions.stopPolling()
-  }, [])
+    if (providers?.openedProvider?.data?.id && !repositories.repositories.loading) {
+      repositories.resetRepositories()
+      repositories.fetchRepositories()
+    }
+  }
 
   useEffect(() => {
     const profileData = profile.profile.data
@@ -71,73 +108,61 @@ const PrivatePage = ({
   }, [profile.profile.data])
 
   useEffect(() => {
-    if (repositories?.resetOpenedRepository?.data?.length > 0) {
-      repositories.resetOpenedRepository()
-    }
-
-    if (providers?.openedProvider?.data?.id && !repositories.repositories.loading) {
-      repositories.resetRepositories()
-      repositories.fetchRepositories()
-    }
+    handleRepositories()
   }, [
     providers.openedProvider.data,
     applications?.openedApplication
   ])
 
   useEffect(() => {
-    const debouncer = setTimeout(() => {
-      if (providers?.links?.success) {
-        providers.resetLinkSuccess()
-        providers.fetchProviders()
-        notifySuccess(`Your ${providers?.links?.selectedProvider} account was linked successfully!`)
-        navigate('/profile/source-providers/')
-      }
-    }, 500)
+    const debouncer = setTimeout(() => handleProvidersLinksSuccess(), 500)
 
-    return () => clearTimeout(debouncer)
+    return () => {
+      clearTimeout(debouncer)
+    }
   }, [providers?.links?.success])
 
   useEffect(() => {
-    const debouncer = setTimeout(() => {
-      if (providers?.links?.errors) {
-        if (providers?.links?.errors?.provider) {
-          notifyWarning(providers?.links?.errors?.provider[0])
-        } else if (providers?.links?.errors?.provider_user_id) {
-          notifyWarning(providers?.links?.errors?.provider_user_id[0])
-        }
-        providers.resetLinkError()
-        navigate('/profile/source-providers/')
-      }
-    }, 500)
+    const debouncer = setTimeout(() => handleProvidersLinksErrors(), 500)
 
-    return () => clearTimeout(debouncer)
+    return () => {
+      clearTimeout(debouncer)
+    }
   }, [providers?.links?.errors])
 
   useEffect(() => {
-    const debouncer = setTimeout(() => {
-      const provider = params.get('provider')
-      const code = params.get('code')
-      const error = params.get('error')
+    const debouncer = setTimeout(() => handleProvider(), 500)
 
-      if (provider || code || error) {
-        if (provider && code) {
-          const parsedCode = code?.replace('/', '')
-          const parsedProvider = provider?.replace('/', '')
-
-          providers.addSourceProvider(parsedProvider, parsedCode)
-        }
-
-        if (error) {
-          notifyWarning(error)
-          navigate('/profile/source-providers/')
-        }
-      }
-    }, 500)
-
-    return () => clearTimeout(debouncer)
+    return () => {
+      clearTimeout(debouncer)
+    }
   }, [])
 
-  return (<PrivatePageTemplate {...restProps} >{children}</PrivatePageTemplate>)
+  useEffect(() => {
+    profile.fetchProfile()
+    setPath(href)
+  }, [href])
+
+  useEffect(() => {
+    if (isLogged) {
+      getInitialResources()
+      startPolling()
+    } else {
+      navigate(authPath)
+    }
+
+    return () => {
+      actions.stopPolling()
+    }
+  }, [])
+
+  return (
+    <PrivatePageTemplate
+      {...restProps}
+    >
+      {children}
+    </PrivatePageTemplate>
+  )
 }
 
 PrivatePage.propTypes = {

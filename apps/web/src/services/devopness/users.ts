@@ -28,12 +28,16 @@ export default {
     devopnessApi.users.refreshToken(options),
     ...others
   ),
-  sendPasswordResetLink: (userPasswordSendResetLink: SdkModels.UserPasswordSendResetLink, ...others: Function[])=> handleApiResponse(
+  sendPasswordResetLink: (userPasswordSendResetLink: SdkModels.UserPasswordSendResetLink, ...others: Function[]) => handleApiResponse(
     devopnessApi.users.sendUserPasswordResetLink(userPasswordSendResetLink),
     ...others
   ),
-  resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset, ...others: Function[])=> handleApiResponse(
+  resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset, ...others: Function[]) => handleApiResponse(
     devopnessApi.users.resetUserPassword(userPasswordReset),
+    ...others
+  ),
+  activeUserAccount: (userId: number, activationHash: string, expires: number, signature: string, ...others: Function[]) => handleApiResponse(
+    devopnessApi.users.activateUser(userId, activationHash, expires, signature),
     ...others
   ),
 }

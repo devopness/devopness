@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Grid } from '@material-ui/core'
+import { SdkModels } from '@devopness/sdk-js'
 
 import Cover from '../../../components/Cover'
 import {
@@ -25,7 +26,6 @@ import {
 import { useAuth } from '../../../app/redux/auth'
 
 import loginStarship from 'assets/images/login_starship.gif'
-import { SdkModels } from '@devopness/sdk-js'
 
 const Login: React.FC = (): JSX.Element => {
   const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
@@ -37,6 +37,7 @@ const Login: React.FC = (): JSX.Element => {
     passwordResetLink,
     resetPassword,
     loading,
+    confirmSubscription,
   } = useAuth()
 
   const {
@@ -68,12 +69,16 @@ const Login: React.FC = (): JSX.Element => {
       setDisplayAlertErrors(resetPassword)
     } else if (passwordResetLink.success || passwordResetLink.error) {
       setDisplayAlertErrors(passwordResetLink)
+    } else if (confirmSubscription.success || confirmSubscription.error) {
+      setDisplayAlertErrors(confirmSubscription)
     }
   }, [
     passwordResetLink.success,
     passwordResetLink.error,
     resetPassword.success,
     resetPassword.error,
+    confirmSubscription.success,
+    confirmSubscription.error,
   ])
 
   return (<MainContainer>
