@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
 import { useForm, FormContext, useFormContext } from 'react-hook-form'
 
 import empty_servers from 'assets/images/servers_module.svg'
@@ -16,12 +16,7 @@ import { Container, Steppers } from '../../../components/Forms'
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
-export type SelectOption = {
-  label: string;
-  value: number;
-}
-
-export type ServiceFormProps = {
+interface ServiceFormProps {
   name: Record<string, SdkModels.ServiceName>;
   version: Record<string, string>;
   auto_start: boolean;

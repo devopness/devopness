@@ -577,6 +577,19 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/services/$',
+      menu: {
+        titles: ['View all'],
+        buttons: [{
+          label: 'ADD SERVICE',
+          backgroundColor: getColor('service'),
+          borderColor: getColor('service'),
+          type: SubMenuButtonType.Link,
+          onClick: () => navigate(`${location}add/`)
+        }]
+      }
+    },
+    {
       regex: '/projects/[0-9]+/services/add/$',
       menu: {
         titles: ['Setup'],

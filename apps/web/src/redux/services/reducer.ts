@@ -37,6 +37,7 @@ export const initialState: InitialState = {
 
 export default (state = initialState, action: CreateActionProps) => {
   switch (action.type) {
+    case actions.FETCH_SERVICES_BY_PROJECT_ID:
     case actions.ADD_SERVICES_TO_PROJECT:
       return {
         services: {
@@ -45,6 +46,7 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
+    case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
     case actions.ADD_SERVICES_TO_PROJECT_ERROR:
       return {
         services: {
@@ -54,8 +56,18 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
+    case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
+      return {
+        services: {
+          ...state.services,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
     case actions.ADD_SERVICES_TO_PROJECT_DONE:
       return {
+        ...state,
         services: {
           ...state.services,
           data: [
@@ -65,11 +77,55 @@ export default (state = initialState, action: CreateActionProps) => {
           success: 'Service successfully created',
           loading: false,
         }
+      }
 
+    case actions.RELOAD_SERVICE_BY_ID:
+    case actions.RESTART_SERVICE_BY_ID:
+    case actions.UPDATE_STATUS_SERVICE_BY_ID:
+      return {
+        ...state,
+        actions: {
+          ...state.actions,
+          loading: true,
+        }
+      }
+
+    case actions.RELOAD_SERVICE_BY_ID_DONE:
+    case actions.RESTART_SERVICE_BY_ID_DONE:
+    case actions.UPDATE_STATUS_SERVICE_BY_ID_DONE:
+      return {
+        ...state,
+        actions: {
+          ...state.actions,
+          success: 'Successful',
+          loading: false,
+        }
+      }
+
+    case actions.RELOAD_SERVICE_BY_ID_ERROR:
+    case actions.RESTART_SERVICE_BY_ID_ERROR:
+    case actions.UPDATE_STATUS_SERVICE_BY_ID_ERROR:
+      return {
+        ...state,
+        actions: {
+          ...state.actions,
+          error: action.payload,
+          loading: false,
+        }
       }
 
     case actions.RESET_SERVICES_DATA:
       return initialState
+
+    case actions.RESET_SERVICE_ACTIONS:
+      return {
+        ...state,
+        actions: {
+          error: null,
+          success: null,
+          loading: false
+        }
+      }
 
     default:
       return state

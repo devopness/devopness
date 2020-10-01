@@ -23,7 +23,7 @@ export const getCookie = (cookieName: string) => {
   const cookieParameterName = `${cookieName}=`
   const cookieList = document.cookie.split(';')
 
-  for(let count = 0; count < cookieList.length; count++) {
+  for (let count = 0; count < cookieList.length; count++) {
     let cookie = cookieList[count]
 
     while (cookie.charAt(0) == ' ') {

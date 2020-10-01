@@ -6,11 +6,11 @@ import { Label, Select, Text } from '../../../components/Forms'
 
 import { useStaticData } from '../../../app/redux/static-data'
 
-type BuildingStepProps = {
+interface BuildingStepProps {
   useFormContext: any;
 }
 
-type SelectOption = {
+interface SelectOption {
   label?: string;
   value?: any;
 }

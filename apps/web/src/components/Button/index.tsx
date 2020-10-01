@@ -51,15 +51,15 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
   const handleLoadingAndIcons = (revertOrientation?: boolean) => {
     if (props?.loading) {
       return <SmallWrapper revertOrientation={revertOrientation}>
-          <CircleBubble color={props?.color} size={2} />
-        </SmallWrapper>
+        <CircleBubble color={props?.color} size={2} />
+      </SmallWrapper>
     } else {
       return <SmallWrapper
-          icon={props?.icon}
-          revertOrientation={revertOrientation}
-        >
-          {iconLoader(props?.icon, 13)}
-        </SmallWrapper>
+        icon={props?.icon}
+        revertOrientation={revertOrientation}
+      >
+        {iconLoader(props?.icon, 13)}
+      </SmallWrapper>
     }
   }
 
@@ -78,8 +78,8 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
       }}
       {...customizeStyle}
     >
-      { (props?.loading || props?.icon) && handleLoadingAndIcons(props?.revertOrientation) }
-      { props?.children }
+      { (props?.loading || props?.icon) && handleLoadingAndIcons(props?.revertOrientation)}
+      { props?.children}
     </BaseButton>
   )
 }

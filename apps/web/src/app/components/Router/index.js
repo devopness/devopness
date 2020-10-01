@@ -245,11 +245,11 @@ const Router = () => {
 
                     </BaseWrapper>
 
-                  </BaseWrapper>
-
-                  <BaseWrapper path='services'>
-                    <Page404 default />
-                    <ProjectsWrapper path='add' components={Services.New} />
+                    <BaseWrapper path='services'>
+                      <Page404 default />
+                      <ProjectsWrapper path='/' components={Services.Summary} />
+                      <ProjectsWrapper path='add' components={Services.New} />
+                    </BaseWrapper>
 
                   </BaseWrapper>
 

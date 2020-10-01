@@ -2,16 +2,50 @@ import { createAction, CreateActionProps } from '../../app/helpers/redux'
 
 const duckNamePrefix = 'SERVICES'
 
+export const FETCH_SERVICES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID`
+export const FETCH_SERVICES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID_ERROR`
+export const FETCH_SERVICES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID_DONE`
+
+export const RELOAD_SERVICE_BY_ID = `${duckNamePrefix}/RELOAD_SERVICE_BY_ID`
+export const RELOAD_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/RELOAD_SERVICE_BY_ID_ERROR`
+export const RELOAD_SERVICE_BY_ID_DONE = `${duckNamePrefix}/RELOAD_SERVICE_BY_ID_DONE`
+
+export const RESTART_SERVICE_BY_ID = `${duckNamePrefix}/RESTART_SERVICE_BY_ID`
+export const RESTART_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/RESTART_SERVICE_BY_ID_ERROR`
+export const RESTART_SERVICE_BY_ID_DONE = `${duckNamePrefix}/RESTART_SERVICE_BY_ID_DONE`
+
+export const UPDATE_STATUS_SERVICE_BY_ID = `${duckNamePrefix}/UPDATE_STATUS_SERVICE_BY_ID`
+export const UPDATE_STATUS_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/UPDATE_STATUS_SERVICE_BY_ID_ERROR`
+export const UPDATE_STATUS_SERVICE_BY_ID_DONE = `${duckNamePrefix}/UPDATE_STATUS_SERVICE_BY_ID_DONE`
+
+export const RESET_SERVICES_DATA = `${duckNamePrefix}/RESET_SERVICES_DATA`
+export const RESET_SERVICE_ACTIONS = `${duckNamePrefix}/RESET_SERVICE_ACTIONS`
+
 export const ADD_SERVICES_TO_PROJECT = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT`
 export const ADD_SERVICES_TO_PROJECT_ERROR = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_ERROR`
 export const ADD_SERVICES_TO_PROJECT_DONE = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_DONE`
-
-export const RESET_SERVICES_DATA = `${duckNamePrefix}/RESET_SERVICES_DATA`
 
 export const addServiceToProject = createAction(ADD_SERVICES_TO_PROJECT)
 export const addServiceToProjectError = createAction(ADD_SERVICES_TO_PROJECT_ERROR)
 export const addServiceToProjectDone = createAction(ADD_SERVICES_TO_PROJECT_DONE)
 
+export const fetchServicesByProjectId = createAction(FETCH_SERVICES_BY_PROJECT_ID)
+export const fetchServicesByProjectIdError = createAction(FETCH_SERVICES_BY_PROJECT_ID_ERROR)
+export const fetchServicesByProjectIdDone = createAction(FETCH_SERVICES_BY_PROJECT_ID_DONE)
+
+export const reloadServiceById = createAction(RELOAD_SERVICE_BY_ID)
+export const reloadServiceByIdError = createAction(RELOAD_SERVICE_BY_ID_ERROR)
+export const reloadServiceByIdDone = createAction(RELOAD_SERVICE_BY_ID_DONE)
+
+export const restartServiceById = createAction(RESTART_SERVICE_BY_ID)
+export const restartServiceByIdError = createAction(RESTART_SERVICE_BY_ID_ERROR)
+export const restartServiceByIdDone = createAction(RESTART_SERVICE_BY_ID_DONE)
+
+export const updateStatusServiceById = createAction(UPDATE_STATUS_SERVICE_BY_ID)
+export const updateStatusServiceByIdError = createAction(UPDATE_STATUS_SERVICE_BY_ID_ERROR)
+export const updateStatusServiceByIdDone = createAction(UPDATE_STATUS_SERVICE_BY_ID_DONE)
+
 export const resetServicesData = createAction(RESET_SERVICES_DATA)
+export const resetServiceActions = createAction(RESET_SERVICE_ACTIONS)
 
 export type Actions = CreateActionProps
