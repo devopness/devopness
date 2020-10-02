@@ -11,6 +11,7 @@ import { useProviders } from '../../app/redux/providers'
 import { useApplications } from '../../app/redux/applications'
 
 import { DropdownOption } from '../../components/Dropdown'
+import { useServices } from '../../redux/services'
 
 export enum SubMenuButtonType {
   Link = "link",
@@ -18,7 +19,7 @@ export enum SubMenuButtonType {
   Dropdown = "dropdown",
 }
 
-export type SubMenuButtonProps = {
+export interface SubMenuButtonProps {
   /**
    * Supported button types
    * */
@@ -32,6 +33,8 @@ export type SubMenuButtonProps = {
   borderColor?: string;
   buttonType?: ButtonType;
   notAppear?: boolean;
+  disabled?: boolean;
+  title?: string;
 }
 
 export interface MenuProps {
@@ -52,6 +55,12 @@ export const useSubmenu = () => {
   const { routes } = useRoutes()
   const { providers } = useProviders()
   const { openedApplication } = useApplications()
+  const {
+    openedService,
+    updateStatusServiceById,
+    reloadServiceById,
+    restartServiceById,
+  } = useServices()
 
   const location = window.location.href
 
@@ -596,6 +605,45 @@ export const useSubmenu = () => {
         buttons: []
       },
     },
+    {
+      regex: '/projects/[0-9]+/services/[0-9]+/$',
+      menu: {
+        titles: ['View details'],
+        buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
+            onClick: () => setDeleteDialog(true),
+            disabled: openedService.data?.auto_generated,
+            title: openedService.data?.auto_generated ? 'Auto-generated services cannot be removed.' : undefined
+          },
+          {
+            color: getColor('gray50'),
+            label: 'ACTIONS',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dropdown,
+            list: [
+              {
+                label: 'Status',
+                onClick: () => openedService.data && updateStatusServiceById(openedService.data.id)
+              },
+              {
+                label: 'Reload',
+                onClick: () => openedService.data && reloadServiceById(openedService.data.id)
+              },
+              {
+                label: 'Restart',
+                onClick: () => openedService.data && restartServiceById(openedService.data.id)
+              },
+            ],
+          },
+        ],
+        module: 'services'
+      }
+    }
   ]
 
   useMemo(() => {
@@ -604,7 +652,8 @@ export const useSubmenu = () => {
   }, [
     routes.path,
     providers.links,
-    openedApplication
+    openedApplication,
+    openedService.data
   ])
 
   return ({ menu: subMenu })

@@ -15,26 +15,26 @@ import { useSSHKeys } from '../../../app/redux/ssh-keys'
 import { useDaemons } from '../../../app/redux/daemons'
 import { useNetwork } from '../../../app/redux/network'
 import { useProviders } from '../../../app/redux/providers'
+import { useServices } from '../../../redux/services'
 
 import DialogAddDeploymentBranch from '../../../app/components/Applications/DialogAddDeployment'
 import DeleteDialog from '../../../app/components/core/DeleteDialog'
 
 import { Container } from './styled'
 
-type PopoverProps = {
+interface PopoverProps {
   /**
    * menu of data to be worked on in the component
    * */
   menu: MenuProps;
 }
 
-type RepositoryProps = {
+interface RepositoryProps {
   branch: string;
   commit: {
     hash: string;
   }
 }
-
 
 const Popover = (props: PopoverProps) => {
   const [moduleData, setModuleData] = useState<any>({})
@@ -99,6 +99,12 @@ const Popover = (props: PopoverProps) => {
     openedProvider,
     resetProviderData,
   } = useProviders()
+  const {
+    openedService,
+    services,
+    deleteServiceById,
+    resetServicesData,
+  } = useServices()
 
   const onDeploy = (repository: RepositoryProps) => {
     const data: SdkModels.DeploymentCreate = {
@@ -139,6 +145,8 @@ const Popover = (props: PopoverProps) => {
       case 'applications':
         deleteApplication(moduleData?.id)
         break
+      case 'services':
+        deleteServiceById(moduleData?.id)
     }
 
     setDeleteDialog(false)
@@ -171,6 +179,9 @@ const Popover = (props: PopoverProps) => {
       case 'applications':
         setModuleData(openedApplication)
         break
+      case 'services':
+        setModuleData(openedService.data)
+        break
     }
   }, [
     openedEnvironment.data,
@@ -180,6 +191,7 @@ const Popover = (props: PopoverProps) => {
     openedNetworkRule.data,
     openedProvider.data,
     openedApplication,
+    openedService.data,
   ])
 
   useEffect(() => {
@@ -233,6 +245,12 @@ const Popover = (props: PopoverProps) => {
           navigate(`/projects/${openedProject?.id}/applications/`)
         }
         break
+      case 'services':
+        if (services.success) {
+          resetServicesData()
+          navigate(`/projects/${openedProject?.id}/services/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -249,6 +267,8 @@ const Popover = (props: PopoverProps) => {
     providers.success,
     applications.error,
     applications.success,
+    services.error,
+    services.success,
   ])
 
   useEffect(() => {

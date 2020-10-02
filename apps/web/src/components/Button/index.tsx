@@ -38,10 +38,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * The button component has a 15px margin on its sides, to remove activate the "noMargin" property
    * */
   noMargin?: boolean;
-  children: any;
+  children: React.ReactNode;
 }
 
-const Button: React.FC<ButtonProps> = (props): JSX.Element => {
+const Button = (props: ButtonProps): JSX.Element => {
   const customizeStyle = {
     color: props?.color,
     backgroundColor: props?.backgroundColor,
@@ -76,10 +76,11 @@ const Button: React.FC<ButtonProps> = (props): JSX.Element => {
           props?.onClick(event)
         }
       }}
+      title={props?.title}
       {...customizeStyle}
     >
       { (props?.loading || props?.icon) && handleLoadingAndIcons(props?.revertOrientation)}
-      { props?.children}
+      { props.children}
     </BaseButton>
   )
 }

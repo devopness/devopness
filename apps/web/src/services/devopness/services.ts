@@ -2,20 +2,33 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
+  fetchServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.getService(serviceId),
+    callbackSuccess,
+    callbackError
+  ),
+  deleteServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.deleteService(serviceId),
+    callbackSuccess,
+    callbackError
+  ),
+  reloadServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.reloadService(serviceId),
+    callbackSuccess,
+    callbackError
+  ),
+  restartServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.restartService(serviceId),
+    callbackSuccess,
+    callbackError
+  ),
+  updateStatusServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.updateServiceStatus(serviceId),
+    callbackSuccess,
+    callbackError
+  ),
   fetchProjectServices: (projectId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.projects.services.listProjectServices(projectId),
-    ...others
-  ),
-  reloadServiceById: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.services.reloadService(serviceId),
-    ...others
-  ),
-  restartServiceById: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.services.restartService(serviceId),
-    ...others
-  ),
-  updateStatusServiceById: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.services.updateServiceStatus(serviceId),
     ...others
   ),
   addServiceToProject: (projectId: number, serviceCreate: SdkModels.ServiceCreate, ...others: Function[]) => handleApiResponse(
