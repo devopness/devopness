@@ -15,6 +15,10 @@ import { services } from '../../services/devopness'
 
 import {
   // Actions
+  fetchServiceByIdDone,
+  fetchServiceByIdError,
+  deleteServiceByIdDone,
+  deleteServiceByIdError,
   fetchServicesByProjectIdDone,
   fetchServicesByProjectIdError,
   reloadServiceByIdError,
@@ -31,6 +35,8 @@ import {
   RELOAD_SERVICE_BY_ID,
   RESTART_SERVICE_BY_ID,
   UPDATE_STATUS_SERVICE_BY_ID,
+  FETCH_SERVICE_BY_ID,
+  DELETE_SERVICE_BY_ID,
   ADD_SERVICES_TO_PROJECT,
 } from './constants'
 
@@ -74,6 +80,26 @@ export const updateStatusServiceById = (action$: ActionsObservable<Actions>) => 
     )),
 )
 
+export const fetchServiceById = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(FETCH_SERVICE_BY_ID),
+  mergeMap<CreateActionProps, any>(action =>
+    services.fetchServiceById(
+      action.payload.serviceId,
+      fetchServiceByIdDone,
+      fetchServiceByIdError,
+    )),
+)
+
+export const deleteServiceById = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(DELETE_SERVICE_BY_ID),
+  mergeMap<CreateActionProps, any>(action =>
+    services.deleteServiceById(
+      action.payload.serviceId,
+      deleteServiceByIdDone,
+      deleteServiceByIdError,
+    )),
+)
+
 export const addServiceToProject = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(ADD_SERVICES_TO_PROJECT),
   mergeMap<CreateActionProps, any>(action =>
@@ -86,6 +112,11 @@ export const addServiceToProject = (action$: ActionsObservable<Actions>) => acti
 )
 
 export default combineEpics(
+  reloadServiceById,
+  restartServiceById,
+  updateStatusServiceById,
+  fetchServiceById,
+  deleteServiceById,
   fetchServicesByProjectId,
   reloadServiceById,
   restartServiceById,

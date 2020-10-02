@@ -21,9 +21,25 @@ export const UPDATE_STATUS_SERVICE_BY_ID_DONE = `${duckNamePrefix}/UPDATE_STATUS
 export const RESET_SERVICES_DATA = `${duckNamePrefix}/RESET_SERVICES_DATA`
 export const RESET_SERVICE_ACTIONS = `${duckNamePrefix}/RESET_SERVICE_ACTIONS`
 
+export const FETCH_SERVICE_BY_ID = `${duckNamePrefix}/FETCH_SERVICE_BY_ID`
+export const FETCH_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/FETCH_SERVICE_BY_ID_ERROR`
+export const FETCH_SERVICE_BY_ID_DONE = `${duckNamePrefix}/FETCH_SERVICE_BY_ID_DONE`
+
+export const DELETE_SERVICE_BY_ID = `${duckNamePrefix}/DELETE_SERVICE_BY_ID`
+export const DELETE_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/DELETE_SERVICE_BY_ID_ERROR`
+export const DELETE_SERVICE_BY_ID_DONE = `${duckNamePrefix}/DELETE_SERVICE_BY_ID_DONE`
+
 export const ADD_SERVICES_TO_PROJECT = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT`
 export const ADD_SERVICES_TO_PROJECT_ERROR = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_ERROR`
 export const ADD_SERVICES_TO_PROJECT_DONE = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_DONE`
+
+export const fetchServiceById = createAction(FETCH_SERVICE_BY_ID)
+export const fetchServiceByIdError = createAction(FETCH_SERVICE_BY_ID_ERROR)
+export const fetchServiceByIdDone = createAction(FETCH_SERVICE_BY_ID_DONE)
+
+export const deleteServiceById = createAction(DELETE_SERVICE_BY_ID)
+export const deleteServiceByIdError = createAction(DELETE_SERVICE_BY_ID_ERROR)
+export const deleteServiceByIdDone = createAction(DELETE_SERVICE_BY_ID_DONE)
 
 export const addServiceToProject = createAction(ADD_SERVICES_TO_PROJECT)
 export const addServiceToProjectError = createAction(ADD_SERVICES_TO_PROJECT_ERROR)

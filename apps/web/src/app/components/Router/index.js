@@ -249,6 +249,12 @@ const Router = () => {
                       <Page404 default />
                       <ProjectsWrapper path='/' components={Services.Summary} />
                       <ProjectsWrapper path='add' components={Services.New} />
+
+                      <BaseWrapper path=':serviceId'>
+                        <Page404 default />
+                        <ProjectsWrapper path='/' components={Services.Details} />
+                      </BaseWrapper>
+
                     </BaseWrapper>
 
                   </BaseWrapper>

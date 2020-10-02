@@ -13,7 +13,7 @@ import {
   Buttons,
 } from './styled'
 
-type SubMenuProps = {
+interface SubMenuProps {
   /**
    * menu of data to be worked on in the component
    * */
@@ -41,7 +41,14 @@ const SubMenu = (props: SubMenuProps) => {
   const handleButtons = (subMenuButtons?: SubMenuButtonProps[]) => {
     if (subMenuButtons) {
       const buttons = subMenuButtons.map((button, index) => {
-        const { onClick, label, type, list, notAppear, ...restProps } = button
+        const {
+          onClick,
+          label,
+          type,
+          list,
+          notAppear,
+          ...restProps
+        } = button
 
         if (notAppear) {
           return <></>
@@ -112,8 +119,8 @@ const SubMenu = (props: SubMenuProps) => {
           }
         </Titles>
       }
-      { (!props.storybook) && <Popover menu={props.menu} /> }
-      { handleButtons(props.menu.buttons) }
+      { (!props.storybook) && <Popover menu={props.menu} />}
+      { handleButtons(props.menu.buttons)}
     </Container>
   )
 }

@@ -10,6 +10,8 @@ import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
 import { useProviders } from 'app/redux/providers'
 import { useServers } from 'app/redux/servers'
+import { useServices } from '../../redux/services'
+
 import useLocation from 'app/hooks/useLocation'
 
 const breadCrumbs = () => {
@@ -26,6 +28,7 @@ const breadCrumbs = () => {
   const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
   const { openedProvider } = useProviders()
+  const { openedService } = useServices()
 
   const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
 
@@ -44,6 +47,7 @@ const breadCrumbs = () => {
         provider: openedProvider.data,
         application: openedApplication,
         server: openedServer,
+        services: openedService.data,
       }
 
       if (location.pathname === '/404/') {
@@ -362,6 +366,15 @@ const breadCrumbs = () => {
                   link: '',
                 })
               }
+              if (location.pathname.match('services/[0-9]+/')) {
+                const { services } = moduleData
+                if (services) {
+                  breadCrumbsList.push({
+                    label: services.displayable_name,
+                    link: `/projects/${project.id}/network/${services.id}/`,
+                  })
+                }
+              }
             }
           }
         }
@@ -383,7 +396,8 @@ const breadCrumbs = () => {
     openedNetworkRule.data,
     openedProvider.data,
     openedApplication,
-    openedServer
+    openedServer,
+    openedService.data,
   ])
 
   return { pathList }

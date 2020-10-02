@@ -14,6 +14,12 @@ export interface InitialState {
     success: ApiResponse<SdkModels.Service> | string | null;
     loading: boolean;
   },
+  openedService: {
+    data: SdkModels.Service | null;
+    error: SdkModels.ApiError | null;
+    success: string | null;
+    loading: boolean;
+  },
   actions: {
     error: SdkModels.ApiError | null;
     success: string | null;
@@ -26,38 +32,90 @@ export const initialState: InitialState = {
     data: [],
     error: null,
     success: null,
-    loading: true,
+    loading: false,
+  },
+  openedService: {
+    data: null,
+    error: null,
+    success: null,
+    loading: false,
   },
   actions: {
     error: null,
     success: null,
-    loading: true,
-  }
+    loading: false
+  },
 }
 
 export default (state = initialState, action: CreateActionProps) => {
   switch (action.type) {
-    case actions.FETCH_SERVICES_BY_PROJECT_ID:
-    case actions.ADD_SERVICES_TO_PROJECT:
+    case actions.FETCH_SERVICE_BY_ID:
       return {
+        services: {
+          ...state.services,
+        },
+        actions: {
+          ...state.actions,
+        },
+        openedService: {
+          ...state.openedService,
+          loading: true
+        }
+      }
+
+    case actions.DELETE_SERVICE_BY_ID:
+      return {
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
         services: {
           ...state.services,
           loading: true,
         }
       }
 
-    case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
-    case actions.ADD_SERVICES_TO_PROJECT_ERROR:
+    case actions.FETCH_SERVICES_BY_PROJECT_ID:
+    case actions.ADD_SERVICES_TO_PROJECT:
       return {
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
         services: {
           ...state.services,
-          error: action.payload,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_SERVICE_BY_ID_DONE:
+      return {
+        actions: {
+          ...state.actions,
+        },
+        services: {
+          ...state.services,
+          loading: true,
+        },
+        openedService: {
+          ...state.openedService,
+          data: action.payload,
           loading: false,
         }
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
       return {
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
         services: {
           ...state.services,
           data: action.payload,
@@ -65,16 +123,77 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
-    case actions.ADD_SERVICES_TO_PROJECT_DONE:
+    case actions.DELETE_SERVICE_BY_ID_DONE:
       return {
-        ...state,
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
         services: {
           ...state.services,
-          data: [
-            action.payload,
-            ...state.services.data
-          ],
+          success: 'Service successfully deleted',
+          loading: false
+        }
+      }
+
+    case actions.ADD_SERVICES_TO_PROJECT_DONE:
+      return {
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
+        services: {
+          ...state.services,
           success: 'Service successfully created',
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_SERVICE_BY_ID_ERROR:
+      return {
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
+        services: {
+          ...state.services,
+          error: action.payload,
+        }
+      }
+
+    case actions.FETCH_SERVICE_BY_ID_ERROR:
+      return {
+        actions: {
+          ...state.actions,
+        },
+        services: {
+          ...state.services,
+        },
+        openedService: {
+          ...state.openedService,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
+    case actions.ADD_SERVICES_TO_PROJECT_ERROR:
+      return {
+        openedService: {
+          ...state.openedService,
+        },
+        actions: {
+          ...state.actions,
+        },
+        services: {
+          ...state.services,
+          error: action.payload,
           loading: false,
         }
       }
@@ -83,7 +202,12 @@ export default (state = initialState, action: CreateActionProps) => {
     case actions.RESTART_SERVICE_BY_ID:
     case actions.UPDATE_STATUS_SERVICE_BY_ID:
       return {
-        ...state,
+        openedService: {
+          ...state.openedService,
+        },
+        services: {
+          ...state.services,
+        },
         actions: {
           ...state.actions,
           loading: true,
@@ -94,7 +218,12 @@ export default (state = initialState, action: CreateActionProps) => {
     case actions.RESTART_SERVICE_BY_ID_DONE:
     case actions.UPDATE_STATUS_SERVICE_BY_ID_DONE:
       return {
-        ...state,
+        openedService: {
+          ...state.openedService,
+        },
+        services: {
+          ...state.services,
+        },
         actions: {
           ...state.actions,
           success: 'Successful',
@@ -106,7 +235,12 @@ export default (state = initialState, action: CreateActionProps) => {
     case actions.RESTART_SERVICE_BY_ID_ERROR:
     case actions.UPDATE_STATUS_SERVICE_BY_ID_ERROR:
       return {
-        ...state,
+        openedService: {
+          ...state.openedService,
+        },
+        services: {
+          ...state.services,
+        },
         actions: {
           ...state.actions,
           error: action.payload,
@@ -119,7 +253,12 @@ export default (state = initialState, action: CreateActionProps) => {
 
     case actions.RESET_SERVICE_ACTIONS:
       return {
-        ...state,
+        openedService: {
+          ...state.openedService,
+        },
+        services: {
+          ...state.services,
+        },
         actions: {
           error: null,
           success: null,

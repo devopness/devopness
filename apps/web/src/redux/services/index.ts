@@ -15,6 +15,8 @@ export {
 export const useServices = () => {
   const state = useSelector<any, InitialState>(state => state.services)
 
+  const dispatch = useDispatch()
+
   const getParameter = (entryPoint: string): number => {
     const href = window.location.href
     const matchId = href.match(`${entryPoint}`)
@@ -26,13 +28,13 @@ export const useServices = () => {
 
   const projectId = getParameter('/projects/[0-9]+')
 
-  const dispatch = useDispatch()
-
   const actions = {
-    fetchServicesByProjectId: () => dispatch(actionCreators.fetchServicesByProjectId({ projectId })),
     reloadServiceById: (serviceId: number) => dispatch(actionCreators.reloadServiceById({ serviceId })),
     restartServiceById: (serviceId: number) => dispatch(actionCreators.restartServiceById({ serviceId })),
     updateStatusServiceById: (serviceId: number) => dispatch(actionCreators.updateStatusServiceById({ serviceId })),
+    fetchServiceById: (serviceId: number) => dispatch(actionCreators.fetchServiceById({ serviceId })),
+    deleteServiceById: (serviceId: number) => dispatch(actionCreators.deleteServiceById({ serviceId })),
+    fetchServicesByProjectId: () => dispatch(actionCreators.fetchServicesByProjectId({ projectId })),
     addServiceToProject: (serviceCreate: SdkModels.ServiceCreate) => {
       return dispatch(actionCreators.addServiceToProject({ projectId, serviceCreate }))
     },
