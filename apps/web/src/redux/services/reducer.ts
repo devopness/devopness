@@ -108,6 +108,7 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
+    case actions.SET_SERVICES:
     case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
       return {
         openedService: {

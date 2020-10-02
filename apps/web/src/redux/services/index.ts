@@ -29,6 +29,7 @@ export const useServices = () => {
   const projectId = getParameter('/projects/[0-9]+')
 
   const actions = {
+    setServices: (services: SdkModels.Service[]) => dispatch(actionCreators.setServices(services)),
     reloadServiceById: (serviceId: number) => dispatch(actionCreators.reloadServiceById({ serviceId })),
     restartServiceById: (serviceId: number) => dispatch(actionCreators.restartServiceById({ serviceId })),
     updateStatusServiceById: (serviceId: number) => dispatch(actionCreators.updateStatusServiceById({ serviceId })),
