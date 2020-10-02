@@ -22,8 +22,8 @@ export default {
     devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),
     ...others
   ),
-  fetchDeploymentStepLog: (deploymentId: number, deploymentStepId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getDeploymentStepLog(deploymentId, deploymentStepId),
+  fetchDeploymentStepLog: (deploymentId: number, deploymentStepOrder: number, ...others: Function[]) => handleApiResponse(
+    devopnessApi.logs.getDeploymentStepLog(deploymentId, deploymentStepOrder),
     ...others
   )
 }
