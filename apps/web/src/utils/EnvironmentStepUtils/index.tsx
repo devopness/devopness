@@ -114,38 +114,45 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     }
   }
 
-  const handleCheckedIdServers = (checkedIdServers?: Array<number>): void => {
+  const handleListCheckedServers = (checkedIdServers?: Array<number>): void => {
     const newEnvironment: EnvironmentProps = {
       ...environment,
-      servers: allChecked ? tableData.map(row => row.id) : checkedIdServers
+      servers: checkedIdServers
     }
 
     setEnvironment(newEnvironment)
     setValue('environment', newEnvironment)
   }
 
-  const handleCheckbox = (checkedId: number, stroke: boolean): number[] => {
+  const handleCheckbox = (checkedServerId: number, stroke: boolean): number[] => {
     clearError('servers')
 
-    const checkedIdServers = (() => {
-      if (checkedId !== 0) {
-        return environment?.servers?.includes(checkedId)
-          ? environment?.servers?.filter(id => id !== checkedId)
-          : [...(environment?.servers || []), checkedId]
-      } else {
-        return []
+    const listCheckedServerId = (() => {
+      if (checkedServerId !== 0 && environment?.servers) {
+        const isChecked: boolean = environment.servers.includes(checkedServerId)
+        const environmentListServersId: number[] = environment.servers
+
+        return isChecked
+          ? environmentListServersId.filter(serverId => serverId !== checkedServerId)
+          : [...environmentListServersId, checkedServerId]
       }
+      return []
     })()
 
     if (stroke) {
+      const allTableServersId: number[] = tableData.map(row => row.id)
+      const listServersId: number[] = !allChecked ? allTableServersId : []
+
+      handleListCheckedServers(listServersId)
       setAllChecked(!allChecked)
-      handleCheckedIdServers(checkedIdServers)
     } else {
-      setAllChecked((checkedIdServers.length === tableData.length))
-      handleCheckedIdServers(checkedIdServers)
+      const isAllChecked = listCheckedServerId.length === tableData.length
+
+      handleListCheckedServers(listCheckedServerId)
+      setAllChecked(isAllChecked)
     }
 
-    return checkedIdServers
+    return listCheckedServerId
   }
 
   const noServerCheckedError = (errors: Record<string, any>) => {
@@ -265,7 +272,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       disabledTable={props.disabledTable}
     />
 
-    { errors && noServerCheckedError(errors) }
+    { errors && noServerCheckedError(errors)}
   </>)
 }
 
