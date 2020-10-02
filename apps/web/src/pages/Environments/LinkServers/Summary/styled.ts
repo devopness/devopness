@@ -8,11 +8,11 @@ interface GridProps {
 }
 
 export const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  height: calc(100vh - 192px);
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: 1fr auto;
+  grid-row-gap: 20px;
+  min-height: calc(100vh - 180px);
 `
 
 export const Grid = styled.div<GridProps>`
@@ -23,6 +23,8 @@ export const Grid = styled.div<GridProps>`
 `
 
 export const ButtonsContainer = styled.div`
+  grid-row-gap: 2 / 3;
+
   display: flex;
   justify-content: flex-end;
   align-items: center;

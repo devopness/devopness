@@ -252,7 +252,12 @@ const Summary = () => {
     const isDifferent = handleCheckDifferenceBetweenLists(listOfNewServersToLink, savedServersIndex)
 
     setAllChecked(isSameSize)
-    setHasChange(isDifferent)
+
+    if (listOfNewServersToLink.length) {
+      setHasChange(isDifferent)
+    } else {
+      setHasChange(false)
+    }
   }, [listOfProjectServersIndexes, listOfNewServersToLink])
 
   useEffect(() => {
