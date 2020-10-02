@@ -75,11 +75,11 @@ export const addDeployment = action$ => action$.pipe(
 export const fetchDeploymentStepLog = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENT_STEP_LOG),
   map(action => action.payload),
-  mergeMap(({ deploymentId, deploymentStepId }) =>
+  mergeMap(({ deploymentId, deploymentStepOrder }) =>
     deployments.fetchDeploymentStepLog(
       deploymentId,
-      deploymentStepId,
-      (data) => fetchDeploymentStepLogDone({ deploymentId, deploymentStepId, ...data }),
+      deploymentStepOrder,
+      (data) => fetchDeploymentStepLogDone({ deploymentId, deploymentStepOrder, ...data }),
       fetchDeploymentStepLogError
     ),
   )
