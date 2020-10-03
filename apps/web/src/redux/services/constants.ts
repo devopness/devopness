@@ -2,6 +2,8 @@ import { createAction, CreateActionProps } from '../../app/helpers/redux'
 
 const duckNamePrefix = 'SERVICES'
 
+export const SET_SERVICES = `${duckNamePrefix}/SET_SERVICES`
+
 export const FETCH_SERVICES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID`
 export const FETCH_SERVICES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID_ERROR`
 export const FETCH_SERVICES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID_DONE`
@@ -32,6 +34,8 @@ export const DELETE_SERVICE_BY_ID_DONE = `${duckNamePrefix}/DELETE_SERVICE_BY_ID
 export const ADD_SERVICES_TO_PROJECT = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT`
 export const ADD_SERVICES_TO_PROJECT_ERROR = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_ERROR`
 export const ADD_SERVICES_TO_PROJECT_DONE = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_DONE`
+
+export const setServices = createAction(SET_SERVICES)
 
 export const fetchServiceById = createAction(FETCH_SERVICE_BY_ID)
 export const fetchServiceByIdError = createAction(FETCH_SERVICE_BY_ID_ERROR)

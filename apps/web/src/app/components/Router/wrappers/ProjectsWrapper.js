@@ -12,6 +12,7 @@ import { useDaemons } from 'app/redux/daemons'
 import { useEnvironments } from 'app/redux/environments'
 import { useDeployments } from 'app/redux/deployments'
 import { useApplications } from 'app/redux/applications'
+import { useServices } from '../../../../redux/services'
 
 const ProjectsWrapper = ({ children, components }) => {
   const params = useParams()
@@ -47,6 +48,7 @@ const ProjectsWrapper = ({ children, components }) => {
   const { setApplications } = useApplications()
   const { setDaemons } = useDaemons()
   const { setCronJobs } = useCronJobs()
+  const { setServices } = useServices()
   const Components = components
 
   if (params && params.projectId && isNaN(params.projectId)) {
@@ -69,6 +71,7 @@ const ProjectsWrapper = ({ children, components }) => {
           openedProject.environments && setEnvironments(openedProject.environments)
           openedProject.id && setServers(openedProject.servers)
           openedProject.id && setNetworkRules(openedProject.network_rules)
+          openedProject.id && setServices(openedProject.services)
           href.match('projects/[0-9]+/$') &&
             openedProject.id &&
             fetchDeploymentsByProjectId()
