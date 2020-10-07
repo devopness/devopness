@@ -28,8 +28,9 @@ const EnvironmentDetails = () => {
       {
         category: 'Details',
         items: [
+          { label: 'Last updated', value: environment.updated_at, type: DetailsItemTypes.Date },
           { label: 'Created at', value: environment.created_at, type: DetailsItemTypes.Date },
-          { label: 'Updated at', value: environment.updated_at, type: DetailsItemTypes.Date },
+          { label: 'Created by', value: environment.created_by_user?.name, type: DetailsItemTypes.Text },
         ]
       },
     ]

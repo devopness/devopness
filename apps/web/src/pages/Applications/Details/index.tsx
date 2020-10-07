@@ -75,6 +75,7 @@ const ApplicationDetails = () => {
         items: [
           { label: 'Last updated', value: application.updated_at, type: DetailsItemTypes.Date },
           { label: 'Created at', value: application.created_at, type: DetailsItemTypes.Date },
+          { label: 'Created by', value: application.created_by_user?.name, type: DetailsItemTypes.Text },
         ]
       }
     ]
