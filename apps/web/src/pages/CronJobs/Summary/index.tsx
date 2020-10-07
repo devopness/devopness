@@ -93,8 +93,10 @@ const CronJobsSummary = () => {
   }
 
   useEffect(() => {
-    setTableData(cronJobs.data)
-    setLoadData(false)
+    if (cronJobs.data) {
+      setTableData(cronJobs.data)
+      setLoadData(false)
+    }
   }, [cronJobs.data])
 
   useEffect(() => {
