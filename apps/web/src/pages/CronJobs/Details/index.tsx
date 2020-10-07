@@ -33,7 +33,7 @@ const CronJobDetails = () => {
         items: [
           { label: 'Last updated', value: cronJob.updated_at, type: DetailsItemTypes.Date },
           { label: 'Created at', value: cronJob.created_at, type: DetailsItemTypes.Date },
-          { label: 'Created by', value: cronJob.created_by_user?.email, type: DetailsItemTypes.Text },
+          { label: 'Created by', value: cronJob.created_by_user?.name, type: DetailsItemTypes.Text },
         ]
       },
     ]

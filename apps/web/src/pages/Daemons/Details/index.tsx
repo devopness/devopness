@@ -37,8 +37,9 @@ const Daemon = () => {
       {
         category: 'Details',
         items: [
+          { label: 'Last updated', value: daemon.updated_at, type: DetailsItemTypes.Date },
           { label: 'Created at', value: daemon.created_at, type: DetailsItemTypes.Date },
-          { label: 'Created by', value: daemon.created_by_user.email, type: DetailsItemTypes.Text },
+          { label: 'Created by', value: daemon.created_by_user?.email, type: DetailsItemTypes.Text },
         ]
       },
     ]

@@ -26,7 +26,9 @@ const SSHKeyss = (props) => {
       {
         category: 'Details',
         items: [
-          { label: 'Updated at', value: sshKey.updated_at, type: 'date' },
+          { label: 'Last updated', value: sshKey.updated_at, type: 'date' },
+          { label: 'Created at', value: sshKey.created_at, type: 'date' },
+          { label: 'Created by', value: sshKey.created_by_user?.name, type: 'text' },
         ]
       },
     ]

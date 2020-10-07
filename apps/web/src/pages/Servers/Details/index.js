@@ -3,7 +3,7 @@ import { useParams } from '@reach/router'
 
 import { useServers } from 'app/redux/servers'
 
-import ViewDetails from '../../components/ViewDetails'
+import ViewDetails from '../../../components/ViewDetails'
 
 const Server = () => {
   const [serverData, setServerData] = useState([])
@@ -25,8 +25,9 @@ const Server = () => {
       {
         category: 'Details',
         items: [
+          { label: 'Last updated', value: server.updated_at, type: 'date' },
           { label: 'Created at', value: server.created_at, type: 'date' },
-          { label: 'Updated at', value: server.updated_at, type: 'date' }
+          { label: 'Created by', value: server.created_by_user?.name, type: 'text' },
         ]
       },
     ]
