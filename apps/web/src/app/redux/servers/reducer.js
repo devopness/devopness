@@ -134,7 +134,7 @@ export default (state = initialState, action) => {
         servers: {
           ...state.servers,
           loading: false,
-          success: 'Server successfull created'
+          success: 'Server successfuly created'
         }
       }
 
