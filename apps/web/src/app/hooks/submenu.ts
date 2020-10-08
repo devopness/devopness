@@ -258,7 +258,7 @@ export const useSubmenu = () => {
     {
       regex: '/projects/[0-9]+/servers/add/$',
       menu: {
-        titles: ['Server Setup'],
+        titles: ['Setup'],
         buttons: []
       },
     },

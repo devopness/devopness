@@ -17,4 +17,8 @@ export default {
     devopnessApi.static.listServiceOptions(),
     ...others
   ),
+  listServerOptions: (...others: Function[]) => handleApiResponse(
+    devopnessApi.static.listServerOptions(),
+    ...others
+  ),
 }

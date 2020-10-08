@@ -95,7 +95,7 @@ const EditEnvironment = () => {
     if (environments.types) {
       const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => {
         return {
-          label: type.displayable,
+          label: type.human_readable,
           ...type
         }
       })

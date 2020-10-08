@@ -44,6 +44,7 @@ const StepForm = ({
   onCancel,
   disabledNext,
   disabledConfirm,
+  disabledCancel,
   submitting,
   useFormMethods,
   error,
@@ -193,7 +194,7 @@ const StepForm = ({
               type='button'
               buttonType='outlinedSecondary'
               onClick={(event) => handleCancel(event)}
-              disabled={submitting}
+              disabled={disabledCancel || submitting}
             >Cancel</Button>
           </CancelButton>
           <PreviousButtons>
@@ -223,6 +224,7 @@ StepForm.defaultProps = {
   onCancel: () => { },
   disabledNext: false,
   disabledConfirm: false,
+  disabledCancel: false,
   submitting: false,
 }
 
@@ -234,6 +236,7 @@ StepForm.propTypes = {
 
   disabledNext: PropTypes.bool,
   disabledConfirm: PropTypes.bool,
+  disabledCancel: PropTypes.bool,
   submitting: PropTypes.bool,
 
   error: PropTypes.any,

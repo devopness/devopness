@@ -63,6 +63,10 @@ export default (state = initialState, action) => {
         createServerReq: {
           loading: true,
         },
+        servers: {
+          ...state.servers,
+          loading: true,
+        }
       }
     case RESET_SERVERS:
       return {
@@ -127,6 +131,11 @@ export default (state = initialState, action) => {
           ...state.openedServer,
           ...action.payload
         },
+        servers: {
+          ...state.servers,
+          loading: false,
+          success: 'Server successfull created'
+        }
       }
 
     case CREATE_SERVER_ERROR:
@@ -140,6 +149,11 @@ export default (state = initialState, action) => {
           ...state.openedServer,
           ...action.payload
         },
+        servers: {
+          ...state.servers,
+          loading: false,
+          error: action.payload
+        }
       }
 
     case GET_CONNECTION_COMMAND_DONE:
