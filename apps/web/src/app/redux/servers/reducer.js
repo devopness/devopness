@@ -139,20 +139,23 @@ export default (state = initialState, action) => {
       }
 
     case CREATE_SERVER_ERROR:
+      const contentError = action.payload
+        ? { error: action.payload }
+        : {}
       return {
         ...state,
         createServerReq: {
-          error: action.payload,
+          ...contentError,
           loading: false,
+        },
+        servers: {
+          ...state.servers,
+          ...contentError,
+          loading: false
         },
         openedServer: {
           ...state.openedServer,
           ...action.payload
-        },
-        servers: {
-          ...state.servers,
-          loading: false,
-          error: action.payload
         }
       }
 

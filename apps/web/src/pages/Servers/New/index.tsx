@@ -44,12 +44,12 @@ const ServerForm = () => {
   const {
     fetchServersByProjectId,
     servers,
-    createServer
+    createServer,
   } = useServers()
   const { fetchEnvironmentsByProjectId, environments, } = useEnvironments()
   const { fetchServerOptions, staticData } = useStaticData()
 
-  const useFormMethods = useForm<ServerFormProps>({ mode: 'onChange' })
+  const useFormMethods = useForm<ServerFormProps>({ mode: 'onBlur' })
 
   const { error, success } = servers
 
