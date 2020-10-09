@@ -31,6 +31,7 @@ const Daemon = () => {
           { label: 'Run as user', value: daemon.run_as_user, type: DetailsItemTypes.Text },
           { label: 'Working Directory', value: daemon.working_directory, type: DetailsItemTypes.Text },
           { label: 'Process to keep', value: daemon.process_count, type: DetailsItemTypes.Text },
+          { label: 'Required By', value: daemon.application?.name || '', type: DetailsItemTypes.Text },
           { label: 'Auto Generated', value: daemon.auto_generated, type: DetailsItemTypes.Boolean },
         ]
       },
