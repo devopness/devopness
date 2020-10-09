@@ -81,8 +81,8 @@ const CredentialStep = (props: CredentialStepProps) => {
 
       <Label value='SSH Port' />
       <Input
-        placeholder='22'
         type='number'
+        removeArrows
         name='ssh_port'
         error={errors?.ssh_port}
         inputref={register({ required: true })}

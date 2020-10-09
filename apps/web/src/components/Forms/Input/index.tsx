@@ -8,6 +8,7 @@ import {
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   type: string;
+  removeArrows?: boolean;
   disabled: boolean;
   error?: object | null;
   inputref?: any;

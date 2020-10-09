@@ -5,8 +5,9 @@ import { removeBlueMark } from '../../../app/helpers/styles'
 
 interface PropsStyled {
   disabled: boolean;
-  type: string;
   hasError: boolean;
+  type: string;
+  removeArrows?: boolean
 }
 
 export const Container = styled.div`
@@ -26,6 +27,17 @@ const InputTypeNumber = css`
   }
 `
 
+const InputTypeNumberRemoveArrows = css`
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  & {
+    -moz-appearance: textfield;
+  }
+`
+
 export const InputText = styled.input<PropsStyled>`
   border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
   background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
@@ -35,7 +47,6 @@ export const InputText = styled.input<PropsStyled>`
   box-sizing: border-box;
   height: 34px;
   pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
-  ${({ type }) => (type === 'number') && InputTypeNumber}
 
   &:hover, &:focus {
     border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
@@ -45,5 +56,10 @@ export const InputText = styled.input<PropsStyled>`
     font-size: 13px;
     color: ${({ hasError }) => getColor(hasError ? 'gray50' : 'gray')};
   }
-
+  ${(props) => {
+    if (props?.type === 'number') {
+      return props?.removeArrows ? InputTypeNumberRemoveArrows : InputTypeNumber
+    }
+  }
+  }
 `
