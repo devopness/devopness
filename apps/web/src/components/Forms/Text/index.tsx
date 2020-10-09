@@ -1,5 +1,4 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 
 import {
   Wrapper,
@@ -8,7 +7,12 @@ import {
   Paragraph
 } from './styled'
 
-const Text = ({ title, subTitle }) => (
+interface TextProps {
+  title: string;
+  subTitle?: string;
+}
+
+const Text = ({ title, subTitle }: TextProps): JSX.Element => (
   <Wrapper>
     <Title>{title}</Title>
     <Paragraph>{subTitle}</Paragraph>
@@ -19,11 +23,6 @@ const Text = ({ title, subTitle }) => (
 Text.defaultProps = {
   title: '',
   subTitle: ''
-}
-
-Text.propTypes = {
-  title: PropTypes.string,
-  subTitle: PropTypes.string
 }
 
 export default Text
