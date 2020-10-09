@@ -101,7 +101,6 @@ const PrivatePage = ({
 
   useEffect(() => {
     const profileData = profile.profile.data
-
     if (profileData && profileData.id) {
       profile.checkOnboardingFinished()
     }

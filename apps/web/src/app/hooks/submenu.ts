@@ -147,7 +147,7 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/projects/new/$',
+      regex: '/projects/add/$',
       menu: {
         titles: ['Setup'],
         buttons: []

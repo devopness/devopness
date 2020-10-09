@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 
 import Card from 'app/components/core/Card'
 import { Link, navigate } from '@reach/router'
@@ -14,12 +14,13 @@ import Section from 'app/components/core/Section'
 import {
   ComponentContainer,
   GridContainer,
-
 } from './styled'
 
 const SummaryProjectsPage = () => {
+  const [listProjects, setListProjects] = useState([])
+
   const {
-    projectsList,
+    projects,
     resetCurrentProject,
     openedProject,
     imageCache,
@@ -28,6 +29,12 @@ const SummaryProjectsPage = () => {
   } = useProjects()
   const { resetProjectDeployments, projectDeployments } = useDeployments()
   const { servers, resetServers } = useServers()
+
+  const checkImageCache = (project) => {
+    return imageCache.name === project.name
+      ? imageCache.logo_image
+      : project.logo_url
+  }
 
   useEffect(() => {
     resetProjects()
@@ -47,17 +54,22 @@ const SummaryProjectsPage = () => {
     resetProjectDeployments()
   }, [projectDeployments.data])
 
-  const checkImageCache = (project) =>
-    imageCache.name === project.name ? imageCache.logo_image : project.logo_url
-  if (projectsList && !(projectsList.length > 0)) { navigate('/onboarding/') }
+  useEffect(() => {
+    if (projects.data && !projects.loading) {
+      setListProjects(projects.data)
+
+      if (projects.data.length === 0) {
+        navigate('/projects/add/')
+      }
+    }
+  }, [projects.data])
+
   return (
-    <>
-      <Section>
-
-        <ComponentContainer>
-          <GridContainer>
-
-            {projectsList && projectsList.map((project, index) =>
+    <Section>
+      <ComponentContainer>
+        <GridContainer>
+          {
+            listProjects.map((project, index) => (
               <Card
                 key={project.id}
                 projectId={project.id}
@@ -66,17 +78,14 @@ const SummaryProjectsPage = () => {
                 title={project.name}
                 imagePath={checkImageCache(project)}
               />
-
-            )}
-
-            <Link to={`/projects/new/`}>
-              <Card variant='projectMiniCard' />
-            </Link>
-          </GridContainer>
-        </ComponentContainer>
-      </Section>
-    </>
-
+            ))
+          }
+          <Link to={`/projects/add/`}>
+            <Card variant='projectMiniCard' />
+          </Link>
+        </GridContainer>
+      </ComponentContainer>
+    </Section>
   )
 }
 

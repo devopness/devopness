@@ -54,7 +54,7 @@ export const updateProject = action$ => action$.pipe(
     projects.updateProject(
       project.id,
       project,
-      updateProjectDone,
+      () => updateProjectDone({ payload: project }),
       updateProjectError,
     ))
 )

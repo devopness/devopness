@@ -12,7 +12,8 @@ import {
   updateProject,
   setRequestSuccess,
   resetCurrentProject,
-  resetProjects
+  resetProjects,
+  resetProjectsError
 } from './constants'
 
 // Make easy to import all important ducks information
@@ -48,6 +49,7 @@ export const useProjects = () => {
     setProjectError: data => dispatch(setProjectError(data)),
     setProjectListErrors: data => dispatch(setProjectListErrors(data)),
     resetProjects: () => dispatch(resetProjects()),
+    resetProjectsError: () => dispatch(resetProjectsError())
   }
 
   useNotificationWithEffect(() => actions.setProjectListErrors(null), fetchProjectsListerrors)
