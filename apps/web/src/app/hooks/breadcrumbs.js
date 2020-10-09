@@ -95,10 +95,10 @@ const breadCrumbs = () => {
           link: '/projects/',
         })
 
-        if (location.pathname.includes('/projects/new/')) {
+        if (location.pathname.includes('/projects/add/')) {
           breadCrumbsList.push({
-            label: 'New Project',
-            link: '/projects/new/',
+            label: 'Add',
+            link: '/projects/add/',
           })
         }
 

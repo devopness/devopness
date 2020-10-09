@@ -24,6 +24,13 @@ type StyledProps = {
   imagePath: string;
 }
 
+const WrapperContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  max-width: 84px;
+  max-height: 84px;
+`
+
 const Img = styled.img`
   margin: 0;
   padding: 0;
@@ -52,7 +59,9 @@ export const Default = () => {
   return (
     <Container>
       <Illustration>
-        <Img src={imageSelected} />
+        <WrapperContainer>
+          <Img src={imageSelected} />
+        </WrapperContainer>
       </Illustration>
     </Container>
   )
@@ -70,7 +79,9 @@ export const Gifs = () => {
   return (
     <Container>
       <Illustration>
-        <Img src={imageSelected} />
+        <WrapperContainer>
+          <Img src={imageSelected} />
+        </WrapperContainer>
       </Illustration>
     </Container>
   )
@@ -88,7 +99,9 @@ export const SVG = () => {
   return (
     <Container>
       <Illustration>
-        <ImageSVG imagePath={imageSelected} />
+        <WrapperContainer>
+          <ImageSVG imagePath={imageSelected} />
+        </WrapperContainer>
       </Illustration>
     </Container>
   )
