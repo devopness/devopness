@@ -26,7 +26,7 @@ const ServiceDetails = () => {
       {
         category: 'Service',
         items: [
-          { label: 'Name', value: service.displayable_name, type: DetailsItemTypes.Text },
+          { label: 'Name', value: service.name_human_readable, type: DetailsItemTypes.Text },
           { label: 'Version', value: service.version, type: DetailsItemTypes.Text },
           { label: 'Description', value: service.description, type: DetailsItemTypes.Text },
           { label: 'Action status', value: service.status, type: DetailsItemTypes.Text },

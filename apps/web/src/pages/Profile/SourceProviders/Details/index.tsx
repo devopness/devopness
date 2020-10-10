@@ -20,7 +20,7 @@ const SourceProviderDetails = () => {
       {
         category: 'Source Provider',
         items: [
-          { label: 'Provider', value: sourceProvider.displayable_name, type: DetailsItemTypes.Text },
+          { label: 'Provider', value: sourceProvider.provider_human_readable, type: DetailsItemTypes.Text },
           { label: 'User name', value: sourceProvider.provider_user_nickname, type: DetailsItemTypes.Text },
         ]
       },

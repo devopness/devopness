@@ -119,24 +119,29 @@ const breadCrumbs = () => {
             }
 
             if (location.pathname.includes('/servers/')) {
-              const isOnboarding = servers.data?.length > 0
+              const isOnboarding = servers.data?.length === 0
               breadCrumbsList.push({
                 label: 'Servers',
-                link: isOnboarding ? `/projects/${project.id}/servers/` : '',
+                link: isOnboarding ? '' : `/projects/${project.id}/servers/`,
                 icon: 'server'
               })
               if (location.pathname.includes('/add/')) {
                 breadCrumbsList.push({
                   label: 'Add',
-                  link: `/projects/${project.id}/servers/add/`,
+                  link: '',
                 })
               }
               if (location.pathname.match('servers/[0-9]+/')) {
                 const { server } = moduleData
-
                 if (server) {
                   breadCrumbsList.push({
                     label: server.hostname,
+                    link: '',
+                  })
+                }
+                if (location.pathname.includes('/setup/')) {
+                  breadCrumbsList.push({
+                    label: 'Setup',
                     link: '',
                   })
                 }

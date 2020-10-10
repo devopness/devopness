@@ -263,6 +263,13 @@ export const useSubmenu = () => {
       },
     },
     {
+      regex: '/projects/[0-9]+/servers/[0-9]+/setup/$',
+      menu: {
+        titles: ['Connect'],
+        buttons: [],
+      }
+    },
+    {
       regex: '/projects/[0-9]+/servers/[0-9]+/$',
       menu: {
         titles: ['View details'],

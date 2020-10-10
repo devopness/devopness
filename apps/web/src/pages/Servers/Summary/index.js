@@ -33,7 +33,7 @@ const ServerSummary = () => {
     if (['completed', 'failed'].includes(server?.status)) {
       navigate(`/projects/${openedProject.id}/servers/${id}/`)
     } else {
-      navigate(`/projects/${openedProject.id}/servers/add/${id}/`)
+      navigate(`/projects/${openedProject.id}/servers/${id}/setup/`)
     }
   }
 

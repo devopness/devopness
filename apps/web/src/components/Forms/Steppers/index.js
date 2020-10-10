@@ -50,6 +50,7 @@ const StepForm = ({
   error,
   success,
   externalStepValidation,
+  waitingMode,
 }) => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
@@ -127,6 +128,24 @@ const StepForm = ({
     }
   }
 
+  const handleNextAndConfirmButton = () => {
+    const numberSteps = steppersData.length
+    const isLastStep = ((steps + 1) === numberSteps || numberSteps === 1)
+
+    const confirmButton = <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
+    const waitingButton = <Button key='waiting' alingEnd type='button' disabled loading >Waiting</Button>
+
+    const waitingOrConfirmButton = waitingMode ? waitingButton : confirmButton
+
+    const nextButton = <Button key='next' alingEnd type='button' onClick={(event) => handleNext(event)} disabled={disabledNext} >Next</Button>
+
+    const buttonElement = isLastStep
+      ? waitingOrConfirmButton
+      : nextButton
+
+    return buttonElement
+  }
+
   useEffect(() => {
     if (error?.message) {
       setSteps(0)
@@ -182,11 +201,7 @@ const StepForm = ({
         {/* Button area */}
         <GridButtons>
           <NextAndConfirmButton>
-            {
-              ((steps + 1) === steppersData.length || steppersData.length === 1)
-                ? <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
-                : <Button key='next' alingEnd type='button' onClick={(event) => handleNext(event)} disabled={disabledNext} >Next</Button>
-            }
+            {handleNextAndConfirmButton()}
           </NextAndConfirmButton>
           <CancelButton>
             <Button
@@ -226,6 +241,7 @@ StepForm.defaultProps = {
   disabledConfirm: false,
   disabledCancel: false,
   submitting: false,
+  waitingMode: false,
 }
 
 StepForm.propTypes = {
@@ -242,6 +258,7 @@ StepForm.propTypes = {
   error: PropTypes.any,
   success: PropTypes.any,
   externalStepValidation: PropTypes.any,
+  waitingMode: PropTypes.bool,
 }
 
 export default StepForm
