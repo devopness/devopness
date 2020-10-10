@@ -370,7 +370,7 @@ const breadCrumbs = () => {
                 const { services } = moduleData
                 if (services) {
                   breadCrumbsList.push({
-                    label: services.displayable_name,
+                    label: services.name_human_readable,
                     link: `/projects/${project.id}/network/${services.id}/`,
                   })
                 }

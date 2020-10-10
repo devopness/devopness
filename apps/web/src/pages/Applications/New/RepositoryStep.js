@@ -43,7 +43,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       const options = providers.data.map((sourceProvider) => {
         return {
           icon: sourceProvider.provider,
-          label: `${sourceProvider.displayable_name} (${sourceProvider.provider_user_nickname})`,
+          label: `${sourceProvider.provider_human_readable} (${sourceProvider.provider_user_nickname})`,
           value: sourceProvider
         }
       })
