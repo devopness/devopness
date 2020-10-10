@@ -38,7 +38,7 @@ const BuildingStep = (props: BuildingStepProps) => {
 
       const typeOptions: ServiceType[] = types
         .map((type: SdkModels.ServiceType) => ({
-          label: type.displayable,
+          label: type.human_readable,
           ...type,
         }))
 
