@@ -63,7 +63,7 @@ const ServerForm = () => {
       ip_address: formData.ip_address,
       ssh_port: formData.ssh_port,
       blueprint: {
-        services: [SdkModels.ServiceName.Supervisor],
+        services: [{ name: SdkModels.ServiceName.Supervisor }],
         provider: formData.provider.value,
         validate_web_public_access: formData.validate_web_public_access.value
       },
