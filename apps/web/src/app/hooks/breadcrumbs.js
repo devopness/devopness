@@ -95,10 +95,10 @@ const breadCrumbs = () => {
           link: '/projects/',
         })
 
-        if (location.pathname.includes('/projects/new/')) {
+        if (location.pathname.includes('/projects/add/')) {
           breadCrumbsList.push({
-            label: 'New Project',
-            link: '/projects/new/',
+            label: 'Add',
+            link: '/projects/add/',
           })
         }
 
@@ -371,7 +371,7 @@ const breadCrumbs = () => {
                 const { services } = moduleData
                 if (services) {
                   breadCrumbsList.push({
-                    label: services.displayable_name,
+                    label: services.name_human_readable,
                     link: `/projects/${project.id}/network/${services.id}/`,
                   })
                 }

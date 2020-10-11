@@ -19,7 +19,7 @@ import PublicWrapper from './wrappers/PublicWrapper'
 import Onboarding from 'app/pages/Onboarding'
 import ApplicationsOldRemove from 'app/pages/Applications'
 import AppDeployments from 'app/pages/Applications/Deployments'
-import Projects from 'app/pages/Projects'
+import ProjectsOldRemove from 'app/pages/Projects'
 import Page404 from 'app/pages/404'
 
 import Login from '../../../pages/Account/Login'
@@ -30,7 +30,7 @@ import ResetPassword from '../../../pages/Account/ResetPassword'
 import Servers from '../../../pages/Servers'
 import Environments from '../../../pages/Environments'
 import LinkServers from '../../../pages/Environments/LinkServers'
-import ProjectsPage from '../../../pages/Projects'
+import Projects from '../../../pages/Projects'
 import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'
 import Daemons from '../../../pages/Daemons'
@@ -104,7 +104,7 @@ const Router = () => {
                 <Page404 default />
 
                 <Onboarding path='onboarding' whiteBg />
-                <Projects.New path='/projects/new/' />
+                <Projects.New path='/projects/add/' />
 
                 <BaseWrapper path='profile'>
                   <Page404 default />
@@ -128,13 +128,13 @@ const Router = () => {
 
                 <BaseWrapper path='projects'>
                   <Page404 default />
-                  <Projects.Summary path='/' />
+                  <ProjectsOldRemove.Summary path='/' />
 
                   <BaseWrapper path=':projectId'>
 
                     <Page404 default />
-                    <ProjectsWrapper path='/' components={Projects.Details} />
-                    <ProjectsWrapper path='edit' components={ProjectsPage.Edit} />
+                    <ProjectsWrapper path='/' components={ProjectsOldRemove.Details} />
+                    <ProjectsWrapper path='edit' components={Projects.Edit} />
 
                     <BaseWrapper path='environments'>
                       <Page404 default />

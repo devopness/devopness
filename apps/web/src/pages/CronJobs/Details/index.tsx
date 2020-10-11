@@ -25,6 +25,7 @@ const CronJobDetails = () => {
           { label: 'Frequency', value: cronJob.pattern_human_readable, type: DetailsItemTypes.Text },
           { label: 'Frequency (pattern)', value: cronJob.pattern, type: DetailsItemTypes.Text },
           { label: 'Run as user', value: cronJob.run_as_user, type: DetailsItemTypes.Text },
+          { label: 'Required By', value: cronJob.application?.name || '', type: DetailsItemTypes.Text },
           { label: 'Auto Generated', value: cronJob.auto_generated, type: DetailsItemTypes.Boolean },
         ]
       },

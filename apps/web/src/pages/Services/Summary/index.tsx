@@ -170,7 +170,7 @@ const Services = () => {
 
   const columns = [
     {
-      accessor: 'displayable_name',
+      accessor: 'name_human_readable',
       Header: 'Service',
       Cell: (data: any) => (
         <FirstCell
