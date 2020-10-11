@@ -44,6 +44,7 @@ export const InputNumber = () => (
       name='name'
       type='number'
       defaultValue={1}
+      removeArrows={boolean('Remove arrows', false)}
     />
   </Container>
 )

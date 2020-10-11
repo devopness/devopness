@@ -20,7 +20,7 @@ const breadCrumbs = () => {
   const { location } = useLocation()
   const { openedProject, imageCache } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { openedServer } = useServers()
+  const { openedServer, servers } = useServers()
   const { openedApplication } = useApplications()
   const { openedDeployment } = useDeployments()
   const { openedCronJob } = useCronJobs()
@@ -119,23 +119,29 @@ const breadCrumbs = () => {
             }
 
             if (location.pathname.includes('/servers/')) {
+              const isOnboarding = servers.data?.length === 0
               breadCrumbsList.push({
                 label: 'Servers',
-                link: `/projects/${project.id}/servers/`,
+                link: isOnboarding ? '' : `/projects/${project.id}/servers/`,
                 icon: 'server'
               })
               if (location.pathname.includes('/add/')) {
                 breadCrumbsList.push({
-                  label: 'New Server',
-                  link: `/projects/${project.id}/servers/add/`,
+                  label: 'Add',
+                  link: '',
                 })
               }
               if (location.pathname.match('servers/[0-9]+/')) {
                 const { server } = moduleData
-
                 if (server) {
                   breadCrumbsList.push({
                     label: server.hostname,
+                    link: '',
+                  })
+                }
+                if (location.pathname.includes('/setup/')) {
+                  breadCrumbsList.push({
+                    label: 'Setup',
                     link: '',
                   })
                 }
@@ -398,6 +404,7 @@ const breadCrumbs = () => {
     openedApplication,
     openedServer,
     openedService.data,
+    servers.data
   ])
 
   return { pathList }

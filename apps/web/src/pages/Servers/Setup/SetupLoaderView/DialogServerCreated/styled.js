@@ -8,10 +8,9 @@ import Grid from '@material-ui/core/Grid'
 import Hide from 'app/components/core/Hide'
 
 export const Dialog = styled(Hide)`
-  
   &&& {
     position: relative;
-    height: 720px;
+    height: 600px;
     max-width: unset;
     overflow: hidden;
     width: 1028px;
@@ -19,12 +18,9 @@ export const Dialog = styled(Hide)`
   }
 `
 
-export const Video = styled.video`
-`
-
 export const ContainerGrid = styled(Grid)`
-  height: 720px;
-  width: 1280px;
+  height: 600px;
+  width: 1067px;
   text-align: center;
   margin: 0 auto;
   position: absolute;
@@ -73,18 +69,16 @@ export const VideoContainer = styled.div`
   display: ${(props) => props.show ? 'initial' : 'none'};
 
   position: relative;
-  height: 720px;
-  width: 1280px;
+  top: -100px;
+  height: 600px;
+  width: 100%;
   overflow: hidden;
+`
 
-  & video {
-    display: block;
-    position: absolute; 
-    left: 50%;
-    top: 0px;
-    width: 1280px;
-    transform: translate(-50%, 0%);
-  }
+export const Video = styled.video`
+  display: block;
+  position: absolute;
+  top: 100px;
 `
 
 export const Footer = styled.div`

@@ -19,6 +19,10 @@ export const FETCH_SERVICE_OPTIONS = `${duckNamePrefix}/FETCH_SERVICE_OPTIONS`
 export const FETCH_SERVICE_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_SERVICE_OPTIONS_SUCCESS`
 export const FETCH_SERVICE_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_SERVICE_OPTIONS_ERROR`
 
+export const FETCH_SERVER_OPTIONS = `${duckNamePrefix}/FETCH_SERVER_OPTIONS`
+export const FETCH_SERVER_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_SERVER_OPTIONS_SUCCESS`
+export const FETCH_SERVER_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_SERVER_OPTIONS_ERROR`
+
 export const RESET_OPTIONS = `${duckNamePrefix}/RESET_OPTIONS`
 
 export const fetchApplicationOptions = createAction(FETCH_APPLICATION_OPTIONS)
@@ -36,6 +40,10 @@ export const fetchEnvironmentOptionsError = createAction(FETCH_ENVIRONMENT_OPTIO
 export const fetchServiceOptions = createAction(FETCH_SERVICE_OPTIONS)
 export const fetchServiceOptionsSuccess = createAction(FETCH_SERVICE_OPTIONS_SUCCESS)
 export const fetchServiceOptionsError = createAction(FETCH_SERVICE_OPTIONS_ERROR)
+
+export const fetchServerOptions = createAction(FETCH_SERVER_OPTIONS)
+export const fetchServerOptionsSuccess = createAction(FETCH_SERVER_OPTIONS_SUCCESS)
+export const fetchServerOptionsError = createAction(FETCH_SERVER_OPTIONS_ERROR)
 
 export const resetOptions = createAction(RESET_OPTIONS)
 

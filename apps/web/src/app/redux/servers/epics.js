@@ -24,14 +24,14 @@ import {
   getConnectionCommandError,
   fetchServersByProjectIdDone,
   fetchServersByProjectIdError,
+  fetchServerByIdDone,
+  fetchServerByIdError,
 
   // Types
   CREATE_SERVER,
   FETCH_SERVERS_BY_PROJECT_ID,
   GET_CONNECTION_COMMAND,
   FETCH_SERVER_BY_ID,
-  setOpenedServer,
-  fetchServerByIdError,
 } from './constants'
 
 export const createServer = action$ => action$.pipe(
@@ -74,7 +74,7 @@ export const getServerById = action$ => action$.pipe(
   mergeMap((action) =>
     servers.getServerDetails(
       action.payload,
-      setOpenedServer,
+      fetchServerByIdDone,
       fetchServerByIdError
     )
   )

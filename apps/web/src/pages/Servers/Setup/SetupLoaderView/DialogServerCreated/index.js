@@ -18,7 +18,10 @@ import {
   Video,
 } from './styled'
 
-import { VIDEOS } from './constants'
+export const VIDEOS = [
+  'https://staging.devopness.com/videos/1-Zoom-Out.mp4',
+  'https://staging.devopness.com/videos/2-Terra-Loop.mp4',
+]
 
 const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
@@ -30,14 +33,16 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
 
   const handleClick = () => window.open(`http://${openedServer.ip_address}`, '_blank')
 
-  const animate = (animation, delay, component) => {
-    return (
-      <Animated animateOnMount={false} animationIn={animation} isVisible={videoIndex !== 0} animationInDelay={delay}>
-        {component}
-      </Animated>
-
-    )
-  }
+  const animate = (animation, delay, component) => (
+    <Animated
+      animateOnMount={false}
+      animationIn={animation}
+      isVisible={videoIndex !== 0}
+      animationInDelay={delay}
+    >
+      {component}
+    </Animated>
+  )
 
   useEffect(() => {
     return () => {
@@ -47,52 +52,35 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
 
   return (
 
-    <Dialog
-      open={modalIsVisible}
-      close={handleClose}
-    >
-      <ContainerGrid >
-
-        {animate('flipInX', 800,
-          <img src={userLogo || imagePlaceholder} alt='sorry' />
-        )}
-
-        {animate('bounceInUp', 100,
-          (
+    <Dialog open={modalIsVisible} close={handleClose}>
+      <ContainerGrid>
+        {animate('flipInX', 800, <img src={userLogo || imagePlaceholder} alt='sorry' />)}
+        {
+          animate('bounceInUp', 100, (
             <Header>
               Make an impact<br />on the world
             </Header>
-          )
-        )}
-
-        {animate('fadeInUp', 400,
-          (
+          ))
+        }
+        {
+          animate('fadeInUp', 400, (
             <SubText>
               This is your IP now you can access your virtual machine<br />
               and start your project!
             </SubText>
-          )
-        )}
-
-        {animate('fadeInUp', 600,
-          (
+          ))
+        }
+        {
+          animate('fadeInUp', 600, (
             <Buttom background='success' onClick={handleClick}>
               Your Page
             </Buttom>
-          )
-        )}
-
-        <Footer>
-          {animate('fadeInUp', 600,
-            <DevopnessSignature />
-          )}
-        </Footer>
+          ))
+        }
+        <Footer>{animate('fadeInUp', 600, <DevopnessSignature />)}</Footer>
       </ContainerGrid>
 
-      <VideoContainer
-        show={videoIndex === 0}
-      >
-
+      <VideoContainer show={videoIndex === 0}>
         <Video
           autoPlay
           muted
@@ -101,12 +89,9 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
           alt='Loading...'
           preload={'auto'}
         />
-
       </VideoContainer>
 
-      <VideoContainer
-        show={videoIndex >= 1}
-      >
+      <VideoContainer show={videoIndex >= 1}>
         <Video
           autoPlay
           muted
@@ -116,7 +101,6 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
           loop
           preload={'auto'}
         />
-
       </VideoContainer>
     </Dialog>
 

@@ -15,6 +15,7 @@ import {
   FETCH_CRONJOB_OPTIONS,
   FETCH_ENVIRONMENT_OPTIONS,
   FETCH_SERVICE_OPTIONS,
+  FETCH_SERVER_OPTIONS,
 
   fetchApplicationOptionsSuccess,
   fetchApplicationOptionsError,
@@ -24,6 +25,8 @@ import {
   fetchEnvironmentOptionsError,
   fetchServiceOptionsSuccess,
   fetchServiceOptionsError,
+  fetchServerOptionsSuccess,
+  fetchServerOptionsError,
 } from './constants'
 
 export const fetchApplicationOptions = (action$: ActionsObservable<Actions>) => action$.pipe(
@@ -58,9 +61,18 @@ export const fetchServiceOptions = (action$: ActionsObservable<Actions>) => acti
   ))
 )
 
+export const fetchServerOptions = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(FETCH_SERVER_OPTIONS),
+  mergeMap<ActionProps, any>(() => staticData.listServerOptions(
+    fetchServerOptionsSuccess,
+    fetchServerOptionsError,
+  ))
+)
+
 export default combineEpics(
   fetchApplicationOptions,
   fetchCronJobOptions,
   fetchEnvironmentOptions,
   fetchServiceOptions,
+  fetchServerOptions
 )

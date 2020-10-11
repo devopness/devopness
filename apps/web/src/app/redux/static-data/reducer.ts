@@ -18,7 +18,10 @@ export interface InitialState {
     },
     services: {
       types: Array<SdkModels.ServiceType> | null
-    }
+    },
+    servers: {
+      providers: Array<SdkModels.Provider> | null
+    },
     error: Record<string, any> | null,
     success: Record<string, any> | null,
     loading: boolean,
@@ -39,6 +42,9 @@ export const initialState: InitialState = {
     services: {
       types: null,
     },
+    servers: {
+      providers: null,
+    },
     error: null,
     success: null,
     loading: false,
@@ -56,6 +62,7 @@ export default (state = initialState, action: ActionProps): InitialState => {
     case actions.FETCH_CRONJOB_OPTIONS:
     case actions.FETCH_ENVIRONMENT_OPTIONS:
     case actions.FETCH_SERVICE_OPTIONS:
+    case actions.FETCH_SERVER_OPTIONS:
       return {
         staticData: {
           ...state.staticData,
@@ -111,10 +118,23 @@ export default (state = initialState, action: ActionProps): InitialState => {
         }
       }
 
+    case actions.FETCH_SERVER_OPTIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          servers: {
+            providers: action.payload.providers
+          },
+          success: null,
+          loading: false,
+        }
+      }
+
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
+    case actions.FETCH_SERVER_OPTIONS_ERROR:
       return {
         staticData: {
           ...state.staticData,

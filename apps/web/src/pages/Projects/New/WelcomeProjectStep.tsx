@@ -4,7 +4,7 @@ import { Text, Illustration } from '../../../components/Forms'
 
 import welcomeImage from 'assets/images/create_projectstep1.png'
 
-import { ContentImage, Img } from './styled'
+import { Img } from './styled'
 
 const WelcomeProjectStep = () => {
   return (<>
@@ -17,9 +17,7 @@ const WelcomeProjectStep = () => {
       `}
     />
     <Illustration>
-      <ContentImage spaceTop>
-        <Img height="120" src={welcomeImage} />
-      </ContentImage>
+      <Img src={welcomeImage} />
     </Illustration>
   </>)
 }
