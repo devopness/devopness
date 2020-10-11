@@ -22,13 +22,13 @@ export enum DetailsItemTypes {
   Url = "url",
 }
 
-export type DetailsItem = {
+export interface DetailsItem {
   label: string;
   value: any;
   type: DetailsItemTypes;
 }
 
-export type Details = {
+export interface Details {
   category: string;
   items: DetailsItem[];
 }
@@ -38,7 +38,7 @@ export interface ViewDetailsProps {
   loadingActive?: boolean;
 }
 
-const ViewDetails: React.FC<ViewDetailsProps> = (props): JSX.Element => {
+const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
   const formatDate = (value: string) => {
     return moment(value).format('MMMM DD, YYYY, HH:mm:ss')
   }
@@ -52,13 +52,12 @@ const ViewDetails: React.FC<ViewDetailsProps> = (props): JSX.Element => {
   }
 
   const formatRow = (detail: DetailsItem, indexDetails: number) => {
-    if (detail.value === null || detail.value.length === 0) {
-      return (<>
-        <Paragraph key={`paragraph${indexDetails}`}>
-          <ItemLabel>{detail.label}:</ItemLabel>
-          <ItemTextBasic>—</ItemTextBasic>
-        </Paragraph>
-      </>)
+    if (detail.value?.length === 0 || !detail.value) {
+      return (<Paragraph key={`paragraph${indexDetails}`}>
+        <ItemLabel>{detail.label}:</ItemLabel>
+        <ItemTextBasic>—</ItemTextBasic>
+      </Paragraph>
+      )
     }
 
     const formatUrl = (value: string) => {
@@ -104,7 +103,7 @@ const ViewDetails: React.FC<ViewDetailsProps> = (props): JSX.Element => {
   }
 
 
-  if (props.data.length === 0) {
+  if (!props.data?.length) {
     return <LoadingSkeleton />
   }
 
@@ -113,11 +112,11 @@ const ViewDetails: React.FC<ViewDetailsProps> = (props): JSX.Element => {
       {
         props.data.map((detail, indexDetail) => (
           <Card key={indexDetail}>
-            <Row><CategoryTitle>{ detail.category }</CategoryTitle></Row>
+            <Row><CategoryTitle>{detail.category}</CategoryTitle></Row>
             {
               detail.items.map((item, indexItem) => (<Row key={`row${indexItem}`}>
-                  { formatRow(item, indexItem) }
-                </Row>)
+                { formatRow(item, indexItem)}
+              </Row>)
               )
             }
           </Card>

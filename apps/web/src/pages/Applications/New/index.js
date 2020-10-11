@@ -28,26 +28,11 @@ import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 const NewApplication = () => {
   const [submitting, setSubmitting] = useState(false)
 
-  const useFormMethods = useForm({
-    mode: 'onBlur',
-    defaultValues: {
-      'source_provider': null,
-      'name': null,
-      'repository': null,
-      'engine_version': null,
-      'programming_language': null,
-      'root_directory': null,
-      'public_directory': null,
-      'entrypoint': null,
-      'listening_address': null,
-      'build_command': null,
-      'install_dependence': null,
-      'environment': null,
-    }
-  })
+  const useFormMethods = useForm({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
   const {
+    openedApplication,
     applications,
     addApplication,
     resetApplicationsError,
@@ -75,30 +60,31 @@ const NewApplication = () => {
 
   const onSubmit = (data) => {
     const newApplicationData = {
-      'source_provider_id': data.source_provider?.value?.id,
-      'name': data.name,
-      'type': data.application_type?.value,
-      'repository': data.repository?.value?.full_name,
-      'default_branch': 'master',
-      'push_to_deploy': false,
-      'programming_language': data.programming_language?.value?.language,
-      'engine_version': data.engine_version?.value,
-      'framework': data.programming_language?.value?.framework,
-      'app_directory': '',
-      'root_directory': data.root_directory,
-      'public_directory': data.public_directory,
-      'entrypoint': data.entrypoint,
-      'listening_address': data.listening_address,
-      'build_command': data.build_command,
-      'deployments_keep': 1,
-      'install_dependencies_dev': data.install_dependence?.install_dependencies_dev,
-      'install_dependencies_prod': data.install_dependence?.install_dependencies_prod,
-      'project_id': 0,
-      'environments': [
+      source_provider_id: data.source_provider?.value?.id,
+      name: data.name,
+      type: data.application_type?.value,
+      repository: data.repository?.value?.full_name,
+      default_branch: 'master',
+      push_to_deploy: false,
+      programming_language: data.programming_language?.value?.language,
+      framework: data.programming_language?.value?.framework,
+      engine_version: data.engine_version?.value,
+      app_directory: '',
+      root_directory: data.root_directory,
+      public_directory: data.public_directory,
+      entrypoint: data.entrypoint,
+      listening_address: data.listening_address,
+      build_command: data.build_command,
+      deployments_keep: 1,
+      install_dependencies_dev: data.install_dependence?.install_dependencies_dev,
+      install_dependencies_prod: data.install_dependence?.install_dependencies_prod,
+      project_id: 0,
+      requires_daemon: data.run_type.value,
+      environments: [
         {
-          'id': data.environment?.value,
-          'name': data.environment?.label,
-          'servers': data.environment?.servers
+          id: data.environment?.value,
+          name: data.environment?.label,
+          servers: data.environment?.servers
         }
       ]
     }
@@ -116,11 +102,10 @@ const NewApplication = () => {
   }
 
   useEffect(() => {
-    setSubmitting(false)
-
-    if (success) {
-      navigate(`/projects/${openedProject.id}/applications/`)
+    if (success && openedApplication?.id) {
+      navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
     }
+    setSubmitting(false)
   }, [error, success])
 
   const steppers = [
@@ -188,8 +173,8 @@ const NewApplication = () => {
         headerSubTitle='Inform how to gather and build the resources into your application to start it in the way you want it.'
       />,
       fieldsRequired: [
-        'run_type',
         'build_command',
+        'run_type',
         'entrypoint',
       ]
     }

@@ -39,39 +39,64 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
 
     const frameworkList = [].concat(...frameworks)
     const languagesAndFrameworks = [].concat(...languages, frameworkList)
-
     return languagesAndFrameworks
   }
 
-  const handleFormatLanguageRuntimes = (languagesRuntimes) => {
-    const formatSelectOptionsEngine = (engines) => {
-      if (engines && engines.length) {
-        return engines.map(engine => ({ label: engine.version, value: engine.version }))
-      } else {
-        return [{ label: 'None', value: 'none' }]
-      }
+  const handleFormatSelectOptionsEngine = (engines) => {
+    if (engines && engines.length) {
+      return engines.map(engine => ({ label: engine.version, value: engine.version }))
+    } else {
+      return [{ label: 'None', value: 'none' }]
     }
+  }
 
-    const resultData = languagesRuntimes.map(languageData => ({
-      language: {
-        displayable_name: languageData.displayable_name,
-        name: languageData.name,
-        engine_versions: formatSelectOptionsEngine(languageData.engine_versions),
-        language: languageData.name,
-        framework: 'none',
-      },
-      frameworks: languageData.frameworks
-        .filter(frameworkData => (frameworkData.name !== 'none'))
-        .map(frameworkData => ({
-          displayable_name: `${languageData.displayable_name} / ${frameworkData.displayable_name}`,
-          name: frameworkData.name,
-          engine_versions: formatSelectOptionsEngine(languageData.engine_versions),
-          language: languageData.name,
-          framework: frameworkData.name,
-        }))
-    }))
+  const handleGetModel = (name, displayable_name, engine_versions, framework, requires_daemon) => ({
+    language: name,
+    name: name,
+    displayable_name: displayable_name,
+    engine_versions: engine_versions,
+    framework: framework,
+    requires_daemon: requires_daemon
+  })
 
-    return handleJoinLanguagesAndFrameworks(resultData)
+  const handleFormatLanguageRuntimes = (languagesRuntimes) => {
+    const listLanguagesAndFrameworks = languagesRuntimes.map((languageData) => {
+      const frameworkNone = languageData.frameworks.find(({ name }) => (name === 'none'))
+      const engineVersions = handleFormatSelectOptionsEngine(languageData.engine_versions)
+
+      const language = handleGetModel(
+        languageData.name,
+        languageData.name_human_readable,
+        engineVersions,
+        frameworkNone.name,
+        frameworkNone.defaults.requires_daemon
+      )
+
+      const frameworks = languageData.frameworks
+        .filter((frameworkData) => (frameworkData.name !== 'none'))
+        .map((frameworkData) => handleGetModel(
+          languageData.name,
+          `${languageData.name_human_readable} / ${frameworkData.name_human_readable}`,
+          engineVersions,
+          frameworkData.name,
+          frameworkData.defaults.requires_daemon
+        ))
+
+      return { language, frameworks }
+    })
+
+    return handleJoinLanguagesAndFrameworks(listLanguagesAndFrameworks)
+  }
+
+  const handleChangeOptionLanguage = (option) => {
+    if (option) {
+      const isRequiredDaemon = option.value.requires_daemon
+      const dynamicProccessDaemon = isRequiredDaemon
+        ? { label: 'Yes', value: true }
+        : { label: 'No', value: false }
+
+      setValue('run_type', dynamicProccessDaemon)
+    }
   }
 
   useEffect(() => {
@@ -127,6 +152,10 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       key='programming_language'
       name='programming_language'
       options={languagesAndFrameworks}
+      onChange={([selected]) => {
+        handleChangeOptionLanguage(selected)
+        return selected
+      }}
       error={errors?.programming_language}
       rules={{ required: true }}
       control={control}
