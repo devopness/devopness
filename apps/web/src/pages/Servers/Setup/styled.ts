@@ -16,8 +16,6 @@ export const ContentImage = styled.div<StyledProps>`
   justify-content: center;
   align-items: center;
   width: 100%;
-  border-bottom: 1px solid ${getColor('gray20')};
-  padding: 10px 0px;
 `
 
 export const Img = styled.img`
