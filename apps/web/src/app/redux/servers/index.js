@@ -1,19 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import { useNotificationWithEffect } from 'app/hooks/notification'
-
-import {
-  createServer,
-  createServerError,
-  fetchServersByProjectId,
-  getConnectionCommand,
-  getConnectionCommandError,
-  selectOpenedServer,
-  resetOpenedServer,
-  setServers,
-  resetServers,
-  fetchServerById,
-} from './constants'
+import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
 import reducer, { initialState } from './reducer'
@@ -40,21 +27,18 @@ export const useServers = () => {
 
   const dispatch = useDispatch()
 
-  const actions = { // set actions with dispatch
-    setServers: servers => dispatch(setServers(servers)),
-    selectOpenedServer: id => dispatch(selectOpenedServer(id)),
-    createServer: (data) => dispatch(createServer({ data, projectId: projectId })),
-    fetchServerById: serverId => dispatch(fetchServerById(serverId)),
-    createServerError: data => dispatch(createServerError(data)),
-    getConnectionCommand: data => dispatch(getConnectionCommand(data)),
-    getConnectionCommandError: data => dispatch(getConnectionCommandError(data)),
-    fetchServersByProjectId: () => dispatch(fetchServersByProjectId(projectId)),
-    resetOpenedServer: () => dispatch(resetOpenedServer()),
-    resetServers: () => dispatch(resetServers()),
+  const actions = {
+    setServers: servers => dispatch(actionCreators.setServers(servers)),
+    selectOpenedServer: id => dispatch(actionCreators.selectOpenedServer(id)),
+    createServer: (data) => dispatch(actionCreators.createServer({ data, projectId: projectId })),
+    fetchServerById: serverId => dispatch(actionCreators.fetchServerById(serverId)),
+    createServerError: data => dispatch(actionCreators.createServerError(data)),
+    getConnectionCommand: data => dispatch(actionCreators.getConnectionCommand(data)),
+    getConnectionCommandError: data => dispatch(actionCreators.getConnectionCommandError(data)),
+    fetchServersByProjectId: () => dispatch(actionCreators.fetchServersByProjectId(projectId)),
+    resetOpenedServer: () => dispatch(actionCreators.resetOpenedServer()),
+    resetServers: () => dispatch(actionCreators.resetServers()),
   }
-
-  useNotificationWithEffect(() => actions.createServerError(null), state.createServerReq.error)
-  useNotificationWithEffect(() => actions.getConnectionCommandError(null), state.connectionCommand.error)
 
   return {
     ...state,

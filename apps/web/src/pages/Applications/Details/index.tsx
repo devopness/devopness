@@ -32,7 +32,7 @@ const ApplicationDetails = () => {
       {
         category: 'Repository',
         items: [
-          { label: 'Source provider', value: (source_provider && source_provider.displayable_name), type: DetailsItemTypes.Text },
+          { label: 'Source provider', value: (source_provider && source_provider.provider_human_readable), type: DetailsItemTypes.Text },
           { label: 'Source provider user', value: (source_provider && source_provider.provider_user_nickname), type: DetailsItemTypes.Text },
           { label: 'Repository', value: application.repository, type: DetailsItemTypes.Text },
         ]
