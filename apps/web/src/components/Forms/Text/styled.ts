@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont } from '../../../app/helpers/theme.js'
 
 export const Wrapper = styled.div`
   width: 100%;

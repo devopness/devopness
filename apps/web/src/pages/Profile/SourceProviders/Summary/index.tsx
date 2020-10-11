@@ -46,7 +46,7 @@ const SourceProvidersSummary = () => {
 
   const columns = [
     {
-      accessor: 'displayable_name',
+      accessor: 'provider_human_readable',
       Header: 'Provider',
       Cell: (data: any) => {
         const { color, icon } = handleColorsAndIconToProvider(data)

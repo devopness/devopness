@@ -2,29 +2,17 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import {
-  ADD_PROJECT_DONE,
-  ADD_PROJECT_ERROR,
-  UPDATE_PROJECT_DONE,
-  UPDATE_PROJECT_ERROR,
-  CHANGE_CURRENT_PROJECT,
-  FETCH_PROJECTS_LIST,
-  FETCH_PROJECT,
-  FETCH_PROJECT_DONE,
-  FETCH_PROJECT_ERROR,
-  FETCH_PROJECTS_LIST_DONE,
-  FETCH_PROJECTS_LIST_ERROR,
-  SET_SUCCESS,
-  RESET_PROJECTS,
-  SET_PROJECT_ERRORS,
-  SET_PROJECT_LIST_ERRORS,
-  RESET_CURRENT_PROJECT,
-} from './constants'
+import * as actions from './constants'
 
 import pick from 'lodash/pick'
 
 export const initialState = {
-  selectedProject: null,
+  projects: {
+    data: null,
+    loading: false,
+    success: null,
+    error: null
+  },
   openedProject: {
     name: null,
     logo_url: null,
@@ -36,6 +24,7 @@ export const initialState = {
     name: null,
     logo_image: null,
   },
+  selectedProject: null,
   projectsList: null,
   loading: {
     projectsList: true,
@@ -58,18 +47,10 @@ const parseProjectIdfromURL = () => {
   return locationList[projectsIndex + 1]
 }
 
-const upsertListItem = (item, state) => {
-  const hasItem = state.projectsList
-    .map(item => item.id)
-    .includes(item.id)
+const updateProject = (projectUpdated, projects) => {
+  const newProjectList = projects.map(project => (project.id !== projectUpdated.id))
 
-  return hasItem
-    ? state.projectsList
-      .map((project) => project.id === item.id
-        ? item
-        : project
-      )
-    : [...state.projectsList, item]
+  return [...newProjectList, projectUpdated]
 }
 
 const checkImageUpload = (payload, openedProject) => {
@@ -84,16 +65,20 @@ const checkImageUpload = (payload, openedProject) => {
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case FETCH_PROJECTS_LIST:
+    case actions.FETCH_PROJECTS_LIST:
       return {
         ...state,
         loading: {
           ...state.loading,
           projectsList: true
         },
+        projects: {
+          ...state.projects,
+          loading: true
+        }
       }
 
-    case FETCH_PROJECT:
+    case actions.FETCH_PROJECT:
       return {
         ...state,
         loading: {
@@ -103,10 +88,10 @@ export default (state = initialState, action) => {
         success: {
           ...state.success,
           project: false,
-        },
+        }
       }
 
-    case FETCH_PROJECT_ERROR:
+    case actions.FETCH_PROJECT_ERROR:
       return {
         ...state,
         loading: {
@@ -115,7 +100,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case FETCH_PROJECT_DONE:
+    case actions.FETCH_PROJECT_DONE:
       const projectId = parseProjectIdfromURL()
       if (action?.payload?.id === parseInt(projectId)) {
         return {
@@ -140,7 +125,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case FETCH_PROJECTS_LIST_DONE:
+    case actions.FETCH_PROJECTS_LIST_DONE:
       return {
         ...state,
         projectsList: action.payload,
@@ -149,9 +134,14 @@ export default (state = initialState, action) => {
           ...state.loading,
           projectsList: false
         },
+        projects: {
+          ...state.projects,
+          data: action.payload,
+          loading: false,
+        }
       }
 
-    case FETCH_PROJECTS_LIST_ERROR:
+    case actions.FETCH_PROJECTS_LIST_ERROR:
       return {
         ...state,
         errors: {
@@ -161,10 +151,61 @@ export default (state = initialState, action) => {
           ...state.loading,
           projectsList: false,
         },
+        projects: {
+          ...state.projects,
+          loading: false,
+          error: action.payload
+        }
       }
 
-    case ADD_PROJECT_ERROR:
-    case UPDATE_PROJECT_ERROR:
+    case actions.ADD_PROJECT:
+    case actions.UPDATE_PROJECT:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: true
+        },
+      }
+
+    case actions.ADD_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          ...action.payload,
+          isNameValid: true
+        },
+        projectsList: {
+          ...state.projectsList
+        },
+        projects: {
+          ...state.projects,
+          loading: false,
+          success: 'Project succefully created'
+        },
+        successResponse: 'Project succefully created'
+      }
+
+    case actions.UPDATE_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          ...action.payload,
+          isNameValid: true
+        },
+        projectsList: updateProject(action.payload, state.projectsList),
+        projects: {
+          ...state.projects,
+          data: updateProject(action.payload, state.projectsList),
+          loading: false,
+        },
+        successResponse: 'Project succefully updated'
+      }
+
+    case actions.ADD_PROJECT_ERROR:
+    case actions.UPDATE_PROJECT_ERROR:
       return {
         ...state,
         errors: {
@@ -174,15 +215,33 @@ export default (state = initialState, action) => {
           ...state.loading,
           projectsList: false,
         },
+        projects: {
+          ...state.projects,
+          loading: false,
+          error: action.payload
+        },
       }
 
-    case SET_SUCCESS:
+    case actions.RESET_PROJECTS_ERROR:
+      return {
+        ...state,
+        errors: {
+          newProject: null,
+        },
+        projects: {
+          ...state.projects,
+          loading: false,
+          error: null
+        },
+      }
+
+    case actions.SET_SUCCESS:
       return {
         ...state,
         successResponse: action.payload,
       }
 
-    case SET_PROJECT_ERRORS:
+    case actions.SET_PROJECT_ERRORS:
       return {
         ...state,
         errors: {
@@ -191,13 +250,13 @@ export default (state = initialState, action) => {
         },
       }
 
-    case SET_PROJECT_LIST_ERRORS:
+    case actions.SET_PROJECT_LIST_ERRORS:
       return {
         ...state,
         fetchProjectList: action.payload,
       }
 
-    case CHANGE_CURRENT_PROJECT:
+    case actions.CHANGE_CURRENT_PROJECT:
       return {
         ...state,
         openedProject: {
@@ -207,33 +266,14 @@ export default (state = initialState, action) => {
         imageCache: checkImageUpload(action.payload, state.openedProject),
       }
 
-    case RESET_CURRENT_PROJECT:
+    case actions.RESET_CURRENT_PROJECT:
       return {
         ...state,
         openedProject: initialState.openedProject,
       }
 
-    case ADD_PROJECT_DONE:
-    case UPDATE_PROJECT_DONE:
-      const projects = action.payload
-        ? upsertListItem(action.payload, state)
-        : state.projectsList
-
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          ...action.payload,
-          isNameValid: true
-        },
-        projectsList: projects,
-        successResponse: action.payload?.name ? null : 'Project succefully created'
-      }
-
-    case RESET_PROJECTS:
-      return {
-        ...initialState
-      }
+    case actions.RESET_PROJECTS:
+      return initialState
 
     default:
       return state

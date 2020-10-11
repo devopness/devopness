@@ -28,6 +28,8 @@ export const SET_SUCCESS = `${duckNamePrefix}/SET_SUCCESS`
 export const SET_PROJECT_ERRORS = `${duckNamePrefix}/SET_PROJECT_ERRORS`
 export const SET_PROJECT_LIST_ERRORS = `${duckNamePrefix}/SET_PROJECT_LIST_ERRORS`
 
+export const RESET_PROJECTS_ERROR = `${duckNamePrefix}/RESET_PROJECTS_ERROR`
+
 // Redux Actions (format: { type, payload })
 export const addProject = createAction(ADD_PROJECT)
 export const addProjectDone = createAction(ADD_PROJECT_DONE)
@@ -53,3 +55,5 @@ export const resetProjects = createAction(RESET_PROJECTS)
 export const setRequestSuccess = createAction(SET_SUCCESS)
 export const setProjectError = createAction(SET_PROJECT_ERRORS)
 export const setProjectListErrors = createAction(SET_PROJECT_LIST_ERRORS)
+
+export const resetProjectsError = createAction(RESET_PROJECTS_ERROR)
