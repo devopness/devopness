@@ -167,18 +167,25 @@ export default (state = initialState, action) => {
       }
 
     case actions.ADD_APPLICATION_DONE:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: false,
+          success: 'Application added to project! Now you may configure pipelines and variable or just deploy it!'
+        },
+        openedApplication: action?.payload
+      }
+
     case actions.UPDATE_APPLICATION_DONE:
       return {
         ...state,
         applications: {
           ...state.applications,
           loading: false,
-          success: action?.payload?.id
-            ? 'New application created successfully'
-            : `Application's general settings updated`,
+          success: `Application's general settings updated`,
         },
       }
-
     case actions.RESET_APPLICATIONS_ERROR:
       return {
         ...state,

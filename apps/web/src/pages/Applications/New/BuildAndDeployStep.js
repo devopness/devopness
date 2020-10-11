@@ -20,44 +20,38 @@ const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => 
     watch,
   } = useFormContext()
 
-  const watchApplicationTypeAndRunType = watch(['application_type', 'run_type'])
+  const watchFieldsRepositoryForm = watch(['application_type'])
+  const watchFieldsStackForm = watch(['programming_language'])
+  const watchFieldsBuildForm = watch(['run_type'])
 
   useEffect(() => {
-    const { application_type, run_type } = watchApplicationTypeAndRunType
-
-    if (application_type && run_type) {
+    const { application_type } = watchFieldsRepositoryForm
+    if (application_type) {
       setHasListeningAddress(application_type.value === 'web')
-      setIsRequiredListeningAddress(run_type.value === 'always_running')
     }
-  }, [watchApplicationTypeAndRunType])
+  }, [watchFieldsRepositoryForm])
+
+  useEffect(() => {
+    const { programming_language } = watchFieldsStackForm
+
+    if (programming_language) {
+      const isRequiredDaemon = programming_language.value.requires_daemon
+      setIsRequiredListeningAddress(isRequiredDaemon)
+    }
+  }, [watchFieldsStackForm])
+
+  useEffect(() => {
+    const { run_type } = watchFieldsBuildForm
+
+    if (run_type) {
+      setIsRequiredListeningAddress(run_type.value)
+    }
+  }, [watchFieldsBuildForm])
 
   return (<>
     <Text
       title={headerTitle}
       subTitle={headerSubTitle}
-    />
-
-    <Label
-      key='run_type_label'
-      value='Run type'
-      help
-      helpValue={`
-        If you need your application process always running
-        we gonna startup your application with a daemon to ensure
-        they still running all the time.
-      `}
-    />
-    <Controller
-      as={<Select />}
-      key='run_type'
-      name='run_type'
-      options={[
-        { label: 'Always running', value: 'always_running' },
-        { label: 'On demand', value: 'on_demand' }
-      ]}
-      error={errors?.run_type}
-      rules={{ required: true }}
-      control={control}
     />
 
     <Label
@@ -75,10 +69,32 @@ const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => 
       key='build_command'
       name='build_command'
       placeholder='npm run build'
-
       variant='outlined'
       error={errors?.build_command}
       inputref={register({ required: false })}
+    />
+
+    <Label
+      key='run_type_label'
+      value='A Process is required to keep this application running?'
+      help
+      helpValue={`
+        If you need your application process always running
+        we gonna startup your application with a daemon to ensure
+        they still running all the time.
+      `}
+    />
+    <Controller
+      as={<Select />}
+      key='run_type'
+      name='run_type'
+      options={[
+        { label: 'Yes', value: true },
+        { label: 'No', value: false }
+      ]}
+      error={errors?.run_type}
+      rules={{ required: true }}
+      control={control}
     />
 
     <Label
