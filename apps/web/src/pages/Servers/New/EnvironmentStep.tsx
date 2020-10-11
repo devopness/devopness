@@ -9,7 +9,8 @@ import { SdkModels } from '@devopness/sdk-js'
 
 interface EnvironmentStepProps {
   useFormContext: any;
-  environments: SdkModels.Environment[]
+  environments: SdkModels.Environment[];
+  onboarding: boolean;
 }
 
 interface OptionsProps {
@@ -51,18 +52,18 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   }
 
   useEffect(() => {
-    if (props.environments.length > 0) {
+    if (props.environments.length > 0 && !props.onboarding) {
       const options: OptionsProps[] = props.environments.map((environment) => ({
         label: environment.name,
         value: environment.id,
       }))
-
       setEnvironmentOptions([...options, ...defaultRedirectOptions])
+      setValue('environment', null)
     } else {
-      setValue('environment', defaultOnboardingOption)
       setEnvironmentOptions([])
+      setValue('environment', defaultOnboardingOption)
     }
-  }, [props.environments])
+  }, [props.environments, props.onboarding])
 
   return (
     <>

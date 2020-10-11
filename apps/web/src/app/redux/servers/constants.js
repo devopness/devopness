@@ -24,6 +24,7 @@ export const GET_CONNECTION_COMMAND_DONE = `${duckNamePrefix}/GET_CONNECTION_COM
 export const GET_CONNECTION_COMMAND_ERROR = `${duckNamePrefix}/GET_CONNECTION_COMMAND_ERROR`
 
 export const SELECT_OPENED_SERVER = `${duckNamePrefix}/SELECT_OPENED_SERVER`
+
 export const RESET_OPENED_SERVER = `${duckNamePrefix}/RESET_OPENED_SERVER`
 export const RESET_SERVERS = `${duckNamePrefix}/RESET_SERVERS`
 

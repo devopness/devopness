@@ -50,10 +50,9 @@ const CredentialStep = (props: CredentialStepProps) => {
         key='provider'
         name='provider'
         options={providerOptions}
-        error={errors?.blueprint?.provider}
+        error={errors?.blueprint?.provider || errors?.provider}
         rules={{ required: true }}
         control={control}
-        blurInputOnSelect
       />
 
       <Label

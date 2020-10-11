@@ -85,14 +85,14 @@ export default (state = initialState, action) => {
     case actionCreators.CREATE_SERVER_DONE:
       return {
         ...state,
-        openedServer: {
-          ...state.openedServer,
-          ...action.payload
-        },
         servers: {
           ...state.servers,
           loading: false,
           success: 'Server successfuly created'
+        },
+        openedServer: {
+          ...state.openedServer,
+          ...action.payload
         }
       }
 
@@ -100,16 +100,13 @@ export default (state = initialState, action) => {
       const contentError = action.payload
         ? { error: action.payload }
         : {}
+
       return {
         ...state,
         servers: {
           ...state.servers,
           ...contentError,
           loading: false
-        },
-        openedServer: {
-          ...state.openedServer,
-          ...action.payload
         }
       }
 
@@ -148,12 +145,6 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.RESET_SERVERS:
-      return {
-        ...state,
-        servers: initialState.servers
-      }
-
     case actionCreators.SET_SERVERS:
       return {
         ...state,
@@ -162,6 +153,12 @@ export default (state = initialState, action) => {
           data: action.payload,
           loading: false,
         }
+      }
+
+    case actionCreators.RESET_SERVERS:
+      return {
+        ...state,
+        servers: initialState.servers
       }
 
     case actionCreators.RESET_OPENED_SERVER:

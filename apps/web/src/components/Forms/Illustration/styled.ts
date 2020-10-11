@@ -6,5 +6,5 @@ export const Wrapper = styled.div`
   align-items: center;
 
   width: 100%;
-  max-height: 126px;
+  height: 126px;
 `

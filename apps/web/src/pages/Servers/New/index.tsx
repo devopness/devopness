@@ -36,7 +36,7 @@ interface ServerFormProps {
 
 const ServerForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
-  const [onboarding, setOnboarding] = useState<boolean>(false)
+  const [onboarding, setOnboarding] = useState<boolean>(true)
   const [environmentList, setEnvironmentList] = useState<SdkModels.Environment[]>([])
   const [providerList, setProviderList] = useState<SdkModels.Provider[]>([])
 
@@ -93,6 +93,7 @@ const ServerForm = () => {
       component: <EnvironmentStep
         key='environment_step'
         useFormContext={useFormContext}
+        onboarding={onboarding}
         environments={environmentList}
       />,
       fieldsRequired: ['environment']
@@ -124,7 +125,7 @@ const ServerForm = () => {
 
   useMemo(() => {
     if (servers.data) {
-      const hasServers = servers.data?.length > 0
+      const hasServers = servers.data?.length === 0
       setOnboarding(hasServers)
     }
   }, [servers.data])
@@ -156,7 +157,7 @@ const ServerForm = () => {
           onSubmit={onSubmit}
           onCancel={() => onCancel()}
           submitting={submitting}
-          disabledCancel={!onboarding}
+          disabledCancel={onboarding}
           error={error}
           success={success}
         />
