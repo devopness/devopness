@@ -9,7 +9,7 @@ import {
 
 import formStepImage from 'assets/images/create_projectstep3.png'
 
-import { ContentImage, Img } from './styled'
+import { Img } from './styled'
 
 interface FormStepProps {
   useFormContext: any;
@@ -30,9 +30,7 @@ const FormStep = (props: FormStepProps) => {
       `}
     />
     <Illustration>
-      <ContentImage>
-        <Img height="120" src={formStepImage} />
-      </ContentImage>
+      <Img src={formStepImage} />
     </Illustration>
     <Label value='Project name' />
     <Input
