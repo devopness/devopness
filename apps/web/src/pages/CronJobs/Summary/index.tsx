@@ -12,7 +12,7 @@ import Tooltip from '../../../app/components/core/Tooltip'
 
 import { getColor } from '../../../app/helpers/theme'
 
-import { ActionsContainer } from './styled'
+import { ActionsContainer, Link } from './styled'
 import { SdkModels } from '@devopness/sdk-js'
 
 const CronJobsSummary = () => {
@@ -32,6 +32,31 @@ const CronJobsSummary = () => {
       {value}
     </Tooltip>
   )
+
+  const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => {
+    return (
+      <FirstCell
+        color={color}
+        icon={icon}
+        value={
+          <Tooltip
+            styles={null}
+            disabled={false}
+            simpleText={false}
+            title={value}
+            onlyWithEllipsisPoints
+          >
+            <Link
+              to={`../applications/${value.application?.id}`}
+              target='_blank'
+            >
+              {value.application?.name}
+            </Link>
+          </Tooltip>
+        }
+      />
+    )
+  }
 
   const columns = [
     {
@@ -59,9 +84,18 @@ const CronJobsSummary = () => {
       Cell: (data: any) => setTooltipOfText(data.value)
     },
     {
-      accessor: 'auto_generated',
-      Header: 'Auto-generated',
-      Cell: (data: any) => data.value ? 'Yes ' : 'No'
+      accessor: 'application',
+      Header: 'Required By',
+      Cell: (data: any) => {
+        const value = data.row.original
+        const columnWithIconData = {
+          color: getColor('applications'),
+          icon: 'devices',
+          value
+        }
+
+        return setColumnWithIcon(columnWithIconData)
+      }
     },
     {
       accessor: 'action',
