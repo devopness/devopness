@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { Link as LinkReachRouter } from '@reach/router'
 import CoreText from '../../../app/components/core/Text'
 
 import { getColor } from '../../../app/helpers/theme'
@@ -17,4 +18,9 @@ export const Image = styled.img`
 
 export const Text = styled(CoreText)`
   color: ${getColor('secondaryVariant')};
+`
+
+export const Link = styled(LinkReachRouter)`
+  text-decoration: none;
+  color: ${getColor('primary')};
 `
