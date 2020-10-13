@@ -13,7 +13,7 @@ import { useDaemons } from '../../../app/redux/daemons'
 
 import { getColor } from '../../../app/helpers/theme'
 
-import { ActionsContainer } from './styled'
+import { ActionsContainer, Link } from './styled'
 
 const DaemonsSummary = () => {
   const [tableData, setTableData] = useState<SdkModels.Daemon[]>([])
@@ -32,6 +32,31 @@ const DaemonsSummary = () => {
       {value}
     </Tooltip>
   )
+
+  const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => {
+    return (
+      <FirstCell
+        color={color}
+        icon={icon}
+        value={
+          <Tooltip
+            title={value.application?.name}
+            onlyWithEllipsisPoints
+            styles={null}
+            disabled={false}
+            simpleText={false}
+          >
+            <Link
+              to={`../applications/${value.application?.id}`}
+              target='_blank'
+            >
+              {value.application?.name}
+            </Link>
+          </Tooltip>
+        }
+      />
+    )
+  }
 
   const columns = [
     {
@@ -54,9 +79,18 @@ const DaemonsSummary = () => {
       Cell: (data: any) => setTooltipOfText(data.value)
     },
     {
-      accessor: 'auto_generated',
-      Header: 'Auto-generated',
-      Cell: (data: any) => data.value ? 'Yes ' : 'No'
+      accessor: 'application',
+      Header: 'Required By',
+      Cell: (data: any) => {
+        const value = data.row.original
+        const columnWithIconData = {
+          color: getColor('applications'),
+          icon: 'devices',
+          value
+        }
+
+        return setColumnWithIcon(columnWithIconData)
+      }
     },
     {
       accessor: 'action',
