@@ -47,6 +47,7 @@ export const InputText = styled.input<PropsStyled>`
   box-sizing: border-box;
   height: 34px;
   pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
+  opacity: ${({ disabled }) => (disabled ? '0.5' : '1')};
 
   &:hover, &:focus {
     border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};

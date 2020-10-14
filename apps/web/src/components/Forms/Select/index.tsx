@@ -33,9 +33,9 @@ interface SelectProps {
   type?: string;
   inputref?: React.RefObject<HTMLInputElement> | any;
   error?: Record<string, any>;
-  disabled?: boolean;
   defaultValue?: string;
   restProps?: any;
+  isDisabled?: boolean;
 }
 
 const LoadingMessage = () => (

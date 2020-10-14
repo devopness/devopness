@@ -33,6 +33,8 @@ const theme = {
     running: '#f89532',
     success: '#00d756',
 
+    purple: '#786efd99',
+
     success50: '#0CD356',
     success40: '#9EEDBB',
     success30: '#B6F2CC',

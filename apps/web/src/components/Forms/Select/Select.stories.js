@@ -1,21 +1,17 @@
 import React from 'react'
 
+import { storiesOf } from '@storybook/react'
 import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
 import Select from '.'
 import Label from '../Label'
 
-export default {
-  title: 'Forms/Selects',
-  component: Select,
-  decorators: [withKnobs],
-}
-
-export const SelectDefault = () => (
+export const Default = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
+      isDisabled={boolean('Disabled', false)}
       options={[
         { value: 'GitHub', label: 'GitHub' },
         { value: 'Gitlab', label: 'Gitlab' },
@@ -83,3 +79,11 @@ export const SelectHelp = () => (
     />
   </Container>
 )
+
+storiesOf('Forms/Selects', module)
+  .addDecorator(withKnobs)
+  .add('Default', () => <Default />)
+  .add('SelectError', () => <SelectError />)
+  .add('SelectIcon', () => <SelectIcon />)
+  .add('SelectLoading', () => <SelectLoading />)
+  .add('SelectHelp', () => <SelectHelp />)
