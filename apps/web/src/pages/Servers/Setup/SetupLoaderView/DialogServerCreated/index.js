@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Animated } from 'react-animated-css'
 
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../../../../redux/servers'
 
 import DevopnessSignature from 'app/components/core/DevopnessSignature'
 import imagePlaceholder from 'assets/images/box_logo.png'
@@ -31,7 +31,7 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
     (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
   }
 
-  const handleClick = () => window.open(`http://${openedServer.ip_address}`, '_blank')
+  const handleClick = () => window.open(`http://${openedServer.data?.ip_address}`, '_blank')
 
   const animate = (animation, delay, component) => (
     <Animated
@@ -51,7 +51,6 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   }, [])
 
   return (
-
     <Dialog open={modalIsVisible} close={handleClose}>
       <ContainerGrid>
         {animate('flipInX', 800, <img src={userLogo || imagePlaceholder} alt='sorry' />)}
@@ -103,7 +102,6 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
         />
       </VideoContainer>
     </Dialog>
-
   )
 }
 

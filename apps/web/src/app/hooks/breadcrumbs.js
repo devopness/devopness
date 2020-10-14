@@ -9,7 +9,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'
 import { useNetwork } from 'app/redux/network'
 import { useProviders } from 'app/redux/providers'
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../redux/servers'
 import { useServices } from '../../redux/services'
 
 import useLocation from 'app/hooks/useLocation'
@@ -46,7 +46,7 @@ const breadCrumbs = () => {
         networkrule: openedNetworkRule.data,
         provider: openedProvider.data,
         application: openedApplication,
-        server: openedServer,
+        server: openedServer.data,
         services: openedService.data,
       }
 
@@ -119,10 +119,9 @@ const breadCrumbs = () => {
             }
 
             if (location.pathname.includes('/servers/')) {
-              const isOnboarding = servers.data?.length === 0
               breadCrumbsList.push({
                 label: 'Servers',
-                link: isOnboarding ? '' : `/projects/${project.id}/servers/`,
+                link: `/projects/${project.id}/servers/`,
                 icon: 'server'
               })
               if (location.pathname.includes('/add/')) {
@@ -402,7 +401,7 @@ const breadCrumbs = () => {
     openedNetworkRule.data,
     openedProvider.data,
     openedApplication,
-    openedServer,
+    openedServer.data,
     openedService.data,
     servers.data
   ])

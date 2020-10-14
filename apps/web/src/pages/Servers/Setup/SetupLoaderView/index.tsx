@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useProjects } from '../../../../app/redux/projects'
-import { useServers } from '../../../../app/redux/servers'
+import { useServers } from '../../../../redux/servers'
 
 import DialogServerCreated from './DialogServerCreated'
 
@@ -52,9 +52,9 @@ const SetupLoaderView = (props: SetupLoaderViewProps) => {
     />
     <SetupLoader
       onSuccessClick={handleSuccessClick}
-      step={actionServers?.current_step || openedServer?.current_step}
-      maxSteps={actionServers?.total_steps || openedServer?.total_steps}
-      message={actionServers?.current_step_message || openedServer?.current_step_message}
+      step={actionServers?.current_step}
+      maxSteps={actionServers?.total_steps}
+      message={actionServers?.current_step_message}
     />
   </React.Fragment>)
 }

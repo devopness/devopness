@@ -4,7 +4,7 @@ import { navigate, useParams } from '@reach/router'
 
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useRoutes } from 'app/redux/routes'
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../../../redux/servers'
 import { useNetwork } from 'app/redux/network'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useProjects } from 'app/redux/projects'

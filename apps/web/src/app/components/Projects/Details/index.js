@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../../../redux/servers'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'

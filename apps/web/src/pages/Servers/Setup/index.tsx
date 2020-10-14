@@ -4,7 +4,7 @@ import { useForm, FormContext, useFormContext } from 'react-hook-form'
 import { find } from 'lodash'
 
 import { useProjects } from '../../../app/redux/projects'
-import { useServers } from '../../../app/redux/servers'
+import { useServers } from '../../../redux/servers'
 import { useActions } from '../../../app/redux/actions'
 
 import { Container, Steppers } from '../../../components/Forms'
@@ -27,25 +27,22 @@ const SetupForm = () => {
   const {
     openedServer,
     fetchServerById,
-    fetchServersByProjectId,
     resetOpenedServer,
-    getConnectionCommand
+    fetchConnectionCommand
   } = useServers()
 
   const useFormMethods = useForm<SetupFormProps>({ mode: 'onBlur' })
 
   const openedServerActions = find(
     getFilteredActionsByResource('server'),
-    action => action.servers[0].server_id === openedServer.id
+    action => action.servers[0].server_id === openedServer.data?.id
   )
 
   const handleSetupLoader = () => {
-    if (['in-progress', 'pending', 'completed'].includes(openedServer?.status)) {
-      if (['in-progress', 'completed'].includes(openedServerActions?.servers[0].status)) {
-        setSetupLoader(true)
-      } else if (!openedServerActions) {
-        setSetupLoader(false)
-      }
+    if (['in-progress', 'completed'].includes(openedServerActions?.servers[0].status)) {
+      setSetupLoader(true)
+    } else if (!openedServerActions) {
+      setSetupLoader(false)
     }
   }
 
@@ -70,31 +67,33 @@ const SetupForm = () => {
   ]
 
   useEffect(() => {
-    if (openedServer?.status) {
+    if (openedServer.data) {
       handleSetupLoader()
     }
-  }, [openedServer, openedServerActions])
+  }, [openedServer.data, openedServerActions])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
-      const shouldLoadConnectCommand = (
-        !openedServer.connect_command &&
-        openedServer.id
-      )
-
-      if (shouldLoadConnectCommand) {
-        getConnectionCommand(openedServer.id)
+      handleSetupLoader()
+      if (!openedServer.connect_command && openedServer.data?.id) {
+        fetchConnectionCommand(openedServer.data.id)
       }
     }, 500)
 
     return () => {
       clearTimeout(debouncer)
     }
-  }, [openedServer])
+  }, [
+    openedServer.data,
+    openedServer.connect_command
+  ])
 
   useEffect(() => {
-    resetOpenedServer()
     fetchServerById(serverId)
+
+    return () => {
+      resetOpenedServer()
+    }
   }, [])
 
   return (

@@ -2,31 +2,46 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import * as actionCreators from './constants'
+import { SdkModels, ApiResponse } from '@devopness/sdk-js'
+import { CreateActionProps } from '../../app/helpers/redux'
 
-export const initialState = {
-  openedServer: {
-    id: null,
-    hostname: null,
-    port: null,
-    ip: null,
-    connect_command: null,
-  },
-  connectionCommand: {
-    data: null,
-    isLoading: false,
-    error: null,
-  },
+import * as actionCreator from './constants'
+
+export interface InitialState {
   servers: {
-    data: null,
-    loading: true,
-    error: null,
+    data: SdkModels.Server[];
+    error: SdkModels.ApiError | null;
+    success: ApiResponse<SdkModels.Server> | string | null;
+    loading: boolean;
+  },
+  openedServer: {
+    connect_command: string | null;
+    data: SdkModels.Server | null;
+    error: SdkModels.ApiError | null;
+    success: string | null;
+    loading: boolean;
   }
 }
 
-export default (state = initialState, action) => {
+export const initialState: InitialState = {
+  servers: {
+    data: [],
+    loading: true,
+    error: null,
+    success: null
+  },
+  openedServer: {
+    connect_command: null,
+    data: null,
+    loading: false,
+    error: null,
+    success: null
+  }
+}
+
+export default (state = initialState, action: CreateActionProps) => {
   switch (action.type) {
-    case actionCreators.FETCH_SERVER_BY_ID:
+    case actionCreator.FETCH_SERVER_BY_ID:
       return {
         ...state,
         servers: {
@@ -35,15 +50,25 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.FETCH_SERVER_BY_ID_DONE:
+    case actionCreator.FETCH_SERVER_BY_ID_DONE:
       return {
         ...state,
         openedServer: {
-          ...action.payload
+          data: action.payload,
+          loading: false
         }
       }
 
-    case actionCreators.FETCH_SERVERS_BY_PROJECT_ID:
+    case actionCreator.FETCH_SERVER_BY_ID_ERROR:
+      return {
+        ...state,
+        openedServer: {
+          error: action.payload,
+          loading: false
+        }
+      }
+
+    case actionCreator.FETCH_SERVERS_BY_PROJECT_ID:
       return {
         ...state,
         servers: {
@@ -52,7 +77,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.FETCH_SERVERS_BY_PROJECT_ID_DONE:
+    case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_DONE:
       return {
         ...state,
         servers: {
@@ -62,8 +87,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actionCreators.FETCH_SERVER_BY_ID_ERROR:
-    case actionCreators.FETCH_SERVERS_BY_PROJECT_ID_ERROR:
+    case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_ERROR:
       return {
         ...state,
         servers: {
@@ -73,7 +97,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.CREATE_SERVER:
+    case actionCreator.CREATE_SERVER:
       return {
         ...state,
         servers: {
@@ -82,9 +106,8 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.CREATE_SERVER_DONE:
+    case actionCreator.CREATE_SERVER_DONE:
       return {
-        ...state,
         servers: {
           ...state.servers,
           loading: false,
@@ -92,11 +115,12 @@ export default (state = initialState, action) => {
         },
         openedServer: {
           ...state.openedServer,
-          ...action.payload
+          data: action.payload,
+          loading: false,
         }
       }
 
-    case actionCreators.CREATE_SERVER_ERROR:
+    case actionCreator.CREATE_SERVER_ERROR:
       const contentError = action.payload
         ? { error: action.payload }
         : {}
@@ -110,42 +134,36 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.GET_CONNECTION_COMMAND:
-      return {
-        ...state,
-        connectionCommand: {
-          loading: true,
-        },
-      }
-
-    case actionCreators.GET_CONNECTION_COMMAND_DONE:
+    case actionCreator.FETCH_CONNECTION_COMMAND:
       return {
         ...state,
         openedServer: {
           ...state.openedServer,
-          connect_command: action.payload.connect_command,
+          loading: true,
         },
       }
 
-    case actionCreators.GET_CONNECTION_COMMAND_ERROR:
+    case actionCreator.FETCH_CONNECTION_COMMAND_DONE:
       return {
         ...state,
-        connectionCommand: {
+        openedServer: {
+          ...state.openedServer,
+          connect_command: action.payload?.connect_command,
+          loading: false,
+        },
+      }
+
+    case actionCreator.FETCH_CONNECTION_COMMAND_ERROR:
+      return {
+        ...state,
+        openedServer: {
+          ...state.openedServer,
           error: action.payload,
           loading: false,
         },
       }
 
-    case actionCreators.SELECT_OPENED_SERVER:
-      return {
-        ...state,
-        openedServer: {
-          ...state.openedServer,
-          ...state.servers.data?.find(server => (server.id === action.payload))
-        }
-      }
-
-    case actionCreators.SET_SERVERS:
+    case actionCreator.SET_SERVERS:
       return {
         ...state,
         servers: {
@@ -155,18 +173,16 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actionCreators.RESET_SERVERS:
+    case actionCreator.RESET_SERVERS:
       return {
         ...state,
         servers: initialState.servers
       }
 
-    case actionCreators.RESET_OPENED_SERVER:
+    case actionCreator.RESET_OPENED_SERVER:
       return {
         ...state,
-        connectionCommand: initialState.connectionCommand,
         openedServer: initialState.openedServer,
-        servers: initialState.servers,
       }
 
     default:

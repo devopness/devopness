@@ -74,7 +74,7 @@ const ConnectionStep = (props: ConnectionStepProps) => {
         </ContentImage>
       </Illustration>
       {
-        props.connectCommand
+        props.connectCommand !== null
           ? <React.Fragment>
             <ContentFlex>
               <Label value='Command to connect' />
