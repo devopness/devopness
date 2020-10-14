@@ -5,7 +5,7 @@ import { useForm, FormContext, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useStaticData } from '../../../app/redux/static-data'
-import { useServers } from '../../../app/redux/servers'
+import { useServers } from '../../../redux/servers'
 import { useEnvironments } from '../../../app/redux/environments'
 
 import InstructionStep from './InstructionStep'
@@ -46,6 +46,7 @@ const ServerForm = () => {
     servers,
     openedServer,
     createServer,
+    resetServers
   } = useServers()
   const { fetchEnvironmentsByProjectId, environments, } = useEnvironments()
   const { fetchServerOptions, staticData } = useStaticData()
@@ -118,8 +119,8 @@ const ServerForm = () => {
   useEffect(() => {
     setSubmitting(false)
 
-    if (success && openedServer?.id) {
-      navigate(`/projects/${openedProject.id}/servers/${openedServer?.id}/setup/`)
+    if (success && openedServer.data?.id) {
+      navigate(`/projects/${openedProject.id}/servers/${openedServer.data?.id}/setup/`)
     }
   }, [error, success])
 
@@ -146,6 +147,10 @@ const ServerForm = () => {
     fetchServersByProjectId()
     fetchEnvironmentsByProjectId()
     fetchServerOptions()
+
+    return () => {
+      resetServers()
+    }
   }, [])
 
   return (

@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
+import { useParams, navigate } from '@reach/router'
 
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../../redux/servers'
 
 import ViewDetails from '../../../components/ViewDetails'
 
 const Server = () => {
   const [serverData, setServerData] = useState([])
-  const { serverId } = useParams()
+  const { projectId, serverId } = useParams()
 
-  const { openedServer, fetchServerById, resetOpenedServer } = useServers()
+  const {
+    openedServer,
+    fetchServerById,
+    resetOpenedServer
+  } = useServers()
 
   const formatDetailsToComponent = (server) => {
     const detailsToComponent = [
@@ -35,21 +39,30 @@ const Server = () => {
     setServerData(detailsToComponent)
   }
 
+  const detailNavigation = (server) => {
+    if (['completed', 'failed'].includes(server?.status)) {
+      navigate(`/projects/${projectId}/servers/${server?.id}/`)
+    } else {
+      navigate(`/projects/${projectId}/servers/${server?.id}/setup/`)
+    }
+  }
+
   useEffect(() => {
-    if (openedServer.id) {
-      formatDetailsToComponent(openedServer)
+    if (openedServer.data?.id) {
+      detailNavigation(openedServer.data)
+      formatDetailsToComponent(openedServer.data)
     }
 
     return () => {
       setServerData([])
     }
-  }, [openedServer.id])
+  }, [openedServer.data])
 
   useEffect(() => {
-    resetOpenedServer()
     fetchServerById(serverId)
 
     return () => {
+      resetOpenedServer()
       setServerData([])
     }
   }, [])

@@ -2,10 +2,10 @@ import styled from 'styled-components'
 import { CircularProgressbar as ProgressBar } from 'react-circular-progressbar'
 import 'react-circular-progressbar/dist/styles.css'
 
-import Text from 'app/components/core/Text'
-import ButtonCore from 'app/components/core/Button'
+import Text from '../../../../../app/components/core/Text'
+import ButtonCore from '../../../../../app/components/core/Button'
 
-import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
+import { getColor, mediaQueryUpTo } from '../../../../../app/helpers/theme'
 
 export const ContentFlex = styled.div`
   display: grid;

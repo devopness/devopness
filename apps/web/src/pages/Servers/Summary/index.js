@@ -4,7 +4,7 @@ import { navigate } from '@reach/router'
 import empty_servers from 'assets/images/servers_module.svg'
 
 import { useProjects } from 'app/redux/projects'
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../../redux/servers'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -29,7 +29,6 @@ const ServerSummary = () => {
 
   const detailNavigation = (id) => {
     const server = tableData.find(server => (server.id === id))
-
     if (['completed', 'failed'].includes(server?.status)) {
       navigate(`/projects/${openedProject.id}/servers/${id}/`)
     } else {
@@ -61,8 +60,11 @@ const ServerSummary = () => {
   ]
 
   useEffect(() => {
-    openedServer?.id && resetOpenedServer()
-  }, [openedServer?.id])
+    openedServer.data?.id && resetOpenedServer()
+    return () => {
+      resetOpenedServer()
+    }
+  }, [openedServer.data])
 
   useEffect(() => {
     if (servers?.data) {

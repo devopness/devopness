@@ -5,7 +5,7 @@ import { Link, navigate } from '@reach/router'
 
 import { useProjects } from 'app/redux/projects'
 
-import { useServers } from 'app/redux/servers'
+import { useServers } from '../../../../redux/servers'
 
 import { useDeployments } from 'app/redux/deployments'
 
