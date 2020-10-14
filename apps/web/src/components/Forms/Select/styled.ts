@@ -14,6 +14,7 @@ interface PropsStyled {
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
+  opacity: ${({ isDisabled }) => isDisabled ? '0.5' : '1'};
 
   .devopness__control, > div {
     min-height: 34px;
@@ -22,9 +23,7 @@ export const ReactSelect = styled(Select)`
     padding: 0 9px;
     cursor: pointer;
     font-size: 13px;
-
-    /* Adapt the colors based on primary prop */
-    color: ${getPropsColor()};
+    color: ${getColor('primary')};
     background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
     border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
 
@@ -52,11 +51,11 @@ export const ReactSelect = styled(Select)`
     height: 34px;
 
     &--is-selected, &--is-focused {
-      background-color: ${getPropsColor()};
+      background-color: ${getColor('primary')};
       color: ${getColor('white')};
     }
     &--is-focused {
-      background-color: rgba(120, 110, 253, 0.6);
+      background-color: ${getColor('purple')};
       color: ${getColor('white')};
     }
   }
@@ -84,12 +83,6 @@ export const Container = styled.div`
   font-size: 16px;
   position: relative;
   ${removeBlueMark}
-`
-
-export const Label = styled.label`
-  color: ${getPropsColor('secondary')};
-  padding: 14px 0 10px;
-  font-size: 13px;
 `
 
 export const OptionSelected = styled.div`

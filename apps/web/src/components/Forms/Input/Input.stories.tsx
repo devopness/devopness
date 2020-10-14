@@ -11,6 +11,7 @@ export const Default = () => (
   <Container>
     <Label value='Site' />
     <Input
+      disabled={boolean('Disabled', false)}
       name='name'
       type='text'
       placeholder={text('Placeholder', 'www.devopness.com')}
