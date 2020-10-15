@@ -58,8 +58,6 @@ const ServerForm = () => {
   useFormError(error, useFormMethods.setError, () => { }, false)
 
   const onSubmit = (formData: ServerFormProps): void => {
-    const isEnvironmentOnboarding = formData.environment.value === 0
-
     const serverCreateData: SdkModels.ServerCreate = {
       hostname: formData.hostname,
       ip_address: formData.ip_address,
@@ -69,7 +67,7 @@ const ServerForm = () => {
         provider: formData.provider.value,
         validate_web_public_access: formData.validate_web_public_access.value
       },
-      environments: isEnvironmentOnboarding ? [] : [{ id: formData.environment.value }]
+      environments: [{ id: formData.environment.value }]
     }
 
     createServer(serverCreateData)

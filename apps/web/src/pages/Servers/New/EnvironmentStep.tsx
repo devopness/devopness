@@ -21,6 +21,7 @@ interface OptionsProps {
 
 const EnvironmentStep = (props: EnvironmentStepProps) => {
   const [environmentOptions, setEnvironmentOptions] = useState<OptionsProps[]>([])
+  const [isOnboarding, setIsOnboarding] = useState<boolean>(false)
 
   const { openedProject } = useProjects()
 
@@ -38,11 +39,6 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     }
   ]
 
-  const defaultOnboardingOption = {
-    label: 'Production',
-    value: 0
-  }
-
   const handleChangeOption = (optionSelected: OptionsProps) => {
     const isOptionDefault: boolean = 'redirect_environments' === optionSelected.value.toString()
 
@@ -52,16 +48,15 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   }
 
   useEffect(() => {
-    if (props.environments.length > 0 && !props.onboarding) {
+    if (props.environments.length > 0) {
+      setIsOnboarding(props.environments.length === 1)
+
       const options: OptionsProps[] = props.environments.map((environment) => ({
         label: environment.name,
         value: environment.id,
       }))
       setEnvironmentOptions([...options, ...defaultRedirectOptions])
-      setValue('environment', null)
-    } else {
-      setEnvironmentOptions([])
-      setValue('environment', defaultOnboardingOption)
+      setValue('environment', options[0])
     }
   }, [props.environments, props.onboarding])
 
@@ -86,8 +81,8 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
           handleChangeOption(selected)
           return selected
         }}
-        isDisabled={environmentOptions.length === 0}
-        error={errors?.environment}
+        isDisabled={isOnboarding}
+        error={errors?.environment | errors?.environment_id}
         rules={{ required: true }}
         control={control}
         blurInputOnSelect
