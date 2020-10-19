@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { navigate, useParams } from '@reach/router'
-import { useForm, FormContext, useFormContext } from 'react-hook-form'
+import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 import { find } from 'lodash'
 
 import { useProjects } from '../../../app/redux/projects'
@@ -101,14 +101,14 @@ const SetupForm = () => {
       {
         setupLoader
           ? <SetupLoaderView openedServerActions={openedServerActions} />
-          : <FormContext {...useFormMethods}>
+          : <FormProvider {...useFormMethods}>
             <Steppers
               useFormMethods={useFormMethods}
               steppersData={steppers}
               onCancel={() => onCancel()}
               waitingMode
             />
-          </FormContext>
+          </FormProvider>
       }
     </Container>
   )

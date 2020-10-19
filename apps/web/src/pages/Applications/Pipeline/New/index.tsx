@@ -98,64 +98,65 @@ const NewPipeline = () => {
   }, [])
 
   return (
-      <Container noTopMargin>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Text
-            title='Customize your pipeline with scripts'
-            subTitle={`
+    <Container noTopMargin>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Text
+          title='Customize your pipeline with scripts'
+          subTitle={`
               Include your own scripts, order of execution and run user for automate
               your application deploy process.
             `}
-          />
-          <Label value='Command' />
-          <Input
-            type='text'
-            key='source_code'
-            name='source_code'
-            placeholder='e.g. echo "start application" '
-            error={errors?.source_code}
-            inputref={register({ required: true })}
-          />
-          <Label value='Name' />
-          <Input
-            type='text'
-            key='name'
-            name='name'
-            placeholder='Step name'
-            error={errors?.name}
-            inputref={register({ required: true })}
-          />
-           <Label
-            value='Append it on'
-            help
-            helpValue='Your script is gonna be placed in the last position of the selected group.'
-          />
-          <Controller
-            as={<Select />}
-            key='trigger_event'
-            name='trigger_event'
-            options={staticSteps}
-            error={errors?.trigger_event}
-            rules={{ required: true }}
-            control={control}
-          />
-          <GridButtons>
-            <CancelButton>
-              <Button
-                type='button'
-                disabled={submitting}
-                buttonType='outlinedSecondary'
-                onClick={(event) => onCancel(event)}
-              >
-                CANCEL
+        />
+        <Label value='Command' />
+        <Input
+          type='text'
+          key='source_code'
+          name='source_code'
+          placeholder='e.g. echo "start application" '
+          error={errors?.source_code}
+          inputref={register({ required: true })}
+        />
+        <Label value='Name' />
+        <Input
+          type='text'
+          key='name'
+          name='name'
+          placeholder='Step name'
+          error={errors?.name}
+          inputref={register({ required: true })}
+        />
+        <Label
+          value='Append it on'
+          help
+          helpValue='Your script is gonna be placed in the last position of the selected group.'
+        />
+        <Controller
+          as={<Select />}
+          key='trigger_event'
+          name='trigger_event'
+          options={staticSteps}
+          defaultValue={null}
+          error={errors?.trigger_event}
+          rules={{ required: true }}
+          control={control}
+        />
+        <GridButtons>
+          <CancelButton>
+            <Button
+              type='button'
+              disabled={submitting}
+              buttonType='outlinedSecondary'
+              onClick={(event) => onCancel(event)}
+            >
+              CANCEL
               </Button>
-            </CancelButton>
-            <ConfirmButton>
-              <Button type='submit' loading={submitting}>CONFIRM</Button>
-            </ConfirmButton>
-          </GridButtons>
-        </form>
-      </Container>
+          </CancelButton>
+          <ConfirmButton>
+            <Button type='submit' loading={submitting}>CONFIRM</Button>
+          </ConfirmButton>
+        </GridButtons>
+      </form>
+    </Container>
   )
 }
 

@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { isEmpty } from 'lodash'
 import { Grid } from '@material-ui/core'
 import { navigate } from '@reach/router'
-import { SdkModels } from '@devopness/sdk-js'
 
 import { useAuth } from '../../../app/redux/auth'
 import { useFormError } from '../../../app/hooks/useFormError'
@@ -16,7 +14,6 @@ import {
   Button,
   Text,
   Container,
-  Alert,
 } from '../../../components/Forms'
 
 import {
@@ -29,17 +26,17 @@ import {
 
 import loginStarship from 'assets/images/login_starship.gif'
 
-type FormInputs = {
+interface FormInputs {
   email: string;
 };
 
-const ForgotPassword: React.FC = (): JSX.Element => {
+const ForgotPassword = (): JSX.Element => {
   const {
     register,
     errors,
     handleSubmit,
     setError,
-    clearError
+    clearErrors
   } = useForm<FormInputs>()
 
   const {
@@ -63,7 +60,7 @@ const ForgotPassword: React.FC = (): JSX.Element => {
   }, [success])
 
   useEffect(() => {
-    return () => clearError('email')
+    return () => clearErrors(['email'])
   }, [])
 
   return (<MainContainer>
@@ -77,10 +74,10 @@ const ForgotPassword: React.FC = (): JSX.Element => {
         <ContainerForm>
           <Container>
             <form onSubmit={
-                handleSubmit((data) => {
-                  onSubmit(data)
-                })
-              }
+              handleSubmit((data) => {
+                onSubmit(data)
+              })
+            }
             >
               <Text
                 title='Forgot your password?'

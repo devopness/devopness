@@ -50,6 +50,7 @@ const CredentialStep = (props: CredentialStepProps) => {
         key='provider'
         name='provider'
         options={providerOptions}
+        defaultValue={null}
         error={errors?.blueprint?.provider || errors?.provider}
         rules={{ required: true }}
         control={control}

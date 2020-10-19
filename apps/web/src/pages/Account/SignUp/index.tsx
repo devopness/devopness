@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Grid } from '@material-ui/core'
-import { useForm, OnSubmit } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { redirectTo } from '@reach/router'
 import 'animate.css/animate.min.css'
 import { SdkModels } from '@devopness/sdk-js'
@@ -59,7 +59,7 @@ const SingUp: React.FC = (): JSX.Element => {
   const handleDisplayAlert = (alertErrors: any) => {
     if (alertErrors) {
       const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
-      const alertType = (alertErrors?.success?.message ? 'success' : 'error' )
+      const alertType = (alertErrors?.success?.message ? 'success' : 'error')
 
       return (<Alert type={alertType} alertDescription={alertMessage} />)
     }
@@ -100,13 +100,13 @@ const SingUp: React.FC = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
-            { handleDisplayAlert(displayAlertErrors) }
+            {handleDisplayAlert(displayAlertErrors)}
 
             <form onSubmit={
-                handleSubmit((data) => {
-                  onSubmit(data)
-                })
-              }
+              handleSubmit((data) => {
+                onSubmit(data)
+              })
+            }
             >
               <Text title='Sign up to Devopness' subTitle='' />
               <Label value='Email Address' />

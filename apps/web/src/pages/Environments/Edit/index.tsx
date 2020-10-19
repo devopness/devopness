@@ -109,7 +109,7 @@ const EditEnvironment = () => {
   }
 
   const handleEnvironmentData = (typeOptionsData: TypeOptions[]) => {
-    const typeOption = typeOptionsData.find(typeOption => {
+    const typeOption: any = typeOptionsData.find(typeOption => {
       return typeOption.value === openedEnvironment.data.type
     })
 
@@ -190,6 +190,7 @@ const EditEnvironment = () => {
           placeholder='Select a Environment type'
           control={control}
           options={typeOptions}
+          defaultValue={null}
           error={errors?.type}
           rules={{ required: true }}
         />

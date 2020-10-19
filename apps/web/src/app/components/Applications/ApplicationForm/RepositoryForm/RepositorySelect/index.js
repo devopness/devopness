@@ -61,6 +61,7 @@ const RepositorySelect = ({ control, watchRepository, errors, setValue, reposito
       name='repository'
       control={control}
       options={repositoriesOptions}
+      defaultValue={null}
       error={errors?.repository}
       rules={{ required: true }}
     />

@@ -202,6 +202,7 @@ const EditAppDeploymentForm = (props) => {
             name='default_branch'
             control={control}
             options={branchesOptions}
+            defaultValue={null}
             error={errors?.default_branch}
             rules={{ required: true }}
           />
@@ -210,6 +211,7 @@ const EditAppDeploymentForm = (props) => {
             as={<NumberSelect />}
             name='deployments_keep'
             label='Deployments to keep'
+            defaultValue={1}
             control={control}
             min={1}
             max={99}

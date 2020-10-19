@@ -141,9 +141,10 @@ const NewEnvironment = () => {
         <Controller
           as={<Select />}
           name='type'
-          placeholder='Select a Environment type'
           control={control}
           options={typeOptions}
+          defaultValue={null}
+          placeholder='Select a Environment type'
           error={errors?.type}
           rules={{ required: true }}
         />
