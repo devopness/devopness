@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   useForm,
-  FormContext,
+  FormProvider,
   useFormContext
 } from 'react-hook-form'
 
@@ -74,7 +74,7 @@ const ProjectForm = () => {
 
   return (
     <Container noTopMargin>
-      <FormContext {...useFormMethods}>
+      <FormProvider {...useFormMethods}>
         <Steppers
           useFormMethods={useFormMethods}
           steppersData={steppers}
@@ -84,7 +84,7 @@ const ProjectForm = () => {
           error={error}
           success={success}
         />
-      </FormContext>
+      </FormProvider>
     </Container>
   )
 }

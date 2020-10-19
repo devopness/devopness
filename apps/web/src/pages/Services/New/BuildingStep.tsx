@@ -100,6 +100,7 @@ const BuildingStep = (props: BuildingStepProps) => {
       <Controller
         key='service_version'
         as={<Select />}
+        defaultValue={null}
         name='version'
         control={control}
         options={supportedVersions}

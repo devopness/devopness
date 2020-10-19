@@ -4,26 +4,26 @@ import { useNotifications } from 'app/hooks/notification'
 export const useFormError = (resourceError, setError, cleanResourceError, notification = true) => {
   const { notifyWarning } = useNotifications()
 
+  const handleErrors = (errors) => {
+    Object.entries(errors)
+      .map(([name, message]) => {
+        const splitedName = name.split('.')
+        const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName[0]
+
+        return setError(parsedName, { type: 'api', message: message[0] })
+      })
+  }
+
   useEffect(() => {
     if (resourceError) {
       const { message, errors } = resourceError
-      if (notification) {
-        message && notifyWarning(message)
+
+      if (notification && message) {
+        notifyWarning(message)
       }
 
-      errors &&
-        Object.entries(errors)
-          .map(([name, message]) => {
-            const splitedName = name.split('.')
-            const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName[0]
+      errors && handleErrors(errors)
 
-            return setError([{
-              type: 'api',
-              name: parsedName,
-              message: message[0],
-            }])
-          }
-          )
       const debounceCleanError = () => {
         setTimeout(() => {
           cleanResourceError()

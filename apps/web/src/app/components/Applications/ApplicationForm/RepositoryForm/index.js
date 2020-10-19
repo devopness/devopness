@@ -209,6 +209,7 @@ const ConnectSourceForm = ({ data }) => {
           name='languageAndFramework'
           control={control}
           options={frameworks?.frameworkOptions}
+          defaultValue={null}
           error={errors?.languageAndFramework}
           rules={{ required: true }}
         />
@@ -250,6 +251,7 @@ const ConnectSourceForm = ({ data }) => {
           name='environment'
           control={control}
           options={selectEnvironments}
+          defaultValue={null}
           error={errors?.environment}
           rules={{ required: true }}
         />

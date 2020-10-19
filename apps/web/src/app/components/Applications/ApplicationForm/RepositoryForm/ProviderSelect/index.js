@@ -9,10 +9,6 @@ import { useRepositories } from 'app/redux/repositories'
 
 import { Select } from './styled'
 
-function getProviderDisplayName (provider) {
-  return `${provider.provider} (${provider.provider_user_nickname})`
-}
-
 const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
   const [providersOptions, setProvidersOptions] = useState([])
 
@@ -27,6 +23,10 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
     if (watchProvider?.value === 'redirect') {
       navigate('/profile/source-providers/')
     }
+  }
+
+  const getProviderDisplayName = (provider) => {
+    return `${provider.provider} (${provider.provider_user_nickname})`
   }
 
   useEffect(() => {
@@ -87,6 +87,7 @@ const ProviderSelect = ({ errors, setValue, control, watchProvider }) => {
       name='currentProvider'
       control={control}
       options={providersOptions}
+      defaultValue={null}
       error={errors?.currentProvider}
       rules={{ required: true }}
     />

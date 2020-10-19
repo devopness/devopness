@@ -44,6 +44,7 @@ const Form = ({ onConfirmClick, branches }) => {
         name='branch'
         label='Select a branch'
         options={options}
+        defaultValue={null}
         control={control}
         error={errors?.branch}
         rules={{ required: true }}

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
-import { useForm, FormContext, useFormContext } from 'react-hook-form'
+import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useStaticData } from '../../../app/redux/static-data'
@@ -153,7 +153,7 @@ const ServerForm = () => {
 
   return (
     <Container noTopMargin>
-      <FormContext {...useFormMethods}>
+      <FormProvider {...useFormMethods}>
         <Steppers
           useFormMethods={useFormMethods}
           steppersData={steppers}
@@ -164,7 +164,7 @@ const ServerForm = () => {
           error={error}
           success={success}
         />
-      </FormContext>
+      </FormProvider>
     </Container>
   )
 }

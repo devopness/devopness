@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import Select from 'react-select'
 
 import {
@@ -11,6 +11,13 @@ import { removeBlueMark } from '../../../app/helpers/styles'
 interface PropsStyled {
   optionSelected?: boolean
 }
+
+const ellipsisStyle = css`
+  text-overflow: ellipsis;
+  max-width: calc(100% - 16px);
+  white-space: nowrap;
+  overflow: hidden;
+`
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
@@ -86,14 +93,18 @@ export const Container = styled.div`
 `
 
 export const OptionSelected = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
   font-size: 13px;
-
+  min-width: 0;
   color: ${getColor('gray40')};
+
+  ${ellipsisStyle}
 `
 
-export const OptionSelectedLabel = styled.span``
+export const OptionSelectedLabel = styled.span`
+`
 
 export const OptionValue = styled.div`
   display: flex;
@@ -114,6 +125,7 @@ export const Icon = styled.span<PropsStyled>`
 
 export const OptionLabel = styled.span`
   padding-left: 6px;
+  ${ellipsisStyle}
 `
 
 export const Wrapper = styled.div`

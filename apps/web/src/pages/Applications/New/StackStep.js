@@ -103,6 +103,7 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     if (watchProgrammingLanguage) {
       setValue('engine_version', null)
       setProgrammingLanguageSelected(watchProgrammingLanguage.value)
+      handleChangeOptionLanguage(watchProgrammingLanguage)
     }
   }, [watchProgrammingLanguage])
 
@@ -152,10 +153,7 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       key='programming_language'
       name='programming_language'
       options={languagesAndFrameworks}
-      onChange={([selected]) => {
-        handleChangeOptionLanguage(selected)
-        return selected
-      }}
+      defaultValue={null}
       error={errors?.programming_language}
       rules={{ required: true }}
       control={control}
@@ -171,10 +169,11 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       as={<Select />}
       key='engine_version'
       name='engine_version'
+      control={control}
       options={programmingLanguageSelected?.engine_versions || []}
+      defaultValue={null}
       error={errors?.engine_version}
       rules={{ required: true }}
-      control={control}
     />
 
     <Label
@@ -185,16 +184,16 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       as={<Select />}
       key='install_dependence'
       name='install_dependence'
-
+      control={control}
       options={[
         { label: 'Production', value: 1, install_dependencies_dev: false, install_dependencies_prod: true },
         { label: 'Dev', value: 2, install_dependencies_dev: true, install_dependencies_prod: false },
         { label: 'Both', value: 3, install_dependencies_dev: true, install_dependencies_prod: true },
         { label: 'None', value: 4, install_dependencies_dev: false, install_dependencies_prod: false },
       ]}
+      defaultValue={null}
       error={errors?.install_dependence}
       rules={{ required: true }}
-      control={control}
     />
   </>)
 }

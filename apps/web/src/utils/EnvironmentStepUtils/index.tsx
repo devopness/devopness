@@ -53,7 +53,8 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     setValue,
     control,
     errors,
-    clearError,
+    clearErrors,
+    watch
   } = props.useFormContext()
 
   const { openedProject } = useProjects()
@@ -64,6 +65,8 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     openedEnvironment,
     environments
   } = useEnvironments()
+
+  const watchSelectEnvironment = watch('environment')
 
   const setTooltipInTextTable = (value: string) => (<Tooltip
     styles={{}}
@@ -83,7 +86,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     fetchEnvironmentsById(option.value)
     setLoadingTable(true)
 
-    clearError('servers')
+    clearErrors(['servers'])
   }
 
   const handleTableRows = (listData: any, environmentSelected: EnvironmentProps): void => {
@@ -125,7 +128,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   }
 
   const handleCheckbox = (checkedServerId: number, stroke: boolean): number[] => {
-    clearError('servers')
+    clearErrors(['servers'])
 
     const listCheckedServerId = (() => {
       if (checkedServerId !== 0 && environment?.servers) {
@@ -160,6 +163,12 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       return <ErrorMessage className={''} error={errors?.servers} name='servers' />
     }
   }
+
+  useEffect(() => {
+    if (watchSelectEnvironment) {
+      handleChangeOption(watchSelectEnvironment)
+    }
+  }, [watchSelectEnvironment])
 
   useEffect(() => {
     if (openedEnvironment.data && environment) {
@@ -245,11 +254,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       key='environment'
       name='environment'
       options={selectEnvironments}
-      onChange={([selected]) => {
-        handleChangeOption(selected)
-        return selected
-      }}
-
+      defaultValue={null}
       error={errors?.environment}
       rules={{ required: true }}
       control={control}

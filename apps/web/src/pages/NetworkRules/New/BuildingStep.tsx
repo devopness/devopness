@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Controller } from 'react-hook-form'
 
 import {
@@ -8,7 +8,11 @@ import {
   Label
 } from '../../../components/Forms'
 
-const BuildingStep: React.FC<Record<string, any>> = (props) => {
+interface BuildingStepProps {
+  useFormContext: any;
+}
+
+const BuildingStep = (props: BuildingStepProps) => {
   const {
     setValue,
     register,
@@ -31,10 +35,12 @@ const BuildingStep: React.FC<Record<string, any>> = (props) => {
     },
   ]
 
-  setValue('protocol', {
-    label: 'Any',
-    value: 'any'
-  })
+  useEffect(() => {
+    setValue('protocol', {
+      label: 'Any',
+      value: 'any'
+    })
+  }, [])
 
   return (<>
     <Text
@@ -53,6 +59,7 @@ const BuildingStep: React.FC<Record<string, any>> = (props) => {
     <Label value='Name' />
     <Input
       type='text'
+      key='name'
       name='name'
       placeholder='Ex: Node'
       error={errors?.name}
@@ -62,6 +69,7 @@ const BuildingStep: React.FC<Record<string, any>> = (props) => {
     <Label value='Port' />
     <Input
       type='text'
+      key='port_from'
       name='port_from'
       placeholder='Ex: 8080'
       error={errors?.port_from}
@@ -78,6 +86,7 @@ const BuildingStep: React.FC<Record<string, any>> = (props) => {
     />
     <Input
       type='text'
+      key='ip_address_to'
       name='ip_address_to'
       placeholder='Ex: 123.12.12.1'
     />
@@ -88,12 +97,12 @@ const BuildingStep: React.FC<Record<string, any>> = (props) => {
       helpValue={`It’s possible to block only a kind of network protocol or both`}
     />
     <Controller
-      as={<Select />}
       key='protocol'
       name='protocol'
+      as={<Select />}
       options={protocolOptions}
-
-      error={errors?.run_as_user}
+      defaultValue={null}
+      error={errors?.protocol}
       rules={{ required: true }}
       control={control}
     />

@@ -79,7 +79,13 @@ const SingleValue = (props: any) => (
   </OptionSelected>
 )
 
-const Select: React.FC<SelectProps> = ({ className, error, options, placeholder, ...restProps }) => {
+const Select = ({
+  className,
+  error,
+  options,
+  placeholder,
+  ...restProps
+}: SelectProps) => {
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -92,7 +98,7 @@ const Select: React.FC<SelectProps> = ({ className, error, options, placeholder,
       fontSize: '13px',
       maxHeight: 120,
     }),
-    placeholder: (provided: any, state: any) => ({
+    placeholder: (provided: any) => ({
       ...provided,
       color: error ? '#9198A5' : '#ABB4C5',
       height: '13px',

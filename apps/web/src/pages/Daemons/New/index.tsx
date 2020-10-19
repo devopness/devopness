@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   useForm,
-  FormContext,
+  FormProvider,
   useFormContext
 } from 'react-hook-form'
 
@@ -55,8 +55,14 @@ const DaemonForm = () => {
     switch (step) {
       case 1:
         if (environment !== null && environment.servers.length === 0) {
-          useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
-          useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+          useFormMethods.setError('environment', {
+            type: 'manual',
+            message: 'A environment must have at least one server checked.'
+          })
+          useFormMethods.setError('servers', {
+            type: 'manual',
+            message: 'You need to select a server!'
+          })
           return false
         }
         return true
@@ -146,7 +152,7 @@ const DaemonForm = () => {
 
   return (
     <Container noTopMargin>
-      <FormContext {...useFormMethods}>
+      <FormProvider {...useFormMethods}>
         <Steppers
           useFormMethods={useFormMethods}
           steppersData={steppers}
@@ -157,7 +163,7 @@ const DaemonForm = () => {
           success={success}
           externalStepValidation={externalStepValidation}
         />
-      </FormContext>
+      </FormProvider>
     </Container>
   )
 }

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
 import {
   useForm,
-  FormContext,
+  FormProvider,
   useFormContext
 } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
@@ -70,8 +70,14 @@ const NetworkRulesForm = () => {
     switch (stepNumber) {
       case 1:
         if (formValues?.environment?.servers.length === 0) {
-          useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
-          useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+          useFormMethods.setError('environment', {
+            type: 'manual',
+            message: 'A environment must have at least one server checked.'
+          })
+          useFormMethods.setError('servers', {
+            type: 'manual',
+            message: 'You need to select a server!'
+          })
           return false
         }
         return true
@@ -136,7 +142,7 @@ const NetworkRulesForm = () => {
 
   return (
     <Container noTopMargin>
-      <FormContext {...useFormMethods}>
+      <FormProvider {...useFormMethods}>
         <Steppers
           useFormMethods={useFormMethods}
           steppersData={steppers}
@@ -147,7 +153,7 @@ const NetworkRulesForm = () => {
           success={success}
           externalStepValidation={externalStepValidation}
         />
-      </FormContext>
+      </FormProvider>
     </Container>
   )
 }

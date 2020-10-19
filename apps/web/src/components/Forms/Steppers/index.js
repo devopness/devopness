@@ -58,7 +58,7 @@ const StepForm = ({
   const [steps, setSteps] = useState(0)
   const [errors, setErrors] = useState(null)
 
-  const { triggerValidation, handleSubmit } = useFormMethods
+  const { trigger, handleSubmit } = useFormMethods
 
   const clearAllErrors = (fieldsRequired) => {
     if (fieldsRequired && errors?.errors) {
@@ -81,7 +81,7 @@ const StepForm = ({
   }
 
   const validateController = async (action, stepData) => {
-    const isValid = await triggerValidation(stepData.fieldsRequired)
+    const isValid = await trigger(stepData.fieldsRequired)
 
     if (isValid) {
       clearAllErrors(stepData.fieldsRequired)

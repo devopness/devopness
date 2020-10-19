@@ -49,11 +49,6 @@ const ApplicationSummary = () => {
     selectApplication,
   } = useApplications()
 
-  const handleOpenDeployDialog = (id: number) => {
-    setDeployDialog(true)
-    selectApplication(id)
-  }
-
   const handleCloseDeployDialog = () => {
     setDeployDialog(false)
   }
@@ -67,7 +62,7 @@ const ApplicationSummary = () => {
         return 0
       })
 
-      return (order === 'desc') ? sortApplicationListAscending.reverse() : sortApplicationListAscending
+    return (order === 'desc') ? sortApplicationListAscending.reverse() : sortApplicationListAscending
   }
 
   const handleTableData = () => {
@@ -209,7 +204,7 @@ const ApplicationSummary = () => {
         <Button
           type='button'
           typeSize={'medium'}
-          onClick={() => handleOpenDeployDialog(row.original.id)}
+          onClick={() => navigate(`${row.original.id}/deploy/`)}
         >
           Deploy
         </Button>

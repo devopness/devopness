@@ -122,8 +122,8 @@ const BuildingStep = (props: BuildingStepProps) => {
           key='run_as_user'
           name='run_as_user'
           options={props.userOptions}
+          defaultValue={null}
           placeholder='Select a user'
-
           error={errors?.run_as_user}
           rules={{ required: true }}
           control={control}
@@ -147,6 +147,7 @@ const BuildingStep = (props: BuildingStepProps) => {
           key='pattern'
           name='pattern'
           options={frequencyOptions}
+          defaultValue={null}
           placeholder='Select a frequency'
           error={errors?.pattern}
           rules={{ required: true }}

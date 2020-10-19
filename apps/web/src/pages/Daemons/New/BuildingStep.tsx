@@ -111,7 +111,7 @@ const BuildingStep = (props: BuildingStepProps) => {
               name='run_as_user'
               options={props.userOptions}
               placeholder='Select a user'
-
+              defaultValue={null}
               error={errors?.run_as_user}
               rules={{ required: true }}
               control={control}

@@ -16,7 +16,6 @@ interface EnvironmentStepProps {
 interface OptionsProps {
   label: string;
   value: string | number;
-  redirect?: string;
 }
 
 const EnvironmentStep = (props: EnvironmentStepProps) => {
@@ -28,24 +27,32 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   const {
     control,
     errors,
-    setValue
+    setValue,
+    watch
   } = props.useFormContext()
 
   const defaultRedirectOptions: OptionsProps[] = [
     {
       label: 'Create a new Environment',
       value: 'redirect_environments',
-      redirect: `/projects/${openedProject?.id}/environments/add/`
     }
   ]
 
-  const handleChangeOption = (optionSelected: OptionsProps) => {
-    const isOptionDefault: boolean = 'redirect_environments' === optionSelected.value.toString()
+  const watchSelectEnvironment = watch('environment')
 
-    if (isOptionDefault) {
-      navigate(`${optionSelected?.redirect}`)
+  const handleChangeOption = (optionSelected: OptionsProps) => {
+    const redirectToCreateEnvironment: boolean = 'redirect_environments' === optionSelected.value.toString()
+
+    if (redirectToCreateEnvironment && openedProject?.id) {
+      navigate(`/projects/${openedProject.id}/environments/add/`)
     }
   }
+
+  useEffect(() => {
+    if (watchSelectEnvironment) {
+      handleChangeOption(watchSelectEnvironment)
+    }
+  }, [watchSelectEnvironment])
 
   useEffect(() => {
     if (props.environments.length > 0) {
@@ -77,12 +84,9 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
         key='environment'
         name='environment'
         options={environmentOptions}
-        onChange={([selected]: OptionsProps[]) => {
-          handleChangeOption(selected)
-          return selected
-        }}
+        defaultValue={null}
         isDisabled={isOnboarding}
-        error={errors?.environment | errors?.environment_id}
+        error={errors?.environment || errors?.environment_id}
         rules={{ required: true }}
         control={control}
         blurInputOnSelect

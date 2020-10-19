@@ -88,13 +88,14 @@ const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => 
       as={<Select />}
       key='run_type'
       name='run_type'
+      control={control}
       options={[
         { label: 'Yes', value: true },
         { label: 'No', value: false }
       ]}
+      defaultValue={null}
       error={errors?.run_type}
       rules={{ required: true }}
-      control={control}
     />
 
     <Label
@@ -139,7 +140,6 @@ const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => 
         />
       </>
     }
-
   </>)
 }
 

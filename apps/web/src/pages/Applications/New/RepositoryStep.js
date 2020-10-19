@@ -97,10 +97,11 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       as={<Select />}
       key='source_provider'
       name='source_provider'
+      control={control}
       options={sourceProvidersOptions}
+      defaultValue={null}
       error={errors?.source_provider}
       rules={{ required: true }}
-      control={control}
     />
 
     <Label
@@ -111,10 +112,11 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       as={<Select />}
       key='repository'
       name='repository'
+      control={control}
       options={repositoriesOptions}
+      defaultValue={null}
       error={errors?.repository}
       rules={{ required: true }}
-      control={control}
     />
 
     <Label
@@ -132,13 +134,14 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       as={<Select />}
       key='application_type'
       name='application_type'
+      control={control}
       options={[
         { label: 'Web', value: 'web' },
         { label: 'Non-Web', value: 'non-web' },
       ]}
+      defaultValue={null}
       error={errors?.application_type}
       rules={{ required: true }}
-      control={control}
     />
 
     <Label

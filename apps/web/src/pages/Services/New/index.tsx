@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
-import { useForm, FormContext, useFormContext } from 'react-hook-form'
+import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
 import empty_servers from 'assets/images/servers_module.svg'
 
@@ -48,8 +48,14 @@ const ServiceForm = () => {
     switch (stepNumber) {
       case 1:
         if (formValues?.environment?.servers.length === 0) {
-          useFormMethods.setError('environment', 'empty', 'A environment must have at least one server checked.')
-          useFormMethods.setError('servers', 'empty', 'You need to select a server!')
+          useFormMethods.setError('environment', {
+            type: 'manual',
+            message: 'A environment must have at least one server checked.'
+          })
+          useFormMethods.setError('servers', {
+            type: 'manual',
+            message: 'You need to select a server!'
+          })
           return false
         }
         return true
@@ -117,7 +123,7 @@ const ServiceForm = () => {
 
   return (
     <Container noTopMargin>
-      <FormContext {...useFormMethods}>
+      <FormProvider {...useFormMethods}>
         <Steppers
           useFormMethods={useFormMethods}
           steppersData={steppers}
@@ -128,7 +134,7 @@ const ServiceForm = () => {
           success={services?.success}
           externalStepValidation={externalStepValidation}
         />
-      </FormContext>
+      </FormProvider>
     </Container>
   )
 }
