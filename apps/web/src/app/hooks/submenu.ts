@@ -87,6 +87,19 @@ export const useSubmenu = () => {
 
   const { setAppDeployDialog, setDeleteDialog } = useUI()
 
+  const getApplicationSslState = (): string => {
+    const wasDeployed = openedApplication?.last_deployments.live
+    const hasSslCetificates = openedApplication?.ssl_certificates?.length > 0
+
+    if (wasDeployed) {
+      return hasSslCetificates ? 'active' : 'inactive'
+    }
+
+    return 'inaccessible'
+  }
+
+  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(getApplicationSslState())
+
   const privateRoutes: SubMenuProps[] = [
     {
       regex: '/$',
@@ -503,8 +516,17 @@ export const useSubmenu = () => {
             ],
           },
           {
-            icon: 'lock',
+            title: getApplicationSslState() == 'inaccessible'
+              ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
+              : undefined,
+            icon: (isSslInactiveOrInaccessible)
+              ? 'lockOpen'
+              : 'lock',
+            color: (isSslInactiveOrInaccessible)
+              ? getColor('gray50')
+              : getColor('success50'),
             label: 'SSL',
+            disabled: getApplicationSslState() == 'inaccessible',
             buttonType: ButtonType.OutlinedAuxiliary,
             notAppear: openedApplication?.type !== 'web',
             type: SubMenuButtonType.Link,

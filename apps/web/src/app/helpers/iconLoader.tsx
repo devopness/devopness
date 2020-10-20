@@ -7,6 +7,7 @@ import {
   FaServer,
   FaSort,
   FaCog,
+  FaLockOpen,
   FaLock,
   FaCubes
 } from 'react-icons/fa'
@@ -67,6 +68,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'alarmOn', component: MdAlarmOn },
   { type: 'icon', accessor: 'delete', component: MdDelete },
   { type: 'icon', accessor: 'edit', component: MdEdit },
+  { type: 'icon', accessor: 'lockOpen', component: FaLockOpen },
   { type: 'icon', accessor: 'lock', component: FaLock },
   { type: 'icon', accessor: 'eye2Line', component: RiEye2Line },
   { type: 'icon', accessor: 'cubes', component: FaCubes },
