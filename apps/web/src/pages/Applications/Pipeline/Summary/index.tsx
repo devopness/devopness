@@ -5,8 +5,9 @@ import { usePipelines } from '../../../../app/redux/pipelines'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Tooltip from '../../../../app/components/core/Tooltip'
-import Button, { ButtonType } from '../../../../components/Button'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
+import Button, { ButtonType } from '../../../../components/Button'
+import CopyToClipboard from '../../../../components/CopyToClipboard'
 
 import { getColor } from '../../../../app/helpers/theme'
 
@@ -44,7 +45,7 @@ const Pipelines: React.FC = (): JSX.Element => {
     {
       id: 2,
       name: 'Install dependencies',
-      trigger_event: 'install-dependencies' ,
+      trigger_event: 'install-dependencies',
       default: true,
       source_code: '—',
       created_at: '',
@@ -117,7 +118,7 @@ const Pipelines: React.FC = (): JSX.Element => {
     )
   }
 
-  const setTooltipOfText = (value: string) => (<>
+  const handleAddTooltipCell = (value: string) => (<>
     <Tooltip
       styles={null}
       disabled={false}
@@ -129,11 +130,22 @@ const Pipelines: React.FC = (): JSX.Element => {
 
   const columns = [
     { accessor: 'name', Header: 'Steps' },
-    { accessor: 'source_code', Header: 'Command', Cell: (data: any) => setTooltipOfText(data.value) },
+    {
+      accessor: 'source_code',
+      Header: 'Command',
+      Cell: (data: any) => {
+        if (data.row.original?.default) {
+          return handleAddTooltipCell(data.value)
+        }
+        return (<CopyToClipboard index={`command${data.row.index}`}>
+          {handleAddTooltipCell(data.value)}
+        </CopyToClipboard>)
+      }
+    },
     {
       accessor: 'updated_at',
       Header: 'Updated At',
-      Cell: (data: any) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+      Cell: (data: any) => handleAddTooltipCell(moment(data.value).format('DD MMM YYYY, HH:mm a'))
     },
     { accessor: 'actions', Header: '', Cell: (data: any) => actions(data) },
   ]
@@ -144,12 +156,12 @@ const Pipelines: React.FC = (): JSX.Element => {
       const steps = staticSteps
         .map((staticStep) => {
           const group = pipelinesData
-                          .filter(({ trigger_event }) => {
-                            return (trigger_event === staticStep.trigger_event)
-                          })
+            .filter(({ trigger_event }) => {
+              return (trigger_event === staticStep.trigger_event)
+            })
 
           const filterByType = (type: string) => group
-                    .filter(({ trigger_type }) => (trigger_type === type))
+            .filter(({ trigger_type }) => (trigger_type === type))
 
           return [
             ...filterByType('before'),

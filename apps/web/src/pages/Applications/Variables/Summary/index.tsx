@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import moment from 'moment'
 
 import { useVariables } from '../../../../app/redux/variables'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Tooltip from '../../../../app/components/core/Tooltip'
-import Button, { ButtonType } from '../../../../components/Button'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
+import Button, { ButtonType } from '../../../../components/Button'
+import CopyToClipboard from '../../../../components/CopyToClipboard'
 
 import { getColor } from '../../../../app/helpers/theme'
 
@@ -77,16 +78,31 @@ const Variables = () => {
     >{value}</Tooltip>
   </>)
 
-  const columns = [
-    { accessor: 'key', Header: 'Key' },
-    { accessor: 'value', Header: 'Value', Cell: (data: any) => setTooltipOfText(data.value) },
+  const columns = useMemo(() => [
+    {
+      accessor: 'key',
+      Header: 'Key',
+      Cell: (data: any) => {
+        return <CopyToClipboard index={`key${data.row.index}`}>{data.value}</CopyToClipboard>
+      }
+    },
+    {
+      accessor: 'value',
+      Header: 'Value',
+      Cell: (data: any) => {
+        if (data.row.original.hidden) {
+          return setTooltipOfText(data.value)
+        }
+        return <CopyToClipboard index={`value${data.row.index}`}>{setTooltipOfText(data.value)}</CopyToClipboard>
+      }
+    },
     {
       accessor: 'created_at',
       Header: 'Create At',
       Cell: (data: any) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
     },
     { accessor: 'actions', Header: '', Cell: (data: any) => actions(data) },
-  ]
+  ], [variables.data])
 
   useEffect(() => {
     if (variables.data) {

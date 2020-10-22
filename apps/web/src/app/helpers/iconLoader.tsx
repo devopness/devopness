@@ -9,7 +9,9 @@ import {
   FaCog,
   FaLockOpen,
   FaLock,
-  FaCubes
+  FaCubes,
+  FaCopy,
+  FaRegCopy,
 } from 'react-icons/fa'
 import {
   MdKeyboardArrowDown,
@@ -85,6 +87,8 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'settings', component: MdSettings },
   { type: 'icon', accessor: 'aws', component: FaAws },
   { type: 'icon', accessor: 'digitalOcean', component: FaDigitalOcean },
+  { type: 'icon', accessor: 'copy', component: FaCopy },
+  { type: 'icon', accessor: 'regCopy', component: FaRegCopy },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
