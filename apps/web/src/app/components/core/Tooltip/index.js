@@ -4,6 +4,8 @@ import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
+import useWindowSize from '../../../hooks/useWindowSize'
+
 import {
   SpanChildren,
   Wrapper
@@ -13,11 +15,13 @@ const useStylesBootstrap = styles => makeStyles(theme => ({ tooltip: styles }))(
 
 const TooltipComponent = ({ children, styles, disabled, simpleText, onlyWithEllipsisPoints, ...restProps }) => {
   const [isOverflowed, setIsOverflow] = useState(false)
+  const [width, height] = useWindowSize()
+
   const textElementRef = useRef()
 
   useEffect(() => {
     setIsOverflow(textElementRef.current.scrollWidth > textElementRef.current.clientWidth)
-  }, [])
+  }, [width, height])
 
   const classes = useStylesBootstrap({ fontSize: '11px', fontFamily: 'Roboto', ...styles })
   const disabledHover = onlyWithEllipsisPoints && !isOverflowed

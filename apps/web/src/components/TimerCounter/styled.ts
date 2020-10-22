@@ -7,8 +7,7 @@ export const Container = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  max-width: 50px;
-  width: 100%;
+  width: 50px;
   height: 25px;
   padding: 0 10px;
   border-radius: 20px;

@@ -182,7 +182,6 @@ const CellWrapper = styled.div`
 const CellValue = styled.div`
   padding-left: ${(props) => props.isFirst && '10px'};
   user-select: all;
-  width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
