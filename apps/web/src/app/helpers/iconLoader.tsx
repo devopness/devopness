@@ -1,6 +1,7 @@
 import React from 'react'
-import { GoKey } from 'react-icons/go'
+import { GoKey, GoGitCommit } from 'react-icons/go'
 import { AiOutlineDeploymentUnit } from 'react-icons/ai'
+import { BiGitBranch } from 'react-icons/bi'
 import {
   FaAws,
   FaDigitalOcean,
@@ -29,6 +30,7 @@ import {
   MdSettings,
   MdSnooze,
   MdTimerOff,
+  MdPersonOutline,
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsFillGearFill } from 'react-icons/bs'
@@ -87,6 +89,9 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'settings', component: MdSettings },
   { type: 'icon', accessor: 'aws', component: FaAws },
   { type: 'icon', accessor: 'digitalOcean', component: FaDigitalOcean },
+  { type: 'icon', accessor: 'branch', component: BiGitBranch },
+  { type: 'icon', accessor: 'commit', component: GoGitCommit },
+  { type: 'icon', accessor: 'user', component: MdPersonOutline },
   { type: 'icon', accessor: 'copy', component: FaCopy },
   { type: 'icon', accessor: 'regCopy', component: FaRegCopy },
 

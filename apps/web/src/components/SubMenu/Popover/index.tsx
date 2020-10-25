@@ -7,7 +7,6 @@ import { MenuProps } from '../../../app/hooks/submenu'
 import { useUI } from '../../../app/redux/ui'
 
 import { useProjects } from '../../../app/redux/projects'
-import { useDeployments } from '../../../app/redux/deployments'
 import { useApplications } from '../../../app/redux/applications'
 import { useEnvironments } from '../../../app/redux/environments'
 import { useCronJobs } from '../../../app/redux/cron-jobs'
@@ -17,7 +16,6 @@ import { useNetwork } from '../../../app/redux/network'
 import { useProviders } from '../../../app/redux/providers'
 import { useServices } from '../../../redux/services'
 
-import DialogAddDeploymentBranch from '../../../app/components/Applications/DialogAddDeployment'
 import DeleteDialog from '../../../app/components/core/DeleteDialog'
 
 import { Container } from './styled'
@@ -41,15 +39,9 @@ const Popover = (props: PopoverProps) => {
 
   const {
     ui,
-    setAppDeployDialog,
     setDeleteDialog
   } = useUI()
   const { openedProject } = useProjects()
-  const {
-    addDeployment,
-    fetchDeploymentsByAppId,
-    appDeployments
-  } = useDeployments()
   const {
     applications,
     openedApplication,
@@ -105,22 +97,6 @@ const Popover = (props: PopoverProps) => {
     deleteServiceById,
     resetServicesData,
   } = useServices()
-
-  const onDeploy = (repository: RepositoryProps) => {
-    const data: SdkModels.DeploymentCreate = {
-      type: SdkModels.DeploymentType.Deploy,
-      branch: repository.branch,
-      hash: repository.commit.hash
-    }
-
-    addDeployment(data, openedApplication.id)
-    fetchDeploymentsByAppId()
-    setAppDeployDialog(false)
-  }
-
-  const closeDeployDialog = () => {
-    setAppDeployDialog(false)
-  }
 
   const handleDelete = () => {
     switch (props.menu?.module) {
@@ -271,20 +247,8 @@ const Popover = (props: PopoverProps) => {
     services.success,
   ])
 
-  useEffect(() => {
-    if (appDeployments.success && appDeployments.loading === false) {
-      navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/deployments/`)
-    }
-  }, [appDeployments.error, appDeployments.success])
-
   return (
     <Container>
-      <DialogAddDeploymentBranch
-        handleClose={closeDeployDialog}
-        modalIsVisible={ui.appDeployDialog}
-        onConfirmClick={onDeploy}
-      />
-
       <DeleteDialog
         label={props.menu?.label}
         handleClose={closeDeleteDialog}

@@ -49,6 +49,11 @@ const ProcessDeploy = (): JSX.Element => {
   } = useDeployments()
   const { getFilteredActionsByResource } = useActions()
 
+  const currentPendingAction = find(
+    getFilteredActionsByResource('deployment'),
+    action => action.resource_id === openedDeployment.data?.id
+  )
+
   const getDeploymentStepLog = (stepOrder: number) => {
     const firstStepLogOfFirstServer = logList.map((log) => {
       const [server] = log.servers
@@ -220,11 +225,6 @@ const ProcessDeploy = (): JSX.Element => {
       }
     }
   }
-
-  const currentPendingAction = find(
-    getFilteredActionsByResource('deployment'),
-    action => action.resource_id === openedDeployment.data?.id
-  )
 
   useEffect(() => {
     handleDeploymentActions()

@@ -1,6 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { useProjects } from 'app/redux/projects'
-import { useNotificationWithEffect } from 'app/hooks/notification'
 import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
@@ -17,7 +16,6 @@ export {
 export const useDeployments = () => {
   const state = useSelector(state => state.deployments) // select duck from store
   const { openedProject } = useProjects()
-  const { projectDeployments } = state
 
   const getParameter = (entryPoint) => {
     const href = window.location.href
@@ -45,8 +43,6 @@ export const useDeployments = () => {
     selectDeployment: deploymentId => dispatch(actionCreators.selectDeployment(deploymentId)),
     fetchDeploymentStepLog: (deploymentId, deploymentStepOrder) => dispatch(actionCreators.fetchDeploymentStepLog({ deploymentId, deploymentStepOrder })),
   }
-
-  useNotificationWithEffect(() => actions.resetDeploymentsError(), projectDeployments.error)
 
   return {
     ...state,

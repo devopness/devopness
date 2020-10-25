@@ -3,13 +3,11 @@ import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useApplications } from '../../../app/redux/applications'
-import { useDeployments } from '../../../app/redux/deployments'
 import { useRepositories } from '../../../app/redux/repositories'
 import { useProviders } from '../../../app/redux/providers'
 
 import empty_applications from 'assets/images/applications_module.svg'
 
-import DialogAddDeploymentBranch from '../../../app/components/Applications/DialogAddDeployment'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
 import Tooltip from '../../../app/components/core/Tooltip'
@@ -32,26 +30,14 @@ interface Application {
 const ApplicationSummary = () => {
   const [loadData, setLoadData] = useState(true)
   const [tableData, setTableData] = useState<Application[]>([])
-  const [deployDialogOpen, setDeployDialog] = useState(false)
 
   const { resetOpenedRepository } = useRepositories()
   const { openedProvider } = useProviders()
   const {
-    addDeployment,
-    fetchDeploymentsByAppId,
-    resetAppDeployments,
-    appDeployments
-  } = useDeployments()
-  const {
     applications,
     openedApplication,
     fetchApplications,
-    selectApplication,
   } = useApplications()
-
-  const handleCloseDeployDialog = () => {
-    setDeployDialog(false)
-  }
 
   const handleSortApplicationList = (unorderedApplicationList: SdkModels.Application[], order?: 'asc' | 'desc') => {
     const sortApplicationListAscending = unorderedApplicationList
@@ -105,14 +91,6 @@ const ApplicationSummary = () => {
       }
     />
   )
-
-  const onDeploy = ({ branch, commit }: Record<string, any>) => {
-    const data = { type: 'deploy', hash: commit.hash, branch }
-
-    addDeployment(data, openedApplication.id)
-    fetchDeploymentsByAppId()
-    navigate(`${openedApplication.id}/`)
-  }
 
   const columns = [
     {
@@ -213,10 +191,6 @@ const ApplicationSummary = () => {
   }
 
   useEffect(() => {
-    resetAppDeployments()
-  }, [appDeployments])
-
-  useEffect(() => {
     resetOpenedRepository()
   }, [openedProvider])
 
@@ -234,12 +208,6 @@ const ApplicationSummary = () => {
 
   return (
     <>
-      <DialogAddDeploymentBranch
-        handleClose={handleCloseDeployDialog}
-        modalIsVisible={deployDialogOpen}
-        onConfirmClick={onDeploy}
-      />
-
       <ListTable
         columns={columns}
         data={tableData}
