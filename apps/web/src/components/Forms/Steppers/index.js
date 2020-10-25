@@ -132,7 +132,7 @@ const StepForm = ({
     const numberSteps = steppersData.length
     const isLastStep = ((steps + 1) === numberSteps || numberSteps === 1)
 
-    const confirmButton = <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm} loading={submitting} >Confirm</Button>
+    const confirmButton = <Button key='confirm' alingEnd type='submit' disabled={disabledConfirm || submitting} loading={submitting} >Confirm</Button>
     const waitingButton = <Button key='waiting' alingEnd type='button' disabled loading >Waiting</Button>
 
     const waitingOrConfirmButton = waitingMode ? waitingButton : confirmButton

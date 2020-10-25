@@ -539,9 +539,9 @@ export const useSubmenu = () => {
             onClick: () => navigate(`${location}deployments/`),
           },
           {
+            type: SubMenuButtonType.Link,
             label: 'DEPLOY',
-            type: SubMenuButtonType.Dialog,
-            onClick: () => setAppDeployDialog(true)
+            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
           },
         ],
         module: 'applications',
@@ -554,11 +554,19 @@ export const useSubmenu = () => {
         titles: ['View all'],
         buttons: [
           {
-            label: 'Deploy',
-            type: SubMenuButtonType.Dialog,
-            onClick: () => setAppDeployDialog(true),
+            type: SubMenuButtonType.Link,
+            buttonType: ButtonType.OutlinedSecondary,
+            label: 'DEPLOY',
+            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
           }
         ]
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/deploy/$',
+      menu: {
+        titles: ['Setup'],
+        buttons: []
       }
     },
     {
@@ -572,11 +580,19 @@ export const useSubmenu = () => {
       regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/$',
       menu: {
         titles: ['View all'],
-        buttons: [{
-          type: SubMenuButtonType.Link,
-          label: 'ADD STEP',
-          onClick: () => navigate('add/')
-        }]
+        buttons: [
+          {
+            type: SubMenuButtonType.Link,
+            label: 'DEPLOY',
+            buttonType: ButtonType.OutlinedSecondary,
+            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+          },
+          {
+            type: SubMenuButtonType.Link,
+            label: 'ADD STEP',
+            onClick: () => navigate('add/')
+          }
+        ]
       }
     },
     {
@@ -590,11 +606,19 @@ export const useSubmenu = () => {
       regex: '/projects/[0-9]+/applications/[0-9]+/variables/$',
       menu: {
         titles: ['View all'],
-        buttons: [{
-          label: 'ADD VARIABLES',
-          type: SubMenuButtonType.Link,
-          onClick: () => navigate(`${location}add/`)
-        }]
+        buttons: [
+          {
+            type: SubMenuButtonType.Link,
+            label: 'DEPLOY',
+            buttonType: ButtonType.OutlinedSecondary,
+            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+          },
+          {
+            label: 'ADD VARIABLES',
+            type: SubMenuButtonType.Link,
+            onClick: () => navigate(`${location}add/`)
+          }
+        ]
       }
     },
     {
@@ -608,7 +632,14 @@ export const useSubmenu = () => {
       regex: '/projects/[0-9]+/applications/[0-9]+/ssl/$',
       menu: {
         titles: ['Setup'],
-        buttons: []
+        buttons: [
+          {
+            type: SubMenuButtonType.Link,
+            label: 'DEPLOY',
+            buttonType: ButtonType.OutlinedSecondary,
+            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+          }
+        ]
       }
     },
     {
@@ -622,7 +653,14 @@ export const useSubmenu = () => {
       regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+/$',
       menu: {
         titles: ['Deployment details'],
-        buttons: []
+        buttons: [
+          {
+            type: SubMenuButtonType.Link,
+            label: 'DEPLOY',
+            buttonType: ButtonType.OutlinedSecondary,
+            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+          }
+        ]
       }
     },
     {

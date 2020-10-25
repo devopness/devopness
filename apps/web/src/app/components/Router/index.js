@@ -38,6 +38,7 @@ import NetworkRules from '../../../pages/NetworkRules'
 import SourceProviders from '../../../pages/Profile/SourceProviders'
 import Applications from '../../../pages/Applications'
 import Deployments from '../../../pages/Applications/Deployments'
+import Deploy from '../../../pages/Applications/Deploy'
 import Variables from '../../../pages/Applications/Variables'
 import SSL from '../../../pages/Applications/SSL'
 import Pipeline from '../../../pages/Applications/Pipeline'
@@ -217,6 +218,11 @@ const Router = () => {
                         <ProjectsWrapper path='/' components={Applications.Details} />
                         <ApplicationWrapper path='deploy-settings' components={AppDeployments.Edit} />
                         <ApplicationWrapper path='edit' components={ApplicationsOldRemove.Edit} />
+
+                        <BaseWrapper path='deploy'>
+                          <Page404 default />
+                          <ApplicationWrapper path='/' components={Deploy.New} />
+                        </BaseWrapper>
 
                         <BaseWrapper path='deployments'>
                           <Page404 default />

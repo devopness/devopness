@@ -15,7 +15,6 @@ export const useUI = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    setAppDeployDialog: bool => dispatch(actionCreators.setAppDeployDialog(bool)),
     setDeleteDialog: bool => dispatch(actionCreators.setDeleteDialog(bool))
   }
 

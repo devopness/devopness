@@ -45,6 +45,10 @@ export default (state = initialState, action) => {
           ...state.projectDeployments,
           senderPath: window.location.href,
           loading: true,
+        },
+        appDeployments: {
+          ...state.appDeployments,
+          loading: true,
         }
       }
 
@@ -95,6 +99,11 @@ export default (state = initialState, action) => {
             ...state.projectDeployments,
             error: action.payload,
             loading: false,
+          },
+          appDeployments: {
+            ...state.appDeployments,
+            error: action.payload,
+            loading: false,
           }
         }
       }
@@ -138,6 +147,7 @@ export default (state = initialState, action) => {
         ...state,
         appDeployments: {
           ...state.appDeployments,
+          data: action.payload,
           success: 'Deployment process initialized',
           loading: false,
         }
