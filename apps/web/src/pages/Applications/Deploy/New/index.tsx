@@ -39,13 +39,15 @@ const DeployForm = () => {
   useFormError(error, useFormMethods.setError, resetDeploymentsError, false)
 
   const onSubmit = (formData: DeployFormProps): void => {
-    const createData: SdkModels.DeploymentCreate = {
-      type: SdkModels.DeploymentType.Deploy,
-      branch: formData.branch?.value.name,
-      hash: formData.branch?.value.commit?.hash
-    }
+    if (formData.branch?.value?.name) {
+      const createData: SdkModels.DeploymentCreate = {
+        type: SdkModels.DeploymentType.Deploy,
+        branch: formData.branch.value.name,
+        hash: formData.branch?.value.commit?.hash
+      }
 
-    addDeployment(createData, openedApplication.id)
+      addDeployment(createData, openedApplication.id)
+    }
     setSubmitting(true)
   }
 

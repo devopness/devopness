@@ -222,7 +222,7 @@ const breadCrumbs = () => {
                   }
                   if (location.pathname.match('/applications/[0-9]*/edit')) {
                     breadCrumbsList.push({
-                      label: 'General Settings',
+                      label: 'Edit',
                       link: '',
                     })
                   }

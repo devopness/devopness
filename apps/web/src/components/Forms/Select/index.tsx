@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo, useCallback, useMemo } from 'react'
 import { components } from 'react-select'
 
 import iconLoader from '../../../app/helpers/iconLoader'
@@ -34,58 +34,14 @@ interface SelectProps {
   inputref?: React.RefObject<HTMLInputElement> | any;
   error?: Record<string, any>;
   defaultValue?: string;
-  restProps?: any;
   isDisabled?: boolean;
+  publicStyle?: {
+    fontStyleValue?: string;
+    fontStylePlaceholder?: string;
+  };
 }
 
-const LoadingMessage = () => (
-  <Wrapper>
-    <BoxLoader>
-      <Loader
-        variant='circleBubble'
-        color={getColor('primary')}
-        size={5}
-        text=''
-      />
-    </BoxLoader>
-  </Wrapper>
-)
-
-const NoOptionsMessage = () => (
-  <Wrapper>
-    <NoOption>No Options...</NoOption>
-  </Wrapper>
-)
-
-const DropdownIndicator = (props: any) => (
-  <components.DropdownIndicator {...props}>
-    {iconLoader('sortIcon')}
-  </components.DropdownIndicator>
-)
-
-const Option = (props: any) => (
-  <components.Option {...props}>
-    <OptionValue>
-      {props.data?.icon && <Icon>{iconLoader(props.data.icon, 18)}</Icon>}
-      <OptionLabel>{props.data.label}</OptionLabel>
-    </OptionValue>
-  </components.Option>
-)
-
-const SingleValue = (props: any) => (
-  <OptionSelected>
-    {props.data?.icon && <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>}
-    <OptionSelectedLabel>{props.data.label}</OptionSelectedLabel>
-  </OptionSelected>
-)
-
-const Select = ({
-  className,
-  error,
-  options,
-  placeholder,
-  ...restProps
-}: SelectProps) => {
+const Select = (props: SelectProps) => {
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -100,10 +56,11 @@ const Select = ({
     }),
     placeholder: (provided: any) => ({
       ...provided,
-      color: error ? '#9198A5' : '#ABB4C5',
+      color: props?.error ? '#9198A5' : '#ABB4C5',
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
+      fontStyle: props?.publicStyle?.fontStylePlaceholder
     })
   }
 
@@ -115,6 +72,47 @@ const Select = ({
       primary: '#786efdcc',
     },
   })
+
+  const LoadingMessage = useCallback(() => (
+    <Wrapper>
+      <BoxLoader>
+        <Loader
+          variant='circleBubble'
+          color={getColor('primary')}
+          size={5}
+          text=''
+        />
+      </BoxLoader>
+    </Wrapper>
+  ), [])
+
+  const NoOptionsMessage = useCallback(() => (
+    <Wrapper>
+      <NoOption>No Options...</NoOption>
+    </Wrapper>
+  ), [])
+
+  const DropdownIndicator = useCallback((props: any) => (
+    <components.DropdownIndicator {...props}>
+      {iconLoader('sortIcon')}
+    </components.DropdownIndicator>
+  ), [])
+
+  const Option = useCallback((props: any) => (
+    <components.Option {...props}>
+      <OptionValue>
+        {props.data?.icon && <Icon>{iconLoader(props.data.icon, 18)}</Icon>}
+        <OptionLabel>{props.data.label}</OptionLabel>
+      </OptionValue>
+    </components.Option>
+  ), [])
+
+  const SingleValue = useCallback((props: any) => (
+    <OptionSelected>
+      {props.data?.icon && <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>}
+      <OptionSelectedLabel>{props.data.label}</OptionSelectedLabel>
+    </OptionSelected>
+  ), [])
 
   const componentConfiguration = {
     Option,
@@ -129,19 +127,22 @@ const Select = ({
     <Container>
       <ReactSelect
         classNamePrefix='devopness'
-        className={className}
+        className={props?.className}
         styles={customStyles}
         theme={customTheme}
-        options={options}
-        placeholder={placeholder}
+        options={props?.options}
+        placeholder={props?.placeholder}
         components={componentConfiguration}
-        hasError={Boolean(error)}
-        {...restProps}
+        hasError={Boolean(props?.error)}
+        {...props}
       />
 
-      {Boolean(error) && <ErrorMessageComponent error={error} name={restProps.name} />}
+      {
+        Boolean(props?.error) &&
+        <ErrorMessageComponent error={props?.error} name={props?.name} />
+      }
     </Container>
   )
 }
 
-export default Select
+export default memo(Select)

@@ -500,10 +500,25 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/applications/[0-9]+/edit/$',
+      menu: {
+        titles: ['Setup'],
+        buttons: []
+      }
+    },
+    {
       regex: '/projects/[0-9]+/applications/[0-9]+/$',
       menu: {
         titles: ['View details'],
         buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'edit',
+            label: 'EDIT',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Link,
+            onClick: () => navigate(`${location}edit/`),
+          },
           {
             color: getColor('gray50'),
             label: 'SETTINGS',
@@ -640,13 +655,6 @@ export const useSubmenu = () => {
             onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
           }
         ]
-      }
-    },
-    {
-      regex: '/projects/[0-9]+/applications/[0-9]+/edit/$',
-      menu: {
-        titles: ['Application Settings'],
-        buttons: []
       }
     },
     {

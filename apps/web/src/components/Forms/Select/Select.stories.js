@@ -11,6 +11,10 @@ export const Default = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
+      publicStyle={{
+        fontStyleValue: text('value font style', 'normal'),
+        fontStylePlaceholder: text('Placeholder font style', 'normal')
+      }}
       isDisabled={boolean('Disabled', false)}
       options={[
         { value: 'GitHub', label: 'GitHub' },

@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap } from 'rxjs/operators'
+import { mergeMap, map } from 'rxjs/operators'
 
 import { applications, staticData } from '../../../services/devopness'
 
@@ -75,9 +75,10 @@ export const addApplication = action$ => action$.pipe(
 
 export const updateApplication = action$ => action$.pipe(
   ofType(UPDATE_APPLICATION),
-  mergeMap(action =>
+  map(action => action.payload),
+  mergeMap(application =>
     applications.updateApplication(
-      action.payload.application,
+      application,
       updateApplicationDone,
       updateApplicationError,
     )),
