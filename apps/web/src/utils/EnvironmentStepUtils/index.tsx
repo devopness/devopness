@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../app/redux/projects'
 import { useEnvironments } from '../../app/redux/environments'
@@ -19,22 +19,23 @@ import { getColor } from '../../app/helpers/theme'
 
 import { Grid, ErrorMessage } from './styled'
 
-type EnvironmentStepProps = {
+interface EnvironmentStepProps {
   useFormContext: any;
   headerTitle: string;
   headerSubTitle: string;
   skeletonImage: any;
   disabledTable: boolean;
+  disableSelect?: boolean;
 }
 
-type EnvironmentProps = {
+interface EnvironmentProps {
   label?: string;
   value?: number;
   environment?: any;
   servers?: Array<number>;
 }
 
-type EnvironmentTableDataProps = {
+interface EnvironmentServersProps {
   id: number;
   name: {
     value: string;
@@ -45,7 +46,7 @@ type EnvironmentTableDataProps = {
 const EnvironmentStep = (props: EnvironmentStepProps) => {
   const [selectEnvironments, setSelectEnvironments] = useState<EnvironmentProps[]>([])
   const [environment, setEnvironment] = useState<EnvironmentProps | null>(null)
-  const [tableData, setTableData] = useState<EnvironmentTableDataProps[]>([])
+  const [tableData, setTableData] = useState<EnvironmentServersProps[]>([])
   const [allChecked, setAllChecked] = useState<boolean>(false)
   const [loadingTable, setLoadingTable] = useState<boolean>(false)
 
@@ -54,16 +55,14 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     control,
     errors,
     clearErrors,
-    watch
-  } = props.useFormContext()
+    watch,
+  } = useFormContext()
 
   const { openedProject } = useProjects()
-
   const {
     fetchEnvironmentsByProjectId,
-    fetchEnvironmentsById,
-    openedEnvironment,
-    environments
+    environments,
+    resetEnvironmentData
   } = useEnvironments()
 
   const watchSelectEnvironment = watch('environment')
@@ -78,127 +77,132 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     {value}
   </Tooltip>)
 
-  const handleChangeOption = (option: EnvironmentProps) => {
-    setAllChecked(false)
-    setEnvironment(null)
-
-    setEnvironment(option)
-    fetchEnvironmentsById(option.value)
-    setLoadingTable(true)
-
-    clearErrors(['servers'])
-  }
-
-  const handleTableRows = (listData: any, environmentSelected: EnvironmentProps): void => {
-    const {
-      allServersOfProject,
-      openedEnvironmentData,
-      allEnvironmentsOfProject
-    } = listData
-
-    const foundEnvironment = allEnvironmentsOfProject
-      .find((environment: SdkModels.Environment) => {
-        return environment.id === environmentSelected.value
-      })
-
-    if (allServersOfProject && openedEnvironmentData && allEnvironmentsOfProject) {
-      const servers = foundEnvironment.servers.map((server: SdkModels.Server) => {
+  const handleProjectEnvironments = useCallback(() => {
+    const selectEnvironment: EnvironmentProps[] = openedProject.environments
+      .map((environment: SdkModels.Environment) => {
         return {
-          id: server.id,
-          name: {
-            value: server.hostname,
-            icon: 'server'
-          }
+          label: environment.name,
+          value: environment.id,
+          servers: []
         }
       })
 
-      setTableData(servers)
-      setLoadingTable(false)
-    }
-  }
+    setSelectEnvironments(selectEnvironment)
+  }, [openedProject.environments])
 
-  const handleListCheckedServers = (checkedIdServers?: Array<number>): void => {
+  const handleEnvironmentSelected = useCallback((environmentSelected: EnvironmentProps): void => {
+    setEnvironment(environmentSelected)
+    setLoadingTable(true)
+
+    errors?.servers && clearErrors(['servers'])
+  }, [errors?.servers])
+
+  const handleServersSelected = (serversId?: Array<number>): void => {
     const newEnvironment: EnvironmentProps = {
       ...environment,
-      servers: checkedIdServers
+      servers: serversId
     }
 
     setEnvironment(newEnvironment)
     setValue('environment', newEnvironment)
   }
 
-  const handleCheckbox = (checkedServerId: number, stroke: boolean): number[] => {
-    clearErrors(['servers'])
+  const handleEnvironmentServersTable = useCallback((environments: SdkModels.Environment[], environmentSelected: EnvironmentProps): void => {
+    if (environments) {
+      const environmentWithLinkedServers = environments
+        .find((environment: SdkModels.Environment) => {
+          return environment.id === environmentSelected.value
+        })
 
-    const listCheckedServerId = (() => {
-      if (checkedServerId !== 0 && environment?.servers) {
-        const isChecked: boolean = environment.servers.includes(checkedServerId)
-        const environmentListServersId: number[] = environment.servers
+      if (environmentWithLinkedServers?.servers) {
+        const environmentServers = environmentWithLinkedServers.servers.map((server: SdkModels.Server) => {
+          return {
+            id: server.id,
+            name: {
+              value: server.hostname,
+              icon: 'server'
+            }
+          }
+        })
 
-        return isChecked
-          ? environmentListServersId.filter(serverId => serverId !== checkedServerId)
-          : [...environmentListServersId, checkedServerId]
+        setTableData(environmentServers)
+
+        const allCheckedServers: boolean = environment?.servers?.length === environmentServers.length
+        setAllChecked(allCheckedServers)
+      }
+
+      setLoadingTable(false)
+    }
+  }, [environment?.servers, environments])
+
+  const handleSelectCheckbox = useCallback((serverIdSelected: number, stroke: boolean): number[] => {
+    errors?.servers && clearErrors(['servers'])
+
+    const serversIdSelected: number[] = (() => {
+      if (serverIdSelected !== 0 && environment?.servers) {
+        const isSelected: boolean = environment.servers.includes(serverIdSelected)
+        const environmentServersId: number[] = environment.servers
+
+        return isSelected
+          ? environmentServersId.filter(serverId => serverId !== serverIdSelected)
+          : [...environmentServersId, serverIdSelected]
       }
       return []
     })()
 
     if (stroke) {
-      const allTableServersId: number[] = tableData.map(row => row.id)
+      const allTableServersId: number[] = tableData.map((environmentServer: EnvironmentServersProps) => {
+        return environmentServer.id
+      })
       const listServersId: number[] = !allChecked ? allTableServersId : []
 
-      handleListCheckedServers(listServersId)
-      setAllChecked(!allChecked)
+      handleServersSelected(listServersId)
+      setAllChecked(allChecked => (!allChecked))
     } else {
-      const isAllChecked = listCheckedServerId.length === tableData.length
+      const isAllSelected: boolean = serversIdSelected.length === tableData.length
 
-      handleListCheckedServers(listCheckedServerId)
-      setAllChecked(isAllChecked)
+      handleServersSelected(serversIdSelected)
+      setAllChecked(isAllSelected)
     }
 
-    return listCheckedServerId
-  }
+    return serversIdSelected
+  }, [
+    tableData,
+    allChecked,
+    environment?.servers,
+    errors?.servers,
+  ])
 
-  const noServerCheckedError = (errors: Record<string, any>) => {
+  const noServerCheckedError = useCallback((errors: Record<string, any>) => {
     if (errors?.servers && tableData.length) {
       return <ErrorMessage className={''} error={errors?.servers} name='servers' />
     }
-  }
+  }, [errors?.servers, tableData])
 
   useEffect(() => {
     if (watchSelectEnvironment) {
-      handleChangeOption(watchSelectEnvironment)
+      handleEnvironmentSelected(watchSelectEnvironment)
     }
   }, [watchSelectEnvironment])
 
   useEffect(() => {
-    if (openedEnvironment.data && environment) {
-      const projectData = {
-        allServersOfProject: openedProject.servers,
-        openedEnvironmentData: openedEnvironment.data,
-        allEnvironmentsOfProject: environments.data
-      }
-
-      handleTableRows(projectData, environment)
+    if (openedProject?.environments) {
+      handleProjectEnvironments()
     }
-  }, [openedEnvironment.data, environment])
+  }, [openedProject?.environments])
 
   useEffect(() => {
-    if (openedProject.environments) {
-      const selectEnvironment: EnvironmentProps[] = openedProject.environments
-        .map((environment: SdkModels.Environment) => {
-          return {
-            label: environment.name,
-            value: environment.id,
-            servers: []
-          }
-        })
-
-      setSelectEnvironments(selectEnvironment)
+    if (environments.data && environment) {
+      handleEnvironmentServersTable(environments.data, environment)
     }
-  }, [openedProject.environments])
+  }, [environments, environment])
 
   useEffect(() => {
     fetchEnvironmentsByProjectId()
+
+    return () => {
+      resetEnvironmentData()
+    }
   }, [])
 
   const columns = [
@@ -217,7 +221,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
         <Grid key={'gridHeader'} header>
           <MaterialCheckbox
             id='header'
-            onClick={() => handleCheckbox(0, true)}
+            onClick={() => handleSelectCheckbox(0, true)}
             isChecked={allChecked}
             error={errors?.servers}
             disabled={!tableData.length}
@@ -229,9 +233,9 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       Cell: (data: any) => (
         <Grid key={data.row.index}>
           <MaterialCheckbox
-            id={data.row.original.id}
-            onClick={() => handleCheckbox(data.row.original.id, false)}
-            isChecked={environment?.servers?.includes(data.row.original.id) || false}
+            id={`server${data.row.original.id}`}
+            onClick={() => handleSelectCheckbox(data.row.original.id, false)}
+            isChecked={environment?.servers?.includes(data.row.original.id) || allChecked}
             error={errors?.servers}
             disabled={!tableData.length}
             size='medium'
@@ -258,6 +262,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       error={errors?.environment}
       rules={{ required: true }}
       control={control}
+      isDisabled={props?.disableSelect}
       blurInputOnSelect
     />
 

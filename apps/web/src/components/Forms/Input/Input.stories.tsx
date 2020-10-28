@@ -15,6 +15,9 @@ export const Default = () => (
       name='name'
       type='text'
       placeholder={text('Placeholder', 'www.devopness.com')}
+      publicStyle={{
+        fontStylePlaceholder: text('Placeholder font style', 'normal')
+      }}
     />
   </Container>
 )

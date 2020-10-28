@@ -1,4 +1,4 @@
-import React, { InputHTMLAttributes } from 'react'
+import React, { memo, InputHTMLAttributes } from 'react'
 
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
 import {
@@ -9,9 +9,13 @@ import {
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   type: string;
   removeArrows?: boolean;
-  disabled: boolean;
+  disabled?: boolean;
   error?: object | null;
   inputref?: any;
+  publicStyle?: {
+    fontStyleValue?: string;
+    fontStylePlaceholder?: string;
+  };
 }
 
 const Input = (props: InputProps) => {
@@ -22,13 +26,12 @@ const Input = (props: InputProps) => {
         hasError={Boolean(props.error)}
         {...props}
       />
-      {Boolean(props.error) && <ErrorMessageComponent error={props.error} name={props.name} />}
+      {
+        Boolean(props.error) &&
+        <ErrorMessageComponent error={props.error} name={props.name} />
+      }
     </Container>
   )
 }
 
-Input.defaultProps = {
-  disabled: false
-}
-
-export default Input
+export default memo(Input)

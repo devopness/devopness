@@ -53,7 +53,6 @@ const setApplicationsFormFrameworkOptions = (frameworks) => {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.ADD_APPLICATION:
-    case actions.UPDATE_APPLICATION:
     case actions.FETCH_APPLICATIONS:
     case actions.DELETE_APPLICATION:
       return {
@@ -112,7 +111,6 @@ export default (state = initialState, action) => {
       }
 
     case actions.ADD_APPLICATION_ERROR:
-    case actions.UPDATE_APPLICATION_ERROR:
     case actions.FETCH_APPLICATIONS_ERROR:
     case actions.DELETE_APPLICATION_ERROR:
       return {
@@ -177,15 +175,35 @@ export default (state = initialState, action) => {
         openedApplication: action?.payload
       }
 
+    case actions.UPDATE_APPLICATION:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: true,
+        }
+      }
+
     case actions.UPDATE_APPLICATION_DONE:
       return {
         ...state,
         applications: {
           ...state.applications,
           loading: false,
-          success: `Application's general settings updated`,
+          success: 'Application changes was saved! Deploy it to apply the changes online!',
         },
       }
+
+    case actions.UPDATE_APPLICATION_ERROR:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: false,
+          error: action.payload
+        },
+      }
+
     case actions.RESET_APPLICATIONS_ERROR:
       return {
         ...state,

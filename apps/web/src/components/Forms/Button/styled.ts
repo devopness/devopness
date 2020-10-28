@@ -119,6 +119,7 @@ export const BaseButton = styled.button<StyledProps>`
   &:disabled {
     opacity: 0.5;
     cursor: initial;
+    cursor: not-allowed;
   }
 `
 

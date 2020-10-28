@@ -4,10 +4,14 @@ import { getColor, getFont } from '../../../app/helpers/theme'
 import { removeBlueMark } from '../../../app/helpers/styles'
 
 interface PropsStyled {
-  disabled: boolean;
-  hasError: boolean;
+  disabled?: boolean;
+  hasError?: boolean;
   type: string;
   removeArrows?: boolean
+  publicStyle?: {
+    fontStyleValue?: string;
+    fontStylePlaceholder?: string;
+  };
 }
 
 export const Container = styled.div`
@@ -48,6 +52,7 @@ export const InputText = styled.input<PropsStyled>`
   height: 34px;
   pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
   opacity: ${({ disabled }) => (disabled ? '0.5' : '1')};
+  font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
 
   &:hover, &:focus {
     border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
@@ -56,6 +61,7 @@ export const InputText = styled.input<PropsStyled>`
   &::placeholder {
     font-size: 13px;
     color: ${({ hasError }) => getColor(hasError ? 'gray50' : 'gray')};
+    font-style: ${(props) => props.publicStyle?.fontStylePlaceholder || 'normal'};
   }
   ${(props) => {
     if (props?.type === 'number') {

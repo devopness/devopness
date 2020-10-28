@@ -69,8 +69,8 @@ const Services = () => {
   }
 
   const handleStatusContent = (service: SdkModels.Service) => {
-    if (service.status) {
-      const serviceStatus = service.status
+    if (service.last_action?.status) {
+      const serviceStatus = service.last_action?.status
       const statusColor = handlegetStatusColor(serviceStatus)
       const icon = iconLoader(statusColor?.icon, 13)
 

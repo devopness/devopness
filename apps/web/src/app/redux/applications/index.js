@@ -26,7 +26,7 @@ export const useApplications = () => {
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     addApplication: application => dispatch(actionCreators.addApplication({ application, projectId })),
-    updateApplication: application => dispatch(actionCreators.updateApplication({ application, projectId: projectId })),
+    updateApplication: application => dispatch(actionCreators.updateApplication(application)),
     setApplications: data => dispatch(actionCreators.setApplications({ data, projectId: projectId })),
     fetchApplications: () => dispatch(actionCreators.fetchApplications({ projectId: projectId })),
     fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),

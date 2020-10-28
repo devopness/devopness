@@ -1,15 +1,17 @@
 import styled, { css } from 'styled-components'
-import Select from 'react-select'
+import Select, { OptionsType } from 'react-select'
 
-import {
-  getColor,
-  getFont,
-  getPropsColor
-} from '../../../app/helpers/theme'
+import { getColor, getFont } from '../../../app/helpers/theme'
 import { removeBlueMark } from '../../../app/helpers/styles'
 
 interface PropsStyled {
-  optionSelected?: boolean
+  optionSelected?: boolean;
+  isDisabled?: boolean;
+  hasError?: boolean;
+  publicStyle?: {
+    fontStyleValue?: string;
+    fontStylePlaceholder?: string;
+  };
 }
 
 const ellipsisStyle = css`
@@ -21,7 +23,7 @@ const ellipsisStyle = css`
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
-  opacity: ${({ isDisabled }) => isDisabled ? '0.5' : '1'};
+  opacity: ${(props: PropsStyled) => props.isDisabled ? '0.5' : '1'};
 
   .devopness__control, > div {
     min-height: 34px;
@@ -31,11 +33,12 @@ export const ReactSelect = styled(Select)`
     cursor: pointer;
     font-size: 13px;
     color: ${getColor('primary')};
-    background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
-    border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
+    background: ${(props: PropsStyled) => getColor(props?.hasError ? 'lightError' : 'grayBackground')};
+    border: 1px solid ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
+    font-style: ${(props: PropsStyled) => props.publicStyle?.fontStyleValue || 'normal'};
 
     &--is-focused,&:hover {
-      border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
+      border-color: ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'primary')};
       box-shadow: none;
     }
   }
@@ -72,7 +75,7 @@ export const ReactSelect = styled(Select)`
     padding: 0;
     margin: 0;
     margin-top: -2px;
-    border-color: ${({ hasError }) => getColor(!hasError ? 'primary' : 'error')};
+    border-color: ${(props: PropsStyled) => getColor(!props?.hasError ? 'primary' : 'error')};
     border-top: none;
     box-shadow: none;
   }
@@ -119,8 +122,8 @@ export const OptionValue = styled.div`
 export const Icon = styled.span<PropsStyled>`
   font-size: 20px;
   line-height: 0;
-  margin-left: ${({ optionSelected }) => !optionSelected && '6px'};
-  margin-right: ${({ optionSelected }) => optionSelected && '6px'};
+  margin-left: ${(props: PropsStyled) => !props?.optionSelected && '6px'};
+  margin-right: ${(props: PropsStyled) => props?.optionSelected && '6px'};
 `
 
 export const OptionLabel = styled.span`
