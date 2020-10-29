@@ -649,12 +649,33 @@ export const useSubmenu = () => {
         titles: ['Setup'],
         buttons: [
           {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'Remove',
+            disabled: openedApplication?.ssl_certificates?.length === 0,
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
+            onClick: () => setDeleteDialog(true),
+            title: openedApplication?.ssl_certificates?.length === 0
+              ? 'There’s  no SSL certificate to remove'
+              : undefined
+          },
+          {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
             onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
           }
-        ]
+        ],
+        module: 'ssl_certificates',
+        label: 'You are about to delete this SSL certificate'
+      }
+    },
+    {
+      regex: '/projects/[0-9]+/applications/[0-9]+/edit/$',
+      menu: {
+        titles: ['Application Settings'],
+        buttons: []
       }
     },
     {

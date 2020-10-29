@@ -10,9 +10,12 @@ import {
   // Actions
   addSSLDone,
   addSSLError,
+  deleteSSLDone,
+  deleteSSLError,
 
   // Types
   ADD_SSL,
+  DELETE_SSL
 } from './constants'
 
 export const addSSL = (action$: ActionsObservable<Actions>) => action$.pipe(
@@ -25,6 +28,17 @@ export const addSSL = (action$: ActionsObservable<Actions>) => action$.pipe(
   )),
 )
 
+export const deleteSSL = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(DELETE_SSL),
+  mergeMap<ActionProps, any>(action =>
+    ssl.deleteSSL(
+      action.payload.sslCertificateId,
+      () => deleteSSLDone(action.payload),
+      deleteSSLError,
+    )),
+)
+
 export default combineEpics(
-  addSSL
+  addSSL,
+  deleteSSL
 )

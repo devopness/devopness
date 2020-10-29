@@ -62,6 +62,32 @@ export default (state = initialState, action: ActionProps): InitialState => {
           loading: false
         }
       }
+    case actions.DELETE_SSL:
+      return {
+        ...state,
+        ssl: {
+          ...state.ssl,
+          loading: true
+        }
+      }
+    case actions.DELETE_SSL_DONE:
+      return {
+        ...state,
+        ssl: {
+          data: action.payload,
+          success: 'SSL certificate successfully deleted',
+          loading: false
+        }
+      }
+    case actions.DELETE_SSL_ERROR:
+      return {
+        ...state,
+        ssl: {
+          ...state.ssl,
+          error: action.payload,
+          loading: false
+        }
+      }
     case actions.RESET_SSL_ERROR:
       return {
         ssl: {
@@ -77,6 +103,18 @@ export default (state = initialState, action: ActionProps): InitialState => {
         ssl: {
           ...state.ssl,
           success: null,
+        },
+        openedSSL: {
+          ...state.openedSSL
+        }
+      }
+    case actions.RESET_SSL_DATA:
+      return {
+        ssl: {
+          data: null,
+          error: null,
+          success: null,
+          loading: true,
         },
         openedSSL: {
           ...state.openedSSL

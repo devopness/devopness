@@ -15,6 +15,7 @@ import { useDaemons } from '../../../app/redux/daemons'
 import { useNetwork } from '../../../app/redux/network'
 import { useProviders } from '../../../app/redux/providers'
 import { useServices } from '../../../redux/services'
+import { useSSL } from '../../../app/redux/ssl'
 
 import DeleteDialog from '../../../app/components/core/DeleteDialog'
 
@@ -97,6 +98,12 @@ const Popover = (props: PopoverProps) => {
     deleteServiceById,
     resetServicesData,
   } = useServices()
+  const {
+    deleteSSL,
+    ssl,
+    openedSSL,
+    resetSSLData
+  } = useSSL()
 
   const handleDelete = () => {
     switch (props.menu?.module) {
@@ -123,6 +130,10 @@ const Popover = (props: PopoverProps) => {
         break
       case 'services':
         deleteServiceById(moduleData?.id)
+        break
+      case 'ssl_certificates':
+        deleteSSL(moduleData?.ssl_certificates?.[0].id)
+        break
     }
 
     setDeleteDialog(false)
@@ -227,6 +238,12 @@ const Popover = (props: PopoverProps) => {
           navigate(`/projects/${openedProject?.id}/services/`)
         }
         break
+      case 'ssl_certificates':
+        if (services.success) {
+          resetSSLData()
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/ssl/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -245,6 +262,8 @@ const Popover = (props: PopoverProps) => {
     applications.success,
     services.error,
     services.success,
+    ssl.error,
+    ssl.success,
   ])
 
   return (
