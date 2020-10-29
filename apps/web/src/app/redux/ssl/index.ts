@@ -20,8 +20,10 @@ export const useSSL = () => {
   const dispatch = useDispatch()
   const actions = {
     addSSL: (applicationId: number, sslCertificateCreate: SdkModels.SslCertificateCreate) => dispatch(actionCreators.addSSL({ applicationId, sslCertificateCreate })),
+    deleteSSL: (sslCertificateId: number) => dispatch(actionCreators.deleteSSL({ sslCertificateId })),
     resetSSLDone: () => dispatch(actionCreators.resetSSLDone()),
     resetSSLError: () => dispatch(actionCreators.resetSSLError()),
+    resetSSLData: () => dispatch(actionCreators.resetSSLData())
   }
 
   const getTypeError = (error: any) => {

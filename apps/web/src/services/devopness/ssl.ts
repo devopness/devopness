@@ -14,4 +14,8 @@ export default {
     devopnessApi.sslCertificates.getSslCertificate(sslCertificateId),
     ...others
   ),
+  deleteSSL: (sslCertificateId: number, ...others: Function[]) => handleApiResponse(
+    devopnessApi.sslCertificates.deleteSslCertificate(sslCertificateId),
+    ...others
+  )
 }

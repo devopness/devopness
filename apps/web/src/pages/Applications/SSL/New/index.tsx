@@ -35,6 +35,7 @@ interface FormData {
 
 const NewSSL: React.FC = (): JSX.Element => {
   const [submitting, setSubmitting] = useState<boolean>(false)
+  const [hasSSLCertificate, setHasSSLCertificate] = useState<boolean>(false);
   const [openedApplicationData, setOpenedApplicationData] = useState<SdkModels.Application>()
 
   const { openedProject } = useProjects()
@@ -92,6 +93,7 @@ const NewSSL: React.FC = (): JSX.Element => {
   useEffect(() => {
     if (openedApplication !== null) {
       setOpenedApplicationData(openedApplication)
+      setHasSSLCertificate(openedApplication?.ssl_certificates?.length > 0)
     }
   }, [openedApplication])
 
@@ -118,7 +120,7 @@ const NewSSL: React.FC = (): JSX.Element => {
 
           <Label value='Domain' />
           <Input
-            disabled
+            readOnly
             name='domain'
             type='text'
             inputref={register({ required: true })}
@@ -159,7 +161,7 @@ const NewSSL: React.FC = (): JSX.Element => {
             <ConfirmButton>
               <Button
                 type='submit'
-                disabled={submitting}
+                disabled={submitting || hasSSLCertificate}
                 loading={submitting}
               >
                 CONFIRM
