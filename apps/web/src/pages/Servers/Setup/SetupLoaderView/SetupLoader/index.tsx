@@ -30,12 +30,15 @@ interface SetupLoader {
 const SetupLoader = ({ onSuccessClick, step, maxSteps, message }: SetupLoader) => {
   const [percentage, setPercentage] = useState<number>(0)
 
-  const { getFilteredActionsByResource } = useActions()
+  const { getActionsByResourceType } = useActions()
   const { openedServer } = useServers()
 
   const openedServerActions = find(
-    getFilteredActionsByResource('server'),
-    action => action.servers[0].server_id === openedServer.data?.id
+    getActionsByResourceType('server'),
+    action => {
+      const [firstServer] = action.servers
+      return firstServer.server_id === openedServer.data?.id
+    }
   )
 
   const handleStepStatus = (stepStatus: string): boolean => {

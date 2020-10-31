@@ -79,7 +79,7 @@ const ConnectionStep = (props: ConnectionStepProps) => {
             <ContentFlex>
               <Label value='Command to connect' />
               <CopyClipboard onClick={() => copyToClipboard('connect_command')}>
-                Copy clipboard
+                Copy to clipboard
             </CopyClipboard>
             </ContentFlex>
             <TextArea

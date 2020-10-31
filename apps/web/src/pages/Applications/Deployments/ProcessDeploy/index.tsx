@@ -47,11 +47,11 @@ const ProcessDeploy = (): JSX.Element => {
     stepLogger,
     resetOpenedDeployment
   } = useDeployments()
-  const { getFilteredActionsByResource } = useActions()
+  const { getActionsByResourceType } = useActions()
 
   const currentPendingAction = find(
-    getFilteredActionsByResource('deployment'),
-    action => action.resource_id === openedDeployment.data?.id
+    getActionsByResourceType('deployment'),
+    action => (action.resource.id === openedDeployment.data?.id)
   )
 
   const getDeploymentStepLog = (stepOrder: number) => {

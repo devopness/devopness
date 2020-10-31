@@ -104,7 +104,6 @@ const Router = () => {
                 <Page404 default />
 
                 <Onboarding path='onboarding' whiteBg />
-                <Projects.New path='/projects/add/' />
 
                 <BaseWrapper path='profile'>
                   <Page404 default />
@@ -129,6 +128,7 @@ const Router = () => {
                 <BaseWrapper path='projects'>
                   <Page404 default />
                   <ProjectsOldRemove.Summary path='/' />
+                  <Projects.New path='add' />
 
                   <BaseWrapper path=':projectId'>
 

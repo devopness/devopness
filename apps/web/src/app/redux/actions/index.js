@@ -32,15 +32,15 @@ export const useActions = () => {
         item.resource_type === 'server' && item.status === 'in-progress'
       )).length),
 
-    getFilteredActionsByResource: data => { // TODO get action by server
-      const filtedActions = stateActions.filter(item => (item.resource_type === data))
+    getActionsByResourceType: (type) => {
+      const filtedActions = stateActions.filter(action => (action.resource.type === type))
       return filtedActions
     }
   }
 
   const actions = { // set actions with dispatch
-    stopPolling: data => dispatch(stopPolling()),
-    startPolling: data => dispatch(startPolling()),
+    stopPolling: () => dispatch(stopPolling()),
+    startPolling: () => dispatch(startPolling()),
   }
 
   return {

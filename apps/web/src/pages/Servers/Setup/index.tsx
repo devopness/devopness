@@ -22,7 +22,7 @@ const SetupForm = () => {
   const [setupLoader, setSetupLoader] = useState<boolean>(false)
 
   const { serverId } = useParams()
-  const { getFilteredActionsByResource } = useActions()
+  const { getActionsByResourceType } = useActions()
   const { openedProject } = useProjects()
   const {
     openedServer,
@@ -34,8 +34,11 @@ const SetupForm = () => {
   const useFormMethods = useForm<SetupFormProps>({ mode: 'onBlur' })
 
   const openedServerActions = find(
-    getFilteredActionsByResource('server'),
-    action => action.servers[0].server_id === openedServer.data?.id
+    getActionsByResourceType('server'),
+    action => {
+      const [firstServer] = action.servers
+      return firstServer.server_id === openedServer.data?.id
+    }
   )
 
   const handleSetupLoader = () => {
