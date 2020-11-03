@@ -52,6 +52,7 @@
     "classnames": "^2.2.6",
     "highlight.js": "^9.15.10",
     "lodash": "^4.17.15",
+    "material-ui-popup-state": "^1.7.0",
     "moment": "^2.24.0",
     "normalize.css": "^8.0.1",
     "pages": "^0.0.16",

@@ -1,13 +1,21 @@
-import React from 'react'
-import Popover, { PopoverProps } from '@material-ui/core/Popover'
+import React, { memo } from 'react'
+import Popover, { PopoverOrigin } from '@material-ui/core/Popover'
+
+import PopupState, {
+  bindTrigger,
+  bindPopover,
+  InjectedProps as PopupStateProps
+} from 'material-ui-popup-state';
 
 import iconLoader from '../../app/helpers/iconLoader'
 
+import Button, { ButtonProps } from '../Button'
+
 import {
-  Container,
   MenuContainer,
   MenuOption,
-  Text
+  Text,
+  ClickableContainer
 } from './styled'
 
 export type DropdownOption = {
@@ -25,7 +33,12 @@ export type DropdownOption = {
   onClick?: Function;
 }
 
-export interface DropdownProps extends PopoverProps {
+export enum Variation {
+  DefaultButton = 'defaultButton',
+  ClickableContainer = 'clickableContainer',
+}
+
+interface DropdownProps {
   /**
    * The id attribute is used to identify the element that activated the component.
    * */
@@ -35,50 +48,117 @@ export interface DropdownProps extends PopoverProps {
    * */
   items?: DropdownOption[];
   /**
-   * Callback fired when the component requests to be closed.
+   * Variation of trigger elements.
    * */
-  onClose: Function | any;
+  variation: Variation;
+  /**
+   * Button label will be clicked when using the 'DefaultButton' variation.
+   * Default value: 'Open Popover'
+   * */
+  label?: string;
+  /**
+   * Element that will be clicked when using the 'ClickableContainer' variation.
+   */
+  content?: React.ReactNode;
+  /**
+   * This is the point on the anchor where the popover's
+   * `anchorEl` will attach to. This is not used when the
+   * anchorReference is 'anchorPosition'.
+   *
+   * Options:
+   * vertical: [top, center, bottom];
+   * horizontal: [left, center, right].
+   */
+  anchorOrigin?: PopoverOrigin;
+  /**
+   * This is the point on the popover which
+   * will attach to the anchor's origin.
+   *
+   * Options:
+   * vertical: [top, center, bottom, x(px)];
+   * horizontal: [left, center, right, x(px)].
+   */
+  transformOrigin?: PopoverOrigin;
+  /**
+   * Modify the button style from its available properties.
+   * */
+  buttonProps?: ButtonProps;
 }
 
 const Dropdown = (props: DropdownProps) => {
-  return (
-    <Container>
-      <Popover
-        PaperProps={{
-          style: {
-            marginTop: '8px',
-            backgroundColor: '#FFF',
-            width: '200px',
-            borderRadius: '8px',
-            boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
-          }
-        }}
-        {...props}
+  const dropdownRef = React.createRef()
+
+  const handleContentOpenAction = (popupTrigger: any, popupState: PopupStateProps) => {
+    if (props.variation === Variation.DefaultButton) {
+      return <Button
+        noMargin
+        typeSize='medium'
+        icon={popupState.isOpen ? 'upArrow' : 'downArrow'}
+        {...props?.buttonProps}
+        {...popupTrigger}
       >
-        {
-          props.items &&
-          <MenuContainer>
-            {
-              props.items.map((option, index: number) => (
-                <MenuOption
-                  key={`option${index}`}
-                  onClick={() => {
-                    if (option?.onClick) {
-                      option.onClick()
-                      props.onClose()
+        {props?.label?.length ? props.label : 'Open Popover'}
+      </Button>
+    } else if (props.variation === Variation.ClickableContainer) {
+      return <ClickableContainer {...popupTrigger}>{props?.content}</ClickableContainer>
+    }
+  }
+
+  return (
+    <PopupState variant="popover" popupId="demo-popup-popover">
+      {
+        (popupState: PopupStateProps) => {
+          const popupTrigger = { ...bindTrigger(popupState) }
+          return (
+            <div>
+              {handleContentOpenAction(popupTrigger, popupState)}
+              <Popover
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'right',
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'right',
+                }}
+                PaperProps={{
+                  style: {
+                    marginTop: '8px',
+                    backgroundColor: '#FFF',
+                    width: '200px',
+                    borderRadius: '8px',
+                    boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+                  }
+                }}
+                {...bindPopover(popupState)}
+                {...props}
+              >
+                {
+                  props.items &&
+                  <MenuContainer>
+                    {
+                      props.items?.map((option: DropdownOption, index: number) => (
+                        <MenuOption
+                          key={`option${index}`}
+                          onClick={() => {
+                            option?.onClick && option.onClick()
+                            popupState.close()
+                          }}
+                        >
+                          {option?.icon && iconLoader(option.icon, 18)}
+                          <Text key={`text${index}`}>{option.label}</Text>
+                        </MenuOption>
+                      ))
                     }
-                  }}
-                >
-                  {option?.icon && iconLoader(option.icon, 18)}
-                  <Text key={`text${index}`}>{option.label}</Text>
-                </MenuOption>
-              ))
-            }
-          </MenuContainer>
+                  </MenuContainer>
+                }
+              </Popover>
+            </div>
+          )
         }
-      </Popover>
-    </Container>
-  )
+      }
+    </PopupState>
+  );
 }
 
-export default Dropdown
+export default memo(Dropdown)

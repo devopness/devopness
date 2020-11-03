@@ -1,28 +1,17 @@
-import React, { useState } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
 import { useProfile } from 'app/redux/profile'
 import { useAuth } from 'app/redux/auth'
 
-import Dropdown from '../../../../../components/Dropdown'
+import Dropdown, { Variation } from '../../../../../components/Dropdown'
 
 import { Avatar, Initials } from './styled'
 
 const PopoverMenu = ({ className }) => {
-  const [anchorEl, setAnchorEl] = useState(null)
-
   const { logout } = useAuth()
   const { profile } = useProfile()
-
-  const handleClick = (event) => setAnchorEl(event.currentTarget)
-
-  const handleClose = () => {
-    setAnchorEl(null)
-  }
-
-  const open = Boolean(anchorEl)
-  const id = open ? 'simple-popover' : undefined
 
   const options = [
     {
@@ -56,26 +45,17 @@ const PopoverMenu = ({ className }) => {
 
   return (
     <div className={className}>
-      <Avatar alt='Menu' aria-describedby={id} onClick={handleClick}>
-        <Initials>
-          {getInitials()}
-        </Initials>
-      </Avatar>
-
       <Dropdown
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
+        id='breadcrumb-dropdown'
         items={options}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right',
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
+        variation={Variation.ClickableContainer}
+        content={
+          <Avatar alt='Menu'>
+            <Initials>
+              {getInitials()}
+            </Initials>
+          </Avatar>
+        }
       />
     </div>
   )
