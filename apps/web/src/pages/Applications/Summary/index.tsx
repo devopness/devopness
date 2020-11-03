@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -15,7 +15,12 @@ import Button, { ButtonType } from '../../../components/Button'
 
 import { getColor } from '../../../app/helpers/theme'
 
-import { ActionsContainer, Link } from './styled'
+import {
+  ActionsContainer,
+  Link,
+  WrapperCommit,
+  BranchAndHash
+} from './styled'
 
 interface Application {
   id: number;
@@ -23,21 +28,16 @@ interface Application {
   programming_language: string;
   repository?: string | null;
   source_provider?: SdkModels.SourceProvider | null;
-  last_deployments?: SdkModels.ApplicationLastDeployments;
-  branchCommit: string | null;
+  commit: SdkModels.Commit;
 }
 
 const ApplicationSummary = () => {
-  const [loadData, setLoadData] = useState(true)
+  const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<Application[]>([])
 
   const { resetOpenedRepository } = useRepositories()
   const { openedProvider } = useProviders()
-  const {
-    applications,
-    openedApplication,
-    fetchApplications,
-  } = useApplications()
+  const { applications, fetchApplications } = useApplications()
 
   const handleSortApplicationList = (unorderedApplicationList: SdkModels.Application[], order?: 'asc' | 'desc') => {
     const sortApplicationListAscending = unorderedApplicationList
@@ -48,10 +48,12 @@ const ApplicationSummary = () => {
         return 0
       })
 
-    return (order === 'desc') ? sortApplicationListAscending.reverse() : sortApplicationListAscending
+    return (order === 'desc')
+      ? sortApplicationListAscending.reverse()
+      : sortApplicationListAscending
   }
 
-  const handleTableData = () => {
+  const handleTableData = useCallback(() => {
     const applicationList: SdkModels.Application[] = applications.data
 
     const orderedApplicationList = handleSortApplicationList(applicationList, 'asc')
@@ -60,21 +62,22 @@ const ApplicationSummary = () => {
       const branch = application.last_deployments?.live?.commit?.branch
       const hash = application.last_deployments?.live?.commit?.hash
 
-      const branchCommit = (branch && hash) ? `${branch} (${hash?.slice(0, 8)})` : null
-
       return {
         id: application.id,
         name: application.name,
         programming_language: application.programming_language,
         repository: application.repository,
         source_provider: application.source_provider,
-        last_deployments: application.last_deployments,
-        branchCommit
+        commit: {
+          ...application.last_deployments?.live?.commit,
+          branch: (branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch,
+          hash: hash?.slice(0, 8)
+        },
       }
     })
 
     setTableData(tableListData)
-  }
+  }, [applications.data])
 
   const handleColumnWithIcon = ({ color, icon, value }: Record<string, any>) => (
     <FirstCell
@@ -133,12 +136,12 @@ const ApplicationSummary = () => {
       }
     },
     {
-      accessor: 'branchCommit',
+      accessor: 'commit',
       Header: 'Current Version',
       Cell: (data: any) => {
         const values = data.row.original
 
-        if (!values.branchCommit) {
+        if (!(values.commit?.branch && values.commit?.hash)) {
           return '-'
         }
 
@@ -148,13 +151,16 @@ const ApplicationSummary = () => {
           disabled={false}
           simpleText={false}
           onlyWithEllipsisPoints={false}
-          title={values?.last_deployments?.live?.commit?.message}
+          title={values?.commit?.message}
         >
           <Link
-            href={values?.last_deployments?.live?.commit?.url}
+            href={values?.commit?.url}
             target='_blank'
           >
-            {values.branchCommit}
+            <WrapperCommit>
+              <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
+              <BranchAndHash>({values?.commit.hash})</BranchAndHash>
+            </WrapperCommit>
           </Link>
         </Tooltip>)
       }
@@ -207,17 +213,15 @@ const ApplicationSummary = () => {
   }, [])
 
   return (
-    <>
-      <ListTable
-        columns={columns}
-        data={tableData}
-        buttons
-        loading={loadData}
-        color={getColor('applications')}
-        hoverColor={getColor('lightApplications')}
-        skeletonImage={empty_applications}
-      />
-    </>
+    <ListTable
+      columns={columns}
+      data={tableData}
+      buttons
+      loading={loadData}
+      color={getColor('applications')}
+      hoverColor={getColor('lightApplications')}
+      skeletonImage={empty_applications}
+    />
   )
 }
 

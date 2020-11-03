@@ -1063,13 +1063,13 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@devopness/sdk-js@^1.47.2":
-  version "1.47.2"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-1.47.2.tgz#506f2a5fe3d35a6c33c9e67b4ae95880cbedb03c"
-  integrity sha512-B2vCdjMukhpfn/tzFLig3c8owojxpgL1jkWI8PJEffkoKUUAFwH86Ij7US56A/+3T2PH6Ywg/2ILeKybUVRMlg==
+"@devopness/sdk-js@^1.51.0":
+  version "1.51.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-1.51.0.tgz#c4d8f2d2daf7b174f4887084a5904b62fe001708"
+  integrity sha512-4HbwUoUw1KKr8qNeU6bxaegxyL7YviuFLFQ941e4zMeGZVQXLDjXcBXaabu+G3PRJnG1QuWUSeyU3TVgG+Jmag==
   dependencies:
     "@types/parse-link-header" "^1.0.0"
-    axios "^0.20.0"
+    axios "^0.21.0"
     parse-link-header "^1.0.1"
 
 "@emotion/cache@^10.0.27", "@emotion/cache@^10.0.9":
@@ -3891,10 +3891,10 @@ aws4@^1.8.0:
   resolved "https://registry.yarnpkg.com/aws4/-/aws4-1.10.1.tgz#e1e82e4f3e999e2cfd61b161280d16a111f86428"
   integrity sha512-zg7Hz2k5lI8kb7U32998pRRFin7zJlkfezGJjUc2heaD4Pw2wObakCDVzkKztTm/Ln7eiVvYsjqak0Ed4LkMDA==
 
-axios@^0.20.0:
-  version "0.20.0"
-  resolved "https://registry.yarnpkg.com/axios/-/axios-0.20.0.tgz#057ba30f04884694993a8cd07fa394cff11c50bd"
-  integrity sha512-ANA4rr2BDcmmAQLOKft2fufrtuvlqR+cXNNinUmvfeSNCOF98PZL+7M/v1zIdGo7OLjEA9J2gXJL+j4zGsl0bA==
+axios@^0.21.0:
+  version "0.21.0"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-0.21.0.tgz#26df088803a2350dff2c27f96fef99fe49442aca"
+  integrity sha512-fmkJBknJKoZwem3/IKSSLpkdNXZeBu5Q7GA/aRsr2btgrptmSCxi2oFjZHqGdK9DoTil9PIHlPIZw2EcRJXRvw==
   dependencies:
     follow-redirects "^1.10.0"
 
