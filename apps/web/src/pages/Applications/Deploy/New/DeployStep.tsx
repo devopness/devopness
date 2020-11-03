@@ -1,4 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, {
+  useEffect,
+  useState,
+  useCallback,
+  memo,
+  Fragment
+} from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
@@ -27,7 +33,6 @@ import {
   CommitedAtDescription,
   Link,
   Grid,
-  ErrorMessage
 } from './styled'
 
 interface DeployStepProps {
@@ -73,11 +78,11 @@ const DeployStep = (props: DeployStepProps) => {
   const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
   const [applicationLinkedServers, setApplicationLinkedServers] = useState<number[]>([])
 
-  const { errors, watch, clearErrors } = useFormContext()
+  const { watch } = useFormContext()
 
   const watchBranchField = watch('branch')
 
-  const handleTableRows = (servers: SdkModels.Server[]): void => {
+  const handleTableRows = useCallback((servers: SdkModels.Server[]): void => {
     const applicationLinkedServers: number[] = servers.map((server: SdkModels.Server) => (server.id))
     const serversTableData = servers.map((server: SdkModels.Server) => ({
       id: server.id,
@@ -91,35 +96,40 @@ const DeployStep = (props: DeployStepProps) => {
     setTableData(serversTableData)
     setApplicationLinkedServers(applicationLinkedServers)
     setLoadingTable(false)
-  }
+  }, [])
 
-  const handleMountInformations = () => {
-    const commitedAt = moment.utc(watchBranchField?.value.commit.date).local().format('MMMM, DD, YYYY, HH:mm:ss')
-    const responsibleByCommit = watchBranchField?.value.commit.author.name
-    const applicationWeb = props.openedApplication.type === SdkModels.ApplicationType.Web
-    const applicationName = props.openedApplication.name
-    const applicationDomainName = props.openedApplication.domain_name
-    const environmentName = props.openedApplication.environments[0].name
+  const formatCommitDate = useCallback(() => {
+    return moment
+      .utc(watchBranchField?.value.commit.date)
+      .local()
+      .format('MMMM, DD, YYYY, HH:mm:ss')
+  }, [watchBranchField])
 
-    setConfirmInformations({
-      applicationWeb,
-      applicationName,
-      applicationDomainName,
-      environmentName,
-      branch: watchBranchField?.value.name,
-      commit: watchBranchField?.value.commit.message,
-      commitHash: watchBranchField?.value.commit.hash?.slice(0, 8),
-      commitUrl: watchBranchField?.value.commit.url,
-      commitedAt,
-      responsibleByCommit
-    })
-  }
+  const handleMountInformations = useCallback(() => {
+    if (watchBranchField?.value) {
+      const repositoryBranch = watchBranchField.value
 
-  const noServerCheckedError = (errors: Record<string, any>) => {
-    if (errors?.checkboxes && tableData.length) {
-      return <ErrorMessage className={''} error={errors?.checkboxes} name='servers' />
+      const commitedAt = formatCommitDate()
+      const responsibleByCommit = repositoryBranch.commit?.author?.name
+      const applicationWeb = props.openedApplication.type === SdkModels.ApplicationType.Web
+      const applicationName = props.openedApplication.name
+      const applicationDomainName = props.openedApplication.domain_name
+      const environmentName = props.openedApplication.environments[0].name
+
+      setConfirmInformations({
+        applicationWeb,
+        applicationName,
+        applicationDomainName,
+        environmentName,
+        branch: repositoryBranch.name,
+        commit: repositoryBranch.commit.message,
+        commitHash: repositoryBranch.commit.hash?.slice(0, 8),
+        commitUrl: repositoryBranch.commit.url,
+        commitedAt,
+        responsibleByCommit
+      })
     }
-  }
+  }, [watchBranchField])
 
   const columns = [
     {
@@ -181,7 +191,7 @@ const DeployStep = (props: DeployStepProps) => {
   }, [watchBranchField])
 
   return (
-    <>
+    <Fragment>
       <Text
         title='Ready to deploy?'
         subTitle={`
@@ -266,10 +276,8 @@ const DeployStep = (props: DeployStepProps) => {
         emptyTableMessage='Loading servers of the application'
         skeletonImage={empty_servers}
       />
-
-      { errors && noServerCheckedError(errors)}
-    </>
+    </Fragment>
   )
 }
 
-export default DeployStep
+export default memo(DeployStep)
