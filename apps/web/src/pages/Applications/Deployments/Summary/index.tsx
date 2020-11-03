@@ -19,7 +19,9 @@ import {
   ActionsContainer,
   StatusContent,
   IconContent,
-  Link
+  Link,
+  WrapperCommit,
+  BranchAndHash
 } from './styled'
 
 const Summary = () => {
@@ -68,8 +70,17 @@ const Summary = () => {
     const orderedDeploymentList = handleSortDeploymentList(deploymentList, 'desc')
 
     const tableListData = orderedDeploymentList.map((deploy) => {
-      const branchCommit = `${deploy.commit?.branch} (${deploy.commit?.hash?.slice(0, 8)})`
-      return { ...deploy, branchCommit }
+      const branch = deploy.commit?.branch
+      const hash = deploy.commit?.hash
+
+      return {
+        ...deploy,
+        commit: {
+          ...deploy.commit,
+          branch: (branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch,
+          hash: hash?.slice(0, 8)
+        },
+      }
     })
 
     setTableData(tableListData)
@@ -135,22 +146,30 @@ const Summary = () => {
       Cell: (data: any) => counterComponent(data)
     },
     {
-      accessor: 'branchCommit',
+      accessor: 'commit',
       Header: 'Branch',
       Cell: (data: any) => {
+        const values = data.row.original
+        if (!(values.commit?.branch && values.commit?.hash)) {
+          return '-'
+        }
+
         return (<Tooltip
           key={data.row.id}
           styles={null}
           disabled={false}
           simpleText={false}
           onlyWithEllipsisPoints={false}
-          title={data.row.original.commit.message}
+          title={values?.commit.message}
         >
           <Link
-            href={data.row.original?.commit?.url}
+            href={values?.commit?.url}
             target='_blank'
           >
-            {data.value}
+            <WrapperCommit>
+              <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
+              <BranchAndHash>({values?.commit.hash})</BranchAndHash>
+            </WrapperCommit>
           </Link>
         </Tooltip>)
       }
