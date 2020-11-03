@@ -72,7 +72,6 @@ export const BaseButton = styled.button<ButtonProps>`
   justify-content: center;
   align-items: center;
   ${(props) => props.revertOrientation && 'flex-direction: row-reverse;'}
-
   cursor: pointer;
   border: 1px;
   border-radius: 25px;
@@ -100,6 +99,10 @@ export const BaseButton = styled.button<ButtonProps>`
     cursor: initial;
     cursor: not-allowed;
   }
+
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
 `
 
 export const SmallWrapper = styled.div<ButtonProps>`

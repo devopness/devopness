@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@babel/register": "^7.6.2",
-    "@devopness/sdk-js": "^1.51.0",
+    "@devopness/sdk-js": "^1.56.0",
     "@fortawesome/fontawesome-svg-core": "^1.2.21",
     "@fortawesome/free-brands-svg-icons": "^5.11.2",
     "@fortawesome/free-solid-svg-icons": "^5.10.1",
@@ -52,6 +52,7 @@
     "classnames": "^2.2.6",
     "highlight.js": "^9.15.10",
     "lodash": "^4.17.15",
+    "material-ui-popup-state": "^1.7.0",
     "moment": "^2.24.0",
     "normalize.css": "^8.0.1",
     "pages": "^0.0.16",

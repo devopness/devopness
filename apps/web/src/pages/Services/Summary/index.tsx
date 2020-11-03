@@ -16,6 +16,8 @@ import { useNotifications } from '../../../app/hooks/notification'
 import { getColor } from '../../../app/helpers/theme'
 import iconLoader from '../../../app/helpers/iconLoader'
 
+import Dropdown, { Variation } from '../../../components/Dropdown'
+
 import {
   StatusContent,
   IconContent,
@@ -112,49 +114,40 @@ const Services = () => {
   const tableActions = (data: any) => {
     const service: SdkModels.Service = data.row.original
 
-    const loadingButtonByType = (type: string) => {
-      return loadingButton?.type === type && loadingButton?.id === service.id
-    }
+    const options = [
+      {
+        label: 'Status',
+        onClick: () => {
+          handleUpdateStatusService(service.id)
+        }
+      },
+      {
+        label: 'Reload',
+        onClick: () => {
+          handleReloadService(service.id)
+        }
+      },
+      {
+        label: 'Restart',
+        onClick: () => {
+          handleRestartService(service.id)
+        }
+      },
+    ]
 
     return (
       <ActionsContainer key={data.row.id}>
-        <Button
-          type='button'
-          typeSize='medium'
-          onClick={() => handleUpdateStatusService(service.id)}
-          color={getColor('primary')}
-          buttonType={ButtonType.OutlinedAuxiliary}
-          disabled={(loadingButton !== null)}
-          loading={loadingButtonByType('updateStatus')}
-        >
-          Status
-        </Button>
-        <Button
-          type='button'
-          typeSize='medium'
-          onClick={() => {
-            handleReloadService(service.id)
+        <Dropdown
+          id='service-table-dropdown'
+          items={options}
+          variation={Variation.DefaultButton}
+          buttonProps={{
+            revertOrientation: true,
+            buttonType: ButtonType.OutlinedAuxiliary
           }}
-          color={getColor('primary')}
-          buttonType={ButtonType.OutlinedAuxiliary}
-          disabled={(loadingButton !== null)}
-          loading={loadingButtonByType('reload')}
-        >
-          Reload
-        </Button>
-        <Button
-          type='button'
-          typeSize='medium'
-          onClick={() => {
-            handleRestartService(service.id)
-          }}
-          color={getColor('primary')}
-          buttonType={ButtonType.OutlinedAuxiliary}
-          disabled={(loadingButton !== null)}
-          loading={loadingButtonByType('restart')}
-        >
-          Restart
-        </Button>
+          label='Actions'
+        />
+
         <Button
           type='button'
           typeSize='medium'

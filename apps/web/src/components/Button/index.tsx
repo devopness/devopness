@@ -38,7 +38,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * The button component has a 15px margin on its sides, to remove activate the "noMargin" property
    * */
   noMargin?: boolean;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const Button = (props: ButtonProps): JSX.Element => {

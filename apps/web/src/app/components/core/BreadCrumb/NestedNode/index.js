@@ -1,35 +1,20 @@
-import React, { useState } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
 import ellipses from 'assets/images/ellipeses.png'
-import hoverEllipses from 'assets/images/ellipeses_hover.png'
 
-import Dropdown from '../../../../../components/Dropdown'
+import Dropdown, { Variation } from '../../../../../components/Dropdown'
 
-import {
-  Container,
-  NodeContent
-} from './styled'
+import { Container, NodeContent } from './styled'
 
 const Node = ({ node, list, total, index, stroke }) => {
-  const [anchorEl, setAnchorEl] = useState(null)
-
-  const handleClick = (event) => setAnchorEl(event.currentTarget)
-
-  const handleClose = () => {
-    setAnchorEl(null)
-  }
-
-  const open = Boolean(anchorEl)
-  const id = open ? 'simple-popover' : undefined
-
-  const options = list.map(item => ({
+  const options = React.useCallback(list.map(item => ({
     ...item,
     onClick: () => {
       navigate(item.link)
     }
-  }))
+  })), [list])
 
   return (
     <Container
@@ -38,29 +23,26 @@ const Node = ({ node, list, total, index, stroke }) => {
       key={node.label + index}
       stroke={stroke}
     >
-      <Dropdown
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        items={options}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left',
-        }}
-      />
-      <NodeContent
-        z={total - index}
-        aria-describedby={id}
-        onClick={handleClick}
-      >
-        { <img src={!open ? ellipses : hoverEllipses} /> }
-      </NodeContent>
-
+      {
+        <Dropdown
+          id='breadcrumb-dropdown'
+          items={options}
+          variation={Variation.ClickableContainer}
+          content={
+            <NodeContent z={total - index}>
+              {<img src={ellipses} />}
+            </NodeContent>
+          }
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left',
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: 'left',
+          }}
+        />
+      }
     </Container>
   )
 }
@@ -73,4 +55,4 @@ Node.propTypes = {
   stroke: PropTypes.string,
 }
 
-export default Node
+export default React.memo(Node)

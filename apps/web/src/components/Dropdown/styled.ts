@@ -1,10 +1,6 @@
 import styled from 'styled-components'
-import { getColor, getFont } from '../../app/helpers/theme'
 
-export const Container = styled.div`
-  display: flex;
-  justify-content: start;
-`
+import { getColor, getFont } from '../../app/helpers/theme'
 
 export const MenuContainer = styled.div`
   display: flex;
@@ -44,6 +40,10 @@ export const Text = styled.p`
   font-weight: bold;
   font-size: 14px;
   color: ${getColor('gray40')};
+`
+
+export const ClickableContainer = styled.div`
+  display: flex;
 `
 
 export const Grid = styled.div`
