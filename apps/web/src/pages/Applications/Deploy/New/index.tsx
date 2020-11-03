@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 import { navigate } from '@reach/router'
@@ -26,7 +26,10 @@ const DeployForm = () => {
 
   const useFormMethods = useForm<DeployFormProps>({ mode: 'onBlur' })
 
-  const { openedApplication } = useApplications()
+  const {
+    openedApplication,
+    resetOpenedApplication
+  } = useApplications()
   const {
     addDeployment,
     appDeployments,
@@ -38,7 +41,7 @@ const DeployForm = () => {
 
   useFormError(error, useFormMethods.setError, resetDeploymentsError, false)
 
-  const onSubmit = (formData: DeployFormProps): void => {
+  const onSubmit = useCallback((formData: DeployFormProps): void => {
     if (formData.branch?.value?.name) {
       const createData: SdkModels.DeploymentCreate = {
         type: SdkModels.DeploymentType.Deploy,
@@ -49,13 +52,13 @@ const DeployForm = () => {
       addDeployment(createData, openedApplication.id)
     }
     setSubmitting(true)
-  }
+  }, [openedApplication])
 
-  const onCancel = () => {
+  const onCancel = useCallback(() => {
     if (openedApplication?.project_id) {
       navigate(`/projects/${openedApplication.project_id}/applications/`)
     }
-  }
+  }, [openedApplication])
 
   const steppers = [
     {
@@ -90,6 +93,7 @@ const DeployForm = () => {
   useEffect(() => {
     return () => {
       resetAppDeployments()
+      resetOpenedApplication()
     }
   }, [])
 

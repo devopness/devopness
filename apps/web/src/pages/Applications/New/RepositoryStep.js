@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, Fragment } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import { Controller } from 'react-hook-form'
@@ -24,6 +24,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     watch,
     register,
     setValue,
+    clearErrors
   } = useFormContext()
 
   const { fetchProviders, providers } = useProviders()
@@ -31,6 +32,13 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
 
   const watchSourceProvider = watch('source_provider')
   const watchApplicationType = watch('application_type')
+  const watchNameField = watch('name')
+
+  useEffect(() => {
+    if (errors?.name || errors?.domain_name) {
+      clearErrors(['name', 'domain_name'])
+    }
+  }, [watchNameField])
 
   useEffect(() => {
     if (watchApplicationType) {
@@ -83,7 +91,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     fetchProviders()
   }, [])
 
-  return (<>
+  return (<Fragment>
     <Text
       title={headerTitle}
       subTitle={headerSubTitle}
@@ -144,20 +152,16 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       rules={{ required: true }}
     />
 
-    <Label
-      key='name_label'
-      value={isWeb ? 'Domain-name' : 'Name'}
-    />
+    <Label key='name_label' value={isWeb ? 'Domain-name' : 'Name'} />
     <Input
       type='text'
       key='name'
       name='name'
       placeholder={isWeb ? 'www.myawesomewebsite.com' : 'My Awesome Web site'}
-      variant='outlined'
-      error={errors?.name || errors?.domain_name}
+      error={isWeb ? errors?.domain_name : errors?.name}
       inputref={register({ required: true })}
     />
-  </>)
+  </Fragment>)
 }
 
 RepositoryStep.propTypes = {

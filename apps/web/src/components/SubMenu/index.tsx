@@ -1,4 +1,4 @@
-import React, { useState, MouseEvent, memo } from 'react'
+import React, { useState, MouseEvent, memo, Fragment } from 'react'
 
 import { MenuProps, SubMenuButtonProps } from '../../app/hooks/submenu'
 
@@ -51,12 +51,12 @@ const SubMenu = (props: SubMenuProps) => {
         } = button
 
         if (notAppear) {
-          return <></>
+          return <Fragment />
         }
 
         switch (type) {
           case 'dropdown':
-            return (<>
+            return (<Fragment>
               <Button
                 type='button'
                 key={`button${index}`}
@@ -87,7 +87,7 @@ const SubMenu = (props: SubMenuProps) => {
                   horizontal: 'right',
                 }}
               />
-            </>)
+            </Fragment>)
           default:
             return (
               <Button
@@ -106,7 +106,7 @@ const SubMenu = (props: SubMenuProps) => {
       return <Buttons>{buttons}</Buttons>
     }
 
-    return <></>
+    return <Fragment />
   }
 
   return (

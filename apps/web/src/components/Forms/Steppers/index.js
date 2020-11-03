@@ -114,11 +114,11 @@ const StepForm = ({
   const handleDisplaySteps = (stepCurrent) => {
     if (steppersData[stepCurrent]) {
       return steppersData
-        .map((step, index) => (<>
-          <DisplayStep disabled={index !== stepCurrent}>
+        .map((step, index) => (
+          <DisplayStep key={`step${index}`} disabled={index !== stepCurrent}>
             {step.component}
           </DisplayStep>
-        </>))
+        ))
     }
   }
 

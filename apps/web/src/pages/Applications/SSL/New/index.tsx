@@ -35,8 +35,6 @@ interface FormData {
 
 const NewSSL: React.FC = (): JSX.Element => {
   const [submitting, setSubmitting] = useState<boolean>(false)
-  const [hasSSLCertificate, setHasSSLCertificate] = useState<boolean>(false);
-  const [openedApplicationData, setOpenedApplicationData] = useState<SdkModels.Application>()
 
   const { openedProject } = useProjects()
   const { openedApplication, fetchApplications } = useApplications()
@@ -47,11 +45,11 @@ const NewSSL: React.FC = (): JSX.Element => {
   } = useSSL()
 
   const {
-    register,
     handleSubmit,
     control,
     errors,
-    setError
+    setError,
+    setValue
   } = useForm<FormData>()
 
   const { error, success } = ssl
@@ -92,86 +90,90 @@ const NewSSL: React.FC = (): JSX.Element => {
 
   useEffect(() => {
     if (openedApplication !== null) {
-      setOpenedApplicationData(openedApplication)
-      setHasSSLCertificate(openedApplication?.ssl_certificates?.length > 0)
+      const application: SdkModels.Application = openedApplication
+      if (application.domain_name) {
+        setValue('domain', application.domain_name)
+      }
     }
   }, [openedApplication])
 
   return (
-    <>
-      <Container noTopMargin>
-        <Alert
-          type={'warning'}
-          alertDescription={`
-            DNS records must be properly configured for your domain when enabling
-            the SSL certificate, otherwise the certificate will not work. A Cron Job
-            will be automatically created to renew the license when its necessary.
+    <Container noTopMargin>
+      <Alert
+        type={'warning'}
+        alertDescription={`
+          DNS records must be properly configured for your domain when enabling
+          the SSL certificate, otherwise the certificate will not work. A Cron Job
+          will be automatically created to renew the license when its necessary.
+        `}
+      />
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Text
+          title='Increase the security of your application with a SSL Certificate'
+          subTitle={`
+            Secure the communication between your users and the website ensuring that
+            data including usernames, passwords, and credit card information is sent without
+            the risk of interception.
           `}
         />
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Text
-            title='Increase the security of your application with a SSL Certificate'
-            subTitle={`
-              Secure the communication between your users and the website ensuring that
-              data including usernames, passwords, and credit card information is sent without
-              the risk of interception.
-            `}
-          />
 
-          <Label value='Domain' />
-          <Input
-            readOnly
-            name='domain'
-            type='text'
-            inputref={register({ required: true })}
-            defaultValue={openedApplicationData?.domain_name}
-          />
-          <Label
-            key='issuer_label'
-            value='Certificate Authority'
-            help
-            helpValue={`
-              Let's Encrypt is a free, automated, and open certificate authority brought to you
-              by the nonprofit Internet Security Research Group (ISRG). With this certificate you
-              can have temporary SSL, but renewable, certificate in your domain without cost.
-            `}
-          />
-          <Controller
-            as={<Select />}
-            key='issuer'
-            name='issuer'
-            options={SSLCertificateIssuers}
-            defaultValue={SSLCertificateIssuers[0]}
-            error={errors?.issuer}
-            rules={{ required: true }}
-            control={control}
-          />
+        <Label value='Domain' />
+        <Controller
+          defaultValue={''}
+          as={<Input type='text' />}
+          key='domain'
+          name='domain'
+          control={control}
+          error={errors?.domain}
+          rules={{ required: true }}
+          disabled
+        />
 
-          <GridButtons>
-            <CancelButton>
-              <Button
-                type='button'
-                disabled={submitting}
-                buttonType='outlinedSecondary'
-                onClick={(event) => onCancel(event)}
-              >
-                CANCEL
-              </Button>
-            </CancelButton>
-            <ConfirmButton>
-              <Button
-                type='submit'
-                disabled={submitting || hasSSLCertificate}
-                loading={submitting}
-              >
-                CONFIRM
-              </Button>
-            </ConfirmButton>
-          </GridButtons>
+        <Label
+          key='issuer_label'
+          value='Certificate Authority'
+          help
+          helpValue={`
+            Let's Encrypt is a free, automated, and open certificate authority brought to you
+            by the nonprofit Internet Security Research Group (ISRG). With this certificate you
+            can have temporary SSL, but renewable, certificate in your domain without cost.
+          `}
+        />
+        <Controller
+          as={<Select />}
+          key='issuer'
+          name='issuer'
+          options={SSLCertificateIssuers}
+          defaultValue={SSLCertificateIssuers[0]}
+          error={errors?.issuer}
+          rules={{ required: true }}
+          control={control}
+        />
 
-        </form>
-      </Container>
-    </>
+        <GridButtons>
+          <CancelButton>
+            <Button
+              type='button'
+              disabled={submitting}
+              buttonType='outlinedSecondary'
+              onClick={(event) => onCancel(event)}
+            >
+              CANCEL
+            </Button>
+          </CancelButton>
+          <ConfirmButton>
+            <Button
+              type='submit'
+              disabled={submitting}
+              loading={submitting}
+            >
+              CONFIRM
+            </Button>
+          </ConfirmButton>
+        </GridButtons>
+
+      </form>
+    </Container>
   )
 }
 
