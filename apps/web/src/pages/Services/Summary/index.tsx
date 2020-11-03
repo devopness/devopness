@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import emptyServices from 'assets/images/services_module.svg'
 
@@ -14,11 +13,8 @@ import Button, { ButtonType } from '../../../components/Button'
 
 import { useNotifications } from '../../../app/hooks/notification'
 import { getColor } from '../../../app/helpers/theme'
-import iconLoader from '../../../app/helpers/iconLoader'
 
 import {
-  StatusContent,
-  IconContent,
   ActionsContainer
 } from './styled'
 
@@ -54,36 +50,6 @@ const Services = () => {
       onlyWithEllipsisPoints={onlyWithEllipsisPoints}
     >{value}</Tooltip>
   )
-
-  const handlegetStatusColor = (statusName: SdkModels.ActionStatus) => {
-    const statusList = [
-      { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
-      { icon: 'timeroff', status: 'in-progress', label: 'In progress', color: 'progress50' },
-      { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
-      { icon: 'success', status: 'completed', label: 'Success', color: 'success' },
-    ]
-
-    const statusObject = statusList.find(({ status }) => (status === statusName))
-
-    return statusObject
-  }
-
-  const handleStatusContent = (service: SdkModels.Service) => {
-    if (service.last_action?.status) {
-      const serviceStatus = service.last_action?.status
-      const statusColor = handlegetStatusColor(serviceStatus)
-      const icon = iconLoader(statusColor?.icon, 13)
-
-      return (
-        <StatusContent key={service.id}>
-          <IconContent color={statusColor?.color}>{icon}</IconContent>
-          <span>{statusColor?.label}</span>
-        </StatusContent>
-      )
-    }
-
-    return (<></>)
-  }
 
   const handleUpdateStatusService = (serviceId: number) => {
     updateStatusServiceById(serviceId)
@@ -181,16 +147,6 @@ const Services = () => {
       )
     },
     { accessor: 'version', Header: 'Version' },
-    {
-      accessor: 'status',
-      Header: 'Action status',
-      Cell: (data: any) => {
-        const service = data.row.original
-        const tooltipValue = `Checked at: ${moment(service.updated_at).format('DD MMM YYYY, HH:mm a')}`
-        const customizedStatusValue = handleStatusContent(service)
-        return handleTooltipOfText(customizedStatusValue, tooltipValue, false)
-      }
-    },
     { accessor: 'actions', Header: '', Cell: (data: any) => tableActions(data) },
   ]
 
