@@ -2,12 +2,16 @@ import styled from 'styled-components'
 
 import {
   getColor,
-  getPropsBackground,
   getFont,
-} from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+} from '../../../app/helpers/theme'
+import { removeBlueMark } from '../../../app/helpers/styles'
 
-import expandArea from 'assets/images/expand_area.svg'
+import expandArea from '../../../assets/images/expand_area.svg'
+
+interface PropsStyled {
+  hasError?: boolean;
+  noResize?: boolean;
+}
 
 export const Container = styled.div`
   display: flex;
@@ -17,27 +21,27 @@ export const Container = styled.div`
   ${removeBlueMark}
 `
 
-export const StyledTextarea = styled.textarea`
+export const StyledTextarea = styled.textarea<PropsStyled>`
   font-family: ${getFont('robotoDefault')};
   width: 100%;
   min-height: 118px;
 
   font-size: 13px;
   padding: 12px 15px;
-  background: ${({ hasError }) => getColor(!hasError ? 'grayBackground' : 'lightError')};
-  border: 1px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
+  background: ${(props: PropsStyled) => getColor(props?.hasError ? 'lightError' : 'grayBackground')};
+  border: 1px solid ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
   border-radius: 10px;
   box-sizing: border-box;
   overflow-y: auto;
-  resize: ${({ noResize }) => noResize ? 'none' : 'vertical'};
+  resize: ${(props: PropsStyled) => props?.noResize ? 'none' : 'vertical'};
 
   &:hover, &:focus {
-    border-color: ${({ hasError }) => !hasError ? getPropsBackground('primary') : 'error'};
+    border-color: ${(props: PropsStyled) => getColor(!props?.hasError ? 'primary' : 'error')};
   }
 
   &::placeholder {
     font-family: ${getFont('robotoDefault')};
-    color: ${({ hasError }) => hasError ? getColor('gray50') : getColor('gray')};
+    color: ${(props: PropsStyled) => props?.hasError ? getColor('gray50') : getColor('gray')};
     height: '13px';
     font-size: '13px';
     font-size: 13px;
