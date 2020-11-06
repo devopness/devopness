@@ -12,7 +12,7 @@ export default {
   decorators: [withKnobs],
 }
 
-export const Default = () => (
+export const Default = (): JSX.Element => (
   <Container>
     <Label
       value='Example'
@@ -26,7 +26,7 @@ export const Default = () => (
   </Container>
 )
 
-export const TextAreaError = () => {
+export const TextAreaError = (): JSX.Element => {
   const withErrorState = boolean('Error State', true)
   const defaultError = {
     type: 'required',
