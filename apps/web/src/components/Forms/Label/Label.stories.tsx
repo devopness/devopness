@@ -12,7 +12,7 @@ export default {
   decorators: [withKnobs],
 }
 
-export const Default = () => {
+export const Default = (): JSX.Element => {
   return (
     <Container>
       <Label
