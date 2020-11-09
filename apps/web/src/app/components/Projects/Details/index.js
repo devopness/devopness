@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
+
 import { useProjects } from 'app/redux/projects'
 import { useEnvironments } from 'app/redux/environments'
 import { useServers } from '../../../../redux/servers'
@@ -27,6 +28,8 @@ import {
 } from './styled'
 
 const ProjectSummary = () => {
+  const [isLoading, setIsLoading] = useState(true)
+
   const { cronJobs } = useCronJobs()
   const { servers, setServers } = useServers()
   const { environments } = useEnvironments()
@@ -38,61 +41,94 @@ const ProjectSummary = () => {
   const { fetchApplications, applications } = useApplications()
   const { services } = useServices()
 
-  const [isLoading, setIsLoading] = useState(true)
-
   const zeroState = !(
     projectDeployments &&
     projectDeployments.data &&
     projectDeployments.data.length
   )
 
-  const getApplicationsCounter = () => {
-    const frameworkCounter = {}
+  const compareKey = useCallback((item, key, compareItem) => {
+    return item[key] === compareItem[key]
+  }, [])
 
-    if (applications && applications.data && applications.data.length) {
-      const frameworksList = applications.data
-        .map(app => app.framework)
+  const handleCountingRelatedItems = (listItems, modelCallback, compareKeyCallback) => {
+    if (listItems.length === 1) {
+      return Array(modelCallback(listItems[0], 1))
+    } else if (listItems.length > 1) {
+      return listItems.reduce((previousValue, currentValue) => {
+        if (Array.isArray(previousValue)) {
+          const foundIndex = previousValue.findIndex(item => compareKeyCallback(item, currentValue))
 
-      for (const framework of frameworksList) {
-        const currentCounter = frameworkCounter[framework] || 0
-        frameworkCounter[framework] = currentCounter + 1
-      }
-    }
+          if (foundIndex > -1) {
+            const count = previousValue[foundIndex].count + 1
 
-    const appCounter = Object.entries(frameworkCounter)
-      .map(([key, value]) => ({
-        label: key,
-        count: value
+            previousValue[foundIndex] = modelCallback(currentValue, count)
+
+            return previousValue
+          }
+
+          return [...previousValue, modelCallback(currentValue, 1)]
+        }
+
+        if (compareKeyCallback(previousValue, currentValue)) {
+          return [modelCallback(currentValue, 2)]
+        }
+
+        return [modelCallback(previousValue, 1), modelCallback(currentValue, 1)]
       })
-      )
-    return appCounter
+    }
+    return []
   }
 
-  const getCounter = (model, label) => {
-    return model?.data && model.data.length
+  const getApplicationsCounter = useCallback(() => {
+    const model = (currentParam, count) => {
+      return ({
+        label: `${currentParam.programming_language}/${currentParam.framework}`,
+        programming_language: currentParam.programming_language,
+        framework: currentParam.framework,
+        count
+      })
+    }
+
+    const compareParameter = (item, compareValue) => {
+      const isProgrammingLanguageEqual = compareKey(item, 'programming_language', compareValue)
+      const isFrameworkEqual = compareKey(item, 'framework', compareValue)
+      return isProgrammingLanguageEqual && isFrameworkEqual
+    }
+
+    if (Array.isArray(applications.data)) {
+      const countingRelatedItems = handleCountingRelatedItems(applications.data, model, compareParameter)
+      return countingRelatedItems
+    } else {
+      return []
+    }
+  }, [applications?.data])
+
+  const getCount = (model, label) => {
+    return model?.data?.length
       ? [{ label: label, count: model.data.length }]
       : []
   }
 
-  const getCountOfEnvironments = ({ data }) => {
-    const environmentTypes = [
-      { type: 'testing', label: 'Testing' },
-      { type: 'staging', label: 'Staging' },
-      { type: 'production', label: 'Production' }
-    ]
+  const getCountEnvironments = useCallback(() => {
+    const model = (currentParam, count) => ({
+      label: currentParam.type_human_readable,
+      type: currentParam.type,
+      count
+    })
 
-    const counter = () => {
-      const countByType = (type) => (data.filter(item => (item.type === type)).length)
-
-      return (
-        environmentTypes
-          .map(({ type, label }) => ({ label, count: countByType(type) }))
-          .filter(environment => (environment.count > 0))
-      )
+    const compareParameter = (item, compareValue) => {
+      const isTypeEqual = compareKey(item, 'type', compareValue)
+      return isTypeEqual
     }
 
-    return data ? counter() : []
-  }
+    if (Array.isArray(environments.data)) {
+      const countingRelatedItems = handleCountingRelatedItems(environments?.data, model, compareParameter)
+      return countingRelatedItems
+    } else {
+      return []
+    }
+  }, [environments?.data?.length])
 
   const schema = [
     {
@@ -100,14 +136,14 @@ const ProjectSummary = () => {
       label: 'Environments',
       pathRight: `environments/`,
       pathLeft: `environments/add/`,
-      counterTypes: getCountOfEnvironments(environments)
+      counterTypes: getCountEnvironments()
     },
     {
       type: 'machines',
       label: 'server',
       pathRight: `servers/`,
       pathLeft: `servers/add/`,
-      counterTypes: getCounter(servers, 'Self Hosted')
+      counterTypes: getCount(servers, 'Self Hosted')
     },
     {
       type: 'Apps',
@@ -121,35 +157,35 @@ const ProjectSummary = () => {
       label: 'Services',
       pathRight: `services/`,
       pathLeft: `services/add/`,
-      counterTypes: getCounter(services, 'Services')
+      counterTypes: getCount(services, 'Services')
     },
     {
       type: 'Keys',
       label: 'SSH Keys',
       pathRight: `ssh-keys/`,
       pathLeft: `ssh-keys/add/`,
-      counterTypes: getCounter(sshKeys, 'SSH Keys')
+      counterTypes: getCount(sshKeys, 'SSH Keys')
     },
     {
       type: 'Jobs',
       label: 'Cron Jobs',
       pathRight: `cronjobs/`,
       pathLeft: `cronjobs/add/`,
-      counterTypes: getCounter(cronJobs, 'Cron Jobs')
+      counterTypes: getCount(cronJobs, 'Cron Jobs')
     },
     {
       type: 'Daemons',
       label: 'Daemons',
       pathRight: `daemons/`,
       pathLeft: `daemons/add/`,
-      counterTypes: getCounter(daemons, 'Daemons')
+      counterTypes: getCount(daemons, 'Daemons')
     },
     {
       type: 'Rules',
       label: 'Network Rules',
       pathRight: `network/`,
       pathLeft: `network/add/`,
-      counterTypes: getCounter(network, 'Rules')
+      counterTypes: getCount(network, 'Rules')
     },
   ]
 
@@ -164,11 +200,14 @@ const ProjectSummary = () => {
     const debouncer = setTimeout(() => {
       setIsLoading(loading.project)
     }, 1000)
-    return () => { clearTimeout(debouncer) }
+    return () => {
+      clearTimeout(debouncer)
+    }
   }, [loading?.project])
 
   useEffect(() => {
     window.scrollTo(0, 0)
+
     return () => {
       setServers([])
     }
@@ -185,29 +224,24 @@ const ProjectSummary = () => {
               </GridItem>
             ))
           }
-
         </GridContainer>
       </Section>
       <Section>
-
         <TitleContainer>
           <Title>Last deployments</Title>
         </TitleContainer>
-
         <TableContainer>
           <Table>
             <DeploymentsTable data={!isLoading && !projectDeployments.loading && projectDeployments.data} />
             {
               (zeroState || isLoading) &&
               <ZeroStateContainer>
-
                 <DeploymentsZeroSate />
               </ZeroStateContainer>
             }
           </Table>
         </TableContainer>
       </Section>
-
     </ComponentContainer>
   )
 }
