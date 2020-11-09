@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { Text, Label, Select } from '../../../components/Forms'
 
@@ -8,7 +8,6 @@ import { useProjects } from '../../../app/redux/projects'
 import { SdkModels } from '@devopness/sdk-js'
 
 interface EnvironmentStepProps {
-  useFormContext: any;
   environments: SdkModels.Environment[];
   onboarding: boolean;
 }
@@ -20,7 +19,6 @@ interface OptionsProps {
 
 const EnvironmentStep = (props: EnvironmentStepProps) => {
   const [environmentOptions, setEnvironmentOptions] = useState<OptionsProps[]>([])
-  const [isOnboarding, setIsOnboarding] = useState<boolean>(false)
 
   const { openedProject } = useProjects()
 
@@ -29,7 +27,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     errors,
     setValue,
     watch
-  } = props.useFormContext()
+  } = useFormContext()
 
   const defaultRedirectOptions: OptionsProps[] = [
     {
@@ -55,15 +53,19 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   }, [watchSelectEnvironment])
 
   useEffect(() => {
-    if (props.environments.length > 0) {
-      setIsOnboarding(props.environments.length === 1)
-
+    if (Array.isArray(props.environments)) {
       const options: OptionsProps[] = props.environments.map((environment) => ({
         label: environment.name,
         value: environment.id,
       }))
+
       setEnvironmentOptions([...options, ...defaultRedirectOptions])
-      setValue('environment', options[0])
+
+      if (props.onboarding && props.environments.length === 1) {
+        setValue('environment', options[0])
+      } else {
+        setValue('environment', null)
+      }
     }
   }, [props.environments, props.onboarding])
 
@@ -85,7 +87,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
         name='environment'
         options={environmentOptions}
         defaultValue={null}
-        isDisabled={isOnboarding}
+        isDisabled={props.onboarding}
         error={errors?.environment || errors?.environment_id}
         rules={{ required: true }}
         control={control}

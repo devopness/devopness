@@ -66,6 +66,8 @@ const ApplicationSummary = () => {
         id: application.id,
         name: application.name,
         programming_language: application.programming_language,
+        framework: application.framework,
+        stack: `${application.programming_language}/${application.framework}`,
         repository: application.repository,
         source_provider: application.source_provider,
         commit: {
@@ -110,12 +112,15 @@ const ApplicationSummary = () => {
       }
     },
     {
-      accessor: 'programming_language',
+      accessor: 'stack',
       Header: 'Stack',
       Cell: (data: any) => {
+        const values = data.row.original
+
+
         const columnWithIconData = {
-          icon: data.value.toLowerCase(),
-          value: data.value
+          icon: values.programming_language.toLowerCase(),
+          value: `${values.programming_language}/${values.framework}`
         }
 
         return handleColumnWithIcon(columnWithIconData)

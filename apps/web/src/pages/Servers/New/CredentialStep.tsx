@@ -1,11 +1,10 @@
 import { SdkModels } from '@devopness/sdk-js'
 import React, { useEffect, useState } from 'react'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { Text, Label, Select, Input } from '../../../components/Forms'
 
 interface CredentialStepProps {
-  useFormContext: any;
   providers: SdkModels.Provider[]
 }
 
@@ -21,7 +20,7 @@ const CredentialStep = (props: CredentialStepProps) => {
     control,
     errors,
     register
-  } = props.useFormContext()
+  } = useFormContext()
 
   useEffect(() => {
     if (props.providers.length) {

@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
-import { useForm, FormProvider, useFormContext } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useStaticData } from '../../../app/redux/static-data'
@@ -36,7 +36,7 @@ interface ServerFormProps {
 
 const ServerForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
-  const [onboarding, setOnboarding] = useState<boolean>(true)
+  const [onboarding, setOnboarding] = useState<boolean>(false)
   const [environmentList, setEnvironmentList] = useState<SdkModels.Environment[]>([])
   const [providerList, setProviderList] = useState<SdkModels.Provider[]>([])
 
@@ -78,20 +78,16 @@ const ServerForm = () => {
     navigate(`/projects/${openedProject.id}/servers/`)
   }
 
-  const steppers = [
+  const steppers = React.useMemo(() => [
     {
       label: 'Instruction',
-      component: <InstructionStep
-        key='instruction_step'
-        useFormContext={useFormContext}
-      />,
+      component: <InstructionStep key='instruction_step' />,
       fieldsRequired: []
     },
     {
       label: 'Environment',
       component: <EnvironmentStep
         key='environment_step'
-        useFormContext={useFormContext}
         onboarding={onboarding}
         environments={environmentList}
       />,
@@ -99,10 +95,7 @@ const ServerForm = () => {
     },
     {
       label: 'Credential',
-      component: <CredentialStep
-        key='credential_step'
-        useFormContext={useFormContext}
-        providers={providerList}
+      component: <CredentialStep key='credential_step' providers={providerList}
       />,
       fieldsRequired: [
         'provider',
@@ -112,7 +105,10 @@ const ServerForm = () => {
         'validate_web_public_access'
       ]
     },
-  ]
+  ], [
+    onboarding,
+    environmentList
+  ])
 
   useEffect(() => {
     setSubmitting(false)
@@ -122,20 +118,16 @@ const ServerForm = () => {
     }
   }, [error, success])
 
-  useMemo(() => {
-    if (servers.data) {
-      const hasServers = servers.data?.length === 0
-      setOnboarding(hasServers)
+  useEffect(() => {
+    if (Array.isArray(servers.data)) {
+      setOnboarding(servers.data.length === 0)
     }
-  }, [servers.data])
-
-  useMemo(() => {
-    if (environments.data !== null) {
+    if (Array.isArray(environments.data)) {
       setEnvironmentList(environments.data)
     }
-  }, [environments.data])
+  }, [servers.data, environments.data])
 
-  useMemo(() => {
+  useEffect(() => {
     if (staticData.servers.providers !== null) {
       setProviderList(staticData.servers.providers)
     }
@@ -169,4 +161,4 @@ const ServerForm = () => {
   )
 }
 
-export default React.memo(ServerForm)
+export default ServerForm

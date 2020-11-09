@@ -6,11 +6,7 @@ import { Text, Illustration } from '../../../components/Forms'
 
 import { Img } from './styled'
 
-interface InstructionStepProps {
-  useFormContext: any;
-}
-
-const InstructionStep = (props: InstructionStepProps) => {
+const InstructionStep = () => {
   return (
     <>
       <Text
