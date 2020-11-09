@@ -10,7 +10,7 @@ import { useApplications } from '../../../app/redux/applications'
 
 import empty_servers from 'assets/images/servers_module.svg'
 
-import { Container, Steppers, } from '../../../components/Forms'
+import { Container, Steppers } from '../../../components/Forms'
 
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
@@ -216,7 +216,7 @@ const EditApplication = () => {
 
   useEffect(() => {
     if (openedApplication) {
-      handleSetDefaultValues();
+      handleSetDefaultValues()
     }
   }, [openedApplication])
 

@@ -3,33 +3,50 @@ import { makeStyles, withStyles } from '@material-ui/core/styles'
 import StepperCore from '@material-ui/core/Stepper'
 import StepLabelCore from '@material-ui/core/StepLabel'
 
-import { getColor, getPropsColor } from 'app/helpers/theme'
+import { getColor, getPropsColor } from '../../../app/helpers/theme'
 
-export const WrapperContent = styled.section`
+interface PropsStyled {
+  key?: string;
+  type?: string;
+  disabled?: boolean;
+  styles?: {
+    bgWrapperContent: string;
+    height: string;
+  };
+  btnForm?: boolean;
+  small?: boolean;
+  color?: string;
+  icon?: any;
+  alternativeLabel?: boolean;
+  children?: JSX.Element;
+  StepIconComponent?: Function;
+}
+
+export const WrapperContent = styled.section<PropsStyled>`
   grid-column: 4 / 10;
   background: ${({ styles }) => styles && styles.bgWrapperContent && styles.bgWrapperContent};
   height: ${({ styles }) => styles && styles.height && styles.height}px;
 `
 
-export const Button = styled.button`
+export const Button = styled.button<PropsStyled>`
   display: flex;
   align-items: center;
   outline: none;
   cursor: pointer;
-  padding: ${props => props.small || props.type === 'borderless' ? '5px 15px' : '8px 22px'};
+  padding: ${(props: PropsStyled) => props.small || props.type === 'borderless' ? '5px 15px' : '8px 22px'};
   margin: 0;
   z-index: 5;
   border-radius: 25px;
   font-family: 'Roboto', sans-serif;
   text-transform: uppercase;
-  height: ${props => props.btnForm ? '34px' : 'auto'};
-  font-size: ${props => props.small ? 13 : 18}px;
-  font-weight: ${props => props.small ? 400 : 500};
-  border-style: ${props => props.type === 'borderless' ? 'none' : 'solid'};
-  border-width: ${props => props.small ? 1 : 2}px;
-  border-color: ${props => props.type === 'outlined' ? '#dfe6ff' : getPropsColor(props.color)};
-  color: ${props => props.type ? getPropsColor(props.color) : 'white'};
-  background-color: ${props => props.type ? props.type === 'borderless' ? 'transparent' : 'white' : getPropsColor(props.color)};
+  height: ${(props: PropsStyled) => props.btnForm ? '34px' : 'auto'};
+  font-size: ${(props: PropsStyled) => props.small ? 13 : 18}px;
+  font-weight: ${(props: PropsStyled) => props.small ? 400 : 500};
+  border-style: ${(props: PropsStyled) => props.type === 'borderless' ? 'none' : 'solid'};
+  border-width: ${(props: PropsStyled) => props.small ? 1 : 2}px;
+  border-color: ${(props: PropsStyled) => props.type === 'outlined' ? '#dfe6ff' : getPropsColor(props.color)};
+  color: ${(props: PropsStyled) => props.type ? getPropsColor(props.color) : 'white'};
+  background-color: ${(props: PropsStyled) => props.type ? props.type === 'borderless' ? 'transparent' : 'white' : getPropsColor(props.color)};
   transition: filter 0.3s;
 
   &:hover:enabled {
@@ -82,14 +99,14 @@ export const Stepper = withStyles({
   }
 })(StepperCore)
 
-export const StepLabel = styled(StepLabelCore)`
+export const StepLabel = styled(StepLabelCore)<PropsStyled>`
   .MuiStepLabel-label.MuiStepLabel-alternativeLabel {
     margin-top: 5px;
   }
 `
 
-export const DisplayStep = styled.div`
-  display: ${({ disabled }) => disabled && 'none'};
+export const DisplayStep = styled.div<PropsStyled>`
+  display: ${({ disabled }:PropsStyled) => disabled && 'none'};
   margin: 0;
   padding: 0;
 `

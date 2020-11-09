@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { withKnobs, text, button, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
-import Steppers from '.'
+import Steppers, { StepperDataType } from '.'
 
 export default {
   title: 'Forms/Stepper',
@@ -12,20 +12,21 @@ export default {
   decorators: [withKnobs],
 }
 
-export const Default = () => {
+export const Default = (): JSX.Element => {
   const [loadingSubmit, setLoadingSubmit] = useState(false)
-  const [steppersData, setSteppers] = useState([
-    { label: 'Step', component: (<></>) },
-    { label: 'Very large label', component: (<></>) }
+  const [steppersData, setSteppers] = useState<StepperDataType[]>([
+    { label: 'Step', component: (<></>), fieldsRequired: [] },
+    { label: 'Very large label', component: (<></>), fieldsRequired: [] }
   ])
 
   const useFormMethods = useForm()
 
-  const addStep = (label) => {
+  const addStep = (label: string) => {
     if (steppersData.length < 6) {
-      const defaultStep = {
+      const defaultStep: StepperDataType = {
         label,
-        component: (<></>)
+        component: (<></>),
+        fieldsRequired: []
       }
 
       setSteppers([...steppersData, defaultStep])
@@ -40,7 +41,7 @@ export const Default = () => {
     setSteppers(newSteppers)
   }
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: any) => {
     setLoadingSubmit(!loadingSubmit)
   }
 
