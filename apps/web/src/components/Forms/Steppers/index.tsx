@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import PropTypes from 'prop-types'
 import difference from 'lodash/difference'
 
 import clsx from 'clsx'
@@ -23,7 +22,35 @@ import {
   useStylesStep
 } from './styled'
 
-const StyleStepIcon = ({ active, icon }) => {
+interface StyleStepIconProps {
+  active: boolean;
+  icon: any;
+}
+
+export type StepperDataType = {
+  label: string;
+  component: JSX.Element;
+  fieldsRequired: string[];
+}
+
+interface StepFormProps {
+  useFormMethods: any;
+  steppersData: StepperDataType[];
+  onSubmit: Function;
+  onCancel: Function;
+
+  disabledNext?: boolean;
+  disabledConfirm?: boolean;
+  disabledCancel?: boolean;
+  submitting: boolean;
+
+  error?: Record<string, any> | any;
+  success?: Record<string, any> | any;
+  externalStepValidation?: any;
+  waitingMode?: boolean;
+}
+
+const StyleStepIcon = ({ active, icon }: StyleStepIconProps): JSX.Element => {
   const classes = useStyleStepIconStyles()
 
   return (
@@ -31,11 +58,6 @@ const StyleStepIcon = ({ active, icon }) => {
       {icon}
     </div>
   )
-}
-
-StyleStepIcon.propTypes = {
-  active: PropTypes.bool,
-  icon: PropTypes.any
 }
 
 const StepForm = ({
@@ -51,16 +73,16 @@ const StepForm = ({
   success,
   externalStepValidation,
   waitingMode,
-}) => {
+}: StepFormProps): JSX.Element => {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
   /** Step controls */
   const [steps, setSteps] = useState(0)
-  const [errors, setErrors] = useState(null)
+  const [errors, setErrors] = useState<Record<string, any> | any>(null)
 
   const { trigger, handleSubmit } = useFormMethods
 
-  const clearAllErrors = (fieldsRequired) => {
+  const clearAllErrors = (fieldsRequired: string[]) => {
     if (fieldsRequired && errors?.errors) {
       const fieldsErrors = Object.keys(errors?.errors)
 
@@ -70,7 +92,7 @@ const StepForm = ({
     }
   }
 
-  const handleExternalStepValidation = (callback) => {
+  const handleExternalStepValidation = (callback: Function) => {
     if (externalStepValidation) {
       if (externalStepValidation(steps)) {
         callback()
@@ -80,7 +102,7 @@ const StepForm = ({
     }
   }
 
-  const validateController = async (action, stepData) => {
+  const validateController = async (action: Function, stepData: StepperDataType) => {
     const isValid = await trigger(stepData.fieldsRequired)
 
     if (isValid) {
@@ -89,40 +111,43 @@ const StepForm = ({
     }
   }
 
-  const handleCancel = (event) => {
+  const handleCancel = (event: React.FormEvent) => {
     event.preventDefault()
     onCancel()
   }
 
-  const handlePrev = (event) => {
+  const handlePrev = (event: React.FormEvent) => {
     event.preventDefault()
     setSteps(steps - 1)
   }
 
-  const onSubmitValidate = (data) => {
+  const onSubmitValidate = (data: Object) => {
     const submit = () => onSubmit(data)
     validateController(submit, steppersData[steps])
   }
 
-  const handleNext = (event) => {
+  const handleNext = (event: React.FormEvent) => {
     event.preventDefault()
     const next = () => setSteps(steps + 1)
 
     validateController(next, steppersData[steps])
   }
 
-  const handleDisplaySteps = (stepCurrent) => {
+  const handleDisplaySteps = (stepCurrent: number) => {
     if (steppersData[stepCurrent]) {
       return steppersData
         .map((step, index) => (
-          <DisplayStep key={`step${index}`} disabled={index !== stepCurrent}>
+          <DisplayStep
+            key={`step${index}`}
+            disabled={index !== stepCurrent}
+          >
             {step.component}
           </DisplayStep>
         ))
     }
   }
 
-  const handleDisplayAlert = (errors) => {
+  const handleDisplayAlert = (errors: Record<string, any>) => {
     if (errors && errors?.message) {
       return (<Alert type='error' alertDescription={errors?.message} />)
     }
@@ -157,7 +182,7 @@ const StepForm = ({
 
   useEffect(() => {
     if (steppersData.length > 6) {
-      return new Error('This component has a limit of 6 steps.')
+      throw new Error('This component has a limit of 6 steps.')
     }
   }, [])
 
@@ -175,7 +200,7 @@ const StepForm = ({
                     clsx(classesStep.root, { [classesStep.active]: (index === steps) })
                   }
                 >
-                  <StepLabel alternativeLabel StepIconComponent={StyleStepIcon} >
+                  <StepLabel alternativeLabel StepIconComponent={StyleStepIcon}>
                     <Typography
                       className={
                         clsx(classesMain.labelContainer, {
@@ -242,23 +267,6 @@ StepForm.defaultProps = {
   disabledCancel: false,
   submitting: false,
   waitingMode: false,
-}
-
-StepForm.propTypes = {
-  useFormMethods: PropTypes.any,
-  steppersData: PropTypes.array,
-  onSubmit: PropTypes.func,
-  onCancel: PropTypes.func,
-
-  disabledNext: PropTypes.bool,
-  disabledConfirm: PropTypes.bool,
-  disabledCancel: PropTypes.bool,
-  submitting: PropTypes.bool,
-
-  error: PropTypes.any,
-  success: PropTypes.any,
-  externalStepValidation: PropTypes.any,
-  waitingMode: PropTypes.bool,
 }
 
 export default StepForm
