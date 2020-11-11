@@ -15,9 +15,12 @@ const ApplicationDetails = () => {
     resetOpenedApplication
   } = useApplications()
 
+  const hasSslCertificate: boolean = openedApplication?.ssl_certificates?.length != 0
+
   const formatDetailsToComponent = (application: SdkModels.Application) => {
     const { source_provider, environments } = application
     const [environmentData] = environments
+
 
     const detailsToComponent: Details[] = [
       {
@@ -101,7 +104,8 @@ const ApplicationDetails = () => {
     }
   }, [])
 
-  return (<ViewDetails data={ApplicationDetail || []} />)
+  return (<ViewDetails data={ApplicationDetail || []} hasSslCertificate={hasSslCertificate} />
+  )
 }
 
 export default ApplicationDetails

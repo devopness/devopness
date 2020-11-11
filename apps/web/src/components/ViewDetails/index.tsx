@@ -36,6 +36,7 @@ export interface Details {
 export interface ViewDetailsProps {
   data: Details[];
   loadingActive?: boolean;
+  hasSslCertificate?: boolean;
 }
 
 const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
@@ -62,7 +63,8 @@ const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
 
     const formatUrl = (value: string) => {
       if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
-        return `https://${value}`
+        const protocol: string = props.hasSslCertificate ? 'https' : 'http'
+        return `${protocol}://${value}`
       }
 
       return value
