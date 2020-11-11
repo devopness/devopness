@@ -133,6 +133,7 @@ const Select = (props: SelectProps) => {
         options={props?.options}
         placeholder={props?.placeholder}
         components={componentConfiguration}
+        isLoading={Boolean(props?.options)}
         hasError={Boolean(props?.error)}
         {...props}
       />
