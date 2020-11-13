@@ -112,14 +112,11 @@ export const addServiceToProject = (action$: ActionsObservable<Actions>) => acti
 )
 
 export default combineEpics(
+  fetchServicesByProjectId,
   reloadServiceById,
   restartServiceById,
   updateStatusServiceById,
   fetchServiceById,
   deleteServiceById,
-  fetchServicesByProjectId,
-  reloadServiceById,
-  restartServiceById,
-  updateStatusServiceById,
   addServiceToProject,
 )
