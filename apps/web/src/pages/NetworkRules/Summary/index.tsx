@@ -87,7 +87,7 @@ const Network = () => {
     <>
       <ListTable
         columns={columns}
-        data={tableData}
+        data={tableData || []}
         color={getColor('network')}
         hoverColor={getColor('lightNetwork')}
         loading={loadData}
