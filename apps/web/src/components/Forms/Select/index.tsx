@@ -23,6 +23,7 @@ import {
 interface Option {
   icon?: any;
   value: string;
+  label: string;
 }
 
 interface SelectProps {
@@ -32,13 +33,14 @@ interface SelectProps {
   name?: string;
   type?: string;
   inputref?: React.RefObject<HTMLInputElement> | any;
-  error?: Record<string, any>;
+  error?: Record<string, any> | any;
   defaultValue?: string;
   isDisabled?: boolean;
   publicStyle?: {
     fontStyleValue?: string;
     fontStylePlaceholder?: string;
   };
+  isLoading?: boolean;
 }
 
 const Select = (props: SelectProps) => {
