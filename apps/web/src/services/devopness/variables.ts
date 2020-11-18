@@ -6,6 +6,10 @@ export default {
     devopnessApi.applications.listApplicationVariables(applicationId),
     ...others
   ),
+  getVariable: (variableId: number, ...others: Function[]) => handleApiResponse(
+    devopnessApi.variables.getVariable(variableId),
+    ...others
+  ),
   addVariableToApplication: (
     applicationId: number,
     applicationVariableCreate: SdkModels.VariableCreate,
@@ -14,6 +18,16 @@ export default {
     devopnessApi.applications.addVariableToApplication(applicationId, applicationVariableCreate),
     ...others
   ),
+  updateVariable: (
+    variableId: number,
+    variableUpdate: SdkModels.VariableUpdate,
+    ...others: Function[]
+  ) => {
+    return handleApiResponse(
+      devopnessApi.variables.updateVariable(variableId, variableUpdate),
+      ...others
+    )
+  },
   deleteVariable: (variableId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.variables.deleteVariable(variableId),
     ...others

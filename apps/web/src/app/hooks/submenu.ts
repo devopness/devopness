@@ -12,6 +12,7 @@ import { useApplications } from '../../app/redux/applications'
 import { useServices } from '../../redux/services'
 import { useDaemons } from '../../app/redux/daemons'
 import { useCronJobs } from '../../app/redux/cron-jobs'
+import { useVariables } from '../../app/redux/variables'
 
 import { DropdownOption } from '../../components/Dropdown'
 
@@ -65,6 +66,8 @@ export const useSubmenu = () => {
   } = useServices()
   const { openedDaemons } = useDaemons()
   const { openedCronJob } = useCronJobs()
+  const { openedVariable } = useVariables()
+
   const location = window.location.href
 
   const handleLinkProvider = (providerName: string): void => {
@@ -85,7 +88,7 @@ export const useSubmenu = () => {
     return currentMenu
   }
 
-  const { setAppDeployDialog, setDeleteDialog } = useUI()
+  const { setDeleteDialog } = useUI()
 
   const getApplicationSslState = (): string => {
     const wasDeployed = openedApplication?.last_deployments.live
@@ -644,6 +647,24 @@ export const useSubmenu = () => {
       }
     },
     {
+      regex: '/projects/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit/$',
+      menu: {
+        titles: ['Setup'],
+        buttons: [
+          {
+            color: getColor('gray50'),
+            icon: 'delete',
+            label: 'REMOVE',
+            buttonType: ButtonType.OutlinedAuxiliary,
+            type: SubMenuButtonType.Dialog,
+            onClick: () => setDeleteDialog(true),
+          },
+        ],
+        module: 'variables',
+        label: 'You are about to delete this Variable'
+      },
+    },
+    {
       regex: '/projects/[0-9]+/applications/[0-9]+/ssl/$',
       menu: {
         titles: ['Setup'],
@@ -762,7 +783,8 @@ export const useSubmenu = () => {
     openedApplication,
     openedService.data,
     openedDaemons.data,
-    openedCronJob.data
+    openedCronJob.data,
+    openedVariable.data
   ])
 
   return ({ menu: subMenu })

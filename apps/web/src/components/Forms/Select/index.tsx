@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo } from 'react'
+import React, { useCallback } from 'react'
 import { components } from 'react-select'
 
 import iconLoader from '../../../app/helpers/iconLoader'
@@ -148,4 +148,4 @@ const Select = (props: SelectProps) => {
   )
 }
 
-export default memo(Select)
+export default Select
