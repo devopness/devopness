@@ -17,7 +17,7 @@ const DeleteDialog = ({
   hearderTitle,
   labelFormDelete
 }) => {
-  const data = [item]
+  const data = item ? [item] : []
 
   const columns = [
     {

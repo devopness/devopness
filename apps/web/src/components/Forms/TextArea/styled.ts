@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import {
   getColor,
@@ -11,6 +11,7 @@ import expandArea from '../../../assets/images/expand_area.svg'
 interface PropsStyled {
   hasError?: boolean;
   noResize?: boolean;
+  disabled?: boolean;
 }
 
 export const Container = styled.div`
@@ -34,18 +35,26 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
   box-sizing: border-box;
   overflow-y: auto;
   resize: ${(props: PropsStyled) => props?.noResize ? 'none' : 'vertical'};
-
-  &:hover, &:focus {
-    border-color: ${(props: PropsStyled) => getColor(!props?.hasError ? 'primary' : 'error')};
-  }
-
-  &::placeholder {
-    font-family: ${getFont('robotoDefault')};
-    color: ${(props: PropsStyled) => props?.hasError ? getColor('gray50') : getColor('gray')};
-    height: '13px';
-    font-size: '13px';
-    font-size: 13px;
-  }
+  ${(props: PropsStyled) => {
+    if (props?.disabled) {
+      return css`
+        pointer-events: none;
+        opacity: 0.5;
+      `
+    }
+    return css`
+      &:hover, &:focus {
+        border-color: ${props?.hasError ? getColor('error') : getColor('primary')};
+      }
+      &::placeholder {
+        font-family: ${getFont('robotoDefault')};
+        color: ${props?.hasError ? getColor('gray50') : getColor('gray')};
+        height: 13px;
+        font-size: 13px;
+        font-size: 13px;
+      }
+    `
+  }}
 
   &::-webkit-scrollbar
   {

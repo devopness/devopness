@@ -16,6 +16,7 @@ import { useNetwork } from '../../../app/redux/network'
 import { useProviders } from '../../../app/redux/providers'
 import { useServices } from '../../../redux/services'
 import { useSSL } from '../../../app/redux/ssl'
+import { useVariables } from '../../../app/redux/variables'
 
 import DeleteDialog from '../../../app/components/core/DeleteDialog'
 
@@ -28,20 +29,10 @@ interface PopoverProps {
   menu: MenuProps;
 }
 
-interface RepositoryProps {
-  branch: string;
-  commit: {
-    hash: string;
-  }
-}
-
 const Popover = (props: PopoverProps) => {
-  const [moduleData, setModuleData] = useState<any>({})
+  const [moduleData, setModuleData] = useState<any>()
 
-  const {
-    ui,
-    setDeleteDialog
-  } = useUI()
+  const { ui, setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
   const {
     applications,
@@ -101,11 +92,19 @@ const Popover = (props: PopoverProps) => {
   const {
     deleteSSL,
     ssl,
-    openedSSL,
     resetSSLData
   } = useSSL()
+  const {
+    openedVariable,
+    variables,
+    deleteVariable,
+    resetVariablesData
+  } = useVariables()
 
   const handleDelete = () => {
+    if (moduleData?.id) {
+
+    }
     switch (props.menu?.module) {
       case 'environments':
         deleteEnvironmentById(moduleData?.id)
@@ -133,6 +132,9 @@ const Popover = (props: PopoverProps) => {
         break
       case 'ssl_certificates':
         deleteSSL(moduleData?.ssl_certificates?.[0].id)
+        break
+      case 'variables':
+        deleteVariable(moduleData?.id)
         break
     }
 
@@ -169,6 +171,9 @@ const Popover = (props: PopoverProps) => {
       case 'services':
         setModuleData(openedService.data)
         break
+      case 'variables':
+        setModuleData({ ...openedVariable.data, name: openedVariable.data?.key })
+        break
     }
   }, [
     openedEnvironment.data,
@@ -179,6 +184,7 @@ const Popover = (props: PopoverProps) => {
     openedProvider.data,
     openedApplication,
     openedService.data,
+    openedVariable.data,
   ])
 
   useEffect(() => {
@@ -244,6 +250,12 @@ const Popover = (props: PopoverProps) => {
           navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/ssl/`)
         }
         break
+      case 'variables':
+        if (variables.success) {
+          resetVariablesData()
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/variables/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -264,6 +276,8 @@ const Popover = (props: PopoverProps) => {
     services.success,
     ssl.error,
     ssl.success,
+    variables.error,
+    variables.success,
   ])
 
   return (
