@@ -18,7 +18,7 @@ lint:
   tags:
     - ci
   only:
-  - merge_requests
+    - merge_requests
 
 build_with_artifact:
   stage: build
@@ -44,7 +44,7 @@ deploy_s3:
   dependencies:
     - build_with_artifact
   script:
-    - aws s3 cp public/ s3://${S3_BUCKET_NAME}/ --recursive
+    - aws s3 sync ./public/ s3://${S3_BUCKET_NAME}/ --delete
   environment:
     name: staging_S3
     url: http://${S3_BUCKET_NAME}.s3-website-${S3_BUCKET_REGION}.amazonaws.com/
