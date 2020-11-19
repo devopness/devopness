@@ -239,6 +239,7 @@ const Router = () => {
                           <Page404 default />
                           <ApplicationWrapper path='/' components={Variables.Summary} />
                           <ApplicationWrapper path='add' components={Variables.New} />
+                          <ApplicationWrapper path='/:variableId/edit/' components={Variables.Edit} />
                         </BaseWrapper>
 
                         <BaseWrapper path='ssl'>

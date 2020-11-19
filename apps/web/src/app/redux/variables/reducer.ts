@@ -6,16 +6,20 @@ import * as actions from './constants'
 import { SdkModels } from '@devopness/sdk-js'
 import { CreateActionProps } from '../../helpers/redux'
 
+interface DefaultProps {
+  error?: string | object | null;
+  success?: string | object | null;
+  loading: boolean;
+}
+export interface Variables extends DefaultProps {
+  data: SdkModels.Variable[] | null;
+}
+export interface OpenedVariable extends DefaultProps {
+  data: SdkModels.Variable | null;
+}
 export interface InitialState {
-  variables: {
-    data: SdkModels.Variable[] | null;
-    error?: string | object | null;
-    success?: string | object | null;
-    loading: boolean;
-  },
-  openedVariable: {
-    data: SdkModels.Variable | null
-  }
+  variables: Variables;
+  openedVariable: OpenedVariable;
 }
 
 export const initialState: InitialState = {
@@ -27,6 +31,9 @@ export const initialState: InitialState = {
   },
   openedVariable: {
     data: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
@@ -52,6 +59,41 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         }
       }
 
+    case actions.GET_VARIABLE:
+      return {
+        openedVariable: {
+          ...state.openedVariable,
+          loading: true
+        },
+        variables: {
+          ...state.variables,
+        }
+      }
+
+    case actions.GET_VARIABLE_ERROR:
+      return {
+        variables: {
+          ...state.variables,
+        },
+        openedVariable: {
+          ...state.openedVariable,
+          loading: false,
+          error: action.payload
+        }
+      }
+
+    case actions.GET_VARIABLE_DONE:
+      return {
+        openedVariable: {
+          ...state.openedVariable,
+          loading: false,
+          data: action.payload
+        },
+        variables: {
+          ...state.variables,
+        }
+      }
+
     case actions.ADD_VARIABLE_APPLICATION_DONE:
       return {
         variables: {
@@ -61,6 +103,41 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         },
         openedVariable: {
           ...state.openedVariable
+        }
+      }
+
+    case actions.UPDATE_APPLICATION_VARIABLE:
+      return {
+        openedVariable: {
+          ...state.openedVariable,
+          loading: true
+        },
+        variables: {
+          ...state.variables,
+        }
+      }
+
+    case actions.UPDATE_APPLICATION_VARIABLE_ERROR:
+      return {
+        variables: {
+          ...state.variables,
+        },
+        openedVariable: {
+          ...state.openedVariable,
+          loading: false,
+          error: action.payload
+        }
+      }
+
+    case actions.UPDATE_APPLICATION_VARIABLE_DONE:
+      return {
+        openedVariable: {
+          ...state.openedVariable,
+          loading: false,
+          success: 'Application variable updated, to apply the changes in your Application you need to make a deploy.',
+        },
+        variables: {
+          ...state.variables,
         }
       }
 
@@ -108,7 +185,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         variables: {
           ...state.variables,
           data: variableData,
-          success: 'application variable successfully removed',
+          success: 'Application variable successfully removed',
           loading: false
         },
         openedVariable: {
@@ -131,25 +208,49 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         }
       }
 
-    case actions.RESET_APPLICATION_VARIABLE_ERROR:
+    case actions.RESET_VARIABLE_STATE_ERROR:
       return {
         variables: {
           ...state.variables,
           error: null,
         },
         openedVariable: {
-          ...state.openedVariable
+          ...state.openedVariable,
+          error: null,
         }
       }
 
-    case actions.RESET_APPLICATION_VARIABLE_SUCCESS:
+    case actions.RESET_VARIABLE_STATE_SUCCESS:
       return {
         variables: {
           ...state.variables,
           success: null,
         },
         openedVariable: {
-          ...state.openedVariable
+          ...state.openedVariable,
+          success: null,
+        }
+      }
+
+    case actions.RESET_VARIABLES_DATA:
+      return {
+        variables: {
+          ...state.variables,
+          data: null
+        },
+        openedVariable: {
+          ...state.openedVariable,
+        }
+      }
+
+    case actions.RESET_OPENED_VARIABLE_DATA:
+      return {
+        variables: {
+          ...state.variables,
+        },
+        openedVariable: {
+          ...state.openedVariable,
+          data: null
         }
       }
 

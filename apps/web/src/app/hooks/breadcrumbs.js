@@ -201,6 +201,14 @@ const breadCrumbs = () => {
                         link: `/projects/${project.id}/applications/${application.id}/variables/add/`,
                       })
                     }
+                    if (location.pathname.match('variables/[0-9]+/')) {
+                      if (location.pathname.includes('/edit/')) {
+                        breadCrumbsList.push({
+                          label: 'Edit',
+                          link: '',
+                        })
+                      }
+                    }
                   }
                   if (location.pathname.includes('/pipeline/')) {
                     breadCrumbsList.push({

@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
 import moment from 'moment'
 
+import { useProjects } from '../../../../app/redux/projects'
+import { useApplications } from '../../../../app/redux/applications'
 import { useVariables } from '../../../../app/redux/variables'
 
 import ListTable from '../../../../app/components/core/ListTable'
@@ -15,21 +19,27 @@ import empty_applications from 'assets/images/applications_module.svg'
 
 import { ActionsContainer } from './styled'
 
-interface Variable {
+interface DeleteVariable {
   id: number;
   name: string;
   created_at: string;
   updated_at: string;
 }
 
-const Variables = () => {
-  const [loadData, setLoadData] = useState(true)
-  const [tableData, setTableData] = useState([])
+const VariablesSummary = () => {
+  const [loadData, setLoadData] = useState<boolean>(true)
+  const [tableData, setTableData] = useState<SdkModels.Variable[]>([])
 
-  const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState(false)
-  const [deleteItemData, setDeleteItemData] = useState<Variable | null>()
+  const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
+  const [deleteItemData, setDeleteItemData] = useState<DeleteVariable | null>()
 
-  const { fetchApplicationVariables, variables, deleteVariable } = useVariables()
+  const { openedProject } = useProjects()
+  const { openedApplication } = useApplications()
+  const {
+    fetchApplicationVariables,
+    variables,
+    deleteVariable,
+  } = useVariables()
 
   const handleDeleteDialog = (variableData: Record<string, any>): void => {
     const deleteItem = {
@@ -44,16 +54,33 @@ const Variables = () => {
   }
 
   const handleDeleteVariable = (): void => {
-    deleteVariable(deleteItemData?.id);
-    setDeleteDialogIsOpen(false)
-    setDeleteItemData(null)
+    if (deleteItemData?.id) {
+      deleteVariable(deleteItemData.id);
+      setDeleteDialogIsOpen(false)
+      setDeleteItemData(null)
+    }
   }
 
   const actions = (data: any) => {
     const { row } = data
+    const projectId = openedApplication?.project_id
+    const applicationId = openedApplication?.id
+    const variableId = row.original.id
 
     return (
       <ActionsContainer key={row.id} >
+        <Button
+          type='button'
+          typeSize={'medium'}
+          color={getColor('gray50')}
+          icon='edit'
+          buttonType={ButtonType.OutlinedAuxiliary}
+          onClick={() => {
+            navigate(`/projects/${projectId}/applications/${applicationId}/variables/${variableId}/edit/`)
+          }}
+        >
+          EDIT
+        </Button>
         <Button
           type='button'
           typeSize={'medium'}
@@ -124,7 +151,7 @@ const Variables = () => {
         handleClose={() => setDeleteDialogIsOpen(false)}
         isOpen={deleteDialogIsOpen}
         onDelete={handleDeleteVariable}
-        item={deleteItemData || []}
+        item={deleteItemData}
       />
       <ListTable
         columns={columns}
@@ -139,4 +166,4 @@ const Variables = () => {
   )
 }
 
-export default Variables
+export default VariablesSummary
