@@ -5,11 +5,13 @@ import { storiesOf } from '@storybook/react'
 
 import ListTable from '../../app/components/core/ListTable'
 
-import Dropdown, { Variation } from '.'
+import Dropdown, { Variation, DropdownOption } from '.'
 
 import { Grid, Wrapper } from './styled'
+import { getMiniCardBackground } from '../../app/helpers/theme'
+import { ButtonType } from '../Button'
 
-const options = [
+const options: DropdownOption[] = [
   {
     label: 'Bitbucket',
     icon: 'bitbucket',
@@ -60,6 +62,44 @@ export const Default = () => {
   )
 }
 
+const optionsWithGroup: DropdownOption[] = [
+  { brokenSequence: true, label: 'Bitbucket', badge: true, badgeBgColor: getMiniCardBackground(0), onClick: action('clicked') },
+  { brokenSequence: true, label: 'GitLab', badge: true, badgeBgColor: getMiniCardBackground(1), onClick: action('clicked') },
+  { brokenSequence: true, label: 'Add Source Provider', onClick: action('clicked') },
+]
+
+export const DropdownGroup = () => {
+  const typeOrientationDefault = 'left'
+  const optionsOrientation: Record<string | number, number | "left" | "right" | "center"> = {
+    'default': 0,
+    'left': 'left',
+    'right': 'right',
+    'center': 'center'
+  }
+  const orientationDropdown = radios<number | "left" | "right" | "center">('Orientation', optionsOrientation, typeOrientationDefault)
+
+  return (
+    <Grid>
+      <Wrapper>
+        <Dropdown
+          id='default-dropdown'
+          items={optionsWithGroup}
+          variation={Variation.DefaultButton}
+          label='SOURCE PROVIDERS'
+          buttonProps={{ revertOrientation: true }}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: orientationDropdown,
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: orientationDropdown,
+          }}
+        />
+      </Wrapper>
+    </Grid>
+  )
+}
 
 export const DropdownInTable = () => {
   const rows = [
@@ -81,7 +121,7 @@ export const DropdownInTable = () => {
             id='table-dropdown'
             items={options}
             variation={Variation.DefaultButton}
-            buttonProps={{ revertOrientation: true }}
+            buttonProps={{ buttonType: ButtonType.OutlinedAuxiliary, revertOrientation: true }}
             label='Actions'
           />
         ), [options])
@@ -96,4 +136,5 @@ export const DropdownInTable = () => {
 storiesOf("Dropdown", module)
   .addDecorator(withKnobs)
   .add("Default", () => <Default />)
+  .add("DropdownGroup", () => <DropdownGroup />)
   .add("Dropdown Table", () => <DropdownInTable />)
