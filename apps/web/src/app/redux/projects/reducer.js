@@ -19,6 +19,10 @@ export const initialState = {
     logo_image: null,
     type: 'php-laravel',
     isNameValid: false,
+    data: null,
+    success: null,
+    error: null,
+    loading: false
   },
   imageCache: {
     name: null,
@@ -81,6 +85,10 @@ export default (state = initialState, action) => {
     case actions.FETCH_PROJECT:
       return {
         ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: true
+        },
         loading: {
           ...state.loading,
           project: true
@@ -94,6 +102,11 @@ export default (state = initialState, action) => {
     case actions.FETCH_PROJECT_ERROR:
       return {
         ...state,
+        openedProject: {
+          ...state.openedProject,
+          error: action.payload,
+          loading: false
+        },
         loading: {
           ...state.loading,
           project: false,
@@ -105,7 +118,11 @@ export default (state = initialState, action) => {
       if (action?.payload?.id === parseInt(projectId)) {
         return {
           ...state,
-          openedProject: action.payload,
+          openedProject: {
+            ...action.payload,
+            data: action.payload,
+            loading: false
+          },
           imageCache: checkImageUpload(action.payload, state.openedProject),
           loading: {
             ...state.loading,
@@ -174,6 +191,7 @@ export default (state = initialState, action) => {
         openedProject: {
           ...state.openedProject,
           ...action.payload,
+          data: action.payload,
           isNameValid: true
         },
         projectsList: {

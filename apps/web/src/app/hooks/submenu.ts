@@ -149,13 +149,6 @@ export const useSubmenu = () => {
       },
     },
     {
-      regex: '/onboarding/$',
-      menu: {
-        titles: ['Welcome'],
-        buttons: []
-      },
-    },
-    {
       regex: '/projects/$',
       menu: {
         titles: ['All Projects'],
