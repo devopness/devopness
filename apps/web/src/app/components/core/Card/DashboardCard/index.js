@@ -31,7 +31,7 @@ const DashboardCard = ({ data, isLoading, ...restProps }) => {
     <MiniCard>
 
       <TitleContainer>
-        <Title>
+        <Title className='translate'>
           {data.label}
         </Title>
       </TitleContainer>
@@ -59,7 +59,7 @@ const DashboardCard = ({ data, isLoading, ...restProps }) => {
         </Link>
 
         <Link onClick={() => !isLoading && data && navigate(get(data, 'pathRight', ''))}>
-          <ActionText>
+          <ActionText className='translate'>
             VIEW ALL
           </ActionText>
         </Link>

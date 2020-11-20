@@ -22,6 +22,7 @@ const Input = (props: InputProps) => {
   return (
     <Container>
       <InputText
+        className='translate'
         ref={props.inputref}
         hasError={Boolean(props.error)}
         {...props}

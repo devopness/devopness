@@ -21,7 +21,9 @@ const Button = ({ icon, variant, children, ...restProps }) => {
   return (
     <SelectedButton {...restProps}>
       {icon}
-      {children}
+      <span className='translate'>
+        {children}
+      </span>
     </SelectedButton>
   )
 }

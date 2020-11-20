@@ -146,7 +146,7 @@ const Dropdown = (props: DropdownProps) => {
                           }}
                         >
                           {option?.icon && iconLoader(option.icon, 18)}
-                          <Text key={`text${index}`}>{option.label}</Text>
+                          <Text key={`text${index}`} className='translate'>{option.label}</Text>
                         </MenuOption>
                       ))
                     }

@@ -16,7 +16,7 @@ const Indicators = ({ data }) => {
       {data.map((type, index) => (
         <Indicator key={type.label}>
           <ColorIndicator color={getCounterColor(index)} />
-          <IndicatorLabel>{type.label} ({type.count})</IndicatorLabel>
+          <IndicatorLabel className='translate'>{type.label} ({type.count})</IndicatorLabel>
         </Indicator>
       ))}
     </IndicatorsContainer>

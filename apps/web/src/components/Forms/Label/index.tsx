@@ -18,7 +18,7 @@ interface LabelProps {
 const Label: React.FC<LabelProps> = ({ children, value, helpValue, help }) => {
   return (
     <ContentFlex>
-      <LabelElement>{value}</LabelElement>
+      <LabelElement className='translate'>{value}</LabelElement>
       {
         help && (
           <Tooltip

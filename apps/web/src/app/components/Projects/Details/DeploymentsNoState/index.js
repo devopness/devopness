@@ -11,7 +11,7 @@ const DashboardNoState = () => {
   }
 
   const noStateMessage = (
-    <span>
+    <span className='translate'>
       Before starting your project, you must <br />
       connect your code
     </span>

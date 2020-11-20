@@ -42,8 +42,8 @@ const DeleteDialog = ({
       title='Delete'
     >
       <Container>
-        <Header>{hearderTitle || 'Are you sure?'}</Header>
-        <SubText>{label}</SubText>
+        <Header className='translate'>{hearderTitle || 'Are you sure?'}</Header>
+        <SubText className='translate'>{label}</SubText>
 
         <TableContainer>
           <Table columns={columns} data={data} bigHeader>

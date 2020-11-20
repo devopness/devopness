@@ -49,7 +49,7 @@ const ExistingProjectCard = ({ title, projectId, index, imagePath }) => {
 
       <Bottom>
         <TitleContainer>
-          <Title>
+          <Title className='translate'>
             {title.length <= 20 ? title : `${title.slice(0, 20)}...`}
           </Title>
         </TitleContainer>

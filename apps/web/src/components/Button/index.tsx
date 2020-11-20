@@ -80,7 +80,7 @@ const Button = (props: ButtonProps): JSX.Element => {
       {...customizeStyle}
     >
       { (props?.loading || props?.icon) && handleLoadingAndIcons(props?.revertOrientation)}
-      { props.children}
+      <span className='translate'>{props.children}</span>
     </BaseButton>
   )
 }

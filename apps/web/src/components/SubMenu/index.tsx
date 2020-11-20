@@ -91,7 +91,7 @@ const SubMenu = (props: SubMenuProps) => {
         props.menu.titles &&
         <Titles>
           {
-            props.menu.titles.map((title, index) => (<Title key={index}>{title}</Title>))
+            props.menu.titles.map((title, index) => (<Title key={index} className='translate'>{title}</Title>))
           }
         </Titles>
       }

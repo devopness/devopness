@@ -14,8 +14,8 @@ interface TextProps {
 
 const Text = ({ title, subTitle }: TextProps): JSX.Element => (
   <Wrapper>
-    <Title>{title}</Title>
-    <Paragraph>{subTitle}</Paragraph>
+    <Title className='translate'>{title}</Title>
+    <Paragraph className='translate'>{subTitle}</Paragraph>
     <Line />
   </Wrapper>
 )

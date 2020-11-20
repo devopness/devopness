@@ -17,7 +17,7 @@ const Alert = (props: AlertProps) => (
   <Wrapper>
     <WrapperContent type={props.type}>
       <Icon type={props.type}>{iconLoader(props.type, 13)}</Icon>
-      <Label>{props.alertDescription}</Label>
+      <Label className='translate'>{props.alertDescription}</Label>
     </WrapperContent>
   </Wrapper>
 )

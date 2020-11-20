@@ -43,13 +43,15 @@ const InputTypeNumberRemoveArrows = css`
 `
 
 export const InputText = styled.input<PropsStyled>`
+  max-width: 100%;
+  width: 100%;
+  height: 34px;
   border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
   background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
   font-size: 13px;
   border-radius: 30px 30px;
   padding: 12px 15px;
   box-sizing: border-box;
-  height: 34px;
   pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
   opacity: ${({ disabled }) => (disabled ? '0.5' : '1')};
   font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};

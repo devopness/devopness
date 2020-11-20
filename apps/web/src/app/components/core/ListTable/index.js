@@ -62,13 +62,13 @@ const ListTable = ({
       loadingComponent = buttons ? loadingButtons : loadingIcon
     } else {
       loadingComponent = (<>
-        { index === 0 && loadingComponents.loadingIcon }
-        { loadingComponents.loadingBar }
+        { index === 0 && loadingComponents.loadingIcon}
+        { loadingComponents.loadingBar}
       </>
       )
     }
 
-    return <LoadingWrapper end={lastColumn ? 1 : 0}>{ loadingComponent }</LoadingWrapper>
+    return <LoadingWrapper end={lastColumn ? 1 : 0}>{loadingComponent}</LoadingWrapper>
   }
 
   const handleHeader = (column, lastColumn) => {
@@ -93,7 +93,7 @@ const ListTable = ({
                 animationOut='flash'
                 animationInDuration={3000}
               >
-                { getEffectLoaderBody(index, columns) }
+                {getEffectLoaderBody(index, columns)}
               </Animated>
             </td>)
         }
@@ -125,7 +125,7 @@ const ListTable = ({
               row.cells.map((cell, indexTd) => (<td key={indexTd} {...cell.getCellProps()}>
                 <CellWrapper key={`cell-wrapper-${indexTd}`} lastCell={row.cells.length === (indexTd + 1)} >
                   <CellValue key={`cell-value-${indexTd}`} >
-                    { handleCellData(cell.render('Cell')) }
+                    {handleCellData(cell.render('Cell'))}
                   </CellValue>
                 </CellWrapper>
               </td>))
@@ -163,25 +163,25 @@ const ListTable = ({
           {headerGroups.map(headerGroup => (
             <tr {...headerGroup.getHeaderGroupProps()}>
               {headerGroup.headers.map((column, index) => (
-                <th {...column.getHeaderProps()}>{ handleHeader(column, (index === columns.length - 1))}</th>
+                <th className='translate' {...column.getHeaderProps()}>{handleHeader(column, (index === columns.length - 1))}</th>
               ))}
             </tr>
           ))}
         </thead>
 
         <tbody {...getTableBodyProps()}>
-          { loading ? handleLoading() : handleRows(rows) }
+          {loading ? handleLoading() : handleRows(rows)}
         </tbody>
 
       </BaseTable>
       {
         emptyData && !loading &&
-          <EmptyTable
-            color={color}
-            emptyImage={skeletonImage}
-            formsListTable={formsListTable}
-            emptyTableMessage={emptyTableMessage}
-          />
+        <EmptyTable
+          color={color}
+          emptyImage={skeletonImage}
+          formsListTable={formsListTable}
+          emptyTableMessage={emptyTableMessage}
+        />
       }
     </TableWrapper>
   )

@@ -200,7 +200,11 @@ const StepForm = ({
                     clsx(classesStep.root, { [classesStep.active]: (index === steps) })
                   }
                 >
-                  <StepLabel alternativeLabel StepIconComponent={StyleStepIcon}>
+                  <StepLabel
+                    className='translate'
+                    alternativeLabel
+                    StepIconComponent={StyleStepIcon}
+                  >
                     <Typography
                       className={
                         clsx(classesMain.labelContainer, {

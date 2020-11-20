@@ -38,9 +38,9 @@ const TooltipComponent = ({ children, styles, disabled, simpleText, onlyWithElli
       {
         simpleText
           ? <Wrapper>
-            <SpanChildren ref={textElementRef} >{children}</SpanChildren>
+            <SpanChildren ref={textElementRef} className='translate'>{children}</SpanChildren>
           </Wrapper>
-          : <SpanChildren ref={textElementRef} >{children}</SpanChildren>
+          : <SpanChildren ref={textElementRef} className='translate'>{children}</SpanChildren>
       }
     </Tooltip>
   )

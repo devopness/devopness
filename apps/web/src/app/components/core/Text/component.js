@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 import Typography from '@material-ui/core/Typography'
 
 const Text = ({ className, children, variant }) => (
-  <Typography className={className} variant={variant !== 'span' ? variant : null}>
+  <Typography className={`translate ${className}`} variant={variant !== 'span' ? variant : null}>
     {children}
   </Typography>
 )

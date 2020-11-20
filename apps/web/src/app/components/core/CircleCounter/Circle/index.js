@@ -56,10 +56,10 @@ const Circle = ({ data, title, small }) => {
     <CircleContainer small={small}>
 
       <InfoContainer>
-        <CounterText small={small}>
+        <CounterText className='translate' small={small}>
           {getTotal()}
         </CounterText>
-        <CounterTitle small={small}>
+        <CounterTitle className='translate' small={small}>
           {title}
         </CounterTitle>
       </InfoContainer>

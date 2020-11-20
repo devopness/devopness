@@ -135,7 +135,7 @@ const SingUp: React.FC = (): JSX.Element => {
                   >Sign Up</Button>
                 </RightButton>
                 <LeftButton>
-                  <Link to='/login/'>Sing in instead</Link>
+                  <Link className='translate' to='/login/'>Sing in instead</Link>
                 </LeftButton>
               </GridButtons>
             </form>
