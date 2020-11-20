@@ -55,7 +55,7 @@ const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
   const formatRow = (detail: DetailsItem, indexDetails: number) => {
     if (detail.value?.length === 0 || !detail.value) {
       return (<Paragraph key={`paragraph${indexDetails}`}>
-        <ItemLabel>{detail.label}:</ItemLabel>
+        <ItemLabel className='translate'>{detail.label}:</ItemLabel>
         <ItemTextBasic>—</ItemTextBasic>
       </Paragraph>
       )
@@ -74,7 +74,7 @@ const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
       case 'text':
         return (<>
           <Paragraph key={`paragraph${indexDetails}`}>
-            <ItemLabel>{detail.label}:</ItemLabel>
+            <ItemLabel className='translate'>{detail.label}:</ItemLabel>
             <ItemText>{detail.value}</ItemText>
           </Paragraph>
         </>)
@@ -82,22 +82,22 @@ const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
         const valueDate = formatDate(detail.value)
         return (<>
           <Paragraph key={`paragraph${indexDetails}`}>
-            <ItemLabel>{detail.label}:</ItemLabel>
-            <ItemText>{valueDate}</ItemText>
+            <ItemLabel className='translate'>{detail.label}:</ItemLabel>
+            <ItemText className='translate'>{valueDate}</ItemText>
           </Paragraph>
         </>)
       case 'bool':
         const valueBoolean = formatBoolean(detail.value)
         return (<>
           <Paragraph key={`paragraph${indexDetails}`}>
-            <ItemLabel>{detail.label}?</ItemLabel>
-            <ItemText>{valueBoolean}</ItemText>
+            <ItemLabel className='translate'>{detail.label}?</ItemLabel>
+            <ItemText className='translate'>{valueBoolean}</ItemText>
           </Paragraph>
         </>)
       case 'url':
         return (<>
           <Paragraph key={`paragraph${indexDetails}`}>
-            <ItemLabel>{detail.label}:</ItemLabel>
+            <ItemLabel className='translate'>{detail.label}:</ItemLabel>
             <ItemUrl href={formatUrl(detail.value)}>{detail.value}</ItemUrl>
           </Paragraph>
         </>)
@@ -114,11 +114,13 @@ const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
       {
         props.data.map((detail, indexDetail) => (
           <Card key={indexDetail}>
-            <Row><CategoryTitle>{detail.category}</CategoryTitle></Row>
+            <Row><CategoryTitle className='translate'>{detail.category}</CategoryTitle></Row>
             {
-              detail.items.map((item, indexItem) => (<Row key={`row${indexItem}`}>
-                { formatRow(item, indexItem)}
-              </Row>)
+              detail.items.map((item, indexItem) => (
+                <Row key={`row${indexItem}`} className='translate'>
+                  {formatRow(item, indexItem)}
+                </Row>
+              )
               )
             }
           </Card>

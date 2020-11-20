@@ -21,6 +21,7 @@ const Column = ({
         ? children(value, itemId)
         : (
           <Text
+            className='translate'
             small
             variant='span'
             color='secondVariant'

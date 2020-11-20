@@ -54,7 +54,7 @@ const Button = (props: ButtonProps): JSX.Element => {
         tabIndex={props.tabIndex}
       >
         {(props.loading || props.icon) && handleLoadingAndIcons()}
-        {props.children}
+        <span className='translate'>{props.children}</span>
       </BaseButton>
     </WrapperButtons>
   )

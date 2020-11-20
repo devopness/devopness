@@ -51,7 +51,7 @@ const Login: React.FC = (): JSX.Element => {
   const handleDisplayAlert = (alertErrors: any) => {
     if (alertErrors) {
       const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
-      const alertType = (alertErrors?.success?.message ? 'success' : 'error' )
+      const alertType = (alertErrors?.success?.message ? 'success' : 'error')
 
       return (<Alert type={alertType} alertDescription={alertMessage} />)
     }
@@ -91,13 +91,13 @@ const Login: React.FC = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
-            { handleDisplayAlert(displayAlertErrors) }
+            {handleDisplayAlert(displayAlertErrors)}
 
             <form onSubmit={
-                handleSubmit((data) => {
-                  onSubmit(data)
-                })
-              }
+              handleSubmit((data) => {
+                onSubmit(data)
+              })
+            }
             >
               <Text title='Sign in to Devopness' />
               <Label value='Email Address' />
@@ -112,7 +112,7 @@ const Login: React.FC = (): JSX.Element => {
               />
               <ContentFlex>
                 <Label value='Password' />
-                <Link to="/forgot-password/" tabIndex={4}>Forgot password?</Link>
+                <Link className='translate' to="/forgot-password/" tabIndex={4}>Forgot password?</Link>
               </ContentFlex>
               <Input
                 tabIndex={2}
@@ -133,7 +133,7 @@ const Login: React.FC = (): JSX.Element => {
                   >Sign in</Button>
                 </RightButton>
                 <LeftButton>
-                  <Link to='/signup/' tabIndex={5}>Create an account</Link>
+                  <Link className='translate' to='/signup/' tabIndex={5}>Create an account</Link>
                 </LeftButton>
               </GridButtons>
             </form>

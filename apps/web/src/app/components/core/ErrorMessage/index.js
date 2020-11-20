@@ -5,7 +5,7 @@ import { ErrorMessage } from './styled'
 
 const ErrorMessageComponent = ({ name, error, className }) => (
 
-  <ErrorMessage className={className}>
+  <ErrorMessage className={`translate ${className}`}>
     {
       error.message.length > 0 ? error.message : 'Field is required!'
     }

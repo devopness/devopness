@@ -21,19 +21,17 @@ const Form = ({ handleClose, onDelete, labelDelete }) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <FormBody>
-
-        <LabelStyled value={labelDelete || 'Type DELETE to confirm'} />
+        <LabelStyled className='translate' value={labelDelete || 'Type DELETE to confirm'} />
         <InputStyled
+          className='translate'
           name='delete'
           type='text'
           variant='outlined'
           placeholder='Type DELETE'
           onChange={(ev) => setDeletedTyped(ev.target.value === 'DELETE')}
           inputref={register()}
-
         />
-
-        <CancelButton variant='outlined' type='button' onClick={(event) => handleClose(event)}>
+        <CancelButton className='translate' variant='outlined' type='button' onClick={(event) => handleClose(event)}>
           Cancel
         </CancelButton>
         <Button type='submit' disabled={!deletedTyped}>

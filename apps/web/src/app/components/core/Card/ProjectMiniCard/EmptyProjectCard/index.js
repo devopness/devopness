@@ -17,7 +17,7 @@ const EmptyProjectCard = () => {
       </ImageContainer>
 
       <TitleContainer>
-        <Title>
+        <Title className='translate'>
           New project
         </Title>
       </TitleContainer>

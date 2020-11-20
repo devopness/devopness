@@ -120,7 +120,11 @@ const EditProjects = () => {
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type='submit' disabled={!changed} loading={submitting}>
+              <Button
+                type='submit'
+                disabled={!changed}
+                loading={submitting}
+              >
                 SAVE
               </Button>
             </ConfirmButton>

@@ -36,7 +36,7 @@ const Node = ({ node, total, index, link, stroke }) => {
             </IconContainer>
           </LogoContainer>
         }
-        <Text>{ setTooltipOfText(node.label) }</Text>
+        <Text className='translate'>{setTooltipOfText(node.label)}</Text>
       </NodeContent>
 
     </Container>

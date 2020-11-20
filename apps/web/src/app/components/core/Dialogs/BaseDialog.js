@@ -35,7 +35,7 @@ const BaseDialog = ({
             : <div />
           }
 
-          <Text variant='span' color='secondary'>
+          <Text className='translate' variant='span' color='secondary'>
             {title}
           </Text>
 

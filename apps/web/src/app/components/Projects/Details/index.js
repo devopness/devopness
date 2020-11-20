@@ -36,7 +36,7 @@ const ProjectSummary = () => {
   const { network } = useNetwork()
   const { sshKeys } = useSSHKeys()
   const { daemons } = useDaemons()
-  const { openedProject, loading } = useProjects()
+  const { openedProject, projects } = useProjects()
   const { projectDeployments } = useDeployments()
   const { fetchApplications, applications } = useApplications()
   const { services } = useServices()
@@ -198,12 +198,12 @@ const ProjectSummary = () => {
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
-      setIsLoading(loading.project)
+      setIsLoading(projects.loading)
     }, 1000)
     return () => {
       clearTimeout(debouncer)
     }
-  }, [loading?.project])
+  }, [projects.loading])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -228,10 +228,10 @@ const ProjectSummary = () => {
       </Section>
       <Section>
         <TitleContainer>
-          <Title>Last deployments</Title>
+          <Title className='translate'>Last deployments</Title>
         </TitleContainer>
         <TableContainer>
-          <Table>
+          <Table className='translate'>
             <DeploymentsTable data={!isLoading && !projectDeployments.loading && projectDeployments.data} />
             {
               (zeroState || isLoading) &&

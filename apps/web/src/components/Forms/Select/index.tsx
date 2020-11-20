@@ -129,7 +129,7 @@ const Select = (props: SelectProps) => {
     <Container>
       <ReactSelect
         classNamePrefix='devopness'
-        className={props?.className}
+        className={`translate ${props?.className}`}
         styles={customStyles}
         theme={customTheme}
         options={props?.options}
