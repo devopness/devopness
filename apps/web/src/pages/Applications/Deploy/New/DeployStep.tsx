@@ -100,17 +100,18 @@ const DeployStep = (props: DeployStepProps) => {
 
   const formatCommitDate = useCallback(() => {
     return moment
-      .utc(watchBranchField?.value.commit.date)
+      .utc(watchBranchField?.value.commit.committed_at)
       .local()
       .format('MMMM, DD, YYYY, HH:mm:ss')
-  }, [watchBranchField])
+  }, [watchBranchField?.value])
 
   const handleMountInformations = useCallback(() => {
     if (watchBranchField?.value) {
       const repositoryBranch = watchBranchField.value
 
       const commitedAt = formatCommitDate()
-      const responsibleByCommit = repositoryBranch.commit?.author?.name
+      const responsibleByCommit = repositoryBranch.commit.author_name
+
       const applicationWeb = props.openedApplication.type === SdkModels.ApplicationType.Web
       const applicationName = props.openedApplication.name
       const applicationDomainName = props.openedApplication.domain_name
