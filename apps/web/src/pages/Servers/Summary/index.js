@@ -19,12 +19,12 @@ const ServerSummary = () => {
   const [tableData, setTableData] = useState([])
 
   const {
-    resetOpenedServer,
     openedServer,
     fetchServersByProjectId,
-    servers
+    servers,
+    resetOpenedServer,
+    resetServers,
   } = useServers()
-
   const { openedProject } = useProjects()
 
   const detailNavigation = (id) => {
@@ -48,6 +48,20 @@ const ServerSummary = () => {
     </ActionsContainer>
   )
 
+  const handleTableData = () => {
+    const formatServersData = servers.data?.map(server => (
+      {
+        id: server.id,
+        name: server.hostname,
+        ip: server.ip_address,
+        ssh: server.ssh_port,
+        status: server.status,
+      }
+    ))
+
+    setTableData(formatServersData)
+  }
+
   const columns = [
     {
       accessor: 'name',
@@ -67,37 +81,32 @@ const ServerSummary = () => {
   }, [openedServer.data])
 
   useEffect(() => {
-    if (servers?.data) {
-      const formatServersData = servers?.data?.map(server => (
-        {
-          id: server.id,
-          name: server.hostname,
-          ip: server.ip_address,
-          ssh: server.ssh_port,
-          status: server.status,
-        }
-      ))
-
-      setTableData(formatServersData)
+    if (!servers.loading) {
+      handleTableData()
       setLoadData(false)
     }
-  }, [servers?.data])
+  }, [servers.loading])
 
   useEffect(() => {
     fetchServersByProjectId()
     setLoadData(true)
+    return () => {
+      resetServers()
+    }
   }, [])
 
   return (
-    <ListTable
-      columns={columns}
-      data={tableData}
-      loading={loadData}
-      buttons
-      color={getColor('server')}
-      hoverColor={getColor('lightServer')}
-      skeletonImage={empty_servers}
-    />
+    <>
+      <ListTable
+        columns={columns}
+        data={tableData}
+        loading={loadData}
+        buttons
+        color={getColor('server')}
+        hoverColor={getColor('lightServer')}
+        skeletonImage={empty_servers}
+      />
+    </>
   )
 }
 

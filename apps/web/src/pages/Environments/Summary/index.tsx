@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, memo } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import moment from 'moment'
-import { SdkModels } from '@devopness/sdk-js'
-
-import { useEnvironments } from '../../../app/redux/environments'
 
 import Button, { ButtonType } from '../../../components/Button'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
 import Tooltip from '../../../app/components/core/Tooltip'
+
+import { useEnvironments } from '../../../app/redux/environments'
 
 import { getColor } from '../../../app/helpers/theme'
 
@@ -146,4 +146,4 @@ const EnvironmentSummary = () => {
   )
 }
 
-export default EnvironmentSummary
+export default memo(EnvironmentSummary)

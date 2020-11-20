@@ -1,15 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
 import { useProjects } from 'app/redux/projects'
-import { useEnvironments } from 'app/redux/environments'
-import { useServers } from '../../../../redux/servers'
-import { useCronJobs } from 'app/redux/cron-jobs'
-import { useSSHKeys } from 'app/redux/ssh-keys'
-import { useDaemons } from 'app/redux/daemons'
-import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
-import { useNetwork } from 'app/redux/network'
-import { useServices } from '../../../../redux/services'
 
 import Card from 'app/components/core/Card'
 import DeploymentsTable from './DeploymentsTable'
@@ -29,17 +21,8 @@ import {
 
 const ProjectSummary = () => {
   const [isLoading, setIsLoading] = useState(true)
-
-  const { cronJobs } = useCronJobs()
-  const { servers, setServers } = useServers()
-  const { environments } = useEnvironments()
-  const { network } = useNetwork()
-  const { sshKeys } = useSSHKeys()
-  const { daemons } = useDaemons()
   const { openedProject, projects } = useProjects()
   const { projectDeployments } = useDeployments()
-  const { fetchApplications, applications } = useApplications()
-  const { services } = useServices()
 
   const zeroState = !(
     projectDeployments &&
@@ -96,19 +79,13 @@ const ProjectSummary = () => {
       return isProgrammingLanguageEqual && isFrameworkEqual
     }
 
-    if (Array.isArray(applications.data)) {
-      const countingRelatedItems = handleCountingRelatedItems(applications.data, model, compareParameter)
+    if (Array.isArray(openedProject.data?.applications)) {
+      const countingRelatedItems = handleCountingRelatedItems(openedProject.data.applications, model, compareParameter)
       return countingRelatedItems
     } else {
       return []
     }
-  }, [applications?.data])
-
-  const getCount = (model, label) => {
-    return model?.data?.length
-      ? [{ label: label, count: model.data.length }]
-      : []
-  }
+  }, [openedProject.data?.applications])
 
   const getCountEnvironments = useCallback(() => {
     const model = (currentParam, count) => ({
@@ -122,13 +99,13 @@ const ProjectSummary = () => {
       return isTypeEqual
     }
 
-    if (Array.isArray(environments.data)) {
-      const countingRelatedItems = handleCountingRelatedItems(environments?.data, model, compareParameter)
+    if (Array.isArray(openedProject.data?.environments)) {
+      const countingRelatedItems = handleCountingRelatedItems(openedProject.data.environments, model, compareParameter)
       return countingRelatedItems
     } else {
       return []
     }
-  }, [environments?.data?.length])
+  }, [openedProject.data?.environments])
 
   const schema = [
     {
@@ -143,7 +120,10 @@ const ProjectSummary = () => {
       label: 'server',
       pathRight: `servers/`,
       pathLeft: `servers/add/`,
-      counterTypes: getCount(servers, 'Self Hosted')
+      counterTypes: [{
+        label: 'Self Hosted',
+        count: openedProject.data?.servers?.length || 0
+      }]
     },
     {
       type: 'Apps',
@@ -157,44 +137,52 @@ const ProjectSummary = () => {
       label: 'Services',
       pathRight: `services/`,
       pathLeft: `services/add/`,
-      counterTypes: getCount(services, 'Services')
+      counterTypes: [{
+        label: 'Services',
+        count: openedProject.data?.services?.length || 0
+      }]
     },
     {
       type: 'Keys',
       label: 'SSH Keys',
       pathRight: `ssh-keys/`,
       pathLeft: `ssh-keys/add/`,
-      counterTypes: getCount(sshKeys, 'SSH Keys')
+      counterTypes: [{
+        label: 'SSH Keys',
+        count: openedProject.data?.ssh_keys?.length || 0
+      }]
     },
     {
       type: 'Jobs',
       label: 'Cron Jobs',
       pathRight: `cronjobs/`,
       pathLeft: `cronjobs/add/`,
-      counterTypes: getCount(cronJobs, 'Cron Jobs')
+      counterTypes: [{
+        label: 'Cron Jobs',
+        count: openedProject.data?.cron_jobs?.length || 0
+      }]
     },
     {
       type: 'Daemons',
       label: 'Daemons',
       pathRight: `daemons/`,
       pathLeft: `daemons/add/`,
-      counterTypes: getCount(daemons, 'Daemons')
+      counterTypes: [{
+        label: 'Daemons',
+        count: openedProject.data?.daemons?.length || 0
+      }]
     },
     {
       type: 'Rules',
       label: 'Network Rules',
       pathRight: `network/`,
       pathLeft: `network/add/`,
-      counterTypes: getCount(network, 'Rules')
+      counterTypes: [{
+        label: 'Rules',
+        count: openedProject.data?.network_rules?.length || 0
+      }]
     },
   ]
-
-  useEffect(() => { // TODO add a listen for all need changes on openenedId
-    openedProject.id &&
-      !applications.data &&
-      !applications.loading &&
-      fetchApplications(openedProject.id)
-  }, [openedProject.id])
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
@@ -207,10 +195,6 @@ const ProjectSummary = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-
-    return () => {
-      setServers([])
-    }
   }, [])
 
   return (

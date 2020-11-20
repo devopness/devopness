@@ -83,7 +83,6 @@ const NewEnvironment = () => {
   const handleTypeOptions = () => {
     const { environments } = staticData
 
-
     if (environments.types) {
       const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => {
         return {

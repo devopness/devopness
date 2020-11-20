@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 
 import instructionStepImage from 'assets/images/create_serverstep1.png'
 
@@ -24,4 +24,4 @@ const InstructionStep = () => {
   )
 }
 
-export default InstructionStep
+export default memo(InstructionStep)
