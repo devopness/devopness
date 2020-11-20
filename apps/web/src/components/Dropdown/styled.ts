@@ -1,39 +1,55 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from '../../app/helpers/theme'
 
-export const MenuContainer = styled.div`
+interface StyledProps {
+  brokenSequence?: boolean;
+  bgColor?: string;
+}
+
+const borderBottom = css`
+  border-bottom: 1px solid ${getColor('stroke')};
+`
+
+const colorIcon = css`
+  > svg {
+    color: #FFF;
+    fill: #FFF;
+  }
+`
+
+export const MenuContainer = styled.div<StyledProps>`
   display: flex;
   flex-direction: column;
   border-radius: 10px;
   background-color: ${getColor('white')};
 `
 
-export const MenuOption = styled.div`
+export const MenuOption = styled.div<StyledProps>`
   display: grid;
+  grid-template-areas: "badge text";
   grid-template-columns: auto auto;
   grid-column-gap: 5px;
   justify-content: start;
   align-items: center;
-  border-bottom: 1px solid ${getColor('stroke')};
   font-family: ${getFont('robotoDefault')};
   cursor: pointer;
-
   height: 42px;
-  padding: 0em 1em;
-  border-radius: 8px 8px 0px 0px ;
+  padding: 0em 0.5em;
+  ${props => props?.brokenSequence && borderBottom}
 
   &:last-child{
     border-bottom: none;
     border-radius: 0px 0px 8px 8px ;
-
   }
   &:hover{
     background-color: ${getColor('background')}
   }
 `
 
-export const Text = styled.p`
+export const Text = styled.p<StyledProps>`
+  grid-area: text;
+
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -42,15 +58,36 @@ export const Text = styled.p`
   color: ${getColor('gray40')};
 `
 
-export const ClickableContainer = styled.div`
+export const ContentBadge = styled.span<StyledProps>`
+  grid-area: badge;
+
   display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  background-color: ${props => props?.bgColor};
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-family: ${getFont('robotoDefault')};
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 5px;
+  color: ${getColor('gray40')};
+
+  ${(props) => props?.bgColor && colorIcon}
 `
 
-export const Grid = styled.div`
+export const ClickableContainer = styled.div<StyledProps>`
+  display: flex;
+  height: 100%;
+`
+
+export const Grid = styled.div<StyledProps>`
   display: grid;
   grid-template-columns: auto 230px auto;
 `
 
-export const Wrapper = styled.div`
+export const Wrapper = styled.div<StyledProps>`
   grid-column: 2 / 3;
 `

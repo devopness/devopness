@@ -1,5 +1,6 @@
 import React, { memo } from 'react'
 import Popover, { PopoverOrigin } from '@material-ui/core/Popover'
+import { getMiniCardBackground } from '../../app/helpers/theme'
 
 import PopupState, {
   bindTrigger,
@@ -15,14 +16,31 @@ import {
   MenuContainer,
   MenuOption,
   Text,
-  ClickableContainer
+  ClickableContainer,
+  ContentBadge
 } from './styled'
 
 export type DropdownOption = {
   /**
+   * Used only to separate items
+   * */
+  brokenSequence?: boolean;
+  /**
    * Icon of the option.
    * */
   icon?: string;
+  /**
+   * Icon background color
+   */
+  iconBgColor?: string;
+  /**
+   * Badge with first letter of label
+   */
+  badge?: boolean;
+  /**
+   * Badge background color
+   */
+  badgeBgColor?: string;
   /**
    * Description of the option.
    * */
@@ -39,27 +57,6 @@ export enum Variation {
 }
 
 interface DropdownProps {
-  /**
-   * The id attribute is used to identify the element that activated the component.
-   * */
-  id: string;
-  /**
-   * Options listed in the component.
-   * */
-  items?: DropdownOption[];
-  /**
-   * Variation of trigger elements.
-   * */
-  variation: Variation;
-  /**
-   * Button label will be clicked when using the 'DefaultButton' variation.
-   * Default value: 'Open Popover'
-   * */
-  label?: string;
-  /**
-   * Element that will be clicked when using the 'ClickableContainer' variation.
-   */
-  content?: React.ReactNode;
   /**
    * This is the point on the anchor where the popover's
    * `anchorEl` will attach to. This is not used when the
@@ -80,15 +77,49 @@ interface DropdownProps {
    */
   transformOrigin?: PopoverOrigin;
   /**
+   * The id attribute is used to identify the element that activated the component.
+   * */
+  id: string;
+  /**
+   * Options listed in the component.
+   * */
+  items?: DropdownOption[];
+  /**
+   * Variation of trigger elements.
+   * */
+  variation: Variation;
+  /** Use only with the variation equal to 'DefaultButton'
+   *
+   * Button label will be clicked when using the 'DefaultButton' variation.
+   * Default value: 'Open Popover'
+   * */
+  label?: string;
+  /** Use only with the variation equal to 'DefaultButton'
+   *
    * Modify the button style from its available properties.
    * */
   buttonProps?: ButtonProps;
+  /** Use only with the variation equal to 'ClickableContainer'
+   *
+   * Element that will be used as anchor when clicked.
+   */
+  content?: React.ReactNode;
+  /**
+   * Get popup state.
+   */
+  handleGetPopupState?: (popupState: PopupStateProps) => void;
+  /**
+   * Get crumb clicked.
+   */
+  handleOptionClicked?: (crumbClicked: DropdownOption) => void;
 }
 
-const Dropdown = (props: DropdownProps) => {
-  const dropdownRef = React.createRef()
-
-  const handleContentOpenAction = (popupTrigger: any, popupState: PopupStateProps) => {
+const Dropdown = ({
+  handleGetPopupState,
+  handleOptionClicked,
+  ...props
+}: DropdownProps) => {
+  const handleElementAnchor = (popupTrigger: any, popupState: PopupStateProps) => {
     if (props.variation === Variation.DefaultButton) {
       return <Button
         noMargin
@@ -109,9 +140,14 @@ const Dropdown = (props: DropdownProps) => {
       {
         (popupState: PopupStateProps) => {
           const popupTrigger = { ...bindTrigger(popupState) }
+
+          if (popupState.anchorEl) {
+            handleGetPopupState && handleGetPopupState(popupState)
+          }
+
           return (
-            <div>
-              {handleContentOpenAction(popupTrigger, popupState)}
+            <React.Fragment>
+              {handleElementAnchor(popupTrigger, popupState)}
               <Popover
                 anchorOrigin={{
                   vertical: 'bottom',
@@ -128,6 +164,7 @@ const Dropdown = (props: DropdownProps) => {
                     width: '200px',
                     borderRadius: '8px',
                     boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+                    maxHeight: '420px'
                   }
                 }}
                 {...bindPopover(popupState)}
@@ -137,23 +174,38 @@ const Dropdown = (props: DropdownProps) => {
                   props.items &&
                   <MenuContainer>
                     {
-                      props.items?.map((option: DropdownOption, index: number) => (
-                        <MenuOption
-                          key={`option${index}`}
-                          onClick={() => {
-                            option?.onClick && option.onClick()
-                            popupState.close()
-                          }}
-                        >
-                          {option?.icon && iconLoader(option.icon, 18)}
-                          <Text key={`text${index}`} className='translate'>{option.label}</Text>
-                        </MenuOption>
-                      ))
+                      props.items?.map((option: DropdownOption, index: number) => {
+                        return (
+                          <MenuOption
+                            key={`option${index}`}
+                            brokenSequence={option?.brokenSequence}
+                            onClick={() => {
+                              handleOptionClicked && handleOptionClicked(option)
+                              option?.onClick && option.onClick()
+                              popupState.close()
+                            }}
+                          >
+                            {
+                              option?.badge &&
+                              <ContentBadge bgColor={option?.badgeBgColor}>
+                                {option.label[0]}
+                              </ContentBadge>
+                            }
+                            {
+                              option?.icon &&
+                              <ContentBadge bgColor={option?.iconBgColor}>
+                                {iconLoader(option.icon, 12)}
+                              </ContentBadge>
+                            }
+                            <Text key={`text${index}`}>{option.label}</Text>
+                          </MenuOption>
+                        )
+                      })
                     }
                   </MenuContainer>
                 }
               </Popover>
-            </div>
+            </React.Fragment>
           )
         }
       }
