@@ -52,11 +52,7 @@ const SubMenu = (props: SubMenuProps) => {
                 items={list}
                 anchorOrigin={{
                   vertical: 'bottom',
-                  horizontal: 'right',
-                }}
-                transformOrigin={{
-                  vertical: 'top',
-                  horizontal: 'right',
+                  horizontal: 'left',
                 }}
                 buttonProps={{
                   revertOrientation: true,

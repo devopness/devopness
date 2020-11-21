@@ -29,13 +29,13 @@ export const MenuOption = styled.div<StyledProps>`
   display: grid;
   grid-template-areas: "badge text";
   grid-template-columns: auto auto;
-  grid-column-gap: 5px;
+  grid-column-gap: 10px;
   justify-content: start;
   align-items: center;
   font-family: ${getFont('robotoDefault')};
   cursor: pointer;
   height: 42px;
-  padding: 0em 0.5em;
+  padding: 0 15px;
   ${props => props?.brokenSequence && borderBottom}
 
   &:last-child{
@@ -47,13 +47,12 @@ export const MenuOption = styled.div<StyledProps>`
   }
 `
 
-export const Text = styled.p<StyledProps>`
+export const Text = styled.span<StyledProps>`
   grid-area: text;
-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: bold;
+  font-weight: 500;
   font-size: 14px;
   color: ${getColor('gray40')};
 `
@@ -72,7 +71,7 @@ export const ContentBadge = styled.span<StyledProps>`
   font-family: ${getFont('robotoDefault')};
   font-weight: bold;
   font-size: 14px;
-  margin: 0 5px;
+  // margin: 0 5px;
   color: ${getColor('gray40')};
 
   ${(props) => props?.bgColor && colorIcon}

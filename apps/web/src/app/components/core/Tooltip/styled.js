@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 export const SpanChildren = styled.span`
-  max-width: 100%;
+  max-width: 350px;
   display: block;
   overflow: hidden;
   white-space: nowrap;

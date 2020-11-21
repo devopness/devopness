@@ -29,42 +29,27 @@ const options: DropdownOption[] = [
   },
 ]
 
-export const Default = () => {
-  const typeOrientationDefault = 'left'
-  const optionsOrientation: Record<string | number, number | "left" | "right" | "center"> = {
-    'default': 0,
-    'left': 'left',
-    'right': 'right',
-    'center': 'center'
-  }
-  const orientationDropdown = radios<number | "left" | "right" | "center">('Orientation', optionsOrientation, typeOrientationDefault)
-
-  return (
-    <Grid>
-      <Wrapper>
-        <Dropdown
-          id='default-dropdown'
-          items={options}
-          variation={Variation.DefaultButton}
-          label='ADD SOURCE PROVIDER'
-          buttonProps={{ revertOrientation: true }}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: orientationDropdown,
-          }}
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: orientationDropdown,
-          }}
-        />
-      </Wrapper>
-    </Grid>
-  )
-}
+export const Default = () => (
+  <Grid>
+    <Wrapper>
+      <Dropdown
+        id='default-dropdown'
+        items={options}
+        variation={Variation.DefaultButton}
+        label='ADD SOURCE PROVIDER'
+        buttonProps={{ revertOrientation: true }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+      />
+    </Wrapper>
+  </Grid>
+)
 
 const optionsWithGroup: DropdownOption[] = [
-  { brokenSequence: true, label: 'Bitbucket', badge: true, badgeBgColor: getMiniCardBackground(0), onClick: action('clicked') },
-  { brokenSequence: true, label: 'GitLab', badge: true, badgeBgColor: getMiniCardBackground(1), onClick: action('clicked') },
+  { brokenSequence: false, label: 'Bitbucket', badge: true, badgeBgColor: getMiniCardBackground(0), onClick: action('clicked') },
+  { brokenSequence: false, label: 'GitLab', badge: true, badgeBgColor: getMiniCardBackground(1), onClick: action('clicked') },
   { brokenSequence: true, label: 'Add Source Provider', onClick: action('clicked') },
 ]
 
@@ -123,6 +108,10 @@ export const DropdownInTable = () => {
             variation={Variation.DefaultButton}
             buttonProps={{ buttonType: ButtonType.OutlinedAuxiliary, revertOrientation: true }}
             label='Actions'
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
           />
         ), [options])
       }
