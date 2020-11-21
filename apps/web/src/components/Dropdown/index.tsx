@@ -8,6 +8,7 @@ import PopupState, {
   InjectedProps as PopupStateProps
 } from 'material-ui-popup-state';
 
+import Tooltip from '../../app/components/core/Tooltip'
 import iconLoader from '../../app/helpers/iconLoader'
 
 import Button, { ButtonProps } from '../Button'
@@ -65,6 +66,8 @@ interface DropdownProps {
    * Options:
    * vertical: [top, center, bottom];
    * horizontal: [left, center, right].
+   *
+   * help: https://material-ui.com/components/popover/#anchor-playground
    */
   anchorOrigin?: PopoverOrigin;
   /**
@@ -74,6 +77,8 @@ interface DropdownProps {
    * Options:
    * vertical: [top, center, bottom, x(px)];
    * horizontal: [left, center, right, x(px)].
+   *
+   * help: https://material-ui.com/components/popover/#anchor-playground
    */
   transformOrigin?: PopoverOrigin;
   /**
@@ -109,9 +114,9 @@ interface DropdownProps {
    */
   handleGetPopupState?: (popupState: PopupStateProps) => void;
   /**
-   * Get crumb clicked.
+   * Get item clicked.
    */
-  handleOptionClicked?: (crumbClicked: DropdownOption) => void;
+  handleOptionClicked?: (itemClicked: DropdownOption) => void;
 }
 
 const Dropdown = ({
@@ -135,6 +140,18 @@ const Dropdown = ({
     }
   }
 
+  const setTooltipOfText = (value: string) => (
+    <Tooltip
+      styles={null}
+      disabled={false}
+      title={value}
+      simpleText
+      onlyWithEllipsisPoints
+    >
+      <Text>{value}</Text>
+    </Tooltip>
+  )
+
   return (
     <PopupState variant="popover" popupId="demo-popup-popover">
       {
@@ -149,17 +166,9 @@ const Dropdown = ({
             <React.Fragment>
               {handleElementAnchor(popupTrigger, popupState)}
               <Popover
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'right',
-                }}
-                transformOrigin={{
-                  vertical: 'top',
-                  horizontal: 'right',
-                }}
                 PaperProps={{
                   style: {
-                    marginTop: '8px',
+                    marginTop: '10px',
                     backgroundColor: '#FFF',
                     width: '200px',
                     borderRadius: '8px',
@@ -197,19 +206,19 @@ const Dropdown = ({
                                 {iconLoader(option.icon, 12)}
                               </ContentBadge>
                             }
-                            <Text key={`text${index}`}>{option.label}</Text>
+                            {setTooltipOfText(option.label)}
                           </MenuOption>
                         )
                       })
                     }
                   </MenuContainer>
                 }
-              </Popover>
-            </React.Fragment>
+              </Popover >
+            </React.Fragment >
           )
         }
       }
-    </PopupState>
+    </PopupState >
   );
 }
 

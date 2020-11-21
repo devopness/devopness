@@ -56,6 +56,14 @@ const PopoverMenu = ({ className }) => {
             </Initials>
           </Avatar>
         }
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
       />
     </div>
   )

@@ -111,6 +111,10 @@ const Services = () => {
             revertOrientation: true,
             buttonType: ButtonType.OutlinedAuxiliary
           }}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left',
+          }}
           label='Actions'
         />
 

@@ -37,10 +37,6 @@ const Node = ({ node, list, total, index, stroke }) => {
             vertical: 'bottom',
             horizontal: 'left',
           }}
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'left',
-          }}
         />
       }
     </Container>
