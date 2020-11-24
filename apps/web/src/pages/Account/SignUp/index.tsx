@@ -67,8 +67,7 @@ const SingUp: React.FC = (): JSX.Element => {
 
   if (signupDone) {
     setSignupDone(false)
-    notifySuccess('Successfully sign up! You can login now :)')
-    redirectTo('/login/')
+    redirectTo('/login/?registration_completed=true')
   }
 
   useFormError(errorResponse, setError, resetErrors, false)
