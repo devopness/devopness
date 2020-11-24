@@ -8,6 +8,7 @@ import { SdkModels } from '@devopness/sdk-js'
 export interface InitialState {
   staticData: {
     applications: {
+      deployment_steps: Array<SdkModels.DeploymentDefaultStep> | null,
       language_runtimes: Array<SdkModels.LanguageRuntime> | null,
     },
     cronjobs: {
@@ -31,6 +32,7 @@ export interface InitialState {
 export const initialState: InitialState = {
   staticData: {
     applications: {
+      deployment_steps: null,
       language_runtimes: null,
     },
     cronjobs: {
@@ -75,6 +77,7 @@ export default (state = initialState, action: ActionProps): InitialState => {
         staticData: {
           ...state.staticData,
           applications: {
+            deployment_steps: action.payload.deployment_steps,
             language_runtimes: action.payload.language_runtimes
           },
           success: null,
@@ -130,8 +133,6 @@ export default (state = initialState, action: ActionProps): InitialState => {
         }
       }
 
-    case actions.FETCH_APPLICATION_OPTIONS_ERROR:
-    case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
     case actions.FETCH_SERVER_OPTIONS_ERROR:

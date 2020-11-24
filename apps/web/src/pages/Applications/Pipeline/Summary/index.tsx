@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
 import { usePipelines } from '../../../../app/redux/pipelines'
+import { useStaticData } from '../../../../app/redux/static-data'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Tooltip from '../../../../app/components/core/Tooltip'
@@ -28,54 +30,36 @@ interface Pipeline {
 
 const Pipelines: React.FC = (): JSX.Element => {
   const [loadData, setLoadData] = useState<boolean>(true)
-  const [tableData, setTableData] = useState<Pipeline[]>([])
+  const [tableData, setTableData] = useState<Pipeline[] | null>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
   const [deleteItemData, setDeleteItemData] = useState<Pipeline | null>()
-
-  const staticSteps: Pipeline[] = [
-    {
-      id: 1,
-      name: 'Get new release',
-      trigger_event: 'get-new-release',
-      default: true,
-      source_code: '—',
-      created_at: '',
-      updated_at: ''
-    },
-    {
-      id: 2,
-      name: 'Install dependencies',
-      trigger_event: 'install-dependencies',
-      default: true,
-      source_code: '—',
-      created_at: '',
-      updated_at: ''
-    },
-    {
-      id: 3,
-      name: 'Activate new release',
-      trigger_event: 'activate-new-release',
-      default: true,
-      source_code: '—',
-      created_at: '',
-      updated_at: ''
-    },
-    {
-      id: 4,
-      name: 'Remove old releases',
-      trigger_event: 'remove-old-releases',
-      default: true,
-      source_code: '—',
-      created_at: '',
-      updated_at: ''
-    },
-  ]
 
   const {
     pipelines,
     fetchApplicationPipelines,
     deleteScript,
   } = usePipelines()
+
+  const {
+    staticData,
+    fetchApplicationOptions
+  } = useStaticData()
+
+  const { applications: { deployment_steps } } = staticData
+  const staticSteps: Pipeline[] | null = deployment_steps?.map((
+    staticStep: SdkModels.DeploymentDefaultStep,
+    index: number
+  ) => {
+    return {
+      id: index,
+      name: staticStep?.human_readable,
+      trigger_event: staticStep?.value,
+      default: true,
+      source_code: '—',
+      created_at: '',
+      updated_at: ''
+    }
+  }) || null
 
   const handleDeleteDialog = (pipelineData: Pipeline): void => {
     const deleteItem = {
@@ -86,11 +70,11 @@ const Pipelines: React.FC = (): JSX.Element => {
     }
 
     setDeleteDialogIsOpen(true)
-    setDeleteItemData(deleteItem);
+    setDeleteItemData(deleteItem)
   }
 
   const handleDeleteStepPipeline = (): void => {
-    deleteScript(deleteItemData?.id);
+    deleteScript(deleteItemData?.id)
     setDeleteDialogIsOpen(false)
     setDeleteItemData(null)
   }
@@ -99,7 +83,7 @@ const Pipelines: React.FC = (): JSX.Element => {
     const { row } = data
 
     if (row.original?.default) {
-      return <ActionsContainer key={row.id} ></ActionsContainer>
+      return <ActionsContainer key={row.id} />
     }
 
     return (
@@ -151,35 +135,37 @@ const Pipelines: React.FC = (): JSX.Element => {
   ]
 
   useEffect(() => {
-    if (pipelines.data) {
+    if (pipelines.data && staticData) {
       const pipelinesData: Pipeline[] = pipelines.data
-      const steps = staticSteps
-        .map((staticStep) => {
-          const group = pipelinesData
-            .filter(({ trigger_event }) => {
-              return (trigger_event === staticStep.trigger_event)
-            })
+      const steps = staticSteps?.map((staticStep: Pipeline) => {
+        const group = pipelinesData
+          .filter(({ trigger_event }) => {
+            return (trigger_event === staticStep?.trigger_event)
+          })
 
-          const filterByType = (type: string) => group
-            .filter(({ trigger_type }) => (trigger_type === type))
+        const filterByType = (type: string) => group
+          .filter(({ trigger_type }) => (trigger_type === type))
 
-          return [
-            ...filterByType('before'),
-            staticStep,
-            ...filterByType('after')
-          ]
-        })
-        .reduce((acc, curr) => ([...acc, ...curr]))
+        return [
+          ...filterByType('before'),
+          staticStep,
+          ...filterByType('after')
+        ]
+      }).reduce((acc, curr) => ([...acc, ...curr]))
 
-      setTableData(steps)
+      setTableData(steps || null)
     }
 
     setLoadData(false)
-  }, [pipelines.data])
+  }, [pipelines.data, staticData])
 
   useEffect(() => {
     fetchApplicationPipelines()
     setLoadData(true)
+  }, [])
+
+  useEffect(() => {
+    fetchApplicationOptions()
   }, [])
 
   return (
