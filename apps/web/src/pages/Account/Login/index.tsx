@@ -26,15 +26,18 @@ import {
 import { useAuth } from '../../../app/redux/auth'
 
 import loginStarship from 'assets/images/login_starship.gif'
+import { useLocation } from '@reach/router'
+import {parse} from 'query-string'
 
 const Login: React.FC = (): JSX.Element => {
   const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+  const location = useLocation();
+  const searchParams = parse(location.search);
 
-  const {
+  let {
     login,
     setRequestErrors,
     errorResponse,
-    passwordResetLink,
     resetPassword,
     loading,
     confirmSubscription,
@@ -57,6 +60,15 @@ const Login: React.FC = (): JSX.Element => {
     }
   }
 
+  useEffect(() =>{
+    if(searchParams.registration_completed){
+      setDisplayAlertErrors({
+        success:{
+          message:'Successfully sign up! You can login now :)'},
+      })
+    }
+  })
+
   useEffect(() => {
     if (errorResponse) {
       setDisplayAlertErrors({ error: errorResponse })
@@ -67,19 +79,23 @@ const Login: React.FC = (): JSX.Element => {
   useEffect(() => {
     if (resetPassword.success || resetPassword.error) {
       setDisplayAlertErrors(resetPassword)
-    } else if (passwordResetLink.success || passwordResetLink.error) {
-      setDisplayAlertErrors(passwordResetLink)
     } else if (confirmSubscription.success || confirmSubscription.error) {
       setDisplayAlertErrors(confirmSubscription)
     }
   }, [
-    passwordResetLink.success,
-    passwordResetLink.error,
     resetPassword.success,
     resetPassword.error,
     confirmSubscription.success,
     confirmSubscription.error,
   ])
+
+  const handleForgotPassword = () => {
+    if(!searchParams.forgotPasswordSuccess){
+      return '/forgot-password/'
+    }else{
+      return '/login/'
+    }
+  }
 
   return (<MainContainer>
     <Grid container spacing={0}>
@@ -112,8 +128,9 @@ const Login: React.FC = (): JSX.Element => {
               />
               <ContentFlex>
                 <Label value='Password' />
-                <Link className='translate' to="/forgot-password/" tabIndex={4}>Forgot password?</Link>
+                <Link className='translate' to='/forgot-password/' tabIndex={4}>Forgot password?</Link>               
               </ContentFlex>
+              <Input type='password' autoComplete='off' style={{display: 'none'}}/>
               <Input
                 tabIndex={2}
                 name='password'
