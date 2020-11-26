@@ -13,7 +13,7 @@ export interface InitialState {
   errorResponse?: any;
   passwordResetLink: {
     loading: boolean;
-    success: Record<string, any> | null;
+    success?: Record<string, any> | null;
     error: Record<string, any> | null;
   },
   resetPassword: {
