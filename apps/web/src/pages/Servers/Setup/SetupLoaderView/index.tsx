@@ -52,9 +52,9 @@ const SetupLoaderView = (props: SetupLoaderViewProps) => {
     />
     <SetupLoader
       onSuccessClick={handleSuccessClick}
-      step={actionServers?.current_step}
+      step={actionServers?.current_step?.order}
       maxSteps={actionServers?.total_steps}
-      message={actionServers?.current_step_message}
+      message={actionServers?.current_step?.name}
     />
   </React.Fragment>)
 }

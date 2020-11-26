@@ -40,7 +40,7 @@ const ServerForm = () => {
   const [environmentList, setEnvironmentList] = useState<SdkModels.Environment[]>([])
   const [providerList, setProviderList] = useState<SdkModels.Provider[]>([])
 
-  const { openedProject } = useProjects()
+  const { openedProject, fetchProject } = useProjects()
   const {
     fetchServersByProjectId,
     servers,
@@ -95,7 +95,10 @@ const ServerForm = () => {
     },
     {
       label: 'Credential',
-      component: <CredentialStep key='credential_step' providers={providerList}
+      component: <CredentialStep
+        key='credential_step'
+        providers={providerList}
+        onboarding={onboarding}
       />,
       fieldsRequired: [
         'provider',
@@ -107,13 +110,15 @@ const ServerForm = () => {
     },
   ], [
     onboarding,
-    environmentList
+    environmentList,
+    providerList
   ])
 
   useEffect(() => {
     setSubmitting(false)
 
     if (success && openedServer.data?.id) {
+      fetchProject(openedProject.id)
       navigate(`/projects/${openedProject.id}/servers/${openedServer.data?.id}/setup/`)
     }
   }, [error, success])

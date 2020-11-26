@@ -50,8 +50,8 @@ const theme = {
     failed30: '#FECDCE',
     failed20: '#FFDEDE',
 
-    gray50: '#9198A5',
     gray40: '#2E374E',
+    gray50: '#9198A5',
     gray20: '#E3E8F9',
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',

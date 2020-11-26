@@ -1,20 +1,14 @@
 import React, { useState, useEffect } from 'react'
-
-import Card from 'app/components/core/Card'
-import { Link, navigate } from '@reach/router'
-
-import { useProjects } from 'app/redux/projects'
-
-import { useServers } from '../../../../redux/servers'
-
-import { useDeployments } from 'app/redux/deployments'
+import { Link } from '@reach/router'
 
 import Section from 'app/components/core/Section'
+import Card from 'app/components/core/Card'
 
-import {
-  ComponentContainer,
-  GridContainer,
-} from './styled'
+import { useProjects } from 'app/redux/projects'
+import { useServers } from '../../../../redux/servers'
+import { useDeployments } from 'app/redux/deployments'
+
+import { ComponentContainer, GridContainer } from './styled'
 
 const SummaryProjectsPage = () => {
   const [listProjects, setListProjects] = useState([])
@@ -31,16 +25,11 @@ const SummaryProjectsPage = () => {
   const { servers, resetServers } = useServers()
 
   const checkImageCache = (project) => {
-    return imageCache.name === project.name
-      ? imageCache.logo_image
-      : project.logo_url
+    if (imageCache.name === project.name) {
+      return imageCache.logo_image
+    }
+    return project.logo_url
   }
-
-  useEffect(() => {
-    resetProjects()
-    fetchProjectsList()
-    window.scrollTo(0, 0)
-  }, [])
 
   useEffect(() => {
     openedProject?.id && resetCurrentProject()
@@ -57,12 +46,14 @@ const SummaryProjectsPage = () => {
   useEffect(() => {
     if (projects.data && !projects.loading) {
       setListProjects(projects.data)
-
-      if (projects.data.length === 0) {
-        navigate('/projects/add/')
-      }
     }
-  }, [projects.data])
+  }, [projects.loading])
+
+  useEffect(() => {
+    resetProjects()
+    fetchProjectsList()
+    window.scrollTo(0, 0)
+  }, [])
 
   return (
     <Section>

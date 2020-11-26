@@ -14,6 +14,7 @@ import {
   Button,
   Text,
   Container,
+  Alert,
 } from '../../../components/Forms'
 
 import {
@@ -45,19 +46,31 @@ const ForgotPassword = (): JSX.Element => {
     resetPasswordResetLinkError,
   } = useAuth()
 
-  const { success, error, loading } = passwordResetLink
+  let { success, error, loading } = passwordResetLink
 
   const onSubmit = (data: FormInputs) => {
     sendPasswordResetLink(data.email)
+    //navigate('/login/')
   }
 
   useFormError(error, setError, resetPasswordResetLinkError, false)
 
-  useEffect(() => {
-    if (success) {
-      navigate('/login/')
+  const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+
+  const handleDisplayAlert = (alertErrors: any) => {
+    if (alertErrors) {
+      const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
+      const alertType = (alertErrors?.success?.message ? 'success' : 'error')
+
+      return (<Alert type={alertType} alertDescription={alertMessage} />)
     }
-  }, [success])
+  }
+
+  useEffect(() => {
+    if (passwordResetLink.success || passwordResetLink.error) {
+      setDisplayAlertErrors(passwordResetLink)
+    }
+  }, [passwordResetLink])
 
   useEffect(() => {
     return () => clearErrors(['email'])
@@ -73,6 +86,7 @@ const ForgotPassword = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
+            {handleDisplayAlert(displayAlertErrors)}
             <form onSubmit={
               handleSubmit((data) => {
                 onSubmit(data)

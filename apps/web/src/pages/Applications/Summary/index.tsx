@@ -22,18 +22,22 @@ import {
   BranchAndHash
 } from './styled'
 
-interface Application {
+interface ApplicationTableData {
   id: number;
   name: string;
   programming_language: string;
+  framework: string;
+  stack: string;
   repository?: string | null;
   source_provider?: SdkModels.SourceProvider | null;
+  hasSslCertificates: boolean;
+  type: SdkModels.ApplicationType;
   commit: SdkModels.Commit;
 }
 
 const ApplicationSummary = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
-  const [tableData, setTableData] = useState<Application[]>([])
+  const [tableData, setTableData] = useState<ApplicationTableData[]>([])
 
   const { resetOpenedRepository } = useRepositories()
   const { openedProvider } = useProviders()
@@ -56,11 +60,12 @@ const ApplicationSummary = () => {
   const handleTableData = useCallback(() => {
     const applicationList: SdkModels.Application[] = applications.data
 
-    const orderedApplicationList = handleSortApplicationList(applicationList, 'asc')
+    const orderedApplicationList: SdkModels.Application[] = handleSortApplicationList(applicationList, 'asc')
 
-    const tableListData = orderedApplicationList.map((application) => {
-      const branch = application.last_deployments?.live?.commit?.branch
-      const hash = application.last_deployments?.live?.commit?.hash
+    const tableListData: ApplicationTableData[] = orderedApplicationList.map((application: SdkModels.Application) => {
+      const branch: string | undefined = application.last_deployments?.live?.commit?.branch
+      const hash: string | undefined = application.last_deployments?.live?.commit?.hash
+      const sslCertificates: number = application.ssl_certificates?.length || 0
 
       return {
         id: application.id,
@@ -70,81 +75,122 @@ const ApplicationSummary = () => {
         stack: `${application.programming_language}/${application.framework}`,
         repository: application.repository,
         source_provider: application.source_provider,
+        hasSslCertificates: (sslCertificates > 0),
+        type: application.type,
         commit: {
           ...application.last_deployments?.live?.commit,
           branch: (branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch,
           hash: hash?.slice(0, 8)
-        },
+        }
       }
     })
 
     setTableData(tableListData)
   }, [applications.data])
 
-  const handleColumnWithIcon = ({ color, icon, value }: Record<string, any>) => (
-    <FirstCell
-      color={color}
-      icon={icon}
-      value={
-        <Tooltip
-          styles={null}
-          disabled={false}
-          simpleText={false}
-          title={value}
-          onlyWithEllipsisPoints
-        >{value}</Tooltip>
-      }
-    />
-  )
+  const formatUrl = (value: string, hasSslCertificate: boolean) => {
+    if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
+      const protocol: string = hasSslCertificate ? 'https' : 'http'
+      return `${protocol}://${value}`
+    }
+
+    return value
+  }
 
   const columns = [
     {
       accessor: 'name',
       Header: 'Name',
       Cell: (data: any) => {
-        const columnWithIconData = {
-          color: getColor('applications'),
-          icon: 'devices',
-          value: data.value
-        }
+        const applicationData: ApplicationTableData = data.row.original
+        const color: string = getColor('applications')
+        const icon: string = 'devices'
+        const value: string = applicationData.name
 
-        return handleColumnWithIcon(columnWithIconData)
+        return (
+          <FirstCell
+            color={color}
+            icon={icon}
+            value={
+              <Tooltip
+                styles={null}
+                disabled={false}
+                simpleText={false}
+                title={value}
+                onlyWithEllipsisPoints
+              >
+                {
+                  (applicationData.type === SdkModels.ApplicationType.Web)
+                    ? <Link
+                      href={formatUrl(value, applicationData.hasSslCertificates)}
+                      target='_blank'
+                    >
+                      {value}
+                    </Link>
+                    : value
+                }
+              </Tooltip>
+            }
+          />
+        )
       }
     },
     {
       accessor: 'stack',
       Header: 'Stack',
       Cell: (data: any) => {
-        const values = data.row.original
+        const values: ApplicationTableData = data.row.original
+        const icon = values.programming_language.toLowerCase()
+        const value = `${values.programming_language}/${values.framework}`
 
-
-        const columnWithIconData = {
-          icon: values.programming_language.toLowerCase(),
-          value: `${values.programming_language}/${values.framework}`
-        }
-
-        return handleColumnWithIcon(columnWithIconData)
+        return (
+          <FirstCell
+            icon={icon}
+            value={
+              <Tooltip
+                styles={null}
+                disabled={false}
+                simpleText={false}
+                title={value}
+                onlyWithEllipsisPoints
+              >
+                {value}
+              </Tooltip>
+            }
+          />
+        )
       }
     },
     {
       accessor: 'repository',
       Header: 'Repository',
       Cell: (data: any) => {
-        const values = data.row.original
+        const values: ApplicationTableData = data.row.original
+        const icon: string | undefined = values.source_provider?.provider?.toLowerCase()
 
-        const columnWithIconData = {
-          icon: values?.source_provider.provider.toLowerCase(),
-          value: data.value
-        }
-
-        return handleColumnWithIcon(columnWithIconData)
+        return (
+          <FirstCell
+            icon={icon}
+            value={
+              <Tooltip
+                styles={null}
+                disabled={false}
+                simpleText={false}
+                title={values.repository}
+                onlyWithEllipsisPoints
+              >
+                {values.repository}
+              </Tooltip>
+            }
+          />
+        )
       }
     },
     {
       accessor: 'commit',
       Header: 'Current Version',
       Cell: (data: any) => {
-        const values = data.row.original
+        const values: ApplicationTableData = data.row.original
 
         if (!(values.commit?.branch && values.commit?.hash)) {
           return '-'

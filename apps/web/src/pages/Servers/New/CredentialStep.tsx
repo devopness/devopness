@@ -5,12 +5,13 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { Text, Label, Select, Input } from '../../../components/Forms'
 
 interface CredentialStepProps {
-  providers: SdkModels.Provider[]
+  providers: SdkModels.Provider[];
+  onboarding: boolean;
 }
 
 interface OptionsProps {
-  label?: string;
-  value?: string | number;
+  label: string;
+  value: string | number;
 }
 
 const CredentialStep = (props: CredentialStepProps) => {
@@ -107,6 +108,7 @@ const CredentialStep = (props: CredentialStepProps) => {
           label: 'Yes',
           value: true
         }}
+        isDisabled={props.onboarding}
         error={errors?.validate_access_to_server}
         rules={{ required: true }}
         control={control}

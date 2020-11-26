@@ -57,13 +57,6 @@ const breadCrumbs = () => {
         })
       }
 
-      if (location.pathname.includes('/onboarding/')) {
-        breadCrumbsList.push({
-          label: 'Onboarding',
-          link: '',
-        })
-      }
-
       if (location.pathname.includes('/profile/')) {
         breadCrumbsList.push({
           label: 'Profile',

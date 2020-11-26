@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import {
@@ -28,7 +28,9 @@ const ProjectForm = () => {
 
   const {
     addProject,
+    openedProject,
     projects,
+    fetchProjectsList,
     resetProjects,
     resetProjectsError
   } = useProjects()
@@ -46,10 +48,8 @@ const ProjectForm = () => {
   }
 
   const onCancel = () => {
-    if (projects.data?.length) {
+    if (projects.data?.length > 1) {
       navigate('/projects/')
-    } else {
-      navigate('/onboarding/')
     }
   }
 
@@ -57,8 +57,15 @@ const ProjectForm = () => {
     setSubmitting(false)
 
     if (success) {
-      resetProjects()
-      navigate('/projects/')
+      const latestProjectListUpdate = projects.data
+
+      if (latestProjectListUpdate.length > 0) {
+        resetProjects()
+        fetchProjectsList()
+        navigate('/projects/')
+      } else if (openedProject.data?.id) {
+        navigate(`/projects/${openedProject.data.id}/`)
+      }
     }
   }, [error, success])
 
@@ -80,6 +87,7 @@ const ProjectForm = () => {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={() => onCancel()}
+          disabledCancel={projects.data?.length === 0}
           submitting={submitting}
           error={error}
           success={success}
@@ -89,4 +97,4 @@ const ProjectForm = () => {
   )
 }
 
-export default ProjectForm
+export default memo(ProjectForm)

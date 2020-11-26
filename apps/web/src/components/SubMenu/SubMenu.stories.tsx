@@ -5,24 +5,17 @@ import { storiesOf } from "@storybook/react";
 import { withKnobs, text, button, select, boolean, radios } from '@storybook/addon-knobs'
 import { action } from '@storybook/addon-actions'
 
-import { getColor, getFont } from '../../app/helpers/theme'
+import { getColor } from '../../app/helpers/theme'
 import { iconList } from '../../app/helpers/iconLoader'
 
 import { MenuProps, SubMenuButtonProps, SubMenuButtonType } from '../../app/hooks/submenu'
-import Button, { ButtonType } from '../../components/Button'
+import { ButtonType } from '../../components/Button'
 
 import SubMenu from '../SubMenu'
 
 const Wrapper = styled.div`
   max-width: 100%;
   max-height: 100%;
-`
-
-const WrapperContent = styled.div`
-  margin-top: 140px;
-  display: flex;
-  align-items: center;
-  font-family: ${getFont('robotoMontserrat')};
 `
 
 const Default = () => {
@@ -59,14 +52,11 @@ const Default = () => {
   ])
 
   const menu: MenuProps = {
-    titles: [],
-    buttons: []
+    titles: ['Last Deployments'],
+    buttons: newButton
   }
 
-  menu.titles = [text('Title', 'Last Deployments')]
-  menu.buttons = newButton
-
-  const label = text('Label Button', 'Default')
+  const label = text('Label Button', 'Actions')
 
   const buttonTypeDefault = undefined
 
@@ -122,27 +112,10 @@ const Default = () => {
   return (
     <Wrapper>
       <SubMenu menu={menu} storybook />
-      <WrapperContent>
-        <strong>Button preview: </strong>
-        <Button
-          type='button'
-          typeSize={'medium'}
-          onClick={() => { }}
-          buttonType={buttonType}
-          color={newCustomButton.color}
-          backgroundColor={newCustomButton.backgroundColor}
-          borderColor={newCustomButton.borderColor}
-          icon={newCustomButton.icon}
-        >
-          {label}
-        </Button>
-      </WrapperContent>
     </Wrapper>
   )
 }
 
 storiesOf("SubMenu", module)
-    .addDecorator(withKnobs)
-    .add("Default",
-        () => <Default />
-    )
+  .addDecorator(withKnobs)
+  .add("Default", () => <Default />)

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 import { Controller, useFormContext } from 'react-hook-form'
 
@@ -38,13 +38,13 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
 
   const watchSelectEnvironment = watch('environment')
 
-  const handleChangeOption = (optionSelected: OptionsProps) => {
+  const handleChangeOption = useCallback((optionSelected: OptionsProps) => {
     const redirectToCreateEnvironment: boolean = 'redirect_environments' === optionSelected.value.toString()
 
     if (redirectToCreateEnvironment && openedProject?.id) {
       navigate(`/projects/${openedProject.id}/environments/add/`)
     }
-  }
+  }, [openedProject])
 
   useEffect(() => {
     if (watchSelectEnvironment) {

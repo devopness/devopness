@@ -7,6 +7,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
 import { usePipelines } from '../../../../app/redux/pipelines'
+import { useStaticData } from '../../../../app/redux/static-data'
 
 import {
   Container,
@@ -23,17 +24,15 @@ import {
   ConfirmButton,
 } from './styled'
 
+interface SelectStaticStepOption {
+  label?: string;
+  value?: string;
+}
+
 const NewPipeline = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
   const [scriptsCurrent, setScriptsCurrent] = useState<SdkModels.Script[]>([])
   const [newScriptOrder, setNewScriptOrder] = useState<number>(0)
-
-  const staticSteps = [
-    { label: 'Get new release', value: 'get-new-release' },
-    { label: 'Install dependencies', value: 'install-dependencies' },
-    { label: 'Activate new release', value: 'activate-new-release' },
-    { label: 'Remove old releases', value: 'remove-old-releases' },
-  ]
 
   const { openedProject } = useProjects()
   const { openedApplication } = useApplications()
@@ -44,6 +43,11 @@ const NewPipeline = () => {
   } = usePipelines()
 
   const {
+    staticData,
+    fetchApplicationOptions
+  } = useStaticData()
+
+  const {
     handleSubmit,
     register,
     errors,
@@ -52,6 +56,16 @@ const NewPipeline = () => {
   } = useForm()
 
   const { error, success } = pipelines
+
+  const { applications: { deployment_steps } } = staticData
+  const staticSteps: SelectStaticStepOption[] | null = deployment_steps?.map((
+    staticStep: SdkModels.DeploymentDefaultStep
+  ) => {
+    return {
+      label: staticStep?.human_readable,
+      value: staticStep?.value
+    }
+  }) || null
 
   const onSubmit = (newData: Record<string, any>): void => {
     addPipelineToApplication({
@@ -95,6 +109,10 @@ const NewPipeline = () => {
 
   useEffect(() => {
     fetchApplicationPipelines()
+  }, [])
+
+  useEffect(() => {
+    fetchApplicationOptions()
   }, [])
 
   return (
@@ -149,7 +167,7 @@ const NewPipeline = () => {
               onClick={(event) => onCancel(event)}
             >
               CANCEL
-              </Button>
+            </Button>
           </CancelButton>
           <ConfirmButton>
             <Button type='submit' loading={submitting}>CONFIRM</Button>
