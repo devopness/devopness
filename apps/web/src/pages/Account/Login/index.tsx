@@ -67,6 +67,18 @@ const Login: React.FC = (): JSX.Element => {
           message:'Successfully sign up! You can login now :)'},
       })
     }
+    if(searchParams.send_password_reset_link){
+      setDisplayAlertErrors({
+        success:{
+          message:searchParams.send_password_reset_link},
+      })
+    }
+    if(searchParams.password_reseted){
+      setDisplayAlertErrors({
+        success:{
+          message:searchParams.password_reseted},
+      })
+    }
   })
 
   useEffect(() => {
@@ -77,9 +89,7 @@ const Login: React.FC = (): JSX.Element => {
   }, [errorResponse])
 
   useEffect(() => {
-    if (resetPassword.success || resetPassword.error) {
-      setDisplayAlertErrors(resetPassword)
-    } else if (confirmSubscription.success || confirmSubscription.error) {
+    if (confirmSubscription.success || confirmSubscription.error) {
       setDisplayAlertErrors(confirmSubscription)
     }
   }, [
