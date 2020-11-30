@@ -8,6 +8,12 @@ interface Props {
 }
 
 const Logger: React.FC<Props> = ({ text }) => {
+  // When LazyLog receives an empty string, it will cause an exception.
+  // So we need to ensure to never print empty log on it.
+  if (!text) {
+    text = 'Empty output...'
+  }
+
   return (
     <div style={{ height: 351, width: '100%' }}>
       <LazyLog
