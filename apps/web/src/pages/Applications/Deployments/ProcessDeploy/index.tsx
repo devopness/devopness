@@ -18,6 +18,7 @@ import {
 } from './styled'
 
 import { useDeployments } from '../../../../app/redux/deployments'
+import Logger from './Logger'
 
 interface DeploymentStep extends SdkModels.DeploymentStep {
   deploymentId: number;
@@ -105,7 +106,7 @@ const ProcessDeploy = (): JSX.Element => {
     return (
       <div>
         <PreFormatted>
-          {handleDeploymentStepLog(deployment.order)}
+          <Logger text={handleDeploymentStepLog(deployment.order)} />
         </PreFormatted>
       </div>
     )
