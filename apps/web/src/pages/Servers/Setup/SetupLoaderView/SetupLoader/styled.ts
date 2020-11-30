@@ -2,10 +2,9 @@ import styled from 'styled-components'
 import { CircularProgressbar as ProgressBar } from 'react-circular-progressbar'
 import 'react-circular-progressbar/dist/styles.css'
 
-import Text from '../../../../../app/components/core/Text'
 import ButtonCore from '../../../../../app/components/core/Button'
 
-import { getColor, mediaQueryUpTo } from '../../../../../app/helpers/theme'
+import { getColor, getFont, mediaQueryUpTo } from '../../../../../app/helpers/theme'
 
 export const ContentFlex = styled.div`
   display: grid;
@@ -41,9 +40,18 @@ export const Img = styled.img`
   }
 `
 
-export const TextDescription = styled(Text)`
+export const ContentTextDescription = styled.div`
   grid-row: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`
+
+export const TextDescription = styled.span`
   color: ${getColor('secondary')};
+  width: 100%;
+  font-family: ${getFont('robotoDefault')};
 
   && {
     text-align: center;

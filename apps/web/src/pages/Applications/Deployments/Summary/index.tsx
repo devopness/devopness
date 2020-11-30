@@ -84,6 +84,7 @@ const Summary = () => {
     })
 
     setTableData(tableListData)
+    setLoadData(false)
   }
 
   const counterComponent = (data: any) => {
@@ -193,13 +194,13 @@ const Summary = () => {
   }, [success, error])
 
   useEffect(() => {
-    if (appDeployments.data) {
+    if (Array.isArray(appDeployments.data)) {
       handleTableData()
-      setLoadData(false)
     }
   }, [appDeployments.data])
 
   useEffect(() => {
+    fetchDeploymentsByAppId()
     setLoadData(true)
     return () => {
       resetAppDeployments()
@@ -210,7 +211,7 @@ const Summary = () => {
     columns={columns}
     data={tableData}
     buttons
-    loading={loadData}
+    loading={appDeployments.loading}
     color={getColor('applications')}
     hoverColor={getColor('lightApplications')}
     skeletonImage={empty_applications}

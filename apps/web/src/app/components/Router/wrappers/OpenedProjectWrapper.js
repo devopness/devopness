@@ -35,7 +35,9 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
     if (!openedProject.loading && openedProject.data) {
       if (openedProject.data.servers.length === 0) {
         navigate(`/projects/${openedProject.data.id}/servers/add/`)
-      } else {
+      }
+
+      if (Array.isArray(window.location.href.match('/projects/[0-9]+/$'))) {
         fetchDeploymentsByProjectId()
       }
     }

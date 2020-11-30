@@ -5,4 +5,8 @@ export default {
     devopnessApi.actions.listActions(),
     ...others
   ),
+  getAction: (actionId: number, ...others: Function[]) => handleApiResponse(
+    devopnessApi.actions.getAction(actionId),
+    ...others
+  ),
 }

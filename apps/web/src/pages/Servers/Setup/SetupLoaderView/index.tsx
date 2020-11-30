@@ -20,7 +20,7 @@ const SetupLoaderView = (props: SetupLoaderViewProps) => {
   const [actionServers, setActionServers] = useState<SdkModels.ServerAction>({})
 
   const { openedProject, projectsList } = useProjects()
-  const { openedServer, fetchServersByProjectId } = useServers()
+  const { fetchServersByProjectId } = useServers()
 
   const handleDialogClose = () => {
     fetchServersByProjectId()
@@ -40,6 +40,9 @@ const SetupLoaderView = (props: SetupLoaderViewProps) => {
     }
   }, [props.openedServerActions])
 
+  const stepName = actionServers?.current_step?.name
+  const orderStepLoad = `Step ${actionServers?.current_step?.order} of ${actionServers?.total_steps}`
+
   return (<React.Fragment>
     <DialogServerCreated
       modalIsVisible={showModal}
@@ -54,7 +57,8 @@ const SetupLoaderView = (props: SetupLoaderViewProps) => {
       onSuccessClick={handleSuccessClick}
       step={actionServers?.current_step?.order}
       maxSteps={actionServers?.total_steps}
-      message={actionServers?.current_step?.name}
+      message={stepName}
+      stepsDescription={orderStepLoad}
     />
   </React.Fragment>)
 }

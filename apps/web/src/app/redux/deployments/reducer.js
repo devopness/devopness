@@ -16,7 +16,7 @@ export const initialState = {
   appDeployments: {
     data: null,
     error: null,
-    loading: true,
+    loading: false,
     success: null
   },
   creatingDeployment: {

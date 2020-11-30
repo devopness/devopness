@@ -12,7 +12,8 @@ import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
-import DeploymentWrapper from './wrappers/DeploymentWrapper'
+import DeploymentsWrapper from './wrappers/DeploymentsWrapper'
+import OpenedDeploymentWrapper from './wrappers/OpenedDeploymentWrapper'
 import RouterWrapper from './wrappers/RouterWrapper'
 import PublicWrapper from './wrappers/PublicWrapper'
 
@@ -222,11 +223,12 @@ const Router = () => {
                           <ApplicationWrapper path='/' components={Deploy.New} />
                         </BaseWrapper>
 
-                        <BaseWrapper path='deployments'>
-                          <Page404 default />
-                          <ApplicationWrapper path='/' components={Deployments.Summary} />
-                          <DeploymentWrapper path=':deployId' components={Deployments.ProcessDeploy} />
-                        </BaseWrapper>
+                        <DeploymentsWrapper path='/deployments/'>
+                          <Deployments.Summary path='/' />
+                        </DeploymentsWrapper>
+                        <OpenedDeploymentWrapper path='/deployments/:deployId'>
+                          <Deployments.ProcessDeploy path='/' />
+                        </OpenedDeploymentWrapper>
 
                         <BaseWrapper path='pipeline'>
                           <Page404 default />
