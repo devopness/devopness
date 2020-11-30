@@ -17,29 +17,61 @@ import {
   POLLING_INTERVAL,
   STOP_POLLING,
   START_POLLING,
+  STOP_POLLING_OPENED_ACTION,
+  START_POLLING_OPENED_ACTION,
+
   setActionList,
-  setErrorList
+  setErrorList,
+  setOpenedAction,
+  setErrorOpenedAction
 } from './constants'
 
-export const poolingApiActions = action$ => {
-  const stopPolling$ = action$.pipe(
-    ofType(STOP_POLLING)
-  )
+export const poolingGetActions = action$ => {
+  const stopPolling$ = action$
+    .pipe(
+      ofType(STOP_POLLING)
+    )
 
   return action$.pipe(
     ofType(START_POLLING),
+    mergeMap(_ =>
+      timer(0, POLLING_INTERVAL)
+        .pipe(
+          takeUntil(stopPolling$),
+          switchMap(() => from(
+            actions.getActions(setActionList, setErrorList)
+          )),
+        )
+    )
+  )
+}
+
+export const poolingGetAction = action$ => {
+  const stopPollingOpenedAction$ = action$
+    .pipe(
+      ofType(STOP_POLLING_OPENED_ACTION)
+    )
+
+  return action$.pipe(
+    ofType(START_POLLING_OPENED_ACTION),
     map(action => action.payload),
-    mergeMap(id =>
-      timer(0, POLLING_INTERVAL).pipe(
-        takeUntil(stopPolling$),
-        switchMap(() => from(
-          actions.getActions(setActionList, setErrorList)
-        )),
-      )
+    mergeMap(actionId =>
+      timer(0, POLLING_INTERVAL)
+        .pipe(
+          takeUntil(stopPollingOpenedAction$),
+          switchMap(() => from(
+            actions.getAction(
+              actionId,
+              setOpenedAction,
+              setErrorOpenedAction
+            )
+          )),
+        )
     )
   )
 }
 
 export default combineEpics(
-  poolingApiActions,
+  poolingGetActions,
+  poolingGetAction
 )

@@ -22,7 +22,7 @@ const breadCrumbs = () => {
   const { openedEnvironment } = useEnvironments()
   const { openedServer, servers } = useServers()
   const { openedApplication } = useApplications()
-  const { openedDeployment } = useDeployments()
+  const { openedDeployment, appDeployments } = useDeployments()
   const { openedCronJob } = useCronJobs()
   const { openedSSHKey } = useSSHKeys()
   const { openedDaemons } = useDaemons()
@@ -391,7 +391,6 @@ const breadCrumbs = () => {
           }
         }
       }
-
       setPathList(breadCrumbsList)
     }, 200)
     return () => {
@@ -399,18 +398,19 @@ const breadCrumbs = () => {
     }
   }, [
     location.pathname,
-    openedProject.name,
-    openedDeployment.data,
-    openedEnvironment.data,
-    openedCronJob.data,
-    openedSSHKey.data,
-    openedDaemons.data,
-    openedNetworkRule.data,
-    openedProvider.data,
+    openedProject?.name,
     openedApplication,
-    openedServer.data,
-    openedService.data,
-    servers.data
+    appDeployments?.data,
+    openedDeployment?.data,
+    openedEnvironment?.data,
+    openedCronJob?.data,
+    openedSSHKey?.data,
+    openedDaemons?.data,
+    openedNetworkRule?.data,
+    openedProvider?.data,
+    openedServer?.data,
+    openedService?.data,
+    servers?.data,
   ])
 
   return { pathList }

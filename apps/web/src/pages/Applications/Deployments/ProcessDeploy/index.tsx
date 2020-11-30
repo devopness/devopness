@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, Fragment, useCallback } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import find from 'lodash/find'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Button from '../../../../components/Button'
@@ -14,18 +13,14 @@ import { useActions } from '../../../../app/redux/actions'
 import {
   ActionsContainer,
   StatusContent,
-  IconContent
+  IconContent,
+  PreFormatted
 } from './styled'
 
 import { useDeployments } from '../../../../app/redux/deployments'
 
-interface Log extends SdkModels.Log {
-  deploymentId: number;
-  deploymentStepOrder: number;
-}
-
 interface DeploymentStep extends SdkModels.DeploymentStep {
-  deployment_id: number;
+  deploymentId: number;
 }
 
 interface StatusColor {
@@ -38,86 +33,117 @@ interface StatusColor {
 const ProcessDeploy = (): JSX.Element => {
   const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<DeploymentStep[]>([])
-  const [logList, setLogList] = useState<Log[]>([])
+  const [logList, setLogList] = useState<SdkModels.Log[]>([])
 
   const {
     openedDeployment,
-    fetchDeployment,
     fetchDeploymentStepLog,
     stepLogger,
     resetOpenedDeployment
   } = useDeployments()
-  const { getActionsByResourceType } = useActions()
+  const {
+    startPollingOpenedAction,
+    stopPollingOpenedAction,
+    resetOpenedAction,
+    openedAction
+  } = useActions()
 
-  const currentPendingAction = find(
-    getActionsByResourceType('deployment'),
-    action => (action.resource.id === openedDeployment.data?.id)
-  )
+  const openedDeployAction: SdkModels.Action = openedAction.data
 
-  const getDeploymentStepLog = (stepOrder: number) => {
-    const firstStepLogOfFirstServer = logList.map((log) => {
-      const [server] = log.servers
-      const [step] = server.steps || []
-
-      return step
+  const handleFetchDeploymentLog = useCallback((deploymentId: number, stepOrder: number) => {
+    const isLoaded = logList.find((log: SdkModels.Log) => {
+      const currentLog = log.servers[0]
+      if (currentLog.steps) {
+        currentLog.id === deploymentId &&
+          currentLog.steps[0].order === stepOrder
+      }
+      return false
     })
 
-    const log = firstStepLogOfFirstServer.find((step) => (step.order === stepOrder))
+    if (!isLoaded) {
+      fetchDeploymentStepLog(deploymentId, stepOrder)
+    }
+  }, [logList])
 
-    return log?.output
+  const handleLogList = () => {
+    if (stepLogger?.data) {
+      const currentLog: SdkModels.Log = stepLogger.data
+
+      if (logList.length === 0) {
+        setLogList([currentLog])
+      } else {
+        const newLogList = logList.filter((props: SdkModels.Log) => {
+          const serverPreviusLog = props.servers[0]
+          const serverCurrentLog = currentLog.servers[0]
+
+          if (serverPreviusLog.steps && serverCurrentLog.steps) {
+            return serverPreviusLog.steps[0].order !== serverCurrentLog.steps[0].order
+          }
+          return false
+        })
+
+        setLogList([...newLogList, currentLog])
+      }
+    }
+  }
+
+  const handleDeploymentStepLog = (stepOrder: number): string => {
+    const takesFirstStep: (SdkModels.ServerActionLogStep | null)[] = logList
+      .map((log: SdkModels.Log) => {
+        const [server]: SdkModels.ServerActionLog[] = log.servers
+
+        return (server.steps && server.steps[0]) || null
+      })
+    console.log(takesFirstStep, stepOrder)
+    const actionLogStep = takesFirstStep.find((step) => (step?.order === stepOrder))
+
+    return `${actionLogStep?.output}` || ''
   }
 
   const renderRowSubComponentLog = (data: any) => {
     const deployment: DeploymentStep = data.row.original
-    return (<div>
-      <pre>
-        {getDeploymentStepLog(deployment.order)}
-      </pre>
-    </div>)
+    return (
+      <div>
+        <PreFormatted>
+          {handleDeploymentStepLog(deployment.order)}
+        </PreFormatted>
+      </div>
+    )
   }
 
-  const counterComponent = (data: any): JSX.Element => {
-    const {
-      started_at,
-      completed_at,
-      id,
-      status
-    } = data?.row?.original
-
+  const counterComponent = useCallback((actionStep: SdkModels.ActionStep): JSX.Element => {
     const { Completed, Failed, Pending, InProgress } = SdkModels.ActionStatus
 
-    const resetTimer = [Failed, Pending].includes(status)
-    const stopTimer = [Completed].includes(status)
-    const startTimer = [InProgress].includes(status)
+    const resetTimer = [Failed, Pending].includes(actionStep.status)
+    const stopTimer = [Completed].includes(actionStep.status)
+    const startTimer = [InProgress].includes(actionStep.status)
 
     return (
       <TimerCounter
-        key={id}
-        timerStartDate={started_at}
-        timerFinalDate={completed_at}
+        key={actionStep.id}
+        timerStartDate={actionStep.started_at}
+        timerFinalDate={actionStep.completed_at}
         resetTimer={resetTimer}
         stopTimer={stopTimer}
         startTimer={startTimer}
       />
     )
-  }
+  }, [])
 
-  const tableActions = (data: any): JSX.Element => {
-    const deployment: DeploymentStep = data.row.original
-
+  const tableActions = (actionStep: DeploymentStep, row: any): JSX.Element => {
     return (
-      <ActionsContainer key={data.row.index}>
+      <ActionsContainer key={row.index}>
         <Button
-          key={deployment.deployment_id}
+          key={actionStep?.deploymentId}
           type='button'
           revertOrientation
-          typeSize={'medium'}
-          icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
+          typeSize='medium'
+          icon={row.isExpanded ? 'upArrow' : 'downArrow'}
           onClick={() => {
-            handleFetchDeploymentStepLog(deployment)
-            handleOpeningAndClosingTheLog(data.row)
+            handleFetchDeploymentLog(actionStep?.deploymentId, actionStep.order)
+            row.getToggleRowExpandedProps()?.onClick()
           }}
-          disabled={handleDisabledRowStepButton(data.row)}
+          disabled={handleDisabledRowStepButton(row)}
         >LOG</Button>
       </ActionsContainer>
     )
@@ -133,49 +159,39 @@ const ProcessDeploy = (): JSX.Element => {
 
     const statusObject = statusColorList.find((statusColor) => {
       return (statusColor.status === statusName)
-    }) || null
+    })
 
-    return statusObject
+    return statusObject || null
   }
 
-  const handleFetchDeploymentStepLog = (deployment: DeploymentStep) => {
-    if (deployment !== null) {
-      const deploymentId: number = deployment.deployment_id
-      const deploymentStepOrder: number = deployment.order
-
-      const isLoaded = logList.find((log) => {
-        return (log.deploymentId === deploymentId && log.deploymentStepOrder === deploymentStepOrder)
-      })
-
-      if (!isLoaded) {
-        fetchDeploymentStepLog(deploymentId, deploymentStepOrder)
-      }
-    }
-  }
-
-  const handleOpeningAndClosingTheLog = (row: any) => {
-    const { onClick } = row.getToggleRowExpandedProps()
-    onClick && onClick()
-  }
-
-  const handleDisabledRowStepButton = (row: any): boolean => {
+  const handleDisabledRowStepButton = useCallback((row: any): boolean => {
     return !['completed', 'failed'].includes(row?.original?.status)
-  }
+  }, [])
 
-  const handleDisabledRowAfterStep = (): number => {
-    if (['completed', 'failed', 'in-progress'].includes(openedDeployment?.data?.status)) {
-      return (openedDeployment?.data?.current_step || -1)
+  const handleDisabledRowAfterStep = useCallback((): number => {
+    if (openedDeployAction && openedDeployAction.status && openedDeployAction.servers) {
+      const [server] = openedDeployAction.servers
+      const current_step = server?.current_step?.order || -1
+
+      const enableLineInStatus: string[] = [
+        SdkModels.ActionStatus.Completed,
+        SdkModels.ActionStatus.Failed,
+        SdkModels.ActionStatus.InProgress
+      ]
+
+      const isStatusCurrent = enableLineInStatus.includes(openedDeployAction.status)
+      return isStatusCurrent ? current_step : (current_step - 1)
     }
 
-    return (openedDeployment?.data?.current_step - 1)
-  }
+    return -1
+  }, [openedDeployAction])
 
-  const handleStatusContent = (data: any): JSX.Element => {
-    if (data.row.original.status) {
-      const statusColor = getStatusColor(data.row.original.status)
+  const handleStatusContent = (actionStep: SdkModels.ActionStep): JSX.Element => {
+    if (actionStep.status) {
+      const statusColor = getStatusColor(actionStep.status)
 
       return (
-        <StatusContent key={data.row.original.id}>
+        <StatusContent key={actionStep.id}>
           <IconContent color={statusColor?.color} >
             {iconLoader(statusColor?.icon, 13)}
           </IconContent>
@@ -184,63 +200,53 @@ const ProcessDeploy = (): JSX.Element => {
       )
     }
 
-    return (<></>)
+    return (<Fragment />)
   }
 
-  const handleDeploymentActions = () => {
-    if (openedDeployment.data && !openedDeployment.loading && currentPendingAction) {
-      const { status, current_step } = openedDeployment.data
+  const handleDeploymentActionsData = useCallback(() => {
+    if (openedDeployAction && openedDeployAction.servers) {
+      const [server]: SdkModels.ServerAction[] = openedDeployAction.servers
+      const deploymentId = openedDeployAction.resource?.id
 
-      if (currentPendingAction.servers[0].status !== status || currentPendingAction.servers[0].current_step !== current_step) {
-        fetchDeployment(openedDeployment.data?.id)
+      if (Array.isArray(server.steps) && deploymentId) {
+        const steps = server.steps
+          .map(step => ({
+            deploymentId,
+            ...step
+          }))
+
+        setTableData(steps)
+
+        if (loadData) {
+          setLoadData(false)
+        }
       }
     }
-  }
-
-  const handleDeploymentTableData = () => {
-    if (openedDeployment && openedDeployment.data != null) {
-      const deploymentData: SdkModels.Deployment = openedDeployment.data
-      const deploymentSteps: DeploymentStep[] = deploymentData.steps.map((step: SdkModels.DeploymentStep) => ({
-        deployment_id: deploymentData.id,
-        ...step
-      }))
-
-      setTableData(deploymentSteps)
-      setLoadData(false)
-    }
-  }
-
-  const handleLogList = () => {
-    if (stepLogger && stepLogger.data !== null) {
-      const newLogger = stepLogger.data
-
-      if (logList.length === 0) {
-        setLogList([newLogger])
-      } else {
-        const newLogList = logList.filter((props) => {
-          return props.deploymentStepOrder !== newLogger.deploymentStepOrder
-        })
-
-        setLogList([...newLogList, newLogger])
-      }
-    }
-  }
+  }, [openedDeployAction])
 
   useEffect(() => {
-    handleDeploymentActions()
-  }, [currentPendingAction])
-
-  useEffect(() => {
-    handleDeploymentTableData()
-  }, [openedDeployment.data])
+    console.log(tableData)
+  }, [tableData])
 
   useEffect(() => {
     handleLogList()
   }, [stepLogger.data])
 
   useEffect(() => {
-    setLoadData(true)
+    handleDeploymentActionsData()
+  }, [openedAction.data])
+
+  useEffect(() => {
+    if (openedDeployment.data) {
+      const actionId = openedDeployment.data?.last_action?.id
+      startPollingOpenedAction(actionId)
+    }
+  }, [openedDeployment.data])
+
+  useEffect(() => {
     return () => {
+      stopPollingOpenedAction()
+      resetOpenedAction()
       resetOpenedDeployment()
     }
   }, [])
@@ -250,18 +256,26 @@ const ProcessDeploy = (): JSX.Element => {
     {
       accessor: 'duration',
       Header: 'Duration',
-      Cell: (data: any) => useMemo(() => counterComponent(data), [])
+      Cell: (data: any) => {
+        const actionStep: SdkModels.ActionStep = data?.row?.original
+        return counterComponent(actionStep)
+      }
     },
     {
       accessor: 'status',
       Header: 'Status',
-      Cell: (data: any) => useMemo(() => handleStatusContent(data), [])
+      Cell: (data: any) => {
+        const actionStep: SdkModels.ActionStep = data?.row?.original
+        return handleStatusContent(actionStep)
+      }
     },
     {
       id: 'expander',
       accessor: 'actions',
-      Header: () => null,
-      Cell: (data: any) => useMemo(() => tableActions(data), [data])
+      Cell: ({ row }: any) => {
+        const actionStep: DeploymentStep = row?.original
+        return tableActions(actionStep, row)
+      }
     }
   ]
 
@@ -269,7 +283,7 @@ const ProcessDeploy = (): JSX.Element => {
     <ListTable
       key='deployments'
       columns={columns}
-      data={tableData || []}
+      data={tableData}
       color={getColor('red40')}
       hoverColor={getColor('red20')}
       loading={loadData}

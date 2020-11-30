@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
 
 import range from 'lodash/range'
@@ -26,30 +26,40 @@ const Circle = ({ data, title, small }) => {
     return 100 / data.length
   }
 
+  const zeroState = useMemo(() => (
+    <Unit
+      size={100}
+      key={'default1'}
+      index={0}
+    />
+  ), [])
+
   const RenderUnities = () => {
     let i = -1
-    return data && data.length !== 0
-      ? data.map((type, indexType) => (
-        range(type.count)
-          .map((unit, index) => {
+    if (data && data.length !== 0) {
+      return data.map((type, indexType) => {
+        const numberSequence = range(type.count)
+
+        if (numberSequence.length === 0) {
+          return zeroState
+        }
+
+        return numberSequence
+          .map((_, index) => {
             i++
             return (
               <Unit
-                size={getSize()}
                 key={type.label + index}
+                size={getSize()}
                 color={getCounterColor(indexType)}
                 index={i}
               />
             )
           })
-      ))
-      : (
-        <Unit
-          size={100}
-          key={'default1'}
-          index={0}
-        />
-      )
+      })
+    }
+
+    return zeroState
   }
 
   return (

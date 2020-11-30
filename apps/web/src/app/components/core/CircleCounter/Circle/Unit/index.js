@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { getColor } from 'app/helpers/theme'
 import { CentralizedSvg } from './styled'
@@ -11,15 +11,30 @@ const Unit = ({ size, index, color }) => {
     return percentage * (36 / 10)
   }
 
-  return size !== 100 ? (
-    <>
+  const defaultSvg = useMemo(() => {
+    return (<CentralizedSvg
+      d='
+        M18 2.0845
+        a 15.9155 15.9155 0 0 1 0 31.831
+        a 15.9155 15.9155 0 0 1 0 -31.831
+      '
+      transformOrigin='50% 50%'
+      strokeDasharray={`${size}, 100`}
+      fill='none'
+      stroke={`${color}`}
+      strokeWidth='1.2'
+      transform={`rotate(${getDegreesByPercent(size * index)})`}
+    />)
+  }, [size, color, index])
 
+  const counterSvg = useMemo(() => {
+    return (<>
       <CentralizedSvg
         d='
-      M18 2.0845
-      a 15.9155 15.9155 0 0 1 0 31.831
-      a 15.9155 15.9155 0 0 1 0 -31.831
-      '
+          M18 2.0845
+          a 15.9155 15.9155 0 0 1 0 31.831
+          a 15.9155 15.9155 0 0 1 0 -31.831
+        '
         transformOrigin='50% 50%'
         strokeDasharray={`${size}, 100`}
         fill='none'
@@ -29,10 +44,10 @@ const Unit = ({ size, index, color }) => {
       />
       <CentralizedSvg
         d='
-      M18 2.0845
-      a 15.9155 15.9155 0 0 1 0 31.831
-      a 15.9155 15.9155 0 0 1 0 -31.831
-      '
+          M18 2.0845
+          a 15.9155 15.9155 0 0 1 0 31.831
+          a 15.9155 15.9155 0 0 1 0 -31.831
+        '
         transformOrigin='50% 50%'
         strokeDasharray={`1, 100`}
         fill='none'
@@ -40,22 +55,10 @@ const Unit = ({ size, index, color }) => {
         strokeWidth='6'
         transform={`rotate(${getDegreesByPercent(size * index)})`}
       />
-    </>
-  ) : (
-    <CentralizedSvg
-      d='
-      M18 2.0845
-      a 15.9155 15.9155 0 0 1 0 31.831
-      a 15.9155 15.9155 0 0 1 0 -31.831
-      '
-      transformOrigin='50% 50%'
-      strokeDasharray={`${size}, 100`}
-      fill='none'
-      stroke={`${color}`}
-      strokeWidth='1.2'
-      transform={`rotate(${getDegreesByPercent(size * index)})`}
-    />
-  )
+    </>)
+  }, [size, color, index])
+
+  return size === 100 ? defaultSvg : counterSvg
 }
 
 Unit.propTypes = {

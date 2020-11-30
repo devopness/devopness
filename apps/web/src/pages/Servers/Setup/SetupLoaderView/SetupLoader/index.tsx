@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react'
-import find from 'lodash/find'
+import React, { useCallback, useEffect, useState } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import { buildStyles } from 'react-circular-progressbar'
 
 import LoaderGif from 'assets/images/loader.gif'
 import LaunchGif from 'assets/images/launch.gif'
 
-import { useServers } from '../../../../../redux/servers'
 import { useActions } from '../../../../../app/redux/actions'
 
 import { getColor } from '../../../../../app/helpers/theme'
@@ -16,8 +15,9 @@ import {
   ProgressBarContainer,
   Img,
   CircularProgressBar,
-  TextDescription,
   Button,
+  ContentTextDescription,
+  TextDescription,
 } from './styled'
 
 interface SetupLoader {
@@ -25,29 +25,35 @@ interface SetupLoader {
   step?: number | null;
   maxSteps?: number | null;
   message?: string;
+  stepsDescription?: string;
 }
 
-const SetupLoader = ({ onSuccessClick, step, maxSteps, message }: SetupLoader) => {
+const SetupLoader = ({
+  onSuccessClick,
+  step,
+  maxSteps,
+  message,
+  stepsDescription,
+}: SetupLoader) => {
+  const [setupCompleted, setSetupCompled] = useState(false)
   const [percentage, setPercentage] = useState<number>(0)
 
-  const { getActionsByResourceType } = useActions()
-  const { openedServer } = useServers()
+  const { openedAction } = useActions()
 
-  const openedServerActions = find(
-    getActionsByResourceType('server'),
-    action => {
-      const [firstServer] = action.servers
-      return firstServer.server_id === openedServer.data?.id
+  const handleStepStatus = useCallback((stepStatus: string): boolean => {
+    const [server]: SdkModels.ServerAction[] = openedAction.data?.servers || []
+
+    if (server && server?.status === stepStatus) {
+      const isLastStep = step === maxSteps
+      setSetupCompled(isLastStep)
+      return isLastStep
     }
-  )
-
-  const handleStepStatus = (stepStatus: string): boolean => {
-    if (openedServerActions?.servers[0].status === stepStatus) {
-      return step === maxSteps
-    }
-
     return false
-  }
+  }, [openedAction.data])
+
+  useEffect(() => {
+    openedAction.data && handleStepStatus('completed')
+  }, [openedAction.data])
 
   useEffect(() => {
     if (step && maxSteps) {
@@ -74,11 +80,14 @@ const SetupLoader = ({ onSuccessClick, step, maxSteps, message }: SetupLoader) =
             trailColor: getColor('stroke'),
           })}
         />
-        <Img alt='Waiting...' src={handleStepStatus('completed') ? LaunchGif : LoaderGif} />
+        <Img alt='Waiting...' src={setupCompleted ? LaunchGif : LoaderGif} />
       </ProgressBarContainer>
-      <TextDescription variant className>{message || ''}</TextDescription>
+      <ContentTextDescription>
+        {message && <TextDescription>{message}</TextDescription>}
+        {stepsDescription && <TextDescription>{stepsDescription}</TextDescription>}
+      </ContentTextDescription>
       {
-        handleStepStatus('completed') &&
+        setupCompleted &&
         <ContentButton>
           <Button type='button' onClick={onSuccessClick} >Success</Button>
         </ContentButton>

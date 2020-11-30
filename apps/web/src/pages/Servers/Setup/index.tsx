@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import { navigate, useParams } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 import { find } from 'lodash'
 
@@ -11,7 +12,6 @@ import { Container, Steppers } from '../../../components/Forms'
 
 import InstructionStep from './InstructionStep'
 import ConnectionStep from './ConnectionStep'
-
 import SetupLoaderView from './SetupLoaderView'
 
 interface SetupFormProps {
@@ -22,7 +22,6 @@ const SetupForm = () => {
   const [setupLoader, setSetupLoader] = useState<boolean>(false)
 
   const { serverId } = useParams()
-  const { getActionsByResourceType } = useActions()
   const { openedProject } = useProjects()
   const {
     openedServer,
@@ -30,28 +29,90 @@ const SetupForm = () => {
     resetOpenedServer,
     fetchConnectionCommand
   } = useServers()
+  const {
+    getActionsByResourceType,
+    startPollingOpenedAction,
+    stopPollingOpenedAction,
+    resetOpenedAction,
+    openedAction
+  } = useActions()
 
   const useFormMethods = useForm<SetupFormProps>({ mode: 'onBlur' })
 
-  const openedServerActions = find(
-    getActionsByResourceType('server'),
-    action => {
-      const [firstServer] = action.servers
-      return firstServer.server_id === openedServer.data?.id
-    }
-  )
+  const openedServerAction: SdkModels.Action = openedAction.data
 
-  const handleSetupLoader = () => {
-    if (['in-progress', 'completed'].includes(openedServerActions?.servers[0].status)) {
-      setSetupLoader(true)
-    } else if (!openedServerActions) {
-      setSetupLoader(false)
+  const filterAction = (action: SdkModels.Action) => {
+    if (action?.servers) {
+      const [server]: SdkModels.ServerAction[] = action.servers
+
+      return server?.server_id === openedServer.data?.id
     }
+    return false
   }
+
+  const openedServerActions = find(getActionsByResourceType('server'), filterAction)
 
   const onCancel = () => {
     navigate(`/projects/${openedProject.id}/servers/`)
   }
+
+  const handleSetupLoader = (server: SdkModels.ServerAction) => {
+    const statusOfSetupLoader = [
+      SdkModels.ActionStatus.InProgress,
+      SdkModels.ActionStatus.Completed
+    ]
+    if (server.status && statusOfSetupLoader.includes(server.status)) {
+      setSetupLoader(true)
+    } else {
+      setSetupLoader(false)
+    }
+  }
+
+  const handleGetActionById = () => {
+    if (Array.isArray(openedServerActions?.servers)) {
+      const [server] = openedServerActions?.servers
+      server?.current_step?.action_id && startPollingOpenedAction(server?.current_step?.action_id)
+    }
+  }
+
+  useEffect(() => {
+    if (openedServerAction && Array.isArray(openedServerAction?.servers)) {
+      const [server] = openedServerAction?.servers
+      server && handleSetupLoader(server)
+    }
+  }, [openedServerAction])
+
+  useEffect(() => {
+    if (openedServerActions) {
+      const { Completed } = SdkModels.ActionStatus
+      const actionCompleted = openedServerActions.status === Completed
+
+      if (openedAction.isPolling && actionCompleted) {
+        const actionIdCompled = openedAction.data?.status === Completed
+        actionIdCompled && stopPollingOpenedAction()
+      } else if (!openedAction.isPolling && !actionCompleted) {
+        handleGetActionById()
+      }
+    }
+  }, [openedServerActions])
+
+  useEffect(() => {
+    const server: SdkModels.Server | null = openedServer.data
+
+    if (server && !openedServer.connect_command) {
+      fetchConnectionCommand(server.id)
+    }
+  }, [openedServer.data, openedServer.connect_command])
+
+  useEffect(() => {
+    fetchServerById(serverId)
+
+    return () => {
+      stopPollingOpenedAction()
+      resetOpenedAction()
+      resetOpenedServer()
+    }
+  }, [])
 
   const steppers = [
     {
@@ -69,41 +130,11 @@ const SetupForm = () => {
     },
   ]
 
-  useEffect(() => {
-    if (openedServer.data) {
-      handleSetupLoader()
-    }
-  }, [openedServer.data, openedServerActions])
-
-  useEffect(() => {
-    const debouncer = setTimeout(() => {
-      handleSetupLoader()
-      if (!openedServer.connect_command && openedServer.data?.id) {
-        fetchConnectionCommand(openedServer.data.id)
-      }
-    }, 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [
-    openedServer.data,
-    openedServer.connect_command
-  ])
-
-  useEffect(() => {
-    fetchServerById(serverId)
-
-    return () => {
-      resetOpenedServer()
-    }
-  }, [])
-
   return (
     <Container noTopMargin>
       {
         setupLoader
-          ? <SetupLoaderView openedServerActions={openedServerActions} />
+          ? <SetupLoaderView openedServerActions={openedServerAction} />
           : <FormProvider {...useFormMethods}>
             <Steppers
               useFormMethods={useFormMethods}
