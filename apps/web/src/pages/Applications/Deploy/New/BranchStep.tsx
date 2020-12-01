@@ -12,7 +12,7 @@ import branchStepImage from 'assets/images/deploy_application.png'
 
 import { useRepositories } from '../../../../app/redux/repositories'
 
-import { Text, Label, Select, Illustration } from '../../../../components/Forms'
+import { Text, Label, SelectCustom, Illustration } from '../../../../components/Forms'
 
 import { Img } from './styled'
 
@@ -22,7 +22,8 @@ interface BranchStepProps {
 
 interface OptionsProps {
   icon?: string;
-  label?: string;
+  branch?: string;
+  commit?: string;
   value: any;
 }
 
@@ -62,7 +63,8 @@ const BranchStep = (props: BranchStepProps) => {
 
   const handleFormatSelectData = useCallback((branch: SdkModels.RepositoryBranch) => ({
     icon: 'branch',
-    label: `${branch.name} (${branch.commit?.hash?.slice(0, 8)})`,
+    branch: `${branch.name}`,
+    commit: `(${branch.commit?.hash?.slice(0, 8)}) ${branch.commit?.message}`,
     value: branch
   }), [])
 
@@ -107,7 +109,7 @@ const BranchStep = (props: BranchStepProps) => {
       </Illustration>
       <Label value='Select a branch' />
       <Controller
-        as={<Select />}
+        as={<SelectCustom />}
         key='branch'
         name='branch'
         options={branchOptions}

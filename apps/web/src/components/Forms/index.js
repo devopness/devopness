@@ -8,6 +8,7 @@ import Label from './Label'
 import Illustration from './Illustration'
 import Alert from './Alert'
 import TextArea from './TextArea'
+import SelectCustom from './SelectCustom'
 
 export {
   Container,
@@ -19,5 +20,6 @@ export {
   Label,
   Illustration,
   Alert,
-  TextArea
+  TextArea,
+  SelectCustom
 }
