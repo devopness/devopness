@@ -27,10 +27,9 @@ export const Default = () => (
 )
 
 export const SelectError = () => {
-  const withErrorState = boolean('Error State', true)
   const defaultError = {
     type: 'required',
-    message: text('Error message', '*You need to fill thes field')
+    message: text('Error message', '*You need to fill this field')
   }
 
   return (
@@ -39,7 +38,7 @@ export const SelectError = () => {
       <Select
         options={[]}
         placeholder='Select...'
-        error={withErrorState && defaultError}
+        error={defaultError}
       />
     </Container>
   )
