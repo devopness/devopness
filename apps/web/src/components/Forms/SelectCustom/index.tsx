@@ -6,6 +6,8 @@ import { getColor } from '../../../app/helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
+import { getResponse4xxErrorMessage } from '../../../app/helpers/forms'
+
 import {BiGitBranch} from 'react-icons/bi'
 import {GoGitCommit} from 'react-icons/go'
 
@@ -35,6 +37,7 @@ interface SelectProps {
   type?: string;
   inputref?: React.RefObject<HTMLInputElement> | any;
   error?: Record<string, any> | any;
+  dataError?: Record<string, any>;
   defaultValue?: string;
   isDisabled?: boolean;
   publicStyle?: {
@@ -149,13 +152,39 @@ const SelectCustom = (props: SelectProps) => {
     </OptionSelected>
   ), [])
 
+  const hasErrorWithNoOptions = (options: any, dataError: Record<string, any> | undefined) => {
+    const hasNoOptions = options?.length == 0
+    const hasError = dataError != undefined
+
+    return hasNoOptions && hasError
+  }
+
+  const Placeholder = useCallback((args: any) => {
+    const hasDataError = hasErrorWithNoOptions(
+      args?.selectProps?.options,
+      args?.selectProps?.dataError
+    )
+
+    return (
+      <components.Placeholder {...args}>
+        {hasDataError ? 'Error data loading' : 'Select...'}
+      </components.Placeholder>
+    )
+  }, [])
+
   const componentConfiguration = {
     Option,
     SingleValue,
     DropdownIndicator,
     LoadingIndicator: () => null,
     LoadingMessage,
-    NoOptionsMessage
+    NoOptionsMessage,
+    Placeholder
+  }
+
+  const dataError = {
+    hasDataError: hasErrorWithNoOptions(props?.options, props?.dataError),
+    dataErrorMessage: getResponse4xxErrorMessage(props?.dataError)
   }
 
   return (
@@ -168,14 +197,18 @@ const SelectCustom = (props: SelectProps) => {
         options={props?.options}
         components={componentConfiguration}
         isLoading={Boolean(props?.options)}
-        hasError={Boolean(props?.error)}
+        hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
         hideFirstIcon={Boolean(props?.hideFirstIcon)}
         {...props}
       />
 
       {
-        Boolean(props?.error) &&
-        <ErrorMessageComponent error={props?.error} name={props?.name} />
+        (Boolean(props?.error) || Boolean(props?.dataError)) &&
+        <ErrorMessageComponent
+          error={props?.error}
+          dataError={dataError}
+          name={props?.name}
+        />
       }
     </Container>
   )

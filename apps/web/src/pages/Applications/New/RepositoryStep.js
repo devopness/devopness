@@ -28,7 +28,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   } = useFormContext()
 
   const { fetchProviders, providers } = useProviders()
-  const { fetchRepositories, repositories } = useRepositories()
+  const { fetchRepositories, repositories, resetRepositories } = useRepositories()
 
   const watchSourceProvider = watch('source_provider')
   const watchApplicationType = watch('application_type')
@@ -75,6 +75,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
   }, [repositories.data])
 
   useEffect(() => {
+    resetRepositories()
     setRepositoriesOptions([])
     setValue('repository', null)
 
@@ -117,7 +118,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       value='Repository'
     />
     <Controller
-      as={<Select />}
+      as={<Select dataError={repositories?.error} />}
       key='repository'
       name='repository'
       control={control}

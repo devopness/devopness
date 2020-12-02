@@ -38,5 +38,14 @@ export const hasError = ({ touched, errors }, name) => (
 )
 
 export const defaultErrorMessages = {
-  required: 'This field is required',
+  required: 'This field is required!',
+}
+
+export const getResponse4xxErrorMessage = (dataError) => {
+  const regexForCode4xx = /^[4][0-9]{2}$/
+  if (regexForCode4xx.test(dataError?.status)) {
+    return dataError?.message
+  }
+
+  return null
 }
