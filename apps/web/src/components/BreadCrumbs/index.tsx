@@ -1,6 +1,8 @@
 import React, { memo } from 'react'
 
 import Crumb from './Crumb'
+import CrumbImage, { ImageThemes } from './CrumbImage'
+
 import { DropdownOption } from '../Dropdown'
 
 import { Container } from './styled'
@@ -35,9 +37,30 @@ export interface BreadCrumbProps {
    * - changes the background-color
    */
   secondaryColor?: string;
+  /**
+   * Enable/Disable animation hide and resize of image
+   */
+  animationHideAndResizeImage: boolean;
+  /**
+   * Default themes.
+   * options: 'purple'; 'dark';
+   */
+  theme: ImageThemes;
+
+  /**
+   * Call method by clicking on the image crumb
+   */
+  imageOnClick(): void;
 }
 
-const BreadCrumbs = ({ crumbs, primaryColor, secondaryColor }: BreadCrumbProps) => {
+const BreadCrumbs = ({
+  crumbs,
+  primaryColor,
+  secondaryColor,
+  animationHideAndResizeImage,
+  theme,
+  imageOnClick
+}: BreadCrumbProps) => {
   return (
     <Container
       id="container-breadcrumb"
@@ -45,14 +68,21 @@ const BreadCrumbs = ({ crumbs, primaryColor, secondaryColor }: BreadCrumbProps) 
       primaryColor={primaryColor}
       secondaryColor={secondaryColor}
     >
+      <CrumbImage
+        key='crumbDefault'
+        primaryColor={primaryColor}
+        imageOnClick={imageOnClick}
+        animationHideAndResizeImage={animationHideAndResizeImage}
+        theme={theme}
+      />
       {
         crumbs.map((crumb, index) => (
           <Crumb
+            key={`crumb${(index + 1)}`}
             primaryColor={primaryColor}
-            index={index}
-            total={crumbs.length}
+            index={(index + 1)}
+            total={(crumbs.length + 1)}
             crumbValue={crumb}
-            key={`crumb${index}`}
           />
         ))
       }

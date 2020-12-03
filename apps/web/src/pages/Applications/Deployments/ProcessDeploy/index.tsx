@@ -95,7 +95,7 @@ const ProcessDeploy = (): JSX.Element => {
 
         return (server.steps && server.steps[0]) || null
       })
-    console.log(takesFirstStep, stepOrder)
+
     const actionLogStep = takesFirstStep.find((step) => (step?.order === stepOrder))
 
     return `${actionLogStep?.output}` || ''
@@ -224,10 +224,6 @@ const ProcessDeploy = (): JSX.Element => {
       }
     }
   }, [openedDeployAction])
-
-  useEffect(() => {
-    console.log(tableData)
-  }, [tableData])
 
   useEffect(() => {
     handleLogList()
