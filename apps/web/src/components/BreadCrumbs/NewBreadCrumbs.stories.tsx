@@ -1,16 +1,17 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 import { storiesOf } from "@storybook/react";
-import { withKnobs, button, text, boolean, radios } from '@storybook/addon-knobs'
+import { withKnobs, button, text, boolean, radios, select } from '@storybook/addon-knobs'
+import { action } from '@storybook/addon-actions';
 
 import { getColor } from '../../app/helpers/theme';
 
-import Container from '../Forms/Container'
 import { DropdownOption } from '../Dropdown'
 import BreadCrumbs, { Crumb } from '.';
-import { action } from '@storybook/addon-actions';
+import { ImageThemes } from './CrumbImage';
 
 export const Default = () => {
+  const [crumbs, setCrumbs] = useState<Crumb[]>([])
   const [projectOptions, setProjectOptions] = useState<DropdownOption[]>([
     {
       brokenSequence: false,
@@ -18,6 +19,38 @@ export const Default = () => {
       onClick: action('Dropdown option clicked!')
     }
   ])
+
+  button('Crumb - Add modules', () => {
+    setCrumbs(crumbs => [...crumbs, modules])
+  })
+
+  const addCrumb = (newCrumb: Crumb) => {
+    setCrumbs(crumbs => ([...crumbs, newCrumb]))
+  }
+
+  const removeCrumb = () => {
+    if (crumbs.length > 1) {
+      const crumbsData: Crumb[] = crumbs
+      crumbsData.pop()
+
+      setCrumbs([...crumbsData])
+    }
+  }
+
+  const newCrumb: Crumb = {
+    label: text('Crumb name', 'Crumb 01'),
+    onClick: action('Crumb clicked!'),
+    list: []
+  }
+
+  button('Crumbs - Remove new crumb', () => removeCrumb())
+  button('Crumbs - Add new crumb', () => addCrumb(newCrumb))
+
+  const themeSelected = select(
+    'Logo theme:',
+    [ImageThemes.Purple, ImageThemes.Dark],
+    ImageThemes.Purple
+  )
 
   const moduleOptions: DropdownOption[] = [
     {
@@ -95,22 +128,7 @@ export const Default = () => {
     list: moduleOptions
   }
 
-  const addProject = (newProject: DropdownOption) => {
-    setProjectOptions(projects => ([newProject, ...projects]))
-  }
-
-  const removeProject = () => {
-    if (projectOptions.length > 1) {
-      const newProjects = projectOptions
-      newProjects.shift()
-      setProjectOptions(newProjects)
-    }
-  }
-
-  button('Project - Remove last option', removeProject)
-  button('Project - Add new option', () => addProject(newProject))
-
-  let projectName = text('Project Name', 'Project 1')
+  let projectOption = text('Projects dropdown Option', 'Project 1')
   let brokenSequence = boolean('Broken sequence', false)
 
   let avatarDefault = 'default'
@@ -132,8 +150,8 @@ export const Default = () => {
   let bgColor = isAvatar ? text('Background', '#0496F5') : undefined
 
   let newProject = {
-    label: projectName,
-    onClick: action('clicked'),
+    label: projectOption,
+    onClick: action('Dropdown option clicked!'),
     brokenSequence,
     badge: avatar === 'badge',
     badgeBgColor: bgColor,
@@ -141,20 +159,47 @@ export const Default = () => {
     iconBgColor: bgColor
   }
 
+  const addProject = (newProject: DropdownOption) => {
+    setProjectOptions(projects => ([newProject, ...projects]))
+  }
+
+  const removeProject = () => {
+    if (projectOptions.length > 1) {
+      const newProjects = projectOptions
+      newProjects.shift()
+      setProjectOptions(newProjects)
+    }
+  }
+
+  button('Projects dropdown - Remove option', removeProject)
+  button('Projects dropdown - Add option', () => addProject(newProject))
+
   let primaryColor = text('Primary color', '#dfe6ff')
   let secondaryColor = text('Secondary color', '#FFF')
 
+  useEffect(() => {
+    if (crumbs.length) {
+      const crumbsList = crumbs
+      crumbsList.shift()
+
+      setCrumbs([projects, ...crumbsList])
+    } else {
+      setCrumbs([projects])
+    }
+  }, [projects.list])
+
   return (
-    <Container>
-      <BreadCrumbs
-        crumbs={[projects, modules]}
-        primaryColor={primaryColor}
-        secondaryColor={secondaryColor}
-      />
-    </Container>
+    <BreadCrumbs
+      crumbs={crumbs}
+      primaryColor={primaryColor}
+      secondaryColor={secondaryColor}
+      animationHideAndResizeImage={crumbs.length > 1}
+      theme={themeSelected}
+      imageOnClick={action('Image clicked')}
+    />
   )
 }
 
-storiesOf("NewBreadCrumbs", module)
+storiesOf("Menu Breadcrumb", module)
   .addDecorator(withKnobs)
   .add("Default", () => <Default />)

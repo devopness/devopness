@@ -10,7 +10,9 @@ interface StyledProps {
 
 export const Container = styled.div<StyledProps>`
   display: flex;
+  max-width: 100%;
   height: 63px;
   border-color: ${props => props.primaryColor ? props.primaryColor : currentRoute().stroke};
   background-color: ${props => props.secondaryColor ? props.secondaryColor : currentRoute().background};
+  position: relative;
 `

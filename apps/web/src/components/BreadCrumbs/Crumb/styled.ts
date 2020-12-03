@@ -29,8 +29,8 @@ const getBGColor = (props: StyledProps) => {
 
 export const Container = styled.article<StyledProps>`
   display: grid;
-  grid-template-columns: 1fr 20px;
-  grid-template-areas: "avatarText iconArrow";
+  grid-template-columns: auto auto;
+  grid-template-areas: "nodeContent iconArrow";
   grid-column-gap: 30px;
   justify-items: end;
   align-items: center;
@@ -82,16 +82,15 @@ export const Container = styled.article<StyledProps>`
 `
 
 export const NodeContent = styled.div<NodeContentProps>`
-  grid-area: avatarText;
+  grid-area: nodeContent;
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas: "badge text";
   grid-column-gap: 10px;
   align-items: center;
-  width: max-content;
-  height: 100%;
-  padding-left: ${props => (props.order > 0) ? '50px' : '30px'}
+  height: 63px;
   z-index: ${props => (props.zIndex + 5)};
+  padding-left: 50px;
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`
@@ -108,6 +107,7 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
   font-weight: bold;
   font-size: 14px;
   color: ${getColor('gray40')};
+  margin-left: 10px;
 
   > svg {
     color: #FFF;
@@ -117,12 +117,12 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
 
 export const Text = styled.span`
   grid-area: text;
-  max-width: 100%;
   color: ${getColor('gray40')};
   font-family: ${getFont('robotoDefault')};
   font-weight: bold;
   font-size: 14px;
   line-height: normal;
+  user-select: none;
 `
 
 export const ContentIconArrow = styled.span<StyledProps>`

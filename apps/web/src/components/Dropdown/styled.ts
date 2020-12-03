@@ -8,7 +8,7 @@ interface StyledProps {
 }
 
 const borderBottom = css`
-  border-bottom: 1px solid ${getColor('stroke')};
+  border-top: 1px solid ${getColor('stroke')};
 `
 
 const colorIcon = css`

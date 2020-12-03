@@ -88,41 +88,42 @@ const Crumb = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
         }
         {
           crumb?.label &&
-          <Text
-            id="content-text"
-            className="content-text"
-          >
+          <Text id="content-text" className="content-text">
             {crumb?.label}
           </Text>
         }
       </NodeContent>
-      <ContentIconArrow
-        id="content-icon-arrow"
-        className="content-icon-arrow"
-        zIndex={total - index}
-      >
-        <Dropdown
-          id='default-dropdown'
-          items={crumbValue.list}
-          variation={Variation.ClickableContainer}
-          buttonProps={{ revertOrientation: true }}
-          handleGetPopupState={handleGetPopupState}
-          handleOptionClicked={handleCrumbClicked}
-          content={
-            <span>
-              {isOpenedDropdown ? iconLoader('upArrow', 15) : iconLoader('downArrow', 15)}
-            </span>
-          }
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'left',
-          }}
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'left',
-          }}
-        />
-      </ContentIconArrow>
+
+      {
+        (crumbValue.list.length > 0) &&
+        <ContentIconArrow
+          id="content-icon-arrow"
+          className="content-icon-arrow"
+          zIndex={total - index}
+        >
+          <Dropdown
+            id='default-dropdown'
+            items={crumbValue.list}
+            variation={Variation.ClickableContainer}
+            buttonProps={{ revertOrientation: true }}
+            handleGetPopupState={handleGetPopupState}
+            handleOptionClicked={handleCrumbClicked}
+            content={
+              <span>
+                {isOpenedDropdown ? iconLoader('upArrow', 15) : iconLoader('downArrow', 15)}
+              </span>
+            }
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
+            transformOrigin={{
+              vertical: 'top',
+              horizontal: 'left',
+            }}
+          />
+        </ContentIconArrow>
+      }
     </Container>
   )
 }
