@@ -55,6 +55,7 @@ export const reloadServiceById = (action$: ActionsObservable<Actions>) => action
   mergeMap<CreateActionProps, any>(action =>
     services.reloadServiceById(
       action.payload.serviceId,
+      action.payload.serviceReload,
       reloadServiceByIdDone,
       reloadServiceByIdError,
     )),
@@ -65,6 +66,7 @@ export const restartServiceById = (action$: ActionsObservable<Actions>) => actio
   mergeMap<CreateActionProps, any>(action =>
     services.restartServiceById(
       action.payload.serviceId,
+      action.payload.serviceRestart,
       restartServiceByIdDone,
       restartServiceByIdError,
     )),
@@ -75,6 +77,7 @@ export const updateStatusServiceById = (action$: ActionsObservable<Actions>) => 
   mergeMap<CreateActionProps, any>(action =>
     services.updateStatusServiceById(
       action.payload.serviceId,
+      action.payload.serviceUpdate,
       updateStatusServiceByIdDone,
       updateStatusServiceByIdError,
     )),

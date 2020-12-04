@@ -52,7 +52,9 @@ const SetupLoader = ({
   }, [openedAction.data])
 
   useEffect(() => {
-    openedAction.data && handleStepStatus('completed')
+    if (openedAction.data) {
+      handleStepStatus('completed')
+    }
   }, [openedAction.data])
 
   useEffect(() => {

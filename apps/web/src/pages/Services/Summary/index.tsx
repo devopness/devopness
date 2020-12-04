@@ -33,8 +33,10 @@ const Services = () => {
   const { notifyWarning } = useNotifications()
 
   const {
+    openedService,
     services,
     actions,
+    fetchServiceById,
     fetchServicesByProjectId,
     resetServicesData,
     reloadServiceById,
@@ -42,6 +44,18 @@ const Services = () => {
     resetServiceActions,
     updateStatusServiceById
   } = useServices()
+
+  const openedServiceEnvironmentId = (serviceId: number): SdkModels.ServiceReload => {
+    fetchServiceById(serviceId)
+    const { data } = openedService
+    const environment_id = data?.environments
+      ? data.environments[0].id
+      : Number(undefined)
+
+    return {
+      environment_id
+    }
+  }
 
   const handleTooltipOfText = (value: any, tooltipValue?: string, onlyWithEllipsisPoints = true) => (
     <Tooltip
@@ -54,7 +68,9 @@ const Services = () => {
   )
 
   const handleUpdateStatusService = (serviceId: number) => {
-    updateStatusServiceById(serviceId)
+    const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
+    updateStatusServiceById(serviceId, serviceEnvironmentId)
+
     setLoadingButton({
       id: serviceId,
       type: 'updateStatus'
@@ -62,7 +78,9 @@ const Services = () => {
   }
 
   const handleReloadService = (serviceId: number) => {
-    reloadServiceById(serviceId)
+    const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
+    reloadServiceById(serviceId, serviceEnvironmentId)
+
     setLoadingButton({
       id: serviceId,
       type: 'reload'
@@ -70,7 +88,9 @@ const Services = () => {
   }
 
   const handleRestartService = (serviceId: number) => {
-    restartServiceById(serviceId)
+    const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
+    restartServiceById(serviceId, serviceEnvironmentId)
+
     setLoadingButton({
       id: serviceId,
       type: 'restart'

@@ -30,9 +30,15 @@ export const useServices = () => {
 
   const actions = {
     setServices: (services: SdkModels.Service[]) => dispatch(actionCreators.setServices(services)),
-    reloadServiceById: (serviceId: number) => dispatch(actionCreators.reloadServiceById({ serviceId })),
-    restartServiceById: (serviceId: number) => dispatch(actionCreators.restartServiceById({ serviceId })),
-    updateStatusServiceById: (serviceId: number) => dispatch(actionCreators.updateStatusServiceById({ serviceId })),
+    reloadServiceById: (serviceId: number, serviceReload: SdkModels.ServiceReload) => {
+      return dispatch(actionCreators.reloadServiceById({ serviceId, serviceReload }))
+    },
+    restartServiceById: (serviceId: number, serviceRestart: SdkModels.ServiceRestart) => {
+      return dispatch(actionCreators.restartServiceById({ serviceId, serviceRestart }))
+    },
+    updateStatusServiceById: (serviceId: number, serviceStatusUpdate: SdkModels.ServiceStatusUpdate) => {
+      return dispatch(actionCreators.updateStatusServiceById({ serviceId, serviceStatusUpdate }))
+    },
     fetchServiceById: (serviceId: number) => dispatch(actionCreators.fetchServiceById({ serviceId })),
     deleteServiceById: (serviceId: number) => dispatch(actionCreators.deleteServiceById({ serviceId })),
     fetchServicesByProjectId: () => dispatch(actionCreators.fetchServicesByProjectId({ projectId })),
