@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useMemo } from 'react'
+import { find } from 'lodash'
 import { navigate, useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
-import { find } from 'lodash'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useServers } from '../../../redux/servers'

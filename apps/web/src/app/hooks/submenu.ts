@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { navigate } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { ButtonType } from '../../components/Button'
 
@@ -69,6 +70,17 @@ export const useSubmenu = () => {
   const { openedVariable } = useVariables()
 
   const location = window.location.href
+
+  const openedServiceEnvironmentId = (): SdkModels.ServiceReload => {
+    const { data } = openedService
+    const environment_id = data?.environments
+      ? data.environments[0].id
+      : Number(undefined)
+
+    return {
+      environment_id
+    }
+  }
 
   const handleLinkProvider = (providerName: string): void => {
     const selectedLinkProvider = providers.links[providerName]
@@ -749,15 +761,15 @@ export const useSubmenu = () => {
             list: [
               {
                 label: 'Status',
-                onClick: () => openedService.data && updateStatusServiceById(openedService.data.id)
+                onClick: () => openedService.data && updateStatusServiceById(openedService.data.id, openedServiceEnvironmentId())
               },
               {
                 label: 'Reload',
-                onClick: () => openedService.data && reloadServiceById(openedService.data.id)
+                onClick: () => openedService.data && reloadServiceById(openedService.data.id, openedServiceEnvironmentId())
               },
               {
                 label: 'Restart',
-                onClick: () => openedService.data && restartServiceById(openedService.data.id)
+                onClick: () => openedService.data && restartServiceById(openedService.data.id, openedServiceEnvironmentId())
               },
             ],
           },

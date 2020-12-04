@@ -12,18 +12,18 @@ export default {
     callbackSuccess,
     callbackError
   ),
-  reloadServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
-    devopnessApi.services.reloadService(serviceId),
+  reloadServiceById: (serviceId: number, serviceReload: SdkModels.ServiceReload, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.reloadService(serviceId, serviceReload),
     callbackSuccess,
     callbackError
   ),
-  restartServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
-    devopnessApi.services.restartService(serviceId),
+  restartServiceById: (serviceId: number, serviceRestart: SdkModels.ServiceRestart, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.restartService(serviceId, serviceRestart),
     callbackSuccess,
     callbackError
   ),
-  updateStatusServiceById: (serviceId: number, callbackSuccess: any, callbackError: any) => handleApiResponse(
-    devopnessApi.services.updateServiceStatus(serviceId),
+  updateStatusServiceById: (serviceId: number, serviceStatusUpdate: SdkModels.ServiceStatusUpdate, callbackSuccess: any, callbackError: any) => handleApiResponse(
+    devopnessApi.services.updateServiceStatus(serviceId, serviceStatusUpdate),
     callbackSuccess,
     callbackError
   ),
