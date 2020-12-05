@@ -8,7 +8,8 @@ import {
   Text,
   Illustration,
   Label,
-  TextArea
+  TextArea,
+  Input
 } from '../../../components/Forms'
 
 import {
@@ -21,7 +22,8 @@ import {
 
 interface ConnectionStepProps {
   useFormContext: any;
-  connectCommand: string | null
+  connectCommand: string | null;
+  ip_address?: string;
 }
 
 const ConnectionStep = (props: ConnectionStepProps) => {
@@ -73,6 +75,20 @@ const ConnectionStep = (props: ConnectionStepProps) => {
           <Img src={connectionStepImage} />
         </ContentImage>
       </Illustration>
+      <ContentFlex>
+        <Label value='Server IP' />
+        <CopyClipboard onClick={() => copyToClipboard('ip_address')}>
+          Copy to clipboard
+        </CopyClipboard>
+      </ContentFlex>
+      <Input
+        type='text'
+        id='ip_address'
+        key='ip_address'
+        name='ip_address'
+        defaultValue={props?.ip_address}
+        disabled
+      />
       {
         props.connectCommand !== null
           ? <React.Fragment>

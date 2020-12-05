@@ -57,10 +57,9 @@ const SetupForm = () => {
   }
 
   const handleSetupLoader = (server: SdkModels.ServerAction) => {
-    const statusOfSetupLoader = [
-      SdkModels.ActionStatus.InProgress,
-      SdkModels.ActionStatus.Completed
-    ]
+    const { InProgress, Completed } = SdkModels.ActionStatus
+    const statusOfSetupLoader = [InProgress, Completed]
+
     if (server.status && statusOfSetupLoader.includes(server.status)) {
       setSetupLoader(true)
     } else {
@@ -125,6 +124,7 @@ const SetupForm = () => {
       component: <ConnectionStep
         connectCommand={openedServer.connect_command}
         useFormContext={useFormContext}
+        ip_address={openedServer.data?.ip_address}
       />,
       fieldsRequired: []
     },
@@ -134,7 +134,7 @@ const SetupForm = () => {
     <Container noTopMargin>
       {
         setupLoader
-          ? <SetupLoaderView openedServerActions={openedServerAction} />
+          ? <SetupLoaderView />
           : <FormProvider {...useFormMethods}>
             <Steppers
               useFormMethods={useFormMethods}
