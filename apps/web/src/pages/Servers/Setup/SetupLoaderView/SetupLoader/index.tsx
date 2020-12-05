@@ -6,6 +6,7 @@ import LoaderGif from 'assets/images/loader.gif'
 import LaunchGif from 'assets/images/launch.gif'
 
 import { useActions } from '../../../../../app/redux/actions'
+import { useServers } from '../../../../../redux/servers'
 
 import { getColor } from '../../../../../app/helpers/theme'
 
@@ -20,8 +21,8 @@ import {
   TextDescription,
 } from './styled'
 
-interface SetupLoader {
-  onSuccessClick: Function;
+interface SetupLoaderProps {
+  onCompletedStepsClick: Function;
   step?: number | null;
   maxSteps?: number | null;
   message?: string;
@@ -29,46 +30,46 @@ interface SetupLoader {
 }
 
 const SetupLoader = ({
-  onSuccessClick,
+  onCompletedStepsClick,
   step,
   maxSteps,
   message,
   stepsDescription,
-}: SetupLoader) => {
-  const [setupCompleted, setSetupCompled] = useState(false)
-  const [percentage, setPercentage] = useState<number>(0)
+}: SetupLoaderProps) => {
+  const [setupCompleted, setSetupCompled] = useState<boolean>(false)
 
   const { openedAction } = useActions()
+  const { fetchServerById } = useServers()
 
-  const handleStepStatus = useCallback((stepStatus: string): boolean => {
-    const [server]: SdkModels.ServerAction[] = openedAction.data?.servers || []
+  const handleStatusCompleted = (stepStatus: string, server: SdkModels.ServerAction): void => {
+    if ((server?.status === stepStatus) && (step === maxSteps)) {
+      setSetupCompled(true)
 
-    if (server && server?.status === stepStatus) {
-      const isLastStep = step === maxSteps
-      setSetupCompled(isLastStep)
-      return isLastStep
+      if (server?.server_id) {
+        fetchServerById(server?.server_id)
+      }
+    } else {
+      setSetupCompled(false)
     }
-    return false
-  }, [openedAction.data])
+  }
 
   useEffect(() => {
-    if (openedAction.data) {
-      handleStepStatus('completed')
-    }
-  }, [openedAction.data])
+    const servers: SdkModels.ServerAction[] = openedAction.data?.servers
 
-  useEffect(() => {
-    if (step && maxSteps) {
-      const calcPercentage = (step / maxSteps) * 100
-      setPercentage(calcPercentage)
+    if (Array.isArray(servers) && servers.length) {
+      handleStatusCompleted('completed', servers[0])
     }
-  }, [step])
+  }, [openedAction.data, step])
+
+  const getPercentage = useCallback((): number => (
+    (step && maxSteps) ? ((step / maxSteps) * 100) : 0
+  ), [step, maxSteps])
 
   return (
     <ContentFlex>
       <ProgressBarContainer>
         <CircularProgressBar
-          value={percentage}
+          value={getPercentage()}
           strokeWidth={5}
           styles={buildStyles({
             // Rotation of path and trail, in number of turns (0-1)
@@ -84,15 +85,20 @@ const SetupLoader = ({
         />
         <Img alt='Waiting...' src={setupCompleted ? LaunchGif : LoaderGif} />
       </ProgressBarContainer>
-      <ContentTextDescription>
-        {message && <TextDescription>{message}</TextDescription>}
-        {stepsDescription && <TextDescription>{stepsDescription}</TextDescription>}
-      </ContentTextDescription>
       {
-        setupCompleted &&
-        <ContentButton>
-          <Button type='button' onClick={onSuccessClick} >Success</Button>
-        </ContentButton>
+        setupCompleted
+          ? <ContentButton>
+            <Button
+              type='button'
+              onClick={onCompletedStepsClick}
+            >
+              Completed
+          </Button>
+          </ContentButton>
+          : <ContentTextDescription>
+            {message && <TextDescription>{message}</TextDescription>}
+            {stepsDescription && <TextDescription>{stepsDescription}</TextDescription>}
+          </ContentTextDescription>
       }
     </ContentFlex>
   )

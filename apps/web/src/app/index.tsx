@@ -14,7 +14,6 @@ import 'normalize.css'
 import { generateStore } from '../app/redux/store'
 
 import theme from '../app/helpers/theme'
-import { preloadVideos } from '../app/helpers/preload'
 
 import Router from '../app/components/Router'
 
@@ -24,9 +23,6 @@ const breakpoints = {
   mobile: 320,
   medium: 960,
 }
-
-// Preload videos
-preloadVideos()
 
 // Setup fonts
 WebFont.load({
