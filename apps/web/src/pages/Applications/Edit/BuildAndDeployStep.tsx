@@ -12,23 +12,14 @@ import {
 } from '../../../components/Forms'
 
 const BuildAndDeployStep = () => {
-  const [hasListeningAddress, setHasListeningAddress] = useState<boolean>(false)
   const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState<boolean>(false)
 
   const { openedApplication } = useApplications()
 
   const { register, errors, control, watch, setValue } = useFormContext()
 
-  const watchFieldsRepositoryForm = watch(['application_type'])
   const watchFieldsStackForm = watch(['programming_language'])
   const watchFieldsBuildForm = watch(['run_type'])
-
-  useEffect(() => {
-    if (watchFieldsRepositoryForm?.application_type) {
-      const applicationType = watchFieldsRepositoryForm.application_type
-      setHasListeningAddress(applicationType.value === 'web')
-    }
-  }, [watchFieldsRepositoryForm])
 
   useEffect(() => {
     if (watchFieldsStackForm?.programming_language) {
@@ -123,7 +114,6 @@ const BuildAndDeployStep = () => {
     />
 
     {
-      hasListeningAddress &&
       <>
         <Label
           key='listening_address_label'

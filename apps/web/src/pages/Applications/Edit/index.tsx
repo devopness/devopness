@@ -236,8 +236,8 @@ const EditApplication = () => {
           onSubmit={onSubmit}
           onCancel={() => onCancel()}
           submitting={submitting}
-          error={openedApplication?.error}
-          success={openedApplication?.success}
+          error={error}
+          success={success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
