@@ -70,7 +70,6 @@ const Services = () => {
   const handleUpdateStatusService = (serviceId: number) => {
     const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
     updateStatusServiceById(serviceId, serviceEnvironmentId)
-
     setLoadingButton({
       id: serviceId,
       type: 'updateStatus'
@@ -80,7 +79,6 @@ const Services = () => {
   const handleReloadService = (serviceId: number) => {
     const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
     reloadServiceById(serviceId, serviceEnvironmentId)
-
     setLoadingButton({
       id: serviceId,
       type: 'reload'
@@ -90,7 +88,6 @@ const Services = () => {
   const handleRestartService = (serviceId: number) => {
     const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
     restartServiceById(serviceId, serviceEnvironmentId)
-
     setLoadingButton({
       id: serviceId,
       type: 'restart'
