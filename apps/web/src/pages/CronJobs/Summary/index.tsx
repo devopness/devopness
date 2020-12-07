@@ -12,7 +12,7 @@ import Tooltip from '../../../app/components/core/Tooltip'
 
 import { getColor } from '../../../app/helpers/theme'
 
-import { ActionsContainer, Link } from './styled'
+import { ActionsContainer, ButtonLink } from './styled'
 import { SdkModels } from '@devopness/sdk-js'
 
 const CronJobsSummary = () => {
@@ -40,18 +40,16 @@ const CronJobsSummary = () => {
         icon={icon}
         value={
           <Tooltip
+            title={value?.application?.name}
+            onlyWithEllipsisPoints
             styles={null}
             disabled={false}
             simpleText={false}
-            title={value}
-            onlyWithEllipsisPoints
           >
-            <Link
-              to={`../applications/${value.application?.id}`}
-              target='_blank'
-            >
+            <ButtonLink
+              onClick={() => navigate(`../applications/${value.application?.id}/`)}>
               {value.application?.name}
-            </Link>
+            </ButtonLink>
           </Tooltip>
         }
       />

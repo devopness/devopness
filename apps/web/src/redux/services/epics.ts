@@ -77,7 +77,7 @@ export const updateStatusServiceById = (action$: ActionsObservable<Actions>) => 
   mergeMap<CreateActionProps, any>(action =>
     services.updateStatusServiceById(
       action.payload.serviceId,
-      action.payload.serviceUpdate,
+      action.payload.serviceStatusUpdate,
       updateStatusServiceByIdDone,
       updateStatusServiceByIdError,
     )),

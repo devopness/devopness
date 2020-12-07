@@ -13,7 +13,7 @@ import { useDaemons } from '../../../app/redux/daemons'
 
 import { getColor } from '../../../app/helpers/theme'
 
-import { ActionsContainer, Link } from './styled'
+import { ActionsContainer, ButtonLink } from './styled'
 
 const DaemonsSummary = () => {
   const [tableData, setTableData] = useState<SdkModels.Daemon[]>([])
@@ -40,18 +40,16 @@ const DaemonsSummary = () => {
         icon={icon}
         value={
           <Tooltip
-            title={value.application?.name}
+            title={value?.application?.name}
             onlyWithEllipsisPoints
             styles={null}
             disabled={false}
             simpleText={false}
           >
-            <Link
-              to={`../applications/${value.application?.id}`}
-              target='_blank'
-            >
+            <ButtonLink
+              onClick={() => navigate(`../applications/${value.application?.id}/`)}>
               {value.application?.name}
-            </Link>
+            </ButtonLink>
           </Tooltip>
         }
       />
