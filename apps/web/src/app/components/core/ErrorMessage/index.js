@@ -4,7 +4,6 @@ import PropTypes from 'prop-types'
 import { ErrorMessage } from './styled'
 
 const ErrorMessageComponent = ({ name, error, dataError, className }) => {
-  console.log('error:', dataError.hasDataError)
   const renderMessage = () => {
     if (dataError.hasDataError) {
       return dataError.dataErrorMessage
