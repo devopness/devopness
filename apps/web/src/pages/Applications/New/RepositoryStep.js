@@ -118,7 +118,10 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       value='Repository'
     />
     <Controller
-      as={<Select dataError={repositories?.error} />}
+      as={<Select
+        dataError={repositories?.error}
+        isLoading={repositories?.loading}
+      />}
       key='repository'
       name='repository'
       control={control}
