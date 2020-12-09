@@ -12,7 +12,7 @@ import Tooltip from '../../../../app/components/core/Tooltip'
 
 import { getColor } from '../../../../app/helpers/theme'
 
-import { useEnvironments } from '../../../../app/redux/environments'
+import { useEnvironments } from '../../../../redux/environments'
 import { useProjects } from '../../../../app/redux/projects'
 
 import {
@@ -141,19 +141,20 @@ const Summary = () => {
   }
 
   const handleSubmit = () => {
-    const linkedServers = tableData
-      .filter(server => (server.linked === true))
-      .map(server => (server.id))
+    if (openedEnvironment.data) {
+      const linkedServers = tableData
+        .filter(server => (server.linked === true))
+        .map(server => (server.id))
 
-    const { data: { id, name } } = openedEnvironment
-    const submitData = {
-      'id': id,
-      'name': name,
-      'servers': linkedServers
+      const submitData = {
+        id: openedEnvironment.data.id,
+        name: openedEnvironment.data.name,
+        servers: linkedServers
+      }
+
+      linkServers(openedEnvironment.data.id, submitData)
+      setCreateLoading(true)
     }
-
-    linkServers(id, submitData)
-    setCreateLoading(true)
   }
 
   const setTooltipOfText = (value: any) => (
@@ -358,7 +359,7 @@ const Summary = () => {
           onClick={handleSubmit}
           loading={createLoading}
         >
-          { (createLoading ? 'CONFIRMING' : 'CONFIRM') }
+          {(createLoading ? 'CONFIRMING' : 'CONFIRM')}
         </Button>
       </ButtonsContainer>
     </Container>

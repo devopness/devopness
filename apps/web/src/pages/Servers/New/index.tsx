@@ -6,7 +6,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { useProjects } from '../../../app/redux/projects'
 import { useStaticData } from '../../../app/redux/static-data'
 import { useServers } from '../../../redux/servers'
-import { useEnvironments } from '../../../app/redux/environments'
+import { useEnvironments } from '../../../redux/environments'
 
 import InstructionStep from './InstructionStep'
 import EnvironmentStep from './EnvironmentStep'

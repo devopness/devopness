@@ -4,10 +4,14 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { ofType, combineEpics } from 'redux-observable'
+import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { environments } from '../../../services/devopness'
+import { CreateActionProps } from '../../app/helpers/redux'
+
+import { Actions } from './constants'
+
+import { environments } from '../../services/devopness'
 
 import {
   // constants
@@ -33,9 +37,9 @@ import {
   linkServersError,
 } from './constants'
 
-export const addEnvironment = action$ => action$.pipe(
+export const addEnvironment = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(ADD_ENVIRONMENTS),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     environments.addEnvironment(
       action.payload.projectId,
       action.payload.data,
@@ -45,9 +49,9 @@ export const addEnvironment = action$ => action$.pipe(
   )
 )
 
-export const updateEnvironment = action$ => action$.pipe(
+export const updateEnvironment = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(UPDATE_ENVIRONMENT),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     environments.updateEnvironment(
       action.payload.data.id,
       action.payload.data,
@@ -57,9 +61,9 @@ export const updateEnvironment = action$ => action$.pipe(
   ),
 )
 
-export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
+export const fetchEnvironmentsByProjectId = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_ENVIRONMENTS_BY_PROJECT_ID),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     environments.fetchEnvironmentsByProjectId(
       action.payload.projectId,
       fetchEnvironmentsByProjectIdDone,
@@ -68,19 +72,20 @@ export const fetchEnvironmentsByProjectId = action$ => action$.pipe(
   )
 )
 
-export const deleteEnvironmentById = action$ => action$.pipe(
+export const deleteEnvironmentById = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(DELETE_ENVIRONMENT_BY_ID),
-  mergeMap(action => environments.deleteEnvironmentById(
-    action.payload,
-    () => deleteEnvironmentByIdDone(action.payload),
-    deleteEnvironmentByIdError,
-  )
+  mergeMap<CreateActionProps, any>(action =>
+    environments.deleteEnvironmentById(
+      action.payload,
+      () => deleteEnvironmentByIdDone(action.payload),
+      deleteEnvironmentByIdError,
+    )
   )
 )
 
-export const fetchEnvironmentById = action$ => action$.pipe(
+export const fetchEnvironmentById = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_ENVIRONMENTS_BY_ID),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     environments.fetchEnvironmentById(
       action.payload,
       fetchEnvironmentsByIdDone,
@@ -88,9 +93,9 @@ export const fetchEnvironmentById = action$ => action$.pipe(
     )),
 )
 
-export const linkServers = action$ => action$.pipe(
+export const linkServers = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(LINK_SERVERS),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     environments.setServerLinkedToTheEnvironment(
       action.payload.environmentId,
       action.payload.data,

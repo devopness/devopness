@@ -6,7 +6,7 @@ import * as actionCreators from './constants'
 import reducer, { initialState, InitialState } from './reducer'
 import epics from './epics'
 
-import { resetState } from '../constants'
+import { resetState } from '../../../redux/constants'
 import { stopPolling } from '../actions/constants'
 
 export {

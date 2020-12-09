@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../app/redux/projects'
-import { useEnvironments } from '../../app/redux/environments'
+import { useEnvironments } from '../../redux/environments'
 
 import FirstCell from '../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../app/components/core/ListTable'

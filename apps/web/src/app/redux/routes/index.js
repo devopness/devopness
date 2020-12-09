@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 import * as actionCreators from './constants'
-import { resetState } from 'app/redux/constants'
+import { resetState } from '../../../redux/constants'
 // Make easy to import all important ducks information
 import reducer, { initialState } from './reducer'
 
