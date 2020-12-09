@@ -114,11 +114,32 @@ const SelectCustom = (props: SelectProps) => {
     </Wrapper>
   ), [])
 
-  const NoOptionsMessage = useCallback(() => (
-    <Wrapper>
-      <NoOption>No Options...</NoOption>
-    </Wrapper>
-  ), [])
+    const NoOptionsMessage = useCallback((props: any) => {
+      const noOptions = () => {
+        if (props?.options.length == 0) {
+          return (
+            <NoOption>No options...</NoOption>
+          )
+        }
+      }
+
+      const noMatching = () => {
+        const inputValue = props?.selectProps?.inputValue
+
+        if (inputValue) {
+          return (
+          <NoOption>No match itens for "{inputValue}"</NoOption>
+          )
+        }
+      }
+
+      return (
+        <Wrapper>
+          {noOptions()}
+          {noMatching()}
+        </Wrapper>
+      )
+    }, [])
 
   const DropdownIndicator = useCallback((props: any) => (
     <components.DropdownIndicator {...props}>
