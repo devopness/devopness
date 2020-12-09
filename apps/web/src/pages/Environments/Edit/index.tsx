@@ -6,7 +6,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useFormError } from '../../../app/hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
-import { useEnvironments } from '../../../app/redux/environments'
+import { useEnvironments } from '../../../redux/environments'
 import { useProjects } from '../../../app/redux/projects'
 
 import {
@@ -55,7 +55,6 @@ const EditEnvironment = () => {
   } = useForm<FormData>()
 
   const {
-    environments,
     openedEnvironment,
     updateEnvironment,
     resetEnvironmentError,
@@ -70,9 +69,7 @@ const EditEnvironment = () => {
     resetOptions
   } = useStaticData()
 
-  const { success, error } = environments
-
-  useFormError(error, setError, resetEnvironmentError)
+  useFormError(openedEnvironment.error, setError, resetEnvironmentError)
 
   const onSubmit = (data: FormData) => {
     updateEnvironment({
@@ -103,25 +100,24 @@ const EditEnvironment = () => {
       setTypeOptions(typeOptionsData)
 
       if (openedEnvironment.data !== null) {
-        handleEnvironmentData(typeOptionsData)
+        handleEnvironmentData(typeOptionsData, openedEnvironment.data)
       }
     }
   }
 
-  const handleEnvironmentData = (typeOptionsData: TypeOptions[]) => {
+  const handleEnvironmentData = (typeOptionsData: TypeOptions[], environment: SdkModels.Environment) => {
     const typeOption: any = typeOptionsData.find(typeOption => {
-      return typeOption.value === openedEnvironment.data.type
+      return typeOption.value === environment.type
     })
 
-
     typeOption && setValue('type', typeOption)
-    setValue('name', openedEnvironment.data.name)
+    setValue('name', environment.name)
   }
 
   const handleFormChanges = () => {
     const elementValue = {
-      select: watchAllFields.type?.value !== openedEnvironment.data.type,
-      input: watchAllFields.name !== openedEnvironment.data.name,
+      select: watchAllFields.type?.value !== openedEnvironment.data?.type,
+      input: watchAllFields.name !== openedEnvironment.data?.name,
     }
 
     setChangedValues(elementValue.select || elementValue.input)
@@ -136,14 +132,16 @@ const EditEnvironment = () => {
   }, [watchAllFields.name, watchAllFields.type])
 
   useEffect(() => {
-    if (success) {
-      resetEnvironmentData()
+    if (openedEnvironment.success) {
       fetchEnvironmentsByProjectId()
       navigate(`/projects/${openedProject.id}/environments/`)
     }
 
     setLoading(false)
-  }, [error, success])
+  }, [
+    openedEnvironment.error,
+    openedEnvironment.success
+  ])
 
   useEffect(() => {
     if (staticData.environments.types) {
@@ -159,6 +157,7 @@ const EditEnvironment = () => {
     fetchEnvironmentOptions()
 
     return () => {
+      resetEnvironmentData()
       resetOptions()
     }
   }, [])

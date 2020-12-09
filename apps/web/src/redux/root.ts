@@ -7,32 +7,34 @@
 import { combineReducers } from 'redux'
 import { combineEpics } from 'redux-observable'
 
-import * as auth from './auth'
-import * as projects from './projects'
+import { InitialStateRoot } from './type'
+
+import * as auth from '../app/redux/auth'
+import * as projects from '../app/redux/projects'
 import * as environments from './environments'
-import * as servers from '../../redux/servers'
-import * as staticData from './static-data'
-import * as profile from './profile'
-import * as sshKeys from './ssh-keys'
-import * as deployments from './deployments'
-import * as cronJobs from './cron-jobs'
-import * as daemons from './daemons'
-import * as actions from './actions'
-import * as applications from './applications'
-import * as providers from './providers'
-import * as repositories from './repositories'
-import * as network from './network'
-import * as routes from './routes'
-import * as ui from './ui'
-import * as variables from './variables'
-import * as ssl from './ssl'
-import * as pipelines from './pipelines'
-import * as services from '../../redux/services'
+import * as servers from './servers'
+import * as staticData from '../app/redux/static-data'
+import * as profile from '../app/redux/profile'
+import * as sshKeys from '../app/redux/ssh-keys'
+import * as deployments from '../app/redux/deployments'
+import * as cronJobs from '../app/redux/cron-jobs'
+import * as daemons from '../app/redux/daemons'
+import * as actions from '../app/redux/actions'
+import * as applications from '../app/redux/applications'
+import * as providers from '../app/redux/providers'
+import * as repositories from '../app/redux/repositories'
+import * as network from '../app/redux/network'
+import * as routes from '../app/redux/routes'
+import * as ui from '../app/redux/ui'
+import * as variables from '../app/redux/variables'
+import * as ssl from '../app/redux/ssl'
+import * as pipelines from '../app/redux/pipelines'
+import * as services from './services'
 
 import { RESET_STATE } from './constants'
 
 // Initial State
-export const initialState = {
+export const initialState: InitialStateRoot = {
   auth: auth.initialState,
   repositories: repositories.initialState,
   providers: providers.initialState,
@@ -81,7 +83,7 @@ const combinedReducer = combineReducers({
   services: services.reducer,
 })
 
-export const rootReducer = (state = initialState, action) =>
+export const rootReducer = (state: any = initialState, action: any) =>
   // reset redux state
   action.type === RESET_STATE
     ? initialState

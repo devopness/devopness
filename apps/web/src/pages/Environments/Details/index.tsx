@@ -3,7 +3,7 @@ import { useParams } from '@reach/router'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useEnvironments } from '../../../app/redux/environments'
+import { useEnvironments } from '../../../redux/environments'
 import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
 
 const EnvironmentDetails = () => {

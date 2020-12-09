@@ -8,7 +8,7 @@ import { useUI } from '../../../app/redux/ui'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useApplications } from '../../../app/redux/applications'
-import { useEnvironments } from '../../../app/redux/environments'
+import { useEnvironments } from '../../../redux/environments'
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 import { useSSHKeys } from '../../../app/redux/ssh-keys'
 import { useDaemons } from '../../../app/redux/daemons'

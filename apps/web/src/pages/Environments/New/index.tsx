@@ -6,7 +6,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useFormError } from '../../../app/hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
-import { useEnvironments } from '../../../app/redux/environments'
+import { useEnvironments } from '../../../redux/environments'
 import { useProjects } from '../../../app/redux/projects'
 
 import {
@@ -57,15 +57,12 @@ const NewEnvironment = () => {
   } = useForm<FormData>()
 
   const {
-    environments,
     addEnvironment,
     openedEnvironment,
     resetEnvironmentError,
   } = useEnvironments()
 
-  const { success, error } = environments
-
-  useFormError(error, setError, resetEnvironmentError)
+  useFormError(openedEnvironment.error, setError, resetEnvironmentError)
 
   const onSubmit = (data: FormData): void => {
     addEnvironment({
@@ -96,11 +93,14 @@ const NewEnvironment = () => {
   }
 
   useEffect(() => {
-    if (success && openedEnvironment?.data?.id) {
-      navigate(`/projects/${openedProject?.id}/environments/${openedEnvironment?.data?.id}/link-servers/`)
+    if (openedEnvironment.success && (openedEnvironment.data !== null)) {
+      navigate(`/projects/${openedProject?.id}/environments/${openedEnvironment.data?.id}/link-servers/`)
     }
     setLoading(false)
-  }, [error, success])
+  }, [
+    openedEnvironment.error,
+    openedEnvironment.success
+  ])
 
   useEffect(() => {
     if (staticData.environments.types) {

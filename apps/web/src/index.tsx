@@ -11,11 +11,11 @@ import ReactBreakpoints from 'react-breakpoints'
 import * as Sentry from '@sentry/browser'
 import 'normalize.css'
 
-import { generateStore } from '../app/redux/store'
+import { generateStore } from './redux/store'
 
-import theme from '../app/helpers/theme'
+import theme from './app/helpers/theme'
 
-import Router from '../app/components/Router'
+import Router from './app/components/Router'
 
 const store = generateStore()
 
