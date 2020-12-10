@@ -1,8 +1,10 @@
 import { ApiResponse } from '@devopness/sdk-js'
+
 import { InitialStateEnvironment } from './environments/reducer'
 import { InitialStateAuth } from './auth/reducer'
 import { InitialStateServers } from './servers/reducer'
 import { InitialStateServices } from './services/reducer'
+import { InitialStateNetwork } from './network/reducer'
 
 export interface GenericData<T> {
   data: T | null;
@@ -33,7 +35,7 @@ export interface InitialStateRoot {
   actions: any;
   cronJobs: any;
   applications: any;
-  network: any;
+  network: InitialStateNetwork;
   routes: any;
   ui: any;
   variables: any;

@@ -27,7 +27,7 @@ export const initialState: InitialStateAuth = {
   isLogged: false,
   signupDone: false,
   loading: {
-    authKey: false
+    authKey: true
   },
   errorResponse: null,
   passwordResetLink: {
