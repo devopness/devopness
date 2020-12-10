@@ -27,16 +27,16 @@ export const useApplications = () => {
   const actions = { // set actions with dispatch
     addApplication: application => dispatch(actionCreators.addApplication({ application, projectId })),
     updateApplication: application => dispatch(actionCreators.updateApplication(application)),
-    setApplications: data => dispatch(actionCreators.setApplications({ data, projectId: projectId })),
     fetchApplications: () => dispatch(actionCreators.fetchApplications({ projectId: projectId })),
-    fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
-    fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
-    deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
+    resetApplications: () => dispatch(actionCreators.resetApplications()),
     resetApplicationsError: data => dispatch(actionCreators.resetApplicationsError({ data })),
     resetApplicationsSuccess: data => dispatch(actionCreators.resetApplicationsSuccess({ data })),
-    selectApplication: appId => dispatch(actionCreators.selectApplication(appId)),
+
+    fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
+    deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
     resetOpenedApplication: () => dispatch(actionCreators.resetOpenedApplication()),
-    resetApplications: () => dispatch(actionCreators.resetApplications()),
+
+    fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
   }
 
   useNotificationWithEffect(() => actions.resetApplicationsSuccess(), applications.success, 'success')

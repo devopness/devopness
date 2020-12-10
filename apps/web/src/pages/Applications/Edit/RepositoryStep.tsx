@@ -67,10 +67,10 @@ const RepositoryStep = () => {
   }, [watchApplicationType])
 
   useEffect(() => {
-    if (openedApplication) {
-      handleSetDefaultValues(openedApplication)
+    if (openedApplication.data) {
+      handleSetDefaultValues(openedApplication.data)
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   return (<>
     <Text

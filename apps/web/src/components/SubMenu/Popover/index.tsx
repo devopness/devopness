@@ -166,7 +166,7 @@ const Popover = (props: PopoverProps) => {
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
       case 'applications':
-        setModuleData(openedApplication)
+        setModuleData(openedApplication.data)
         break
       case 'services':
         setModuleData(openedService.data)
@@ -182,7 +182,7 @@ const Popover = (props: PopoverProps) => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
-    openedApplication,
+    openedApplication.data,
     openedService.data,
     openedVariable.data,
   ])
@@ -247,13 +247,13 @@ const Popover = (props: PopoverProps) => {
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/ssl/`)
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/ssl/`)
         }
         break
       case 'variables':
         if (variables.success) {
           resetVariablesData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/variables/`)
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/variables/`)
         }
         break
     }

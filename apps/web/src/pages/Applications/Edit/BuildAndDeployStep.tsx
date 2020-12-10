@@ -36,13 +36,13 @@ const BuildAndDeployStep = () => {
   }, [watchFieldsBuildForm])
 
   useEffect(() => {
-    if (openedApplication) {
-      const { entrypoint, listening_address }: SdkModels.Application = openedApplication
+    if (openedApplication.data) {
+      const { entrypoint, listening_address }: SdkModels.Application = openedApplication.data
 
       entrypoint && setValue('entrypoint', entrypoint)
       listening_address && setValue('listening_address', listening_address)
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   return (<>
     <Text

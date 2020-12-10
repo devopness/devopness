@@ -12,17 +12,17 @@ const StructureStep = () => {
   const { register, errors, setValue } = useFormContext()
 
   const handleSetDefaultValues = () => {
-    const { root_directory, public_directory }: SdkModels.Application = openedApplication
+    const { root_directory, public_directory }: SdkModels.Application = openedApplication.data
 
     root_directory && setValue('root_directory', root_directory)
     public_directory && setValue('public_directory', public_directory)
   }
 
   useEffect(() => {
-    if (openedApplication) {
+    if (openedApplication.data) {
       handleSetDefaultValues()
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   return (<>
     <Text

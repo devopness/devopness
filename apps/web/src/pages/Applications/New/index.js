@@ -108,11 +108,11 @@ const NewApplication = () => {
   }
 
   useEffect(() => {
-    if (success && openedApplication?.id) {
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
+    if (success && openedApplication.data) {
+      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data.id}/`)
     }
     setSubmitting(false)
-  }, [error, success])
+  }, [error, success, openedApplication.data])
 
   const steppers = [
     {

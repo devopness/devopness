@@ -65,12 +65,12 @@ const NewSSL: React.FC = (): JSX.Element => {
     }
 
     setSubmitting(true)
-    addSSL(openedApplication.id, sslCertificateCreate)
+    addSSL(openedApplication.data?.id, sslCertificateCreate)
   }
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/`)
+    navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/`)
   }
 
   const SSLCertificateIssuers = [
@@ -83,19 +83,19 @@ const NewSSL: React.FC = (): JSX.Element => {
   useEffect(() => {
     if (success) {
       fetchApplications()
-      navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/`)
+      navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/`)
     }
     setSubmitting(false)
   }, [error, success])
 
   useEffect(() => {
-    if (openedApplication !== null) {
-      const application: SdkModels.Application = openedApplication
+    if (openedApplication.data !== null) {
+      const application: SdkModels.Application = openedApplication.data
       if (application.domain_name) {
         setValue('domain', application.domain_name)
       }
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   return (
     <Container noTopMargin>
