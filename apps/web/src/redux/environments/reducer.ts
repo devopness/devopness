@@ -4,13 +4,13 @@
  */
 import { SdkModels } from '@devopness/sdk-js'
 import { CreateActionProps } from '../../app/helpers/redux'
-import { DefaultData } from '../type'
+import { GenericData, GenericDataList } from '../type'
 
 import * as actions from './constants'
 
 export interface InitialStateEnvironment {
-  environments: DefaultData<SdkModels.Environment[] | null>,
-  openedEnvironment: DefaultData<SdkModels.Environment | null>,
+  environments: GenericDataList<SdkModels.Environment>,
+  openedEnvironment: GenericData<SdkModels.Environment>,
 }
 
 export const initialState: InitialStateEnvironment = {

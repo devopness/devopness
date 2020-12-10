@@ -1,10 +1,18 @@
 import { SdkModels, ApiResponse } from '@devopness/sdk-js'
 import { InitialStateEnvironment } from './environments/reducer'
+import { InitialStateServices } from './services/reducer'
 
-export interface DefaultData<T> {
-  data: T;
-  error: ApiResponse<SdkModels.ApiError> | null;
-  success: ApiResponse<SdkModels.Environment> | string | null;
+export interface GenericData<T> {
+  data: T | null;
+  error: any | null;
+  success: ApiResponse<T> | string | null;
+  loading: boolean;
+}
+
+export interface GenericDataList<T> {
+  data: T[] | null;
+  error: any | null;
+  success: ApiResponse<T> | string | null;
   loading: boolean;
 }
 
@@ -29,5 +37,5 @@ export interface InitialStateRoot {
   variables: any;
   ssl: any;
   pipelines: any;
-  services: any;
+  services: InitialStateServices;
 }
