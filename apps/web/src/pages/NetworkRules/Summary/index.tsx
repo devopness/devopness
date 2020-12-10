@@ -4,7 +4,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import emptyNetworkRules from 'assets/images/network_rules_module.svg'
 
-import { useNetwork } from '../../../app/redux/network'
+import { useNetwork } from '../../../redux/network'
 
 import ListTable from '../../../app/components/core/ListTable'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
@@ -16,10 +16,13 @@ import { getColor } from '../../../app/helpers/theme'
 import { ActionsContainer } from './styled'
 
 const Network = () => {
-  const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<SdkModels.NetworkRule[]>([])
 
-  const { network, fetchNetworkRulesByProjectId } = useNetwork()
+  const {
+    network,
+    fetchNetworkRulesByProjectId,
+    resetNetworkData
+  } = useNetwork()
 
   const actions = (data: any) => {
     const { row } = data
@@ -74,23 +77,26 @@ const Network = () => {
   ]
 
   useEffect(() => {
-    setTableData(network.data)
-    setLoadData(false)
+    if (network.data) {
+      setTableData(network.data)
+    }
   }, [network.data])
 
   useEffect(() => {
     fetchNetworkRulesByProjectId()
-    setLoadData(true)
+    return () => {
+      resetNetworkData()
+    }
   }, [])
 
   return (
     <>
       <ListTable
         columns={columns}
-        data={tableData || []}
+        data={tableData}
         color={getColor('network')}
         hoverColor={getColor('lightNetwork')}
-        loading={loadData}
+        loading={network.loading}
         skeletonImage={emptyNetworkRules}
         buttons
       />

@@ -7,11 +7,11 @@
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { CreateActionProps } from '../../helpers/redux'
+import { CreateActionProps } from '../../app/helpers/redux'
 
 import { Actions } from './constants'
 
-import { networkRules } from '../../../services/devopness'
+import { networkRules } from '../../services/devopness'
 
 import {
   // Actions

@@ -2,14 +2,18 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNetwork } from '../../../app/redux/network'
+import { useNetwork } from '../../../redux/network'
 import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
 
 const NetworkDetails = () => {
   const [networkRule, setNetworkRule] = useState<Details[]>([])
   const { networkId } = useParams()
 
-  const { fetchNetworkRulesById, openedNetworkRule } = useNetwork()
+  const {
+    openedNetworkRule,
+    fetchNetworkRulesById,
+    resetOpenedNetworkData
+  } = useNetwork()
 
   const formatDetailsToComponent = (network: SdkModels.NetworkRule) => {
     const detailsToComponent: Details[] = [
@@ -40,17 +44,13 @@ const NetworkDetails = () => {
     if (openedNetworkRule.data) {
       formatDetailsToComponent(openedNetworkRule.data)
     }
-
-    return () => {
-      setNetworkRule([])
-    }
   }, [openedNetworkRule.data])
 
   useEffect(() => {
     fetchNetworkRulesById(networkId)
 
     return () => {
-      setNetworkRule([])
+      resetOpenedNetworkData()
     }
   }, [])
 

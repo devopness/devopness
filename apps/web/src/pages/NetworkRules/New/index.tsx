@@ -9,7 +9,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import emptyServers from 'assets/images/servers_module.svg'
 
-import { useNetwork } from '../../../app/redux/network'
+import { useNetwork } from '../../../redux/network'
 import { useProjects } from '../../../app/redux/projects'
 
 import { useFormError } from '../../../app/hooks/useFormError'
@@ -47,8 +47,6 @@ const NetworkRulesForm = () => {
     resetNetworkRulesError,
     network,
   } = useNetwork()
-
-  const { success, error } = network
 
   const useFormMethods = useForm<TNetworkRules>({
     defaultValues: {
@@ -111,15 +109,15 @@ const NetworkRulesForm = () => {
     navigate(`/projects/${openedProject.id}/network/`)
   }
 
-  useFormError(error, useFormMethods.setError, resetNetworkRulesError)
+  useFormError(network.error, useFormMethods.setError, resetNetworkRulesError)
 
   useEffect(() => {
     setSubmitting(false)
 
-    if (success) {
+    if (network.success) {
       navigate(`/projects/${openedProject.id}/network/`)
     }
-  }, [error, success])
+  }, [network.error, network.success])
 
   const steppers = [
     {
@@ -149,8 +147,8 @@ const NetworkRulesForm = () => {
           onSubmit={onSubmit}
           onCancel={() => onCancel()}
           submitting={submitting}
-          error={error}
-          success={success}
+          error={network.error}
+          success={network.success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
