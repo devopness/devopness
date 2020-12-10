@@ -112,8 +112,8 @@ const EditApplication = () => {
 
   const onSubmit = (formData: FormProps) => {
     const updateApplicationData: SdkModels.ApplicationUpdate = {
-      id: openedApplication?.id,
-      project_id: openedApplication?.project_id,
+      id: openedApplication.data?.id,
+      project_id: openedApplication.data?.project_id,
       name: formData.name,
       source_provider_id: formData.source_provider?.value?.id,
       type: formData.application_type?.value,
@@ -149,11 +149,11 @@ const EditApplication = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
+    navigate(`/projects/${openedProject.id}/applications/${openedApplication.data.id}/`)
   }
 
   const handleSetDefaultValues = () => {
-    const applicationData: SdkModels.Application = openedApplication
+    const applicationData: SdkModels.Application = openedApplication.data
 
     if (applicationData?.environments?.length) {
       const environment = applicationData.environments[0]
@@ -215,14 +215,14 @@ const EditApplication = () => {
   ]
 
   useEffect(() => {
-    if (openedApplication) {
+    if (openedApplication.data) {
       handleSetDefaultValues()
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   useEffect(() => {
-    if (success && openedApplication?.id) {
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
+    if (success && openedApplication.data?.id) {
+      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data.id}/`)
     }
     setSubmitting(false)
   }, [error, success])

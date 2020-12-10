@@ -7,8 +7,8 @@ import { useEnvironments } from '../../redux/environments'
 import { useCronJobs } from 'app/redux/cron-jobs'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 import { useDaemons } from 'app/redux/daemons'
-import { useNetwork } from 'app/redux/network'
-import { useProviders } from 'app/redux/providers'
+import { useNetwork } from '../../redux/network'
+import { useSourceProviders } from '../../redux/source-providers'
 import { useServers } from '../../redux/servers'
 import { useServices } from '../../redux/services'
 
@@ -27,7 +27,7 @@ const breadCrumbs = () => {
   const { openedSSHKey } = useSSHKeys()
   const { openedDaemons } = useDaemons()
   const { openedNetworkRule } = useNetwork()
-  const { openedProvider } = useProviders()
+  const { openedProvider } = useSourceProviders()
   const { openedService } = useServices()
 
   const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
@@ -45,7 +45,7 @@ const breadCrumbs = () => {
         daemons: openedDaemons.data,
         networkrule: openedNetworkRule.data,
         provider: openedProvider.data,
-        application: openedApplication,
+        application: openedApplication.data,
         server: openedServer.data,
         services: openedService.data,
       }
@@ -399,7 +399,7 @@ const breadCrumbs = () => {
   }, [
     location.pathname,
     openedProject?.name,
-    openedApplication,
+    openedApplication.data,
     appDeployments?.data,
     openedDeployment?.data,
     openedEnvironment?.data,

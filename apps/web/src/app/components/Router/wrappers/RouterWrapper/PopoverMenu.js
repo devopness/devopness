@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
 import { useProfile } from 'app/redux/profile'
-import { useAuth } from 'app/redux/auth'
+import { useAuth } from '../../../../../redux/auth'
 
 import Dropdown, { Variation } from '../../../../../components/Dropdown'
 

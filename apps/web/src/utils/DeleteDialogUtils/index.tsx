@@ -1,7 +1,7 @@
 import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
 
-import { MenuProps } from '../../app/hooks/submenu'
+import { MenuProps } from '../../hooks/submenu'
 
 import { useUI } from '../../app/redux/ui'
 import { useProjects } from '../../app/redux/projects'
@@ -10,8 +10,8 @@ import { useEnvironments } from '../../redux/environments'
 import { useCronJobs } from '../../app/redux/cron-jobs'
 import { useSSHKeys } from '../../app/redux/ssh-keys'
 import { useDaemons } from '../../app/redux/daemons'
-import { useNetwork } from '../../app/redux/network'
-import { useProviders } from '../../app/redux/providers'
+import { useNetwork } from '../../redux/network'
+import { useSourceProviders } from '../../redux/source-providers'
 import { useServices } from '../../redux/services'
 import { useSSL } from '../../app/redux/ssl'
 
@@ -78,8 +78,8 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     deleteProviderById,
     providers,
     openedProvider,
-    resetProviderData,
-  } = useProviders()
+    resetOpenedProviderData,
+  } = useSourceProviders()
   const {
     openedService,
     services,
@@ -152,7 +152,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
       case 'applications':
-        setModuleData(openedApplication)
+        setModuleData(openedApplication.data)
         break
       case 'services':
         setModuleData(openedService.data)
@@ -165,7 +165,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
-    openedApplication,
+    openedApplication.data,
     openedService.data,
   ])
 
@@ -208,7 +208,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         break
       case 'provider':
         if (providers.success) {
-          resetProviderData()
+          resetOpenedProviderData()
           fetchProviders()
           navigate(`/profile/source-providers/`)
         }
@@ -229,7 +229,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/ssl/`)
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/ssl/`)
         }
         break
     }

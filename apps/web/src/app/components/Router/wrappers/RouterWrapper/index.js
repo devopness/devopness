@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from '@reach/router'
 
-import { useSubmenu } from 'app/hooks/submenu'
+import { useSubmenu } from '../../../../../hooks/submenu'
 
 import BreadCrumb from 'app/components/core/BreadCrumb'
 import Menu from 'app/components/core/Menu'

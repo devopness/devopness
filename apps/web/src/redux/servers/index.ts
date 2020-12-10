@@ -1,9 +1,9 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
+import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStateServers } from './reducer'
 import epics from './epics'
 
 export {
@@ -13,7 +13,7 @@ export {
 }
 
 export const useServers = () => {
-  const state = useSelector<any, InitialState>(state => state.servers)
+  const state = useSelector<InitialStateRoot, InitialStateServers>(state => state.servers)
 
   const dispatch = useDispatch()
 
@@ -32,10 +32,9 @@ export const useServers = () => {
     fetchServerById: (serverId: number) => dispatch(actionCreators.fetchServerById(serverId)),
     fetchServersByProjectId: () => dispatch(actionCreators.fetchServersByProjectId(projectId)),
     fetchConnectionCommand: (serverId: number) => dispatch(actionCreators.fetchConnectionCommand(serverId)),
-    createServer: (createServerData: SdkModels.ServerCreate) => {
-      return dispatch(actionCreators.createServer({ createServerData, projectId }))
+    addServerToProject: (createServerData: SdkModels.ServerCreate) => {
+      return dispatch(actionCreators.addServerToProject({ createServerData, projectId }))
     },
-    setServers: (servers: SdkModels.Server[]) => dispatch(actionCreators.setServers(servers)),
     resetOpenedServer: () => dispatch(actionCreators.resetOpenedServer()),
     resetServers: () => dispatch(actionCreators.resetServers()),
   }

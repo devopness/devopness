@@ -1,13 +1,13 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNotificationWithEffect } from '../../../app/hooks/notification'
+import { useNotificationWithEffect } from '../../app/hooks/notification'
 
 import * as actionCreators from './constants'
 
-// Make easy to import all important ducks information
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStateNetwork } from './reducer'
 import epics from './epics'
+import { InitialStateRoot } from '../type'
 
 export {
   epics,
@@ -15,10 +15,8 @@ export {
   initialState,
 }
 
-// Setup redux hook
 export const useNetwork = () => {
-  // select duck from store
-  const state = useSelector<any, InitialState>(state => state.network)
+  const state = useSelector<InitialStateRoot, InitialStateNetwork>(state => state.network)
 
   const getParameter = (entryPoint: string): number => {
     const href = window.location.href
@@ -31,13 +29,9 @@ export const useNetwork = () => {
 
   const projectId = getParameter('/projects/[0-9]+')
 
-  const { network } = state
-
   const dispatch = useDispatch()
 
-  // set actions with dispatch
   const actions = {
-    setNetworkRules: (data: SdkModels.NetworkRule) => dispatch(actionCreators.setNetworkRules(data)),
     addNetworkRule: (data: SdkModels.NetworkRuleCreate) => dispatch(actionCreators.addNetworkRule({ data, projectId })),
     fetchNetworkRulesByProjectId: () => dispatch(actionCreators.fetchNetworkRulesByProjectId({ projectId })),
     fetchNetworkRulesById: (ruleId: number) => dispatch(actionCreators.fetchNetworkRulesById({ ruleId })),
@@ -45,9 +39,10 @@ export const useNetwork = () => {
     resetNetworkRulesError: () => dispatch(actionCreators.resetNetworkRulesError()),
     resetNetworkRulesSuccess: () => dispatch(actionCreators.resetNetworkRulesSuccess()),
     resetNetworkData: () => dispatch(actionCreators.resetNetworkData()),
+    resetOpenedNetworkData: () => dispatch(actionCreators.resetOpenedNetworkData()),
   }
 
-  useNotificationWithEffect(() => actions.resetNetworkRulesSuccess(), network.success, 'success')
+  useNotificationWithEffect(() => actions.resetNetworkRulesSuccess(), state.network.success, 'success')
 
   return {
     ...state,

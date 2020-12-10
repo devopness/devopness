@@ -6,7 +6,7 @@ import { useForm, Controller } from 'react-hook-form'
 
 import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../app/redux/variables'
+import { useVariables } from '../../../../redux/variables'
 
 import {
   Container,
@@ -54,13 +54,13 @@ const NewVariable = () => {
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`)
+    navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/variables/`)
   }
 
   useEffect(() => {
     if (success) {
       fetchApplicationVariables()
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`)
+      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/variables/`)
     }
 
     setSubmitting(false)

@@ -1,9 +1,9 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
+import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStateServices } from './reducer'
 import epics from './epics'
 
 export {
@@ -13,7 +13,7 @@ export {
 }
 
 export const useServices = () => {
-  const state = useSelector<any, InitialState>(state => state.services)
+  const state = useSelector<InitialStateRoot, InitialStateServices>(state => state.services)
 
   const dispatch = useDispatch()
 
@@ -46,6 +46,7 @@ export const useServices = () => {
       return dispatch(actionCreators.addServiceToProject({ projectId, serviceCreate }))
     },
     resetServicesData: () => dispatch(actionCreators.resetServicesData()),
+    resetServiceData: () => dispatch(actionCreators.resetServiceData()),
     resetServiceActions: () => dispatch(actionCreators.resetServiceActions()),
   }
 

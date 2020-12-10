@@ -8,9 +8,9 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { ActionProps } from './reducer'
-import { Actions } from './constants'
 
-import { sourceProviders, socialAccounts } from '../../../services/devopness'
+import { sourceProviders, socialAccounts } from '../../services/devopness'
+import { CreateActionProps } from '../../helpers/redux'
 
 import {
   // Actions
@@ -26,23 +26,23 @@ import {
   addSourceProviderError,
 
   // Types
-  FETCH_PROVIDERS,
-  FETCH_PROVIDER_BY_ID,
-  DELETE_PROVIDER_BY_ID,
-  FETCH_PROVIDERS_LINKS,
-  ADD_SOCIAL_PROVIDER
+  FETCH_SOURCE_PROVIDERS,
+  FETCH_SOURCE_PROVIDER_BY_ID,
+  DELETE_SOURCE_PROVIDER_BY_ID,
+  FETCH_SOURCE_PROVIDERS_LINKS,
+  ADD_SOCIAL_SOURCE_PROVIDER
 } from './constants'
 
-export const fetchProviders = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_PROVIDERS),
+export const fetchProviders = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_SOURCE_PROVIDERS),
   mergeMap<ActionProps, any>(() => sourceProviders.listSourceProviders(
     fetchProvidersDone,
     fetchProvidersError
   )),
 )
 
-export const fetchProviderById = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_PROVIDER_BY_ID),
+export const fetchProviderById = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_SOURCE_PROVIDER_BY_ID),
   mergeMap<ActionProps, any>(action => sourceProviders.getSourceProvider(
     action.payload.sourceProviderId,
     fetchProviderByIdDone,
@@ -50,8 +50,8 @@ export const fetchProviderById = (action$: ActionsObservable<Actions>) => action
   ))
 )
 
-export const deleteProviderById = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(DELETE_PROVIDER_BY_ID),
+export const deleteProviderById = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(DELETE_SOURCE_PROVIDER_BY_ID),
   mergeMap<ActionProps, any>(action => sourceProviders.deleteProviderById(
     action.payload.sourceProviderId,
     deleteProviderByIdDone,
@@ -59,8 +59,8 @@ export const deleteProviderById = (action$: ActionsObservable<Actions>) => actio
   ))
 )
 
-export const fetchProviderLink = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_PROVIDERS_LINKS),
+export const fetchProviderLink = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_SOURCE_PROVIDERS_LINKS),
   mergeMap<ActionProps, any>(action => socialAccounts.getProviderUrl(
     action.payload.socialAccountProviderName,
     fetchProviderLinkDone,
@@ -68,8 +68,8 @@ export const fetchProviderLink = (action$: ActionsObservable<Actions>) => action
   ))
 )
 
-export const addSourceProvider = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(ADD_SOCIAL_PROVIDER),
+export const addSourceProvider = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(ADD_SOCIAL_SOURCE_PROVIDER),
   mergeMap<ActionProps, any>(action => sourceProviders.addSourceProvider(
     action.payload.provider,
     action.payload.callback_code,

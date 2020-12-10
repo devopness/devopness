@@ -15,7 +15,7 @@ const ApplicationDetails = () => {
     resetOpenedApplication
   } = useApplications()
 
-  const hasSslCertificate: boolean = openedApplication?.ssl_certificates?.length != 0
+  const hasSslCertificate: boolean = openedApplication.data?.ssl_certificates?.length != 0
 
   const formatDetailsToComponent = (application: SdkModels.Application) => {
     const { source_provider, environments } = application
@@ -86,14 +86,14 @@ const ApplicationDetails = () => {
   }
 
   useEffect(() => {
-    if (openedApplication) {
-      formatDetailsToComponent(openedApplication)
+    if (openedApplication.data) {
+      formatDetailsToComponent(openedApplication.data)
     }
 
     return () => {
       setApplicationDetail([])
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   useEffect(() => {
     resetOpenedApplication()
@@ -104,8 +104,7 @@ const ApplicationDetails = () => {
     }
   }, [])
 
-  return (<ViewDetails data={ApplicationDetail || []} hasSslCertificate={hasSslCertificate} />
-  )
+  return (<ViewDetails data={ApplicationDetail} hasSslCertificate={hasSslCertificate} />)
 }
 
 export default ApplicationDetails

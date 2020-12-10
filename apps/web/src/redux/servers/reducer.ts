@@ -3,30 +3,24 @@
  * redux state.
  */
 import { SdkModels, ApiResponse } from '@devopness/sdk-js'
-import { CreateActionProps } from '../../app/helpers/redux'
+import { CreateActionProps } from '../../helpers/redux'
+import { GenericData, GenericDataList } from '../type'
 
 import * as actionCreator from './constants'
 
-export interface InitialState {
-  servers: {
-    data: SdkModels.Server[];
-    error: SdkModels.ApiError | null;
-    success: ApiResponse<SdkModels.Server> | string | null;
-    loading: boolean;
-  },
-  openedServer: {
-    connect_command: string | null;
-    data: SdkModels.Server | null;
-    error: SdkModels.ApiError | null;
-    success: string | null;
-    loading: boolean;
-  }
+interface ServerProps extends GenericData<SdkModels.Server> {
+  connect_command: string | null;
 }
 
-export const initialState: InitialState = {
+export interface InitialStateServers {
+  servers: GenericDataList<SdkModels.Server>,
+  openedServer: ServerProps,
+}
+
+export const initialState: InitialStateServers = {
   servers: {
-    data: [],
-    loading: true,
+    data: null,
+    loading: false,
     error: null,
     success: null
   },
@@ -39,7 +33,7 @@ export const initialState: InitialState = {
   }
 }
 
-export default (state = initialState, action: CreateActionProps) => {
+export default (state: InitialStateServers = initialState, action: CreateActionProps) => {
   switch (action.type) {
     case actionCreator.FETCH_SERVER_BY_ID:
       return {
@@ -97,7 +91,7 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
-    case actionCreator.CREATE_SERVER:
+    case actionCreator.ADD_SERVER:
       return {
         ...state,
         servers: {
@@ -106,7 +100,7 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
-    case actionCreator.CREATE_SERVER_DONE:
+    case actionCreator.ADD_SERVER_DONE:
       return {
         servers: {
           ...state.servers,
@@ -120,7 +114,7 @@ export default (state = initialState, action: CreateActionProps) => {
         }
       }
 
-    case actionCreator.CREATE_SERVER_ERROR:
+    case actionCreator.ADD_SERVER_ERROR:
       const contentError = action.payload
         ? { error: action.payload }
         : {}
@@ -161,16 +155,6 @@ export default (state = initialState, action: CreateActionProps) => {
           error: action.payload,
           loading: false,
         },
-      }
-
-    case actionCreator.SET_SERVERS:
-      return {
-        ...state,
-        servers: {
-          ...state.servers,
-          data: action.payload,
-          loading: false,
-        }
       }
 
     case actionCreator.RESET_SERVERS:

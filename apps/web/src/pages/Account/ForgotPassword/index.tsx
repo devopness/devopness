@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { Grid } from '@material-ui/core'
 import { navigate } from '@reach/router'
 
-import { useAuth } from '../../../app/redux/auth'
+import { useAuth } from '../../../redux/auth'
 import { useFormError } from '../../../app/hooks/useFormError'
 
 import Cover from '../../../components/Cover'
@@ -53,12 +53,12 @@ const ForgotPassword = (): JSX.Element => {
     setFinish(true);
   }
 
-  useEffect(()=>{
-    if(success && finish === true && loading === false){
+  useEffect(() => {
+    if (success && finish === true && loading === false) {
       setFinish(false)
       navigate(`/login/?send_password_reset_link=${success.message}`)
     }
-  },[success, finish])
+  }, [success, finish])
 
   useFormError(error, setError, resetPasswordResetLinkError, false)
 

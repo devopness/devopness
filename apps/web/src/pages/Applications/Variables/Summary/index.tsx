@@ -3,9 +3,8 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import moment from 'moment'
 
-import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../app/redux/variables'
+import { useVariables } from '../../../../redux/variables'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Tooltip from '../../../../app/components/core/Tooltip'
@@ -33,7 +32,6 @@ const VariablesSummary = () => {
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
   const [deleteItemData, setDeleteItemData] = useState<DeleteVariable | null>()
 
-  const { openedProject } = useProjects()
   const { openedApplication } = useApplications()
   const {
     fetchApplicationVariables,
@@ -63,8 +61,8 @@ const VariablesSummary = () => {
 
   const actions = (data: any) => {
     const { row } = data
-    const projectId = openedApplication?.project_id
-    const applicationId = openedApplication?.id
+    const projectId = openedApplication.data?.project_id
+    const applicationId = openedApplication.data?.id
     const variableId = row.original.id
 
     return (

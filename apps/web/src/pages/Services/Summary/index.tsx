@@ -165,7 +165,7 @@ const Services = () => {
   ]
 
   useEffect(() => {
-    if (actions?.error) {
+    if (actions.error) {
       notifyWarning(actions.error?.message)
     } else if (actions?.success) {
       fetchServicesByProjectId()
@@ -174,13 +174,15 @@ const Services = () => {
     setLoadingButton(null)
     resetServiceActions()
   }, [
-    actions?.error,
-    actions?.success
+    actions.error,
+    actions.success
   ])
 
   useEffect(() => {
-    setTableData(services.data)
-    setLoadData(false)
+    if (services.data) {
+      setTableData(services.data)
+      setLoadData(false)
+    }
   }, [services.data])
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { MenuProps } from '../../../app/hooks/submenu'
+import { MenuProps } from '../../../hooks/submenu'
 
 import { useUI } from '../../../app/redux/ui'
 
@@ -12,11 +12,11 @@ import { useEnvironments } from '../../../redux/environments'
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 import { useSSHKeys } from '../../../app/redux/ssh-keys'
 import { useDaemons } from '../../../app/redux/daemons'
-import { useNetwork } from '../../../app/redux/network'
-import { useProviders } from '../../../app/redux/providers'
+import { useNetwork } from '../../../redux/network'
+import { useSourceProviders } from '../../../redux/source-providers'
 import { useServices } from '../../../redux/services'
 import { useSSL } from '../../../app/redux/ssl'
-import { useVariables } from '../../../app/redux/variables'
+import { useVariables } from '../../../redux/variables'
 
 import DeleteDialog from '../../../app/components/core/DeleteDialog'
 
@@ -81,8 +81,8 @@ const Popover = (props: PopoverProps) => {
     deleteProviderById,
     providers,
     openedProvider,
-    resetProviderData,
-  } = useProviders()
+    resetOpenedProviderData,
+  } = useSourceProviders()
   const {
     openedService,
     services,
@@ -166,7 +166,7 @@ const Popover = (props: PopoverProps) => {
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
       case 'applications':
-        setModuleData(openedApplication)
+        setModuleData(openedApplication.data)
         break
       case 'services':
         setModuleData(openedService.data)
@@ -182,7 +182,7 @@ const Popover = (props: PopoverProps) => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
-    openedApplication,
+    openedApplication.data,
     openedService.data,
     openedVariable.data,
   ])
@@ -226,7 +226,7 @@ const Popover = (props: PopoverProps) => {
         break
       case 'provider':
         if (providers.success) {
-          resetProviderData()
+          resetOpenedProviderData()
           fetchProviders()
           navigate(`/profile/source-providers/`)
         }
@@ -247,13 +247,13 @@ const Popover = (props: PopoverProps) => {
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/ssl/`)
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/ssl/`)
         }
         break
       case 'variables':
         if (variables.success) {
           resetVariablesData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/variables/`)
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/variables/`)
         }
         break
     }

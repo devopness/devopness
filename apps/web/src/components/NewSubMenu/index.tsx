@@ -1,6 +1,6 @@
 import React, { memo, Fragment } from 'react'
 
-import { SubMenuButtonProps } from '../../app/hooks/submenu'
+import { SubMenuButtonProps } from '../../hooks/submenu'
 
 import Dropdown, { Variation } from '../Dropdown'
 import Button from '../Button'

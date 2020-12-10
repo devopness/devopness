@@ -1,4 +1,4 @@
-import { createAction } from 'app/helpers/redux'
+import { createAction } from '../../../helpers/redux'
 
 const duckNamePrefix = 'SSH_KEYS'
 

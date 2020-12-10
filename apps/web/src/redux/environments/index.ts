@@ -1,11 +1,13 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels, ApiResponse } from '@devopness/sdk-js'
 
+import { useNotificationWithEffect } from '../../app/hooks/notification'
+
+import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
 import reducer, { initialState, InitialStateEnvironment } from './reducer'
 import epics from './epics'
 
-import { useNotificationWithEffect } from '../../app/hooks/notification'
 
 export {
   epics,
@@ -15,7 +17,7 @@ export {
 
 // Setup redux hook
 export const useEnvironments = () => {
-  const state = useSelector<any, InitialStateEnvironment>(state => state.environments)
+  const state = useSelector<InitialStateRoot, InitialStateEnvironment>(state => state.environments)
   const { environments, openedEnvironment } = state
 
   const getParameter = (entryPoint: string) => {

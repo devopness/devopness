@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
-import useWindowSize from '../../../hooks/useWindowSize'
+import useWindowSize from '../../../../hooks/useWindowSize'
 
 import {
   SpanChildren,

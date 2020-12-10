@@ -1,7 +1,7 @@
 import React, { useMemo, Suspense } from 'react'
 import { Router as ReachRouter, navigate } from '@reach/router'
 
-import { useAuth } from 'app/redux/auth'
+import { useAuth } from '../../../redux/auth'
 
 import Loader from 'app/components/core/Loader'
 import ErrorBoundary from 'app/components/core/ErrorBoundary'
@@ -12,10 +12,11 @@ import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
-import DeploymentsWrapper from './wrappers/DeploymentsWrapper'
-import OpenedDeploymentWrapper from './wrappers/OpenedDeploymentWrapper'
 import RouterWrapper from './wrappers/RouterWrapper'
-import PublicWrapper from './wrappers/PublicWrapper'
+
+import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
+import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
+import PublicWrapper from '../../../router/wrappers/PublicWrapper'
 
 // INFO Routes
 import AppDeployments from 'app/pages/Applications/Deployments'

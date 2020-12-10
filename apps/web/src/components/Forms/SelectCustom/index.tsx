@@ -1,15 +1,15 @@
 import React, { useCallback } from 'react'
 import { components, createFilter } from 'react-select'
 
-import iconLoader from '../../../app/helpers/iconLoader'
+import iconLoader from '../../../helpers/iconLoader'
 import { getColor } from '../../../app/helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
 import { getResponse4xxErrorMessage } from '../../../app/helpers/forms'
 
-import {BiGitBranch} from 'react-icons/bi'
-import {GoGitCommit} from 'react-icons/go'
+import { BiGitBranch } from 'react-icons/bi'
+import { GoGitCommit } from 'react-icons/go'
 
 import {
   ReactSelect,
@@ -68,23 +68,23 @@ const SelectCustom = (props: SelectProps) => {
       paddingTop: 0,
       paddingBottom: '10px',
       fontSize: '13px',
-      marginBottom:'10px',
+      marginBottom: '10px',
       maxHeight: 120,
-      '::-webkit-scrollbar-thumb':{
+      '::-webkit-scrollbar-thumb': {
         background: '#9398A4',
         borderRadius: '50px',
         border: '2px solid #F5F6FF',
         height: '25px'
       },
-      '::-webkit-scrollbar':{
+      '::-webkit-scrollbar': {
         width: '16px',
         height: '0px',
       },
-      '::-webkit-scrollbar-track-piece:end':{
+      '::-webkit-scrollbar-track-piece:end': {
         marginBottom: '20px',
         background: 'transparent'
       },
-      '::-webkit-scrollbar-track-piece:start':{
+      '::-webkit-scrollbar-track-piece:start': {
         marginTop: '10px',
         background: 'transparent'
       }
@@ -121,32 +121,32 @@ const SelectCustom = (props: SelectProps) => {
     </Wrapper>
   ), [])
 
-    const NoOptionsMessage = useCallback((props: any) => {
-      const noOptions = () => {
-        if (props?.options.length == 0) {
-          return (
-            <NoOption>No options...</NoOption>
-          )
-        }
+  const NoOptionsMessage = useCallback((props: any) => {
+    const noOptions = () => {
+      if (props?.options.length == 0) {
+        return (
+          <NoOption>No options...</NoOption>
+        )
       }
+    }
 
-      const noMatching = () => {
-        const inputValue = props?.selectProps?.inputValue
+    const noMatching = () => {
+      const inputValue = props?.selectProps?.inputValue
 
-        if (inputValue) {
-          return (
-          <NoOption>No match itens for "{inputValue}"</NoOption>
-          )
-        }
+      if (inputValue) {
+        return (
+        <NoOption>No match itens for "{inputValue}"</NoOption>
+        )
       }
+    }
 
-      return (
-        <Wrapper>
-          {noOptions()}
-          {noMatching()}
-        </Wrapper>
-      )
-    }, [])
+    return (
+      <Wrapper>
+        {noOptions()}
+        {noMatching()}
+      </Wrapper>
+    )
+  }, [])
 
   const DropdownIndicator = useCallback((props: any) => (
     <components.DropdownIndicator {...props}>
@@ -154,20 +154,20 @@ const SelectCustom = (props: SelectProps) => {
     </components.DropdownIndicator>
   ), [])
 
-    const Option = useCallback((props: any) => {
-      return (
-        <components.Option {...props}>
-          <OptionValue>
-            {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
-            <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-          </OptionValue>
-          <OptionValue>
-            {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
-            <OptionLabel>{props.data.commit}</OptionLabel>
-          </OptionValue>
-        </components.Option>
-      )
-    }, [])
+  const Option = useCallback((props: any) => {
+    return (
+      <components.Option {...props}>
+        <OptionValue>
+          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
+        </OptionValue>
+        <OptionValue>
+          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          <OptionLabel>{props.data.commit}</OptionLabel>
+        </OptionValue>
+      </components.Option>
+    )
+  }, [])
 
   const SingleValue = useCallback((props: any) => {
     return (

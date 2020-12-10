@@ -6,20 +6,14 @@ import * as actions from './constants'
 import { SdkModels, SdkExceptions, ApiResponse } from '@devopness/sdk-js'
 
 import { CreateActionProps } from '../../helpers/redux'
+import { GenericData, GenericDataList } from '../type'
 
-export interface InitialState {
-  pipelines: {
-    data: SdkModels.Script[] | null;
-    error: SdkExceptions.ApiError<SdkModels.Script> | null;
-    success: ApiResponse<SdkModels.Script> | string | null;
-    loading: boolean;
-  },
-  openedPipeline: {
-    data: SdkModels.Script | null
-  }
+export interface InitialStatePipelines {
+  pipelines: GenericDataList<SdkModels.Script>;
+  openedPipeline: GenericData<SdkModels.Script>;
 }
 
-export const initialState: InitialState = {
+export const initialState: InitialStatePipelines = {
   pipelines: {
     data: null,
     error: null,
@@ -28,6 +22,9 @@ export const initialState: InitialState = {
   },
   openedPipeline: {
     data: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
@@ -37,43 +34,72 @@ const removeScriptOfThePipelines = (scripts: SdkModels.Script[], scriptId: numbe
   })
 }
 
-export default (state = initialState, action: CreateActionProps): InitialState => {
+export default (state: InitialStatePipelines = initialState, action: CreateActionProps): InitialStatePipelines => {
   switch (action.type) {
     case actions.FETCH_APPLICATION_PIPELINES:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          loading: true
+        }
+      }
+
+    case actions.FETCH_APPLICATION_PIPELINES_DONE:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          data: action.payload,
+          loading: false
+        }
+      }
+
+    case actions.FETCH_APPLICATION_PIPELINES_ERROR:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          error: action.payload,
+          loading: false
+        }
+      }
+
     case actions.ADD_PIPELINE_APPLICATION:
-    case actions.DELETE_SCRIPT:
       return {
         ...state,
         pipelines: {
           ...state.pipelines,
           loading: true
         },
-        openedPipeline: {
-          ...state.openedPipeline
-        }
       }
 
     case actions.ADD_PIPELINE_APPLICATION_DONE:
       return {
+        ...state,
         pipelines: {
           ...state.pipelines,
-          loading: false,
           success: 'New application pipeline step added',
-        },
-        openedPipeline: {
-          ...state.openedPipeline
+          loading: false,
         }
       }
 
-    case actions.FETCH_APPLICATION_PIPELINES_DONE:
+    case actions.ADD_PIPELINE_APPLICATION_ERROR:
       return {
+        ...state,
         pipelines: {
           ...state.pipelines,
-          data: action.payload,
+          error: action.payload,
           loading: false
-        },
-        openedPipeline: {
-          ...state.openedPipeline
+        }
+      }
+
+    case actions.DELETE_SCRIPT:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          loading: true
         }
       }
 
@@ -83,19 +109,15 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         : null
 
       return {
+        ...state,
         pipelines: {
           ...state.pipelines,
           loading: false,
           data: pipelineData,
           success: 'Pipeline script successfully deleted',
-        },
-        openedPipeline: {
-          ...state.openedPipeline
         }
       }
 
-    case actions.FETCH_APPLICATION_PIPELINES_ERROR:
-    case actions.ADD_PIPELINE_APPLICATION_ERROR:
     case actions.DELETE_SCRIPT_ERROR:
       return {
         ...state,
@@ -103,32 +125,55 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.pipelines,
           error: action.payload,
           loading: false
-        },
-        openedPipeline: {
-          ...state.openedPipeline
         }
       }
 
     case actions.RESET_APPLICATION_PIPELINES_ERROR:
       return {
+        ...state,
         pipelines: {
           ...state.pipelines,
           error: null,
-        },
-        openedPipeline: {
-          ...state.openedPipeline
         }
       }
 
     case actions.RESET_APPLICATION_PIPELINES_SUCCESS:
       return {
+        ...state,
         pipelines: {
           ...state.pipelines,
           success: null,
-        },
-        openedPipeline: {
-          ...state.openedPipeline
         }
+      }
+
+    case actions.RESET_APPLICATION_PIPELINES_DATA:
+      return {
+        ...state,
+        pipelines: initialState.pipelines
+      }
+
+    case actions.RESET_OPENED_APPLICATION_PIPELINES_ERROR:
+      return {
+        ...state,
+        openedPipeline: {
+          ...state.openedPipeline,
+          error: null,
+        }
+      }
+
+    case actions.RESET_OPENED_APPLICATION_PIPELINES_SUCCESS:
+      return {
+        ...state,
+        openedPipeline: {
+          ...state.openedPipeline,
+          success: null,
+        }
+      }
+
+    case actions.RESET_OPENED_APPLICATION_PIPELINES_DATA:
+      return {
+        ...state,
+        openedPipeline: initialState.openedPipeline
       }
 
     default:

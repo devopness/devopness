@@ -1,4 +1,4 @@
-import { createAction, CreateActionProps } from '../../app/helpers/redux'
+import { createAction, CreateActionProps } from '../../helpers/redux'
 
 const duckNamePrefix = 'SERVICES'
 
@@ -21,6 +21,7 @@ export const UPDATE_STATUS_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/UPDATE_STATU
 export const UPDATE_STATUS_SERVICE_BY_ID_DONE = `${duckNamePrefix}/UPDATE_STATUS_SERVICE_BY_ID_DONE`
 
 export const RESET_SERVICES_DATA = `${duckNamePrefix}/RESET_SERVICES_DATA`
+export const RESET_SERVICE_DATA = `${duckNamePrefix}/RESET_SERVICE_DATA`
 export const RESET_SERVICE_ACTIONS = `${duckNamePrefix}/RESET_SERVICE_ACTIONS`
 
 export const FETCH_SERVICE_BY_ID = `${duckNamePrefix}/FETCH_SERVICE_BY_ID`
@@ -66,6 +67,7 @@ export const updateStatusServiceByIdError = createAction(UPDATE_STATUS_SERVICE_B
 export const updateStatusServiceByIdDone = createAction(UPDATE_STATUS_SERVICE_BY_ID_DONE)
 
 export const resetServicesData = createAction(RESET_SERVICES_DATA)
+export const resetServiceData = createAction(RESET_SERVICE_DATA)
 export const resetServiceActions = createAction(RESET_SERVICE_ACTIONS)
 
 export type Actions = CreateActionProps

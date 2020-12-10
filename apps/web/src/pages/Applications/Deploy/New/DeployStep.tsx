@@ -9,7 +9,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
 
-import iconLoader from '../../../../app/helpers/iconLoader'
+import iconLoader from '../../../../helpers/iconLoader'
 import { getColor } from '../../../../app/helpers/theme'
 
 import { Text } from '../../../../components/Forms'

@@ -1,4 +1,4 @@
-import { createAction } from '../app/helpers/redux'
+import { createAction } from '../helpers/redux'
 
 export const RESET_STATE = 'RESET_STATE'
 

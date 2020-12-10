@@ -3,37 +3,27 @@
  * redux state.
  */
 import * as actions from './constants'
+import { CreateActionProps } from '../../helpers/redux'
 
-export interface InitialState {
+interface DefaultData {
+  loading: boolean;
+  success?: Record<string, any> | null;
+  error: Record<string, any> | null;
+}
+
+export interface InitialStateAuth {
   isLogged: boolean;
   signupDone: boolean;
   loading: {
     authKey: boolean
   }
   errorResponse?: any;
-  passwordResetLink: {
-    loading: boolean;
-    success?: Record<string, any> | null;
-    error: Record<string, any> | null;
-  },
-  resetPassword: {
-    loading: boolean;
-    success: Record<string, any> | null;
-    error: Record<string, any> | null;
-  },
-  confirmSubscription: {
-    loading: boolean;
-    success: Record<string, any> | null;
-    error: Record<string, any> | null;
-  },
+  passwordResetLink: DefaultData;
+  resetPassword: DefaultData;
+  confirmSubscription: DefaultData;
 }
 
-export interface ActionProps {
-  type: string;
-  payload?: any;
-}
-
-export const initialState: InitialState = {
+export const initialState: InitialStateAuth = {
   isLogged: false,
   signupDone: false,
   loading: {
@@ -57,7 +47,7 @@ export const initialState: InitialState = {
   }
 }
 
-export default (state = initialState, action: ActionProps) => {
+export default (state: InitialStateAuth = initialState, action: CreateActionProps) => {
   switch (action.type) {
     case actions.LOGIN:
     case actions.LOGOUT:
@@ -66,7 +56,6 @@ export default (state = initialState, action: ActionProps) => {
       return {
         ...state,
         loading: {
-          ...state.loading,
           authKey: true,
         },
       }
@@ -101,7 +90,6 @@ export default (state = initialState, action: ActionProps) => {
         ...state,
         signupDone: action.payload,
         loading: {
-          ...state.loading,
           authKey: false,
         },
       }

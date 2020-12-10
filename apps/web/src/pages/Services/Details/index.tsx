@@ -17,7 +17,7 @@ const ServiceDetails = () => {
     openedService,
     actions,
     fetchServiceById,
-    resetServicesData,
+    resetServiceData,
     resetServiceActions
   } = useServices()
 
@@ -80,7 +80,7 @@ const ServiceDetails = () => {
 
     return () => {
       setServiceDetail([])
-      resetServicesData()
+      resetServiceData()
     }
   }, [])
 

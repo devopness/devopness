@@ -2,20 +2,19 @@ import { useState, useMemo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { ButtonType } from '../../components/Button'
+import { getColor } from '../app/helpers/theme'
 
-import { getColor } from '../../app/helpers/theme'
+import { useRoutes } from '../app/redux/routes'
+import { useUI } from '../app/redux/ui'
+import { useSourceProviders } from '../redux/source-providers'
+import { useApplications } from '../app/redux/applications'
+import { useServices } from '../redux/services'
+import { useDaemons } from '../app/redux/daemons'
+import { useCronJobs } from '../app/redux/cron-jobs'
+import { useVariables } from '../redux/variables'
 
-import { useRoutes } from '../../app/redux/routes'
-import { useUI } from '../../app/redux/ui'
-import { useProviders } from '../../app/redux/providers'
-import { useApplications } from '../../app/redux/applications'
-import { useServices } from '../../redux/services'
-import { useDaemons } from '../../app/redux/daemons'
-import { useCronJobs } from '../../app/redux/cron-jobs'
-import { useVariables } from '../../app/redux/variables'
-
-import { DropdownOption } from '../../components/Dropdown'
+import { DropdownOption } from '../components/Dropdown'
+import { ButtonType } from '../components/Button'
 
 export enum SubMenuButtonType {
   Link = "link",
@@ -57,7 +56,7 @@ export const useSubmenu = () => {
   const [subMenu, setSubMenu] = useState<MenuProps>()
 
   const { routes } = useRoutes()
-  const { providers } = useProviders()
+  const { providers } = useSourceProviders()
   const { openedApplication } = useApplications()
   const {
     openedService,
@@ -82,10 +81,12 @@ export const useSubmenu = () => {
     }
   }
 
-  const handleLinkProvider = (providerName: string): void => {
-    const selectedLinkProvider = providers.links[providerName]
+  const handleLinkProvider = (providerName: SdkModels.SocialAccountProvider): void => {
+    if (providers.links) {
+      const selectedLinkProvider = providers.links[providerName]
 
-    selectedLinkProvider && window.location.replace(selectedLinkProvider)
+      selectedLinkProvider && window.location.replace(selectedLinkProvider)
+    }
   }
 
   const getCurrentSubmenu = (): MenuProps => {
@@ -103,8 +104,8 @@ export const useSubmenu = () => {
   const { setDeleteDialog } = useUI()
 
   const getApplicationSslState = (): string => {
-    const wasDeployed = openedApplication?.last_deployments.live
-    const hasSslCetificates = openedApplication?.ssl_certificates?.length > 0
+    const wasDeployed = openedApplication.data?.last_deployments.live
+    const hasSslCetificates = openedApplication.data?.ssl_certificates?.length > 0
 
     if (wasDeployed) {
       return hasSslCetificates ? 'active' : 'inactive'
@@ -134,9 +135,27 @@ export const useSubmenu = () => {
             borderColor: getColor('provider'),
             type: SubMenuButtonType.Dropdown,
             list: [
-              { label: 'Bitbucket', icon: 'bitbucket', onClick: () => handleLinkProvider('bitbucket') },
-              { label: 'GitLab', icon: 'gitlab', onClick: () => handleLinkProvider('gitlab') },
-              { label: 'GitHub', icon: 'github', onClick: () => handleLinkProvider('github') }
+              {
+                label: 'Bitbucket',
+                icon: 'bitbucket',
+                onClick: () => {
+                  handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
+                }
+              },
+              {
+                label: 'GitLab',
+                icon: 'gitlab',
+                onClick: () => {
+                  handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
+                }
+              },
+              {
+                label: 'GitHub',
+                icon: 'github',
+                onClick: () => {
+                  handleLinkProvider(SdkModels.SocialAccountProvider.Github)
+                }
+              }
             ]
           }
         ]
@@ -551,7 +570,7 @@ export const useSubmenu = () => {
             label: 'SSL',
             disabled: getApplicationSslState() == 'inaccessible',
             buttonType: ButtonType.OutlinedAuxiliary,
-            notAppear: openedApplication?.type !== 'web',
+            notAppear: openedApplication.data?.type !== 'web',
             type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}ssl/`),
           },
@@ -564,7 +583,7 @@ export const useSubmenu = () => {
           {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           },
         ],
         module: 'applications',
@@ -580,7 +599,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             buttonType: ButtonType.OutlinedSecondary,
             label: 'DEPLOY',
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           }
         ]
       }
@@ -608,7 +627,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           },
           {
             type: SubMenuButtonType.Link,
@@ -634,7 +653,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           },
           {
             label: 'ADD VARIABLES',
@@ -678,11 +697,11 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'Remove',
-            disabled: openedApplication?.ssl_certificates?.length === 0,
+            disabled: openedApplication.data?.ssl_certificates?.length === 0,
             buttonType: ButtonType.OutlinedAuxiliary,
             type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
-            title: openedApplication?.ssl_certificates?.length === 0
+            title: openedApplication.data?.ssl_certificates?.length === 0
               ? 'There’s  no SSL certificate to remove'
               : undefined
           },
@@ -690,7 +709,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           }
         ],
         module: 'ssl_certificates',
@@ -713,7 +732,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           }
         ]
       }
@@ -785,7 +804,7 @@ export const useSubmenu = () => {
   }, [
     routes.path,
     providers.links,
-    openedApplication,
+    openedApplication.data,
     openedService.data,
     openedDaemons.data,
     openedCronJob.data,

@@ -2,10 +2,11 @@ import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
 import * as actionCreators from './constants'
-import { useNotificationWithEffect } from '../../hooks/notification'
+import { useNotificationWithEffect } from '../../app/hooks/notification'
 
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStatePipelines } from './reducer'
 import epics from './epics'
+import { InitialStateRoot } from '../type'
 
 export {
   epics,
@@ -14,7 +15,7 @@ export {
 }
 
 export const usePipelines = () => {
-  const state = useSelector<InitialState, any>(state => state.pipelines)
+  const state = useSelector<InitialStateRoot, InitialStatePipelines>(state => state.pipelines)
   const { pipelines } = state
 
   const getParameter = (entryPoint: string): number => {
@@ -29,12 +30,17 @@ export const usePipelines = () => {
   const applicationId = getParameter('/applications/[0-9]+')
 
   const dispatch = useDispatch()
+
   const actions = {
     fetchApplicationPipelines: () => dispatch(actionCreators.fetchApplicationPipelines(applicationId)),
     addPipelineToApplication: (applicationScriptCreate: SdkModels.ScriptCreate) => dispatch(actionCreators.addPipelineToApplication({ applicationId, applicationScriptCreate })),
+    deleteScript: (scriptId: number) => dispatch(actionCreators.deleteScript({ scriptId })),
     resetApplicationPipelinesDone: () => dispatch(actionCreators.resetApplicationPipelinesDone()),
     resetApplicationPipelinesError: () => dispatch(actionCreators.resetApplicationPipelinesError()),
-    deleteScript: (scriptId: number) => dispatch(actionCreators.deleteScript({ scriptId }))
+    resetApplicationPipelinesData: () => dispatch(actionCreators.resetApplicationPipelinesData()),
+    resetOpenedApplicationPipelinesDone: () => dispatch(actionCreators.resetOpenedApplicationPipelinesDone()),
+    resetOpenedApplicationPipelinesError: () => dispatch(actionCreators.resetOpenedApplicationPipelinesError()),
+    resetOpenedApplicationPipelinesData: () => dispatch(actionCreators.resetOpenedApplicationPipelinesData()),
   }
 
   const getTypeError = (error: any) => {

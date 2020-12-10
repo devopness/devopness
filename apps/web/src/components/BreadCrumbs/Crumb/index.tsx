@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
 import { InjectedProps as PopupStateProps } from 'material-ui-popup-state';
 
-import iconLoader from '../../../app/helpers/iconLoader'
+import iconLoader from '../../../helpers/iconLoader'
 import Dropdown, { Variation, DropdownOption } from '../../Dropdown'
 import { Crumb } from '../'
 

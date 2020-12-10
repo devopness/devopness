@@ -11,9 +11,9 @@ import {
   cookieHandler,
   getCookie,
   COOKIE_REFRESH_KEY
-} from '../../app/helpers/cookie'
+} from '../../helpers/cookie'
 
-import { setIsLogged } from '../../app/redux/auth/constants'
+import { setIsLogged } from '../../redux/auth/constants'
 
 const BASE_URL = process.env.API_BASE_URL
 
