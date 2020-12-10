@@ -10,7 +10,7 @@ import { mergeMap } from 'rxjs/operators'
 import { ActionProps } from './reducer'
 
 import { sourceProviders, socialAccounts } from '../../services/devopness'
-import { CreateActionProps } from '../../app/helpers/redux'
+import { CreateActionProps } from '../../helpers/redux'
 
 import {
   // Actions

@@ -3,7 +3,7 @@
  * redux state.
  */
 import * as actions from './constants'
-import { CreateActionProps } from '../../app/helpers/redux'
+import { CreateActionProps } from '../../helpers/redux'
 
 interface DefaultData {
   loading: boolean;

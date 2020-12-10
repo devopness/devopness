@@ -2,7 +2,7 @@ import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { MenuProps } from '../../../app/hooks/submenu'
+import { MenuProps } from '../../../hooks/submenu'
 
 import { useUI } from '../../../app/redux/ui'
 

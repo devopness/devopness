@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { components } from 'react-select'
 
-import iconLoader from '../../../app/helpers/iconLoader'
+import iconLoader from '../../../helpers/iconLoader'
 import { getColor } from '../../../app/helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'

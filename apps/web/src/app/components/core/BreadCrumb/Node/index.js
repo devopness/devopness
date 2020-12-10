@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import Tooltip from 'app/components/core/Tooltip'
 
-import iconLoader from 'app/helpers/iconLoader'
+import iconLoader from '../../../../../helpers/iconLoader'
 import {
   Container,
   NodeContent,

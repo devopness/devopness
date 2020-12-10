@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { components } from 'react-select'
 
-import iconLoader from 'app/helpers/iconLoader'
+import iconLoader from '../../../../../helpers/iconLoader'
 
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 import Loader from 'app/components/core/Loader'

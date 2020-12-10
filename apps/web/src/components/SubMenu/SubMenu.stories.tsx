@@ -6,9 +6,9 @@ import { withKnobs, text, button, select, boolean, radios } from '@storybook/add
 import { action } from '@storybook/addon-actions'
 
 import { getColor } from '../../app/helpers/theme'
-import { iconList } from '../../app/helpers/iconLoader'
+import { iconList } from '../../helpers/iconLoader'
 
-import { MenuProps, SubMenuButtonProps, SubMenuButtonType } from '../../app/hooks/submenu'
+import { MenuProps, SubMenuButtonProps, SubMenuButtonType } from '../../hooks/submenu'
 import { ButtonType } from '../../components/Button'
 
 import SubMenu from '../SubMenu'

@@ -1,6 +1,6 @@
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
-import { CreateActionProps } from '../../app/helpers/redux'
+import { CreateActionProps } from '../../helpers/redux'
 
 import { Actions } from './constants'
 

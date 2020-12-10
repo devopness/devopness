@@ -2,20 +2,19 @@ import { useState, useMemo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { ButtonType } from '../../components/Button'
+import { getColor } from '../app/helpers/theme'
 
-import { getColor } from '../../app/helpers/theme'
+import { useRoutes } from '../app/redux/routes'
+import { useUI } from '../app/redux/ui'
+import { useSourceProviders } from '../redux/source-providers'
+import { useApplications } from '../app/redux/applications'
+import { useServices } from '../redux/services'
+import { useDaemons } from '../app/redux/daemons'
+import { useCronJobs } from '../app/redux/cron-jobs'
+import { useVariables } from '../redux/variables'
 
-import { useRoutes } from '../../app/redux/routes'
-import { useUI } from '../../app/redux/ui'
-import { useSourceProviders } from '../../redux/source-providers'
-import { useApplications } from '../../app/redux/applications'
-import { useServices } from '../../redux/services'
-import { useDaemons } from '../../app/redux/daemons'
-import { useCronJobs } from '../../app/redux/cron-jobs'
-import { useVariables } from '../../redux/variables'
-
-import { DropdownOption } from '../../components/Dropdown'
+import { DropdownOption } from '../components/Dropdown'
+import { ButtonType } from '../components/Button'
 
 export enum SubMenuButtonType {
   Link = "link",

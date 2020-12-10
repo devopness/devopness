@@ -1,4 +1,4 @@
-import { createAction, CreateActionProps } from '../../app/helpers/redux'
+import { createAction, CreateActionProps } from '../../helpers/redux'
 
 const duckNamePrefix = 'SERVICES'
 

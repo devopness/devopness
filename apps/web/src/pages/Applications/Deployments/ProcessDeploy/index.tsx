@@ -5,7 +5,7 @@ import ListTable from '../../../../app/components/core/ListTable'
 import Button from '../../../../components/Button'
 import TimerCounter from '../../../../components/TimerCounter'
 
-import iconLoader from '../../../../app/helpers/iconLoader'
+import iconLoader from '../../../../helpers/iconLoader'
 import { getColor } from '../../../../app/helpers/theme'
 
 import { useActions } from '../../../../app/redux/actions'

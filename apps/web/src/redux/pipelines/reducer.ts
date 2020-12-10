@@ -5,7 +5,7 @@
 import * as actions from './constants'
 import { SdkModels, SdkExceptions, ApiResponse } from '@devopness/sdk-js'
 
-import { CreateActionProps } from '../../app/helpers/redux'
+import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
 
 export interface InitialStatePipelines {

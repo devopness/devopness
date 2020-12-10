@@ -11,7 +11,7 @@ import {
   cookieHandler,
   getCookie,
   COOKIE_REFRESH_KEY
-} from '../../app/helpers/cookie'
+} from '../../helpers/cookie'
 
 import { setIsLogged } from '../../redux/auth/constants'
 
