@@ -1,6 +1,7 @@
-import { SdkModels, ApiResponse } from '@devopness/sdk-js'
+import { ApiResponse } from '@devopness/sdk-js'
 import { InitialStateEnvironment } from './environments/reducer'
 import { InitialStateServices } from './services/reducer'
+import { InitialStateServers } from './servers/reducer'
 
 export interface GenericData<T> {
   data: T | null;
@@ -22,7 +23,7 @@ export interface InitialStateRoot {
   providers: any;
   projects: any;
   environments: InitialStateEnvironment;
-  servers: any;
+  servers: InitialStateServers;
   staticData: any;
   profile: any;
   sshKeys: any;
