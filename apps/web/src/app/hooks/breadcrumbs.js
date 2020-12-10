@@ -45,7 +45,7 @@ const breadCrumbs = () => {
         daemons: openedDaemons.data,
         networkrule: openedNetworkRule.data,
         provider: openedProvider.data,
-        application: openedApplication,
+        application: openedApplication.data,
         server: openedServer.data,
         services: openedService.data,
       }
@@ -399,7 +399,7 @@ const breadCrumbs = () => {
   }, [
     location.pathname,
     openedProject?.name,
-    openedApplication,
+    openedApplication.data,
     appDeployments?.data,
     openedDeployment?.data,
     openedEnvironment?.data,

@@ -4,8 +4,6 @@
  */
 import * as actions from './constants'
 
-import last from 'lodash/last'
-
 export const initialState = {
   applications: {
     data: null,
@@ -13,16 +11,15 @@ export const initialState = {
     success: null,
     loading: false,
   },
-  openedApplication: null,
-  loading: {
-    openedApplication: false
-  },
-  error: {
-    openedApplication: false
+  openedApplication: {
+    data: null,
+    error: null,
+    success: null,
+    loading: false,
   },
   frameworks: {
-    data: null,
     frameworkOptions: null,
+    data: null,
     error: null,
     success: null,
     loading: false,
@@ -52,8 +49,98 @@ const setApplicationsFormFrameworkOptions = (frameworks) => {
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.ADD_APPLICATION:
     case actions.FETCH_APPLICATIONS:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_APPLICATIONS_DONE:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          data: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_APPLICATIONS_ERROR:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_APPLICATION:
+      return {
+        ...state,
+        openedApplication: {
+          ...state,
+          loading: true
+        }
+      }
+
+    case actions.FETCH_APPLICATION_DONE:
+      return {
+        ...state,
+        ...state,
+        openedApplication: {
+          ...state,
+          data: action.payload,
+          loading: false
+        }
+      }
+
+    case actions.FETCH_APPLICATION_ERROR:
+      return {
+        ...state,
+        openedApplication: {
+          ...state,
+          error: action.payload,
+          loading: false
+        }
+      }
+
+    case actions.ADD_APPLICATION:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: true,
+        }
+      }
+
+    case actions.ADD_APPLICATION_DONE:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: false,
+          success: 'Application added to project! Now you may configure pipelines and variable or just deploy it!'
+        },
+        openedApplication: {
+          ...state.openedApplication,
+          data: action?.payload
+        }
+      }
+
+    case actions.ADD_APPLICATION_ERROR:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          loading: false,
+          error: action.payload
+        },
+      }
+
     case actions.DELETE_APPLICATION:
       return {
         ...state,
@@ -61,6 +148,26 @@ export default (state = initialState, action) => {
           ...state.applications,
           loading: true,
         }
+      }
+
+    case actions.DELETE_APPLICATION_DONE:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          success: 'Application successfully deleted',
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_APPLICATION_ERROR:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          error: action.payload,
+          loading: false,
+        },
       }
 
     case actions.FETCH_APPLICATION_FRAMEWORKS:
@@ -72,72 +179,12 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.FETCH_APPLICATION:
-      return {
-        ...state,
-        loading: {
-          openedApplication: true
-        }
-      }
-
-    case actions.FETCH_APPLICATION_ERROR:
-      return {
-        ...state,
-        loading: {
-          openedApplication: false
-        },
-        error: {
-          openedApplication: action.payload
-        }
-      }
-
-    case actions.FETCH_APPLICATION_DONE:
-      return {
-        ...state,
-        loading: {
-          openedApplication: false
-        },
-        openedApplication: action.payload
-      }
-
-    case actions.SET_APPLICATIONS:
-      return {
-        ...state,
-        applications: {
-          ...state.applications,
-          ...action.payload,
-          loading: false,
-        }
-      }
-
-    case actions.ADD_APPLICATION_ERROR:
-    case actions.FETCH_APPLICATIONS_ERROR:
-    case actions.DELETE_APPLICATION_ERROR:
-      return {
-        ...state,
-        applications: {
-          ...state.applications,
-          loading: false,
-          error: action.payload
-        },
-      }
-
     case actions.FETCH_APPLICATION_FRAMEWORKS_ERROR:
       return {
         ...state,
         frameworks: {
           ...state.frameworks,
-          loading: false,
-          error: action.payload
-        },
-      }
-
-    case actions.FETCH_APPLICATIONS_DONE:
-      return {
-        ...state,
-        applications: {
-          ...state.applications,
-          data: action.payload,
+          error: action.payload,
           loading: false,
         },
       }
@@ -151,28 +198,6 @@ export default (state = initialState, action) => {
           frameworkOptions: setApplicationsFormFrameworkOptions(action.payload),
           loading: false,
         }
-      }
-
-    case actions.DELETE_APPLICATION_DONE:
-      return {
-        ...state,
-        applications: {
-          ...state.applications,
-          loading: false,
-          success: 'Application successfully deleted'
-        },
-        openedApplication: initialState.openedApplication
-      }
-
-    case actions.ADD_APPLICATION_DONE:
-      return {
-        ...state,
-        applications: {
-          ...state.applications,
-          loading: false,
-          success: 'Application added to project! Now you may configure pipelines and variable or just deploy it!'
-        },
-        openedApplication: action?.payload
       }
 
     case actions.UPDATE_APPLICATION:
@@ -189,8 +214,8 @@ export default (state = initialState, action) => {
         ...state,
         applications: {
           ...state.applications,
-          loading: false,
           success: 'Application changes was saved! Deploy it to apply the changes online!',
+          loading: false,
         },
       }
 
@@ -199,8 +224,8 @@ export default (state = initialState, action) => {
         ...state,
         applications: {
           ...state.applications,
+          error: action.payload,
           loading: false,
-          error: action.payload
         },
       }
 
@@ -222,20 +247,6 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.SELECT_APPLICATION:
-      return {
-        ...state,
-        openedApplication: {
-          ...state.selectApplication,
-          ...last(
-            state.applications.data
-              ?.filter(application => {
-                return (application.id === parseInt(action.payload))
-              })
-          )
-        }
-      }
-
     case actions.RESET_OPENED_APPLICATION:
       return {
         ...state,
@@ -245,10 +256,7 @@ export default (state = initialState, action) => {
     case actions.RESET_APPLICATIONS:
       return {
         ...state,
-        applications: {
-          ...state.applications,
-          data: [],
-        }
+        applications: initialState.applications
       }
 
     default:

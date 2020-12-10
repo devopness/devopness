@@ -104,8 +104,8 @@ export const useSubmenu = () => {
   const { setDeleteDialog } = useUI()
 
   const getApplicationSslState = (): string => {
-    const wasDeployed = openedApplication?.last_deployments.live
-    const hasSslCetificates = openedApplication?.ssl_certificates?.length > 0
+    const wasDeployed = openedApplication.data?.last_deployments.live
+    const hasSslCetificates = openedApplication.data?.ssl_certificates?.length > 0
 
     if (wasDeployed) {
       return hasSslCetificates ? 'active' : 'inactive'
@@ -570,7 +570,7 @@ export const useSubmenu = () => {
             label: 'SSL',
             disabled: getApplicationSslState() == 'inaccessible',
             buttonType: ButtonType.OutlinedAuxiliary,
-            notAppear: openedApplication?.type !== 'web',
+            notAppear: openedApplication.data?.type !== 'web',
             type: SubMenuButtonType.Link,
             onClick: () => navigate(`${location}ssl/`),
           },
@@ -583,7 +583,7 @@ export const useSubmenu = () => {
           {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           },
         ],
         module: 'applications',
@@ -599,7 +599,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             buttonType: ButtonType.OutlinedSecondary,
             label: 'DEPLOY',
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           }
         ]
       }
@@ -627,7 +627,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           },
           {
             type: SubMenuButtonType.Link,
@@ -653,7 +653,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           },
           {
             label: 'ADD VARIABLES',
@@ -697,11 +697,11 @@ export const useSubmenu = () => {
             color: getColor('gray50'),
             icon: 'delete',
             label: 'Remove',
-            disabled: openedApplication?.ssl_certificates?.length === 0,
+            disabled: openedApplication.data?.ssl_certificates?.length === 0,
             buttonType: ButtonType.OutlinedAuxiliary,
             type: SubMenuButtonType.Dialog,
             onClick: () => setDeleteDialog(true),
-            title: openedApplication?.ssl_certificates?.length === 0
+            title: openedApplication.data?.ssl_certificates?.length === 0
               ? 'There’s  no SSL certificate to remove'
               : undefined
           },
@@ -709,7 +709,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           }
         ],
         module: 'ssl_certificates',
@@ -732,7 +732,7 @@ export const useSubmenu = () => {
             type: SubMenuButtonType.Link,
             label: 'DEPLOY',
             buttonType: ButtonType.OutlinedSecondary,
-            onClick: () => navigate(`/projects/${openedApplication?.project_id}/applications/${openedApplication?.id}/deploy/`)
+            onClick: () => navigate(`/projects/${openedApplication.data?.project_id}/applications/${openedApplication.data?.id}/deploy/`)
           }
         ]
       }
@@ -804,7 +804,7 @@ export const useSubmenu = () => {
   }, [
     routes.path,
     providers.links,
-    openedApplication,
+    openedApplication.data,
     openedService.data,
     openedDaemons.data,
     openedCronJob.data,

@@ -152,7 +152,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
       case 'applications':
-        setModuleData(openedApplication)
+        setModuleData(openedApplication.data)
         break
       case 'services':
         setModuleData(openedService.data)
@@ -165,7 +165,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     openedDaemons.data,
     openedNetworkRule.data,
     openedProvider.data,
-    openedApplication,
+    openedApplication.data,
     openedService.data,
   ])
 
@@ -229,7 +229,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication?.id}/ssl/`)
+          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/ssl/`)
         }
         break
     }

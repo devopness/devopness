@@ -138,7 +138,7 @@ const StackStep = () => {
       engine_version,
       install_dependencies_dev,
       install_dependencies_prod
-    }: SdkModels.Application = openedApplication
+    }: SdkModels.Application = openedApplication.data
 
     const languageOrFrameworkCurrent = languagesAndFrameworks.find((item: Record<string, any>) => {
       return (item.value.language === programming_language && item.value.framework === framework)

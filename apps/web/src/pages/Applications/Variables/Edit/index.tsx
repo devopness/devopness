@@ -90,7 +90,7 @@ const EditVariable = () => {
         target: SdkModels.VariableTarget.AppConfigFile,
         type: SdkModels.VariableType.Variable,
         id: variableIdValue,
-        application_id: openedApplication.id,
+        application_id: openedApplication.data?.id,
         hidden: newData.hidden.value,
         key: newData.key,
         value: newData.value,
@@ -103,13 +103,13 @@ const EditVariable = () => {
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`)
+    navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/variables/`)
   }
 
   useEffect(() => {
     if (success) {
       fetchApplicationVariables()
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication?.id}/variables/`)
+      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/variables/`)
     }
 
     setSubmitting(false)
