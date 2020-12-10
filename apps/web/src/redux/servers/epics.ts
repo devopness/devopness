@@ -18,8 +18,8 @@ import { servers } from '../../services/devopness'
 
 import {
   Actions,
-  createServerDone,
-  createServerError,
+  addServerToProjectDone,
+  addServerToProjectError,
   fetchConnectionCommandDone,
   fetchConnectionCommandError,
   fetchServersByProjectIdDone,
@@ -28,7 +28,7 @@ import {
   fetchServerByIdError,
 
   // Types
-  CREATE_SERVER,
+  ADD_SERVER,
   FETCH_SERVERS_BY_PROJECT_ID,
   FETCH_CONNECTION_COMMAND,
   FETCH_SERVER_BY_ID,
@@ -68,14 +68,14 @@ export const fetchConnectionCommand = (action$: ActionsObservable<Actions>) => a
   )
 )
 
-export const createServer = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(CREATE_SERVER),
+export const addServerToProject = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(ADD_SERVER),
   mergeMap(action =>
-    servers.createServer(
+    servers.addServerToProject(
       action.payload.projectId,
       action.payload.createServerData,
-      createServerDone,
-      createServerError,
+      addServerToProjectDone,
+      addServerToProjectError,
     )),
 )
 
@@ -83,5 +83,5 @@ export default combineEpics(
   fetchServerById,
   fetchServersByProjectId,
   fetchConnectionCommand,
-  createServer,
+  addServerToProject,
 )

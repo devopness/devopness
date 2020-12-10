@@ -45,7 +45,7 @@ const ServerForm = () => {
     fetchServersByProjectId,
     servers,
     openedServer,
-    createServer,
+    addServerToProject,
     resetServers
   } = useServers()
   const { fetchEnvironmentsByProjectId, environments, } = useEnvironments()
@@ -70,7 +70,7 @@ const ServerForm = () => {
       environments: [{ id: formData.environment.value }]
     }
 
-    createServer(serverCreateData)
+    addServerToProject(serverCreateData)
     setSubmitting(true)
   }
 

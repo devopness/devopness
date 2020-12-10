@@ -2,7 +2,7 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  createServer: (projectId: number, serverCreate: SdkModels.ServerCreate, ...others: Function[]) => handleApiResponse(
+  addServerToProject: (projectId: number, serverCreate: SdkModels.ServerCreate, ...others: Function[]) => handleApiResponse(
     devopnessApi.projects.servers.addServerToProject(projectId, serverCreate),
     ...others
   ),
