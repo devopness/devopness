@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { components } from 'react-select'
+import { components, createFilter } from 'react-select'
 
 import iconLoader from '../../../app/helpers/iconLoader'
 import { getColor } from '../../../app/helpers/theme'
@@ -22,6 +22,13 @@ import {
   BoxLoader,
   NoOption,
 } from './styled'
+
+type State = {
+  ignoreCase: boolean,
+  ignoreAccents: boolean,
+  trim: boolean,
+  matchFrom: 'start' | 'any',
+};
 
 interface Option {
   value: string;
@@ -147,31 +154,35 @@ const SelectCustom = (props: SelectProps) => {
     </components.DropdownIndicator>
   ), [])
 
-  const Option = useCallback((props: any) => (
-    <components.Option {...props}>
-      <OptionValue>
-        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
-        <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-      </OptionValue>
-      <OptionValue>
-        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
-        <OptionLabel>{props.data.commit}</OptionLabel>
-      </OptionValue>
-    </components.Option>
-  ), [props])
+    const Option = useCallback((props: any) => {
+      return (
+        <components.Option {...props}>
+          <OptionValue>
+            {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+            <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
+          </OptionValue>
+          <OptionValue>
+            {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+            <OptionLabel>{props.data.commit}</OptionLabel>
+          </OptionValue>
+        </components.Option>
+      )
+    }, [])
 
-  const SingleValue = useCallback((props: any) => (
-    <OptionSelected>
-      <OptionValue>
-      {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
-        <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-      </OptionValue>
-      <OptionValue>
-      {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
-        <OptionLabel>{props.data.commit}</OptionLabel>
-      </OptionValue>
-    </OptionSelected>
-  ), [])
+  const SingleValue = useCallback((props: any) => {
+    return (
+      <OptionSelected>
+        <OptionValue>
+          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
+        </OptionValue>
+        <OptionValue>
+          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          <OptionLabel>{props.data.commit}</OptionLabel>
+        </OptionValue>
+      </OptionSelected>
+    )
+  }, [])
 
   const hasErrorWithNoOptions = (options: any, dataError: Record<string, any> | undefined) => {
     const hasNoOptions = options?.length == 0
@@ -208,6 +219,17 @@ const SelectCustom = (props: SelectProps) => {
     dataErrorMessage: getResponse4xxErrorMessage(props?.dataError)
   }
 
+  const getOptionLabel = (option: any) => {
+    return option.branch
+  }
+
+  const customFilter = createFilter({
+    ignoreCase: true,
+    ignoreAccents: true,
+    trim: true,
+    matchFrom: 'any',
+  })
+
   return (
     <Container>
       <ReactSelect
@@ -215,8 +237,11 @@ const SelectCustom = (props: SelectProps) => {
         className={`translate ${props?.className}`}
         styles={customStyles}
         theme={customTheme}
+        filterOption={customFilter}
         options={props?.options}
+        getOptionLabel={getOptionLabel}
         components={componentConfiguration}
+        placeholder={props?.placeholder}
         isLoading={Boolean(props?.options)}
         hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
         hideFirstIcon={Boolean(props?.hideFirstIcon)}
