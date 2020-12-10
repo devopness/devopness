@@ -9,7 +9,7 @@ import { combineEpics } from 'redux-observable'
 
 import { InitialStateRoot } from './type'
 
-import * as auth from '../app/redux/auth'
+import * as auth from './auth'
 import * as projects from '../app/redux/projects'
 import * as environments from './environments'
 import * as servers from './servers'

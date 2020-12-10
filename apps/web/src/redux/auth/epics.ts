@@ -8,11 +8,11 @@ import pick from 'lodash/pick'
 import { map, mergeMap } from 'rxjs/operators'
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 
-import { ActionProps } from './reducer'
+import { CreateActionProps } from '../../app/helpers/redux'
 import { Actions } from './constants'
 
-import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../helpers/cookie'
-import { users } from '../../../services/devopness'
+import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../app/helpers/cookie'
+import { users } from '../../services/devopness'
 
 import {
   // Actions
@@ -49,7 +49,7 @@ const logoutHandler = () => {
 
 export const login = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(LOGIN),
-  mergeMap<ActionProps, any>(action =>
+  mergeMap<CreateActionProps, any>(action =>
     users.login(
       pick(action.payload, ['email', 'password']),
       loginHandler,
@@ -60,12 +60,12 @@ export const login = (action$: ActionsObservable<Actions>) => action$.pipe(
 
 export const logout = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(LOGOUT),
-  mergeMap<ActionProps, any>(_ => users.logout(logoutHandler, setRequestErrors)),
+  mergeMap<CreateActionProps, any>(_ => users.logout(logoutHandler, setRequestErrors)),
 )
 
 export const signup = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(SIGN_UP),
-  mergeMap<ActionProps, any>(action =>
+  mergeMap<CreateActionProps, any>(action =>
     users.signUp(
       pick(action.payload, ['email', 'name', 'password']),
       () => setSignupDone(true),
@@ -75,7 +75,7 @@ export const signup = (action$: ActionsObservable<Actions>) => action$.pipe(
 
 export const sendPasswordResetLink = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(SEND_PASSWORD_RESET_LINK),
-  mergeMap<ActionProps, any>(action =>
+  mergeMap<CreateActionProps, any>(action =>
     users.sendPasswordResetLink(
       action.payload.userPasswordSendResetLink,
       sendPasswordResetLinkDone,
@@ -86,7 +86,7 @@ export const sendPasswordResetLink = (action$: ActionsObservable<Actions>) => ac
 
 export const resetUserPassword = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(RESET_USER_PASSWORD),
-  mergeMap<ActionProps, any>(action =>
+  mergeMap<CreateActionProps, any>(action =>
     users.resetUserPassword(
       action.payload.userPasswordReset,
       resetUserPasswordDone,
@@ -103,7 +103,7 @@ export const validateAuthKey = (action$: ActionsObservable<Actions>) => action$.
 
 export const activeUserAccount = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(ACTIVE_USER_ACCOUNT),
-  mergeMap<ActionProps, any>(action => users.activeUserAccount(
+  mergeMap<CreateActionProps, any>(action => users.activeUserAccount(
     action.payload.userId,
     action.payload.activationHash,
     action.payload.expires,

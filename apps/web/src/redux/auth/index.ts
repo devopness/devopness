@@ -3,11 +3,12 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import * as actionCreators from './constants'
 // Make easy to import all important ducks information
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStateAuth } from './reducer'
 import epics from './epics'
 
-import { resetState } from '../../../redux/constants'
-import { stopPolling } from '../actions/constants'
+import { InitialStateRoot } from '../type'
+import { resetState } from '../constants'
+import { stopPolling } from '../../app/redux/actions/constants'
 
 export {
   epics,
@@ -25,7 +26,7 @@ interface ActiveUserAccountData {
 // Setup redux hook
 export const useAuth = () => {
   // select duck from store
-  const state = useSelector<any, InitialState>(state => state.auth)
+  const state = useSelector<InitialStateRoot, InitialStateAuth>(state => state.auth)
   const dispatch = useDispatch()
 
   // set actions with dispatch
