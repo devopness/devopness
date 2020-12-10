@@ -1,7 +1,8 @@
 import { ApiResponse } from '@devopness/sdk-js'
 import { InitialStateEnvironment } from './environments/reducer'
-import { InitialStateServices } from './services/reducer'
+import { InitialStateAuth } from './auth/reducer'
 import { InitialStateServers } from './servers/reducer'
+import { InitialStateServices } from './services/reducer'
 
 export interface GenericData<T> {
   data: T | null;
@@ -18,7 +19,7 @@ export interface GenericDataList<T> {
 }
 
 export interface InitialStateRoot {
-  auth: any;
+  auth: InitialStateAuth;
   repositories: any;
   providers: any;
   projects: any;

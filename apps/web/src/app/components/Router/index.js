@@ -1,7 +1,7 @@
 import React, { useMemo, Suspense } from 'react'
 import { Router as ReachRouter, navigate } from '@reach/router'
 
-import { useAuth } from 'app/redux/auth'
+import { useAuth } from '../../../redux/auth'
 
 import Loader from 'app/components/core/Loader'
 import ErrorBoundary from 'app/components/core/ErrorBoundary'

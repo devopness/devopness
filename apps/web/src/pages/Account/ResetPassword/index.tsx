@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Grid } from '@material-ui/core'
 import { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
 
-import { useAuth } from '../../../app/redux/auth'
+import { useAuth } from '../../../redux/auth'
 import { useNotifications } from '../../../app/hooks/notification'
 import { useFormError } from '../../../app/hooks/useFormError'
 
@@ -27,7 +28,6 @@ import {
 } from './styled'
 
 import loginStarship from 'assets/images/login_starship.gif'
-import { navigate } from '@reach/router'
 
 const ResetPassword: React.FC = (): JSX.Element => {
   const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
@@ -101,13 +101,13 @@ const ResetPassword: React.FC = (): JSX.Element => {
       <Grid item lg={8} md={8} xs={12} sm={12}>
         <ContainerForm>
           <Container>
-            { handleDisplayAlert(displayAlertErrors) }
+            {handleDisplayAlert(displayAlertErrors)}
 
             <form onSubmit={
-                handleSubmit((data) => {
-                  onSubmit(data)
-                })
-              }
+              handleSubmit((data) => {
+                onSubmit(data)
+              })
+            }
             >
               <Text
                 title='Change your password'
@@ -135,7 +135,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
                 inputref={register({
                   required: 'You must specify a password',
                   validate: value => value === watch('password') || 'The passwords do not match'
-              })}
+                })}
               />
               <GridButtons>
                 <RightButton>

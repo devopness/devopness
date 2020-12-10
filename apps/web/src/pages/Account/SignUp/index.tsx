@@ -26,7 +26,7 @@ import {
   LeftButton,
 } from './styled'
 
-import { useAuth } from '../../../app/redux/auth'
+import { useAuth } from '../../../redux/auth'
 import { useNotifications } from '../../../app/hooks/notification'
 import { useFormError } from '../../../app/hooks/useFormError'
 

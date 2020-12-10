@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useAuth } from 'app/redux/auth'
+import { useAuth } from '../../../redux/auth'
 import { useRoutes } from 'app/redux/routes'
 
 const Page404 = () => {

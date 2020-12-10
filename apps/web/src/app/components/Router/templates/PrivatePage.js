@@ -4,7 +4,7 @@ import { navigate, useLocation } from '@reach/router'
 
 import PrivatePageTemplate from '../../../../pages/PrivatePageTemplate'
 
-import { useAuth } from 'app/redux/auth'
+import { useAuth } from '../../../../redux/auth'
 import { useProviders } from 'app/redux/providers'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'

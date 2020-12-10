@@ -1,15 +1,22 @@
-import { createAction, CreateActionProps } from '../../helpers/redux'
+import { createAction, CreateActionProps } from '../../app/helpers/redux'
 
 const duckNamePrefix = 'AUTH'
 
 // Redux Types
 export const LOGIN = `${duckNamePrefix}/LOGIN`
+
 export const LOGOUT = `${duckNamePrefix}/LOGOUT`
+
 export const SET_IS_LOGGED = `${duckNamePrefix}/SET_IS_LOGGED`
+
 export const VALIDATE_AUTH_KEY = `${duckNamePrefix}/VALIDATE_AUTH_KEY`
+
 export const SIGN_UP = `${duckNamePrefix}/SIGN_UP`
+
 export const SET_ERRORS = `${duckNamePrefix}/SET_ERRORS`
+
 export const RESET_ERRORS = `${duckNamePrefix}/RESET_ERRORS`
+
 export const SET_SIGNUP_DONE = `${duckNamePrefix}/SET_SIGNUP_DONE`
 
 export const SEND_PASSWORD_RESET_LINK = `${duckNamePrefix}/SEND_PASSWORD_RESET_LINK`
@@ -29,8 +36,20 @@ export const ACTIVE_USER_ACCOUNT_ERROR = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT_
 
 // Redux Actions (format: { type, payload })
 export const login = createAction(LOGIN)
+
 export const logout = createAction(LOGOUT)
+
 export const signUp = createAction(SIGN_UP)
+
+export const setIsLogged = createAction(SET_IS_LOGGED)
+
+export const setRequestErrors = createAction(SET_ERRORS)
+
+export const resetErrors = createAction(RESET_ERRORS)
+
+export const setSignupDone = createAction(SET_SIGNUP_DONE)
+
+export const validateAuthKey = createAction(VALIDATE_AUTH_KEY)
 
 export const sendPasswordResetLink = createAction(SEND_PASSWORD_RESET_LINK)
 export const sendPasswordResetLinkDone = createAction(SEND_PASSWORD_RESET_LINK_DONE)
@@ -42,12 +61,6 @@ export const resetPasswordResetLinkSuccess = createAction(RESET_SEND_PASSWORD_RE
 export const resetUserPassword = createAction(RESET_USER_PASSWORD);
 export const resetUserPasswordDone = createAction(RESET_USER_PASSWORD_DONE);
 export const resetUserPasswordError = createAction(RESET_USER_PASSWORD_ERROR);
-
-export const setIsLogged = createAction(SET_IS_LOGGED)
-export const setRequestErrors = createAction(SET_ERRORS)
-export const resetErrors = createAction(RESET_ERRORS)
-export const setSignupDone = createAction(SET_SIGNUP_DONE)
-export const validateAuthKey = createAction(VALIDATE_AUTH_KEY)
 
 export const activeUserAccount = createAction(ACTIVE_USER_ACCOUNT)
 export const activeUserAccountDone = createAction(ACTIVE_USER_ACCOUNT_DONE)
