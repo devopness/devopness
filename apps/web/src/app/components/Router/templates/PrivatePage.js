@@ -5,7 +5,7 @@ import { navigate, useLocation } from '@reach/router'
 import PrivatePageTemplate from '../../../../pages/PrivatePageTemplate'
 
 import { useAuth } from '../../../../redux/auth'
-import { useProviders } from 'app/redux/providers'
+import { useSourceProviders } from '../../../../redux/source-providers'
 import { useProfile } from 'app/redux/profile'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
@@ -25,11 +25,18 @@ const PrivatePage = ({
   const { setPath } = useRoutes()
   const { isLogged } = useAuth()
   const profile = useProfile()
-  const providers = useProviders()
   const projects = useProjects()
   const actions = useActions()
   const repositories = useRepositories()
   const applications = useApplications()
+  const {
+    links,
+    openedProvider,
+    fetchProviders,
+    addSourceProvider,
+    resetLinksSuccess,
+    resetLinksError
+  } = useSourceProviders()
 
   const { notifyWarning, notifySuccess } = useNotifications()
 
@@ -56,7 +63,7 @@ const PrivatePage = ({
         const parsedCode = code.replace('/', '')
         const parsedProvider = provider.replace('/', '')
 
-        providers.addSourceProvider(parsedProvider, parsedCode)
+        addSourceProvider(parsedProvider, parsedCode)
       }
 
       if (error) {
@@ -67,23 +74,23 @@ const PrivatePage = ({
   }
 
   const handleProvidersLinksErrors = () => {
-    if (providers?.links?.errors) {
-      if (providers?.links?.errors?.provider) {
-        notifyWarning(providers?.links?.errors?.provider[0])
-      } else if (providers?.links?.errors?.provider_user_id) {
-        notifyWarning(providers?.links?.errors?.provider_user_id[0])
+    if (links.errors !== null) {
+      if (Array.isArray(links.errors?.provider)) {
+        notifyWarning(links.errors?.provider[0])
+      } else if (Array.isArray(links.errors?.provider_user_id)) {
+        notifyWarning(links.errors?.provider_user_id[0])
       }
-      providers.resetLinkError()
+      resetLinksError()
       navigate('/profile/source-providers/')
     }
   }
 
   const handleProvidersLinksSuccess = () => {
-    if (providers?.links?.success) {
-      providers.resetLinkSuccess()
-      providers.fetchProviders()
+    if (links.success && links.selectedProvider) {
+      resetLinksSuccess()
+      fetchProviders()
 
-      notifySuccess(`Your ${providers?.links?.selectedProvider} account was linked successfully!`)
+      notifySuccess(`Your ${links.selectedProvider} account was linked successfully!`)
       navigate('/profile/source-providers/')
     }
   }
@@ -93,7 +100,7 @@ const PrivatePage = ({
       repositories.resetOpenedRepository()
     }
 
-    if (providers?.openedProvider?.data?.id && !repositories.repositories.loading) {
+    if (openedProvider.data && !repositories.repositories.loading) {
       repositories.resetRepositories()
       repositories.fetchRepositories()
     }
@@ -109,7 +116,7 @@ const PrivatePage = ({
   useEffect(() => {
     handleRepositories()
   }, [
-    providers.openedProvider.data,
+    openedProvider.data,
     applications?.openedApplication
   ])
 
@@ -119,7 +126,7 @@ const PrivatePage = ({
     return () => {
       clearTimeout(debouncer)
     }
-  }, [providers?.links?.success])
+  }, [links?.success])
 
   useEffect(() => {
     const debouncer = setTimeout(() => handleProvidersLinksErrors(), 500)
@@ -127,7 +134,7 @@ const PrivatePage = ({
     return () => {
       clearTimeout(debouncer)
     }
-  }, [providers?.links?.errors])
+  }, [links.errors])
 
   useEffect(() => {
     const debouncer = setTimeout(() => handleProvider(), 500)

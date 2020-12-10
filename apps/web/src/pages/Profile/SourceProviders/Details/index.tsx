@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import { useProviders } from '../../../../app/redux/providers'
+import { useSourceProviders } from '../../../../redux/source-providers'
+
 import ViewDetails, { Details, DetailsItemTypes } from '../../../../components/ViewDetails'
 
 const SourceProviderDetails = () => {
@@ -12,8 +13,8 @@ const SourceProviderDetails = () => {
   const {
     openedProvider,
     fetchProviderById,
-    resetOpenedProvider
-  } = useProviders()
+    resetOpenedProviderData
+  } = useSourceProviders()
 
   const formatDetailsToComponent = (sourceProvider: SdkModels.SourceProvider) => {
     const detailsToComponent: Details[] = [
@@ -48,7 +49,7 @@ const SourceProviderDetails = () => {
     }
 
     return () => {
-      resetOpenedProvider()
+      resetOpenedProviderData()
     }
   }, [])
 

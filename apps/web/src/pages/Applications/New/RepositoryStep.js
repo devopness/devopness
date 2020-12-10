@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import { Controller } from 'react-hook-form'
 
-import { useProviders } from 'app/redux/providers'
+import { useSourceProviders } from '../../../redux/source-providers'
 import { useRepositories } from 'app/redux/repositories'
 
 import {
@@ -27,7 +27,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     clearErrors
   } = useFormContext()
 
-  const { fetchProviders, providers } = useProviders()
+  const { fetchProviders, providers } = useSourceProviders()
   const { fetchRepositories, repositories, resetRepositories } = useRepositories()
 
   const watchSourceProvider = watch('source_provider')

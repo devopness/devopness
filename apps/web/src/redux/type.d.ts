@@ -23,7 +23,7 @@ export interface GenericDataList<T> {
 export interface InitialStateRoot {
   auth: InitialStateAuth;
   repositories: any;
-  providers: any;
+  providers: InitialStateProviders;
   projects: any;
   environments: InitialStateEnvironment;
   servers: InitialStateServers;

@@ -1,4 +1,4 @@
-import { useProviders } from 'app/redux/providers'
+import { useSourceProviders } from '../../redux/source-providers'
 import { useRepositories } from 'app/redux/repositories'
 import { useApplications } from 'app/redux/applications'
 import { useProjects } from 'app/redux/projects'
@@ -12,7 +12,7 @@ export const useApplicationsHook = () => {
   } = useApplications()
 
   const { openedProject } = useProjects()
-  const { openedProvider } = useProviders()
+  const { openedProvider } = useSourceProviders()
   const { openedRepository, resetOpenedRepository } = useRepositories()
 
   const createApp = (data) => {

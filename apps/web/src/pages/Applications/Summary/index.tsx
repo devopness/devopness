@@ -4,7 +4,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import { useApplications } from '../../../app/redux/applications'
 import { useRepositories } from '../../../app/redux/repositories'
-import { useProviders } from '../../../app/redux/providers'
+import { useSourceProviders } from '../../../redux/source-providers'
 
 import empty_applications from 'assets/images/applications_module.svg'
 
@@ -40,7 +40,7 @@ const ApplicationSummary = () => {
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
 
   const { resetOpenedRepository } = useRepositories()
-  const { openedProvider } = useProviders()
+  const { openedProvider } = useSourceProviders()
   const { applications, fetchApplications } = useApplications()
 
   const handleSortApplicationList = (unorderedApplicationList: SdkModels.Application[], order?: 'asc' | 'desc') => {
