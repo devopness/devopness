@@ -6,7 +6,7 @@ import { useForm, Controller } from 'react-hook-form'
 
 import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
-import { usePipelines } from '../../../../app/redux/pipelines'
+import { usePipelines } from '../../../../redux/pipelines'
 import { useStaticData } from '../../../../app/redux/static-data'
 
 import {
@@ -69,11 +69,11 @@ const NewPipeline = () => {
 
   const onSubmit = (newData: Record<string, any>): void => {
     addPipelineToApplication({
-      'source_code': newData.source_code,
-      'name': newData.name,
-      'trigger_type': 'after',
-      'trigger_event': newData.trigger_event.value,
-      'trigger_order': newScriptOrder
+      source_code: newData.source_code,
+      name: newData.name,
+      trigger_type: SdkModels.TriggerType.After,
+      trigger_event: newData.trigger_event.value,
+      trigger_order: newScriptOrder
     })
     setSubmitting(true)
   }

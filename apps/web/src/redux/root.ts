@@ -28,7 +28,7 @@ import * as routes from '../app/redux/routes'
 import * as ui from '../app/redux/ui'
 import * as variables from '../app/redux/variables'
 import * as ssl from '../app/redux/ssl'
-import * as pipelines from '../app/redux/pipelines'
+import * as pipelines from '../redux/pipelines'
 import * as services from './services'
 
 import { RESET_STATE } from './constants'

@@ -9,8 +9,8 @@ import { GenericData, GenericDataList } from '../type'
 import * as actions from './constants'
 
 export interface InitialStateEnvironment {
-  environments: GenericDataList<SdkModels.Environment>,
-  openedEnvironment: GenericData<SdkModels.Environment>,
+  environments: GenericDataList<SdkModels.Environment>;
+  openedEnvironment: GenericData<SdkModels.Environment>;
 }
 
 export const initialState: InitialStateEnvironment = {

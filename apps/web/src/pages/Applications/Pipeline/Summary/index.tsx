@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
-import { usePipelines } from '../../../../app/redux/pipelines'
+import { usePipelines } from '../../../../redux/pipelines'
 import { useStaticData } from '../../../../app/redux/static-data'
 
 import ListTable from '../../../../app/components/core/ListTable'
@@ -29,8 +29,7 @@ interface Pipeline {
 }
 
 const Pipelines: React.FC = (): JSX.Element => {
-  const [loadData, setLoadData] = useState<boolean>(true)
-  const [tableData, setTableData] = useState<Pipeline[] | null>([])
+  const [tableData, setTableData] = useState<Pipeline[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
   const [deleteItemData, setDeleteItemData] = useState<Pipeline | null>()
 
@@ -38,6 +37,7 @@ const Pipelines: React.FC = (): JSX.Element => {
     pipelines,
     fetchApplicationPipelines,
     deleteScript,
+    resetApplicationPipelinesData
   } = usePipelines()
 
   const {
@@ -74,9 +74,11 @@ const Pipelines: React.FC = (): JSX.Element => {
   }
 
   const handleDeleteStepPipeline = (): void => {
-    deleteScript(deleteItemData?.id)
-    setDeleteDialogIsOpen(false)
-    setDeleteItemData(null)
+    if (deleteItemData?.id) {
+      deleteScript(deleteItemData.id)
+      setDeleteDialogIsOpen(false)
+      setDeleteItemData(null)
+    }
   }
 
   const actions = (data: any) => {
@@ -153,19 +155,16 @@ const Pipelines: React.FC = (): JSX.Element => {
         ]
       }).reduce((acc, curr) => ([...acc, ...curr]))
 
-      setTableData(steps || null)
+      steps && setTableData(steps)
     }
-
-    setLoadData(false)
   }, [pipelines.data, staticData])
 
   useEffect(() => {
     fetchApplicationPipelines()
-    setLoadData(true)
-  }, [])
-
-  useEffect(() => {
     fetchApplicationOptions()
+    return () => {
+      resetApplicationPipelinesData()
+    }
   }, [])
 
   return (
@@ -179,10 +178,10 @@ const Pipelines: React.FC = (): JSX.Element => {
       />
       <ListTable
         columns={columns}
-        data={tableData || []}
+        data={tableData}
         color={getColor('applications')}
         hoverColor={getColor('lightApplications')}
-        loading={loadData}
+        loading={pipelines.loading}
         skeletonImage={empty_applications}
         buttons
       />
