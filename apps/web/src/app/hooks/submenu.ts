@@ -13,7 +13,7 @@ import { useApplications } from '../../app/redux/applications'
 import { useServices } from '../../redux/services'
 import { useDaemons } from '../../app/redux/daemons'
 import { useCronJobs } from '../../app/redux/cron-jobs'
-import { useVariables } from '../../app/redux/variables'
+import { useVariables } from '../../redux/variables'
 
 import { DropdownOption } from '../../components/Dropdown'
 

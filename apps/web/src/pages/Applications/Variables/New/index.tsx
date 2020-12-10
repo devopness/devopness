@@ -6,7 +6,7 @@ import { useForm, Controller } from 'react-hook-form'
 
 import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../app/redux/variables'
+import { useVariables } from '../../../../redux/variables'
 
 import {
   Container,

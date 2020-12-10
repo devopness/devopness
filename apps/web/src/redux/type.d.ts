@@ -38,7 +38,7 @@ export interface InitialStateRoot {
   network: InitialStateNetwork;
   routes: any;
   ui: any;
-  variables: any;
+  variables: InitialStateVariables;
   ssl: any;
   pipelines: any;
   services: InitialStateServices;

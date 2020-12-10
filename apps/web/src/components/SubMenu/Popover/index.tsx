@@ -16,7 +16,7 @@ import { useNetwork } from '../../../redux/network'
 import { useProviders } from '../../../app/redux/providers'
 import { useServices } from '../../../redux/services'
 import { useSSL } from '../../../app/redux/ssl'
-import { useVariables } from '../../../app/redux/variables'
+import { useVariables } from '../../../redux/variables'
 
 import DeleteDialog from '../../../app/components/core/DeleteDialog'
 

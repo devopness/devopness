@@ -2,10 +2,11 @@ import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
 import * as actionCreators from './constants'
-import { useNotificationWithEffect } from '../../hooks/notification'
+import { useNotificationWithEffect } from '../../app/hooks/notification'
 
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStateVariables } from './reducer'
 import epics from './epics'
+import { InitialStateRoot } from '../type'
 
 export {
   epics,
@@ -14,7 +15,7 @@ export {
 }
 
 export const useVariables = () => {
-  const state = useSelector<any, InitialState>(state => state.variables)
+  const state = useSelector<InitialStateRoot, InitialStateVariables>(state => state.variables)
 
   const getParameter = (entryPoint: string): number => {
     const href = window.location.href
@@ -28,6 +29,7 @@ export const useVariables = () => {
   const applicationId = getParameter('/applications/[0-9]+')
 
   const dispatch = useDispatch()
+
   const actions = {
     fetchApplicationVariables: () => dispatch(actionCreators.fetchApplicationVariables({
       applicationId
