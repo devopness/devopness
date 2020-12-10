@@ -9,7 +9,7 @@ import { NavigateOptionProps } from './Navigate'
 import { DropdownOption } from '../Dropdown';
 import { ButtonType } from '../Button'
 
-import { SubMenuButtonType } from '../../app/hooks/submenu'
+import { SubMenuButtonType } from '../../hooks/submenu'
 
 import { action } from '@storybook/addon-actions';
 

@@ -1,8 +1,8 @@
 import React, { Fragment, useEffect } from 'react'
 import { useParams } from '@reach/router'
 
-import { useProjects } from '../../../../app/redux/projects'
-import { useApplications } from '../../../../app/redux/applications'
+import { useProjects } from '../../app/redux/projects'
+import { useApplications } from '../../app/redux/applications'
 
 const DeploymentsWrapper: React.FC = (props) => {
   const params = useParams()

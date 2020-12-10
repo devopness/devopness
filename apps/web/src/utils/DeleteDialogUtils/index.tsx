@@ -1,7 +1,7 @@
 import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
 
-import { MenuProps } from '../../app/hooks/submenu'
+import { MenuProps } from '../../hooks/submenu'
 
 import { useUI } from '../../app/redux/ui'
 import { useProjects } from '../../app/redux/projects'

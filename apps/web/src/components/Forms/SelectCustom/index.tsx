@@ -1,15 +1,15 @@
 import React, { useCallback } from 'react'
 import { components } from 'react-select'
 
-import iconLoader from '../../../app/helpers/iconLoader'
+import iconLoader from '../../../helpers/iconLoader'
 import { getColor } from '../../../app/helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
 import { getResponse4xxErrorMessage } from '../../../app/helpers/forms'
 
-import {BiGitBranch} from 'react-icons/bi'
-import {GoGitCommit} from 'react-icons/go'
+import { BiGitBranch } from 'react-icons/bi'
+import { GoGitCommit } from 'react-icons/go'
 
 import {
   ReactSelect,
@@ -61,23 +61,23 @@ const SelectCustom = (props: SelectProps) => {
       paddingTop: 0,
       paddingBottom: '10px',
       fontSize: '13px',
-      marginBottom:'10px',
+      marginBottom: '10px',
       maxHeight: 120,
-      '::-webkit-scrollbar-thumb':{
+      '::-webkit-scrollbar-thumb': {
         background: '#9398A4',
         borderRadius: '50px',
         border: '2px solid #F5F6FF',
         height: '25px'
       },
-      '::-webkit-scrollbar':{
+      '::-webkit-scrollbar': {
         width: '16px',
         height: '0px',
       },
-      '::-webkit-scrollbar-track-piece:end':{
+      '::-webkit-scrollbar-track-piece:end': {
         marginBottom: '20px',
         background: 'transparent'
       },
-      '::-webkit-scrollbar-track-piece:start':{
+      '::-webkit-scrollbar-track-piece:start': {
         marginTop: '10px',
         background: 'transparent'
       }
@@ -129,11 +129,11 @@ const SelectCustom = (props: SelectProps) => {
   const Option = useCallback((props: any) => (
     <components.Option {...props}>
       <OptionValue>
-        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
         <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
       </OptionValue>
       <OptionValue>
-        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
         <OptionLabel>{props.data.commit}</OptionLabel>
       </OptionValue>
     </components.Option>
@@ -142,11 +142,11 @@ const SelectCustom = (props: SelectProps) => {
   const SingleValue = useCallback((props: any) => (
     <OptionSelected>
       <OptionValue>
-      {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
         <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
       </OptionValue>
       <OptionValue>
-      {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
         <OptionLabel>{props.data.commit}</OptionLabel>
       </OptionValue>
     </OptionSelected>

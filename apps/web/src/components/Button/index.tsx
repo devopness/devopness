@@ -1,7 +1,7 @@
 import React, { ButtonHTMLAttributes } from 'react'
 
 import CircleBubble from '../../app/components/core/Loader/CircleBubble'
-import iconLoader from '../../app/helpers/iconLoader'
+import iconLoader from '../../helpers/iconLoader'
 
 import { BaseButton, SmallWrapper } from './styled'
 

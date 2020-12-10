@@ -3,7 +3,7 @@
  * redux state.
  */
 import { SdkModels, ApiResponse } from '@devopness/sdk-js'
-import { CreateActionProps } from '../../app/helpers/redux'
+import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
 
 import * as actionCreator from './constants'

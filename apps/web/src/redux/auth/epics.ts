@@ -8,11 +8,12 @@ import pick from 'lodash/pick'
 import { map, mergeMap } from 'rxjs/operators'
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 
-import { CreateActionProps } from '../../app/helpers/redux'
+import { users } from '../../services/devopness'
+
 import { Actions } from './constants'
 
-import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../app/helpers/cookie'
-import { users } from '../../services/devopness'
+import { CreateActionProps } from '../../helpers/redux'
+import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../helpers/cookie'
 
 import {
   // Actions

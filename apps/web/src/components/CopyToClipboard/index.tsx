@@ -1,6 +1,6 @@
 import React, { ReactNode, useState } from 'react';
 
-import iconLoader from '../../app/helpers/iconLoader';
+import iconLoader from '../../helpers/iconLoader';
 import Tooltip from '../../app/components/core/Tooltip'
 
 import { getColor } from '../../app/helpers/theme'

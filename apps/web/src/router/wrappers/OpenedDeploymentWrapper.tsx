@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 
 import { navigate, useParams } from '@reach/router'
-import { useDeployments } from '../../../../app/redux/deployments'
+import { useDeployments } from '../../app/redux/deployments'
 
 import DeploymentsWrapper from './DeploymentsWrapper'
 

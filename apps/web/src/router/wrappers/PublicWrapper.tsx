@@ -1,7 +1,7 @@
 import React from 'react'
 import { navigate } from '@reach/router'
 
-import { useAuth } from '../../../../redux/auth'
+import { useAuth } from '../../redux/auth'
 
 const PublicWrapper: React.FC = (props) => {
   const { activeUserAccount } = useAuth()
