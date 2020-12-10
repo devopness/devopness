@@ -2,12 +2,13 @@ import { useSelector, useDispatch } from 'react-redux'
 import { get } from 'lodash'
 
 import * as actionCreators from './constants'
-import { useNotificationWithEffect } from '../../../app/hooks/notification'
+import { useNotificationWithEffect } from '../../app/hooks/notification'
 
 // Make easy to import all important ducks information
-import reducer, { initialState, InitialState } from './reducer'
+import reducer, { initialState, InitialStateProviders } from './reducer'
 import epics from './epics'
 import { SdkModels } from '@devopness/sdk-js'
+import { InitialStateRoot } from '../type'
 
 export {
   epics,
@@ -19,9 +20,9 @@ export {
 const providersList = ['github', 'bitbucket', 'gitlab']
 
 // Setup redux hook
-export const useProviders = () => {
-  const state = useSelector<InitialState, any>(state => state.providers) // select duck from store
-  const { providers, selectedProvider } = state
+export const useSourceProviders = () => {
+  const state = useSelector<InitialStateRoot, InitialStateProviders>(state => state.providers) // select duck from store
+  const { providers } = state
 
   const dispatch = useDispatch()
 
@@ -39,14 +40,16 @@ export const useProviders = () => {
     deleteProviderById: (sourceProviderId: number) => {
       dispatch(actionCreators.deleteProviderById({ sourceProviderId }))
     },
+    resetProvidersData: () => dispatch(actionCreators.resetProvidersData()),
+    resetProvidersError: () => dispatch(actionCreators.resetProvidersError()),
+    resetProvidersSuccess: () => dispatch(actionCreators.resetProvidersSuccess()),
+    resetOpenedProviderData: () => dispatch(actionCreators.resetOpenedProviderData()),
+    resetOpenedProviderError: () => dispatch(actionCreators.resetOpenedProviderError()),
+    resetOpenedProviderSuccess: () => dispatch(actionCreators.resetOpenedProviderSuccess()),
+    resetLinksError: () => dispatch(actionCreators.resetLinksError()),
+    resetLinksSuccess: () => dispatch(actionCreators.resetLinksSuccess()),
     setProviders: (data: SdkModels.SourceProvider[]) => dispatch(actionCreators.setProviders(data)),
     selectProvider: (providerId: number) => dispatch(actionCreators.selectProvider(providerId)),
-    resetOpenedProvider: () => dispatch(actionCreators.resetOpenedProvider()),
-    resetProviderData: () => dispatch(actionCreators.resetProviderData()),
-    resetProviderError: () => dispatch(actionCreators.resetProviderError()),
-    resetProviderSuccess: () => dispatch(actionCreators.resetProviderSuccess()),
-    resetLinkError: () => dispatch(actionCreators.resetLinkError()),
-    resetLinkSuccess: () => dispatch(actionCreators.resetLinkSuccess()),
   }
 
   const getTypeError = (error: any) => {
@@ -56,11 +59,10 @@ export const useProviders = () => {
     return null
   }
 
-  useNotificationWithEffect(() => actions.resetProviderError(), providers.error, getTypeError(providers.error))
-  useNotificationWithEffect(() => actions.resetProviderSuccess(), providers.success, 'success')
+  useNotificationWithEffect(() => actions.resetProvidersError(), providers.error, getTypeError(providers.error))
+  useNotificationWithEffect(() => actions.resetProvidersSuccess(), providers.success, 'success')
 
   return {
-    providerLink: get(state, `providers.links.${selectedProvider}`),
     ...state,
     ...actions,
   }

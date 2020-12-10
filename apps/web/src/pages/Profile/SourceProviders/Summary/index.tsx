@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
 import empty_source_providers from 'assets/images/source_providers_module.svg'
 
-import { useProviders } from '../../../../app/redux/providers'
+import { useSourceProviders } from '../../../../redux/source-providers'
 
 import Button, { ButtonType } from '../../../../components/Button'
 import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
@@ -15,9 +16,9 @@ import { ActionsContainer } from './styled'
 
 const SourceProvidersSummary = () => {
   const [loadData, setLoadData] = useState(true)
-  const [tableData, setTableData] = useState([])
+  const [tableData, setTableData] = useState<SdkModels.SourceProvider[]>([])
 
-  const { providers, fetchProviders, fetchProviderLink } = useProviders()
+  const { providers, fetchProviders, fetchProviderLink } = useSourceProviders()
 
   const handleColorsAndIconToProvider = (data: any) => {
     const providerName = data.value.toLowerCase()
@@ -85,7 +86,9 @@ const SourceProvidersSummary = () => {
   }
 
   useEffect(() => {
-    setTableData(providers.data)
+    if (providers.data) {
+      setTableData(providers.data)
+    }
   }, [providers.data])
 
   useEffect(() => {

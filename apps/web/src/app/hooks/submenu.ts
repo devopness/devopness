@@ -8,7 +8,7 @@ import { getColor } from '../../app/helpers/theme'
 
 import { useRoutes } from '../../app/redux/routes'
 import { useUI } from '../../app/redux/ui'
-import { useProviders } from '../../app/redux/providers'
+import { useSourceProviders } from '../../redux/source-providers'
 import { useApplications } from '../../app/redux/applications'
 import { useServices } from '../../redux/services'
 import { useDaemons } from '../../app/redux/daemons'
@@ -57,7 +57,7 @@ export const useSubmenu = () => {
   const [subMenu, setSubMenu] = useState<MenuProps>()
 
   const { routes } = useRoutes()
-  const { providers } = useProviders()
+  const { providers } = useSourceProviders()
   const { openedApplication } = useApplications()
   const {
     openedService,
@@ -82,10 +82,12 @@ export const useSubmenu = () => {
     }
   }
 
-  const handleLinkProvider = (providerName: string): void => {
-    const selectedLinkProvider = providers.links[providerName]
+  const handleLinkProvider = (providerName: SdkModels.SocialAccountProvider): void => {
+    if (providers.links) {
+      const selectedLinkProvider = providers.links[providerName]
 
-    selectedLinkProvider && window.location.replace(selectedLinkProvider)
+      selectedLinkProvider && window.location.replace(selectedLinkProvider)
+    }
   }
 
   const getCurrentSubmenu = (): MenuProps => {
@@ -134,9 +136,27 @@ export const useSubmenu = () => {
             borderColor: getColor('provider'),
             type: SubMenuButtonType.Dropdown,
             list: [
-              { label: 'Bitbucket', icon: 'bitbucket', onClick: () => handleLinkProvider('bitbucket') },
-              { label: 'GitLab', icon: 'gitlab', onClick: () => handleLinkProvider('gitlab') },
-              { label: 'GitHub', icon: 'github', onClick: () => handleLinkProvider('github') }
+              {
+                label: 'Bitbucket',
+                icon: 'bitbucket',
+                onClick: () => {
+                  handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
+                }
+              },
+              {
+                label: 'GitLab',
+                icon: 'gitlab',
+                onClick: () => {
+                  handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
+                }
+              },
+              {
+                label: 'GitHub',
+                icon: 'github',
+                onClick: () => {
+                  handleLinkProvider(SdkModels.SocialAccountProvider.Github)
+                }
+              }
             ]
           }
         ]

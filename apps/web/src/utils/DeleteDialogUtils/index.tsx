@@ -11,7 +11,7 @@ import { useCronJobs } from '../../app/redux/cron-jobs'
 import { useSSHKeys } from '../../app/redux/ssh-keys'
 import { useDaemons } from '../../app/redux/daemons'
 import { useNetwork } from '../../redux/network'
-import { useProviders } from '../../app/redux/providers'
+import { useSourceProviders } from '../../redux/source-providers'
 import { useServices } from '../../redux/services'
 import { useSSL } from '../../app/redux/ssl'
 
@@ -78,8 +78,8 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     deleteProviderById,
     providers,
     openedProvider,
-    resetProviderData,
-  } = useProviders()
+    resetOpenedProviderData,
+  } = useSourceProviders()
   const {
     openedService,
     services,
@@ -208,7 +208,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         break
       case 'provider':
         if (providers.success) {
-          resetProviderData()
+          resetOpenedProviderData()
           fetchProviders()
           navigate(`/profile/source-providers/`)
         }
