@@ -5,7 +5,7 @@ import moment from 'moment'
 
 import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../app/redux/variables'
+import { useVariables } from '../../../../redux/variables'
 
 import ListTable from '../../../../app/components/core/ListTable'
 import Tooltip from '../../../../app/components/core/Tooltip'
