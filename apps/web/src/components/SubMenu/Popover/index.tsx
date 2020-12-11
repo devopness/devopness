@@ -66,7 +66,7 @@ const Popover = (props: PopoverProps) => {
     daemons,
     openedDaemons,
     fetchDaemonsByProjectId,
-    deleteDaemons,
+    deleteDaemon,
     resetDaemonsData,
   } = useDaemons()
   const {
@@ -116,7 +116,7 @@ const Popover = (props: PopoverProps) => {
         deleteSSHKeys(moduleData?.id)
         break
       case 'daemons':
-        deleteDaemons(moduleData?.id)
+        deleteDaemon(moduleData?.id)
         break
       case 'network':
         deleteNetworkRule(moduleData?.id)

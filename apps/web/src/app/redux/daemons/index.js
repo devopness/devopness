@@ -31,14 +31,16 @@ export const useDaemons = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    setDaemons: daemons => dispatch(actionCreators.setDaemons(daemons)),
     addDaemons: data => dispatch(actionCreators.addDaemons({ data, projectId: projectId })),
     fetchDaemonsByProjectId: () => dispatch(actionCreators.fetchDaemonsByProjectId(projectId)),
-    fetchDaemonsById: daemonId => dispatch(actionCreators.fetchDaemonsById(daemonId)),
-    deleteDaemons: daemonsId => dispatch(actionCreators.deleteDaemons(daemonsId)),
-    resetDaemonsError: data => dispatch(actionCreators.resetDaemonsError({ data })),
-    resetDaemonsSuccess: data => dispatch(actionCreators.resetDaemonsSuccess({ data })),
-    resetDaemonsData: data => dispatch(actionCreators.resetDaemonsData({ data })),
+    resetDaemonsError: () => dispatch(actionCreators.resetDaemonsError()),
+    resetDaemonsSuccess: () => dispatch(actionCreators.resetDaemonsSuccess()),
+    resetDaemonsData: () => dispatch(actionCreators.resetDaemonsData()),
+    fetchDaemonById: daemonId => dispatch(actionCreators.fetchDaemonById(daemonId)),
+    deleteDaemon: daemonsId => dispatch(actionCreators.deleteDaemon(daemonsId)),
+    resetOpenedDaemonError: () => dispatch(actionCreators.resetOpenedDaemonError()),
+    resetOpenedDaemonSuccess: () => dispatch(actionCreators.resetOpenedDaemonSuccess()),
+    resetOpenedDaemonData: () => dispatch(actionCreators.resetOpenedDaemonData()),
   }
 
   useNotificationWithEffect(() => actions.resetDaemonsSuccess(), daemons.success, 'success')

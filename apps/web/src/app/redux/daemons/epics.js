@@ -15,16 +15,16 @@ import {
   addDaemonsError,
   fetchDaemonsByProjectIdDone,
   fetchDaemonsByProjectIdError,
-  fetchDaemonsByIdDone,
-  fetchDaemonsByIdError,
-  deleteDaemonsDone,
-  deleteDaemonsError,
+  fetchDaemonByIdDone,
+  fetchDaemonByIdError,
+  deleteDaemonDone,
+  deleteDaemonError,
 
   // Types
   ADD_DAEMONS,
-  DELETE_DAEMONS,
+  DELETE_DAEMON,
   FETCH_DAEMONS_BY_PROJECT_ID,
-  FETCH_DAEMONS_BY_ID
+  FETCH_DAEMON_BY_ID
 } from './constants'
 
 export const fetchDaemonsByProjectId = action$ => action$.pipe(
@@ -37,13 +37,13 @@ export const fetchDaemonsByProjectId = action$ => action$.pipe(
     )),
 )
 
-export const fetchDaemonsById = action$ => action$.pipe(
-  ofType(FETCH_DAEMONS_BY_ID),
+export const fetchDaemonById = action$ => action$.pipe(
+  ofType(FETCH_DAEMON_BY_ID),
   mergeMap(action =>
-    daemons.fetchDaemonsById(
+    daemons.fetchDaemonById(
       action.payload,
-      fetchDaemonsByIdDone,
-      fetchDaemonsByIdError,
+      fetchDaemonByIdDone,
+      fetchDaemonByIdError,
     )),
 )
 
@@ -58,19 +58,19 @@ export const addDaemons = action$ => action$.pipe(
     )),
 )
 
-export const deleteDaemons = action$ => action$.pipe(
-  ofType(DELETE_DAEMONS),
+export const deleteDaemon = action$ => action$.pipe(
+  ofType(DELETE_DAEMON),
   mergeMap(action =>
-    daemons.deleteDaemons(
+    daemons.deleteDaemon(
       action.payload,
-      () => deleteDaemonsDone(action.payload),
-      deleteDaemonsError,
+      () => deleteDaemonDone(action.payload),
+      deleteDaemonError,
     )),
 )
 
 export default combineEpics(
   fetchDaemonsByProjectId,
   addDaemons,
-  deleteDaemons,
-  fetchDaemonsById
+  deleteDaemon,
+  fetchDaemonById
 )

@@ -9,134 +9,180 @@ export const initialState = {
     data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   },
   openedDaemons: {
-    data: null
+    data: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.ADD_DAEMONS:
-    case actions.DELETE_DAEMONS:
-    case actions.FETCH_DAEMONS_BY_PROJECT_ID:
-    case actions.FETCH_DAEMONS_BY_ID:
+    case actions.FETCH_DAEMON_BY_ID:
       return {
-        daemons: {
-          ...state.daemons,
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
           loading: true,
-        },
-        openedDaemons: {
-          ...state.openedDaemons
-        }
-      }
-    case actions.SET_DAEMONS:
-      return {
-        daemons: {
-          ...state.daemons,
-          data: action.payload
-        },
-        openedDaemons: {
-          ...state.openedDaemons
         }
       }
 
-    case actions.ADD_DAEMONS_ERROR:
-    case actions.FETCH_DAEMONS_BY_PROJECT_ID_ERROR:
-    case actions.FETCH_DAEMONS_BY_ID_ERROR:
-    case actions.DELETE_DAEMONS_ERROR:
+    case actions.FETCH_DAEMON_BY_ID_DONE:
       return {
-        daemons: {
-          ...state.daemons,
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_DAEMON_BY_ID_ERROR:
+      return {
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
           error: action.payload,
           loading: false,
-        },
-        openedDaemons: {
-          ...state.openedDaemons
+        }
+      }
+
+    case actions.FETCH_DAEMONS_BY_PROJECT_ID:
+      return {
+        ...state,
+        daemons: {
+          ...state.daemons,
+          loading: true,
         }
       }
 
     case actions.FETCH_DAEMONS_BY_PROJECT_ID_DONE:
       return {
+        ...state,
         daemons: {
           ...state.daemons,
           data: action.payload,
           loading: false,
-        },
-        openedDaemons: {
-          ...state.openedDaemons
         }
       }
 
-    case actions.FETCH_DAEMONS_BY_ID_DONE:
+    case actions.FETCH_DAEMONS_BY_PROJECT_ID_ERROR:
       return {
+        ...state,
         daemons: {
           ...state.daemons,
+          error: action.payload,
           loading: false,
-        },
-        openedDaemons: {
-          data: action.payload,
         }
       }
 
-    case actions.DELETE_DAEMONS_DONE:
+    case actions.ADD_DAEMONS:
       return {
+        ...state,
         daemons: {
           ...state.daemons,
-          loading: false,
-          success: 'Daemon successfully deleted'
-        },
-        openedDaemons: {
-          ...state.openedDaemons
+          loading: true,
         }
       }
 
     case actions.ADD_DAEMONS_DONE:
       return {
+        ...state,
         daemons: {
           ...state.daemons,
-          loading: false,
           success: 'Adding daemon, please wait',
-        },
-        openedDaemons: {
-          ...state.openedDaemons
+          loading: false,
+        }
+      }
+
+    case actions.ADD_DAEMONS_ERROR:
+      return {
+        ...state,
+        daemons: {
+          ...state.daemons,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_DAEMON:
+      return {
+        ...state,
+        daemons: {
+          ...state.daemons,
+          loading: true,
+        }
+      }
+
+    case actions.DELETE_DAEMON_ERROR:
+      return {
+        ...state,
+        daemons: {
+          ...state.daemons,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_DAEMON_DONE:
+      return {
+        ...state,
+        daemons: {
+          ...state.daemons,
+          success: 'Daemon successfully deleted',
+          loading: false,
         }
       }
 
     case actions.RESET_DAEMONS_ERROR:
       return {
+        ...state,
         daemons: {
           ...state.daemons,
           error: null,
-        },
-        openedDaemons: {
-          ...state.openedDaemons
         }
       }
 
     case actions.RESET_DAEMONS_SUCCESS:
       return {
+        ...state,
         daemons: {
           ...state.daemons,
           success: null,
-        },
-        openedDaemons: {
-          ...state.openedDaemons
         }
       }
 
     case actions.RESET_DAEMONS_DATA:
       return {
-        daemons: {
-          data: null,
-          error: null,
-          success: null,
-          loading: true,
-        },
+        ...state,
+        daemons: initialState.daemons
+      }
+
+    case actions.RESET_OPENED_DAEMON_ERROR:
+      return {
+        ...state,
         openedDaemons: {
-          data: null
+          ...state.openedDaemons,
+          error: null,
         }
+      }
+
+    case actions.RESET_OPENED_DAEMON_SUCCESS:
+      return {
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
+          success: null,
+        }
+      }
+
+    case actions.RESET_OPENED_DAEMON_DATA:
+      return {
+        ...state,
+        openedDaemons: initialState.openedDaemons
       }
 
     default:

@@ -17,9 +17,12 @@ import { ActionsContainer, ButtonLink } from './styled'
 
 const DaemonsSummary = () => {
   const [tableData, setTableData] = useState<SdkModels.Daemon[]>([])
-  const [loadData, setLoadData] = useState(true)
 
-  const { daemons, fetchDaemonsByProjectId } = useDaemons()
+  const {
+    daemons,
+    fetchDaemonsByProjectId,
+    resetDaemonsData
+  } = useDaemons()
 
   const setTooltipOfText = (value: any) => (
     <Tooltip
@@ -120,20 +123,22 @@ const DaemonsSummary = () => {
   useEffect(() => {
     if (daemons.data) {
       setTableData(daemons.data)
-      setLoadData(false)
     }
   }, [daemons.data])
 
   useEffect(() => {
     fetchDaemonsByProjectId()
-    setLoadData(true)
+
+    return () => {
+      resetDaemonsData()
+    }
   }, [])
 
   return (
     <ListTable
       columns={columns}
       data={tableData}
-      loading={loadData}
+      loading={daemons.loading}
       color={getColor('daemon')}
       hoverColor={getColor('lightDaemon')}
       skeletonImage={empty_daemons}
