@@ -220,7 +220,7 @@ const SelectCustom = (props: SelectProps) => {
   }
 
   const getOptionLabel = (option: any) => {
-    return option.branch
+    return `${option.branch} ${option.commit}`
   }
 
   const customFilter = createFilter({
