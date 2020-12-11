@@ -30,17 +30,17 @@ export const useDeployments = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    addDeployment: (data, appId) => dispatch(actionCreators.addDeployment({ data, appId: appId })),
     fetchDeploymentsByProjectId: data => dispatch(actionCreators.fetchDeploymentsByProjectId({ data, projectId: openedProject.id })),
-    fetchDeploymentsByAppId: () => dispatch(actionCreators.fetchDeploymentsByAppId({ appId: applicationId })),
-    fetchDeployment: data => dispatch(actionCreators.fetchDeployment(data)),
+    resetProjectDeployments: data => dispatch(actionCreators.resetProjectDeployments(data)),
+    addApplicationDeployment: (data, appId) => dispatch(actionCreators.addApplicationDeployment({ data, appId: appId })),
+
+    fetchDeploymentsByApplicationId: () => dispatch(actionCreators.fetchDeploymentsByApplicationId({ applicationId })),
     resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),
     resetDeploymentsSuccess: data => dispatch(actionCreators.resetDeploymentsSuccess({ data })),
-    updateCreatingDeployment: data => dispatch(actionCreators.updateCreatingDeployment(data)),
-    resetAppDeployments: data => dispatch(actionCreators.resetAppDeployments(data)),
-    resetOpenedDeployment: () => dispatch(actionCreators.resetOpenedDeployment()),
-    resetProjectDeployments: data => dispatch(actionCreators.resetProjectDeployments(data)),
-    selectDeployment: deploymentId => dispatch(actionCreators.selectDeployment(deploymentId)),
+    resetApplicationDeploymentsData: data => dispatch(actionCreators.resetApplicationDeploymentsData(data)),
+
+    fetchDeployment: deployId => dispatch(actionCreators.fetchDeployment({ deployId })),
+    resetOpenedDeploymentData: () => dispatch(actionCreators.resetOpenedDeploymentData()),
     fetchDeploymentStepLog: (deploymentId, deploymentStepOrder) => dispatch(actionCreators.fetchDeploymentStepLog({ deploymentId, deploymentStepOrder })),
   }
 

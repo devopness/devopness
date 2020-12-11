@@ -25,17 +25,14 @@ import {
 } from './styled'
 
 const Summary = () => {
-  const [loadData, setLoadData] = useState(false)
   const [tableData, setTableData] = useState<SdkModels.Deployment[]>([])
 
   const {
-    appDeployments,
-    fetchDeploymentsByAppId,
-    resetDeploymentsSuccess,
-    resetAppDeployments
+    applicationDeployments,
+    fetchDeploymentsByApplicationId,
+    resetApplicationDeploymentsData,
+    resetDeploymentsSuccess
   } = useDeployments()
-
-  const { success, error } = appDeployments
 
   const getStatusColor = (statusName: string) => {
     const statusList = [
@@ -65,7 +62,7 @@ const Summary = () => {
   }
 
   const handleTableData = () => {
-    const deploymentList: SdkModels.Deployment[] = appDeployments.data
+    const deploymentList: SdkModels.Deployment[] = applicationDeployments.data
 
     const orderedDeploymentList = handleSortDeploymentList(deploymentList, 'desc')
 
@@ -84,7 +81,6 @@ const Summary = () => {
     })
 
     setTableData(tableListData)
-    setLoadData(false)
   }
 
   const counterComponent = (data: any) => {
@@ -187,23 +183,26 @@ const Summary = () => {
   ]
 
   useEffect(() => {
-    if (success) {
-      fetchDeploymentsByAppId()
+    if (applicationDeployments.success) {
+      fetchDeploymentsByApplicationId()
       resetDeploymentsSuccess()
     }
-  }, [success, error])
+  }, [
+    applicationDeployments.success,
+    applicationDeployments.error
+  ])
 
   useEffect(() => {
-    if (Array.isArray(appDeployments.data)) {
+    if (Array.isArray(applicationDeployments.data)) {
       handleTableData()
     }
-  }, [appDeployments.data])
+  }, [applicationDeployments.data])
 
   useEffect(() => {
-    fetchDeploymentsByAppId()
-    setLoadData(true)
+    fetchDeploymentsByApplicationId()
+
     return () => {
-      resetAppDeployments()
+      resetApplicationDeploymentsData()
     }
   }, [])
 
@@ -211,7 +210,7 @@ const Summary = () => {
     columns={columns}
     data={tableData}
     buttons
-    loading={appDeployments.loading}
+    loading={applicationDeployments.loading}
     color={getColor('applications')}
     hoverColor={getColor('lightApplications')}
     skeletonImage={empty_applications}

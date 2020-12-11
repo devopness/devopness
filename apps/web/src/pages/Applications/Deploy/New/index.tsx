@@ -31,13 +31,13 @@ const DeployForm = () => {
     resetOpenedApplication
   } = useApplications()
   const {
-    addDeployment,
-    appDeployments,
+    addApplicationDeployment,
+    applicationDeployments,
     resetDeploymentsError,
-    resetAppDeployments
+    resetApplicationDeploymentsData
   } = useDeployments()
 
-  const { error, success } = appDeployments
+  const { error, success } = applicationDeployments
 
   useFormError(error, useFormMethods.setError, resetDeploymentsError, false)
 
@@ -49,7 +49,7 @@ const DeployForm = () => {
         hash: formData.branch?.value.commit?.hash
       }
 
-      addDeployment(createData, openedApplication.id)
+      addApplicationDeployment(createData, openedApplication.id)
     }
     setSubmitting(true)
   }, [openedApplication])
@@ -80,10 +80,10 @@ const DeployForm = () => {
   ]
 
   useEffect(() => {
-    if (success && openedApplication && appDeployments.data?.id) {
+    if (success && openedApplication && applicationDeployments.data) {
       const projectId = openedApplication.project_id
       const applicationId = openedApplication.id
-      const deployId = appDeployments.data?.id
+      const deployId = applicationDeployments.data.id
 
       navigate(`/projects/${projectId}/applications/${applicationId}/deployments/${deployId}/`)
     }
@@ -92,7 +92,7 @@ const DeployForm = () => {
 
   useEffect(() => {
     return () => {
-      resetAppDeployments()
+      resetApplicationDeploymentsData()
       resetOpenedApplication()
     }
   }, [])
