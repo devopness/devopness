@@ -212,12 +212,6 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_PROJECT_DEPLOYMENTS:
-      return {
-        ...state,
-        projectDeployments: initialState.projectDeployments
-      }
-
     case actions.RESET_APPLICATION_DEPLOYMENTS_ERROR:
       return {
         ...state,
@@ -227,7 +221,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_APPLICATION_DEPLOYMENTS_SUCCESS:
+    case actions.RESET_APPLICATION_DEPLOYMENTS_DONE:
       return {
         ...state,
         applicationDeployments: {
@@ -242,10 +236,34 @@ export default (state = initialState, action) => {
         applicationDeployments: initialState.applicationDeployments
       }
 
+    case actions.RESET_OPENED_DEPLOYMENT_ERROR:
+      return {
+        ...state,
+        openedDeployment: {
+          ...state.openedDeployment,
+          error: null,
+        }
+      }
+
+    case actions.RESET_OPENED_DEPLOYMENT_DONE:
+      return {
+        ...state,
+        openedDeployment: {
+          ...state.openedDeployment,
+          success: null,
+        }
+      }
+
     case actions.RESET_OPENED_DEPLOYMENT_DATA:
       return {
         ...state,
         openedDeployment: initialState.openedDeployment
+      }
+
+    case actions.RESET_PROJECT_DEPLOYMENTS:
+      return {
+        ...state,
+        projectDeployments: initialState.projectDeployments
       }
 
     default:

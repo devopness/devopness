@@ -49,7 +49,7 @@ export const useApplicationsHook = () => {
   const updateApp = (data) => {
     const { language, framework } = data.languageAndFramework.value
 
-    if (openedApplication && openedApplication.id) {
+    if (openedApplication && openedApplication.data.id) {
       const newApplicationData = {
         ...openedApplication,
         'name': data?.name,

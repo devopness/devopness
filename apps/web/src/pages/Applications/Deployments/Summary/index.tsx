@@ -31,7 +31,7 @@ const Summary = () => {
     applicationDeployments,
     fetchDeploymentsByApplicationId,
     resetApplicationDeploymentsData,
-    resetDeploymentsSuccess
+    resetApplicationDeploymentsDone
   } = useDeployments()
 
   const getStatusColor = (statusName: string) => {
@@ -185,7 +185,7 @@ const Summary = () => {
   useEffect(() => {
     if (applicationDeployments.success) {
       fetchDeploymentsByApplicationId()
-      resetDeploymentsSuccess()
+      resetApplicationDeploymentsDone()
     }
   }, [
     applicationDeployments.success,
