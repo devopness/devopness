@@ -16,10 +16,13 @@ import { ActionsContainer, ButtonLink } from './styled'
 import { SdkModels } from '@devopness/sdk-js'
 
 const CronJobsSummary = () => {
-  const [loadData, setLoadData] = useState(true)
   const [tableData, setTableData] = useState<SdkModels.CronJob[]>([])
 
-  const { cronJobs, fetchCronJobsByProjectId } = useCronJobs()
+  const {
+    cronJobs,
+    fetchCronJobsByProjectId,
+    resetCronJobData
+  } = useCronJobs()
 
   const setTooltipOfText = (value: any) => (
     <Tooltip
@@ -127,20 +130,21 @@ const CronJobsSummary = () => {
   useEffect(() => {
     if (cronJobs.data) {
       setTableData(cronJobs.data)
-      setLoadData(false)
     }
   }, [cronJobs.data])
 
   useEffect(() => {
     fetchCronJobsByProjectId()
-    setLoadData(true)
+    return () => {
+      resetCronJobData()
+    }
   }, [])
 
   return (
     <ListTable
       columns={columns}
       data={tableData}
-      loading={loadData}
+      loading={cronJobs.loading}
       color={getColor('cronJob')}
       hoverColor={getColor('lightCronJob')}
       skeletonImage={empty_cron_jobs}

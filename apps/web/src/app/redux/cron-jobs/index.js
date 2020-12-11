@@ -16,6 +16,7 @@ export {
 // Setup redux hook
 export const useCronJobs = () => {
   const state = useSelector(state => state.cronJobs) // select duck from store
+
   const getParameter = (entryPoint) => {
     const href = window.location.href
     const matchId = href.match(`${entryPoint}`)
@@ -26,21 +27,21 @@ export const useCronJobs = () => {
 
   const projectId = getParameter('/projects/[0-9]+')
 
-  const { cronJobs } = state
-
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    setCronJobs: data => dispatch(actionCreators.setCronJobs(data)),
-    addCronJobs: data => dispatch(actionCreators.addCronJobs({ data, projectId: projectId })),
-    fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({ projectId: projectId })),
+    addCronJobs: data => dispatch(actionCreators.addCronJobs({ data, projectId })),
+    fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({ projectId })),
     fetchCronJobsById: cronJobId => dispatch(actionCreators.fetchCronJobsById({ cronJobId })),
-    deleteCronJobs: keyId => dispatch(actionCreators.deleteCronJobs({ keyId, projectId: projectId })),
-    resetCronJobsError: data => dispatch(actionCreators.resetCronJobsError({ data })),
-    resetCronJobsSuccess: data => dispatch(actionCreators.resetCronJobsSuccess({ data })),
+    deleteCronJobs: keyId => dispatch(actionCreators.deleteCronJobs({ keyId, projectId })),
     resetCronJobData: () => dispatch(actionCreators.resetCronJobData()),
+    resetCronJobsError: () => dispatch(actionCreators.resetCronJobsError()),
+    resetCronJobsSuccess: () => dispatch(actionCreators.resetCronJobsSuccess()),
+    resetOpenedCronJobData: () => dispatch(actionCreators.resetOpenedCronJobData()),
+    resetOpenedCronJobsError: () => dispatch(actionCreators.resetOpenedCronJobsError()),
+    resetOpenedCronJobsSuccess: () => dispatch(actionCreators.resetOpenedCronJobsSuccess()),
   }
 
-  useNotificationWithEffect(() => actions.resetCronJobsSuccess(), cronJobs.success, 'success')
+  useNotificationWithEffect(() => actions.resetCronJobsSuccess(), state.cronJobs.success, 'success')
 
   return {
     ...state,
