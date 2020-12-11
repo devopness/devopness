@@ -30,9 +30,9 @@ const ServerSummary = () => {
   const detailNavigation = (id) => {
     const server = tableData.find(server => (server.id === id))
     if (['completed', 'failed'].includes(server?.status)) {
-      navigate(`/projects/${openedProject.id}/servers/${id}/`)
+      navigate(`/projects/${openedProject.data?.id}/servers/${id}/`)
     } else {
-      navigate(`/projects/${openedProject.id}/servers/${id}/setup/`)
+      navigate(`/projects/${openedProject.data?.id}/servers/${id}/setup/`)
     }
   }
 

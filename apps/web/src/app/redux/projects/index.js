@@ -2,19 +2,7 @@ import { useSelector, useDispatch } from 'react-redux'
 
 import { useNotificationWithEffect } from 'app/hooks/notification'
 
-import {
-  changeCurrentProject,
-  fetchProjectsList,
-  fetchProject,
-  setProjectError,
-  setProjectListErrors,
-  addProject,
-  updateProject,
-  setRequestSuccess,
-  resetCurrentProject,
-  resetProjects,
-  resetProjectsError
-} from './constants'
+import * as actionCreator from './constants'
 
 // Make easy to import all important ducks information
 import reducer, { initialState } from './reducer'
@@ -28,31 +16,40 @@ export {
 
 // Setup redux hook
 export const useProjects = () => {
-  const state = useSelector(state => state.projects) // select duck from store
-  const { errors: { fetchProjectsList: fetchProjectsListerrors } } = state
+  const state = useSelector(state => state.projects)
+  const { projects } = state
 
   const dispatch = useDispatch()
-  const actions = { // set actions with dispatch
-    changeCurrentProject: data => dispatch(changeCurrentProject(data)),
-    resetCurrentProject: data => dispatch(resetCurrentProject(data)),
-    fetchProjectsList: data => dispatch(fetchProjectsList(data)),
+
+  const actions = {
+    fetchProjects: data => dispatch(actionCreator.fetchProjects(data)),
+    fetchProject: data => dispatch(actionCreator.fetchProject(data)),
     addProject: data => {
-      dispatch(addProject(data))
-      dispatch(fetchProjectsList(data))
+      dispatch(actionCreator.addProject(data))
+      dispatch(actionCreator.fetchProjects(data))
     },
     updateProject: data => {
-      dispatch(updateProject(data))
-      dispatch(fetchProjectsList(data))
+      dispatch(actionCreator.updateProject(data))
+      dispatch(actionCreator.fetchProjects(data))
     },
-    fetchProject: data => dispatch(fetchProject(data)),
-    setRequestSuccess: data => dispatch(setRequestSuccess(data)),
-    setProjectError: data => dispatch(setProjectError(data)),
-    setProjectListErrors: data => dispatch(setProjectListErrors(data)),
-    resetProjects: () => dispatch(resetProjects()),
-    resetProjectsError: () => dispatch(resetProjectsError())
+    changeCurrentProject: data => dispatch(actionCreator.changeCurrentProject(data)),
+    resetProjects: () => dispatch(actionCreator.resetProjects()),
+    resetProjectsDone: () => dispatch(actionCreator.resetProjectsDone()),
+    resetProjectsError: () => dispatch(actionCreator.resetProjectsError()),
+    resetOpenedProject: () => dispatch(actionCreator.resetOpenedProject()),
+    resetOpenedProjectDone: () => dispatch(actionCreator.resetOpenedProjectDone()),
+    resetOpenedProjectError: () => dispatch(actionCreator.resetOpenedProjectError()),
+
   }
 
-  useNotificationWithEffect(() => actions.setProjectListErrors(null), fetchProjectsListerrors)
+  const getTypeError = (error) => {
+    if (error && error.status === 403) {
+      return 'Forbidden'
+    }
+    return null
+  }
+
+  useNotificationWithEffect(() => actions.resetProjectsError(), projects.error, getTypeError(projects.error))
 
   return {
     ...state,

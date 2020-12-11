@@ -22,22 +22,18 @@ import {
 } from './styled'
 
 const EditProjects = () => {
-  const { notifySuccess } = useNotifications()
   const [changed, setChanged] = useState<boolean>(false)
-  const [submitting, setSubmitting] = useState<boolean>(false)
 
   const {
-    changeCurrentProject,
     openedProject,
     fetchProject,
-    setRequestSuccess,
-    setProjectError,
     updateProject,
-    successResponse,
-    errors: { newProject },
+    changeCurrentProject,
+    resetOpenedProjectError,
+    resetOpenedProjectDone
   } = useProjects()
 
-  const resetProjectError = () => setProjectError(null)
+  const { notifySuccess } = useNotifications()
 
   const {
     register,
@@ -47,37 +43,40 @@ const EditProjects = () => {
     setError,
   } = useForm()
 
-  useFormError(newProject, setError, resetProjectError)
+  useFormError(openedProject.error, setError, resetOpenedProjectError)
 
   const onSubmit = (newData: Record<string, any>) => {
-    changeCurrentProject({ ...newData, logo_image: null, logo_url: null })
+    changeCurrentProject({ ...newData })
 
-    updateProject({ ...openedProject, ...newData })
-    setSubmitting(true)
+    updateProject({ ...openedProject.data, ...newData })
   }
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/`)
+    navigate(`/projects/${openedProject.data?.id}/`)
   }
 
   useEffect(() => {
-    if (successResponse) {
+    if (openedProject.success) {
       notifySuccess('Name edited with sucess!')
-      setRequestSuccess(null)
-      fetchProject(openedProject.id)
+      resetOpenedProjectDone()
+      fetchProject(openedProject.data?.id)
       setChanged(false)
     }
-    setSubmitting(false)
-  }, [successResponse])
+
+  }, [openedProject.success])
 
   useEffect(() => {
-    setValue('name', openedProject.name)
-  }, [openedProject])
+    if (openedProject.data) {
+      setValue('name', openedProject.data.name)
+    }
+  }, [openedProject.data])
 
   useEffect(() => {
     return () => {
-      openedProject && openedProject.id && fetchProject(openedProject.id)
+      if (openedProject.data?.id) {
+        fetchProject(openedProject.data.id)
+      }
     }
   }, [])
 
@@ -86,7 +85,7 @@ const EditProjects = () => {
       <Container noTopMargin>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Text
-            title={`Edit project : ${openedProject.name || ''}`}
+            title={`Edit project : ${openedProject.data?.name || ''}`}
             subTitle={`
               The project name is a important label but don’t have any
               direct effect in their modules and access if you change it.
@@ -100,10 +99,10 @@ const EditProjects = () => {
             type='text'
             placeholder='Your project'
             error={errors?.name}
-            defaultValue={openedProject.name}
+            defaultValue={openedProject.data?.name}
             inputref={register({ required: true })}
             onChange={(event: any) => {
-              setChanged(event.target.value !== openedProject.name)
+              setChanged(event.target.value !== openedProject.data?.name)
               return event
             }}
           />
@@ -112,7 +111,7 @@ const EditProjects = () => {
             <CancelButton>
               <Button
                 type='button'
-                disabled={submitting}
+                disabled={openedProject.loading}
                 buttonType='outlinedSecondary'
                 onClick={(event) => onCancel(event)}
               >
@@ -123,7 +122,7 @@ const EditProjects = () => {
               <Button
                 type='submit'
                 disabled={!changed}
-                loading={submitting}
+                loading={openedProject.loading}
               >
                 SAVE
               </Button>

@@ -75,7 +75,7 @@ const ServerForm = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/servers/`)
+    navigate(`/projects/${openedProject.data?.id}/servers/`)
   }
 
   const steppers = React.useMemo(() => [
@@ -118,8 +118,8 @@ const ServerForm = () => {
     setSubmitting(false)
 
     if (success && openedServer.data?.id) {
-      fetchProject(openedProject.id)
-      navigate(`/projects/${openedProject.id}/servers/${openedServer.data?.id}/setup/`)
+      fetchProject(openedProject.data?.id)
+      navigate(`/projects/${openedProject.data?.id}/servers/${openedServer.data?.id}/setup/`)
     }
   }, [error, success])
 

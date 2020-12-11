@@ -175,35 +175,35 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         if (environments.success) {
           resetEnvironmentData()
           fetchEnvironmentsByProjectId()
-          navigate(`/projects/${openedProject?.id}/environments/`)
+          navigate(`/projects/${openedProject.data?.id}/environments/`)
         }
         break
       case 'cronjobs':
         if (cronJobs.success) {
           resetCronJobData()
           fetchCronJobsByProjectId()
-          navigate(`/projects/${openedProject?.id}/cronjobs/`)
+          navigate(`/projects/${openedProject.data?.id}/cronjobs/`)
         }
         break
       case 'sshkeys':
         if (sshKeys.success) {
           resetSSHKeysData()
           fetchSSHKeysByProjectId()
-          navigate(`/projects/${openedProject?.id}/ssh-keys/`)
+          navigate(`/projects/${openedProject.data?.id}/ssh-keys/`)
         }
         break
       case 'daemons':
         if (daemons.success) {
           resetDaemonsData()
           fetchDaemonsByProjectId()
-          navigate(`/projects/${openedProject?.id}/daemons/`)
+          navigate(`/projects/${openedProject.data?.id}/daemons/`)
         }
         break
       case 'network':
         if (network.success) {
           resetNetworkData()
           fetchNetworkRulesByProjectId()
-          navigate(`/projects/${openedProject?.id}/network/`)
+          navigate(`/projects/${openedProject.data?.id}/network/`)
         }
         break
       case 'provider':
@@ -217,19 +217,19 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         if (applications.success) {
           resetOpenedApplication()
           fetchApplications()
-          navigate(`/projects/${openedProject?.id}/applications/`)
+          navigate(`/projects/${openedProject.data?.id}/applications/`)
         }
         break
       case 'services':
         if (services.success) {
           resetServicesData()
-          navigate(`/projects/${openedProject?.id}/services/`)
+          navigate(`/projects/${openedProject.data?.id}/services/`)
         }
         break
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/ssl/`)
+          navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/ssl/`)
         }
         break
     }

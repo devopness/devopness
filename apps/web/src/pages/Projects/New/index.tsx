@@ -30,7 +30,7 @@ const ProjectForm = () => {
     addProject,
     openedProject,
     projects,
-    fetchProjectsList,
+    fetchProjects,
     resetProjects,
     resetProjectsError
   } = useProjects()
@@ -61,7 +61,7 @@ const ProjectForm = () => {
 
       if (latestProjectListUpdate.length > 0) {
         resetProjects()
-        fetchProjectsList()
+        fetchProjects()
         navigate('/projects/')
       } else if (openedProject.data?.id) {
         navigate(`/projects/${openedProject.data.id}/`)

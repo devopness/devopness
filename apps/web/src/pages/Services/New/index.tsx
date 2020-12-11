@@ -82,7 +82,7 @@ const ServiceForm = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/services/`)
+    navigate(`/projects/${openedProject.data?.id}/services/`)
   }
 
   const steppers = [
@@ -111,7 +111,7 @@ const ServiceForm = () => {
 
     if (services.success) {
       notifySuccess(services.success)
-      navigate(`/projects/${openedProject.id}/services/`)
+      navigate(`/projects/${openedProject.data?.id}/services/`)
     }
   }, [services.error, services.success])
 

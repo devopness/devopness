@@ -108,7 +108,7 @@ const EditAppDeploymentForm = (props) => {
 
   const onCancel = (event) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
+    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.id}/`)
   }
 
   useEffect(() => {
@@ -140,7 +140,7 @@ const EditAppDeploymentForm = (props) => {
     if (isUpdatingApp && !applications.loading && applications.success) {
       setIsUpdatingApp(false)
 
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.id}/`)
+      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.id}/`)
     }
   }, [isUpdatingApp, applications])
 

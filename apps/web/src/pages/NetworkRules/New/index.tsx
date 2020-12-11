@@ -106,7 +106,7 @@ const NetworkRulesForm = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/network/`)
+    navigate(`/projects/${openedProject.data?.id}/network/`)
   }
 
   useFormError(network.error, useFormMethods.setError, resetNetworkRulesError)
@@ -115,7 +115,7 @@ const NetworkRulesForm = () => {
     setSubmitting(false)
 
     if (network.success) {
-      navigate(`/projects/${openedProject.id}/network/`)
+      navigate(`/projects/${openedProject.data?.id}/network/`)
     }
   }, [network.error, network.success])
 

@@ -22,7 +22,7 @@ export const useLoading = () => {
         projects.loading.project ||
         projects.loading.projectsList ||
         projects.loading.projectApplication ||
-        (projects.openedProject.id && projects.loading.projectApplication) ||
+        (projects.openedProject.data?.id && projects.loading.projectApplication) ||
         servers.servers.loading ||
         daemons.loading ||
         environments.environments.loading

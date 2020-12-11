@@ -18,7 +18,7 @@ const breadCrumbs = () => {
   const [pathList, setPathList] = useState([])
 
   const { location } = useLocation()
-  const { openedProject, imageCache } = useProjects()
+  const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
   const { openedServer, servers } = useServers()
   const { openedApplication } = useApplications()
@@ -30,14 +30,12 @@ const breadCrumbs = () => {
   const { openedProvider } = useSourceProviders()
   const { openedService } = useServices()
 
-  const checkImageCache = (project) => (imageCache.name === project.name) ? imageCache.logo_image : project.logo_url
-
   useEffect(() => {
     const debouncer = setTimeout(() => {
       const breadCrumbsList = []
 
       const moduleData = {
-        project: openedProject,
+        project: openedProject.data,
         deployment: openedDeployment.data,
         environment: openedEnvironment.data,
         cronjob: openedCronJob.data,
@@ -100,7 +98,7 @@ const breadCrumbs = () => {
           if (project.id && project.name && location.pathname.match('projects/[0-9]+/')) {
             breadCrumbsList.push({
               label: project.name,
-              imagePath: checkImageCache(project),
+              imagePath: project.logo_url,
               link: `/projects/${project.id}/`,
             })
 
@@ -398,7 +396,7 @@ const breadCrumbs = () => {
     }
   }, [
     location.pathname,
-    openedProject?.name,
+    openedProject?.data,
     openedApplication.data,
     applicationDeployments.data,
     openedDeployment?.data,

@@ -78,17 +78,19 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   </Tooltip>)
 
   const handleProjectEnvironments = useCallback(() => {
-    const selectEnvironment: EnvironmentProps[] = openedProject.environments
-      .map((environment: SdkModels.Environment) => {
-        return {
-          label: environment.name,
-          value: environment.id,
-          servers: []
-        }
-      })
+    if (openedProject.data) {
+      const selectEnvironment: EnvironmentProps[] = openedProject.data.environments
+        .map((environment: SdkModels.Environment) => {
+          return {
+            label: environment.name,
+            value: environment.id,
+            servers: []
+          }
+        })
 
-    setSelectEnvironments(selectEnvironment)
-  }, [openedProject.environments])
+      setSelectEnvironments(selectEnvironment)
+    }
+  }, [openedProject.data])
 
   const handleEnvironmentSelected = useCallback((environmentSelected: EnvironmentProps): void => {
     setEnvironment(environmentSelected)
@@ -186,10 +188,10 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   }, [watchSelectEnvironment])
 
   useEffect(() => {
-    if (openedProject?.environments) {
+    if (openedProject.data) {
       handleProjectEnvironments()
     }
-  }, [openedProject?.environments])
+  }, [openedProject.data])
 
   useEffect(() => {
     if (environments.data && environment) {

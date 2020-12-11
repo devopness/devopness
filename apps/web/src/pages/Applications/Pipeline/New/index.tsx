@@ -80,7 +80,7 @@ const NewPipeline = () => {
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/pipeline/`)
+    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/pipeline/`)
   }
 
   const handleNewStepByTriggerEvent = (triggerEvent: string): void => {
@@ -96,7 +96,7 @@ const NewPipeline = () => {
 
   useEffect(() => {
     if (success) {
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/pipeline/`)
+      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/pipeline/`)
     }
     setSubmitting(false)
   }, [error, success])

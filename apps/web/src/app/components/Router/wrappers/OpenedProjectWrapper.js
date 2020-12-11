@@ -15,8 +15,7 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
   const {
     fetchProject,
     openedProject,
-    resetCurrentProject,
-    success
+    resetOpenedProject
   } = useProjects()
   const {
     fetchDeploymentsByProjectId,
@@ -44,8 +43,8 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
   }, [openedProject.loading])
 
   useEffect(() => {
-    if (parseInt(params?.projectId) !== openedProject?.id) {
-      resetCurrentProject()
+    if (parseInt(params?.projectId) !== openedProject.data?.id) {
+      resetOpenedProject()
       resetProjectDeployments()
     }
 
@@ -60,7 +59,7 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
 
   useEffect(() => {
     const debouncer = setTimeout(() => {
-      if (success.project) {
+      if (openedProject.data) {
         handleLoadProjectData()
       }
     }, 500)
@@ -68,7 +67,7 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
     return () => {
       clearTimeout(debouncer)
     }
-  }, [success.project])
+  }, [openedProject.data])
 
   useEffect(() => {
     resetProjectDeployments()

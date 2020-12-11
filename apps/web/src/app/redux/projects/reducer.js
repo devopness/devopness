@@ -4,81 +4,58 @@
  */
 import * as actions from './constants'
 
-import pick from 'lodash/pick'
-
 export const initialState = {
   projects: {
     data: null,
-    loading: false,
     success: null,
-    error: null
+    error: null,
+    loading: false,
   },
   openedProject: {
-    name: null,
-    logo_url: null,
-    logo_image: null,
-    type: 'php-laravel',
-    isNameValid: false,
     data: null,
     success: null,
     error: null,
     loading: false
   },
-  imageCache: {
-    name: null,
-    logo_image: null,
-  },
-  selectedProject: null,
-  projectsList: null,
-  loading: {
-    projectsList: true,
-    projectApplication: false,
-    project: false,
-  },
-  success: {
-    project: false,
-  },
-  errors: {
-    newProject: null,
-    fetchProjectList: null,
-  },
-  successResponse: null,
 }
 
-const parseProjectIdfromURL = () => {
-  const locationList = window.location.href.split('/')
-  const projectsIndex = locationList.indexOf('projects')
-  return locationList[projectsIndex + 1]
-}
+const getParameter = (entryPoint) => {
+  const href = window.location.href
+  const matchId = href.match(`${entryPoint}`)
+  const splitedMatch = matchId ? matchId[0].split('/') : []
 
-const updateProject = (projectUpdated, projects) => {
-  const newProjectList = projects.map(project => (project.id !== projectUpdated.id))
-
-  return [...newProjectList, projectUpdated]
-}
-
-const checkImageUpload = (payload, openedProject) => {
-  const newImageUploaded = payload && payload.logo_image
-  return newImageUploaded
-    ? {
-      name: openedProject.name,
-      logo_image: payload.logo_image
-    }
-    : initialState.imageCache
+  const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
+  return parameter
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.FETCH_PROJECTS_LIST:
+    case actions.FETCH_PROJECTS:
       return {
         ...state,
-        loading: {
-          ...state.loading,
-          projectsList: true
-        },
         projects: {
           ...state.projects,
           loading: true
+        }
+      }
+
+    case actions.FETCH_PROJECTS_DONE:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          data: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_PROJECTS_ERROR:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: false,
+          error: action.payload
         }
       }
 
@@ -88,14 +65,6 @@ export default (state = initialState, action) => {
         openedProject: {
           ...state.openedProject,
           loading: true
-        },
-        loading: {
-          ...state.loading,
-          project: true
-        },
-        success: {
-          ...state.success,
-          project: false,
         }
       }
 
@@ -106,77 +75,25 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           error: action.payload,
           loading: false
-        },
-        loading: {
-          ...state.loading,
-          project: false,
         }
       }
 
     case actions.FETCH_PROJECT_DONE:
-      const projectId = parseProjectIdfromURL()
+      const projectId = getParameter('/projects/[0-9]+')
       if (action?.payload?.id === parseInt(projectId)) {
         return {
           ...state,
           openedProject: {
-            ...action.payload,
+            ...state.openedProject,
             data: action.payload,
             loading: false
-          },
-          imageCache: checkImageUpload(action.payload, state.openedProject),
-          loading: {
-            ...state.loading,
-            project: false,
-          },
-          success: {
-            ...state.success,
-            project: true,
-          },
+          }
         }
-      }
-      return {
-        ...state,
-        success: {
-          ...state.success,
-          project: false
-        },
-      }
-
-    case actions.FETCH_PROJECTS_LIST_DONE:
-      return {
-        ...state,
-        projectsList: action.payload,
-        // TODO put loader
-        loading: {
-          ...state.loading,
-          projectsList: false
-        },
-        projects: {
-          ...state.projects,
-          data: action.payload,
-          loading: false,
-        }
-      }
-
-    case actions.FETCH_PROJECTS_LIST_ERROR:
-      return {
-        ...state,
-        errors: {
-          newProject: action.payload,
-        },
-        loading: {
-          ...state.loading,
-          projectsList: false,
-        },
-        projects: {
-          ...state.projects,
-          loading: false,
-          error: action.payload
-        }
+      } else {
+        return state
       }
 
     case actions.ADD_PROJECT:
-    case actions.UPDATE_PROJECT:
       return {
         ...state,
         projects: {
@@ -190,49 +107,18 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          ...action.payload,
           data: action.payload,
-          isNameValid: true
-        },
-        projectsList: {
-          ...state.projectsList
         },
         projects: {
           ...state.projects,
           loading: false,
           success: 'Project succefully created'
-        },
-        successResponse: 'Project succefully created'
-      }
-
-    case actions.UPDATE_PROJECT_DONE:
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          ...action.payload,
-          isNameValid: true
-        },
-        projectsList: updateProject(action.payload, state.projectsList),
-        projects: {
-          ...state.projects,
-          data: updateProject(action.payload, state.projectsList),
-          loading: false,
-        },
-        successResponse: 'Project succefully updated'
+        }
       }
 
     case actions.ADD_PROJECT_ERROR:
-    case actions.UPDATE_PROJECT_ERROR:
       return {
         ...state,
-        errors: {
-          newProject: action.payload,
-        },
-        loading: {
-          ...state.loading,
-          projectsList: false,
-        },
         projects: {
           ...state.projects,
           loading: false,
@@ -240,12 +126,60 @@ export default (state = initialState, action) => {
         },
       }
 
+    case actions.UPDATE_PROJECT:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: true
+        },
+      }
+
+    case actions.UPDATE_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          success: 'Project succefully updated',
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_PROJECT_ERROR:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.CHANGE_OPENED_PROJECT_DATA:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          data: {
+            ...state.openedProject.data,
+            ...action.payload
+          }
+        }
+      }
+
+    case actions.RESET_PROJECTS_DONE:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: false,
+          success: null
+        },
+      }
+
     case actions.RESET_PROJECTS_ERROR:
       return {
         ...state,
-        errors: {
-          newProject: null,
-        },
         projects: {
           ...state.projects,
           loading: false,
@@ -253,45 +187,37 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.SET_SUCCESS:
+    case actions.RESET_PROJECTS_DATA:
       return {
         ...state,
-        successResponse: action.payload,
+        projects: initialState.projects,
       }
 
-    case actions.SET_PROJECT_ERRORS:
-      return {
-        ...state,
-        errors: {
-          ...state.errors,
-          newProject: action.payload,
-        },
-      }
-
-    case actions.SET_PROJECT_LIST_ERRORS:
-      return {
-        ...state,
-        fetchProjectList: action.payload,
-      }
-
-    case actions.CHANGE_CURRENT_PROJECT:
+    case actions.RESET_OPENED_PROJECT_DONE:
       return {
         ...state,
         openedProject: {
           ...state.openedProject,
-          ...pick(action.payload, ['name', 'logo_url', 'logo_image']),
+          loading: false,
+          success: null
         },
-        imageCache: checkImageUpload(action.payload, state.openedProject),
       }
 
-    case actions.RESET_CURRENT_PROJECT:
+    case actions.RESET_OPENED_PROJECT_ERROR:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: false,
+          error: null
+        },
+      }
+
+    case actions.RESET_OPENED_PROJECT_DATA:
       return {
         ...state,
         openedProject: initialState.openedProject,
       }
-
-    case actions.RESET_PROJECTS:
-      return initialState
 
     default:
       return state

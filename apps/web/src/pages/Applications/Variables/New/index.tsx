@@ -54,13 +54,13 @@ const NewVariable = () => {
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/variables/`)
+    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
   }
 
   useEffect(() => {
     if (success) {
       fetchApplicationVariables()
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data?.id}/variables/`)
+      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
     }
 
     setSubmitting(false)

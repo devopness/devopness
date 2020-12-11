@@ -42,7 +42,7 @@ const PrivatePage = ({
 
   const getInitialResources = () => {
     profile.fetchProfile()
-    projects.fetchProjectsList()
+    projects.fetchProjects()
   }
 
   const startPolling = () => {
