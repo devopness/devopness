@@ -17,7 +17,7 @@ import { Text, Label, SelectCustom, Illustration } from '../../../../components/
 import { Img } from './styled'
 
 interface BranchStepProps {
-  openedApplication: Record<string, any>;
+  openedApplication: SdkModels.Application;
 }
 
 interface OptionsProps {
@@ -39,7 +39,7 @@ const BranchStep = (props: BranchStepProps) => {
   const { control, errors, setValue } = useFormContext()
 
   const handleFetchRepository = useCallback(() => {
-    const application: SdkModels.Application = { ...props.openedApplication.data }
+    const application: SdkModels.Application = props.openedApplication
 
     if (application?.source_provider && application?.repository_owner && application?.repository_name) {
       fetchRepository({

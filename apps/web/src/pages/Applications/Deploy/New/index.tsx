@@ -65,7 +65,7 @@ const DeployForm = () => {
       label: 'Branch',
       component: <BranchStep
         key='branch_step'
-        openedApplication={openedApplication}
+        openedApplication={openedApplication.data}
       />,
       fieldsRequired: ['branch']
     },
@@ -73,7 +73,7 @@ const DeployForm = () => {
       label: 'Deploy',
       component: <Deploytep
         key='deploy_step'
-        openedApplication={openedApplication}
+        openedApplication={openedApplication.data}
       />,
       fieldsRequired: []
     },
