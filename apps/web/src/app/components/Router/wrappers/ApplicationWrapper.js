@@ -16,21 +16,21 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   const params = useParams()
 
-  const { fetchDeploymentsByAppId, appDeployments, resetAppDeployments } = useDeployments()
+  const { fetchDeploymentsByApplicationId, applicationDeployments, resetApplicationDeploymentsData } = useDeployments()
 
   const { applicationId } = params
 
   useEffect(() => {
     if (
       applicationId &&
-      appDeployments?.data &&
-      appDeployments.data[0] &&
-      appDeployments.data[0].application_id &&
-      (parseInt(applicationId) !== appDeployments.data[0].application_id)
+      applicationDeployments?.data &&
+      applicationDeployments.data[0] &&
+      applicationDeployments.data[0].application_id &&
+      (parseInt(applicationId) !== applicationDeployments.data[0].application_id)
     ) {
-      resetAppDeployments()
+      resetApplicationDeploymentsData()
     }
-  }, [appDeployments, applicationId])
+  }, [applicationDeployments, applicationId])
 
   const Components = components
 
@@ -48,7 +48,7 @@ const ApplicationsWrapper = ({ children, components }) => {
 
   useEffect(() => {
     if (openedApplication && openedApplication.id) {
-      fetchDeploymentsByAppId()
+      fetchDeploymentsByApplicationId()
     }
   }, [openedApplication && openedApplication.id])
 

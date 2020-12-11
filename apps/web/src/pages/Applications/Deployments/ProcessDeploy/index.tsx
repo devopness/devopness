@@ -40,7 +40,7 @@ const ProcessDeploy = (): JSX.Element => {
     openedDeployment,
     fetchDeploymentStepLog,
     stepLogger,
-    resetOpenedDeployment
+    resetOpenedDeploymentData
   } = useDeployments()
   const {
     startPollingOpenedAction,
@@ -212,8 +212,8 @@ const ProcessDeploy = (): JSX.Element => {
       if (Array.isArray(server.steps) && deploymentId) {
         const steps = server.steps
           .map(step => ({
-            deploymentId,
-            ...step
+            ...step,
+            deploymentId
           }))
 
         setTableData(steps)
@@ -244,7 +244,7 @@ const ProcessDeploy = (): JSX.Element => {
     return () => {
       stopPollingOpenedAction()
       resetOpenedAction()
-      resetOpenedDeployment()
+      resetOpenedDeploymentData()
     }
   }, [])
 

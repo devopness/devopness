@@ -22,7 +22,7 @@ const breadCrumbs = () => {
   const { openedEnvironment } = useEnvironments()
   const { openedServer, servers } = useServers()
   const { openedApplication } = useApplications()
-  const { openedDeployment, appDeployments } = useDeployments()
+  const { openedDeployment, applicationDeployments } = useDeployments()
   const { openedCronJob } = useCronJobs()
   const { openedSSHKey } = useSSHKeys()
   const { openedDaemons } = useDaemons()
@@ -400,7 +400,7 @@ const breadCrumbs = () => {
     location.pathname,
     openedProject?.name,
     openedApplication.data,
-    appDeployments?.data,
+    applicationDeployments.data,
     openedDeployment?.data,
     openedEnvironment?.data,
     openedCronJob?.data,

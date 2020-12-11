@@ -27,25 +27,22 @@ export const ADD_DEPLOYMENTS = `${duckNamePrefix}/ADD_DEPLOYMENTS`
 export const ADD_DEPLOYMENTS_DONE = `${duckNamePrefix}/ADD_DEPLOYMENTS_DONE`
 export const ADD_DEPLOYMENTS_ERROR = `${duckNamePrefix}/ADD_DEPLOYMENTS_ERROR`
 
-export const RESET_APP_DEPLOYMENTS = `${duckNamePrefix}/RESET_APP_DEPLOYMENTS`
 export const RESET_PROJECT_DEPLOYMENTS = `${duckNamePrefix}/RESET_PROJECT_DEPLOYMENTS`
-export const RESET_OPENED_DEPLOYMENT = `${duckNamePrefix}/RESET_OPENED_DEPLOYMENT`
 
-export const SELECT_DEPLOYMENT = `${duckNamePrefix}/SELECT_SELECT_DEPLOYMENT`
+export const RESET_APPLICATION_DEPLOYMENTS_DATA = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_DATA`
+export const RESET_APPLICATION_DEPLOYMENTS_ERROR = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_ERROR`
+export const RESET_APPLICATION_DEPLOYMENTS_SUCCESS = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_SUCCESS`
 
-export const UPDATE_CREATING_DEPLOYMENT = `${duckNamePrefix}/UPDATE_CREATING_DEPLOYMENT`
-
-export const RESET_DEPLOYMENTS_ERROR = `${duckNamePrefix}/RESET_DEPLOYMENTS_ERROR`
-export const RESET_DEPLOYMENTS_SUCCESS = `${duckNamePrefix}/RESET_DEPLOYMENTS_SUCCESS`
+export const RESET_OPENED_DEPLOYMENT_DATA = `${duckNamePrefix}/RESET_OPENED_DEPLOYMENT_DATA`
 
 // Redux Actions (format: { type, payload })
 export const fetchDeploymentsByProjectId = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID)
 export const fetchDeploymentsByProjectIdDone = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE)
 export const fetchDeploymentsByProjectIdError = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR)
 
-export const fetchDeploymentsByAppId = createAction(FETCH_DEPLOYMENTS_BY_APP_ID)
-export const fetchDeploymentsByAppIdDone = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_DONE)
-export const fetchDeploymentsByAppIdError = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_ERROR)
+export const fetchDeploymentsByApplicationId = createAction(FETCH_DEPLOYMENTS_BY_APP_ID)
+export const fetchDeploymentsByApplicationIdDone = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_DONE)
+export const fetchDeploymentsByApplicationIdError = createAction(FETCH_DEPLOYMENTS_BY_APP_ID_ERROR)
 
 export const fetchDeployment = createAction(FETCH_DEPLOYMENT)
 export const fetchDeploymentDone = createAction(FETCH_DEPLOYMENT_DONE)
@@ -55,17 +52,13 @@ export const fetchDeploymentStepLog = createAction(FETCH_DEPLOYMENT_STEP_LOG)
 export const fetchDeploymentStepLogDone = createAction(FETCH_DEPLOYMENT_STEP_LOG_DONE)
 export const fetchDeploymentStepLogError = createAction(FETCH_DEPLOYMENT_STEP_LOG_ERROR)
 
-export const addDeployment = createAction(ADD_DEPLOYMENTS)
-export const addDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
-export const addDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
+export const addApplicationDeployment = createAction(ADD_DEPLOYMENTS)
+export const addApplicationDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
+export const addApplicationDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
 
-export const resetAppDeployments = createAction(RESET_APP_DEPLOYMENTS)
-export const resetOpenedDeployment = createAction(RESET_OPENED_DEPLOYMENT)
 export const resetProjectDeployments = createAction(RESET_PROJECT_DEPLOYMENTS)
+export const resetOpenedDeploymentData = createAction(RESET_OPENED_DEPLOYMENT_DATA)
 
-export const selectDeployment = createAction(SELECT_DEPLOYMENT)
-
-export const updateCreatingDeployment = createAction(UPDATE_CREATING_DEPLOYMENT)
-
-export const resetDeploymentsError = createAction(RESET_DEPLOYMENTS_ERROR)
-export const resetDeploymentsSuccess = createAction(RESET_DEPLOYMENTS_SUCCESS)
+export const resetApplicationDeploymentsData = createAction(RESET_APPLICATION_DEPLOYMENTS_DATA)
+export const resetDeploymentsError = createAction(RESET_APPLICATION_DEPLOYMENTS_ERROR)
+export const resetDeploymentsSuccess = createAction(RESET_APPLICATION_DEPLOYMENTS_SUCCESS)
