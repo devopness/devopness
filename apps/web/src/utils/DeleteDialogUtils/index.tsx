@@ -63,7 +63,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     daemons,
     openedDaemons,
     fetchDaemonsByProjectId,
-    deleteDaemons,
+    deleteDaemon,
     resetDaemonsData,
   } = useDaemons()
   const {
@@ -105,7 +105,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         deleteSSHKeys(moduleData?.id)
         break
       case 'daemons':
-        deleteDaemons(moduleData?.id)
+        deleteDaemon(moduleData?.id)
         break
       case 'network':
         deleteNetworkRule(moduleData?.id)

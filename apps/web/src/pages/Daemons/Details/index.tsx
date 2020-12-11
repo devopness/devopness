@@ -17,8 +17,8 @@ const Daemon = () => {
 
   const {
     openedDaemons,
-    fetchDaemonsById,
-    resetDaemonsData
+    fetchDaemonById,
+    resetOpenedDaemonData
   } = useDaemons()
 
   const formatDetailsToComponent = (daemon: Daemon) => {
@@ -52,18 +52,13 @@ const Daemon = () => {
     if (openedDaemons.data) {
       formatDetailsToComponent(openedDaemons.data)
     }
-
-    return () => {
-      setDaemonDetail([])
-    }
   }, [openedDaemons.data])
 
   useEffect(() => {
-    resetDaemonsData()
-    fetchDaemonsById(daemonId)
+    fetchDaemonById(daemonId)
 
     return () => {
-      setDaemonDetail([])
+      resetOpenedDaemonData()
     }
   }, [])
 
