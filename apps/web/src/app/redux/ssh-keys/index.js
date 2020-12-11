@@ -13,9 +13,10 @@ export {
   initialState,
 }
 
-// Setup redux hook
 export const useSSHKeys = () => {
-  const state = useSelector(state => state.sshKeys) // select duck from store
+  const state = useSelector(state => state.sshKeys)
+  const { sshKeys } = state
+
   const getParameter = (entryPoint) => {
     const href = window.location.href
     const matchId = href.match(`${entryPoint}`)
@@ -26,20 +27,20 @@ export const useSSHKeys = () => {
 
   const projectId = getParameter('/projects/[0-9]+')
 
-  const { sshKeys } = state
-
   const dispatch = useDispatch()
-  const actions = { // set actions with dispatch
-    setSSHKeys: sshKeys => dispatch(actionCreators.setSSHKeys(sshKeys)),
+  const actions = {
     addSSHKeys: data => dispatch(actionCreators.addSSHKeys({ data, projectId: projectId })),
     fetchSSHKeysByProjectId: data => dispatch(actionCreators.fetchSSHKeysByProjectId({ data, projectId: projectId })),
     fetchSSHKeysById: sshKeyId => dispatch(actionCreators.fetchSSHKeysById({ sshKeyId })),
     deleteSSHKeys: keyId => dispatch(actionCreators.deleteSSHKeys(keyId)),
-    resetSSHKeysError: data => dispatch(actionCreators.resetSSHKeysError({ data })),
-    resetSSHKeysSuccess: data => dispatch(actionCreators.resetSSHKeysSuccess({ data })),
     resetSSHKeysData: () => dispatch(actionCreators.resetSSHKeysData()),
+    resetSSHKeysDone: () => dispatch(actionCreators.resetSSHKeysDone()),
+    resetSSHKeysError: () => dispatch(actionCreators.resetSSHKeysError()),
+    resetOpenedSSHKeyData: () => dispatch(actionCreators.resetOpenedSSHKeyData()),
+    resetOpenedSSHKeyDone: () => dispatch(actionCreators.resetOpenedSSHKeyDone()),
+    resetOpenedSSHKeyError: () => dispatch(actionCreators.resetOpenedSSHKeyError()),
   }
-  useNotificationWithEffect(() => actions.resetSSHKeysSuccess(), sshKeys.success, 'success')
+  useNotificationWithEffect(() => actions.resetSSHKeysDone(), sshKeys.success, 'success')
 
   return {
     ...state,

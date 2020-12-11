@@ -23,7 +23,11 @@ const NewSSHKey = () => {
   const useFormMethods = useForm({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
-  const { addSSHKeys, sshKeys, resetSSHKeysError } = useSSHKeys()
+  const {
+    addSSHKeys,
+    sshKeys,
+    resetSSHKeysError
+  } = useSSHKeys()
 
   const { error, success } = sshKeys
 
