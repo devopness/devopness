@@ -15,10 +15,13 @@ import { getColor } from 'app/helpers/theme'
 import { ActionsContainer } from './styled'
 
 const SSHKeys = () => {
-  const [loadData, setLoadData] = useState(true)
   const [tableData, setTableData] = useState([])
 
-  const { sshKeys, fetchSSHKeysByProjectId } = useSSHKeys()
+  const {
+    sshKeys,
+    fetchSSHKeysByProjectId,
+    resetSSHKeysData
+  } = useSSHKeys()
 
   const actions = data => {
     const { row } = data
@@ -68,12 +71,14 @@ const SSHKeys = () => {
 
   useEffect(() => {
     setTableData(sshKeys.data)
-    setLoadData(false)
   }, [sshKeys.data])
 
   useEffect(() => {
     fetchSSHKeysByProjectId()
-    setLoadData(true)
+
+    return () => {
+      resetSSHKeysData()
+    }
   }, [])
 
   return (
@@ -83,7 +88,7 @@ const SSHKeys = () => {
         data={tableData || []}
         color={getColor('sshKey')}
         hoverColor={getColor('lightSshKey')}
-        loading={loadData}
+        loading={sshKeys.loading}
         skeletonImage={empty_ssh_keys}
         buttons
       />

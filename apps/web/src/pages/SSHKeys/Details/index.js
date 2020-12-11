@@ -9,9 +9,9 @@ const SSHKeyss = (props) => {
 
   const { sshKeyId } = useParams()
   const {
-    fetchSSHKeysById,
     openedSSHKey,
-    resetSSHKeysData
+    fetchSSHKeysById,
+    resetOpenedSSHKeyData
   } = useSSHKeys()
 
   const formatDetailsToComponent = (sshKey) => {
@@ -40,18 +40,13 @@ const SSHKeyss = (props) => {
     if (openedSSHKey.data) {
       formatDetailsToComponent(openedSSHKey.data)
     }
-
-    return () => {
-      setSSHKeys([])
-    }
   }, [openedSSHKey.data])
 
   useEffect(() => {
-    resetSSHKeysData()
     fetchSSHKeysById(sshKeyId)
 
     return () => {
-      setSSHKeys([])
+      resetOpenedSSHKeyData()
     }
   }, [])
 

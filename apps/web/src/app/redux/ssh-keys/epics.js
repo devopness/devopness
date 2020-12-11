@@ -70,7 +70,7 @@ export const deleteSSHKeys = action$ => action$.pipe(
 
 export default combineEpics(
   fetchSSHKeysByProjectId,
+  fetchSSHKeysById,
   addSSHKeys,
   deleteSSHKeys,
-  fetchSSHKeysById
 )
