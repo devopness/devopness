@@ -39,7 +39,7 @@ const BranchStep = (props: BranchStepProps) => {
   const { control, errors, setValue } = useFormContext()
 
   const handleFetchRepository = useCallback(() => {
-    const application: SdkModels.Application = props.openedApplication
+    const application: SdkModels.Application = props.openedApplication.data
 
     if (application?.source_provider && application?.repository_owner && application?.repository_name) {
       fetchRepository({
