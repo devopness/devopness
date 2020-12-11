@@ -23,13 +23,6 @@ import {
   NoOption,
 } from './styled'
 
-type State = {
-  ignoreCase: boolean,
-  ignoreAccents: boolean,
-  trim: boolean,
-  matchFrom: 'start' | 'any',
-};
-
 interface Option {
   value: string;
   branch?: string;
