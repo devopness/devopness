@@ -115,8 +115,10 @@ const SelectCustom = (props: SelectProps) => {
   ), [])
 
   const NoOptionsMessage = useCallback((props: any) => {
+    const inputValue = props?.selectProps?.inputValue
+
     const noOptions = () => {
-      if (props?.options.length == 0) {
+      if (props?.options.length == 0 && !inputValue) {
         return (
           <NoOption>No options...</NoOption>
         )
@@ -124,8 +126,6 @@ const SelectCustom = (props: SelectProps) => {
     }
 
     const noMatching = () => {
-      const inputValue = props?.selectProps?.inputValue
-
       if (inputValue) {
         return (
         <NoOption>No match itens for "{inputValue}"</NoOption>
