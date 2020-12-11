@@ -15,25 +15,17 @@ const SummaryProjectsPage = () => {
 
   const {
     projects,
-    resetCurrentProject,
+    resetOpenedProject,
     openedProject,
-    imageCache,
     resetProjects,
-    fetchProjectsList,
+    fetchProjects,
   } = useProjects()
   const { resetProjectDeployments, projectDeployments } = useDeployments()
   const { servers, resetServers } = useServers()
 
-  const checkImageCache = (project) => {
-    if (imageCache.name === project.name) {
-      return imageCache.logo_image
-    }
-    return project.logo_url
-  }
-
   useEffect(() => {
-    openedProject?.id && resetCurrentProject()
-  }, [openedProject?.id])
+    openedProject.data?.id && resetOpenedProject()
+  }, [openedProject.data?.id])
 
   useEffect(() => {
     resetServers()
@@ -44,14 +36,14 @@ const SummaryProjectsPage = () => {
   }, [projectDeployments.data])
 
   useEffect(() => {
-    if (projects.data && !projects.loading) {
+    if (projects.data) {
       setListProjects(projects.data)
     }
   }, [projects.loading])
 
   useEffect(() => {
     resetProjects()
-    fetchProjectsList()
+    fetchProjects()
     window.scrollTo(0, 0)
   }, [])
 
@@ -67,7 +59,7 @@ const SummaryProjectsPage = () => {
                 variant='projectMiniCard'
                 index={index}
                 title={project.name}
-                imagePath={checkImageCache(project)}
+                imagePath={project.logo_url}
               />
             ))
           }

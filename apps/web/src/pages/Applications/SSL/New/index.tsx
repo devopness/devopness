@@ -70,7 +70,7 @@ const NewSSL: React.FC = (): JSX.Element => {
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/`)
+    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/`)
   }
 
   const SSLCertificateIssuers = [
@@ -83,7 +83,7 @@ const NewSSL: React.FC = (): JSX.Element => {
   useEffect(() => {
     if (success) {
       fetchApplications()
-      navigate(`/projects/${openedProject?.id}/applications/${openedApplication.data?.id}/`)
+      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/`)
     }
     setSubmitting(false)
   }, [error, success])

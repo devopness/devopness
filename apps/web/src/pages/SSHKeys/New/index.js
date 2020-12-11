@@ -68,7 +68,7 @@ const NewSSHKey = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/ssh-keys/`)
+    navigate(`/projects/${openedProject.data?.id}/ssh-keys/`)
   }
 
   useFormError(error, useFormMethods.setError, resetSSHKeysError)
@@ -77,7 +77,7 @@ const NewSSHKey = () => {
     setSubmitting(false)
 
     if (success) {
-      navigate(`/projects/${openedProject.id}/ssh-keys/`)
+      navigate(`/projects/${openedProject.data?.id}/ssh-keys/`)
     }
   }, [error, success])
 

@@ -14,8 +14,8 @@ import {
   // Actions
   addProjectDone,
   updateProjectDone,
-  fetchProjectsListDone,
-  fetchProjectsListError,
+  fetchProjectsDone,
+  fetchProjectsError,
   fetchProjectDone,
   fetchProjectError,
   addProjectError,
@@ -23,16 +23,16 @@ import {
   // Types
   ADD_PROJECT,
   UPDATE_PROJECT,
-  FETCH_PROJECTS_LIST,
+  FETCH_PROJECTS,
   FETCH_PROJECT
 } from './constants'
 
-export const fetchProjectsList = action$ => action$.pipe(
-  ofType(FETCH_PROJECTS_LIST),
-  mergeMap(action =>
+export const fetchProjects = action$ => action$.pipe(
+  ofType(FETCH_PROJECTS),
+  mergeMap(() =>
     projects.getProjects(
-      fetchProjectsListDone,
-      fetchProjectsListError,
+      fetchProjectsDone,
+      fetchProjectsError,
     )),
 )
 
@@ -70,8 +70,8 @@ export const fetchProject = action$ => action$.pipe(
 )
 
 export default combineEpics(
-  fetchProjectsList,
+  fetchProjects,
+  fetchProject,
   addProject,
   updateProject,
-  fetchProject,
 )

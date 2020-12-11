@@ -104,12 +104,12 @@ const NewApplication = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/applications/`)
+    navigate(`/projects/${openedProject.data?.id}/applications/`)
   }
 
   useEffect(() => {
     if (success && openedApplication.data) {
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data.id}/`)
+      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data.id}/`)
     }
     setSubmitting(false)
   }, [error, success, openedApplication.data])

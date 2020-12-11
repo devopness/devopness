@@ -83,7 +83,7 @@ const EditEnvironment = () => {
 
   const onCancel = (event: any) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/environments/`)
+    navigate(`/projects/${openedProject.data?.id}/environments/`)
   }
 
   const handleTypeOptions = () => {
@@ -134,7 +134,7 @@ const EditEnvironment = () => {
   useEffect(() => {
     if (openedEnvironment.success) {
       fetchEnvironmentsByProjectId()
-      navigate(`/projects/${openedProject.id}/environments/`)
+      navigate(`/projects/${openedProject.data?.id}/environments/`)
     }
 
     setLoading(false)

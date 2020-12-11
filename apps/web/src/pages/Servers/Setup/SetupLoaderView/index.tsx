@@ -18,13 +18,13 @@ const SetupLoaderView = () => {
   const [showModal, setShowModal] = useState(false)
   const [actionServers, setActionServers] = useState<SdkModels.ServerAction>({})
 
-  const { openedProject, projectsList } = useProjects()
+  const { openedProject, projects } = useProjects()
   const { openedServer, fetchServersByProjectId } = useServers()
   const { openedAction } = useActions()
 
   const redirectToProject = () => {
     fetchServersByProjectId()
-    navigate(`/projects/${openedProject.id}/`)
+    navigate(`/projects/${openedProject.data?.id}/`)
   }
 
   const handleDialogClose = () => {
@@ -52,8 +52,6 @@ const SetupLoaderView = () => {
     preloadVideos()
   }, [])
 
-  const userLogo = projectsList && projectsList[projectsList.length - 1].logo_url
-
   const reativeSetupLoader = useMemo(() => {
     const stepName = actionServers?.current_step?.name
     const orderStepLoad = `Step ${actionServers?.current_step?.order} of ${actionServers?.total_steps}`
@@ -71,7 +69,6 @@ const SetupLoaderView = () => {
     <DialogServerCreated
       modalIsVisible={showModal}
       handleClose={handleDialogClose}
-      userLogo={userLogo}
     />
     <Text
       title={`It's coming!`}

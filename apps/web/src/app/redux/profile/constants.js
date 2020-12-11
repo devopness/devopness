@@ -2,32 +2,6 @@ import { createAction } from '../../../helpers/redux'
 
 const duckNamePrefix = 'PROFILE'
 
-export const STEPS = [
-  {
-    target: '#project-title',
-    content: "Let's style your project by typing it's name first!",
-    buttonText: 'Next',
-    disableBeacon: true,
-    validate: project => project.isNameValid,
-  },
-  {
-    target: '#project-logo',
-    content: 'If you have a logo, please, enter here.',
-    buttonText: 'Next',
-    disableBeacon: true,
-    canSkip: true,
-    validate: project => project.logo_url || project.logo_image,
-  },
-  {
-    target: '#project-server',
-    content: 'Now is time for you to create your digital machine.',
-    buttonText: 'Finish Onboarding',
-    disableBeacon: true,
-    canSkip: false,
-    validate: () => true,
-  },
-]
-
 export const ONBOARDING_STORAGE_KEY = 'FINISHED_ONBOARDING'
 
 // Redux Types

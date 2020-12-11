@@ -137,7 +137,7 @@ const Summary = () => {
 
   const handleCancel = (event: any) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/environments/`)
+    navigate(`/projects/${openedProject.data?.id}/environments/`)
   }
 
   const handleSubmit = () => {
@@ -262,12 +262,14 @@ const Summary = () => {
   }, [listOfProjectServersIndexes, listOfNewServersToLink])
 
   useEffect(() => {
-    if (openedProject.servers && openedEnvironment.data && environments.data) {
-      handleTableServers(openedProject.servers, openedEnvironment.data, environments.data)
-      setLoadData(false)
+    if (openedProject.data) {
+      if (openedEnvironment.data && environments.data) {
+        handleTableServers(openedProject.data?.servers, openedEnvironment.data, environments.data)
+        setLoadData(false)
+      }
     }
   }, [
-    openedProject.servers,
+    openedProject.data,
     openedEnvironment.data,
     environments.data
   ])

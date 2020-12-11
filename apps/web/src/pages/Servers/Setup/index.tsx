@@ -53,7 +53,7 @@ const SetupForm = () => {
   const openedServerActions = find(getActionsByResourceType('server'), filterAction)
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/servers/`)
+    navigate(`/projects/${openedProject.data?.id}/servers/`)
   }
 
   const handleSetupLoader = (server: SdkModels.ServerAction) => {

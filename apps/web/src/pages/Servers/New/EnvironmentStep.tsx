@@ -41,10 +41,10 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
   const handleChangeOption = useCallback((optionSelected: OptionsProps) => {
     const redirectToCreateEnvironment: boolean = 'redirect_environments' === optionSelected.value.toString()
 
-    if (redirectToCreateEnvironment && openedProject?.id) {
-      navigate(`/projects/${openedProject.id}/environments/add/`)
+    if (redirectToCreateEnvironment && openedProject.data?.id) {
+      navigate(`/projects/${openedProject.data?.id}/environments/add/`)
     }
-  }, [openedProject])
+  }, [openedProject.data])
 
   useEffect(() => {
     if (watchSelectEnvironment) {
