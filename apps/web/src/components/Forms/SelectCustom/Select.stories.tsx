@@ -25,8 +25,8 @@ export const Default = () => {
   <Container>
     <Label value={text('Label', 'Select a Branch')} />
     <SelectCustom
-      isDisabled={boolean('Disabled', false)}
       options={options}
+      isDisabled={boolean('Disabled', false)}
       hideFirstIcon={boolean('Hide Fisrt Icon', false)}
       hideSecondIcon={boolean('Hide Second Icon', false)}
     />

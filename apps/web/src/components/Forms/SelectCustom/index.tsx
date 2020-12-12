@@ -235,7 +235,6 @@ const SelectCustom = (props: SelectProps) => {
         getOptionLabel={getOptionLabel}
         components={componentConfiguration}
         placeholder={props?.placeholder}
-        isLoading={Boolean(props?.options)}
         hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
         hideFirstIcon={Boolean(props?.hideFirstIcon)}
         {...props}
