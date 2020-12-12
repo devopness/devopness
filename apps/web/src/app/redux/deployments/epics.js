@@ -13,12 +13,12 @@ import {
   // Actions
   fetchDeploymentsByProjectIdDone,
   fetchDeploymentsByProjectIdError,
-  fetchDeploymentsByAppIdDone,
-  fetchDeploymentsByAppIdError,
+  fetchDeploymentsByApplicationIdDone,
+  fetchDeploymentsByApplicationIdError,
   fetchDeploymentDone,
   fetchDeploymentError,
-  addDeploymentDone,
-  addDeploymentError,
+  addApplicationDeploymentDone,
+  addApplicationDeploymentError,
   fetchDeploymentStepLogDone,
   fetchDeploymentStepLogError,
 
@@ -41,13 +41,13 @@ export const fetchDeploymentsByProjectId = action$ => action$.pipe(
     )),
 )
 
-export const fetchDeploymentsByAppId = action$ => action$.pipe(
+export const fetchDeploymentsByApplicationId = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENTS_BY_APP_ID),
   mergeMap(action =>
-    deployments.fetchDeploymentsByAppId(
-      action.payload.appId,
-      fetchDeploymentsByAppIdDone,
-      fetchDeploymentsByAppIdError,
+    deployments.fetchDeploymentsByApplicationId(
+      action.payload.applicationId,
+      fetchDeploymentsByApplicationIdDone,
+      fetchDeploymentsByApplicationIdError,
     )),
 )
 
@@ -55,20 +55,20 @@ export const fetchDeployment = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENT),
   mergeMap(action =>
     deployments.fetchDeployment(
-      action.payload,
+      action.payload.deployId,
       fetchDeploymentDone,
       fetchDeploymentError,
     )),
 )
 
-export const addDeployment = action$ => action$.pipe(
+export const addApplicationDeployment = action$ => action$.pipe(
   ofType(ADD_DEPLOYMENTS),
   mergeMap(action =>
-    deployments.addDeployment(
-      action.payload.appId,
+    deployments.addApplicationDeployment(
+      action.payload.applicationId,
       action.payload.data,
-      addDeploymentDone,
-      addDeploymentError,
+      addApplicationDeploymentDone,
+      addApplicationDeploymentError,
     )),
 )
 
@@ -87,8 +87,8 @@ export const fetchDeploymentStepLog = action$ => action$.pipe(
 
 export default combineEpics(
   fetchDeploymentsByProjectId,
-  fetchDeploymentsByAppId,
-  addDeployment,
+  fetchDeploymentsByApplicationId,
+  addApplicationDeployment,
   fetchDeployment,
   fetchDeploymentStepLog
 )

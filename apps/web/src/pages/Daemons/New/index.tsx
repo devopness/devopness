@@ -98,11 +98,11 @@ const DaemonForm = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/daemons/`)
+    navigate(`/projects/${openedProject.data?.id}/daemons/`)
   }
 
   const handleSetProjectUserOptions = () => {
-    const openedProjectUsers = openedProject.os_users
+    const openedProjectUsers = openedProject.data.os_users
 
     const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
       label: props.name,
@@ -115,16 +115,16 @@ const DaemonForm = () => {
   useFormError(error, useFormMethods.setError, resetDaemonsError)
 
   useEffect(() => {
-    if (openedProject?.os_users) {
+    if (openedProject.data) {
       handleSetProjectUserOptions()
     }
-  }, [openedProject])
+  }, [openedProject.data])
 
   useEffect(() => {
     setSubmitting(false)
 
     if (success) {
-      navigate(`/projects/${openedProject.id}/daemons/`)
+      navigate(`/projects/${openedProject.data?.id}/daemons/`)
     }
   }, [error, success])
 

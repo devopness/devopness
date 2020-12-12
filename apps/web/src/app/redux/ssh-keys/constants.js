@@ -2,9 +2,6 @@ import { createAction } from '../../../helpers/redux'
 
 const duckNamePrefix = 'SSH_KEYS'
 
-// Redux Types
-export const SET_SSH_KEYS = `${duckNamePrefix}/SET_SSH_KEYS`
-
 export const FETCH_SSH_KEYS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_PROJECT_ID`
 export const FETCH_SSH_KEYS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_PROJECT_ID_DONE`
 export const FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR`
@@ -22,11 +19,12 @@ export const DELETE_SSH_KEYS_DONE = `${duckNamePrefix}/DELETE_SSH_KEYS_DONE`
 export const DELETE_SSH_KEYS_ERROR = `${duckNamePrefix}/DELETE_SSH_KEYS_ERROR`
 
 export const RESET_SSH_KEYS_ERROR = `${duckNamePrefix}/RESET_SSH_KEYS_ERROR`
-export const RESET_SSH_KEYS_SUCCESS = `${duckNamePrefix}/RESET_SSH_KEYS_SUCCESS`
+export const RESET_SSH_KEYS_DONE = `${duckNamePrefix}/RESET_SSH_KEYS_DONE`
 export const RESET_SSH_KEYS_DATA = `${duckNamePrefix}/RESET_SSH_KEYS_DATA`
 
-// Redux Actions (format: { type, payload })
-export const setSSHKeys = createAction(SET_SSH_KEYS)
+export const RESET_OPENED_SSH_KEY_ERROR = `${duckNamePrefix}/RESET_OPENED_SSH_KEY_ERROR`
+export const RESET_OPENED_SSH_KEY_DONE = `${duckNamePrefix}/RESET_OPENED_SSH_KEY_DONE`
+export const RESET_OPENED_SSH_KEY_DATA = `${duckNamePrefix}/RESET_OPENED_SSH_KEY_DATA`
 
 export const fetchSSHKeysByProjectId = createAction(FETCH_SSH_KEYS_BY_PROJECT_ID)
 export const fetchSSHKeysByProjectIdDone = createAction(FETCH_SSH_KEYS_BY_PROJECT_ID_DONE)
@@ -44,6 +42,10 @@ export const deleteSSHKeys = createAction(DELETE_SSH_KEYS)
 export const deleteSSHKeysDone = createAction(DELETE_SSH_KEYS_DONE)
 export const deleteSSHKeysError = createAction(DELETE_SSH_KEYS_ERROR)
 
-export const resetSSHKeysError = createAction(RESET_SSH_KEYS_ERROR)
-export const resetSSHKeysSuccess = createAction(RESET_SSH_KEYS_SUCCESS)
 export const resetSSHKeysData = createAction(RESET_SSH_KEYS_DATA)
+export const resetSSHKeysDone = createAction(RESET_SSH_KEYS_DONE)
+export const resetSSHKeysError = createAction(RESET_SSH_KEYS_ERROR)
+
+export const resetOpenedSSHKeyData = createAction(RESET_OPENED_SSH_KEY_DATA)
+export const resetOpenedSSHKeyDone = createAction(RESET_OPENED_SSH_KEY_DONE)
+export const resetOpenedSSHKeyError = createAction(RESET_OPENED_SSH_KEY_ERROR)

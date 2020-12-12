@@ -12,7 +12,7 @@ const CronJobDetails = () => {
   const {
     openedCronJob,
     fetchCronJobsById,
-    resetCronJobData
+    resetOpenedCronJobData
   } = useCronJobs()
 
   const formatDetailsToComponent = (cronJob: SdkModels.CronJob) => {
@@ -46,18 +46,13 @@ const CronJobDetails = () => {
     if (openedCronJob.data) {
       formatDetailsToComponent(openedCronJob.data)
     }
-
-    return () => {
-      setCronJobDetail([])
-    }
   }, [openedCronJob.data])
 
   useEffect(() => {
-    resetCronJobData()
     fetchCronJobsById(cronJobId)
 
     return () => {
-      setCronJobDetail([])
+      resetOpenedCronJobData()
     }
   }, [])
 

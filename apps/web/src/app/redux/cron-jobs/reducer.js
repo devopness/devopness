@@ -6,144 +6,185 @@ import * as actions from './constants'
 
 export const initialState = {
   cronJobs: {
-    data: [],
+    data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   },
   openedCronJob: {
-    data: null
+    data: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.ADD_CRON_JOBS:
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID:
-    case actions.FETCH_CRON_JOBS_BY_ID:
-    case actions.DELETE_CRON_JOBS:
       return {
+        ...state,
         cronJobs: {
           ...state.cronJobs,
           loading: true,
         },
-        openedCronJob: {
-          ...state.openedCronJob
-        }
-      }
-
-    case actions.SET_CRON_JOBS:
-      return {
-        cronJobs: {
-          ...state.cronJobs,
-          data: action.payload
-        },
-        openedCronJob: {
-          ...state.openedCronJob
-        }
-      }
-
-    case actions.ADD_CRON_JOBS_ERROR:
-    case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR:
-    case actions.DELETE_CRON_JOBS_ERROR:
-    case actions.FETCH_CRON_JOBS_BY_ID_ERROR:
-      return {
-        cronJobs: {
-          ...state.cronJobs,
-          error: action.payload,
-          loading: false,
-        },
-        openedCronJob: {
-          ...state.openedCronJob
-        }
       }
 
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_DONE:
       return {
+        ...state,
         cronJobs: {
           ...state.cronJobs,
           data: action.payload,
           loading: false,
-        },
+        }
+      }
+
+    case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR:
+      return {
+        ...state,
+        cronJobs: {
+          ...state.cronJobs,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.FETCH_CRON_JOBS_BY_ID:
+      return {
+        ...state,
         openedCronJob: {
-          ...state.openedCronJob
+          ...state.openedCronJob,
+          loading: true
         }
       }
 
     case actions.FETCH_CRON_JOBS_BY_ID_DONE:
       return {
         ...state,
-        cronJobs: {
-          ...state.cronJobs,
-          loading: false,
-          success: null
-        },
         openedCronJob: {
+          ...state.openedCronJob,
           data: action.payload,
+          loading: false,
         }
       }
 
-    case actions.DELETE_CRON_JOBS_DONE:
+    case actions.FETCH_CRON_JOBS_BY_ID_ERROR:
       return {
+        ...state,
+        openedCronJob: {
+          ...state.openedCronJob,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.ADD_CRON_JOBS:
+      return {
+        ...state,
         cronJobs: {
           ...state.cronJobs,
-          data: state.cronJobs.data
-            ?.filter(cronJob => {
-              return (cronJob.id !== parseInt(action.payload))
-            }),
-          loading: false,
-          success: 'Cron successfully deleted'
-        },
-        openedCronJob: {
-          ...state.openedCronJob
+          loading: true,
         }
       }
 
     case actions.ADD_CRON_JOBS_DONE:
       return {
+        ...state,
         cronJobs: {
           ...state.cronJobs,
-          loading: false,
           success: 'Adding new cron job, please wait',
-        },
-        openedCronJob: {
-          ...state.openedCronJob
+          loading: false,
+        }
+      }
+
+    case actions.ADD_CRON_JOBS_ERROR:
+      return {
+        ...state,
+        cronJobs: {
+          ...state.cronJobs,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_CRON_JOBS:
+      return {
+        ...state,
+        cronJobs: {
+          ...state.cronJobs,
+          loading: true,
+        }
+      }
+
+    case actions.DELETE_CRON_JOBS_DONE:
+      return {
+        ...state,
+        cronJobs: {
+          ...state.cronJobs,
+          data: state.cronJobs.data
+            ?.filter(cronJob => cronJob.id !== parseInt(action.payload)),
+          success: 'Cron successfully deleted',
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_CRON_JOBS_ERROR:
+      return {
+        ...state,
+        cronJobs: {
+          ...state.cronJobs,
+          error: action.payload,
+          loading: false,
         }
       }
 
     case actions.RESET_CRON_JOBS_ERROR:
       return {
+        ...state,
         cronJobs: {
           ...state.cronJobs,
           error: null,
-        },
-        openedCronJob: {
-          ...state.openedCronJob
         }
       }
 
     case actions.RESET_CRON_JOBS_SUCCESS:
       return {
+        ...state,
         cronJobs: {
           ...state.cronJobs,
           success: null,
-        },
-        openedCronJob: {
-          ...state.openedCronJob
         }
       }
 
     case actions.RESET_CRON_JOBS_DATA:
       return {
         ...state,
-        cronJobs: {
-          ...state.cronJobs,
-          data: null,
-          success: null,
-        },
+        cronJobs: initialState.cronJobs
+      }
+
+    case actions.RESET_OPENED_CRON_JOB_ERROR:
+      return {
+        ...state,
         openedCronJob: {
-          data: null
+          ...state.openedCronJob,
+          error: null,
         }
+      }
+
+    case actions.RESET_OPENED_CRON_JOB_SUCCESS:
+      return {
+        ...state,
+        openedCronJob: {
+          ...state.openedCronJob,
+          success: null,
+        }
+      }
+
+    case actions.RESET_OPENED_CRON_JOB_DATA:
+      return {
+        ...state,
+        openedCronJob: initialState.openedCronJob
       }
 
     default:

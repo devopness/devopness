@@ -149,7 +149,7 @@ const EditApplication = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.id}/applications/${openedApplication.data.id}/`)
+    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data.id}/`)
   }
 
   const handleSetDefaultValues = () => {
@@ -222,7 +222,7 @@ const EditApplication = () => {
 
   useEffect(() => {
     if (success && openedApplication.data?.id) {
-      navigate(`/projects/${openedProject.id}/applications/${openedApplication.data.id}/`)
+      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data.id}/`)
     }
     setSubmitting(false)
   }, [error, success])

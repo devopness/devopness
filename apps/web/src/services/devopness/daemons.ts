@@ -6,7 +6,7 @@ export default {
     devopnessApi.projects.daemons.listProjectDaemons(projectId),
     ...others
   ),
-  fetchDaemonsById: (daemonId: number, ...others: Function[]) => handleApiResponse(
+  fetchDaemonById: (daemonId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.daemons.getDaemon(daemonId),
     ...others
   ),
@@ -14,7 +14,7 @@ export default {
     devopnessApi.projects.daemons.addDaemonToProject(projectId, daemonsCreate),
     ...others
   ),
-  deleteDaemons: (daemonId: number, ...others: Function[]) => handleApiResponse(
+  deleteDaemon: (daemonId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.daemons.deleteDaemon(daemonId),
     ...others
   )

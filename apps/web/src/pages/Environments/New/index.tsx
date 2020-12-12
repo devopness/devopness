@@ -74,7 +74,7 @@ const NewEnvironment = () => {
 
   const onCancel = (event: any): void => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.id}/environments/`)
+    navigate(`/projects/${openedProject.data?.id}/environments/`)
   }
 
   const handleTypeOptions = () => {
@@ -94,7 +94,7 @@ const NewEnvironment = () => {
 
   useEffect(() => {
     if (openedEnvironment.success && (openedEnvironment.data !== null)) {
-      navigate(`/projects/${openedProject?.id}/environments/${openedEnvironment.data?.id}/link-servers/`)
+      navigate(`/projects/${openedProject.data?.id}/environments/${openedEnvironment.data?.id}/link-servers/`)
     }
     setLoading(false)
   }, [

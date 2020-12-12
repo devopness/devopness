@@ -9,138 +9,181 @@ export const initialState = {
     data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   },
   openedSSHKey: {
     data: null,
+    error: null,
+    success: null,
+    loading: false,
   }
 }
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case actions.SET_SSH_KEYS:
-      return {
-        sshKeys: {
-          ...state.sshKeys,
-          data: action.payload,
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
-        }
-      }
-    case actions.ADD_SSH_KEYS:
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID:
-    case actions.FETCH_SSH_KEYS_BY_ID:
-    case actions.DELETE_SSH_KEYS:
       return {
+        ...state,
         sshKeys: {
           ...state.sshKeys,
           loading: true,
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
         }
       }
 
-    case actions.ADD_SSH_KEYS_ERROR:
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR:
-    case actions.FETCH_SSH_KEYS_BY_ID_ERROR:
-    case actions.DELETE_SSH_KEYS_ERROR:
       return {
+        ...state,
         sshKeys: {
           ...state.sshKeys,
           error: action.payload,
           loading: false,
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
         }
       }
 
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID_DONE:
       return {
+        ...state,
         sshKeys: {
           ...state.sshKeys,
           data: action.payload,
           loading: false,
-        },
+        }
+      }
+
+    case actions.FETCH_SSH_KEYS_BY_ID:
+      return {
+        ...state,
         openedSSHKey: {
-          ...state.openedSSHKey
+          ...state.openedSSHKey,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_SSH_KEYS_BY_ID_ERROR:
+      return {
+        ...state,
+        openedSSHKey: {
+          ...state.openedSSHKey,
+          error: action.payload,
+          loading: false,
         }
       }
 
     case actions.FETCH_SSH_KEYS_BY_ID_DONE:
       return {
-        sshKeys: {
-          ...state.sshKeys,
-          loading: false,
-        },
+        ...state,
         openedSSHKey: {
           data: action.payload,
+          loading: false,
         }
       }
 
-    case actions.DELETE_SSH_KEYS_DONE:
+    case actions.ADD_SSH_KEYS:
       return {
+        ...state,
         sshKeys: {
           ...state.sshKeys,
-          data: state.sshKeys.data
-            ?.filter(ssh => {
-              return ssh.id !== action.payload
-            }),
-          loading: false,
-          success: 'Key successfully deleted'
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
+          loading: true,
         }
       }
 
     case actions.ADD_SSH_KEYS_DONE:
       return {
+        ...state,
         sshKeys: {
           ...state.sshKeys,
-          loading: false,
           success: 'Adding new key, please wait',
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
+          loading: false,
+        }
+      }
+
+    case actions.ADD_SSH_KEYS_ERROR:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_SSH_KEYS:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          loading: true,
+        }
+      }
+
+    case actions.DELETE_SSH_KEYS_ERROR:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          error: action.payload,
+          loading: false,
+        }
+      }
+
+    case actions.DELETE_SSH_KEYS_DONE:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          data: state.sshKeys.data
+            ?.filter(ssh => ssh.id !== action.payload),
+          success: 'SSH Key successfully deleted',
+          loading: false,
+        }
+      }
+
+    case actions.RESET_SSH_KEYS_DONE:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          success: null
         }
       }
 
     case actions.RESET_SSH_KEYS_ERROR:
       return {
+        ...state,
         sshKeys: {
           ...state.sshKeys,
-          error: null,
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
-        }
-      }
-
-    case actions.RESET_SSH_KEYS_SUCCESS:
-      return {
-        sshKeys: {
-          ...state.sshKeys,
-          success: null,
-        },
-        openedSSHKey: {
-          ...state.openedSSHKey
+          error: null
         }
       }
 
     case actions.RESET_SSH_KEYS_DATA:
       return {
-        sshKeys: {
-          data: null,
-          error: null,
-          success: null,
-          loading: true,
-        },
+        ...state,
+        sshKeys: initialState.sshKeys
+      }
+
+    case actions.RESET_OPENED_SSH_KEY_DONE:
+      return {
+        ...state,
         openedSSHKey: {
-          data: null,
+          ...state.openedSSHKey,
+          success: null
         }
+      }
+
+    case actions.RESET_OPENED_SSH_KEY_ERROR:
+      return {
+        ...state,
+        openedSSHKey: {
+          ...state.openedSSHKey,
+          error: null
+        }
+      }
+
+    case actions.RESET_OPENED_SSH_KEY_DATA:
+      return {
+        ...state,
+        openedSSHKey: initialState.openedSSHKey
       }
 
     default:

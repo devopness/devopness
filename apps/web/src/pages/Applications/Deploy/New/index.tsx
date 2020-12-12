@@ -31,17 +31,17 @@ const DeployForm = () => {
     resetOpenedApplication
   } = useApplications()
   const {
-    addDeployment,
-    appDeployments,
-    resetDeploymentsError,
-    resetAppDeployments
+    addApplicationDeployment,
+    applicationDeployments,
+    resetApplicationDeploymentsError,
+    resetApplicationDeploymentsData
   } = useDeployments()
 
-  const { error, success } = appDeployments
+  const { error, success } = applicationDeployments
 
-  useFormError(error, useFormMethods.setError, resetDeploymentsError, false)
+  useFormError(error, useFormMethods.setError, resetApplicationDeploymentsError, false)
 
-  const onSubmit = useCallback((formData: DeployFormProps): void => {
+  const onSubmit = (formData: DeployFormProps): void => {
     if (formData.branch?.value?.name) {
       const createData: SdkModels.DeploymentCreate = {
         type: SdkModels.DeploymentType.Deploy,
@@ -49,16 +49,16 @@ const DeployForm = () => {
         hash: formData.branch?.value.commit?.hash
       }
 
-      addDeployment(createData, openedApplication.id)
+      addApplicationDeployment(createData)
     }
     setSubmitting(true)
-  }, [openedApplication])
+  }
 
   const onCancel = useCallback(() => {
-    if (openedApplication?.project_id) {
-      navigate(`/projects/${openedApplication.project_id}/applications/`)
+    if (openedApplication.data?.project_id) {
+      navigate(`/projects/${openedApplication.data?.project_id}/applications/`)
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   const steppers = [
     {
@@ -80,19 +80,19 @@ const DeployForm = () => {
   ]
 
   useEffect(() => {
-    if (success && openedApplication && appDeployments.data?.id) {
-      const projectId = openedApplication.project_id
-      const applicationId = openedApplication.id
-      const deployId = appDeployments.data?.id
+    setSubmitting(false)
+    if (success && openedApplication.data && applicationDeployments.data) {
+      const projectId = openedApplication.data?.project_id
+      const applicationId = openedApplication.data?.id
+      const deployId = applicationDeployments.data?.id
 
       navigate(`/projects/${projectId}/applications/${applicationId}/deployments/${deployId}/`)
     }
-    setSubmitting(false)
   }, [error, success])
 
   useEffect(() => {
     return () => {
-      resetAppDeployments()
+      resetApplicationDeploymentsData()
       resetOpenedApplication()
     }
   }, [])
