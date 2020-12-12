@@ -31,9 +31,11 @@ export const RESET_PROJECT_DEPLOYMENTS = `${duckNamePrefix}/RESET_PROJECT_DEPLOY
 
 export const RESET_APPLICATION_DEPLOYMENTS_DATA = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_DATA`
 export const RESET_APPLICATION_DEPLOYMENTS_ERROR = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_ERROR`
-export const RESET_APPLICATION_DEPLOYMENTS_SUCCESS = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_SUCCESS`
+export const RESET_APPLICATION_DEPLOYMENTS_DONE = `${duckNamePrefix}/RESET_APPLICATION_DEPLOYMENTS_DONE`
 
 export const RESET_OPENED_DEPLOYMENT_DATA = `${duckNamePrefix}/RESET_OPENED_DEPLOYMENT_DATA`
+export const RESET_OPENED_DEPLOYMENT_ERROR = `${duckNamePrefix}/RESET_OPENED_DEPLOYMENT_ERROR`
+export const RESET_OPENED_DEPLOYMENT_DONE = `${duckNamePrefix}/RESET_OPENED_DEPLOYMENT_DONE`
 
 // Redux Actions (format: { type, payload })
 export const fetchDeploymentsByProjectId = createAction(FETCH_DEPLOYMENTS_BY_PROJECT_ID)
@@ -57,8 +59,11 @@ export const addApplicationDeploymentDone = createAction(ADD_DEPLOYMENTS_DONE)
 export const addApplicationDeploymentError = createAction(ADD_DEPLOYMENTS_ERROR)
 
 export const resetProjectDeployments = createAction(RESET_PROJECT_DEPLOYMENTS)
-export const resetOpenedDeploymentData = createAction(RESET_OPENED_DEPLOYMENT_DATA)
 
 export const resetApplicationDeploymentsData = createAction(RESET_APPLICATION_DEPLOYMENTS_DATA)
-export const resetDeploymentsError = createAction(RESET_APPLICATION_DEPLOYMENTS_ERROR)
-export const resetDeploymentsSuccess = createAction(RESET_APPLICATION_DEPLOYMENTS_SUCCESS)
+export const resetApplicationDeploymentsError = createAction(RESET_APPLICATION_DEPLOYMENTS_ERROR)
+export const resetApplicationDeploymentsDone = createAction(RESET_APPLICATION_DEPLOYMENTS_DONE)
+
+export const resetOpenedDeploymentData = createAction(RESET_OPENED_DEPLOYMENT_DATA)
+export const resetOpenedDeploymentsError = createAction(RESET_OPENED_DEPLOYMENT_ERROR)
+export const resetOpenedDeploymentsDone = createAction(RESET_OPENED_DEPLOYMENT_DONE)

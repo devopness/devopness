@@ -31,20 +31,20 @@ export const useDeployments = () => {
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     fetchDeploymentsByProjectId: data => dispatch(actionCreators.fetchDeploymentsByProjectId({ data, projectId: openedProject.data?.id })),
-
-    resetProjectDeployments: data => dispatch(actionCreators.resetProjectDeployments(data)),
-
-    addApplicationDeployment: (data, appId) => dispatch(actionCreators.addApplicationDeployment({ data, appId: appId })),
-
-    fetchDeploymentsByApplicationId: () => dispatch(actionCreators.fetchDeploymentsByApplicationId({ applicationId })),
-
-    resetDeploymentsError: data => dispatch(actionCreators.resetDeploymentsError({ data })),
-    resetDeploymentsSuccess: data => dispatch(actionCreators.resetDeploymentsSuccess({ data })),
-    resetApplicationDeploymentsData: data => dispatch(actionCreators.resetApplicationDeploymentsData(data)),
-
     fetchDeployment: deployId => dispatch(actionCreators.fetchDeployment({ deployId })),
-    resetOpenedDeploymentData: () => dispatch(actionCreators.resetOpenedDeploymentData()),
+    fetchDeploymentsByApplicationId: () => dispatch(actionCreators.fetchDeploymentsByApplicationId({ applicationId })),
     fetchDeploymentStepLog: (deploymentId, deploymentStepOrder) => dispatch(actionCreators.fetchDeploymentStepLog({ deploymentId, deploymentStepOrder })),
+    addApplicationDeployment: (data) => dispatch(actionCreators.addApplicationDeployment({
+      data,
+      applicationId
+    })),
+    resetProjectDeployments: () => dispatch(actionCreators.resetProjectDeployments()),
+    resetApplicationDeploymentsData: () => dispatch(actionCreators.resetApplicationDeploymentsData()),
+    resetApplicationDeploymentsError: () => dispatch(actionCreators.resetApplicationDeploymentsError()),
+    resetApplicationDeploymentsDone: () => dispatch(actionCreators.resetApplicationDeploymentsDone()),
+    resetOpenedDeploymentDataData: () => dispatch(actionCreators.resetOpenedDeploymentDataData()),
+    resetOpenedDeploymentDataError: () => dispatch(actionCreators.resetOpenedDeploymentDataError()),
+    resetOpenedDeploymentDataDone: () => dispatch(actionCreators.resetOpenedDeploymentDataDone())
   }
 
   return {

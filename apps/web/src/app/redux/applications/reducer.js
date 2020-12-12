@@ -82,7 +82,7 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedApplication: {
-          ...state,
+          ...state.openedApplication,
           loading: true
         }
       }
@@ -92,7 +92,7 @@ export default (state = initialState, action) => {
         ...state,
         ...state,
         openedApplication: {
-          ...state,
+          ...state.openedApplication,
           data: action.payload,
           loading: false
         }
@@ -102,7 +102,7 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedApplication: {
-          ...state,
+          ...state.openedApplication,
           error: action.payload,
           loading: false
         }

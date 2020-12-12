@@ -7,32 +7,19 @@ import { useDeployments } from 'app/redux/deployments'
 
 import ProjectsWrapper from './ProjectsWrapper'
 
-const ApplicationsWrapper = ({ children, components }) => {
+const ApplicationsWrapper = ({ children, components: Components }) => {
   const {
     fetchApplication,
     openedApplication,
     resetOpenedApplication,
   } = useApplications()
 
+  const {
+    fetchDeploymentsByApplicationId,
+    resetApplicationDeploymentsData
+  } = useDeployments()
+
   const params = useParams()
-
-  const { fetchDeploymentsByApplicationId, applicationDeployments, resetApplicationDeploymentsData } = useDeployments()
-
-  const { applicationId } = params
-
-  useEffect(() => {
-    if (
-      applicationId &&
-      applicationDeployments?.data &&
-      applicationDeployments.data[0] &&
-      applicationDeployments.data[0].application_id &&
-      (parseInt(applicationId) !== applicationDeployments.data[0].application_id)
-    ) {
-      resetApplicationDeploymentsData()
-    }
-  }, [applicationDeployments, applicationId])
-
-  const Components = components
 
   useEffect(() => {
     if (openedApplication?.id && params?.applicationId && parseInt(params?.applicationId) !== openedApplication?.id) {
@@ -41,18 +28,23 @@ const ApplicationsWrapper = ({ children, components }) => {
   }, [openedApplication, params?.applicationId])
 
   useEffect(() => {
-    if (params && params.applicationId) {
-      fetchApplication(applicationId)
+    if (params?.applicationId) {
+      fetchApplication(params.applicationId)
     }
-  }, [params && params.applicationId])
+  }, [params?.applicationId])
 
   useEffect(() => {
-    if (openedApplication && openedApplication.id) {
+    if (openedApplication.data) {
       fetchDeploymentsByApplicationId()
     }
-  }, [openedApplication && openedApplication.id])
+    return () => {
+      resetApplicationDeploymentsData()
+    }
+  }, [openedApplication.data])
 
-  if (isNaN(applicationId)) { return navigate('/404/') }
+  if (isNaN(params?.applicationId)) {
+    return navigate('/404/')
+  }
 
   if (!children) {
     return (
