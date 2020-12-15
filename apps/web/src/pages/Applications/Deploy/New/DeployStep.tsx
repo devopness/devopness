@@ -111,11 +111,10 @@ const DeployStep = (props: DeployStepProps) => {
 
       const commitedAt = formatCommitDate()
       const responsibleByCommit = repositoryBranch.commit.author_name
-
       const applicationWeb = props.openedApplication.type === SdkModels.ApplicationType.Web
       const applicationName = props.openedApplication.name
       const applicationDomainName = props.openedApplication.domain_name
-      const environmentName = props.openedApplication.environments[0].name
+      const environmentName = props.openedApplication?.environments[0]?.name
 
       setConfirmInformations({
         applicationWeb,

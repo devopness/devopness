@@ -131,7 +131,7 @@ export const Wrapper = styled.div`
   align-items: center;
 
   width: 100%;
-  height: 100%;
+  height: 100px;
 `
 
 export const BoxLoader = styled.div`

@@ -109,7 +109,7 @@ const BranchStep = (props: BranchStepProps) => {
       </Illustration>
       <Label value='Select a branch' />
       <Controller
-        as={<SelectCustom />}
+        as={<SelectCustom isLoading={openedRepository?.loading} />}
         key='branch'
         name='branch'
         options={branchOptions}
@@ -117,7 +117,6 @@ const BranchStep = (props: BranchStepProps) => {
         error={errors?.branch || errors?.hash}
         rules={{ required: true }}
         control={control}
-        isLoading={openedRepository.loading}
         blurInputOnSelect
       />
     </Fragment>
