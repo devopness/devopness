@@ -14,17 +14,17 @@ import { ButtonType } from '../Button'
 const options: DropdownOption[] = [
   {
     label: 'Bitbucket',
-    icon: 'bitbucket',
+    icon: { name: 'bitbucket' },
     onClick: action('clicked')
   },
   {
     label: 'GitLab',
-    icon: 'gitlab',
+    icon: { name: 'gitlab' },
     onClick: action('clicked')
   },
   {
     label: 'GitHub',
-    icon: 'github',
+    icon: { name: 'github' },
     onClick: action('clicked')
   },
 ]
@@ -48,8 +48,8 @@ export const Default = () => (
 )
 
 const optionsWithGroup: DropdownOption[] = [
-  { brokenSequence: false, label: 'Bitbucket', badge: true, badgeBgColor: getMiniCardBackground(0), onClick: action('clicked') },
-  { brokenSequence: false, label: 'GitLab', badge: true, badgeBgColor: getMiniCardBackground(1), onClick: action('clicked') },
+  { brokenSequence: false, label: 'Bitbucket', badge: { bgColor: getMiniCardBackground(0) }, onClick: action('clicked') },
+  { brokenSequence: false, label: 'GitLab', badge: { bgColor: getMiniCardBackground(1) }, onClick: action('clicked') },
   { brokenSequence: true, label: 'Add Source Provider', onClick: action('clicked') },
 ]
 

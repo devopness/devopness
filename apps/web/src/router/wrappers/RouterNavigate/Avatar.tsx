@@ -1,0 +1,66 @@
+import React, { memo } from 'react'
+import { navigate } from '@reach/router'
+
+import { useProfile } from '../../../app/redux/profile'
+import { useAuth } from '../../../redux/auth'
+
+import Dropdown, { Variation, DropdownOption } from '../../../components/Dropdown'
+
+import { ContentAvatar, InitialLetter } from './styled'
+
+const Avatar = () => {
+  const { logout } = useAuth()
+  const { profile } = useProfile()
+
+  const options: DropdownOption[] = [
+    {
+      label: 'Source Providers',
+      icon: { name: 'codeBadge' },
+      onClick: () => navigate('/profile/source-providers/')
+    },
+    {
+      label: 'Logout',
+      icon: { name: 'logout' },
+      onClick: () => logout()
+    }
+  ]
+
+  const getProfileNameInitials = (): string => {
+    let initials = ''
+
+    if (profile.data && profile.data?.name) {
+      const nameList: string[] = profile.data.name.split(' ')
+
+      const [firstName] = nameList
+
+      if (nameList.length >= 2) {
+        const lastName = nameList[nameList.length - 1]
+        initials = firstName[0] + lastName[0]
+      } else {
+        initials = firstName[0]
+      }
+    }
+    return initials
+  }
+
+  return (
+    <ContentAvatar>
+      <Dropdown
+        id='breadcrumb-dropdown'
+        items={options}
+        variation={Variation.ClickableContainer}
+        content={<InitialLetter>{getProfileNameInitials()}</InitialLetter>}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+      />
+    </ContentAvatar>
+  );
+}
+
+export default memo(Avatar);

@@ -6,7 +6,7 @@ export const Container = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: calc(100vh - 150px);
+  min-height: calc(100vh - 108px);
 `
 
 export const GridContainer = styled.div`

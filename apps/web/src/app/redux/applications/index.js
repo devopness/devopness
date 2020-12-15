@@ -31,11 +31,9 @@ export const useApplications = () => {
     resetApplications: () => dispatch(actionCreators.resetApplications()),
     resetApplicationsError: data => dispatch(actionCreators.resetApplicationsError({ data })),
     resetApplicationsSuccess: data => dispatch(actionCreators.resetApplicationsSuccess({ data })),
-
     fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
     deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
     resetOpenedApplication: () => dispatch(actionCreators.resetOpenedApplication()),
-
     fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
   }
 

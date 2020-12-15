@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React from 'react'
 
 import Crumb from './Crumb'
 import CrumbImage, { ImageThemes } from './CrumbImage'
@@ -6,6 +6,17 @@ import CrumbImage, { ImageThemes } from './CrumbImage'
 import { DropdownOption } from '../Dropdown'
 
 import { Container } from './styled'
+
+interface CrumbAvatar {
+  /**
+   * icon name
+   */
+  name?: string;
+  /**
+   * Style background color
+   */
+  bgColor?: string;
+}
 
 export interface Crumb {
   /**
@@ -17,6 +28,14 @@ export interface Crumb {
    */
   onClick: Function;
   /**
+   * Crumb icon
+   */
+  icon?: CrumbAvatar;
+  /**
+   * Crumb badge avatar with first letter of the crumb
+   */
+  badge?: CrumbAvatar;
+  /**
    * Listing of alternate paths
    */
   list: DropdownOption[];
@@ -26,15 +45,15 @@ export interface BreadCrumbProps {
   /**
    * Listing of bread crumbs
    */
-  crumbs: Crumb[];
+  navigateCrumbs: Crumb[];
   /**
-   * Primary color
-   * - changes the color of the edges
+   * Primary color:
+   * changes the color of the edges
    */
   primaryColor?: string;
   /**
-   * Secondary color
-   * - changes the background-color
+   * Secondary color:
+   * changes the background-color
    */
   secondaryColor?: string;
   /**
@@ -46,7 +65,6 @@ export interface BreadCrumbProps {
    * options: 'purple'; 'dark';
    */
   theme: ImageThemes;
-
   /**
    * Call method by clicking on the image crumb
    */
@@ -54,14 +72,13 @@ export interface BreadCrumbProps {
 }
 
 const BreadCrumbs = ({
-  crumbs,
+  navigateCrumbs,
   primaryColor,
   secondaryColor,
   animationHideAndResizeImage,
   theme,
   imageOnClick
-}: BreadCrumbProps) => {
-  return (
+}: BreadCrumbProps) => (
     <Container
       id="container-breadcrumb"
       className="container-breadcrumb"
@@ -76,18 +93,17 @@ const BreadCrumbs = ({
         theme={theme}
       />
       {
-        crumbs.map((crumb, index) => (
+        navigateCrumbs.map((crumb, index) => (
           <Crumb
             key={`crumb${(index + 1)}`}
             primaryColor={primaryColor}
             index={(index + 1)}
-            total={(crumbs.length + 1)}
+            total={(navigateCrumbs.length + 1)}
             crumbValue={crumb}
           />
         ))
       }
     </Container>
   )
-}
 
-export default memo(BreadCrumbs)
+export default BreadCrumbs

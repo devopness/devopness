@@ -8,12 +8,11 @@ import ErrorBoundary from 'app/components/core/ErrorBoundary'
 import { useNotifications } from 'app/hooks/notification'
 
 // INFO Route Wrappers
+import RouterNavigate from '../../../router/wrappers/RouterNavigate'
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
-import RouterWrapper from './wrappers/RouterWrapper'
-
 import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
 import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
 import PublicWrapper from '../../../router/wrappers/PublicWrapper'
@@ -88,7 +87,7 @@ const Router = () => {
   }
 
   return (
-    <RouterWrapper publicRoutes={publicRoutes}>
+    <RouterNavigate publicRoutes={publicRoutes}>
       <Suspense fallback={<Loader />}>
         <ErrorBoundary onError={handleError}>
 
@@ -276,7 +275,7 @@ const Router = () => {
 
         </ErrorBoundary>
       </Suspense >
-    </RouterWrapper>
+    </RouterNavigate>
   )
 }
 

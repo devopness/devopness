@@ -21,6 +21,17 @@ import {
   ContentBadge
 } from './styled'
 
+interface CrumbAvatar {
+  /**
+   * icon name
+   */
+  name?: string;
+  /**
+   * Style background color
+   */
+  bgColor?: string;
+}
+
 export type DropdownOption = {
   /**
    * Used only to separate items
@@ -29,19 +40,11 @@ export type DropdownOption = {
   /**
    * Icon of the option.
    * */
-  icon?: string;
-  /**
-   * Icon background color
-   */
-  iconBgColor?: string;
+  icon?: CrumbAvatar;
   /**
    * Badge with first letter of label
    */
-  badge?: boolean;
-  /**
-   * Badge background color
-   */
-  badgeBgColor?: string;
+  badge?: CrumbAvatar;
   /**
    * Description of the option.
    * */
@@ -122,6 +125,7 @@ interface DropdownProps {
 const Dropdown = ({
   handleGetPopupState,
   handleOptionClicked,
+  buttonProps,
   ...props
 }: DropdownProps) => {
   const handleElementAnchor = (popupTrigger: any, popupState: PopupStateProps) => {
@@ -130,7 +134,7 @@ const Dropdown = ({
         noMargin
         typeSize='medium'
         icon={popupState.isOpen ? 'upArrow' : 'downArrow'}
-        {...props?.buttonProps}
+        {...buttonProps}
         {...popupTrigger}
       >
         {props?.label?.length ? props.label : 'Open Popover'}
@@ -196,14 +200,16 @@ const Dropdown = ({
                           >
                             {
                               option?.badge &&
-                              <ContentBadge bgColor={option?.badgeBgColor}>
+                              <ContentBadge bgColor={option?.badge?.bgColor}>
                                 {option.label[0]}
                               </ContentBadge>
                             }
                             {
                               option?.icon &&
-                              <ContentBadge bgColor={option?.iconBgColor}>
-                                {iconLoader(option.icon, 12)}
+                              <ContentBadge
+                                bgColor={option.icon?.bgColor}
+                              >
+                                {iconLoader(option.icon?.name, 12)}
                               </ContentBadge>
                             }
                             {setTooltipOfText(option.label)}

@@ -1,47 +1,31 @@
 import styled from 'styled-components'
-import CoreText from '../../app/components/core/Text'
-import { getColor, getPropsColor, getFont } from '../../app/helpers/theme'
+
+import { getColor } from '../../app/helpers/theme'
 
 export const Container = styled.div`
   display: grid;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: auto auto;
+  grid-template-areas: "navigate buttons";
   align-items: center;
-
   width: 100%;
   height: 42px;
-  z-index: 998;
   top: 107px;
-  box-sizing: border-box;
-  position: sticky;
-  padding: 0 30px;
   background-color: ${getColor('white')};
   border-bottom: 1px solid ${getColor('stroke')};
+  padding: 0 30px;
+  box-sizing: border-box;
+  position: sticky;
+  z-index: 998;
 `
 
-export const Titles = styled.div`
-  grid-column: 1 / 2;
-
+export const NavigateWrapper = styled.div`
+  grid-area: navigate;
   display: flex;
-  align-items: center;
 `
 
-export const Title = styled.span`
-  color: ${getPropsColor('secondaryVariant')};
-  font-family: ${getFont('robotoDefault')};
-  font-size:13px;
+export const ButtonsWrapper = styled.div`
+  grid-area: buttons;
 
-  &:first-child {
-    margin-right: 30px;
-    color: ${getColor('gray40')};
-    font-size:14px;
-    font-weight: bold;
-  }
-`
-
-export const Buttons = styled.div`
-  grid-column: 3 / 4;
-
-  height: 42px;
   display: flex;
   justify-content: flex-end;
   align-items: center;

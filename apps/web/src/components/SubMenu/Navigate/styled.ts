@@ -29,7 +29,11 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
   margin-right: 10px;
   cursor: pointer;
 
-  ${(props) => props?.breakNavigate && breakNavigate}
+  ${(props) => {
+    if (props?.breakNavigate) {
+      return breakNavigate
+    }
+  }}
 `
 
 export const NavigateText = styled.span<StyledProps>`

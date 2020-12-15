@@ -65,5 +65,5 @@ export const resetApplicationDeploymentsError = createAction(RESET_APPLICATION_D
 export const resetApplicationDeploymentsDone = createAction(RESET_APPLICATION_DEPLOYMENTS_DONE)
 
 export const resetOpenedDeploymentData = createAction(RESET_OPENED_DEPLOYMENT_DATA)
-export const resetOpenedDeploymentsError = createAction(RESET_OPENED_DEPLOYMENT_ERROR)
-export const resetOpenedDeploymentsDone = createAction(RESET_OPENED_DEPLOYMENT_DONE)
+export const resetOpenedDeploymentError = createAction(RESET_OPENED_DEPLOYMENT_ERROR)
+export const resetOpenedDeploymentDone = createAction(RESET_OPENED_DEPLOYMENT_DONE)
