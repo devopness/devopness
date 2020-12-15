@@ -1,121 +1,151 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 
+import { action } from '@storybook/addon-actions';
 import { storiesOf } from "@storybook/react";
-import { withKnobs, text, button, select, boolean, radios } from '@storybook/addon-knobs'
-import { action } from '@storybook/addon-actions'
+import { boolean, button, radios, text, withKnobs } from '@storybook/addon-knobs'
 
-import { getColor } from '../../app/helpers/theme'
-import { iconList } from '../../helpers/iconLoader'
+import SubMenu, { SubMenuButtonType } from './'
+import { NavigateOptionProps } from './Navigate'
+import { DropdownOption } from '../Dropdown';
+import { ButtonType } from '../Button'
 
-import { MenuProps, SubMenuButtonProps, SubMenuButtonType } from '../../hooks/submenu'
-import { ButtonType } from '../../components/Button'
+const Wrapper = styled.div``
 
-import SubMenu from '../SubMenu'
-
-const Wrapper = styled.div`
-  max-width: 100%;
-  max-height: 100%;
-`
-
-const Default = () => {
-  const [newButton, setNewButton] = useState<SubMenuButtonProps[]>([
+const Buttons = () => {
+  const buttons = [
     {
-      type: SubMenuButtonType.Link,
-      label: 'REMOVE',
-      color: '#9198A5',
-      icon: 'delete',
-      buttonType: ButtonType.OutlinedAuxiliary
-    },
-    {
-      type: SubMenuButtonType.Link,
+      typeAction: SubMenuButtonType.Link,
       label: 'EDIT',
       color: '#9198A5',
       icon: 'edit',
       buttonType: ButtonType.OutlinedAuxiliary,
     },
     {
-      type: SubMenuButtonType.Link,
+      typeAction: SubMenuButtonType.Link,
       label: 'SSL',
       icon: 'lock',
       buttonType: ButtonType.OutlinedAuxiliary
     },
     {
-      type: SubMenuButtonType.Link,
+      typeAction: SubMenuButtonType.Link,
       label: 'ENVIRONMENTS VARIABLES',
       buttonType: ButtonType.OutlinedSecondary
     },
     {
-      type: SubMenuButtonType.Link,
+      typeAction: SubMenuButtonType.Link,
       label: 'DEPLOYMENTS'
     }
-  ])
-
-  const menu: MenuProps = {
-    titles: ['Last Deployments'],
-    buttons: newButton
-  }
-
-  const label = text('Label Button', 'Actions')
-
-  const buttonTypeDefault = undefined
-
-  const optionsTypeSize: Record<string, ButtonType | undefined> = {
-    'Default': undefined,
-    'Outlined Secondary': ButtonType.OutlinedSecondary,
-    'Outlined Auxiliary': ButtonType.OutlinedAuxiliary,
-    'Border Less': ButtonType.Borderless,
-  }
-
-  const buttonType = radios('Type Button', optionsTypeSize, buttonTypeDefault)
-
-  const iconsSelect = iconList.map((icon) => ({ label: icon.accessor, value: icon.accessor }))
-
-  const [iconDefault] = iconsSelect
-  const iconSelected = select<any>('Icons', iconsSelect, iconDefault.value)
-
-  const customizeNewButton = boolean('Custom button', false)
-  const newButtonColor = customizeNewButton ? text('Color Button', getColor('white')) : undefined
-  const newButtonBackgroundColor = customizeNewButton ? text('Background color', getColor('primary')) : undefined
-  const newButtonBorderColor = customizeNewButton ? text('Border color', getColor('primary')) : undefined
-
-  const newCustomButton: SubMenuButtonProps = {
-    onClick: () => action('clicked'),
-    color: newButtonColor,
-    backgroundColor: newButtonBackgroundColor,
-    borderColor: newButtonBorderColor,
-    label: label,
-    buttonType: buttonType,
-    icon: iconSelected.value,
-    type: SubMenuButtonType.Link
-  }
-
-  const addButton = (button: SubMenuButtonProps) => {
-    setNewButton((buttons) => ([...buttons, button]))
-  }
-
-  const removeButton = () => {
-    const menuButtons = menu.buttons || []
-
-    const newListButtons = menuButtons.filter((_, index) => (index < (menuButtons.length - 1)))
-
-    setNewButton(newListButtons)
-  }
-
-  button('Add Button', () => {
-    addButton(newCustomButton)
-  })
-  button('Remove Button', () => {
-    removeButton()
-  })
+  ]
 
   return (
     <Wrapper>
-      <SubMenu menu={menu} storybook />
+      <SubMenu navigateButtons={buttons} />
+    </Wrapper>
+  )
+}
+
+const SubBreadcrumb = () => {
+  const [applicationOptions, setApplicationOptions] = useState<DropdownOption[]>([
+    { brokenSequence: false, label: 'Devopness Web App' },
+    { brokenSequence: true, label: 'Devopness Backend' },
+    { brokenSequence: false, label: 'All Projects' }
+  ])
+  const [actionOptions, setActionOptions] = useState<DropdownOption[]>([
+    { brokenSequence: false, label: 'Pipeline' },
+    { brokenSequence: false, label: 'Variables' },
+    { brokenSequence: false, label: 'SSL' },
+    { brokenSequence: false, label: 'Deployments' },
+    { brokenSequence: true, label: 'Deploy' },
+    { brokenSequence: false, label: 'All Modules' }
+  ])
+
+  const navigateOptions: NavigateOptionProps[] = [
+    { label: 'Devopness Web App', list: applicationOptions },
+    { label: 'Variables', list: actionOptions },
+    { label: 'USER_DATABASE', list: [] },
+  ]
+
+  const addApplicationOption = (newApplication: DropdownOption) => {
+    setApplicationOptions(applicationOptions => ([newApplication, ...applicationOptions]))
+  }
+
+  const removeApplicationOption = () => {
+    if (applicationOptions.length > 1) {
+      const newListApplications = applicationOptions
+      newListApplications.shift()
+      setApplicationOptions(newListApplications)
+    }
+  }
+
+  let brokenSequence = boolean('Broken sequence', false)
+
+  let avatarDefault = 'default'
+  let optionsSize = {
+    'Default': 'default',
+    'Avatar icon': 'icon',
+    'Avatar card': 'badge'
+  }
+  let avatar = radios('Avatar', optionsSize, avatarDefault)
+
+  let isAvatar = (avatar !== 'default') && ((avatar === 'icon') || (avatar === 'badge'))
+
+  let iconList = {
+    'Icon 01': 'key',
+    'Icon 02': 'server'
+  }
+  let iconSelected = (avatar === 'icon') ? radios('Icons', iconList, 'key') : undefined
+
+  let bgColor = isAvatar ? text('Background', '#0297f5') : undefined
+
+  let applicationName = text('Application Name', 'Application 1')
+
+  const badge = (avatar === 'badge') ? { bgColor } : {}
+  const icon = (avatar === 'icon') ? { iconSelected, bgColor } : {}
+
+  let newApplication = {
+    label: applicationName,
+    onClick: action('clicked'),
+    brokenSequence,
+    ...badge,
+    icon
+  }
+
+  button('Application - Remove last option', removeApplicationOption)
+  button('Application - Add new option', () => addApplicationOption(newApplication))
+
+  let actionName = text('Action Name', 'Action 1')
+
+  const addActionOption = (newApplication: DropdownOption) => {
+    setActionOptions(applicationOptions => ([newApplication, ...applicationOptions]))
+  }
+
+  const removeActionOption = () => {
+    if (applicationOptions.length > 1) {
+      const newListApplications = applicationOptions
+      newListApplications.shift()
+      setActionOptions(newListApplications)
+    }
+  }
+
+  let newAction = {
+    label: actionName,
+    onClick: action('clicked'),
+    brokenSequence,
+    badge,
+    icon
+  }
+
+  button('Action - Remove last option', removeActionOption)
+  button('Action - Add new option', () => addActionOption(newAction))
+  return (
+    <Wrapper>
+      <SubMenu navigateCrumbs={navigateOptions} />
     </Wrapper>
   )
 }
 
 storiesOf("SubMenu", module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
+  .add("Buttons", () => <Buttons />)
+  .add("SubBreadcrumb", () => <SubBreadcrumb />)

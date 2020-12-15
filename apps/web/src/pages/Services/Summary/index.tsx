@@ -25,6 +25,7 @@ interface LoadingButton {
   id: number;
 }
 
+
 const Services = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<SdkModels.Service[]>([])
@@ -33,10 +34,8 @@ const Services = () => {
   const { notifyWarning } = useNotifications()
 
   const {
-    openedService,
     services,
     actions,
-    fetchServiceById,
     fetchServicesByProjectId,
     resetServicesData,
     reloadServiceById,
@@ -45,16 +44,11 @@ const Services = () => {
     updateStatusServiceById
   } = useServices()
 
-  const openedServiceEnvironmentId = (serviceId: number): SdkModels.ServiceReload => {
-    fetchServiceById(serviceId)
-    const { data } = openedService
-    const environment_id = data?.environments
-      ? data.environments[0].id
-      : Number(undefined)
-
-    return {
-      environment_id
+  const openedServiceEnvironmentId = (service: SdkModels.Service): SdkModels.ServiceReload | SdkModels.ServiceStatusUpdate | SdkModels.ServiceRestart => {
+    if (Array.isArray(service.environments) && service.environments.length) {
+      return { environment_id: service.environments[0].id }
     }
+    return { environment_id: Number(undefined) }
   }
 
   const handleTooltipOfText = (value: any, tooltipValue?: string, onlyWithEllipsisPoints = true) => (
@@ -67,29 +61,29 @@ const Services = () => {
     >{value}</Tooltip>
   )
 
-  const handleUpdateStatusService = (serviceId: number) => {
-    const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
-    updateStatusServiceById(serviceId, serviceEnvironmentId)
+  const handleUpdateStatusService = (service: SdkModels.Service) => {
+    const serviceEnvironmentId = openedServiceEnvironmentId(service)
+    updateStatusServiceById(service.id, serviceEnvironmentId)
     setLoadingButton({
-      id: serviceId,
+      id: service.id,
       type: 'updateStatus'
     })
   }
 
-  const handleReloadService = (serviceId: number) => {
-    const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
-    reloadServiceById(serviceId, serviceEnvironmentId)
+  const handleReloadService = (service: SdkModels.Service) => {
+    const serviceEnvironmentId = openedServiceEnvironmentId(service)
+    reloadServiceById(service.id, serviceEnvironmentId)
     setLoadingButton({
-      id: serviceId,
+      id: service.id,
       type: 'reload'
     })
   }
 
-  const handleRestartService = (serviceId: number) => {
-    const serviceEnvironmentId = openedServiceEnvironmentId(serviceId)
-    restartServiceById(serviceId, serviceEnvironmentId)
+  const handleRestartService = (service: SdkModels.Service) => {
+    const serviceEnvironmentId = openedServiceEnvironmentId(service)
+    restartServiceById(service.id, serviceEnvironmentId)
     setLoadingButton({
-      id: serviceId,
+      id: service.id,
       type: 'restart'
     })
   }
@@ -101,19 +95,19 @@ const Services = () => {
       {
         label: 'Status',
         onClick: () => {
-          handleUpdateStatusService(service.id)
+          (service?.id) && handleUpdateStatusService(service)
         }
       },
       {
         label: 'Reload',
         onClick: () => {
-          handleReloadService(service.id)
+          (service?.id) && handleReloadService(service)
         }
       },
       {
         label: 'Restart',
         onClick: () => {
-          handleRestartService(service.id)
+          (service?.id) && handleRestartService(service)
         }
       },
     ]

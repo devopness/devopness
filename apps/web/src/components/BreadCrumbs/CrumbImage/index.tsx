@@ -34,39 +34,34 @@ interface CrumbImageProps {
   imageOnClick(): void;
 }
 
-const CrumbImage = ({
-  primaryColor,
-  animationHideAndResizeImage,
-  theme,
-  imageOnClick
-}: CrumbImageProps) => {
+const CrumbImage = (props: CrumbImageProps) => {
   return (
     <Container
       id="container-crumb"
       className="container-crumb"
-      primaryColor={primaryColor}
+      primaryColor={props?.primaryColor}
     >
-      <NodeContent
-        id="node-content"
-        className="node-content"
-        onClick={() => {
-          imageOnClick()
-        }}
+      <Tooltip
+        title='Back to projects'
+        placement='bottom-end'
+        styles={{ background: getColor('gray40') }}
+        disabled={false}
+        onlyWithEllipsisPoints={false}
+        simpleText={false}
       >
-        <Tooltip
-          title='Back to project'
-          placement='bottom-end'
-          styles={{ background: getColor('gray40') }}
-          disabled={false}
-          onlyWithEllipsisPoints={false}
-          simpleText={false}
+        <NodeContent
+          id="node-content"
+          className="node-content"
+          onClick={() => {
+            props?.imageOnClick()
+          }}
         >
           <ContentImage
-            theme={theme}
-            animationHideAndResizeImage={animationHideAndResizeImage}
+            theme={props?.theme}
+            animationHideAndResizeImage={props?.animationHideAndResizeImage}
           />
-        </Tooltip>
-      </NodeContent>
+        </NodeContent>
+      </Tooltip>
     </Container>
   )
 }

@@ -2,12 +2,15 @@ import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 
 import { navigate, useParams } from '@reach/router'
+import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 import { useDeployments } from 'app/redux/deployments'
 
 import ProjectsWrapper from './ProjectsWrapper'
 
 const ApplicationsWrapper = ({ children, components: Components }) => {
+  const { fetchProject } = useProjects()
+
   const {
     fetchApplication,
     openedApplication,
@@ -20,12 +23,6 @@ const ApplicationsWrapper = ({ children, components: Components }) => {
   } = useDeployments()
 
   const params = useParams()
-
-  useEffect(() => {
-    if (openedApplication?.id && params?.applicationId && parseInt(params?.applicationId) !== openedApplication?.id) {
-      resetOpenedApplication()
-    }
-  }, [openedApplication, params?.applicationId])
 
   useEffect(() => {
     if (params?.applicationId) {
@@ -41,6 +38,13 @@ const ApplicationsWrapper = ({ children, components: Components }) => {
       resetApplicationDeploymentsData()
     }
   }, [openedApplication.data])
+
+  useEffect(() => {
+    params?.projectId && fetchProject(params.projectId)
+    return () => {
+      resetOpenedApplication()
+    }
+  }, [])
 
   if (isNaN(params?.applicationId)) {
     return navigate('/404/')

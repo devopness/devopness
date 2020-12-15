@@ -18,13 +18,13 @@ export const initialState: InitialStateEnvironment = {
     data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   },
   openedEnvironment: {
     data: null,
     error: null,
     success: null,
-    loading: true,
+    loading: false,
   }
 }
 
@@ -36,9 +36,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: true,
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment
         }
       }
 
@@ -49,9 +46,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.environments,
           data: action.payload,
           loading: false,
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment
         }
       }
 
@@ -61,18 +55,12 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: false,
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment
         }
       }
 
     case actions.FETCH_ENVIRONMENTS_BY_ID:
       return {
         ...state,
-        environments: {
-          ...state.environments
-        },
         openedEnvironment: {
           ...state.openedEnvironment,
           loading: true,
@@ -82,23 +70,16 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
     case actions.FETCH_ENVIRONMENTS_BY_ID_DONE:
       return {
         ...state,
-        environments: {
-          ...state.environments,
-          loading: false,
-          success: null
-        },
         openedEnvironment: {
           ...state.openedEnvironment,
           data: action.payload,
+          loading: false
         }
       }
 
     case actions.FETCH_ENVIRONMENTS_BY_ID_ERROR:
       return {
         ...state,
-        environments: {
-          ...state.environments
-        },
         openedEnvironment: {
           ...state.openedEnvironment,
           error: action.payload,
@@ -112,9 +93,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: true,
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment
         }
       }
 
@@ -125,9 +103,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.environments,
           loading: false,
           success: 'Servers were successfully linked',
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment
         }
       }
 
@@ -138,9 +113,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.environments,
           error: action.payload,
           loading: false,
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment
         }
       }
 

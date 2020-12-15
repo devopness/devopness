@@ -56,57 +56,73 @@ export const Default = () => {
     {
       brokenSequence: false,
       label: 'Environments',
-      icon: 'cubes',
-      iconBgColor: getColor('environment'),
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'Servers',
-      icon: 'server',
-      iconBgColor: getColor('server'),
+      icon: {
+        name: 'server',
+        bgColor: getColor('server'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'Applications',
-      icon: 'devices',
-      iconBgColor: getColor('applications'),
+      icon: {
+        name: 'devices',
+        bgColor: getColor('applications'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'Services',
-      icon: 'fillGearFill',
-      iconBgColor: getColor('service'),
+      icon: {
+        name: 'fillGearFill',
+        bgColor: getColor('service'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'SSH Keys',
-      icon: 'key',
-      iconBgColor: getColor('sshKey'),
+      icon: {
+        name: 'key',
+        bgColor: getColor('sshKey'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'Cron jobs',
-      icon: 'alarmOn',
-      iconBgColor: getColor('cronJob'),
+      icon: {
+        name: 'alarmOn',
+        bgColor: getColor('cronJob'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'Daemons',
-      icon: 'eye2Line',
-      iconBgColor: getColor('daemon'),
+      icon: {
+        name: 'eye2Line',
+        bgColor: getColor('daemon'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
       brokenSequence: false,
       label: 'Network rules',
-      icon: 'security',
-      iconBgColor: getColor('network'),
+      icon: {
+        name: 'security',
+        bgColor: getColor('network'),
+      },
       onClick: action('Dropdown option clicked!')
     },
     {
@@ -149,14 +165,17 @@ export const Default = () => {
 
   let bgColor = isAvatar ? text('Background', '#0496F5') : undefined
 
-  let newProject = {
+  const badge = avatar === 'badge' ? { bgColor } : {}
+  const icon = avatar === 'icon'
+    ? { name: iconSelected, bgColor }
+    : {}
+
+  const newProject = {
     label: projectOption,
     onClick: action('Dropdown option clicked!'),
     brokenSequence,
-    badge: avatar === 'badge',
-    badgeBgColor: bgColor,
-    icon: iconSelected,
-    iconBgColor: bgColor
+    icon,
+    badge
   }
 
   const addProject = (newProject: DropdownOption) => {
@@ -190,7 +209,7 @@ export const Default = () => {
 
   return (
     <BreadCrumbs
-      crumbs={crumbs}
+      navigateCrumbs={crumbs}
       primaryColor={primaryColor}
       secondaryColor={secondaryColor}
       animationHideAndResizeImage={crumbs.length > 1}
@@ -200,6 +219,6 @@ export const Default = () => {
   )
 }
 
-storiesOf("Menu Breadcrumb", module)
+storiesOf("Breadcrumbs", module)
   .addDecorator(withKnobs)
   .add("Default", () => <Default />)

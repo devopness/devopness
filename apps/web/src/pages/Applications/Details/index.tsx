@@ -21,7 +21,6 @@ const ApplicationDetails = () => {
     const { source_provider, environments } = application
     const [environmentData] = environments
 
-
     const detailsToComponent: Details[] = [
       {
         category: 'Application',
@@ -87,20 +86,16 @@ const ApplicationDetails = () => {
 
   useEffect(() => {
     if (openedApplication.data) {
-      formatDetailsToComponent(openedApplication.data)
-    }
-
-    return () => {
-      setApplicationDetail([])
+      const application: SdkModels.Application = openedApplication.data
+      application?.id && formatDetailsToComponent(application)
     }
   }, [openedApplication.data])
 
   useEffect(() => {
-    resetOpenedApplication()
     fetchApplication(applicationId)
 
     return () => {
-      setApplicationDetail([])
+      resetOpenedApplication()
     }
   }, [])
 

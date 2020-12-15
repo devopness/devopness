@@ -1,8 +1,6 @@
 import React, { useState, useEffect, memo } from 'react'
 import { navigate } from '@reach/router'
 
-import { MenuProps } from '../../hooks/submenu'
-
 import { useUI } from '../../app/redux/ui'
 import { useProjects } from '../../app/redux/projects'
 import { useApplications } from '../../app/redux/applications'
@@ -14,19 +12,27 @@ import { useNetwork } from '../../redux/network'
 import { useSourceProviders } from '../../redux/source-providers'
 import { useServices } from '../../redux/services'
 import { useSSL } from '../../app/redux/ssl'
+import { useVariables } from '../../redux/variables'
 
 import DeleteDialog from '../../app/components/core/DeleteDialog'
 
 import { Container } from './styled'
 
+export interface DeleteDialogProps {
+  /** Module name */
+  module: string;
+  /** Label to confirm action in dialog box */
+  label?: string;
+};
+
 interface DeleteDialogUtilsProps {
   /**
-   * menu of data to be worked on in the component
+   * Dialog box setting to remove records
    * */
-  menu: MenuProps;
+  deleteDialog: DeleteDialogProps;
 }
 
-const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
+const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const [moduleData, setModuleData] = useState<any>({})
 
   const { ui, setDeleteDialog } = useUI()
@@ -92,9 +98,15 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     openedSSL,
     resetSSLData
   } = useSSL()
+  const {
+    variables,
+    openedVariable,
+    resetOpenedVariableData,
+    deleteVariable,
+  } = useVariables()
 
   const handleDelete = () => {
-    switch (props.menu?.module) {
+    switch (deleteDialog.module) {
       case 'environments':
         deleteEnvironmentById(moduleData?.id)
         break
@@ -110,7 +122,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
       case 'network':
         deleteNetworkRule(moduleData?.id)
         break
-      case 'provider':
+      case 'source-providers':
         deleteProviderById(moduleData?.id)
         break
       case 'applications':
@@ -122,6 +134,9 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
       case 'ssl_certificates':
         deleteSSL(moduleData?.ssl_certificates?.[0].id)
         break
+      case 'variables':
+        deleteVariable(moduleData?.id)
+        break
     }
 
     setDeleteDialog(false)
@@ -132,7 +147,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
   }
 
   useEffect(() => {
-    switch (props.menu?.module) {
+    switch (deleteDialog.module) {
       case 'environments':
         setModuleData(openedEnvironment.data)
         break
@@ -148,7 +163,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
       case 'network':
         setModuleData(openedNetworkRule.data)
         break
-      case 'provider':
+      case 'source-providers':
         openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
         break
       case 'applications':
@@ -156,6 +171,9 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
         break
       case 'services':
         setModuleData(openedService.data)
+        break
+      case 'variables':
+        setModuleData({ name: openedVariable.data?.key, ...openedVariable.data })
         break
     }
   }, [
@@ -167,10 +185,11 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     openedProvider.data,
     openedApplication.data,
     openedService.data,
+    openedVariable.data
   ])
 
   useEffect(() => {
-    switch (props.menu?.module) {
+    switch (deleteDialog.module) {
       case 'environments':
         if (environments.success) {
           resetEnvironmentData()
@@ -206,7 +225,7 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
           navigate(`/projects/${openedProject.data?.id}/network/`)
         }
         break
-      case 'provider':
+      case 'source-providers':
         if (providers.success) {
           resetOpenedProviderData()
           fetchProviders()
@@ -232,6 +251,12 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
           navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/ssl/`)
         }
         break
+      case 'variables':
+        if (variables.success) {
+          resetOpenedVariableData()
+          navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
+        }
+        break
     }
   }, [
     environments.error,
@@ -252,12 +277,14 @@ const DeleteDialogUtils = (props: DeleteDialogUtilsProps) => {
     services.success,
     ssl.error,
     ssl.success,
+    variables.error,
+    variables.success,
   ])
 
   return (
     <Container>
       <DeleteDialog
-        label={props.menu?.label}
+        label={deleteDialog.label}
         handleClose={closeDeleteDialog}
         isOpen={ui.deleteDialogOpen}
         onDelete={handleDelete}

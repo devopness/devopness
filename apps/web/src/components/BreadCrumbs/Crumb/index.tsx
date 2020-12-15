@@ -33,8 +33,8 @@ interface CrumbProps {
   crumbValue: Crumb;
 }
 
-const Crumb = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
-  const [crumb, setCrumb] = useState<DropdownOption>()
+const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
+  const [crumb, setCrumb] = useState<DropdownOption | Crumb>()
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
 
   const handleGetPopupState = (popupState: PopupStateProps) => {
@@ -43,11 +43,11 @@ const Crumb = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
 
   const handleCrumbClicked = useCallback((crumbClicked: DropdownOption) => {
     setCrumb(crumbClicked)
-  }, [])
+  }, [crumb])
 
   useEffect(() => {
-    setCrumb({ label: crumbValue.label })
-  }, [])
+    setCrumb(crumbValue)
+  }, [crumbValue])
 
   return (
     <Container
@@ -67,11 +67,11 @@ const Crumb = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
         }}
       >
         {
-          crumb?.badge &&
+          crumb?.badge?.bgColor &&
           <ContentBadge
             id="content-badge"
             className="content-badge"
-            badgeBgColor={crumb?.badgeBgColor}
+            badgeBgColor={crumb?.badge?.bgColor}
           >
             {crumb.label[0]}
           </ContentBadge>
@@ -81,14 +81,17 @@ const Crumb = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
           <ContentBadge
             id="content-icon"
             className="content-icon"
-            badgeBgColor={crumb?.iconBgColor}
+            badgeBgColor={crumb?.icon?.bgColor}
           >
-            {iconLoader(crumb?.icon, 14)}
+            {iconLoader(crumb.icon?.name, 14)}
           </ContentBadge>
         }
         {
           crumb?.label &&
-          <Text id="content-text" className="content-text">
+          <Text
+            id="content-text"
+            className="content-text"
+          >
             {crumb?.label}
           </Text>
         }
@@ -129,4 +132,4 @@ const Crumb = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
 }
 
 
-export default memo(Crumb)
+export default memo(CrumbContent)

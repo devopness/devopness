@@ -42,9 +42,9 @@ export const useDeployments = () => {
     resetApplicationDeploymentsData: () => dispatch(actionCreators.resetApplicationDeploymentsData()),
     resetApplicationDeploymentsError: () => dispatch(actionCreators.resetApplicationDeploymentsError()),
     resetApplicationDeploymentsDone: () => dispatch(actionCreators.resetApplicationDeploymentsDone()),
-    resetOpenedDeploymentDataData: () => dispatch(actionCreators.resetOpenedDeploymentDataData()),
-    resetOpenedDeploymentDataError: () => dispatch(actionCreators.resetOpenedDeploymentDataError()),
-    resetOpenedDeploymentDataDone: () => dispatch(actionCreators.resetOpenedDeploymentDataDone())
+    resetOpenedDeploymentData: () => dispatch(actionCreators.resetOpenedDeploymentData()),
+    resetOpenedDeploymentError: () => dispatch(actionCreators.resetOpenedDeploymentError()),
+    resetOpenedDeploymentDone: () => dispatch(actionCreators.resetOpenedDeploymentDone())
   }
 
   return {

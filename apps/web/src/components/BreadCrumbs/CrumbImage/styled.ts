@@ -189,4 +189,5 @@ export const ContentImage = styled.div<ContentImageProps>`
   };
   background-repeat: no-repeat;
   animation: ${(props) => handleAnimations(props.theme, props.animationHideAndResizeImage)} 0.3s ease-in forwards;
+  z-index: 5;
 `

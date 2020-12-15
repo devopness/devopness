@@ -60,6 +60,10 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           loading: true,
+        },
+        openedProvider: {
+          ...state.openedProvider,
+          loading: true
         }
       }
 
@@ -265,6 +269,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
       return {
         ...state,
         openedProvider: {
+          ...state.openedProvider,
           data: provider
         }
       }
