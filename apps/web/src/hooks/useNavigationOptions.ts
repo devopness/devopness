@@ -88,11 +88,33 @@ const useNavigationOptions = (): Route[] => {
     return { environment_id: Number(undefined) }
   }, [])
 
-  const handleLinkProvider = useCallback((providerName: SdkModels.SocialAccountProvider): void => {
-    if (providers.links) {
-      const selectedLinkProvider = providers.links[providerName]
-      window.location.replace(selectedLinkProvider)
+  const handleLinkProvider = (providerName: SdkModels.SocialAccountProvider) => {
+    return () => {
+      if (providers.links) {
+        const selectedLinkProvider = providers.links[providerName]
+        window.location.replace(selectedLinkProvider)
+      }
     }
+  }
+
+  const providersAdd = useMemo(() => {
+    return [
+      {
+        label: 'Bitbucket',
+        icon: { name: 'bitbucket' },
+        onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
+      },
+      {
+        label: 'GitLab',
+        icon: { name: 'gitlab' },
+        onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
+      },
+      {
+        label: 'GitHub',
+        icon: { name: 'github' },
+        onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github)
+      }
+    ]
   }, [providers.links])
 
   const getCardColorByProjectIndex = useCallback((projectId: number): string => {
@@ -147,23 +169,7 @@ const useNavigationOptions = (): Route[] => {
               backgroundColor: getColor('provider'),
               borderColor: getColor('provider'),
               typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Bitbucket',
-                  icon: { name: 'bitbucket' },
-                  onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
-                },
-                {
-                  label: 'GitLab',
-                  icon: { name: 'gitlab' },
-                  onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
-                },
-                {
-                  label: 'GitHub',
-                  icon: { name: 'github' },
-                  onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Github)
-                }
-              ]
+              list: providersAdd
             }
           ]
         }
@@ -234,7 +240,7 @@ const useNavigationOptions = (): Route[] => {
     }
 
     return optionsSourceProviders
-  }, [openedProvider.data])
+  }, [openedProvider.data, providers.links])
 
   const navigationModuleOptions: DropdownOption[] = useMemo(() => {
     let moduleOptions: DropdownOption[] = []
@@ -1877,6 +1883,7 @@ const useNavigationOptions = (): Route[] => {
     location,
     openedProject.loading,
     openedProvider.loading,
+    providers.links,
     openedEnvironment.loading,
     openedServer.loading,
     openedApplication.loading,
