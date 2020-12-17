@@ -1547,14 +1547,45 @@ const useNavigationOptions = (): Route[] => {
                     : undefined,
                 },
                 {
-                  label: 'SERVERS',
+                  color: getColor('gray50'),
+                  icon: 'edit',
+                  label: 'EDIT',
+                  buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/sync/`),
+                  onClick: navigateTo(`${navigateBasePath}/${cronjob.id}/edit/`),
+                  disabled: Boolean(cronjob.application),
+                  title: Boolean(cronjob.application)
+                    ? 'Cron jobs required by an application cannot be edited.'
+                    : undefined
                 }
               ],
               deleteDialog: {
                 module: 'cronjobs'
               }
+            }
+          },
+          {
+            regex: '/projects/[0-9]+/cronjobs/[0-9]+/edit/$',
+            meta: {
+              breadcrumbs: breadcrumbCronJob,
+              subcrumbs: [
+                {
+                  label: `${cronjob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${navigateBasePath}/`)
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${navigateBasePath}/add/`)
+                    }
+                  ],
+                  onClick: navigateTo(`${navigateBasePath}/${cronjob.id}/`)
+                },
+                { label: 'Edit', list: [] }
+              ],
+              submenuButtons: []
             }
           }
         ]

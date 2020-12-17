@@ -30,6 +30,7 @@ export const useCronJobs = () => {
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     addCronJobs: data => dispatch(actionCreators.addCronJobs({ data, projectId })),
+    updateCronJob: data => dispatch(actionCreators.updateCronJob({ data })),
     fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({ projectId })),
     fetchCronJobsById: cronJobId => dispatch(actionCreators.fetchCronJobsById({ cronJobId })),
     deleteCronJobs: keyId => dispatch(actionCreators.deleteCronJobs({ keyId, projectId })),
@@ -42,6 +43,8 @@ export const useCronJobs = () => {
   }
 
   useNotificationWithEffect(() => actions.resetCronJobsSuccess(), state.cronJobs.success, 'success')
+  useNotificationWithEffect(() => actions.resetOpenedCronJobsSuccess(), state.openedCronJob.success, 'success')
+  useNotificationWithEffect(() => actions.resetOpenedCronJobsError(), state.openedCronJob.error, 'error')
 
   return {
     ...state,

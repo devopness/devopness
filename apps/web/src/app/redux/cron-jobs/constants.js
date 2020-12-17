@@ -14,6 +14,10 @@ export const ADD_CRON_JOBS = `${duckNamePrefix}/ADD_CRON_JOBS`
 export const ADD_CRON_JOBS_DONE = `${duckNamePrefix}/ADD_CRON_JOBS_DONE`
 export const ADD_CRON_JOBS_ERROR = `${duckNamePrefix}/ADD_CRON_JOBS_ERROR`
 
+export const UPDATE_CRON_JOB = `${duckNamePrefix}/UPDATE_CRON_JOB`
+export const UPDATE_CRON_JOB_DONE = `${duckNamePrefix}/UPDATE_CRON_JOB_DONE`
+export const UPDATE_CRON_JOB_ERROR = `${duckNamePrefix}/UPDATE_CRON_JOB_ERROR`
+
 export const DELETE_CRON_JOBS = `${duckNamePrefix}/DELETE_CRON_JOBS`
 export const DELETE_CRON_JOBS_DONE = `${duckNamePrefix}/DELETE_CRON_JOBS_DONE`
 export const DELETE_CRON_JOBS_ERROR = `${duckNamePrefix}/DELETE_CRON_JOBS_ERROR`
@@ -37,6 +41,10 @@ export const fetchCronJobsByIdError = createAction(FETCH_CRON_JOBS_BY_ID_ERROR)
 export const addCronJobs = createAction(ADD_CRON_JOBS)
 export const addCronJobsDone = createAction(ADD_CRON_JOBS_DONE)
 export const addCronJobsError = createAction(ADD_CRON_JOBS_ERROR)
+
+export const updateCronJob = createAction(UPDATE_CRON_JOB)
+export const updateCronJobDone = createAction(UPDATE_CRON_JOB_DONE)
+export const updateCronJobError = createAction(UPDATE_CRON_JOB_ERROR)
 
 export const deleteCronJobs = createAction(DELETE_CRON_JOBS)
 export const deleteCronJobsDone = createAction(DELETE_CRON_JOBS_DONE)

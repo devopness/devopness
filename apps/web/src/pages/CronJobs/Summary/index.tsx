@@ -116,13 +116,6 @@ const CronJobsSummary = () => {
         >
           Details
         </Button>
-        <Button
-          type='button'
-          typeSize={'medium'}
-          onClick={() => navigate(`${data.row.original.id}/sync/`)}
-        >
-          Servers
-        </Button>
       </ActionsContainer>
     )
   }

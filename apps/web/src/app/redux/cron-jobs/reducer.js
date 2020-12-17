@@ -108,6 +108,36 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.UPDATE_CRON_JOB:
+      return {
+        ...state,
+        openedCronJob: {
+          ...state.openedCronJob,
+          success: null,
+          loading: true
+        }
+      }
+
+    case actions.UPDATE_CRON_JOB_DONE:
+      return {
+        ...state,
+        openedCronJob: {
+          ...state.openedCronJob,
+          success: 'The CronJob was successfully update!',
+          loading: false
+        }
+      }
+
+    case actions.UPDATE_CRON_JOB_ERROR:
+      return {
+        ...state,
+        openedCronJob: {
+          ...state.openedCronJob,
+          error: action.payload,
+          loading: false
+        }
+      }
+
     case actions.DELETE_CRON_JOBS:
       return {
         ...state,

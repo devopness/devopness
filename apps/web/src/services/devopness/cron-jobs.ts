@@ -14,6 +14,10 @@ export default {
     devopnessApi.projects.cronjobs.addCronJobToProject(projectId, cronJobCreate),
     ...others
   ),
+  updateCronJob: (cronJobId: number, cronJobUpdate: SdkModels.CronJobUpdate, ...others: Function[]) => handleApiResponse(
+    devopnessApi.cronjobs.updateCronJob(cronJobId, cronJobUpdate),
+    ...others
+  ),
   deleteCronJobs: (cronJobId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.cronjobs.deleteCronJob(cronJobId),
     ...others
