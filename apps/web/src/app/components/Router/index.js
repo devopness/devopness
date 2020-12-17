@@ -169,6 +169,7 @@ const Router = () => {
                       <BaseWrapper path=':cronJobId'>
                         <Page404 default />
                         <OpenedProjectWrapper path='/' components={CronJobs.Details} />
+                        <OpenedProjectWrapper path='edit' components={CronJobs.Edit} />
                       </BaseWrapper>
                     </BaseWrapper>
 
