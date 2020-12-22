@@ -10,7 +10,7 @@ const useNavigate = (): Route => {
   const [navigation, setNavigation] = useState<Route>(defaultNavigation)
 
   const { location }: NavigateHistoryProps = useLocation()
-  const navigationOptions: readonly Route[] = useNavigationOptions()
+  const navigationOptions: Route[] = useNavigationOptions()
 
   const handleNavigation = useCallback((): void => {
     const pathname: string = location.pathname

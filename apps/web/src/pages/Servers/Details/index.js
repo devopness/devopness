@@ -12,7 +12,7 @@ const Server = () => {
   const {
     openedServer,
     fetchServerById,
-    resetOpenedServer
+    resetOpenedServerData
   } = useServers()
 
   const formatDetailsToComponent = (server) => {
@@ -62,7 +62,7 @@ const Server = () => {
     fetchServerById(serverId)
 
     return () => {
-      resetOpenedServer()
+      resetOpenedServerData()
       setServerData([])
     }
   }, [])

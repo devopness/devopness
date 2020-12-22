@@ -2,7 +2,8 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import { SdkModels, ApiResponse } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+
 import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
 
@@ -38,8 +39,8 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
     case actionCreator.FETCH_SERVER_BY_ID:
       return {
         ...state,
-        servers: {
-          ...state.servers,
+        openedServer: {
+          ...state.openedServer,
           loading: true,
         }
       }
@@ -48,6 +49,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
       return {
         ...state,
         openedServer: {
+          ...state.openedServer,
           data: action.payload,
           loading: false
         }
@@ -57,6 +59,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
       return {
         ...state,
         openedServer: {
+          ...state.openedServer,
           error: action.payload,
           loading: false
         }
@@ -157,16 +160,84 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         },
       }
 
-    case actionCreator.RESET_SERVERS:
+    case actionCreator.UPDATE_SERVER:
+      return {
+        ...state,
+        openedServer: {
+          ...state.openedServer,
+          loading: true,
+        },
+      }
+
+    case actionCreator.UPDATE_SERVER_DONE:
+      return {
+        ...state,
+        openedServer: {
+          ...state.openedServer,
+          success: 'Server connection was redefined!',
+          loading: false,
+        },
+      }
+
+    case actionCreator.UPDATE_SERVER_ERROR:
+      return {
+        ...state,
+        openedServer: {
+          ...state.openedServer,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actionCreator.RESET_SERVERS_DATA:
       return {
         ...state,
         servers: initialState.servers
       }
 
-    case actionCreator.RESET_OPENED_SERVER:
+    case actionCreator.RESET_SERVERS_DONE:
+      return {
+        ...state,
+        servers: {
+          ...state.servers,
+          success: null,
+          loading: false,
+        }
+      }
+
+    case actionCreator.RESET_SERVERS_ERROR:
+      return {
+        ...state,
+        servers: {
+          ...state.servers,
+          error: null,
+          loading: false,
+        }
+      }
+
+    case actionCreator.RESET_OPENED_SERVER_DATA:
       return {
         ...state,
         openedServer: initialState.openedServer,
+      }
+
+    case actionCreator.RESET_OPENED_SERVER_DONE:
+      return {
+        ...state,
+        openedServer: {
+          ...state.openedServer,
+          success: null,
+          loading: false,
+        }
+      }
+    case actionCreator.RESET_OPENED_SERVER_ERROR:
+      return {
+        ...state,
+        openedServer: {
+          ...state.openedServer,
+          error: null,
+          loading: false,
+        }
       }
 
     default:

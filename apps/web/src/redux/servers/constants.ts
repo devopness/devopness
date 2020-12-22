@@ -21,7 +21,18 @@ export const FETCH_CONNECTION_COMMAND = `${duckNamePrefix}/FETCH_CONNECTION_COMM
 export const FETCH_CONNECTION_COMMAND_DONE = `${duckNamePrefix}/FETCH_CONNECTION_COMMAND_DONE`
 export const FETCH_CONNECTION_COMMAND_ERROR = `${duckNamePrefix}/FETCH_CONNECTION_COMMAND_ERROR`
 
-export const RESET_OPENED_SERVER = `${duckNamePrefix}/RESET_OPENED_SERVER`
+export const UPDATE_SERVER = `${duckNamePrefix}/UPDATE_SERVER`
+export const UPDATE_SERVER_DONE = `${duckNamePrefix}/UPDATE_SERVER_DONE`
+export const UPDATE_SERVER_ERROR = `${duckNamePrefix}/UPDATE_SERVER_ERROR`
+
+export const RESET_OPENED_SERVER_DATA = `${duckNamePrefix}/RESET_OPENED_SERVER_DATA`
+export const RESET_OPENED_SERVER_DONE = `${duckNamePrefix}/RESET_OPENED_SERVER_DONE`
+export const RESET_OPENED_SERVER_ERROR = `${duckNamePrefix}/RESET_OPENED_SERVER_ERROR`
+
+export const RESET_SERVERS_DATA = `${duckNamePrefix}/RESET_SERVERS_DATA`
+export const RESET_SERVERS_DONE = `${duckNamePrefix}/RESET_SERVERS_DONE`
+export const RESET_SERVERS_ERROR = `${duckNamePrefix}/RESET_SERVERS_ERROR`
+
 export const RESET_SERVERS = `${duckNamePrefix}/RESET_SERVERS`
 
 // Redux Actions (format: { type, payload })
@@ -41,7 +52,16 @@ export const fetchConnectionCommand = createAction(FETCH_CONNECTION_COMMAND)
 export const fetchConnectionCommandDone = createAction(FETCH_CONNECTION_COMMAND_DONE)
 export const fetchConnectionCommandError = createAction(FETCH_CONNECTION_COMMAND_ERROR)
 
-export const resetOpenedServer = createAction(RESET_OPENED_SERVER)
-export const resetServers = createAction(RESET_SERVERS)
+export const updateServer = createAction(UPDATE_SERVER)
+export const updateServerDone = createAction(UPDATE_SERVER_DONE)
+export const updateServerError = createAction(UPDATE_SERVER_ERROR)
+
+export const resetOpenedServerData = createAction(RESET_OPENED_SERVER_DATA)
+export const resetOpenedServerDone = createAction(RESET_OPENED_SERVER_DONE)
+export const resetOpenedServerError = createAction(RESET_OPENED_SERVER_ERROR)
+
+export const resetServersData = createAction(RESET_SERVERS_DATA)
+export const resetServersDone = createAction(RESET_SERVERS_DONE)
+export const resetServersError = createAction(RESET_SERVERS_ERROR)
 
 export type Actions = CreateActionProps

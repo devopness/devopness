@@ -26,7 +26,7 @@ const SetupForm = () => {
   const {
     openedServer,
     fetchServerById,
-    resetOpenedServer,
+    resetOpenedServerData,
     fetchConnectionCommand
   } = useServers()
   const {
@@ -109,7 +109,7 @@ const SetupForm = () => {
     return () => {
       stopPollingOpenedAction()
       resetOpenedAction()
-      resetOpenedServer()
+      resetOpenedServerData()
     }
   }, [])
 

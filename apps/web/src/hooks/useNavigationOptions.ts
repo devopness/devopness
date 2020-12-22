@@ -631,7 +631,13 @@ const useNavigationOptions = (): Route[] => {
                   ],
                 }
               ],
-              submenuButtons: [],
+              submenuButtons: [
+                {
+                  label: 'Redefine connection',
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(`${navigateBasePath}/${server.id}/redefine-connection/`)
+                }
+              ],
             }
           },
           {
@@ -647,6 +653,29 @@ const useNavigationOptions = (): Route[] => {
                 { label: 'Connect', list: [] }
               ],
               submenuButtons: [],
+            }
+          },
+          {
+            regex: '/projects/[0-9]+/servers/[0-9]+/redefine-connection/$',
+            meta: {
+              breadcrumbs: breadcrumbServers,
+              subcrumbs: [
+                {
+                  label: `${server.hostname}`,
+                  list: [
+                    {
+                      label: 'All servers',
+                      onClick: navigateTo(`${navigateBasePath}/`)
+                    },
+                    {
+                      label: 'Add server',
+                      onClick: navigateTo(`${navigateBasePath}/add/`)
+                    }
+                  ],
+                },
+                { label: 'Redefine connection', list: [] }
+              ],
+              submenuButtons: []
             }
           }
         ]

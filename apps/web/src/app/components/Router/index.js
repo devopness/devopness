@@ -158,6 +158,7 @@ const Router = () => {
                         <Page404 default />
                         <OpenedProjectWrapper path='/setup/' components={Servers.Setup} />
                         <OpenedProjectWrapper path='/' components={Servers.Details} />
+                        <OpenedProjectWrapper path='/redefine-connection/' components={Servers.Edit} />
                       </BaseWrapper>
                     </BaseWrapper>
 

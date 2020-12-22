@@ -21,14 +21,14 @@ const SummaryProjectsPage = () => {
     fetchProjects,
   } = useProjects()
   const { resetProjectDeployments, projectDeployments } = useDeployments()
-  const { servers, resetServers } = useServers()
+  const { servers, resetServersData } = useServers()
 
   useEffect(() => {
     openedProject.data?.id && resetOpenedProject()
   }, [openedProject.data?.id])
 
   useEffect(() => {
-    resetServers()
+    resetServersData()
   }, [servers])
 
   useEffect(() => {
