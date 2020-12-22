@@ -28,6 +28,7 @@ import {
   ContentValue,
   ContentBranchInformation,
   BranchInformation,
+  BranchInformationAlert,
   BranchDescription,
   CommitDescription,
   CommitedAtDescription,
@@ -131,6 +132,14 @@ const DeployStep = (props: DeployStepProps) => {
     }
   }, [watchBranchField])
 
+  const liveApplication = props.openedApplication?.last_deployments?.live
+  const liveApplicationCommitHash = liveApplication?.commit?.hash
+  const requestedCommitHash = watchBranchField?.value?.commit?.hash
+
+  const isCommitHashesEquals = (liveCommitHash: string | undefined, requestedCommitHash: string | undefined) => {
+    return liveCommitHash === requestedCommitHash
+  }
+
   const columns = [
     {
       accessor: 'name',
@@ -225,13 +234,15 @@ const DeployStep = (props: DeployStepProps) => {
             <ContentValue>Environment: {confirmInformation.environmentName}</ContentValue>
           </ApplicationInformation>
         </ContentApplicationInformation>
-        <ContentBranchInformation>
+        <ContentBranchInformation
+          hasWarning={isCommitHashesEquals(liveApplicationCommitHash, requestedCommitHash)}
+        >
           <BranchInformation>
             <ContentIcon
               backgroundColor={getColor('transparent')}
               color={getColor('gray')}
             >
-              {iconLoader('branch', 12)}
+              {iconLoader('branch', 13)}
             </ContentIcon>
             <BranchDescription>Branch: {confirmInformation.branch}</BranchDescription>
           </BranchInformation>
@@ -240,7 +251,7 @@ const DeployStep = (props: DeployStepProps) => {
               backgroundColor={getColor('transparent')}
               color={getColor('gray')}
             >
-              {iconLoader('commit', 12)}
+              {iconLoader('commit', 13)}
             </ContentIcon>
             <CommitDescription>
               Commit: <Link
@@ -258,13 +269,26 @@ const DeployStep = (props: DeployStepProps) => {
               backgroundColor={getColor('transparent')}
               color={getColor('gray')}
             >
-              {iconLoader('user', 12)}
+              {iconLoader('user', 16)}
             </ContentIcon>
             <CommitedAtDescription>
               Commited at: {confirmInformation.commitedAt}{' . '}
               By: {confirmInformation.responsibleByCommit}
             </CommitedAtDescription>
           </BranchInformation>
+            { isCommitHashesEquals(liveApplicationCommitHash, requestedCommitHash) &&
+              <BranchInformationAlert>
+                  <ContentIcon
+                    backgroundColor={getColor('transparent')}
+                    color={getColor('progress50')}
+                  >
+                    {iconLoader('warning', 13)}
+                  </ContentIcon>
+                  <CommitDescription>
+                    This commit is already included in your last successful deploy.
+                  </CommitDescription>
+              </BranchInformationAlert>
+            }
         </ContentBranchInformation>
       </ContentInformation>
       <ListTable

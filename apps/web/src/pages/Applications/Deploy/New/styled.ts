@@ -28,6 +28,7 @@ const gridInformations = css`
   grid-template-columns: 20px auto;
   grid-column-gap: 8px;
   align-items: center;
+  padding-left: 5px;
   padding-right: 15px;
 `
 
@@ -76,14 +77,26 @@ export const ContentIcon = styled.div<StyledProps>`
 
 export const ContentValue = styled.div``
 
+type ContentBranchInformationProps = {
+  hasWarning?: boolean;
+}
+
 export const ContentBranchInformation = styled.header`
   grid-area: branch_information;
-  background-color: ${getColor('grayBackground')};
+  background-color: ${(props: ContentBranchInformationProps) =>
+    props.hasWarning
+      ? getColor('progress20')
+      : getColor('grayBackground')};
 `
 
 export const BranchInformation = styled.article`
   ${gridInformations}
   min-height: 42px;
+`
+
+export const BranchInformationAlert = styled(BranchInformation)`
+  border-top: 1px solid ${getColor('gray20')};
+  border-bottom: 1px solid ${getColor('gray20')};
 `
 
 export const BranchDescription = styled.span`

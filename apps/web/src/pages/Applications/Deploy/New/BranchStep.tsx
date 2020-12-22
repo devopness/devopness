@@ -53,7 +53,7 @@ const BranchStep = (props: BranchStepProps) => {
   const handleFindLastDeployment = useCallback((repository: SdkModels.Repository): SdkModels.Repository | null => {
     if (props.openedApplication?.last_deployments?.live) {
       const lastDeploy = props.openedApplication?.last_deployments?.live
-      const branch = repository.branches?.find(branch => (branch.commit?.hash === lastDeploy.commit.hash))
+      const branch = repository.branches?.find(branch => (branch.name === lastDeploy.commit.branch))
 
       return branch || null
     }
