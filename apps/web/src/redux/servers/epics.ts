@@ -6,32 +6,35 @@
  */
 import {
   ofType,
-  combineEpics, ActionsObservable
+  combineEpics,
+  ActionsObservable
 } from 'redux-observable'
 import {
   debounceTime,
   mergeMap,
-  map,
 } from 'rxjs/operators'
 
 import { servers } from '../../services/devopness'
 
 import {
   Actions,
-  addServerToProjectDone,
-  addServerToProjectError,
-  fetchConnectionCommandDone,
-  fetchConnectionCommandError,
-  fetchServersByProjectIdDone,
-  fetchServersByProjectIdError,
   fetchServerByIdDone,
   fetchServerByIdError,
+  fetchServersByProjectIdDone,
+  fetchServersByProjectIdError,
+  fetchConnectionCommandDone,
+  fetchConnectionCommandError,
+  addServerToProjectDone,
+  addServerToProjectError,
+  updateServerDone,
+  updateServerError,
 
   // Types
-  ADD_SERVER,
+  FETCH_SERVER_BY_ID,
   FETCH_SERVERS_BY_PROJECT_ID,
   FETCH_CONNECTION_COMMAND,
-  FETCH_SERVER_BY_ID,
+  ADD_SERVER,
+  UPDATE_SERVER,
 } from './constants'
 
 export const fetchServerById = (action$: ActionsObservable<Actions>) => action$.pipe(
@@ -79,9 +82,21 @@ export const addServerToProject = (action$: ActionsObservable<Actions>) => actio
     )),
 )
 
+export const updateServer = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(UPDATE_SERVER),
+  mergeMap(action =>
+    servers.updateServer(
+      action.payload.serverId,
+      action.payload.serverUpdate,
+      updateServerDone,
+      updateServerError,
+    )),
+)
+
 export default combineEpics(
   fetchServerById,
   fetchServersByProjectId,
   fetchConnectionCommand,
   addServerToProject,
+  updateServer
 )

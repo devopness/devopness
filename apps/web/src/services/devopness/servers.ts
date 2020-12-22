@@ -18,4 +18,8 @@ export default {
     devopnessApi.servers.getServer(serverId),
     ...others
   ),
+  updateServer: (serverId: number, serverUpdate: SdkModels.ServerUpdate, ...others: Function[]) => handleApiResponse(
+    devopnessApi.servers.updateServer(serverId, serverUpdate),
+    ...others
+  ),
 }

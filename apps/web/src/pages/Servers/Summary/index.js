@@ -22,8 +22,8 @@ const ServerSummary = () => {
     openedServer,
     fetchServersByProjectId,
     servers,
-    resetOpenedServer,
-    resetServers,
+    resetOpenedServerData,
+    resetServersData,
   } = useServers()
   const { openedProject } = useProjects()
 
@@ -74,9 +74,9 @@ const ServerSummary = () => {
   ]
 
   useEffect(() => {
-    openedServer.data?.id && resetOpenedServer()
+    openedServer.data?.id && resetOpenedServerData()
     return () => {
-      resetOpenedServer()
+      resetOpenedServerData()
     }
   }, [openedServer.data])
 
@@ -91,7 +91,7 @@ const ServerSummary = () => {
     fetchServersByProjectId()
     setLoadData(true)
     return () => {
-      resetServers()
+      resetServersData()
     }
   }, [])
 

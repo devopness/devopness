@@ -46,16 +46,16 @@ const ServerForm = () => {
     servers,
     openedServer,
     addServerToProject,
-    resetServers
+    resetServersData,
+    resetServersError,
+    resetServersDone
   } = useServers()
   const { fetchEnvironmentsByProjectId, environments, } = useEnvironments()
   const { fetchServerOptions, staticData } = useStaticData()
 
   const useFormMethods = useForm<ServerFormProps>({ mode: 'onBlur' })
 
-  const { error, success } = servers
-
-  useFormError(error, useFormMethods.setError, () => { }, false)
+  useFormError(servers.error, useFormMethods.setError, resetServersError, false)
 
   const onSubmit = (formData: ServerFormProps): void => {
     const serverCreateData: SdkModels.ServerCreate = {
@@ -117,11 +117,14 @@ const ServerForm = () => {
   useEffect(() => {
     setSubmitting(false)
 
-    if (success && openedServer.data?.id) {
+    if (servers.success && openedServer.data?.id) {
       fetchProject(openedProject.data?.id)
       navigate(`/projects/${openedProject.data?.id}/servers/${openedServer.data?.id}/setup/`)
     }
-  }, [error, success])
+  }, [
+    servers.error,
+    servers.success
+  ])
 
   useEffect(() => {
     if (Array.isArray(servers.data)) {
@@ -144,7 +147,8 @@ const ServerForm = () => {
     fetchServerOptions()
 
     return () => {
-      resetServers()
+      resetServersData(),
+        resetServersDone()
     }
   }, [])
 
@@ -158,8 +162,8 @@ const ServerForm = () => {
           onCancel={() => onCancel()}
           submitting={submitting}
           disabledCancel={onboarding}
-          error={error}
-          success={success}
+          error={servers.error}
+          success={servers.success}
         />
       </FormProvider>
     </Container>

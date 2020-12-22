@@ -4,10 +4,12 @@ const Summary = lazy(() => import('./Summary'))
 const New = lazy(() => import('./New'))
 const Details = lazy(() => import('./Details'))
 const Setup = lazy(() => import('./Setup'))
+const Edit = lazy(() => import('./Edit'))
 
 export default {
   Summary,
   Details,
   New,
-  Setup
+  Setup,
+  Edit
 }

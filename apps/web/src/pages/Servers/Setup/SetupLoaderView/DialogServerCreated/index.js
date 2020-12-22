@@ -24,7 +24,7 @@ export const VIDEOS = [zoomOut, terraLoop]
 
 const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)
-  const { openedServer, resetOpenedServer } = useServers()
+  const { openedServer, resetOpenedServerData } = useServers()
 
   const handleNextVideo = () => {
     (videoIndex < VIDEOS.length) && setVideoIndex(videoIndex + 1)
@@ -45,7 +45,7 @@ const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
 
   useEffect(() => {
     return () => {
-      resetOpenedServer()
+      resetOpenedServerData()
     }
   }, [])
 
