@@ -324,7 +324,14 @@ const useNavigationOptions = (): Route[] => {
               { label: 'Add project', onClick: navigateTo(`${navigateBasePath}/add/`) }
             ]
           }],
-          submenuButtons: []
+          submenuButtons: [
+            {
+              color: getColor('white'),
+              label: 'ADD PROJECT',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo('add/')
+            }
+          ]
         }
       },
       {
