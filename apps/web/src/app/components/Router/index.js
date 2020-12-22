@@ -181,6 +181,7 @@ const Router = () => {
                       <BaseWrapper path=':daemonId'>
                         <Page404 default />
                         <OpenedProjectWrapper path='/' components={Daemons.Details} />
+                        <OpenedProjectWrapper path='edit' components={Daemons.Edit} />
                       </BaseWrapper>
                     </BaseWrapper>
 

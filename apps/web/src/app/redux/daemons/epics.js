@@ -13,6 +13,8 @@ import {
   // Actions
   addDaemonsDone,
   addDaemonsError,
+  updateDaemonDone,
+  updateDaemonError,
   fetchDaemonsByProjectIdDone,
   fetchDaemonsByProjectIdError,
   fetchDaemonByIdDone,
@@ -22,6 +24,7 @@ import {
 
   // Types
   ADD_DAEMONS,
+  UPDATE_DAEMON,
   DELETE_DAEMON,
   FETCH_DAEMONS_BY_PROJECT_ID,
   FETCH_DAEMON_BY_ID
@@ -58,6 +61,17 @@ export const addDaemons = action$ => action$.pipe(
     )),
 )
 
+export const updateDaemon = action$ => action$.pipe(
+  ofType(UPDATE_DAEMON),
+  mergeMap(action =>
+    daemons.updateDaemon(
+      action.payload.data.id,
+      action.payload.data,
+      updateDaemonDone,
+      updateDaemonError
+    ))
+)
+
 export const deleteDaemon = action$ => action$.pipe(
   ofType(DELETE_DAEMON),
   mergeMap(action =>
@@ -71,6 +85,7 @@ export const deleteDaemon = action$ => action$.pipe(
 export default combineEpics(
   fetchDaemonsByProjectId,
   addDaemons,
+  updateDaemon,
   deleteDaemon,
   fetchDaemonById
 )

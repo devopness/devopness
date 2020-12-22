@@ -14,6 +14,10 @@ export const ADD_DAEMONS = `${duckNamePrefix}/ADD_DAEMONS`
 export const ADD_DAEMONS_DONE = `${duckNamePrefix}/ADD_DAEMONS_DONE`
 export const ADD_DAEMONS_ERROR = `${duckNamePrefix}/ADD_DAEMONS_ERROR`
 
+export const UPDATE_DAEMON = `${duckNamePrefix}/UPDATE_DAEMON`
+export const UPDATE_DAEMON_DONE = `${duckNamePrefix}/UPDATE_DAEMON_DONE`
+export const UPDATE_DAEMON_ERROR = `${duckNamePrefix}/UPDATE_DAEMON_ERROR`
+
 export const DELETE_DAEMON = `${duckNamePrefix}/DELETE_DAEMON`
 export const DELETE_DAEMON_DONE = `${duckNamePrefix}/DELETE_DAEMON_DONE`
 export const DELETE_DAEMON_ERROR = `${duckNamePrefix}/DELETE_DAEMON_ERROR`
@@ -37,6 +41,10 @@ export const fetchDaemonByIdError = createAction(FETCH_DAEMON_BY_ID_ERROR)
 export const addDaemons = createAction(ADD_DAEMONS)
 export const addDaemonsDone = createAction(ADD_DAEMONS_DONE)
 export const addDaemonsError = createAction(ADD_DAEMONS_ERROR)
+
+export const updateDaemon = createAction(UPDATE_DAEMON)
+export const updateDaemonDone = createAction(UPDATE_DAEMON_DONE)
+export const updateDaemonError = createAction(UPDATE_DAEMON_ERROR)
 
 export const deleteDaemon = createAction(DELETE_DAEMON)
 export const deleteDaemonDone = createAction(DELETE_DAEMON_DONE)

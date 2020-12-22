@@ -11,7 +11,7 @@ import {
 import {
   Row,
   RowItem
-} from './styled'
+} from '../styled'
 
 type SelectOption = {
   label: string;
@@ -133,7 +133,9 @@ const BuildingStep = (props: BuildingStepProps) => {
           max={99}
           defaultValue='1'
           error={errors?.process_count}
-          inputref={register({ required: true })}
+          inputref={register({ max: {
+            value: 99, message: 'The maximum process number is 99!'
+          }})}
         />
       </RowItem>
     </Row>

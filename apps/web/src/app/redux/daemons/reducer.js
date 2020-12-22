@@ -108,6 +108,36 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.UPDATE_DAEMON:
+      return {
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
+          success: null,
+          loading: true
+        }
+      }
+
+    case actions.UPDATE_DAEMON_DONE:
+      return {
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
+          success: 'Daemon was successfully update!',
+          loading: false
+        }
+      }
+
+    case actions.UPDATE_DAEMON_ERROR:
+      return {
+        ...state,
+        openedDaemons: {
+          ...state.openedDaemons,
+          error: action.payload,
+          loading: false
+        }
+      }
+
     case actions.DELETE_DAEMON:
       return {
         ...state,

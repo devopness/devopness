@@ -123,7 +123,7 @@ export default (state = initialState, action) => {
         ...state,
         openedCronJob: {
           ...state.openedCronJob,
-          success: 'The CronJob was successfully update!',
+          success: 'CronJob was successfully update!',
           loading: false
         }
       }

@@ -14,6 +14,10 @@ export default {
     devopnessApi.projects.daemons.addDaemonToProject(projectId, daemonsCreate),
     ...others
   ),
+  updateDaemon: (daemonId: number, daemonUpdate: SdkModels.DaemonUpdate, ...others: Function[]) => handleApiResponse(
+    devopnessApi.daemons.updateDaemon(daemonId, daemonUpdate),
+    ...others
+  ),
   deleteDaemon: (daemonId: number, ...others: Function[]) => handleApiResponse(
     devopnessApi.daemons.deleteDaemon(daemonId),
     ...others
