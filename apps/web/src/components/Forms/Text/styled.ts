@@ -23,7 +23,7 @@ export const Title = styled.h1`
 
 export const Paragraph = styled.p`
   width: 100%;
-  color: ${getColor('gray')};
+  color: ${getColor('gray30')};
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
   line-height: 1.5;
