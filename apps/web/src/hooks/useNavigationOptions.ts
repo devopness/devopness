@@ -223,7 +223,7 @@ const useNavigationOptions = (): Route[] => {
             ],
             submenuButtons: [
               {
-                color: getColor('gray50'),
+                color: getColor('gray30'),
                 icon: 'delete',
                 label: 'REMOVE',
                 buttonType: ButtonType.OutlinedAuxiliary,
@@ -378,7 +378,7 @@ const useNavigationOptions = (): Route[] => {
             subcrumbs: [{ label: 'Summary', list: [] }],
             submenuButtons: [
               {
-                color: getColor('gray50'),
+                color: getColor('gray30'),
                 icon: 'edit',
                 label: 'EDIT',
                 buttonType: ButtonType.OutlinedAuxiliary,
@@ -469,7 +469,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -477,7 +477,7 @@ const useNavigationOptions = (): Route[] => {
                   onClick: deleteDialog(),
                 },
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'edit',
                   label: 'EDIT',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -807,7 +807,7 @@ const useNavigationOptions = (): Route[] => {
                 ],
                 submenuButtons: [
                   {
-                    color: getColor('gray50'),
+                    color: getColor('gray30'),
                     icon: 'delete',
                     label: 'REMOVE',
                     buttonType: ButtonType.OutlinedAuxiliary,
@@ -890,7 +890,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'edit',
                   label: 'EDIT',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -898,7 +898,7 @@ const useNavigationOptions = (): Route[] => {
                   onClick: navigateTo(`${navigateBasePath}/${application.id}/edit/`),
                 },
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   label: 'SETTINGS',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dropdown,
@@ -916,7 +916,7 @@ const useNavigationOptions = (): Route[] => {
                     ? 'lockOpen'
                     : 'lock',
                   color: (isSslInactiveOrInaccessible)
-                    ? getColor('gray50')
+                    ? getColor('gray30')
                     : getColor('success50'),
                   label: 'SSL',
                   disabled: getApplicationSslState() == 'inaccessible',
@@ -1173,7 +1173,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'Remove',
                   disabled: application.ssl_certificates?.length === 0,
@@ -1299,7 +1299,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -1309,7 +1309,7 @@ const useNavigationOptions = (): Route[] => {
                   title: service.auto_generated ? 'Auto-generated services cannot be removed.' : undefined
                 },
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   label: 'ACTIONS',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dropdown,
@@ -1448,7 +1448,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -1571,7 +1571,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'edit',
                   label: 'EDIT',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -1583,7 +1583,7 @@ const useNavigationOptions = (): Route[] => {
                     : undefined
                 },
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -1729,7 +1729,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'edit',
                   label: 'EDIT',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -1741,7 +1741,7 @@ const useNavigationOptions = (): Route[] => {
                     : undefined
                 },
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -1887,7 +1887,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               submenuButtons: [
                 {
-                  color: getColor('gray50'),
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,

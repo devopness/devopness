@@ -52,6 +52,7 @@ const theme = {
 
     gray40: '#2E374E',
     gray50: '#9198A5',
+    gray30: '#828795',
     gray20: '#E3E8F9',
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',
