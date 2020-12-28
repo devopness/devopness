@@ -39,16 +39,19 @@ const theme = {
     success40: '#9EEDBB',
     success30: '#B6F2CC',
     success20: '#CEF6DD',
+    success10: '#EDF9EE',
 
     progress50: '#FDB762',
     progress40: '#FEE2C0',
     progress30: '#FEE9D0',
     progress20: '#FFF1E0',
+    progress10: '#FFF6EF',
 
     failed50: '#FD595C',
     failed40: '#FEBDBE',
     failed30: '#FECDCE',
     failed20: '#FFDEDE',
+    failed10: '#FFE8E8',
 
     gray40: '#2E374E',
     gray50: '#9198A5',
