@@ -25,7 +25,6 @@ interface LoadingButton {
   id: number;
 }
 
-
 const Services = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<SdkModels.Service[]>([])
@@ -162,8 +161,7 @@ const Services = () => {
     if (actions.error) {
       notifyWarning(actions.error?.message)
     } else if (actions?.success) {
-      fetchServicesByProjectId()
-      setLoadData(true)
+      loadingButton && navigate(`${loadingButton.id}/actions/`)
     }
     setLoadingButton(null)
     resetServiceActions()

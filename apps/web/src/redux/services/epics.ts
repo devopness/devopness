@@ -9,12 +9,10 @@ import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
 
-import { Actions } from './constants'
-
-import { services } from '../../services/devopness'
+import { services, logs } from '../../services/devopness'
 
 import {
-  // Actions
+  Actions,
   fetchServiceByIdDone,
   fetchServiceByIdError,
   deleteServiceByIdDone,
@@ -29,6 +27,12 @@ import {
   updateStatusServiceByIdError,
   addServiceToProjectDone,
   addServiceToProjectError,
+  fetchServiceActionStatusStepLogDone,
+  fetchServiceActionStatusStepLogError,
+  fetchServiceActionRestartStepLogDone,
+  fetchServiceActionRestartStepLogError,
+  fetchServiceActionReloadStepLogDone,
+  fetchServiceActionReloadStepLogError,
 
   // Types
   FETCH_SERVICES_BY_PROJECT_ID,
@@ -38,6 +42,9 @@ import {
   FETCH_SERVICE_BY_ID,
   DELETE_SERVICE_BY_ID,
   ADD_SERVICES_TO_PROJECT,
+  SERVICE_ACTION_STATUS_STEP_LOG,
+  SERVICE_ACTION_RELOAD_STEP_LOG,
+  SERVICE_ACTION_RESTART_STEP_LOG,
 } from './constants'
 
 export const fetchServicesByProjectId = (action$: ActionsObservable<Actions>) => action$.pipe(
@@ -114,6 +121,39 @@ export const addServiceToProject = (action$: ActionsObservable<Actions>) => acti
     )),
 )
 
+export const fetchServiceActionStatusStepLog = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(SERVICE_ACTION_STATUS_STEP_LOG),
+  mergeMap<CreateActionProps, any>(action =>
+    logs.getServiceStatusLog(
+      action.payload?.serviceId,
+      fetchServiceActionStatusStepLogDone,
+      fetchServiceActionStatusStepLogError,
+    )
+  ),
+)
+
+export const fetchServiceActionReloadStepLog = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(SERVICE_ACTION_RELOAD_STEP_LOG),
+  mergeMap<CreateActionProps, any>(action =>
+    logs.getServiceReloadLog(
+      action.payload?.serviceId,
+      fetchServiceActionReloadStepLogDone,
+      fetchServiceActionReloadStepLogError,
+    )
+  ),
+)
+
+export const fetchServiceActionRestartStepLog = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(SERVICE_ACTION_RESTART_STEP_LOG),
+  mergeMap<CreateActionProps, any>(action =>
+    logs.getServiceRestartLog(
+      action.payload?.serviceId,
+      fetchServiceActionRestartStepLogDone,
+      fetchServiceActionRestartStepLogError,
+    )
+  ),
+)
+
 export default combineEpics(
   fetchServicesByProjectId,
   reloadServiceById,
@@ -122,4 +162,7 @@ export default combineEpics(
   fetchServiceById,
   deleteServiceById,
   addServiceToProject,
+  fetchServiceActionStatusStepLog,
+  fetchServiceActionReloadStepLog,
+  fetchServiceActionRestartStepLog,
 )

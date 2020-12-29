@@ -129,13 +129,13 @@ const useNavigationOptions = (): Route[] => {
     return 'tranparent'
   }, [projects.data])
 
-  const navigateTo = useCallback((to: string) => (() => {
+  const navigateTo = useCallback((to: string) => () => {
     navigate(to)
-  }), [])
+  }, [])
 
-  const deleteDialog = useCallback(() => (() => {
+  const deleteDialog = useCallback(() => () => {
     setDeleteDialog(true)
-  }), [])
+  }, [])
 
   const getApplicationSslState = useCallback((): string => {
     const application: SdkModels.Application = openedApplication.data
@@ -909,7 +909,7 @@ const useNavigationOptions = (): Route[] => {
                   ],
                 },
                 {
-                  title: getApplicationSslState() == 'inaccessible'
+                  title: getApplicationSslState() === 'inaccessible'
                     ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
                     : undefined,
                   icon: (isSslInactiveOrInaccessible)
@@ -919,7 +919,7 @@ const useNavigationOptions = (): Route[] => {
                     ? getColor('gray30')
                     : getColor('success50'),
                   label: 'SSL',
-                  disabled: getApplicationSslState() == 'inaccessible',
+                  disabled: getApplicationSslState() === 'inaccessible',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   notAppear: openedApplication.data?.type !== 'web',
                   typeAction: SubMenuButtonType.Link,
@@ -1341,6 +1341,40 @@ const useNavigationOptions = (): Route[] => {
               deleteDialog: {
                 module: 'services'
               }
+            }
+          },
+          {
+            regex: '/projects/[0-9]+/services/[0-9]+/actions/$',
+            meta: {
+              breadcrumbs: [
+                ...breadcrumbServices,
+                {
+                  label: 'Progress',
+                  onClick: () => { },
+                  list: []
+                }
+              ],
+              subcrumbs: [
+                {
+                  label: `${service.name_human_readable}`,
+                  onClick: navigateTo(`${navigateBasePath}/${service.id}/`),
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${navigateBasePath}/`)
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${navigateBasePath}/add/`)
+                    }
+                  ]
+                },
+                {
+                  label: `${service.last_action?.type_human_readable}`,
+                  list: []
+                }
+              ],
+              submenuButtons: [],
             }
           }
         ]

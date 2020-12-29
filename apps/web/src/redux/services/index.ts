@@ -29,7 +29,6 @@ export const useServices = () => {
   const projectId = getParameter('/projects/[0-9]+')
 
   const actions = {
-    setServices: (services: SdkModels.Service[]) => dispatch(actionCreators.setServices(services)),
     reloadServiceById: (serviceId: number, serviceReload: SdkModels.ServiceReload) => {
       return dispatch(actionCreators.reloadServiceById({ serviceId, serviceReload }))
     },
@@ -48,6 +47,16 @@ export const useServices = () => {
     resetServicesData: () => dispatch(actionCreators.resetServicesData()),
     resetServiceData: () => dispatch(actionCreators.resetServiceData()),
     resetServiceActions: () => dispatch(actionCreators.resetServiceActions()),
+    fetchServiceActionStatusStepLog: (serviceId: number) => {
+      return dispatch(actionCreators.fetchServiceActionStatusStepLog({ serviceId }))
+    },
+    fetchServiceActionReloadStepLog: (serviceId: number) => {
+      return dispatch(actionCreators.fetchServiceActionReloadStepLog({ serviceId }))
+    },
+    fetchServiceActionRestartStepLog: (serviceId: number) => {
+      return dispatch(actionCreators.fetchServiceActionRestartStepLog({ serviceId }))
+    },
+    resetServiceActionsStepLog: () => dispatch(actionCreators.resetServiceActionsStepLog())
   }
 
   return {

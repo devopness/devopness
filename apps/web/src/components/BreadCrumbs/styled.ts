@@ -1,6 +1,5 @@
 import styled from 'styled-components'
 
-import { getColor } from '../../app/helpers/theme'
 import currentRoute from '../../app/helpers/currentRoute'
 
 interface StyledProps {

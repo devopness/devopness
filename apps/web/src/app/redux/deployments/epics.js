@@ -7,7 +7,7 @@
 import { ofType, combineEpics } from 'redux-observable'
 import { map, mergeMap, throttleTime } from 'rxjs/operators'
 
-import { deployments } from '../../../services/devopness'
+import { deployments, logs } from '../../../services/devopness'
 
 import {
   // Actions
@@ -76,7 +76,7 @@ export const fetchDeploymentStepLog = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENT_STEP_LOG),
   map(action => action.payload),
   mergeMap(({ deploymentId, deploymentStepOrder }) =>
-    deployments.fetchDeploymentStepLog(
+    logs.getDeploymentStepLog(
       deploymentId,
       deploymentStepOrder,
       (data) => fetchDeploymentStepLogDone({ deploymentId, deploymentStepOrder, ...data }),

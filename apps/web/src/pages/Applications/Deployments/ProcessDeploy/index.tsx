@@ -18,7 +18,7 @@ import {
 } from './styled'
 
 import { useDeployments } from '../../../../app/redux/deployments'
-import Logger from './Logger'
+import LoggerUtils from '../../../../utils/LoggerUtils'
 
 interface DeploymentStep extends SdkModels.DeploymentStep {
   deploymentId: number;
@@ -31,7 +31,7 @@ interface StatusColor {
   color: string;
 }
 
-const ProcessDeploy = (): JSX.Element => {
+const ProcessDeploy = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<DeploymentStep[]>([])
   const [logList, setLogList] = useState<SdkModels.Log[]>([])
@@ -55,7 +55,7 @@ const ProcessDeploy = (): JSX.Element => {
     const isLoaded = logList.find((log: SdkModels.Log) => {
       const currentLog = log.servers[0]
       if (currentLog.steps) {
-        currentLog.id === deploymentId &&
+        return currentLog.id === deploymentId &&
           currentLog.steps[0].order === stepOrder
       }
       return false
@@ -98,7 +98,7 @@ const ProcessDeploy = (): JSX.Element => {
 
     const actionLogStep = takesFirstStep.find((step) => (step?.order === stepOrder))
 
-    return `${actionLogStep?.output}` || ''
+    return actionLogStep?.output || ''
   }
 
   const renderRowSubComponentLog = (data: any) => {
@@ -106,13 +106,13 @@ const ProcessDeploy = (): JSX.Element => {
     return (
       <div>
         <PreFormatted>
-          <Logger text={handleDeploymentStepLog(deployment.order)} />
+          <LoggerUtils text={handleDeploymentStepLog(deployment.order)} />
         </PreFormatted>
       </div>
     )
   }
 
-  const counterComponent = useCallback((actionStep: SdkModels.ActionStep): JSX.Element => {
+  const counterComponent = useCallback((actionStep: SdkModels.ActionStep) => {
     const { Completed, Failed, Pending, InProgress } = SdkModels.ActionStatus
 
     const resetTimer = [Failed, Pending].includes(actionStep.status)
@@ -131,7 +131,7 @@ const ProcessDeploy = (): JSX.Element => {
     )
   }, [])
 
-  const tableActions = (actionStep: DeploymentStep, row: any): JSX.Element => {
+  const tableActions = (actionStep: DeploymentStep, row: any) => {
     return (
       <ActionsContainer key={row.index}>
         <Button
@@ -142,7 +142,8 @@ const ProcessDeploy = (): JSX.Element => {
           icon={row.isExpanded ? 'upArrow' : 'downArrow'}
           onClick={() => {
             handleFetchDeploymentLog(actionStep?.deploymentId, actionStep.order)
-            row.getToggleRowExpandedProps()?.onClick()
+            row.getToggleRowExpandedProps()?.onClick &&
+              row.getToggleRowExpandedProps().onClick()
           }}
           disabled={handleDisabledRowStepButton(row)}
         >LOG</Button>
@@ -169,25 +170,7 @@ const ProcessDeploy = (): JSX.Element => {
     return !['completed', 'failed'].includes(row?.original?.status)
   }, [])
 
-  const handleDisabledRowAfterStep = useCallback((): number => {
-    if (openedDeployAction && openedDeployAction.status && openedDeployAction.servers) {
-      const [server] = openedDeployAction.servers
-      const current_step = server?.current_step?.order || -1
-
-      const enableLineInStatus: string[] = [
-        SdkModels.ActionStatus.Completed,
-        SdkModels.ActionStatus.Failed,
-        SdkModels.ActionStatus.InProgress
-      ]
-
-      const isStatusCurrent = enableLineInStatus.includes(openedDeployAction.status)
-      return isStatusCurrent ? current_step : (current_step - 1)
-    }
-
-    return -1
-  }, [openedDeployAction])
-
-  const handleStatusContent = (actionStep: SdkModels.ActionStep): JSX.Element => {
+  const handleStatusContent = (actionStep: SdkModels.ActionStep) => {
     if (actionStep.status) {
       const statusColor = getStatusColor(actionStep.status)
 
@@ -205,6 +188,8 @@ const ProcessDeploy = (): JSX.Element => {
   }
 
   const handleDeploymentActionsData = useCallback(() => {
+    const isDisabled = (status?: SdkModels.ActionStatus) => (status === SdkModels.ActionStatus.Pending)
+
     if (openedDeployAction && openedDeployAction.servers) {
       const [server]: SdkModels.ServerAction[] = openedDeployAction.servers
       const deploymentId = openedDeployAction.resource?.id
@@ -213,7 +198,9 @@ const ProcessDeploy = (): JSX.Element => {
         const steps = server.steps
           .map(step => ({
             ...step,
-            deploymentId
+            deploymentId,
+            disabled: isDisabled(step.status),
+            subRows: []
           }))
 
         setTableData(steps)
@@ -286,7 +273,7 @@ const ProcessDeploy = (): JSX.Element => {
       loading={loadData}
       buttons
       renderRowSubComponent={renderRowSubComponentLog}
-      disabledRowAfter={handleDisabledRowAfterStep()}
+      isStaticSubcomponent
     />
   )
 }

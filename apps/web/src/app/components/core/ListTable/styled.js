@@ -114,11 +114,48 @@ const BaseTable = styled.table`
           }
         }
       }
+
+      td.expanded-td {
+        background-color: ${props => !props.loading && props.hoverColor};
+        position: relative;
+
+        &:before {
+          visibility: visible;
+          position: absolute;
+          top: -1px;
+          left: -26px;
+          height: 100%;
+          width: 25px;
+          background-color: ${props => !props.loading && props.hoverColor};
+          border-radius: 25px 0 0 25px;
+          border-top: ${props => !props.loading && `1px solid ${stroke}`};
+          border-left: ${props => !props.loading && `1px solid ${stroke}`};
+          border-right: none;
+          border-bottom: ${props => !props.loading && `1px solid ${stroke}`};
+          content: " "
+        }
+
+        &:after {
+          visibility: visible;
+          position: absolute;
+          top: -1px;
+          right: -26px;
+          height: 100%;
+          width: 25px;
+          background-color: ${props => !props.loading && props.hoverColor};
+          border-radius: 0 25px 25px 0;
+          border-left: none;
+          border-top: ${props => !props.loading && `1px solid ${stroke}`};
+          border-right: ${props => !props.loading && `1px solid ${stroke}`};
+          border-bottom: ${props => !props.loading && `1px solid ${stroke}`};
+          content: " "
+        }
+      }
     }
   }
 `
 
-const BodyRow = styled.tr`
+const TableTr = styled.tr`
   background-color: ${props => props.selected && props.hoverColor};
   opacity: ${({ disabledRow }) => disabledRow ? '0.3' : 'none'};
   pointer-events: ${({ disabledRow }) => disabledRow ? 'none' : 'normal'};
@@ -253,7 +290,7 @@ const LoadingBar = styled.div`
 export {
   TableWrapper,
   BaseTable,
-  BodyRow,
+  TableTr,
   CellIcon,
   CellWrapper,
   CellValue,
