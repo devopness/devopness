@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
+import { navigate, useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useServices } from '../../../redux/services'
@@ -13,8 +13,8 @@ const ServiceDetails = () => {
   const { notifyWarning, notifySuccess } = useNotifications()
 
   const {
-    services,
     openedService,
+    services,
     actions,
     fetchServiceById,
     resetServiceData,
@@ -55,12 +55,12 @@ const ServiceDetails = () => {
 
   useEffect(() => {
     if (actions.success) {
-      setServiceDetail([])
-      fetchServiceById(serviceId)
+      resetServiceActions()
+      navigate(`actions/`)
     } else if (actions.error) {
       notifyWarning(actions.error)
+      resetServiceActions()
     }
-    resetServiceActions()
   }, [actions.error, actions.success])
 
   useEffect(() => {
@@ -77,9 +77,7 @@ const ServiceDetails = () => {
 
   useEffect(() => {
     fetchServiceById(serviceId)
-
     return () => {
-      setServiceDetail([])
       resetServiceData()
     }
   }, [])

@@ -1,0 +1,22 @@
+import React from 'react'
+import { LazyLog } from 'react-lazylog'
+
+import { getColor } from '../../app/helpers/theme'
+
+interface Props {
+  text: string;
+}
+
+const LoggerUtils = ({ text }: Props) => (
+  <div style={{ height: 351, width: '100%' }}>
+    <LazyLog
+      style={{
+        backgroundColor: getColor('gray40'),
+        borderRadius: '0px 0px 18px 18px',
+      }}
+      text={text || 'Empty output...'}
+    />
+  </div>
+)
+
+export default LoggerUtils

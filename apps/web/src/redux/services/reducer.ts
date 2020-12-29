@@ -12,6 +12,11 @@ export interface InitialStateServices {
   services: GenericDataList<SdkModels.Service>,
   openedService: GenericData<SdkModels.Service>,
   actions: GenericData<SdkModels.Service>,
+  actionStepLog: {
+    status: GenericData<SdkModels.Log>,
+    reload: GenericData<SdkModels.Log>,
+    restart: GenericData<SdkModels.Log>,
+  },
 }
 
 export const initialState: InitialStateServices = {
@@ -32,6 +37,26 @@ export const initialState: InitialStateServices = {
     error: null,
     success: null,
     loading: false
+  },
+  actionStepLog: {
+    status: {
+      data: null,
+      error: null,
+      success: null,
+      loading: false
+    },
+    reload: {
+      data: null,
+      error: null,
+      success: null,
+      loading: false
+    },
+    restart: {
+      data: null,
+      error: null,
+      success: null,
+      loading: false
+    },
   },
 }
 
@@ -185,6 +210,117 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           error: action.payload,
           loading: false,
         }
+      }
+
+    case actions.SERVICE_ACTION_STATUS_STEP_LOG:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          status: {
+            loading: true,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_STATUS_STEP_LOG_DONE:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          status: {
+            data: action.payload,
+            loading: false,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_STATUS_STEP_LOG_ERROR:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          status: {
+            error: action.payload,
+            loading: false,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_RELOAD_STEP_LOG:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          reload: {
+            loading: true,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_RELOAD_STEP_LOG_DONE:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          reload: {
+            data: action.payload,
+            loading: false,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_RELOAD_STEP_LOG_ERROR:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          reload: {
+            error: action.payload,
+            loading: false,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_RESTART_STEP_LOG:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          restart: {
+            loading: true,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_RESTART_STEP_LOG_DONE:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          restart: {
+            data: action.payload,
+            loading: false,
+          }
+        }
+      }
+
+    case actions.SERVICE_ACTION_RESTART_STEP_LOG_ERROR:
+      return {
+        ...state,
+        actionStepLog: {
+          ...state.actionStepLog,
+          restart: {
+            error: action.payload,
+            loading: false,
+          }
+        }
+      }
+
+    case actions.RESET_SERVICE_ACTIONS_STEP_LOG_DATA:
+      return {
+        ...state,
+        actionStepLog: initialState.actionStepLog
       }
 
     case actions.RESET_SERVICE_ACTIONS:

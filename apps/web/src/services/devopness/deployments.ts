@@ -21,9 +21,5 @@ export default {
   ) => handleApiResponse(
     devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),
     ...others
-  ),
-  fetchDeploymentStepLog: (deploymentId: number, deploymentStepOrder: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getDeploymentStepLog(deploymentId, deploymentStepOrder),
-    ...others
   )
 }
