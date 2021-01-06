@@ -1,24 +1,25 @@
-import React, { Fragment, memo, useCallback, useEffect, useState } from 'react'
+import React, { Fragment, memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
 
-import { useActions } from '../../app/redux/actions'
-
-import { getColor } from '../../app/helpers/theme'
 import currentRoute from '../../app/helpers/currentRoute'
+import { getColor } from '../../app/helpers/theme'
+import { useActions } from '../../app/redux/actions'
 import iconLoader from '../../helpers/iconLoader'
 
-import ListTable from '../../app/components/core/ListTable'
-import FirstCell from '../../app/components/core/ListTable/FirstCell'
-import TimerCounter from '../../components/TimerCounter'
 import Button, { ButtonType } from '../../components/Button'
-
+import FirstCell from '../../app/components/core/ListTable/FirstCell'
+import ListTable from '../../app/components/core/ListTable'
 import LoggerUtils from '../LoggerUtils'
+import ProgressViewerHeader, { ProgressViewerHeaderData } from '../../components/ProgressViewerHeader'
+import TimerCounter from '../../components/TimerCounter'
 
 import {
   StatusContent,
   IconContent,
   PreFormatted
 } from './styled'
+
 interface ProgressViewerUtilsProps {
   actionId: number;
   handleFetchLog(): void;
@@ -54,6 +55,28 @@ interface TableData {
   subRows: TableData[];
 }
 
+interface Resource extends SdkModels.Resource {
+  data: {
+    name_human_readable: string;
+  };
+}
+
+interface Action extends SdkModels.Action {
+  resource?: Resource;
+}
+
+const moduleTypes = {
+  [SdkModels.ResourceType.Application]: { icon: iconLoader('devices'), color: getColor('applications') },
+  [SdkModels.ResourceType.Cronjob]: { icon: iconLoader('alarmOn'), color: getColor('cronJob') },
+  [SdkModels.ResourceType.Deployment]: { icon: iconLoader('devices'), color: getColor('applications') },
+  [SdkModels.ResourceType.Daemon]: { icon: iconLoader('eye2Line'), color: getColor('daemon') },
+  [SdkModels.ResourceType.NetworkRule]: { icon: iconLoader('security'), color: getColor('network') },
+  [SdkModels.ResourceType.Server]: { icon: iconLoader('server'), color: getColor('server') },
+  [SdkModels.ResourceType.Service]: { icon: iconLoader('fillGearFill'), color: getColor('service') },
+  [SdkModels.ResourceType.SshKey]: { icon: iconLoader('key'), color: getColor('sshKey') },
+  [SdkModels.ResourceType.SslCertificate]: { icon: iconLoader('key'), color: getColor('sshKey') },
+}
+
 const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressViewerUtilsProps) => {
   const [tableData, setTableData] = useState<TableData[]>([])
   const [loadingData, setLoadingData] = useState<boolean>(true)
@@ -65,6 +88,34 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
     resetOpenedAction
   } = useActions()
 
+  // Progress viewer header
+  const actionData: Action = openedAction.data
+
+  const startedAt: string = useMemo(() => {
+    if (actionData?.started_at) {
+      return moment(actionData.started_at).format('MMMM DD, YYYY, HH:mm:ss')
+    }
+    return ''
+  }, [actionData?.started_at])
+
+  const progressViewerHeaderData: ProgressViewerHeaderData = {
+    actionType: (actionData?.type_human_readable || ''),
+    moduleTitle: (actionData?.resource?.data?.name_human_readable || ''),
+    module: {
+      name: actionData?.resource?.type_human_readable || '',
+      ...moduleTypes[actionData?.resource?.type || SdkModels.ResourceType.Application]
+    },
+    showModuleSubDescription: false,
+    environmentName: (actionData?.environment?.type_human_readable || ''),
+    status: (actionData?.status || ''),
+    startedAt: startedAt,
+    triggeredBy: (actionData?.triggered_by_user?.name || ''),
+    successCounter: (actionData?.summary?.servers.completed || 0),
+    failedCounter: (actionData?.summary?.servers.failed || 0),
+    isLoading: actionData === null,
+  }
+
+  // Progress viewer table
   const renderRowSubComponent = ({ row }: any) => {
     const values: SdkModels.ActionStep = row.original.values
     let output: string = ''
@@ -286,7 +337,20 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
     }
   }, [actionId])
 
-  return (
+  return (<Fragment>
+    <ProgressViewerHeader
+      actionType={progressViewerHeaderData.actionType}
+      moduleTitle={progressViewerHeaderData.moduleTitle}
+      module={progressViewerHeaderData.module}
+      showModuleSubDescription={progressViewerHeaderData.showModuleSubDescription}
+      environmentName={progressViewerHeaderData.environmentName}
+      status={progressViewerHeaderData.status}
+      startedAt={`Started at: ${progressViewerHeaderData.startedAt}`}
+      triggeredBy={progressViewerHeaderData.triggeredBy}
+      successCounter={progressViewerHeaderData.successCounter}
+      failedCounter={progressViewerHeaderData.failedCounter}
+      isLoading={progressViewerHeaderData.isLoading}
+    />,
     <ListTable
       columns={columns}
       data={tableData}
@@ -297,7 +361,7 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
       renderRowSubComponent={renderRowSubComponent}
       isStaticSubcomponent
     />
-  )
+  </Fragment>)
 }
 
 export default memo(ProgressViewerUtils)
