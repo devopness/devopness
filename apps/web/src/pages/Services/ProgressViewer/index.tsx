@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import ProgressViewerUtils from '../../../utils/ProgressViewerUtils'
 import { useServices } from '../../../redux/services'
-import { SdkModels } from '@devopness/sdk-js'
+import ProgressViewerUtils from '../../../utils/ProgressViewerUtils'
 
 const ProgressViewer = () => {
   const [actionId, setActionId] = useState<number>(0)
   const [logData, setLogData] = useState<SdkModels.Log | null>(null)
 
   const { serviceId } = useParams()
-
   const {
     openedService,
     actionStepLog,

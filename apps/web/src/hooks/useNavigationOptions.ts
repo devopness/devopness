@@ -1368,10 +1368,6 @@ const useNavigationOptions = (): Route[] => {
                       onClick: navigateTo(`${navigateBasePath}/add/`)
                     }
                   ]
-                },
-                {
-                  label: `${service.last_action?.type_human_readable}`,
-                  list: []
                 }
               ],
               submenuButtons: [],
@@ -1612,7 +1608,7 @@ const useNavigationOptions = (): Route[] => {
                   typeAction: SubMenuButtonType.Link,
                   onClick: navigateTo(`${navigateBasePath}/${cronjob.id}/edit/`),
                   disabled: Boolean(cronjob.application),
-                  title: Boolean(cronjob.application)
+                  title: cronjob.application
                     ? 'Cron jobs required by an application cannot be edited.'
                     : undefined
                 },
@@ -1770,7 +1766,7 @@ const useNavigationOptions = (): Route[] => {
                   typeAction: SubMenuButtonType.Link,
                   onClick: navigateTo(`${navigateBasePath}/${daemon.id}/edit/`),
                   disabled: Boolean(daemon.application),
-                  title: Boolean(daemon.application)
+                  title: daemon.application
                     ? 'Daemons required by an application cannot be edited.'
                     : undefined
                 },
