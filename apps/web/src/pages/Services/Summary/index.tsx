@@ -14,8 +14,6 @@ import Button, { ButtonType } from '../../../components/Button'
 import { useNotifications } from '../../../app/hooks/notification'
 import { getColor } from '../../../app/helpers/theme'
 
-import Dropdown, { Variation } from '../../../components/Dropdown'
-
 import {
   ActionsContainer
 } from './styled'
@@ -37,18 +35,8 @@ const Services = () => {
     actions,
     fetchServicesByProjectId,
     resetServicesData,
-    reloadServiceById,
-    restartServiceById,
     resetServiceActions,
-    updateStatusServiceById
   } = useServices()
-
-  const openedServiceEnvironmentId = (service: SdkModels.Service): SdkModels.ServiceReload | SdkModels.ServiceStatusUpdate | SdkModels.ServiceRestart => {
-    if (Array.isArray(service.environments) && service.environments.length) {
-      return { environment_id: service.environments[0].id }
-    }
-    return { environment_id: Number(undefined) }
-  }
 
   const handleTooltipOfText = (value: any, tooltipValue?: string, onlyWithEllipsisPoints = true) => (
     <Tooltip
@@ -60,73 +48,11 @@ const Services = () => {
     >{value}</Tooltip>
   )
 
-  const handleUpdateStatusService = (service: SdkModels.Service) => {
-    const serviceEnvironmentId = openedServiceEnvironmentId(service)
-    updateStatusServiceById(service.id, serviceEnvironmentId)
-    setLoadingButton({
-      id: service.id,
-      type: 'updateStatus'
-    })
-  }
-
-  const handleReloadService = (service: SdkModels.Service) => {
-    const serviceEnvironmentId = openedServiceEnvironmentId(service)
-    reloadServiceById(service.id, serviceEnvironmentId)
-    setLoadingButton({
-      id: service.id,
-      type: 'reload'
-    })
-  }
-
-  const handleRestartService = (service: SdkModels.Service) => {
-    const serviceEnvironmentId = openedServiceEnvironmentId(service)
-    restartServiceById(service.id, serviceEnvironmentId)
-    setLoadingButton({
-      id: service.id,
-      type: 'restart'
-    })
-  }
-
   const tableActions = (data: any) => {
     const service: SdkModels.Service = data.row.original
 
-    const options = [
-      {
-        label: 'Status',
-        onClick: () => {
-          (service?.id) && handleUpdateStatusService(service)
-        }
-      },
-      {
-        label: 'Reload',
-        onClick: () => {
-          (service?.id) && handleReloadService(service)
-        }
-      },
-      {
-        label: 'Restart',
-        onClick: () => {
-          (service?.id) && handleRestartService(service)
-        }
-      },
-    ]
-
     return (
       <ActionsContainer key={data.row.id}>
-        <Dropdown
-          id='service-table-dropdown'
-          items={options}
-          variation={Variation.DefaultButton}
-          buttonProps={{
-            revertOrientation: true,
-            buttonType: ButtonType.OutlinedAuxiliary
-          }}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'left',
-          }}
-          label='Actions'
-        />
 
         <Button
           type='button'

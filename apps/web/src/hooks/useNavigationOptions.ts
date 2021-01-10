@@ -1309,9 +1309,9 @@ const useNavigationOptions = (): Route[] => {
                   title: service.auto_generated ? 'Auto-generated services cannot be removed.' : undefined
                 },
                 {
-                  color: getColor('gray30'),
+                  color: getColor('white'),
                   label: 'ACTIONS',
-                  buttonType: ButtonType.OutlinedAuxiliary,
+                  backgroundColor: getColor('primary'),
                   typeAction: SubMenuButtonType.Dropdown,
                   list: [
                     {
