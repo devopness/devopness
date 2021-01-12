@@ -1,45 +1,47 @@
-import { boolean, select, text, withKnobs, date, number } from '@storybook/addon-knobs'
 import React from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
+import { storiesOf } from '@storybook/react'
+import { boolean, select, text, withKnobs, date, number } from '@storybook/addon-knobs'
 
 import { getColor } from '../../app/helpers/theme'
-import iconLoader from '../../helpers/iconLoader'
 import ProgressViewerHeader from '.'
 
-export default {
-  title: 'Progress Viewer',
-  component: ProgressViewerHeader,
-  decorators: [withKnobs],
+interface IconOption {
+  iconName: string;
+  name: string;
+  bgColorIcon: string;
 }
 
-interface Map {
-  [key: string]: any;
+interface ModuleIconOptions {
+  [key: string]: IconOption;
 }
 
-const options: Map = {
-  Server: { icon: iconLoader('server'), name: 'Server', color: getColor('server') },
-  SSLCertificate: { icon: iconLoader('devices'), name: 'SSL Certificate', color: getColor('applications') },
-  Cronjobs: { icon: iconLoader('alarmOn'), name: 'Cron job', color: getColor('cronJob') },
-  'SSH Keys': { icon: iconLoader('key'), name: 'SSH Key', color: getColor('sshKey') },
-  Network: { icon: iconLoader('security'), name: 'Network rule', color: getColor('network') },
-  Services: { icon: iconLoader('fillGearFill'), name: 'Service', color: getColor('service') },
-  Applications: { icon: iconLoader('devices'), name: 'Application', color: getColor('applications') },
-  Daemons: { icon: iconLoader('eye2Line'), name: 'Daemon', color: getColor('daemon') }
+const moduleIconOptions: ModuleIconOptions = {
+  Server: { iconName: 'server', name: 'Server', bgColorIcon: `${getColor('server')}` },
+  SSLCertificate: { iconName: 'devices', name: 'SSL Certificate', bgColorIcon: `${getColor('applications')}` },
+  Cronjobs: { iconName: 'alarmOn', name: 'Cron job', bgColorIcon: `${getColor('cronJob')}` },
+  'SSH Keys': { iconName: 'key', name: 'SSH Key', bgColorIcon: `${getColor('sshKey')}` },
+  Network: { iconName: 'security', name: 'Network rule', bgColorIcon: `${getColor('network')}` },
+  Services: { iconName: 'fillGearFill', name: 'Service', bgColorIcon: `${getColor('service')}` },
+  Applications: { iconName: 'devices', name: 'Application', bgColorIcon: `${getColor('applications')}` },
+  Daemons: { iconName: 'eye2Line', name: 'Daemon', bgColorIcon: `${getColor('daemon')}` }
 }
 
 const statusOption = {
-  Failed: 'failed',
-  'In Progress': 'in-progress',
-  Complete: 'completed'
+  Pending: SdkModels.ActionStatus.Pending,
+  Failed: SdkModels.ActionStatus.Failed,
+  'In Progress': SdkModels.ActionStatus.InProgress,
+  Complete: SdkModels.ActionStatus.Completed
 }
 
-export const Header = () => {
-  const icons = select('Module', Object.keys(options), 'Applications')
-  const actionType = text('Action Type', 'Deploy')
-  const moduleName = text('Module Name', 'Devopness')
-  const titleUrl = text('Module Name URL Link', 'https://www.devopness.com')
+export const Default = () => {
+  const icons = select('Module', Object.keys(moduleIconOptions), 'Applications')
+  const actionName = text('Action Type', 'Deploy')
+  const registeredModuleName = text('Module Name', 'Devopness')
+  const registeredModuleNameLink = text('Module Name URL Link', 'https://www.devopness.com')
   const titleLink = boolean('Title Link', true)
-  const status = select('Status', statusOption, 'in-progress')
+  const status = select('Status', statusOption, SdkModels.ActionStatus.InProgress)
   const environment = text('Environment Name', 'Production')
   const triggeredBy = text('Triggered By', 'alexandre@devopness.com')
   const branch = text('Branch', 'Branch: fea/DFE-103_UI_Component_View_devopness')
@@ -51,20 +53,27 @@ export const Header = () => {
 
   return (
     <ProgressViewerHeader
-      actionType={actionType}
-      startedAt={`Started at: ${moment(dates).format('MMMM DD, YYYY, HH:mm:ss')}`}
-      triggeredBy={triggeredBy}
-      status={status}
-      module={{ icon: options[icons].icon, name: options[icons].name, color: options[icons].color }}
+      actionName={actionName}
+      moduleName={moduleIconOptions[icons].name}
+      moduleIcon={{
+        iconName: moduleIconOptions[icons].iconName,
+        bgColorIcon: moduleIconOptions[icons].bgColorIcon,
+      }}
+      registeredModuleName={registeredModuleName}
       environmentName={environment}
+      status={status}
       showModuleSubDescription={showModuleSubDescription}
-      branch={branch}
+      moduleSubDescription={branch}
+      registeredModuleNameLink={titleLink ? registeredModuleNameLink : ''}
+      startedAt={moment(dates).format('MMMM DD, YYYY, HH:mm:ss')}
+      triggeredBy={triggeredBy}
       successCounter={success}
       failedCounter={failed}
       isLoading={isLoading}
-      moduleTitle={moduleName}
-      titleIsLink={titleLink}
-      titleLinkUrl={titleUrl}
     />
   )
 }
+
+storiesOf('Progress Viewer Header', module)
+  .addDecorator(withKnobs)
+  .add('Default', () => <Default />)

@@ -14,14 +14,22 @@ import Button, { ButtonType } from '../../../components/Button'
 import { useNotifications } from '../../../app/hooks/notification'
 import { getColor } from '../../../app/helpers/theme'
 
-import {
-  ActionsContainer
-} from './styled'
+import { ActionsContainer } from './styled'
 
 interface LoadingButton {
   type: string;
   id: number;
 }
+
+const handleTooltipOfText = (value: any) => (<Tooltip
+  styles={null}
+  disabled={false}
+  title={value}
+  onlyWithEllipsisPoints
+  simpleText
+>
+  {value}
+</Tooltip>)
 
 const Services = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
@@ -38,35 +46,6 @@ const Services = () => {
     resetServiceActions,
   } = useServices()
 
-  const handleTooltipOfText = (value: any, tooltipValue?: string, onlyWithEllipsisPoints = true) => (
-    <Tooltip
-      styles={{}}
-      disabled={false}
-      simpleText={false}
-      title={tooltipValue || value}
-      onlyWithEllipsisPoints={onlyWithEllipsisPoints}
-    >{value}</Tooltip>
-  )
-
-  const tableActions = (data: any) => {
-    const service: SdkModels.Service = data.row.original
-
-    return (
-      <ActionsContainer key={data.row.id}>
-
-        <Button
-          type='button'
-          typeSize='medium'
-          buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${service.id}/`)}
-          disabled={(loadingButton !== null)}
-        >
-          Details
-        </Button>
-      </ActionsContainer>
-    )
-  }
-
   const columns = [
     {
       accessor: 'name_human_readable',
@@ -80,7 +59,27 @@ const Services = () => {
       )
     },
     { accessor: 'version', Header: 'Version' },
-    { accessor: 'actions', Header: '', Cell: (data: any) => tableActions(data) },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data: any) => {
+        const service: SdkModels.Service = data.row.original
+
+        return (
+          <ActionsContainer key={data.row.id}>
+            <Button
+              type='button'
+              typeSize='medium'
+              buttonType={ButtonType.OutlinedSecondary}
+              onClick={() => navigate(`${service.id}/`)}
+              disabled={(loadingButton !== null)}
+            >
+              Details
+            </Button>
+          </ActionsContainer>
+        )
+      }
+    },
   ]
 
   useEffect(() => {

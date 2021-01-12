@@ -16,8 +16,7 @@ import TimerCounter from '../../components/TimerCounter'
 
 import {
   StatusContent,
-  IconContent,
-  PreFormatted
+  IconContent
 } from './styled'
 
 interface ProgressViewerUtilsProps {
@@ -65,16 +64,16 @@ interface Action extends SdkModels.Action {
   resource?: Resource;
 }
 
-const moduleTypes = {
-  [SdkModels.ResourceType.Application]: { icon: iconLoader('devices'), color: getColor('applications') },
-  [SdkModels.ResourceType.Cronjob]: { icon: iconLoader('alarmOn'), color: getColor('cronJob') },
-  [SdkModels.ResourceType.Deployment]: { icon: iconLoader('devices'), color: getColor('applications') },
-  [SdkModels.ResourceType.Daemon]: { icon: iconLoader('eye2Line'), color: getColor('daemon') },
-  [SdkModels.ResourceType.NetworkRule]: { icon: iconLoader('security'), color: getColor('network') },
-  [SdkModels.ResourceType.Server]: { icon: iconLoader('server'), color: getColor('server') },
-  [SdkModels.ResourceType.Service]: { icon: iconLoader('fillGearFill'), color: getColor('service') },
-  [SdkModels.ResourceType.SshKey]: { icon: iconLoader('key'), color: getColor('sshKey') },
-  [SdkModels.ResourceType.SslCertificate]: { icon: iconLoader('key'), color: getColor('sshKey') },
+const moduleIcons = {
+  [SdkModels.ResourceType.Application]: { iconName: 'devices', bgColorIcon: getColor('applications') },
+  [SdkModels.ResourceType.Cronjob]: { iconName: 'alarmOn', bgColorIcon: getColor('cronJob') },
+  [SdkModels.ResourceType.Deployment]: { iconName: 'devices', bgColorIcon: getColor('applications') },
+  [SdkModels.ResourceType.Daemon]: { iconName: 'eye2Line', bgColorIcon: getColor('daemon') },
+  [SdkModels.ResourceType.NetworkRule]: { iconName: 'security', bgColorIcon: getColor('network') },
+  [SdkModels.ResourceType.Server]: { iconName: 'server', bgColorIcon: getColor('server') },
+  [SdkModels.ResourceType.Service]: { iconName: 'fillGearFill', bgColorIcon: getColor('service') },
+  [SdkModels.ResourceType.SshKey]: { iconName: 'key', bgColorIcon: getColor('sshKey') },
+  [SdkModels.ResourceType.SslCertificate]: { iconName: 'key', bgColorIcon: getColor('sshKey') },
 }
 
 const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressViewerUtilsProps) => {
@@ -99,20 +98,18 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
   }, [actionData?.started_at])
 
   const progressViewerHeaderData: ProgressViewerHeaderData = {
-    actionType: (actionData?.type_human_readable || ''),
-    moduleTitle: (actionData?.resource?.data?.name_human_readable || ''),
-    module: {
-      name: actionData?.resource?.type_human_readable || '',
-      ...moduleTypes[actionData?.resource?.type || SdkModels.ResourceType.Application]
-    },
+    actionName: (actionData?.type_human_readable || ''),
+    moduleName: (actionData?.resource?.type_human_readable || ''),
+    moduleIcon: moduleIcons[(actionData?.resource?.type || SdkModels.ResourceType.Application)],
+    registeredModuleName: (actionData?.resource?.data?.name_human_readable || ''),
     showModuleSubDescription: false,
     environmentName: (actionData?.environment?.type_human_readable || ''),
-    status: (actionData?.status || ''),
+    status: (actionData?.status || SdkModels.ActionStatus.Pending),
     startedAt: startedAt,
     triggeredBy: (actionData?.triggered_by_user?.name || ''),
     successCounter: (actionData?.summary?.servers.completed || 0),
     failedCounter: (actionData?.summary?.servers.failed || 0),
-    isLoading: actionData === null,
+    isLoading: (actionData === null),
   }
 
   // Progress viewer table
@@ -123,28 +120,22 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
     if (logData) {
       const servers = logData.servers.filter((server) => (server.id === values.server_id))
       const [stepLog] = servers.map((server) => {
-        let [step] = server.steps?.filter((step) => (step.order === values.order)) || []
-        return step || null
+        let [step] = (server.steps?.filter((step) => (step.order === values.order)) || [])
+        return (step || null)
       })
 
-      output = stepLog?.output || ''
+      output = (stepLog?.output || '')
     }
 
-    return (
-      <div>
-        <PreFormatted>
-          <LoggerUtils text={output} />
-        </PreFormatted>
-      </div>
-    )
+    return (<LoggerUtils text={output} />)
   }
 
   const getStatusColor = (statusName: SdkModels.ActionStatus): StatusColor | null => {
     const statusColorList: StatusColor[] = [
-      { icon: 'success', status: SdkModels.ActionStatus.Completed, label: 'Success', color: 'success' },
-      { icon: 'error', status: SdkModels.ActionStatus.Failed, label: 'Failed', color: 'failed50' },
-      { icon: 'snooze', status: SdkModels.ActionStatus.Pending, label: 'Waiting', color: 'gray50' },
-      { icon: 'timeroff', status: SdkModels.ActionStatus.InProgress, label: 'In progress', color: 'progress50' }
+      { icon: 'checkCircle', status: SdkModels.ActionStatus.Completed, label: 'Success', color: getColor('success') },
+      { icon: 'error', status: SdkModels.ActionStatus.Failed, label: 'Failed', color: getColor('failed50') },
+      { icon: 'snooze', status: SdkModels.ActionStatus.Pending, label: 'Waiting', color: getColor('gray50') },
+      { icon: 'timeroff', status: SdkModels.ActionStatus.InProgress, label: 'In progress', color: getColor('progress50') }
     ]
 
     const statusObject = statusColorList.find((statusColor) => {
@@ -160,8 +151,8 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
 
       return (
         <StatusContent>
-          <IconContent color={statusColor?.color} >
-            {iconLoader(statusColor?.icon, 13)}
+          <IconContent>
+            {iconLoader(statusColor?.icon, 13, statusColor?.color)}
           </IconContent>
           <span>{statusColor?.label}</span>
         </StatusContent>
@@ -339,18 +330,19 @@ const ProgressViewerUtils = ({ actionId, handleFetchLog, logData }: ProgressView
 
   return (<Fragment>
     <ProgressViewerHeader
-      actionType={progressViewerHeaderData.actionType}
-      moduleTitle={progressViewerHeaderData.moduleTitle}
-      module={progressViewerHeaderData.module}
+      actionName={progressViewerHeaderData.actionName}
+      moduleName={progressViewerHeaderData.moduleName}
+      moduleIcon={progressViewerHeaderData.moduleIcon}
+      registeredModuleName={progressViewerHeaderData.registeredModuleName}
       showModuleSubDescription={progressViewerHeaderData.showModuleSubDescription}
       environmentName={progressViewerHeaderData.environmentName}
       status={progressViewerHeaderData.status}
-      startedAt={`Started at: ${progressViewerHeaderData.startedAt}`}
+      startedAt={progressViewerHeaderData.startedAt}
       triggeredBy={progressViewerHeaderData.triggeredBy}
       successCounter={progressViewerHeaderData.successCounter}
       failedCounter={progressViewerHeaderData.failedCounter}
       isLoading={progressViewerHeaderData.isLoading}
-    />,
+    />
     <ListTable
       columns={columns}
       data={tableData}

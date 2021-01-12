@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { getColor } from '../../app/helpers/theme'
 
 export const StatusContent = styled.div`
   display: flex;
@@ -12,7 +11,6 @@ interface IconContentProps {
 }
 
 export const IconContent = styled.div<IconContentProps>`
-  color: ${({ color }) => color ? getColor(color) : '#000'};
   width: 13px;
   height: 13px;
   ${({ icon, revertOrientation }) => {
@@ -22,13 +20,4 @@ export const IconContent = styled.div<IconContentProps>`
       return icon ? 'margin-right: 9px' : 'margin-right: 10px'
     }
   }};
-`
-
-export const PreFormatted = styled.pre`
-  overflow-x: auto;
-  white-space: pre-wrap;
-  white-space: -moz-pre-wrap;
-  white-space: -pre-wrap;
-  white-space: -o-pre-wrap;
-  word-wrap: break-word;
 `

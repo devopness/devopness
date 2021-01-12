@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react'
 
-import { storiesOf } from "@storybook/react";
+import { storiesOf } from '@storybook/react'
 import { withKnobs, button, text, boolean, radios, select } from '@storybook/addon-knobs'
-import { action } from '@storybook/addon-actions';
+import { action } from '@storybook/addon-actions'
 
-import { getColor } from '../../app/helpers/theme';
+import { getColor } from '../../app/helpers/theme'
 
 import { DropdownOption } from '../Dropdown'
-import BreadCrumbs, { Crumb } from '.';
-import { ImageThemes } from './CrumbImage';
+import BreadCrumbs, { Crumb } from '.'
+import { ImageThemes } from './CrumbImage'
 
 export const Default = () => {
   const [crumbs, setCrumbs] = useState<Crumb[]>([])
@@ -219,6 +219,6 @@ export const Default = () => {
   )
 }
 
-storiesOf("Breadcrumbs", module)
+storiesOf('Breadcrumbs', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
+  .add('Default', () => <Default />)

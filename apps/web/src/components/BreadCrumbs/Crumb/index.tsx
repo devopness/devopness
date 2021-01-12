@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { InjectedProps as PopupStateProps } from 'material-ui-popup-state';
+import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import iconLoader from '../../../helpers/iconLoader'
 import Dropdown, { Variation, DropdownOption } from '../../Dropdown'
@@ -51,15 +51,15 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) =>
 
   return (
     <Container
-      id="container-crumb"
-      className="container-crumb"
+      id='container-crumb'
+      className='container-crumb'
       primaryColor={primaryColor}
       last={total === (index + 1)}
       zIndex={total - index}
     >
       <NodeContent
-        id="node-content"
-        className="node-content"
+        id='node-content'
+        className='node-content'
         order={index}
         zIndex={total - index}
         onClick={() => {
@@ -69,8 +69,8 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) =>
         {
           crumb?.badge?.bgColor &&
           <ContentBadge
-            id="content-badge"
-            className="content-badge"
+            id='content-badge'
+            className='content-badge'
             badgeBgColor={crumb?.badge?.bgColor}
           >
             {crumb.label[0]}
@@ -79,8 +79,8 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) =>
         {
           crumb?.icon &&
           <ContentBadge
-            id="content-icon"
-            className="content-icon"
+            id='content-icon'
+            className='content-icon'
             badgeBgColor={crumb?.icon?.bgColor}
           >
             {iconLoader(crumb.icon?.name, 14)}
@@ -89,8 +89,8 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) =>
         {
           crumb?.label &&
           <Text
-            id="content-text"
-            className="content-text"
+            id='content-text'
+            className='content-text'
           >
             {crumb?.label}
           </Text>
@@ -100,8 +100,8 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) =>
       {
         (crumbValue.list.length > 0) &&
         <ContentIconArrow
-          id="content-icon-arrow"
-          className="content-icon-arrow"
+          id='content-icon-arrow'
+          className='content-icon-arrow'
           zIndex={total - index}
         >
           <Dropdown
@@ -130,6 +130,5 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) =>
     </Container>
   )
 }
-
 
 export default memo(CrumbContent)

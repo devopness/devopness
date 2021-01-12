@@ -13,7 +13,14 @@ import {
 
 const useStylesBootstrap = styles => makeStyles(theme => ({ tooltip: styles }))(Tooltip)
 
-const TooltipComponent = ({ children, styles, disabled, simpleText, onlyWithEllipsisPoints, ...restProps }) => {
+const TooltipComponent = ({
+  styles,
+  disabled,
+  simpleText,
+  onlyWithEllipsisPoints,
+  children,
+  ...restProps
+}) => {
   const [isOverflowed, setIsOverflow] = useState(false)
   const [width, height] = useWindowSize()
 

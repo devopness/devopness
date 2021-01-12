@@ -1346,14 +1346,7 @@ const useNavigationOptions = (): Route[] => {
           {
             regex: '/projects/[0-9]+/services/[0-9]+/actions/$',
             meta: {
-              breadcrumbs: [
-                ...breadcrumbServices,
-                {
-                  label: 'Progress',
-                  onClick: () => { },
-                  list: []
-                }
-              ],
+              breadcrumbs: breadcrumbServices,
               subcrumbs: [
                 {
                   label: `${service.name_human_readable}`,
@@ -1368,7 +1361,8 @@ const useNavigationOptions = (): Route[] => {
                       onClick: navigateTo(`${navigateBasePath}/add/`)
                     }
                   ]
-                }
+                },
+                { label: 'Progress', list: [] }
               ],
               submenuButtons: [],
             }
