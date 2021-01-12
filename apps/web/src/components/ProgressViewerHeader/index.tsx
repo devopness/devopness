@@ -1,188 +1,196 @@
-import React from 'react'
+import React, { Fragment, memo } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+
+import CrumbProgressViewer from './CrumbProgressViewer'
+import CrumbLoading from './CrumbLoading'
+
 import {
   GridWrapper,
   FirstLine,
   SecondLine,
-  Title,
-  TitleArrow,
   RoundIconWrapper,
-  GridApplication,
-  IconWrapper,
-  NormalArrow,
-  ApplicationTitle,
-  AplicationBranch,
-  StartedDate,
-  User,
+  StatusInformation,
   Status,
-  Success,
-  Failed,
-  EnvironmentTitle,
-  LoadingBar,
-  LoadingIcon,
-  RoundIconLoading,
-  EnvironmentWrapper,
-  UserWrapper,
-  DateWrapper,
-  LinkTitle,
-  ElipsisColor
+  TopicContent,
 } from './styled'
-import Tooltip from '../../app/components/core/Tooltip'
-import { FaCubes } from 'react-icons/fa'
-import { AiOutlineCheck, AiOutlineExclamation } from 'react-icons/ai'
-import { getColor } from '../../app/helpers/theme'
 
-interface ModuleData {
-  icon: JSX.Element;
-  name: string;
-  color: string;
+import Tooltip from '../../app/components/core/Tooltip'
+import { getColor } from '../../app/helpers/theme'
+import iconLoader from '../../helpers/iconLoader'
+
+interface IconData {
+  iconName: string;
+  bgColorIcon: string;
 }
 
 export interface ProgressViewerHeaderData {
-  actionType: string;
-  status: string;
-  module: ModuleData;
-  moduleTitle?: string;
-  titleIsLink?: boolean;
-  titleLinkUrl?: string;
+  /**
+   * Action name
+   */
+  actionName: string;
+  /**
+   * Module name where the action is taking place
+   */
+  moduleName: string;
+  /**
+   * Environment linked to action
+   */
   environmentName: string;
+  /**
+   * Informs the data of the icon that refers to the module.
+   * The name that is entered in the 'iconName' property, can be found in file src/helper/iconLoader.
+   * The 'bgColorIcon' property is informed the color that must be filled in the bottom of the icon.
+   */
+  moduleIcon: IconData;
+  /**
+   * Current action status
+   */
+  status: SdkModels.ActionStatus;
+  /**
+   * Name of the module in which action is being performed.
+   */
+  registeredModuleName?: string;
+  /**
+   * If the module is a type of link, this property receives
+   * its url, activating the navigation mode
+   */
+  registeredModuleNameLink?: string;
+  /**
+   * Time the action was initiated
+   */
   startedAt: string;
+  /**
+   * Responsible for the action
+   */
   triggeredBy: string;
+  /**
+   * states whether to insert a description line
+   */
   showModuleSubDescription: boolean;
-  branch?: string;
+  /**
+   * Module description
+   */
+  moduleSubDescription?: string;
+  /**
+   * Success accountant
+   */
   successCounter: number;
+  /**
+   * Failed accountant
+   */
   failedCounter: number;
+  /**
+   * Informs you if it is in the process of loading
+   */
   isLoading: boolean;
 }
 
-const ProgressViewerHeader = (props: ProgressViewerHeaderData) => {
-  const IconElement = React.createElement(props.module.icon.type, { size: 15, color: 'white' })
-  const getIconColor = (status: string) => {
-    switch (status) {
-      case 'in-progress': return getColor('progress50')
-      case 'completed': return getColor('success50')
-      case 'failed': return getColor('failed50')
-      default: return getColor('progress50')
-    }
-  }
+const ProgressViewerHeader = ({
+  actionName,
+  moduleName,
+  environmentName,
+  moduleIcon,
+  status,
+  registeredModuleName,
+  registeredModuleNameLink,
+  startedAt,
+  triggeredBy,
+  showModuleSubDescription,
+  moduleSubDescription,
+  successCounter,
+  failedCounter,
+  isLoading
+}: ProgressViewerHeaderData) => {
+  return (
+    <GridWrapper>
+      <FirstLine status={status}>
+        <CrumbProgressViewer
+          key='1'
+          maxWidth={85}
+          status={status}
+          moduleName={actionName}
+          loading={isLoading}
+          typeWrapperIcon='wrapperRoundIcon'
+          focusInCrumb
+        >
+          <CrumbLoading widthLoadingBar={50} typeWrapperIcon='wrapperRoundIcon' />
+        </CrumbProgressViewer>
+        <CrumbProgressViewer
+          key='2'
+          status={status}
+          loading={isLoading}
+          moduleName={moduleName}
+          moduleIcon={{
+            iconName: moduleIcon.iconName,
+            bgColorIcon: moduleIcon.bgColorIcon
+          }}
+          showModuleSubDescription={showModuleSubDescription}
+          moduleSubDescription={moduleSubDescription}
+          registeredModuleName={registeredModuleName}
+          registeredModuleNameLink={registeredModuleNameLink}
+          typeWrapperIcon='wrapperSquareIcon'
+        >
+          <CrumbLoading widthLoadingBar={180} typeWrapperIcon='wrapperSquareIcon' />
+        </CrumbProgressViewer>
+        <CrumbProgressViewer
+          key='3'
+          moduleName='Environment'
+          moduleIcon={{
+            iconName: 'cubes',
+            bgColorIcon: getColor('environment')
+          }}
+          registeredModuleName={environmentName}
+          status={status}
+          loading={isLoading}
+          typeWrapperIcon='wrapperSquareIcon'
+          notCrumbArrow
+        >
+          <CrumbLoading widthLoadingBar={180} typeWrapperIcon='wrapperSquareIcon' />
+        </CrumbProgressViewer>
+      </FirstLine>
 
-  const iconSwitcher = (status: string) => {
-    switch (status) {
-      case 'completed': return <AiOutlineCheck size={10} color={'white'} />
-      case 'failed': return <AiOutlineExclamation size={10} color={'white'} />
-      default:
-    }
-  }
-
-  const getModuleTitle = (moduleName: string, moduleTitle: string | undefined) => {
-    if (moduleTitle !== undefined && moduleTitle !== '') {
-      return `${moduleName}: ${moduleTitle}`
-    } else {
-      return moduleName
-    }
-  }
-
-  if (!props.isLoading) {
-    return (
-      <GridWrapper>
-        <FirstLine status={props.status}>
-          <Title status={props.status}>
-            <RoundIconWrapper color={getIconColor(props.status)}>
-              {iconSwitcher(props.status)}
-            </RoundIconWrapper>
-            <Tooltip styles={{}} disabled={false} onlyWithEllipsisPoints title={`${props.actionType}`} simpleText>
-              {props.actionType}
-            </Tooltip>
-          </Title>
-          <TitleArrow status={props.status} />
-          <GridApplication showModuleSubDescription={props.showModuleSubDescription}>
-            <IconWrapper color={props.module.color}>
-              {IconElement}
-            </IconWrapper>
-            <ElipsisColor color={(props.titleIsLink) ? getColor('applications') : getColor('gray40')}>
-              <Tooltip styles={{}} disabled={false} onlyWithEllipsisPoints title={`${props.moduleTitle}`} simpleText>
-                <ApplicationTitle>
-                  {
-                    (!props.titleIsLink)
-                      ? getModuleTitle(props.module.name, props.moduleTitle)
-                      : <>
-                        {`${props.module.name}: `}
-                        <LinkTitle href={props.titleLinkUrl}>{props.moduleTitle}</LinkTitle>
-                      </>
-                  }
-                </ApplicationTitle>
+      <SecondLine status={status}>
+        <TopicContent key='startedAt' justifySelf='left' isDisabled={!(startedAt?.length > 0)}>
+          {
+            isLoading
+              ? <CrumbLoading widthLoadingBar={240} />
+              : <Tooltip styles={null} disabled={false} title={`${startedAt}`} simpleText onlyWithEllipsisPoints>
+                Started at: {startedAt || '—'}
               </Tooltip>
-            </ElipsisColor>
-            {(props.showModuleSubDescription) &&
-              <Tooltip styles={{}} disabled={false} onlyWithEllipsisPoints title={`${props.branch}`} simpleText>
-                <AplicationBranch>{props.branch}</AplicationBranch>
+          }
+        </TopicContent>
+        <TopicContent key='triggeredBy' justifySelf='center' isDisabled={!(triggeredBy?.length > 0)}>
+          {
+            isLoading
+              ? <CrumbLoading widthLoadingBar={240} />
+              : <Tooltip styles={null} disabled={false} title={`${triggeredBy}`} simpleText onlyWithEllipsisPoints>
+                By: {triggeredBy || '—'}
               </Tooltip>
-            }
-          </GridApplication>
-          <NormalArrow status={props.status} />
-          <EnvironmentWrapper>
-            <IconWrapper color={getColor('environment')}>
-              <FaCubes color={'white'} size={15} />
-            </IconWrapper>
-            <Tooltip styles={{}} disabled={false} onlyWithEllipsisPoints title={`${props.environmentName}`} simpleText>
-              <EnvironmentTitle>Environment: {props.environmentName}</EnvironmentTitle>
-            </Tooltip>
-          </EnvironmentWrapper>
-        </FirstLine>
-        <SecondLine status={props.status}>
-          <DateWrapper>
-            <Tooltip styles={{}} disabled={false} onlyWithEllipsisPoints title={`${props.startedAt}`} simpleText>
-              <StartedDate>{props.startedAt}</StartedDate>
-            </Tooltip>
-          </DateWrapper>
-          <UserWrapper>
-            <Tooltip styles={{}} disabled={false} onlyWithEllipsisPoints title={`${props.triggeredBy}`} simpleText>
-              <User>{props.triggeredBy}</User>
-            </Tooltip>
-          </UserWrapper>
-          <Status>
-            <Success style={{ opacity: (props.successCounter > 0) ? '1' : '0.6' }}>
-              <RoundIconWrapper color={(props.successCounter > 0) ? getColor('success50') : getColor('gray')}>
-                <AiOutlineCheck size={10} color={'white'} />
-              </RoundIconWrapper>
-              Success: {(props.successCounter > 0) ? props.successCounter : '—'}
-            </Success>
-            <Failed style={{ opacity: (props.failedCounter > 0) ? '1' : '0.6' }}>
-              <RoundIconWrapper color={(props.failedCounter > 0) ? getColor('failed50') : getColor('gray')}>
-                <AiOutlineExclamation size={10} color={'white'} />
-              </RoundIconWrapper>
-              Failed: {(props.failedCounter > 0) ? props.failedCounter : '—'}
-            </Failed>
-          </Status>
-        </SecondLine>
-      </GridWrapper>
-    )
-  } else {
-    return (
-      <GridWrapper>
-        <FirstLine status={'loading'}>
-          <Title status={'loading'}>
-            <RoundIconLoading />
-            <LoadingBar width={'50px'} />
-          </Title>
-          <TitleArrow status={'loading'} />
-          <GridApplication showModuleSubDescription={false}>
-            <LoadingIcon />
-            <LoadingBar width={'180px'} />
-          </GridApplication>
-          <NormalArrow status={'loading'} />
-          <div style={{ paddingLeft: '38px', display: 'flex', alignItems: 'center' }}>
-            <LoadingIcon />
-            <LoadingBar width={'180px'} />
-          </div>
-        </FirstLine>
-        <SecondLine status={'loading'} style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <LoadingBar width={'240px'} />
-          <LoadingBar width={'240px'} />
-          <LoadingBar width={'240px'} />
-        </SecondLine>
-      </GridWrapper>
-    )
-  }
+          }
+        </TopicContent>
+        <StatusInformation>
+          {
+            isLoading
+              ? <CrumbLoading widthLoadingBar={240} />
+              : <Fragment>
+                <Status key='success' isDisabled={successCounter === 0}>
+                  <RoundIconWrapper>
+                    {iconLoader('checkCircle', 14, (successCounter > 0) ? getColor('success50') : getColor('gray'))}
+                  </RoundIconWrapper>
+                  {`Success: ${(successCounter > 0) ? successCounter : '—'}`}
+                </Status>
+                <Status key='failed' isDisabled={failedCounter === 0}>
+                  <RoundIconWrapper>
+                    {iconLoader('error', 14, (failedCounter > 0) ? getColor('failed50') : getColor('gray'))}
+                  </RoundIconWrapper>
+                  {`Failed: ${(failedCounter > 0) ? failedCounter : '—'}`}
+                </Status>
+              </Fragment>
+          }
+        </StatusInformation>
+      </SecondLine>
+    </GridWrapper>
+  )
 }
 
-export default ProgressViewerHeader
+export default memo(ProgressViewerHeader)

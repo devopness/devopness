@@ -1,6 +1,6 @@
 import React from 'react'
 import { GoKey, GoGitCommit } from 'react-icons/go'
-import { AiOutlineDeploymentUnit } from 'react-icons/ai'
+import { AiOutlineDeploymentUnit, AiOutlineCheck } from 'react-icons/ai'
 import { BiGitBranch } from 'react-icons/bi'
 import {
   FaAws,
@@ -31,6 +31,7 @@ import {
   MdSnooze,
   MdTimerOff,
   MdPersonOutline,
+  MdLens
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsFillGearFill } from 'react-icons/bs'
@@ -68,7 +69,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'config', component: FaCog },
   { type: 'icon', accessor: 'error', component: MdError },
   { type: 'icon', accessor: 'warning', component: MdWarning },
-  { type: 'icon', accessor: 'success', component: MdCheckCircle },
+  { type: 'icon', accessor: 'checkCircle', component: MdCheckCircle },
   { type: 'icon', accessor: 'alarmOn', component: MdAlarmOn },
   { type: 'icon', accessor: 'delete', component: MdDelete },
   { type: 'icon', accessor: 'edit', component: MdEdit },
@@ -86,6 +87,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'snooze', component: MdSnooze },
   { type: 'icon', accessor: 'timeroff', component: MdTimerOff },
   { type: 'icon', accessor: 'deploy', component: AiOutlineDeploymentUnit },
+  { type: 'icon', accessor: 'outlineCheck', component: AiOutlineCheck },
   { type: 'icon', accessor: 'settings', component: MdSettings },
   { type: 'icon', accessor: 'aws', component: FaAws },
   { type: 'icon', accessor: 'digitalOcean', component: FaDigitalOcean },
@@ -94,6 +96,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'user', component: MdPersonOutline },
   { type: 'icon', accessor: 'copy', component: FaCopy },
   { type: 'icon', accessor: 'regCopy', component: FaRegCopy },
+  { type: 'icon', accessor: 'lens', component: MdLens },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
@@ -110,13 +113,14 @@ export const iconList: IconList[] = [
   { type: 'image', accessor: 'laravel', component: laravelSVG },
 ]
 
-const iconLoader = (accessorName?: string, fontSize?: number): JSX.Element => {
+const iconLoader = (accessorName?: string, size?: number, color?: string): JSX.Element => {
   const [Icon] = iconList.filter(({ accessor }) => (accessor === accessorName))
   switch (Icon?.type) {
     case 'icon':
-      return <Icon.component fontSize={fontSize} />
+      const IconElement = React.createElement(Icon.component, { size, color })
+      return IconElement
     case 'image':
-      return <img width={`${fontSize || 12}px`} height={`${fontSize || 12}px`} src={Icon.component} />
+      return <img width={`${size || 12}px`} height={`${size || 12}px`} src={Icon.component} />
   }
   return <></>
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { storiesOf } from "@storybook/react";
+import { storiesOf } from '@storybook/react'
 import { withKnobs, text } from '@storybook/addon-knobs'
 
 import Container from '../Container'
@@ -39,8 +39,8 @@ export const Warning = () => (
   </Container>
 )
 
-storiesOf("Forms/Alert", module)
+storiesOf('Forms/Alert', module)
   .addDecorator(withKnobs)
-  .add("Error", () => <Error />)
-  .add("Success", () => <Success />)
-  .add("Warning", () => <Warning />)
+  .add('Error', () => <Error />)
+  .add('Success', () => <Success />)
+  .add('Warning', () => <Warning />)
