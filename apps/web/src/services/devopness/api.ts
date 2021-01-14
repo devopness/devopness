@@ -25,20 +25,20 @@ const setApiAccessToken = (newToken: string) => {
   devopnessApi.accessToken = newToken
 }
 
-const handleApiResponse = <T>(
-  promise: Promise<ApiResponse<T>>,
+function handleApiResponse<T> (
+  promise: () => Promise<ApiResponse<T>>,
   callbackSuccess?: Function,
   callbackError?: Function
-): Observable<ApiResponse<T>> => {
+): Observable<ApiResponse<T>> {
   const accessToken = getCookie('access_token')
 
   setApiAccessToken(accessToken)
 
   // returns the result of the promise if no process callback is informed
   if (!(callbackSuccess && callbackError)) {
-    return from(promise)
+    return from(promise())
   } else {
-    return from(promise)
+    return from(promise())
       .pipe(
         map(item => callbackSuccess(item?.data)),
         catchError((error: SdkExceptions.ApiError<T>) => {
@@ -48,12 +48,12 @@ const handleApiResponse = <T>(
   }
 }
 
-const errorControl = <T>(
+function errorControl<T> (
   error: SdkExceptions.ApiError<T>,
-  promise: Promise<ApiResponse<T>>,
+  promise: () => Promise<ApiResponse<T>>,
   callbackSuccess: Function,
   callbackError: Function
-): Observable<any> => {
+): Observable<any> {
   switch (error.status) {
     case 401:
       if (!hasRefreshCookie()) {
@@ -100,6 +100,5 @@ const refreshHandler = () => {
 export {
   setApiAccessToken,
   handleApiResponse,
-  errorControl,
   refreshHandler,
 }

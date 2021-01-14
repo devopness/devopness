@@ -3,15 +3,15 @@ import { SdkModels } from '@devopness/sdk-js'
 
 export default {
   fetchDeploymentsByProjectId: (projectId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.projects.deployments.listProjectDeployments(projectId),
+    () => devopnessApi.projects.deployments.listProjectDeployments(projectId),
     ...others
   ),
   fetchDeploymentsByApplicationId: (applicationId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.applications.listApplicationDeployments(applicationId),
+    () => devopnessApi.applications.listApplicationDeployments(applicationId),
     ...others
   ),
   fetchDeployment: (deploymentId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.deployments.getDeployment(deploymentId),
+    () => devopnessApi.deployments.getDeployment(deploymentId),
     ...others
   ),
   addApplicationDeployment: (
@@ -19,7 +19,7 @@ export default {
     applicationDeploymentCreate: SdkModels.DeploymentCreate,
     ...others: Function[]
   ) => handleApiResponse(
-    devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),
+    () => devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),
     ...others
   )
 }

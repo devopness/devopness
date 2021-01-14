@@ -2,35 +2,35 @@ import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   getActionLog: (actionId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getActionLog(actionId),
+    () => devopnessApi.logs.getActionLog(actionId),
     ...others
   ),
   getActionStepLog: (actionId: number, serverId: number, actionStepOrder: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getActionStepLog(actionId, serverId, actionStepOrder),
+    () => devopnessApi.logs.getActionStepLog(actionId, serverId, actionStepOrder),
     ...others
   ),
   getDeploymentStepLog: (deploymentId: number, deploymentStepOrder: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getDeploymentStepLog(deploymentId, deploymentStepOrder),
+    () => devopnessApi.logs.getDeploymentStepLog(deploymentId, deploymentStepOrder),
     ...others
   ),
   getServiceReloadLog: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getServiceReloadLog(serviceId),
+    () => devopnessApi.logs.getServiceReloadLog(serviceId),
     ...others
   ),
   getServiceRestartLog: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getServiceRestartLog(serviceId),
+    () => devopnessApi.logs.getServiceRestartLog(serviceId),
     ...others
   ),
   getServiceStartLog: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getServiceStartLog(serviceId),
+    () => devopnessApi.logs.getServiceStartLog(serviceId),
     ...others
   ),
   getServiceStatusLog: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getServiceStatusLog(serviceId),
+    () => devopnessApi.logs.getServiceStatusLog(serviceId),
     ...others
   ),
   getServiceStopLog: (serviceId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.logs.getServiceStopLog(serviceId),
+    () => devopnessApi.logs.getServiceStopLog(serviceId),
     ...others
   ),
 }
