@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 export default {
   fetchRepositories: (providerId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.sourceProviders.repositories.listRepositories(providerId),
+    () => devopnessApi.sourceProviders.repositories.listRepositories(providerId),
     ...others
   ),
   fetchRepository: (
@@ -12,27 +12,27 @@ export default {
     repositoryName: string,
     ...others: Function[]
   ) => handleApiResponse(
-    devopnessApi.sourceProviders.repositories.getRepository(sourceProviderId, repositoryOwner, repositoryName),
+    () => devopnessApi.sourceProviders.repositories.getRepository(sourceProviderId, repositoryOwner, repositoryName),
     ...others
   ),
   listSourceProviders: (...others: Function[]) => handleApiResponse(
-    devopnessApi.sourceProviders.listSourceProviders(),
+    () => devopnessApi.sourceProviders.listSourceProviders(),
     ...others
   ),
   addSourceProvider: (provider: SdkModels.SourceProviderName, callback_code: string, ...others: Function[]) => {
     const sourceProviderCreate: SdkModels.SourceProviderCreate = { provider, callback_code }
 
     return handleApiResponse(
-      devopnessApi.sourceProviders.addSourceProvider(sourceProviderCreate),
+      () => devopnessApi.sourceProviders.addSourceProvider(sourceProviderCreate),
       ...others
     )
   },
   getSourceProvider: (sourceProviderId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.sourceProviders.getSourceProvider(sourceProviderId),
+    () => devopnessApi.sourceProviders.getSourceProvider(sourceProviderId),
     ...others,
   ),
   deleteProviderById: (sourceProviderId: number, ...others: Function[]) => handleApiResponse(
-    devopnessApi.sourceProviders.deleteSourceProvider(sourceProviderId),
+    () => devopnessApi.sourceProviders.deleteSourceProvider(sourceProviderId),
     ...others,
   ),
 }

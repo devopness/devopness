@@ -2,23 +2,23 @@ import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   listApplicationOptions: (...others: Function[]) => handleApiResponse(
-    devopnessApi.static.listApplicationOptions(),
+    () => devopnessApi.static.listApplicationOptions(),
     ...others
   ),
   listCronJobOptions: (...others: Function[]) => handleApiResponse(
-    devopnessApi.static.listCronJobOptions(),
+    () => devopnessApi.static.listCronJobOptions(),
     ...others
   ),
   listEnvironmentOptions: (...others: Function[]) => handleApiResponse(
-    devopnessApi.static.listEnvironmentOptions(),
+    () => devopnessApi.static.listEnvironmentOptions(),
     ...others
   ),
   listServiceOptions: (...others: Function[]) => handleApiResponse(
-    devopnessApi.static.listServiceOptions(),
+    () => devopnessApi.static.listServiceOptions(),
     ...others
   ),
   listServerOptions: (...others: Function[]) => handleApiResponse(
-    devopnessApi.static.listServerOptions(),
+    () => devopnessApi.static.listServerOptions(),
     ...others
   ),
 }
