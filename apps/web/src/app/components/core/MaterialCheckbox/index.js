@@ -17,7 +17,7 @@ const useStyles = styles => makeStyles({
   }
 })()
 
-const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size, error, ...restProps }) => {
+const MaterialCheckbox = ({ isChecked, onClick, stroke = false, disabled, size, error, ...restProps }) => {
   const styles = {
     color: disabled
       ? getColor('lightPrimary')
@@ -40,6 +40,7 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size, error, .
       onChange={onClick}
       indeterminate={stroke && isChecked}
       disabled={disabled}
+      stroke
       {...restProps}
     />
   )
@@ -48,7 +49,6 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke, disabled, size, error, .
 MaterialCheckbox.defaultProps = {
   isChecked: false,
   onClick: () => {},
-  stroke: false,
   disabled: false,
   size: 'medium'
 }

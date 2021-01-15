@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 import { Grid } from './styled'
 import MaterialCheckbox from './index'
 
-export const CheckboxFather = ({ data, selected, setSelected }) => {
+export const CheckboxFather = ({ data, selected, setSelected, stroke = false }) => {
   const checkboxFatherSelected = (list) => {
     if (list.every(e => selected.includes(e.id))) return true
     return false
@@ -22,7 +22,7 @@ export const CheckboxFather = ({ data, selected, setSelected }) => {
 
   return (
     <Grid header>
-      <MaterialCheckbox stroke onClick={() => checkboxFatherHandler(data.rows)} isChecked={checkboxFatherSelected(data.rows)} />
+      <MaterialCheckbox stroke={stroke} onClick={() => checkboxFatherHandler(data.rows)} isChecked={checkboxFatherSelected(data.rows)} />
     </Grid>
   )
 }
@@ -56,7 +56,8 @@ export const CheckboxRow = ({ data, selected, setSelected }) => {
 CheckboxFather.propTypes = {
   data: PropTypes.object,
   selected: PropTypes.array,
-  setSelected: PropTypes.func
+  setSelected: PropTypes.func,
+  stroke: PropTypes.bool
 }
 
 CheckboxRow.propTypes = {
