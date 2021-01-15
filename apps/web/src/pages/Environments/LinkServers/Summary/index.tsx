@@ -319,7 +319,6 @@ const Summary = () => {
           isChecked={allChecked}
           onClick={() => handleStrokeCheckbox()}
           disabled={createLoading}
-          stroke
           error={false}
           size='medium'
         />
@@ -331,7 +330,6 @@ const Summary = () => {
             isChecked={data.row.original.linked}
             onClick={() => handleCheckboxRow(data.row.original.id)}
             disabled={createLoading}
-            stroke={false}
             error={false}
             size='medium'
           />

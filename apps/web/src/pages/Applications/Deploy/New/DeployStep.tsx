@@ -162,7 +162,6 @@ const DeployStep = (props: DeployStepProps) => {
             size='medium'
             error={null}
             disabled={true}
-            stroke
           />
         </Grid>
       ),
@@ -179,7 +178,6 @@ const DeployStep = (props: DeployStepProps) => {
               size='medium'
               error={null}
               disabled={true}
-              stroke={false}
             />
           </Grid>
         )

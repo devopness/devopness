@@ -228,7 +228,6 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
             error={errors?.servers}
             disabled={!tableData.length}
             size='medium'
-            stroke
           />
         </Grid>
       ),
@@ -241,7 +240,6 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
             error={errors?.servers}
             disabled={!tableData.length}
             size='medium'
-            stroke={false}
           />
         </Grid>
       )
