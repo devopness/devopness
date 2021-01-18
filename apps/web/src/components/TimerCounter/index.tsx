@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback, memo } from 'react'
 import moment from 'moment'
 
-import Tooltip from '../../app/components/core/Tooltip'
+import Tooltip from '../../components/Tooltip'
 
 import { Container } from './styled'
 
@@ -13,7 +13,17 @@ interface CounterProps {
   startTimer?: boolean;
 }
 
-const Counter: React.FC<CounterProps> = ({ timerStartDate, timerFinalDate, resetTimer, stopTimer, startTimer }): JSX.Element => {
+const formatDate = (valueDate?: string | null) => {
+  return (valueDate ? moment.utc(valueDate).local().format('MMMM, DD, YYYY, HH:mm:ss') : '-')
+}
+
+const Counter = ({
+  timerStartDate,
+  timerFinalDate,
+  resetTimer,
+  stopTimer,
+  startTimer
+}: CounterProps): JSX.Element => {
   const [intervalEventCounter, setIntervalEventCounter] = useState<number>(0)
   const [timerState, setTimerState] = useState<string>('—')
 
@@ -21,8 +31,8 @@ const Counter: React.FC<CounterProps> = ({ timerStartDate, timerFinalDate, reset
     clearInterval(intervalEventCounter)
   }
 
-  const handleTimerState = (): void => {
-    if (resetTimer === true || timerStartDate === null) {
+  const handleTimerState = useCallback((): void => {
+    if (resetTimer || timerStartDate === null) {
       setTimerState('00:00')
       handleStopTimer()
     } else {
@@ -33,29 +43,28 @@ const Counter: React.FC<CounterProps> = ({ timerStartDate, timerFinalDate, reset
       const currentTimer = moment(finalDate - startDate).format('mm:ss')
       setTimerState(currentTimer)
 
-      if (stopTimer === true) {
+      if (stopTimer) {
         handleStopTimer()
       }
     }
-  }
+  }, [
+    stopTimer,
+    resetTimer,
+    timerStartDate,
+    timerFinalDate
+  ])
 
-  const handleStartTimerCounter = (): void => {
+  const handleStartTimerCounter = useCallback((): void => {
     const intervalIndex = setInterval(() => handleTimerState(), 1000)
     setIntervalEventCounter(intervalIndex)
-  }
+  }, [])
 
-  const contentTimer = (): JSX.Element => {
-    const formatDate = (valueDate?: string | null) => {
-      return (valueDate ? moment.utc(valueDate).local().format('MMMM, DD, YYYY, HH:mm:ss') : '-')
-    }
-
-    return (
-      <div>
-        <div>Started at: {formatDate(timerStartDate)}</div>
-        <div>Finished at: {formatDate(timerFinalDate)} </div>
-      </div>
-    )
-  }
+  const contentTimer = useCallback((): JSX.Element => (
+    <div>
+      <div>Started at: {formatDate(timerStartDate)}</div>
+      <div>Finished at: {formatDate(timerFinalDate)} </div>
+    </div>
+  ), [timerStartDate, timerFinalDate])
 
   useEffect(() => {
     handleTimerState()
@@ -67,9 +76,7 @@ const Counter: React.FC<CounterProps> = ({ timerStartDate, timerFinalDate, reset
   ])
 
   useEffect(() => {
-    if (startTimer) {
-      handleStartTimerCounter()
-    }
+    startTimer && handleStartTimerCounter()
 
     return () => {
       clearInterval(intervalEventCounter)
@@ -78,17 +85,11 @@ const Counter: React.FC<CounterProps> = ({ timerStartDate, timerFinalDate, reset
 
   return (
     <Container>
-      <Tooltip
-        styles={{}}
-        disabled={false}
-        onlyWithEllipsisPoints={false}
-        title={contentTimer()}
-        simpleText
-      >
+      <Tooltip title={contentTimer()}>
         {timerState}
       </Tooltip>
     </Container>
   )
 }
 
-export default Counter
+export default memo(Counter)

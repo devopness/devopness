@@ -3,7 +3,7 @@ import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import iconLoader from '../../../helpers/iconLoader'
 import Dropdown, { Variation, DropdownOption } from '../../Dropdown'
-import { Crumb } from '../'
+import { CrumbProps } from '../index'
 
 import {
   Container,
@@ -13,7 +13,7 @@ import {
   ContentIconArrow
 } from './styled'
 
-interface CrumbProps {
+interface Crumb {
   /**
    * Primary color
    * - changes the border color
@@ -30,11 +30,11 @@ interface CrumbProps {
   /**
    * current crumb
    */
-  crumbValue: Crumb;
+  crumbValue: CrumbProps;
 }
 
-const CrumbContent = ({ primaryColor, total, index, crumbValue }: CrumbProps) => {
-  const [crumb, setCrumb] = useState<DropdownOption | Crumb>()
+const CrumbContent = ({ primaryColor, total, index, crumbValue }: Crumb) => {
+  const [crumb, setCrumb] = useState<DropdownOption | CrumbProps>()
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
 
   const handleGetPopupState = (popupState: PopupStateProps) => {

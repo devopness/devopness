@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
 
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import { getColor } from '../../../app/helpers/theme'
 
 import {
@@ -34,31 +34,31 @@ interface CrumbImageProps {
   imageOnClick(): void;
 }
 
-const CrumbImage = (props: CrumbImageProps) => {
+const CrumbImage = ({
+  primaryColor,
+  imageOnClick,
+  theme,
+  animationHideAndResizeImage
+}: CrumbImageProps) => {
   return (
     <Container
-      id="container-crumb"
-      className="container-crumb"
-      primaryColor={props?.primaryColor}
+      id='container-crumb'
+      className='container-crumb'
+      primaryColor={primaryColor}
     >
       <Tooltip
         title='Back to projects'
         placement='bottom-end'
-        styles={{ background: getColor('gray40') }}
-        disabled={false}
-        onlyWithEllipsisPoints={false}
-        simpleText={false}
+        styles={{ backgroundColor: getColor('gray40') }}
       >
         <NodeContent
-          id="node-content"
-          className="node-content"
-          onClick={() => {
-            props?.imageOnClick()
-          }}
+          id='node-content'
+          className='node-content'
+          onClick={imageOnClick}
         >
           <ContentImage
-            theme={props?.theme}
-            animationHideAndResizeImage={props?.animationHideAndResizeImage}
+            theme={theme}
+            animationHideAndResizeImage={animationHideAndResizeImage}
           />
         </NodeContent>
       </Tooltip>

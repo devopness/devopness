@@ -7,7 +7,7 @@ import { useApplications } from '../../../../app/redux/applications'
 import { useVariables } from '../../../../redux/variables'
 
 import ListTable from '../../../../app/components/core/ListTable'
-import Tooltip from '../../../../app/components/core/Tooltip'
+import Tooltip from '../../../../components/Tooltip'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
 import Button, { ButtonType } from '../../../../components/Button'
 import CopyToClipboard from '../../../../components/CopyToClipboard'
@@ -48,12 +48,12 @@ const VariablesSummary = () => {
     }
 
     setDeleteDialogIsOpen(true)
-    setDeleteItemData(deleteItem);
+    setDeleteItemData(deleteItem)
   }
 
   const handleDeleteVariable = (): void => {
     if (deleteItemData?.id) {
-      deleteVariable(deleteItemData.id);
+      deleteVariable(deleteItemData.id)
       setDeleteDialogIsOpen(false)
       setDeleteItemData(null)
     }
@@ -93,15 +93,9 @@ const VariablesSummary = () => {
     )
   }
 
-  const setTooltipOfText = (value: string) => (<>
-    <Tooltip
-      styles={null}
-      disabled={false}
-      simpleText={false}
-      title={value}
-      onlyWithEllipsisPoints
-    >{value}</Tooltip>
-  </>)
+  const setTooltipOfText = (value: string) => (
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
+  )
 
   const columns = useMemo(() => [
     {

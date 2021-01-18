@@ -8,7 +8,7 @@ import Button, { ButtonType } from '../../../../components/Button'
 import ListTable from '../../../../app/components/core/ListTable'
 import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
 import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
-import Tooltip from '../../../../app/components/core/Tooltip'
+import Tooltip from '../../../../components/Tooltip'
 
 import { getColor } from '../../../../app/helpers/theme'
 
@@ -158,13 +158,7 @@ const Summary = () => {
   }
 
   const setTooltipOfText = (value: any) => (
-    <Tooltip
-      title={value}
-      onlyWithEllipsisPoints
-      styles={null}
-      disabled={false}
-      simpleText={false}
-    >
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
       {value}
     </Tooltip>
   )
@@ -179,13 +173,11 @@ const Summary = () => {
     return (
       <Tooltip
         title={tooltipHtml}
-        disabled={!listItems.length}
+        disableHover={!listItems.length}
         styles={{
           backgroundColor: getColor('environment'),
           color: getColor('white'),
         }}
-        simpleText={false}
-        onlyWithEllipsisPoints={false}
       >
         <CircleText>{listItems.length}</CircleText>
       </Tooltip>

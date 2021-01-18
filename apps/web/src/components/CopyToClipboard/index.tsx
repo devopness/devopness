@@ -1,7 +1,7 @@
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode, useState } from 'react'
 
-import iconLoader from '../../helpers/iconLoader';
-import Tooltip from '../../app/components/core/Tooltip'
+import iconLoader from '../../helpers/iconLoader'
+import Tooltip from '../../components/Tooltip'
 
 import { getColor } from '../../app/helpers/theme'
 
@@ -10,7 +10,7 @@ import {
   ContentChildren,
   ContentCopyAction,
   CopyAction
-} from './styled';
+} from './styled'
 
 interface CopyToClipboardProps {
   /**
@@ -38,15 +38,18 @@ const CopyToClipboard = (props: CopyToClipboardProps) => {
     // Identifies element
     const element = document.querySelector(`#copy_${index}`)
 
-    if (window.getSelection && element) {
+    if (window?.getSelection && element) {
       // Identifies element
       const range = document.createRange()
       // Record the range
       range.selectNode(element)
-      // Removes all ranges already created
-      window.getSelection()?.removeAllRanges()
-      // adds the current range to the window object
-      window.getSelection()?.addRange(range)
+      const selection = window.getSelection()
+      if (selection !== null) {
+        // Removes all ranges already created
+        selection.removeAllRanges()
+        // adds the current range to the window object
+        selection.addRange(range)
+      }
     }
 
     try {
@@ -67,10 +70,7 @@ const CopyToClipboard = (props: CopyToClipboardProps) => {
         <Tooltip
           title={copyMessage}
           placement='top-start'
-          styles={{ background: getColor('gray40') }}
-          disabled={false}
-          onlyWithEllipsisPoints={false}
-          simpleText={false}
+          styles={{ backgroundColor: getColor('gray40') }}
         >
           <CopyAction
             className='copyaction'
@@ -86,7 +86,7 @@ const CopyToClipboard = (props: CopyToClipboardProps) => {
         </Tooltip>
       </ContentCopyAction>
     </ContentMain>
-  );
+  )
 }
 
-export default CopyToClipboard;
+export default CopyToClipboard

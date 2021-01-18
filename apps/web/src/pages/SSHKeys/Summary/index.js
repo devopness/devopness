@@ -7,7 +7,7 @@ import { useSSHKeys } from 'app/redux/ssh-keys'
 
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
-import Tooltip from 'app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import Button from '../../../components/Button'
 
 import { getColor } from 'app/helpers/theme'
@@ -47,9 +47,9 @@ const SSHKeys = () => {
     )
   }
 
-  const setTooltipOfText = (value) => (<>
-    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
-  </>)
+  const setTooltipOfText = (value) => (
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
+  )
 
   const columns = [
     {

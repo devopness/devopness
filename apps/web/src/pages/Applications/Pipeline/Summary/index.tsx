@@ -6,7 +6,7 @@ import { usePipelines } from '../../../../redux/pipelines'
 import { useStaticData } from '../../../../app/redux/static-data'
 
 import ListTable from '../../../../app/components/core/ListTable'
-import Tooltip from '../../../../app/components/core/Tooltip'
+import Tooltip from '../../../../components/Tooltip'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
 import Button, { ButtonType } from '../../../../components/Button'
 import CopyToClipboard from '../../../../components/CopyToClipboard'
@@ -28,7 +28,7 @@ interface Pipeline {
   updated_at?: string;
 }
 
-const Pipelines: React.FC = (): JSX.Element => {
+const Pipelines = (): JSX.Element => {
   const [tableData, setTableData] = useState<Pipeline[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
   const [deleteItemData, setDeleteItemData] = useState<Pipeline | null>()
@@ -92,7 +92,7 @@ const Pipelines: React.FC = (): JSX.Element => {
       <ActionsContainer key={row.original.id} >
         <Button
           type='button'
-          typeSize={'medium'}
+          typeSize='medium'
           color={getColor('gray50')}
           icon='delete'
           buttonType={ButtonType.OutlinedAuxiliary}
@@ -104,15 +104,11 @@ const Pipelines: React.FC = (): JSX.Element => {
     )
   }
 
-  const handleAddTooltipCell = (value: string) => (<>
-    <Tooltip
-      styles={null}
-      disabled={false}
-      simpleText={false}
-      title={value}
-      onlyWithEllipsisPoints
-    >{value}</Tooltip>
-  </>)
+  const handleAddTooltipCell = (value: string) => (
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
+      {value}
+    </Tooltip>
+  )
 
   const columns = [
     { accessor: 'name', Header: 'Steps' },

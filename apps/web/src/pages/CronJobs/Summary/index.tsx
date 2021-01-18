@@ -8,7 +8,7 @@ import { useCronJobs } from '../../../app/redux/cron-jobs'
 import Button, { ButtonType } from '../../../components/Button'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 
 import { getColor } from '../../../app/helpers/theme'
 
@@ -25,39 +25,25 @@ const CronJobsSummary = () => {
   } = useCronJobs()
 
   const setTooltipOfText = (value: any) => (
-    <Tooltip
-      title={value}
-      onlyWithEllipsisPoints
-      styles={null}
-      disabled={false}
-      simpleText={false}
-    >
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
       {value}
     </Tooltip>
   )
 
-  const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => {
-    return (
-      <FirstCell
-        color={color}
-        icon={icon}
-        value={
-          <Tooltip
-            title={value?.application?.name}
-            onlyWithEllipsisPoints
-            styles={null}
-            disabled={false}
-            simpleText={false}
-          >
-            <ButtonLink
-              onClick={() => navigate(`../applications/${value.application?.id}/`)}>
-              {value.application?.name}
-            </ButtonLink>
-          </Tooltip>
-        }
-      />
-    )
-  }
+  const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => (
+    <FirstCell
+      color={color}
+      icon={icon}
+      value={
+        <Tooltip title={value?.application?.name} enableOnlyWithEllipsisPoints>
+          <ButtonLink
+            onClick={() => navigate(`../applications/${value.application?.id}/`)}>
+            {value.application?.name}
+          </ButtonLink>
+        </Tooltip>
+      }
+    />
+  )
 
   const columns = [
     {

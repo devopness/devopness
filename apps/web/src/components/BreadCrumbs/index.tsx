@@ -18,7 +18,7 @@ interface CrumbAvatar {
   bgColor?: string;
 }
 
-export interface Crumb {
+export interface CrumbProps {
   /**
    * Standard description
    */
@@ -45,7 +45,7 @@ export interface BreadCrumbProps {
   /**
    * Listing of bread crumbs
    */
-  navigateCrumbs: Crumb[];
+  navigateCrumbs: CrumbProps[];
   /**
    * Primary color:
    * changes the color of the edges
@@ -79,31 +79,31 @@ const BreadCrumbs = ({
   theme,
   imageOnClick
 }: BreadCrumbProps) => (
-    <Container
-      id="container-breadcrumb"
-      className="container-breadcrumb"
+  <Container
+    id='container-breadcrumb'
+    className='container-breadcrumb'
+    primaryColor={primaryColor}
+    secondaryColor={secondaryColor}
+  >
+    <CrumbImage
+      key='crumbDefault'
       primaryColor={primaryColor}
-      secondaryColor={secondaryColor}
-    >
-      <CrumbImage
-        key='crumbDefault'
-        primaryColor={primaryColor}
-        imageOnClick={imageOnClick}
-        animationHideAndResizeImage={animationHideAndResizeImage}
-        theme={theme}
-      />
-      {
-        navigateCrumbs.map((crumb, index) => (
-          <Crumb
-            key={`crumb${(index + 1)}`}
-            primaryColor={primaryColor}
-            index={(index + 1)}
-            total={(navigateCrumbs.length + 1)}
-            crumbValue={crumb}
-          />
-        ))
-      }
-    </Container>
-  )
+      imageOnClick={imageOnClick}
+      animationHideAndResizeImage={animationHideAndResizeImage}
+      theme={theme}
+    />
+    {
+      navigateCrumbs.map((crumb, index) => (
+        <Crumb
+          key={`crumb${(index + 1)}`}
+          primaryColor={primaryColor}
+          index={(index + 1)}
+          total={(navigateCrumbs.length + 1)}
+          crumbValue={crumb}
+        />
+      ))
+    }
+  </Container>
+)
 
 export default BreadCrumbs

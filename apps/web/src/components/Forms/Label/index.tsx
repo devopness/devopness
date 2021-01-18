@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { memo } from 'react'
 
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import { getColor } from '../../../app/helpers/theme'
 
 import {
@@ -15,22 +15,19 @@ interface LabelProps {
   helpValue?: string;
 }
 
-const Label: React.FC<LabelProps> = ({ children, value, helpValue, help }) => {
+const Label = ({ value, help, helpValue }: LabelProps) => {
   return (
     <ContentFlex>
       <LabelElement className='translate'>{value}</LabelElement>
       {
-        help && (
+        (help && helpValue) && (
           <Tooltip
             title={helpValue}
-            placement={'right-start'}
+            placement='right-start'
             styles={{
               backgroundColor: getColor('gray40'),
               color: getColor('white'),
             }}
-            disabled={false}
-            onlyWithEllipsisPoints={false}
-            simpleText={false}
           >
             <QuestionIcon />
           </Tooltip>
@@ -40,4 +37,4 @@ const Label: React.FC<LabelProps> = ({ children, value, helpValue, help }) => {
   )
 }
 
-export default Label
+export default memo(Label)

@@ -8,7 +8,7 @@ import PopupState, {
   InjectedProps as PopupStateProps
 } from 'material-ui-popup-state';
 
-import Tooltip from '../../app/components/core/Tooltip'
+import Tooltip from '../../components/Tooltip'
 import iconLoader from '../../helpers/iconLoader'
 
 import Button, { ButtonProps } from '../Button'
@@ -145,13 +145,7 @@ const Dropdown = ({
   }
 
   const setTooltipOfText = (value: string) => (
-    <Tooltip
-      styles={null}
-      disabled={false}
-      title={value}
-      simpleText
-      onlyWithEllipsisPoints
-    >
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
       <Text>{value}</Text>
     </Tooltip>
   )

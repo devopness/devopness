@@ -1,9 +1,9 @@
-import React, { Fragment, useCallback, useEffect, useMemo } from 'react'
-import { InjectedProps as PopupStateProps } from 'material-ui-popup-state';
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import iconLoader from '../../../helpers/iconLoader'
 
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import Dropdown, { DropdownOption, Variation } from '../../Dropdown'
 
 import {
@@ -11,7 +11,6 @@ import {
   NavigateText,
   NavigateIcon,
 } from './styled'
-import { useState } from 'react'
 
 export interface NavigateOptionProps {
   label: string;
@@ -39,7 +38,7 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
   const [hasOptions, setHasOptions] = useState<boolean>(false)
 
-  const iconArrowPosition: JSX.Element = useMemo(() => {
+  const IconArrowPositionMemoized = useMemo(() => {
     const icon: string = isOpenedDropdown ? 'upArrow' : 'downArrow'
     return iconLoader(icon, 20)
   }, [isOpenedDropdown])
@@ -59,13 +58,7 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
 
   return (
     <NavigateContent breakNavigate={!isLastNavigate}>
-      <Tooltip
-        styles={null}
-        disabled={false}
-        title={optionSelected}
-        simpleText
-        onlyWithEllipsisPoints
-      >
+      <Tooltip title={optionSelected} enableOnlyWithEllipsisPoints>
         <NavigateText
           selected={isOpenedDropdown || !isLastNavigate}
           last={isLastNavigate}
@@ -85,7 +78,7 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
           items={navigateOption.list}
           handleGetPopupState={handleGetPopupState}
           handleOptionClicked={handleOptionClicked}
-          content={<NavigateIcon>{iconArrowPosition}</NavigateIcon>}
+          content={<NavigateIcon>{IconArrowPositionMemoized}</NavigateIcon>}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
           buttonProps={{ revertOrientation: true }}
         />

@@ -7,7 +7,7 @@ import empty_applications from 'assets/images/applications_module.svg'
 
 import Button from '../../../../components/Button'
 import ListTable from '../../../../app/components/core/ListTable'
-import Tooltip from '../../../../app/components/core/Tooltip'
+import Tooltip from '../../../../components/Tooltip'
 import TimerCounter from '../../../../components/TimerCounter'
 
 import { useDeployments } from '../../../../app/redux/deployments'
@@ -36,7 +36,7 @@ const Summary = () => {
 
   const getStatusColor = (statusName: string) => {
     const statusList = [
-      { icon: 'success', status: 'completed', label: 'Success', color: 'success' },
+      { icon: 'checkCircle', status: 'completed', label: 'Success', color: 'success' },
       { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
       { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
       { icon: 'timeroff', status: 'in-progress', label: 'In progress', color: 'progress50' }
@@ -128,13 +128,7 @@ const Summary = () => {
       Header: 'Start Time',
       Cell: (data: any) => {
         const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user.name})`
-        return (<Tooltip
-          styles={null}
-          disabled={false}
-          simpleText={false}
-          title={createAtTooltip}
-          onlyWithEllipsisPoints
-        >{createAtTooltip}</Tooltip>)
+        return <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>{createAtTooltip}</Tooltip>
       }
     },
     {
@@ -151,18 +145,8 @@ const Summary = () => {
           return '-'
         }
 
-        return (<Tooltip
-          key={data.row.id}
-          styles={null}
-          disabled={false}
-          simpleText={false}
-          onlyWithEllipsisPoints={false}
-          title={values?.commit.message}
-        >
-          <Link
-            href={values?.commit?.url}
-            target='_blank'
-          >
+        return (<Tooltip key={data.row.id} title={values?.commit.message}>
+          <Link href={values?.commit?.url} target='_blank'>
             <WrapperCommit>
               <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
               <BranchAndHash>({values?.commit.hash})</BranchAndHash>
