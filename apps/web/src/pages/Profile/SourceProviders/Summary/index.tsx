@@ -88,16 +88,18 @@ const SourceProvidersSummary = () => {
   useEffect(() => {
     if (providers.data) {
       setTableData(providers.data)
+      setLoadData(false)
     }
   }, [providers.data])
 
-  useEffect(() => {
-    setLoadData(providers.loading)
-  }, [providers.loading])
+  // useEffect(() => {
+  //   setLoadData(providers.loading)
+  // }, [providers.loading])
 
   useEffect(() => {
     fetchProviders()
     fetchProviderLink()
+    setLoadData(true)
   }, [])
 
   return (
