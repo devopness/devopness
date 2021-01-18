@@ -14,8 +14,7 @@ const Input = ({ className, label, inputref, error, tooltip, tooltipDescription,
         {tooltip && (
           <Tooltip
             title={tooltipDescription}
-            placement={'bottom-end'}
-            simpleText
+            placement='bottom-end'
             styles={{
               backgroundColor: getColor('gray40'),
               color: getColor('white'),

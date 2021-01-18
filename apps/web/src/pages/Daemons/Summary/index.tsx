@@ -7,7 +7,7 @@ import empty_daemons from 'assets/images/daemons_module.svg'
 import Button, { ButtonType } from '../../../components/Button'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 
 import { useDaemons } from '../../../app/redux/daemons'
 
@@ -25,13 +25,7 @@ const DaemonsSummary = () => {
   } = useDaemons()
 
   const setTooltipOfText = (value: any) => (
-    <Tooltip
-      title={value}
-      onlyWithEllipsisPoints
-      styles={null}
-      disabled={false}
-      simpleText={false}
-    >
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
       {value}
     </Tooltip>
   )
@@ -42,13 +36,7 @@ const DaemonsSummary = () => {
         color={color}
         icon={icon}
         value={
-          <Tooltip
-            title={value?.application?.name}
-            onlyWithEllipsisPoints
-            styles={null}
-            disabled={false}
-            simpleText={false}
-          >
+          <Tooltip title={value?.application?.name} enableOnlyWithEllipsisPoints>
             <ButtonLink
               onClick={() => navigate(`../applications/${value.application?.id}/`)}>
               {value.application?.name}

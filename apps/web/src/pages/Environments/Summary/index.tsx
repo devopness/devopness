@@ -6,7 +6,7 @@ import moment from 'moment'
 import Button, { ButtonType } from '../../../components/Button'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 
 import { useEnvironments } from '../../../redux/environments'
 
@@ -26,13 +26,7 @@ const EnvironmentSummary = () => {
   const { environments, fetchEnvironmentsByProjectId } = useEnvironments()
 
   const setTooltipOfText = (value: any) => (
-    <Tooltip
-      title={value}
-      onlyWithEllipsisPoints
-      styles={null}
-      disabled={false}
-      simpleText={false}
-    >
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
       {value}
     </Tooltip>
   )
@@ -47,13 +41,11 @@ const EnvironmentSummary = () => {
     return (
       <Tooltip
         title={tooltipHtml}
-        disabled={!listItems.length}
+        disableHover={!listItems.length}
         styles={{
           backgroundColor: getColor('server'),
           color: getColor('white'),
         }}
-        simpleText={false}
-        onlyWithEllipsisPoints={false}
       >
         <CircleText>{listItems.length}</CircleText>
       </Tooltip>

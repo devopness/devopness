@@ -10,7 +10,7 @@ import empty_applications from 'assets/images/applications_module.svg'
 
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
 import { getColor } from '../../../app/helpers/theme'
@@ -112,19 +112,10 @@ const ApplicationSummary = () => {
             color={color}
             icon={icon}
             value={
-              <Tooltip
-                styles={null}
-                disabled={false}
-                simpleText={false}
-                title={value}
-                onlyWithEllipsisPoints
-              >
+              <Tooltip title={value} enableOnlyWithEllipsisPoints>
                 {
                   (applicationData.type === SdkModels.ApplicationType.Web)
-                    ? <Link
-                      href={formatUrl(value, applicationData.hasSslCertificates)}
-                      target='_blank'
-                    >
+                    ? <Link href={formatUrl(value, applicationData.hasSslCertificates)} target='_blank'>
                       {value}
                     </Link>
                     : value
@@ -147,13 +138,7 @@ const ApplicationSummary = () => {
           <FirstCell
             icon={icon}
             value={
-              <Tooltip
-                styles={null}
-                disabled={false}
-                simpleText={false}
-                title={value}
-                onlyWithEllipsisPoints
-              >
+              <Tooltip title={value} enableOnlyWithEllipsisPoints>
                 {value}
               </Tooltip>
             }
@@ -172,13 +157,7 @@ const ApplicationSummary = () => {
           <FirstCell
             icon={icon}
             value={
-              <Tooltip
-                styles={null}
-                disabled={false}
-                simpleText={false}
-                title={values.repository}
-                onlyWithEllipsisPoints
-              >
+              <Tooltip title={`${values.repository}`} enableOnlyWithEllipsisPoints>
                 {values.repository}
               </Tooltip>
             }
@@ -196,18 +175,8 @@ const ApplicationSummary = () => {
           return '-'
         }
 
-        return (<Tooltip
-          key={data.row.id}
-          styles={null}
-          disabled={false}
-          simpleText={false}
-          onlyWithEllipsisPoints={false}
-          title={values?.commit?.message}
-        >
-          <Link
-            href={values?.commit?.url}
-            target='_blank'
-          >
+        return (<Tooltip key={data.row.id} title={`${values?.commit?.message}`}>
+          <Link href={values?.commit?.url} target='_blank'>
             <WrapperCommit>
               <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
               <BranchAndHash>({values?.commit.hash})</BranchAndHash>

@@ -7,11 +7,11 @@ import { action } from '@storybook/addon-actions'
 import { getColor } from '../../app/helpers/theme'
 
 import { DropdownOption } from '../Dropdown'
-import BreadCrumbs, { Crumb } from '.'
+import BreadCrumbs, { CrumbProps } from '.'
 import { ImageThemes } from './CrumbImage'
 
 export const Default = () => {
-  const [crumbs, setCrumbs] = useState<Crumb[]>([])
+  const [crumbs, setCrumbs] = useState<CrumbProps[]>([])
   const [projectOptions, setProjectOptions] = useState<DropdownOption[]>([
     {
       brokenSequence: false,
@@ -24,20 +24,20 @@ export const Default = () => {
     setCrumbs(crumbs => [...crumbs, modules])
   })
 
-  const addCrumb = (newCrumb: Crumb) => {
+  const addCrumb = (newCrumb: CrumbProps) => {
     setCrumbs(crumbs => ([...crumbs, newCrumb]))
   }
 
   const removeCrumb = () => {
     if (crumbs.length > 1) {
-      const crumbsData: Crumb[] = crumbs
+      const crumbsData: CrumbProps[] = crumbs
       crumbsData.pop()
 
       setCrumbs([...crumbsData])
     }
   }
 
-  const newCrumb: Crumb = {
+  const newCrumb: CrumbProps = {
     label: text('Crumb name', 'Crumb 01'),
     onClick: action('Crumb clicked!'),
     list: []
@@ -132,13 +132,13 @@ export const Default = () => {
     },
   ]
 
-  const projects: Crumb = {
+  const projects: CrumbProps = {
     label: 'Projects',
     onClick: action('Crumb clicked!'),
     list: projectOptions
   }
 
-  const modules: Crumb = {
+  const modules: CrumbProps = {
     label: 'Modules',
     onClick: action('Crumb clicked!'),
     list: moduleOptions

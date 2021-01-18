@@ -8,7 +8,7 @@ import { useEnvironments } from '../../redux/environments'
 import FirstCell from '../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../app/components/core/ListTable'
 import MaterialCheckbox from '../../app/components/core/MaterialCheckbox'
-import Tooltip from '../../app/components/core/Tooltip'
+import Tooltip from '../../components/Tooltip'
 import {
   Select,
   Text,
@@ -67,15 +67,11 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
 
   const watchSelectEnvironment = watch('environment')
 
-  const setTooltipInTextTable = (value: string) => (<Tooltip
-    styles={{}}
-    disabled={false}
-    simpleText
-    title={value}
-    onlyWithEllipsisPoints
-  >
-    {value}
-  </Tooltip>)
+  const setTooltipInTextTable = (value: string) => (
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>
+      {value}
+    </Tooltip>
+  )
 
   const handleProjectEnvironments = useCallback(() => {
     if (openedProject.data) {

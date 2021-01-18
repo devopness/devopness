@@ -14,7 +14,7 @@ import {
   TopicContent,
 } from './styled'
 
-import Tooltip from '../../app/components/core/Tooltip'
+import Tooltip from '../../components/Tooltip'
 import { getColor } from '../../app/helpers/theme'
 import iconLoader from '../../helpers/iconLoader'
 
@@ -154,7 +154,7 @@ const ProgressViewerHeader = ({
           {
             isLoading
               ? <CrumbLoading widthLoadingBar={240} />
-              : <Tooltip styles={null} disabled={false} title={`${startedAt}`} simpleText onlyWithEllipsisPoints>
+              : <Tooltip title={`${startedAt}`} enableOnlyWithEllipsisPoints>
                 Started at: {startedAt || '—'}
               </Tooltip>
           }
@@ -163,7 +163,7 @@ const ProgressViewerHeader = ({
           {
             isLoading
               ? <CrumbLoading widthLoadingBar={240} />
-              : <Tooltip styles={null} disabled={false} title={`${triggeredBy}`} simpleText onlyWithEllipsisPoints>
+              : <Tooltip title={`${triggeredBy}`} enableOnlyWithEllipsisPoints>
                 By: {triggeredBy || '—'}
               </Tooltip>
           }

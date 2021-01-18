@@ -17,7 +17,7 @@ import Button from '../src/components/Button'
 import Container from '../src/components/Forms/Container'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbox/tableCheckbox'
-import Tooltip from 'app/components/core/Tooltip'
+import Tooltip from '../src/components/Tooltip'
 
 import { getColor } from 'app/helpers/theme'
 
@@ -108,7 +108,7 @@ export const Default = () => {
       Header: 'Name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{row.value}</FrameworkCell> },
     { accessor: 'lang', Header: 'Language' },
     { accessor: 'directory', Header: 'Public Directory' },
     { accessor: 'actions', Header: '', Cell: buttons },
@@ -140,7 +140,7 @@ export const Loading = () => {
       Header: 'Name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{row.value}</FrameworkCell> },
     { accessor: 'lang', Header: 'Language' },
     { accessor: 'directory', Header: 'Public Directory' },
     { accessor: 'actions', Header: '', Cell: buttons },
@@ -176,7 +176,7 @@ export const EmptyResults = () => {
       Header: 'Name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{row.value}</FrameworkCell> },
     { accessor: 'lang', Header: 'Language' },
     { accessor: 'directory', Header: 'Public Directory' },
     { accessor: 'actions', Header: '', Cell: buttons },
@@ -204,7 +204,7 @@ export const CheckboxTable = () => {
       Header: 'Name',
       Cell: row => <FirstCell icon={row.value.icon} value={row.value.value} color={text('Color', '#786efd')} />
     },
-    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{ row.value }</FrameworkCell> },
+    { accessor: 'framework', Header: 'Framework', Cell: row => <FrameworkCell>{row.value}</FrameworkCell> },
     { accessor: 'lang', Header: 'Language' },
     { accessor: 'directory', Header: 'Public Directory' },
     {
@@ -226,29 +226,28 @@ export const CheckboxTable = () => {
 }
 
 export const TooltipTable = () => {
-  const setTooltipOfText = (value) => (<>
-    <Tooltip title={value} onlyWithEllipsisPoints>{value}</Tooltip>
-  </>)
+  const setTooltipOfText = (value) => (
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
+  )
 
-  const setCustomTooltip = (data) => (<>
+  const setCustomTooltip = (data) => (
     <Tooltip
-      disabled={!data.length}
+      title={customItem(data)}
+      disableHover={!data.length}
       styles={{
         backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
         color: text('TooltipColor', getColor('white')),
       }}
-      title={customItem(data)}
     >
       <CircleText>{data.length}</CircleText>
     </Tooltip>
-  </>)
+  )
 
-  const customItem = (servers) => <BoxList>{ servers.map(server => (<BoxItem>{server}</BoxItem>)) }</BoxList>
+  const customItem = (servers) => <BoxList>{servers.map(server => (<BoxItem>{server}</BoxItem>))}</BoxList>
 
   const buttons = (
     <Grid>
       <Button typeSize={'medium'} buttonType='outlinedSecondary'>details</Button>
-      <Button typeSize={'medium'}>link servers</Button>
     </Grid>
   )
 

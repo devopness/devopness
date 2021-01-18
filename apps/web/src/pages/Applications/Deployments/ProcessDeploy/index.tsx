@@ -153,7 +153,7 @@ const ProcessDeploy = () => {
 
   const getStatusColor = (statusName: SdkModels.ActionStatus): StatusColor | null => {
     const statusColorList: StatusColor[] = [
-      { icon: 'success', status: SdkModels.ActionStatus.Completed, label: 'Success', color: 'success' },
+      { icon: 'checkCircle', status: SdkModels.ActionStatus.Completed, label: 'Success', color: 'success' },
       { icon: 'error', status: SdkModels.ActionStatus.Failed, label: 'Failed', color: 'failed50' },
       { icon: 'snooze', status: SdkModels.ActionStatus.Pending, label: 'Waiting', color: 'gray50' },
       { icon: 'timeroff', status: SdkModels.ActionStatus.InProgress, label: 'In progress', color: 'progress50' }

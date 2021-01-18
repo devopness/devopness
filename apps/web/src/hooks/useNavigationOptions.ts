@@ -6,7 +6,7 @@ import { getColor, getMiniCardBackground } from '../app/helpers/theme'
 
 import { DropdownOption } from '../components/Dropdown'
 import { ButtonType } from '../components/Button'
-import { Crumb } from '../components/BreadCrumbs'
+import { CrumbProps } from '../components/BreadCrumbs'
 import { NavigateOptionProps } from '../components/SubMenu/Navigate'
 import { SubMenuButtonProps, SubMenuButtonType } from '../components/SubMenu'
 import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
@@ -40,7 +40,7 @@ export interface Route {
     /**
      * Breadcrumbs settings
      */
-    breadcrumbs: Crumb[];
+    breadcrumbs: CrumbProps[];
     /**
      * Subcrumbs settings
      */
@@ -425,7 +425,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/environments`
 
-      const breadcrumbEnvironments: Crumb[] = [
+      const breadcrumbEnvironments: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -597,7 +597,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/servers`
 
-      const breadcrumbServers: Crumb[] = [
+      const breadcrumbServers: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -747,7 +747,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/applications`
 
-      const breadcrumbApplications: Crumb[] = [
+      const breadcrumbApplications: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -1256,7 +1256,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/services`
 
-      const breadcrumbServices: Crumb[] = [
+      const breadcrumbServices: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -1429,7 +1429,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/ssh-keys`
 
-      const breadcrumbSshKey: Crumb[] = [
+      const breadcrumbSshKey: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -1552,7 +1552,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/cronjobs`
 
-      const breadcrumbCronJob: Crumb[] = [
+      const breadcrumbCronJob: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -1710,7 +1710,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/daemons`
 
-      const breadcrumbDaemons: Crumb[] = [
+      const breadcrumbDaemons: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
@@ -1868,7 +1868,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/network`
 
-      const breadcrumbNetworks: Crumb[] = [
+      const breadcrumbNetworks: CrumbProps[] = [
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,

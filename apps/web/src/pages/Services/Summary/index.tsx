@@ -8,7 +8,7 @@ import { useServices } from '../../../redux/services'
 
 import ListTable from '../../../app/components/core/ListTable'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
 import { useNotifications } from '../../../app/hooks/notification'
@@ -21,15 +21,11 @@ interface LoadingButton {
   id: number;
 }
 
-const handleTooltipOfText = (value: any) => (<Tooltip
-  styles={null}
-  disabled={false}
-  title={value}
-  onlyWithEllipsisPoints
-  simpleText
->
-  {value}
-</Tooltip>)
+const handleTooltipOfText = (value: any) => (
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    {value}
+  </Tooltip>
+)
 
 const Services = () => {
   const [loadData, setLoadData] = useState<boolean>(true)

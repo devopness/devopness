@@ -8,7 +8,7 @@ import { useNetwork } from '../../../redux/network'
 
 import ListTable from '../../../app/components/core/ListTable'
 import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
 import { getColor } from '../../../app/helpers/theme'
@@ -49,13 +49,7 @@ const Network = () => {
   }
 
   const setTooltipOfText = (value: any) => (
-    <Tooltip
-      styles={{}}
-      disabled={false}
-      simpleText={false}
-      title={value}
-      onlyWithEllipsisPoints
-    >{value}</Tooltip>
+    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
   )
 
   const columns = [

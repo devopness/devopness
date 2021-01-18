@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 
-import { action } from '@storybook/addon-actions';
-import { storiesOf } from "@storybook/react";
+import { action } from '@storybook/addon-actions'
+import { storiesOf } from '@storybook/react'
 import { boolean, button, radios, text, withKnobs } from '@storybook/addon-knobs'
 
 import SubMenu, { SubMenuButtonType } from './'
 import { NavigateOptionProps } from './Navigate'
-import { DropdownOption } from '../Dropdown';
+import { DropdownOption } from '../Dropdown'
 import { ButtonType } from '../Button'
 
 const Wrapper = styled.div``
@@ -145,7 +145,7 @@ const SubBreadcrumb = () => {
   )
 }
 
-storiesOf("SubMenu", module)
+storiesOf('SubMenu', module)
   .addDecorator(withKnobs)
-  .add("Buttons", () => <Buttons />)
-  .add("SubBreadcrumb", () => <SubBreadcrumb />)
+  .add('Buttons', () => <Buttons />)
+  .add('SubBreadcrumb', () => <SubBreadcrumb />)

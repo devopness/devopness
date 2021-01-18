@@ -1,5 +1,5 @@
 import React, { Fragment, memo } from 'react'
-import Tooltip from '../../../app/components/core/Tooltip'
+import Tooltip from '../../../components/Tooltip'
 
 import {
   Crumb,
@@ -139,13 +139,7 @@ const CrumbProgressViewer = ({
           ? children
           : <ElipsisColor>
             {wrapperIcon()}
-            <Tooltip
-              styles={null}
-              disabled={false}
-              title={`${registeredModuleName}`}
-              onlyWithEllipsisPoints
-              simpleText
-            >
+            <Tooltip title={`${registeredModuleName}`} enableOnlyWithEllipsisPoints>
               <ModuleText>
                 {
                   registeredModuleNameLink
@@ -160,13 +154,7 @@ const CrumbProgressViewer = ({
       }
       {
         (!loading && showModuleSubDescription) &&
-        <Tooltip
-          styles={null}
-          disabled={false}
-          title={`${moduleSubDescription}`}
-          onlyWithEllipsisPoints
-          simpleText
-        >
+        <Tooltip title={`${moduleSubDescription}`} enableOnlyWithEllipsisPoints>
           <SubModuleText>{moduleSubDescription}</SubModuleText>
         </Tooltip>
       }
