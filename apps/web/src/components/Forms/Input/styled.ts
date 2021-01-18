@@ -55,6 +55,7 @@ export const InputText = styled.input<PropsStyled>`
   pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
   opacity: ${({ disabled }) => (disabled ? '0.5' : '1')};
   font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
+  color: ${getColor('secondary')};
 
   &:hover, &:focus {
     border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
