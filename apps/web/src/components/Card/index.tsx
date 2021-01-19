@@ -9,45 +9,53 @@ import {
   Footer,
   Grid,
   IconAdd,
+  EllipsisColor,
+  createLetterIcon,
+  createIconElement
 } from './styled'
-import Tooltip from '../../components/Tooltip'
+import Tooltip from '../Tooltip'
 import Button, { ButtonType } from '../Button'
 
 export type CardType = "project" | "Default" | string
 
-interface CardProps {
-  title: string;
-  indicator?: number;
-  subtitle?: string;
-  showActionButton?: boolean;
-  showViewButton?: boolean;
-  color: string | any;
-  icon?: JSX.Element;
-  onCLickView?: (props: any) => void;
-  onClickAction?: (props: any) => void;
-  cardType?: CardType;
+interface CardProps{
+    title: string;
+    indicator?:number;
+    subtitle?:string;
+    showActionButton?: boolean;
+    showViewButton?: boolean;
+    color:string | any;
+    icon?:JSX.Element;
+    onClickView?: (props:any) => void;
+    onClickAction?: (props:any) => void;
+    cardType?: CardType;
+    hideSubtitle?: boolean;
 }
 
-export const Card = (props: CardProps) => {
-  const IconElement = React.createElement(props.icon?.type, { size: 24, color: 'white' })
+function Card (props: CardProps) {
+  let IconElement = null
+
+  if (props.icon?.type) {
+    IconElement = createIconElement(props.icon?.type)
+  }
 
   const firstLetterIcon = props.title.charAt(0).toUpperCase()
-  const LetterIcon = React.createElement('span', { style: { fontSize: '23px', fontWeight: 700, fontFamily: 'Roboto', color: '#2E374E' }, children: firstLetterIcon })
+  const LetterIcon = createLetterIcon(firstLetterIcon)
 
   return (
     <Container>
       <Header type={props.cardType} color={props.color}>
-        <Grid>
-          <IconWrapper style={{ backgroundColor: props.color, borderRadius: '5px' }}>
-            {(props.cardType === 'project') ? LetterIcon : IconElement}
+        <Grid singleLineGrid={props.hideSubtitle}>
+          <IconWrapper backgroundColor={props.color}>
+            { (props.cardType === 'project' || IconElement === null) ? LetterIcon : IconElement }
           </IconWrapper>
-          <div style={{ color: '#2E374E' }}>
+          <EllipsisColor>
             <Tooltip title={props.title} enableOnlyWithEllipsisPoints>
               <Title>
                 {props.title}
               </Title>
             </Tooltip>
-          </div>
+          </EllipsisColor>
           <Indicator type={props.cardType}>
             {(props.indicator !== undefined && props.indicator < 100) ? props.indicator : '+99'}
           </Indicator>
@@ -60,25 +68,23 @@ export const Card = (props: CardProps) => {
       </Header>
       <Footer>
 
-        <Tooltip title='Add'>
+        <Tooltip title='add'>
           <IconAdd
-            size={20}
-            color='#9198A5'
-            style={{
-              display: `${(props.showActionButton !== false) ? 'block' : 'none'}`
-            }}
+            visible={props.showActionButton}
             onClick={props.onClickAction}
           />
         </Tooltip>
         {(props.showViewButton !== false) &&
-          <Button
-            noMargin
-            buttonType={ButtonType.Borderless}
-            onClick={props.onCLickView}>
-            VIEW
-          </Button>
+        <Button
+          noMargin
+          buttonType={ButtonType.Borderless}
+          onClick={props.onClickView}>
+          VIEW
+        </Button>
         }
       </Footer>
     </Container>
   )
 }
+
+export default Card
