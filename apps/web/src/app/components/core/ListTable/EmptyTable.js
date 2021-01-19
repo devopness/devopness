@@ -8,26 +8,26 @@ import {
   EmptyTableLessImage
 } from './styled'
 
-const EmptyTable = ({ formsListTable, emptyTableMessage, emptyImage, color }) => {
+const EmptyTable = ({ smallContainer, emptyTableMessage, emptyImage, color }) => {
   const emptyTableDefaultMessage = `
   You do not have any items created for this module.
   To create use the Add button above.
 `
 
   return (
-    <EmptyTableWrapper formsListTable={formsListTable}>
+    <EmptyTableWrapper smallContainer={smallContainer}>
       {
         emptyImage
-          ? <EmptyTableImage formsListTable={formsListTable} src={emptyImage} />
-          : <EmptyTableLessImage formsListTable={formsListTable} color={color} />
+          ? <EmptyTableImage smallContainer={smallContainer} src={emptyImage} />
+          : <EmptyTableLessImage smallContainer={smallContainer} color={color} />
       }
-      <EmptyTableText>{ emptyTableMessage || emptyTableDefaultMessage }</EmptyTableText>
+      <EmptyTableText>{emptyTableMessage || emptyTableDefaultMessage}</EmptyTableText>
     </EmptyTableWrapper>
   )
 }
 
 EmptyTable.propTypes = {
-  formsListTable: PropTypes.bool,
+  smallContainer: PropTypes.bool,
   emptyTableMessage: PropTypes.string,
   emptyImage: PropTypes.node,
   color: PropTypes.string,

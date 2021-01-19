@@ -34,7 +34,7 @@ const DeployForm = () => {
     addApplicationDeployment,
     applicationDeployments,
     resetApplicationDeploymentsError,
-    resetApplicationDeploymentsData
+    resetApplicationDeployments
   } = useDeployments()
 
   const { error, success } = applicationDeployments
@@ -92,7 +92,7 @@ const DeployForm = () => {
 
   useEffect(() => {
     return () => {
-      resetApplicationDeploymentsData()
+      resetApplicationDeployments()
       resetOpenedApplication()
     }
   }, [])

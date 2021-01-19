@@ -12,7 +12,7 @@ const DeploymentsWrapper: React.FC = (props) => {
   useEffect(() => {
     params?.projectId && fetchProject(params.projectId)
     params?.applicationId && fetchApplication(params?.applicationId)
-  }, [])
+  }, [params?.projectId, params?.applicationId])
 
   return <Fragment>{props.children}</Fragment>
 }

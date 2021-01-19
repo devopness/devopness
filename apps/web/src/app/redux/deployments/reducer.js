@@ -24,7 +24,7 @@ export const initialState = {
     success: null,
     loading: false,
   },
-  stepLogger: {
+  actionStepLog: {
     data: null,
     error: null,
     success: null,
@@ -142,8 +142,8 @@ export default (state = initialState, action) => {
     case actions.FETCH_DEPLOYMENT_STEP_LOG:
       return {
         ...state,
-        stepLogger: {
-          ...state.stepLogger,
+        actionStepLog: {
+          ...state.actionStepLog,
           loading: true,
         }
       }
@@ -151,8 +151,8 @@ export default (state = initialState, action) => {
     case actions.FETCH_DEPLOYMENT_STEP_LOG_DONE:
       return {
         ...state,
-        stepLogger: {
-          ...state.stepLogger,
+        actionStepLog: {
+          ...state.actionStepLog,
           data: action.payload,
           loading: false,
         }
@@ -161,8 +161,8 @@ export default (state = initialState, action) => {
     case actions.FETCH_DEPLOYMENT_STEP_LOG_ERROR:
       return {
         ...state,
-        stepLogger: {
-          ...state.stepLogger,
+        actionStepLog: {
+          ...state.actionStepLog,
           error: action.payload,
           loading: false,
         }
@@ -230,7 +230,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_APPLICATION_DEPLOYMENTS_DATA:
+    case actions.RESET_APPLICATION_DEPLOYMENTS:
       return {
         ...state,
         applicationDeployments: initialState.applicationDeployments
@@ -254,7 +254,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.RESET_OPENED_DEPLOYMENT_DATA:
+    case actions.RESET_OPENED_DEPLOYMENT:
       return {
         ...state,
         openedDeployment: initialState.openedDeployment
@@ -264,6 +264,12 @@ export default (state = initialState, action) => {
       return {
         ...state,
         projectDeployments: initialState.projectDeployments
+      }
+
+    case actions.RESET_DEPLOYMENT_STEP_LOG:
+      return {
+        ...state,
+        actionStepLog: initialState.actionStepLog
       }
 
     default:

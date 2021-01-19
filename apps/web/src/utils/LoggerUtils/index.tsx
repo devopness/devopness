@@ -1,22 +1,39 @@
 import React from 'react'
 import { LazyLog } from 'react-lazylog'
 
-import { getColor } from '../../app/helpers/theme'
+import { ContainerLazyLog } from './styled'
 
 interface Props {
   text: string;
 }
 
-const LoggerUtils = ({ text }: Props) => (
-  <div style={{ height: 351, width: '100%' }}>
-    <LazyLog
-      style={{
-        backgroundColor: getColor('gray40'),
-        borderRadius: '0px 0px 18px 18px',
-      }}
-      text={text || 'Empty output...'}
-    />
-  </div>
-)
+const calculateContainerHeight = (numberOfLines: number, rowHeight: number, heightSearchbar: number) => {
+  return (numberOfLines * (rowHeight)) + heightSearchbar
+}
+
+const LoggerUtils = ({ text }: Props) => {
+  const numberOfLinesDefault = 2
+  const heightSearchbarDefault = 50
+  const rowHeightDefault = 20
+
+  const numberOfLines = (text && text?.length > 0) ? text.split('\n').length : numberOfLinesDefault
+  const limitHeight = Math.min(numberOfLines, 17)
+  const containerHeight = calculateContainerHeight(limitHeight, rowHeightDefault, heightSearchbarDefault)
+
+  const defaultText = text.length === 0 && 'Loading...'
+
+  return (
+    <ContainerLazyLog heightSearchbar={heightSearchbarDefault}>
+      <LazyLog
+        height={containerHeight}
+        text={text || defaultText}
+        enableSearch
+        caseInsensitive
+        rowHeight={20}
+        lineClassName='react-lazylog-line'
+      />
+    </ContainerLazyLog>
+  )
+}
 
 export default LoggerUtils

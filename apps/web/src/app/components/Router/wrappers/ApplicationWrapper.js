@@ -19,7 +19,7 @@ const ApplicationsWrapper = ({ children, components: Components }) => {
 
   const {
     fetchDeploymentsByApplicationId,
-    resetApplicationDeploymentsData
+    resetApplicationDeployments
   } = useDeployments()
 
   const params = useParams()
@@ -35,7 +35,7 @@ const ApplicationsWrapper = ({ children, components: Components }) => {
       fetchDeploymentsByApplicationId()
     }
     return () => {
-      resetApplicationDeploymentsData()
+      resetApplicationDeployments()
     }
   }, [openedApplication.data])
 

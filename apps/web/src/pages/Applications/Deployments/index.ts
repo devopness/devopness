@@ -1,9 +1,9 @@
 import { lazy } from 'react'
 
-const ProcessDeploy = lazy(() => import('./ProcessDeploy'))
+const ProgressViewer = lazy(() => import('./ProgressViewer'))
 const Summary = lazy(() => import('./Summary'))
 
 export default {
-  ProcessDeploy,
+  ProgressViewer,
   Summary,
 }
