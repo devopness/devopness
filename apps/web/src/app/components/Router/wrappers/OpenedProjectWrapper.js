@@ -6,7 +6,6 @@ import Loader from 'app/components/core/Loader'
 
 import { useRoutes } from 'app/redux/routes'
 import { useProjects } from 'app/redux/projects'
-import { useDeployments } from 'app/redux/deployments'
 
 const OpenedProjectWrapper = ({ children, components: Components }) => {
   const [isLoading, setIsLoading] = useState(true)
@@ -17,10 +16,6 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
     openedProject,
     resetOpenedProject
   } = useProjects()
-  const {
-    fetchDeploymentsByProjectId,
-    resetProjectDeployments
-  } = useDeployments()
 
   const params = useParams()
 
@@ -35,17 +30,12 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
       if (openedProject.data.servers.length === 0) {
         navigate(`/projects/${openedProject.data.id}/servers/add/`)
       }
-
-      if (Array.isArray(window.location.href.match('/projects/[0-9]+/$'))) {
-        fetchDeploymentsByProjectId()
-      }
     }
   }, [openedProject.loading])
 
   useEffect(() => {
     if (parseInt(params?.projectId) !== openedProject.data?.id) {
       resetOpenedProject()
-      resetProjectDeployments()
     }
 
     const debouncer = setTimeout(() => {
@@ -68,10 +58,6 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
       clearTimeout(debouncer)
     }
   }, [openedProject.data])
-
-  useEffect(() => {
-    resetProjectDeployments()
-  }, [])
 
   if (!isLoading) {
     return (!children) ? <Components path='/' /> : children

@@ -2,9 +2,21 @@ import styled, {css, StyledFunction } from 'styled-components'
 import { getColor } from '../../app/helpers/theme'
 import {MdAdd} from 'react-icons/md';
 import {transparentize} from 'polished';
+import React from 'react';
 
 interface HeaderProps{
   type?: string;
+  singleLineGrid?: boolean;
+  backgroundColor?: string;
+  visible?: boolean;
+}
+
+export const createLetterIcon = (firstLetterIcon: string) =>{
+  return React.createElement('span', { style: { fontSize: '23px', fontWeight: 700, fontFamily: 'Roboto', color: getColor('secondary') }, children: firstLetterIcon })
+}
+
+export const createIconElement = (icon: any ) => {
+  return React.createElement(icon, { size: 24, color: getColor('white') })
 }
 
 const ellipsisStyle = css`
@@ -12,6 +24,31 @@ const ellipsisStyle = css`
   overflow: hidden;
   white-space: nowrap;
 `
+
+const twoLineGrid = css`
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px calc(100% - 85px) 20px;
+  grid-template-rows: 18px 18px;
+  grid-template-areas:
+    "icon title indicator"
+    "icon subtitle subtitle";
+  grid-gap: 0 15px;
+  color:${getColor('gray50')};
+`
+
+const singleLineGrid = css`
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px calc(100% - 85px) 20px;
+  grid-template-rows: 36px;
+  grid-template-areas:
+    "icon title indicator";
+  grid-gap: 0 15px;
+  align-items: center;
+  color:${getColor('gray50')};
+`
+
 const getVisible = (type: string | undefined) => {
   if (type === 'project'){
     return 'hidden'
@@ -22,7 +59,7 @@ const getVisible = (type: string | undefined) => {
 
 const getBorderColor = (type: string | undefined, color: string) =>{
   if (type === 'project'){
-    return '1px solid #E3E8F9'
+    return `1px solid ${getColor('gray20')}`
   }else{
     return `1px solid ${color}`
   }
@@ -35,6 +72,10 @@ const getBackgorundColor = (type: string | undefined, color: string) =>{
     return `${transparentize(0.8,color)}`
   }
 }
+
+export const EllipsisColor = styled.div`
+  color: ${getColor('secondary')};
+`;
 
 export const Container = styled.div`
     display: flex;
@@ -50,7 +91,7 @@ export const Container = styled.div`
     align-items: center;
 `;
 
-export const IconWrapper = styled.div`
+export const IconWrapper = styled.div<HeaderProps>`
     min-width: 36px;
     min-height: 36px;
     max-width: 36px;
@@ -60,31 +101,26 @@ export const IconWrapper = styled.div`
     align-items: center;
     box-sizing: border-box;
     grid-area:icon;
+    border-radius: 5px;
+    background-color: ${props => props.backgroundColor};
 `;
 
 export const Title = styled.span`
     font-size: 16px;
     font-weight: bold;
-    color:#2E374E;
+    color: ${getColor('secondary')};
     grid-area: title;
     ${ellipsisStyle}
 `;
 
-export const Grid = styled.div`
-    width: 100%;
-    display: grid;
-    grid-template-columns: 36px calc(100% - 85px) 20px;
-    grid-template-rows: 18px 18px;
-    grid-template-areas:    "icon title indicator"
-    "icon subtitle subtitle";
-    grid-gap: 0 15px;
-    color:#9198A5;
+export const Grid = styled.div<HeaderProps>`
+  ${props => props?.singleLineGrid ? singleLineGrid : twoLineGrid}
 `;
 
 export const Indicator = styled.span<HeaderProps>`
     font-size: 16px;
     font-weight: bold;
-    color:#2E374E;
+    color: ${getColor('secondary')};
     text-align: right;
     grid-area: indicator;
     visibility: ${p => getVisible(p.type)};
@@ -92,7 +128,7 @@ export const Indicator = styled.span<HeaderProps>`
 
 export const Subtitle = styled.span`
     font-size: 13px;
-    color:#9198A5;
+    color:${getColor('gray50')};
     max-width: calc(100% - 20px);
     grid-area: subtitle;
     ${ellipsisStyle}
@@ -123,10 +159,13 @@ export const Footer = styled.div`
     box-sizing: border-box;
 `;
 
-export const IconAdd = styled(MdAdd)`
+export const IconAdd = styled(MdAdd)<HeaderProps>`
   cursor: pointer;
   transition: filter 0.3s;
-  color: #9198A5;
+  color: ${getColor('gray50')};
+  width: 20px;
+  height: 20px;
+  display: ${props => (props.visible !== false) ? 'block':'none' };
 
   &:hover{
     filter: brightness(75%);

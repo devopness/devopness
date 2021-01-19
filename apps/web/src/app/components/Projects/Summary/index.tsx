@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react'
-import { Link, navigate } from '@reach/router'
+import { navigate } from '@reach/router'
 
 import Section from '../../core/Section/index.js'
-import {Card} from '../../../../components/Card'
+import Card from '../../../../components/Card'
 
 import { useProjects } from '../../../redux/projects/index.js'
 import { useServers } from '../../../../redux/servers'
-import { useDeployments } from '../../../redux/deployments/index.js'
 
 import { ComponentContainer, GridContainer } from './styled'
 
@@ -27,7 +26,6 @@ const SummaryProjectsPage = () => {
     resetProjects,
     fetchProjects,
   } = useProjects()
-  const { resetProjectDeployments, projectDeployments } = useDeployments()
   const { servers, resetServersData } = useServers()
 
   useEffect(() => {
@@ -37,10 +35,6 @@ const SummaryProjectsPage = () => {
   useEffect(() => {
     resetServersData()
   }, [servers])
-
-  useEffect(() => {
-    resetProjectDeployments()
-  }, [projectDeployments.data])
 
   useEffect(() => {
     if (projects.data && !projects.loading) {
@@ -58,15 +52,15 @@ const SummaryProjectsPage = () => {
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>
   ) => {
     navigate(`/projects/${projectId}/`)
-  },[])
+  }, [])
 
-  const generateColor = () =>{
-    return `hsl(${Math.random() * 360}, 90%, 75%)`;
+  const generateColor = () => {
+    return `hsl(${Math.random() * 360}, 90%, 75%)`
   }
 
   const generateSubtitle = (date:string) => {
-    var months = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
-    return `updated at: ${months[parseInt(date.substring(5,7),10)-1]} ${date.substring(8,10)}, ${date.substring(0,4)}`
+    var months = [ 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' ]
+    return `updated at: ${months[parseInt(date.substring(5, 7), 10)-1]} ${date.substring(8, 10)}, ${date.substring(0, 4)}`
   }
   return (
     <Section>
@@ -76,11 +70,11 @@ const SummaryProjectsPage = () => {
             listProjects.map((project: ProjectInterface, index) => (
               <Card
                 key={project.id}
-                cardType="project"
+                cardType='project'
                 subtitle={generateSubtitle(project.updated_at)}
                 title={project.name}
                 color={generateColor()}
-                onCLickView={ handleOpenProject(project.id.toString()) }
+                onClickView={handleOpenProject(project.id.toString())}
                 showActionButton={false}
               />
             ))
