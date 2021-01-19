@@ -27,7 +27,11 @@ const breakpoints = {
 // Setup fonts
 WebFont.load({
   google: {
-    families: ['Roboto : 300,400,500', 'Montserrat: 300,400,500,600']
+    families: [
+      'Roboto : 300,400,500',
+      'Montserrat: 300,400,500,600',
+      'Roboto+Mono: 300,400,500,600'
+    ]
   }
 })
 

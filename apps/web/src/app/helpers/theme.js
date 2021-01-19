@@ -53,10 +53,12 @@ const theme = {
     failed20: '#FFDEDE',
     failed10: '#FFE8E8',
 
-    gray40: '#2E374E',
     gray50: '#9198A5',
+    gray40: '#2E374E',
     gray30: '#828795',
     gray20: '#E3E8F9',
+    gray10: '#72798f',
+    gray5: '#42495A',
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',
 
@@ -126,6 +128,7 @@ const theme = {
   fonts: {
     segoe: 'Segoe UI',
     robotoDefault: 'Roboto',
+    robotoMono: 'Roboto+Mono',
     robotoMontserrat: 'Montserrat',
     fallback: 'Helvetica Neue, Arial, sans-serif',
   },

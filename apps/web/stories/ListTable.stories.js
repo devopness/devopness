@@ -13,10 +13,13 @@ import empty_services from 'assets/images/services_module.svg'
 import empty_source_providers from 'assets/images/source_providers_module.svg'
 
 import ListTable from 'app/components/core/ListTable'
-import Button from '../src/components/Button'
+import Button, { ButtonType } from '../src/components/Button'
+
 import Container from '../src/components/Forms/Container'
 import FirstCell from 'app/components/core/ListTable/FirstCell'
 import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbox/tableCheckbox'
+
+import LoggerUtils from '../src/utils/LoggerUtils'
 import Tooltip from '../src/components/Tooltip'
 
 import { getColor } from 'app/helpers/theme'
@@ -336,7 +339,7 @@ export const MinimumTableDefault = () => {
   return (
     <Container>
       <ListTable
-        formsListTable
+        smallContainer
         columns={columns}
         data={minimumTableRows}
         color={text('Icon Color', '#786efd')}
@@ -366,7 +369,7 @@ export const MinimumTableLoading = () => {
   return (
     <Container>
       <ListTable
-        formsListTable
+        smallContainer
         loading={boolean('Loading', true)}
         columns={columns}
         data={minimumTableRows}
@@ -398,7 +401,7 @@ export const MinimumTableEmptyResults = () => {
   return (
     <Container>
       <ListTable
-        formsListTable
+        smallContainer
         columns={columns}
         data={[]}
         buttons
@@ -408,5 +411,83 @@ export const MinimumTableEmptyResults = () => {
         skeletonImage={emptyImage}
       />
     </Container>
+  )
+}
+
+export const TableWithSubComponents = () => {
+  const columns = [
+    {
+      accessor: 'name',
+      Header: 'Daemon',
+      Cell: (data) => {
+        const { rowType } = data.row.original
+
+        if ((rowType === 'subRow')) {
+          return <FirstCell icon='devices' value={data.value} color='#786efd' />
+        }
+        return <FirstCell icon='eye2Line' value={data.value} color='#537E8C' />
+      }
+    },
+    {
+      // Build our expander column
+      id: 'expander', // Make sure it has an ID
+      Header: '',
+      Cell: ({ row }) => {
+        const handleRowExpanded = row.getToggleRowExpandedProps().onClick
+        const rowIsExpandedIcon = row.isExpanded ? 'upArrow' : 'downArrow'
+        const { rowType } = row.original
+
+        if ((rowType === 'subRow')) {
+          return <Button
+            type='button'
+            typeSize='medium'
+            icon={rowIsExpandedIcon}
+            onClick={() => handleRowExpanded && handleRowExpanded()}
+            revertOrientation
+          >LOG</Button>
+        }
+        // Use the row.canExpand and row.getToggleRowExpandedProps prop getter
+        // to build the toggle for expanding a row
+        if (row.canExpand) {
+          return <Button
+            type='button'
+            typeSize='medium'
+            icon={rowIsExpandedIcon}
+            buttonType={ButtonType.OutlinedAuxiliary}
+            onClick={() => handleRowExpanded && handleRowExpanded()}
+            revertOrientation
+          >Applications</Button>
+        }
+      }
+    }
+  ]
+
+  const data = [
+    {
+      name: 'Cache cleaner',
+      rowType: 'row',
+      disabled: false,
+      subRows: [
+        { name: 'www.petshop.com', rowType: 'subRow', disabled: false, subRows: [] },
+        { name: 'www.bookstore.com', rowType: 'subRow', disabled: false, subRows: [] }
+      ],
+    },
+  ]
+
+  const renderRowSubComponentTableData = () => {
+    let output = `Install JS dependencies yarn\nRunning node v14.15.4 (npm v6.14.10)\nyarn install v1.22.5\n[1/4] Resolving packages...\n[2/4] Fetching packages...\ninfo fsevents@2.2.1: The platform "linux" is incompatible with this module.\ninfo "fsevents@2.2.1" is an optional dependency and failed compatibility check.\nExcluding it from installation.\ninfo fsevents@2.1.3: The platform "linux" is incompatible with this module.\ninfo "fsevents@2.1.3" is an optional dependency and failed compatibility check.\nExcluding it from installation.\ninfo fsevents@1.2.13: The platform "linux" is incompatible with this module.\ninfo "fsevents@1.2.13" is an optional dependency and failed compatibility check.\nExcluding it from installation.\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nDone in 123.96s.\nInstall JS dependencies npm ci\nInstall JS dependencies npm install\n\nFront-end JS`
+
+    return (<LoggerUtils text={output} />)
+  }
+
+  return (
+    <ListTable
+      columns={columns}
+      data={data}
+      color='#786efd'
+      hoverColor='#f8f9ff'
+      buttons
+      renderRowSubComponent={renderRowSubComponentTableData}
+    />
   )
 }

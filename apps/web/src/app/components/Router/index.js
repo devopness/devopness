@@ -230,7 +230,7 @@ const Router = () => {
                           <Deployments.Summary path='/' />
                         </DeploymentsWrapper>
                         <OpenedDeploymentWrapper path='/deployments/:deployId'>
-                          <Deployments.ProcessDeploy path='/' />
+                          <Deployments.ProgressViewer path='/' />
                         </OpenedDeploymentWrapper>
 
                         <BaseWrapper path='pipeline'>

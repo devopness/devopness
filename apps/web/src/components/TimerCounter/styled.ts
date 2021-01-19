@@ -11,6 +11,6 @@ export const Container = styled.div`
   height: 25px;
   padding: 0 10px;
   border-radius: 20px;
-  border: 1px solid ${getColor('gray')};
+  border: 1px solid ${getColor('gray30')};
   background: ${getColor('white')};
 `

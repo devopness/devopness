@@ -267,7 +267,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       data={tableData}
       color={(environment && !tableData.length) ? getColor('failed50') : '#786efd'}
       hoverColor='#f8f9ff'
-      formsListTable
+      smallContainer
       loading={loadingTable}
       emptyTableMessage={
         environment

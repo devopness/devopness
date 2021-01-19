@@ -274,26 +274,26 @@ const DeployStep = (props: DeployStepProps) => {
               By: {confirmInformation.responsibleByCommit}
             </CommitedAtDescription>
           </BranchInformation>
-            { isCommitHashesEquals(liveApplicationCommitHash, requestedCommitHash) &&
-              <BranchInformationAlert>
-                  <ContentIcon
-                    backgroundColor={getColor('transparent')}
-                    color={getColor('progress50')}
-                  >
-                    {iconLoader('warning', 13)}
-                  </ContentIcon>
-                  <CommitDescription>
-                    This commit is already included in your last successful deploy.
+          {isCommitHashesEquals(liveApplicationCommitHash, requestedCommitHash) &&
+            <BranchInformationAlert>
+              <ContentIcon
+                backgroundColor={getColor('transparent')}
+                color={getColor('progress50')}
+              >
+                {iconLoader('warning', 13)}
+              </ContentIcon>
+              <CommitDescription>
+                This commit is already included in your last successful deploy.
                   </CommitDescription>
-              </BranchInformationAlert>
-            }
+            </BranchInformationAlert>
+          }
         </ContentBranchInformation>
       </ContentInformation>
       <ListTable
         columns={columns}
         data={tableData}
         hoverColor='#f8f9ff'
-        formsListTable
+        smallContainer
         loading={loadingTable}
         emptyTableMessage='Loading servers of the application'
         skeletonImage={empty_servers}

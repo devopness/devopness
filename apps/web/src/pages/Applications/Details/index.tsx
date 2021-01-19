@@ -15,7 +15,7 @@ const ApplicationDetails = () => {
     resetOpenedApplication
   } = useApplications()
 
-  const hasSslCertificate: boolean = openedApplication.data?.ssl_certificates?.length != 0
+  const hasSslCertificate: boolean = openedApplication.data?.ssl_certificates?.length !== 0
 
   const formatDetailsToComponent = (application: SdkModels.Application) => {
     const { source_provider, environments } = application
@@ -41,8 +41,8 @@ const ApplicationDetails = () => {
       {
         category: 'Environment',
         items: [
-          { label: 'Environment', value: environmentData.name, type: DetailsItemTypes.Text },
-          { label: 'Type', value: environmentData.type, type: DetailsItemTypes.Text },
+          { label: 'Environment', value: environmentData?.name, type: DetailsItemTypes.Text },
+          { label: 'Type', value: environmentData?.type, type: DetailsItemTypes.Text },
         ]
       },
       {

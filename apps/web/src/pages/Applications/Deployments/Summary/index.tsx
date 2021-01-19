@@ -30,16 +30,16 @@ const Summary = () => {
   const {
     applicationDeployments,
     fetchDeploymentsByApplicationId,
-    resetApplicationDeploymentsData,
+    resetApplicationDeployments,
     resetApplicationDeploymentsDone
   } = useDeployments()
 
   const getStatusColor = (statusName: string) => {
     const statusList = [
-      { icon: 'checkCircle', status: 'completed', label: 'Success', color: 'success' },
+      { icon: 'checkCircle', status: 'completed', label: 'Success', color: 'success50' },
       { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
       { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
-      { icon: 'timeroff', status: 'in-progress', label: 'In progress', color: 'progress50' }
+      { icon: 'lens', status: 'in-progress', label: 'In progress', color: 'progress50' }
     ]
 
     const [statusObject] = statusList.filter(({ status }) => (status === statusName))
@@ -186,7 +186,7 @@ const Summary = () => {
     fetchDeploymentsByApplicationId()
 
     return () => {
-      resetApplicationDeploymentsData()
+      resetApplicationDeployments()
     }
   }, [])
 

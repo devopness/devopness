@@ -1247,7 +1247,7 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsApplications
-  }, [openedProject.data, openedApplication.data, openedVariable.data])
+  }, [openedProject.data, openedApplication.data, openedVariable.data, openedDeployment.data])
 
   const navigationOptionsServices: Route[] = useMemo((): Route[] => {
     let optionsServices: Route[] = []
