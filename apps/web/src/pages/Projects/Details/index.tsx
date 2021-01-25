@@ -1,10 +1,10 @@
 import React, { useCallback } from 'react'
 
-import { useProjects } from '../../../redux/projects'
+import { useProjects } from '../../../app/redux/projects'
 
-import Card from '../../../../components/Card'
-import iconLoader from '../../../../helpers/iconLoader'
-import { getColor } from '../../../helpers/theme'
+import Card from '../../../components/Card'
+import iconLoader from '../../../helpers/iconLoader'
+import { getColor } from '../../../app/helpers/theme'
 import {
   ComponentContainer,
   GridContainer,
