@@ -33,6 +33,10 @@ const theme = {
     running: '#f89532',
     success: '#00d756',
 
+    navigationActivePage: '#cac7fc',
+    navigationActiveSection: '#f6f8ff',
+    navigationHover: '#e6ecff',
+
     purple: '#786efd99',
 
     success50: '#0CD356',

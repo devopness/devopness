@@ -52,6 +52,8 @@ export type DropdownOption = {
   /**
    * Callback is triggered when the option is clicked.
    * */
+  active?: boolean;
+  activeColor?: string;
   onClick?: Function;
 }
 
@@ -185,6 +187,8 @@ const Dropdown = ({
                         return (
                           <MenuOption
                             key={`option${index}`}
+                            active={option.active}
+                            activeColor={option.activeColor}
                             brokenSequence={option?.brokenSequence}
                             onClick={() => {
                               handleOptionClicked && handleOptionClicked(option)

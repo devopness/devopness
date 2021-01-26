@@ -40,7 +40,7 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
 
   const IconArrowPositionMemoized = useMemo(() => {
     const icon: string = isOpenedDropdown ? 'upArrow' : 'downArrow'
-    return iconLoader(icon, 20)
+    return iconLoader(icon, 15)
   }, [isOpenedDropdown])
 
   const handleOptionClicked = useCallback((itemClicked: DropdownOption) => {
