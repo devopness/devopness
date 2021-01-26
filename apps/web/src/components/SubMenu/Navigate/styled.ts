@@ -13,6 +13,7 @@ interface StyledProps {
 
 const breakNavigate = css`
   &:after {
+    color: ${getColor('secondary')};
     grid-area: break;
     content: '/';
     font-size: 16px;
@@ -53,6 +54,16 @@ export const NavigateText = styled.span<StyledProps>`
 `
 
 export const NavigateIcon = styled.div`
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   grid-area: icon;
-  line-height: 0;
+  color: ${getColor('secondary')};
+  transition: all ease 0.3s;
+  &:hover{
+    background-color: ${getColor('gray20')}
+  }
 `

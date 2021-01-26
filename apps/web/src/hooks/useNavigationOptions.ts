@@ -255,54 +255,72 @@ const useNavigationOptions = (): Route[] => {
           brokenSequence: false,
           label: 'Environments',
           icon: { name: 'cubes', bgColor: getColor('environment') },
-          onClick: navigateTo(`${navigateBasePath}/environments/`)
+          onClick: navigateTo(`${navigateBasePath}/environments/`),
+          active: (window.location.pathname.includes('environments/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'Servers',
           icon: { name: 'server', bgColor: getColor('server') },
-          onClick: navigateTo(`${navigateBasePath}/servers/`)
+          onClick: navigateTo(`${navigateBasePath}/servers/`),
+          active: (window.location.pathname.includes('servers/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'Applications',
           icon: { name: 'devices', bgColor: getColor('applications') },
-          onClick: navigateTo(`${navigateBasePath}/applications/`)
+          onClick: navigateTo(`${navigateBasePath}/applications/`),
+          active: (window.location.pathname.includes('applications/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'Services',
           icon: { name: 'fillGearFill', bgColor: getColor('service') },
-          onClick: navigateTo(`${navigateBasePath}/services/`)
+          onClick: navigateTo(`${navigateBasePath}/services/`),
+          active: (window.location.pathname.includes('services/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'SSH Keys',
           icon: { name: 'key', bgColor: getColor('sshKey') },
-          onClick: navigateTo(`${navigateBasePath}/ssh-keys/`)
+          onClick: navigateTo(`${navigateBasePath}/ssh-keys/`),
+          active: (window.location.pathname.includes('ssh-keys/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'Cron jobs',
           icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
-          onClick: navigateTo(`${navigateBasePath}/cronjobs/`)
+          onClick: navigateTo(`${navigateBasePath}/cronjobs/`),
+          active: (window.location.pathname.includes('cronjobs/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'Daemons',
           icon: { name: 'eye2Line', bgColor: getColor('daemon') },
-          onClick: navigateTo(`${navigateBasePath}/daemons/`)
+          onClick: navigateTo(`${navigateBasePath}/daemons/`),
+          active: (window.location.pathname.includes('daemons/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: false,
           label: 'Network rules',
           icon: { name: 'security', bgColor: getColor('network') },
-          onClick: navigateTo(`${navigateBasePath}/network/`)
+          onClick: navigateTo(`${navigateBasePath}/network/`),
+          active: (window.location.pathname.includes('network/')),
+          activeColor: getColor('navigationActiveSection')
         },
         {
           brokenSequence: true,
           label: 'Overview',
-          onClick: navigateTo(`${navigateBasePath}/`)
+          onClick: navigateTo(`${navigateBasePath}/`),
+          active: (window.location.pathname === `${navigateBasePath}/`),
+          activeColor: getColor('navigationActivePage'),
         }
       ]
     }
@@ -326,7 +344,7 @@ const useNavigationOptions = (): Route[] => {
           subcrumbs: [{
             label: 'All projects',
             list: [
-              { label: 'All projects', onClick: navigateTo(`${navigateBasePath}/`) },
+              { label: 'All projects', onClick: navigateTo(`${navigateBasePath}/`), active: true, activeColor: getColor('navigationActivePage') },
               { label: 'Add project', onClick: navigateTo(`${navigateBasePath}/add/`) }
             ]
           }],
@@ -549,7 +567,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All environments',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add environment',
@@ -700,7 +720,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All servers',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add server',
@@ -768,11 +790,11 @@ const useNavigationOptions = (): Route[] => {
       if (openedApplication.data !== null) {
         const application: SdkModels.Application = openedApplication.data
         const applicationActionOptions = [
-          { label: 'Deploy', onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`) },
-          { label: 'Deployments', onClick: navigateTo(`${navigateBasePath}/${application.id}/deployments/`) },
-          { label: 'SSL', onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`) },
-          { label: 'Pipeline', onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`) },
-          { label: 'Variables', onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`) },
+          { label: 'Deploy', onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`), active: window.location.pathname.includes('/deploy/'), activeColor: getColor('navigationActivePage') },
+          { label: 'Deployments', onClick: navigateTo(`${navigateBasePath}/${application.id}/deployments/`), active: window.location.pathname.includes('deployments'), activeColor: getColor('navigationActivePage') },
+          { label: 'SSL', onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`), active: window.location.pathname.includes('ssl'), activeColor: getColor('navigationActivePage') },
+          { label: 'Pipeline', onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`), active: window.location.pathname.includes('pipeline'), activeColor: getColor('navigationActivePage') },
+          { label: 'Variables', onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`), active: window.location.pathname.includes('variables'), activeColor: getColor('navigationActivePage') },
         ]
 
         if (openedVariable.data !== null) {
@@ -790,7 +812,9 @@ const useNavigationOptions = (): Route[] => {
                     list: [
                       {
                         label: 'All applications',
-                        onClick: navigateTo(`${navigateBasePath}/`)
+                        onClick: navigateTo(`${navigateBasePath}/`),
+                        active: (window.location.pathname === `${navigateBasePath}/applications/`),
+                        activeColor: getColor('navigationActivePage')
                       },
                       {
                         label: 'Add application',
@@ -1211,7 +1235,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All applications',
-                    onClick: navigateTo(`/projects/${project.id}/applications/`)
+                    onClick: navigateTo(`/projects/${project.id}/applications/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add application',
@@ -1382,7 +1408,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All services',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add service',
@@ -1505,7 +1533,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All SSH Keys',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add SSH Key',
@@ -1663,7 +1693,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All cron jobs',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add cron job',
@@ -1821,7 +1853,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All daemons',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add daemon',
@@ -1944,7 +1978,9 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All network rules',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
+                    active: true,
+                    activeColor: getColor('navigationActivePage')
                   },
                   {
                     label: 'Add network rule',

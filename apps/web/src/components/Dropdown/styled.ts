@@ -5,11 +5,19 @@ import { getColor, getFont } from '../../app/helpers/theme'
 interface StyledProps {
   brokenSequence?: boolean;
   bgColor?: string;
+  active?: boolean;
+  activeColor?: string;
 }
 
 const borderBottom = css`
   border-top: 1px solid ${getColor('stroke')};
 `
+
+const setBackgroundActive = (color: string | undefined) => {
+  return css`
+  background-color: ${color};
+  `
+}
 
 const colorIcon = css`
   > svg {
@@ -37,14 +45,16 @@ export const MenuOption = styled.div<StyledProps>`
   height: 42px;
   padding: 0 15px;
   ${props => props?.brokenSequence && borderBottom}
+  ${props => props?.active && setBackgroundActive(props.activeColor)}
 
   &:last-child{
     border-bottom: none;
     border-radius: 0px 0px 8px 8px ;
   }
   &:hover{
-    background-color: ${getColor('background')}
+    background-color: ${getColor('navigationHover')}
   }
+
 `
 
 export const Text = styled.span<StyledProps>`
