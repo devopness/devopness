@@ -7,6 +7,7 @@ import { InitialStateServices } from './services/reducer'
 import { InitialStateNetwork } from './network/reducer'
 import { InitialStateProviders } from './source-providers/reducer'
 import { InitialStateVariables } from './variables/reducer'
+import { InitialStateLog } from './log/reducer'
 import { SdkError } from '@devopness/sdk-js/dist/common/Exceptions'
 
 const { ArgumentNullException, ErrorResponseData, NetworkError, ApiError } = SdkExceptions
@@ -47,4 +48,5 @@ export interface InitialStateRoot {
   ssl: any;
   pipelines: any;
   services: InitialStateServices;
+  log: InitialStateLog;
 }

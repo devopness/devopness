@@ -36,8 +36,13 @@ import {
   Grid,
 } from './styled'
 
+interface Application extends SdkModels.Application {
+  last_deployments?: {
+    live: SdkModels.Deployment
+  }
+}
 interface DeployStepProps {
-  openedApplication: SdkModels.Application;
+  openedApplication: Application;
 }
 
 interface ConfirmInformations {
@@ -161,7 +166,7 @@ const DeployStep = (props: DeployStepProps) => {
             isChecked={allChecked}
             size='medium'
             error={null}
-            disabled={true}
+            disabled
           />
         </Grid>
       ),
@@ -177,7 +182,7 @@ const DeployStep = (props: DeployStepProps) => {
               isChecked={allChecked || applicationLinkedServers?.includes(server.id)}
               size='medium'
               error={null}
-              disabled={true}
+              disabled
             />
           </Grid>
         )
@@ -217,8 +222,7 @@ const DeployStep = (props: DeployStepProps) => {
               {' '}
               {
                 confirmInformation.applicationWeb
-                  ?
-                  <Link href={`http://${confirmInformation.applicationDomainName}`} target="_blank">
+                  ? <Link href={`http://${confirmInformation.applicationDomainName}`} target='_blank' rel="noreferrer noopener">
                     {confirmInformation.applicationName}
                   </Link>
                   : confirmInformation.applicationName
@@ -254,7 +258,8 @@ const DeployStep = (props: DeployStepProps) => {
             <CommitDescription>
               Commit: <Link
                 href={`${confirmInformation.commitUrl}`}
-                target="_blank"
+                target='_blank'
+                rel="noreferrer noopener"
               >
                 ({confirmInformation.commitHash})
               </Link>
@@ -284,7 +289,7 @@ const DeployStep = (props: DeployStepProps) => {
               </ContentIcon>
               <CommitDescription>
                 This commit is already included in your last successful deploy.
-                  </CommitDescription>
+              </CommitDescription>
             </BranchInformationAlert>
           }
         </ContentBranchInformation>

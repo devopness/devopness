@@ -1370,7 +1370,7 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/services/[0-9]+/actions/$',
+            regex: '/projects/[0-9]+/services/[0-9]+/actions/[0-9]+/$',
             meta: {
               breadcrumbs: breadcrumbServices,
               subcrumbs: [

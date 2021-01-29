@@ -122,9 +122,9 @@ const ListTable = ({
   }, [data])
 
   useEffect(() => {
-    // After the table has updated, always remove the flag
+    // After the table is created, always remove the flag
     skipPageResetRef.current = false
-  })
+  }, [])
 
   return (
     <TableWrapper smallContainer >

@@ -16,8 +16,13 @@ import { Text, Label, SelectCustom, Illustration } from '../../../../components/
 
 import { Img } from './styled'
 
+interface Application extends SdkModels.Application {
+  last_deployments?: {
+    live: SdkModels.Deployment
+  }
+}
 interface BranchStepProps {
-  openedApplication: SdkModels.Application;
+  openedApplication: Application;
 }
 
 interface OptionsProps {

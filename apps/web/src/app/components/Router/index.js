@@ -13,6 +13,7 @@ import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
+import OpenedServiceWrapper from './wrappers/OpenedServiceWrapper'
 import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
 import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
 import PublicWrapper from '../../../router/wrappers/PublicWrapper'
@@ -43,6 +44,7 @@ import Variables from '../../../pages/Applications/Variables'
 import SSL from '../../../pages/Applications/SSL'
 import Pipeline from '../../../pages/Applications/Pipeline'
 import Services from '../../../pages/Services'
+import ProgressViewerUtils from '../../../utils/ProgressViewerUtils'
 
 // INFO Template
 import PrivatePage from './templates/PrivatePage'
@@ -263,7 +265,7 @@ const Router = () => {
                       <BaseWrapper path=':serviceId'>
                         <Page404 default />
                         <OpenedProjectWrapper path='/' components={Services.Details} />
-                        <OpenedProjectWrapper path='/actions/' components={Services.ProgressViewer} />
+                        <OpenedServiceWrapper path='/actions/:actionId/' components={ProgressViewerUtils} />
                       </BaseWrapper>
 
                     </BaseWrapper>
