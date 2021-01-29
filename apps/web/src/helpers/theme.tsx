@@ -15,7 +15,7 @@ export const breakpoints = {
 export const isMobile = () =>
   window.innerWidth < breakpoints.medium
 
-export const mediaQueryUpTo = (breakpoint, styles) =>
+export const mediaQueryUpTo = (breakpoint: string, styles: string) =>
   css`
     @media (max-width: ${get(breakpoints, breakpoint, 'small')}px) {
       ${styles}
@@ -138,7 +138,7 @@ const theme = {
   },
 }
 
-export const getCounterColor = (index) => {
+export const getCounterColor = (index: number) => {
   const colors = theme.colors.counterColors
   return index + 1 <= colors.length
     ? colors[index]
@@ -148,7 +148,7 @@ export const getCounterColor = (index) => {
 export const getPropsColor = (defaultColor = 'primary') =>
   ({ color = defaultColor }) => getColor(color)
 
-export const getMiniCardBackground = (index) => {
+export const getMiniCardBackground = (index: number) => {
   const bgColors = theme.miniCardBg
   return index + 1 <= bgColors.length
     ? bgColors[index]
@@ -161,18 +161,18 @@ export const getPropsBackground = (defaultColor = 'background') =>
 export const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
 
-export const getColor = color =>
-  get(theme, `colors.${color}`, theme.primary)
+export const getColor = (color: string) =>
+  get(theme, `colors.${color}`, theme.colors.primary)
 
-export const getBgColor = color =>
-  get(theme, `colors.${color}`, theme.background)
+export const getBgColor = (color: string) =>
+  get(theme, `colors.${color}`, theme.colors.background)
 
 // Opacity: float (0-1)
-export const getOpacity = (color, opacity) =>
-  `${color}${parseInt(opacity * 255).toString(16)}`
+export const getOpacity = (color: string, opacity: number) =>
+  `${color}${(opacity * 255).toString(16)}`
 
 // Filter props used only on styles
-export const propsFilter = (Component, propsList = []) =>
-  props => <Component {...omit(props, propsList)} />
+export const propsFilter = (Component: typeof React.Component, propsList = []) =>
+  (props: any) => <Component {...omit(props, propsList)} />
 
 export default theme

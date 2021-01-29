@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import { getColor, getFont, getOpacity } from 'app/helpers/theme'
+import { getColor, getFont, getOpacity } from 'src/helpers/theme'
 
 const borderStyles = css`
   border-top: 1px solid ${props => getColor(props.highlight ? 'primary' : 'stroke')};
@@ -56,9 +56,9 @@ export const TableHeaderCell = styled.td`
     ? getColor(headerColor)
     : getColor('stroke')};
     border-radius: 0px 10px 0px  0px;
-  } 
-  
-  &&& {  
+  }
+
+  &&& {
     height: 63px;
     max-height: 63px;
     box-sizing:border-box;

@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 const pseudoBorderStyled = (hoverColor) => {
   const pseudoBorder = css`

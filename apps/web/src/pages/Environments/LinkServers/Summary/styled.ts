@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import { BubbleLoader } from 'react-css-loaders'
 
-import { getColor } from '../../../../app/helpers/theme'
+import { getColor } from '../../../../helpers/theme'
 
 interface GridProps {
   header?: boolean;

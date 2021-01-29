@@ -15,7 +15,7 @@ import {
 } from './styled'
 
 import Tooltip from '../../components/Tooltip'
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 import iconLoader from '../../helpers/iconLoader'
 
 interface IconData {

@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getPropsColor, getPropsBackground, getFont, getColor } from 'app/helpers/theme'
+import { getPropsColor, getPropsBackground, getFont, getColor } from 'src/helpers/theme'
 
 export const Container = styled.div`
   display: flex;

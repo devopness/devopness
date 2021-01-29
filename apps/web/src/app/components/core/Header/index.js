@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import Component from './component'
 
-import { getFont, getColor } from 'app/helpers/theme'
+import { getFont, getColor } from 'src/helpers/theme'
 
 const Header = styled(Component)`
   /* Adapt the colors based on primary prop */

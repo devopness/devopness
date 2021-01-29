@@ -2,7 +2,7 @@ import Highlight from 'react-highlight'
 import styled from 'styled-components'
 import 'highlight.js/styles/github.css'
 
-import { mediaQueryUpTo } from 'app/helpers/theme'
+import { mediaQueryUpTo } from 'src/helpers/theme'
 
 import CoreButton from 'app/components/core/Button'
 

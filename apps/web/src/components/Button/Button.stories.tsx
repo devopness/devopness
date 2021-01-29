@@ -5,7 +5,7 @@ import { withKnobs, boolean, text, radios } from '@storybook/addon-knobs'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 import Button, { ButtonType } from '.'
 
 export default {
@@ -230,7 +230,7 @@ export const Icon = () => {
       <Grid item xs={6}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            revertOrientation={revertOrientation ? true : false}
+            revertOrientation={!!revertOrientation}
             disabled={isDisabled}
             onClick={action('clicked')}
             icon='leftArrow'
@@ -240,7 +240,7 @@ export const Icon = () => {
         </Grid>
         <Grid container justify='center' className={classes.root}>
           <Button
-            revertOrientation={revertOrientation ? true : false}
+            revertOrientation={!!revertOrientation}
             typeSize='medium'
             disabled={isDisabled}
             onClick={action('clicked')}

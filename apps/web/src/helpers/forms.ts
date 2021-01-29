@@ -1,26 +1,31 @@
 import pick from 'lodash/pick'
-
 export const REQUIRED = 'Field is required!'
 export const EMAIL = 'Field must be a valid email!'
 export const PASSWORD = 'Password should have at least 6 characters!'
 export const AT_LEAST_100 = 'SSH keys must be at least 100 chars longer!'
 
+interface ErrorData{
+  errors: [];
+  message: string;
+  status: string;
+}
+
 export const propsToValues = {
-  fromInitialState: (initialState) =>
-    (props) => pick(
+  fromInitialState: (initialState: any) =>
+    (props: any) => pick(
       Object.assign({}, initialState, props),
       Object.keys(initialState)
     )
 }
 
-export const isSubmitDisabled = form => (
+export const isSubmitDisabled = (form: any) => (
   form.errors && form.touched &&
   Object.keys(form.errors).length &&
   Object.keys(form.touched).length &&
   !form.isValid
 )
 
-export const parseFetchErrors = error => {
+export const parseFetchErrors = (error: ErrorData) => {
   const { errors, message } = error
   const parsedErrors = errors ? Object.entries(errors).map(([key, value]) => value[0]) : []
   const parsedMessage = message
@@ -33,7 +38,7 @@ export const parseFetchErrors = error => {
   return errorMessages
 }
 
-export const hasError = ({ touched, errors }, name) => (
+export const hasError = (touched: [], errors: [], name: number) => (
   Boolean(touched[name] && errors[name])
 )
 
@@ -41,10 +46,10 @@ export const defaultErrorMessages = {
   required: 'This field is required!',
 }
 
-export const getResponse4xxErrorMessage = (dataError) => {
+export const getResponse4xxErrorMessage = (error: Record<string, any> | undefined) => {
   const regexForCode4xx = /^[4][0-9]{2}$/
-  if (regexForCode4xx.test(dataError?.status)) {
-    return dataError?.message
+  if (regexForCode4xx.test(error?.status)) {
+    return error?.message
   }
 
   return null

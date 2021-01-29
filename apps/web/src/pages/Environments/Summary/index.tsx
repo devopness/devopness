@@ -10,7 +10,7 @@ import Tooltip from '../../../components/Tooltip'
 
 import { useEnvironments } from '../../../redux/environments'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import {
   ActionsContainer,

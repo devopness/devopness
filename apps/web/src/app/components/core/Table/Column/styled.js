@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { getColor, getFont } from 'app/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 export const MAX_COLUMNS = 12
 
@@ -16,7 +16,7 @@ export const TableCell = styled.td`
     font-size: 13px;
     font-family:${getFont('robotoDefault')}
   }
-  
+
   &:first-child{
     border-left: 1px solid ${getColor('stroke')};
   }

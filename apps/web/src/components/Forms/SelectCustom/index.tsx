@@ -2,11 +2,11 @@ import React, { useCallback } from 'react'
 import { components, createFilter } from 'react-select'
 
 import iconLoader from '../../../helpers/iconLoader'
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-import { getResponse4xxErrorMessage } from '../../../app/helpers/forms'
+import { getResponse4xxErrorMessage } from '../../../helpers/forms'
 
 import { BiGitBranch } from 'react-icons/bi'
 import { GoGitCommit } from 'react-icons/go'
@@ -50,7 +50,6 @@ interface SelectProps {
 }
 
 const SelectCustom = (props: SelectProps) => {
-
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -128,7 +127,7 @@ const SelectCustom = (props: SelectProps) => {
     const noMatching = () => {
       if (inputValue) {
         return (
-        <NoOption>No match itens for "{inputValue}"</NoOption>
+          <NoOption>No match itens for "{inputValue}"</NoOption>
         )
       }
     }
@@ -151,11 +150,11 @@ const SelectCustom = (props: SelectProps) => {
     return (
       <components.Option {...props}>
         <OptionValue>
-          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
           <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
         </OptionValue>
         <OptionValue>
-          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
           <OptionLabel>{props.data.commit}</OptionLabel>
         </OptionValue>
       </components.Option>
@@ -166,11 +165,11 @@ const SelectCustom = (props: SelectProps) => {
     return (
       <OptionSelected>
         <OptionValue>
-          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
           <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
         </OptionValue>
         <OptionValue>
-          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{minWidth:'13px'}}/>}
+          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
           <OptionLabel>{props.data.commit}</OptionLabel>
         </OptionValue>
       </OptionSelected>

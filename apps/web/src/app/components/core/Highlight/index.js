@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { getPropsColor } from 'app/helpers/theme'
+import { getPropsColor } from 'src/helpers/theme'
 
 const Highlight = styled.span`
   /* Adapt the colors based on primary prop */

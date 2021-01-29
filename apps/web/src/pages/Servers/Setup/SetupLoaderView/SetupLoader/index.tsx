@@ -8,7 +8,7 @@ import LaunchGif from 'assets/images/launch.gif'
 import { useActions } from '../../../../../app/redux/actions'
 import { useServers } from '../../../../../redux/servers'
 
-import { getColor } from '../../../../../app/helpers/theme'
+import { getColor } from '../../../../../helpers/theme'
 
 import {
   ContentFlex,
@@ -93,7 +93,7 @@ const SetupLoader = ({
               onClick={onCompletedStepsClick}
             >
               Completed
-          </Button>
+            </Button>
           </ContentButton>
           : <ContentTextDescription>
             {message && <TextDescription>{message}</TextDescription>}

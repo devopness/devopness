@@ -3,7 +3,7 @@ import { makeStyles, withStyles } from '@material-ui/core/styles'
 import StepperCore from '@material-ui/core/Stepper'
 import StepLabelCore from '@material-ui/core/StepLabel'
 
-import { getColor, getPropsColor } from '../../../app/helpers/theme'
+import { getColor, getPropsColor } from '../../../helpers/theme'
 
 interface PropsStyled {
   key?: string;

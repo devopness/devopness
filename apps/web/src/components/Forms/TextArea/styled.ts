@@ -3,8 +3,8 @@ import styled, { css } from 'styled-components'
 import {
   getColor,
   getFont,
-} from '../../../app/helpers/theme'
-import { removeBlueMark } from '../../../app/helpers/styles'
+} from '../../../helpers/theme'
+import { removeBlueMark } from '../../../helpers/styles'
 
 import expandArea from '../../../assets/images/expand_area.svg'
 

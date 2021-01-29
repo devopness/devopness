@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getPropsBackground, getPropsColor, getColor } from 'app/helpers/theme'
+import { getPropsBackground, getPropsColor, getColor } from 'src/helpers/theme'
 
 import BaseButton from './BaseButton'
 

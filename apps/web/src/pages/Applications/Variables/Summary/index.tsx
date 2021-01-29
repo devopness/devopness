@@ -12,7 +12,7 @@ import DeleteDialog from '../../../../app/components/core/DeleteDialog'
 import Button, { ButtonType } from '../../../../components/Button'
 import CopyToClipboard from '../../../../components/CopyToClipboard'
 
-import { getColor } from '../../../../app/helpers/theme'
+import { getColor } from '../../../../helpers/theme'
 
 import empty_applications from 'assets/images/applications_module.svg'
 

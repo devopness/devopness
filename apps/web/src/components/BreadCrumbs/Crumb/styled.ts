@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
-import { getColor, getFont } from '../../../app/helpers/theme'
-import currentRoute from '../../../app/helpers/currentRoute'
+import { getColor, getFont } from '../../../helpers/theme'
+import currentRoute from '../../../helpers/currentRoute'
 
 interface StyledProps {
   zIndex: number;

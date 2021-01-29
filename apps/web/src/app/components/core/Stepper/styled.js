@@ -1,6 +1,6 @@
 
 import styled from 'styled-components'
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 const ColorSwitch = (props, isBorder) => (
   // TODO Desgin got a border in different collor, idkw one is it.

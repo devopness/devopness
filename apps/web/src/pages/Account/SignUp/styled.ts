@@ -6,7 +6,7 @@ import {
   getColor,
   getPropsBackground,
   getPropsColor,
-} from '../../../app/helpers/theme'
+} from '../../../helpers/theme'
 
 export const MainContainer = styled.div`
   overflow: hidden;

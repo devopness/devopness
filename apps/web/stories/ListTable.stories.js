@@ -22,7 +22,7 @@ import { CheckboxRow, CheckboxFather } from 'app/components/core/MaterialCheckbo
 import LoggerUtils from '../src/utils/LoggerUtils'
 import Tooltip from '../src/components/Tooltip'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 export default {
   title: 'List Table',

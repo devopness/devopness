@@ -5,8 +5,8 @@ import {
   getColor,
   getFont,
   getPropsColor
-} from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+} from 'src/helpers/theme'
+import { removeBlueMark } from 'src/helpers/styles'
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};

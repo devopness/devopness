@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import CheckboxBase from '@material-ui/core/Checkbox'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 const useStyles = styles => makeStyles({
   root: {

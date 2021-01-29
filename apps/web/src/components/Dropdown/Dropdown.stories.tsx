@@ -8,7 +8,7 @@ import ListTable from '../../app/components/core/ListTable'
 import Dropdown, { Variation, DropdownOption } from '.'
 
 import { Grid, Wrapper } from './styled'
-import { getMiniCardBackground } from '../../app/helpers/theme'
+import { getMiniCardBackground } from '../../helpers/theme'
 import { ButtonType } from '../Button'
 
 const options: DropdownOption[] = [
@@ -122,8 +122,8 @@ export const DropdownInTable = () => {
   return (<ListTable data={rows} columns={columns} color='#786efd' hoverColor='#f8f9ff' />)
 }
 
-storiesOf("Dropdown", module)
+storiesOf('Dropdown', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
-  .add("DropdownGroup", () => <DropdownGroup />)
-  .add("Dropdown Table", () => <DropdownInTable />)
+  .add('Default', () => <Default />)
+  .add('DropdownGroup', () => <DropdownGroup />)
+  .add('Dropdown Table', () => <DropdownInTable />)

@@ -1,4 +1,4 @@
-const preloadVideo = video =>
+const preloadVideo = (video: string) =>
   fetch(video, { mode: 'no-cors' })
 
 export const preloadVideos = () => {

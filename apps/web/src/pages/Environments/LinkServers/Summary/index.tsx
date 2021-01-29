@@ -10,7 +10,7 @@ import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
 import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
 import Tooltip from '../../../../components/Tooltip'
 
-import { getColor } from '../../../../app/helpers/theme'
+import { getColor } from '../../../../helpers/theme'
 
 import { useEnvironments } from '../../../../redux/environments'
 import { useProjects } from '../../../../app/redux/projects'

@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
 import Popover, { PopoverOrigin } from '@material-ui/core/Popover'
-import { getMiniCardBackground } from '../../app/helpers/theme'
+import { getMiniCardBackground } from '../../helpers/theme'
 
 import PopupState, {
   bindTrigger,

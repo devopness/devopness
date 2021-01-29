@@ -6,7 +6,7 @@ import empty_servers from 'assets/images/servers_module.svg'
 import { useProjects } from 'app/redux/projects'
 import { useServers } from '../../../redux/servers'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 import ListTable from 'app/components/core/ListTable'
 import FirstCell from 'app/components/core/ListTable/FirstCell'

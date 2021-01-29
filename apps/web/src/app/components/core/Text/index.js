@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getPropsColor, getFont } from 'app/helpers/theme'
+import { getPropsColor, getFont } from 'src/helpers/theme'
 
 import Component from './component'
 

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 
 import { CellWrapper, CellIcon, CellValue } from './styled'
 import iconLoader from '../../../../helpers/iconLoader'
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 const FirstCell = ({ icon, value, color }) => (
   <CellWrapper>

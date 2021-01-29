@@ -13,7 +13,7 @@ import TimerCounter from '../../../../components/TimerCounter'
 import { useDeployments } from '../../../../app/redux/deployments'
 
 import iconLoader from '../../../../helpers/iconLoader'
-import { getColor } from '../../../../app/helpers/theme'
+import { getColor } from '../../../../helpers/theme'
 
 import {
   ActionsContainer,

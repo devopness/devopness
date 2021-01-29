@@ -6,7 +6,7 @@ import BaseCircleLoader from './CircleLoader'
 
 import BaseCircleBubble from './CircleBubble'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 export const PageContainer = styled.div`
   position: fixed;

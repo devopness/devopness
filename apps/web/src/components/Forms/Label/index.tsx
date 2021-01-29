@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 
 import Tooltip from '../../../components/Tooltip'
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import {
   LabelElement,

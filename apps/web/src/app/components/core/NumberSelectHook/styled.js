@@ -4,10 +4,10 @@ import {
   getColor,
   getPropsBackground,
   getFont,
-} from 'app/helpers/theme'
+} from 'src/helpers/theme'
 
 export const Container = styled.div`
-  
+
   input[type=number]::-webkit-inner-spin-button{
     background-color:red;
     height:20px;
@@ -20,9 +20,9 @@ export const Container = styled.div`
   input[type=number]::-webkit-outer-spin-button
   {
     opacity:1;
-    
+
   }
-  
+
   input[type=number]
   {
   }
@@ -56,7 +56,7 @@ export const Container = styled.div`
     &::placeholder {
       color: ${({ hasError }) => getColor(!hasError ? 'secondaryVariant' : 'white')};
     }
-    
+
     &&& {
       color: ${getColor('secondary')};
     }

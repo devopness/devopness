@@ -10,7 +10,7 @@ import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
 
 import iconLoader from '../../../../helpers/iconLoader'
-import { getColor } from '../../../../app/helpers/theme'
+import { getColor } from '../../../../helpers/theme'
 
 import { Text } from '../../../../components/Forms'
 
@@ -222,7 +222,7 @@ const DeployStep = (props: DeployStepProps) => {
               {' '}
               {
                 confirmInformation.applicationWeb
-                  ? <Link href={`http://${confirmInformation.applicationDomainName}`} target='_blank' rel="noreferrer noopener">
+                  ? <Link href={`http://${confirmInformation.applicationDomainName}`} target='_blank'>
                     {confirmInformation.applicationName}
                   </Link>
                   : confirmInformation.applicationName
@@ -259,7 +259,6 @@ const DeployStep = (props: DeployStepProps) => {
               Commit: <Link
                 href={`${confirmInformation.commitUrl}`}
                 target='_blank'
-                rel="noreferrer noopener"
               >
                 ({confirmInformation.commitHash})
               </Link>

@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 import { BsQuestionCircleFill } from 'react-icons/bs'
 
-import { getColor, getFont } from '../../../app/helpers/theme'
+import { getColor, getFont } from '../../../helpers/theme'
 
 export const LabelElement = styled.label`
   color: ${getColor('secondary')};

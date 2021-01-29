@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import { BubbleLoader } from 'react-css-loaders'
 
 import CoreButton from '../../../app/components/core/Button'
-import { getColor, getBgColor } from '../../../app/helpers/theme'
+import { getColor, getBgColor } from '../../../helpers/theme'
 
 export const Button = styled(CoreButton)`
   ${(props) => props.createLoading && `

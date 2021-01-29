@@ -13,7 +13,7 @@ import 'normalize.css'
 
 import { generateStore } from './redux/store'
 
-import theme from './app/helpers/theme'
+import theme from './helpers/theme'
 
 import Router from './app/components/Router'
 

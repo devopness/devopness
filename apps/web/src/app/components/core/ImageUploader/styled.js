@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import CoreButton from 'app/components/core/Button'
 import CoreText from 'app/components/core/Text'
 
-import { mediaQueryUpTo } from 'app/helpers/theme'
+import { mediaQueryUpTo } from 'src/helpers/theme'
 
 export const Image = styled.img`
   max-height: 157px;

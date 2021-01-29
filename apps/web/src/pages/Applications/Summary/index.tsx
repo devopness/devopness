@@ -13,7 +13,7 @@ import ListTable from '../../../app/components/core/ListTable'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import {
   ActionsContainer,

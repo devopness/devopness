@@ -1,12 +1,12 @@
 import React from 'react'
 
-import { storiesOf } from "@storybook/react";
+import { storiesOf } from '@storybook/react'
 import { action } from '@storybook/addon-actions'
 import { withKnobs, boolean, text, radios } from '@storybook/addon-knobs'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 import Button from '.'
 
 const useStyles = makeStyles((theme) => ({
@@ -175,10 +175,10 @@ export const Confirm = () => {
   )
 }
 
-storiesOf("Forms/Button", module)
+storiesOf('Forms/Button', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
-  .add("Back", () => <Back />)
-  .add("Cancel", () => <Cancel />)
-  .add("Next", () => <Next />)
-  .add("Confirm", () => <Confirm />)
+  .add('Default', () => <Default />)
+  .add('Back', () => <Back />)
+  .add('Cancel', () => <Cancel />)
+  .add('Next', () => <Next />)
+  .add('Confirm', () => <Confirm />)

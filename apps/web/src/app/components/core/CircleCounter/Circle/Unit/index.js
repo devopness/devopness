@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 import { CentralizedSvg } from './styled'
 
 // INFO this component create a semi circle in svg with size equal as % of the entire circle.

@@ -2,11 +2,11 @@ import React, { useCallback } from 'react'
 import { components } from 'react-select'
 
 import iconLoader from '../../../helpers/iconLoader'
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-import { getResponse4xxErrorMessage } from '../../../app/helpers/forms'
+import { getResponse4xxErrorMessage } from '../../../helpers/forms'
 
 import {
   ReactSelect,

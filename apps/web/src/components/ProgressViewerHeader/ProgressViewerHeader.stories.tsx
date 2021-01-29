@@ -4,7 +4,7 @@ import moment from 'moment'
 import { storiesOf } from '@storybook/react'
 import { boolean, select, text, withKnobs, date, number } from '@storybook/addon-knobs'
 
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 import ProgressViewerHeader from '.'
 
 interface IconOption {
