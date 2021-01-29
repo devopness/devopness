@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import currentRoute from '../../app/helpers/currentRoute'
+import currentRoute from '../../helpers/currentRoute'
 
 interface StyledProps {
   primaryColor?: string;

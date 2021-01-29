@@ -15,7 +15,7 @@ import {
   Label
 } from '../../components/Forms'
 
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 
 import { Grid, ErrorMessage } from './styled'
 

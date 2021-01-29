@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import CoreText from '../../../app/components/core/Text'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 export const ActionsContainer = styled.div`
   display: flex;
@@ -32,4 +32,4 @@ export const ButtonLink = styled.button`
   padding: 0;
   cursor: pointer;
   text-overflow: ellipsis;
-`;
+`

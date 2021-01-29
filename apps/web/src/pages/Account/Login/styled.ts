@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import { Link as LinkReachRouter } from '@reach/router'
 
-import { getFont, getColor, mediaQueryUpTo } from '../../../app/helpers/theme'
+import { getFont, getColor } from '../../../helpers/theme'
 
 export const MainContainer = styled.div`
   overflow: hidden;

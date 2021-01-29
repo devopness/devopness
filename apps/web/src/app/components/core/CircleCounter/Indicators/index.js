@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-import { getCounterColor } from 'app/helpers/theme'
+import { getCounterColor } from 'src/helpers/theme'
 
 import {
   IndicatorsContainer,

@@ -1,7 +1,7 @@
 import styled, { keyframes, css } from 'styled-components'
 
-import { getColor } from '../../../app/helpers/theme'
-import currentRoute from '../../../app/helpers/currentRoute'
+import { getColor } from '../../../helpers/theme'
+import currentRoute from '../../../helpers/currentRoute'
 
 import { ImageThemes } from '.'
 
@@ -132,7 +132,7 @@ const handleAnimationFadeInLeft = (themeValue: string = 'purple') => {
       background-repeat: no-repeat;
       width: 130px;
     }
-  }`;
+  }`
 }
 
 const handleAnimationFadeInRigth = (themeValue: string) => {
@@ -163,7 +163,7 @@ const handleAnimationFadeInRigth = (themeValue: string) => {
       background-repeat: no-repeat;
       width: 23px;
     }
-  `;
+  `
 }
 
 const handleAnimations = (theme: string, animationHideAndResizeImage: boolean) => {
@@ -186,7 +186,7 @@ export const ContentImage = styled.div<ContentImageProps>`
     }
     return props.theme && `url(${themes.purple.logo})`
   }
-  };
+};
   background-repeat: no-repeat;
   animation: ${(props) => handleAnimations(props.theme, props.animationHideAndResizeImage)} 0.3s ease-in forwards;
   z-index: 5;

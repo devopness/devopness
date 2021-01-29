@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 export const Content = styled.div`
   position:relative;

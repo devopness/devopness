@@ -2,7 +2,7 @@ import React, { useEffect, useState, Fragment, useMemo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { preloadVideos } from '../../../../app/helpers/preload'
+import { preloadVideos } from '../../../../helpers/preload'
 
 import { useProjects } from '../../../../app/redux/projects'
 import { useServers } from '../../../../redux/servers'
@@ -78,4 +78,4 @@ const SetupLoaderView = () => {
   </Fragment>)
 }
 
-export default SetupLoaderView;
+export default SetupLoaderView

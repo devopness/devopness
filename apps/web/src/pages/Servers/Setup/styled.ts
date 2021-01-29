@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 import CoreLoader from '../../../app/components/core/Loader'
-import { getColor, getFont } from '../../../app/helpers/theme'
+import { getColor, getFont } from '../../../helpers/theme'
 
 interface StyledProps {
   spaceTop?: boolean

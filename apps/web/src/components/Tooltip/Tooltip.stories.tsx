@@ -7,7 +7,7 @@ import { text, withKnobs } from '@storybook/addon-knobs'
 
 import Tooltip from './'
 
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 
 const TooltipGridCenter = styled.div`
   display: flex;

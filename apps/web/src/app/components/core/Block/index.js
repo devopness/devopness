@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor, getBgColor } from 'app/helpers/theme'
+import { getColor, getBgColor } from 'src/helpers/theme'
 
 const Block = styled.div`
   background: ${getColor()};

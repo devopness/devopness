@@ -1,8 +1,5 @@
 import styled from 'styled-components'
 
-import CoreHeader from '../../../app/components/core/Header'
-import { getFont, getColor, mediaQueryUpTo } from '../../../app/helpers/theme'
-
 export const MainContainer = styled.div`
   overflow: hidden;
 

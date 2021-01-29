@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 import ErrorMessageComponent from '../../app/components/core/ErrorMessage'
 
-import { getFont } from '../../app/helpers/theme'
+import { getFont } from '../../helpers/theme'
 
 type GridProps = {
   header?: boolean;

@@ -4,7 +4,7 @@ import { storiesOf } from '@storybook/react'
 import { withKnobs, button, text, boolean, radios, select } from '@storybook/addon-knobs'
 import { action } from '@storybook/addon-actions'
 
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 
 import { DropdownOption } from '../Dropdown'
 import BreadCrumbs, { CrumbProps } from '.'

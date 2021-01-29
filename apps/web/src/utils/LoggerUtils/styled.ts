@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { getFont, getColor } from '../../app/helpers/theme'
+import { getFont, getColor } from '../../helpers/theme'
 
 interface ContainerLazyLogProps {
   heightSearchbar: number;

@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getPropsBackground } from 'app/helpers/theme'
+import { getPropsBackground } from 'src/helpers/theme'
 
 const Card = styled.div`
   background-color: ${getPropsBackground('stroke')};

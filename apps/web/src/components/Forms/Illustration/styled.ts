@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 export const Wrapper = styled.div`
   display: flex;

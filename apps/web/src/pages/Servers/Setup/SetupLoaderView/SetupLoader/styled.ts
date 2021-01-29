@@ -4,7 +4,7 @@ import 'react-circular-progressbar/dist/styles.css'
 
 import ButtonCore from '../../../../../app/components/core/Button'
 
-import { getColor, getFont, mediaQueryUpTo } from '../../../../../app/helpers/theme'
+import { getColor, getFont, mediaQueryUpTo } from '../../../../../helpers/theme'
 
 export const ContentFlex = styled.div`
   display: grid;

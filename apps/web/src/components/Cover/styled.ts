@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getPropsBackground, getFont, getColor, mediaQueryUpTo } from '../../app/helpers/theme'
+import { getPropsBackground, getFont, getColor, mediaQueryUpTo } from '../../helpers/theme'
 
 interface CoverProps {
   tittleUp?: boolean;

@@ -11,7 +11,7 @@ import Tooltip from '../../../components/Tooltip'
 
 import { useDaemons } from '../../../app/redux/daemons'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer, ButtonLink } from './styled'
 

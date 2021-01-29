@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 import CoreButton from 'app/components/core/Button'
 
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 export const Button = styled(CoreButton)`
   &&&{

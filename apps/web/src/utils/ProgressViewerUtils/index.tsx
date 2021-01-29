@@ -3,8 +3,8 @@ import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 import { useParams } from '@reach/router'
 
-import currentRoute from '../../app/helpers/currentRoute'
-import { getColor } from '../../app/helpers/theme'
+import currentRoute from '../../helpers/currentRoute'
+import { getColor } from '../../helpers/theme'
 import iconLoader from '../../helpers/iconLoader'
 
 import { useActions } from '../../app/redux/actions'

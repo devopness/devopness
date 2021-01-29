@@ -5,7 +5,7 @@ import range from 'lodash/range'
 
 import Unit from './Unit'
 
-import { getCounterColor } from 'app/helpers/theme'
+import { getCounterColor } from 'src/helpers/theme'
 
 import {
   CentralizedSvgCanvas,

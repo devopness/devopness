@@ -2,8 +2,8 @@ import styled from 'styled-components'
 import Select from 'react-select'
 
 import Sort from 'app/components/core/icons/Sort'
-import { getColor, getFont, getPropsColor, getPropsBackground } from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+import { getColor, getFont, getPropsColor, getPropsBackground } from 'src/helpers/theme'
+import { removeBlueMark } from 'src/helpers/styles'
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};

@@ -4,7 +4,7 @@ import {
   Input,
   Label
 } from '../../../../components/Forms'
-import { getFont, getColor } from 'app/helpers/theme'
+import { getFont, getColor } from 'src/helpers/theme'
 
 export const FormBody = styled.div`
   margin-top: 30px;

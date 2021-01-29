@@ -1,7 +1,7 @@
 
 import styled from 'styled-components'
 
-import { getPropsColor, getPropsBackground } from 'app/helpers/theme'
+import { getPropsColor, getPropsBackground } from 'src/helpers/theme'
 
 import BaseButton from './BaseButton'
 
@@ -12,7 +12,7 @@ const Button = styled(BaseButton)`
   background-color: transparent;
   padding: 0;
   color: ${getPropsColor('secondary')};
-  
+
   svg {
     margin-right: 10px;
   }

@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 import Text from 'app/components/core/Text'
-import { getColor } from 'app/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 export const CentralizedSvgCanvas = styled.svg`
   transform-origin: 50% 50%;

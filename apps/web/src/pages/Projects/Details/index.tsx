@@ -4,7 +4,7 @@ import { useProjects } from '../../../app/redux/projects'
 
 import Card from '../../../components/Card'
 import iconLoader from '../../../helpers/iconLoader'
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 import {
   ComponentContainer,
   GridContainer,

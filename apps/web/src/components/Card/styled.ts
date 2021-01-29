@@ -1,5 +1,5 @@
 import styled, {css, StyledFunction } from 'styled-components'
-import { getColor } from '../../app/helpers/theme'
+import { getColor } from '../../helpers/theme'
 import {MdAdd} from 'react-icons/md';
 import {transparentize} from 'polished';
 import React from 'react';

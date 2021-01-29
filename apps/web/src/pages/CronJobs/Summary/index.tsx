@@ -10,7 +10,7 @@ import FirstCell from '../../../app/components/core/ListTable/FirstCell'
 import ListTable from '../../../app/components/core/ListTable'
 import Tooltip from '../../../components/Tooltip'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer, ButtonLink } from './styled'
 import { SdkModels } from '@devopness/sdk-js'

@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import Close from 'app/components/core/icons/Close'
 import CoreDialog from '@material-ui/core/Dialog'
 
-import { getFont, getColor, getBgColor, propsFilter } from 'app/helpers/theme'
+import { getFont, getColor, getBgColor, propsFilter } from 'src/helpers/theme'
 import ReturnButtom from 'app/components/core/ReturnButton/component'
 
 export const Dialog = styled(CoreDialog)`

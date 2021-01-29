@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
-import { getColor, getMiniCardBackground } from '../app/helpers/theme'
+import { getColor, getMiniCardBackground } from '../helpers/theme'
 
 import { DropdownOption } from '../components/Dropdown'
 import { ButtonType } from '../components/Button'

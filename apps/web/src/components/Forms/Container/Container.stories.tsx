@@ -1,9 +1,9 @@
 import React from 'react'
 
-import { storiesOf } from "@storybook/react";
+import { storiesOf } from '@storybook/react'
 import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
-import { getColor } from '../../../app/helpers/theme'
+import { getColor } from '../../../helpers/theme'
 
 import Container from '.'
 
@@ -17,7 +17,6 @@ export const Default = () => (
   />
 )
 
-
-storiesOf("Forms/Container", module)
+storiesOf('Forms/Container', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
+  .add('Default', () => <Default />)

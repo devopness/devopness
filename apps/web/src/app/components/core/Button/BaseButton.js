@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
-import { getFont, mediaQueryUpTo } from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+import { getFont, mediaQueryUpTo } from 'src/helpers/theme'
+import { removeBlueMark } from 'src/helpers/styles'
 
 const Button = styled.button`
   min-width: 160px;

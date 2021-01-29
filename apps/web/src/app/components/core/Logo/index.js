@@ -4,7 +4,7 @@ import styled from 'styled-components'
 
 import coloredLogo from 'assets/images/logo_devopness_alfa.png'
 import whiteLogo from 'assets/images/logo_devopness_beta.png'
-import { mediaQueryUpTo } from 'app/helpers/theme'
+import { mediaQueryUpTo } from 'src/helpers/theme'
 
 const variants = {
   white: whiteLogo,

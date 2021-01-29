@@ -9,8 +9,8 @@ import {
   getPropsColor,
   getPropsBackground,
   getFont,
-} from 'app/helpers/theme'
-import { removeBlueMark } from 'app/helpers/styles'
+} from 'src/helpers/theme'
+import { removeBlueMark } from 'src/helpers/styles'
 
 export const Container = styled.div`
   display: flex;

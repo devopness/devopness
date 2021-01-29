@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor, mediaQueryUpTo } from 'app/helpers/theme'
+import { getColor, mediaQueryUpTo } from 'src/helpers/theme'
 import CoreHeader from 'app/components/core/Header'
 import Text from 'app/components/core/Text'
 import BaseButtom from 'app/components/core/Button'

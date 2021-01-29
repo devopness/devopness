@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor, getFont } from '../../../app/helpers/theme'
+import { getColor, getFont } from '../../../helpers/theme'
 
 interface CustomButton {
   backgroundColor?: string;
@@ -79,7 +79,6 @@ const getTypeSize = (typeSize?: string) => {
       return '34px'
   }
 }
-
 
 export const WrapperButtons = styled.div<StyledProps>`
   display: flex;
