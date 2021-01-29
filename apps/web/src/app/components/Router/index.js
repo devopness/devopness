@@ -20,7 +20,6 @@ import PublicWrapper from '../../../router/wrappers/PublicWrapper'
 
 // INFO Routes
 import AppDeployments from 'app/pages/Applications/Deployments'
-import ProjectsOldRemove from 'app/pages/Projects'
 import Page404 from 'app/pages/404'
 
 import Login from '../../../pages/Account/Login'
@@ -130,12 +129,12 @@ const Router = () => {
 
                 <BaseWrapper path='projects'>
                   <Page404 default />
-                  <ProjectsWrapper path='/' components={ProjectsOldRemove.Summary} />
+                  <ProjectsWrapper path='/' components={Projects.Summary} />
 
                   <BaseWrapper path=':projectId'>
 
                     <Page404 default />
-                    <OpenedProjectWrapper path='/' components={ProjectsOldRemove.Details} />
+                    <OpenedProjectWrapper path='/' components={Projects.Details} />
                     <OpenedProjectWrapper path='edit' components={Projects.Edit} />
 
                     <BaseWrapper path='environments'>

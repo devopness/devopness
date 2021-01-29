@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { navigate } from '@reach/router'
 
-import Section from '../../core/Section/index.js'
-import Card from '../../../../components/Card'
+import Section from '../../../app/components/core/Section/index.js'
+import Card from '../../../components/Card'
 
-import { useProjects } from '../../../redux/projects/index.js'
-import { useServers } from '../../../../redux/servers'
+import { useProjects } from '../../../app/redux/projects/index.js'
+import { useServers } from '../../../redux/servers'
 
 import { ComponentContainer, GridContainer } from './styled'
 
