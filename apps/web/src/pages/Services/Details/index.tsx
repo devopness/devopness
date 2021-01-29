@@ -8,6 +8,7 @@ import { useNotifications } from '../../../app/hooks/notification'
 
 const ServiceDetails = () => {
   const [serviceDetail, setServiceDetail] = useState<Details[]>([])
+  const [actionRedirect, setActionRedirect] = useState<boolean>(false)
   const { serviceId } = useParams()
 
   const { notifyWarning, notifySuccess } = useNotifications()
@@ -56,7 +57,8 @@ const ServiceDetails = () => {
   useEffect(() => {
     if (actions.success) {
       resetServiceActions()
-      navigate(`actions/`)
+      setActionRedirect(true)
+      fetchServiceById(serviceId)
     } else if (actions.error) {
       notifyWarning(actions.error)
       resetServiceActions()
@@ -71,12 +73,17 @@ const ServiceDetails = () => {
 
   useEffect(() => {
     if (openedService.data) {
-      formatDetailsToComponent(openedService.data)
+      if (actionRedirect) {
+        navigate(`actions/${openedService.data.last_action?.id}`)
+      } else {
+        formatDetailsToComponent(openedService.data)
+      }
     }
   }, [openedService.data])
 
   useEffect(() => {
     fetchServiceById(serviceId)
+
     return () => {
       resetServiceData()
     }

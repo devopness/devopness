@@ -35,6 +35,12 @@ interface ApplicationTableData {
   commit: SdkModels.Commit;
 }
 
+interface Application extends SdkModels.Application {
+  last_deployments?: {
+    live: SdkModels.Deployment
+  }
+}
+
 const ApplicationSummary = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
@@ -43,7 +49,7 @@ const ApplicationSummary = () => {
   const { openedProvider } = useSourceProviders()
   const { applications, fetchApplications } = useApplications()
 
-  const handleSortApplicationList = (unorderedApplicationList: SdkModels.Application[], order?: 'asc' | 'desc') => {
+  const handleSortApplicationList = (unorderedApplicationList: Application[], order?: 'asc' | 'desc') => {
     const sortApplicationListAscending = unorderedApplicationList
       .sort((a, b) => {
         if (a.created_at && b.created_at) {
@@ -58,11 +64,11 @@ const ApplicationSummary = () => {
   }
 
   const handleTableData = useCallback(() => {
-    const applicationList: SdkModels.Application[] = applications.data
+    const applicationList: Application[] = applications.data
 
-    const orderedApplicationList: SdkModels.Application[] = handleSortApplicationList(applicationList, 'asc')
+    const orderedApplicationList: Application[] = handleSortApplicationList(applicationList, 'asc')
 
-    const tableListData: ApplicationTableData[] = orderedApplicationList.map((application: SdkModels.Application) => {
+    const tableListData: ApplicationTableData[] = orderedApplicationList.map((application: Application) => {
       const branch: string | undefined = application.last_deployments?.live?.commit?.branch
       const hash: string | undefined = application.last_deployments?.live?.commit?.hash
       const sslCertificates: number = application.ssl_certificates?.length || 0
@@ -78,7 +84,7 @@ const ApplicationSummary = () => {
         hasSslCertificates: (sslCertificates > 0),
         type: application.type,
         commit: {
-          ...application.last_deployments?.live?.commit,
+          // ...application.last_deployments?.live?.commit,
           branch: (branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch,
           hash: hash?.slice(0, 8)
         }
