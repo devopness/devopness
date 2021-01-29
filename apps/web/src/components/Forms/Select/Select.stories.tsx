@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { storiesOf } from '@storybook/react'
-import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { withKnobs, text, boolean, select } from '@storybook/addon-knobs'
 
 import Container from '../Container'
 import Select from '.'
@@ -83,6 +83,26 @@ export const SelectHelp = () => (
   </Container>
 )
 
+const createLinkIcons = [
+  'mdAdd', 'grConnect', 'grLauch', 'edit', 'settings'
+]
+
+export const SelectCreateLink = () => (
+  <Container>
+    <Label value={text('Label', 'Providers')} />
+    <Select
+      isDisabled={boolean('Disabled', false)}
+      options={[
+        { icon: 'github', value: 'GitHub', label: 'GitHub' },
+        { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
+        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+        { icon: select('Create link Icon', createLinkIcons, 'mdAdd'), value: 'Connect a new source provider account', label: text('Create Link Name', 'Connect a new source provider account'), isCreateLink: true }
+      ]}
+      placeholder={text('Placeholder', 'Select...')}
+    />
+  </Container>
+)
+
 storiesOf('Forms/Selects', module)
   .addDecorator(withKnobs)
   .add('Default', () => <Default />)
@@ -90,3 +110,4 @@ storiesOf('Forms/Selects', module)
   .add('SelectIcon', () => <SelectIcon />)
   .add('SelectLoading', () => <SelectLoading />)
   .add('SelectHelp', () => <SelectHelp />)
+  .add('SelectCreateLink', () => <SelectCreateLink />)

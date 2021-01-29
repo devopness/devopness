@@ -15,6 +15,8 @@ interface EnvironmentStepProps {
 interface OptionsProps {
   label: string;
   value: string | number;
+  icon?: string;
+  isCreateLink?: boolean;
 }
 
 const EnvironmentStep = (props: EnvironmentStepProps) => {
@@ -31,15 +33,17 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
 
   const defaultRedirectOptions: OptionsProps[] = [
     {
+      icon: 'mdAdd',
       label: 'Create a new Environment',
       value: 'redirect_environments',
+      isCreateLink: true
     }
   ]
 
   const watchSelectEnvironment = watch('environment')
 
   const handleChangeOption = useCallback((optionSelected: OptionsProps) => {
-    const redirectToCreateEnvironment: boolean = 'redirect_environments' === optionSelected.value.toString()
+    const redirectToCreateEnvironment: boolean = optionSelected.value.toString() === 'redirect_environments'
 
     if (redirectToCreateEnvironment && openedProject.data?.id) {
       navigate(`/projects/${openedProject.data?.id}/environments/add/`)

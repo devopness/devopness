@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import Select, { OptionsType } from 'react-select'
+import Select from 'react-select'
 
 import { getColor, getFont } from '../../../app/helpers/theme'
 import { removeBlueMark } from '../../../app/helpers/styles'
@@ -12,6 +12,7 @@ interface PropsStyled {
     fontStyleValue?: string;
     fontStylePlaceholder?: string;
   };
+  isCreateLink?: boolean;
 }
 
 const ellipsisStyle = css`
@@ -59,6 +60,7 @@ export const ReactSelect = styled(Select)`
   .devopness__option {
     color: ${getColor('gray40')};
     height: 34px;
+    padding: 0;
 
     &--is-selected, &--is-focused {
       background-color: ${getColor('primary')};
@@ -105,25 +107,44 @@ export const OptionSelected = styled.div`
 
   ${ellipsisStyle}
 `
-
 export const OptionSelectedLabel = styled.span`
 `
-
-export const OptionValue = styled.div`
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-
-  &:hover {
-    color: ${getColor('white')};
-  }
+const createLinkIcon = css`
+  color: ${getColor('gray50')};
 `
 
 export const Icon = styled.span<PropsStyled>`
   font-size: 20px;
   line-height: 0;
-  margin-left: ${(props: PropsStyled) => !props?.optionSelected && '6px'};
-  margin-right: ${(props: PropsStyled) => props?.optionSelected && '6px'};
+  margin-left: ${(props: PropsStyled) => !props?.optionSelected ? '6px' : '0'};
+  margin-right: ${(props: PropsStyled) => props?.optionSelected ? '6px' : '0'};
+  ${props => props.isCreateLink && createLinkIcon};
+`
+
+const createLink = css`
+  justify-content: center;
+  border-top: 1px solid ${getColor('stroke')};
+  font-weight: bold;
+`
+const defaultValue = css`
+  justify-content: flex-start;
+  padding-left: 15px;
+`
+
+export const OptionValue = styled.div<PropsStyled>`
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: ${getColor('secondary')};
+  ${props => props.isCreateLink ? createLink : defaultValue};
+
+  &:hover {
+    color: ${getColor('white')};
+  }
+
+  &:hover ${Icon}{
+    color: ${getColor('white')};
+  }
 `
 
 export const OptionLabel = styled.span`
