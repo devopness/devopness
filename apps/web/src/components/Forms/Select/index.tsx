@@ -25,6 +25,7 @@ interface Option {
   icon?: any;
   value: string;
   label: string;
+  isCreateLink?: boolean;
 }
 
 interface SelectProps {
@@ -91,21 +92,21 @@ const Select = (props: SelectProps) => {
   ), [])
 
   const NoOptionsMessage = useCallback((props: any) => {
-      const noOptions = () => {
-        if (props?.options.length == 0) {
-          return (
-            <NoOption>No options...</NoOption>
-          )
-        }
+    const noOptions = () => {
+      if (props.options.length === 0) {
+        return (
+          <NoOption>No options...</NoOption>
+        )
       }
+    }
 
-      const noMatching = () => {
-        if (props?.selectProps?.inputValue) {
-          return (
-            <NoOption>No matching itens for "{props?.selectProps?.inputValue}"...</NoOption>
-          )
-        }
+    const noMatching = () => {
+      if (props?.selectProps?.inputValue) {
+        return (
+          <NoOption>No matching itens for "{props.selectProps.inputValue}"...</NoOption>
+        )
       }
+    }
 
     return (
       <Wrapper>
@@ -123,8 +124,8 @@ const Select = (props: SelectProps) => {
 
   const Option = useCallback((props: any) => (
     <components.Option {...props}>
-      <OptionValue>
-        {props.data?.icon && <Icon>{iconLoader(props.data.icon, 18)}</Icon>}
+      <OptionValue isCreateLink={props.data.isCreateLink}>
+        {props.data?.icon && <Icon isCreateLink={props.data.isCreateLink}>{iconLoader(props.data.icon, 18)}</Icon>}
         <OptionLabel>{props.data.label}</OptionLabel>
       </OptionValue>
     </components.Option>

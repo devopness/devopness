@@ -31,12 +31,14 @@ import {
   MdSnooze,
   MdTimerOff,
   MdPersonOutline,
+  MdAdd,
   MdLens
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsFillGearFill } from 'react-icons/bs'
 import { FiLogOut } from 'react-icons/fi'
 import { DiCodeBadge } from 'react-icons/di'
+import { GrConnect, GrLaunch } from 'react-icons/gr'
 
 import bitbucketSVG from '../assets/images/icons_svgs/bitbucket.svg'
 import bitbucketWhiteSVG from '../assets/images/icons_svgs/bitbucket_white.svg'
@@ -111,6 +113,10 @@ export const iconList: IconList[] = [
   { type: 'image', accessor: 'python', component: pythonSVG },
   { type: 'image', accessor: 'aspnetcore', component: dotnetSVG },
   { type: 'image', accessor: 'laravel', component: laravelSVG },
+
+  { type: 'icon', accessor: 'mdAdd', component: MdAdd },
+  { type: 'icon', accessor: 'grLauch', component: GrLaunch },
+  { type: 'icon', accessor: 'grConnect', component: GrConnect },
 ]
 
 const iconLoader = (accessorName?: string, size?: number, color?: string): JSX.Element => {

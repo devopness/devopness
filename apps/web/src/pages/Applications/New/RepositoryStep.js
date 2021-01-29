@@ -14,7 +14,7 @@ import {
 } from '../../../components/Forms'
 
 const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
-  const [sourceProvidersOptions, setSourceProvidersOptions] = useState([{ label: 'Connect a new source provider account', value: 'redirect' }])
+  const [sourceProvidersOptions, setSourceProvidersOptions] = useState([{ icon: 'mdAdd', label: 'Connect a new source provider account', value: 'redirect', isCreateLink: true }])
   const [repositoriesOptions, setRepositoriesOptions] = useState([])
   const [isWeb, setIsWeb] = useState(false)
 
@@ -56,7 +56,7 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
         }
       })
 
-      const connectAnotherAccount = { label: 'Connect a new source provider account', value: 'redirect' }
+      const connectAnotherAccount = { icon: 'mdAdd', label: 'Connect a new source provider account', value: 'redirect', isCreateLink: true }
       setSourceProvidersOptions([...options, connectAnotherAccount])
     }
   }, [providers.data])
