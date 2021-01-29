@@ -4,8 +4,8 @@ import { navigate } from '@reach/router'
 
 import { useForm } from 'react-hook-form'
 import { useProjects } from '../../../app/redux/projects'
-import { useNotifications } from '../../../app/hooks/notification'
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useNotifications } from '../../../hooks/notification'
+import { useFormError } from '../../../hooks/useFormError'
 
 import {
   Label,
@@ -63,7 +63,6 @@ const EditProjects = () => {
       fetchProject(openedProject.data?.id)
       setChanged(false)
     }
-
   }, [openedProject.success])
 
   useEffect(() => {

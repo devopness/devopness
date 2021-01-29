@@ -2,7 +2,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
 import * as actionCreators from './constants'
-import { useNotificationWithEffect } from '../../hooks/notification'
+import { useNotificationWithEffect } from '../../../hooks/notification'
 
 import reducer, { initialState, InitialState } from './reducer'
 import epics from './epics'

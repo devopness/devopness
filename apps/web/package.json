@@ -138,6 +138,7 @@
   },
   "alias": {
     "app": "./src/app",
-    "assets": "./src/assets"
+    "assets": "./src/assets",
+    "src": "./src"
   }
 }

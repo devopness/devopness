@@ -5,7 +5,7 @@ import get from 'lodash/get'
 import slice from 'lodash/slice'
 
 import { useForm, Controller } from 'react-hook-form'
-import { useFormError } from 'app/hooks/useFormError'
+import { useFormError } from 'src/hooks/useFormError'
 
 import { useApplications } from 'app/redux/applications'
 import { useProjects } from 'app/redux/projects'

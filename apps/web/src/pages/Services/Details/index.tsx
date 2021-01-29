@@ -4,7 +4,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import { useServices } from '../../../redux/services'
 import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
-import { useNotifications } from '../../../app/hooks/notification'
+import { useNotifications } from '../../../hooks/notification'
 
 const ServiceDetails = () => {
   const [serviceDetail, setServiceDetail] = useState<Details[]>([])

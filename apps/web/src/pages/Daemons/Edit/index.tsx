@@ -5,7 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useDaemons } from '../../../app/redux/daemons'
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 import { StepperDataType } from '../../../components/Forms/Steppers'
@@ -43,7 +43,7 @@ const EditDaemon = (): JSX.Element => {
     fetchDaemonById,
     resetOpenedDaemonData,
     resetOpenedDaemonError
-   } = useDaemons()
+  } = useDaemons()
   const { error, success } = openedDaemons
 
   const handleCancel = () => {
@@ -61,9 +61,9 @@ const EditDaemon = (): JSX.Element => {
       process_count: daemon.process_count,
       run_as_user: daemon.run_as_user.value,
       environments: [{
-          id: daemon.environment.value,
-          name: daemon.environment.label,
-          servers: daemon.environment.servers
+        id: daemon.environment.value,
+        name: daemon.environment.label,
+        servers: daemon.environment.servers
       }]
     }
 

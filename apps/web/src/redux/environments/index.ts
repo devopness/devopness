@@ -1,13 +1,12 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels, ApiResponse } from '@devopness/sdk-js'
 
-import { useNotificationWithEffect } from '../../app/hooks/notification'
+import { useNotificationWithEffect } from '../../hooks/notification'
 
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
 import reducer, { initialState, InitialStateEnvironment } from './reducer'
 import epics from './epics'
-
 
 export {
   epics,

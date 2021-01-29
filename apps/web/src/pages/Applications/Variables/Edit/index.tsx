@@ -3,12 +3,11 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 
-
 import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
 import { useVariables } from '../../../../redux/variables'
 
-import { useFormError } from '../../../../app/hooks/useFormError'
+import { useFormError } from '../../../../hooks/useFormError'
 
 import {
   Container,
@@ -206,12 +205,12 @@ const EditVariable = () => {
               onClick={(event) => onCancel(event)}
             >
               CANCEL
-              </Button>
+            </Button>
           </CancelButton>
           <ConfirmButton>
             <Button type='submit' loading={submitting}>
               CONFIRM
-              </Button>
+            </Button>
           </ConfirmButton>
         </GridButtons>
       </form>

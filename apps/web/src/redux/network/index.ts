@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNotificationWithEffect } from '../../app/hooks/notification'
+import { useNotificationWithEffect } from '../../hooks/notification'
 
 import * as actionCreators from './constants'
 

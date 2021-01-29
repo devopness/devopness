@@ -17,6 +17,7 @@ export interface GenericData<T> {
   success: ApiResponse<T> | string | null;
   test?: SdkError;
   loading: boolean;
+  id?: string;
 }
 
 export interface GenericDataList<T> {

@@ -2,7 +2,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { get } from 'lodash'
 
 import * as actionCreators from './constants'
-import { useNotificationWithEffect } from '../../app/hooks/notification'
+import { useNotificationWithEffect } from '../../hooks/notification'
 
 // Make easy to import all important ducks information
 import reducer, { initialState, InitialStateProviders } from './reducer'

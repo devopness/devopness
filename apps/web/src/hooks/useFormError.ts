@@ -1,10 +1,15 @@
 import { useEffect } from 'react'
-import { useNotifications } from 'app/hooks/notification'
+import { useNotifications } from '../hooks/notification'
 
-export const useFormError = (resourceError, setError, cleanResourceError, notification = true) => {
+interface ErrorData {
+  name?: string;
+  message?: string;
+}
+
+export const useFormError = (resourceError: Record<string, any> | null | undefined, setError: (...props: any) => void, cleanResourceError: Function, notification = true) => {
   const { notifyWarning } = useNotifications()
 
-  const handleErrors = (errors) => {
+  const handleErrors = (errors: ErrorData) => {
     Object.entries(errors)
       .map(([name, message]) => {
         const splitedName = name.split('.')
@@ -24,7 +29,7 @@ export const useFormError = (resourceError, setError, cleanResourceError, notifi
 
       errors && handleErrors(errors)
 
-      const debounceCleanError = () => {
+      const debounceCleanError: any = () => {
         setTimeout(() => {
           cleanResourceError()
         }, 1000)

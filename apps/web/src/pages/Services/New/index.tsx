@@ -8,8 +8,8 @@ import empty_servers from 'assets/images/servers_module.svg'
 import { useServices } from '../../../redux/services'
 import { useProjects } from '../../../app/redux/projects'
 
-import { useFormError } from '../../../app/hooks/useFormError'
-import { useNotifications } from '../../../app/hooks/notification'
+import { useFormError } from '../../../hooks/useFormError'
+import { useNotifications } from '../../../hooks/notification'
 
 import { Container, Steppers } from '../../../components/Forms'
 

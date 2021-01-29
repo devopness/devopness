@@ -4,8 +4,8 @@ import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
 import { useServers, getParameterWithRegex } from '../../../redux/servers'
-import { useFormError } from '../../../app/hooks/useFormError'
-import { useNotifications } from '../../../app/hooks/notification'
+import { useFormError } from '../../../hooks/useFormError'
+import { useNotifications } from '../../../hooks/notification'
 
 import {
   Input,

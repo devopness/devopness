@@ -1,21 +1,28 @@
 import { useState, useEffect } from 'react'
 
-import { useProjects } from 'app/redux/projects'
-import { useApplications } from 'app/redux/applications'
-import { useDeployments } from 'app/redux/deployments'
-import { useEnvironments } from '../../redux/environments'
-import { useCronJobs } from 'app/redux/cron-jobs'
-import { useSSHKeys } from 'app/redux/ssh-keys'
-import { useDaemons } from 'app/redux/daemons'
-import { useNetwork } from '../../redux/network'
-import { useSourceProviders } from '../../redux/source-providers'
-import { useServers } from '../../redux/servers'
-import { useServices } from '../../redux/services'
+import { useProjects } from '../app/redux/projects'
+import { useApplications } from '../app/redux/applications'
+import { useDeployments } from '../app/redux/deployments'
+import { useEnvironments } from '../redux/environments'
+import { useCronJobs } from '../app/redux/cron-jobs'
+import { useSSHKeys } from '../app/redux/ssh-keys'
+import { useDaemons } from '../app/redux/daemons'
+import { useNetwork } from '../redux/network'
+import { useSourceProviders } from '../redux/source-providers'
+import { useServers } from '../redux/servers'
+import { useServices } from '../redux/services'
 
-import useLocation from 'app/hooks/useLocation'
+import useLocation from './useLocation'
+
+interface ListData {
+  label?: string;
+  link?: string;
+  icon?: string;
+  imagePath?: string;
+}
 
 const breadCrumbs = () => {
-  const [pathList, setPathList] = useState([])
+  const [pathList, setPathList] = useState<ListData[]>()
 
   const { location } = useLocation()
   const { openedProject } = useProjects()

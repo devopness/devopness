@@ -2,38 +2,48 @@
 import { useEffect } from 'react'
 import { useSnackbar } from 'notistack'
 import { isArray, remove } from 'lodash'
+import { ApiResponse } from '@devopness/sdk-js'
+import { SnackbarOrigin } from '@material-ui/core'
 
-const notifiedList = []
+const notifiedList: any = []
+
+interface OPptionsData {
+  anchorOrigin: SnackbarOrigin;
+}
+
+interface HandlersData {
+  [key: string]: (...props: any) => void;
+}
 
 export const useNotifications = () => {
   const { enqueueSnackbar } = useSnackbar()
-  const notificationOptions = {
+  const notificationOptions: OPptionsData = {
     anchorOrigin: {
       vertical: 'bottom',
       horizontal: 'left',
     }
   }
 
-  const notifyWarning = message => {
+  const notifyWarning = (message: string) => {
     enqueueSnackbar(message, {
       variant: 'warning',
       ...notificationOptions,
     })
   }
 
-  const notifyError = message =>
+  const notifyError = (message: string) =>
     enqueueSnackbar(message, {
       variant: 'error',
       ...notificationOptions,
     })
 
-  const notifySuccess = message =>
+  const notifySuccess = (message: string | ApiResponse<any>) =>
     enqueueSnackbar(message, {
       variant: 'success',
       ...notificationOptions,
     })
 
-  const notifyResponseErrors = errorResponse => {
+  const notifyResponseErrors = (errorResponse: any) => {
     const errorList = [
       { ...errorResponse.errors },
     ]
@@ -45,7 +55,7 @@ export const useNotifications = () => {
     )
   }
 
-  const notifyError403 = ({ message }) =>
+  const notifyError403 = (message: string) =>
     enqueueSnackbar(message, {
       variant: 'error',
       ...notificationOptions,
@@ -60,7 +70,7 @@ export const useNotifications = () => {
   }
 }
 
-export const useNotificationWithEffect = (callback, notification, notificationType) => {
+export const useNotificationWithEffect = (callback: (...props: any) => void, notification: any, notificationType: string | null) => {
   const {
     notifyResponseErrors,
     notifySuccess,
@@ -71,14 +81,15 @@ export const useNotificationWithEffect = (callback, notification, notificationTy
 
   const timeout = 500 // tempo em ms
 
-  const notificationHandlers = {
+  const notificationHandlers: HandlersData = {
     responseError: notifyResponseErrors,
     success: notifySuccess,
     Warning: notifyWarning,
     Error: notifyError,
     Forbidden: notifyError403
   }
-  const method = notificationHandlers[notificationType] || notificationHandlers.responseError
+
+  const method = notificationType ? notificationHandlers[notificationType] : notificationHandlers.responseError
 
   useEffect(() => {
     if (notification) {

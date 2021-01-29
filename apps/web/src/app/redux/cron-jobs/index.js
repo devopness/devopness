@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import { useNotificationWithEffect } from 'app/hooks/notification'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information

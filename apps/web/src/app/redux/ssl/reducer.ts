@@ -8,7 +8,7 @@ import { SdkModels } from '@devopness/sdk-js'
 export interface InitialState {
   ssl: {
     data: SdkModels.SslCertificate[] | null;
-    error?: string | object | null;
+    error?: Record<string, any> | null;
     success?: string | object | null;
     loading: boolean;
   },

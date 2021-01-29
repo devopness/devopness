@@ -5,8 +5,8 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
 import { useAuth } from '../../../redux/auth'
-import { useNotifications } from '../../../app/hooks/notification'
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useNotifications } from '../../../hooks/notification'
+import { useFormError } from '../../../hooks/useFormError'
 
 import Cover from '../../../components/Cover'
 

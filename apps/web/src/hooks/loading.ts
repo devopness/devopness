@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useLocation } from '@reach/router'
-import { useProfile } from 'app/redux/profile'
-import { useProjects } from 'app/redux/projects'
-import { useServers } from '../../redux/servers'
-import { useDaemons } from 'app/redux/daemons'
-import { useEnvironments } from 'app/redux/environments'
+import { useProfile } from '../app/redux/profile'
+import { useProjects } from '../app/redux/projects'
+import { useServers } from '../redux/servers'
+import { useDaemons } from '../app/redux/daemons'
+import { useEnvironments } from '../redux/environments'
 
 export const useLoading = () => {
   const [loading, setLoading] = useState(true)

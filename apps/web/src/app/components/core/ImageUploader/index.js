@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
-import { useNotifications } from 'app/hooks/notification'
+import { useNotifications } from 'src/hooks/notification'
 
 import {
   Container,
