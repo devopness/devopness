@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 
 import connectionStepImage from 'assets/images/create_setupstep2.png'
 
-import { useNotifications } from '../../../app/hooks/notification'
+import { useNotifications } from '../../../hooks/notification'
 
 import {
   Text,
@@ -30,7 +30,6 @@ const ConnectionStep = (props: ConnectionStepProps) => {
   const { notifySuccess, notifyError } = useNotifications()
 
   const { register, setValue } = props.useFormContext()
-
 
   const copyToClipboard = (elementId: string) => {
     // Identifies element
@@ -96,7 +95,7 @@ const ConnectionStep = (props: ConnectionStepProps) => {
               <Label value='Command to connect' />
               <CopyClipboard onClick={() => copyToClipboard('connect_command')}>
                 Copy to clipboard
-            </CopyClipboard>
+              </CopyClipboard>
             </ContentFlex>
             <TextArea
               id='connect_command'

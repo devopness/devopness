@@ -5,7 +5,7 @@ import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useCronJobs } from '../../../app/redux/cron-jobs'
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 import { StepperDataType } from '../../../components/Forms/Steppers'
@@ -128,7 +128,7 @@ const EditCronJob = (): JSX.Element => {
       />,
       fieldsRequired: ['environment']
     }
-  ];
+  ]
 
   useEffect(() => {
     if (openedProject.data) {

@@ -27,8 +27,8 @@ import {
 } from './styled'
 
 import { useAuth } from '../../../redux/auth'
-import { useNotifications } from '../../../app/hooks/notification'
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useNotifications } from '../../../hooks/notification'
+import { useFormError } from '../../../hooks/useFormError'
 
 import videoSignUp from 'assets/images/signup_devopness.mp4'
 

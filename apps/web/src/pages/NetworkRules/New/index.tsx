@@ -12,7 +12,7 @@ import emptyServers from 'assets/images/servers_module.svg'
 import { useNetwork } from '../../../redux/network'
 import { useProjects } from '../../../app/redux/projects'
 
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'

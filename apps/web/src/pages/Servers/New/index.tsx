@@ -14,7 +14,7 @@ import CredentialStep from './CredentialStep'
 
 import { Container, Steppers } from '../../../components/Forms'
 
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 interface ServerFormProps {
   environment: {
@@ -50,7 +50,7 @@ const ServerForm = () => {
     resetServersError,
     resetServersDone
   } = useServers()
-  const { fetchEnvironmentsByProjectId, environments, } = useEnvironments()
+  const { fetchEnvironmentsByProjectId, environments } = useEnvironments()
   const { fetchServerOptions, staticData } = useStaticData()
 
   const useFormMethods = useForm<ServerFormProps>({ mode: 'onBlur' })
@@ -148,7 +148,7 @@ const ServerForm = () => {
 
     return () => {
       resetServersData(),
-        resetServersDone()
+      resetServersDone()
     }
   }, [])
 

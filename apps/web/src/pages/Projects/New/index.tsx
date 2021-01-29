@@ -9,7 +9,7 @@ import {
 
 import { useProjects } from '../../../app/redux/projects'
 
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
 

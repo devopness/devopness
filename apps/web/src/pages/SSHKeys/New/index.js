@@ -8,7 +8,7 @@ import {
 
 import empty_servers from 'assets/images/servers_module.svg'
 
-import { useFormError } from 'app/hooks/useFormError'
+import { useFormError } from 'src/hooks/useFormError'
 import { useProjects } from 'app/redux/projects'
 import { useSSHKeys } from 'app/redux/ssh-keys'
 

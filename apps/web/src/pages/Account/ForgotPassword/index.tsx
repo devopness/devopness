@@ -4,7 +4,7 @@ import { Grid } from '@material-ui/core'
 import { navigate } from '@reach/router'
 
 import { useAuth } from '../../../redux/auth'
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 import Cover from '../../../components/Cover'
 
@@ -50,7 +50,7 @@ const ForgotPassword = (): JSX.Element => {
 
   const onSubmit = (data: FormInputs) => {
     sendPasswordResetLink(data.email)
-    setFinish(true);
+    setFinish(true)
   }
 
   useEffect(() => {

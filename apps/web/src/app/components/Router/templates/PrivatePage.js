@@ -12,7 +12,7 @@ import { useApplications } from 'app/redux/applications'
 import { useActions } from 'app/redux/actions'
 import { useRepositories } from 'app/redux/repositories'
 import { useRoutes } from 'app/redux/routes'
-import { useNotifications } from 'app/hooks/notification'
+import { useNotifications } from 'src/hooks/notification'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
 const PrivatePage = ({

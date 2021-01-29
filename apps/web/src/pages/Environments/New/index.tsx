@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useFormError } from '../../../app/hooks/useFormError'
+import { useFormError } from '../../../hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import { useEnvironments } from '../../../redux/environments'

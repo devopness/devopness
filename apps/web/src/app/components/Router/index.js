@@ -5,7 +5,7 @@ import { useAuth } from '../../../redux/auth'
 
 import Loader from 'app/components/core/Loader'
 import ErrorBoundary from 'app/components/core/ErrorBoundary'
-import { useNotifications } from 'app/hooks/notification'
+import { useNotifications } from 'src/hooks/notification'
 
 // INFO Route Wrappers
 import RouterNavigate from '../../../router/wrappers/RouterNavigate'
