@@ -147,7 +147,7 @@ const ServerForm = () => {
     fetchServerOptions()
 
     return () => {
-      resetServersData(),
+      resetServersData()
       resetServersDone()
     }
   }, [])

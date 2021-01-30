@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
 import emptyServices from 'assets/images/services_module.svg'
 
 import { useServices } from '../../../redux/services'
 
-import ListTable from '../../../app/components/core/ListTable'
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
@@ -21,15 +22,13 @@ interface LoadingButton {
   id: number;
 }
 
-const handleTooltipOfText = (value: any) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>
-    {value}
-  </Tooltip>
-)
+interface ServiceData extends SdkModels.Service {
+  actions?: any;
+}
 
 const Services = () => {
   const [loadData, setLoadData] = useState<boolean>(true)
-  const [tableData, setTableData] = useState<SdkModels.Service[]>([])
+  const [tableData, setTableData] = useState<ServiceData[]>([])
   const [loadingButton, setLoadingButton] = useState<LoadingButton | null>(null)
 
   const { notifyWarning } = useNotifications()
@@ -42,39 +41,43 @@ const Services = () => {
     resetServiceActions,
   } = useServices()
 
-  const columns = [
+  const columns: Column<ServiceData>[] = [
     {
       accessor: 'name_human_readable',
       Header: 'Service',
-      Cell: (data: any) => (
-        <FirstCell
+      Cell: (data: Cell<ServiceData>) => (
+        <CellWrapper
           icon={'fillGearFill'}
-          value={handleTooltipOfText(data.value)}
-          color={getColor('service')}
+          value={
+            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+              {data.value}
+            </Tooltip>
+          }
+          iconBackgroundColor={getColor('service')}
         />
       )
     },
-    { accessor: 'version', Header: 'Version' },
+    {
+      accessor: 'version',
+      Header: 'Version',
+      Cell: (data: Cell<ServiceData>) => (data.value || '—')
+    },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: any) => {
-        const service: SdkModels.Service = data.row.original
-
-        return (
-          <ActionsContainer key={data.row.id}>
-            <Button
-              type='button'
-              typeSize='medium'
-              buttonType={ButtonType.OutlinedSecondary}
-              onClick={() => navigate(`${service.id}/`)}
-              disabled={(loadingButton !== null)}
-            >
-              Details
-            </Button>
-          </ActionsContainer>
-        )
-      }
+      Cell: (data: Cell<ServiceData>) => (
+        <ActionsContainer key={data.row.id}>
+          <Button
+            type='button'
+            typeSize='medium'
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${data.row.original.id}/`)}
+            disabled={(loadingButton !== null)}
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      )
     },
   ]
 
@@ -108,14 +111,13 @@ const Services = () => {
   }, [])
 
   return (
-    <ListTable
+    <Table<ServiceData>
       columns={columns}
       data={tableData}
-      color={getColor('service')}
       hoverColor={getColor('lightService')}
       loading={loadData}
       skeletonImage={emptyServices}
-      buttons
+      buttonLoadingEffect
     />
   )
 }

@@ -1,22 +1,26 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
+
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
+import Tooltip from '../../../components/Tooltip'
+import Button, { ButtonType } from '../../../components/Button'
 
 import emptyNetworkRules from 'assets/images/network_rules_module.svg'
 
 import { useNetwork } from '../../../redux/network'
-
-import ListTable from '../../../app/components/core/ListTable'
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import Tooltip from '../../../components/Tooltip'
-import Button, { ButtonType } from '../../../components/Button'
-
 import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer } from './styled'
 
-const Network = () => {
-  const [tableData, setTableData] = useState<SdkModels.NetworkRule[]>([])
+interface NetworkRuleData extends SdkModels.NetworkRule {
+  actions?: any;
+}
+
+const NetworkRule = () => {
+  const [tableData, setTableData] = useState<NetworkRuleData[]>([])
 
   const {
     network,
@@ -24,50 +28,60 @@ const Network = () => {
     resetNetworkData
   } = useNetwork()
 
-  const actions = (data: any) => {
-    const { row } = data
-
-    return (
-      <ActionsContainer key={row.id} >
-        <Button
-          type='button'
-          typeSize={'medium'}
-          buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${row.original.id}/`)}
-        >
-          Details
-        </Button>
-        <Button
-          type='button'
-          typeSize={'medium'}
-          onClick={() => navigate(`${row.original.id}/sync/`)}
-        >
-          Servers
-        </Button>
-      </ActionsContainer>
-    )
-  }
-
   const setTooltipOfText = (value: any) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
   )
 
-  const columns = [
+  const columns: Column<NetworkRuleData>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: any) => (
-        <FirstCell
-          icon={'security'}
+      Cell: (data: Cell<NetworkRuleData>) => (
+        <CellWrapper
+          icon='security'
+          iconBackgroundColor={getColor('network')}
           value={setTooltipOfText(data.value)}
-          color={getColor('network')}
         />
       )
     },
-    { accessor: 'port_from', Header: 'Port', Cell: (data: any) => setTooltipOfText(data.value) },
-    { accessor: 'ip_address_from', Header: 'From IP Address', Cell: (data: any) => setTooltipOfText(data.value) },
-    { accessor: 'protocol', Header: 'Protocolo', Cell: (data: any) => setTooltipOfText(data.value) },
-    { accessor: 'actions', Header: '', Cell: (data: any) => actions(data) },
+    {
+      accessor: 'port_from',
+      Header: 'Port',
+      Cell: (data: Cell<NetworkRuleData>) => setTooltipOfText(data.value)
+    },
+    {
+      accessor: 'ip_address_from',
+      Header: 'From IP Address',
+      Cell: (data: Cell<NetworkRuleData>) => setTooltipOfText(data.value)
+    },
+    {
+      accessor: 'protocol',
+      Header: 'Protocolo',
+      Cell: (data: Cell<NetworkRuleData>) => setTooltipOfText(data.value)
+    },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data: Cell<NetworkRuleData>) => (
+        <ActionsContainer key={data.row.id} >
+          <Button
+            type='button'
+            typeSize='medium'
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${data.row.original.id}/`)}
+          >
+            Details
+          </Button>
+          <Button
+            type='button'
+            typeSize='medium'
+            onClick={() => navigate(`${data.row.original.id}/sync/`)}
+          >
+            Servers
+          </Button>
+        </ActionsContainer>
+      )
+    },
   ]
 
   useEffect(() => {
@@ -84,18 +98,15 @@ const Network = () => {
   }, [])
 
   return (
-    <>
-      <ListTable
-        columns={columns}
-        data={tableData}
-        color={getColor('network')}
-        hoverColor={getColor('lightNetwork')}
-        loading={network.loading}
-        skeletonImage={emptyNetworkRules}
-        buttons
-      />
-    </>
+    <Table<NetworkRuleData>
+      columns={columns}
+      data={tableData}
+      hoverColor={getColor('lightNetwork')}
+      loading={network.loading}
+      skeletonImage={emptyNetworkRules}
+      buttonLoadingEffect
+    />
   )
 }
 
-export default Network
+export default NetworkRule

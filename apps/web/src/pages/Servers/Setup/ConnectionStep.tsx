@@ -40,10 +40,13 @@ const ConnectionStep = (props: ConnectionStepProps) => {
       const range = document.createRange()
       // Record the range
       range.selectNode(element)
-      // Removes all ranges already created
-      window.getSelection()?.removeAllRanges()
-      // adds the current range to the window object
-      window.getSelection()?.addRange(range)
+      const selection = window.getSelection()
+      if (selection) {
+        // Removes all ranges already created
+        selection.removeAllRanges()
+        // adds the current range to the window object
+        selection.addRange(range)
+      }
     }
 
     try {

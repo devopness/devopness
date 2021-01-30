@@ -10,7 +10,7 @@ import { RiEye2Line } from 'react-icons/ri'
 import { action } from '@storybook/addon-actions'
 
 interface Map {
-    [key: string]: any
+  [key: string]: any
 }
 
 export default {
@@ -36,12 +36,12 @@ export const Default = () => {
   }
   const [titleText, setTitleText] = useState('Example Network Rules')
   const [subtitleText, setSubtitleText] = useState('Updated July 15, 2020')
+  const title = text('Title', 'Example Network Rules')
+  const subtitle = text('Subtitle', 'Updated July 15, 2020')
   const handleChangetext = () => {
     setTitleText(title)
     setSubtitleText(subtitle)
   }
-  const title = text('Title', 'Example Network Rules')
-  const subtitle = text('Subtitle', 'Updated July 15, 2020')
   button('Change text', handleChangetext)
   const indicator = number('Indicator', 3)
   const colors = color('Color', '#FFC03B')

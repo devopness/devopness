@@ -5,8 +5,8 @@ import empty_ssh_keys from 'assets/images/ssh_keys_module.svg'
 
 import { useSSHKeys } from 'app/redux/ssh-keys'
 
-import ListTable from 'app/components/core/ListTable'
-import FirstCell from 'app/components/core/ListTable/FirstCell'
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button from '../../../components/Button'
 
@@ -47,25 +47,37 @@ const SSHKeys = () => {
     )
   }
 
-  const setTooltipOfText = (value) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
-  )
-
   const columns = [
     {
       accessor: 'name',
       Header: 'Name key',
       Cell: data => (
-        <>
-          <FirstCell
-            icon={'key'}
-            value={setTooltipOfText(data.value)}
-            color={getColor('sshKey')}
-          />
-        </>
+        <CellWrapper
+          icon='key'
+          iconBackgroundColor={getColor('sshKey')}
+          value={
+            <Tooltip
+              title={data.value}
+              enableOnlyWithEllipsisPoints
+            >
+              {data.value}
+            </Tooltip>
+          }
+        />
       )
     },
-    { accessor: 'fingerprint', Header: 'Fingerprint', Cell: data => setTooltipOfText(data.value) },
+    {
+      accessor: 'fingerprint',
+      Header: 'Fingerprint',
+      Cell: data => (
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
+          {data.value}
+        </Tooltip>
+      )
+    },
     { accessor: 'actions', Header: '', Cell: data => actions(data) },
   ]
 
@@ -82,17 +94,14 @@ const SSHKeys = () => {
   }, [])
 
   return (
-    <>
-      <ListTable
-        columns={columns}
-        data={tableData || []}
-        color={getColor('sshKey')}
-        hoverColor={getColor('lightSshKey')}
-        loading={sshKeys.loading}
-        skeletonImage={empty_ssh_keys}
-        buttons
-      />
-    </>
+    <Table
+      columns={columns}
+      data={tableData}
+      hoverColor={getColor('lightSshKey')}
+      loading={sshKeys.loading}
+      skeletonImage={empty_ssh_keys}
+      buttonLoadingEffect
+    />
   )
 }
 

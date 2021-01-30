@@ -176,11 +176,7 @@ const EditVariable = () => {
         <Label
           value='Value visibility'
           help
-          helpValue={`
-            We suggest to store sensible values ​​using the option of visibility hidden,
-            with this option enabled we gonna stop showing, and even traffic,  this information
-            in our web interface.
-          `}
+          helpValue={'We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface.'}
         />
         <Controller
           control={control}

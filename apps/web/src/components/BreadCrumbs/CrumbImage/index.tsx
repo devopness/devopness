@@ -10,8 +10,8 @@ import {
 } from './styled'
 
 export enum ImageThemes {
-  Purple = "purple",
-  Dark = "dark"
+  Purple = 'purple',
+  Dark = 'dark'
 }
 
 interface CrumbImageProps {

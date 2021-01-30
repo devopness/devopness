@@ -8,16 +8,21 @@ extends:
 globals:
   Atomics: readonly
   SharedArrayBuffer: readonly
-parser: babel-eslint
+  JSX: readonly
+parser: "@typescript-eslint/parser"
 parserOptions:
   ecmaFeatures:
     jsx: true
-  ecmaVersion: 2018
+  ecmaVersion: 2019
   sourceType: module
   allowImportExportEverywhere: true
-plugins:
-  - react
+plugins: ["react", "@typescript-eslint"]
 rules:
   comma-dangle: ["error", "only-multiline"]
   camelcase: 0
   space-infix-ops: 0
+  space-before-function-paren: ["off"]
+  no-use-before-define: ["off"]
+  "@typescript-eslint/no-use-before-define": ["error"]
+  no-unused-vars: "off"
+  "@typescript-eslint/no-unused-vars": ["warn"]

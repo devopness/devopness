@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import { Cell, Column } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useApplications } from '../../../app/redux/applications'
@@ -8,8 +9,8 @@ import { useSourceProviders } from '../../../redux/source-providers'
 
 import empty_applications from 'assets/images/applications_module.svg'
 
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../../app/components/core/ListTable'
+import CellWrapper from '../../../components/Table/CellWrapper'
+import ListTable from '../../../components/Table'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
@@ -33,6 +34,7 @@ interface ApplicationTableData {
   hasSslCertificates: boolean;
   type: SdkModels.ApplicationType;
   commit: SdkModels.Commit;
+  actions?: any;
 }
 
 interface Application extends SdkModels.Application {
@@ -103,28 +105,25 @@ const ApplicationSummary = () => {
     return value
   }
 
-  const columns = [
+  const columns: Column<ApplicationTableData>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: any) => {
-        const applicationData: ApplicationTableData = data.row.original
-        const color: string = getColor('applications')
-        const icon: string = 'devices'
-        const value: string = applicationData.name
+      Cell: (data: Cell<ApplicationTableData>) => {
+        const applicationData = data.row.original
 
         return (
-          <FirstCell
-            color={color}
-            icon={icon}
+          <CellWrapper
+            icon='devices'
+            iconBackgroundColor={getColor('applications')}
             value={
-              <Tooltip title={value} enableOnlyWithEllipsisPoints>
+              <Tooltip title={applicationData.name} enableOnlyWithEllipsisPoints>
                 {
                   (applicationData.type === SdkModels.ApplicationType.Web)
-                    ? <Link href={formatUrl(value, applicationData.hasSslCertificates)} target='_blank'>
-                      {value}
+                    ? <Link href={formatUrl(applicationData.name, applicationData.hasSslCertificates)} target='_blank'>
+                      {applicationData.name}
                     </Link>
-                    : value
+                    : applicationData.name
                 }
               </Tooltip>
             }
@@ -135,13 +134,13 @@ const ApplicationSummary = () => {
     {
       accessor: 'stack',
       Header: 'Stack',
-      Cell: (data: any) => {
+      Cell: (data: Cell<ApplicationTableData>) => {
         const values: ApplicationTableData = data.row.original
         const icon = values.programming_language.toLowerCase()
         const value = `${values.programming_language}/${values.framework}`
 
         return (
-          <FirstCell
+          <CellWrapper
             icon={icon}
             value={
               <Tooltip title={value} enableOnlyWithEllipsisPoints>
@@ -155,12 +154,12 @@ const ApplicationSummary = () => {
     {
       accessor: 'repository',
       Header: 'Repository',
-      Cell: (data: any) => {
-        const values: ApplicationTableData = data.row.original
+      Cell: (data: Cell<ApplicationTableData>) => {
+        const values = data.row.original
         const icon: string | undefined = values.source_provider?.provider?.toLowerCase()
 
         return (
-          <FirstCell
+          <CellWrapper
             icon={icon}
             value={
               <Tooltip title={`${values.repository}`} enableOnlyWithEllipsisPoints>
@@ -174,11 +173,11 @@ const ApplicationSummary = () => {
     {
       accessor: 'commit',
       Header: 'Current Version',
-      Cell: (data: any) => {
-        const values: ApplicationTableData = data.row.original
+      Cell: (data: Cell<ApplicationTableData>) => {
+        const values = data.row.original
 
         if (!(values.commit?.branch && values.commit?.hash)) {
-          return '-'
+          return '—'
         }
 
         return (<Tooltip key={data.row.id} title={`${values?.commit?.message}`}>
@@ -192,35 +191,29 @@ const ApplicationSummary = () => {
       }
     },
     {
-      accessor: 'action',
+      accessor: 'actions',
       Header: '',
-      Cell: (data: any) => actions(data)
+      Cell: ({ row }: Cell<ApplicationTableData>) => (
+        <ActionsContainer key={row.id} >
+          <Button
+            type='button'
+            typeSize={'medium'}
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${row.original.id}/`)}
+          >
+            Details
+          </Button>
+          <Button
+            type='button'
+            typeSize={'medium'}
+            onClick={() => navigate(`${row.original.id}/deploy/`)}
+          >
+            Deploy
+          </Button>
+        </ActionsContainer>
+      )
     },
   ]
-
-  const actions = (data: any) => {
-    const { row } = data
-    return (
-      <ActionsContainer key={row.id} >
-        <Button
-          type='button'
-          typeSize={'medium'}
-          buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${row.original.id}/`)}
-        >
-          Details
-        </Button>
-
-        <Button
-          type='button'
-          typeSize={'medium'}
-          onClick={() => navigate(`${row.original.id}/deploy/`)}
-        >
-          Deploy
-        </Button>
-      </ActionsContainer>
-    )
-  }
 
   useEffect(() => {
     resetOpenedRepository()
@@ -239,12 +232,11 @@ const ApplicationSummary = () => {
   }, [])
 
   return (
-    <ListTable
+    <ListTable<ApplicationTableData>
       columns={columns}
       data={tableData}
-      buttons
+      buttonLoadingEffect
       loading={loadData}
-      color={getColor('applications')}
       hoverColor={getColor('lightApplications')}
       skeletonImage={empty_applications}
     />

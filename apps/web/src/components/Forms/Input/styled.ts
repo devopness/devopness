@@ -70,6 +70,5 @@ export const InputText = styled.input<PropsStyled>`
     if (props?.type === 'number') {
       return props?.removeArrows ? InputTypeNumberRemoveArrows : InputTypeNumber
     }
-  }
-  }
+  }}
 `

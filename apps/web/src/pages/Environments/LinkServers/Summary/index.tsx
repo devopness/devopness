@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
+import { Column, Cell } from 'react-table'
 
 import empty_environments from 'assets/images/environments_module.svg'
 
 import Button, { ButtonType } from '../../../../components/Button'
-import ListTable from '../../../../app/components/core/ListTable'
-import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
+import Table from '../../../../components/Table'
+import CellWrapper from '../../../../components/Table/CellWrapper'
 import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
 import Tooltip from '../../../../components/Tooltip'
 
@@ -24,14 +25,14 @@ import {
   BoxItem
 } from './styled'
 
-type EnvironmentLinkItem = {
+interface EnvironmentLinkItem {
   id: number;
   name: string;
   type: SdkModels.EnvironmentType;
   servers?: number[];
 }
 
-type TableProps = {
+interface LinkServersData {
   id: number;
   provider: string;
   name: string;
@@ -39,12 +40,13 @@ type TableProps = {
   ssh_port: number;
   environments: EnvironmentLinkItem[];
   linked: boolean;
+  actions?: any;
 }
 
-const Summary = () => {
-  const [tableData, setTableData] = useState<TableProps[]>([])
+const LinkServers = () => {
+  const [tableData, setTableData] = useState<LinkServersData[]>([])
   const [loadData, setLoadData] = useState(true)
-  const [savedLinkedServers, setSavedLinkedServers] = useState<TableProps[]>([])
+  const [savedLinkedServers, setSavedLinkedServers] = useState<LinkServersData[]>([])
   const [listOfProjectServersIndexes, setListOfProjectServersIndexes] = useState<number[]>([])
   const [listOfNewServersToLink, setListOfNewServersToLink] = useState<number[]>([])
   const [allChecked, setAllChecked] = useState(false)
@@ -157,12 +159,6 @@ const Summary = () => {
     }
   }
 
-  const setTooltipOfText = (value: any) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
-      {value}
-    </Tooltip>
-  )
-
   const setCustomTooltip = (listItems: string[]) => {
     const tooltipHtml = <BoxList>
       {
@@ -199,6 +195,17 @@ const Summary = () => {
     setAllChecked(allChecked => !allChecked)
   }
 
+  const handleListOfNewServersToLink = (checkedServerId: number) => {
+    const isServerChecked = listOfNewServersToLink.includes(checkedServerId)
+
+    if (isServerChecked) {
+      const newList = listOfNewServersToLink.filter(serverId => (serverId !== checkedServerId))
+      setListOfNewServersToLink(newList)
+    } else {
+      setListOfNewServersToLink([...listOfNewServersToLink, checkedServerId])
+    }
+  }
+
   const handleCheckboxRow = (checkedServerId: number) => {
     const newServers = tableData.map(server => {
       if (server.id === checkedServerId) {
@@ -215,16 +222,87 @@ const Summary = () => {
     handleListOfNewServersToLink(checkedServerId)
   }
 
-  const handleListOfNewServersToLink = (checkedServerId: number) => {
-    const isServerChecked = listOfNewServersToLink.includes(checkedServerId)
+  const columns: Column<LinkServersData>[] = [
+    {
+      accessor: 'provider',
+      Header: 'Provider',
+      Cell: (data: Cell<LinkServersData>) => <CellWrapper
+        key={data.row.id}
+        icon={'server'}
+        iconBackgroundColor={getColor('server')}
+        value={
+          <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            {data.value}
+          </Tooltip>
+        }
+      />
+    },
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: (data: Cell<LinkServersData>) => {
+        return <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          {data.value}
+        </Tooltip>
+      }
+    },
+    {
+      accessor: 'ip',
+      Header: 'Ip address',
+      Cell: (data: Cell<LinkServersData>) => {
+        return <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          {data.value}
+        </Tooltip>
+      }
+    },
+    {
+      accessor: 'ssh_port',
+      Header: 'Ssh port',
+      Cell: (data: Cell<LinkServersData>) => {
+        return <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          {data.value}
+        </Tooltip>
+      }
+    },
+    {
+      accessor: 'environments',
+      Header: 'Environments',
+      Cell: (data: Cell<LinkServersData>) => {
+        const listEnvironments: SdkModels.Environment[] = data.value
 
-    if (isServerChecked) {
-      const newList = listOfNewServersToLink.filter(serverId => (serverId !== checkedServerId))
-      setListOfNewServersToLink(newList)
-    } else {
-      setListOfNewServersToLink([...listOfNewServersToLink, checkedServerId])
+        const listItems = listEnvironments.map((environment) => {
+          return `${environment.name} [${environment.type}]`
+        })
+
+        return setCustomTooltip(listItems)
+      }
+    },
+    {
+      accessor: 'actions',
+      Header: <Grid key='grid-content-header' header>
+        <MaterialCheckbox
+          key='checkbox-stroke-header'
+          isChecked={allChecked}
+          onClick={() => handleStrokeCheckbox()}
+          disabled={createLoading}
+          error={false}
+          size='medium'
+        />
+      </Grid>,
+      Cell: (data: Cell<LinkServersData>) => (
+        <Grid key={`grid-content${data.row.id}`}>
+          <MaterialCheckbox
+            key={`checkbox-row${data.row.original.id}`}
+            isChecked={data.row.original.linked}
+            onClick={() => handleCheckboxRow(data.row.original.id)}
+            disabled={createLoading}
+            error={false}
+            size='medium'
+          />
+        </Grid>
+      )
     }
-  }
+  ]
 
   useEffect(() => {
     if (environments.success) {
@@ -276,67 +354,12 @@ const Summary = () => {
     setLoadData(true)
   }, [])
 
-  const columns = [
-    {
-      accessor: 'provider',
-      Header: 'Provider',
-      Cell: (data: any) => <FirstCell
-        key={data.row.id}
-        color={getColor('server')}
-        icon={'server'}
-        value={setTooltipOfText(data.value)}
-      />
-    },
-    { accessor: 'name', Header: 'Name', Cell: (data: any) => setTooltipOfText(data.value) },
-    { accessor: 'ip', Header: 'Ip address', Cell: (data: any) => setTooltipOfText(data.value) },
-    { accessor: 'ssh_port', Header: 'Ssh port', Cell: (data: any) => setTooltipOfText(data.value) },
-    {
-      accessor: 'environments',
-      Header: 'Environments',
-      Cell: (data: any) => {
-        const listEnvironments: SdkModels.Environment[] = data.value
-
-        const listItems = listEnvironments.map((environment) => {
-          return `${environment.name} [${environment.type}]`
-        })
-
-        return setCustomTooltip(listItems)
-      }
-    },
-    {
-      accessor: 'action',
-      Header: <Grid key='grid-content-header' header>
-        <MaterialCheckbox
-          key='checkbox-stroke-header'
-          isChecked={allChecked}
-          onClick={() => handleStrokeCheckbox()}
-          disabled={createLoading}
-          error={false}
-          size='medium'
-        />
-      </Grid>,
-      Cell: (data: any) => (
-        <Grid key={`grid-content${data.row.id}`}>
-          <MaterialCheckbox
-            key={`checkbox-row${data.row.original.id}`}
-            isChecked={data.row.original.linked}
-            onClick={() => handleCheckboxRow(data.row.original.id)}
-            disabled={createLoading}
-            error={false}
-            size='medium'
-          />
-        </Grid>
-      )
-    }
-  ]
-
   return (
     <Container>
-      <ListTable
+      <Table<LinkServersData>
         columns={columns}
         data={tableData}
         loading={loadData}
-        color={getColor('environment')}
         hoverColor={getColor('lightEnvironment')}
         skeletonImage={empty_environments}
       />
@@ -358,4 +381,4 @@ const Summary = () => {
   )
 }
 
-export default Summary
+export default LinkServers

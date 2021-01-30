@@ -89,7 +89,7 @@ const EditCronJob = (): JSX.Element => {
 
     switch (stepNumber) {
       case 1:
-        if (formValues?.environment?.servers.length == 0) {
+        if (formValues?.environment?.servers.length === 0) {
           setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'
@@ -119,7 +119,6 @@ const EditCronJob = (): JSX.Element => {
     {
       label: 'Environment',
       component: <EnvironmentStepUtils
-        useFormContext={useFormContext}
         headerTitle='Choose the servers you want to run this Cron Job'
         headerSubTitle='Select at least one server of your environments for the sync of that cron.'
         skeletonImage={empty_servers}

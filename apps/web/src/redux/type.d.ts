@@ -8,21 +8,17 @@ import { InitialStateNetwork } from './network/reducer'
 import { InitialStateProviders } from './source-providers/reducer'
 import { InitialStateVariables } from './variables/reducer'
 import { InitialStateLog } from './log/reducer'
-import { SdkError } from '@devopness/sdk-js/dist/common/Exceptions'
-
-const { ArgumentNullException, ErrorResponseData, NetworkError, ApiError } = SdkExceptions
 export interface GenericData<T> {
   data: T | null;
-  error: ArgumentNullException | ErrorResponseData | NetworkError | ApiError<T> | null;
+  error: any;
   success: ApiResponse<T> | string | null;
-  test?: SdkError;
   loading: boolean;
   id?: string;
 }
 
 export interface GenericDataList<T> {
   data: T[] | null;
-  error: ArgumentNullException | ErrorResponseData | NetworkError | ApiError<T> | null;
+  error: any;
   success: ApiResponse<T> | string | null;
   loading: boolean;
 }

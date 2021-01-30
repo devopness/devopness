@@ -1,18 +1,18 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
+import { Cell, Column } from 'react-table'
 import moment from 'moment'
 
-import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../redux/variables'
-
-import ListTable from '../../../../app/components/core/ListTable'
-import Tooltip from '../../../../components/Tooltip'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
+import Table from '../../../../components/Table'
+import Tooltip from '../../../../components/Tooltip'
 import Button, { ButtonType } from '../../../../components/Button'
 import CopyToClipboard from '../../../../components/CopyToClipboard'
 
 import { getColor } from '../../../../helpers/theme'
+import { useApplications } from '../../../../app/redux/applications'
+import { useVariables } from '../../../../redux/variables'
 
 import empty_applications from 'assets/images/applications_module.svg'
 
@@ -25,9 +25,14 @@ interface DeleteVariable {
   updated_at: string;
 }
 
-const VariablesSummary = () => {
-  const [loadData, setLoadData] = useState<boolean>(true)
-  const [tableData, setTableData] = useState<SdkModels.Variable[]>([])
+interface VariablesData extends SdkModels.Variable {
+  projectId: number;
+  applicationId: number;
+  actions?: any;
+}
+
+const Variables = () => {
+  const [tableData, setTableData] = useState<VariablesData[]>([])
 
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
   const [deleteItemData, setDeleteItemData] = useState<DeleteVariable | null>()
@@ -59,85 +64,105 @@ const VariablesSummary = () => {
     }
   }
 
-  const actions = (data: any) => {
-    const { row } = data
-    const projectId = openedApplication.data?.project_id
-    const applicationId = openedApplication.data?.id
-    const variableId = row.original.id
-
-    return (
-      <ActionsContainer key={row.id} >
-        <Button
-          type='button'
-          typeSize={'medium'}
-          color={getColor('gray50')}
-          icon='edit'
-          buttonType={ButtonType.OutlinedAuxiliary}
-          onClick={() => {
-            navigate(`/projects/${projectId}/applications/${applicationId}/variables/${variableId}/edit/`)
-          }}
-        >
-          EDIT
-        </Button>
-        <Button
-          type='button'
-          typeSize={'medium'}
-          color={getColor('gray50')}
-          icon='delete'
-          buttonType={ButtonType.OutlinedAuxiliary}
-          onClick={() => handleDeleteDialog(row?.original)}
-        >
-          REMOVE
-        </Button>
-      </ActionsContainer>
-    )
-  }
-
-  const setTooltipOfText = (value: string) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
-  )
-
-  const columns = useMemo(() => [
+  const columns: Column<VariablesData>[] = [
     {
       accessor: 'key',
       Header: 'Key',
-      Cell: (data: any) => {
+      Cell: (data: Cell<VariablesData>) => {
         return <CopyToClipboard index={`key${data.row.index}`}>{data.value}</CopyToClipboard>
       }
     },
     {
       accessor: 'value',
       Header: 'Value',
-      Cell: (data: any) => {
+      Cell: (data: Cell<VariablesData>) => {
         if (data.row.original.hidden) {
-          return setTooltipOfText(data.value)
+          return <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            {data.value}
+          </Tooltip>
         }
-        return <CopyToClipboard index={`value${data.row.index}`}>{setTooltipOfText(data.value)}</CopyToClipboard>
+        return <CopyToClipboard index={`value${data.row.index}`}>
+          <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            {data.value}
+          </Tooltip>
+        </CopyToClipboard>
       }
     },
     {
       accessor: 'created_at',
       Header: 'Create At',
-      Cell: (data: any) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+      Cell: (data: Cell<VariablesData>) => {
+        const value = moment(data.value).format('DD MMM YYYY, HH:mm a')
+        return (
+          <Tooltip title={value} enableOnlyWithEllipsisPoints>
+            {value}
+          </Tooltip>
+        )
+      }
     },
-    { accessor: 'actions', Header: '', Cell: (data: any) => actions(data) },
-  ], [variables.data])
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data: Cell<VariablesData>) => {
+        const { id, projectId, applicationId } = data.row.original
+
+        return (
+          <ActionsContainer key={data.row.id} >
+            <Button
+              type='button'
+              typeSize={'medium'}
+              color={getColor('gray50')}
+              icon='edit'
+              buttonType={ButtonType.OutlinedAuxiliary}
+              onClick={() => {
+                navigate(`/projects/${projectId}/applications/${applicationId}/variables/${id}/edit/`)
+              }}
+            >
+              EDIT
+            </Button>
+            <Button
+              type='button'
+              typeSize={'medium'}
+              color={getColor('gray50')}
+              icon='delete'
+              buttonType={ButtonType.OutlinedAuxiliary}
+              onClick={() => handleDeleteDialog(data.row?.original)}
+            >
+              REMOVE
+            </Button>
+          </ActionsContainer>
+        )
+      }
+    },
+  ]
+
+  const mountVariableData = (variables: SdkModels.Variable[]) => {
+    const projectId = openedApplication.data?.project_id
+    const applicationId = openedApplication.data?.id
+
+    if (projectId && applicationId) {
+      const variablesData: VariablesData[] = variables.map((variable) => ({
+        ...variable,
+        projectId,
+        applicationId
+      }))
+
+      setTableData(variablesData)
+    }
+  }
 
   useEffect(() => {
     if (variables.data) {
-      setTableData(variables.data)
+      mountVariableData(variables.data)
     }
-
-    setLoadData(false)
   }, [variables.data])
 
   useEffect(() => {
     fetchApplicationVariables()
-    setLoadData(true)
   }, [])
 
   return (
-    <>
+    <Fragment>
       <DeleteDialog
         label='You are about to delete this variable'
         handleClose={() => setDeleteDialogIsOpen(false)}
@@ -145,17 +170,16 @@ const VariablesSummary = () => {
         onDelete={handleDeleteVariable}
         item={deleteItemData}
       />
-      <ListTable
+      <Table<VariablesData>
         columns={columns}
-        data={tableData || []}
-        color={getColor('applications')}
+        data={tableData}
         hoverColor={getColor('lightApplications')}
-        loading={loadData}
         skeletonImage={empty_applications}
-        buttons
+        loading={variables.loading}
+        buttonLoadingEffect
       />
-    </>
+    </Fragment>
   )
 }
 
-export default VariablesSummary
+export default Variables

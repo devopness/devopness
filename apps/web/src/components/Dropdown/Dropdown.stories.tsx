@@ -1,9 +1,10 @@
-import React, { useMemo } from 'react'
+import React from 'react'
+import { Cell, Column } from 'react-table'
 import { action } from '@storybook/addon-actions'
 import { withKnobs, radios } from '@storybook/addon-knobs'
 import { storiesOf } from '@storybook/react'
 
-import ListTable from '../../app/components/core/ListTable'
+import Table from '../../components/Table'
 
 import Dropdown, { Variation, DropdownOption } from '.'
 
@@ -55,13 +56,13 @@ const optionsWithGroup: DropdownOption[] = [
 
 export const DropdownGroup = () => {
   const typeOrientationDefault = 'left'
-  const optionsOrientation: Record<string | number, number | "left" | "right" | "center"> = {
+  const optionsOrientation: Record<string | number, number | 'left' | 'right' | 'center'> = {
     'default': 0,
     'left': 'left',
     'right': 'right',
     'center': 'center'
   }
-  const orientationDropdown = radios<number | "left" | "right" | "center">('Orientation', optionsOrientation, typeOrientationDefault)
+  const orientationDropdown = radios<number | 'left' | 'right' | 'center'>('Orientation', optionsOrientation, typeOrientationDefault)
 
   return (
     <Grid>
@@ -86,40 +87,56 @@ export const DropdownGroup = () => {
   )
 }
 
+interface DropdownInTableData {
+  data_id: number;
+  name: string;
+  framework: string;
+  lang: string;
+  directory: string;
+}
+
 export const DropdownInTable = () => {
-  const rows = [
+  const rows: DropdownInTableData[] = [
     { data_id: 1, name: 'value.com.br', framework: 'none', lang: 'nodejs', directory: '/public' },
     { data_id: 2, name: 'domain.com.br', framework: 'none', lang: 'golang', directory: '/public' },
     { data_id: 3, name: 'address.org', framework: 'none', lang: 'ruby', directory: '/public' },
   ]
 
-  const columns = [
-    { accessor: 'name', Header: 'Name' },
-    { accessor: 'framework', Header: 'Framework' },
-    { accessor: 'lang', Header: 'Language' },
+  const columns: Column<DropdownInTableData>[] = [
+    { accessor: 'name', Header: 'Name', Cell: (data: Cell<DropdownInTableData>) => (data.value || '—') },
+    { accessor: 'framework', Header: 'Framework', Cell: (data: Cell<DropdownInTableData>) => (data.value || '—') },
+    { accessor: 'lang', Header: 'Language', Cell: (data: Cell<DropdownInTableData>) => (data.value || '—') },
     {
       accessor: 'data_id',
       Header: 'Providers',
-      Cell: () => {
-        return useMemo(() => (
-          <Dropdown
-            id='table-dropdown'
-            items={options}
-            variation={Variation.DefaultButton}
-            buttonProps={{ buttonType: ButtonType.OutlinedAuxiliary, revertOrientation: true }}
-            label='Actions'
-            anchorOrigin={{
-              vertical: 'bottom',
-              horizontal: 'left',
-            }}
-          />
-        ), [options])
-      }
+      Cell: () => (
+        <Dropdown
+          id='table-dropdown'
+          items={options}
+          variation={Variation.DefaultButton}
+          buttonProps={{
+            buttonType: ButtonType.OutlinedAuxiliary,
+            revertOrientation: true
+          }}
+          label='Actions'
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left',
+          }}
+        />
+      )
     },
     { accessor: 'directory', Header: 'Public Directory' },
   ]
 
-  return (<ListTable data={rows} columns={columns} color='#786efd' hoverColor='#f8f9ff' />)
+  return (
+    <Table<DropdownInTableData>
+      data={rows}
+      columns={columns}
+      color='#786efd'
+      hoverColor='#f8f9ff'
+    />
+  )
 }
 
 storiesOf('Dropdown', module)

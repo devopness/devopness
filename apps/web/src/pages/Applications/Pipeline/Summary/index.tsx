@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
+import { Column, Cell } from 'react-table'
 
 import { usePipelines } from '../../../../redux/pipelines'
 import { useStaticData } from '../../../../app/redux/static-data'
 
-import ListTable from '../../../../app/components/core/ListTable'
+import Table from '../../../../components/Table'
 import Tooltip from '../../../../components/Tooltip'
 import DeleteDialog from '../../../../app/components/core/DeleteDialog'
 import Button, { ButtonType } from '../../../../components/Button'
@@ -17,7 +18,7 @@ import empty_applications from 'assets/images/applications_module.svg'
 
 import { ActionsContainer } from './styled'
 
-interface Pipeline {
+interface PipelineData {
   id?: number;
   name?: string;
   trigger_event?: string;
@@ -26,12 +27,13 @@ interface Pipeline {
   source_code?: string;
   created_at?: string;
   updated_at?: string;
+  actions?: any;
 }
 
 const Pipelines = (): JSX.Element => {
-  const [tableData, setTableData] = useState<Pipeline[]>([])
+  const [tableData, setTableData] = useState<PipelineData[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
-  const [deleteItemData, setDeleteItemData] = useState<Pipeline | null>()
+  const [deleteItemData, setDeleteItemData] = useState<PipelineData | null>()
 
   const {
     pipelines,
@@ -46,7 +48,7 @@ const Pipelines = (): JSX.Element => {
   } = useStaticData()
 
   const { applications: { deployment_steps } } = staticData
-  const staticSteps: Pipeline[] | null = deployment_steps?.map((
+  const staticSteps: PipelineData[] | null = deployment_steps?.map((
     staticStep: SdkModels.DeploymentDefaultStep,
     index: number
   ) => {
@@ -61,7 +63,7 @@ const Pipelines = (): JSX.Element => {
     }
   }) || null
 
-  const handleDeleteDialog = (pipelineData: Pipeline): void => {
+  const handleDeleteDialog = (pipelineData: PipelineData): void => {
     const deleteItem = {
       id: pipelineData.id,
       name: pipelineData.name,
@@ -81,41 +83,22 @@ const Pipelines = (): JSX.Element => {
     }
   }
 
-  const actions = (data: any) => {
-    const { row } = data
-
-    if (row.original?.default) {
-      return <ActionsContainer key={row.id} />
-    }
-
-    return (
-      <ActionsContainer key={row.original.id} >
-        <Button
-          type='button'
-          typeSize='medium'
-          color={getColor('gray50')}
-          icon='delete'
-          buttonType={ButtonType.OutlinedAuxiliary}
-          onClick={() => handleDeleteDialog(row?.original)}
-        >
-          REMOVE
-        </Button>
-      </ActionsContainer>
-    )
-  }
-
   const handleAddTooltipCell = (value: string) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>
       {value}
     </Tooltip>
   )
 
-  const columns = [
-    { accessor: 'name', Header: 'Steps' },
+  const columns: Column<PipelineData>[] = [
+    {
+      accessor: 'name',
+      Header: 'Steps',
+      Cell: (data: Cell<PipelineData>) => (data.value || '—')
+    },
     {
       accessor: 'source_code',
       Header: 'Command',
-      Cell: (data: any) => {
+      Cell: (data: Cell<PipelineData>) => {
         if (data.row.original?.default) {
           return handleAddTooltipCell(data.value)
         }
@@ -127,15 +110,38 @@ const Pipelines = (): JSX.Element => {
     {
       accessor: 'updated_at',
       Header: 'Updated At',
-      Cell: (data: any) => handleAddTooltipCell(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+      Cell: (data: Cell<PipelineData>) => handleAddTooltipCell(moment(data.value).format('DD MMM YYYY, HH:mm a'))
     },
-    { accessor: 'actions', Header: '', Cell: (data: any) => actions(data) },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data: Cell<PipelineData>) => {
+        if (data.row.original?.default) {
+          return <ActionsContainer key={data.row.id} />
+        }
+
+        return (
+          <ActionsContainer key={data.row.original.id} >
+            <Button
+              type='button'
+              typeSize='medium'
+              color={getColor('gray50')}
+              icon='delete'
+              buttonType={ButtonType.OutlinedAuxiliary}
+              onClick={() => handleDeleteDialog(data.row.original)}
+            >
+              REMOVE
+            </Button>
+          </ActionsContainer>
+        )
+      }
+    },
   ]
 
   useEffect(() => {
     if (pipelines.data && staticData) {
-      const pipelinesData: Pipeline[] = pipelines.data
-      const steps = staticSteps?.map((staticStep: Pipeline) => {
+      const pipelinesData: PipelineData[] = pipelines.data
+      const steps = staticSteps?.map((staticStep: PipelineData) => {
         const group = pipelinesData
           .filter(({ trigger_event }) => {
             return (trigger_event === staticStep?.trigger_event)
@@ -164,7 +170,7 @@ const Pipelines = (): JSX.Element => {
   }, [])
 
   return (
-    <>
+    <Fragment>
       <DeleteDialog
         label='You are about to delete this step pipeline'
         handleClose={() => setDeleteDialogIsOpen(false)}
@@ -172,16 +178,15 @@ const Pipelines = (): JSX.Element => {
         onDelete={handleDeleteStepPipeline}
         item={deleteItemData || []}
       />
-      <ListTable
+      <Table<PipelineData>
         columns={columns}
         data={tableData}
-        color={getColor('applications')}
         hoverColor={getColor('lightApplications')}
         loading={pipelines.loading}
         skeletonImage={empty_applications}
-        buttons
+        buttonLoadingEffect
       />
-    </>
+    </Fragment>
   )
 }
 

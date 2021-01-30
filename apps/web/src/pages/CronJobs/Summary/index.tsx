@@ -1,22 +1,27 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import { Column, Cell, RowOriginalProps } from 'react-table'
+import { SdkModels } from '@devopness/sdk-js'
+
+import Button, { ButtonType } from '../../../components/Button'
+import CellWrapper from '../../../components/Table/CellWrapper'
+import Table from '../../../components/Table'
+import Tooltip from '../../../components/Tooltip'
 
 import empty_cron_jobs from 'assets/images/cron_jobs_module.svg'
 
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 
-import Button, { ButtonType } from '../../../components/Button'
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../../app/components/core/ListTable'
-import Tooltip from '../../../components/Tooltip'
-
 import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer, ButtonLink } from './styled'
-import { SdkModels } from '@devopness/sdk-js'
 
-const CronJobsSummary = () => {
-  const [tableData, setTableData] = useState<SdkModels.CronJob[]>([])
+interface CronJobData extends SdkModels.CronJob {
+  actions?: any;
+}
+
+const CronJobs = () => {
+  const [tableData, setTableData] = useState<CronJobData[]>([])
 
   const {
     cronJobs,
@@ -24,87 +29,84 @@ const CronJobsSummary = () => {
     resetCronJobData
   } = useCronJobs()
 
-  const setTooltipOfText = (value: any) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
-      {value}
-    </Tooltip>
-  )
-
-  const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => (
-    <FirstCell
-      color={color}
-      icon={icon}
-      value={
-        <Tooltip title={value?.application?.name} enableOnlyWithEllipsisPoints>
-          <ButtonLink
-            onClick={() => navigate(`../applications/${value.application?.id}/`)}>
-            {value.application?.name}
-          </ButtonLink>
-        </Tooltip>
-      }
-    />
-  )
-
-  const columns = [
+  const columns: Column<CronJobData>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: any) => <FirstCell
-        color={getColor('cronJob')}
-        icon={'alarmOn'}
-        value={setTooltipOfText(data.value)}
+      Cell: (data: Cell<CronJobData>) => <CellWrapper
+        iconBackgroundColor={getColor('cronJob')}
+        icon='alarmOn'
+        value={
+          <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            {data.value}
+          </Tooltip>
+        }
       />
     },
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: any) => setTooltipOfText(data.value)
+      Cell: (data: Cell<CronJobData>) => (
+        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          {data.value}
+        </Tooltip>
+      )
     },
     {
       accessor: 'pattern_human_readable',
       Header: 'Frequency',
-      Cell: (data: any) => setTooltipOfText(data.value)
+      Cell: (data: Cell<CronJobData>) => (
+        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          {data.value}
+        </Tooltip>
+      )
     },
     {
       accessor: 'run_as_user',
       Header: 'Run as',
-      Cell: (data: any) => setTooltipOfText(data.value)
+      Cell: (data: Cell<CronJobData>) => (
+        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          {data.value}
+        </Tooltip>
+      )
     },
     {
       accessor: 'application',
       Header: 'Required By',
-      Cell: (data: any) => {
-        const value = data.row.original
-        const columnWithIconData = {
-          color: getColor('applications'),
-          icon: 'devices',
-          value
-        }
+      Cell: (data: Cell<CronJobData>) => {
+        const values: RowOriginalProps<CronJobData> = data.row.original
 
-        return setColumnWithIcon(columnWithIconData)
+        return (<CellWrapper
+          iconBackgroundColor={getColor('applications')}
+          icon='devices'
+          value={
+            <Tooltip title={`${values?.application?.name}`} enableOnlyWithEllipsisPoints>
+              <ButtonLink
+                onClick={() => navigate(`../applications/${values.application?.id}/`)}>
+                {values.application?.name}
+              </ButtonLink>
+            </Tooltip>
+          }
+        />)
       }
     },
     {
-      accessor: 'action',
+      accessor: 'actions',
       Header: '',
-      Cell: (data: any) => actions(data)
+      Cell: (data: Cell<CronJobData>) => (
+        <ActionsContainer key={data.row.id} >
+          <Button
+            type='button'
+            typeSize={'medium'}
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${data.row.original.id}/`)}
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      )
     }
   ]
-
-  const actions = (data: any) => {
-    return (
-      <ActionsContainer key={data.row.id} >
-        <Button
-          type='button'
-          typeSize={'medium'}
-          buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${data.row.original.id}/`)}
-        >
-          Details
-        </Button>
-      </ActionsContainer>
-    )
-  }
 
   useEffect(() => {
     if (cronJobs.data) {
@@ -120,16 +122,15 @@ const CronJobsSummary = () => {
   }, [])
 
   return (
-    <ListTable
+    <Table<CronJobData>
       columns={columns}
       data={tableData}
       loading={cronJobs.loading}
-      color={getColor('cronJob')}
       hoverColor={getColor('lightCronJob')}
       skeletonImage={empty_cron_jobs}
-      buttons
+      buttonLoadingEffect
     />
   )
 }
 
-export default CronJobsSummary
+export default CronJobs

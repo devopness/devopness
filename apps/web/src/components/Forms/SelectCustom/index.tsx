@@ -117,7 +117,7 @@ const SelectCustom = (props: SelectProps) => {
     const inputValue = props?.selectProps?.inputValue
 
     const noOptions = () => {
-      if (props?.options.length == 0 && !inputValue) {
+      if (props?.options.length === 0 && !inputValue) {
         return (
           <NoOption>No options...</NoOption>
         )
@@ -177,8 +177,8 @@ const SelectCustom = (props: SelectProps) => {
   }, [])
 
   const hasErrorWithNoOptions = (options: any, dataError: Record<string, any> | undefined) => {
-    const hasNoOptions = options?.length == 0
-    const hasError = dataError != undefined
+    const hasNoOptions = options?.length === 0
+    const hasError = dataError !== undefined
 
     return hasNoOptions && hasError
   }

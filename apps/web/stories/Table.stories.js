@@ -6,7 +6,7 @@ import Table, { Column } from 'app/components/core/Table'
 import TableLayout from 'app/components/core/TableLayout/index'
 
 export default {
-  title: 'Table',
+  title: 'Table - Old',
   component: Table,
   parameters: {
     notes:

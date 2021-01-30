@@ -8,14 +8,14 @@ import React, {
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
+import { Column, Cell, RowOriginalProps } from 'react-table'
 
 import iconLoader from '../../../../helpers/iconLoader'
 import { getColor } from '../../../../helpers/theme'
 
 import { Text } from '../../../../components/Forms'
-
-import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../../../app/components/core/ListTable'
+import CellWrapper from '../../../../components/Table/CellWrapper'
+import Table from '../../../../components/Table'
 import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
 
 import empty_servers from 'assets/images/servers_module.svg'
@@ -63,7 +63,8 @@ interface ServerTableDataProps {
   name: {
     value: string;
     icon: string;
-  }
+  },
+  actions?: any;
 }
 
 const DeployStep = (props: DeployStepProps) => {
@@ -79,9 +80,9 @@ const DeployStep = (props: DeployStepProps) => {
     commitedAt: '-',
     responsibleByCommit: '-'
   })
+  const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
   const [allChecked, setAllChecked] = useState<boolean>(false)
   const [loadingTable, setLoadingTable] = useState<boolean>(false)
-  const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
   const [applicationLinkedServers, setApplicationLinkedServers] = useState<number[]>([])
 
   const { watch } = useFormContext()
@@ -145,15 +146,17 @@ const DeployStep = (props: DeployStepProps) => {
     return liveCommitHash === requestedCommitHash
   }
 
-  const columns = [
+  const columns: Column<ServerTableDataProps>[] = [
     {
       accessor: 'name',
       Header: 'Servers',
-      Cell: (data: any) => <FirstCell
-        color={getColor('server')}
-        icon={data.value.icon}
-        value={data.value.value}
-      />
+      Cell: (data: Cell<ServerTableDataProps>) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('server')}
+          icon={data.row.original.name.icon}
+          value={data.row.original.name.value}
+        />
+      )
     },
     {
       accessor: 'actions',
@@ -170,8 +173,8 @@ const DeployStep = (props: DeployStepProps) => {
           />
         </Grid>
       ),
-      Cell: (data: any) => {
-        const server = data.row.original
+      Cell: (data: Cell<ServerTableDataProps>) => {
+        const server: RowOriginalProps<ServerTableDataProps> = data.row.original
 
         return (
           <Grid key={data.row.index}>
@@ -222,7 +225,7 @@ const DeployStep = (props: DeployStepProps) => {
               {' '}
               {
                 confirmInformation.applicationWeb
-                  ? <Link href={`http://${confirmInformation.applicationDomainName}`} target='_blank'>
+                  ? <Link href={`http://${confirmInformation.applicationDomainName}`} target='_blank' rel='noreferrer noopener'>
                     {confirmInformation.applicationName}
                   </Link>
                   : confirmInformation.applicationName
@@ -259,6 +262,7 @@ const DeployStep = (props: DeployStepProps) => {
               Commit: <Link
                 href={`${confirmInformation.commitUrl}`}
                 target='_blank'
+                rel='noreferrer noopener'
               >
                 ({confirmInformation.commitHash})
               </Link>
@@ -293,10 +297,10 @@ const DeployStep = (props: DeployStepProps) => {
           }
         </ContentBranchInformation>
       </ContentInformation>
-      <ListTable
+      <Table<ServerTableDataProps>
         columns={columns}
         data={tableData}
-        hoverColor='#f8f9ff'
+        hoverColor={getColor('background')}
         smallContainer
         loading={loadingTable}
         emptyTableMessage='Loading servers of the application'

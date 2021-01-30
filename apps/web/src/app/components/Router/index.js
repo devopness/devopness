@@ -19,7 +19,6 @@ import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWr
 import PublicWrapper from '../../../router/wrappers/PublicWrapper'
 
 // INFO Routes
-import AppDeployments from 'app/pages/Applications/Deployments'
 import Page404 from 'app/pages/404'
 
 import Login from '../../../pages/Account/Login'
@@ -220,7 +219,6 @@ const Router = () => {
                         <Page404 default />
                         <OpenedProjectWrapper path='/' components={Applications.Details} />
                         <ApplicationWrapper path='edit' components={Applications.Edit} />
-                        <ApplicationWrapper path='deploy-settings' components={AppDeployments.Edit} />
 
                         <BaseWrapper path='deploy'>
                           <Page404 default />
