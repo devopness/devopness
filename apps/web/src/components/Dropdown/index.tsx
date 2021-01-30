@@ -1,12 +1,11 @@
 import React, { memo } from 'react'
 import Popover, { PopoverOrigin } from '@material-ui/core/Popover'
-import { getMiniCardBackground } from '../../helpers/theme'
 
 import PopupState, {
   bindTrigger,
   bindPopover,
   InjectedProps as PopupStateProps
-} from 'material-ui-popup-state';
+} from 'material-ui-popup-state'
 
 import Tooltip from '../../components/Tooltip'
 import iconLoader from '../../helpers/iconLoader'
@@ -153,7 +152,7 @@ const Dropdown = ({
   )
 
   return (
-    <PopupState variant="popover" popupId="demo-popup-popover">
+    <PopupState variant='popover' popupId='demo-popup-popover'>
       {
         (popupState: PopupStateProps) => {
           const popupTrigger = { ...bindTrigger(popupState) }
@@ -223,7 +222,7 @@ const Dropdown = ({
         }
       }
     </PopupState >
-  );
+  )
 }
 
 export default memo(Dropdown)

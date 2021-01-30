@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
+import Button from '../../../components/Button'
+
 import empty_servers from 'assets/images/servers_module.svg'
 
 import { useProjects } from 'app/redux/projects'
 import { useServers } from '../../../redux/servers'
 
 import { getColor } from 'src/helpers/theme'
-
-import ListTable from 'app/components/core/ListTable'
-import FirstCell from 'app/components/core/ListTable/FirstCell'
-import Button from '../../../components/Button'
 
 import { ActionsContainer } from './styled'
 
@@ -36,18 +36,6 @@ const ServerSummary = () => {
     }
   }
 
-  const actions = (data) => (
-    <ActionsContainer>
-      <Button
-        type='button'
-        typeSize={'medium'}
-        onClick={() => detailNavigation(data.row?.original?.id)}
-      >
-        Details
-      </Button>
-    </ActionsContainer>
-  )
-
   const handleTableData = () => {
     const formatServersData = servers.data?.map(server => (
       {
@@ -66,11 +54,33 @@ const ServerSummary = () => {
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: data => <FirstCell color={getColor('server')} icon={'server'} value={data.value} />
+      Cell: data => {
+        return (
+          <CellWrapper
+            iconBackgroundColor={getColor('server')}
+            icon={'server'}
+            value={data.value}
+          />
+        )
+      }
     },
     { accessor: 'ip', Header: 'ip address' },
     { accessor: 'ssh', Header: 'SSH PORT' },
-    { accessor: 'action', Header: '', Cell: data => actions(data) },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: data => (
+        <ActionsContainer>
+          <Button
+            type='button'
+            typeSize={'medium'}
+            onClick={() => detailNavigation(data.row?.original?.id)}
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      )
+    },
   ]
 
   useEffect(() => {
@@ -96,17 +106,14 @@ const ServerSummary = () => {
   }, [])
 
   return (
-    <>
-      <ListTable
-        columns={columns}
-        data={tableData}
-        loading={loadData}
-        buttons
-        color={getColor('server')}
-        hoverColor={getColor('lightServer')}
-        skeletonImage={empty_servers}
-      />
-    </>
+    <Table
+      columns={columns}
+      data={tableData}
+      hoverColor={getColor('lightServer')}
+      skeletonImage={empty_servers}
+      loading={loadData}
+      buttonLoadingEffect
+    />
   )
 }
 

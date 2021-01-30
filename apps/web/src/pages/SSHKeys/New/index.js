@@ -90,7 +90,6 @@ const NewSSHKey = () => {
     {
       label: 'Environment',
       component: <EnvironmentStepUtils
-        useFormContext={useFormContext}
         headerTitle='In which environment this key will be inserted?'
         headerSubTitle='Select at least one server for the chosen environment.'
         skeletonImage={empty_servers}

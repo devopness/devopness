@@ -29,7 +29,7 @@
     }
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}, !*.d.{ts}": [
+    "*.{ts,tsx,js,jsx}": [
       "yarn run lint"
     ]
   },
@@ -102,8 +102,11 @@
     "@types/react-dom": "^16.9.8",
     "@types/react-redux": "^7.1.9",
     "@types/react-select": "^3.0.16",
+    "@types/react-table": "^7.0.28",
     "@types/storybook__react": "^5.2.1",
     "@types/styled-components": "^5.1.2",
+    "@typescript-eslint/eslint-plugin": "^4.14.0",
+    "@typescript-eslint/parser": "^4.14.0",
     "babel-eslint": "^10.1.0",
     "babel-jest": "^24.8.0",
     "babel-loader": "^8.1.0",

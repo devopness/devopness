@@ -1,11 +1,12 @@
 import React, { useEffect, useState, memo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
+import { Column, Cell } from 'react-table'
 import { navigate } from '@reach/router'
 import moment from 'moment'
 
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
 import Button, { ButtonType } from '../../../components/Button'
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../../app/components/core/ListTable'
 import Tooltip from '../../../components/Tooltip'
 
 import { useEnvironments } from '../../../redux/environments'
@@ -19,11 +20,17 @@ import {
   BoxItem
 } from './styled'
 
-const EnvironmentSummary = () => {
-  const [loadData, setLoadData] = useState(true)
-  const [tableData, setTableData] = useState<SdkModels.Environment[]>([])
+interface EnvironmentData extends SdkModels.Environment {
+  actions?: any;
+}
 
-  const { environments, fetchEnvironmentsByProjectId } = useEnvironments()
+const EnvironmentSummary = () => {
+  const [tableData, setTableData] = useState<EnvironmentData[]>([])
+
+  const {
+    environments,
+    fetchEnvironmentsByProjectId
+  } = useEnvironments()
 
   const setTooltipOfText = (value: any) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>
@@ -52,30 +59,30 @@ const EnvironmentSummary = () => {
     )
   }
 
-  const columns = [
+  const columns: Column<EnvironmentData>[] = [
     {
       accessor: 'type',
       Header: 'Type',
-      Cell: (data: any) => (<FirstCell
-        color={getColor('environment')}
-        icon={'cubes'}
+      Cell: (data: Cell<EnvironmentData>) => (<CellWrapper
+        icon='cubes'
+        iconBackgroundColor={getColor('environment')}
         value={setTooltipOfText(data.value)}
       />)
     },
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: any) => setTooltipOfText(data.value)
+      Cell: (data: Cell<EnvironmentData>) => setTooltipOfText(data.value)
     },
     {
       accessor: 'created_at',
       Header: 'Create date',
-      Cell: (data: any) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+      Cell: (data: Cell<EnvironmentData>) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
     },
     {
       accessor: 'servers',
       Header: 'Servers',
-      Cell: (data: any) => {
+      Cell: (data: Cell<EnvironmentData>) => {
         const listServers: SdkModels.Server[] = data.value || []
 
         const listItems = listServers.map((server) => (`${server.hostname} [Self-hosting]`))
@@ -84,56 +91,48 @@ const EnvironmentSummary = () => {
       }
     },
     {
-      accessor: 'action',
+      accessor: 'actions',
       Header: '',
-      Cell: (data: any) => actions(data)
+      Cell: (data: Cell<EnvironmentData>) => (
+        <ActionsContainer key={data.row.id} >
+          <Button
+            type='button'
+            typeSize={'medium'}
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${data.row.original.id}/`)}
+          >
+            Details
+          </Button>
+
+          <Button
+            type='button'
+            typeSize={'medium'}
+            onClick={() => navigate(`${data.row.original.id}/link-servers/`)}
+          >
+            LINK SERVERS
+          </Button>
+        </ActionsContainer>
+      )
     },
   ]
-
-  const actions = (data: any) => {
-    const { row } = data
-    return (
-      <ActionsContainer key={row.id} >
-        <Button
-          type='button'
-          typeSize={'medium'}
-          buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${row.original.id}/`)}
-        >
-          Details
-        </Button>
-
-        <Button
-          type='button'
-          typeSize={'medium'}
-          onClick={() => navigate(`${row.original.id}/link-servers/`)}
-        >
-          LINK SERVERS
-        </Button>
-      </ActionsContainer>
-    )
-  }
 
   useEffect(() => {
     if (environments.data) {
       setTableData(environments.data)
-      setLoadData(false)
     }
   }, [environments.data])
 
   useEffect(() => {
     fetchEnvironmentsByProjectId()
-    setLoadData(true)
   }, [])
 
   return (
-    <ListTable
+    <Table<EnvironmentData>
       columns={columns}
       data={tableData}
-      buttons
-      loading={loadData}
-      color={getColor('environment')}
+      loading={environments.loading}
       hoverColor={getColor('lightEnvironment')}
+      buttonLoadingEffect
     />
   )
 }

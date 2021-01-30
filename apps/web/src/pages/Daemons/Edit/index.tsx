@@ -100,7 +100,6 @@ const EditDaemon = (): JSX.Element => {
     {
       label: 'Environment',
       component: <EnvironmentStepUtils
-        useFormContext={useFormContext}
         headerTitle='In which environment will this Daemon run?'
         headerSubTitle='Select at least one server for the chosen environment'
         skeletonImage={empty_servers}
@@ -116,7 +115,7 @@ const EditDaemon = (): JSX.Element => {
 
     switch (step) {
       case 1:
-        if (environment !== null && environment.servers.length == 0) {
+        if (environment !== null && environment.servers.length === 0) {
           setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'

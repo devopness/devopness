@@ -10,6 +10,86 @@ import { DropdownOption } from '../Dropdown'
 import BreadCrumbs, { CrumbProps } from '.'
 import { ImageThemes } from './CrumbImage'
 
+const moduleOptions: DropdownOption[] = [
+  {
+    brokenSequence: false,
+    label: 'Environments',
+    icon: {
+      name: 'cubes',
+      bgColor: getColor('environment'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'Servers',
+    icon: {
+      name: 'server',
+      bgColor: getColor('server'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'Applications',
+    icon: {
+      name: 'devices',
+      bgColor: getColor('applications'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'Services',
+    icon: {
+      name: 'fillGearFill',
+      bgColor: getColor('service'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'SSH Keys',
+    icon: {
+      name: 'key',
+      bgColor: getColor('sshKey'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'Cron jobs',
+    icon: {
+      name: 'alarmOn',
+      bgColor: getColor('cronJob'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'Daemons',
+    icon: {
+      name: 'eye2Line',
+      bgColor: getColor('daemon'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: false,
+    label: 'Network rules',
+    icon: {
+      name: 'security',
+      bgColor: getColor('network'),
+    },
+    onClick: action('Dropdown option clicked!')
+  },
+  {
+    brokenSequence: true,
+    label: 'Project overview',
+    onClick: action('Dropdown option clicked!')
+  },
+]
+
 export const Default = () => {
   const [crumbs, setCrumbs] = useState<CrumbProps[]>([])
   const [projectOptions, setProjectOptions] = useState<DropdownOption[]>([
@@ -19,6 +99,12 @@ export const Default = () => {
       onClick: action('Dropdown option clicked!')
     }
   ])
+
+  const modules: CrumbProps = {
+    label: 'Modules',
+    onClick: action('Crumb clicked!'),
+    list: moduleOptions
+  }
 
   button('Crumb - Add modules', () => {
     setCrumbs(crumbs => [...crumbs, modules])
@@ -52,96 +138,10 @@ export const Default = () => {
     ImageThemes.Purple
   )
 
-  const moduleOptions: DropdownOption[] = [
-    {
-      brokenSequence: false,
-      label: 'Environments',
-      icon: {
-        name: 'cubes',
-        bgColor: getColor('environment'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'Servers',
-      icon: {
-        name: 'server',
-        bgColor: getColor('server'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'Applications',
-      icon: {
-        name: 'devices',
-        bgColor: getColor('applications'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'Services',
-      icon: {
-        name: 'fillGearFill',
-        bgColor: getColor('service'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'SSH Keys',
-      icon: {
-        name: 'key',
-        bgColor: getColor('sshKey'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'Cron jobs',
-      icon: {
-        name: 'alarmOn',
-        bgColor: getColor('cronJob'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'Daemons',
-      icon: {
-        name: 'eye2Line',
-        bgColor: getColor('daemon'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: false,
-      label: 'Network rules',
-      icon: {
-        name: 'security',
-        bgColor: getColor('network'),
-      },
-      onClick: action('Dropdown option clicked!')
-    },
-    {
-      brokenSequence: true,
-      label: 'Project overview',
-      onClick: action('Dropdown option clicked!')
-    },
-  ]
-
   const projects: CrumbProps = {
     label: 'Projects',
     onClick: action('Crumb clicked!'),
     list: projectOptions
-  }
-
-  const modules: CrumbProps = {
-    label: 'Modules',
-    onClick: action('Crumb clicked!'),
-    list: moduleOptions
   }
 
   let projectOption = text('Projects dropdown Option', 'Project 1')

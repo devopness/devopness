@@ -1,12 +1,13 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, Fragment } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
+import { Cell, Column } from 'react-table'
 
 import { useProjects } from '../../app/redux/projects'
 import { useEnvironments } from '../../redux/environments'
 
-import FirstCell from '../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../app/components/core/ListTable'
+import CellWrapper from '../../components/Table/CellWrapper'
+import Table from '../../components/Table'
 import MaterialCheckbox from '../../app/components/core/MaterialCheckbox'
 import Tooltip from '../../components/Tooltip'
 import {
@@ -20,7 +21,6 @@ import { getColor } from '../../helpers/theme'
 import { Grid, ErrorMessage } from './styled'
 
 interface EnvironmentStepProps {
-  useFormContext: any;
   headerTitle: string;
   headerSubTitle: string;
   skeletonImage: any;
@@ -40,13 +40,14 @@ interface EnvironmentServersProps {
   name: {
     value: string;
     icon: string;
-  }
+  },
+  actions?: any;
 }
 
 const EnvironmentStep = (props: EnvironmentStepProps) => {
+  const [tableData, setTableData] = useState<EnvironmentServersProps[]>([])
   const [selectEnvironments, setSelectEnvironments] = useState<EnvironmentProps[]>([])
   const [environment, setEnvironment] = useState<EnvironmentProps | null>(null)
-  const [tableData, setTableData] = useState<EnvironmentServersProps[]>([])
   const [allChecked, setAllChecked] = useState<boolean>(false)
   const [loadingTable, setLoadingTable] = useState<boolean>(false)
 
@@ -203,12 +204,12 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     }
   }, [])
 
-  const columns = [
+  const columns: Column<EnvironmentServersProps>[] = [
     {
       accessor: 'name',
       Header: 'Servers',
-      Cell: (data: any) => <FirstCell
-        color={getColor('server')}
+      Cell: (data: Cell<EnvironmentServersProps>) => <CellWrapper
+        iconBackgroundColor={getColor('server')}
         icon={data.value.icon}
         value={setTooltipInTextTable(data.value.value)}
       />
@@ -216,7 +217,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     {
       accessor: 'actions',
       Header: () => (
-        <Grid key={'gridHeader'} header>
+        <Grid key='gridHeader' header>
           <MaterialCheckbox
             id='header'
             onClick={() => handleSelectCheckbox(0, true)}
@@ -227,7 +228,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
           />
         </Grid>
       ),
-      Cell: (data: any) => (
+      Cell: (data: Cell<EnvironmentServersProps>) => (
         <Grid key={data.row.index}>
           <MaterialCheckbox
             id={`server${data.row.original.id}`}
@@ -242,7 +243,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     },
   ]
 
-  return (<>
+  return (<Fragment>
     <Text
       title={props.headerTitle}
       subTitle={props.headerSubTitle}
@@ -262,11 +263,10 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       blurInputOnSelect
     />
 
-    <ListTable
+    <Table
       columns={columns}
       data={tableData}
-      color={(environment && !tableData.length) ? getColor('failed50') : '#786efd'}
-      hoverColor='#f8f9ff'
+      hoverColor={getColor('background')}
       smallContainer
       loading={loadingTable}
       emptyTableMessage={
@@ -279,7 +279,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     />
 
     { errors && noServerCheckedError(errors)}
-  </>)
+  </Fragment>)
 }
 
 export default EnvironmentStep

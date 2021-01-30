@@ -128,7 +128,6 @@ const NetworkRulesForm = () => {
     {
       label: 'Environment',
       component: <EnvironmentStepUtils
-        useFormContext={useFormContext}
         headerTitle='In which environment this Network Rules will be applied?'
         headerSubTitle='Select at least one server for the chosen environment'
         skeletonImage={emptyServers}

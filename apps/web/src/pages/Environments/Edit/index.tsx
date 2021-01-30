@@ -71,6 +71,8 @@ const EditEnvironment = () => {
 
   useFormError(openedEnvironment.error, setError, resetEnvironmentError)
 
+  const watchAllFields = watch()
+
   const onSubmit = (data: FormData) => {
     updateEnvironment({
       id: environmentId,
@@ -84,6 +86,15 @@ const EditEnvironment = () => {
   const onCancel = (event: any) => {
     event.preventDefault()
     navigate(`/projects/${openedProject.data?.id}/environments/`)
+  }
+
+  const handleEnvironmentData = (typeOptionsData: TypeOptions[], environment: SdkModels.Environment) => {
+    const typeOption: any = typeOptionsData.find(typeOption => {
+      return typeOption.value === environment.type
+    })
+
+    typeOption && setValue('type', typeOption)
+    setValue('name', environment.name)
   }
 
   const handleTypeOptions = () => {
@@ -105,15 +116,6 @@ const EditEnvironment = () => {
     }
   }
 
-  const handleEnvironmentData = (typeOptionsData: TypeOptions[], environment: SdkModels.Environment) => {
-    const typeOption: any = typeOptionsData.find(typeOption => {
-      return typeOption.value === environment.type
-    })
-
-    typeOption && setValue('type', typeOption)
-    setValue('name', environment.name)
-  }
-
   const handleFormChanges = () => {
     const elementValue = {
       select: watchAllFields.type?.value !== openedEnvironment.data?.type,
@@ -122,8 +124,6 @@ const EditEnvironment = () => {
 
     setChangedValues(elementValue.select || elementValue.input)
   }
-
-  const watchAllFields = watch()
 
   useEffect(() => {
     if (watchAllFields.name || watchAllFields.type) {

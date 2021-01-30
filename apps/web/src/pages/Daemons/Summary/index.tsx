@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
 import empty_daemons from 'assets/images/daemons_module.svg'
 
 import Button, { ButtonType } from '../../../components/Button'
-import FirstCell from '../../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../../app/components/core/ListTable'
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 
 import { useDaemons } from '../../../app/redux/daemons'
@@ -15,8 +16,12 @@ import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer, ButtonLink } from './styled'
 
+interface DaemonProps extends SdkModels.Daemon {
+  actions?: any;
+}
+
 const DaemonsSummary = () => {
-  const [tableData, setTableData] = useState<SdkModels.Daemon[]>([])
+  const [tableData, setTableData] = useState<DaemonProps[]>([])
 
   const {
     daemons,
@@ -32,9 +37,9 @@ const DaemonsSummary = () => {
 
   const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => {
     return (
-      <FirstCell
-        color={color}
+      <CellWrapper
         icon={icon}
+        iconBackgroundColor={color}
         value={
           <Tooltip title={value?.application?.name} enableOnlyWithEllipsisPoints>
             <ButtonLink
@@ -47,30 +52,30 @@ const DaemonsSummary = () => {
     )
   }
 
-  const columns = [
+  const columns: Column<DaemonProps>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: any) => <FirstCell
-        color={getColor('daemon')}
-        icon={'eye2Line'}
+      Cell: (data: Cell<DaemonProps>) => <CellWrapper
+        iconBackgroundColor={getColor('daemon')}
+        icon='eye2Line'
         value={setTooltipOfText(data.value)}
       />
     },
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: any) => setTooltipOfText(data.value)
+      Cell: (data: Cell<DaemonProps>) => setTooltipOfText(data.value)
     },
     {
       accessor: 'run_as_user',
       Header: 'Run as',
-      Cell: (data: any) => setTooltipOfText(data.value)
+      Cell: (data: Cell<DaemonProps>) => setTooltipOfText(data.value)
     },
     {
       accessor: 'application',
       Header: 'Required By',
-      Cell: (data: any) => {
+      Cell: (data: Cell<DaemonProps>) => {
         const value = data.row.original
         const columnWithIconData = {
           color: getColor('applications'),
@@ -82,31 +87,29 @@ const DaemonsSummary = () => {
       }
     },
     {
-      accessor: 'action',
+      accessor: 'actions',
       Header: '',
-      Cell: (data: any) => actions(data)
+      Cell: (data: Cell<DaemonProps>) => (
+        <ActionsContainer key={data.row.id} >
+          <Button
+            type='button'
+            typeSize='medium'
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${data.row.original.id}/`)}
+          >
+            Details
+          </Button>
+          <Button
+            type='button'
+            typeSize='medium'
+            onClick={() => navigate(`${data.row.original.id}/sync/`)}
+          >
+            Servers
+          </Button>
+        </ActionsContainer>
+      )
     }
   ]
-
-  const actions = (data: any) => (
-    <ActionsContainer key={data.row.id} >
-      <Button
-        type='button'
-        typeSize='medium'
-        buttonType={ButtonType.OutlinedSecondary}
-        onClick={() => navigate(`${data.row.original.id}/`)}
-      >
-        Details
-      </Button>
-      <Button
-        type='button'
-        typeSize='medium'
-        onClick={() => navigate(`${data.row.original.id}/sync/`)}
-      >
-        Servers
-      </Button>
-    </ActionsContainer>
-  )
 
   useEffect(() => {
     if (daemons.data) {
@@ -123,14 +126,13 @@ const DaemonsSummary = () => {
   }, [])
 
   return (
-    <ListTable
+    <Table<DaemonProps>
       columns={columns}
       data={tableData}
       loading={daemons.loading}
-      color={getColor('daemon')}
       hoverColor={getColor('lightDaemon')}
       skeletonImage={empty_daemons}
-      buttons
+      buttonLoadingEffect
     />
   )
 }

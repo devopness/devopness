@@ -181,7 +181,6 @@ const EditApplication = () => {
     {
       label: 'Environment',
       component: <EnvironmentStepUtils
-        useFormContext={useFormContext}
         headerTitle='In which environment will this application be available?'
         headerSubTitle='Select at least one server for the chosen environment'
         skeletonImage={empty_servers}

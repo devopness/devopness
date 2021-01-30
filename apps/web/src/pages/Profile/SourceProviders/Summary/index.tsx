@@ -1,120 +1,114 @@
 import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
+import { Column, Cell } from 'react-table'
 
 import empty_source_providers from 'assets/images/source_providers_module.svg'
 
 import { useSourceProviders } from '../../../../redux/source-providers'
 
+import Table from '../../../../components/Table'
+import CellWrapper from '../../../../components/Table/CellWrapper'
 import Button, { ButtonType } from '../../../../components/Button'
-import FirstCell from '../../../../app/components/core/ListTable/FirstCell'
-import ListTable from '../../../../app/components/core/ListTable'
 
 import { getColor } from '../../../../helpers/theme'
 
 import { ActionsContainer } from './styled'
 
-const SourceProvidersSummary = () => {
-  const [loadData, setLoadData] = useState(true)
-  const [tableData, setTableData] = useState<SdkModels.SourceProvider[]>([])
+interface SourceProviderData extends SdkModels.SourceProvider {
+  actions?: any;
+}
 
-  const { providers, fetchProviders, fetchProviderLink } = useSourceProviders()
-
-  const handleColorsAndIconToProvider = (data: any) => {
-    const providerName = data.value.toLowerCase()
-    const modelResponse: Record<string, string> = {
-      icon: providerName,
-      color: getColor('provider')
-    }
-
-    switch (providerName) {
-      case 'github':
-        modelResponse.icon = 'github'
-        modelResponse.color = getColor('transparent')
-        break
-      case 'gitlab':
-        modelResponse.icon = 'gitlab'
-        modelResponse.color = getColor('transparent')
-        break
-      case 'bitbucket':
-        modelResponse.icon = 'bitbucket'
-        modelResponse.color = getColor('transparent')
-        break
-    }
-
-    return modelResponse
+const handleColorsAndIconToProvider = (data: Cell<SourceProviderData>) => {
+  const providerName = data.value.toLowerCase()
+  const modelResponse = {
+    icon: providerName,
+    color: getColor('provider')
   }
 
-  const columns = [
-    {
-      accessor: 'provider_human_readable',
-      Header: 'Provider',
-      Cell: (data: any) => {
-        const { color, icon } = handleColorsAndIconToProvider(data)
-        return <FirstCell
-          color={color}
-          icon={icon}
-          value={data.value}
-        />
-      }
-    },
-    {
-      accessor: 'provider_user_nickname',
-      Header: 'Account',
-      Cell: (data: any) => data.value
-    },
-    {
-      accessor: 'action',
-      Header: '',
-      Cell: (data: any) => actions(data)
-    },
-  ]
+  switch (providerName) {
+    case 'github':
+      modelResponse.icon = 'github'
+      modelResponse.color = getColor('transparent')
+      break
+    case 'gitlab':
+      modelResponse.icon = 'gitlab'
+      modelResponse.color = getColor('transparent')
+      break
+    case 'bitbucket':
+      modelResponse.icon = 'bitbucket'
+      modelResponse.color = getColor('transparent')
+      break
+  }
 
-  const actions = (data: any) => {
-    const { row } = data
-    return (
-      <ActionsContainer key={row.id} >
+  return modelResponse
+}
+
+const columns: Column<SourceProviderData>[] = [
+  {
+    accessor: 'provider_human_readable',
+    Header: 'Provider',
+    Cell: (data: Cell<SourceProviderData>) => {
+      const { color, icon } = handleColorsAndIconToProvider(data)
+      return <CellWrapper
+        icon={icon}
+        iconBackgroundColor={color}
+        value={data.value}
+      />
+    }
+  },
+  {
+    accessor: 'provider_user_nickname',
+    Header: 'Account',
+    Cell: (data: Cell<SourceProviderData>) => (data.value || '—')
+  },
+  {
+    accessor: 'actions',
+    Header: '',
+    Cell: (data: Cell<SourceProviderData>) => (
+      <ActionsContainer key={data.row.id} >
         <Button
           typeSize={'medium'}
           buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${row.original.id}/`)}
+          onClick={() => navigate(`${data.row.original.id}/`)}
         >
           Details
         </Button>
       </ActionsContainer>
     )
-  }
+  },
+]
+
+const SourceProviders = () => {
+  const [tableData, setTableData] = useState<SourceProviderData[]>([])
+
+  const {
+    providers,
+    fetchProviders,
+    fetchProviderLink,
+  } = useSourceProviders()
 
   useEffect(() => {
     if (providers.data) {
       setTableData(providers.data)
-      setLoadData(false)
     }
   }, [providers.data])
-
-  // useEffect(() => {
-  //   setLoadData(providers.loading)
-  // }, [providers.loading])
 
   useEffect(() => {
     fetchProviders()
     fetchProviderLink()
-    setLoadData(true)
   }, [])
 
   return (
-    <>
-      <ListTable
-        columns={columns}
-        data={tableData || []}
-        buttons
-        loading={loadData}
-        color={getColor('provider')}
-        hoverColor={getColor('lightProvider')}
-        skeletonImage={empty_source_providers}
-      />
-    </>
+    <Table<SourceProviderData>
+      columns={columns}
+      data={tableData}
+      loading={providers.loading}
+      hoverColor={getColor('lightProvider')}
+      skeletonImage={empty_source_providers}
+      buttonLoadingEffect
+    />
   )
 }
 
-export default SourceProvidersSummary
+export default SourceProviders

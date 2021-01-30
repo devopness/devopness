@@ -139,8 +139,8 @@ const Select = (props: SelectProps) => {
   ), [])
 
   const hasErrorWithNoOptions = (options: any, dataError: Record<string, any> | undefined) => {
-    const hasNoOptions = options?.length == 0
-    const hasError = dataError != undefined
+    const hasNoOptions = options?.length === 0
+    const hasError = dataError !== undefined
 
     return hasNoOptions && hasError
   }

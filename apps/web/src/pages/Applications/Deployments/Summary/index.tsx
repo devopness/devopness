@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import { Column, Cell } from 'react-table'
 import moment from 'moment'
 import { SdkModels } from '@devopness/sdk-js'
 
 import empty_applications from 'assets/images/applications_module.svg'
 
 import Button from '../../../../components/Button'
-import ListTable from '../../../../app/components/core/ListTable'
+import Table from '../../../../components/Table'
 import Tooltip from '../../../../components/Tooltip'
 import TimerCounter from '../../../../components/TimerCounter'
 
@@ -24,8 +25,13 @@ import {
   BranchAndHash
 } from './styled'
 
-const Summary = () => {
-  const [tableData, setTableData] = useState<SdkModels.Deployment[]>([])
+interface DeploymentData extends SdkModels.Deployment {
+  duration?: any;
+  actions?: any;
+}
+
+const Deployments = () => {
+  const [tableData, setTableData] = useState<DeploymentData[]>([])
 
   const {
     applicationDeployments,
@@ -74,7 +80,7 @@ const Summary = () => {
         ...deploy,
         commit: {
           ...deploy.commit,
-          branch: (branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch,
+          branch: ((branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch),
           hash: hash?.slice(0, 8)
         },
       }
@@ -83,69 +89,67 @@ const Summary = () => {
     setTableData(tableListData)
   }
 
-  const counterComponent = (data: any) => {
-    const deploy: SdkModels.Deployment = data.row.original
-    const { id, started_at, completed_at, status } = deploy
+  const counterComponent = (data: Cell<DeploymentData>) => {
+    const deploy = data.row.original
 
     const { Failed, Pending, Completed } = SdkModels.ActionStatus
+    const resetTimer = [Failed, Pending].includes(deploy.status)
+    const stopTimer = [Completed].includes(deploy.status)
 
-    const resetTimer = [Failed, Pending].includes(status)
-    const stopTimer = [Completed].includes(status)
-
-    return (<>
+    return (
       <TimerCounter
-        key={id}
-        timerStartDate={started_at}
-        timerFinalDate={completed_at}
+        key={deploy.id}
+        timerStartDate={deploy.started_at}
+        timerFinalDate={deploy.completed_at}
         resetTimer={resetTimer}
         stopTimer={stopTimer}
       />
-    </>)
+    )
   }
 
-  const handleStatusContent = (data: any) => {
-    const deploy: SdkModels.Deployment = data.row.original
-    if (deploy.status) {
-      const { icon, label, color } = getStatusColor(deploy.status)
-
-      return (<StatusContent key={deploy.id}>
-        <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
-        <span>{label}</span>
-      </StatusContent>)
-    }
-
-    return (<></>)
-  }
-
-  const columns = [
+  const columns: Column<DeploymentData>[] = [
     {
       accessor: 'status',
       Header: 'Status',
-      Cell: (data: any) => handleStatusContent(data)
+      Cell: (data: Cell<DeploymentData>) => {
+        const deploy: SdkModels.Deployment = data.row.original
+        if (deploy.status) {
+          const { icon, label, color } = getStatusColor(deploy.status)
+
+          return (<StatusContent key={deploy.id}>
+            <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
+            <span>{label}</span>
+          </StatusContent>)
+        }
+        return '—'
+      }
     },
     {
       accessor: 'created_at',
       Header: 'Start Time',
-      Cell: (data: any) => {
-        const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user.name})`
-        return <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>{createAtTooltip}</Tooltip>
+      Cell: (data: Cell<DeploymentData>) => {
+        const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user?.name})`
+        return <Tooltip
+          title={createAtTooltip}
+          enableOnlyWithEllipsisPoints
+        >{createAtTooltip}</Tooltip>
       }
     },
     {
       accessor: 'duration',
       Header: 'Duration',
-      Cell: (data: any) => counterComponent(data)
+      Cell: (data: Cell<DeploymentData>) => counterComponent(data)
     },
     {
       accessor: 'commit',
       Header: 'Branch',
-      Cell: (data: any) => {
+      Cell: (data: Cell<DeploymentData>) => {
         const values = data.row.original
         if (!(values.commit?.branch && values.commit?.hash)) {
-          return '-'
+          return '—'
         }
 
-        return (<Tooltip key={data.row.id} title={values?.commit.message}>
+        return (<Tooltip key={data.row.id} title={<>{values?.commit.message}</>}>
           <Link href={values?.commit?.url} target='_blank'>
             <WrapperCommit>
               <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
@@ -156,9 +160,9 @@ const Summary = () => {
       }
     },
     {
-      accessor: 'action',
+      accessor: 'actions',
       Header: '',
-      Cell: (data: any) => (<ActionsContainer key={data.row.id}>
+      Cell: (data: Cell<DeploymentData>) => (<ActionsContainer key={data.row.id}>
         <Button type='button' typeSize={'medium'} onClick={() => navigate(`${data.row.original?.id}/`)}>
           LOGS
         </Button>
@@ -190,15 +194,14 @@ const Summary = () => {
     }
   }, [])
 
-  return (<ListTable
+  return (<Table<DeploymentData>
     columns={columns}
     data={tableData}
-    buttons
-    loading={applicationDeployments.loading}
-    color={getColor('applications')}
     hoverColor={getColor('lightApplications')}
     skeletonImage={empty_applications}
+    loading={applicationDeployments.loading}
+    buttonLoadingEffect
   />)
 }
 
-export default Summary
+export default Deployments

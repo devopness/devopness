@@ -140,7 +140,6 @@ const DaemonForm = () => {
     {
       label: 'Environment',
       component: <EnvironmentStepUtils
-        useFormContext={useFormContext}
         headerTitle='In which environment will this Daemon run?'
         headerSubTitle='Select at least one server for the chosen environment'
         skeletonImage={empty_servers}

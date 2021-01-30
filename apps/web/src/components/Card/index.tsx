@@ -16,23 +16,23 @@ import {
 import Tooltip from '../Tooltip'
 import Button, { ButtonType } from '../Button'
 
-export type CardType = "project" | "Default" | string
+export type CardType = 'project' | 'Default' | string
 
-interface CardProps{
-    title: string;
-    indicator?:number;
-    subtitle?:string;
-    showActionButton?: boolean;
-    showViewButton?: boolean;
-    color:string | any;
-    icon?:JSX.Element;
-    onClickView?: (props:any) => void;
-    onClickAction?: (props:any) => void;
-    cardType?: CardType;
-    hideSubtitle?: boolean;
+interface CardProps {
+  title: string;
+  indicator?: number;
+  subtitle?: string;
+  showActionButton?: boolean;
+  showViewButton?: boolean;
+  color: string | any;
+  icon?: JSX.Element;
+  onClickView?: (props: any) => void;
+  onClickAction?: (props: any) => void;
+  cardType?: CardType;
+  hideSubtitle?: boolean;
 }
 
-function Card (props: CardProps) {
+function Card(props: CardProps) {
   let IconElement = null
 
   if (props.icon?.type) {
@@ -47,7 +47,7 @@ function Card (props: CardProps) {
       <Header type={props.cardType} color={props.color}>
         <Grid singleLineGrid={props.hideSubtitle}>
           <IconWrapper backgroundColor={props.color}>
-            { (props.cardType === 'project' || IconElement === null) ? LetterIcon : IconElement }
+            {(props.cardType === 'project' || IconElement === null) ? LetterIcon : IconElement}
           </IconWrapper>
           <EllipsisColor>
             <Tooltip title={props.title} enableOnlyWithEllipsisPoints>
@@ -75,12 +75,12 @@ function Card (props: CardProps) {
           />
         </Tooltip>
         {(props.showViewButton !== false) &&
-        <Button
-          noMargin
-          buttonType={ButtonType.Borderless}
-          onClick={props.onClickView}>
-          VIEW
-        </Button>
+          <Button
+            noMargin
+            buttonType={ButtonType.Borderless}
+            onClick={props.onClickView}>
+            VIEW
+          </Button>
         }
       </Footer>
     </Container>

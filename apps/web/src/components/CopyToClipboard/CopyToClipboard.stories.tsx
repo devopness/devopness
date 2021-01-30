@@ -1,10 +1,11 @@
 import React from 'react'
 
-import { storiesOf } from "@storybook/react";
+import { storiesOf } from '@storybook/react'
+import { Cell, Column } from 'react-table'
 import { withKnobs } from '@storybook/addon-knobs'
 
-import ListTable from '../../app/components/core/ListTable'
-import FirstCell from '../../app/components/core/ListTable/FirstCell'
+import Table from '../../components/Table'
+import CellWrapper from '../../components/Table/CellWrapper'
 
 import Container from '../Forms/Container'
 import CopyToClipboard from '.'
@@ -28,56 +29,71 @@ export const Default = () => (
   </Container >
 )
 
-export const CopyToClipboardTableCell = () => {
-  const rows = [
-    { name: { value: 'value.com.br', icon: 'aws' }, framework: 'none', lang: 'nodejs', directory: '/public' },
-    { name: { value: 'domain.com.br', icon: 'digitalOcean' }, framework: 'none', lang: 'golang', directory: '/public' },
-    { name: { value: 'address.org', icon: 'aws' }, framework: 'none', lang: 'ruby', directory: '/public' },
-    {
-      name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
-      framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      lang: 'python',
-      directory: '/public'
-    },
-  ]
-
-  const columns = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (row: any) => {
-        return <CopyToClipboard index={`name${row.row.id}`} >
-          <FirstCell
-            icon={row.value.icon}
-            value={row.value.value}
-            color={'#786efd'}
-          />
-        </CopyToClipboard>
-      }
-    },
-    {
-      accessor: 'framework',
-      Header: 'Framework',
-      Cell: (row: any) => {
-        return <CopyToClipboard index={`framework${row.row.id}`} >{row.value}</CopyToClipboard>
-      }
-    },
-    { accessor: 'lang', Header: 'Language' },
-    { accessor: 'directory', Header: 'Public Directory' },
-  ]
-
-  return (
-    <ListTable
-      columns={columns}
-      data={rows}
-      buttons
-      color={'#786efd'}
-      hoverColor={'#f8f9ff'}
-    />
-  )
+interface RowsCopyToClipboardTableCell {
+  name: {
+    value: string;
+    icon: string;
+  };
+  framework: string;
+  lang: string;
+  directory: string;
 }
 
-storiesOf("Forms/CopyToClipboard", module)
+const rows: RowsCopyToClipboardTableCell[] = [
+  { name: { value: 'value.com.br', icon: 'aws' }, framework: 'none', lang: 'nodejs', directory: '/public' },
+  { name: { value: 'domain.com.br', icon: 'digitalOcean' }, framework: 'none', lang: 'golang', directory: '/public' },
+  { name: { value: 'address.org', icon: 'aws' }, framework: 'none', lang: 'ruby', directory: '/public' },
+  {
+    name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
+    framework: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    lang: 'python',
+    directory: '/public'
+  },
+]
+
+const columns: Column<RowsCopyToClipboardTableCell>[] = [
+  {
+    accessor: 'name',
+    Header: 'Name',
+    Cell: (data: Cell<RowsCopyToClipboardTableCell>) => {
+      return <CopyToClipboard index={`name${data.row.id}`} >
+        <CellWrapper
+          icon={data.value.icon}
+          value={data.value.value}
+          iconBackgroundColor='#786efd'
+        />
+      </CopyToClipboard>
+    }
+  },
+  {
+    accessor: 'framework',
+    Header: 'Framework',
+    Cell: (data: Cell<RowsCopyToClipboardTableCell>) => {
+      return <CopyToClipboard index={`framework${data.row.id}`} >{data.value}</CopyToClipboard>
+    }
+  },
+  {
+    accessor: 'lang',
+    Header: 'Language',
+    Cell: (data: Cell<RowsCopyToClipboardTableCell>) => (data.value || '—')
+  },
+  {
+    accessor: 'directory',
+    Header: 'Public Directory',
+    Cell: (data: Cell<RowsCopyToClipboardTableCell>) => (data.value || '—')
+  },
+]
+
+export const CopyToClipboardTableCell = () => (
+  <Table
+    columns={columns}
+    data={rows}
+    hoverColor={'#f8f9ff'}
+    buttonLoadingEffect
+  />
+)
+
+storiesOf('Forms/CopyToClipboard', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
-  .add("CopyToClipboardTableCell", () => <CopyToClipboardTableCell />)
+  .add('Default', () => <Default />)
+  .add('CopyToClipboardTableCell', () => <CopyToClipboardTableCell />)

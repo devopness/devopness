@@ -64,9 +64,9 @@ export const InputHelp = () => (
   </Container>
 )
 
-storiesOf("Forms/Inputs", module)
+storiesOf('Forms/Inputs', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
-  .add("InputError", () => <InputError />)
-  .add("InputNumber", () => <InputNumber />)
-  .add("InputHelp", () => <InputHelp />)
+  .add('Default', () => <Default />)
+  .add('InputError', () => <InputError />)
+  .add('InputNumber', () => <InputNumber />)
+  .add('InputHelp', () => <InputHelp />)

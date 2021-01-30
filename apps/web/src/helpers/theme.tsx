@@ -138,6 +138,12 @@ const theme = {
   },
 }
 
+export const getColor = (color: string) =>
+  get(theme, `colors.${color}`, theme.colors.primary)
+
+export const getBgColor = (color: string) =>
+  get(theme, `colors.${color}`, theme.colors.background)
+
 export const getCounterColor = (index: number) => {
   const colors = theme.colors.counterColors
   return index + 1 <= colors.length
@@ -160,12 +166,6 @@ export const getPropsBackground = (defaultColor = 'background') =>
 
 export const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
-
-export const getColor = (color: string) =>
-  get(theme, `colors.${color}`, theme.colors.primary)
-
-export const getBgColor = (color: string) =>
-  get(theme, `colors.${color}`, theme.colors.background)
 
 // Opacity: float (0-1)
 export const getOpacity = (color: string, opacity: number) =>
