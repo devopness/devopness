@@ -1,22 +1,24 @@
 import styled, { css } from 'styled-components'
-import { getColor } from '../../helpers/theme'
-import { MdAdd } from 'react-icons/md'
+import { getColor, getFont } from '../../helpers/theme'
 import { transparentize } from 'polished'
-import React from 'react'
 
 interface HeaderProps {
-  type?: string;
-  singleLineGrid?: boolean;
-  backgroundColor?: string;
+  headerBackgroundColor: string;
+}
+
+interface IndicatorProps {
   visible?: boolean;
 }
-
-export const createLetterIcon = (firstLetterIcon: string) => {
-  return React.createElement('span', { style: { fontSize: '23px', fontWeight: 700, fontFamily: 'Roboto', color: getColor('secondary') }, children: firstLetterIcon })
+interface GridProps {
+  singleLineGrid?: boolean;
 }
 
-export const createIconElement = (icon: any) => {
-  return React.createElement(icon, { size: 24, color: getColor('white') })
+interface AvatarWrapperProps {
+  avatarWrapperBackgroundColor: string;
+}
+
+interface IconAddProps {
+  visible: boolean;
 }
 
 const ellipsisStyle = css`
@@ -49,30 +51,6 @@ const singleLineGrid = css`
   color:${getColor('gray50')};
 `
 
-const getVisible = (type: string | undefined) => {
-  if (type === 'project') {
-    return 'hidden'
-  } else {
-    return 'visible'
-  }
-}
-
-const getBorderColor = (type: string | undefined, color: string) => {
-  if (type === 'project') {
-    return `1px solid ${getColor('gray20')}`
-  } else {
-    return `1px solid ${color}`
-  }
-}
-
-const getBackgorundColor = (type: string | undefined, color: string) => {
-  if (type === 'project') {
-    return 'transparent'
-  } else {
-    return `${transparentize(0.8, color)}`
-  }
-}
-
 export const EllipsisColor = styled.div`
   color: ${getColor('secondary')};
 `
@@ -91,7 +69,7 @@ export const Container = styled.div`
     align-items: center;
 `
 
-export const IconWrapper = styled.div<HeaderProps>`
+export const AvatarWrapper = styled.div<AvatarWrapperProps>`
     min-width: 36px;
     min-height: 36px;
     max-width: 36px;
@@ -102,7 +80,7 @@ export const IconWrapper = styled.div<HeaderProps>`
     box-sizing: border-box;
     grid-area:icon;
     border-radius: 5px;
-    background-color: ${props => props.backgroundColor};
+    background-color: ${props => props.avatarWrapperBackgroundColor};
 `
 
 export const Title = styled.span`
@@ -113,17 +91,17 @@ export const Title = styled.span`
     ${ellipsisStyle}
 `
 
-export const Grid = styled.div<HeaderProps>`
+export const Grid = styled.div<GridProps>`
   ${props => props?.singleLineGrid ? singleLineGrid : twoLineGrid}
 `
 
-export const Indicator = styled.span<HeaderProps>`
+export const Indicator = styled.span<IndicatorProps>`
     font-size: 16px;
     font-weight: bold;
     color: ${getColor('secondary')};
     text-align: right;
     grid-area: indicator;
-    visibility: ${p => getVisible(p.type)};
+    visibility: ${props => props.visible ? 'visible' : 'hidden'};
 `
 
 export const Subtitle = styled.span`
@@ -143,8 +121,8 @@ export const Header = styled.div<HeaderProps>`
     max-width: 100%;
     padding: 14px 15px 0 15px;
     box-sizing: border-box;
-    border-bottom: ${p => getBorderColor(p.type, p.color!)};
-    background-color: ${p => getBackgorundColor(p.type, p.color!)};
+    border-bottom: ${props => `1px solid ${props?.headerBackgroundColor ? props?.headerBackgroundColor : getColor('gray20')}`};
+    background-color: ${props => props?.headerBackgroundColor ? `${transparentize(0.8, props.headerBackgroundColor)}` : 'transparent'};
 `
 
 export const Footer = styled.div`
@@ -159,10 +137,9 @@ export const Footer = styled.div`
     box-sizing: border-box;
 `
 
-export const IconAdd = styled(MdAdd) <HeaderProps>`
+export const IconContent = styled.span<IconAddProps>`
   cursor: pointer;
   transition: filter 0.3s;
-  color: ${getColor('gray50')};
   width: 20px;
   height: 20px;
   display: ${props => (props.visible !== false) ? 'block' : 'none'};
@@ -170,4 +147,11 @@ export const IconAdd = styled(MdAdd) <HeaderProps>`
   &:hover{
     filter: brightness(75%);
   }
+`
+
+export const LetterAvatar = styled.span`
+  fontSize: 23px;
+  font-Weight: 700;
+  font-Family: ${getFont('robotoDefault')};
+  color: ${getColor('secondary')};
 `

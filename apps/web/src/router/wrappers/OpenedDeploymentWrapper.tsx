@@ -1,11 +1,13 @@
-import React, { useEffect } from 'react'
-
+import React, { PropsWithChildren, useEffect } from 'react'
 import { navigate, useParams } from '@reach/router'
+
 import { useDeployments } from '../../app/redux/deployments'
 
 import DeploymentsWrapper from './DeploymentsWrapper'
 
-const OpenedDeploymentWrapper: React.FC = (props) => {
+interface OpenedDeploymentWrapperProps { }
+
+const OpenedDeploymentWrapper = ({ children }: PropsWithChildren<OpenedDeploymentWrapperProps>) => {
   const params = useParams()
 
   const { fetchDeployment } = useDeployments()
@@ -20,7 +22,7 @@ const OpenedDeploymentWrapper: React.FC = (props) => {
     }
   }, [params?.deployId])
 
-  return <DeploymentsWrapper>{props.children}</DeploymentsWrapper>
+  return <DeploymentsWrapper>{children}</DeploymentsWrapper>
 }
 
 export default OpenedDeploymentWrapper

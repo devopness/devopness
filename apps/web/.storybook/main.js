@@ -2,6 +2,12 @@ const path = require('path')
 
 module.exports = {
   webpackFinal: async (config) => {
+    config.resolve.alias = {
+      "src": path.resolve(__dirname, "../src/"),
+      "app": path.resolve(__dirname, "../src/app/"),
+      "assets": path.resolve(__dirname, "../src/assets/")
+    }
+
     config.optimization = {
       minimize: false,
       minimizer: [],
@@ -15,7 +21,9 @@ module.exports = {
         },
       ],
     });
+
     config.resolve.extensions.push('.ts', '.tsx');
+
     config.resolve.modules = [
       ...(config.resolve.modules || []),
 

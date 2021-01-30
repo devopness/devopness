@@ -84,7 +84,7 @@ export const SelectHelp = () => (
 )
 
 const createLinkIcons = [
-  'mdAdd', 'grConnect', 'grLauch', 'edit', 'settings'
+  'add', 'connect', 'launch', 'edit', 'settings'
 ]
 
 export const SelectCreateLink = () => (
@@ -96,7 +96,7 @@ export const SelectCreateLink = () => (
         { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
         { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
-        { icon: select('Create link Icon', createLinkIcons, 'mdAdd'), value: 'Connect a new source provider account', label: text('Create Link Name', 'Connect a new source provider account'), isCreateLink: true }
+        { icon: select('Create link Icon', createLinkIcons, 'add'), value: 'Connect a new source provider account', label: text('Create Link Name', 'Connect a new source provider account'), isCreateLink: true }
       ]}
       placeholder={text('Placeholder', 'Select...')}
     />

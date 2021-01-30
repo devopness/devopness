@@ -1,124 +1,49 @@
 import React, { useEffect, useState, memo } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
-import { Column, Cell } from 'react-table'
 import { navigate } from '@reach/router'
-import moment from 'moment'
 
-import Table from '../../../components/Table'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Button, { ButtonType } from '../../../components/Button'
-import Tooltip from '../../../components/Tooltip'
-
-import { useEnvironments } from '../../../redux/environments'
+import Card from '../../../components/Card'
 
 import { getColor } from '../../../helpers/theme'
+import { useEnvironments } from '../../../redux/environments'
+import { useProjects } from '../../../app/redux/projects'
 
 import {
-  ActionsContainer,
-  CircleText,
-  BoxList,
-  BoxItem
+  Container,
+  Section,
+  Grid,
 } from './styled'
 
-interface EnvironmentData extends SdkModels.Environment {
-  actions?: any;
+const navigateTo = (modulePath: string) => () => {
+  navigate(modulePath)
+}
+
+interface EnvironmentCardData {
+  title: string;
+  subtitle: string;
+  pathEdit: string;
+  pathViewModules: string;
 }
 
 const EnvironmentSummary = () => {
-  const [tableData, setTableData] = useState<EnvironmentData[]>([])
+  const [environmentsCardData, setEnvironmentCardData] = useState<EnvironmentCardData[]>([])
 
+  const { openedProject } = useProjects()
   const {
     environments,
     fetchEnvironmentsByProjectId
   } = useEnvironments()
 
-  const setTooltipOfText = (value: any) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
-      {value}
-    </Tooltip>
-  )
-
-  const setCustomTooltip = (listItems: string[]) => {
-    const tooltipHtml = <BoxList>
-      {
-        listItems.map((item, index: number) => (<BoxItem key={index}>{item}</BoxItem>))
-      }
-    </BoxList>
-
-    return (
-      <Tooltip
-        title={tooltipHtml}
-        disableHover={!listItems.length}
-        styles={{
-          backgroundColor: getColor('server'),
-          color: getColor('white'),
-        }}
-      >
-        <CircleText>{listItems.length}</CircleText>
-      </Tooltip>
-    )
-  }
-
-  const columns: Column<EnvironmentData>[] = [
-    {
-      accessor: 'type',
-      Header: 'Type',
-      Cell: (data: Cell<EnvironmentData>) => (<CellWrapper
-        icon='cubes'
-        iconBackgroundColor={getColor('environment')}
-        value={setTooltipOfText(data.value)}
-      />)
-    },
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (data: Cell<EnvironmentData>) => setTooltipOfText(data.value)
-    },
-    {
-      accessor: 'created_at',
-      Header: 'Create date',
-      Cell: (data: Cell<EnvironmentData>) => setTooltipOfText(moment(data.value).format('DD MMM YYYY, HH:mm a'))
-    },
-    {
-      accessor: 'servers',
-      Header: 'Servers',
-      Cell: (data: Cell<EnvironmentData>) => {
-        const listServers: SdkModels.Server[] = data.value || []
-
-        const listItems = listServers.map((server) => (`${server.hostname} [Self-hosting]`))
-
-        return setCustomTooltip(listItems)
-      }
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data: Cell<EnvironmentData>) => (
-        <ActionsContainer key={data.row.id} >
-          <Button
-            type='button'
-            typeSize={'medium'}
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${data.row.original.id}/`)}
-          >
-            Details
-          </Button>
-
-          <Button
-            type='button'
-            typeSize={'medium'}
-            onClick={() => navigate(`${data.row.original.id}/link-servers/`)}
-          >
-            LINK SERVERS
-          </Button>
-        </ActionsContainer>
-      )
-    },
-  ]
-
   useEffect(() => {
-    if (environments.data) {
-      setTableData(environments.data)
+    if (Array.isArray(environments.data)) {
+      const newEnvironmentsCardData: EnvironmentCardData[] = environments.data
+        .map((environment) => ({
+          title: environment.name,
+          subtitle: environment.type_human_readable || '',
+          pathEdit: `/projects/${openedProject.data?.id}/environments/${environment.id}/edit/`,
+          pathViewModules: `/projects/${openedProject.data?.id}/`,
+        }))
+
+      setEnvironmentCardData(newEnvironmentsCardData)
     }
   }, [environments.data])
 
@@ -127,13 +52,28 @@ const EnvironmentSummary = () => {
   }, [])
 
   return (
-    <Table<EnvironmentData>
-      columns={columns}
-      data={tableData}
-      loading={environments.loading}
-      hoverColor={getColor('lightEnvironment')}
-      buttonLoadingEffect
-    />
+    <Container>
+      <Section>
+        <Grid>
+          {
+            environmentsCardData.map((environmentCardData) => (
+              <Card
+                key={environmentCardData.title}
+                title={environmentCardData.title}
+                subtitle={environmentCardData.subtitle}
+                headerBackgroundColor={getColor('environment')}
+                avatarWrapperBackgroundColor={getColor('environment')}
+                showActionButton
+                showViewButton
+                onClickAction={navigateTo(environmentCardData.pathEdit)}
+                onClickView={navigateTo(environmentCardData.pathViewModules)}
+                icon='cubes'
+              />
+            ))
+          }
+        </Grid>
+      </Section>
+    </Container>
   )
 }
 

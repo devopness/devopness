@@ -1,38 +1,27 @@
 import styled from 'styled-components'
 
-import { getColor } from '../../../helpers/theme'
-
-export const ActionsContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-
-  > Button {
-    margin: 0 5px;
-  }
-`
-export const CircleText = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 24px;
-    height: 24px;
-    background-color: ${getColor('white')};
-    border: 1px solid ${getColor('stroke')};
-    border-radius: 50%;
-    cursor: pointer;
+export const Container = styled.div`
+  grid-column: span 12;
+  position: relative;
 `
 
-export const BoxList = styled.div`
+export const Section = styled.section`
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
   align-items: center;
+  justify-content: center;
+  padding: 0 30px;
+  padding-top: 42px;
 `
 
-export const BoxItem = styled.span`
+export const Grid = styled.div`
+  display: grid;
   width: 100%;
-  color: ${getColor('white')};
-  font-family: Roboto;
-  letter-spacing: 0;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-auto-rows: 105px;
+  grid-gap: 42px 30px ;
+  padding-bottom: 42px;
+`
+
+export const GridItem = styled.div`
+  grid-column: span 3;
 `

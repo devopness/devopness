@@ -33,7 +33,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
 
   const defaultRedirectOptions: OptionsProps[] = [
     {
-      icon: 'mdAdd',
+      icon: 'add',
       label: 'Create a new Environment',
       value: 'redirect_environments',
       isCreateLink: true
