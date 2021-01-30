@@ -1,90 +1,87 @@
 import React from 'react'
 import {
   Container,
-  IconWrapper,
+  AvatarWrapper,
   Title,
   Indicator,
   Subtitle,
   Header,
   Footer,
   Grid,
-  IconAdd,
   EllipsisColor,
-  createLetterIcon,
-  createIconElement
+  LetterAvatar,
+  IconContent
 } from './styled'
 import Tooltip from '../Tooltip'
 import Button, { ButtonType } from '../Button'
-
-export type CardType = 'project' | 'Default' | string
+import iconLoader from '../../helpers/iconLoader'
+import { getColor } from '../../helpers/theme'
 
 interface CardProps {
   title: string;
+  headerBackgroundColor: string;
+  avatarWrapperBackgroundColor: string;
   indicator?: number;
   subtitle?: string;
+  showIndicator?: boolean;
   showActionButton?: boolean;
   showViewButton?: boolean;
-  color: string | any;
-  icon?: JSX.Element;
-  onClickView?: (props: any) => void;
-  onClickAction?: (props: any) => void;
-  cardType?: CardType;
+  icon?: string;
+  onClickView?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  onClickAction?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   hideSubtitle?: boolean;
 }
 
-function Card(props: CardProps) {
-  let IconElement = null
-
-  if (props.icon?.type) {
-    IconElement = createIconElement(props.icon?.type)
-  }
-
-  const firstLetterIcon = props.title.charAt(0).toUpperCase()
-  const LetterIcon = createLetterIcon(firstLetterIcon)
-
-  return (
-    <Container>
-      <Header type={props.cardType} color={props.color}>
-        <Grid singleLineGrid={props.hideSubtitle}>
-          <IconWrapper backgroundColor={props.color}>
-            {(props.cardType === 'project' || IconElement === null) ? LetterIcon : IconElement}
-          </IconWrapper>
-          <EllipsisColor>
-            <Tooltip title={props.title} enableOnlyWithEllipsisPoints>
-              <Title>
-                {props.title}
-              </Title>
-            </Tooltip>
-          </EllipsisColor>
-          <Indicator type={props.cardType}>
-            {(props.indicator !== undefined && props.indicator < 100) ? props.indicator : '+99'}
-          </Indicator>
-          <Tooltip title={`${props.subtitle}`} enableOnlyWithEllipsisPoints>
-            <Subtitle>
-              {props.subtitle}
-            </Subtitle>
+const Card = (props: CardProps) => (
+  <Container>
+    <Header headerBackgroundColor={props.headerBackgroundColor}>
+      <Grid singleLineGrid={props?.hideSubtitle}>
+        <AvatarWrapper avatarWrapperBackgroundColor={props.avatarWrapperBackgroundColor}>
+          {
+            (props?.icon)
+              ? iconLoader(props.icon, 23, getColor('white'))
+              : <LetterAvatar>{props.title.charAt(0).toUpperCase()}</LetterAvatar>
+          }
+        </AvatarWrapper>
+        <EllipsisColor>
+          <Tooltip title={props.title} enableOnlyWithEllipsisPoints>
+            <Title>
+              {props.title}
+            </Title>
           </Tooltip>
-        </Grid>
-      </Header>
-      <Footer>
-
-        <Tooltip title='add'>
-          <IconAdd
-            visible={props.showActionButton}
-            onClick={props.onClickAction}
-          />
+        </EllipsisColor>
+        <Indicator visible={props?.showIndicator}>
+          {
+            (props?.indicator !== undefined && props?.indicator < 100) ? props.indicator : '+99'
+          }
+        </Indicator>
+        <Tooltip title={`${props.subtitle}`} enableOnlyWithEllipsisPoints>
+          <Subtitle>
+            {props?.subtitle}
+          </Subtitle>
         </Tooltip>
-        {(props.showViewButton !== false) &&
-          <Button
-            noMargin
-            buttonType={ButtonType.Borderless}
-            onClick={props.onClickView}>
-            VIEW
-          </Button>
-        }
-      </Footer>
-    </Container>
-  )
-}
+      </Grid>
+    </Header>
+    <Footer>
+      <Tooltip title='add' placement='top-start'>
+        <IconContent
+          visible={props?.showActionButton || false}
+          onClick={props?.onClickAction}
+        >
+          {iconLoader('add', 20, getColor('gray50'))}
+        </IconContent>
+      </Tooltip>
+      {
+        (props?.showViewButton) &&
+        <Button
+          noMargin
+          buttonType={ButtonType.Borderless}
+          onClick={props?.onClickView}>
+          VIEW
+        </Button>
+      }
+    </Footer>
+  </Container>
+)
 
 export default Card

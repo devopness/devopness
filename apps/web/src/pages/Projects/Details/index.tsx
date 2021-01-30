@@ -1,33 +1,27 @@
-import React, { useCallback } from 'react'
+import React from 'react'
+import { navigate } from '@reach/router'
 
 import { useProjects } from '../../../app/redux/projects'
 
 import Card from '../../../components/Card'
-import iconLoader from '../../../helpers/iconLoader'
 import { getColor } from '../../../helpers/theme'
 import {
   ComponentContainer,
   GridContainer,
   Section,
 } from './styled'
-import { navigate } from '@reach/router'
+
+const handleNavigateTo = (modulePath: string) => () => {
+  navigate(modulePath)
+}
 
 const ProjectSummary = () => {
   const { openedProject } = useProjects()
 
   const schema = [
     {
-      type: 'Env',
-      icon: iconLoader('cubes'),
-      color: getColor('environment'),
-      label: 'Environments',
-      pathRight: `environments/`,
-      pathLeft: `environments/add/`,
-      indicator: openedProject.data.environments?.length || 0
-    },
-    {
       type: 'machines',
-      icon: iconLoader('server'),
+      icon: 'server',
       color: getColor('server'),
       label: 'Server',
       pathRight: `servers/`,
@@ -36,7 +30,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Apps',
-      icon: iconLoader('devices'),
+      icon: 'devices',
       color: getColor('applications'),
       label: 'Applications',
       pathRight: `applications/`,
@@ -45,7 +39,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Services',
-      icon: iconLoader('fillGearFill'),
+      icon: 'fillGearFill',
       color: getColor('service'),
       label: 'Services',
       pathRight: `services/`,
@@ -54,7 +48,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Keys',
-      icon: iconLoader('key'),
+      icon: 'key',
       color: getColor('sshKey'),
       label: 'SSH Keys',
       pathRight: `ssh-keys/`,
@@ -63,7 +57,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Jobs',
-      icon: iconLoader('alarmOn'),
+      icon: 'alarmOn',
       color: getColor('cronJob'),
       label: 'Cron Jobs',
       pathRight: `cronjobs/`,
@@ -72,7 +66,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Daemons',
-      icon: iconLoader('eye2Line'),
+      icon: 'eye2Line',
       color: getColor('daemon'),
       label: 'Daemons',
       pathRight: `daemons/`,
@@ -81,7 +75,7 @@ const ProjectSummary = () => {
     },
     {
       type: 'Rules',
-      icon: iconLoader('security'),
+      icon: 'security',
       color: getColor('network'),
       label: 'Network Rules',
       pathRight: `network/`,
@@ -89,12 +83,6 @@ const ProjectSummary = () => {
       indicator: openedProject.data.network_rules?.length || 0
     },
   ]
-
-  const handleNavigateTo = useCallback((modulePath: string) => (
-    event: React.MouseEvent<HTMLButtonElement, MouseEvent>
-  ) => {
-    navigate(`/projects/${openedProject.data?.id}/${modulePath}`)
-  }, [])
 
   return (
     <ComponentContainer>
@@ -105,8 +93,11 @@ const ProjectSummary = () => {
               <Card
                 key={cardData.label}
                 title={cardData.label}
-                color={cardData.color}
-                cardType='default'
+                headerBackgroundColor={cardData.color}
+                avatarWrapperBackgroundColor={cardData.color}
+                showIndicator
+                showViewButton
+                showActionButton
                 indicator={cardData.indicator}
                 onClickView={handleNavigateTo(cardData.pathRight)}
                 onClickAction={handleNavigateTo(cardData.pathLeft)}

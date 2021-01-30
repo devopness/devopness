@@ -253,14 +253,6 @@ const useNavigationOptions = (): Route[] => {
         ...moduleOptions,
         {
           brokenSequence: false,
-          label: 'Environments',
-          icon: { name: 'cubes', bgColor: getColor('environment') },
-          onClick: navigateTo(`${navigateBasePath}/environments/`),
-          active: (window.location.pathname.includes('environments/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
           label: 'Servers',
           icon: { name: 'server', bgColor: getColor('server') },
           onClick: navigateTo(`${navigateBasePath}/servers/`),
@@ -375,6 +367,7 @@ const useNavigationOptions = (): Route[] => {
 
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
+
       optionsProjects = [
         ...optionsProjects,
         {
@@ -384,7 +377,7 @@ const useNavigationOptions = (): Route[] => {
               {
                 badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
                 label: `${project.name}`,
-                onClick: () => { },
+                onClick: navigateTo(`/projects/${project.id}/environments/`),
                 list: [],
               },
               {
@@ -447,7 +440,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`${navigateBasePath}/`),
           list: [],
         },
         {
@@ -456,8 +449,8 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('environment')
           },
           label: 'Environments',
-          onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          onClick: () => { },
+          list: [],
         },
       ]
 
@@ -537,21 +530,6 @@ const useNavigationOptions = (): Route[] => {
               submenuButtons: []
             }
           },
-          {
-            regex: '/projects/[0-9]+/environments/[0-9]+/link-servers/$',
-            meta: {
-              breadcrumbs: breadcrumbEnvironments,
-              subcrumbs: [
-                {
-                  label: `${environment.name}`,
-                  list: [],
-                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/`)
-                },
-                { label: 'Link Servers', list: [] }
-              ],
-              submenuButtons: []
-            }
-          },
         ]
       }
 
@@ -621,7 +599,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {
@@ -773,7 +751,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {
@@ -1286,7 +1264,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {
@@ -1461,7 +1439,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {
@@ -1586,7 +1564,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {
@@ -1746,7 +1724,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {
@@ -1906,7 +1884,7 @@ const useNavigationOptions = (): Route[] => {
         {
           badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {

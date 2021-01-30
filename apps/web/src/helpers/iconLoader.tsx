@@ -31,8 +31,8 @@ import {
   MdSnooze,
   MdTimerOff,
   MdPersonOutline,
-  MdAdd,
-  MdLens
+  MdLens,
+  MdAdd
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsFillGearFill } from 'react-icons/bs'
@@ -64,6 +64,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'key', component: GoKey },
   { type: 'icon', accessor: 'server', component: FaServer },
   { type: 'icon', accessor: 'sortIcon', component: FaSort },
+  { type: 'icon', accessor: 'add', component: MdAdd },
   { type: 'icon', accessor: 'downArrow', component: MdKeyboardArrowDown },
   { type: 'icon', accessor: 'upArrow', component: MdKeyboardArrowUp },
   { type: 'icon', accessor: 'leftArrow', component: MdKeyboardArrowLeft },
@@ -82,7 +83,6 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'security', component: MdSecurity },
   { type: 'icon', accessor: 'fillGearFill', component: BsFillGearFill },
   { type: 'icon', accessor: 'devices', component: MdDevices },
-  { type: 'icon', accessor: 'security', component: MdSecurity },
   { type: 'icon', accessor: 'logout', component: FiLogOut },
   { type: 'icon', accessor: 'codeBadge', component: DiCodeBadge },
   { type: 'icon', accessor: 'logout', component: FiLogOut },
@@ -99,6 +99,8 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'copy', component: FaCopy },
   { type: 'icon', accessor: 'regCopy', component: FaRegCopy },
   { type: 'icon', accessor: 'lens', component: MdLens },
+  { type: 'icon', accessor: 'launch', component: GrLaunch },
+  { type: 'icon', accessor: 'connect', component: GrConnect },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
@@ -113,10 +115,6 @@ export const iconList: IconList[] = [
   { type: 'image', accessor: 'python', component: pythonSVG },
   { type: 'image', accessor: 'aspnetcore', component: dotnetSVG },
   { type: 'image', accessor: 'laravel', component: laravelSVG },
-
-  { type: 'icon', accessor: 'mdAdd', component: MdAdd },
-  { type: 'icon', accessor: 'grLauch', component: GrLaunch },
-  { type: 'icon', accessor: 'grConnect', component: GrConnect },
 ]
 
 const iconLoader = (accessorName?: string, size?: number, color?: string): JSX.Element => {
