@@ -1,7 +1,7 @@
 import React from 'react'
 import { withKnobs } from '@storybook/addon-knobs'
 
-import TimerCounter from '.'
+import TimerCounter from './'
 
 export default {
   title: 'TimerCounter',
@@ -9,11 +9,4 @@ export default {
   decorators: [withKnobs],
 }
 
-export const Default = () => {
-  return (<>
-    <TimerCounter
-      timerStartDate={`${new Date()}`}
-      startTimer
-    />
-  </>)
-}
+export const Default = (): JSX.Element => <TimerCounter timerStartDate={`${new Date()}`} startTimer />
