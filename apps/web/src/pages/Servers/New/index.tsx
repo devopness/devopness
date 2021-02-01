@@ -21,16 +21,16 @@ interface ServerFormProps {
     label: string;
     value: number;
   };
-  provider: {
-    label: string;
-    value: SdkModels.ServerBlueprintProviderEnum;
-  };
   hostname: string;
   ip_address: string;
   ssh_port: number;
   validate_web_public_access: {
     label: string;
     value: boolean;
+  };
+  provision_settings: {
+    self_hosted: boolean;
+    credential_id: number;
   };
 }
 
@@ -64,10 +64,10 @@ const ServerForm = () => {
       ssh_port: formData.ssh_port,
       blueprint: {
         services: [{ name: SdkModels.ServiceName.Supervisor }],
-        provider: formData.provider.value,
         validate_web_public_access: formData.validate_web_public_access.value
       },
-      environments: [{ id: formData.environment.value }]
+      environments: [{ id: formData.environment.value }],
+      provision_settings: formData.provision_settings
     }
 
     addServerToProject(serverCreateData)
