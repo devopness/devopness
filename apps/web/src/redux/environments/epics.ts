@@ -9,11 +9,10 @@ import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
 
-import { Actions } from './constants'
-
 import { environments } from '../../services/devopness'
 
 import {
+  Actions,
   // constants
   ADD_ENVIRONMENTS,
   UPDATE_ENVIRONMENT,

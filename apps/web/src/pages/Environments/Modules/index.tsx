@@ -1,6 +1,7 @@
 import React from 'react'
 import { navigate } from '@reach/router'
 
+import { useEnvironments } from '../../../redux/environments'
 import { useProjects } from '../../../app/redux/projects'
 
 import Card from '../../../components/Card'
@@ -15,8 +16,11 @@ const handleNavigateTo = (modulePath: string) => () => {
   navigate(modulePath)
 }
 
-const ProjectSummary = () => {
+const Modules = () => {
+  const { openedEnvironment } = useEnvironments()
   const { openedProject } = useProjects()
+
+  const PROJECT_BASE_URL = `/projects/${openedProject.data?.id}/`
 
   const schema = [
     {
@@ -24,63 +28,63 @@ const ProjectSummary = () => {
       icon: 'server',
       color: getColor('server'),
       label: 'Server',
-      pathRight: `servers/`,
-      pathLeft: `servers/add/`,
-      indicator: openedProject.data.servers?.length || 0
+      pathRight: `${PROJECT_BASE_URL}servers/`,
+      pathLeft: `${PROJECT_BASE_URL}servers/add/`,
+      indicator: openedEnvironment.data?.servers?.length || 0
     },
     {
       type: 'Apps',
       icon: 'devices',
       color: getColor('applications'),
       label: 'Applications',
-      pathRight: `applications/`,
-      pathLeft: `applications/add/`,
-      indicator: openedProject.data.applications?.length || 0
+      pathRight: `${PROJECT_BASE_URL}applications/`,
+      pathLeft: `${PROJECT_BASE_URL}applications/add/`,
+      indicator: openedEnvironment.data?.applications?.length || 0
     },
     {
       type: 'Services',
       icon: 'fillGearFill',
       color: getColor('service'),
       label: 'Services',
-      pathRight: `services/`,
-      pathLeft: `services/add/`,
-      indicator: openedProject.data.services?.length || 0
+      pathRight: `${PROJECT_BASE_URL}services/`,
+      pathLeft: `${PROJECT_BASE_URL}services/add/`,
+      indicator: openedEnvironment.data?.services?.length || 0
     },
     {
       type: 'Keys',
       icon: 'key',
       color: getColor('sshKey'),
       label: 'SSH Keys',
-      pathRight: `ssh-keys/`,
-      pathLeft: `ssh-keys/add/`,
-      indicator: openedProject.data.ssh_keys?.length || 0
+      pathRight: `${PROJECT_BASE_URL}ssh-keys/`,
+      pathLeft: `${PROJECT_BASE_URL}ssh-keys/add/`,
+      indicator: openedProject.data?.ssh_keys?.length || 0
     },
     {
       type: 'Jobs',
       icon: 'alarmOn',
       color: getColor('cronJob'),
       label: 'Cron Jobs',
-      pathRight: `cronjobs/`,
-      pathLeft: `cronjobs/add/`,
-      indicator: openedProject.data.cron_jobs?.length || 0
+      pathRight: `${PROJECT_BASE_URL}cronjobs/`,
+      pathLeft: `${PROJECT_BASE_URL}cronjobs/add/`,
+      indicator: openedEnvironment.data?.cron_jobs?.length || 0
     },
     {
       type: 'Daemons',
       icon: 'eye2Line',
       color: getColor('daemon'),
       label: 'Daemons',
-      pathRight: `daemons/`,
-      pathLeft: `daemons/add/`,
-      indicator: openedProject.data.daemons?.length || 0
+      pathRight: `${PROJECT_BASE_URL}daemons/`,
+      pathLeft: `${PROJECT_BASE_URL}daemons/add/`,
+      indicator: openedEnvironment.data?.daemons?.length || 0
     },
     {
       type: 'Rules',
       icon: 'security',
       color: getColor('network'),
       label: 'Network Rules',
-      pathRight: `network/`,
-      pathLeft: `network/add/`,
-      indicator: openedProject.data.network_rules?.length || 0
+      pathRight: `${PROJECT_BASE_URL}network/`,
+      pathLeft: `${PROJECT_BASE_URL}network/add/`,
+      indicator: openedEnvironment.data?.network_rules?.length || 0
     },
   ]
 
@@ -111,4 +115,4 @@ const ProjectSummary = () => {
     </ComponentContainer>
   )
 }
-export default ProjectSummary
+export default Modules

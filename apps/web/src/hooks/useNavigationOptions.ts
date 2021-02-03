@@ -462,45 +462,30 @@ const useNavigationOptions = (): Route[] => {
           {
             regex: '/projects/[0-9]+/environments/[0-9]+/$',
             meta: {
-              breadcrumbs: breadcrumbEnvironments,
-              subcrumbs: [
+              breadcrumbs: [
                 {
+                  badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+                  label: `${project.name}`,
+                  onClick: navigateTo(`${navigateBasePath}/`),
+                  list: [],
+                },
+                {
+                  icon: {
+                    name: 'cubes',
+                    bgColor: getColor('environment')
+                  },
                   label: `${environment.name}`,
-                  list: [
-                    {
-                      label: 'All environments',
-                      onClick: navigateTo(`${navigateBasePath}/`)
-                    },
-                    {
-                      label: 'Add environment',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
+                  onClick: () => { },
+                  list: [],
                 },
+                {
+                  label: 'Overview',
+                  onClick: () => { },
+                  list: navigationModuleOptions,
+                }
               ],
-              submenuButtons: [
-                {
-                  color: getColor('gray30'),
-                  icon: 'delete',
-                  label: 'REMOVE',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Dialog,
-                  onClick: deleteDialog(),
-                },
-                {
-                  color: getColor('gray30'),
-                  icon: 'edit',
-                  label: 'EDIT',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/edit/`),
-                },
-                {
-                  label: 'LINK SERVERS',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/link-servers/`),
-                },
-              ],
+              subcrumbs: [{ label: 'Summary', list: [] }],
+              submenuButtons: [],
               deleteDialog: {
                 module: 'environments'
               }

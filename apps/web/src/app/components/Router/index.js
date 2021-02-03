@@ -17,6 +17,7 @@ import OpenedServiceWrapper from './wrappers/OpenedServiceWrapper'
 import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
 import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
 import PublicWrapper from '../../../router/wrappers/PublicWrapper'
+import OpenedEnvironmentWrapper from '../../../router/wrappers/OpenedEnvironmentWrapper'
 
 // INFO Routes
 import Page404 from 'app/pages/404'
@@ -28,7 +29,6 @@ import ResetPassword from '../../../pages/Account/ResetPassword'
 
 import Servers from '../../../pages/Servers'
 import Environments from '../../../pages/Environments'
-import LinkServers from '../../../pages/Environments/LinkServers'
 import Projects from '../../../pages/Projects'
 import CronJobs from '../../../pages/CronJobs'
 import SSHKeys from '../../../pages/SSHKeys'
@@ -133,7 +133,6 @@ const Router = () => {
                   <BaseWrapper path=':projectId'>
 
                     <Page404 default />
-                    <OpenedProjectWrapper path='/' components={Projects.Details} />
                     <OpenedProjectWrapper path='edit' components={Projects.Edit} />
 
                     <BaseWrapper path='environments'>
@@ -141,12 +140,14 @@ const Router = () => {
                       <OpenedProjectWrapper path='/' components={Environments.Summary} />
                       <OpenedProjectWrapper path='add' components={Environments.New} />
 
-                      <BaseWrapper path=':environmentId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={Environments.Details} />
-                        <OpenedProjectWrapper path='edit' components={Environments.Edit} />
-                        <OpenedProjectWrapper path='/link-servers/' components={LinkServers.Summary} />
-                      </BaseWrapper>
+                      <OpenedEnvironmentWrapper path=':environmentId'>
+                        <Environments.Modules path='/' />
+                      </OpenedEnvironmentWrapper>
+
+                      <OpenedEnvironmentWrapper path=':environmentId/edit'>
+                        <Environments.Edit path='/' />
+                      </OpenedEnvironmentWrapper>
+
                     </BaseWrapper>
 
                     <BaseWrapper path='servers'>
