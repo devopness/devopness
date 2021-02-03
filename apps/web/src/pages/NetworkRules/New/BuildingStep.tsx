@@ -22,10 +22,6 @@ const BuildingStep = (props: BuildingStepProps) => {
 
   const protocolOptions = [
     {
-      label: 'Any',
-      value: 'any'
-    },
-    {
       label: 'TCP',
       value: 'tcp'
     },
@@ -37,8 +33,8 @@ const BuildingStep = (props: BuildingStepProps) => {
 
   useEffect(() => {
     setValue('protocol', {
-      label: 'Any',
-      value: 'any'
+      label: 'TCP',
+      value: 'tcp'
     })
   }, [])
 
@@ -80,8 +76,8 @@ const BuildingStep = (props: BuildingStepProps) => {
       value='IP (Optional)'
       help
       helpValue={`
-      If you want to block only one IP just input the ip here, but
-      if you want to block all ip’s just leave it blank
+      The IP address from which traffic to the specified port will be allowed. 
+      If blank, traffic will be allowed from any source
       `}
     />
     <Input
@@ -94,7 +90,7 @@ const BuildingStep = (props: BuildingStepProps) => {
     <Label
       value='Protocol'
       help
-      helpValue={`It’s possible to block only a kind of network protocol or both`}
+      helpValue='The network protocol through which traffic will be allowed'
     />
     <Controller
       key='protocol'
