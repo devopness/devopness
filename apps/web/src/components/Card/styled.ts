@@ -3,7 +3,8 @@ import { getColor, getFont } from '../../helpers/theme'
 import { transparentize } from 'polished'
 
 interface HeaderProps {
-  headerBackgroundColor: string;
+  headerBackgroundColor: string | undefined;
+  color: string;
 }
 
 interface IndicatorProps {
@@ -121,8 +122,8 @@ export const Header = styled.div<HeaderProps>`
     max-width: 100%;
     padding: 14px 15px 0 15px;
     box-sizing: border-box;
-    border-bottom: ${props => `1px solid ${props?.headerBackgroundColor ? props?.headerBackgroundColor : getColor('gray20')}`};
-    background-color: ${props => props?.headerBackgroundColor ? `${transparentize(0.8, props.headerBackgroundColor)}` : 'transparent'};
+    border-bottom: ${props => `1px solid ${props?.headerBackgroundColor ? props?.color : getColor('gray20')}`};
+    background-color: ${props => props?.headerBackgroundColor ? props.headerBackgroundColor : 'transparent'};
 `
 
 export const Footer = styled.div`

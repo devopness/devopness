@@ -23,6 +23,7 @@ const ProjectSummary = () => {
       type: 'machines',
       icon: 'server',
       color: getColor('server'),
+      backgroundColor: getColor('lightServer'),
       label: 'Server',
       pathRight: `servers/`,
       pathLeft: `servers/add/`,
@@ -32,6 +33,7 @@ const ProjectSummary = () => {
       type: 'Apps',
       icon: 'devices',
       color: getColor('applications'),
+      backgroundColor: getColor('lightApplications'),
       label: 'Applications',
       pathRight: `applications/`,
       pathLeft: `applications/add/`,
@@ -41,6 +43,7 @@ const ProjectSummary = () => {
       type: 'Services',
       icon: 'fillGearFill',
       color: getColor('service'),
+      backgroundColor: getColor('lightService'),
       label: 'Services',
       pathRight: `services/`,
       pathLeft: `services/add/`,
@@ -50,6 +53,7 @@ const ProjectSummary = () => {
       type: 'Keys',
       icon: 'key',
       color: getColor('sshKey'),
+      backgroundColor: getColor('lightSshKey'),
       label: 'SSH Keys',
       pathRight: `ssh-keys/`,
       pathLeft: `ssh-keys/add/`,
@@ -59,6 +63,7 @@ const ProjectSummary = () => {
       type: 'Jobs',
       icon: 'alarmOn',
       color: getColor('cronJob'),
+      backgroundColor: getColor('lightCronJob'),
       label: 'Cron Jobs',
       pathRight: `cronjobs/`,
       pathLeft: `cronjobs/add/`,
@@ -68,6 +73,7 @@ const ProjectSummary = () => {
       type: 'Daemons',
       icon: 'eye2Line',
       color: getColor('daemon'),
+      backgroundColor: getColor('lightDaemon'),
       label: 'Daemons',
       pathRight: `daemons/`,
       pathLeft: `daemons/add/`,
@@ -77,6 +83,7 @@ const ProjectSummary = () => {
       type: 'Rules',
       icon: 'security',
       color: getColor('network'),
+      backgroundColor: getColor('lightNetwork'),
       label: 'Network Rules',
       pathRight: `network/`,
       pathLeft: `network/add/`,
@@ -93,7 +100,7 @@ const ProjectSummary = () => {
               <Card
                 key={cardData.label}
                 title={cardData.label}
-                headerBackgroundColor={cardData.color}
+                headerBackgroundColor={cardData.backgroundColor}
                 avatarWrapperBackgroundColor={cardData.color}
                 showIndicator
                 showViewButton
@@ -102,6 +109,7 @@ const ProjectSummary = () => {
                 onClickView={handleNavigateTo(cardData.pathRight)}
                 onClickAction={handleNavigateTo(cardData.pathLeft)}
                 icon={cardData.icon}
+                actionButton='add'
                 hideSubtitle
               />
             ))

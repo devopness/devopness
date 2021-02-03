@@ -49,6 +49,7 @@ const Default = () => {
         showIndicator={showIndicator}
         showActionButton={showActionButton}
         showViewButton={showViewButton}
+        actionButton={select('Action Button', ['add', 'edit'], 'add')}
       />
     </Container>
   )
