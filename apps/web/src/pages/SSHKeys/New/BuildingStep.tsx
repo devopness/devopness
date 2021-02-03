@@ -1,5 +1,4 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 
 import {
   Input,
@@ -12,8 +11,12 @@ import {
 import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import { Img } from './styled'
 
-const BuildingStep = ({ useFormContext }) => {
-  const { register, errors } = useFormContext()
+interface FormContextProp {
+  useFormContext: any;
+}
+
+const BuildingStep = (props: FormContextProp) => {
+  const { register, errors } = props.useFormContext()
 
   return (<>
     <Text
@@ -35,8 +38,6 @@ const BuildingStep = ({ useFormContext }) => {
       key='name'
       name='name'
       placeholder='Ex: MacBook'
-
-      variant='outlined'
       error={errors?.name}
       inputref={register({ required: true })}
     />
@@ -54,7 +55,6 @@ const BuildingStep = ({ useFormContext }) => {
       key='public_key'
       name='public_key'
       placeholder='Add your public key'
-      variant='outlined'
       error={errors?.public_key}
       inputref={register({ required: true })}
     />
@@ -66,19 +66,15 @@ const BuildingStep = ({ useFormContext }) => {
     />
     <Input
       type='text'
+      name='os'
       key='to_os_user'
       placeholder='Ex: devopness'
       value='devopness'
-      variant='outlined'
       error={errors?.to_os_user}
       inputref={register({ required: true })}
       disabled
     />
   </>)
-}
-
-BuildingStep.propTypes = {
-  useFormContext: PropTypes.any,
 }
 
 export default BuildingStep

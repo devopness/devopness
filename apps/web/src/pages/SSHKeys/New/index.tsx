@@ -5,22 +5,40 @@ import {
   FormProvider,
   useFormContext
 } from 'react-hook-form'
+import { SdkModels } from '@devopness/sdk-js'
 
 import empty_servers from 'assets/images/servers_module.svg'
 
 import { useFormError } from 'src/hooks/useFormError'
-import { useProjects } from 'app/redux/projects'
-import { useSSHKeys } from 'app/redux/ssh-keys'
+import { useProjects } from '../../../app/redux/projects'
+import { useSSHKeys } from '../../../app/redux/ssh-keys'
 
 import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
+interface FormData {
+  type: {
+    label: string;
+    value: any;
+  };
+  name: string;
+  public_key: string;
+  environment: any;
+}
+
 const NewSSHKey = () => {
   const [submitting, setSubmitting] = useState(false)
 
-  const useFormMethods = useForm({ mode: 'onBlur' })
+  const useFormMethods = useForm<FormData>({
+    defaultValues: {
+      name: undefined,
+      public_key: undefined,
+      environment: undefined,
+    },
+    mode: 'onBlur'
+  })
 
   const { openedProject } = useProjects()
   const {
@@ -31,12 +49,12 @@ const NewSSHKey = () => {
 
   const { error, success } = sshKeys
 
-  const externalStepValidation = (stepNumber) => {
-    const { environment } = useFormMethods.getValues()
+  const externalStepValidation = (stepNumber: number) => {
+    const { environment }: string | any = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:
-        if (environment !== null && environment.servers.length === 0) {
+        if (environment !== null && environment?.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'
@@ -53,17 +71,19 @@ const NewSSHKey = () => {
     }
   }
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: FormData) => {
     const { name, public_key, environment } = data
 
-    addSSHKeys({
+    const sshkeyData: SdkModels.SshKeyCreate = {
       name: name,
       public_key: public_key,
       environments: [{
-        id: environment.value,
-        servers: environment.servers
+        id: environment?.value,
+        servers: environment?.servers
       }]
-    })
+    }
+
+    addSSHKeys(sshkeyData)
     setSubmitting(true)
   }
 
@@ -106,7 +126,7 @@ const NewSSHKey = () => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
+          onCancel={onCancel}
           submitting={submitting}
           error={error}
           success={success}
