@@ -18,7 +18,7 @@ const variants = {
   circleBubble: CircleBubble
 }
 
-const Loader = ({ text, variant, ...restProps }) => {
+const Loader = ({ text = '', variant = 'page', ...restProps }) => {
   const Loader = variants[variant]
   if (variant === 'page') {
     return <Loader />

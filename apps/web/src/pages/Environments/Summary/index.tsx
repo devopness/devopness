@@ -1,11 +1,10 @@
-import React, { useEffect, useState, memo } from 'react'
+import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 
 import Card from '../../../components/Card'
 
 import { getColor } from '../../../helpers/theme'
 import { useEnvironments } from '../../../redux/environments'
-import { useProjects } from '../../../app/redux/projects'
 
 import {
   Container,
@@ -27,7 +26,6 @@ interface EnvironmentCardData {
 const EnvironmentSummary = () => {
   const [environmentsCardData, setEnvironmentCardData] = useState<EnvironmentCardData[]>([])
 
-  const { openedProject } = useProjects()
   const {
     environments,
     fetchEnvironmentsByProjectId
@@ -39,8 +37,8 @@ const EnvironmentSummary = () => {
         .map((environment) => ({
           title: environment.name,
           subtitle: environment.type_human_readable || '',
-          pathEdit: `/projects/${openedProject.data?.id}/environments/${environment.id}/edit/`,
-          pathViewModules: `/projects/${openedProject.data?.id}/`,
+          pathEdit: `${environment.id}/edit/`,
+          pathViewModules: `${environment.id}/`,
         }))
 
       setEnvironmentCardData(newEnvironmentsCardData)
@@ -56,7 +54,7 @@ const EnvironmentSummary = () => {
       <Section>
         <Grid>
           {
-            environmentsCardData.map((environmentCardData) => (
+            environmentsCardData.map((environmentCardData: EnvironmentCardData) => (
               <Card
                 key={environmentCardData.title}
                 title={environmentCardData.title}
@@ -77,4 +75,4 @@ const EnvironmentSummary = () => {
   )
 }
 
-export default memo(EnvironmentSummary)
+export default EnvironmentSummary

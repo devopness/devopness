@@ -7,7 +7,6 @@ import { useFormError } from '../../../hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import { useEnvironments } from '../../../redux/environments'
-import { useProjects } from '../../../app/redux/projects'
 
 import {
   Label,
@@ -24,7 +23,7 @@ import {
   ConfirmButton,
 } from './styled'
 
-type FormData = {
+interface FormData {
   type: {
     label: string;
     value: any;
@@ -37,12 +36,10 @@ interface TypeOptions extends SdkModels.EnvironmentOptionType {
 }
 
 const EditEnvironment = () => {
-  const [loading, setLoading] = useState(false)
   const [typeOptions, setTypeOptions] = useState<TypeOptions[]>([])
   const [changedValues, setChangedValues] = useState(false)
 
   const { environmentId } = useParams()
-  const { openedProject } = useProjects()
 
   const {
     setValue,
@@ -59,7 +56,6 @@ const EditEnvironment = () => {
     updateEnvironment,
     resetEnvironmentError,
     fetchEnvironmentsByProjectId,
-    fetchEnvironmentsById,
     resetEnvironmentData,
   } = useEnvironments()
 
@@ -79,16 +75,14 @@ const EditEnvironment = () => {
       type: data.type.value,
       name: data.name
     })
-
-    setLoading(true)
   }
 
   const onCancel = (event: any) => {
     event.preventDefault()
-    navigate(`/projects/${openedProject.data?.id}/environments/`)
+    navigate(-1)
   }
 
-  const handleEnvironmentData = (typeOptionsData: TypeOptions[], environment: SdkModels.Environment) => {
+  const handleSetFormData = (typeOptionsData: TypeOptions[], environment: SdkModels.Environment) => {
     const typeOption: any = typeOptionsData.find(typeOption => {
       return typeOption.value === environment.type
     })
@@ -111,18 +105,18 @@ const EditEnvironment = () => {
       setTypeOptions(typeOptionsData)
 
       if (openedEnvironment.data !== null) {
-        handleEnvironmentData(typeOptionsData, openedEnvironment.data)
+        handleSetFormData(typeOptionsData, openedEnvironment.data)
       }
     }
   }
 
   const handleFormChanges = () => {
-    const elementValue = {
-      select: watchAllFields.type?.value !== openedEnvironment.data?.type,
-      input: watchAllFields.name !== openedEnvironment.data?.name,
-    }
+    const changedType = (watchAllFields.type?.value !== openedEnvironment.data?.type)
+    const changedName = (watchAllFields.name !== openedEnvironment.data?.name)
 
-    setChangedValues(elementValue.select || elementValue.input)
+    if (changedType || changedName) {
+      setChangedValues(true)
+    }
   }
 
   useEffect(() => {
@@ -134,10 +128,8 @@ const EditEnvironment = () => {
   useEffect(() => {
     if (openedEnvironment.success) {
       fetchEnvironmentsByProjectId()
-      navigate(`/projects/${openedProject.data?.id}/environments/`)
+      navigate(-1)
     }
-
-    setLoading(false)
   }, [
     openedEnvironment.error,
     openedEnvironment.success
@@ -153,9 +145,7 @@ const EditEnvironment = () => {
   ])
 
   useEffect(() => {
-    fetchEnvironmentsById(environmentId)
     fetchEnvironmentOptions()
-
     return () => {
       resetEnvironmentData()
       resetOptions()
@@ -174,7 +164,6 @@ const EditEnvironment = () => {
             control and migration.
           `}
         />
-
         <Label
           value='Type'
           help
@@ -207,19 +196,18 @@ const EditEnvironment = () => {
             <Button
               type='button'
               buttonType='outlinedSecondary'
-              onClick={(event) => onCancel(event)}
-              disabled={loading}
+              onClick={onCancel}
+              disabled={openedEnvironment.loading}
             >
               CANCEL
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type='submit' disabled={!changedValues} loading={loading}>
+            <Button type='submit' disabled={!changedValues} loading={openedEnvironment.loading}>
               CONFIRM
             </Button>
           </ConfirmButton>
         </GridButtons>
-
       </form>
     </Container>
   )

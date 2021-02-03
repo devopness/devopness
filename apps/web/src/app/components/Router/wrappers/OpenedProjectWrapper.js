@@ -67,9 +67,7 @@ const OpenedProjectWrapper = ({ children, components: Components }) => {
 
 OpenedProjectWrapper.propTypes = {
   children: PropTypes.oneOfType([
-    PropTypes.object,
-    PropTypes.array,
-    PropTypes.func,
+    PropTypes.any,
   ]),
   components: PropTypes.oneOfType([
     PropTypes.object,

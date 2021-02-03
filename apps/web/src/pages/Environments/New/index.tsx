@@ -24,7 +24,7 @@ import {
   ConfirmButton,
 } from './styled'
 
-type FormData = {
+interface FormData {
   type: {
     label: string;
     value: any;
@@ -37,7 +37,6 @@ interface TypeOptions extends SdkModels.EnvironmentOptionType {
 }
 
 const NewEnvironment = () => {
-  const [loading, setLoading] = useState(false)
   const [typeOptions, setTypeOptions] = useState<TypeOptions[]>([])
 
   const { openedProject } = useProjects()
@@ -69,7 +68,6 @@ const NewEnvironment = () => {
       type: data.type.value,
       name: data.name,
     })
-    setLoading(true)
   }
 
   const onCancel = (event: any): void => {
@@ -94,9 +92,8 @@ const NewEnvironment = () => {
 
   useEffect(() => {
     if (openedEnvironment.success && (openedEnvironment.data !== null)) {
-      navigate(`/projects/${openedProject.data?.id}/environments/${openedEnvironment.data?.id}/link-servers/`)
+      navigate(`/projects/${openedProject.data?.id}/environments/`)
     }
-    setLoading(false)
   }, [
     openedEnvironment.error,
     openedEnvironment.success
@@ -162,13 +159,17 @@ const NewEnvironment = () => {
               type='button'
               buttonType='outlinedSecondary'
               onClick={(event) => onCancel(event)}
-              disabled={loading}
+              disabled={openedEnvironment.loading}
             >
               CANCEL
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type='submit' disabled={loading} loading={loading}>
+            <Button
+              type='submit'
+              disabled={openedEnvironment.loading}
+              loading={openedEnvironment.loading}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>
