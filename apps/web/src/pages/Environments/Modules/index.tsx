@@ -27,6 +27,7 @@ const Modules = () => {
       type: 'machines',
       icon: 'server',
       color: getColor('server'),
+      backgroundColor: getColor('lightServer'),
       label: 'Server',
       pathRight: `${PROJECT_BASE_URL}servers/`,
       pathLeft: `${PROJECT_BASE_URL}servers/add/`,
@@ -36,6 +37,7 @@ const Modules = () => {
       type: 'Apps',
       icon: 'devices',
       color: getColor('applications'),
+      backgroundColor: getColor('lightApplications'),
       label: 'Applications',
       pathRight: `${PROJECT_BASE_URL}applications/`,
       pathLeft: `${PROJECT_BASE_URL}applications/add/`,
@@ -45,6 +47,7 @@ const Modules = () => {
       type: 'Services',
       icon: 'fillGearFill',
       color: getColor('service'),
+      backgroundColor: getColor('lightService'),
       label: 'Services',
       pathRight: `${PROJECT_BASE_URL}services/`,
       pathLeft: `${PROJECT_BASE_URL}services/add/`,
@@ -54,6 +57,7 @@ const Modules = () => {
       type: 'Keys',
       icon: 'key',
       color: getColor('sshKey'),
+      backgroundColor: getColor('lightSshKey'),
       label: 'SSH Keys',
       pathRight: `${PROJECT_BASE_URL}ssh-keys/`,
       pathLeft: `${PROJECT_BASE_URL}ssh-keys/add/`,
@@ -63,6 +67,7 @@ const Modules = () => {
       type: 'Jobs',
       icon: 'alarmOn',
       color: getColor('cronJob'),
+      backgroundColor: getColor('lightCronJob'),
       label: 'Cron Jobs',
       pathRight: `${PROJECT_BASE_URL}cronjobs/`,
       pathLeft: `${PROJECT_BASE_URL}cronjobs/add/`,
@@ -72,6 +77,7 @@ const Modules = () => {
       type: 'Daemons',
       icon: 'eye2Line',
       color: getColor('daemon'),
+      backgroundColor: getColor('lightDaemon'),
       label: 'Daemons',
       pathRight: `${PROJECT_BASE_URL}daemons/`,
       pathLeft: `${PROJECT_BASE_URL}daemons/add/`,
@@ -81,6 +87,7 @@ const Modules = () => {
       type: 'Rules',
       icon: 'security',
       color: getColor('network'),
+      backgroundColor: getColor('lightNetwork'),
       label: 'Network Rules',
       pathRight: `${PROJECT_BASE_URL}network/`,
       pathLeft: `${PROJECT_BASE_URL}network/add/`,
@@ -97,7 +104,7 @@ const Modules = () => {
               <Card
                 key={cardData.label}
                 title={cardData.label}
-                headerBackgroundColor={cardData.color}
+                headerBackgroundColor={cardData.backgroundColor}
                 avatarWrapperBackgroundColor={cardData.color}
                 showIndicator
                 showViewButton
@@ -106,6 +113,7 @@ const Modules = () => {
                 onClickView={handleNavigateTo(cardData.pathRight)}
                 onClickAction={handleNavigateTo(cardData.pathLeft)}
                 icon={cardData.icon}
+                actionButton='add'
                 hideSubtitle
               />
             ))

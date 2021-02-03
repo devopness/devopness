@@ -19,7 +19,7 @@ import { getColor } from '../../helpers/theme'
 
 interface CardProps {
   title: string;
-  headerBackgroundColor: string;
+  headerBackgroundColor?: string;
   avatarWrapperBackgroundColor: string;
   indicator?: number;
   subtitle?: string;
@@ -30,11 +30,12 @@ interface CardProps {
   onClickView?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onClickAction?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   hideSubtitle?: boolean;
+  actionButton?: string;
 }
 
 const Card = (props: CardProps) => (
   <Container>
-    <Header headerBackgroundColor={props.headerBackgroundColor}>
+    <Header headerBackgroundColor={props.headerBackgroundColor} color={props.avatarWrapperBackgroundColor}>
       <Grid singleLineGrid={props?.hideSubtitle}>
         <AvatarWrapper avatarWrapperBackgroundColor={props.avatarWrapperBackgroundColor}>
           {
@@ -63,12 +64,12 @@ const Card = (props: CardProps) => (
       </Grid>
     </Header>
     <Footer>
-      <Tooltip title='add' placement='top-start'>
-        <IconContent
+      <Tooltip title={(props.actionButton === 'edit' ? 'Edit' : 'Add')}>
+      <IconContent
           visible={props?.showActionButton || false}
           onClick={props?.onClickAction}
         >
-          {iconLoader('add', 20, getColor('gray50'))}
+           {(props.actionButton === 'edit') ? iconLoader('edit', 13, getColor('gray50')) : iconLoader('add', 20, getColor('gray50'))}
         </IconContent>
       </Tooltip>
       {

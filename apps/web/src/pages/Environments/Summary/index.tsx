@@ -59,10 +59,11 @@ const EnvironmentSummary = () => {
                 key={environmentCardData.title}
                 title={environmentCardData.title}
                 subtitle={environmentCardData.subtitle}
-                headerBackgroundColor={getColor('environment')}
+                headerBackgroundColor={getColor('lightEnvironment')}
                 avatarWrapperBackgroundColor={getColor('environment')}
                 showActionButton
                 showViewButton
+                actionButton='edit'
                 onClickAction={navigateTo(environmentCardData.pathEdit)}
                 onClickView={navigateTo(environmentCardData.pathViewModules)}
                 icon='cubes'

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { navigate } from '@reach/router'
 
 import Section from '../../../app/components/core/Section/index.js'
@@ -6,6 +6,8 @@ import Card from '../../../components/Card'
 
 import { useProjects } from '../../../app/redux/projects/index.js'
 import { useServers } from '../../../redux/servers'
+
+import { getMiniCardBackground } from '../../../helpers/theme'
 
 import { ComponentContainer, GridContainer } from './styled'
 
@@ -61,25 +63,32 @@ const SummaryProjectsPage = () => {
     window.scrollTo(0, 0)
   }, [])
 
+  const handleNavigate = useCallback((projectId: string) => (
+    event: React.MouseEvent<HTMLButtonElement, MouseEvent>
+  ) => {
+    navigate(`/projects/${projectId}/`)
+  }, [])
+
   return (
     <Section>
       <ComponentContainer>
         <GridContainer>
           {
-            listProjects.map((project: ProjectInterface, index) => (
+            listProjects.map((project: ProjectInterface, key) => (
               <Card
                 key={project.id}
-                subtitle={generateSubtitle(project.updated_at)}
                 title={project.name}
-                headerBackgroundColor='transparent'
+                avatarWrapperBackgroundColor={getMiniCardBackground(key)}
+                onClickView={handleNavigate(project.id.toString())}
+                onClickAction={handleNavigate(`${project.id.toString()}/edit`)}
+                actionButton='edit'
+                hideSubtitle
                 showViewButton
-                avatarWrapperBackgroundColor={generateColor()}
-                onClickView={handleOpenProject(project.id.toString())}
-                showActionButton={false}
+                showActionButton
               />
             ))
           }
-        </GridContainer>
+        </GridContainer>  
       </ComponentContainer>
     </Section>
   )

@@ -387,16 +387,7 @@ const useNavigationOptions = (): Route[] => {
               }
             ],
             subcrumbs: [{ label: 'Summary', list: [] }],
-            submenuButtons: [
-              {
-                color: getColor('gray30'),
-                icon: 'edit',
-                label: 'EDIT',
-                buttonType: ButtonType.OutlinedAuxiliary,
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo('edit/')
-              }
-            ]
+            submenuButtons: []
           }
         },
         {
