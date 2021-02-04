@@ -28,10 +28,10 @@ interface ServerFormProps {
     label: string;
     value: boolean;
   };
-  provision_settings: {
-    self_hosted: boolean;
-    credential_id: number;
-  };
+  provider: {
+    value: string;
+  }
+  self_hosted: boolean;
 }
 
 const ServerForm = () => {
@@ -67,10 +67,13 @@ const ServerForm = () => {
         validate_web_public_access: formData.validate_web_public_access.value
       },
       environments: [{ id: formData.environment.value }],
-      provision_settings: formData.provision_settings
+      provision_settings: {
+        self_hosted: formData.self_hosted = formData.provider.value === 'self-hosted'
+      }
     }
 
     addServerToProject(serverCreateData)
+
     setSubmitting(true)
   }
 
