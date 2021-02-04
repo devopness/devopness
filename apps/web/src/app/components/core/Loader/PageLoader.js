@@ -6,11 +6,10 @@ import tetris from 'assets/images/tetris-loader.gif'
 
 import { PageContainer } from './styled'
 
-const Loader = ({ text, variant }) => (
+const Loader = ({ text = 'Loading...' }) => (
   <PageContainer>
     <div>
       <img src={tetris} alt='Loading...' />
-
       <Text>
         {text}
       </Text>
@@ -19,11 +18,7 @@ const Loader = ({ text, variant }) => (
 )
 
 Loader.propTypes = {
-  variant: PropTypes.string,
   text: PropTypes.string,
-}
-Loader.defaultProps = {
-  text: 'Loading...',
 }
 
 export default Loader

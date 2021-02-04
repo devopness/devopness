@@ -34,7 +34,7 @@ export const poolingGetActions = action$ => {
 
   return action$.pipe(
     ofType(START_POLLING),
-    mergeMap(_ =>
+    mergeMap(() =>
       timer(0, POLLING_INTERVAL)
         .pipe(
           takeUntil(stopPolling$),

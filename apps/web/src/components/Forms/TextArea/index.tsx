@@ -29,7 +29,7 @@ const TextArea = (props: TextAreaProps): JSX.Element => {
         ref={props?.inputref}
         {...props}
       />
-      {Boolean(props?.error) && <ErrorMessageComponent error={props?.error} name={props?.name} />}
+      {Boolean(props?.error) && <ErrorMessageComponent error={props?.error} />}
     </Container>
   )
 }

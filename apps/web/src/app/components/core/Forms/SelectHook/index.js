@@ -55,13 +55,13 @@ const SingleValue = (props) => (
 )
 
 const customStyles = {
-  menuList: (provided, state) => ({
+  menuList: (provided) => ({
     ...provided,
     paddingTop: 0,
     paddingBottom: 0,
     fontSize: '13px',
   }),
-  placeholder: (provided, state) => ({
+  placeholder: (provided) => ({
     ...provided,
     color: '#9198A5',
     height: '13px',
@@ -94,7 +94,7 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
         hasError={Boolean(error)}
         {...restProps}
       />
-      {Boolean(error) && <ErrorMessageComponent error={error} name={restProps.name} />}
+      {Boolean(error) && <ErrorMessageComponent error={error} />}
     </Container>
   )
 }

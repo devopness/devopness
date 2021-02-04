@@ -37,7 +37,7 @@ const StepManager = ({ steps, skipTo, handleSubmit, ...restProps }) => {
       nextStep={nextStep}
       previousStep={previousStep}
       setStepOnCLick={setStepOnCLick}
-      handleSubmit={value => {
+      handleSubmit={() => {
         handleSubmit()
         nextStep()
       }}

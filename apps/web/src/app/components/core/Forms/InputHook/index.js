@@ -27,7 +27,7 @@ const Input = ({ className, label, inputref, error, tooltip, tooltipDescription,
 
       <InputText type='text' {...restProps} ref={inputref} hasError={Boolean(error)} />
       {Boolean(error) &&
-        <ErrorMessage error={error} name={restProps.name} />
+        <ErrorMessage error={error} />
       }
     </Container>
   )
