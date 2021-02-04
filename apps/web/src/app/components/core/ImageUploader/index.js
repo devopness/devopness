@@ -55,7 +55,7 @@ const ImageUploader = ({ maxSize, onChange, value, editMode }) => {
     const base64Image = await toBase64(file)
     onChange(base64Image)
   }
-  const handleClick = event => {
+  const handleClick = () => {
     inputRef &&
       inputRef.current &&
       inputRef.current.click()

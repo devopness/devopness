@@ -10,7 +10,7 @@ const Textarea = ({ className, label, error, inputref, ...restProps }) => (
 
     <textarea ref={inputref} {...restProps} />
     {Boolean(error) &&
-      <ErrorMessageComponent error={error} name={restProps.name} />
+      <ErrorMessageComponent error={error} />
     }
   </Container>
 )

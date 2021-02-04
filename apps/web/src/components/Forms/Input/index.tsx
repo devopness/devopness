@@ -29,7 +29,7 @@ const Input = (props: InputProps) => {
       />
       {
         Boolean(props.error) &&
-        <ErrorMessageComponent error={props.error} name={props.name} />
+        <ErrorMessageComponent error={props.error} />
       }
     </Container>
   )

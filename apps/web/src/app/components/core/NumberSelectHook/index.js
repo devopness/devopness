@@ -42,7 +42,7 @@ const NumberSelect = ({
       />
 
       {Boolean(error) &&
-        <ErrorMessageComponent error={error} name={restProps.name} />
+        <ErrorMessageComponent error={error} />
       }
 
     </Container>

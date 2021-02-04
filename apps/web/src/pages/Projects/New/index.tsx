@@ -48,7 +48,7 @@ const ProjectForm = () => {
   }
 
   const onCancel = () => {
-    if (projects.data?.length > 1) {
+    if (projects.data?.length >= 1) {
       navigate('/projects/')
     }
   }
@@ -86,7 +86,7 @@ const ProjectForm = () => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
+          onCancel={onCancel}
           disabledCancel={projects.data?.length === 0}
           submitting={submitting}
           error={error}

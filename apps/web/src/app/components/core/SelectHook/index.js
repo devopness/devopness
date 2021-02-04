@@ -25,7 +25,7 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
       {...restProps}
     />
     {Boolean(error) &&
-      <ErrorMessageComponent error={error} name={restProps.name} />
+      <ErrorMessageComponent error={error} />
     }
   </Container>
 )

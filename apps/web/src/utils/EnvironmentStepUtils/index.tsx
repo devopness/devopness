@@ -174,7 +174,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
 
   const noServerCheckedError = useCallback((errors: Record<string, any>) => {
     if (errors?.servers && tableData.length) {
-      return <ErrorMessage className={''} error={errors?.servers} name='servers' />
+      return <ErrorMessage className='' error={errors?.servers} />
     }
   }, [errors?.servers, tableData])
 

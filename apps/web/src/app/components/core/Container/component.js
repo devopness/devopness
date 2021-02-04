@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-const Container = ({ children, className, ...otherProps }) => (
+const Container = ({ children, className }) => (
   <div className={className}>
     {children}
   </div>

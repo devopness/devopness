@@ -18,17 +18,11 @@ interface ProjectInterface {
   updated_at: string;
 }
 
-const handleOpenProject = (projectId: string) => () => {
+const handleOpenProject = (projectId: number) => () => {
   navigate(`/projects/${projectId}/environments/`)
 }
-
-const generateColor = () => {
-  return `hsl(${Math.random() * 360}, 90%, 75%)`
-}
-
-const generateSubtitle = (date: string) => {
-  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-  return `updated at: ${months[parseInt(date.substring(5, 7), 10) - 1]} ${date.substring(8, 10)}, ${date.substring(0, 4)}`
+const handleEditProject = (projectId: number) => () => {
+  navigate(`/projects/${projectId}/edit/`)
 }
 
 const SummaryProjectsPage = () => {
@@ -63,12 +57,6 @@ const SummaryProjectsPage = () => {
     window.scrollTo(0, 0)
   }, [])
 
-  const handleNavigate = useCallback((projectId: string) => (
-    event: React.MouseEvent<HTMLButtonElement, MouseEvent>
-  ) => {
-    navigate(`/projects/${projectId}/`)
-  }, [])
-
   return (
     <Section>
       <ComponentContainer>
@@ -79,8 +67,8 @@ const SummaryProjectsPage = () => {
                 key={project.id}
                 title={project.name}
                 avatarWrapperBackgroundColor={getMiniCardBackground(key)}
-                onClickView={handleNavigate(project.id.toString())}
-                onClickAction={handleNavigate(`${project.id.toString()}/edit`)}
+                onClickView={handleOpenProject(project.id)}
+                onClickAction={handleEditProject(project.id)}
                 actionButton='edit'
                 hideSubtitle
                 showViewButton
@@ -88,7 +76,7 @@ const SummaryProjectsPage = () => {
               />
             ))
           }
-        </GridContainer>  
+        </GridContainer>
       </ComponentContainer>
     </Section>
   )

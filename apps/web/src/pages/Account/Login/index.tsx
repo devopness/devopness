@@ -31,8 +31,8 @@ import { parse } from 'query-string'
 
 const Login: React.FC = (): JSX.Element => {
   const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
-  const location = useLocation();
-  const searchParams = parse(location.search);
+  const location = useLocation()
+  const searchParams = parse(location.search)
 
   let {
     login,
@@ -101,14 +101,6 @@ const Login: React.FC = (): JSX.Element => {
     confirmSubscription.success,
     confirmSubscription.error,
   ])
-
-  const handleForgotPassword = () => {
-    if (!searchParams.forgotPasswordSuccess) {
-      return '/forgot-password/'
-    } else {
-      return '/login/'
-    }
-  }
 
   return (<MainContainer>
     <Grid container spacing={0}>

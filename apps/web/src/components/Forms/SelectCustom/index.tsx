@@ -241,11 +241,7 @@ const SelectCustom = (props: SelectProps) => {
 
       {
         (Boolean(props?.error) || Boolean(props?.dataError)) &&
-        <ErrorMessageComponent
-          error={props?.error}
-          dataError={dataError}
-          name={props?.name}
-        />
+        <ErrorMessageComponent error={props?.error} dataError={dataError} />
       }
     </Container>
   )

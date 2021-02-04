@@ -16,7 +16,6 @@ import { useNotifications } from 'src/hooks/notification'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
 const PrivatePage = ({
-  path,
   authPath,
   children,
   ...restProps

@@ -55,7 +55,7 @@ export const fetchApplication = action$ => action$.pipe(
 
 export const fetchApplicationFrameworks = action$ => action$.pipe(
   ofType(FETCH_APPLICATION_FRAMEWORKS),
-  mergeMap(action =>
+  mergeMap(() =>
     staticData.listApplicationOptions(
       fetchApplicationFrameworksDone,
       fetchApplicationFrameworksError,
