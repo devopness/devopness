@@ -1,20 +1,39 @@
-import React, { Fragment, useEffect } from 'react'
-import { useParams } from '@reach/router'
+import React, { PropsWithChildren, useEffect } from 'react'
+import { navigate } from '@reach/router'
 
-import { useProjects } from '../../app/redux/projects'
-import { useApplications } from '../../app/redux/applications'
+import Loader from '../../app/components/core/Loader'
+import { useDeployments } from '../../app/redux/deployments'
 
-const DeploymentsWrapper: React.FC = (props) => {
-  const params = useParams()
-  const { fetchProject } = useProjects()
-  const { fetchApplication } = useApplications()
+export interface DeploymentsWrapperProps {
+  projectId: number;
+  applicationId: number;
+}
 
-  useEffect(() => {
-    params?.projectId && fetchProject(params.projectId)
-    params?.applicationId && fetchApplication(params?.applicationId)
-  }, [params?.projectId, params?.applicationId])
+const DeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<DeploymentsWrapperProps>) => {
+  const {
+    applicationDeployments,
+    fetchDeploymentsByApplicationId,
+    resetApplicationDeployments,
+  } = useDeployments()
 
-  return <Fragment>{props.children}</Fragment>
+  useEffect(function loadApplicationDeployments () {
+    // TODO: check if applicationId it's not the current opened application deployments, so we don't fetch it again
+    if (!applicationId || isNaN(applicationId)) {
+      navigate('/404')
+    } else {
+      fetchDeploymentsByApplicationId()
+    }
+
+    return function cleanupApplicationDeployments () {
+      resetApplicationDeployments()
+    }
+  }, [applicationId])
+
+  if (applicationDeployments.loading || !applicationDeployments.data) {
+    return <Loader />
+  }
+
+  return children
 }
 
 export default DeploymentsWrapper

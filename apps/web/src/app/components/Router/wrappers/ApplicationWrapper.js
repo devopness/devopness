@@ -1,62 +1,34 @@
 import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
+import { navigate } from '@reach/router'
 
-import { navigate, useParams } from '@reach/router'
-import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
-import { useDeployments } from 'app/redux/deployments'
+import Loader from 'app/components/core/Loader'
 
-import ProjectsWrapper from './ProjectsWrapper'
-
-const ApplicationsWrapper = ({ children, components: Components }) => {
-  const { fetchProject } = useProjects()
-
+const ApplicationsWrapper = ({ applicationId, children }) => {
   const {
     fetchApplication,
     openedApplication,
     resetOpenedApplication,
   } = useApplications()
 
-  const {
-    fetchDeploymentsByApplicationId,
-    resetApplicationDeployments
-  } = useDeployments()
-
-  const params = useParams()
-
-  useEffect(() => {
-    if (params?.applicationId) {
-      fetchApplication(params.applicationId)
+  useEffect(function loadApplication () {
+    // TODO: check if applicationId it's not the current opened application, so we don't fetch it again
+    if (!applicationId || isNaN(applicationId)) {
+      navigate('/404')
+    } else {
+      fetchApplication(applicationId)
     }
-  }, [params?.applicationId])
 
-  useEffect(() => {
-    if (openedApplication.data) {
-      fetchDeploymentsByApplicationId()
-    }
-    return () => {
-      resetApplicationDeployments()
-    }
-  }, [openedApplication.data])
-
-  useEffect(() => {
-    params?.projectId && fetchProject(params.projectId)
-    return () => {
+    return function cleanupApplication () {
       resetOpenedApplication()
     }
-  }, [])
+  }, [applicationId])
 
-  if (isNaN(params?.applicationId)) {
-    return navigate('/404/')
+  if (openedApplication.loading || !openedApplication.data) {
+    return <Loader />
   }
 
-  if (!children) {
-    return (
-      <ProjectsWrapper>
-        <Components path='/' />
-      </ProjectsWrapper>
-    )
-  }
   return children
 }
 

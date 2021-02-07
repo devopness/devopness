@@ -38,6 +38,10 @@ export const getCookie = (cookieName: string) => {
   return ''
 }
 
+export const hasAccessCookie = () => {
+  return getCookie(COOKIE_KEY)
+}
+
 export const hasRefreshCookie = () => {
   return getCookie(COOKIE_REFRESH_KEY)
 }

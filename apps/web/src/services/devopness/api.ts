@@ -57,6 +57,8 @@ function errorControl<T> (
   switch (error.status) {
     case 401:
       if (!hasRefreshCookie()) {
+        deleteCookies()
+
         return of(
           callbackError(error),
           setIsLogged(false)

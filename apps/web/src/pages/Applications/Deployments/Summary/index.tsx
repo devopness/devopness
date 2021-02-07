@@ -33,12 +33,7 @@ interface DeploymentData extends SdkModels.Deployment {
 const Deployments = () => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
 
-  const {
-    applicationDeployments,
-    fetchDeploymentsByApplicationId,
-    resetApplicationDeployments,
-    resetApplicationDeploymentsDone
-  } = useDeployments()
+  const { applicationDeployments } = useDeployments()
 
   const getStatusColor = (statusName: string) => {
     const statusList = [
@@ -171,28 +166,10 @@ const Deployments = () => {
   ]
 
   useEffect(() => {
-    if (applicationDeployments.success) {
-      fetchDeploymentsByApplicationId()
-      resetApplicationDeploymentsDone()
-    }
-  }, [
-    applicationDeployments.success,
-    applicationDeployments.error
-  ])
-
-  useEffect(() => {
     if (Array.isArray(applicationDeployments.data)) {
       handleTableData()
     }
   }, [applicationDeployments.data])
-
-  useEffect(() => {
-    fetchDeploymentsByApplicationId()
-
-    return () => {
-      resetApplicationDeployments()
-    }
-  }, [])
 
   return (<Table<DeploymentData>
     columns={columns}

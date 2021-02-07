@@ -40,7 +40,7 @@ const Login: React.FC = (): JSX.Element => {
     errorResponse,
     resetPassword,
     loading,
-    confirmSubscription,
+    confirmSubscription
   } = useAuth()
 
   const {
@@ -82,7 +82,7 @@ const Login: React.FC = (): JSX.Element => {
         },
       })
     }
-  })
+  }, [])
 
   useEffect(() => {
     if (errorResponse) {
@@ -114,12 +114,7 @@ const Login: React.FC = (): JSX.Element => {
           <Container>
             {handleDisplayAlert(displayAlertErrors)}
 
-            <form onSubmit={
-              handleSubmit((data) => {
-                onSubmit(data)
-              })
-            }
-            >
+            <form onSubmit={handleSubmit(onSubmit)}>
               <Text title='Sign in to Devopness' />
               <Label value='Email Address' />
               <Input

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
 
 import Section from '../../../app/components/core/Section/index.js'
@@ -26,34 +26,14 @@ const handleEditProject = (projectId: number) => () => {
 }
 
 const SummaryProjectsPage = () => {
-  const [listProjects, setListProjects] = useState([])
-
-  const {
-    projects,
-    resetCurrentProject,
-    openedProject,
-    resetProjects,
-    fetchProjects,
-  } = useProjects()
+  const { projects } = useProjects()
   const { servers, resetServersData } = useServers()
-
-  useEffect(() => {
-    openedProject?.id && resetCurrentProject()
-  }, [openedProject?.id])
 
   useEffect(() => {
     resetServersData()
   }, [servers])
 
   useEffect(() => {
-    if (projects.data && !projects.loading) {
-      setListProjects(projects.data)
-    }
-  }, [projects.loading])
-
-  useEffect(() => {
-    resetProjects()
-    fetchProjects()
     window.scrollTo(0, 0)
   }, [])
 
@@ -62,7 +42,7 @@ const SummaryProjectsPage = () => {
       <ComponentContainer>
         <GridContainer>
           {
-            listProjects.map((project: ProjectInterface, key) => (
+            (projects?.data || []).map((project: ProjectInterface, key: number) => (
               <Card
                 key={project.id}
                 title={project.name}

@@ -5,7 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useSSHKeys } from '../../../app/redux/ssh-keys'
 import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
 
-const SSHKeyss = () => {
+const SSHKeys = () => {
   const [sshKeys, setSSHKeys] = useState<Details[]>([])
 
   const { sshKeyId } = useParams()
@@ -54,4 +54,4 @@ const SSHKeyss = () => {
   return (<ViewDetails data={sshKeys} />)
 }
 
-export default SSHKeyss
+export default SSHKeys

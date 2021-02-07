@@ -324,7 +324,7 @@ const useNavigationOptions = (): Route[] => {
     const navigateBasePath = '/projects'
     let optionsProjects: Route[] = [
       {
-        regex: '/projects/$',
+        regex: '/projects[/]?$',
         meta: {
           breadcrumbs: [
             {
@@ -345,7 +345,7 @@ const useNavigationOptions = (): Route[] => {
               color: getColor('white'),
               label: 'ADD PROJECT',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo('add/')
+              onClick: navigateTo(`${navigateBasePath}/add/`)
             }
           ]
         }

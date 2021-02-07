@@ -4,6 +4,7 @@
  */
 import * as actions from './constants'
 import { CreateActionProps } from '../../helpers/redux'
+import { hasRefreshCookie } from '../../helpers/cookie'
 
 interface DefaultData {
   loading: boolean;
@@ -16,7 +17,7 @@ export interface InitialStateAuth {
   signupDone: boolean;
   loading: {
     authKey: boolean
-  }
+  },
   errorResponse?: any;
   passwordResetLink: DefaultData;
   resetPassword: DefaultData;
@@ -24,10 +25,10 @@ export interface InitialStateAuth {
 }
 
 export const initialState: InitialStateAuth = {
-  isLogged: false,
+  isLogged: Boolean(hasRefreshCookie()),
   signupDone: false,
   loading: {
-    authKey: true
+    authKey: false
   },
   errorResponse: null,
   passwordResetLink: {

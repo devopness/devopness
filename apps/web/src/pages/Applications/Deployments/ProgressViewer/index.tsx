@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
 
 import { useDeployments } from '../../../../app/redux/deployments'
 import ProgressViewerUtils from '../../../../utils/ProgressViewerUtils'
@@ -7,11 +6,8 @@ import ProgressViewerUtils from '../../../../utils/ProgressViewerUtils'
 const ProgressViewer = () => {
   const [actionId, setActionId] = useState<number>()
 
-  const { deployId } = useParams()
   const {
     openedDeployment,
-    fetchDeployment,
-    resetOpenedDeployment,
   } = useDeployments()
 
   useEffect(() => {
@@ -20,12 +16,9 @@ const ProgressViewer = () => {
     }
   }, [openedDeployment.data])
 
-  useEffect(() => {
-    fetchDeployment(deployId)
-    return () => {
-      resetOpenedDeployment()
-    }
-  }, [])
+  if (!actionId) {
+    return <p>No action found.</p>
+  }
 
   return <ProgressViewerUtils actionId={actionId} />
 }

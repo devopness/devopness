@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
+import { PopoverOrigin } from '@material-ui/core'
 
 import iconLoader from '../../../helpers/iconLoader'
 
@@ -33,6 +34,9 @@ interface NavigateProps {
   navigateOption: NavigateOptionProps;
 }
 
+const ANCHOR_ORIGIN: PopoverOrigin={ vertical: 'bottom', horizontal: 'left' }
+const BUTTON_PROPS={ revertOrientation: true }
+
 const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
   const [optionSelected, setOptionSelected] = useState<string>('')
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
@@ -45,11 +49,11 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
 
   const handleOptionClicked = useCallback((itemClicked: DropdownOption) => {
     setOptionSelected(itemClicked?.label)
-  }, [optionSelected])
+  }, [])
 
   const handleGetPopupState = useCallback((popupState: PopupStateProps): void => {
     setIsOpenedDropdown(popupState.isOpen)
-  }, [isOpenedDropdown])
+  }, [])
 
   useEffect((): void => {
     setOptionSelected(navigateOption.label)
@@ -62,9 +66,7 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
         <NavigateText
           selected={isOpenedDropdown || !isLastNavigate}
           last={isLastNavigate}
-          onClick={() => {
-            navigateOption?.onClick && navigateOption.onClick()
-          }}
+          onClick={() => navigateOption.onClick?.()}
         >
           {optionSelected}
         </NavigateText>
@@ -72,15 +74,15 @@ const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
       {
         hasOptions &&
         <Dropdown
-          id={`dropdown${index}`}
-          key={`dropdown${index}`}
+          id={`dropdown${navigateOption.label}`}
+          key={`dropdown${navigateOption.label}`}
           variation={Variation.ClickableContainer}
           items={navigateOption.list}
           handleGetPopupState={handleGetPopupState}
           handleOptionClicked={handleOptionClicked}
           content={<NavigateIcon>{IconArrowPositionMemoized}</NavigateIcon>}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-          buttonProps={{ revertOrientation: true }}
+          anchorOrigin={ANCHOR_ORIGIN}
+          buttonProps={BUTTON_PROPS}
         />
       }
     </NavigateContent>

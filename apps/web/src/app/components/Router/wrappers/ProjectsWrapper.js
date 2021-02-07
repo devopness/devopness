@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
@@ -6,36 +6,27 @@ import Loader from 'app/components/core/Loader'
 
 import { useProjects } from 'app/redux/projects'
 
-const ProjectsWrapper = ({ children, components: Components }) => {
-  const [isLoading, setIsLoading] = useState(true)
+const ProjectsWrapper = ({ children }) => {
+  const { projects, resetProjects, fetchProjects } = useProjects()
 
-  const { projects } = useProjects()
+  useEffect(function loadProjects () {
+    resetProjects()
+    fetchProjects()
+  }, [])
 
-  const handleLoadProjects = useCallback(() => {
-    if (projects.data) {
-      setIsLoading(projects.loading)
-      if (projects.data.length === 0) {
+  useEffect(() => {
+    if (!projects.loading && projects.data) {
+      if (projects.data?.length === 0) {
         navigate(`/projects/add/`)
       }
     }
-  }, [projects.data])
+  }, [projects.loading, projects.data])
 
-  useEffect(() => {
-    const debouncer = setTimeout(() => {
-      if (!projects.loading) {
-        handleLoadProjects()
-      }
-    }, 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [projects.loading])
-
-  if (!isLoading) {
-    return (!children) ? <Components path='/' /> : children
+  if (projects.loading) {
+    return <Loader />
   }
-  return <Loader />
+
+  return children
 }
 
 ProjectsWrapper.propTypes = {

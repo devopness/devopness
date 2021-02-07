@@ -1,28 +1,33 @@
 import React, { PropsWithChildren, useEffect } from 'react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 
 import { useDeployments } from '../../app/redux/deployments'
+import Loader from '../../app/components/core/Loader'
+export interface OpenedDeploymentWrapperProps {
+  deployId: number;
+}
 
-import DeploymentsWrapper from './DeploymentsWrapper'
+const OpenedDeploymentWrapper = ({ children, deployId } : PropsWithChildren<OpenedDeploymentWrapperProps>) => {
+  const { openedDeployment, fetchDeployment, resetOpenedDeployment } = useDeployments()
 
-interface OpenedDeploymentWrapperProps { }
+  useEffect(function loadDeployment () {
+    // TODO: check if openedDeployment it's not the current opened deploy, so we don't fetch it again
+    if (!deployId || isNaN(deployId)) {
+      navigate('/404')
+    } else {
+      fetchDeployment(deployId)
+    }
 
-const OpenedDeploymentWrapper = ({ children }: PropsWithChildren<OpenedDeploymentWrapperProps>) => {
-  const params = useParams()
+    return function cleanupDeployment () {
+      resetOpenedDeployment()
+    }
+  }, [deployId])
 
-  const { fetchDeployment } = useDeployments()
-
-  if (isNaN(params?.deployId)) {
-    navigate('/404/')
+  if (openedDeployment.loading || !openedDeployment.data) {
+    return <Loader />
   }
 
-  useEffect(() => {
-    if (params?.deployId) {
-      fetchDeployment(params?.deployId)
-    }
-  }, [params?.deployId])
-
-  return <DeploymentsWrapper>{children}</DeploymentsWrapper>
+  return children
 }
 
 export default OpenedDeploymentWrapper

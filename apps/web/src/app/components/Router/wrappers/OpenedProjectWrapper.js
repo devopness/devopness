@@ -1,68 +1,44 @@
-import React, { useEffect, useCallback, useState, memo } from 'react'
+import React, { useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 
 import Loader from 'app/components/core/Loader'
 
-import { useRoutes } from 'app/redux/routes'
 import { useProjects } from 'app/redux/projects'
 
-const OpenedProjectWrapper = ({ children, components: Components }) => {
-  const [isLoading, setIsLoading] = useState(true)
-
-  const { routes } = useRoutes()
+const OpenedProjectWrapper = ({ children, projectId }) => {
   const {
     fetchProject,
     openedProject,
     resetOpenedProject
   } = useProjects()
 
-  const params = useParams()
+  useEffect(function loadProject () {
+    // TODO: check if projectId it's not the current opened project, so we don't fetch it again
+    if (!projectId || isNaN(projectId)) {
+      navigate('/404')
+    } else {
+      fetchProject(projectId)
+    }
 
-  if (params?.projectId && isNaN(params.projectId)) {
-    navigate('/404')
-  }
+    return function cleanupProject () {
+      resetOpenedProject()
+    }
+  }, [projectId])
 
-  const handleLoadProjectData = useCallback(() => {
-    setIsLoading(openedProject.loading)
-
+  useEffect(() => {
     if (!openedProject.loading && openedProject.data) {
-      if (openedProject.data.servers.length === 0) {
+      if (openedProject.data.servers?.length === 0) {
         navigate(`/projects/${openedProject.data.id}/servers/add/`)
       }
     }
   }, [openedProject.loading])
 
-  useEffect(() => {
-    if (parseInt(params?.projectId) !== openedProject.data?.id) {
-      resetOpenedProject()
-    }
-
-    const debouncer = setTimeout(() => {
-      params?.projectId && fetchProject(params.projectId)
-    }, 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [routes?.path])
-
-  useEffect(() => {
-    const debouncer = setTimeout(() => {
-      if (openedProject.data) {
-        handleLoadProjectData()
-      }
-    }, 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [openedProject.data])
-
-  if (!isLoading) {
-    return (!children) ? <Components path='/' /> : children
+  if (openedProject.loading || !openedProject.data) {
+    return <Loader />
   }
-  return <Loader />
+
+  return children
 }
 
 OpenedProjectWrapper.propTypes = {
@@ -76,4 +52,4 @@ OpenedProjectWrapper.propTypes = {
   ]),
 }
 
-export default memo(OpenedProjectWrapper)
+export default OpenedProjectWrapper
