@@ -28,7 +28,8 @@ const EnvironmentSummary = () => {
 
   const {
     environments,
-    fetchEnvironmentsByProjectId
+    fetchEnvironmentsByProjectId,
+    resetEnvironmentsData
   } = useEnvironments()
 
   useEffect(() => {
@@ -47,6 +48,10 @@ const EnvironmentSummary = () => {
 
   useEffect(() => {
     fetchEnvironmentsByProjectId()
+
+    return function cleanupEnvironments () {
+      resetEnvironmentsData()
+    }
   }, [])
 
   return (
