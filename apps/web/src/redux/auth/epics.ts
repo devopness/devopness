@@ -4,18 +4,18 @@
  *
  * Refs: [rxjs, redux-observable]
  */
+import { navigate } from '@reach/router'
 import pick from 'lodash/pick'
 import { map, mergeMap } from 'rxjs/operators'
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 
 import { users } from '../../services/devopness'
 
-import { Actions } from './constants'
-
 import { CreateActionProps } from '../../helpers/redux'
 import { cookieHandler, hasRefreshCookie, deleteCookies } from '../../helpers/cookie'
 
 import {
+  Actions,
   // Actions
   setIsLogged,
   setRequestErrors,
@@ -39,13 +39,23 @@ import {
 const loginHandler = (response: any) => {
   cookieHandler(response)
 
-  return setIsLogged(true)
+  const result = setIsLogged(true)
+
+  // TODO: ideally this should be in a callback for login action, when called from the login page
+  navigate('/projects', { replace: true })
+
+  return result
 }
 
 const logoutHandler = () => {
   deleteCookies()
 
-  return setIsLogged(false)
+  const result = setIsLogged(false)
+
+  // TODO: ideally this should be in a callback for logout action, when called from the logout click in Avatar component
+  navigate('/login', { replace: true })
+
+  return result
 }
 
 export const login = (action$: ActionsObservable<Actions>) => action$.pipe(

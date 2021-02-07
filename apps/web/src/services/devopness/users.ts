@@ -1,5 +1,6 @@
 import devopnessApi, { setApiAccessToken, handleApiResponse } from './api'
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { hasAccessCookie, hasRefreshCookie } from '../../helpers/cookie'
 
 export default {
   signUp: (body: SdkModels.UserCreate, ...others: Function[]) => handleApiResponse(
@@ -7,7 +8,25 @@ export default {
     ...others
   ),
   login: (body: SdkModels.LoginCredentials, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
-    () => devopnessApi.users.login({ email: body.email, password: body.password }),
+    () => {
+      const accessToken = hasAccessCookie()
+      const refreshToken = hasRefreshCookie()
+
+      if (accessToken && refreshToken) {
+        // if we already have the tokens, we return them instead of fetching again
+        return new Promise<ApiResponse<SdkModels.UserTokens>>(resolve => {
+          resolve({
+            data: {
+              access_token: accessToken,
+              refresh_token: refreshToken,
+            },
+            status: 200,
+          })
+        })
+      }
+
+      return devopnessApi.users.login({ email: body.email, password: body.password })
+    },
     (response: ApiResponse<SdkModels.UserTokens>) => {
       if (response && response.data) {
         setApiAccessToken(response.data.access_token)

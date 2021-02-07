@@ -111,6 +111,7 @@ export default (state = initialState, action) => {
         },
         projects: {
           ...state.projects,
+          data: [...(state.projects.data || []), action.payload],
           loading: false,
           success: 'Project succefully created'
         }

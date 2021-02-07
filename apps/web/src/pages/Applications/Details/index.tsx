@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useApplications } from '../../../app/redux/applications'
@@ -7,13 +6,8 @@ import ViewDetails, { Details, DetailsItemTypes } from '../../../components/View
 
 const ApplicationDetails = () => {
   const [ApplicationDetail, setApplicationDetail] = useState<Details[]>([])
-  const { applicationId } = useParams()
 
-  const {
-    openedApplication,
-    fetchApplication,
-    resetOpenedApplication
-  } = useApplications()
+  const { openedApplication } = useApplications()
 
   const hasSslCertificate: boolean = openedApplication.data?.ssl_certificates?.length !== 0
 
@@ -90,14 +84,6 @@ const ApplicationDetails = () => {
       application?.id && formatDetailsToComponent(application)
     }
   }, [openedApplication.data])
-
-  useEffect(() => {
-    fetchApplication(applicationId)
-
-    return () => {
-      resetOpenedApplication()
-    }
-  }, [])
 
   return (<ViewDetails data={ApplicationDetail} hasSslCertificate={hasSslCertificate} />)
 }

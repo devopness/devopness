@@ -1,14 +1,12 @@
-import React, { useMemo, Suspense } from 'react'
-import { Router as ReachRouter, navigate } from '@reach/router'
+import React, { Suspense } from 'react'
+import PropTypes from 'prop-types'
+import { Router as ReachRouter, Redirect } from '@reach/router'
 
 import { useAuth } from '../../../redux/auth'
 
 import Loader from 'app/components/core/Loader'
-import ErrorBoundary from 'app/components/core/ErrorBoundary'
-import { useNotifications } from 'src/hooks/notification'
 
 // INFO Route Wrappers
-import RouterNavigate from '../../../router/wrappers/RouterNavigate'
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
@@ -16,16 +14,16 @@ import ApplicationWrapper from './wrappers/ApplicationWrapper'
 import OpenedServiceWrapper from './wrappers/OpenedServiceWrapper'
 import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
 import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
-import PublicWrapper from '../../../router/wrappers/PublicWrapper'
 import OpenedEnvironmentWrapper from '../../../router/wrappers/OpenedEnvironmentWrapper'
 
 // INFO Routes
-import Page404 from 'app/pages/404'
+import NotFound from '../../../pages/404'
 
 import Login from '../../../pages/Account/Login'
 import SignUp from '../../../pages/Account/SignUp'
 import ForgotPassword from '../../../pages/Account/ForgotPassword'
 import ResetPassword from '../../../pages/Account/ResetPassword'
+import ConfirmSubscription from '../../../pages/Account/ConfirmSubscription'
 
 import Servers from '../../../pages/Servers'
 import Environments from '../../../pages/Environments'
@@ -45,241 +43,206 @@ import Services from '../../../pages/Services'
 import ProgressViewerUtils from '../../../utils/ProgressViewerUtils'
 
 // INFO Template
-import PrivatePage from './templates/PrivatePage'
 
-const Router = () => {
-  const { validateAuthKey, isLogged, loading } = useAuth()
-  const { notifyWarning } = useNotifications()
+import PrivatePage2 from '../../../router/PrivatePage'
 
-  useMemo(() => {
-    validateAuthKey()
-  }, [])
+const RouteWrapperProps = {
+  as: PropTypes.oneOfType([PropTypes.func, PropTypes.node])
+}
 
-  useMemo(() => {
-    if (location.href[location.href.length - 1] !== '/') {
-      location.replace(`${location.href}/`)
-    }
-  }, [location.href])
+function PublicRouteWrapper ({ as: Component, ...props }) {
+  const { isLogged } = useAuth()
 
-  const publicRoutes = [
-    '/login/',
-    '/signup/',
-    '/forgot-password/',
-    '/profile/reset-password',
-    '/profile/confirm-subscription',
-  ]
-
-  const handleError = () => {
-    notifyWarning('Oops... Something went wrong')
-    navigate('/404/')
-  }
-
-  if (!loading.authKey) {
-    if (!isLogged && !publicRoutes.includes(location.pathname)) {
-      navigate('/login/')
-    } else if (isLogged && publicRoutes.includes(location.pathname)) {
-      navigate('/projects/')
-    }
-  }
-
-  if (location.pathname === '/') {
-    navigate('/login/')
+  if (isLogged) {
+    return <Redirect noThrow to='/projects' />
   }
 
   return (
-    <RouterNavigate publicRoutes={publicRoutes}>
-      <Suspense fallback={<Loader />}>
-        <ErrorBoundary onError={handleError}>
+    <Component {...props} />
+  )
+}
 
-          <ReachRouter>
+PublicRouteWrapper.propTypes = RouteWrapperProps
 
-            <PublicWrapper path='/'>
-              <Login path='login' />
-              <Login path='/profile/confirm-subscription' />
+function PrivateRouteWrapper ({ as: Component, ...props }) {
+  const { isLogged } = useAuth()
 
-              <SignUp path='/signup' />
-              <ForgotPassword path='/forgot-password' />
-              <ResetPassword path='/profile/reset-password' />
+  if (!isLogged) {
+    return <Redirect noThrow to='/login' />
+  }
 
-              <PrivatePage path='/' >
-                <Page404 default />
+  return (
+    isLogged && <PrivatePage2><Component {...props} /></PrivatePage2>
+  )
+}
 
-                <Projects.New path='/projects/add/' />
+PrivateRouteWrapper.propTypes = RouteWrapperProps
 
-                <BaseWrapper path='profile'>
-                  <Page404 default />
-                  <BaseWrapper path='/'>
-                    <Page404 default />
+const Router = () => {
+  return (
+    <Suspense fallback={<Loader />}>
+      <ReachRouter>
+        <PublicRouteWrapper as={Login} path='login' />
+        <PublicRouteWrapper as={SignUp} path='signup' />
 
-                    <BaseWrapper path='source-providers'>
-                      <Page404 default />
-                      <SourceProviders.Summary path='/' />
+        <PublicRouteWrapper as={ForgotPassword} path='/forgot-password' />
+        <PublicRouteWrapper as={ConfirmSubscription} path='/profile/confirm-subscription' />
+        <PublicRouteWrapper as={ResetPassword} path='/profile/reset-password' />
 
-                      <BaseWrapper path=':sourceProviderId'>
-                        <Page404 default />
-                        <SourceProviders.Details path='/' />
-                      </BaseWrapper>
+        <PrivateRouteWrapper as={BaseWrapper} path='profile'>
+          <BaseWrapper path='source-providers'>
+            <NotFound default subject='source provider' />
+            <SourceProviders.Summary path='/' />
+            <SourceProviders.Details path=':sourceProviderId' />
+          </BaseWrapper>
+        </PrivateRouteWrapper>
 
-                    </BaseWrapper>
+        {/* [!] The projects/add is outside the /projects route wrapper because
+        ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
+        being redirected back to /projects */}
+        <PrivateRouteWrapper as={ProjectsWrapper} path='projects/add'>
+          <Projects.New path='/' />
+        </PrivateRouteWrapper>
 
-                  </BaseWrapper>
+        <PrivateRouteWrapper as={ProjectsWrapper} path='projects'>
+          <Projects.Summary path='/' />
 
+          <OpenedProjectWrapper path=':projectId'>
+            <NotFound default subject='project' />
+            <Projects.Edit path='edit' />
+
+            <BaseWrapper path='environments'>
+              <NotFound default subject='environment' />
+
+              <Environments.Summary path='/' />
+              <Environments.New path='add' />
+
+              <OpenedEnvironmentWrapper path=':environmentId'>
+                <Environments.Modules path='/' />
+                <Environments.Edit path='edit' />
+              </OpenedEnvironmentWrapper>
+            </BaseWrapper>
+
+            <BaseWrapper path='servers'>
+              <NotFound default subject='server' />
+
+              <Servers.Summary path='/' />
+              <Servers.New path='add' />
+
+              <BaseWrapper path=':serverId'>
+                <Servers.Details path='/' />
+                <Servers.Setup path='/setup/' />
+                <Servers.Edit path='/redefine-connection/' />
+              </BaseWrapper>
+            </BaseWrapper>
+
+            <BaseWrapper path='cronjobs'>
+              <NotFound default subject='cronjob' />
+
+              <CronJobs.Summary path='/' />
+              <CronJobs.New path='add' />
+
+              <BaseWrapper path=':cronJobId'>
+                <CronJobs.Details path='/' />
+                <CronJobs.Edit path='edit' />
+              </BaseWrapper>
+            </BaseWrapper>
+
+            <BaseWrapper path='daemons'>
+              <NotFound default subject='daemon' />
+
+              <Daemons.Summary path='/' />
+              <Daemons.New path='add' />
+
+              <BaseWrapper path=':daemonId'>
+                <Daemons.Details path='/' />
+                <Daemons.Edit path='edit' />
+              </BaseWrapper>
+            </BaseWrapper>
+
+            <BaseWrapper path='network'>
+              <NotFound default subject='network' />
+
+              <NetworkRules.Summary path='/' />
+              <NetworkRules.New path='add' />
+
+              <NetworkRules.Details path=':networkId' />
+            </BaseWrapper>
+
+            <BaseWrapper path='ssh-keys'>
+              <NotFound default subject='SSH key' />
+
+              <SSHKeys.Summary path='/' />
+              <SSHKeys.New path='add' />
+
+              <SSHKeys.Details path=':sshKeyId' />
+            </BaseWrapper>
+
+            <BaseWrapper path='applications'>
+              <NotFound default subject='application' />
+
+              <Applications.Summary path='/' />
+              <Applications.New path='add' />
+
+              <ApplicationWrapper path=':applicationId'>
+                <Applications.Details path='/' />
+                <Applications.Edit path='edit' />
+
+                <Deploy.New path='deploy' />
+
+                <DeploymentsWrapper path='deployments'>
+                  <NotFound default subject='deployment' />
+
+                  <Deployments.Summary path='/' />
+
+                  <OpenedDeploymentWrapper path=':deployId'>
+                    <Deployments.ProgressViewer path='/' />
+                  </OpenedDeploymentWrapper>
+                </DeploymentsWrapper>
+
+                <BaseWrapper path='pipeline'>
+                  <NotFound default subject='pipeline' />
+
+                  <Pipeline.Summary path='/' />
+                  <Pipeline.New path='add' />
                 </BaseWrapper>
 
-                <BaseWrapper path='projects'>
-                  <Page404 default />
-                  <ProjectsWrapper path='/' components={Projects.Summary} />
+                <BaseWrapper path='variables'>
+                  <NotFound default subject='variable' />
 
-                  <BaseWrapper path=':projectId'>
-
-                    <Page404 default />
-                    <OpenedProjectWrapper path='edit' components={Projects.Edit} />
-
-                    <BaseWrapper path='environments'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={Environments.Summary} />
-                      <OpenedProjectWrapper path='add' components={Environments.New} />
-
-                      <OpenedEnvironmentWrapper path=':environmentId'>
-                        <Environments.Modules path='/' />
-                      </OpenedEnvironmentWrapper>
-
-                      <OpenedEnvironmentWrapper path=':environmentId/edit'>
-                        <Environments.Edit path='/' />
-                      </OpenedEnvironmentWrapper>
-
-                    </BaseWrapper>
-
-                    <BaseWrapper path='servers'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={Servers.Summary} />
-                      <OpenedProjectWrapper path='add' components={Servers.New} />
-
-                      <BaseWrapper path=':serverId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/setup/' components={Servers.Setup} />
-                        <OpenedProjectWrapper path='/' components={Servers.Details} />
-                        <OpenedProjectWrapper path='/redefine-connection/' components={Servers.Edit} />
-                      </BaseWrapper>
-                    </BaseWrapper>
-
-                    <BaseWrapper path='cronjobs'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={CronJobs.Summary} />
-                      <OpenedProjectWrapper path='add' components={CronJobs.New} />
-
-                      <BaseWrapper path=':cronJobId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={CronJobs.Details} />
-                        <OpenedProjectWrapper path='edit' components={CronJobs.Edit} />
-                      </BaseWrapper>
-                    </BaseWrapper>
-
-                    <BaseWrapper path='daemons'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={Daemons.Summary} />
-                      <OpenedProjectWrapper path='add' components={Daemons.New} />
-
-                      <BaseWrapper path=':daemonId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={Daemons.Details} />
-                        <OpenedProjectWrapper path='edit' components={Daemons.Edit} />
-                      </BaseWrapper>
-                    </BaseWrapper>
-
-                    <BaseWrapper path='network'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={NetworkRules.Summary} />
-                      <OpenedProjectWrapper path='add' components={NetworkRules.New} />
-
-                      <BaseWrapper path=':networkId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={NetworkRules.Details} />
-                      </BaseWrapper>
-                    </BaseWrapper>
-
-                    <BaseWrapper path='ssh-keys'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={SSHKeys.Summary} />
-                      <OpenedProjectWrapper path='add' components={SSHKeys.New} />
-
-                      <BaseWrapper path=':sshKeyId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={SSHKeys.Details} />
-                      </BaseWrapper>
-                    </BaseWrapper>
-
-                    <BaseWrapper path='applications'>
-
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={Applications.Summary} />
-                      <OpenedProjectWrapper path='add' components={Applications.New} />
-
-                      <BaseWrapper path=':applicationId'>
-
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={Applications.Details} />
-                        <ApplicationWrapper path='edit' components={Applications.Edit} />
-
-                        <BaseWrapper path='deploy'>
-                          <Page404 default />
-                          <ApplicationWrapper path='/' components={Deploy.New} />
-                        </BaseWrapper>
-
-                        <DeploymentsWrapper path='/deployments/'>
-                          <Deployments.Summary path='/' />
-                        </DeploymentsWrapper>
-                        <OpenedDeploymentWrapper path='/deployments/:deployId'>
-                          <Deployments.ProgressViewer path='/' />
-                        </OpenedDeploymentWrapper>
-
-                        <BaseWrapper path='pipeline'>
-                          <Page404 default />
-                          <ApplicationWrapper path='/' components={Pipeline.Summary} />
-                          <ApplicationWrapper path='add' components={Pipeline.New} />
-                        </BaseWrapper>
-
-                        <BaseWrapper path='variables'>
-                          <Page404 default />
-                          <ApplicationWrapper path='/' components={Variables.Summary} />
-                          <ApplicationWrapper path='add' components={Variables.New} />
-                          <ApplicationWrapper path='/:variableId/edit/' components={Variables.Edit} />
-                        </BaseWrapper>
-
-                        <BaseWrapper path='ssl'>
-                          <Page404 default />
-                          <ApplicationWrapper path='/' components={SSL.New} />
-                        </BaseWrapper>
-
-                      </BaseWrapper>
-
-                    </BaseWrapper>
-
-                    <BaseWrapper path='services'>
-                      <Page404 default />
-                      <OpenedProjectWrapper path='/' components={Services.Summary} />
-                      <OpenedProjectWrapper path='add' components={Services.New} />
-
-                      <BaseWrapper path=':serviceId'>
-                        <Page404 default />
-                        <OpenedProjectWrapper path='/' components={Services.Details} />
-                        <OpenedServiceWrapper path='/actions/:actionId/' components={ProgressViewerUtils} />
-                      </BaseWrapper>
-
-                    </BaseWrapper>
-
-                  </BaseWrapper>
-
+                  <Variables.Summary path='/' />
+                  <Variables.New path='add' />
+                  <Variables.Edit path='/:variableId/edit/' />
                 </BaseWrapper>
 
-              </PrivatePage>
-            </PublicWrapper>
+                <SSL.New path='ssl' />
+              </ApplicationWrapper>
 
-          </ReachRouter>
+            </BaseWrapper>
 
-        </ErrorBoundary>
-      </Suspense >
-    </RouterNavigate>
+            <BaseWrapper path='services'>
+              <NotFound default subject='service' />
+
+              <Services.Summary path='/' />
+              <Services.New path='add' />
+
+              <BaseWrapper path=':serviceId'>
+                <Services.Details path='/' />
+                <OpenedServiceWrapper path='actions'>
+                  <ProgressViewerUtils path=':actionId/' />
+                </OpenedServiceWrapper>
+              </BaseWrapper>
+
+            </BaseWrapper>
+          </OpenedProjectWrapper>
+        </PrivateRouteWrapper>
+
+        {/* This is temporary redirect for a removed route, until we have removed all references to it */}
+        <Redirect noThrow from='/projects/:projectId' to='/projects/:projectId/edit' />
+
+        <Redirect noThrow from='*' to='/projects' />
+      </ReachRouter>
+    </Suspense>
   )
 }
 

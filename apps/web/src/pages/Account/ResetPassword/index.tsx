@@ -73,7 +73,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
 
   useEffect(() => {
     if (success) {
-      navigate(`/login/?password_reseted=${success.message}`)
+      navigate(`/login?password_reseted=${success.message}`)
     } else if (error?.errors) {
       const fieldsErrors = error?.errors
 

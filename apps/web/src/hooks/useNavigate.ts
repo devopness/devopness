@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 
 import useLocation, { NavigateHistoryProps } from './useLocation'
 import useNavigationOptions, {
@@ -12,8 +12,9 @@ const useNavigate = (): Route => {
   const { location }: NavigateHistoryProps = useLocation()
   const navigationOptions: Route[] = useNavigationOptions()
 
-  const handleNavigation = useCallback((): void => {
+  function handleNavigation () {
     const pathname: string = location.pathname
+
     let currentNavigation: Route | undefined = navigationOptions.find((navigationOption: Route) => {
       return pathname.match(navigationOption.regex)
     })
@@ -21,11 +22,11 @@ const useNavigate = (): Route => {
     if (currentNavigation) {
       setNavigation(currentNavigation)
     }
-  }, [navigation, navigationOptions])
+  }
 
-  useEffect(() => {
+  useEffect(function handleLocationChange () {
     handleNavigation()
-  }, [navigationOptions])
+  }, [location, navigationOptions])
 
   return navigation
 }

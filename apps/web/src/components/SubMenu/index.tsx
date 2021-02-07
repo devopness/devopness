@@ -104,29 +104,19 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
     return <Fragment />
   }
 
-  const navigateElement = useMemo(() => {
-    if (navigateCrumbs) {
-      const navigateData: NavigateOptionProps[] = navigateCrumbs
-      const navigateListSize = navigateData.length
-
-      return navigateData.map((navigateOption: NavigateOptionProps, index: number) => {
-        return (
-          <Navigate
-            key={index}
-            index={index}
-            isLastNavigate={((index + 1) === navigateListSize)}
-            navigateOption={navigateOption}
-          />
-        )
-      })
-    }
-    return []
-  }, [navigateCrumbs])
-
   return (
     <Container>
       <NavigateWrapper>
-        {navigateElement}
+        {navigateCrumbs && navigateCrumbs.map((navigateOption: NavigateOptionProps, index: number) => {
+          return (
+            <Navigate
+              key={navigateOption.label}
+              index={index}
+              isLastNavigate={((index + 1) === navigateCrumbs.length)}
+              navigateOption={navigateOption}
+            />
+          )
+        })}
       </NavigateWrapper>
       <ButtonsWrapper>
         {handleButtons(navigateButtons)}

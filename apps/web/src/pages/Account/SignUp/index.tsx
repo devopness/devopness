@@ -32,7 +32,7 @@ import { useFormError } from '../../../hooks/useFormError'
 
 import videoSignUp from 'assets/images/signup_devopness.mp4'
 
-const SingUp: React.FC = (): JSX.Element => {
+const SignUp: React.FC = (): JSX.Element => {
   const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
 
   const {
@@ -134,7 +134,7 @@ const SingUp: React.FC = (): JSX.Element => {
                   >Sign Up</Button>
                 </RightButton>
                 <LeftButton>
-                  <Link className='translate' to='/login/'>Sing in instead</Link>
+                  <Link className='translate' to='/login/'>Sign in instead</Link>
                 </LeftButton>
               </GridButtons>
             </form>
@@ -145,4 +145,4 @@ const SingUp: React.FC = (): JSX.Element => {
   </MainContainer>)
 }
 
-export default SingUp
+export default SignUp

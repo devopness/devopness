@@ -28,13 +28,11 @@ const DeployForm = () => {
 
   const {
     openedApplication,
-    resetOpenedApplication
   } = useApplications()
   const {
     addApplicationDeployment,
     applicationDeployments,
     resetApplicationDeploymentsError,
-    resetApplicationDeployments
   } = useDeployments()
 
   const { error, success } = applicationDeployments
@@ -89,13 +87,6 @@ const DeployForm = () => {
       navigate(`/projects/${projectId}/applications/${applicationId}/deployments/${deployId}/`)
     }
   }, [error, success])
-
-  useEffect(() => {
-    return () => {
-      resetApplicationDeployments()
-      resetOpenedApplication()
-    }
-  }, [])
 
   return (
     <Container noTopMargin>
