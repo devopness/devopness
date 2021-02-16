@@ -60,7 +60,7 @@ const Avatar = () => {
         }}
       />
     </ContentAvatar>
-  );
+  )
 }
 
-export default memo(Avatar);
+export default memo(Avatar)

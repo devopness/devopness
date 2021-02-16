@@ -50,12 +50,12 @@ export interface BreadCrumbProps {
    * Primary color:
    * changes the color of the edges
    */
-  primaryColor?: string;
+  borderColor: string;
   /**
    * Secondary color:
    * changes the background-color
    */
-  secondaryColor?: string;
+  backgroundColor: string;
   /**
    * Enable/Disable animation hide and resize of image
    */
@@ -73,8 +73,8 @@ export interface BreadCrumbProps {
 
 const BreadCrumbs = ({
   navigateCrumbs,
-  primaryColor,
-  secondaryColor,
+  borderColor,
+  backgroundColor,
   animationHideAndResizeImage,
   theme,
   imageOnClick
@@ -82,12 +82,12 @@ const BreadCrumbs = ({
   <Container
     id='container-breadcrumb'
     className='container-breadcrumb'
-    primaryColor={primaryColor}
-    secondaryColor={secondaryColor}
+    borderColor={borderColor}
+    backgroundColor={backgroundColor}
   >
     <CrumbImage
       key='crumbDefault'
-      primaryColor={primaryColor}
+      borderColor={borderColor}
       imageOnClick={imageOnClick}
       animationHideAndResizeImage={animationHideAndResizeImage}
       theme={theme}
@@ -96,7 +96,7 @@ const BreadCrumbs = ({
       navigateCrumbs.map((crumb, index) => (
         <Crumb
           key={`crumb${(index + 1)}`}
-          primaryColor={primaryColor}
+          backgroundColorToArrow={borderColor}
           index={(index + 1)}
           total={(navigateCrumbs.length + 1)}
           crumbValue={crumb}

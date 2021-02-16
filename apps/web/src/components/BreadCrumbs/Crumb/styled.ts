@@ -1,30 +1,24 @@
 import styled from 'styled-components'
 
 import { getColor, getFont } from '../../../helpers/theme'
-import currentRoute from '../../../helpers/currentRoute'
 
 interface StyledProps {
   zIndex: number;
   last?: boolean;
-  primaryColor?: string;
+  backgroundColorToArrow: string;
 }
 
-interface NodeContentProps extends StyledProps {
+interface NodeContentProps {
+  zIndex: number;
   order: number;
+}
+
+interface ContentIconArrowProps {
+  zIndex: number;
 }
 
 interface ContentBadgeProps {
   badgeBgColor?: string;
-}
-
-const getBGColor = (props: StyledProps) => {
-  if (props?.last) {
-    return '#FFF'
-  } else if (props?.primaryColor) {
-    return props.primaryColor
-  } else {
-    return currentRoute().stroke
-  }
 }
 
 export const Container = styled.article<StyledProps>`
@@ -54,7 +48,7 @@ export const Container = styled.article<StyledProps>`
     height: 1px;
     position: absolute;
     bottom: -1px;
-    background-color: ${(props) => getBGColor(props)};
+    background-color: ${(props) => props.last ? '#FFF' : props.backgroundColorToArrow};
     z-index: ${props => (props.zIndex + 2)};
 
     @media screen and (min--moz-device-pixel-ratio:0) {
@@ -100,7 +94,7 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
   align-items: center;
   width: 24px;
   height: 24px;
-  background-color: ${props => props?.badgeBgColor};
+  background-color: ${props => props.badgeBgColor};
   border-radius: 5px;
   text-transform: uppercase;
   font-family: ${getFont('robotoDefault')};
@@ -125,7 +119,7 @@ export const Text = styled.span`
   user-select: none;
 `
 
-export const ContentIconArrow = styled.span<StyledProps>`
+export const ContentIconArrow = styled.span<ContentIconArrowProps>`
   grid-area: iconArrow;
   z-index: ${props => (props.zIndex + 2)};
 
@@ -139,12 +133,12 @@ export const ContentIconArrow = styled.span<StyledProps>`
     width: 24px;
 
     &:hover {
-      background-color: #E3E8F9;
+      background-color: ${getColor('gray20')};
     }
 
     svg {
-      color: #2E374E;
-      fill: #2E374E;
+      color: ${getColor('gray40')};
+      fill: ${getColor('gray40')};
     }
   }
 `

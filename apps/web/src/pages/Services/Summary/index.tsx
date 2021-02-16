@@ -43,7 +43,7 @@ const Services = () => {
 
   const columns: Column<ServiceData>[] = [
     {
-      accessor: 'name_human_readable',
+      accessor: 'name',
       Header: 'Service',
       Cell: (data: Cell<ServiceData>) => (
         <CellWrapper

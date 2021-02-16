@@ -12,7 +12,7 @@ const useNavigate = (): Route => {
   const { location }: NavigateHistoryProps = useLocation()
   const navigationOptions: Route[] = useNavigationOptions()
 
-  function handleNavigation () {
+  function handleNavigation() {
     const pathname: string = location.pathname
 
     let currentNavigation: Route | undefined = navigationOptions.find((navigationOption: Route) => {
@@ -24,7 +24,7 @@ const useNavigate = (): Route => {
     }
   }
 
-  useEffect(function handleLocationChange () {
+  useEffect(function handleLocationChange() {
     handleNavigation()
   }, [location, navigationOptions])
 

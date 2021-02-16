@@ -27,7 +27,6 @@ import {
 } from './styled'
 
 import { useAuth } from '../../../redux/auth'
-import { useNotifications } from '../../../hooks/notification'
 import { useFormError } from '../../../hooks/useFormError'
 
 import videoSignUp from 'assets/images/signup_devopness.mp4'
@@ -51,8 +50,6 @@ const SignUp: React.FC = (): JSX.Element => {
     resetErrors,
     loading
   } = useAuth()
-
-  const { notifySuccess } = useNotifications()
 
   const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
 

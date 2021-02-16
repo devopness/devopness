@@ -71,7 +71,7 @@ export const login = (action$: ActionsObservable<Actions>) => action$.pipe(
 
 export const logout = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(LOGOUT),
-  mergeMap<CreateActionProps, any>(_ => users.logout(logoutHandler, setRequestErrors)),
+  mergeMap<CreateActionProps, any>(() => users.logout(logoutHandler, setRequestErrors)),
 )
 
 export const signup = (action$: ActionsObservable<Actions>) => action$.pipe(

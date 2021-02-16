@@ -21,10 +21,6 @@ export interface NavigateOptionProps {
 
 interface NavigateProps {
   /**
-   * Crumb index
-   */
-  index: number;
-  /**
    * Boolean indicates that it is the last navigation
    */
   isLastNavigate: boolean;
@@ -34,10 +30,10 @@ interface NavigateProps {
   navigateOption: NavigateOptionProps;
 }
 
-const ANCHOR_ORIGIN: PopoverOrigin={ vertical: 'bottom', horizontal: 'left' }
-const BUTTON_PROPS={ revertOrientation: true }
+const ANCHOR_ORIGIN: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
+const BUTTON_PROPS = { revertOrientation: true }
 
-const Navigate = ({ index, isLastNavigate, navigateOption }: NavigateProps) => {
+const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
   const [optionSelected, setOptionSelected] = useState<string>('')
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
   const [hasOptions, setHasOptions] = useState<boolean>(false)

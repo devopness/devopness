@@ -1,10 +1,7 @@
 import styled from 'styled-components'
-
-import currentRoute from '../../helpers/currentRoute'
-
 interface StyledProps {
-  primaryColor?: string;
-  secondaryColor?: string;
+  borderColor: string;
+  backgroundColor: string;
 }
 
 export const Container = styled.div<StyledProps>`
@@ -12,7 +9,7 @@ export const Container = styled.div<StyledProps>`
   max-width: 100%;
   height: 63px;
   border-bottom: 1px solid;
-  border-color: ${props => props.primaryColor ? props.primaryColor : currentRoute().stroke};
-  background-color: ${props => props.secondaryColor ? props.secondaryColor : currentRoute().background};
+  border-color: ${props => props.borderColor};
+  background-color: ${props => props.backgroundColor};
   position: relative;
 `

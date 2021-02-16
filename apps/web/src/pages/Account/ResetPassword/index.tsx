@@ -5,7 +5,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
 import { useAuth } from '../../../redux/auth'
-import { useNotifications } from '../../../hooks/notification'
 import { useFormError } from '../../../hooks/useFormError'
 
 import Cover from '../../../components/Cover'
@@ -47,8 +46,6 @@ const ResetPassword: React.FC = (): JSX.Element => {
     resetPassword,
     resetPasswordResetLinkError
   } = useAuth()
-
-  const { notifySuccess } = useNotifications()
 
   const { success, error, loading } = resetPassword
 

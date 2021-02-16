@@ -1,7 +1,6 @@
-import styled, { keyframes, css } from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 
 import { getColor } from '../../../helpers/theme'
-import currentRoute from '../../../helpers/currentRoute'
 
 import { ImageThemes } from '.'
 
@@ -15,6 +14,16 @@ interface ThemeProps {
   logo: any;
 }
 
+interface StyledProps {
+  last?: boolean;
+  borderColor: string;
+}
+
+interface ContentImageProps {
+  theme: ImageThemes;
+  animationHideAndResizeImage: boolean;
+}
+
 const themes: Record<string, ThemeProps> = {
   'purple': {
     logoCompleted: logoDevopnessComplete,
@@ -24,26 +33,6 @@ const themes: Record<string, ThemeProps> = {
     logoCompleted: logoDevopnessCompleteDark,
     logo: logoDevopnessDark
   },
-}
-
-interface StyledProps {
-  last?: boolean;
-  primaryColor?: string;
-}
-
-interface ContentImageProps {
-  theme: ImageThemes;
-  animationHideAndResizeImage: boolean;
-}
-
-const getBGColor = (props: StyledProps) => {
-  if (props?.last) {
-    return '#FFF'
-  } else if (props?.primaryColor) {
-    return props.primaryColor
-  } else {
-    return currentRoute().stroke
-  }
 }
 
 export const Container = styled.article<StyledProps>`
@@ -61,7 +50,7 @@ export const Container = styled.article<StyledProps>`
     height: 1px;
     position: absolute;
     bottom: -1px;
-    background-color: ${(props) => getBGColor(props)};
+    background-color: ${(props) => (props.last) ? '#FFF' : props.borderColor};
     z-index: 5;
 
     @media screen and (min--moz-device-pixel-ratio:0) {
@@ -185,8 +174,7 @@ export const ContentImage = styled.div<ContentImageProps>`
       return props.theme && `url(${themes.dark.logo})`
     }
     return props.theme && `url(${themes.purple.logo})`
-  }
-};
+  }};
   background-repeat: no-repeat;
   animation: ${(props) => handleAnimations(props.theme, props.animationHideAndResizeImage)} 0.3s ease-in forwards;
   z-index: 5;

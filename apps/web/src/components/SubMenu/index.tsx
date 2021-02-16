@@ -1,7 +1,7 @@
-import React, { Fragment, useMemo } from 'react'
+import React, { Fragment } from 'react'
 
 import Dropdown, { DropdownOption, Variation } from '../Dropdown'
-import Button, { ButtonProps, ButtonType } from '../Button'
+import Button, { ButtonProps } from '../Button'
 import Navigate, { NavigateOptionProps } from './Navigate'
 
 import {
@@ -11,9 +11,9 @@ import {
 } from './styled'
 
 export enum SubMenuButtonType {
-  Link = "link",
-  Dialog = "dialog",
-  Dropdown = "dropdown",
+  Link = 'link',
+  Dialog = 'dialog',
+  Dropdown = 'dropdown',
 }
 
 export interface SubMenuButtonProps extends ButtonProps {
@@ -111,7 +111,6 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
           return (
             <Navigate
               key={navigateOption.label}
-              index={index}
               isLastNavigate={((index + 1) === navigateCrumbs.length)}
               navigateOption={navigateOption}
             />

@@ -40,6 +40,8 @@ const RouterNavigate = ({ children, publicRoutes }: RouterNavigateProps) => {
       imageOnClick={() => {
         navigate('/projects/')
       }}
+      backgroundColor={navigateHook.meta.breadcrumbsStyle?.backgroundColor}
+      borderColor={navigateHook.meta.breadcrumbsStyle?.borderColor}
     />
   ), [navigateHook])
 

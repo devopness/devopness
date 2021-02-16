@@ -20,7 +20,7 @@ import {
   ContentBadge
 } from './styled'
 
-interface CrumbAvatar {
+export interface CrumbAvatar {
   /**
    * icon name
    */
@@ -31,7 +31,7 @@ interface CrumbAvatar {
   bgColor?: string;
 }
 
-export type DropdownOption = {
+export interface DropdownOption {
   /**
    * Used only to separate items
    * */

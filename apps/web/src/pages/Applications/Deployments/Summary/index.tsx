@@ -88,8 +88,8 @@ const Deployments = () => {
     const deploy = data.row.original
 
     const { Failed, Pending, Completed } = SdkModels.ActionStatus
-    const resetTimer = [Failed, Pending].includes(deploy.status)
-    const stopTimer = [Completed].includes(deploy.status)
+    const resetTimer = [Pending].includes(deploy.status)
+    const stopTimer = [Failed, Completed].includes(deploy.status)
 
     return (
       <TimerCounter

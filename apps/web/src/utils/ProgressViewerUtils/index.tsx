@@ -1,8 +1,7 @@
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
-import { Cell, Column, RowOriginalProps } from 'react-table'
-import { useParams } from '@reach/router'
+import { Cell, Row, Column, RowOriginalProps } from 'react-table'
 
 import currentRoute from '../../helpers/currentRoute'
 import { getColor } from '../../helpers/theme'
@@ -24,7 +23,11 @@ import {
 } from './styled'
 
 interface ProgressViewerUtilsProps {
-  actionId?: number;
+  /**
+   * The actionId property is reported in two ways:
+   * Directly on the component and by the routing component
+   */
+  actionId: string | number;
 }
 
 enum RowTypes {
@@ -57,7 +60,7 @@ interface ProgressViewerUtilsData {
 
 interface Resource extends SdkModels.Resource {
   data: {
-    name_human_readable: string;
+    name?: string;
   };
 }
 
@@ -166,9 +169,10 @@ const handleStatusContent = (status: SdkModels.ActionStatus) => {
 }
 
 const counterComponent = (actionStep: SdkModels.ActionStep) => {
-  const resetTimer = [SdkModels.ActionStatus.Failed, SdkModels.ActionStatus.Pending].includes(actionStep.status)
-  const stopTimer = [SdkModels.ActionStatus.Completed].includes(actionStep.status)
-  const startTimer = [SdkModels.ActionStatus.InProgress].includes(actionStep.status)
+  const { Failed, Pending, Completed, InProgress } = SdkModels.ActionStatus
+  const resetTimer = [Pending].includes(actionStep.status)
+  const stopTimer = [Failed, Completed].includes(actionStep.status)
+  const startTimer = [InProgress].includes(actionStep.status)
 
   return (
     <TimerCounter
@@ -183,12 +187,9 @@ const counterComponent = (actionStep: SdkModels.ActionStep) => {
 }
 
 const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
-  const [tableData, setTableData] = useState<ProgressViewerUtilsData[]>([])
-  const [loadingData, setLoadingData] = useState<boolean>(true)
   const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
 
-  const params = useParams()
-  const actionId = props?.actionId || params?.actionId
+  const actionId: number = Number(props.actionId)
 
   const {
     openedAction,
@@ -215,30 +216,30 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
 
   const handleFetchActionStepLog = (serverId: number, actionStepOrder: number): void => {
     const actionLogStep: ActionLog | null = findActionLogStep(serverId, actionStepOrder)
-    if (actionLogStep === null) {
+    if (actionLogStep === null && (!openedActionStepLog.loading)) {
       fetchActionStepLog(actionId, serverId, actionStepOrder)
     }
   }
 
-  const handleActionLogStorage = (): void => {
+  const handleActionLogStorage = useCallback((): void => {
     if (openedActionStepLog.data) {
       const { server, step }: SdkModels.ActionStepLog = openedActionStepLog.data
 
       setActionLogStorage((actionLogStorage: ActionLog[]) => {
-        if (server?.id && step?.order && step?.output) {
+        if (server?.id && step?.order) {
           return [
             ...actionLogStorage,
             {
               actionServerId: server.id,
-              actionStepOrder: step?.order,
-              actionLogOutput: step?.output
+              actionStepOrder: step.order,
+              actionLogOutput: step?.output || ''
             }
           ]
         }
         return actionLogStorage
       })
     }
-  }
+  }, [openedActionStepLog.data])
 
   const startedAt: string = useMemo(() => {
     if (openedActionData?.started_at) {
@@ -251,9 +252,9 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
     actionName: (openedActionData?.type_human_readable || ''),
     moduleName: (openedActionData?.resource?.type_human_readable || ''),
     moduleIcon: MODULE_ICONS[(openedActionData?.resource?.type || SdkModels.ResourceType.Application)],
-    registeredModuleName: (openedActionData?.resource?.data?.name_human_readable || ''),
+    registeredModuleName: (openedActionData?.resource?.data?.name || ''),
     showModuleSubDescription: false,
-    environmentName: (openedActionData?.environment?.type_human_readable || ''),
+    environmentName: (openedActionData?.environment?.name || ''),
     status: (openedActionData?.status || SdkModels.ActionStatus.Pending),
     startedAt: startedAt,
     triggeredBy: (openedActionData?.triggered_by_user?.name || ''),
@@ -262,10 +263,10 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
     isLoading: (openedActionData === null),
   }
 
-  const mountTableData = (openedAction: SdkModels.Action) => {
-    const servers: SdkModels.ServerAction[] | undefined = openedAction.servers
+  const progressViewerTableData: ProgressViewerUtilsData[] = useMemo(() => {
+    if ((openedActionData !== null) && Array.isArray(openedActionData.servers)) {
+      const servers: SdkModels.ServerAction[] = openedActionData.servers
 
-    if (Array.isArray(servers)) {
       const tableData: ProgressViewerUtilsData[] = servers.map((server: SdkModels.ServerAction) => {
         const stepsServer: SdkModels.ActionStep[] = (server.steps || [])
         const { Pending, Failed, InProgress } = SdkModels.ActionStatus
@@ -294,7 +295,7 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
         }))
 
         const serverRow: ProgressViewerUtilsData = {
-          name: `# ${server.server_id}`,
+          name: `${server?.server_name}`,
           duration: {
             id: server.server_id,
             status: server.status,
@@ -328,18 +329,16 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
 
         return serverRow
       })
-
-      setLoadingData(false)
-      setTableData(tableData)
+      return tableData
     }
     return []
-  }
+  }, [openedActionData])
 
-  const renderRowSubComponentTableData = ({ row }: any) => {
-    const { server_id, order }: ProgressViewerUtilsData = row.original
+  const renderRowSubComponentTableData = (row: Row<ProgressViewerUtilsData>) => {
+    const { server_id, order } = row.original
     const stepLog: ActionLog | null = findActionLogStep(server_id, order)
-
-    return (<LoggerUtils text={(stepLog?.actionLogOutput || '')} />)
+    const logOutput = (stepLog !== null ? stepLog.actionLogOutput : '')
+    return (<LoggerUtils text={logOutput} />)
   }
 
   const columns: Column<ProgressViewerUtilsData>[] = [
@@ -428,7 +427,9 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
               >STEPS</Button>
             )
           }
+          return null
         }
+        return null
       }
     },
   ]
@@ -440,22 +441,14 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
   }, [openedActionStepLog.data])
 
   useEffect(() => {
-    if (openedAction.data !== null) {
-      mountTableData(openedAction.data)
-    }
-  }, [openedAction.data])
-
-  useEffect(() => {
-    if (actionId) {
-      startPollingOpenedAction(actionId)
-    }
+    startPollingOpenedAction(actionId)
 
     return () => {
       stopPollingOpenedAction()
       resetOpenedAction()
       resetOpenedActionStepLog()
     }
-  }, [actionId])
+  }, [])
 
   return (<Fragment>
     <ProgressViewerHeader
@@ -474,9 +467,9 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
     />
     <Table<ProgressViewerUtilsData>
       columns={columns}
-      data={tableData}
+      data={progressViewerTableData}
       hoverColor={currentRoute().background}
-      loading={loadingData}
+      loading={!openedActionData}
       emptyTableMessage='You have no action at this time.'
       renderRowSubComponent={renderRowSubComponentTableData}
       buttonLoadingEffect

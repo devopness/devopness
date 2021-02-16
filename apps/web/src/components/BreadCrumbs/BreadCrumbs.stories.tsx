@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 
 import { storiesOf } from '@storybook/react'
-import { withKnobs, button, text, boolean, radios, select } from '@storybook/addon-knobs'
+import { withKnobs, button, text, color, boolean, radios, select } from '@storybook/addon-knobs'
 import { action } from '@storybook/addon-actions'
 
 import { getColor } from '../../helpers/theme'
@@ -193,8 +193,8 @@ export const Default = () => {
   button('Projects dropdown - Remove option', removeProject)
   button('Projects dropdown - Add option', () => addProject(newProject))
 
-  let primaryColor = text('Primary color', '#dfe6ff')
-  let secondaryColor = text('Secondary color', '#FFF')
+  let borderColor = color('Primary color', '#dfe6ff')
+  let backgroundColor = color('Secondary color', '#FFF')
 
   useEffect(() => {
     if (crumbs.length) {
@@ -210,8 +210,8 @@ export const Default = () => {
   return (
     <BreadCrumbs
       navigateCrumbs={crumbs}
-      primaryColor={primaryColor}
-      secondaryColor={secondaryColor}
+      borderColor={borderColor}
+      backgroundColor={backgroundColor}
       animationHideAndResizeImage={crumbs.length > 1}
       theme={themeSelected}
       imageOnClick={action('Image clicked')}

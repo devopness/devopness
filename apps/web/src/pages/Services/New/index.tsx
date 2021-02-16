@@ -66,7 +66,7 @@ const ServiceForm = () => {
 
   const onSubmit = (formData: ServiceFormProps): void => {
     const serviceCreate: SdkModels.ServiceCreate = {
-      name: formData.name.value,
+      type: formData.name.value,
       auto_start: true,
       initial_state: SdkModels.ServiceInitialState.Started,
       environments: [{
