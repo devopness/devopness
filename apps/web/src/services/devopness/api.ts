@@ -25,7 +25,7 @@ const setApiAccessToken = (newToken: string) => {
   devopnessApi.accessToken = newToken
 }
 
-function handleApiResponse<T> (
+function handleApiResponse<T>(
   promise: () => Promise<ApiResponse<T>>,
   callbackSuccess?: Function,
   callbackError?: Function
@@ -48,7 +48,20 @@ function handleApiResponse<T> (
   }
 }
 
-function errorControl<T> (
+const refreshHandler = () => {
+  const options: SdkModels.UserRefreshTokenCreate = {
+    refresh_token: getCookie(COOKIE_REFRESH_KEY)
+  }
+
+  const promise = users.refreshToken(options)
+
+  return from(promise)
+    .pipe(
+      map(item => cookieHandler(item.data))
+    )
+}
+
+function errorControl<T>(
   error: SdkExceptions.ApiError<T>,
   promise: () => Promise<ApiResponse<T>>,
   callbackSuccess: Function,
@@ -80,23 +93,11 @@ function errorControl<T> (
     case 403:
       return of(callbackError(error))
     case 404:
-      return of(navigate('/404/'))
+      navigate('/404')
+      return of()
     default:
       return of(callbackError(error))
   }
-}
-
-const refreshHandler = () => {
-  const options: SdkModels.UserRefreshTokenCreate = {
-    refresh_token: getCookie(COOKIE_REFRESH_KEY)
-  }
-
-  const promise = users.refreshToken(options)
-
-  return from(promise)
-    .pipe(
-      map(item => cookieHandler(item.data))
-    )
 }
 
 export {

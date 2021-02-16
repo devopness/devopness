@@ -30,7 +30,7 @@ const LoggerUtils = ({ text }: Props) => {
         enableSearch
         caseInsensitive
         rowHeight={20}
-        selectableLines='true'
+        selectableLines
         lineClassName='react-lazylog-line'
       />
     </ContainerLazyLog>

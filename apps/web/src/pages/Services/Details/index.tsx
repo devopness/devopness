@@ -27,7 +27,7 @@ const ServiceDetails = () => {
       {
         category: 'Service',
         items: [
-          { label: 'Name', value: service.name_human_readable, type: DetailsItemTypes.Text },
+          { label: 'Name', value: service.name, type: DetailsItemTypes.Text },
           { label: 'Version', value: service.version, type: DetailsItemTypes.Text },
           { label: 'Description', value: service.description, type: DetailsItemTypes.Text },
           { label: 'Auto Generated', value: service.auto_generated, type: DetailsItemTypes.Boolean },

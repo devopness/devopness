@@ -59,6 +59,6 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
       </Grid>
     </MainContainer>
   )
-};
+}
 
 export default ConfirmSubscription

@@ -141,7 +141,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
                           colSpan={tableInstance.visibleColumns.length}
                           className='expanded-td'
                         >
-                          {props.renderRowSubComponent({ row })}
+                          {props.renderRowSubComponent(row)}
                         </td>
                       </TableTr>
                     }

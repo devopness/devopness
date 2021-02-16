@@ -96,6 +96,10 @@ const Router = () => {
             <SourceProviders.Details path=':sourceProviderId' />
           </BaseWrapper>
         </PrivateRouteWrapper>
+        <PrivateRouteWrapper as={BaseWrapper} path='actions/'>
+          <NotFound default subject='action' />
+          <ProgressViewerUtils path=':actionId' />
+        </PrivateRouteWrapper>
 
         {/* [!] The projects/add is outside the /projects route wrapper because
         ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and

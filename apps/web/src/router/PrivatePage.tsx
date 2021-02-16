@@ -12,14 +12,14 @@ import DeleteDialogUtils from '../utils/DeleteDialogUtils'
 import Submenu from '../components/SubMenu'
 import useNavigate from '../hooks/useNavigate'
 
-interface PrivatePageProps {}
+interface PrivatePageProps { }
 
 const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
   const navigateHook: Route = useNavigate()
 
-  useEffect(function initialize () {
+  useEffect(function initialize() {
     if (!profile.data) {
       fetchProfile()
     }
@@ -49,6 +49,8 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
       <Nav>
         <Avatar />
         <BreadCrumbs
+          backgroundColor={navigateHook.meta.breadcrumbsStyle.backgroundColor}
+          borderColor={navigateHook.meta.breadcrumbsStyle.borderColor}
           navigateCrumbs={navigateHook.meta.breadcrumbs}
           animationHideAndResizeImage={navigateHook.meta.breadcrumbs.length > 1}
           theme={ImageThemes.Purple}

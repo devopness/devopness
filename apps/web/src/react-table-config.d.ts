@@ -66,9 +66,9 @@ declare module 'react-table' {
     hoverColor?: string;
     disabledTable?: boolean;
     smallContainer?: boolean;
-    emptyTableMessage?: any;
+    emptyTableMessage?: string;
     skeletonImage?: any;
-    renderRowSubComponent?: any;
+    renderRowSubComponent?: (row: Row<D>) => JSX.Element;
     buttonLoadingEffect?: boolean;
     loading?: boolean;
   }

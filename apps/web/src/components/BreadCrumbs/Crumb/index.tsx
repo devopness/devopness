@@ -18,7 +18,7 @@ interface Crumb {
    * Primary color
    * - changes the border color
    */
-  primaryColor?: string;
+  backgroundColorToArrow: string;
   /**
    * Size crumbs
    */
@@ -33,7 +33,7 @@ interface Crumb {
   crumbValue: CrumbProps;
 }
 
-const CrumbContent = ({ primaryColor, total, index, crumbValue }: Crumb) => {
+const CrumbContent = ({ backgroundColorToArrow, total, index, crumbValue }: Crumb) => {
   const [crumb, setCrumb] = useState<DropdownOption | CrumbProps>()
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
 
@@ -53,7 +53,7 @@ const CrumbContent = ({ primaryColor, total, index, crumbValue }: Crumb) => {
     <Container
       id='container-crumb'
       className='container-crumb'
-      primaryColor={primaryColor}
+      backgroundColorToArrow={backgroundColorToArrow}
       last={total === (index + 1)}
       zIndex={total - index}
     >

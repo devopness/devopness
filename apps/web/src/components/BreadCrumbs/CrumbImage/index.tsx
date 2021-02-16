@@ -18,7 +18,7 @@ interface CrumbImageProps {
   /**
    * Change the border color
    */
-  primaryColor?: string;
+  borderColor: string;
   /**
    * Enable/Disable animation hide and resize of image
    */
@@ -35,7 +35,7 @@ interface CrumbImageProps {
 }
 
 const CrumbImage = ({
-  primaryColor,
+  borderColor,
   imageOnClick,
   theme,
   animationHideAndResizeImage
@@ -44,7 +44,7 @@ const CrumbImage = ({
     <Container
       id='container-crumb'
       className='container-crumb'
-      primaryColor={primaryColor}
+      borderColor={borderColor}
     >
       <Tooltip
         title='Back to projects'

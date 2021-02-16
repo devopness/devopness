@@ -4,7 +4,7 @@ import { navigate } from '@reach/router'
 
 import { getColor, getMiniCardBackground } from '../helpers/theme'
 
-import { DropdownOption } from '../components/Dropdown'
+import { DropdownOption, CrumbAvatar } from '../components/Dropdown'
 import { ButtonType } from '../components/Button'
 import { CrumbProps } from '../components/BreadCrumbs'
 import { NavigateOptionProps } from '../components/SubMenu/Navigate'
@@ -25,6 +25,7 @@ import { useDaemons } from '../app/redux/daemons'
 import { useNetwork } from '../redux/network'
 import { useVariables } from '../redux/variables'
 import { useDeployments } from '../app/redux/deployments'
+import { useActions } from '../app/redux/actions'
 
 import useLocation from './useLocation'
 
@@ -53,14 +54,234 @@ export interface Route {
      * Dialog box setting to remove records
      */
     deleteDialog?: DeleteDialogProps;
+    /**
+     * Breadcrumb style manually
+     */
+    breadcrumbsStyle: {
+      borderColor: string;
+      backgroundColor: string;
+    }
   };
+}
+interface Resource extends SdkModels.Resource {
+  data: {
+    name?: string;
+  };
+}
+
+interface Action extends SdkModels.Action {
+  resource: Resource;
+}
+
+interface CrumbConfigurationOptionProps {
+  label: string;
+  resourceType?: SdkModels.ResourceType;
+  breadcrumbsStyle: {
+    borderColor: string;
+    backgroundColor: string;
+  };
+  navigationPath: string;
+  icon?: CrumbAvatar;
+  badge?: CrumbAvatar;
+}
+
+const navigateTo = (to: string) => () => navigate(to)
+
+const openedServiceEnvironmentId = (service: SdkModels.Service): SdkModels.ServiceReload | SdkModels.ServiceStatusUpdate | SdkModels.ServiceRestart => {
+  if (Array.isArray(service.environments) && service.environments.length) {
+    return { environment_id: service.environments[0].id }
+  }
+  return { environment_id: Number(undefined) }
+}
+
+const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: SdkModels.ResourceType) => {
+  const crumbDefault: CrumbConfigurationOptionProps = {
+    label: 'Not Found',
+    breadcrumbsStyle: {
+      borderColor: '#dfe6ff',
+      backgroundColor: '#FFF'
+    },
+    navigationPath: `${navigateBasePath}/`
+  }
+
+  if (!resourceType) {
+    return crumbDefault
+  }
+
+  const crumbsByModuleResource: CrumbConfigurationOptionProps[] = [
+    {
+      label: 'Servers',
+      icon: { name: 'server', bgColor: getColor('server') },
+      resourceType: SdkModels.ResourceType.Server,
+      breadcrumbsStyle: {
+        borderColor: '#0496F5',
+        backgroundColor: '#EBFAFB'
+      },
+      navigationPath: `${navigateBasePath}/servers/`
+    },
+    {
+      label: 'Applications',
+      icon: { name: 'devices', bgColor: getColor('applications') },
+      resourceType: SdkModels.ResourceType.Application,
+      breadcrumbsStyle: {
+        borderColor: '#786efd',
+        backgroundColor: '#f2f2fa',
+      },
+      navigationPath: `${navigateBasePath}/applications/`
+    },
+    {
+      label: 'Services',
+      icon: { name: 'fillGearFill', bgColor: getColor('service') },
+      resourceType: SdkModels.ResourceType.Service,
+      breadcrumbsStyle: {
+        borderColor: '#B5A7A2',
+        backgroundColor: '#FAF8F1'
+      },
+      navigationPath: `${navigateBasePath}/services/`
+    },
+    {
+      label: 'SSH Keys',
+      icon: { name: 'key', bgColor: getColor('sshKey') },
+      resourceType: SdkModels.ResourceType.SshKey,
+      breadcrumbsStyle: {
+        borderColor: '#F67771',
+        backgroundColor: '#FFF3F3'
+      },
+      navigationPath: `${navigateBasePath}/ssh-keys/`
+    },
+    {
+      label: 'Cron jobs',
+      icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
+      resourceType: SdkModels.ResourceType.Cronjob,
+      breadcrumbsStyle: {
+        borderColor: '#A39015',
+        backgroundColor: '#F6F4E7'
+      },
+      navigationPath: `${navigateBasePath}/cronjobs/`
+    },
+    {
+      label: 'Daemons',
+      icon: { name: 'eye2Line', bgColor: getColor('daemon') },
+      resourceType: SdkModels.ResourceType.Daemon,
+      breadcrumbsStyle: {
+        borderColor: '#537E8C',
+        backgroundColor: '#EDF2F3'
+      },
+      navigationPath: `${navigateBasePath}/daemons/`
+    },
+    {
+      label: 'Network rules',
+      icon: { name: 'security', bgColor: getColor('network') },
+      resourceType: SdkModels.ResourceType.NetworkRule,
+      breadcrumbsStyle: {
+        borderColor: '#F8BF4D',
+        backgroundColor: '#FFF9F0'
+      },
+      navigationPath: `${navigateBasePath}/network/`
+    },
+    {
+      label: 'Deployments',
+      icon: { name: 'devices', bgColor: getColor('applications') },
+      resourceType: SdkModels.ResourceType.Deployment,
+      breadcrumbsStyle: {
+        borderColor: '#786efd',
+        backgroundColor: '#f2f2fa',
+      },
+      navigationPath: `${navigateBasePath}/applications/`
+    },
+    {
+      label: 'SSL Certificate',
+      resourceType: SdkModels.ResourceType.SslCertificate,
+      breadcrumbsStyle: {
+        borderColor: '#dfe6ff',
+        backgroundColor: '#FFF'
+      },
+      navigationPath: `${navigateBasePath}/`
+    },
+  ]
+
+  return crumbsByModuleResource.find((crumb) => crumb.resourceType === resourceType) || crumbDefault
+}
+
+const navigationModuleOptions = (projectId?: number): DropdownOption[] => {
+  let moduleOptions: DropdownOption[] = []
+
+  if (projectId) {
+    const navigateBasePath = `/projects/${projectId}`
+
+    const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
+      const { label, icon, badge } = getCrumbConfigurationOption(navigateBasePath, resourceType)
+      return { label, icon, badge }
+    }
+
+    return [
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/servers/`),
+        active: (window.location.pathname.includes('servers/')),
+        activeColor: getColor('navigationActiveSection')
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Application),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/applications/`),
+        active: (window.location.pathname.includes('applications/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Service),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/services/`),
+        active: (window.location.pathname.includes('services/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/ssh-keys/`),
+        active: (window.location.pathname.includes('ssh-keys/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/cronjobs/`),
+        active: (window.location.pathname.includes('cronjobs/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/daemons/`),
+        active: (window.location.pathname.includes('daemons/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePath}/network/`),
+        active: (window.location.pathname.includes('network/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        brokenSequence: true,
+        label: 'Overview',
+        onClick: navigateTo(`${navigateBasePath}/environments/`),
+        active: (window.location.pathname === `${navigateBasePath}/`),
+        activeColor: getColor('navigationActivePage'),
+      }
+    ]
+  }
+
+  return moduleOptions
 }
 
 const useNavigationOptions = (): Route[] => {
   const [navigationOptions, setNavigationOptions] = useState<Route[]>([])
 
   const { setDeleteDialog } = useUI()
-  const { openedProject, projects } = useProjects()
+  const { openedProject } = useProjects()
   const { openedProvider, providers } = useSourceProviders()
   const { openedEnvironment } = useEnvironments()
   const { openedApplication } = useApplications()
@@ -78,22 +299,14 @@ const useNavigationOptions = (): Route[] => {
   const { openedVariable } = useVariables()
   const { openedDeployment } = useDeployments()
   const { location } = useLocation()
+  const { openedAction } = useActions()
 
-  const openDeleteDialog = useCallback(() => () => setDeleteDialog(true), [])
+  const handleOpenDeleteDialog = useCallback(() => () => setDeleteDialog(true), [])
 
-  const openedServiceEnvironmentId = useCallback((service: SdkModels.Service): SdkModels.ServiceReload | SdkModels.ServiceStatusUpdate | SdkModels.ServiceRestart => {
-    if (Array.isArray(service.environments) && service.environments.length) {
-      return { environment_id: service.environments[0].id }
-    }
-    return { environment_id: Number(undefined) }
-  }, [])
-
-  const handleLinkProvider = (providerName: SdkModels.SocialAccountProvider) => {
-    return () => {
-      if (providers.links) {
-        const selectedLinkProvider = providers.links[providerName]
-        window.location.replace(selectedLinkProvider)
-      }
+  const handleLinkProvider = (providerName: SdkModels.SocialAccountProvider) => () => {
+    if (providers.links) {
+      const selectedLinkProvider = providers.links[providerName]
+      window.location.replace(selectedLinkProvider)
     }
   }
 
@@ -117,26 +330,6 @@ const useNavigationOptions = (): Route[] => {
     ]
   }, [providers.links])
 
-  const getCardColorByProjectIndex = useCallback((projectId: number): string => {
-    const allProjects: SdkModels.Project[] = projects.data
-
-    if (Array.isArray(allProjects) && projectId !== 0) {
-      const indexPosition = allProjects.findIndex((project: SdkModels.Project) => {
-        return (project.id === projectId)
-      })
-      return getMiniCardBackground(indexPosition)
-    }
-    return 'tranparent'
-  }, [projects.data])
-
-  const navigateTo = useCallback((to: string) => () => {
-    navigate(to)
-  }, [])
-
-  const deleteDialog = useCallback(() => () => {
-    setDeleteDialog(true)
-  }, [])
-
   const getApplicationSslState = useCallback((): string => {
     const application: SdkModels.Application = openedApplication.data
 
@@ -154,10 +347,16 @@ const useNavigationOptions = (): Route[] => {
   const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(getApplicationSslState())
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
+    const breadcrumbsStyle = {
+      borderColor: '#786efd',
+      backgroundColor: '#f2f2fa',
+    }
+
     let optionsSourceProviders: Route[] = [
       {
-        regex: '/profile/source-providers/$',
+        regex: '/profile/source-providers[/]?$',
         meta: {
+          breadcrumbsStyle,
           breadcrumbs: [
             { label: 'Profile', list: [], onClick: () => { } },
             { label: 'Source Providers', list: [], onClick: () => { } },
@@ -175,8 +374,9 @@ const useNavigationOptions = (): Route[] => {
         }
       },
       {
-        regex: '/profile/source-providers/add/$',
+        regex: '/profile/source-providers/add[/]?$',
         meta: {
+          breadcrumbsStyle,
           breadcrumbs: [
             { label: 'Profile', list: [], onClick: () => { } },
             { label: 'Source Providers', list: [], onClick: () => { } },
@@ -200,8 +400,9 @@ const useNavigationOptions = (): Route[] => {
       optionsSourceProviders = [
         ...optionsSourceProviders,
         {
-          regex: '/profile/source-providers/[0-9]+/$',
+          regex: '/profile/source-providers/[0-9]+[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: [
               { label: 'Profile', list: [], onClick: () => { } },
               {
@@ -228,7 +429,7 @@ const useNavigationOptions = (): Route[] => {
                 label: 'REMOVE',
                 buttonType: ButtonType.OutlinedAuxiliary,
                 typeAction: SubMenuButtonType.Dialog,
-                onClick: openDeleteDialog(),
+                onClick: handleOpenDeleteDialog(),
               }
             ],
             deleteDialog: {
@@ -242,90 +443,102 @@ const useNavigationOptions = (): Route[] => {
     return optionsSourceProviders
   }, [openedProvider.data, providers.links])
 
-  const navigationModuleOptions: DropdownOption[] = useMemo(() => {
-    let moduleOptions: DropdownOption[] = []
+  const navigationOptionsActions: Route[] = useMemo((): Route[] => {
+    let optionsActions: Route[] = []
 
-    if (openedProject.data !== null) {
-      const project: SdkModels.Project = openedProject.data
-      const navigateBasePath = `/projects/${project.id}`
+    if (openedAction.data !== null) {
+      const action: Action = openedAction.data
 
-      moduleOptions = [
-        ...moduleOptions,
-        {
-          brokenSequence: false,
-          label: 'Servers',
-          icon: { name: 'server', bgColor: getColor('server') },
-          onClick: navigateTo(`${navigateBasePath}/servers/`),
-          active: (window.location.pathname.includes('servers/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
-          label: 'Applications',
-          icon: { name: 'devices', bgColor: getColor('applications') },
-          onClick: navigateTo(`${navigateBasePath}/applications/`),
-          active: (window.location.pathname.includes('applications/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
-          label: 'Services',
-          icon: { name: 'fillGearFill', bgColor: getColor('service') },
-          onClick: navigateTo(`${navigateBasePath}/services/`),
-          active: (window.location.pathname.includes('services/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
-          label: 'SSH Keys',
-          icon: { name: 'key', bgColor: getColor('sshKey') },
-          onClick: navigateTo(`${navigateBasePath}/ssh-keys/`),
-          active: (window.location.pathname.includes('ssh-keys/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
-          label: 'Cron jobs',
-          icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
-          onClick: navigateTo(`${navigateBasePath}/cronjobs/`),
-          active: (window.location.pathname.includes('cronjobs/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
-          label: 'Daemons',
-          icon: { name: 'eye2Line', bgColor: getColor('daemon') },
-          onClick: navigateTo(`${navigateBasePath}/daemons/`),
-          active: (window.location.pathname.includes('daemons/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: false,
-          label: 'Network rules',
-          icon: { name: 'security', bgColor: getColor('network') },
-          onClick: navigateTo(`${navigateBasePath}/network/`),
-          active: (window.location.pathname.includes('network/')),
-          activeColor: getColor('navigationActiveSection')
-        },
-        {
-          brokenSequence: true,
-          label: 'Overview',
-          onClick: navigateTo(`${navigateBasePath}/`),
-          active: (window.location.pathname === `${navigateBasePath}/`),
-          activeColor: getColor('navigationActivePage'),
+      if (action && action.project?.id) {
+        const navigateBasePath = `/projects/${action.project.id}`
+        const navigateCrumbSettings = getCrumbConfigurationOption(navigateBasePath, action.resource.type)
+
+        const getDropdownOptions = () => {
+          const { Deployment, SslCertificate } = SdkModels.ResourceType
+          if ([Deployment, SslCertificate].includes(action.resource.type)) {
+            return []
+          }
+          return [
+            {
+              label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
+              onClick: navigateTo(`${navigateCrumbSettings.navigationPath}`)
+            },
+            {
+              label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
+              onClick: navigateTo(`${navigateCrumbSettings.navigationPath}add/`)
+            }
+          ]
         }
-      ]
+
+        optionsActions = [
+          ...optionsActions,
+          {
+            regex: '/actions/[0-9]+[/]?$',
+            meta: {
+              breadcrumbs: [
+                {
+                  badge: { bgColor: getMiniCardBackground(action.project?.id || 0) },
+                  label: `${action.project?.name}`,
+                  list: [],
+                  onClick: navigateTo(`${navigateBasePath}/environments/`)
+                },
+                {
+                  label: `${action.environment?.name}`,
+                  list: [],
+                  onClick: function () {
+                    if (action.environment?.id) {
+                      navigate(`${navigateBasePath}/environments/${action.environment?.id}/`)
+                    }
+                  },
+                  icon: {
+                    name: 'cubes',
+                    bgColor: getColor('environment')
+                  },
+                },
+                {
+                  label: navigateCrumbSettings.label,
+                  list: navigationModuleOptions(action.project?.id),
+                  onClick: () => { },
+                  icon: navigateCrumbSettings.icon
+                },
+              ],
+              subcrumbs: [
+                {
+                  label: `${action.resource.data?.name}`,
+                  list: getDropdownOptions(),
+                  onClick: () => {
+                    const { Deployment, SslCertificate } = SdkModels.ResourceType
+                    if (!([Deployment, SslCertificate].includes(action.resource.type))) {
+                      navigateTo(`${navigateCrumbSettings.navigationPath}${action.resource.id}/`)
+                    }
+                  }
+                },
+                { label: `#${action.id}`, list: [] },
+              ],
+              submenuButtons: [],
+              breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle
+            }
+          }
+        ]
+      }
     }
 
-    return moduleOptions
-  }, [openedProject.data])
+    return optionsActions
+  }, [openedAction.data])
 
   const navigationOptionsProjects: Route[] = useMemo((): Route[] => {
     const navigateBasePath = '/projects'
+
+    const breadcrumbsStyle = {
+      borderColor: '#dfe6ff',
+      backgroundColor: '#FFF'
+    }
+
     let optionsProjects: Route[] = [
       {
         regex: '/projects[/]?$',
         meta: {
+          breadcrumbsStyle,
           breadcrumbs: [
             {
               label: 'Projects',
@@ -351,8 +564,9 @@ const useNavigationOptions = (): Route[] => {
         }
       },
       {
-        regex: '/projects/add/$',
+        regex: '/projects/add[/]?$',
         meta: {
+          breadcrumbsStyle,
           breadcrumbs: [
             { label: 'Projects', list: [], onClick: () => { } }
           ],
@@ -371,11 +585,12 @@ const useNavigationOptions = (): Route[] => {
       optionsProjects = [
         ...optionsProjects,
         {
-          regex: '/projects/[0-9]+/$',
+          regex: '/projects/[0-9]+[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: [
               {
-                badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+                badge: { bgColor: getMiniCardBackground(project.id || 0) },
                 label: `${project.name}`,
                 onClick: navigateTo(`/projects/${project.id}/environments/`),
                 list: [],
@@ -383,7 +598,7 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'Overview',
                 onClick: () => { },
-                list: navigationModuleOptions,
+                list: navigationModuleOptions(project.id),
               }
             ],
             subcrumbs: [{ label: 'Summary', list: [] }],
@@ -391,11 +606,12 @@ const useNavigationOptions = (): Route[] => {
           }
         },
         {
-          regex: '/projects/[0-9]+/edit/$',
+          regex: '/projects/[0-9]+/edit[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: [
               {
-                badge: { bgColor: getCardColorByProjectIndex(openedProject.data?.id) },
+                badge: { bgColor: getMiniCardBackground(openedProject.data?.id) },
                 label: `${openedProject.data?.name}`,
                 onClick: () => { },
                 list: [
@@ -426,22 +642,26 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/environments`
+      const breadcrumbsStyle = {
+        borderColor: '#FF8700',
+        backgroundColor: '#FFF6F0'
+      }
 
       const breadcrumbEnvironments: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`${navigateBasePath}/`),
           list: [],
         },
         {
+          label: 'Environments',
+          onClick: () => { },
+          list: [],
           icon: {
             name: 'cubes',
             bgColor: getColor('environment')
           },
-          label: 'Environments',
-          onClick: () => { },
-          list: [],
         },
       ]
 
@@ -451,11 +671,12 @@ const useNavigationOptions = (): Route[] => {
         optionsEnvironments = [
           ...optionsEnvironments,
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+/$',
+            regex: '/projects/[0-9]+/environments/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: [
                 {
-                  badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+                  badge: { bgColor: getMiniCardBackground(project.id || 0) },
                   label: `${project.name}`,
                   onClick: navigateTo(`${navigateBasePath}/`),
                   list: [],
@@ -472,7 +693,7 @@ const useNavigationOptions = (): Route[] => {
                 {
                   label: 'Overview',
                   onClick: () => { },
-                  list: navigationModuleOptions,
+                  list: navigationModuleOptions(project.id),
                 }
               ],
               subcrumbs: [{ label: 'Summary', list: [] }],
@@ -483,8 +704,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+/edit/$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbEnvironments,
               subcrumbs: [
                 {
@@ -512,8 +734,9 @@ const useNavigationOptions = (): Route[] => {
       optionsEnvironments = [
         ...optionsEnvironments,
         {
-          regex: '/projects/[0-9]+/environments/$',
+          regex: '/projects/[0-9]+/environments[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbEnvironments,
             subcrumbs: [
               {
@@ -544,8 +767,9 @@ const useNavigationOptions = (): Route[] => {
           }
         },
         {
-          regex: '/projects/[0-9]+/environments/add/$',
+          regex: '/projects/[0-9]+/environments/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbEnvironments,
             subcrumbs: [
               {
@@ -570,10 +794,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/servers`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Server)
 
       const breadcrumbServers: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -585,7 +810,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('server')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -594,8 +819,9 @@ const useNavigationOptions = (): Route[] => {
         optionsServers = [
           ...optionsServers,
           {
-            regex: '/projects/[0-9]+/servers/[0-9]+/$',
+            regex: '/projects/[0-9]+/servers/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
               subcrumbs: [
                 {
@@ -622,8 +848,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/servers/[0-9]+/setup/$',
+            regex: '/projects/[0-9]+/servers/[0-9]+/setup[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
               subcrumbs: [
                 {
@@ -637,8 +864,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/servers/[0-9]+/redefine-connection/$',
+            regex: '/projects/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
               subcrumbs: [
                 {
@@ -665,8 +893,9 @@ const useNavigationOptions = (): Route[] => {
       optionsServers = [
         ...optionsServers,
         {
-          regex: '/projects/[0-9]+/servers/$',
+          regex: '/projects/[0-9]+/servers[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbServers,
             subcrumbs: [
               {
@@ -697,8 +926,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/servers/add/$',
+          regex: '/projects/[0-9]+/servers/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbServers,
             subcrumbs: [
               {
@@ -713,8 +943,12 @@ const useNavigationOptions = (): Route[] => {
         }
       ]
     }
+
     return optionsServers
-  }, [openedProject.data, openedServer.data])
+  }, [
+    openedProject.data,
+    openedServer.data
+  ])
 
   const navigationOptionsApplications: Route[] = useMemo((): Route[] => {
     let optionsApplications: Route[] = []
@@ -722,10 +956,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/applications`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Application)
 
       const breadcrumbApplications: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -737,7 +972,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('applications')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -757,8 +992,9 @@ const useNavigationOptions = (): Route[] => {
           optionsApplications = [
             ...optionsApplications,
             {
-              regex: '/projects/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit/$',
+              regex: '/projects/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
               meta: {
+                breadcrumbsStyle,
                 breadcrumbs: breadcrumbApplications,
                 subcrumbs: [
                   {
@@ -790,7 +1026,7 @@ const useNavigationOptions = (): Route[] => {
                     label: 'REMOVE',
                     buttonType: ButtonType.OutlinedAuxiliary,
                     typeAction: SubMenuButtonType.Dialog,
-                    onClick: openDeleteDialog(),
+                    onClick: handleOpenDeleteDialog(),
                   }
                 ],
                 deleteDialog: {
@@ -807,8 +1043,9 @@ const useNavigationOptions = (): Route[] => {
           optionsApplications = [
             ...optionsApplications,
             {
-              regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+/$',
+              regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+[/]?$',
               meta: {
+                breadcrumbsStyle,
                 breadcrumbs: breadcrumbApplications,
                 subcrumbs: [
                   {
@@ -848,8 +1085,9 @@ const useNavigationOptions = (): Route[] => {
         optionsApplications = [
           ...optionsApplications,
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -883,7 +1121,7 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     { label: 'Pipeline', onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`) },
                     { label: 'Variables', onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`) },
-                    { label: 'Remove', onClick: openDeleteDialog() },
+                    { label: 'Remove', onClick: handleOpenDeleteDialog() },
                   ],
                 },
                 {
@@ -921,8 +1159,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/edit/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/edit[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -945,8 +1184,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/pipeline[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -984,8 +1224,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/add/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -1013,8 +1254,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/variables/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/variables[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -1049,8 +1291,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/variables/add/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/variables/add[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -1074,8 +1317,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/deploy/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/deploy[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -1098,8 +1342,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/deployments/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/deployments[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -1129,8 +1374,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/applications/[0-9]+/ssl/$',
+            regex: '/projects/[0-9]+/applications/[0-9]+/ssl[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbApplications,
               subcrumbs: [
                 {
@@ -1157,7 +1403,7 @@ const useNavigationOptions = (): Route[] => {
                   disabled: application.ssl_certificates?.length === 0,
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
-                  onClick: openDeleteDialog(),
+                  onClick: handleOpenDeleteDialog(),
                   title: application.ssl_certificates?.length === 0
                     ? 'There’s  no SSL certificate to remove'
                     : undefined
@@ -1180,8 +1426,9 @@ const useNavigationOptions = (): Route[] => {
       optionsApplications = [
         ...optionsApplications,
         {
-          regex: '/projects/[0-9]+/applications/$',
+          regex: '/projects/[0-9]+/applications[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbApplications,
             subcrumbs: [
               {
@@ -1210,8 +1457,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/applications/add/$',
+          regex: '/projects/[0-9]+/applications/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbApplications,
             subcrumbs: [
               {
@@ -1227,7 +1475,12 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsApplications
-  }, [openedProject.data, openedApplication.data, openedVariable.data, openedDeployment.data])
+  }, [
+    openedProject.data,
+    openedApplication.data,
+    openedVariable.data,
+    openedDeployment.data
+  ])
 
   const navigationOptionsServices: Route[] = useMemo((): Route[] => {
     let optionsServices: Route[] = []
@@ -1235,10 +1488,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/services`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Service)
 
       const breadcrumbServices: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1250,7 +1504,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('service')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -1259,12 +1513,13 @@ const useNavigationOptions = (): Route[] => {
         optionsServices = [
           ...optionsServices,
           {
-            regex: '/projects/[0-9]+/services/[0-9]+/$',
+            regex: '/projects/[0-9]+/services/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbServices,
               subcrumbs: [
                 {
-                  label: `${service.name_human_readable}`,
+                  label: `${service.name}`,
                   list: [
                     {
                       label: 'All services',
@@ -1284,7 +1539,7 @@ const useNavigationOptions = (): Route[] => {
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
-                  onClick: openDeleteDialog(),
+                  onClick: handleOpenDeleteDialog(),
                   disabled: service.auto_generated,
                   title: service.auto_generated ? 'Auto-generated services cannot be removed.' : undefined
                 },
@@ -1324,12 +1579,13 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/services/[0-9]+/actions/[0-9]+/$',
+            regex: '/projects/[0-9]+/services/[0-9]+/actions/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbServices,
               subcrumbs: [
                 {
-                  label: `${service.name_human_readable}`,
+                  label: `${service.name}`,
                   onClick: navigateTo(`${navigateBasePath}/${service.id}/`),
                   list: [
                     {
@@ -1353,8 +1609,9 @@ const useNavigationOptions = (): Route[] => {
       optionsServices = [
         ...optionsServices,
         {
-          regex: '/projects/[0-9]+/services/$',
+          regex: '/projects/[0-9]+/services[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbServices,
             subcrumbs: [
               {
@@ -1385,8 +1642,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/services/add/$',
+          regex: '/projects/[0-9]+/services/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbServices,
             subcrumbs: [
               {
@@ -1402,7 +1660,10 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsServices
-  }, [openedProject.data, openedService.data])
+  }, [
+    openedProject.data,
+    openedService.data
+  ])
 
   const navigationOptionsSshKeys: Route[] = useMemo((): Route[] => {
     let optionsSshKeys: Route[] = []
@@ -1410,10 +1671,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/ssh-keys`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.SshKey)
 
       const breadcrumbSshKey: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1425,7 +1687,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('sshKey')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -1434,8 +1696,9 @@ const useNavigationOptions = (): Route[] => {
         optionsSshKeys = [
           ...optionsSshKeys,
           {
-            regex: '/projects/[0-9]+/ssh-keys/[0-9]+/$',
+            regex: '/projects/[0-9]+/ssh-keys/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbSshKey,
               subcrumbs: [
                 {
@@ -1459,7 +1722,7 @@ const useNavigationOptions = (): Route[] => {
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
-                  onClick: openDeleteDialog(),
+                  onClick: handleOpenDeleteDialog(),
                 },
                 {
                   label: 'SERVERS',
@@ -1478,8 +1741,9 @@ const useNavigationOptions = (): Route[] => {
       optionsSshKeys = [
         ...optionsSshKeys,
         {
-          regex: '/projects/[0-9]+/ssh-keys/$',
+          regex: '/projects/[0-9]+/ssh-keys[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbSshKey,
             subcrumbs: [
               {
@@ -1510,8 +1774,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/ssh-keys/add/$',
+          regex: '/projects/[0-9]+/ssh-keys/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbSshKey,
             subcrumbs: [
               {
@@ -1527,7 +1792,10 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsSshKeys
-  }, [openedProject.data, openedSSHKey.data])
+  }, [
+    openedProject.data,
+    openedSSHKey.data
+  ])
 
   const navigationOptionsCronJobs: Route[] = useMemo((): Route[] => {
     let optionsCronJobs: Route[] = []
@@ -1535,10 +1803,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/cronjobs`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Cronjob)
 
       const breadcrumbCronJob: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1550,7 +1819,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('cronJob')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -1559,8 +1828,9 @@ const useNavigationOptions = (): Route[] => {
         optionsCronJobs = [
           ...optionsCronJobs,
           {
-            regex: '/projects/[0-9]+/cronjobs/[0-9]+/$',
+            regex: '/projects/[0-9]+/cronjobs/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbCronJob,
               subcrumbs: [
                 {
@@ -1596,7 +1866,7 @@ const useNavigationOptions = (): Route[] => {
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
-                  onClick: openDeleteDialog(),
+                  onClick: handleOpenDeleteDialog(),
                   disabled: openedCronJob.data?.auto_generated,
                   title: openedCronJob.data?.auto_generated
                     ? 'Autogenerated daemons required by an application are only removed from the removal of the application itself'
@@ -1609,8 +1879,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/cronjobs/[0-9]+/edit/$',
+            regex: '/projects/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbCronJob,
               subcrumbs: [
                 {
@@ -1638,8 +1909,9 @@ const useNavigationOptions = (): Route[] => {
       optionsCronJobs = [
         ...optionsCronJobs,
         {
-          regex: '/projects/[0-9]+/cronjobs/$',
+          regex: '/projects/[0-9]+/cronjobs[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbCronJob,
             subcrumbs: [
               {
@@ -1670,8 +1942,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/cronjobs/add/$',
+          regex: '/projects/[0-9]+/cronjobs/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbCronJob,
             subcrumbs: [
               {
@@ -1687,7 +1960,10 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsCronJobs
-  }, [openedProject.data, openedCronJob.data])
+  }, [
+    openedProject.data,
+    openedCronJob.data
+  ])
 
   const navigationOptionsDaemons: Route[] = useMemo((): Route[] => {
     let optionsDaemons: Route[] = []
@@ -1695,10 +1971,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/daemons`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Daemon)
 
       const breadcrumbDaemons: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1710,7 +1987,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('daemon')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -1719,8 +1996,9 @@ const useNavigationOptions = (): Route[] => {
         optionsDaemons = [
           ...optionsDaemons,
           {
-            regex: '/projects/[0-9]+/daemons/[0-9]+/$',
+            regex: '/projects/[0-9]+/daemons/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbDaemons,
               subcrumbs: [
                 {
@@ -1756,7 +2034,7 @@ const useNavigationOptions = (): Route[] => {
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
-                  onClick: openDeleteDialog(),
+                  onClick: handleOpenDeleteDialog(),
                   disabled: openedDaemons.data?.auto_generated,
                   title: openedDaemons.data?.auto_generated
                     ? 'Autogenerated daemons required by an application are only removed from the removal of the application itself'
@@ -1769,8 +2047,9 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/daemons/[0-9]+/edit/$',
+            regex: '/projects/[0-9]+/daemons/[0-9]+/edit[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbDaemons,
               subcrumbs: [
                 {
@@ -1798,8 +2077,9 @@ const useNavigationOptions = (): Route[] => {
       optionsDaemons = [
         ...optionsDaemons,
         {
-          regex: '/projects/[0-9]+/daemons/$',
+          regex: '/projects/[0-9]+/daemons[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbDaemons,
             subcrumbs: [
               {
@@ -1830,8 +2110,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/daemons/add/$',
+          regex: '/projects/[0-9]+/daemons/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbDaemons,
             subcrumbs: [
               {
@@ -1847,7 +2128,10 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsDaemons
-  }, [openedProject.data, openedDaemons.data])
+  }, [
+    openedProject.data,
+    openedDaemons.data
+  ])
 
   const navigationOptionsNetworkRules: Route[] = useMemo((): Route[] => {
     let optionsNetworkRules: Route[] = []
@@ -1855,10 +2139,11 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/network`
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.NetworkRule)
 
       const breadcrumbNetworks: CrumbProps[] = [
         {
-          badge: { bgColor: getCardColorByProjectIndex(project.id || 0) },
+          badge: { bgColor: getMiniCardBackground(project.id || 0) },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1870,7 +2155,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('network')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions,
+          list: navigationModuleOptions(project.id),
         },
       ]
 
@@ -1879,8 +2164,9 @@ const useNavigationOptions = (): Route[] => {
         optionsNetworkRules = [
           ...optionsNetworkRules,
           {
-            regex: '/projects/[0-9]+/network/[0-9]+/$',
+            regex: '/projects/[0-9]+/network/[0-9]+[/]?$',
             meta: {
+              breadcrumbsStyle,
               breadcrumbs: breadcrumbNetworks,
               subcrumbs: [
                 {
@@ -1904,7 +2190,7 @@ const useNavigationOptions = (): Route[] => {
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
-                  onClick: openDeleteDialog(),
+                  onClick: handleOpenDeleteDialog(),
                 },
                 {
                   label: 'SERVERS',
@@ -1923,8 +2209,9 @@ const useNavigationOptions = (): Route[] => {
       optionsNetworkRules = [
         ...optionsNetworkRules,
         {
-          regex: '/projects/[0-9]+/network/$',
+          regex: '/projects/[0-9]+/network[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbNetworks,
             subcrumbs: [
               {
@@ -1955,8 +2242,9 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/network/add/$',
+          regex: '/projects/[0-9]+/network/add[/]?$',
           meta: {
+            breadcrumbsStyle,
             breadcrumbs: breadcrumbNetworks,
             subcrumbs: [
               {
@@ -1972,10 +2260,14 @@ const useNavigationOptions = (): Route[] => {
       ]
     }
     return optionsNetworkRules
-  }, [openedProject.data, openedNetworkRule.data])
+  }, [
+    openedProject.data,
+    openedNetworkRule.data
+  ])
 
   const handleMountNavigation = (): void => {
     setNavigationOptions([
+      ...navigationOptionsActions,
       ...navigationOptionsSourceProviders,
       ...navigationOptionsProjects,
       ...navigationOptionsEnvironments,
@@ -2006,17 +2298,22 @@ const useNavigationOptions = (): Route[] => {
     openedNetworkRule.loading,
     openedVariable.loading,
     openedDeployment.loading,
+    openedAction.data
   ])
 
   return navigationOptions
 }
 
 export const defaultNavigation: Route = {
-  regex: '/projects/$',
+  regex: '',
   meta: {
-    breadcrumbs: [{ label: 'Projects', list: [], onClick: () => { } }],
+    breadcrumbs: [{ label: '...', list: [], onClick: () => { } }],
     subcrumbs: [],
-    submenuButtons: []
+    submenuButtons: [],
+    breadcrumbsStyle: {
+      borderColor: '#dfe6ff',
+      backgroundColor: '#FFF'
+    }
   }
 }
 
