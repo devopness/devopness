@@ -40,7 +40,6 @@ const MaterialCheckbox = ({ isChecked, onClick, stroke = false, disabled, size, 
       onChange={onClick}
       indeterminate={stroke && isChecked}
       disabled={disabled}
-      stroke
       {...restProps}
     />
   )

@@ -36,7 +36,7 @@ export const useEnvironments = () => {
     updateEnvironment: (data: any) => dispatch(actionCreators.updateEnvironment({ data })),
     deleteEnvironmentById: (environmentId: number) => dispatch(actionCreators.deleteEnvironmentById(environmentId)),
     fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId })),
-    fetchEnvironmentsById: (environmentId: number) => dispatch(actionCreators.fetchEnvironmentsById(environmentId)),
+    fetchEnvironmentById: (environmentId: number) => dispatch(actionCreators.fetchEnvironmentById(environmentId)),
     linkServers: (environmentId: number, data: any) => dispatch(actionCreators.linkServers({
       environmentId,
       data,

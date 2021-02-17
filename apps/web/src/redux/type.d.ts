@@ -1,5 +1,3 @@
-import { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
-
 import { InitialStateEnvironment } from './environments/reducer'
 import { InitialStateAuth } from './auth/reducer'
 import { InitialStateServers } from './servers/reducer'
@@ -9,17 +7,19 @@ import { InitialStateProviders } from './source-providers/reducer'
 import { InitialStateVariables } from './variables/reducer'
 import { InitialStateLog } from './log/reducer'
 export interface GenericData<T> {
+  actionId?: number;
   data: T | null;
   error: any;
-  success: ApiResponse<T> | string | null;
+  success: any;
   loading: boolean;
   id?: string;
 }
 
 export interface GenericDataList<T> {
+  actionId?: number;
   data: T[] | null;
   error: any;
-  success: ApiResponse<T> | string | null;
+  success: any;
   loading: boolean;
 }
 

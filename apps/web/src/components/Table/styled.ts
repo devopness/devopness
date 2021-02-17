@@ -23,6 +23,7 @@ interface TableWrapperProps {
 interface BaseTableProps {
   empty: boolean;
   smallContainer?: boolean;
+  disabledTable?: boolean;
 }
 
 interface TableTrProps {
@@ -57,6 +58,7 @@ export const BaseTable = styled.table<BaseTableProps>`
   color: ${getColor('secondary')};
 
   thead {
+    pointer-events: ${(props) => props?.disabledTable ? 'none' : 'all'};
     &:after {
       position: absolute;
       border-bottom: 1px solid ${getColor('stroke')};

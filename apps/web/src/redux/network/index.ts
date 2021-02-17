@@ -32,10 +32,31 @@ export const useNetwork = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    addNetworkRule: (data: SdkModels.NetworkRuleCreate) => dispatch(actionCreators.addNetworkRule({ data, projectId })),
-    fetchNetworkRulesByProjectId: () => dispatch(actionCreators.fetchNetworkRulesByProjectId({ projectId })),
-    fetchNetworkRulesById: (ruleId: number) => dispatch(actionCreators.fetchNetworkRulesById({ ruleId })),
-    deleteNetworkRule: (ruleId: number) => dispatch(actionCreators.deleteNetworkRule({ ruleId })),
+    addNetworkRule: (data: SdkModels.NetworkRuleCreate) => {
+      if (data && projectId) {
+        return dispatch(actionCreators.addNetworkRule({ params: { data, projectId } }))
+      }
+    },
+    fetchNetworkRulesByProjectId: () => {
+      if (projectId) {
+        return dispatch(actionCreators.fetchNetworkRulesByProjectId({ params: { projectId } }))
+      }
+    },
+    fetchListEnvironmentNetworkRules: (environmentId: number) => {
+      if (environmentId) {
+        return dispatch(actionCreators.fetchListEnvironmentNetworkRules({ params: { environmentId } }))
+      }
+    },
+    fetchNetworkRuleById: (ruleId: number) => {
+      if (ruleId) {
+        return dispatch(actionCreators.fetchNetworkRuleById({ params: { ruleId } }))
+      }
+    },
+    deleteNetworkRule: (ruleId: number) => {
+      if (ruleId) {
+        return dispatch(actionCreators.deleteNetworkRule({ params: { ruleId } }))
+      }
+    },
     resetNetworkRulesError: () => dispatch(actionCreators.resetNetworkRulesError()),
     resetNetworkRulesSuccess: () => dispatch(actionCreators.resetNetworkRulesSuccess()),
     resetNetworkData: () => dispatch(actionCreators.resetNetworkData()),

@@ -49,8 +49,8 @@ const Services = () => {
         <CellWrapper
           icon={'fillGearFill'}
           value={
-            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
-              {data.value}
+            <Tooltip title={data.row.original.name} enableOnlyWithEllipsisPoints>
+              {data.row.original.name}
             </Tooltip>
           }
           iconBackgroundColor={getColor('service')}
@@ -60,7 +60,7 @@ const Services = () => {
     {
       accessor: 'version',
       Header: 'Version',
-      Cell: (data: Cell<ServiceData>) => (data.value || '—')
+      Cell: (data: Cell<ServiceData>) => (data.row.original.version || '—')
     },
     {
       accessor: 'actions',

@@ -7,18 +7,17 @@ export interface OpenedDeploymentWrapperProps {
   deployId: number;
 }
 
-const OpenedDeploymentWrapper = ({ children, deployId } : PropsWithChildren<OpenedDeploymentWrapperProps>) => {
+const OpenedDeploymentWrapper = ({ children, deployId }: PropsWithChildren<OpenedDeploymentWrapperProps>) => {
   const { openedDeployment, fetchDeployment, resetOpenedDeployment } = useDeployments()
 
-  useEffect(function loadDeployment () {
-    // TODO: check if openedDeployment it's not the current opened deploy, so we don't fetch it again
+  useEffect(function loadDeployment() {
     if (!deployId || isNaN(deployId)) {
       navigate('/404')
     } else {
       fetchDeployment(deployId)
     }
 
-    return function cleanupDeployment () {
+    return function cleanupDeployment() {
       resetOpenedDeployment()
     }
   }, [deployId])

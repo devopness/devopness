@@ -15,6 +15,8 @@ import OpenedServiceWrapper from './wrappers/OpenedServiceWrapper'
 import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
 import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
 import OpenedEnvironmentWrapper from '../../../router/wrappers/OpenedEnvironmentWrapper'
+import EnvironmentNetworkRulesWrapper from '../../../router/wrappers/EnvironmentNetworkRulesWrapper'
+import OpenedNetworkRuleWrapper from '../../../router/wrappers/OpenedNetworkRuleWrapper'
 
 // INFO Routes
 import NotFound from '../../../pages/404'
@@ -124,6 +126,17 @@ const Router = () => {
               <OpenedEnvironmentWrapper path=':environmentId'>
                 <Environments.Modules path='/' />
                 <Environments.Edit path='edit' />
+
+                <BaseWrapper path='network'>
+                  <NotFound default subject='network' />
+                  <NetworkRules.New path='add' />
+                  <OpenedNetworkRuleWrapper path=':networkId'>
+                    <NetworkRules.Details path='/' />
+                  </OpenedNetworkRuleWrapper>
+                  <EnvironmentNetworkRulesWrapper path='/'>
+                    <NetworkRules.Summary path='/' />
+                  </EnvironmentNetworkRulesWrapper>
+                </BaseWrapper>
               </OpenedEnvironmentWrapper>
             </BaseWrapper>
 

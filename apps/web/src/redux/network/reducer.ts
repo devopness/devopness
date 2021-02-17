@@ -30,6 +30,7 @@ export const initialState: InitialStateNetwork = {
 
 export default (state: InitialStateNetwork = initialState, action: CreateActionProps) => {
   switch (action.type) {
+    case actions.FETCH_LIST_ENVIRONMENT_NETWORK_RULES:
     case actions.FETCH_NETWORK_RULES_BY_PROJECT_ID:
       return {
         ...state,
@@ -39,27 +40,29 @@ export default (state: InitialStateNetwork = initialState, action: CreateActionP
         }
       }
 
+    case actions.FETCH_LIST_ENVIRONMENT_NETWORK_RULES_ERROR:
     case actions.FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR:
       return {
         ...state,
         network: {
           ...state.network,
-          error: action.payload,
+          error: action.payload.data,
           loading: false,
         }
       }
 
+    case actions.FETCH_LIST_ENVIRONMENT_NETWORK_RULES_DONE:
     case actions.FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE:
       return {
         ...state,
         network: {
           ...state.network,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
 
-    case actions.FETCH_NETWORK_RULES_BY_ID:
+    case actions.FETCH_NETWORK_RULE_BY_ID:
       return {
         ...state,
         openedNetworkRule: {
@@ -68,22 +71,22 @@ export default (state: InitialStateNetwork = initialState, action: CreateActionP
         }
       }
 
-    case actions.FETCH_NETWORK_RULES_BY_ID_DONE:
+    case actions.FETCH_NETWORK_RULE_BY_ID_DONE:
       return {
         ...state,
         openedNetworkRule: {
           ...state.openedNetworkRule,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
 
-    case actions.FETCH_NETWORK_RULES_BY_ID_ERROR:
+    case actions.FETCH_NETWORK_RULE_BY_ID_ERROR:
       return {
         ...state,
         openedNetworkRule: {
           ...state.openedNetworkRule,
-          error: action.payload,
+          error: action.payload.data,
           loading: false,
         }
       }
@@ -102,6 +105,7 @@ export default (state: InitialStateNetwork = initialState, action: CreateActionP
         ...state,
         network: {
           ...state.network,
+          actionId: action.payload.actionId,
           success: 'Adding network rule, please wait',
           loading: false,
         }
@@ -136,7 +140,8 @@ export default (state: InitialStateNetwork = initialState, action: CreateActionP
         network: {
           ...state.network,
           loading: false,
-          success: 'Network rule successfully deleted'
+          success: 'Network rule successfully deleted',
+          actionId: action.payload.actionId,
         },
         openedNetworkRule: {
           ...state.openedNetworkRule,
@@ -150,12 +155,12 @@ export default (state: InitialStateNetwork = initialState, action: CreateActionP
         ...state,
         network: {
           ...state.network,
-          error: action.payload,
+          error: action.payload.data,
           loading: false,
         },
         openedNetworkRule: {
           ...state.openedNetworkRule,
-          error: action.payload,
+          error: action.payload.data,
           loading: false
         }
       }

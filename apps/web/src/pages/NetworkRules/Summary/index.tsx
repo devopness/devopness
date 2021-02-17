@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
+import { navigate, RouteComponentProps } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -19,18 +19,15 @@ interface NetworkRuleData extends SdkModels.NetworkRule {
   actions?: any;
 }
 
-const NetworkRule = () => {
+interface NetworkRuleProps extends RouteComponentProps { }
+
+const setTooltipOfText = (value: string) => (
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
+)
+
+const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
   const [tableData, setTableData] = useState<NetworkRuleData[]>([])
-
-  const {
-    network,
-    fetchNetworkRulesByProjectId,
-    resetNetworkData
-  } = useNetwork()
-
-  const setTooltipOfText = (value: any) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
-  )
+  const { network } = useNetwork()
 
   const columns: Column<NetworkRuleData>[] = [
     {
@@ -40,25 +37,13 @@ const NetworkRule = () => {
         <CellWrapper
           icon='security'
           iconBackgroundColor={getColor('network')}
-          value={setTooltipOfText(data.value)}
+          value={setTooltipOfText(data.row.original.name)}
         />
       )
     },
-    {
-      accessor: 'port_from',
-      Header: 'Port',
-      Cell: (data: Cell<NetworkRuleData>) => setTooltipOfText(data.value)
-    },
-    {
-      accessor: 'ip_address_from',
-      Header: 'From IP Address',
-      Cell: (data: Cell<NetworkRuleData>) => setTooltipOfText(data.value)
-    },
-    {
-      accessor: 'protocol',
-      Header: 'Protocolo',
-      Cell: (data: Cell<NetworkRuleData>) => setTooltipOfText(data.value)
-    },
+    { accessor: 'port_from', Header: 'Port' },
+    { accessor: 'ip_address_from', Header: 'From IP Address' },
+    { accessor: 'protocol', Header: 'Protocolo' },
     {
       accessor: 'actions',
       Header: '',
@@ -68,16 +53,9 @@ const NetworkRule = () => {
             type='button'
             typeSize='medium'
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${data.row.original.id}/`)}
+            onClick={() => navigate(`${uri}${path}${data.row.original.id}/`)}
           >
             Details
-          </Button>
-          <Button
-            type='button'
-            typeSize='medium'
-            onClick={() => navigate(`${data.row.original.id}/sync/`)}
-          >
-            Servers
           </Button>
         </ActionsContainer>
       )
@@ -85,17 +63,10 @@ const NetworkRule = () => {
   ]
 
   useEffect(() => {
-    if (network.data) {
+    if (network.data !== null) {
       setTableData(network.data)
     }
   }, [network.data])
-
-  useEffect(() => {
-    fetchNetworkRulesByProjectId()
-    return () => {
-      resetNetworkData()
-    }
-  }, [])
 
   return (
     <Table<NetworkRuleData>

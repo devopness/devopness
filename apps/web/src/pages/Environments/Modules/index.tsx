@@ -17,10 +17,20 @@ const handleNavigateTo = (modulePath: string) => () => {
 }
 
 const Modules = () => {
-  const { openedEnvironment } = useEnvironments()
   const { openedProject } = useProjects()
+  const { openedEnvironment } = useEnvironments()
 
-  const PROJECT_BASE_URL = `/projects/${openedProject.data?.id}/`
+  const navigationBase = {
+    project: '/',
+    projectEnvironment: '/'
+  }
+
+  if (openedProject.data?.id) {
+    navigationBase.project = `/projects/${openedProject.data?.id}/`
+    if (openedEnvironment.data?.id) {
+      navigationBase.projectEnvironment = `/projects/${openedProject.data?.id}/environments/${openedEnvironment.data?.id}/`
+    }
+  }
 
   const schema = [
     {
@@ -29,8 +39,8 @@ const Modules = () => {
       color: getColor('server'),
       backgroundColor: getColor('lightServer'),
       label: 'Server',
-      pathRight: `${PROJECT_BASE_URL}servers/`,
-      pathLeft: `${PROJECT_BASE_URL}servers/add/`,
+      pathRight: `${navigationBase.project}servers/`,
+      pathLeft: `${navigationBase.project}servers/add/`,
       indicator: openedEnvironment.data?.servers?.length || 0
     },
     {
@@ -39,8 +49,8 @@ const Modules = () => {
       color: getColor('applications'),
       backgroundColor: getColor('lightApplications'),
       label: 'Applications',
-      pathRight: `${PROJECT_BASE_URL}applications/`,
-      pathLeft: `${PROJECT_BASE_URL}applications/add/`,
+      pathRight: `${navigationBase.project}applications/`,
+      pathLeft: `${navigationBase.project}applications/add/`,
       indicator: openedEnvironment.data?.applications?.length || 0
     },
     {
@@ -49,8 +59,8 @@ const Modules = () => {
       color: getColor('service'),
       backgroundColor: getColor('lightService'),
       label: 'Services',
-      pathRight: `${PROJECT_BASE_URL}services/`,
-      pathLeft: `${PROJECT_BASE_URL}services/add/`,
+      pathRight: `${navigationBase.project}services/`,
+      pathLeft: `${navigationBase.project}services/add/`,
       indicator: openedEnvironment.data?.services?.length || 0
     },
     {
@@ -59,8 +69,8 @@ const Modules = () => {
       color: getColor('sshKey'),
       backgroundColor: getColor('lightSshKey'),
       label: 'SSH Keys',
-      pathRight: `${PROJECT_BASE_URL}ssh-keys/`,
-      pathLeft: `${PROJECT_BASE_URL}ssh-keys/add/`,
+      pathRight: `${navigationBase.project}ssh-keys/`,
+      pathLeft: `${navigationBase.project}ssh-keys/add/`,
       indicator: openedProject.data?.ssh_keys?.length || 0
     },
     {
@@ -69,8 +79,8 @@ const Modules = () => {
       color: getColor('cronJob'),
       backgroundColor: getColor('lightCronJob'),
       label: 'Cron Jobs',
-      pathRight: `${PROJECT_BASE_URL}cronjobs/`,
-      pathLeft: `${PROJECT_BASE_URL}cronjobs/add/`,
+      pathRight: `${navigationBase.project}cronjobs/`,
+      pathLeft: `${navigationBase.project}cronjobs/add/`,
       indicator: openedEnvironment.data?.cron_jobs?.length || 0
     },
     {
@@ -79,8 +89,8 @@ const Modules = () => {
       color: getColor('daemon'),
       backgroundColor: getColor('lightDaemon'),
       label: 'Daemons',
-      pathRight: `${PROJECT_BASE_URL}daemons/`,
-      pathLeft: `${PROJECT_BASE_URL}daemons/add/`,
+      pathRight: `${navigationBase.project}daemons/`,
+      pathLeft: `${navigationBase.project}daemons/add/`,
       indicator: openedEnvironment.data?.daemons?.length || 0
     },
     {
@@ -89,8 +99,8 @@ const Modules = () => {
       color: getColor('network'),
       backgroundColor: getColor('lightNetwork'),
       label: 'Network Rules',
-      pathRight: `${PROJECT_BASE_URL}network/`,
-      pathLeft: `${PROJECT_BASE_URL}network/add/`,
+      pathRight: `${navigationBase.projectEnvironment}network/`,
+      pathLeft: `${navigationBase.projectEnvironment}network/add/`,
       indicator: openedEnvironment.data?.network_rules?.length || 0
     },
   ]

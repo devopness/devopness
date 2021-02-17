@@ -94,14 +94,14 @@ const openedServiceEnvironmentId = (service: SdkModels.Service): SdkModels.Servi
   return { environment_id: Number(undefined) }
 }
 
-const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: SdkModels.ResourceType) => {
+const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
   const crumbDefault: CrumbConfigurationOptionProps = {
     label: 'Not Found',
     breadcrumbsStyle: {
       borderColor: '#dfe6ff',
       backgroundColor: '#FFF'
     },
-    navigationPath: `${navigateBasePath}/`
+    navigationPath: ''
   }
 
   if (!resourceType) {
@@ -117,7 +117,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#0496F5',
         backgroundColor: '#EBFAFB'
       },
-      navigationPath: `${navigateBasePath}/servers/`
+      navigationPath: 'servers'
     },
     {
       label: 'Applications',
@@ -127,7 +127,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#786efd',
         backgroundColor: '#f2f2fa',
       },
-      navigationPath: `${navigateBasePath}/applications/`
+      navigationPath: 'applications'
     },
     {
       label: 'Services',
@@ -137,7 +137,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#B5A7A2',
         backgroundColor: '#FAF8F1'
       },
-      navigationPath: `${navigateBasePath}/services/`
+      navigationPath: 'services'
     },
     {
       label: 'SSH Keys',
@@ -147,7 +147,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#F67771',
         backgroundColor: '#FFF3F3'
       },
-      navigationPath: `${navigateBasePath}/ssh-keys/`
+      navigationPath: 'ssh-keys'
     },
     {
       label: 'Cron jobs',
@@ -157,7 +157,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#A39015',
         backgroundColor: '#F6F4E7'
       },
-      navigationPath: `${navigateBasePath}/cronjobs/`
+      navigationPath: 'cronjobs'
     },
     {
       label: 'Daemons',
@@ -167,7 +167,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#537E8C',
         backgroundColor: '#EDF2F3'
       },
-      navigationPath: `${navigateBasePath}/daemons/`
+      navigationPath: 'daemons'
     },
     {
       label: 'Network rules',
@@ -177,7 +177,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#F8BF4D',
         backgroundColor: '#FFF9F0'
       },
-      navigationPath: `${navigateBasePath}/network/`
+      navigationPath: 'network'
     },
     {
       label: 'Deployments',
@@ -187,7 +187,7 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#786efd',
         backgroundColor: '#f2f2fa',
       },
-      navigationPath: `${navigateBasePath}/applications/`
+      navigationPath: 'applications'
     },
     {
       label: 'SSL Certificate',
@@ -196,85 +196,115 @@ const getCrumbConfigurationOption = (navigateBasePath: string, resourceType?: Sd
         borderColor: '#dfe6ff',
         backgroundColor: '#FFF'
       },
-      navigationPath: `${navigateBasePath}/`
+      navigationPath: ''
     },
   ]
 
   return crumbsByModuleResource.find((crumb) => crumb.resourceType === resourceType) || crumbDefault
 }
 
-const navigationModuleOptions = (projectId?: number): DropdownOption[] => {
-  let moduleOptions: DropdownOption[] = []
+const navigationModuleOptions = (projectId: number, environmentId?: number): DropdownOption[] => {
+  const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
+    const {
+      label,
+      icon,
+      badge
+    } = getCrumbConfigurationOption(resourceType)
+    return { label, icon, badge }
+  }
 
-  if (projectId) {
-    const navigateBasePath = `/projects/${projectId}`
+  const navigateBasePath = `/projects/${projectId}`
+  let moduleOptions = [
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Server),
+      brokenSequence: false,
+      onClick: navigateTo(`${navigateBasePath}/servers/`),
+      active: (window.location.pathname.includes('servers/')),
+      activeColor: getColor('navigationActiveSection')
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Application),
+      brokenSequence: false,
+      onClick: navigateTo(`${navigateBasePath}/applications/`),
+      active: (window.location.pathname.includes('applications/')),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Service),
+      brokenSequence: false,
+      onClick: navigateTo(`${navigateBasePath}/services/`),
+      active: (window.location.pathname.includes('services/')),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
+      brokenSequence: false,
+      onClick: navigateTo(`${navigateBasePath}/ssh-keys/`),
+      active: (window.location.pathname.includes('ssh-keys/')),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+      brokenSequence: false,
+      onClick: navigateTo(`${navigateBasePath}/cronjobs/`),
+      active: (window.location.pathname.includes('cronjobs/')),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
+      brokenSequence: false,
+      onClick: navigateTo(`${navigateBasePath}/daemons/`),
+      active: (window.location.pathname.includes('daemons/')),
+      activeColor: getColor('navigationActiveSection'),
+    },
+  ]
 
-    const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
-      const { label, icon, badge } = getCrumbConfigurationOption(navigateBasePath, resourceType)
-      return { label, icon, badge }
-    }
-
-    return [
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/servers/`),
-        active: (window.location.pathname.includes('servers/')),
-        activeColor: getColor('navigationActiveSection')
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Application),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/applications/`),
-        active: (window.location.pathname.includes('applications/')),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Service),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/services/`),
-        active: (window.location.pathname.includes('services/')),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/ssh-keys/`),
-        active: (window.location.pathname.includes('ssh-keys/')),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/cronjobs/`),
-        active: (window.location.pathname.includes('cronjobs/')),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/daemons/`),
-        active: (window.location.pathname.includes('daemons/')),
-        activeColor: getColor('navigationActiveSection'),
-      },
+  if (environmentId) {
+    const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
+    moduleOptions = [
+      ...moduleOptions,
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
         brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePath}/network/`),
+        onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
         active: (window.location.pathname.includes('network/')),
         activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        brokenSequence: true,
-        label: 'Overview',
-        onClick: navigateTo(`${navigateBasePath}/environments/`),
-        active: (window.location.pathname === `${navigateBasePath}/`),
-        activeColor: getColor('navigationActivePage'),
       }
     ]
   }
 
-  return moduleOptions
+  return [
+    ...moduleOptions,
+    {
+      brokenSequence: true,
+      label: 'Overview',
+      onClick: navigateTo(`${navigateBasePath}/environments/`),
+      active: (window.location.pathname === `${navigateBasePath}/`),
+      activeColor: getColor('navigationActivePage'),
+    }
+  ]
+}
+
+const handleGetActionLabel = (action: Action) => {
+  if (!(action.type === SdkModels.ActionType.Remove)) {
+    return `${action.resource.data?.name}`
+  }
+  if (action.status === SdkModels.ActionStatus.Completed) {
+    return 'Action removed'
+  }
+  return 'Removing action'
+}
+
+const getApplicationSslState = (application: SdkModels.Application): string => {
+  if (application !== null) {
+    const wasDeployed = application.last_deployments?.live
+
+    if (Array.isArray(application.ssl_certificates) && wasDeployed) {
+      const hasSslCetificates = application.ssl_certificates.length > 0
+      return hasSslCetificates ? 'active' : 'inactive'
+    }
+  }
+  return 'inaccessible'
 }
 
 const useNavigationOptions = (): Route[] => {
@@ -303,48 +333,33 @@ const useNavigationOptions = (): Route[] => {
 
   const handleOpenDeleteDialog = useCallback(() => () => setDeleteDialog(true), [])
 
-  const handleLinkProvider = (providerName: SdkModels.SocialAccountProvider) => () => {
+  const handleLinkProvider = useCallback((providerName: SdkModels.SocialAccountProvider) => () => {
     if (providers.links) {
       const selectedLinkProvider = providers.links[providerName]
       window.location.replace(selectedLinkProvider)
     }
-  }
-
-  const providersAdd = useMemo(() => {
-    return [
-      {
-        label: 'Bitbucket',
-        icon: { name: 'bitbucket' },
-        onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
-      },
-      {
-        label: 'GitLab',
-        icon: { name: 'gitlab' },
-        onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
-      },
-      {
-        label: 'GitHub',
-        icon: { name: 'github' },
-        onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github)
-      }
-    ]
   }, [providers.links])
 
-  const getApplicationSslState = useCallback((): string => {
-    const application: SdkModels.Application = openedApplication.data
-
-    if (application !== null) {
-      const wasDeployed = application.last_deployments?.live
-
-      if (Array.isArray(application.ssl_certificates) && wasDeployed) {
-        const hasSslCetificates = application.ssl_certificates.length > 0
-        return hasSslCetificates ? 'active' : 'inactive'
-      }
+  const providersAdd = [
+    {
+      label: 'Bitbucket',
+      icon: { name: 'bitbucket' },
+      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
+    },
+    {
+      label: 'GitLab',
+      icon: { name: 'gitlab' },
+      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
+    },
+    {
+      label: 'GitHub',
+      icon: { name: 'github' },
+      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github)
     }
-    return 'inaccessible'
-  }, [openedApplication.data])
+  ]
 
-  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(getApplicationSslState())
+  const applicationSslState = getApplicationSslState(openedApplication.data)
+  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(applicationSslState)
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -451,75 +466,105 @@ const useNavigationOptions = (): Route[] => {
 
       if (action && action.project?.id) {
         const navigateBasePath = `/projects/${action.project.id}`
-        const navigateCrumbSettings = getCrumbConfigurationOption(navigateBasePath, action.resource.type)
 
-        const getDropdownOptions = () => {
-          const { Deployment, SslCertificate } = SdkModels.ResourceType
-          if ([Deployment, SslCertificate].includes(action.resource.type)) {
-            return []
+        const navigateCrumbSettings = getCrumbConfigurationOption(action.resource.type)
+
+        if (action.project?.id && action.environment?.id) {
+          const navigateBasePathEnvironment = `/projects/${action.project.id}/environments/${action.environment.id}`
+
+          const actionTypeRemove = (action.type === SdkModels.ActionType.Remove)
+
+          const handleGetDropdownOptions = (action: Action) => {
+            const { Deployment, SslCertificate } = SdkModels.ResourceType
+            if ([Deployment, SslCertificate].includes(action.resource.type)) {
+              return []
+            }
+            return [
+              {
+                label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
+                onClick: navigateTo(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
+              },
+              {
+                label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
+                onClick: navigateTo(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add/`)
+              }
+            ]
           }
-          return [
+
+          const handleSubcrumbNavigateTo = () => {
+            if (action.type !== SdkModels.ActionType.Remove) {
+              const {
+                Deployment,
+                SslCertificate,
+                NetworkRule
+              } = SdkModels.ResourceType
+
+              const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}/`
+
+              const migratedToEnvironment = [NetworkRule].includes(action.resource.type)
+              const noMigratedToEnvironment = ![Deployment, SslCertificate].includes(action.resource.type)
+
+              if (migratedToEnvironment) {
+                navigate(`${navigateBasePathEnvironment}/${routePath}/`)
+              } else if (noMigratedToEnvironment) {
+                navigate(`${navigateBasePath}/${routePath}/`)
+              }
+            }
+          }
+
+          const navigationBreadCrumbToModule = () => {
+            const { NetworkRule } = SdkModels.ResourceType
+            if ([NetworkRule].includes(action.resource.type)) {
+              navigate(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`)
+            } else {
+              navigate(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
+            }
+          }
+
+          optionsActions = [
+            ...optionsActions,
             {
-              label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
-              onClick: navigateTo(`${navigateCrumbSettings.navigationPath}`)
-            },
-            {
-              label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
-              onClick: navigateTo(`${navigateCrumbSettings.navigationPath}add/`)
+              regex: '/actions/[0-9]+[/]?$',
+              meta: {
+                breadcrumbs: [
+                  {
+                    badge: {
+                      bgColor: getMiniCardBackground(action.project.id)
+                    },
+                    label: `${action.project.name}`,
+                    list: [],
+                    onClick: navigateTo(`${navigateBasePath}/environments/`)
+                  },
+                  {
+                    label: `${action.environment.name}`,
+                    list: [],
+                    onClick: navigateTo(`${navigateBasePath}/environments/${action.environment.id}/`),
+                    icon: {
+                      name: 'cubes',
+                      bgColor: getColor('environment')
+                    },
+                  },
+                  {
+                    label: navigateCrumbSettings.label,
+                    list: navigationModuleOptions(action.project.id, action.environment.id),
+                    onClick: navigationBreadCrumbToModule,
+                    icon: navigateCrumbSettings.icon
+                  },
+                ],
+                subcrumbs: [
+                  {
+                    label: handleGetActionLabel(action),
+                    list: actionTypeRemove ? [] : handleGetDropdownOptions(action),
+                    onClick: actionTypeRemove ? undefined : handleSubcrumbNavigateTo
+                  },
+                  { label: `#${action.id}`, list: [] },
+                ],
+                submenuButtons: [],
+                breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle
+              }
             }
           ]
         }
-
-        optionsActions = [
-          ...optionsActions,
-          {
-            regex: '/actions/[0-9]+[/]?$',
-            meta: {
-              breadcrumbs: [
-                {
-                  badge: { bgColor: getMiniCardBackground(action.project?.id || 0) },
-                  label: `${action.project?.name}`,
-                  list: [],
-                  onClick: navigateTo(`${navigateBasePath}/environments/`)
-                },
-                {
-                  label: `${action.environment?.name}`,
-                  list: [],
-                  onClick: function () {
-                    if (action.environment?.id) {
-                      navigate(`${navigateBasePath}/environments/${action.environment?.id}/`)
-                    }
-                  },
-                  icon: {
-                    name: 'cubes',
-                    bgColor: getColor('environment')
-                  },
-                },
-                {
-                  label: navigateCrumbSettings.label,
-                  list: navigationModuleOptions(action.project?.id),
-                  onClick: () => { },
-                  icon: navigateCrumbSettings.icon
-                },
-              ],
-              subcrumbs: [
-                {
-                  label: `${action.resource.data?.name}`,
-                  list: getDropdownOptions(),
-                  onClick: () => {
-                    const { Deployment, SslCertificate } = SdkModels.ResourceType
-                    if (!([Deployment, SslCertificate].includes(action.resource.type))) {
-                      navigateTo(`${navigateCrumbSettings.navigationPath}${action.resource.id}/`)
-                    }
-                  }
-                },
-                { label: `#${action.id}`, list: [] },
-              ],
-              submenuButtons: [],
-              breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle
-            }
-          }
-        ]
       }
     }
 
@@ -590,7 +635,9 @@ const useNavigationOptions = (): Route[] => {
             breadcrumbsStyle,
             breadcrumbs: [
               {
-                badge: { bgColor: getMiniCardBackground(project.id || 0) },
+                badge: {
+                  bgColor: getMiniCardBackground(project.id)
+                },
                 label: `${project.name}`,
                 onClick: navigateTo(`/projects/${project.id}/environments/`),
                 list: [],
@@ -649,7 +696,9 @@ const useNavigationOptions = (): Route[] => {
 
       const breadcrumbEnvironments: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`${navigateBasePath}/`),
           list: [],
@@ -676,7 +725,9 @@ const useNavigationOptions = (): Route[] => {
               breadcrumbsStyle,
               breadcrumbs: [
                 {
-                  badge: { bgColor: getMiniCardBackground(project.id || 0) },
+                  badge: {
+                    bgColor: getMiniCardBackground(project.id)
+                  },
                   label: `${project.name}`,
                   onClick: navigateTo(`${navigateBasePath}/`),
                   list: [],
@@ -687,13 +738,13 @@ const useNavigationOptions = (): Route[] => {
                     bgColor: getColor('environment')
                   },
                   label: `${environment.name}`,
-                  onClick: () => { },
                   list: [],
+                  onClick: () => { },
                 },
                 {
                   label: 'Overview',
+                  list: navigationModuleOptions(project.id, environment.id),
                   onClick: () => { },
-                  list: navigationModuleOptions(project.id),
                 }
               ],
               subcrumbs: [{ label: 'Summary', list: [] }],
@@ -794,11 +845,13 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/servers`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Server)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Server)
 
       const breadcrumbServers: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -956,11 +1009,13 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/applications`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Application)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Application)
 
       const breadcrumbApplications: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1125,7 +1180,7 @@ const useNavigationOptions = (): Route[] => {
                   ],
                 },
                 {
-                  title: getApplicationSslState() === 'inaccessible'
+                  title: getApplicationSslState(openedApplication.data) === 'inaccessible'
                     ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
                     : undefined,
                   icon: (isSslInactiveOrInaccessible)
@@ -1135,7 +1190,7 @@ const useNavigationOptions = (): Route[] => {
                     ? getColor('gray30')
                     : getColor('success50'),
                   label: 'SSL',
-                  disabled: getApplicationSslState() === 'inaccessible',
+                  disabled: getApplicationSslState(openedApplication.data) === 'inaccessible',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   notAppear: openedApplication.data?.type !== 'web',
                   typeAction: SubMenuButtonType.Link,
@@ -1488,11 +1543,13 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/services`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Service)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Service)
 
       const breadcrumbServices: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1671,11 +1728,14 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/ssh-keys`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.SshKey)
+
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.SshKey)
 
       const breadcrumbSshKey: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1803,11 +1863,13 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/cronjobs`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Cronjob)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Cronjob)
 
       const breadcrumbCronJob: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -1971,11 +2033,13 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/daemons`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.Daemon)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Daemon)
 
       const breadcrumbDaemons: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
@@ -2136,17 +2200,31 @@ const useNavigationOptions = (): Route[] => {
   const navigationOptionsNetworkRules: Route[] = useMemo((): Route[] => {
     let optionsNetworkRules: Route[] = []
 
-    if (openedProject.data !== null) {
+    if (openedProject.data !== null && openedEnvironment.data !== null) {
       const project: SdkModels.Project = openedProject.data
-      const navigateBasePath = `/projects/${project.id}/network`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(navigateBasePath, SdkModels.ResourceType.NetworkRule)
+      const environment: SdkModels.Environment = openedEnvironment.data
+
+      const navigateBasePath = `/projects/${project.id}environments/${environment.id}/network`
+
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.NetworkRule)
 
       const breadcrumbNetworks: CrumbProps[] = [
         {
-          badge: { bgColor: getMiniCardBackground(project.id || 0) },
+          badge: {
+            bgColor: getMiniCardBackground(project.id)
+          },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/`),
+          onClick: navigateTo(`/projects/${project.id}environments/`),
           list: [],
+        },
+        {
+          label: `${environment.name}`,
+          onClick: navigateTo(`/projects/${project.id}environments/${environment.id}/`),
+          list: [],
+          icon: {
+            name: 'cubes',
+            bgColor: getColor('environment')
+          }
         },
         {
           label: 'Network rules',
@@ -2155,7 +2233,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getColor('network')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id),
+          list: navigationModuleOptions(project.id, environment.id),
         },
       ]
 
@@ -2164,7 +2242,7 @@ const useNavigationOptions = (): Route[] => {
         optionsNetworkRules = [
           ...optionsNetworkRules,
           {
-            regex: '/projects/[0-9]+/network/[0-9]+[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/network/[0-9]+[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbNetworks,
@@ -2209,7 +2287,7 @@ const useNavigationOptions = (): Route[] => {
       optionsNetworkRules = [
         ...optionsNetworkRules,
         {
-          regex: '/projects/[0-9]+/network[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/network[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbNetworks,
@@ -2242,7 +2320,7 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/network/add[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/network/add[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbNetworks,
@@ -2262,6 +2340,7 @@ const useNavigationOptions = (): Route[] => {
     return optionsNetworkRules
   }, [
     openedProject.data,
+    openedEnvironment.data,
     openedNetworkRule.data
   ])
 

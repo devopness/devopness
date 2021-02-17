@@ -7,20 +7,19 @@ import { useEnvironments } from '../../redux/environments'
 
 interface OpenedEnvironmentWrapperProps {
   environmentId: number
- }
+}
 
 const OpenedEnvironmentWrapper = ({ children, environmentId }: PropsWithChildren<OpenedEnvironmentWrapperProps>) => {
-  const { openedEnvironment, fetchEnvironmentsById, resetEnvironmentData } = useEnvironments()
+  const { openedEnvironment, fetchEnvironmentById, resetEnvironmentData } = useEnvironments()
 
-  useEffect(function loadDeployment () {
-    // TODO: check if openedDeployment it's not the current opened deploy, so we don't fetch it again
+  useEffect(function loadEnvironment() {
     if (!environmentId || isNaN(environmentId)) {
       navigate('/404')
     } else {
-      fetchEnvironmentsById(environmentId)
+      fetchEnvironmentById(environmentId)
     }
 
-    return function cleanupDeployment () {
+    return function cleanupEnvironment() {
       resetEnvironmentData()
     }
   }, [environmentId])

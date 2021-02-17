@@ -22,7 +22,7 @@ rules:
   camelcase: 0
   space-infix-ops: 0
   space-before-function-paren: ["off"]
-  "no-unused-vars": "off"
-  "@typescript-eslint/no-unused-vars": ["warn"]
-  "no-use-before-define": "off"
+  no-use-before-define: "off"
   "@typescript-eslint/no-use-before-define": ["error", { "functions": false }]
+  no-unused-vars: "off"
+  "@typescript-eslint/no-unused-vars": ["warn"]
