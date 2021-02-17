@@ -22,6 +22,7 @@ export const Default = (): JSX.Element => (
     <TextArea
       placeholder='Example'
       noResize={boolean('No resize', false)}
+      readOnly={boolean('Disabled', false)}
     />
   </Container>
 )
