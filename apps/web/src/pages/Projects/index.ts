@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 
-import Summary from './Summary'
+const Summary = lazy(() => import('./Summary'))
 const Edit = lazy(() => import('./Edit'))
 const New = lazy(() => import('./New'))
 

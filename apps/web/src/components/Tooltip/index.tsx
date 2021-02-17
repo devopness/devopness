@@ -33,12 +33,13 @@ interface TooltipComponentProps extends TooltipProps {
   children: any;
 }
 
-const useStylesBootstrap = (styles: any) => makeStyles(theme => ({ tooltip: styles }))(Tooltip)
+const useStylesBootstrap = (styles: any) => makeStyles(() => ({ tooltip: styles }))(TooltipCore)
 
 const Tooltip = ({
   styles = {},
   disableHover = false,
   enableOnlyWithEllipsisPoints = false,
+  title = '',
   children,
   ...restProps
 }: TooltipComponentProps) => {
@@ -75,6 +76,7 @@ const Tooltip = ({
       disableHoverListener={disableHover || disableHoverListener}
       disableFocusListener
       disableTouchListener
+      title={title}
       {...restProps}
     >
       {elementChildren}

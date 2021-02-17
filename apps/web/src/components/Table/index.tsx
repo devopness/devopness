@@ -70,6 +70,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
       <BaseTable
         empty={dataTable.length === 0}
         smallContainer={props.smallContainer}
+        disabledTable={props?.disabledTable}
         {...tableInstance.getTableProps()}
       >
         <thead>

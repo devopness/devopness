@@ -1,6 +1,4 @@
-import { Action } from 'redux'
-
-export interface CreateActionProps extends Action {
+export interface CreateActionProps {
   type: string;
   payload?: any;
 }

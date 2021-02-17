@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
 import {
   useForm,
@@ -7,19 +7,16 @@ import {
 } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import emptyServers from 'assets/images/servers_module.svg'
-
 import { useNetwork } from '../../../redux/network'
-import { useProjects } from '../../../app/redux/projects'
+import { useEnvironments } from '../../../redux/environments'
 
 import { useFormError } from '../../../hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
-
+import EnvironmentServerStepUtils from '../../../utils/EnvironmentServerStepUtils'
 import BuildingStep from './BuildingStep'
 
-export type TNetworkRules = {
+export interface NetworkRules {
   name: string;
   type: string;
   protocol: {
@@ -31,24 +28,22 @@ export type TNetworkRules = {
   port_from: number;
   port_to: number;
   environment: {
-    label: number,
-    value: any,
+    label: string,
+    value: number,
     servers: Array<number>
   };
 }
 
 const NetworkRulesForm = () => {
-  const [submitting, setSubmitting] = useState(false)
-
-  const { openedProject } = useProjects()
+  const { openedEnvironment } = useEnvironments()
 
   const {
+    network,
     addNetworkRule,
     resetNetworkRulesError,
-    network,
   } = useNetwork()
 
-  const useFormMethods = useForm<TNetworkRules>({
+  const useFormMethods = useForm<NetworkRules>({
     defaultValues: {
       name: undefined,
       type: undefined,
@@ -84,40 +79,35 @@ const NetworkRulesForm = () => {
     }
   }
 
-  const onSubmit = (data: TNetworkRules) => {
-    const { name, protocol, ip_address_to, port_from, environment } = data
-
+  const onSubmit = (data: NetworkRules) => {
     const networkModelData: SdkModels.NetworkRuleCreate = {
-      name: name,
+      name: data.name,
       type: SdkModels.NetworkRuleType.Inbound,
-      protocol: protocol?.value,
-      ip_address_from: ip_address_to,
-      ip_address_to: ip_address_to,
-      port_from: port_from,
-      port_to: port_from,
+      protocol: data.protocol.value,
+      ip_address_from: data.ip_address_to,
+      ip_address_to: data.ip_address_to,
+      port_from: data.port_from,
+      port_to: data.port_from,
       environments: [{
-        id: environment?.value,
-        servers: environment?.servers
+        id: data.environment.value,
+        servers: data.environment.servers
       }]
     }
 
     addNetworkRule(networkModelData)
-    setSubmitting(true)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/network/`)
+    navigate(-1)
   }
 
   useFormError(network.error, useFormMethods.setError, resetNetworkRulesError)
 
   useEffect(() => {
-    setSubmitting(false)
-
-    if (network.success) {
-      navigate(`/projects/${openedProject.data?.id}/network/`)
+    if (network.success && network.actionId) {
+      navigate(`/actions/${network.actionId}/`)
     }
-  }, [network.error, network.success])
+  }, [network.success, network.actionId])
 
   const steppers = [
     {
@@ -126,12 +116,10 @@ const NetworkRulesForm = () => {
       fieldsRequired: ['name', 'port_from', 'protocol']
     },
     {
-      label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='In which environment this Network Rules will be applied?'
-        headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={emptyServers}
-        disabledTable={submitting}
+      label: 'Servers',
+      component: <EnvironmentServerStepUtils
+        moduleName='Network Rules'
+        openedEnvironment={openedEnvironment.data}
       />,
       fieldsRequired: ['environment']
     }
@@ -144,8 +132,9 @@ const NetworkRulesForm = () => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
-          submitting={submitting}
+          onCancel={onCancel}
+          disabledConfirm={openedEnvironment.data?.servers?.length === 0}
+          submitting={network.loading}
           error={network.error}
           success={network.success}
           externalStepValidation={externalStepValidation}

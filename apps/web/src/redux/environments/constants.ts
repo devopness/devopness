@@ -24,9 +24,9 @@ export const FETCH_ENVIRONMENTS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_ENVIRON
 export const FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE`
 export const FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR`
 
-export const FETCH_ENVIRONMENTS_BY_ID = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_ID`
-export const FETCH_ENVIRONMENTS_BY_ID_DONE = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_ID_DONE`
-export const FETCH_ENVIRONMENTS_BY_ID_ERROR = `${duckNamePrefix}/FETCH_ENVIRONMENTS_BY_ID_ERROR`
+export const FETCH_ENVIRONMENT_BY_ID = `${duckNamePrefix}/FETCH_ENVIRONMENT_BY_ID`
+export const FETCH_ENVIRONMENT_BY_ID_DONE = `${duckNamePrefix}/FETCH_ENVIRONMENT_BY_ID_DONE`
+export const FETCH_ENVIRONMENT_BY_ID_ERROR = `${duckNamePrefix}/FETCH_ENVIRONMENT_BY_ID_ERROR`
 
 export const LINK_SERVERS = `${duckNamePrefix}/LINK_SERVERS`
 export const LINK_SERVERS_DONE = `${duckNamePrefix}/LINK_SERVERS_DONE`
@@ -59,9 +59,9 @@ export const fetchEnvironmentsByProjectId = createAction(FETCH_ENVIRONMENTS_BY_P
 export const fetchEnvironmentsByProjectIdDone = createAction(FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE)
 export const fetchEnvironmentsByProjectIdError = createAction(FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR)
 
-export const fetchEnvironmentsById = createAction(FETCH_ENVIRONMENTS_BY_ID)
-export const fetchEnvironmentsByIdDone = createAction(FETCH_ENVIRONMENTS_BY_ID_DONE)
-export const fetchEnvironmentsByIdError = createAction(FETCH_ENVIRONMENTS_BY_ID_ERROR)
+export const fetchEnvironmentById = createAction(FETCH_ENVIRONMENT_BY_ID)
+export const fetchEnvironmentByIdDone = createAction(FETCH_ENVIRONMENT_BY_ID_DONE)
+export const fetchEnvironmentByIdError = createAction(FETCH_ENVIRONMENT_BY_ID_ERROR)
 
 export const linkServers = createAction(LINK_SERVERS)
 export const linkServersDone = createAction(LINK_SERVERS_DONE)

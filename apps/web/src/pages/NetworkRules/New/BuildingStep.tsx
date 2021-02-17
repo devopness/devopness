@@ -18,7 +18,11 @@ const BuildingStep = (props: BuildingStepProps) => {
     register,
     control,
     errors,
+    clearErrors,
+    watch
   } = props.useFormContext()
+
+  const watchFieldPortFrom = watch(['port_from'])
 
   const protocolOptions = [
     {
@@ -30,6 +34,19 @@ const BuildingStep = (props: BuildingStepProps) => {
       value: 'udp'
     },
   ]
+
+  /**
+   * [!] This side effect is temporary, the port_to field receives the value of
+   * the port_from entry.
+   * The errors of port_from and port_to are related, the purpose of this useEffect
+   * is to clear the error of the port_to property, when the input named port_from
+   * is updated with a new value.
+   * */
+  useEffect(function clearErrorPortTo() {
+    if (errors?.port_to) {
+      clearErrors(['port_to'])
+    }
+  }, [watchFieldPortFrom])
 
   useEffect(() => {
     setValue('protocol', {
@@ -76,7 +93,7 @@ const BuildingStep = (props: BuildingStepProps) => {
       value='IP (Optional)'
       help
       helpValue={`
-      The IP address from which traffic to the specified port will be allowed. 
+      The IP address from which traffic to the specified port will be allowed.
       If blank, traffic will be allowed from any source
       `}
     />
@@ -93,14 +110,16 @@ const BuildingStep = (props: BuildingStepProps) => {
       helpValue='The network protocol through which traffic will be allowed'
     />
     <Controller
+      render={(props) => (<Select options={protocolOptions} {...props} />)}
       key='protocol'
       name='protocol'
-      as={<Select />}
-      options={protocolOptions}
-      defaultValue={null}
-      error={errors?.protocol}
-      rules={{ required: true }}
       control={control}
+      defaultValue={null}
+      rules={{
+        required: true
+      }}
+      error={errors?.protocol}
+      blurInputOnSelect
     />
   </>)
 }

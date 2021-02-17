@@ -221,8 +221,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'network':
         if (network.success) {
           resetNetworkData()
-          fetchNetworkRulesByProjectId()
-          navigate(`/projects/${openedProject.data?.id}/network/`)
+          network.actionId && navigate(`/actions/${network.actionId}/`)
         }
         break
       case 'source-providers':

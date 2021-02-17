@@ -9,8 +9,6 @@ import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
 
-import { Actions } from './constants'
-
 import { networkRules } from '../../services/devopness'
 
 import {
@@ -19,8 +17,10 @@ import {
   addNetworkRuleError,
   fetchNetworkRulesByProjectIdDone,
   fetchNetworkRulesByProjectIdError,
-  fetchNetworkRulesByIdDone,
-  fetchNetworkRulesByIdError,
+  fetchListEnvironmentNetworkRulesDone,
+  fetchListEnvironmentNetworkRulesError,
+  fetchNetworkRuleByIdDone,
+  fetchNetworkRuleByIdError,
   deleteNetworkRuleDone,
   deleteNetworkRuleError,
 
@@ -28,53 +28,65 @@ import {
   ADD_NETWORK_RULE,
   DELETE_NETWORK_RULE,
   FETCH_NETWORK_RULES_BY_PROJECT_ID,
-  FETCH_NETWORK_RULES_BY_ID,
+  FETCH_LIST_ENVIRONMENT_NETWORK_RULES,
+  FETCH_NETWORK_RULE_BY_ID,
 } from './constants'
 
-export const fetchNetworkRules = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const fetchNetworkRules = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(FETCH_NETWORK_RULES_BY_PROJECT_ID),
   mergeMap<CreateActionProps, any>(action =>
     networkRules.fetchNetworRulesByProjectId(
-      action.payload.projectId,
+      action.payload.params.projectId,
       fetchNetworkRulesByProjectIdDone,
       fetchNetworkRulesByProjectIdError,
     )),
 )
 
-export const fetchNetworkRulesById = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_NETWORK_RULES_BY_ID),
+export const fetchListEnvironmentNetworkRules = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_LIST_ENVIRONMENT_NETWORK_RULES),
   mergeMap<CreateActionProps, any>(action =>
-    networkRules.fetchNetworRulesById(
-      action.payload.ruleId,
-      fetchNetworkRulesByIdDone,
-      fetchNetworkRulesByIdError,
+    networkRules.fetchListEnvironmentNetworkRules(
+      action.payload.params.environmentId,
+      fetchListEnvironmentNetworkRulesDone,
+      fetchListEnvironmentNetworkRulesError,
     )),
 )
 
-export const addNetworkRule = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const fetchNetworkRuleById = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_NETWORK_RULE_BY_ID),
+  mergeMap<CreateActionProps, any>(action =>
+    networkRules.fetchNetworRulesById(
+      action.payload.params.ruleId,
+      fetchNetworkRuleByIdDone,
+      fetchNetworkRuleByIdError,
+    )),
+)
+
+export const addNetworkRule = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(ADD_NETWORK_RULE),
   mergeMap<CreateActionProps, any>(action =>
     networkRules.addNetworkRule(
-      action.payload.projectId,
-      action.payload.data,
+      action.payload.params.projectId,
+      action.payload.params.data,
       addNetworkRuleDone,
       addNetworkRuleError,
     )),
 )
 
-export const deleteNetworkRule = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const deleteNetworkRule = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(DELETE_NETWORK_RULE),
   mergeMap<CreateActionProps, any>(action =>
     networkRules.deleteNetworkRule(
-      action.payload.ruleId,
-      () => deleteNetworkRuleDone(action.payload),
+      action.payload.params.ruleId,
+      deleteNetworkRuleDone,
       deleteNetworkRuleError,
     )),
 )
 
 export default combineEpics(
+  fetchListEnvironmentNetworkRules,
   fetchNetworkRules,
   addNetworkRule,
   deleteNetworkRule,
-  fetchNetworkRulesById,
+  fetchNetworkRuleById,
 )

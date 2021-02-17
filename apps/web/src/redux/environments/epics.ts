@@ -17,7 +17,7 @@ import {
   ADD_ENVIRONMENTS,
   UPDATE_ENVIRONMENT,
   FETCH_ENVIRONMENTS_BY_PROJECT_ID,
-  FETCH_ENVIRONMENTS_BY_ID,
+  FETCH_ENVIRONMENT_BY_ID,
   DELETE_ENVIRONMENT_BY_ID,
   LINK_SERVERS,
 
@@ -28,8 +28,8 @@ import {
   updateEnvironmentError,
   fetchEnvironmentsByProjectIdDone,
   fetchEnvironmentsByProjectIdError,
-  fetchEnvironmentsByIdDone,
-  fetchEnvironmentsByIdError,
+  fetchEnvironmentByIdDone,
+  fetchEnvironmentByIdError,
   deleteEnvironmentByIdDone,
   deleteEnvironmentByIdError,
   linkServersDone,
@@ -83,12 +83,12 @@ export const deleteEnvironmentById = (action$: ActionsObservable<Actions>) => ac
 )
 
 export const fetchEnvironmentById = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_ENVIRONMENTS_BY_ID),
+  ofType(FETCH_ENVIRONMENT_BY_ID),
   mergeMap<CreateActionProps, any>(action =>
     environments.fetchEnvironmentById(
       action.payload,
-      fetchEnvironmentsByIdDone,
-      fetchEnvironmentsByIdError,
+      fetchEnvironmentByIdDone,
+      fetchEnvironmentByIdError,
     )),
 )
 

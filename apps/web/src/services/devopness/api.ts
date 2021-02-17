@@ -25,29 +25,6 @@ const setApiAccessToken = (newToken: string) => {
   devopnessApi.accessToken = newToken
 }
 
-function handleApiResponse<T>(
-  promise: () => Promise<ApiResponse<T>>,
-  callbackSuccess?: Function,
-  callbackError?: Function
-): Observable<ApiResponse<T>> {
-  const accessToken = getCookie('access_token')
-
-  setApiAccessToken(accessToken)
-
-  // returns the result of the promise if no process callback is informed
-  if (!(callbackSuccess && callbackError)) {
-    return from(promise())
-  } else {
-    return from(promise())
-      .pipe(
-        map(item => callbackSuccess(item?.data)),
-        catchError((error: SdkExceptions.ApiError<T>) => {
-          return errorControl(error, promise, callbackSuccess, callbackError)
-        })
-      )
-  }
-}
-
 const refreshHandler = () => {
   const options: SdkModels.UserRefreshTokenCreate = {
     refresh_token: getCookie(COOKIE_REFRESH_KEY)
@@ -61,11 +38,46 @@ const refreshHandler = () => {
     )
 }
 
+export interface HandleApiResponseOptions<T> {
+  handleResponse: (response: ApiResponse<T>) => ApiResponse<T> | T
+}
+
+function handleApiResponse<T>(
+  promise: () => Promise<ApiResponse<T>>,
+  callbackSuccess?: Function,
+  callbackError?: Function,
+  options = {
+    handleResponse: (response: ApiResponse<T>) => response?.data,
+  } as HandleApiResponseOptions<T>
+): Observable<ApiResponse<T>> {
+  const accessToken = getCookie('access_token')
+
+  setApiAccessToken(accessToken)
+
+  // returns the result of the promise if no process callback is informed
+  if (!(callbackSuccess && callbackError)) {
+    return from(promise())
+  } else {
+    return from(promise())
+      .pipe(
+        map((response: ApiResponse<T>) => {
+          return callbackSuccess(options.handleResponse(response))
+        }),
+        catchError((error: SdkExceptions.ApiError<T>) => {
+          return errorControl(error, promise, callbackSuccess, callbackError, options)
+        })
+      )
+  }
+}
+
 function errorControl<T>(
   error: SdkExceptions.ApiError<T>,
   promise: () => Promise<ApiResponse<T>>,
   callbackSuccess: Function,
-  callbackError: Function
+  callbackError: Function,
+  options: HandleApiResponseOptions<T> = {
+    handleResponse: (response: ApiResponse<T>) => response?.data
+  }
 ): Observable<any> {
   switch (error.status) {
     case 401:
@@ -79,7 +91,7 @@ function errorControl<T>(
       } else {
         return refreshHandler()
           .pipe(
-            switchMap(() => handleApiResponse(promise, callbackSuccess, callbackError)),
+            switchMap(() => handleApiResponse(promise, callbackSuccess, callbackError, options)),
             catchError((error: SdkExceptions.ApiError<T>) => {
               // NOTE: if fail to refresh token, logout user
               deleteCookies()

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { components } from 'react-select'
+import { components, OptionTypeBase, Props as SelectProps } from 'react-select'
 
 import iconLoader from '../../../helpers/iconLoader'
 import { getColor } from '../../../helpers/theme'
@@ -28,7 +28,7 @@ interface Option {
   isCreateLink?: boolean;
 }
 
-interface SelectProps {
+interface SelectComponentProps extends SelectProps<OptionTypeBase> {
   options?: Option[];
   className?: string;
   placeholder?: string;
@@ -37,7 +37,6 @@ interface SelectProps {
   inputref?: React.RefObject<HTMLInputElement> | any;
   error?: Record<string, any>;
   dataError?: Record<string, any>;
-  defaultValue?: string;
   isDisabled?: boolean;
   publicStyle?: {
     fontStyleValue?: string;
@@ -46,7 +45,7 @@ interface SelectProps {
   isLoading?: boolean;
 }
 
-const Select = (props: SelectProps) => {
+const Select = (props: SelectComponentProps) => {
   const customStyles = {
     control: (base: any) => ({
       ...base,

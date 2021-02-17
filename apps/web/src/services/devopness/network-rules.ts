@@ -2,20 +2,34 @@ import devopnessApi, { handleApiResponse } from '../../services/devopness/api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  fetchNetworRulesByProjectId: (projectId: number, ...others: Function[]) => handleApiResponse(
+  fetchNetworRulesByProjectId: (projectId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.projects.networkRules.listProjectNetworkRules(projectId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchNetworRulesById: (ruleId: number, ...others: Function[]) => handleApiResponse(
+  fetchListEnvironmentNetworkRules: (environmentId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
+    () => devopnessApi.environments.networkRules.listEnvironmentNetworkRules(environmentId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  fetchNetworRulesById: (ruleId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.networkRules.getNetworkRule(ruleId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  addNetworkRule: (projectId: number, networkRuleCreate: SdkModels.NetworkRuleCreate, ...others: Function[]) => handleApiResponse(
+  addNetworkRule: (projectId: number, networkRuleCreate: SdkModels.NetworkRuleCreate, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.projects.networkRules.addNetworkRuleToProject(projectId, networkRuleCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  deleteNetworkRule: (ruleId: number, ...others: Function[]) => handleApiResponse(
+  deleteNetworkRule: (ruleId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.networkRules.deleteNetworkRule(ruleId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
 }

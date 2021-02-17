@@ -58,7 +58,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         }
       }
 
-    case actions.FETCH_ENVIRONMENTS_BY_ID:
+    case actions.FETCH_ENVIRONMENT_BY_ID:
       return {
         ...state,
         openedEnvironment: {
@@ -67,7 +67,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         }
       }
 
-    case actions.FETCH_ENVIRONMENTS_BY_ID_DONE:
+    case actions.FETCH_ENVIRONMENT_BY_ID_DONE:
       return {
         ...state,
         openedEnvironment: {
@@ -77,7 +77,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         }
       }
 
-    case actions.FETCH_ENVIRONMENTS_BY_ID_ERROR:
+    case actions.FETCH_ENVIRONMENT_BY_ID_ERROR:
       return {
         ...state,
         openedEnvironment: {
