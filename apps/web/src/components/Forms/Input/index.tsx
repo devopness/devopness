@@ -7,6 +7,7 @@ import {
 } from './styled'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  ref?: any;
   type: string;
   removeArrows?: boolean;
   disabled?: boolean;

@@ -12,6 +12,7 @@ interface PropsStyled {
     fontStyleValue?: string;
     fontStylePlaceholder?: string;
   };
+  readOnly?: boolean;
 }
 
 export const Container = styled.div`
@@ -43,6 +44,8 @@ const InputTypeNumberRemoveArrows = css`
 `
 
 export const InputText = styled.input<PropsStyled>`
+
+
   max-width: 100%;
   width: 100%;
   height: 34px;
@@ -53,22 +56,26 @@ export const InputText = styled.input<PropsStyled>`
   padding: 12px 15px;
   box-sizing: border-box;
   pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
-  opacity: ${({ disabled }) => (disabled ? '0.5' : '1')};
+  opacity: ${props => props.readOnly ? '0.5' : '1'};
   font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
   color: ${getColor('secondary')};
 
+
   &:hover, &:focus {
     border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
+    ${props => props.readOnly && `border: 1px solid ${getColor('stroke')}`}
   }
-
   &::placeholder {
     font-size: 13px;
     color: ${({ hasError }) => getColor(hasError ? 'gray50' : 'gray')};
     font-style: ${(props) => props.publicStyle?.fontStylePlaceholder || 'normal'};
+
   }
   ${(props) => {
     if (props?.type === 'number') {
       return props?.removeArrows ? InputTypeNumberRemoveArrows : InputTypeNumber
     }
-  }}
+  }
+}
+
 `

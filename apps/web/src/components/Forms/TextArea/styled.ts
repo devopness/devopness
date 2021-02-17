@@ -34,28 +34,24 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
   border-radius: 10px;
   box-sizing: border-box;
   overflow-y: auto;
+  opacity: ${props => props.readOnly ? '0.5' : '1'};
+  color: ${getColor('secondary')};
   resize: ${(props: PropsStyled) => props?.noResize ? 'none' : 'vertical'};
-  ${(props: PropsStyled) => {
-    if (props?.disabled) {
-      return css`
-        pointer-events: none;
-        opacity: 0.5;
-      `
-    }
-    return css`
-      &:hover, &:focus {
-        border-color: ${props?.hasError ? getColor('error') : getColor('primary')};
-      }
-      &::placeholder {
-        font-family: ${getFont('robotoDefault')};
-        color: ${props?.hasError ? getColor('gray50') : getColor('gray')};
-        height: 13px;
-        font-size: 13px;
-        font-size: 13px;
-      }
-    `
-  }}
 
+  &:hover, &:focus {
+    border-color: ${props => props?.hasError ? getColor('error') : getColor('primary')};
+    ${props => props.readOnly && `border: 1px solid ${getColor('stroke')}`}
+  }
+
+  &::placeholder {
+    font-family: ${getFont('robotoDefault')};
+    color: ${props => props?.hasError ? getColor('gray50') : getColor('gray')};
+    height: 13px;
+    font-size: 13px;
+    font-size: 13px;
+    ${props => props.readOnly && `color: #6F737C`}
+  }
+ 
   &::-webkit-scrollbar
   {
     width: auto;
