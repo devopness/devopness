@@ -2,7 +2,6 @@ import 'babel-polyfill'
 
 import React from 'react'
 import ReactDOM from 'react-dom'
-import WebFont from 'webfontloader'
 import { Provider } from 'react-redux'
 import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
@@ -22,17 +21,6 @@ const breakpoints = {
   mobile: 320,
   medium: 960,
 }
-
-// Setup fonts
-WebFont.load({
-  google: {
-    families: [
-      'Roboto : 300,400,500',
-      'Montserrat: 300,400,500,600',
-      'Roboto+Mono: 300,400,500,600'
-    ]
-  }
-})
 
 if (process.env.NODE_ENV === 'production') {
   Sentry.init({
