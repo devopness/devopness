@@ -13,7 +13,9 @@ import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
 
-import empty_servers from 'assets/images/servers_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface DaemonFormProps {
   name: string;
@@ -102,7 +104,7 @@ const EditDaemon = (): JSX.Element => {
       component: <EnvironmentStepUtils
         headerTitle='In which environment will this Daemon run?'
         headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
         disableSelect
       />,

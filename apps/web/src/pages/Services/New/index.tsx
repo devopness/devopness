@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
-import empty_servers from 'assets/images/servers_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useServices } from '../../../redux/services'
 import { useProjects } from '../../../app/redux/projects'
@@ -15,6 +15,8 @@ import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface ServiceFormProps {
   name: Record<string, SdkModels.ServiceName>;
@@ -96,7 +98,7 @@ const ServiceForm = () => {
       component: <EnvironmentStepUtils
         headerTitle='In which environment will the service run?'
         headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
       />,
       fieldsRequired: ['environment']

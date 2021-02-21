@@ -29,7 +29,9 @@ import {
 import { useAuth } from '../../../redux/auth'
 import { useFormError } from '../../../hooks/useFormError'
 
-import videoSignUp from 'assets/images/signup_devopness.mp4'
+import { getAssetURLFor } from '../../../helpers/assets'
+
+const VIDEO_SIGN_UP = getAssetURLFor('images/signup_devopness.mp4')
 
 const SignUp: React.FC = (): JSX.Element => {
   const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
@@ -88,7 +90,7 @@ const SignUp: React.FC = (): JSX.Element => {
         >
           <Switch>
             <video autoPlay loop muted >
-              <source src={videoSignUp} type='video/mp4' />
+              <source src={VIDEO_SIGN_UP} type='video/mp4' />
             </video>
           </Switch>
         </Cover>

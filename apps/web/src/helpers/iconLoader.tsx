@@ -121,8 +121,8 @@ const iconLoader = (accessorName?: string, size?: number, color?: string): JSX.E
   const [Icon] = iconList.filter(({ accessor }) => (accessor === accessorName))
   switch (Icon?.type) {
     case 'icon':
-      const IconElement = React.createElement(Icon.component, { size, color })
-      return IconElement
+      const IconElement = Icon.component
+      return <IconElement size={size} color={color} />
     case 'image':
       return <img width={`${size || 12}px`} height={`${size || 12}px`} src={Icon.component} />
   }

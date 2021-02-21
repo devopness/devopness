@@ -8,13 +8,15 @@ import CellWrapper from '../../../components/Table/CellWrapper'
 import Table from '../../../components/Table'
 import Tooltip from '../../../components/Tooltip'
 
-import empty_cron_jobs from 'assets/images/cron_jobs_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 
 import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer, ButtonLink } from './styled'
+
+const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
 
 interface CronJobData extends SdkModels.CronJob {
   actions?: any;
@@ -127,7 +129,7 @@ const CronJobs = () => {
       data={tableData}
       loading={cronJobs.loading}
       hoverColor={getColor('lightCronJob')}
-      skeletonImage={empty_cron_jobs}
+      skeletonImage={EMPTY_CRON_JOBS}
       buttonLoadingEffect
     />
   )

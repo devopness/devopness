@@ -7,7 +7,7 @@ import {
 } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import empty_servers from 'assets/images/servers_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useFormError } from 'src/hooks/useFormError'
 import { useProjects } from '../../../app/redux/projects'
@@ -17,6 +17,8 @@ import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface FormData {
   type: {
@@ -112,7 +114,7 @@ const NewSSHKey = () => {
       component: <EnvironmentStepUtils
         headerTitle='In which environment this key will be inserted?'
         headerSubTitle='Select at least one server for the chosen environment.'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
       />,
       fieldsRequired: ['environment']

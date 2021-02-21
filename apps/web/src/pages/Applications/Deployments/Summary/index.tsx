@@ -4,8 +4,6 @@ import { Column, Cell } from 'react-table'
 import moment from 'moment'
 import { SdkModels } from '@devopness/sdk-js'
 
-import empty_applications from 'assets/images/applications_module.svg'
-
 import Button from '../../../../components/Button'
 import Table from '../../../../components/Table'
 import Tooltip from '../../../../components/Tooltip'
@@ -15,6 +13,7 @@ import { useDeployments } from '../../../../app/redux/deployments'
 
 import iconLoader from '../../../../helpers/iconLoader'
 import { getColor } from '../../../../helpers/theme'
+import { getImageAssetURLFor } from '../../../../helpers/assets'
 
 import {
   ActionsContainer,
@@ -24,6 +23,8 @@ import {
   WrapperCommit,
   BranchAndHash
 } from './styled'
+
+const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeploymentData extends SdkModels.Deployment {
   duration?: any;
@@ -175,7 +176,7 @@ const Deployments = () => {
     columns={columns}
     data={tableData}
     hoverColor={getColor('lightApplications')}
-    skeletonImage={empty_applications}
+    skeletonImage={EMPTY_APPLICATIONS}
     loading={applicationDeployments.loading}
     buttonLoadingEffect
   />)

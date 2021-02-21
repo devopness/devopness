@@ -2,8 +2,6 @@ import React, { useEffect, useState, Fragment, useMemo } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { preloadVideos } from '../../../../helpers/preload'
-
 import { useProjects } from '../../../../app/redux/projects'
 import { useServers } from '../../../../redux/servers'
 import { useActions } from '../../../../app/redux/actions'
@@ -47,10 +45,6 @@ const SetupLoaderView = () => {
       setActionServers(firstServer)
     }
   }, [openedAction.data])
-
-  useEffect(() => {
-    preloadVideos()
-  }, [])
 
   const reativeSetupLoader = useMemo(() => {
     const stepName = actionServers?.current_step?.name

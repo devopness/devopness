@@ -14,9 +14,11 @@ import { getColor } from '../../../../helpers/theme'
 import { useApplications } from '../../../../app/redux/applications'
 import { useVariables } from '../../../../redux/variables'
 
-import empty_applications from 'assets/images/applications_module.svg'
+import { getImageAssetURLFor } from '../../../../helpers/assets'
 
 import { ActionsContainer } from './styled'
+
+const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeleteVariable {
   id: number;
@@ -174,7 +176,7 @@ const Variables = () => {
         columns={columns}
         data={tableData}
         hoverColor={getColor('lightApplications')}
-        skeletonImage={empty_applications}
+        skeletonImage={EMPTY_APPLICATIONS}
         loading={variables.loading}
         buttonLoadingEffect
       />

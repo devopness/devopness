@@ -7,14 +7,13 @@ import { useApplications } from '../../../app/redux/applications'
 import { useRepositories } from '../../../app/redux/repositories'
 import { useSourceProviders } from '../../../redux/source-providers'
 
-import empty_applications from 'assets/images/applications_module.svg'
-
 import CellWrapper from '../../../components/Table/CellWrapper'
 import ListTable from '../../../components/Table'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
 import { getColor } from '../../../helpers/theme'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import {
   ActionsContainer,
@@ -22,6 +21,8 @@ import {
   WrapperCommit,
   BranchAndHash
 } from './styled'
+
+const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface ApplicationTableData {
   id: number;
@@ -238,7 +239,7 @@ const ApplicationSummary = () => {
       buttonLoadingEffect
       loading={loadData}
       hoverColor={getColor('lightApplications')}
-      skeletonImage={empty_applications}
+      skeletonImage={EMPTY_APPLICATIONS}
     />
   )
 }
