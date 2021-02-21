@@ -14,9 +14,10 @@ import CopyToClipboard from '../../../../components/CopyToClipboard'
 
 import { getColor } from '../../../../helpers/theme'
 
-import empty_applications from 'assets/images/applications_module.svg'
-
 import { ActionsContainer } from './styled'
+import { getImageAssetURLFor } from '../../../../helpers/assets'
+
+const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface PipelineData {
   id?: number;
@@ -183,7 +184,7 @@ const Pipelines = (): JSX.Element => {
         data={tableData}
         hoverColor={getColor('lightApplications')}
         loading={pipelines.loading}
-        skeletonImage={empty_applications}
+        skeletonImage={EMPTY_APPLICATIONS}
         buttonLoadingEffect
       />
     </Fragment>

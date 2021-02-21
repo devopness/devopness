@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import emptyServices from 'assets/images/services_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useServices } from '../../../redux/services'
 
@@ -17,6 +17,7 @@ import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer } from './styled'
 
+const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 interface LoadingButton {
   type: string;
   id: number;
@@ -116,7 +117,7 @@ const Services = () => {
       data={tableData}
       hoverColor={getColor('lightService')}
       loading={loadData}
-      skeletonImage={emptyServices}
+      skeletonImage={EMPTY_SERVICES}
       buttonLoadingEffect
     />
   )

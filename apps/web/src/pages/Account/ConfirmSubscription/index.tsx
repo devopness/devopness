@@ -6,8 +6,10 @@ import { MainContainer, LoaderContainer } from './styled'
 
 import { useAuth } from '../../../redux/auth'
 
-import loginStarship from 'assets/images/login_starship.gif'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 import { useLocation, navigate } from '@reach/router'
+
+const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
 const ConfirmSubscription: React.FC = (): JSX.Element => {
   const { activeUserAccount, confirmSubscription } = useAuth()
@@ -50,7 +52,7 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
       <Grid container spacing={0}>
         <Grid item lg={4} md={4} xs={12} sm={12}>
           <Cover background='primary' logo='white'>
-            <img src={loginStarship} alt='' className='starship' />
+            <img src={LOGIN_STARSHIP} alt='' className='starship' />
           </Cover>
         </Grid>
         <Grid item lg={8} md={8} xs={12} sm={12}>

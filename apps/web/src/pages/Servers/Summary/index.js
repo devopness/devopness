@@ -5,14 +5,14 @@ import Table from '../../../components/Table'
 import CellWrapper from '../../../components/Table/CellWrapper'
 import Button from '../../../components/Button'
 
-import empty_servers from 'assets/images/servers_module.svg'
-
 import { useProjects } from 'app/redux/projects'
 import { useServers } from '../../../redux/servers'
 
 import { getColor } from 'src/helpers/theme'
-
+import { getImageAssetURLFor } from '../../../helpers/assets'
 import { ActionsContainer } from './styled'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 const ServerSummary = () => {
   const [loadData, setLoadData] = useState(true)
@@ -110,7 +110,7 @@ const ServerSummary = () => {
       columns={columns}
       data={tableData}
       hoverColor={getColor('lightServer')}
-      skeletonImage={empty_servers}
+      skeletonImage={EMPTY_SERVERS}
       loading={loadData}
       buttonLoadingEffect
     />

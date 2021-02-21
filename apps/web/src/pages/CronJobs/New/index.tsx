@@ -7,7 +7,7 @@ import {
   useFormContext
 } from 'react-hook-form'
 
-import empty_servers from 'assets/images/servers_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 import { useProjects } from '../../../app/redux/projects'
@@ -17,6 +17,8 @@ import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 export type SelectOption = {
   label: string;
@@ -134,7 +136,7 @@ const CronJobsForm = () => {
       component: <EnvironmentStepUtils
         headerTitle='Choose the servers you want to run this Cron Job'
         headerSubTitle='Select at least one server of your environments for the sync of that cron.'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
       />,
       fieldsRequired: ['environment']

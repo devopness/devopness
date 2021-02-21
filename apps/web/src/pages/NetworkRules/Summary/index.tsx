@@ -8,12 +8,14 @@ import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
-import emptyNetworkRules from 'assets/images/network_rules_module.svg'
-
 import { useNetwork } from '../../../redux/network'
 import { getColor } from '../../../helpers/theme'
 
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
 import { ActionsContainer } from './styled'
+
+const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
 
 interface NetworkRuleData extends SdkModels.NetworkRule {
   actions?: any;
@@ -74,7 +76,7 @@ const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
       data={tableData}
       hoverColor={getColor('lightNetwork')}
       loading={network.loading}
-      skeletonImage={emptyNetworkRules}
+      skeletonImage={EMPTY_NETWORK_RULES}
       buttonLoadingEffect
     />
   )

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { storiesOf } from "@storybook/react";
+import { storiesOf } from '@storybook/react'
 import { withKnobs, radios } from '@storybook/addon-knobs'
 
 import styled from 'styled-components'
@@ -12,13 +12,15 @@ import logoPNG from 'assets/images/logo.png'
 import repoConnect from 'assets/images/repo-connect.png'
 import logoDevopnessAlfa from 'assets/images/logo_devopness_alfa.png'
 
-import tetrisGif from 'assets/images/loader.gif'
-import launchGif from 'assets/images/launch.gif'
 import tetrisLoader from 'assets/images/tetris-loader.gif'
 
-import ubuntuSVG from 'assets/images/ubuntu_dvpn.svg'
 import imagePlaceholderSVG from 'assets/images/upload_logo_512px-01.svg'
 import wolfSVG from 'assets/images/wolf_avatar.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
+const LOADER_GIF = getImageAssetURLFor('loader.gif')
+const LAUNCH_GIF = getImageAssetURLFor('launch.gif')
+const UBUNTU_SVG = getImageAssetURLFor('ubuntu_dvpn.svg')
 
 type StyledProps = {
   imagePath: string;
@@ -69,8 +71,8 @@ export const Default = () => {
 
 export const Gifs = () => {
   const optionsImages = {
-    image1: tetrisGif,
-    image2: launchGif,
+    image1: LOADER_GIF,
+    image2: LAUNCH_GIF,
     image3: tetrisLoader
   }
 
@@ -89,7 +91,7 @@ export const Gifs = () => {
 
 export const SVG = () => {
   const optionsImages = {
-    image1: ubuntuSVG,
+    image1: UBUNTU_SVG,
     image2: imagePlaceholderSVG,
     image3: wolfSVG
   }
@@ -107,8 +109,8 @@ export const SVG = () => {
   )
 }
 
-storiesOf("Forms/Illustration", module)
+storiesOf('Forms/Illustration', module)
   .addDecorator(withKnobs)
-  .add("Default", () => <Default />)
-  .add("Gifs", () => <Gifs />)
-  .add("SVG", () => <SVG />)
+  .add('Default', () => <Default />)
+  .add('Gifs', () => <Gifs />)
+  .add('SVG', () => <SVG />)

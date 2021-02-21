@@ -3,8 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 
-import empty_source_providers from 'assets/images/source_providers_module.svg'
-
 import { useSourceProviders } from '../../../../redux/source-providers'
 
 import Table from '../../../../components/Table'
@@ -12,8 +10,11 @@ import CellWrapper from '../../../../components/Table/CellWrapper'
 import Button, { ButtonType } from '../../../../components/Button'
 
 import { getColor } from '../../../../helpers/theme'
+import { getImageAssetURLFor } from '../../../../helpers/assets'
 
 import { ActionsContainer } from './styled'
+
+const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor('source_providers_module.svg')
 
 interface SourceProviderData extends SdkModels.SourceProvider {
   actions?: any;
@@ -105,7 +106,7 @@ const SourceProviders = () => {
       data={tableData}
       loading={providers.loading}
       hoverColor={getColor('lightProvider')}
-      skeletonImage={empty_source_providers}
+      skeletonImage={EMPTY_SOURCE_PROVIDERS}
       buttonLoadingEffect
     />
   )

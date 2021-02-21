@@ -2,13 +2,11 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { buildStyles } from 'react-circular-progressbar'
 
-import LoaderGif from 'assets/images/loader.gif'
-import LaunchGif from 'assets/images/launch.gif'
-
 import { useActions } from '../../../../../app/redux/actions'
 import { useServers } from '../../../../../redux/servers'
 
 import { getColor } from '../../../../../helpers/theme'
+import { getImageAssetURLFor } from '../../../../../helpers/assets'
 
 import {
   ContentFlex,
@@ -20,6 +18,9 @@ import {
   ContentTextDescription,
   TextDescription,
 } from './styled'
+
+const LOADER_GIF = getImageAssetURLFor('loader.gif')
+const LAUNCH_GIF = getImageAssetURLFor('launch.gif')
 
 interface SetupLoaderProps {
   onCompletedStepsClick: Function;
@@ -83,7 +84,7 @@ const SetupLoader = ({
             trailColor: getColor('stroke'),
           })}
         />
-        <Img alt='Waiting...' src={setupCompleted ? LaunchGif : LoaderGif} />
+        <Img alt='Waiting...' src={setupCompleted ? LAUNCH_GIF : LOADER_GIF} />
       </ProgressBarContainer>
       {
         setupCompleted

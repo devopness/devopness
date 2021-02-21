@@ -7,8 +7,6 @@ import {
   useFormContext
 } from 'react-hook-form'
 
-import empty_servers from 'assets/images/servers_module.svg'
-
 import { useDaemons } from '../../../app/redux/daemons'
 import { useProjects } from '../../../app/redux/projects'
 import { useFormError } from '../../../hooks/useFormError'
@@ -17,6 +15,9 @@ import { Container, Steppers } from '../../../components/Forms'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 export type SelectOption = {
   label: string;
@@ -142,7 +143,7 @@ const DaemonForm = () => {
       component: <EnvironmentStepUtils
         headerTitle='In which environment will this Daemon run?'
         headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
       />,
       fieldsRequired: ['environment']

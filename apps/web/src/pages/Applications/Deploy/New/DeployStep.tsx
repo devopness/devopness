@@ -17,8 +17,7 @@ import { Text } from '../../../../components/Forms'
 import CellWrapper from '../../../../components/Table/CellWrapper'
 import Table from '../../../../components/Table'
 import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
-
-import empty_servers from 'assets/images/servers_module.svg'
+import { getImageAssetURLFor } from '../../../../helpers/assets'
 
 import {
   ContentInformation,
@@ -35,6 +34,8 @@ import {
   Link,
   Grid,
 } from './styled'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface Application extends SdkModels.Application {
   last_deployments?: {
@@ -304,7 +305,7 @@ const DeployStep = (props: DeployStepProps) => {
         smallContainer
         loading={loadingTable}
         emptyTableMessage='Loading servers of the application'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
       />
     </Fragment>
   )

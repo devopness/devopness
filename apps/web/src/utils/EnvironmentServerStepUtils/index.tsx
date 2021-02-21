@@ -13,12 +13,12 @@ import {
   Text
 } from '../../components/Forms'
 
-import IMG_SERVER_MODULE from 'assets/images/servers_module.svg'
-
 import { getColor } from '../../helpers/theme'
+import { getImageAssetURLFor } from '../../helpers/assets'
 
 import { Grid, ErrorMessage } from './styled'
 
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 interface EnvironmentServerStepUtilsProps {
   /**
    * Module name
@@ -205,7 +205,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
           ? 'This Environment has no servers to be linked.'
           : 'No data to display.'
       }
-      skeletonImage={IMG_SERVER_MODULE}
+      skeletonImage={EMPTY_SERVERS}
       disabledTable={(tableData.length === 0)}
     />
 

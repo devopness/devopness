@@ -6,8 +6,8 @@ import { useServers } from '../../../../../redux/servers'
 
 import DevopnessSignature from 'app/components/core/DevopnessSignature'
 import imagePlaceholder from 'assets/images/box_logo.png'
-import zoomOut from 'assets/videos/1-Zoom-Out.mp4'
-import terraLoop from 'assets/videos/2-Terra-Loop.mp4'
+
+import { getVideoAssetURLFor } from '../../../../../helpers/assets'
 
 import {
   Dialog,
@@ -20,7 +20,7 @@ import {
   Video,
 } from './styled'
 
-export const VIDEOS = [zoomOut, terraLoop]
+export const VIDEOS = [getVideoAssetURLFor('1-Zoom-Out.mp4'), getVideoAssetURLFor('2-Terra-Loop.mp4')]
 
 const DialogServerCreated = ({ handleClose, modalIsVisible, userLogo }) => {
   const [videoIndex, setVideoIndex] = useState(0)

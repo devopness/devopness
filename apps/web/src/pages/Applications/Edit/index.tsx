@@ -8,8 +8,6 @@ import { useFormError } from '../../../hooks/useFormError'
 import { useProjects } from '../../../app/redux/projects'
 import { useApplications } from '../../../app/redux/applications'
 
-import empty_servers from 'assets/images/servers_module.svg'
-
 import { Container, Steppers } from '../../../components/Forms'
 
 import RepositoryStep from './RepositoryStep'
@@ -18,6 +16,9 @@ import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface FormProps {
   root_directory: string;
@@ -183,7 +184,7 @@ const EditApplication = () => {
       component: <EnvironmentStepUtils
         headerTitle='In which environment will this application be available?'
         headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
         disableSelect
       />,

@@ -3,7 +3,7 @@ import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
-import empty_ssh_keys from 'assets/images/ssh_keys_module.svg'
+import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useSSHKeys } from '../../../app/redux/ssh-keys'
 
@@ -15,6 +15,9 @@ import Button from '../../../components/Button'
 import { getColor } from 'src/helpers/theme'
 
 import { ActionsContainer } from './styled'
+
+const EMPTY_SSH_KEYS = getImageAssetURLFor('servers_module.svg')
+
 interface SshKeyRules extends SdkModels.SshKey {
   name: string;
   fingerprint: string;
@@ -106,7 +109,7 @@ const SSHKeys = () => {
       data={tableData}
       hoverColor={getColor('lightSshKey')}
       loading={sshKeys.loading}
-      skeletonImage={empty_ssh_keys}
+      skeletonImage={EMPTY_SSH_KEYS}
       buttonLoadingEffect
     />
   )

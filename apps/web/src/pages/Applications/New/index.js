@@ -11,8 +11,6 @@ import { useFormError } from 'src/hooks/useFormError'
 import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
 
-import empty_servers from 'assets/images/servers_module.svg'
-
 import {
   Container,
   Steppers,
@@ -24,6 +22,9 @@ import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 const NewApplication = () => {
   const [submitting, setSubmitting] = useState(false)
@@ -138,7 +139,7 @@ const NewApplication = () => {
         useFormContext={useFormContext}
         headerTitle='In which environment will this application be available?'
         headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={empty_servers}
+        skeletonImage={EMPTY_SERVERS}
       />,
       fieldsRequired: ['environment']
     },

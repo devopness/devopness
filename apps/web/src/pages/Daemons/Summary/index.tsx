@@ -3,8 +3,6 @@ import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import empty_daemons from 'assets/images/daemons_module.svg'
-
 import Button, { ButtonType } from '../../../components/Button'
 import Table from '../../../components/Table'
 import CellWrapper from '../../../components/Table/CellWrapper'
@@ -15,6 +13,9 @@ import { useDaemons } from '../../../app/redux/daemons'
 import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer, ButtonLink } from './styled'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+
+const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
 
 interface DaemonProps extends SdkModels.Daemon {
   actions?: any;
@@ -131,7 +132,7 @@ const DaemonsSummary = () => {
       data={tableData}
       loading={daemons.loading}
       hoverColor={getColor('lightDaemon')}
-      skeletonImage={empty_daemons}
+      skeletonImage={EMPTY_DAEMONS}
       buttonLoadingEffect
     />
   )

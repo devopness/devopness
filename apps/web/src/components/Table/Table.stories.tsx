@@ -14,27 +14,29 @@ import LoggerUtils from '../../utils/LoggerUtils'
 import { getColor } from '../../helpers/theme'
 import iconLoader from '../../helpers/iconLoader'
 
-import empty_applications from 'assets/images/applications_module.svg'
-import empty_cron_jobs from 'assets/images/cron_jobs_module.svg'
-import empty_daemons from 'assets/images/daemons_module.svg'
-import empty_environments from 'assets/images/environments_module.svg'
-import empty_network_rules from 'assets/images/network_rules_module.svg'
-import empty_servers from 'assets/images/servers_module.svg'
-import empty_ssh_keys from 'assets/images/ssh_keys_module.svg'
-import empty_services from 'assets/images/services_module.svg'
-import empty_source_providers from 'assets/images/source_providers_module.svg'
+import { getImageAssetURLFor } from '../../helpers/assets'
+
+const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
+const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
+const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
+const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor('source_providers_module.svg')
+const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
+const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
+const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
+const EMPTY_SSH_KEYS = getImageAssetURLFor('ssh_keys_module.svg')
+const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
 const optionsImage = {
   'None': null,
-  'Applications': empty_applications,
-  'Cron jobs': empty_cron_jobs,
-  'Daemons': empty_daemons,
-  'Environments': empty_environments,
-  'Network_rules': empty_network_rules,
-  'Servers': empty_servers,
-  'Services': empty_services,
-  'SSH-Keys': empty_ssh_keys,
-  'Source providers': empty_source_providers
+  'Applications': EMPTY_APPLICATIONS,
+  'Cron jobs': EMPTY_CRON_JOBS,
+  'Daemons': EMPTY_DAEMONS,
+  'Environments': EMPTY_ENVIRONMENTS,
+  'Network_rules': EMPTY_NETWORK_RULES,
+  'Servers': EMPTY_SERVERS,
+  'Services': EMPTY_SERVICES,
+  'SSH-Keys': EMPTY_SSH_KEYS,
+  'Source providers': EMPTY_SOURCE_PROVIDERS
 }
 
 const Grid = styled.div`
