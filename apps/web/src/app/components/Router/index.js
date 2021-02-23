@@ -17,6 +17,8 @@ import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWr
 import OpenedEnvironmentWrapper from '../../../router/wrappers/OpenedEnvironmentWrapper'
 import EnvironmentNetworkRulesWrapper from '../../../router/wrappers/EnvironmentNetworkRulesWrapper'
 import OpenedNetworkRuleWrapper from '../../../router/wrappers/OpenedNetworkRuleWrapper'
+import EnvironmentServersWrapper from '../../../router/wrappers/EnvironmentServersWrapper'
+import OpenedServerWrapper from '../../../router/wrappers/OpenedServerWrapper'
 
 // INFO Routes
 import NotFound from '../../../pages/404'
@@ -137,20 +139,21 @@ const Router = () => {
                     <NetworkRules.Summary path='/' />
                   </EnvironmentNetworkRulesWrapper>
                 </BaseWrapper>
+
+                <BaseWrapper path='servers'>
+                  <NotFound default subject='servers' />
+                  <Servers.New path='add' />
+                  <OpenedServerWrapper path=':serverId'>
+                    <Servers.Details path='/' />
+                    <Servers.Setup path='/setup/' />
+                    <Servers.Edit path='/redefine-connection/' />
+                  </OpenedServerWrapper>
+                  <EnvironmentServersWrapper path='/'>
+                    <Servers.Summary path='/' />
+                  </EnvironmentServersWrapper>
+                </BaseWrapper>
+
               </OpenedEnvironmentWrapper>
-            </BaseWrapper>
-
-            <BaseWrapper path='servers'>
-              <NotFound default subject='server' />
-
-              <Servers.Summary path='/' />
-              <Servers.New path='add' />
-
-              <BaseWrapper path=':serverId'>
-                <Servers.Details path='/' />
-                <Servers.Setup path='/setup/' />
-                <Servers.Edit path='/redefine-connection/' />
-              </BaseWrapper>
             </BaseWrapper>
 
             <BaseWrapper path='cronjobs'>

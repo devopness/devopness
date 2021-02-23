@@ -1,4 +1,4 @@
-import { createAction, CreateActionProps } from '../../helpers/redux'
+import { createAction } from '../../helpers/redux'
 
 const duckNamePrefix = 'SERVERS'
 
@@ -12,6 +12,10 @@ export const ADD_SERVER_ERROR = `${duckNamePrefix}/ADD_SERVER_ERROR`
 export const FETCH_SERVERS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SERVERS_BY_PROJECT_ID`
 export const FETCH_SERVERS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SERVERS_BY_PROJECT_ID_DONE`
 export const FETCH_SERVERS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SERVERS_BY_PROJECT_ID_ERROR`
+
+export const FETCH_LIST_ENVIRONMENT_SERVERS = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SERVERS`
+export const FETCH_LIST_ENVIRONMENT_SERVERS_DONE = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SERVERS_DONE`
+export const FETCH_LIST_ENVIRONMENT_SERVERS_ERROR = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SERVERS_ERROR`
 
 export const FETCH_SERVER_BY_ID = `${duckNamePrefix}/FETCH_SERVER_BY_ID`
 export const FETCH_SERVER_BY_ID_DONE = `${duckNamePrefix}/FETCH_SERVER_BY_ID_DONE`
@@ -48,6 +52,10 @@ export const fetchServersByProjectId = createAction(FETCH_SERVERS_BY_PROJECT_ID)
 export const fetchServersByProjectIdDone = createAction(FETCH_SERVERS_BY_PROJECT_ID_DONE)
 export const fetchServersByProjectIdError = createAction(FETCH_SERVERS_BY_PROJECT_ID_ERROR)
 
+export const fetchListEnvironmentServers = createAction(FETCH_LIST_ENVIRONMENT_SERVERS)
+export const fetchListEnvironmentServersDone = createAction(FETCH_LIST_ENVIRONMENT_SERVERS_DONE)
+export const fetchListEnvironmentServersError = createAction(FETCH_LIST_ENVIRONMENT_SERVERS_ERROR)
+
 export const fetchConnectionCommand = createAction(FETCH_CONNECTION_COMMAND)
 export const fetchConnectionCommandDone = createAction(FETCH_CONNECTION_COMMAND_DONE)
 export const fetchConnectionCommandError = createAction(FETCH_CONNECTION_COMMAND_ERROR)
@@ -63,5 +71,3 @@ export const resetOpenedServerError = createAction(RESET_OPENED_SERVER_ERROR)
 export const resetServersData = createAction(RESET_SERVERS_DATA)
 export const resetServersDone = createAction(RESET_SERVERS_DONE)
 export const resetServersError = createAction(RESET_SERVERS_ERROR)
-
-export type Actions = CreateActionProps

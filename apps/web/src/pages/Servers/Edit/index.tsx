@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
+import React, { useEffect } from 'react'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
-import { useServers, getParameterWithRegex } from '../../../redux/servers'
+import { useServers } from '../../../redux/servers'
 import { useFormError } from '../../../hooks/useFormError'
 import { useNotifications } from '../../../hooks/notification'
 
@@ -29,17 +29,7 @@ interface FormProps {
 }
 
 const Edit = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
-
-  const {
-    openedServer,
-    fetchServerById,
-    fetchServersByProjectId,
-    updateServer,
-    resetOpenedServerData,
-    resetOpenedServerError,
-    resetOpenedServerDone
-  } = useServers()
+  const { openedServer, updateServer } = useServers()
 
   const {
     register,
@@ -53,61 +43,54 @@ const Edit = () => {
 
   useFormError(openedServer.error, setError, () => { }, false)
 
+  const handleDisplayAlertError = (error: SdkExceptions.ErrorResponseData) => {
+    if (error.message) {
+      return <Alert type='error' alertDescription={error.message} />
+    }
+  }
+
+  const handleSetFormValues = (openedServerData: SdkModels.Server) => {
+    setValue('hostname', openedServerData.hostname)
+    setValue('ip_address', openedServerData.ip_address)
+    setValue('ssh_port', openedServerData.ssh_port)
+  }
+
   const onSubmit = (newData: FormProps) => {
-    if (openedServer.data) {
+    if (openedServer.data !== null) {
       const serverUpdate: SdkModels.ServerUpdate = {
         id: openedServer.data.id,
         ip_address: newData.ip_address,
         ssh_port: Number(newData.ssh_port)
       }
-      updateServer(serverUpdate.id, serverUpdate)
-      setSubmitting(true)
+      updateServer(openedServer.data.id, serverUpdate)
     }
   }
 
-  const onCancel = (): void => {
+  const onCancel = () => {
     navigate(-1)
-  }
-
-  const handleDisplayAlert = () => {
-    const alertMessage = openedServer.error?.message
-    return alertMessage && <Alert type='error' alertDescription={alertMessage} />
   }
 
   useEffect(() => {
     if (openedServer.success) {
       notifySuccess(openedServer.success)
-      resetOpenedServerDone()
-      fetchServersByProjectId()
       navigate(-1)
     }
-    setSubmitting(false)
   }, [
     openedServer.success,
     openedServer.error
   ])
 
   useEffect(() => {
-    if (openedServer.data) {
-      setValue('hostname', openedServer.data.hostname)
-      setValue('ip_address', openedServer.data.ip_address)
-      setValue('ssh_port', openedServer.data.ssh_port)
+    if (openedServer.data !== null) {
+      handleSetFormValues(openedServer.data)
     }
   }, [openedServer.data])
 
-  useEffect(() => {
-    const serverId = getParameterWithRegex('/servers/[0-9]+')
-    fetchServerById(serverId)
-
-    return () => {
-      resetOpenedServerData()
-      resetOpenedServerError()
-    }
-  }, [])
-
   return (
     <Container noTopMargin>
-      {handleDisplayAlert()}
+      {
+        (openedServer.error !== null) && handleDisplayAlertError(openedServer.error)
+      }
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title='Redefine the connection from Devopness to your server'
@@ -151,7 +134,7 @@ const Edit = () => {
           <CancelButton>
             <Button
               type='button'
-              disabled={submitting}
+              disabled={openedServer.loading}
               buttonType='outlinedSecondary'
               onClick={onCancel}
             >
@@ -161,8 +144,8 @@ const Edit = () => {
           <ConfirmButton>
             <Button
               type='submit'
-              disabled={submitting}
-              loading={submitting}
+              disabled={openedServer.loading}
+              loading={openedServer.loading}
             >
               CONFIRM
             </Button>

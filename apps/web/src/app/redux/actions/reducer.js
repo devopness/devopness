@@ -49,7 +49,7 @@ export default (state = initialState, action) => {
         }
       }
 
-    case constants.SET_ERROR_LIST:
+    case constants.SET_ACTION_LIST_ERROR:
       return {
         ...state,
         actions: {
@@ -72,17 +72,9 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedAction: {
-          ...state.openedAction,
-          isPolling: false,
-        }
-      }
-
-    case constants.RESET_OPENED_ACTION:
-      return {
-        ...state,
-        openedAction: {
           isPolling: false,
           data: null,
+          loading: false,
           errors: null
         }
       }
@@ -96,11 +88,12 @@ export default (state = initialState, action) => {
         }
       }
 
-    case constants.SET_ERROR_OPENED_ACTION:
+    case constants.SET_OPENED_ACTION_ERROR:
       return {
         ...state,
         openedAction: {
           ...state.openedAction,
+          isPolling: false,
           errors: action.payload
         }
       }

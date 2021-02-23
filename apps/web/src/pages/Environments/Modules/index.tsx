@@ -1,23 +1,54 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
 
-import { useEnvironments } from '../../../redux/environments'
-import { useProjects } from '../../../app/redux/projects'
+import { useEnvironments } from 'src/redux/environments'
 
-import Card from '../../../components/Card'
-import { getColor } from '../../../helpers/theme'
+import Card from 'src/components/Card'
+import { getColor } from 'src/helpers/theme'
 import {
   ComponentContainer,
   GridContainer,
   Section,
 } from './styled'
 
+interface ModuleCountProps {
+  servers: number;
+  applications: number;
+  services: number;
+  cron_jobs: number;
+  daemons: number;
+  network_rules: number;
+  ssh_keys: number;
+}
+
 const handleNavigateTo = (modulePath: string) => () => {
   navigate(modulePath)
 }
 
-const Modules = () => {
-  const { openedProject } = useProjects()
+interface ModulesProps {
+  projectId: string;
+  environmentId: string;
+}
+
+const handleCountModuleList = (list?: unknown[]) => {
+  if (Array.isArray(list)) {
+    return list.length
+  }
+  return 0
+}
+
+const defaultModuleData: ModuleCountProps = {
+  servers: 0,
+  applications: 0,
+  services: 0,
+  cron_jobs: 0,
+  daemons: 0,
+  network_rules: 0,
+  ssh_keys: 0
+}
+
+const Modules = ({ projectId, environmentId }: ModulesProps) => {
+  const [moduleData, setModuleData] = useState<ModuleCountProps>(defaultModuleData)
   const { openedEnvironment } = useEnvironments()
 
   const navigationBase = {
@@ -25,10 +56,10 @@ const Modules = () => {
     projectEnvironment: '/'
   }
 
-  if (openedProject.data?.id) {
-    navigationBase.project = `/projects/${openedProject.data?.id}/`
-    if (openedEnvironment.data?.id) {
-      navigationBase.projectEnvironment = `/projects/${openedProject.data?.id}/environments/${openedEnvironment.data?.id}/`
+  if (projectId) {
+    navigationBase.project = `/projects/${projectId}/`
+    if (environmentId) {
+      navigationBase.projectEnvironment = `/projects/${projectId}/environments/${environmentId}/`
     }
   }
 
@@ -39,9 +70,9 @@ const Modules = () => {
       color: getColor('server'),
       backgroundColor: getColor('lightServer'),
       label: 'Server',
-      pathRight: `${navigationBase.project}servers/`,
-      pathLeft: `${navigationBase.project}servers/add/`,
-      indicator: openedEnvironment.data?.servers?.length || 0
+      pathRight: `${navigationBase.projectEnvironment}servers/`,
+      pathLeft: `${navigationBase.projectEnvironment}servers/add/`,
+      indicator: moduleData.servers
     },
     {
       type: 'Apps',
@@ -51,7 +82,7 @@ const Modules = () => {
       label: 'Applications',
       pathRight: `${navigationBase.project}applications/`,
       pathLeft: `${navigationBase.project}applications/add/`,
-      indicator: openedEnvironment.data?.applications?.length || 0
+      indicator: moduleData.applications
     },
     {
       type: 'Services',
@@ -61,7 +92,7 @@ const Modules = () => {
       label: 'Services',
       pathRight: `${navigationBase.project}services/`,
       pathLeft: `${navigationBase.project}services/add/`,
-      indicator: openedEnvironment.data?.services?.length || 0
+      indicator: moduleData.services
     },
     {
       type: 'Keys',
@@ -71,7 +102,7 @@ const Modules = () => {
       label: 'SSH Keys',
       pathRight: `${navigationBase.project}ssh-keys/`,
       pathLeft: `${navigationBase.project}ssh-keys/add/`,
-      indicator: openedProject.data?.ssh_keys?.length || 0
+      indicator: moduleData.ssh_keys
     },
     {
       type: 'Jobs',
@@ -81,7 +112,7 @@ const Modules = () => {
       label: 'Cron Jobs',
       pathRight: `${navigationBase.project}cronjobs/`,
       pathLeft: `${navigationBase.project}cronjobs/add/`,
-      indicator: openedEnvironment.data?.cron_jobs?.length || 0
+      indicator: moduleData.cron_jobs
     },
     {
       type: 'Daemons',
@@ -91,7 +122,7 @@ const Modules = () => {
       label: 'Daemons',
       pathRight: `${navigationBase.project}daemons/`,
       pathLeft: `${navigationBase.project}daemons/add/`,
-      indicator: openedEnvironment.data?.daemons?.length || 0
+      indicator: moduleData.daemons
     },
     {
       type: 'Rules',
@@ -101,9 +132,28 @@ const Modules = () => {
       label: 'Network Rules',
       pathRight: `${navigationBase.projectEnvironment}network/`,
       pathLeft: `${navigationBase.projectEnvironment}network/add/`,
-      indicator: openedEnvironment.data?.network_rules?.length || 0
+      indicator: moduleData.network_rules
     },
   ]
+
+  useEffect(() => {
+    if (openedEnvironment.data !== null) {
+      const environmentData = openedEnvironment.data
+      setModuleData({
+        servers: handleCountModuleList(environmentData.servers),
+        applications: handleCountModuleList(environmentData.applications),
+        services: handleCountModuleList(environmentData.services),
+        ssh_keys: handleCountModuleList(environmentData.ssh_keys),
+        cron_jobs: handleCountModuleList(environmentData.cron_jobs),
+        daemons: handleCountModuleList(environmentData.daemons),
+        network_rules: handleCountModuleList(environmentData.network_rules),
+      })
+    }
+
+    return () => {
+      setModuleData(defaultModuleData)
+    }
+  }, [openedEnvironment.data])
 
   return (
     <ComponentContainer>

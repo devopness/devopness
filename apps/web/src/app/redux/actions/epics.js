@@ -21,9 +21,9 @@ import {
   START_POLLING_OPENED_ACTION,
 
   setActionList,
-  setErrorList,
+  setActionListError,
   setOpenedAction,
-  setErrorOpenedAction
+  setOpenedActionError
 } from './constants'
 
 export const poolingGetActions = action$ => {
@@ -40,7 +40,7 @@ export const poolingGetActions = action$ => {
           takeUntil(stopPolling$),
           switchMap(() => actions.getActions(
             setActionList,
-            setErrorList
+            setActionListError
           )),
         )
     )
@@ -63,7 +63,7 @@ export const poolingGetAction = action$ => {
           switchMap(() => actions.getAction(
             actionId,
             setOpenedAction,
-            setErrorOpenedAction
+            setOpenedActionError
           )),
         )
     )

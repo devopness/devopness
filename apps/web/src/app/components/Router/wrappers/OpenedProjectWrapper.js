@@ -26,15 +26,7 @@ const OpenedProjectWrapper = ({ children, projectId }) => {
     }
   }, [projectId])
 
-  useEffect(() => {
-    if (!openedProject.loading && openedProject.data) {
-      if (openedProject.data.servers?.length === 0) {
-        navigate(`/projects/${openedProject.data.id}/servers/add/`)
-      }
-    }
-  }, [openedProject.loading])
-
-  if (openedProject.loading || !openedProject.data) {
+  if (openedProject.loading && openedProject.data === null) {
     return <Loader />
   }
 

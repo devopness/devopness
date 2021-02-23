@@ -68,7 +68,6 @@ export const useActions = () => {
     startPolling: () => dispatch(actionCreators.startPolling()),
     startPollingOpenedAction: (actionId) => dispatch(actionCreators.startPollingOpenedAction(actionId)),
     stopPollingOpenedAction: () => dispatch(actionCreators.stopPollingOpenedAction()),
-    resetOpenedAction: () => dispatch(actionCreators.resetOpenedAction()),
   }
 
   return {

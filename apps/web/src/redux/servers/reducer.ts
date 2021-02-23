@@ -50,7 +50,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          data: action.payload,
+          data: action.payload.data,
           loading: false
         }
       }
@@ -60,12 +60,13 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          error: action.payload,
+          error: action.payload.data,
           loading: false
         }
       }
 
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID:
+    case actionCreator.FETCH_LIST_ENVIRONMENT_SERVERS:
       return {
         ...state,
         servers: {
@@ -75,21 +76,23 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
       }
 
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_DONE:
+    case actionCreator.FETCH_LIST_ENVIRONMENT_SERVERS_DONE:
       return {
         ...state,
         servers: {
           ...state.servers,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         },
       }
 
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_ERROR:
+    case actionCreator.FETCH_LIST_ENVIRONMENT_SERVERS_ERROR:
       return {
         ...state,
         servers: {
           ...state.servers,
-          error: action.payload,
+          error: action.payload.data,
           loading: false,
         }
       }
@@ -97,35 +100,33 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
     case actionCreator.ADD_SERVER:
       return {
         ...state,
-        servers: {
-          ...state.servers,
+        openedServer: {
+          ...state.openedServer,
           loading: true,
         }
       }
 
     case actionCreator.ADD_SERVER_DONE:
       return {
-        servers: {
-          ...state.servers,
-          loading: false,
-          success: 'Server successfuly created'
-        },
+        ...state,
         openedServer: {
           ...state.openedServer,
-          data: action.payload,
+          actionId: action.payload.actionId,
+          data: action.payload.data,
+          success: 'Server successfuly created',
           loading: false,
         }
       }
 
     case actionCreator.ADD_SERVER_ERROR:
       const contentError = action.payload
-        ? { error: action.payload }
+        ? { error: action.payload.data }
         : {}
 
       return {
         ...state,
-        servers: {
-          ...state.servers,
+        openedServer: {
+          ...state.openedServer,
           ...contentError,
           loading: false
         }
@@ -145,7 +146,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          connect_command: action.payload?.connect_command,
+          connect_command: action.payload.data?.connect_command,
           loading: false,
         },
       }
@@ -155,7 +156,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          error: action.payload,
+          error: action.payload.data,
           loading: false,
         },
       }
@@ -184,7 +185,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          error: action.payload,
+          error: action.payload.data,
           loading: false,
         },
       }

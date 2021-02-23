@@ -3,13 +3,11 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useProjects } from '../../../app/redux/projects'
 import { useStaticData } from '../../../app/redux/static-data'
 import { useServers } from '../../../redux/servers'
 import { useEnvironments } from '../../../redux/environments'
 
 import InstructionStep from './InstructionStep'
-import EnvironmentStep from './EnvironmentStep'
 import CredentialStep from './CredentialStep'
 
 import { Container, Steppers } from '../../../components/Forms'
@@ -34,67 +32,56 @@ interface ServerFormProps {
   self_hosted: boolean;
 }
 
-const ServerForm = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface ServerProps {
+  projectId: number;
+  environmentId: number;
+}
+
+const ServerForm = ({ projectId, environmentId }: ServerProps) => {
   const [onboarding, setOnboarding] = useState<boolean>(false)
-  const [environmentList, setEnvironmentList] = useState<SdkModels.Environment[]>([])
   const [providerList, setProviderList] = useState<SdkModels.Provider[]>([])
 
-  const { openedProject, fetchProject } = useProjects()
   const {
-    fetchServersByProjectId,
-    servers,
     openedServer,
     addServerToProject,
-    resetServersData,
     resetServersError,
-    resetServersDone
   } = useServers()
-  const { fetchEnvironmentsByProjectId, environments } = useEnvironments()
   const { fetchServerOptions, staticData } = useStaticData()
+  const { openedEnvironment } = useEnvironments()
 
   const useFormMethods = useForm<ServerFormProps>({ mode: 'onBlur' })
 
-  useFormError(servers.error, useFormMethods.setError, resetServersError, false)
+  useFormError(openedServer.error, useFormMethods.setError, resetServersError, false)
 
   const onSubmit = (formData: ServerFormProps): void => {
-    const serverCreateData: SdkModels.ServerCreate = {
-      hostname: formData.hostname,
-      ip_address: formData.ip_address,
-      ssh_port: formData.ssh_port,
-      blueprint: {
-        services: [{ name: SdkModels.ServiceName.Supervisor }],
-        validate_web_public_access: formData.validate_web_public_access.value
-      },
-      environments: [{ id: formData.environment.value }],
-      provision_settings: {
-        self_hosted: formData.self_hosted = formData.provider.value === 'self-hosted'
+    if (openedEnvironment.data !== null) {
+      const serverCreateData: SdkModels.ServerCreate = {
+        hostname: formData.hostname,
+        ip_address: formData.ip_address,
+        ssh_port: formData.ssh_port,
+        blueprint: {
+          services: [{ name: SdkModels.ServiceName.Supervisor }],
+          validate_web_public_access: formData.validate_web_public_access.value
+        },
+        environments: [{ id: openedEnvironment.data.id }],
+        provision_settings: {
+          self_hosted: formData.provider.value === 'self-hosted'
+        }
       }
+
+      addServerToProject(serverCreateData)
     }
-
-    addServerToProject(serverCreateData)
-
-    setSubmitting(true)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/servers/`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/servers/`)
   }
 
-  const steppers = React.useMemo(() => [
+  const steppers = [
     {
       label: 'Instruction',
       component: <InstructionStep key='instruction_step' />,
       fieldsRequired: []
-    },
-    {
-      label: 'Environment',
-      component: <EnvironmentStep
-        key='environment_step'
-        onboarding={onboarding}
-        environments={environmentList}
-      />,
-      fieldsRequired: ['environment']
     },
     {
       label: 'Credential',
@@ -111,32 +98,28 @@ const ServerForm = () => {
         'validate_web_public_access'
       ]
     },
-  ], [
-    onboarding,
-    environmentList,
-    providerList
-  ])
+  ]
 
   useEffect(() => {
-    setSubmitting(false)
-
-    if (servers.success && openedServer.data?.id) {
-      fetchProject(openedProject.data?.id)
-      navigate(`/projects/${openedProject.data?.id}/servers/${openedServer.data?.id}/setup/`)
+    if (openedServer.success && openedServer.data !== null) {
+      navigate(`/projects/${projectId}/environments/${environmentId}/servers/${openedServer.data?.id}/setup/`)
     }
   }, [
-    servers.error,
-    servers.success
+    openedServer.error,
+    openedServer.success
   ])
 
   useEffect(() => {
-    if (Array.isArray(servers.data)) {
-      setOnboarding(servers.data.length === 0)
+    if (openedEnvironment.data !== null) {
+      const servers = openedEnvironment.data.servers
+      setOnboarding((onboarding: boolean) => {
+        if (Array.isArray(servers)) {
+          return (servers.length === 0)
+        }
+        return onboarding
+      })
     }
-    if (Array.isArray(environments.data)) {
-      setEnvironmentList(environments.data)
-    }
-  }, [servers.data, environments.data])
+  }, [openedEnvironment.data])
 
   useEffect(() => {
     if (staticData.servers.providers !== null) {
@@ -145,14 +128,7 @@ const ServerForm = () => {
   }, [staticData.servers.providers])
 
   useEffect(() => {
-    fetchServersByProjectId()
-    fetchEnvironmentsByProjectId()
     fetchServerOptions()
-
-    return () => {
-      resetServersData()
-      resetServersDone()
-    }
   }, [])
 
   return (
@@ -162,11 +138,11 @@ const ServerForm = () => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
-          submitting={submitting}
+          onCancel={onCancel}
+          submitting={openedServer.loading}
           disabledCancel={onboarding}
-          error={servers.error}
-          success={servers.success}
+          error={openedServer.error}
+          success={openedServer.success}
         />
       </FormProvider>
     </Container>

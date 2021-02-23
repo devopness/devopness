@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { Fragment, useEffect, useRef } from 'react'
 
 import connectionStepImage from 'assets/images/create_setupstep2.png'
 
@@ -23,7 +23,7 @@ import {
 interface ConnectionStepProps {
   useFormContext: any;
   connectCommand: string | null;
-  ip_address?: string;
+  ip_address: string;
 }
 
 const ConnectionStep = (props: ConnectionStepProps) => {
@@ -77,12 +77,13 @@ const ConnectionStep = (props: ConnectionStepProps) => {
         id='ip_address'
         key='ip_address'
         name='ip_address'
-        defaultValue={props?.ip_address}
+        defaultValue={props.ip_address}
+        disabled
         readOnly
       />
       {
-        props.connectCommand !== null
-          ? <React.Fragment>
+        (props.connectCommand !== null)
+          ? <Fragment>
             <ContentFlex>
               <Label value='Command to connect' />
               <CopyClipboard onClick={() => copyToClipboard(props.connectCommand)}>
@@ -90,19 +91,16 @@ const ConnectionStep = (props: ConnectionStepProps) => {
               </CopyClipboard>
             </ContentFlex>
             <TextArea
+              type='text'
               ref={commandRef}
               id='connect_command'
               key='connect_command'
-              type='text'
               name='connect_command'
               readOnly
-
-              className={''}
-              variant='outlined'
-              error={null}
+              disabled
               inputref={register()}
             />
-          </React.Fragment>
+          </Fragment>
           : <Loader variant='circle' text='Loading...' />
       }
     </>

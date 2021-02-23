@@ -216,13 +216,6 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
   const navigateBasePath = `/projects/${projectId}`
   let moduleOptions = [
     {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Server),
-      brokenSequence: false,
-      onClick: navigateTo(`${navigateBasePath}/servers/`),
-      active: (window.location.pathname.includes('servers/')),
-      activeColor: getColor('navigationActiveSection')
-    },
-    {
       ...getDropdownModuleOption(SdkModels.ResourceType.Application),
       brokenSequence: false,
       onClick: navigateTo(`${navigateBasePath}/applications/`),
@@ -262,6 +255,13 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
   if (environmentId) {
     const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
     moduleOptions = [
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
+        active: (window.location.pathname.includes('servers/')),
+        activeColor: getColor('navigationActiveSection')
+      },
       ...moduleOptions,
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
@@ -496,12 +496,13 @@ const useNavigationOptions = (): Route[] => {
               const {
                 Deployment,
                 SslCertificate,
-                NetworkRule
+                NetworkRule,
+                Server
               } = SdkModels.ResourceType
 
-              const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}/`
+              const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
-              const migratedToEnvironment = [NetworkRule].includes(action.resource.type)
+              const migratedToEnvironment = [NetworkRule, Server].includes(action.resource.type)
               const noMigratedToEnvironment = ![Deployment, SslCertificate].includes(action.resource.type)
 
               if (migratedToEnvironment) {
@@ -842,9 +843,12 @@ const useNavigationOptions = (): Route[] => {
   const navigationOptionsServers: Route[] = useMemo((): Route[] => {
     let optionsServers: Route[] = []
 
-    if (openedProject.data !== null) {
+    if (openedProject.data !== null && openedEnvironment.data !== null) {
       const project: SdkModels.Project = openedProject.data
-      const navigateBasePath = `/projects/${project.id}/servers`
+      const environment: SdkModels.Environment = openedEnvironment.data
+
+      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/servers`
+
       const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Server)
 
       const breadcrumbServers: CrumbProps[] = [
@@ -857,13 +861,22 @@ const useNavigationOptions = (): Route[] => {
           list: [],
         },
         {
+          label: `${environment.name}`,
+          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          list: [],
+          icon: {
+            name: 'cubes',
+            bgColor: getColor('environment')
+          }
+        },
+        {
           label: 'Servers',
           icon: {
             name: 'server',
             bgColor: getColor('server')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id),
+          list: navigationModuleOptions(project.id, environment.id),
         },
       ]
 
@@ -872,7 +885,7 @@ const useNavigationOptions = (): Route[] => {
         optionsServers = [
           ...optionsServers,
           {
-            regex: '/projects/[0-9]+/servers/[0-9]+[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
@@ -901,7 +914,7 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/servers/[0-9]+/setup[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
@@ -917,7 +930,7 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
@@ -946,7 +959,7 @@ const useNavigationOptions = (): Route[] => {
       optionsServers = [
         ...optionsServers,
         {
-          regex: '/projects/[0-9]+/servers[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbServers,
@@ -979,7 +992,7 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/servers/add[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/servers/add[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbServers,
@@ -1000,7 +1013,8 @@ const useNavigationOptions = (): Route[] => {
     return optionsServers
   }, [
     openedProject.data,
-    openedServer.data
+    openedServer.data,
+    openedEnvironment.data
   ])
 
   const navigationOptionsApplications: Route[] = useMemo((): Route[] => {
@@ -2219,7 +2233,7 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: `${environment.name}`,
-          onClick: navigateTo(`/projects/${project.id}environments/${environment.id}/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
           list: [],
           icon: {
             name: 'cubes',

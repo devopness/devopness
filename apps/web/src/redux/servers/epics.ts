@@ -14,10 +14,10 @@ import {
   mergeMap,
 } from 'rxjs/operators'
 
+import { CreateActionProps } from '../../helpers/redux'
 import { servers } from '../../services/devopness'
 
 import {
-  Actions,
   fetchServerByIdDone,
   fetchServerByIdError,
   fetchServersByProjectIdDone,
@@ -28,66 +28,79 @@ import {
   addServerToProjectError,
   updateServerDone,
   updateServerError,
-
+  fetchListEnvironmentServersDone,
+  fetchListEnvironmentServersError,
   // Types
   FETCH_SERVER_BY_ID,
   FETCH_SERVERS_BY_PROJECT_ID,
   FETCH_CONNECTION_COMMAND,
   ADD_SERVER,
   UPDATE_SERVER,
+  FETCH_LIST_ENVIRONMENT_SERVERS
 } from './constants'
 
-export const fetchServerById = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const fetchServerById = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(FETCH_SERVER_BY_ID),
   mergeMap(action =>
-    servers.fetchServerbyId(
-      action.payload,
+    servers.fetchServerById(
+      action.payload.params.serverId,
       fetchServerByIdDone,
       fetchServerByIdError
     )
   )
 )
 
-export const fetchServersByProjectId = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const fetchServersByProjectId = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(FETCH_SERVERS_BY_PROJECT_ID),
-  mergeMap(action =>
-    servers.fetchServersByProjectId(
-      action.payload,
+  mergeMap(action => {
+    return servers.fetchServersByProjectId(
+      action.payload.params.projectId,
       fetchServersByProjectIdDone,
       fetchServersByProjectIdError,
     )
-  )
+  })
 )
 
-export const fetchConnectionCommand = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const fetchListEnvironmentServers = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_LIST_ENVIRONMENT_SERVERS),
+  mergeMap(action => {
+    return servers.fetchListEnvironmentServers(
+      action.payload.params.environmentId,
+      fetchListEnvironmentServersDone,
+      fetchListEnvironmentServersError,
+    )
+  })
+)
+
+export const fetchConnectionCommand = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(FETCH_CONNECTION_COMMAND),
   debounceTime(300),
   mergeMap((action) =>
     servers.fetchServerPendingCommands(
-      action.payload,
+      action.payload.params.serverId,
       fetchConnectionCommandDone,
       fetchConnectionCommandError,
     )
   )
 )
 
-export const addServerToProject = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const addServerToProject = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(ADD_SERVER),
   mergeMap(action =>
     servers.addServerToProject(
-      action.payload.projectId,
-      action.payload.createServerData,
+      action.payload.params.projectId,
+      action.payload.params.createServerData,
       addServerToProjectDone,
       addServerToProjectError,
     )),
 )
 
-export const updateServer = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const updateServer = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(UPDATE_SERVER),
   mergeMap(action =>
     servers.updateServer(
-      action.payload.serverId,
-      action.payload.serverUpdate,
+      action.payload.params.serverId,
+      action.payload.params.serverUpdate,
       updateServerDone,
       updateServerError,
     )),
@@ -96,6 +109,7 @@ export const updateServer = (action$: ActionsObservable<Actions>) => action$.pip
 export default combineEpics(
   fetchServerById,
   fetchServersByProjectId,
+  fetchListEnvironmentServers,
   fetchConnectionCommand,
   addServerToProject,
   updateServer

@@ -29,14 +29,47 @@ export const useServers = () => {
   const projectId = getParameterWithRegex('/projects/[0-9]+')
 
   const actions = {
-    fetchServerById: (serverId: number) => dispatch(actionCreators.fetchServerById(serverId)),
-    fetchServersByProjectId: () => dispatch(actionCreators.fetchServersByProjectId(projectId)),
-    fetchConnectionCommand: (serverId: number) => dispatch(actionCreators.fetchConnectionCommand(serverId)),
+    fetchServerById: (serverId: number) => {
+      if (serverId) {
+        return dispatch(actionCreators.fetchServerById({
+          params: { serverId }
+        }))
+      }
+    },
+    fetchServersByProjectId: () => {
+      if (projectId) {
+        return dispatch(actionCreators.fetchServersByProjectId({
+          params: { projectId }
+        }))
+      }
+    },
+    fetchListEnvironmentServers: (environmentId: number) => {
+      if (environmentId) {
+        return dispatch(actionCreators.fetchListEnvironmentServers({
+          params: { environmentId }
+        }))
+      }
+    },
+    fetchConnectionCommand: (serverId: number) => {
+      if (serverId) {
+        return dispatch(actionCreators.fetchConnectionCommand({
+          params: { serverId }
+        }))
+      }
+    },
     addServerToProject: (createServerData: SdkModels.ServerCreate) => {
-      return dispatch(actionCreators.addServerToProject({ createServerData, projectId }))
+      if (createServerData && projectId) {
+        return dispatch(actionCreators.addServerToProject({
+          params: { createServerData, projectId }
+        }))
+      }
     },
     updateServer: (serverId: number, serverUpdate: SdkModels.ServerUpdate) => {
-      return dispatch(actionCreators.updateServer({ serverId, serverUpdate }))
+      if (serverId && serverUpdate) {
+        return dispatch(actionCreators.updateServer({
+          params: { serverId, serverUpdate }
+        }))
+      }
     },
     resetServersData: () => dispatch(actionCreators.resetServersData()),
     resetServersError: () => dispatch(actionCreators.resetServersError()),

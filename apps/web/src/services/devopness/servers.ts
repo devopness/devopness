@@ -2,24 +2,66 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  addServerToProject: (projectId: number, serverCreate: SdkModels.ServerCreate, ...others: Function[]) => handleApiResponse(
+  addServerToProject: (
+    projectId: number,
+    serverCreate: SdkModels.ServerCreate,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.projects.servers.addServerToProject(projectId, serverCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchServersByProjectId: (projectId: number, ...others: Function[]) => handleApiResponse(
+  fetchServersByProjectId: (
+    projectId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.projects.servers.listProjectServers(projectId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchServerPendingCommands: (serverId: number, ...others: Function[]) => handleApiResponse(
+  fetchListEnvironmentServers: (
+    environmentId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
+    () => devopnessApi.environments.servers.listEnvironmentServers(environmentId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  fetchServerPendingCommands: (
+    serverId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.servers.getServerCommands(serverId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchServerbyId: (serverId: number, ...others: Function[]) => handleApiResponse(
+  fetchServerById: (
+    serverId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.servers.getServer(serverId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  updateServer: (serverId: number, serverUpdate: SdkModels.ServerUpdate, ...others: Function[]) => handleApiResponse(
+  updateServer: (
+    serverId: number,
+    serverUpdate: SdkModels.ServerUpdate,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.servers.updateServer(serverId, serverUpdate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
 }

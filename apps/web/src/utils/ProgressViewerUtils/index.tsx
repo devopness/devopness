@@ -194,8 +194,7 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
   const {
     openedAction,
     startPollingOpenedAction,
-    stopPollingOpenedAction,
-    resetOpenedAction
+    stopPollingOpenedAction
   } = useActions()
 
   const {
@@ -445,7 +444,6 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
 
     return () => {
       stopPollingOpenedAction()
-      resetOpenedAction()
       resetOpenedActionStepLog()
     }
   }, [])

@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
+import PropTypes from 'prop-types'
 
 import Table from '../../../components/Table'
 import CellWrapper from '../../../components/Table/CellWrapper'
 import Button from '../../../components/Button'
 
-import { useProjects } from 'app/redux/projects'
-import { useServers } from '../../../redux/servers'
+import { useServers } from 'src/redux/servers'
 
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from '../../../helpers/assets'
@@ -14,33 +14,29 @@ import { ActionsContainer } from './styled'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
-const ServerSummary = () => {
-  const [loadData, setLoadData] = useState(true)
+const ServerSummary = ({ projectId, environmentId }) => {
   const [tableData, setTableData] = useState([])
 
-  const {
-    openedServer,
-    fetchServersByProjectId,
-    servers,
-    resetOpenedServerData,
-    resetServersData,
-  } = useServers()
-  const { openedProject } = useProjects()
+  const { servers } = useServers()
 
-  const detailNavigation = (id) => {
-    const server = tableData.find(server => (server.id === id))
-    if (['completed', 'failed'].includes(server?.status)) {
-      navigate(`/projects/${openedProject.data?.id}/servers/${id}/`)
-    } else {
-      navigate(`/projects/${openedProject.data?.id}/servers/${id}/setup/`)
+  const detailNavigation = (serverId) => {
+    const server = tableData.find(server => (server.id === serverId))
+
+    if (server) {
+      const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
+      if (['completed', 'failed'].includes(server.status)) {
+        navigate(`${pathToServerDetails}/`)
+      } else {
+        navigate(`${pathToServerDetails}/setup/`)
+      }
     }
   }
 
-  const handleTableData = () => {
-    const formatServersData = servers.data?.map(server => (
+  const handleMountTableData = (serverData) => {
+    const formatServersData = serverData.map(server => (
       {
         id: server.id,
-        name: server.hostname,
+        name: server.name,
         ip: server.ip_address,
         ssh: server.ssh_port,
         status: server.status,
@@ -58,7 +54,7 @@ const ServerSummary = () => {
         return (
           <CellWrapper
             iconBackgroundColor={getColor('server')}
-            icon={'server'}
+            icon='server'
             value={data.value}
           />
         )
@@ -73,48 +69,37 @@ const ServerSummary = () => {
         <ActionsContainer>
           <Button
             type='button'
-            typeSize={'medium'}
-            onClick={() => detailNavigation(data.row?.original?.id)}
+            typeSize='medium'
+            onClick={() => detailNavigation(data.row.original.id)}
           >
             Details
           </Button>
         </ActionsContainer>
       )
-    },
+    }
   ]
 
   useEffect(() => {
-    openedServer.data?.id && resetOpenedServerData()
-    return () => {
-      resetOpenedServerData()
-    }
-  }, [openedServer.data])
-
-  useEffect(() => {
-    if (!servers.loading) {
-      handleTableData()
-      setLoadData(false)
+    if (Array.isArray(servers.data)) {
+      handleMountTableData(servers.data)
     }
   }, [servers.loading])
-
-  useEffect(() => {
-    fetchServersByProjectId()
-    setLoadData(true)
-    return () => {
-      resetServersData()
-    }
-  }, [])
 
   return (
     <Table
       columns={columns}
       data={tableData}
       hoverColor={getColor('lightServer')}
+      loading={servers.loading}
       skeletonImage={EMPTY_SERVERS}
-      loading={loadData}
       buttonLoadingEffect
     />
   )
+}
+
+ServerSummary.propTypes = {
+  projectId: PropTypes.string,
+  environmentId: PropTypes.string,
 }
 
 export default ServerSummary

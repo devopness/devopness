@@ -4,6 +4,7 @@ import { navigate } from '@reach/router'
 import Loader from '../../app/components/core/Loader'
 
 import { useNetwork } from 'src/redux/network'
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface EnvironmentNetworkRulesWrapperProps {
   environmentId: string;
@@ -15,6 +16,7 @@ const EnvironmentNetworkRulesWrapper = ({ children, environmentId }: PropsWithCh
     fetchListEnvironmentNetworkRules,
     resetNetworkData
   } = useNetwork()
+  const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironmentNetworkRules() {
     if (!environmentId) {
@@ -25,7 +27,7 @@ const EnvironmentNetworkRulesWrapper = ({ children, environmentId }: PropsWithCh
     return function cleanupEnvironmentNetworkRules() {
       resetNetworkData()
     }
-  }, [environmentId])
+  }, [hookLocation, environmentId])
 
   if (network.data === null && network.loading) {
     return (<Loader />)
