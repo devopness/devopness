@@ -19,6 +19,8 @@ import EnvironmentNetworkRulesWrapper from '../../../router/wrappers/Environment
 import OpenedNetworkRuleWrapper from '../../../router/wrappers/OpenedNetworkRuleWrapper'
 import EnvironmentServersWrapper from '../../../router/wrappers/EnvironmentServersWrapper'
 import OpenedServerWrapper from '../../../router/wrappers/OpenedServerWrapper'
+import EnvironmentCronJobsWrapper from '../../../router/wrappers/EnvironmentCronJobsWrapper'
+import OpenedCronJobWrapper from '../../../router/wrappers/OpenedCronJobWrapper'
 
 // INFO Routes
 import NotFound from '../../../pages/404'
@@ -153,19 +155,20 @@ const Router = () => {
                   </EnvironmentServersWrapper>
                 </BaseWrapper>
 
+                <BaseWrapper path='cronjobs'>
+                  <NotFound default subject='cronjob' />
+
+                  <CronJobs.New path='add' />
+
+                  <OpenedCronJobWrapper path=':cronjobId'>
+                    <CronJobs.Details path='/' />
+                    <CronJobs.Edit path='edit' />
+                  </OpenedCronJobWrapper>
+                  <EnvironmentCronJobsWrapper path='/'>
+                    <CronJobs.Summary path='/' />
+                  </EnvironmentCronJobsWrapper>
+                </BaseWrapper>
               </OpenedEnvironmentWrapper>
-            </BaseWrapper>
-
-            <BaseWrapper path='cronjobs'>
-              <NotFound default subject='cronjob' />
-
-              <CronJobs.Summary path='/' />
-              <CronJobs.New path='add' />
-
-              <BaseWrapper path=':cronJobId'>
-                <CronJobs.Details path='/' />
-                <CronJobs.Edit path='edit' />
-              </BaseWrapper>
             </BaseWrapper>
 
             <BaseWrapper path='daemons'>

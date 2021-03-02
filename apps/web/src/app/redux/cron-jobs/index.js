@@ -29,11 +29,22 @@ export const useCronJobs = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    addCronJobs: data => dispatch(actionCreators.addCronJobs({ data, projectId })),
-    updateCronJob: data => dispatch(actionCreators.updateCronJob({ data })),
-    fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({ projectId })),
-    fetchCronJobsById: cronJobId => dispatch(actionCreators.fetchCronJobsById({ cronJobId })),
-    deleteCronJobs: keyId => dispatch(actionCreators.deleteCronJobs({ keyId, projectId })),
+    addCronJobs: (data) => dispatch(actionCreators.addCronJobs({
+      params: { data, projectId }
+    })),
+    updateCronJob: data => dispatch(actionCreators.updateCronJob({ params: { data } })),
+    fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({
+      params: { projectId }
+    })),
+    fetchListEnvironmentCronJobs: environmentId => dispatch(actionCreators.fetchListEnvironmentCronJobs({
+      params: { environmentId }
+    })),
+    fetchCronJobsById: cronJobId => dispatch(actionCreators.fetchCronJobsById({
+      params: { cronJobId }
+    })),
+    deleteCronJobs: keyId => dispatch(actionCreators.deleteCronJobs({
+      params: { keyId, projectId }
+    })),
     resetCronJobData: () => dispatch(actionCreators.resetCronJobData()),
     resetCronJobsError: () => dispatch(actionCreators.resetCronJobsError()),
     resetCronJobsSuccess: () => dispatch(actionCreators.resetCronJobsSuccess()),

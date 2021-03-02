@@ -11,12 +11,12 @@ import {
   Label
 } from '../../../components/Forms'
 
-type SelectOption = {
+interface SelectOption {
   label: string;
   value: any;
 }
 
-type BuildingStepProps = {
+interface BuildingStepProps {
   useFormContext: any;
   userOptions: SelectOption[];
 }

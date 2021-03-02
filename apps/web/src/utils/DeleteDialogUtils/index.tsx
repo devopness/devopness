@@ -73,7 +73,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     resetDaemonsData,
   } = useDaemons()
   const {
-    fetchNetworkRulesByProjectId,
     deleteNetworkRule,
     network,
     openedNetworkRule,
@@ -95,7 +94,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const {
     deleteSSL,
     ssl,
-    openedSSL,
     resetSSLData
   } = useSSL()
   const {
@@ -201,7 +199,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         if (cronJobs.success) {
           resetCronJobData()
           fetchCronJobsByProjectId()
-          navigate(`/projects/${openedProject.data?.id}/cronjobs/`)
+          navigate(`/actions/${cronJobs.actionId}/`)
         }
         break
       case 'sshkeys':

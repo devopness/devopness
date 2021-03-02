@@ -22,6 +22,7 @@ export const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID:
+    case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS:
       return {
         ...state,
         cronJobs: {
@@ -31,16 +32,18 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_DONE:
+    case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS_DONE:
       return {
         ...state,
         cronJobs: {
           ...state.cronJobs,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
 
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR:
+    case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS_ERROR:
       return {
         ...state,
         cronJobs: {
@@ -64,7 +67,7 @@ export default (state = initialState, action) => {
         ...state,
         openedCronJob: {
           ...state.openedCronJob,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -93,7 +96,8 @@ export default (state = initialState, action) => {
         ...state,
         cronJobs: {
           ...state.cronJobs,
-          success: 'Adding new cron job, please wait',
+          actionId: action.payload.actionId,
+          success: 'Adding new cron job, please wait.',
           loading: false,
         }
       }
@@ -123,7 +127,8 @@ export default (state = initialState, action) => {
         ...state,
         openedCronJob: {
           ...state.openedCronJob,
-          success: 'CronJob was successfully update!',
+          actionId: action.payload.actionId,
+          success: 'Updating cron job, please wait.',
           loading: false
         }
       }
@@ -152,9 +157,8 @@ export default (state = initialState, action) => {
         ...state,
         cronJobs: {
           ...state.cronJobs,
-          data: state.cronJobs.data
-            ?.filter(cronJob => cronJob.id !== parseInt(action.payload)),
-          success: 'Cron successfully deleted',
+          actionId: action.payload.actionId,
+          success: 'Removing cron job, wait.',
           loading: false,
         }
       }

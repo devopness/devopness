@@ -1,19 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useCronJobs } from '../../../app/redux/cron-jobs'
-import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
+import { useCronJobs } from 'src/app/redux/cron-jobs'
+import ViewDetails, { Details, DetailsItemTypes } from 'src/components/ViewDetails'
 
 const CronJobDetails = () => {
   const [cronJobDetail, setCronJobDetail] = useState<Details[]>([])
-  const { cronJobId } = useParams()
 
-  const {
-    openedCronJob,
-    fetchCronJobsById,
-    resetOpenedCronJobData
-  } = useCronJobs()
+  const { openedCronJob } = useCronJobs()
 
   const formatDetailsToComponent = (cronJob: SdkModels.CronJob) => {
     const detailsToComponent: Details[] = [
@@ -43,17 +37,7 @@ const CronJobDetails = () => {
   }
 
   useEffect(() => {
-    if (openedCronJob.data) {
-      formatDetailsToComponent(openedCronJob.data)
-    }
-  }, [openedCronJob.data])
-
-  useEffect(() => {
-    fetchCronJobsById(cronJobId)
-
-    return () => {
-      resetOpenedCronJobData()
-    }
+    formatDetailsToComponent(openedCronJob.data)
   }, [])
 
   return (<ViewDetails data={cronJobDetail} />)

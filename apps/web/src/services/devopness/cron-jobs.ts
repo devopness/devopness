@@ -2,24 +2,40 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  fetchCronJobsByProjectId: (projectId: number, ...others: Function[]) => handleApiResponse(
+  fetchCronJobsByProjectId: (projectId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.projects.cronjobs.listProjectCronJobs(projectId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchCronJobsById: (cronJobId: number, ...others: Function[]) => handleApiResponse(
+  fetchListEnvironmentCronJobs: (environmentId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
+    () => devopnessApi.environments.cronjobs.listEnvironmentCronJobs(environmentId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  fetchCronJobsById: (cronJobId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.cronjobs.getCronJob(cronJobId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  addCronJobs: (projectId: number, cronJobCreate: SdkModels.CronJobCreate, ...others: Function[]) => handleApiResponse(
+  addCronJobs: (projectId: number, cronJobCreate: SdkModels.CronJobCreate, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.projects.cronjobs.addCronJobToProject(projectId, cronJobCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  updateCronJob: (cronJobId: number, cronJobUpdate: SdkModels.CronJobUpdate, ...others: Function[]) => handleApiResponse(
+  updateCronJob: (cronJobId: number, cronJobUpdate: SdkModels.CronJobUpdate, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.cronjobs.updateCronJob(cronJobId, cronJobUpdate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  deleteCronJobs: (cronJobId: number, ...others: Function[]) => handleApiResponse(
+  deleteCronJobs: (cronJobId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.cronjobs.deleteCronJob(cronJobId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
 }

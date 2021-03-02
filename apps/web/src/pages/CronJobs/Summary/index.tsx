@@ -3,16 +3,15 @@ import { navigate } from '@reach/router'
 import { Column, Cell, RowOriginalProps } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import Button, { ButtonType } from '../../../components/Button'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Table from '../../../components/Table'
-import Tooltip from '../../../components/Tooltip'
+import Button, { ButtonType } from 'src/components/Button'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
 
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
 
-import { useCronJobs } from '../../../app/redux/cron-jobs'
-
-import { getColor } from '../../../helpers/theme'
+import { useCronJobs } from 'src/app/redux/cron-jobs'
 
 import { ActionsContainer, ButtonLink } from './styled'
 
@@ -22,14 +21,15 @@ interface CronJobData extends SdkModels.CronJob {
   actions?: any;
 }
 
-const CronJobs = () => {
+interface CronJobProps {
+  projectId: number;
+  environmentId: number;
+}
+
+const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   const [tableData, setTableData] = useState<CronJobData[]>([])
 
-  const {
-    cronJobs,
-    fetchCronJobsByProjectId,
-    resetCronJobData
-  } = useCronJobs()
+  const { cronJobs } = useCronJobs()
 
   const columns: Column<CronJobData>[] = [
     {
@@ -76,20 +76,23 @@ const CronJobs = () => {
       accessor: 'application',
       Header: 'Required By',
       Cell: (data: Cell<CronJobData>) => {
-        const values: RowOriginalProps<CronJobData> = data.row.original
+        const { application }: RowOriginalProps<CronJobData> = data.row.original
 
-        return (<CellWrapper
-          iconBackgroundColor={getColor('applications')}
-          icon='devices'
-          value={
-            <Tooltip title={`${values?.application?.name}`} enableOnlyWithEllipsisPoints>
-              <ButtonLink
-                onClick={() => navigate(`../applications/${values.application?.id}/`)}>
-                {values.application?.name}
-              </ButtonLink>
-            </Tooltip>
-          }
-        />)
+        if (application) {
+          return (<CellWrapper
+            iconBackgroundColor={getColor('applications')}
+            icon='devices'
+            value={
+              <Tooltip title={`${application.name}`} enableOnlyWithEllipsisPoints>
+                <ButtonLink
+                  onClick={() => navigate(`../applications/${application.id}/`)}>
+                  {application.name}
+                </ButtonLink>
+              </Tooltip>
+            }
+          />)
+        }
+        return '—'
       }
     },
     {
@@ -101,7 +104,9 @@ const CronJobs = () => {
             type='button'
             typeSize={'medium'}
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${data.row.original.id}/`)}
+            onClick={() => {
+              navigate(`/projects/${projectId}/environments/${environmentId}/cronjobs/${data.row.original.id}/`)
+            }}
           >
             Details
           </Button>
@@ -111,16 +116,7 @@ const CronJobs = () => {
   ]
 
   useEffect(() => {
-    if (cronJobs.data) {
-      setTableData(cronJobs.data)
-    }
-  }, [cronJobs.data])
-
-  useEffect(() => {
-    fetchCronJobsByProjectId()
-    return () => {
-      resetCronJobData()
-    }
+    setTableData(cronJobs.data)
   }, [])
 
   return (

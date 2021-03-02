@@ -237,13 +237,6 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
       activeColor: getColor('navigationActiveSection'),
     },
     {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-      brokenSequence: false,
-      onClick: navigateTo(`${navigateBasePath}/cronjobs/`),
-      active: (window.location.pathname.includes('cronjobs/')),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
       ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
       brokenSequence: false,
       onClick: navigateTo(`${navigateBasePath}/daemons/`),
@@ -255,6 +248,7 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
   if (environmentId) {
     const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
     moduleOptions = [
+      ...moduleOptions,
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.Server),
         brokenSequence: false,
@@ -262,7 +256,13 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
         active: (window.location.pathname.includes('servers/')),
         activeColor: getColor('navigationActiveSection')
       },
-      ...moduleOptions,
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
+        active: (window.location.pathname.includes('cronjobs/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
         brokenSequence: false,
@@ -497,12 +497,13 @@ const useNavigationOptions = (): Route[] => {
                 Deployment,
                 SslCertificate,
                 NetworkRule,
-                Server
+                Server,
+                Cronjob
               } = SdkModels.ResourceType
 
               const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
-              const migratedToEnvironment = [NetworkRule, Server].includes(action.resource.type)
+              const migratedToEnvironment = [NetworkRule, Server, Cronjob].includes(action.resource.type)
               const noMigratedToEnvironment = ![Deployment, SslCertificate].includes(action.resource.type)
 
               if (migratedToEnvironment) {
@@ -514,8 +515,8 @@ const useNavigationOptions = (): Route[] => {
           }
 
           const navigationBreadCrumbToModule = () => {
-            const { NetworkRule } = SdkModels.ResourceType
-            if ([NetworkRule].includes(action.resource.type)) {
+            const { NetworkRule, Server, Cronjob } = SdkModels.ResourceType
+            if ([NetworkRule, Server, Cronjob].includes(action.resource.type)) {
               navigate(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`)
             } else {
               navigate(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
@@ -1874,9 +1875,11 @@ const useNavigationOptions = (): Route[] => {
   const navigationOptionsCronJobs: Route[] = useMemo((): Route[] => {
     let optionsCronJobs: Route[] = []
 
-    if (openedProject.data !== null) {
+    if (openedProject.data !== null && openedEnvironment.data !== null) {
       const project: SdkModels.Project = openedProject.data
-      const navigateBasePath = `/projects/${project.id}/cronjobs`
+      const environment: SdkModels.Environment = openedEnvironment.data
+
+      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/cronjobs`
       const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Cronjob)
 
       const breadcrumbCronJob: CrumbProps[] = [
@@ -1889,13 +1892,22 @@ const useNavigationOptions = (): Route[] => {
           list: [],
         },
         {
+          label: `${environment.name}`,
+          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          list: [],
+          icon: {
+            name: 'cubes',
+            bgColor: getColor('environment')
+          }
+        },
+        {
           label: 'Cron jobs',
           icon: {
             name: 'alarmOn',
             bgColor: getColor('cronJob')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id),
+          list: navigationModuleOptions(project.id, environment.id),
         },
       ]
 
@@ -1904,7 +1916,7 @@ const useNavigationOptions = (): Route[] => {
         optionsCronJobs = [
           ...optionsCronJobs,
           {
-            regex: '/projects/[0-9]+/cronjobs/[0-9]+[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbCronJob,
@@ -1955,7 +1967,7 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbCronJob,
@@ -1985,7 +1997,7 @@ const useNavigationOptions = (): Route[] => {
       optionsCronJobs = [
         ...optionsCronJobs,
         {
-          regex: '/projects/[0-9]+/cronjobs[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbCronJob,
@@ -2018,7 +2030,7 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/cronjobs/add[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/add[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbCronJob,
@@ -2038,7 +2050,8 @@ const useNavigationOptions = (): Route[] => {
     return optionsCronJobs
   }, [
     openedProject.data,
-    openedCronJob.data
+    openedEnvironment.data,
+    openedCronJob.data,
   ])
 
   const navigationOptionsDaemons: Route[] = useMemo((): Route[] => {

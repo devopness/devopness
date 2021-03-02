@@ -7,22 +7,19 @@ import {
   useFormContext
 } from 'react-hook-form'
 
-import { getImageAssetURLFor } from '../../../helpers/assets'
-
-import { useCronJobs } from '../../../app/redux/cron-jobs'
-import { useProjects } from '../../../app/redux/projects'
+import { useCronJobs } from 'src/app/redux/cron-jobs'
+import { useProjects } from 'src/app/redux/projects'
+import { useEnvironments } from 'src/redux/environments'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import BuildingStep from './BuildingStep'
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
-
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 export interface SelectOption {
   label: string;
-  value: any;
+  value: string;
 }
 
 export interface CronJobsFormProps {
@@ -32,28 +29,33 @@ export interface CronJobsFormProps {
   run_as_user: SelectOption;
   environment: {
     label: number;
-    value: any;
+    value: number;
     servers: Array<number>;
   };
 }
+interface CronJobProps {
+  projectId: string;
+  environmentId: string;
+}
 
-const CronJobsForm = () => {
+const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
 
   const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
+  const { openedEnvironment } = useEnvironments()
   const {
+    cronJobs,
     addCronJobs,
     resetCronJobsError,
-    cronJobs
   } = useCronJobs()
 
   const { error, success } = cronJobs
 
   const onSubmit = (cronjob: CronJobsFormProps) => {
     const cronJobCreate: SdkModels.CronJobCreate = {
-      project_id: openedProject.data?.id,
+      project_id: Number(projectId),
       name: cronjob.name,
       command: cronjob.command,
       pattern: cronjob.pattern.value,
@@ -68,15 +70,15 @@ const CronJobsForm = () => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/cronjobs/`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/cronjobs/`)
   }
 
   const handleSetProjectUserOptions = () => {
     const openedProjectUsers = openedProject.data?.os_users
 
-    const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
-      label: props.name,
-      value: props.name,
+    const projectUserOptions = openedProjectUsers.map((projectUser: Record<string, any>) => ({
+      label: projectUser.name,
+      value: projectUser.name,
     }))
 
     setUserOptions(projectUserOptions)
@@ -90,7 +92,7 @@ const CronJobsForm = () => {
 
   useEffect(() => {
     if (success) {
-      navigate(`/projects/${openedProject.data?.id}/cronjobs/`)
+      navigate(`/actions/${cronJobs.actionId}/`)
     }
     return function clearErrors() {
       (error !== null) && resetCronJobsError()
@@ -104,15 +106,18 @@ const CronJobsForm = () => {
         useFormContext={useFormContext}
         userOptions={userOptions}
       />,
-      validateFields: ['name', 'command', 'pattern', 'run_as_user']
+      validateFields: [
+        'name',
+        'command',
+        'pattern',
+        'run_as_user'
+      ]
     },
     {
-      label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='Choose the servers you want to run this Cron Job'
-        headerSubTitle='Select at least one server of your environments for the sync of that cron.'
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={cronJobs.loading}
+      label: 'Servers',
+      component: <EnvironmentServerStepUtils
+        moduleName='Cron Jobs'
+        openedEnvironment={openedEnvironment.data}
       />,
       validateFields: ['environment']
     }

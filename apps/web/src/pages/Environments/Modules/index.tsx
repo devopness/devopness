@@ -110,8 +110,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('cronJob'),
       backgroundColor: getColor('lightCronJob'),
       label: 'Cron Jobs',
-      pathRight: `${navigationBase.project}cronjobs/`,
-      pathLeft: `${navigationBase.project}cronjobs/add/`,
+      pathRight: `${navigationBase.projectEnvironment}cronjobs/`,
+      pathLeft: `${navigationBase.projectEnvironment}cronjobs/add/`,
       indicator: moduleData.cron_jobs
     },
     {

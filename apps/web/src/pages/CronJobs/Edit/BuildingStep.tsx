@@ -6,12 +6,12 @@ import { useCronJobs } from '../../../app/redux/cron-jobs'
 import { useStaticData } from '../../../app/redux/static-data'
 import { Text, Label, Input, Select } from '../../../components/Forms'
 
-export type SelectOption = {
+export interface SelectOption {
   label: string;
   value: any;
 }
 
-type BuildingStepProps = {
+interface BuildingStepProps {
   useFormContext: any;
   userOptions: SelectOption[];
 }

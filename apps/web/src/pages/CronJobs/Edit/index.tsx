@@ -1,19 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
-import { useProjects } from '../../../app/redux/projects'
-import { useCronJobs } from '../../../app/redux/cron-jobs'
+import { useProjects } from 'src/app/redux/projects'
+import { useCronJobs } from 'src/app/redux/cron-jobs'
+import { useEnvironments } from 'src/redux/environments'
 
-import { Container, Steppers } from '../../../components/Forms'
-import { StepperDataProps } from '../../../components/Forms/Steppers'
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+import { Container, Steppers } from 'src/components/Forms'
+import { StepperDataProps } from 'src/components/Forms/Steppers'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import BuildingStep, { SelectOption } from './BuildingStep'
-
-import { getImageAssetURLFor } from '../../../helpers/assets'
-
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface EditCronJobFormProps {
   name: string;
@@ -27,100 +24,65 @@ interface EditCronJobFormProps {
   }
 }
 
-const EditCronJob = (): JSX.Element => {
+interface EditCronJobProps {
+  projectId: number;
+  environmentId: number;
+  cronjobId: number;
+}
+
+const EditCronJob = ({ projectId, environmentId, cronjobId }: EditCronJobProps) => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
-  const [submitting, setSubmitting] = useState<boolean>(false)
+  const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
 
-  const useFormMethods = useForm<EditCronJobFormProps>({ mode: 'onBlur' })
-  const { setValue, setError } = useFormMethods
-
-  const { cronJobId } = useParams()
   const { openedProject } = useProjects()
+  const { openedEnvironment } = useEnvironments()
   const {
     openedCronJob,
     updateCronJob,
-    fetchCronJobsById,
-    resetOpenedCronJobData,
-    resetCronJobsError
   } = useCronJobs()
+
+  const useFormMethods = useForm<EditCronJobFormProps>({ mode: 'onBlur' })
+
   const { error, success } = openedCronJob
 
-  const handleSubmit = (cronJob: EditCronJobFormProps) => {
-    const openedCronJobData: SdkModels.CronJob | null = openedCronJob.data
-
-    if (openedCronJobData !== null) {
-      const updateCronJobData: SdkModels.CronJobUpdate = {
-        id: openedCronJobData.id,
-        name: cronJob.name,
-        command: cronJob.command,
-        pattern: cronJob.pattern.value,
-        run_as_user: cronJob.run_as_user.value,
-        environments: [{
-          id: cronJob.environment.value,
-          servers: cronJob.environment.servers
-        }]
-      }
-
-      updateCronJob(updateCronJobData)
-      setSubmitting(true)
+  const onSubmit = (cronJob: EditCronJobFormProps) => {
+    const updateCronJobData: SdkModels.CronJobUpdate = {
+      id: cronjobId,
+      name: cronJob.name,
+      command: cronJob.command,
+      pattern: cronJob.pattern.value,
+      run_as_user: cronJob.run_as_user.value,
+      environments: [{
+        id: cronJob.environment.value,
+        servers: cronJob.environment.servers
+      }]
     }
+
+    updateCronJob(updateCronJobData)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject?.data?.id}/cronjobs/${openedCronJob?.data?.id}/`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/cronjobs/${cronjobId}/`)
   }
 
-  const handleSetProjectUserOptions = () => {
+  const handleProjectUserOptions = () => {
     const openedProjectUsers = openedProject?.data?.os_users
-    const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
-      label: props.name,
-      value: props.name
+    const projectUserOptions = openedProjectUsers.map((projectUser: Record<string, any>) => ({
+      label: projectUser.name,
+      value: projectUser.name
     }))
 
     setUserOptions(projectUserOptions)
   }
 
-  const handleSetEnvironmentDefaultValues = () => {
-    const { environments } = openedCronJob.data
+  const handleSelectedServers = (cronjob: SdkModels.CronJob) => {
+    const cronjobServers = cronjob.servers
 
-    if (environments.length > 0) {
-      const environment = environments[0]
-      setValue('environment', {
-        label: environment.name,
-        value: environment.id,
-        servers: openedCronJob?.data?.servers?.map((server: SdkModels.Server) => (server.id))
-      })
+    if (Array.isArray(cronjobServers) && cronjobServers.length > 0) {
+      const listIndexServers = cronjobServers.map((server: SdkModels.Server) => (server.id))
+      setListSelectedServers(listIndexServers)
     }
   }
-
-  useEffect(() => {
-    if (openedProject.data) {
-      handleSetProjectUserOptions()
-    }
-  }, [openedProject.data])
-
-  useEffect(() => {
-    if (openedCronJob.data) {
-      handleSetEnvironmentDefaultValues()
-    }
-  }, [openedCronJob.data])
-
-  useEffect(() => {
-    if (success && openedCronJob.data !== null) {
-      navigate(`/projects/${openedProject?.data?.id}/cronjobs/${openedCronJob.data.id}/`)
-    }
-    setSubmitting(false)
-    return function clearError() {
-      resetCronJobsError()
-    }
-  }, [error, success])
-
-  useEffect(() => {
-    fetchCronJobsById(cronJobId)
-    return () => {
-      resetOpenedCronJobData()
-    }
-  }, [])
 
   const steppers: StepperDataProps<EditCronJobFormProps>[] = [
     {
@@ -133,16 +95,30 @@ const EditCronJob = (): JSX.Element => {
     },
     {
       label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='Choose the servers you want to run this Cron Job'
-        headerSubTitle='Select at least one server of your environments for the sync of that cron.'
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={submitting}
-        disableSelect
+      component: <EnvironmentServerStepUtils
+        moduleName='Cron Jobs'
+        openedEnvironment={openedEnvironment.data}
+        listSelectedServers={listSelectedServers}
       />,
       validateFields: ['environment']
     }
   ]
+
+  useEffect(() => {
+    if (openedProject.data) {
+      handleProjectUserOptions()
+    }
+  }, [openedProject.data])
+
+  useEffect(() => {
+    if (success) {
+      navigate(`/actions/${openedCronJob.actionId}/`)
+    }
+  }, [error, success])
+
+  useEffect(() => {
+    handleSelectedServers(openedCronJob.data)
+  }, [])
 
   const externalStepValidation = (stepNumber: number) => {
     const formValues: EditCronJobFormProps = useFormMethods.getValues()
@@ -150,12 +126,12 @@ const EditCronJob = (): JSX.Element => {
     switch (stepNumber) {
       case 1:
         if (formValues.environment.servers.length === 0) {
-          setError('environment', {
+          useFormMethods.setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'
           })
 
-          setError('servers', {
+          useFormMethods.setError('servers', {
             type: 'manual',
             message: 'You need to select a server!'
           })
@@ -173,11 +149,11 @@ const EditCronJob = (): JSX.Element => {
         <Steppers<EditCronJobFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
-          onSubmit={handleSubmit}
+          onSubmit={onSubmit}
           onCancel={onCancel}
+          submitting={openedCronJob.loading}
           error={error}
           success={success}
-          submitting={openedCronJob.loading}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
