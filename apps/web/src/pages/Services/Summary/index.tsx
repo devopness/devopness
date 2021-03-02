@@ -12,35 +12,25 @@ import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
-import { useNotifications } from '../../../hooks/notification'
 import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer } from './styled'
 
 const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
-interface LoadingButton {
-  type: string;
-  id: number;
-}
 
 interface ServiceData extends SdkModels.Service {
   actions?: any;
 }
 
-const Services = () => {
-  const [loadData, setLoadData] = useState<boolean>(true)
+interface ServiceProps {
+  projectId: number;
+  environmentId: number;
+}
+
+const Services = ({ projectId, environmentId }: ServiceProps) => {
   const [tableData, setTableData] = useState<ServiceData[]>([])
-  const [loadingButton, setLoadingButton] = useState<LoadingButton | null>(null)
 
-  const { notifyWarning } = useNotifications()
-
-  const {
-    services,
-    actions,
-    fetchServicesByProjectId,
-    resetServicesData,
-    resetServiceActions,
-  } = useServices()
+  const { services } = useServices()
 
   const columns: Column<ServiceData>[] = [
     {
@@ -48,7 +38,7 @@ const Services = () => {
       Header: 'Service',
       Cell: (data: Cell<ServiceData>) => (
         <CellWrapper
-          icon={'fillGearFill'}
+          icon='fillGearFill'
           value={
             <Tooltip title={data.row.original.name} enableOnlyWithEllipsisPoints>
               {data.row.original.name}
@@ -72,8 +62,9 @@ const Services = () => {
             type='button'
             typeSize='medium'
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${data.row.original.id}/`)}
-            disabled={(loadingButton !== null)}
+            onClick={() => {
+              navigate(`/projects/${projectId}/environments/${environmentId}/services/${data.row.original.id}/`)
+            }}
           >
             Details
           </Button>
@@ -83,32 +74,7 @@ const Services = () => {
   ]
 
   useEffect(() => {
-    if (actions.error) {
-      notifyWarning(actions.error?.message)
-    } else if (actions?.success) {
-      loadingButton && navigate(`${loadingButton.id}/actions/`)
-    }
-    setLoadingButton(null)
-    resetServiceActions()
-  }, [
-    actions.error,
-    actions.success
-  ])
-
-  useEffect(() => {
-    if (services.data) {
-      setTableData(services.data)
-      setLoadData(false)
-    }
-  }, [services.data])
-
-  useEffect(() => {
-    fetchServicesByProjectId()
-    setLoadData(true)
-
-    return () => {
-      resetServicesData()
-    }
+    services.data && setTableData(services.data)
   }, [])
 
   return (
@@ -116,7 +82,7 @@ const Services = () => {
       columns={columns}
       data={tableData}
       hoverColor={getColor('lightService')}
-      loading={loadData}
+      loading={services.loading}
       skeletonImage={EMPTY_SERVICES}
       buttonLoadingEffect
     />

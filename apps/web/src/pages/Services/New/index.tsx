@@ -1,22 +1,18 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
-import { useForm, FormProvider, useFormContext } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import { useServices } from 'src/redux/services'
+import { useEnvironments } from 'src/redux/environments'
 
-import { useServices } from '../../../redux/services'
-import { useProjects } from '../../../app/redux/projects'
+import { useNotifications } from 'src/hooks/notification'
 
-import { useNotifications } from '../../../hooks/notification'
-
-import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
 import BuildingStep from './BuildingStep'
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
-
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface ServiceFormProps {
   type: {
@@ -33,26 +29,25 @@ interface ServiceFormProps {
   };
 }
 
-const ServiceForm = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface ServiceProps {
+  projectId: number;
+  environmentId: number;
+}
 
-  const { openedProject } = useProjects()
-  const {
-    services,
-    addServiceToProject,
-    resetServicesData,
-  } = useServices()
+const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
+  const { services, addServiceToProject } = useServices()
+  const { openedEnvironment } = useEnvironments()
 
   const { notifySuccess } = useNotifications()
 
   const useFormMethods = useForm<ServiceFormProps>({ mode: 'onBlur' })
 
   const externalStepValidation = (stepNumber: number): boolean => {
-    const formValues: Record<string, any> = useFormMethods.getValues()
+    const formValues: ServiceFormProps = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:
-        if (formValues?.environment?.servers.length === 0) {
+        if (formValues.environment.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'
@@ -83,42 +78,36 @@ const ServiceForm = () => {
     }
 
     addServiceToProject(serviceCreate)
-    setSubmitting(true)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/services/`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/services/`)
   }
-
-  useEffect(() => {
-    setSubmitting(false)
-
-    if (services.success) {
-      notifySuccess(services.success)
-      navigate(`/projects/${openedProject.data?.id}/services/`)
-    }
-    return () => {
-      resetServicesData()
-    }
-  }, [services.error, services.success])
 
   const steppers: StepperDataProps<ServiceFormProps>[] = [
     {
       label: 'Building',
-      component: <BuildingStep useFormContext={useFormContext} />,
+      component: <BuildingStep />,
       validateFields: ['type', 'version']
     },
     {
       label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='In which environment will the service run?'
-        headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={submitting}
+      component: <EnvironmentServerStepUtils
+        moduleName='Services'
+        openedEnvironment={openedEnvironment.data}
       />,
       validateFields: ['environment']
     }
   ]
+
+  useEffect(() => {
+    if (services.success) {
+      notifySuccess(services.success)
+      if (services.actionId) {
+        navigate(`/actions/${services.actionId}/`)
+      }
+    }
+  }, [services.success])
 
   return (
     <Container noTopMargin>
@@ -127,10 +116,10 @@ const ServiceForm = () => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
-          submitting={submitting}
-          error={services?.error}
-          success={services?.success}
+          onCancel={onCancel}
+          submitting={services.loading}
+          error={services.error}
+          success={services.success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
@@ -138,4 +127,4 @@ const ServiceForm = () => {
   )
 }
 
-export default React.memo(ServiceForm)
+export default ServiceForm

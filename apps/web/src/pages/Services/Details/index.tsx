@@ -1,28 +1,30 @@
 import React, { useEffect, useState } from 'react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useServices } from '../../../redux/services'
-import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
 import { useNotifications } from '../../../hooks/notification'
+import { useServices } from '../../../redux/services'
+
+import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
 
 const ServiceDetails = () => {
   const [serviceDetail, setServiceDetail] = useState<Details[]>([])
-  const [actionRedirect, setActionRedirect] = useState<boolean>(false)
-  const { serviceId } = useParams()
 
-  const { notifyWarning, notifySuccess } = useNotifications()
+  const { notifySuccess, notifyWarning } = useNotifications()
 
   const {
     openedService,
-    services,
     actions,
-    fetchServiceById,
-    resetServiceData,
     resetServiceActions
   } = useServices()
 
   const formatDetailsToComponent = (service: SdkModels.Service) => {
+    let createdByUsername: string | undefined
+
+    if (service.created_by_user) {
+      createdByUsername = service.created_by_user.name
+    }
+
     const detailsToComponent: Details[] = [
       {
         category: 'Service',
@@ -38,7 +40,7 @@ const ServiceDetails = () => {
         items: [
           { label: 'Last updated', value: service.updated_at, type: DetailsItemTypes.Date },
           { label: 'Created at', value: service.created_at, type: DetailsItemTypes.Date },
-          { label: 'Created by', value: service.created_by_user?.name, type: DetailsItemTypes.Text },
+          { label: 'Created by', value: createdByUsername, type: DetailsItemTypes.Text },
         ]
       },
     ]
@@ -47,46 +49,21 @@ const ServiceDetails = () => {
   }
 
   useEffect(() => {
-    if (services.success) {
-      notifySuccess(services.success)
-    } else if (services.error) {
-      notifyWarning(services.error)
-    }
-  }, [services.error, services.success])
-
-  useEffect(() => {
     if (actions.success) {
-      resetServiceActions()
-      setActionRedirect(true)
-      fetchServiceById(serviceId)
+      notifySuccess(actions.success)
+      if (actions.actionId) {
+        navigate(`/actions/${actions.actionId}`)
+      }
     } else if (actions.error) {
       notifyWarning(actions.error)
+    }
+    return () => {
       resetServiceActions()
     }
   }, [actions.error, actions.success])
 
   useEffect(() => {
-    if (openedService.error) {
-      notifyWarning(openedService.error.message)
-    }
-  }, [openedService.error])
-
-  useEffect(() => {
-    if (openedService.data) {
-      if (actionRedirect) {
-        navigate(`actions/${openedService.data.last_action?.id}`)
-      } else {
-        formatDetailsToComponent(openedService.data)
-      }
-    }
-  }, [openedService.data])
-
-  useEffect(() => {
-    fetchServiceById(serviceId)
-
-    return () => {
-      resetServiceData()
-    }
+    openedService.data && formatDetailsToComponent(openedService.data)
   }, [])
 
   return (<ViewDetails data={serviceDetail} />)

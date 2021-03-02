@@ -11,7 +11,6 @@ import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
 import ApplicationWrapper from './wrappers/ApplicationWrapper'
-import OpenedServiceWrapper from './wrappers/OpenedServiceWrapper'
 import DeploymentsWrapper from '../../../router/wrappers/DeploymentsWrapper'
 import OpenedDeploymentWrapper from '../../../router/wrappers/OpenedDeploymentWrapper'
 import OpenedEnvironmentWrapper from '../../../router/wrappers/OpenedEnvironmentWrapper'
@@ -19,6 +18,8 @@ import EnvironmentNetworkRulesWrapper from '../../../router/wrappers/Environment
 import OpenedNetworkRuleWrapper from '../../../router/wrappers/OpenedNetworkRuleWrapper'
 import EnvironmentServersWrapper from '../../../router/wrappers/EnvironmentServersWrapper'
 import OpenedServerWrapper from '../../../router/wrappers/OpenedServerWrapper'
+import EnvironmentServicesWrapper from '../../../router/wrappers/EnvironmentServicesWrapper'
+import OpenedServiceWrapper from '../../../router/wrappers/OpenedServiceWrapper'
 import EnvironmentCronJobsWrapper from '../../../router/wrappers/EnvironmentCronJobsWrapper'
 import OpenedCronJobWrapper from '../../../router/wrappers/OpenedCronJobWrapper'
 
@@ -155,11 +156,20 @@ const Router = () => {
                   </EnvironmentServersWrapper>
                 </BaseWrapper>
 
+                <BaseWrapper path='services'>
+                  <NotFound default subject='service' />
+                  <Services.New path='add' />
+                  <OpenedServiceWrapper path=':serviceId'>
+                    <Services.Details path='/' />
+                  </OpenedServiceWrapper>
+                  <EnvironmentServicesWrapper path='/'>
+                    <Services.Summary path='/' />
+                  </EnvironmentServicesWrapper>
+                </BaseWrapper>
+
                 <BaseWrapper path='cronjobs'>
                   <NotFound default subject='cronjob' />
-
                   <CronJobs.New path='add' />
-
                   <OpenedCronJobWrapper path=':cronjobId'>
                     <CronJobs.Details path='/' />
                     <CronJobs.Edit path='edit' />
@@ -168,6 +178,7 @@ const Router = () => {
                     <CronJobs.Summary path='/' />
                   </EnvironmentCronJobsWrapper>
                 </BaseWrapper>
+
               </OpenedEnvironmentWrapper>
             </BaseWrapper>
 
@@ -181,15 +192,6 @@ const Router = () => {
                 <Daemons.Details path='/' />
                 <Daemons.Edit path='edit' />
               </BaseWrapper>
-            </BaseWrapper>
-
-            <BaseWrapper path='network'>
-              <NotFound default subject='network' />
-
-              <NetworkRules.Summary path='/' />
-              <NetworkRules.New path='add' />
-
-              <NetworkRules.Details path=':networkId' />
             </BaseWrapper>
 
             <BaseWrapper path='ssh-keys'>
@@ -243,20 +245,6 @@ const Router = () => {
 
             </BaseWrapper>
 
-            <BaseWrapper path='services'>
-              <NotFound default subject='service' />
-
-              <Services.Summary path='/' />
-              <Services.New path='add' />
-
-              <BaseWrapper path=':serviceId'>
-                <Services.Details path='/' />
-                <OpenedServiceWrapper path='actions'>
-                  <ProgressViewerUtils path=':actionId/' />
-                </OpenedServiceWrapper>
-              </BaseWrapper>
-
-            </BaseWrapper>
           </OpenedProjectWrapper>
         </PrivateRouteWrapper>
 

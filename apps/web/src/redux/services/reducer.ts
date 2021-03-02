@@ -12,16 +12,11 @@ export interface InitialStateServices {
   services: GenericDataList<SdkModels.Service>,
   openedService: GenericData<SdkModels.Service>,
   actions: GenericData<SdkModels.Service>,
-  actionStepLog: {
-    status: GenericData<SdkModels.Log>,
-    reload: GenericData<SdkModels.Log>,
-    restart: GenericData<SdkModels.Log>,
-  },
 }
 
 export const initialState: InitialStateServices = {
   services: {
-    data: [],
+    data: null,
     error: null,
     success: null,
     loading: false,
@@ -37,26 +32,6 @@ export const initialState: InitialStateServices = {
     error: null,
     success: null,
     loading: false
-  },
-  actionStepLog: {
-    status: {
-      data: null,
-      error: null,
-      success: null,
-      loading: false
-    },
-    reload: {
-      data: null,
-      error: null,
-      success: null,
-      loading: false
-    },
-    restart: {
-      data: null,
-      error: null,
-      success: null,
-      loading: false
-    },
   },
 }
 
@@ -76,7 +51,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         ...state,
         openedService: {
           ...state.openedService,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -92,6 +67,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID:
+    case actions.FETCH_LIST_ENVIRONMENT_SERVICES:
       return {
         ...state,
         services: {
@@ -101,16 +77,18 @@ export default (state: InitialStateServices = initialState, action: CreateAction
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
+    case actions.FETCH_LIST_ENVIRONMENT_SERVICES_DONE:
       return {
         ...state,
         services: {
           ...state.services,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
+    case actions.FETCH_LIST_ENVIRONMENT_SERVICES_ERROR:
       return {
         ...state,
         services: {
@@ -134,7 +112,8 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         ...state,
         services: {
           ...state.services,
-          success: 'Service successfully deleted',
+          actionId: action.payload.actionId,
+          success: 'Removing service, please wait.',
           loading: false
         }
       }
@@ -162,7 +141,8 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         ...state,
         services: {
           ...state.services,
-          success: 'Service successfully created',
+          actionId: action.payload.actionId,
+          success: 'Adding service, please wait.',
           loading: false,
         }
       }
@@ -195,7 +175,8 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         ...state,
         actions: {
           ...state.actions,
-          success: 'Successful',
+          actionId: action.payload.actionId,
+          success: 'Action running, please wait.',
           loading: false,
         }
       }
@@ -212,117 +193,6 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         }
       }
 
-    case actions.SERVICE_ACTION_STATUS_STEP_LOG:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          status: {
-            loading: true,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_STATUS_STEP_LOG_DONE:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          status: {
-            data: action.payload,
-            loading: false,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_STATUS_STEP_LOG_ERROR:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          status: {
-            error: action.payload,
-            loading: false,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_RELOAD_STEP_LOG:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          reload: {
-            loading: true,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_RELOAD_STEP_LOG_DONE:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          reload: {
-            data: action.payload,
-            loading: false,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_RELOAD_STEP_LOG_ERROR:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          reload: {
-            error: action.payload,
-            loading: false,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_RESTART_STEP_LOG:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          restart: {
-            loading: true,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_RESTART_STEP_LOG_DONE:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          restart: {
-            data: action.payload,
-            loading: false,
-          }
-        }
-      }
-
-    case actions.SERVICE_ACTION_RESTART_STEP_LOG_ERROR:
-      return {
-        ...state,
-        actionStepLog: {
-          ...state.actionStepLog,
-          restart: {
-            error: action.payload,
-            loading: false,
-          }
-        }
-      }
-
-    case actions.RESET_SERVICE_ACTIONS_STEP_LOG_DATA:
-      return {
-        ...state,
-        actionStepLog: initialState.actionStepLog
-      }
-
     case actions.RESET_SERVICE_ACTIONS:
       return {
         ...state,
@@ -335,7 +205,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         services: initialState.services
       }
 
-    case actions.RESET_SERVICE_DATA:
+    case actions.RESET_OPENED_SERVICE_DATA:
       return {
         ...state,
         openedService: initialState.openedService

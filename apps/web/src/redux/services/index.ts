@@ -29,34 +29,49 @@ export const useServices = () => {
   const projectId = getParameter('/projects/[0-9]+')
 
   const actions = {
+    fetchServiceById: (serviceId: number) => {
+      return dispatch(actionCreators.fetchServiceById({
+        params: { serviceId }
+      }))
+    },
+    fetchServicesByProjectId: () => {
+      return dispatch(actionCreators.fetchServicesByProjectId({
+        params: { projectId }
+      }))
+    },
+    addServiceToProject: (serviceCreate: SdkModels.ServiceCreate) => {
+      return dispatch(actionCreators.addServiceToProject({
+        params: { projectId, serviceCreate }
+      }))
+    },
+    fetchListEnvironmentServices: (environmentId: number) => {
+      return dispatch(actionCreators.fetchListEnvironmentServices({
+        params: { environmentId }
+      }))
+    },
+    deleteServiceById: (serviceId: number) => {
+      return dispatch(actionCreators.deleteServiceById({
+        params: { serviceId }
+      }))
+    },
     reloadServiceById: (serviceId: number, serviceReload: SdkModels.ServiceReload) => {
-      return dispatch(actionCreators.reloadServiceById({ serviceId, serviceReload }))
+      return dispatch(actionCreators.reloadServiceById({
+        params: { serviceId, serviceReload }
+      }))
     },
     restartServiceById: (serviceId: number, serviceRestart: SdkModels.ServiceRestart) => {
-      return dispatch(actionCreators.restartServiceById({ serviceId, serviceRestart }))
+      return dispatch(actionCreators.restartServiceById({
+        params: { serviceId, serviceRestart }
+      }))
     },
     updateStatusServiceById: (serviceId: number, serviceStatusUpdate: SdkModels.ServiceStatusUpdate) => {
-      return dispatch(actionCreators.updateStatusServiceById({ serviceId, serviceStatusUpdate }))
-    },
-    fetchServiceById: (serviceId: number) => dispatch(actionCreators.fetchServiceById({ serviceId })),
-    deleteServiceById: (serviceId: number) => dispatch(actionCreators.deleteServiceById({ serviceId })),
-    fetchServicesByProjectId: () => dispatch(actionCreators.fetchServicesByProjectId({ projectId })),
-    addServiceToProject: (serviceCreate: SdkModels.ServiceCreate) => {
-      return dispatch(actionCreators.addServiceToProject({ projectId, serviceCreate }))
+      return dispatch(actionCreators.updateStatusServiceById({
+        params: { serviceId, serviceStatusUpdate }
+      }))
     },
     resetServicesData: () => dispatch(actionCreators.resetServicesData()),
-    resetServiceData: () => dispatch(actionCreators.resetServiceData()),
+    resetOpenedServiceData: () => dispatch(actionCreators.resetOpenedServiceData()),
     resetServiceActions: () => dispatch(actionCreators.resetServiceActions()),
-    fetchServiceActionStatusStepLog: (serviceId: number) => {
-      return dispatch(actionCreators.fetchServiceActionStatusStepLog({ serviceId }))
-    },
-    fetchServiceActionReloadStepLog: (serviceId: number) => {
-      return dispatch(actionCreators.fetchServiceActionReloadStepLog({ serviceId }))
-    },
-    fetchServiceActionRestartStepLog: (serviceId: number) => {
-      return dispatch(actionCreators.fetchServiceActionRestartStepLog({ serviceId }))
-    },
-    resetServiceActionsStepLog: () => dispatch(actionCreators.resetServiceActionsStepLog())
   }
 
   return {

@@ -239,7 +239,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'services':
         if (services.success) {
           resetServicesData()
-          navigate(`/projects/${openedProject.data?.id}/services/`)
+          services.actionId && navigate(`/actions/${services.actionId}/`)
         }
         break
       case 'ssl_certificates':

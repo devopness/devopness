@@ -140,7 +140,7 @@ export default (state: InitialStateNetwork = initialState, action: CreateActionP
         network: {
           ...state.network,
           loading: false,
-          success: 'Network rule successfully deleted',
+          success: 'Removing network rule, please wait',
           actionId: action.payload.actionId,
         },
         openedNetworkRule: {

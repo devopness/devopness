@@ -1,25 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
-import { Label, Select, Text } from '../../../components/Forms'
+import {
+  Label,
+  Select,
+  Text
+} from 'src/components/Forms'
 
-import { useStaticData } from '../../../app/redux/static-data'
-
-interface BuildingStepProps {
-  useFormContext: any;
-}
+import { useStaticData } from 'src/app/redux/static-data'
 
 interface SelectOption {
-  label?: string;
-  value?: any;
+  label: string;
+  value: any;
 }
 
 interface ServiceType extends SdkModels.ServiceType {
-  label?: string;
+  label: string;
 }
 
-const BuildingStep = (props: BuildingStepProps) => {
+const BuildingStep = () => {
   const [typeOptions, setTypeOptions] = useState<ServiceType[]>([])
   const [supportedVersions, setSupportedVersions] = useState<SelectOption[]>([])
 
@@ -28,33 +28,32 @@ const BuildingStep = (props: BuildingStepProps) => {
     errors,
     watch,
     setValue
-  } = props.useFormContext()
+  } = useFormContext()
 
-  const { fetchServiceOptions, staticData } = useStaticData()
+  const {
+    fetchServiceOptions,
+    staticData,
+    resetOptions
+  } = useStaticData()
 
-  const handleSetServiceOptions = (): void => {
-    if (staticData.services.types !== null) {
-      const { types } = staticData.services
+  const handleSetServiceOptions = (types: SdkModels.ServiceType[]): void => {
+    const typeOptions: ServiceType[] = types
+      .map((type: SdkModels.ServiceType) => ({
+        label: type.human_readable,
+        ...type,
+      }))
 
-      const typeOptions: ServiceType[] = types
-        .map((type: SdkModels.ServiceType) => ({
-          label: type.human_readable,
-          ...type,
-        }))
-
-      setTypeOptions(typeOptions)
-    }
+    setTypeOptions(typeOptions)
   }
 
   const handleSupportedVersions = (service: ServiceType): void => {
     setValue('version', null)
 
-    const mountVersionOptions = (support: SdkModels.ServiceTypeSupportedVersions): SelectOption => ({
-      label: support.version,
-      value: support.version
-    })
-
-    const supportedVersions = service.supported_versions?.map(mountVersionOptions) || []
+    const supportedVersions: SelectOption[] = service.supported_versions
+      .map((support: SdkModels.ServiceTypeSupportedVersions): SelectOption => ({
+        label: (support.version || '—'),
+        value: (support.version || '—')
+      }))
 
     setSupportedVersions(supportedVersions)
   }
@@ -68,11 +67,17 @@ const BuildingStep = (props: BuildingStepProps) => {
   }, [watchFieldType])
 
   useEffect(() => {
-    handleSetServiceOptions()
+    if (staticData.services.types !== null) {
+      handleSetServiceOptions(staticData.services.types)
+    }
   }, [staticData.services.types])
 
   useEffect(() => {
     fetchServiceOptions()
+
+    return () => {
+      resetOptions()
+    }
   }, [])
 
   return (

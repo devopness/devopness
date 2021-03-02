@@ -90,8 +90,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('service'),
       backgroundColor: getColor('lightService'),
       label: 'Services',
-      pathRight: `${navigationBase.project}services/`,
-      pathLeft: `${navigationBase.project}services/add/`,
+      pathRight: `${navigationBase.projectEnvironment}services/`,
+      pathLeft: `${navigationBase.projectEnvironment}services/add/`,
       indicator: moduleData.services
     },
     {
