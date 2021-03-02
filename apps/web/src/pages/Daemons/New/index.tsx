@@ -9,9 +9,9 @@ import {
 
 import { useDaemons } from '../../../app/redux/daemons'
 import { useProjects } from '../../../app/redux/projects'
-import { useFormError } from '../../../hooks/useFormError'
 
-import { Container, Steppers } from '../../../components/Forms'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
@@ -19,10 +19,10 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
-export type SelectOption = {
+export interface SelectOption {
   label: string;
   value: string | number;
-  servers: SdkModels.EnvironmentLinkItem;
+  servers: SdkModels.EnvironmentLinkItem[];
 }
 
 interface CronJobsFormProps {
@@ -32,14 +32,18 @@ interface CronJobsFormProps {
   process_count: number;
   run_as_user: SelectOption;
   auto_generated?: boolean;
-  environment: SelectOption
+  environment: {
+    label: number;
+    value: any;
+    servers: Array<number>;
+  };
 }
 
 const DaemonForm = () => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
   const [submitting, setSubmitting] = useState(false)
 
-  const useFormMethods = useForm({ mode: 'onBlur' })
+  const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()
   const {
@@ -73,26 +77,16 @@ const DaemonForm = () => {
   }
 
   const onSubmit = (data: CronJobsFormProps) => {
-    const {
-      name,
-      command,
-      working_directory,
-      process_count,
-      auto_generated,
-      run_as_user,
-      environment
-    } = data
-
     addDaemons({
-      name: name,
-      command: command,
-      working_directory: working_directory,
-      process_count: process_count,
-      run_as_user: run_as_user?.value,
-      auto_generated: auto_generated,
+      name: data.name,
+      command: data.command,
+      working_directory: data.working_directory,
+      process_count: data.process_count,
+      run_as_user: data.run_as_user.value,
+      auto_generated: data.auto_generated,
       environments: [{
-        id: environment.value,
-        servers: environment.servers
+        id: data.environment.value,
+        servers: data.environment.servers
       }]
     })
     setSubmitting(true)
@@ -113,8 +107,6 @@ const DaemonForm = () => {
     setUserOptions(projectUserOptions)
   }
 
-  useFormError(error, useFormMethods.setError, resetDaemonsError)
-
   useEffect(() => {
     if (openedProject.data) {
       handleSetProjectUserOptions()
@@ -123,20 +115,28 @@ const DaemonForm = () => {
 
   useEffect(() => {
     setSubmitting(false)
-
     if (success) {
       navigate(`/projects/${openedProject.data?.id}/daemons/`)
     }
+    return function clearErrors() {
+      (error !== null) && resetDaemonsError()
+    }
   }, [error, success])
 
-  const steppers = [
+  const steppers: StepperDataProps<CronJobsFormProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep
         useFormContext={useFormContext}
         userOptions={userOptions}
       />,
-      fieldsRequired: ['name', 'command', 'working_directory', 'run_as_user', 'process_count']
+      validateFields: [
+        'name',
+        'command',
+        'working_directory',
+        'run_as_user',
+        'process_count'
+      ]
     },
     {
       label: 'Environment',
@@ -146,18 +146,18 @@ const DaemonForm = () => {
         skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
       />,
-      fieldsRequired: ['environment']
+      validateFields: ['environment']
     }
   ]
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<CronJobsFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
+          onCancel={onCancel}
           submitting={submitting}
           error={error}
           success={success}

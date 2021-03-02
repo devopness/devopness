@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
 import { useServers } from '../../../redux/servers'
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 import { useNotifications } from '../../../hooks/notification'
 
 import {
@@ -37,11 +37,13 @@ const Edit = () => {
     errors,
     setValue,
     setError,
+    getValues
   } = useForm()
 
   const { notifySuccess } = useNotifications()
 
-  useFormError(openedServer.error, setError, () => { }, false)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(openedServer.error, setError, fieldList)
 
   const handleDisplayAlertError = (error: SdkExceptions.ErrorResponseData) => {
     if (error.message) {

@@ -1,43 +1,53 @@
 import { useEffect } from 'react'
-import { useNotifications } from '../hooks/notification'
+import { SdkExceptions } from '@devopness/sdk-js'
+import { ErrorOption } from 'react-hook-form'
 
-interface ErrorData {
-  name?: string;
-  message?: string;
-}
-
-export const useFormError = (resourceError: Record<string, any> | null | undefined, setError: (...props: any) => void, cleanResourceError: Function, notification = true) => {
-  const { notifyWarning } = useNotifications()
-
-  const handleErrors = (errors: ErrorData) => {
+const useFormError = (
+  /**
+   * Error response data
+   */
+  resourceError: SdkExceptions.ErrorResponseData | null | undefined,
+  /** [!] This function belongs to the react-hook-form library.
+   * The function allows you to manually set one or more errors.
+   */
+  setError: (name: any, error: ErrorOption) => void,
+  /**
+   * Names of inputs to be checked by the hook
+   */
+  validateFields: string[],
+  /**
+   * Error clearing function
+   */
+  cleanResourceError?: Function,
+) => {
+  const handleSetFormErrors = (errors: Record<string, string>[]) => {
     Object.entries(errors)
       .map(([name, message]) => {
         const splitedName = name.split('.')
-        const parsedName = splitedName.length > 1 ? splitedName[splitedName.length - 1] : splitedName[0]
 
-        return setError(parsedName, { type: 'api', message: message[0] })
+        const parsedName = (splitedName.length > 1)
+          ? splitedName[splitedName.length - 1]
+          : splitedName[0]
+
+        if (validateFields.includes(parsedName)) {
+          setError(parsedName, { type: 'api', message: message[0] })
+        }
       })
   }
 
-  useEffect(() => {
+  useEffect(function handleErrors() {
     if (resourceError) {
-      const { message, errors } = resourceError
-
-      if (notification && message) {
-        notifyWarning(message)
+      if (resourceError.errors) {
+        handleSetFormErrors(resourceError.errors)
       }
 
-      errors && handleErrors(errors)
+      const debounceCleanError: number = setTimeout(() => {
+        cleanResourceError && cleanResourceError()
+      }, 1000)
 
-      const debounceCleanError: any = () => {
-        setTimeout(() => {
-          cleanResourceError()
-        }, 1000)
+      return function handleClearTimeout() {
+        clearTimeout(debounceCleanError)
       }
-
-      debounceCleanError()
-
-      return () => clearTimeout(debounceCleanError)
     }
   }, [resourceError])
 }

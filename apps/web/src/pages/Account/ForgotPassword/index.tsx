@@ -4,7 +4,7 @@ import { Grid } from '@material-ui/core'
 import { navigate } from '@reach/router'
 
 import { useAuth } from '../../../redux/auth'
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 
 import Cover from '../../../components/Cover'
 
@@ -38,7 +38,8 @@ const ForgotPassword = (): JSX.Element => {
     errors,
     handleSubmit,
     setError,
-    clearErrors
+    clearErrors,
+    getValues
   } = useForm<FormInputs>()
 
   const {
@@ -62,7 +63,8 @@ const ForgotPassword = (): JSX.Element => {
     }
   }, [success, finish])
 
-  useFormError(error, setError, resetPasswordResetLinkError, false)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(error, setError, fieldList, resetPasswordResetLinkError)
 
   useEffect(() => {
     return () => clearErrors(['email'])

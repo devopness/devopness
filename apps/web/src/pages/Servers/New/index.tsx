@@ -10,9 +10,8 @@ import { useEnvironments } from '../../../redux/environments'
 import InstructionStep from './InstructionStep'
 import CredentialStep from './CredentialStep'
 
-import { Container, Steppers } from '../../../components/Forms'
-
-import { useFormError } from '../../../hooks/useFormError'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 interface ServerFormProps {
   environment: {
@@ -41,17 +40,11 @@ const ServerForm = ({ projectId, environmentId }: ServerProps) => {
   const [onboarding, setOnboarding] = useState<boolean>(false)
   const [providerList, setProviderList] = useState<SdkModels.Provider[]>([])
 
-  const {
-    openedServer,
-    addServerToProject,
-    resetServersError,
-  } = useServers()
+  const { openedServer, addServerToProject } = useServers()
   const { fetchServerOptions, staticData } = useStaticData()
   const { openedEnvironment } = useEnvironments()
 
   const useFormMethods = useForm<ServerFormProps>({ mode: 'onBlur' })
-
-  useFormError(openedServer.error, useFormMethods.setError, resetServersError, false)
 
   const onSubmit = (formData: ServerFormProps): void => {
     if (openedEnvironment.data !== null) {
@@ -76,29 +69,6 @@ const ServerForm = ({ projectId, environmentId }: ServerProps) => {
   const onCancel = () => {
     navigate(`/projects/${projectId}/environments/${environmentId}/servers/`)
   }
-
-  const steppers = [
-    {
-      label: 'Instruction',
-      component: <InstructionStep key='instruction_step' />,
-      fieldsRequired: []
-    },
-    {
-      label: 'Credential',
-      component: <CredentialStep
-        key='credential_step'
-        providers={providerList}
-        onboarding={onboarding}
-      />,
-      fieldsRequired: [
-        'provider',
-        'hostname',
-        'ip_address',
-        'ssh_port',
-        'validate_web_public_access'
-      ]
-    },
-  ]
 
   useEffect(() => {
     if (openedServer.success && openedServer.data !== null) {
@@ -131,10 +101,33 @@ const ServerForm = ({ projectId, environmentId }: ServerProps) => {
     fetchServerOptions()
   }, [])
 
+  const steppers: StepperDataProps<ServerFormProps>[] = [
+    {
+      label: 'Instruction',
+      component: <InstructionStep key='instruction_step' />,
+      validateFields: []
+    },
+    {
+      label: 'Credential',
+      component: <CredentialStep
+        key='credential_step'
+        providers={providerList}
+        onboarding={onboarding}
+      />,
+      validateFields: [
+        'provider',
+        'hostname',
+        'ip_address',
+        'ssh_port',
+        'validate_web_public_access'
+      ]
+    },
+  ]
+
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<ServerFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}

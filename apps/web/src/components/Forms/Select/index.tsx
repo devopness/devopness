@@ -183,6 +183,7 @@ const Select = (props: SelectComponentProps) => {
         placeholder={props?.placeholder}
         components={componentConfiguration}
         hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
+        blurInputOnSelect
         {...props}
       />
 

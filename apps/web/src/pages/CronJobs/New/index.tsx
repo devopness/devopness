@@ -11,21 +11,21 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 import { useProjects } from '../../../app/redux/projects'
-import { useFormError } from '../../../hooks/useFormError'
 
-import { Container, Steppers } from '../../../components/Forms'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
-export type SelectOption = {
+export interface SelectOption {
   label: string;
   value: any;
 }
 
-export type CronJobsFormProps = {
+export interface CronJobsFormProps {
   name: string;
   command: string;
   pattern: SelectOption;
@@ -39,7 +39,6 @@ export type CronJobsFormProps = {
 
 const CronJobsForm = () => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
-  const [submitting, setSubmitting] = useState(false)
 
   const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
 
@@ -51,28 +50,6 @@ const CronJobsForm = () => {
   } = useCronJobs()
 
   const { error, success } = cronJobs
-
-  const externalStepValidation = (stepNumber: number) => {
-    const formValues: Record<string, any> = useFormMethods.getValues()
-
-    switch (stepNumber) {
-      case 1:
-        if (formValues?.environment?.servers.length === 0) {
-          useFormMethods.setError('environment', {
-            type: 'manual',
-            message: 'A environment must have at least one server checked.'
-          })
-          useFormMethods.setError('servers', {
-            type: 'manual',
-            message: 'You need to select a server!'
-          })
-          return false
-        }
-        return true
-      default:
-        return true
-    }
-  }
 
   const onSubmit = (cronjob: CronJobsFormProps) => {
     const cronJobCreate: SdkModels.CronJobCreate = {
@@ -88,7 +65,6 @@ const CronJobsForm = () => {
     }
 
     addCronJobs(cronJobCreate)
-    setSubmitting(true)
   }
 
   const onCancel = () => {
@@ -106,8 +82,6 @@ const CronJobsForm = () => {
     setUserOptions(projectUserOptions)
   }
 
-  useFormError(error, useFormMethods.setError, resetCronJobsError)
-
   useEffect(() => {
     if (openedProject.data) {
       handleSetProjectUserOptions()
@@ -115,21 +89,22 @@ const CronJobsForm = () => {
   }, [openedProject.data])
 
   useEffect(() => {
-    setSubmitting(false)
-
     if (success) {
       navigate(`/projects/${openedProject.data?.id}/cronjobs/`)
     }
+    return function clearErrors() {
+      (error !== null) && resetCronJobsError()
+    }
   }, [error, success])
 
-  const steppers = [
+  const steppers: StepperDataProps<CronJobsFormProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep
         useFormContext={useFormContext}
         userOptions={userOptions}
       />,
-      fieldsRequired: ['name', 'command', 'pattern', 'run_as_user']
+      validateFields: ['name', 'command', 'pattern', 'run_as_user']
     },
     {
       label: 'Environment',
@@ -137,21 +112,43 @@ const CronJobsForm = () => {
         headerTitle='Choose the servers you want to run this Cron Job'
         headerSubTitle='Select at least one server of your environments for the sync of that cron.'
         skeletonImage={EMPTY_SERVERS}
-        disabledTable={submitting}
+        disabledTable={cronJobs.loading}
       />,
-      fieldsRequired: ['environment']
+      validateFields: ['environment']
     }
   ]
+
+  const externalStepValidation = (stepNumber: number) => {
+    const formValues: CronJobsFormProps = useFormMethods.getValues()
+
+    switch (stepNumber) {
+      case 1:
+        if (formValues.environment.servers.length === 0) {
+          useFormMethods.setError('environment', {
+            type: 'manual',
+            message: 'A environment must have at least one server checked.'
+          })
+          useFormMethods.setError('servers', {
+            type: 'manual',
+            message: 'You need to select a server!'
+          })
+          return false
+        }
+        return true
+      default:
+        return true
+    }
+  }
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<CronJobsFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
-          submitting={submitting}
+          onCancel={onCancel}
+          submitting={cronJobs.loading}
           error={error}
           success={success}
           externalStepValidation={externalStepValidation}

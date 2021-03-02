@@ -3,7 +3,7 @@ import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import { useEnvironments } from '../../../redux/environments'
@@ -52,7 +52,8 @@ const NewEnvironment = () => {
     handleSubmit,
     errors,
     setError,
-    control
+    control,
+    getValues
   } = useForm<FormData>()
 
   const {
@@ -61,7 +62,8 @@ const NewEnvironment = () => {
     resetEnvironmentError,
   } = useEnvironments()
 
-  useFormError(openedEnvironment.error, setError, resetEnvironmentError)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(openedEnvironment.error, setError, fieldList, resetEnvironmentError)
 
   const onSubmit = (data: FormData): void => {
     addEnvironment({
@@ -70,8 +72,7 @@ const NewEnvironment = () => {
     })
   }
 
-  const onCancel = (event: any): void => {
-    event.preventDefault()
+  const onCancel = (): void => {
     navigate(`/projects/${openedProject.data?.id}/environments/`)
   }
 
@@ -158,7 +159,7 @@ const NewEnvironment = () => {
             <Button
               type='button'
               buttonType='outlinedSecondary'
-              onClick={(event) => onCancel(event)}
+              onClick={onCancel}
               disabled={openedEnvironment.loading}
             >
               CANCEL

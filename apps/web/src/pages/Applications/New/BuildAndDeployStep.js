@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import {
   Input,
@@ -9,7 +9,7 @@ import {
   Select,
 } from '../../../components/Forms'
 
-const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
+const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
   const [hasListeningAddress, setHasListeningAddress] = useState(false)
   const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState(false)
 
@@ -71,7 +71,7 @@ const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => 
       placeholder='npm run build'
       variant='outlined'
       error={errors?.build_command}
-      inputref={register({ required: false })}
+      inputref={register}
     />
 
     <Label
@@ -129,22 +129,37 @@ const BuildAndDeployStep = ({ useFormContext, headerTitle, headerSubTitle }) => 
             that will be configured in the web server
           `}
         />
-        <Input
-          type='text'
-          key='listening_address'
-          name='listening_address'
-          placeholder='http://000.000.000.00:8080'
-          variant='outlined'
-          error={errors?.listening_address}
-          inputref={register({ required: isRequiredListeningAddress })}
-        />
+        {
+          isRequiredListeningAddress
+            ? (
+              <Input
+                type='text'
+                key='listening_address'
+                name='listening_address'
+                placeholder='http://000.000.000.00:8080'
+                variant='outlined'
+                error={errors?.listening_address}
+                inputref={register({ required: true })}
+              />
+            )
+            : (
+              <Input
+                type='text'
+                key='listening_address'
+                name='listening_address'
+                placeholder='http://000.000.000.00:8080'
+                variant='outlined'
+                error={errors?.listening_address}
+                inputref={register}
+              />
+            )
+        }
       </>
     }
   </>)
 }
 
 BuildAndDeployStep.propTypes = {
-  useFormContext: PropTypes.any,
   headerTitle: PropTypes.string,
   headerSubTitle: PropTypes.string,
 }

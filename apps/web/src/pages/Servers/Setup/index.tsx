@@ -7,7 +7,8 @@ import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 import { useServers } from '../../../redux/servers'
 import { useActions } from '../../../app/redux/actions'
 
-import { Container, Steppers } from '../../../components/Forms'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import InstructionStep from './InstructionStep'
 import ConnectionStep from './ConnectionStep'
@@ -65,11 +66,11 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
     }
   }, [openedServerAction])
 
-  const steppers = [
+  const steppers: StepperDataProps<SetupFormProps>[] = [
     {
       label: 'Instruction',
       component: <InstructionStep />,
-      fieldsRequired: []
+      validateFields: []
     },
     {
       label: 'Connection',
@@ -78,14 +79,14 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
         useFormContext={useFormContext}
         ip_address={(openedServer.data !== null) ? openedServer.data.ip_address : ''}
       />,
-      fieldsRequired: []
+      validateFields: ['connect_command']
     },
   ]
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<SetupFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onCancel={onCancel}

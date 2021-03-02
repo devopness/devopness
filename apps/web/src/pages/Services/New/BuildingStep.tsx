@@ -50,8 +50,8 @@ const BuildingStep = (props: BuildingStepProps) => {
     setValue('version', null)
 
     const mountVersionOptions = (support: SdkModels.ServiceTypeSupportedVersions): SelectOption => ({
-      label: support?.version,
-      value: support?.version
+      label: support.version,
+      value: support.version
     })
 
     const supportedVersions = service.supported_versions?.map(mountVersionOptions) || []
@@ -59,13 +59,13 @@ const BuildingStep = (props: BuildingStepProps) => {
     setSupportedVersions(supportedVersions)
   }
 
-  const watchFieldName: ServiceType = watch('name')
+  const watchFieldType: ServiceType = watch('type')
 
   useEffect(() => {
-    if (watchFieldName) {
-      handleSupportedVersions(watchFieldName)
+    if (watchFieldType) {
+      handleSupportedVersions(watchFieldType)
     }
-  }, [watchFieldName])
+  }, [watchFieldType])
 
   useEffect(() => {
     handleSetServiceOptions()
@@ -87,12 +87,12 @@ const BuildingStep = (props: BuildingStepProps) => {
 
       <Label value='Service' />
       <Controller
-        key='service_name'
+        key='service_type'
         as={<Select />}
-        name='name'
+        name='type'
         control={control}
         options={typeOptions}
-        error={errors?.name}
+        error={errors?.type}
         rules={{ required: true }}
       />
 

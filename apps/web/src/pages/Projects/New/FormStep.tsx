@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 
 import {
   Text,
@@ -43,4 +43,4 @@ const FormStep = (props: FormStepProps) => {
   </>)
 }
 
-export default FormStep;
+export default FormStep

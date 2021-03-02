@@ -4,7 +4,7 @@ import { Controller } from 'react-hook-form'
 
 import { useCronJobs } from '../../../app/redux/cron-jobs'
 import { useStaticData } from '../../../app/redux/static-data'
-import {Text, Label, Input, Select} from '../../../components/Forms'
+import { Text, Label, Input, Select } from '../../../components/Forms'
 
 export type SelectOption = {
   label: string;
@@ -125,30 +125,30 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
       }
 
       {frequencyOptions &&
-       (
-         <>
-          <Label
-            value='Frequency'
-            help
-            helpValue={`
+        (
+          <>
+            <Label
+              value='Frequency'
+              help
+              helpValue={`
               All daily basis tasks run at 00:00,
               machines configurated by devopness use
               the UTC+00 timezone by default.
             `}
-          />
-          <Controller
-            as={<Select />}
-            key='pattern'
-            name='pattern'
-            options={frequencyOptions}
-            defaultValue={null}
-            placeholder='Select a frequency'
-            error={errors?.pattern}
-            rules={{ required: true }}
-            control={control}
-          />
-         </>
-       )
+            />
+            <Controller
+              as={<Select />}
+              key='pattern'
+              name='pattern'
+              options={frequencyOptions}
+              defaultValue={null}
+              placeholder='Select a frequency'
+              error={errors?.pattern}
+              rules={{ required: true }}
+              control={control}
+            />
+          </>
+        )
       }
     </>
   )

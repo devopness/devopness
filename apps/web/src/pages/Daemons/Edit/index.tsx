@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { navigate, useParams } from '@reach/router'
-import { useForm, useFormContext, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useProjects } from '../../../app/redux/projects'
 import { useDaemons } from '../../../app/redux/daemons'
-import { useFormError } from '../../../hooks/useFormError'
 
 import { Container, Steppers } from '../../../components/Forms'
-import { StepperDataType } from '../../../components/Forms/Steppers'
+import { StepperDataProps } from '../../../components/Forms/Steppers'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
@@ -17,7 +16,7 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
-interface DaemonFormProps {
+interface EditDaemonFormProps {
   name: string;
   command: string;
   working_directory: string;
@@ -35,7 +34,7 @@ const EditDaemon = (): JSX.Element => {
   const [submitting, setSubmitting] = useState<boolean>(false)
 
   const { daemonId } = useParams()
-  const useFormMethods = useForm({ mode: 'onBlur' })
+  const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
   const { setError, setValue } = useFormMethods
 
   const { openedProject } = useProjects()
@@ -44,7 +43,6 @@ const EditDaemon = (): JSX.Element => {
     updateDaemon,
     fetchDaemonById,
     resetOpenedDaemonData,
-    resetOpenedDaemonError
   } = useDaemons()
   const { error, success } = openedDaemons
 
@@ -54,7 +52,7 @@ const EditDaemon = (): JSX.Element => {
     }
   }
 
-  const handleSubmit = (daemon: DaemonFormProps) => {
+  const handleSubmit = (daemon: EditDaemonFormProps) => {
     const updateDaemonData: SdkModels.DaemonUpdate = {
       id: openedDaemons?.data?.id,
       name: daemon.name,
@@ -87,11 +85,32 @@ const EditDaemon = (): JSX.Element => {
     }
   }
 
-  const steppers: StepperDataType[] = [
+  useEffect(() => {
+    if (openedDaemons.data) {
+      handleSetEnvironmentDefaultValues()
+    }
+  }, [openedDaemons.data])
+
+  useEffect(() => {
+    if (success && openedDaemons.data?.id) {
+      navigate(`/projects/${openedProject.data?.id}/daemons/${openedDaemons.data?.id}/`)
+    }
+    setSubmitting(false)
+  }, [error, success])
+
+  useEffect(() => {
+    fetchDaemonById(daemonId)
+
+    return () => {
+      resetOpenedDaemonData()
+    }
+  }, [])
+
+  const steppers: StepperDataProps<EditDaemonFormProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep />,
-      fieldsRequired: [
+      validateFields: [
         'name',
         'command',
         'working_directory',
@@ -108,7 +127,7 @@ const EditDaemon = (): JSX.Element => {
         disabledTable={submitting}
         disableSelect
       />,
-      fieldsRequired: ['environment']
+      validateFields: ['environment']
     }
   ]
 
@@ -134,31 +153,10 @@ const EditDaemon = (): JSX.Element => {
     }
   }
 
-  useFormError(error, useFormMethods.setError, resetOpenedDaemonError)
-
-  useEffect(() => {
-    if (openedDaemons?.data) {
-      handleSetEnvironmentDefaultValues()
-    }
-  }, [openedDaemons.data])
-
-  useEffect(() => {
-    if (success && openedDaemons?.data?.id) {
-      navigate(`/projects/${openedProject?.data?.id}/daemons/${openedDaemons?.data?.id}/`)
-    }
-
-    setSubmitting(false)
-  }, [error, success])
-
-  useEffect(() => {
-    fetchDaemonById(daemonId)
-    return () => { resetOpenedDaemonData() }
-  }, [])
-
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<EditDaemonFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={handleSubmit}

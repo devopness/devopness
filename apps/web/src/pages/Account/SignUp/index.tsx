@@ -27,7 +27,7 @@ import {
 } from './styled'
 
 import { useAuth } from '../../../redux/auth'
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 
 import { getAssetURLFor } from '../../../helpers/assets'
 
@@ -40,7 +40,8 @@ const SignUp: React.FC = (): JSX.Element => {
     register,
     handleSubmit,
     errors,
-    setError
+    setError,
+    getValues
   } = useForm<SdkModels.UserCreate>()
 
   const {
@@ -69,7 +70,8 @@ const SignUp: React.FC = (): JSX.Element => {
     redirectTo('/login/?registration_completed=true')
   }
 
-  useFormError(errorResponse, setError, resetErrors, false)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(errorResponse, setError, fieldList, resetErrors)
 
   useEffect(() => {
     if (errorResponse) {

@@ -6,8 +6,6 @@ import { navigate } from '@reach/router'
 import { useApplications } from '../../../../app/redux/applications'
 import { useDeployments } from '../../../../app/redux/deployments'
 
-import useFormError from '../../../../hooks/useFormError'
-
 import { Container, Steppers } from '../../../../components/Forms'
 
 import BranchStep from './BranchStep'
@@ -37,8 +35,6 @@ const DeployForm = () => {
 
   const { error, success } = applicationDeployments
 
-  useFormError(error, useFormMethods.setError, resetApplicationDeploymentsError, false)
-
   const onSubmit = (formData: DeployFormProps): void => {
     if (formData.branch?.value?.name) {
       const createData: SdkModels.DeploymentCreate = {
@@ -65,7 +61,7 @@ const DeployForm = () => {
         key='branch_step'
         openedApplication={openedApplication.data}
       />,
-      fieldsRequired: ['branch']
+      validateFields: ['branch']
     },
     {
       label: 'Deploy',
@@ -73,7 +69,7 @@ const DeployForm = () => {
         key='deploy_step'
         openedApplication={openedApplication.data}
       />,
-      fieldsRequired: []
+      validateFields: []
     },
   ]
 
@@ -86,16 +82,19 @@ const DeployForm = () => {
 
       navigate(`/projects/${projectId}/applications/${applicationId}/deployments/${deployId}/`)
     }
+    return function clearErrors() {
+      (error !== null) && resetApplicationDeploymentsError()
+    }
   }, [error, success])
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<DeployFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
+          onCancel={onCancel}
           submitting={submitting}
           error={error}
           success={success}

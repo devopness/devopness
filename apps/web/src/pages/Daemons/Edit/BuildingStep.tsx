@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import {  SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
@@ -147,9 +147,11 @@ const BuildingStep = (): JSX.Element => {
             max={99}
             defaultValue='1'
             error={errors?.process_count}
-            inputref={register({ max: {
-              value: 99, message: 'The maximum process number is 99!'
-            }})}
+            inputref={register({
+              max: {
+                value: 99, message: 'The maximum process number is 99!'
+              }
+            })}
           />
         </RowItem>
       </Row>

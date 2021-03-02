@@ -1,4 +1,4 @@
-import React, { useState, useEffect, memo } from 'react'
+import React, { useState, useEffect } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import {
@@ -9,9 +9,8 @@ import {
 
 import { useProjects } from '../../../app/redux/projects'
 
-import { useFormError } from '../../../hooks/useFormError'
-
-import { Container, Steppers } from '../../../components/Forms'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import WelcomeProjectStep from './WelcomeProjectStep'
 import ProjectStep from './ProjectStep'
@@ -36,8 +35,6 @@ const ProjectForm = () => {
   } = useProjects()
 
   const { error, success } = projects
-
-  useFormError(error, useFormMethods.setError, resetProjectsError, false)
 
   const onSubmit = (project: ProjectFormProps) => {
     const projectCreate: SdkModels.ProjectCreate = {
@@ -67,22 +64,25 @@ const ProjectForm = () => {
         navigate(`/projects/${openedProject.data.id}/`)
       }
     }
+    return function clearErrors() {
+      (error !== null) && resetProjectsError()
+    }
   }, [error, success])
 
-  const steppers = [
-    { label: 'Welcome', component: <WelcomeProjectStep />, fieldsRequired: [] },
-    { label: 'Project', component: <ProjectStep />, fieldsRequired: [] },
+  const steppers: StepperDataProps<ProjectFormProps>[] = [
+    { label: 'Welcome', component: <WelcomeProjectStep />, validateFields: [] },
+    { label: 'Project', component: <ProjectStep />, validateFields: [] },
     {
       label: 'Name',
       component: <FormStep useFormContext={useFormContext} />,
-      fieldsRequired: ['name']
+      validateFields: ['name']
     }
   ]
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<ProjectFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
@@ -97,4 +97,4 @@ const ProjectForm = () => {
   )
 }
 
-export default memo(ProjectForm)
+export default ProjectForm

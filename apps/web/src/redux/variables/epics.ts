@@ -64,7 +64,6 @@ export const updateVariable = (action$: ActionsObservable<Actions>) => action$.p
   )),
 )
 
-
 export const deleteVariable = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(DELETE_APPLICATION_VARIABLE),
   mergeMap<CreateActionProps, any>(action => variables.deleteVariable(

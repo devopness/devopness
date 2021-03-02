@@ -24,22 +24,33 @@ import {
   CancelButton,
   ConfirmButton,
 } from './styled'
+import useFormError from 'src/hooks/useFormError'
 
 const NewVariable = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
 
   const { openedProject } = useProjects()
   const { openedApplication } = useApplications()
-  const { addVariableToApplication, fetchApplicationVariables, variables } = useVariables()
+  const {
+    addVariableToApplication,
+    fetchApplicationVariables,
+    variables,
+    resetVariableStateError
+  } = useVariables()
 
   const {
     handleSubmit,
     register,
     errors,
-    control
+    control,
+    setError,
+    getValues
   } = useForm()
 
   const { error, success } = variables
+
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(variables.error, setError, fieldList, resetVariableStateError)
 
   const onSubmit = (newData: Record<string, any>) => {
     addVariableToApplication({
@@ -107,11 +118,7 @@ const NewVariable = () => {
         <Label
           value='Value visibility'
           help
-          helpValue={`
-            We suggest to store sensible values ​​using the option of visibility hidden,
-            with this option enabled we gonna stop showing, and even traffic,  this information
-            in our web interface.
-          `}
+          helpValue='We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface.'
         />
         <Controller
           control={control}
@@ -135,12 +142,12 @@ const NewVariable = () => {
               onClick={(event) => onCancel(event)}
             >
               CANCEL
-              </Button>
+            </Button>
           </CancelButton>
           <ConfirmButton>
             <Button type='submit' loading={submitting}>
               CONFIRM
-              </Button>
+            </Button>
           </ConfirmButton>
         </GridButtons>
       </form>

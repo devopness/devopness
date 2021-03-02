@@ -1,4 +1,4 @@
-import React, { useEffect, useState, ChangeEvent } from 'react'
+import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 

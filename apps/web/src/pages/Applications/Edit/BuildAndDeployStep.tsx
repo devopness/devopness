@@ -71,6 +71,7 @@ const BuildAndDeployStep = () => {
       error={errors?.build_command}
       publicStyle={{ fontStyleValue: 'italic' }}
       disabled
+      inputref={register()}
     />
 
     <Label

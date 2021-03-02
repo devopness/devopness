@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 
 import { Text, Illustration } from '../../../components/Forms'
 
@@ -22,4 +22,4 @@ const WelcomeProjectStep = () => {
   </>)
 }
 
-export default WelcomeProjectStep;
+export default WelcomeProjectStep

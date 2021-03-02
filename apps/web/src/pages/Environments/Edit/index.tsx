@@ -3,7 +3,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { navigate, useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import { useEnvironments } from '../../../redux/environments'
@@ -49,6 +49,7 @@ const EditEnvironment = () => {
     watch,
     control,
     errors,
+    getValues
   } = useForm<FormData>()
 
   const {
@@ -65,7 +66,8 @@ const EditEnvironment = () => {
     resetOptions
   } = useStaticData()
 
-  useFormError(openedEnvironment.error, setError, resetEnvironmentError)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(openedEnvironment.error, setError, fieldList, resetEnvironmentError)
 
   const watchAllFields = watch()
 

@@ -54,16 +54,18 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
 
   const handleSetEnvironmentServersData = (newIndexListSelectedServers: number[]) => {
     setIndexListSelectedServers(newIndexListSelectedServers)
-    setValue('environment', {
-      label: props.openedEnvironment?.name,
-      value: props.openedEnvironment?.id,
-      servers: newIndexListSelectedServers
-    })
+    if (props.openedEnvironment !== null) {
+      setValue('environment', {
+        label: props.openedEnvironment.name,
+        value: props.openedEnvironment.id,
+        servers: newIndexListSelectedServers
+      })
+    }
   }
 
   const handleSelectedServer = (selectAllServers: boolean, serverId?: number): void => {
-    if (errors?.servers) {
-      clearErrors(['servers'])
+    if (errors?.environment || errors?.servers) {
+      clearErrors(['environment', 'servers'])
     }
 
     const environmentServers: SdkModels.ServerRelation[] | undefined = props.openedEnvironment?.servers

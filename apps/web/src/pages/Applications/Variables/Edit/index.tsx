@@ -7,7 +7,7 @@ import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
 import { useVariables } from '../../../../redux/variables'
 
-import { useFormError } from '../../../../hooks/useFormError'
+import useFormError from '../../../../hooks/useFormError'
 
 import {
   Container,
@@ -54,12 +54,14 @@ const EditVariable = () => {
     errors,
     control,
     setError,
-    setValue
+    setValue,
+    getValues
   } = useForm()
 
   const { error, success } = openedVariable
 
-  useFormError(error, setError, resetVariableStateError, false)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(error, setError, fieldList, resetVariableStateError)
 
   const getParameter = (entryPoint: string): number => {
     const href = window.location.href

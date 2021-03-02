@@ -19,14 +19,21 @@ interface ApplicationTypeOptionsProps {
 const RepositoryStep = () => {
   const [isWeb, setIsWeb] = useState<boolean>(false)
 
-  const { openedApplication } = useApplications()
+  const { errors, control, watch, setValue } = useFormContext()
 
-  const { errors, control, watch, register, setValue } = useFormContext()
+  const { openedApplication } = useApplications()
 
   const watchApplicationType: ApplicationTypeOptionsProps = watch('application_type')
 
+  const openedApplicationData: SdkModels.Application | null = openedApplication.data
+
   const handleSetDefaultValues = (application: SdkModels.Application) => {
-    setValue('name', application.name)
+    if (application.type === SdkModels.ApplicationType.Web) {
+      setValue('domain_name', application.domain_name)
+    } else {
+      setValue('name', application.name)
+    }
+
     if (application.source_provider) {
       const {
         provider,
@@ -67,10 +74,10 @@ const RepositoryStep = () => {
   }, [watchApplicationType])
 
   useEffect(() => {
-    if (openedApplication.data) {
-      handleSetDefaultValues(openedApplication.data)
+    if (openedApplicationData) {
+      handleSetDefaultValues(openedApplicationData)
     }
-  }, [openedApplication.data])
+  }, [openedApplicationData])
 
   return (<>
     <Text
@@ -132,10 +139,14 @@ const RepositoryStep = () => {
 
     <Label key='name_label' value={isWeb ? 'Domain-name' : 'Name'} />
     <Controller
-      defaultValue={''}
+      defaultValue={null}
       as={<Input type='text' />}
-      key='name'
-      name='name'
+      key='domain_name'
+      name={
+        (openedApplicationData?.type === SdkModels.ApplicationType.Web)
+          ? 'domain_name'
+          : 'name'
+      }
       control={control}
       error={errors?.name || errors?.domain_name}
       rules={{ required: true }}

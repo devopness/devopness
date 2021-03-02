@@ -66,7 +66,7 @@ const BuildingStep = (props: FormContextProp) => {
     />
     <Input
       type='text'
-      name='os'
+      name='to_os_user'
       key='to_os_user'
       placeholder='Ex: devopness'
       value='devopness'

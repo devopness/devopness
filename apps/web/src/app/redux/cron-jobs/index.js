@@ -42,9 +42,8 @@ export const useCronJobs = () => {
     resetOpenedCronJobsSuccess: () => dispatch(actionCreators.resetOpenedCronJobsSuccess()),
   }
 
-  useNotificationWithEffect(() => actions.resetCronJobsSuccess(), state.cronJobs.success, 'success')
-  useNotificationWithEffect(() => actions.resetOpenedCronJobsSuccess(), state.openedCronJob.success, 'success')
-  useNotificationWithEffect(() => actions.resetOpenedCronJobsError(), state.openedCronJob.error, 'error')
+  useNotificationWithEffect(actions.resetCronJobsSuccess, state.cronJobs.success, 'success')
+  useNotificationWithEffect(actions.resetOpenedCronJobsSuccess, state.openedCronJob.success, 'success')
 
   return {
     ...state,

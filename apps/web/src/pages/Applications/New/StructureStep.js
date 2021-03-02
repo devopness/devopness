@@ -1,5 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { useFormContext } from 'react-hook-form'
 
 import {
   Input,
@@ -7,7 +8,7 @@ import {
   Label,
 } from '../../../components/Forms'
 
-const StructureStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
+const StructureStep = ({ headerTitle, headerSubTitle }) => {
   const { register, errors } = useFormContext()
 
   return (<>
@@ -49,7 +50,6 @@ const StructureStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
 }
 
 StructureStep.propTypes = {
-  useFormContext: PropTypes.any,
   headerTitle: PropTypes.string,
   headerSubTitle: PropTypes.string,
 }

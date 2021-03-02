@@ -10,13 +10,13 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useNetwork } from '../../../redux/network'
 import { useEnvironments } from '../../../redux/environments'
 
-import { useFormError } from '../../../hooks/useFormError'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
-import { Container, Steppers } from '../../../components/Forms'
 import EnvironmentServerStepUtils from '../../../utils/EnvironmentServerStepUtils'
 import BuildingStep from './BuildingStep'
 
-export interface NetworkRules {
+export interface NetworkRulesProps {
   name: string;
   type: string;
   protocol: {
@@ -43,7 +43,7 @@ const NetworkRulesForm = () => {
     resetNetworkRulesError,
   } = useNetwork()
 
-  const useFormMethods = useForm<NetworkRules>({
+  const useFormMethods = useForm<NetworkRulesProps>({
     defaultValues: {
       name: undefined,
       type: undefined,
@@ -57,29 +57,7 @@ const NetworkRulesForm = () => {
     mode: 'onBlur'
   })
 
-  const externalStepValidation = (stepNumber: number) => {
-    const formValues: Record<string, any> = useFormMethods.getValues()
-
-    switch (stepNumber) {
-      case 1:
-        if (formValues?.environment?.servers.length === 0) {
-          useFormMethods.setError('environment', {
-            type: 'manual',
-            message: 'A environment must have at least one server checked.'
-          })
-          useFormMethods.setError('servers', {
-            type: 'manual',
-            message: 'You need to select a server!'
-          })
-          return false
-        }
-        return true
-      default:
-        return true
-    }
-  }
-
-  const onSubmit = (data: NetworkRules) => {
+  const onSubmit = (data: NetworkRulesProps) => {
     const networkModelData: SdkModels.NetworkRuleCreate = {
       name: data.name,
       type: SdkModels.NetworkRuleType.Inbound,
@@ -101,19 +79,20 @@ const NetworkRulesForm = () => {
     navigate(-1)
   }
 
-  useFormError(network.error, useFormMethods.setError, resetNetworkRulesError)
-
   useEffect(() => {
     if (network.success && network.actionId) {
       navigate(`/actions/${network.actionId}/`)
     }
-  }, [network.success, network.actionId])
+    return function clearErrors() {
+      (network.error !== null) && resetNetworkRulesError()
+    }
+  }, [network.success, network.error, network.actionId])
 
-  const steppers = [
+  const steppers: StepperDataProps<NetworkRulesProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep useFormContext={useFormContext} />,
-      fieldsRequired: ['name', 'port_from', 'protocol']
+      validateFields: ['name', 'port_from', 'ip_address_to', 'protocol']
     },
     {
       label: 'Servers',
@@ -121,14 +100,36 @@ const NetworkRulesForm = () => {
         moduleName='Network Rules'
         openedEnvironment={openedEnvironment.data}
       />,
-      fieldsRequired: ['environment']
+      validateFields: ['environment']
     }
   ]
+
+  const externalStepValidation = (stepNumber: number) => {
+    const formValues: NetworkRulesProps = useFormMethods.getValues()
+
+    switch (stepNumber) {
+      case 1:
+        if (formValues.environment.servers.length === 0) {
+          useFormMethods.setError('environment', {
+            type: 'manual',
+            message: 'A environment must have at least one server checked.'
+          })
+          useFormMethods.setError('servers', {
+            type: 'manual',
+            message: 'You need to select a server!'
+          })
+          return false
+        }
+        return true
+      default:
+        return true
+    }
+  }
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<NetworkRulesProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}

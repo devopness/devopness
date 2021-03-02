@@ -1590,7 +1590,7 @@ const useNavigationOptions = (): Route[] => {
               breadcrumbs: breadcrumbServices,
               subcrumbs: [
                 {
-                  label: `${service.name}`,
+                  label: `${service.type_human_readable}`,
                   list: [
                     {
                       label: 'All services',
@@ -1656,7 +1656,7 @@ const useNavigationOptions = (): Route[] => {
               breadcrumbs: breadcrumbServices,
               subcrumbs: [
                 {
-                  label: `${service.name}`,
+                  label: `${service.type_human_readable}`,
                   onClick: navigateTo(`${navigateBasePath}/${service.id}/`),
                   list: [
                     {
@@ -2218,7 +2218,7 @@ const useNavigationOptions = (): Route[] => {
       const project: SdkModels.Project = openedProject.data
       const environment: SdkModels.Environment = openedEnvironment.data
 
-      const navigateBasePath = `/projects/${project.id}environments/${environment.id}/network`
+      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/network`
 
       const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.NetworkRule)
 
@@ -2228,7 +2228,7 @@ const useNavigationOptions = (): Route[] => {
             bgColor: getMiniCardBackground(project.id)
           },
           label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}environments/`),
+          onClick: navigateTo(`/projects/${project.id}/environments/`),
           list: [],
         },
         {

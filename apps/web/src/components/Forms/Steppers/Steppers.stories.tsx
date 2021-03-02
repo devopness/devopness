@@ -1,32 +1,27 @@
-import React, { useState } from 'react'
+import React, { Fragment, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
+import { storiesOf } from '@storybook/react'
 import { withKnobs, text, button, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
-import Steppers, { StepperDataType } from '.'
-
-export default {
-  title: 'Forms/Stepper',
-  component: Steppers,
-  decorators: [withKnobs],
-}
+import Steppers, { StepperDataProps } from '.'
 
 export const Default = (): JSX.Element => {
   const [loadingSubmit, setLoadingSubmit] = useState(false)
-  const [steppersData, setSteppers] = useState<StepperDataType[]>([
-    { label: 'Step', component: (<></>), fieldsRequired: [] },
-    { label: 'Very large label', component: (<></>), fieldsRequired: [] }
+  const [steppersData, setSteppers] = useState<StepperDataProps<any>[]>([
+    { label: 'Step', component: (<Fragment />), validateFields: [] },
+    { label: 'Very large label', component: (<Fragment />), validateFields: [] }
   ])
 
   const useFormMethods = useForm()
 
   const addStep = (label: string) => {
     if (steppersData.length < 6) {
-      const defaultStep: StepperDataType = {
+      const defaultStep: StepperDataProps<any> = {
         label,
         component: (<></>),
-        fieldsRequired: []
+        validateFields: []
       }
 
       setSteppers([...steppersData, defaultStep])
@@ -41,7 +36,7 @@ export const Default = (): JSX.Element => {
     setSteppers(newSteppers)
   }
 
-  const onSubmit = (data: any) => {
+  const onSubmit = () => {
     setLoadingSubmit(!loadingSubmit)
   }
 
@@ -55,16 +50,15 @@ export const Default = (): JSX.Element => {
       <Steppers
         steppersData={steppersData}
         onSubmit={onSubmit}
-        onCancel={() => {}}
-
         disabledNext={boolean('Disabled Next', false)}
         disabledConfirm={boolean('Disabled Confirm', false)}
         submitting={loadingSubmit}
-
         useFormMethods={useFormMethods}
-        error={null}
-        success={null}
       />
     </Container>
   )
 }
+
+storiesOf('Components/Forms/Stepper', module)
+  .addDecorator(withKnobs)
+  .add('Default', () => <Default />)

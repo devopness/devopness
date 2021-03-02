@@ -133,9 +133,11 @@ const BuildingStep = (props: BuildingStepProps) => {
           max={99}
           defaultValue='1'
           error={errors?.process_count}
-          inputref={register({ max: {
-            value: 99, message: 'The maximum process number is 99!'
-          }})}
+          inputref={register({
+            max: {
+              value: 99, message: 'The maximum process number is 99!'
+            }
+          })}
         />
       </RowItem>
     </Row>

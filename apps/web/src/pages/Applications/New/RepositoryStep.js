@@ -1,7 +1,7 @@
 import React, { useEffect, useState, Fragment } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { useSourceProviders } from '../../../redux/source-providers'
 import { useRepositories } from 'app/redux/repositories'
@@ -13,7 +13,7 @@ import {
   Select,
 } from '../../../components/Forms'
 
-const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
+const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
   const [sourceProvidersOptions, setSourceProvidersOptions] = useState([{ icon: 'add', label: 'Connect a new source provider account', value: 'redirect', isCreateLink: true }])
   const [repositoriesOptions, setRepositoriesOptions] = useState([])
   const [isWeb, setIsWeb] = useState(false)
@@ -24,7 +24,6 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     watch,
     register,
     setValue,
-    clearErrors
   } = useFormContext()
 
   const { fetchProviders, providers } = useSourceProviders()
@@ -32,13 +31,6 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
 
   const watchSourceProvider = watch('source_provider')
   const watchApplicationType = watch('application_type')
-  const watchNameField = watch('name')
-
-  useEffect(() => {
-    if (errors?.name || errors?.domain_name) {
-      clearErrors(['name', 'domain_name'])
-    }
-  }, [watchNameField])
 
   useEffect(() => {
     if (watchApplicationType) {
@@ -156,20 +148,34 @@ const RepositoryStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       rules={{ required: true }}
     />
 
-    <Label key='name_label' value={isWeb ? 'Domain-name' : 'Name'} />
-    <Input
-      type='text'
-      key='name'
-      name='name'
-      placeholder={isWeb ? 'www.myawesomewebsite.com' : 'My Awesome Web site'}
-      error={isWeb ? errors?.domain_name : errors?.name}
-      inputref={register({ required: true })}
-    />
+    <Label key='domain_name_label' value={isWeb ? 'Domain-name' : 'Name'} />
+    {
+      isWeb
+        ? (
+          <Input
+            type='text'
+            key='domain_name'
+            name='domain_name'
+            placeholder='www.myawesomewebsite.com'
+            error={errors?.domain_name}
+            inputref={register({ required: true })}
+          />
+        )
+        : (
+          <Input
+            type='text'
+            key='name'
+            name='name'
+            placeholder='My Awesome Web site'
+            error={errors?.name}
+            inputref={register({ required: true })}
+          />
+        )
+    }
   </Fragment>)
 }
 
 RepositoryStep.propTypes = {
-  useFormContext: PropTypes.any,
   headerTitle: PropTypes.string,
   headerSubTitle: PropTypes.string,
 }

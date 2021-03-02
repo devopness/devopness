@@ -5,7 +5,7 @@ import { navigate } from '@reach/router'
 import { useForm } from 'react-hook-form'
 import { useProjects } from '../../../app/redux/projects'
 import { useNotifications } from '../../../hooks/notification'
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 
 import {
   Label,
@@ -45,9 +45,11 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     errors,
     setValue,
     setError,
+    getValues
   } = useForm()
 
-  useFormError(openedProject.error, setError, resetOpenedProjectError)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(openedProject.error, setError, fieldList, resetOpenedProjectError)
 
   const onSubmit = useCallback((newData: Record<string, any>) => {
     changeCurrentProject({ ...newData })

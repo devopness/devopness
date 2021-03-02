@@ -182,6 +182,9 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
     if (watchSelectEnvironment) {
       handleEnvironmentSelected(watchSelectEnvironment)
     }
+    if (errors?.environment || errors?.servers) {
+      clearErrors(['environment', 'servers'])
+    }
   }, [watchSelectEnvironment])
 
   useEffect(() => {

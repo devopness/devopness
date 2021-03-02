@@ -87,7 +87,7 @@ export const NextAndConfirmButton = styled.div`
 export const Stepper = withStyles({
   root: {
     border: 0,
-    borderBottom: '1px solid #E3E8F9',
+    borderBottom: `1px solid ${getColor('gray20')}`,
     color: '#FFF',
     backgroundColor: '#FFF',
     minHeight: 0,
@@ -99,19 +99,19 @@ export const Stepper = withStyles({
   }
 })(StepperCore)
 
-export const StepLabel = styled(StepLabelCore)<PropsStyled>`
+export const StepLabel = styled(StepLabelCore) <PropsStyled>`
   .MuiStepLabel-label.MuiStepLabel-alternativeLabel {
     margin-top: 5px;
   }
 `
 
 export const DisplayStep = styled.div<PropsStyled>`
-  display: ${({ disabled }:PropsStyled) => disabled && 'none'};
+  display: ${({ disabled }: PropsStyled) => disabled && 'none'};
   margin: 0;
   padding: 0;
 `
 
-export const useStylesMain = makeStyles((theme) => ({
+export const useStylesMain = makeStyles(() => ({
   root: {
     width: '100%',
   },
@@ -120,10 +120,10 @@ export const useStylesMain = makeStyles((theme) => ({
     letterSpacing: 0,
     fontWeight: 'normal',
     fontSize: '11px',
-    color: `${getColor('gray')}`,
+    color: getColor('gray'),
   },
   active: {
-    color: '#786EFD',
+    color: getColor('primary'),
   }
 }))
 
@@ -141,20 +141,20 @@ export const useStyleStepIconStyles = makeStyles({
     margin: 0,
     padding: 0,
     color: `${getColor('gray')}`,
-    backgroundColor: '#F5F6FF',
-    border: '1px solid #E3E8F9',
+    backgroundColor: getColor('grayBackground'),
+    border: `1px solid ${getColor('gray20')}`,
     borderRadius: '50%',
     zIndex: 1,
   },
   active: {
     color: '#FFF',
-    backgroundColor: '#786EFD',
-    border: '1px solid #786EFD',
+    backgroundColor: getColor('primary'),
+    border: `1px solid ${getColor('primary')}`,
     fontWeight: 'normal'
   }
 })
 
-export const useStylesStep = makeStyles((theme) => ({
+export const useStylesStep = makeStyles(() => ({
   root: {
     display: 'flex',
     justifyContent: 'center',
@@ -172,6 +172,6 @@ export const useStylesStep = makeStyles((theme) => ({
     paddingRight: 15,
   },
   active: {
-    borderTop: '1px solid #786EFD',
+    borderTop: `1px solid ${getColor('primary')}`,
   },
 }))

@@ -8,10 +8,10 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 import { useServices } from '../../../redux/services'
 import { useProjects } from '../../../app/redux/projects'
 
-import { useFormError } from '../../../hooks/useFormError'
 import { useNotifications } from '../../../hooks/notification'
 
-import { Container, Steppers } from '../../../components/Forms'
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import BuildingStep from './BuildingStep'
 import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
@@ -19,7 +19,10 @@ import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface ServiceFormProps {
-  name: Record<string, SdkModels.ServiceName>;
+  type: {
+    label: string;
+    value: SdkModels.ServiceName;
+  };
   version: Record<string, string>;
   auto_start: boolean;
   initial_state: SdkModels.ServiceInitialState,
@@ -68,7 +71,7 @@ const ServiceForm = () => {
 
   const onSubmit = (formData: ServiceFormProps): void => {
     const serviceCreate: SdkModels.ServiceCreate = {
-      type: formData.name.value,
+      type: formData.type.value,
       auto_start: true,
       initial_state: SdkModels.ServiceInitialState.Started,
       environments: [{
@@ -87,11 +90,23 @@ const ServiceForm = () => {
     navigate(`/projects/${openedProject.data?.id}/services/`)
   }
 
-  const steppers = [
+  useEffect(() => {
+    setSubmitting(false)
+
+    if (services.success) {
+      notifySuccess(services.success)
+      navigate(`/projects/${openedProject.data?.id}/services/`)
+    }
+    return () => {
+      resetServicesData()
+    }
+  }, [services.error, services.success])
+
+  const steppers: StepperDataProps<ServiceFormProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep useFormContext={useFormContext} />,
-      fieldsRequired: ['name', 'version']
+      validateFields: ['type', 'version']
     },
     {
       label: 'Environment',
@@ -101,31 +116,14 @@ const ServiceForm = () => {
         skeletonImage={EMPTY_SERVERS}
         disabledTable={submitting}
       />,
-      fieldsRequired: ['environment']
+      validateFields: ['environment']
     }
   ]
-
-  useFormError(services.error, useFormMethods.setError, resetServicesData, false)
-
-  useEffect(() => {
-    setSubmitting(false)
-
-    if (services.success) {
-      notifySuccess(services.success)
-      navigate(`/projects/${openedProject.data?.id}/services/`)
-    }
-  }, [services.error, services.success])
-
-  useEffect(() => {
-    return () => {
-      resetServicesData()
-    }
-  }, [])
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<ServiceFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}

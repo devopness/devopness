@@ -102,6 +102,7 @@ const BuildingStep = (props: BuildingStepProps) => {
       key='ip_address_to'
       name='ip_address_to'
       placeholder='Ex: 123.12.12.1'
+      inputref={register()}
     />
 
     <Label

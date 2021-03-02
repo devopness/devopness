@@ -5,7 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
 import { useAuth } from '../../../redux/auth'
-import { useFormError } from '../../../hooks/useFormError'
+import useFormError from '../../../hooks/useFormError'
 
 import Cover from '../../../components/Cover'
 
@@ -41,6 +41,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
     errors,
     setError,
     watch,
+    getValues
   } = useForm<SdkModels.UserPasswordReset>()
 
   const {
@@ -62,7 +63,8 @@ const ResetPassword: React.FC = (): JSX.Element => {
     resetUserPassword(resetData)
   }
 
-  useFormError(error, setError, resetPasswordResetLinkError, false)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(error, setError, fieldList, resetPasswordResetLinkError)
 
   const handleDisplayAlert = (alertErrors?: Record<string, any>) => {
     if (alertErrors) {
@@ -74,12 +76,11 @@ const ResetPassword: React.FC = (): JSX.Element => {
     if (success) {
       navigate(`/login?password_reseted=${success.message}`)
     } else if (error?.errors) {
-      const fieldsErrors = error?.errors
+      const fieldsErrors: any = error.errors
+      const [message] = fieldsErrors?.token || fieldsErrors?.email
 
-      if (fieldsErrors?.token?.length || fieldsErrors?.email?.length) {
-        setDisplayAlertErrors({
-          message: fieldsErrors?.token[0] || fieldsErrors?.email[0]
-        })
+      if (message) {
+        setDisplayAlertErrors({ message })
       }
     }
   }, [success, error])

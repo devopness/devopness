@@ -3,12 +3,12 @@
  * redux state.
  */
 import * as actions from './constants'
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
 export interface InitialState {
   ssl: {
     data: SdkModels.SslCertificate[] | null;
-    error?: Record<string, any> | null;
+    error?: SdkExceptions.ErrorResponseData | null;
     success?: string | object | null;
     loading: boolean;
   },

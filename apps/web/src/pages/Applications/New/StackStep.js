@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { useStaticData } from 'app/redux/static-data'
 
@@ -10,7 +10,7 @@ import {
   Select,
 } from '../../../components/Forms'
 
-const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
+const StackStep = ({ headerTitle, headerSubTitle }) => {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState([])
   const [programmingLanguageSelected, setProgrammingLanguageSelected] = useState({})
 
@@ -128,7 +128,7 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
       install_dependencies_prod: true
     }
 
-    setValue('install_dependence', installDependence)
+    setValue('install_dependencies', installDependence)
 
     return () => resetOptions()
   }, [])
@@ -177,13 +177,13 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
     />
 
     <Label
-      key='install_dependence_label'
+      key='install_dependencies_label'
       value='Install for this environment dependencies of:'
     />
     <Controller
       as={<Select />}
-      key='install_dependence'
-      name='install_dependence'
+      key='install_dependencies'
+      name='install_dependencies'
       control={control}
       options={[
         { label: 'Production', value: 1, install_dependencies_dev: false, install_dependencies_prod: true },
@@ -192,14 +192,13 @@ const StackStep = ({ useFormContext, headerTitle, headerSubTitle }) => {
         { label: 'None', value: 4, install_dependencies_dev: false, install_dependencies_prod: false },
       ]}
       defaultValue={null}
-      error={errors?.install_dependence}
+      error={errors?.install_dependencies}
       rules={{ required: true }}
     />
   </>)
 }
 
 StackStep.propTypes = {
-  useFormContext: PropTypes.any,
   headerTitle: PropTypes.string,
   headerSubTitle: PropTypes.string,
 }

@@ -27,8 +27,6 @@ export const useDaemons = () => {
 
   const projectId = getParameter('/projects/[0-9]+')
 
-  const { daemons, openedDaemons } = state
-
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
     addDaemons: data => dispatch(actionCreators.addDaemons({ data, projectId: projectId })),
@@ -44,9 +42,8 @@ export const useDaemons = () => {
     resetOpenedDaemonData: () => dispatch(actionCreators.resetOpenedDaemonData()),
   }
 
-  useNotificationWithEffect(() => actions.resetDaemonsSuccess(), daemons.success, 'success')
-  useNotificationWithEffect(() => actions.resetOpenedDaemonSuccess(), openedDaemons.success, 'success')
-  useNotificationWithEffect(() => actions.resetOpenedDaemonError(), openedDaemons.error, 'error')
+  useNotificationWithEffect(actions.resetDaemonsSuccess, state.daemons.success, 'success')
+  useNotificationWithEffect(actions.resetOpenedDaemonSuccess, state.openedDaemons.success, 'success')
 
   return {
     ...state,

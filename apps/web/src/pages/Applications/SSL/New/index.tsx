@@ -7,7 +7,7 @@ import { useProjects } from '../../../../app/redux/projects'
 import { useApplications } from '../../../../app/redux/applications'
 import { useSSL } from '../../../../app/redux/ssl'
 
-import { useFormError } from '../../../../hooks/useFormError'
+import useFormError from '../../../../hooks/useFormError'
 
 import {
   Label,
@@ -49,12 +49,14 @@ const NewSSL: React.FC = (): JSX.Element => {
     control,
     errors,
     setError,
-    setValue
+    setValue,
+    getValues
   } = useForm<FormData>()
 
   const { error, success } = ssl
 
-  useFormError(error, setError, resetSSLError)
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(error, setError, fieldList, resetSSLError)
 
   const onSubmit = (data: FormData): void => {
     const sslCertificateCreate: SdkModels.SslCertificateCreate = {

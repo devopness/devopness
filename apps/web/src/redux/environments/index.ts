@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { SdkModels, ApiResponse } from '@devopness/sdk-js'
 
 import { useNotificationWithEffect } from '../../hooks/notification'
 
@@ -49,17 +48,7 @@ export const useEnvironments = () => {
     resetEnvironmentData: () => dispatch(actionCreators.resetEnvironmentData()),
   }
 
-  const getTypeError = (error: ApiResponse<SdkModels.ApiError> | null) => {
-    if (error && error.status === 403) {
-      return 'Forbidden'
-    }
-    return null
-  }
-
-  useNotificationWithEffect(() => actions.resetEnvironmentsError(), environments.error, getTypeError(environments.error))
   useNotificationWithEffect(() => actions.resetEnvironmentsSuccess(), environments.success, 'success')
-
-  useNotificationWithEffect(() => actions.resetEnvironmentError(), openedEnvironment.error, getTypeError(openedEnvironment.error))
   useNotificationWithEffect(() => actions.resetEnvironmentSuccess(), openedEnvironment.success, 'success')
 
   return {
