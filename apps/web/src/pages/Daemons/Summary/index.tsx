@@ -3,109 +3,101 @@ import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import Button, { ButtonType } from '../../../components/Button'
-import Table from '../../../components/Table'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Tooltip from '../../../components/Tooltip'
+import Button, { ButtonType } from 'src/components/Button'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
 
-import { useDaemons } from '../../../app/redux/daemons'
+import { useDaemons } from 'src/app/redux/daemons'
 
-import { getColor } from '../../../helpers/theme'
+import { getColor } from 'src/helpers/theme'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { ActionsContainer, ButtonLink } from './styled'
-import { getImageAssetURLFor } from '../../../helpers/assets'
 
 const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
 
-interface DaemonProps extends SdkModels.Daemon {
+interface DaemonData extends SdkModels.Daemon {
   actions?: any;
 }
 
-const DaemonsSummary = () => {
-  const [tableData, setTableData] = useState<DaemonProps[]>([])
+interface DaemonProps {
+  projectId: number;
+  environmentId: number;
+}
 
-  const {
-    daemons,
-    fetchDaemonsByProjectId,
-    resetDaemonsData
-  } = useDaemons()
+const setTooltipOfText = (value: any) => (
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    {value}
+  </Tooltip>
+)
 
-  const setTooltipOfText = (value: any) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
-      {value}
-    </Tooltip>
-  )
+const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
+  const [tableData, setTableData] = useState<DaemonData[]>([])
 
-  const setColumnWithIcon = ({ color, icon, value }: Record<string, any>) => {
-    return (
-      <CellWrapper
-        icon={icon}
-        iconBackgroundColor={color}
-        value={
-          <Tooltip title={value?.application?.name} enableOnlyWithEllipsisPoints>
-            <ButtonLink
-              onClick={() => navigate(`../applications/${value.application?.id}/`)}>
-              {value.application?.name}
-            </ButtonLink>
-          </Tooltip>
-        }
-      />
-    )
-  }
+  const { daemons } = useDaemons()
 
-  const columns: Column<DaemonProps>[] = [
+  const columns: Column<DaemonData>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: Cell<DaemonProps>) => <CellWrapper
-        iconBackgroundColor={getColor('daemon')}
-        icon='eye2Line'
-        value={setTooltipOfText(data.value)}
-      />
+      Cell: (data: Cell<DaemonData>) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('daemon')}
+          icon='eye2Line'
+          value={setTooltipOfText(data.row.original.name)}
+        />
+      )
     },
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: Cell<DaemonProps>) => setTooltipOfText(data.value)
+      Cell: (data: Cell<DaemonData>) => setTooltipOfText(data.row.original.command)
     },
     {
       accessor: 'run_as_user',
       Header: 'Run as',
-      Cell: (data: Cell<DaemonProps>) => setTooltipOfText(data.value)
+      Cell: (data: Cell<DaemonData>) => setTooltipOfText(data.row.original.run_as_user)
     },
     {
       accessor: 'application',
       Header: 'Required By',
-      Cell: (data: Cell<DaemonProps>) => {
-        const value = data.row.original
-        const columnWithIconData = {
-          color: getColor('applications'),
-          icon: 'devices',
-          value
-        }
+      Cell: (data: Cell<DaemonData>) => {
+        const application = data.row.original.application
 
-        return setColumnWithIcon(columnWithIconData)
+        if (application) {
+          return (
+            <CellWrapper
+              icon='devices'
+              iconBackgroundColor={getColor('applications')}
+              value={
+                <Tooltip title={application.name} enableOnlyWithEllipsisPoints>
+                  <ButtonLink
+                    onClick={() => navigate(`../applications/${application.id}/`)}>
+                    {application.name}
+                  </ButtonLink>
+                </Tooltip>
+              }
+            />
+          )
+        }
+        return '—'
       }
     },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<DaemonProps>) => (
+      Cell: (data: Cell<DaemonData>) => (
         <ActionsContainer key={data.row.id} >
           <Button
             type='button'
             typeSize='medium'
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${data.row.original.id}/`)}
+            onClick={() => {
+              navigate(`/projects/${projectId}/environments/${environmentId}/daemons/${data.row.original.id}/`)
+            }}
           >
             Details
-          </Button>
-          <Button
-            type='button'
-            typeSize='medium'
-            onClick={() => navigate(`${data.row.original.id}/sync/`)}
-          >
-            Servers
           </Button>
         </ActionsContainer>
       )
@@ -113,21 +105,11 @@ const DaemonsSummary = () => {
   ]
 
   useEffect(() => {
-    if (daemons.data) {
-      setTableData(daemons.data)
-    }
-  }, [daemons.data])
-
-  useEffect(() => {
-    fetchDaemonsByProjectId()
-
-    return () => {
-      resetDaemonsData()
-    }
+    setTableData(daemons.data)
   }, [])
 
   return (
-    <Table<DaemonProps>
+    <Table<DaemonData>
       columns={columns}
       data={tableData}
       loading={daemons.loading}

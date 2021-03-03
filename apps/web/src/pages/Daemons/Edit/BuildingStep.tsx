@@ -2,31 +2,46 @@ import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useProjects } from '../../../app/redux/projects'
-import { useDaemons } from '../../../app/redux/daemons'
-import { Text, Label, Input, Select } from '../../../components/Forms'
-import { Row, RowItem } from '../styled'
+import { useProjects } from 'src/app/redux/projects'
+import { useDaemons } from 'src/app/redux/daemons'
 
-export type SelectOption = {
+import {
+  Text,
+  Label,
+  Input,
+  Select
+} from 'src/components/Forms'
+import { Row, RowItem } from './styled'
+
+export interface SelectOption {
   label: string;
   value: string;
 }
 
-const BuildingStep = (): JSX.Element => {
+const BuildingStep = () => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
 
   const { openedProject } = useProjects()
-  const { openedDaemons } = useDaemons()
-  const { setValue, register, errors, control } = useFormContext()
+  const { openedDaemon } = useDaemons()
+
+  const {
+    setValue,
+    register,
+    errors,
+    control
+  } = useFormContext()
 
   const handleSetProjectUserOptions = () => {
-    const openedProjectUsers = openedProject?.data?.os_users || []
-    const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
-      label: props.name,
-      value: props.name
-    }))
+    const project = openedProject.data
 
-    setUserOptions(projectUserOptions)
+    if (Array.isArray(project.os_users)) {
+      const projectUserOptions = project.os_users.map((projectUser: Record<string, any>) => ({
+        label: projectUser.name,
+        value: projectUser.name,
+      }))
+
+      setUserOptions(projectUserOptions)
+    }
   }
 
   const handleSetDefaultValues = (daemon: SdkModels.Daemon) => {
@@ -41,16 +56,16 @@ const BuildingStep = (): JSX.Element => {
   }
 
   useEffect(() => {
-    if (openedProject?.data) {
+    if (openedProject.data !== null) {
       handleSetProjectUserOptions()
     }
   }, [openedProject.data])
 
   useEffect(() => {
-    if (openedDaemons?.data) {
-      handleSetDefaultValues(openedDaemons.data)
+    if (openedDaemon.data !== null) {
+      handleSetDefaultValues(openedDaemon.data)
     }
-  }, [openedDaemons.data])
+  }, [openedDaemon.data])
 
   return (
     <>

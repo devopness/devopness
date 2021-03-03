@@ -1,31 +1,17 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
-import { SdkModels } from '@devopness/sdk-js'
-import {
-  useForm,
-  FormProvider,
-  useFormContext
-} from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { useDaemons } from '../../../app/redux/daemons'
-import { useProjects } from '../../../app/redux/projects'
+import { useDaemons } from 'src/app/redux/daemons'
+import { useEnvironments } from 'src/redux/environments'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
-import BuildingStep from './BuildingStep'
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import BuildingStep, { SelectOption } from './BuildingStep'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
-
-export interface SelectOption {
-  label: string;
-  value: string | number;
-  servers: SdkModels.EnvironmentLinkItem[];
-}
-
-interface CronJobsFormProps {
+interface DaemonFormProps {
   name: string;
   command: string;
   working_directory: string;
@@ -33,26 +19,69 @@ interface CronJobsFormProps {
   run_as_user: SelectOption;
   auto_generated?: boolean;
   environment: {
-    label: number;
-    value: any;
-    servers: Array<number>;
-  };
+    label: string;
+    value: number;
+    servers: number[];
+  }
 }
 
-const DaemonForm = () => {
-  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
-  const [submitting, setSubmitting] = useState(false)
+interface DaemonProps {
+  projectId: number;
+  environmentId: number;
+}
 
-  const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
+const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
+  const { openedEnvironment } = useEnvironments()
+  const { addDaemons, daemons } = useDaemons()
 
-  const { openedProject } = useProjects()
-  const {
-    addDaemons,
-    daemons,
-    resetDaemonsError
-  } = useDaemons()
+  const useFormMethods = useForm<DaemonFormProps>({ mode: 'onBlur' })
 
-  const { error, success } = daemons
+  const onSubmit = (data: DaemonFormProps) => {
+    addDaemons(projectId, {
+      name: data.name,
+      command: data.command,
+      working_directory: data.working_directory,
+      process_count: data.process_count,
+      run_as_user: data.run_as_user.value,
+      auto_generated: data.auto_generated,
+      environments: [{
+        id: data.environment.value,
+        servers: data.environment.servers
+      }]
+    })
+  }
+
+  const onCancel = () => {
+    navigate(`/projects/${projectId}/environments/${environmentId}/daemons/`)
+  }
+
+  useEffect(() => {
+    if (daemons.success) {
+      navigate(`/actions/${daemons.actionId}/`)
+    }
+  }, [daemons.success])
+
+  const steppers: StepperDataProps<DaemonFormProps>[] = [
+    {
+      label: 'Building',
+      component: <BuildingStep />,
+      validateFields: [
+        'name',
+        'command',
+        'working_directory',
+        'run_as_user',
+        'process_count'
+      ]
+    },
+    {
+      label: 'Servers',
+      component: <EnvironmentServerStepUtils
+        moduleName='Daemons'
+        openedEnvironment={openedEnvironment.data}
+      />,
+      validateFields: ['environment']
+    }
+  ]
 
   const externalStepValidation = (step: number) => {
     const { environment } = useFormMethods.getValues()
@@ -76,91 +105,17 @@ const DaemonForm = () => {
     }
   }
 
-  const onSubmit = (data: CronJobsFormProps) => {
-    addDaemons({
-      name: data.name,
-      command: data.command,
-      working_directory: data.working_directory,
-      process_count: data.process_count,
-      run_as_user: data.run_as_user.value,
-      auto_generated: data.auto_generated,
-      environments: [{
-        id: data.environment.value,
-        servers: data.environment.servers
-      }]
-    })
-    setSubmitting(true)
-  }
-
-  const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/daemons/`)
-  }
-
-  const handleSetProjectUserOptions = () => {
-    const openedProjectUsers = openedProject.data.os_users
-
-    const projectUserOptions = openedProjectUsers.map((props: Record<string, any>) => ({
-      label: props.name,
-      value: props.name,
-    }))
-
-    setUserOptions(projectUserOptions)
-  }
-
-  useEffect(() => {
-    if (openedProject.data) {
-      handleSetProjectUserOptions()
-    }
-  }, [openedProject.data])
-
-  useEffect(() => {
-    setSubmitting(false)
-    if (success) {
-      navigate(`/projects/${openedProject.data?.id}/daemons/`)
-    }
-    return function clearErrors() {
-      (error !== null) && resetDaemonsError()
-    }
-  }, [error, success])
-
-  const steppers: StepperDataProps<CronJobsFormProps>[] = [
-    {
-      label: 'Building',
-      component: <BuildingStep
-        useFormContext={useFormContext}
-        userOptions={userOptions}
-      />,
-      validateFields: [
-        'name',
-        'command',
-        'working_directory',
-        'run_as_user',
-        'process_count'
-      ]
-    },
-    {
-      label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='In which environment will this Daemon run?'
-        headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={submitting}
-      />,
-      validateFields: ['environment']
-    }
-  ]
-
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<CronJobsFormProps>
+        <Steppers<DaemonFormProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={submitting}
-          error={error}
-          success={success}
+          submitting={daemons.loading}
+          error={daemons.error}
+          success={daemons.success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>

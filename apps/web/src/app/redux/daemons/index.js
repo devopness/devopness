@@ -17,33 +17,62 @@ export {
 export const useDaemons = () => {
   // select duck from store
   const state = useSelector(state => state.daemons)
-  const getParameter = (entryPoint) => {
-    const href = window.location.href
-    const matchId = href.match(`${entryPoint}`)
-    const splitedMatch = matchId ? matchId[0].split('/') : []
-
-    return splitedMatch[splitedMatch.length - 1]
-  }
-
-  const projectId = getParameter('/projects/[0-9]+')
 
   const dispatch = useDispatch()
+
   const actions = { // set actions with dispatch
-    addDaemons: data => dispatch(actionCreators.addDaemons({ data, projectId: projectId })),
-    updateDaemon: data => dispatch(actionCreators.updateDaemon({ data })),
-    fetchDaemonsByProjectId: () => dispatch(actionCreators.fetchDaemonsByProjectId(projectId)),
+    fetchDaemonsByProjectId: (projectId) => {
+      if (projectId) {
+        return dispatch(actionCreators.fetchDaemonsByProjectId({
+          params: { projectId }
+        }))
+      }
+    },
+    fetchListEnvironmentDaemons: (environmentId) => {
+      if (environmentId) {
+        return dispatch(actionCreators.fetchListEnvironmentDaemons({
+          params: { environmentId }
+        }))
+      }
+    },
+    fetchDaemonById: daemonId => {
+      if (daemonId) {
+        return dispatch(actionCreators.fetchDaemonById({
+          params: { daemonId }
+        }))
+      }
+    },
+    addDaemons: (projectId, data) => {
+      if (projectId && data) {
+        return dispatch(actionCreators.addDaemons({
+          params: { projectId, data }
+        }))
+      }
+    },
+    updateDaemon: data => {
+      if (data) {
+        return dispatch(actionCreators.updateDaemon({
+          params: { data }
+        }))
+      }
+    },
+    deleteDaemon: daemonsId => {
+      if (daemonsId) {
+        return dispatch(actionCreators.deleteDaemon({
+          params: { daemonsId }
+        }))
+      }
+    },
     resetDaemonsError: () => dispatch(actionCreators.resetDaemonsError()),
     resetDaemonsSuccess: () => dispatch(actionCreators.resetDaemonsSuccess()),
     resetDaemonsData: () => dispatch(actionCreators.resetDaemonsData()),
-    fetchDaemonById: daemonId => dispatch(actionCreators.fetchDaemonById(daemonId)),
-    deleteDaemon: daemonsId => dispatch(actionCreators.deleteDaemon(daemonsId)),
     resetOpenedDaemonError: () => dispatch(actionCreators.resetOpenedDaemonError()),
     resetOpenedDaemonSuccess: () => dispatch(actionCreators.resetOpenedDaemonSuccess()),
     resetOpenedDaemonData: () => dispatch(actionCreators.resetOpenedDaemonData()),
   }
 
   useNotificationWithEffect(actions.resetDaemonsSuccess, state.daemons.success, 'success')
-  useNotificationWithEffect(actions.resetOpenedDaemonSuccess, state.openedDaemons.success, 'success')
+  useNotificationWithEffect(actions.resetOpenedDaemonSuccess, state.openedDaemon.success, 'success')
 
   return {
     ...state,

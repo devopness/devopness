@@ -1,46 +1,66 @@
-import React, { useEffect } from 'react'
-import { Controller } from 'react-hook-form'
+import React, { useState, useEffect } from 'react'
+import { Controller, useFormContext } from 'react-hook-form'
+
+import { useProjects } from 'src/app/redux/projects'
 
 import {
   Input,
   Select,
   Text,
   Label
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 
 import {
   Row,
   RowItem
-} from '../styled'
+} from './styled'
 
-type SelectOption = {
+export interface SelectOption {
   label: string;
-  value: any;
+  value: string;
 }
 
-type BuildingStepProps = {
-  useFormContext: any;
-  userOptions: SelectOption[];
-}
+const BuildingStep = () => {
+  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
 
-const BuildingStep = (props: BuildingStepProps) => {
+  const { openedProject } = useProjects()
   const {
     setValue,
     register,
     control,
     errors,
-  } = props.useFormContext()
+  } = useFormContext()
 
   const handleSetOptionDefault = (field: string, option: Record<string, any>) => {
     setValue(field, option)
   }
 
+  const handleSetProjectUserOptions = () => {
+    const project = openedProject.data
+
+    if (Array.isArray(project.os_users)) {
+      const projectUserOptions = project.os_users.map((projectUser: Record<string, any>) => ({
+        label: projectUser.name,
+        value: projectUser.name,
+      }))
+
+      setUserOptions(projectUserOptions)
+    }
+  }
+
   useEffect(() => {
-    const [firstOption] = props.userOptions
+    if (openedProject.data !== null) {
+      handleSetProjectUserOptions()
+    }
+  }, [openedProject.data])
+
+  useEffect(() => {
+    const [firstOption] = userOptions
+
     if (firstOption) {
       handleSetOptionDefault('run_as_user', firstOption)
     }
-  }, [props.userOptions])
+  }, [userOptions])
 
   return (<>
     <Text
@@ -93,30 +113,31 @@ const BuildingStep = (props: BuildingStepProps) => {
     <Row>
       <RowItem>
         {
-          props.userOptions && (<>
-            <Label
-              value='Run as'
-              help
-              helpValue={`
+          userOptions && (
+            <>
+              <Label
+                value='Run as'
+                help
+                helpValue={`
                 We recommend running your Daemons
                 under a system user account that has
                 only the required privileges.
                 Using root for a Daemon should be very
                 rare and avoided whenever possible.
               `}
-            />
-            <Controller
-              as={<Select />}
-              key='run_as_user'
-              name='run_as_user'
-              options={props.userOptions}
-              placeholder='Select a user'
-              defaultValue={null}
-              error={errors?.run_as_user}
-              rules={{ required: true }}
-              control={control}
-            />
-          </>)
+              />
+              <Controller
+                as={<Select />}
+                key='run_as_user'
+                name='run_as_user'
+                options={userOptions}
+                placeholder='Select a user'
+                defaultValue={null}
+                error={errors?.run_as_user}
+                rules={{ required: true }}
+                control={control}
+              />
+            </>)
         }
       </RowItem>
       <RowItem>

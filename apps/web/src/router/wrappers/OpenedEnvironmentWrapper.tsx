@@ -45,7 +45,7 @@ const OpenedEnvironmentWrapper = ({ children, projectId, environmentId }: PropsW
     }
   }, [openedEnvironment.data])
 
-  if (openedEnvironment.data === null && openedEnvironment.loading) {
+  if (openedEnvironment.data === null) {
     return (<Loader />)
   }
 

@@ -29,7 +29,7 @@ const EnvironmentServicesWrapper = ({ children, environmentId }: PropsWithChildr
     }
   }, [hookLocation, environmentId])
 
-  if (services.data === null || services.loading) {
+  if (services.data === null) {
     return (<Loader />)
   }
 

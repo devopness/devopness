@@ -29,7 +29,7 @@ const OpenedNetworkRuleWrapper = ({ children, networkId }: PropsWithChildren<Ope
     }
   }, [hookLocation, networkId])
 
-  if (openedNetworkRule.data === null && openedNetworkRule.loading) {
+  if (openedNetworkRule.data === null) {
     return (<Loader />)
   }
 

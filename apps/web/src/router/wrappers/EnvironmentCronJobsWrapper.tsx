@@ -27,7 +27,7 @@ const EnvironmentCronJobsWrapper = ({ children, environmentId }: PropsWithChildr
     }
   }, [environmentId])
 
-  if (cronJobs.data === null || cronJobs.loading) {
+  if (cronJobs.data === null) {
     return (<Loader />)
   }
 

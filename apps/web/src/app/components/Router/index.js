@@ -18,6 +18,8 @@ import EnvironmentNetworkRulesWrapper from '../../../router/wrappers/Environment
 import OpenedNetworkRuleWrapper from '../../../router/wrappers/OpenedNetworkRuleWrapper'
 import EnvironmentServersWrapper from '../../../router/wrappers/EnvironmentServersWrapper'
 import OpenedServerWrapper from '../../../router/wrappers/OpenedServerWrapper'
+import EnvironmentDaemonsWrapper from '../../../router/wrappers/EnvironmentDaemonsWrapper'
+import OpenedDaemonWrapper from '../../../router/wrappers/OpenedDaemonWrapper'
 import OpenedSSHKeyWrapper from '../../../router/wrappers/OpenedSSHKeyWrapper'
 import EnvironmentSSHKeysWrapper from '../../../router/wrappers/EnvironmentSSHKeysWrapper'
 import EnvironmentServicesWrapper from '../../../router/wrappers/EnvironmentServicesWrapper'
@@ -156,6 +158,18 @@ const Router = () => {
                   <EnvironmentServersWrapper path='/'>
                     <Servers.Summary path='/' />
                   </EnvironmentServersWrapper>
+                </BaseWrapper>
+
+                <BaseWrapper path='daemons'>
+                  <NotFound default subject='daemon' />
+                  <Daemons.New path='add' />
+                  <OpenedDaemonWrapper path=':daemonId'>
+                    <Daemons.Details path='/' />
+                    <Daemons.Edit path='edit' />
+                  </OpenedDaemonWrapper>
+                  <EnvironmentDaemonsWrapper path='/'>
+                    <Daemons.Summary path='/' />
+                  </EnvironmentDaemonsWrapper>
                 </BaseWrapper>
 
                 <BaseWrapper path='ssh-keys'>

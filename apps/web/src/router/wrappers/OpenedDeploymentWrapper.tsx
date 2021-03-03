@@ -28,7 +28,7 @@ const OpenedDeploymentWrapper = ({ children, deployId }: PropsWithChildren<Opene
     }
   }, [hookLocation, deployId])
 
-  if (openedDeployment.loading || !openedDeployment.data) {
+  if (openedDeployment.data === null) {
     return <Loader />
   }
 

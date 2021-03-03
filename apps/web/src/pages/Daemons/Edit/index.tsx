@@ -1,20 +1,16 @@
 import React, { useState, useEffect } from 'react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useProjects } from '../../../app/redux/projects'
-import { useDaemons } from '../../../app/redux/daemons'
+import { useEnvironments } from 'src/redux/environments'
+import { useDaemons } from 'src/app/redux/daemons'
 
-import { Container, Steppers } from '../../../components/Forms'
-import { StepperDataProps } from '../../../components/Forms/Steppers'
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
-
-import { getImageAssetURLFor } from '../../../helpers/assets'
-
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
 interface EditDaemonFormProps {
   name: string;
@@ -30,31 +26,28 @@ interface EditDaemonFormProps {
   }
 }
 
-const EditDaemon = (): JSX.Element => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface EditDaemonProps {
+  projectId: number;
+  environmentId: number;
+  daemonId: number;
+}
 
-  const { daemonId } = useParams()
+const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => {
+  const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
+
+  const { openedEnvironment } = useEnvironments()
+
   const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
-  const { setError, setValue } = useFormMethods
 
-  const { openedProject } = useProjects()
-  const {
-    openedDaemons,
-    updateDaemon,
-    fetchDaemonById,
-    resetOpenedDaemonData,
-  } = useDaemons()
-  const { error, success } = openedDaemons
+  const { openedDaemon, updateDaemon } = useDaemons()
 
   const handleCancel = () => {
-    if (openedProject?.data && openedDaemons?.data) {
-      navigate(`/projects/${openedProject.data.id}/daemons/${openedDaemons.data.id}/`)
-    }
+    navigate(`/projects/${projectId}/environments/${environmentId}/daemons/${daemonId}/`)
   }
 
   const handleSubmit = (daemon: EditDaemonFormProps) => {
     const updateDaemonData: SdkModels.DaemonUpdate = {
-      id: openedDaemons?.data?.id,
+      id: daemonId,
       name: daemon.name,
       command: daemon.command,
       working_directory: daemon.working_directory,
@@ -68,42 +61,25 @@ const EditDaemon = (): JSX.Element => {
     }
 
     updateDaemon(updateDaemonData)
-    setSubmitting(true)
   }
 
-  const handleSetEnvironmentDefaultValues = () => {
-    const { environments } = openedDaemons.data
+  const handleSelectedServers = (cronjob: SdkModels.CronJob) => {
+    const cronjobServers = cronjob.servers
 
-    if (environments.length > 0) {
-      const environment = environments[0]
-
-      setValue('environment', {
-        label: environment.name,
-        value: environment.id,
-        servers: openedDaemons?.data?.servers?.map((server: SdkModels.Server) => (server.id))
-      })
+    if (Array.isArray(cronjobServers) && cronjobServers.length > 0) {
+      const listIndexServers = cronjobServers.map((server: SdkModels.Server) => (server.id))
+      setListSelectedServers(listIndexServers)
     }
   }
 
   useEffect(() => {
-    if (openedDaemons.data) {
-      handleSetEnvironmentDefaultValues()
+    if (openedDaemon.success) {
+      navigate(`/actions/${openedDaemon.actionId}/`)
     }
-  }, [openedDaemons.data])
+  }, [openedDaemon.success])
 
   useEffect(() => {
-    if (success && openedDaemons.data?.id) {
-      navigate(`/projects/${openedProject.data?.id}/daemons/${openedDaemons.data?.id}/`)
-    }
-    setSubmitting(false)
-  }, [error, success])
-
-  useEffect(() => {
-    fetchDaemonById(daemonId)
-
-    return () => {
-      resetOpenedDaemonData()
-    }
+    handleSelectedServers(openedDaemon.data)
   }, [])
 
   const steppers: StepperDataProps<EditDaemonFormProps>[] = [
@@ -119,13 +95,11 @@ const EditDaemon = (): JSX.Element => {
       ]
     },
     {
-      label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='In which environment will this Daemon run?'
-        headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={submitting}
-        disableSelect
+      label: 'Servers',
+      component: <EnvironmentServerStepUtils
+        moduleName='Daemons'
+        openedEnvironment={openedEnvironment.data}
+        listSelectedServers={listSelectedServers}
       />,
       validateFields: ['environment']
     }
@@ -137,11 +111,11 @@ const EditDaemon = (): JSX.Element => {
     switch (step) {
       case 1:
         if (environment !== null && environment.servers.length === 0) {
-          setError('environment', {
+          useFormMethods.setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'
           })
-          setError('servers', {
+          useFormMethods.setError('servers', {
             type: 'manual',
             message: 'You need to select a server!'
           })
@@ -161,9 +135,9 @@ const EditDaemon = (): JSX.Element => {
           steppersData={steppers}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
-          submitting={submitting}
-          error={error}
-          success={success}
+          submitting={openedDaemon.loading}
+          error={openedDaemon.error}
+          success={openedDaemon.success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>

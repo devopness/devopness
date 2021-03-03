@@ -222,13 +222,6 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
       active: (window.location.pathname.includes('applications/')),
       activeColor: getColor('navigationActiveSection'),
     },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
-      brokenSequence: false,
-      onClick: navigateTo(`${navigateBasePath}/daemons/`),
-      active: (window.location.pathname.includes('daemons/')),
-      activeColor: getColor('navigationActiveSection'),
-    },
   ]
 
   if (environmentId) {
@@ -254,6 +247,13 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
         active: (window.location.pathname.includes('ssh-keys/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
+        active: (window.location.pathname.includes('daemons/')),
         activeColor: getColor('navigationActiveSection'),
       },
       {
@@ -317,7 +317,7 @@ const useNavigationOptions = (): Route[] => {
   } = useServices()
   const { openedSSHKey } = useSSHKeys()
   const { openedCronJob } = useCronJobs()
-  const { openedDaemons } = useDaemons()
+  const { openedDaemon } = useDaemons()
   const { openedNetworkRule } = useNetwork()
   const { openedVariable } = useVariables()
   const { openedDeployment } = useDeployments()
@@ -491,6 +491,7 @@ const useNavigationOptions = (): Route[] => {
                 SslCertificate,
                 NetworkRule,
                 Server,
+                Daemon,
                 SshKey,
                 Cronjob,
                 Service,
@@ -498,7 +499,7 @@ const useNavigationOptions = (): Route[] => {
 
               const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
-              const migratedToEnvironment = [NetworkRule, Server, SshKey, Cronjob, Service].includes(action.resource.type)
+              const migratedToEnvironment = [NetworkRule, Server, SshKey, Daemon, Cronjob, Service].includes(action.resource.type)
               const noMigratedToEnvironment = ![Deployment, SslCertificate].includes(action.resource.type)
 
               if (migratedToEnvironment) {
@@ -510,8 +511,8 @@ const useNavigationOptions = (): Route[] => {
           }
 
           const navigationBreadCrumbToModule = () => {
-            const { NetworkRule, Server, SshKey, Cronjob, Service } = SdkModels.ResourceType
-            if ([NetworkRule, Server, SshKey, Cronjob, Service].includes(action.resource.type)) {
+            const { NetworkRule, Server, Daemon, Cronjob, Service, SshKey } = SdkModels.ResourceType
+            if ([NetworkRule, Server, Daemon, Cronjob, Service, SshKey].includes(action.resource.type)) {
               navigate(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`)
             } else {
               navigate(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
@@ -2046,9 +2047,11 @@ const useNavigationOptions = (): Route[] => {
   const navigationOptionsDaemons: Route[] = useMemo((): Route[] => {
     let optionsDaemons: Route[] = []
 
-    if (openedProject.data !== null) {
+    if (openedProject.data !== null && openedEnvironment.data !== null) {
       const project: SdkModels.Project = openedProject.data
-      const navigateBasePath = `/projects/${project.id}/daemons`
+      const environment: SdkModels.Environment = openedEnvironment.data
+
+      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/daemons`
       const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Daemon)
 
       const breadcrumbDaemons: CrumbProps[] = [
@@ -2061,22 +2064,31 @@ const useNavigationOptions = (): Route[] => {
           list: [],
         },
         {
+          label: `${environment.name}`,
+          list: [],
+          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          icon: {
+            name: 'cubes',
+            bgColor: getColor('environment')
+          },
+        },
+        {
           label: 'Daemons',
           icon: {
             name: 'eye2Line',
             bgColor: getColor('daemon')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id),
+          list: navigationModuleOptions(project.id, environment.id),
         },
       ]
 
-      if (openedDaemons.data !== null) {
-        const daemon: SdkModels.Daemon = openedDaemons.data
+      if (openedDaemon.data !== null) {
+        const daemon: SdkModels.Daemon = openedDaemon.data
         optionsDaemons = [
           ...optionsDaemons,
           {
-            regex: '/projects/[0-9]+/daemons/[0-9]+[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbDaemons,
@@ -2115,8 +2127,8 @@ const useNavigationOptions = (): Route[] => {
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
                   onClick: handleOpenDeleteDialog(),
-                  disabled: openedDaemons.data?.auto_generated,
-                  title: openedDaemons.data?.auto_generated
+                  disabled: openedDaemon.data?.auto_generated,
+                  title: openedDaemon.data?.auto_generated
                     ? 'Autogenerated daemons required by an application are only removed from the removal of the application itself'
                     : undefined
                 }
@@ -2127,7 +2139,7 @@ const useNavigationOptions = (): Route[] => {
             }
           },
           {
-            regex: '/projects/[0-9]+/daemons/[0-9]+/edit[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/edit[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbDaemons,
@@ -2157,7 +2169,7 @@ const useNavigationOptions = (): Route[] => {
       optionsDaemons = [
         ...optionsDaemons,
         {
-          regex: '/projects/[0-9]+/daemons[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/daemons[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbDaemons,
@@ -2190,7 +2202,7 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/daemons/add[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/daemons/add[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbDaemons,
@@ -2210,7 +2222,8 @@ const useNavigationOptions = (): Route[] => {
     return optionsDaemons
   }, [
     openedProject.data,
-    openedDaemons.data
+    openedEnvironment.data,
+    openedDaemon.data
   ])
 
   const navigationOptionsNetworkRules: Route[] = useMemo((): Route[] => {
@@ -2389,7 +2402,7 @@ const useNavigationOptions = (): Route[] => {
     openedService.loading,
     openedSSHKey.loading,
     openedCronJob.loading,
-    openedDaemons.loading,
+    openedDaemon.loading,
     openedNetworkRule.loading,
     openedVariable.loading,
     openedDeployment.loading,

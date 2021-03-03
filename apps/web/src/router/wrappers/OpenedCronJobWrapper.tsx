@@ -30,7 +30,7 @@ const OpenedCronJobWrapper = ({ children, cronjobId }: PropsWithChildren<OpenedC
     }
   }, [hookLocation, cronjobId])
 
-  if (openedCronJob.data === null || openedCronJob.loading) {
+  if (openedCronJob.data === null) {
     return (<Loader />)
   }
 

@@ -29,7 +29,7 @@ const EnvironmentNetworkRulesWrapper = ({ children, environmentId }: PropsWithCh
     }
   }, [hookLocation, environmentId])
 
-  if (network.data === null && network.loading) {
+  if (network.data === null) {
     return (<Loader />)
   }
 

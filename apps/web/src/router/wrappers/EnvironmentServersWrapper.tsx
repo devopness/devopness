@@ -27,7 +27,7 @@ const EnvironmentServersWrapper = ({ children, environmentId }: PropsWithChildre
     }
   }, [environmentId])
 
-  if (servers.data === null && servers.loading) {
+  if (servers.data === null) {
     return (<Loader />)
   }
 

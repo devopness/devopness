@@ -29,7 +29,7 @@ const OpenedServerWrapper = ({ children, serverId }: PropsWithChildren<OpenedSer
     }
   }, [hookLocation, serverId])
 
-  if (openedServer.data === null && openedServer.loading) {
+  if (openedServer.data === null) {
     return (<Loader />)
   }
 

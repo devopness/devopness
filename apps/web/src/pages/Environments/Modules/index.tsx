@@ -120,8 +120,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('daemon'),
       backgroundColor: getColor('lightDaemon'),
       label: 'Daemons',
-      pathRight: `${navigationBase.project}daemons/`,
-      pathLeft: `${navigationBase.project}daemons/add/`,
+      pathRight: `${navigationBase.projectEnvironment}daemons/`,
+      pathLeft: `${navigationBase.projectEnvironment}daemons/add/`,
       indicator: moduleData.daemons
     },
     {

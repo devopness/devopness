@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useDaemons } from '../../../app/redux/daemons'
-import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
+import { useDaemons } from 'src/app/redux/daemons'
+import ViewDetails, { Details, DetailsItemTypes } from 'src/components/ViewDetails'
 
 interface Daemon extends SdkModels.Daemon {
   created_by_user: {
@@ -11,15 +10,10 @@ interface Daemon extends SdkModels.Daemon {
   }
 }
 
-const Daemon = () => {
+const DaemonDetails = () => {
   const [daemonDetail, setDaemonDetail] = useState<Details[]>([])
-  const { daemonId } = useParams()
 
-  const {
-    openedDaemons,
-    fetchDaemonById,
-    resetOpenedDaemonData
-  } = useDaemons()
+  const { openedDaemon } = useDaemons()
 
   const formatDetailsToComponent = (daemon: Daemon) => {
     const detailsToComponent: Details[] = [
@@ -49,20 +43,10 @@ const Daemon = () => {
   }
 
   useEffect(() => {
-    if (openedDaemons.data) {
-      formatDetailsToComponent(openedDaemons.data)
-    }
-  }, [openedDaemons.data])
-
-  useEffect(() => {
-    fetchDaemonById(daemonId)
-
-    return () => {
-      resetOpenedDaemonData()
-    }
+    formatDetailsToComponent(openedDaemon.data)
   }, [])
 
   return (<ViewDetails data={daemonDetail} />)
 }
 
-export default Daemon
+export default DaemonDetails

@@ -6,6 +6,10 @@ export const FETCH_DAEMONS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_DAEMONS_BY_P
 export const FETCH_DAEMONS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_DAEMONS_BY_PROJECT_ID_DONE`
 export const FETCH_DAEMONS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_DAEMONS_BY_PROJECT_ID_ERROR`
 
+export const FETCH_LIST_ENVIRONMENT_DAEMONS = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_DAEMONS`
+export const FETCH_LIST_ENVIRONMENT_DAEMONS_DONE = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_DAEMONS_DONE`
+export const FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR`
+
 export const FETCH_DAEMON_BY_ID = `${duckNamePrefix}/FETCH_DAEMON_BY_ID`
 export const FETCH_DAEMON_BY_ID_DONE = `${duckNamePrefix}/FETCH_DAEMON_BY_ID_DONE`
 export const FETCH_DAEMON_BY_ID_ERROR = `${duckNamePrefix}/FETCH_DAEMON_BY_ID_ERROR`
@@ -33,6 +37,10 @@ export const RESET_OPENED_DAEMON_DATA = `${duckNamePrefix}/RESET_OPENED_DAEMON_D
 export const fetchDaemonsByProjectId = createAction(FETCH_DAEMONS_BY_PROJECT_ID)
 export const fetchDaemonsByProjectIdDone = createAction(FETCH_DAEMONS_BY_PROJECT_ID_DONE)
 export const fetchDaemonsByProjectIdError = createAction(FETCH_DAEMONS_BY_PROJECT_ID_ERROR)
+
+export const fetchListEnvironmentDaemons = createAction(FETCH_LIST_ENVIRONMENT_DAEMONS)
+export const fetchListEnvironmentDaemonsDone = createAction(FETCH_LIST_ENVIRONMENT_DAEMONS_DONE)
+export const fetchListEnvironmentDaemonsError = createAction(FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR)
 
 export const fetchDaemonById = createAction(FETCH_DAEMON_BY_ID)
 export const fetchDaemonByIdDone = createAction(FETCH_DAEMON_BY_ID_DONE)

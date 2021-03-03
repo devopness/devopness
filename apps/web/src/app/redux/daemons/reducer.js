@@ -11,7 +11,7 @@ export const initialState = {
     success: null,
     loading: false,
   },
-  openedDaemons: {
+  openedDaemon: {
     data: null,
     error: null,
     success: null,
@@ -24,8 +24,8 @@ export default (state = initialState, action) => {
     case actions.FETCH_DAEMON_BY_ID:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
+        openedDaemon: {
+          ...state.openedDaemon,
           loading: true,
         }
       }
@@ -33,9 +33,9 @@ export default (state = initialState, action) => {
     case actions.FETCH_DAEMON_BY_ID_DONE:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
-          data: action.payload,
+        openedDaemon: {
+          ...state.openedDaemon,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -43,14 +43,15 @@ export default (state = initialState, action) => {
     case actions.FETCH_DAEMON_BY_ID_ERROR:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
+        openedDaemon: {
+          ...state.openedDaemon,
           error: action.payload,
           loading: false,
         }
       }
 
     case actions.FETCH_DAEMONS_BY_PROJECT_ID:
+    case actions.FETCH_LIST_ENVIRONMENT_DAEMONS:
       return {
         ...state,
         daemons: {
@@ -60,16 +61,18 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_DAEMONS_BY_PROJECT_ID_DONE:
+    case actions.FETCH_LIST_ENVIRONMENT_DAEMONS_DONE:
       return {
         ...state,
         daemons: {
           ...state.daemons,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
 
     case actions.FETCH_DAEMONS_BY_PROJECT_ID_ERROR:
+    case actions.FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR:
       return {
         ...state,
         daemons: {
@@ -93,7 +96,8 @@ export default (state = initialState, action) => {
         ...state,
         daemons: {
           ...state.daemons,
-          success: 'Adding daemon, please wait',
+          actionId: action.payload.actionId,
+          success: 'Adding daemon, please wait.',
           loading: false,
         }
       }
@@ -111,8 +115,8 @@ export default (state = initialState, action) => {
     case actions.UPDATE_DAEMON:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
+        openedDaemon: {
+          ...state.openedDaemon,
           success: null,
           loading: true
         }
@@ -121,9 +125,10 @@ export default (state = initialState, action) => {
     case actions.UPDATE_DAEMON_DONE:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
-          success: 'Daemon was successfully update!',
+        openedDaemon: {
+          ...state.openedDaemon,
+          actionId: action.payload.actionId,
+          success: 'Updating daemon, please wait.',
           loading: false
         }
       }
@@ -131,8 +136,8 @@ export default (state = initialState, action) => {
     case actions.UPDATE_DAEMON_ERROR:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
+        openedDaemon: {
+          ...state.openedDaemon,
           error: action.payload,
           loading: false
         }
@@ -162,7 +167,8 @@ export default (state = initialState, action) => {
         ...state,
         daemons: {
           ...state.daemons,
-          success: 'Daemon successfully deleted',
+          actionId: action.payload.actionId,
+          success: 'Removing daemon, please wait.',
           loading: false,
         }
       }
@@ -194,8 +200,8 @@ export default (state = initialState, action) => {
     case actions.RESET_OPENED_DAEMON_ERROR:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
+        openedDaemon: {
+          ...state.openedDaemon,
           error: null,
         }
       }
@@ -203,8 +209,8 @@ export default (state = initialState, action) => {
     case actions.RESET_OPENED_DAEMON_SUCCESS:
       return {
         ...state,
-        openedDaemons: {
-          ...state.openedDaemons,
+        openedDaemon: {
+          ...state.openedDaemon,
           success: null,
         }
       }
@@ -212,7 +218,7 @@ export default (state = initialState, action) => {
     case actions.RESET_OPENED_DAEMON_DATA:
       return {
         ...state,
-        openedDaemons: initialState.openedDaemons
+        openedDaemon: initialState.openedDaemon
       }
 
     default:

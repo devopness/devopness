@@ -29,7 +29,7 @@ const OpenedServiceWrapper = ({ children, serviceId }: PropsWithChildren<OpenedS
     }
   }, [hookLocation, serviceId])
 
-  if (openedService.data === null || openedService.loading) {
+  if (openedService.data === null) {
     return (<Loader />)
   }
 

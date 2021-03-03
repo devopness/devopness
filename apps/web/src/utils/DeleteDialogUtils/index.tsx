@@ -66,8 +66,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   } = useSSHKeys()
   const {
     daemons,
-    openedDaemons,
-    fetchDaemonsByProjectId,
+    openedDaemon,
     deleteDaemon,
     resetDaemonsData,
   } = useDaemons()
@@ -155,7 +154,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         setModuleData(openedSSHKey.data)
         break
       case 'daemons':
-        setModuleData(openedDaemons.data)
+        setModuleData(openedDaemon.data)
         break
       case 'network':
         setModuleData(openedNetworkRule.data)
@@ -177,7 +176,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedEnvironment.data,
     openedCronJob.data,
     openedSSHKey.data,
-    openedDaemons.data,
+    openedDaemon.data,
     openedNetworkRule.data,
     openedProvider.data,
     openedApplication.data,
@@ -210,8 +209,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'daemons':
         if (daemons.success) {
           resetDaemonsData()
-          fetchDaemonsByProjectId()
-          navigate(`/projects/${openedProject.data?.id}/daemons/`)
+          daemons.actionId && navigate(`/actions/${daemons.actionId}/`)
         }
         break
       case 'network':

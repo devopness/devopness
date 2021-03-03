@@ -31,7 +31,7 @@ const DeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<Deplo
     }
   }, [hookLocation, applicationId])
 
-  if (applicationDeployments.loading || !applicationDeployments.data) {
+  if (applicationDeployments.data === null) {
     return <Loader />
   }
 
