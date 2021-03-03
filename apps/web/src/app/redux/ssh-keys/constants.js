@@ -6,6 +6,10 @@ export const FETCH_SSH_KEYS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SSH_KEYS_BY
 export const FETCH_SSH_KEYS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_PROJECT_ID_DONE`
 export const FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR`
 
+export const FETCH_LIST_ENVIRONMENT_SSH_KEYS = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SSH_KEYS`
+export const FETCH_LIST_ENVIRONMENT_SSH_KEYS_DONE = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SSH_KEYS_DONE`
+export const FETCH_LIST_ENVIRONMENT_SSH_KEYS_ERROR = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR`
+
 export const FETCH_SSH_KEYS_BY_ID = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_ID`
 export const FETCH_SSH_KEYS_BY_ID_DONE = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_ID_DONE`
 export const FETCH_SSH_KEYS_BY_ID_ERROR = `${duckNamePrefix}/FETCH_SSH_KEYS_BY_ID_ERROR`
@@ -29,6 +33,10 @@ export const RESET_OPENED_SSH_KEY_DATA = `${duckNamePrefix}/RESET_OPENED_SSH_KEY
 export const fetchSSHKeysByProjectId = createAction(FETCH_SSH_KEYS_BY_PROJECT_ID)
 export const fetchSSHKeysByProjectIdDone = createAction(FETCH_SSH_KEYS_BY_PROJECT_ID_DONE)
 export const fetchSSHKeysByProjectIdError = createAction(FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR)
+
+export const fetchListEnvironmentSshKeys = createAction(FETCH_LIST_ENVIRONMENT_SSH_KEYS)
+export const fetchListEnvironmentSshKeysDone = createAction(FETCH_LIST_ENVIRONMENT_SSH_KEYS_DONE)
+export const fetchListEnvironmentSshKeysError = createAction(FETCH_LIST_ENVIRONMENT_SSH_KEYS_ERROR)
 
 export const fetchSSHKeysById = createAction(FETCH_SSH_KEYS_BY_ID)
 export const fetchSSHKeysByIdDone = createAction(FETCH_SSH_KEYS_BY_ID_DONE)

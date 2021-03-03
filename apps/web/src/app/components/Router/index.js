@@ -18,6 +18,8 @@ import EnvironmentNetworkRulesWrapper from '../../../router/wrappers/Environment
 import OpenedNetworkRuleWrapper from '../../../router/wrappers/OpenedNetworkRuleWrapper'
 import EnvironmentServersWrapper from '../../../router/wrappers/EnvironmentServersWrapper'
 import OpenedServerWrapper from '../../../router/wrappers/OpenedServerWrapper'
+import OpenedSSHKeyWrapper from '../../../router/wrappers/OpenedSSHKeyWrapper'
+import EnvironmentSSHKeysWrapper from '../../../router/wrappers/EnvironmentSSHKeysWrapper'
 import EnvironmentServicesWrapper from '../../../router/wrappers/EnvironmentServicesWrapper'
 import OpenedServiceWrapper from '../../../router/wrappers/OpenedServiceWrapper'
 import EnvironmentCronJobsWrapper from '../../../router/wrappers/EnvironmentCronJobsWrapper'
@@ -154,6 +156,18 @@ const Router = () => {
                   <EnvironmentServersWrapper path='/'>
                     <Servers.Summary path='/' />
                   </EnvironmentServersWrapper>
+                </BaseWrapper>
+
+                <BaseWrapper path='ssh-keys'>
+                  <NotFound default subject='SSH key' />
+                  <SSHKeys.New path='add' />
+
+                  <OpenedSSHKeyWrapper path=':sshKeyId'>
+                    <SSHKeys.Details path='/' />
+                  </OpenedSSHKeyWrapper>
+                  <EnvironmentSSHKeysWrapper path='/'>
+                    <SSHKeys.Summary path='/' />
+                  </EnvironmentSSHKeysWrapper>
                 </BaseWrapper>
 
                 <BaseWrapper path='services'>

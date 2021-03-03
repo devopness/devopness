@@ -29,10 +29,21 @@ export const useSSHKeys = () => {
 
   const dispatch = useDispatch()
   const actions = {
-    addSSHKeys: data => dispatch(actionCreators.addSSHKeys({ data, projectId: projectId })),
-    fetchSSHKeysByProjectId: data => dispatch(actionCreators.fetchSSHKeysByProjectId({ data, projectId: projectId })),
-    fetchSSHKeysById: sshKeyId => dispatch(actionCreators.fetchSSHKeysById({ sshKeyId })),
-    deleteSSHKeys: keyId => dispatch(actionCreators.deleteSSHKeys(keyId)),
+    addSSHKeys: data => dispatch(actionCreators.addSSHKeys({
+      params: { data, projectId }
+    })),
+    fetchSSHKeysByProjectId: data => dispatch(actionCreators.fetchSSHKeysByProjectId({
+      params: { data, projectId }
+    })),
+    fetchListEnvironmentSshKeys: environmentId => dispatch(actionCreators.fetchListEnvironmentSshKeys({
+      params: { environmentId }
+    })),
+    fetchSSHKeysById: sshKeyId => dispatch(actionCreators.fetchSSHKeysById({
+      params: { sshKeyId }
+    })),
+    deleteSSHKeys: keyId => dispatch(actionCreators.deleteSSHKeys({
+      params: { keyId }
+    })),
     resetSSHKeysData: () => dispatch(actionCreators.resetSSHKeysData()),
     resetSSHKeysDone: () => dispatch(actionCreators.resetSSHKeysDone()),
     resetSSHKeysError: () => dispatch(actionCreators.resetSSHKeysError()),

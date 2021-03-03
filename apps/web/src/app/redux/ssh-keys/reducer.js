@@ -22,6 +22,7 @@ export const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID:
+    case actions.FETCH_LIST_ENVIRONMENT_SSH_KEYS:
       return {
         ...state,
         sshKeys: {
@@ -31,6 +32,7 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR:
+    case actions.FETCH_LIST_ENVIRONMENT_SSH_KEYS_ERROR:
       return {
         ...state,
         sshKeys: {
@@ -41,11 +43,12 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID_DONE:
+    case actions.FETCH_LIST_ENVIRONMENT_SSH_KEYS_DONE:
       return {
         ...state,
         sshKeys: {
           ...state.sshKeys,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -73,7 +76,7 @@ export default (state = initialState, action) => {
       return {
         ...state,
         openedSSHKey: {
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -92,7 +95,8 @@ export default (state = initialState, action) => {
         ...state,
         sshKeys: {
           ...state.sshKeys,
-          success: 'Adding new key, please wait',
+          actionId: action.payload.actionId,
+          success: 'Adding new key, please wait.',
           loading: false,
         }
       }
@@ -131,9 +135,8 @@ export default (state = initialState, action) => {
         ...state,
         sshKeys: {
           ...state.sshKeys,
-          data: state.sshKeys.data
-            ?.filter(ssh => ssh.id !== action.payload),
-          success: 'SSH Key successfully deleted',
+          actionId: action.payload.actionId,
+          success: 'Removing SSH key, please wait.',
           loading: false,
         }
       }

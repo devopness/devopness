@@ -100,8 +100,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('sshKey'),
       backgroundColor: getColor('lightSshKey'),
       label: 'SSH Keys',
-      pathRight: `${navigationBase.project}ssh-keys/`,
-      pathLeft: `${navigationBase.project}ssh-keys/add/`,
+      pathRight: `${navigationBase.projectEnvironment}ssh-keys/`,
+      pathLeft: `${navigationBase.projectEnvironment}ssh-keys/add/`,
       indicator: moduleData.ssh_keys
     },
     {

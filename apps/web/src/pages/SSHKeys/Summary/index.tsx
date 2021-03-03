@@ -18,56 +18,32 @@ import { ActionsContainer } from './styled'
 
 const EMPTY_SSH_KEYS = getImageAssetURLFor('servers_module.svg')
 
-interface SshKeyRules extends SdkModels.SshKey {
+interface SshKeyData extends SdkModels.SshKey {
   name: string;
   fingerprint: string;
   actions?: any;
 }
 
-const SSHKeys = () => {
-  const [tableData, setTableData] = useState<SshKeyRules[]>([])
+interface SshKeysProps {
+  projectId: string;
+  environmentId: string;
+}
 
-  const {
-    sshKeys,
-    fetchSSHKeysByProjectId,
-    resetSSHKeysData
-  } = useSSHKeys()
+const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
+  const [tableData, setTableData] = useState<SshKeyData[]>([])
 
-  const actions = (data: Cell<SshKeyRules>) => {
-    return (
-      <ActionsContainer key={data.row.id} >
-        <Button
-          type='button'
-          typeSize={'medium'}
-          onClick={() => navigate(`${data.row.original.id}/`)}
-        >
-          Details
-        </Button>
-        <Button
-          type='button'
-          typeSize={'medium'}
-          disabled
-          onClick={() => navigate(`${data.row.original.id}/sync/`)}
-        >
-          Servers
-        </Button>
-      </ActionsContainer>
-    )
-  }
+  const { sshKeys } = useSSHKeys()
 
-  const columns: Column<SshKeyRules>[] = [
+  const columns: Column<SshKeyData>[] = [
     {
       accessor: 'name',
       Header: 'Name key',
-      Cell: (data: Cell<SshKeyRules>) => (
+      Cell: (data: Cell<SshKeyData>) => (
         <CellWrapper
           icon='key'
           iconBackgroundColor={getColor('sshKey')}
           value={
-            <Tooltip
-              title={data.value}
-              enableOnlyWithEllipsisPoints
-            >
+            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
               {data.value}
             </Tooltip>
           }
@@ -77,34 +53,39 @@ const SSHKeys = () => {
     {
       accessor: 'fingerprint',
       Header: 'Fingerprint',
-      Cell: (data: Cell<SshKeyRules>) => (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
+      Cell: (data: Cell<SshKeyData>) => (
+        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
           {data.value}
         </Tooltip>
       )
     },
-    { accessor: 'actions', Header: '', Cell: (data: Cell<SshKeyRules>) => actions(data) },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data: Cell<SshKeyData>) => (
+        <ActionsContainer key={data.row.id} >
+          <Button
+            type='button'
+            typeSize='medium'
+            onClick={() => {
+              navigate(`/projects/${projectId}/environments/${environmentId}/ssh-keys/${data.row.original.id}/`)
+            }}
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      )
+    },
   ]
 
   useEffect(() => {
-    if (sshKeys.data) {
+    if (sshKeys.data !== null) {
       setTableData(sshKeys.data)
     }
   }, [sshKeys.data])
 
-  useEffect(() => {
-    fetchSSHKeysByProjectId()
-
-    return () => {
-      resetSSHKeysData()
-    }
-  }, [])
-
   return (
-    <Table<SshKeyRules>
+    <Table<SshKeyData>
       columns={columns}
       data={tableData}
       hoverColor={getColor('lightSshKey')}

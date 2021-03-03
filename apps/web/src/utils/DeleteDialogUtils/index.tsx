@@ -59,7 +59,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     fetchCronJobsByProjectId
   } = useCronJobs()
   const {
-    fetchSSHKeysByProjectId,
     deleteSSHKeys,
     sshKeys,
     openedSSHKey,
@@ -205,8 +204,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'sshkeys':
         if (sshKeys.success) {
           resetSSHKeysData()
-          fetchSSHKeysByProjectId()
-          navigate(`/projects/${openedProject.data?.id}/ssh-keys/`)
+          sshKeys.actionId && navigate(`/actions/${sshKeys.actionId}/`)
         }
         break
       case 'daemons':

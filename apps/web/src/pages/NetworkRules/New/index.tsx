@@ -1,19 +1,15 @@
 import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
-import {
-  useForm,
-  FormProvider,
-  useFormContext
-} from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNetwork } from '../../../redux/network'
-import { useEnvironments } from '../../../redux/environments'
+import { useNetwork } from 'src/redux/network'
+import { useEnvironments } from 'src/redux/environments'
 
-import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
-import EnvironmentServerStepUtils from '../../../utils/EnvironmentServerStepUtils'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import BuildingStep from './BuildingStep'
 
 export interface NetworkRulesProps {
@@ -91,7 +87,7 @@ const NetworkRulesForm = () => {
   const steppers: StepperDataProps<NetworkRulesProps>[] = [
     {
       label: 'Building',
-      component: <BuildingStep useFormContext={useFormContext} />,
+      component: <BuildingStep />,
       validateFields: ['name', 'port_from', 'ip_address_to', 'protocol']
     },
     {

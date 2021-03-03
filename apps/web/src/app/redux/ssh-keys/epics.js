@@ -13,6 +13,8 @@ import {
   // Actions
   fetchSSHKeysByProjectIdDone,
   fetchSSHKeysByProjectIdError,
+  fetchListEnvironmentSshKeysDone,
+  fetchListEnvironmentSshKeysError,
   fetchSSHKeysByIdDone,
   fetchSSHKeysByIdError,
   addSSHKeysDone,
@@ -22,6 +24,7 @@ import {
 
   // Types
   FETCH_SSH_KEYS_BY_PROJECT_ID,
+  FETCH_LIST_ENVIRONMENT_SSH_KEYS,
   ADD_SSH_KEYS,
   DELETE_SSH_KEYS,
   FETCH_SSH_KEYS_BY_ID
@@ -31,9 +34,19 @@ export const fetchSSHKeysByProjectId = action$ => action$.pipe(
   ofType(FETCH_SSH_KEYS_BY_PROJECT_ID),
   mergeMap(action =>
     sshKeys.fetchSSHKeysByProjectId(
-      action.payload.projectId,
+      action.payload.params.projectId,
       fetchSSHKeysByProjectIdDone,
       fetchSSHKeysByProjectIdError,
+    )),
+)
+
+export const fetchListEnvironmentSshKeys = action$ => action$.pipe(
+  ofType(FETCH_LIST_ENVIRONMENT_SSH_KEYS),
+  mergeMap(action =>
+    sshKeys.fetchListEnvironmentSshKeys(
+      action.payload.params.environmentId,
+      fetchListEnvironmentSshKeysDone,
+      fetchListEnvironmentSshKeysError,
     )),
 )
 
@@ -41,7 +54,7 @@ export const fetchSSHKeysById = action$ => action$.pipe(
   ofType(FETCH_SSH_KEYS_BY_ID),
   mergeMap(action =>
     sshKeys.fetchSSHKeysById(
-      action.payload.sshKeyId,
+      action.payload.params.sshKeyId,
       fetchSSHKeysByIdDone,
       fetchSSHKeysByIdError,
     )),
@@ -51,8 +64,8 @@ export const addSSHKeys = action$ => action$.pipe(
   ofType(ADD_SSH_KEYS),
   mergeMap(action =>
     sshKeys.addSSHKeys(
-      action.payload.projectId,
-      action.payload.data,
+      action.payload.params.projectId,
+      action.payload.params.data,
       addSSHKeysDone,
       addSSHKeysError,
     )),
@@ -62,14 +75,15 @@ export const deleteSSHKeys = action$ => action$.pipe(
   ofType(DELETE_SSH_KEYS),
   mergeMap(action =>
     sshKeys.deleteSSHKeys(
-      action.payload,
-      () => deleteSSHKeysDone(action.payload),
+      action.payload.params.keyId,
+      deleteSSHKeysDone,
       deleteSSHKeysError,
     )),
 )
 
 export default combineEpics(
   fetchSSHKeysByProjectId,
+  fetchListEnvironmentSshKeys,
   fetchSSHKeysById,
   addSSHKeys,
   deleteSSHKeys,

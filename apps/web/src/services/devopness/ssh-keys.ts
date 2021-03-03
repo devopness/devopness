@@ -2,20 +2,55 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  fetchSSHKeysByProjectId: (projectId: number, ...others: Function[]) => handleApiResponse(
+  fetchSSHKeysByProjectId: (
+    projectId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.projects.sshKeys.listProjectSshKeys(projectId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchSSHKeysById: (sshKeyId: number, ...others: Function[]) => handleApiResponse(
+  fetchListEnvironmentSshKeys: (
+    environmentId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
+    () => devopnessApi.environments.sshKeys.listEnvironmentSshKeys(environmentId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  fetchSSHKeysById: (
+    sshKeyId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.sshKeys.getSshKey(sshKeyId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  addSSHKeys: (projectId: number, sshKeyCreate: SdkModels.SshKeyCreate, ...others: Function[]) => handleApiResponse(
+  addSSHKeys: (
+    projectId: number,
+    sshKeyCreate: SdkModels.SshKeyCreate,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.projects.sshKeys.addSshKeyToProject(projectId, sshKeyCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  deleteSSHKeys: (sshKeyId: number, ...others: Function[]) => handleApiResponse(
+  deleteSSHKeys: (
+    sshKeyId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.sshKeys.deleteSshKey(sshKeyId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
 }

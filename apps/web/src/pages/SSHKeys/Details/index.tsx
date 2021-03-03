@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useSSHKeys } from '../../../app/redux/ssh-keys'
@@ -8,12 +7,7 @@ import ViewDetails, { Details, DetailsItemTypes } from '../../../components/View
 const SSHKeys = () => {
   const [sshKeys, setSSHKeys] = useState<Details[]>([])
 
-  const { sshKeyId } = useParams()
-  const {
-    openedSSHKey,
-    fetchSSHKeysById,
-    resetOpenedSSHKeyData
-  } = useSSHKeys()
+  const { openedSSHKey } = useSSHKeys()
 
   const formatDetailsToComponent = (sshKey: SdkModels.SshKey) => {
     const detailsToComponent: Details[] = [
@@ -42,14 +36,6 @@ const SSHKeys = () => {
       formatDetailsToComponent(openedSSHKey.data)
     }
   }, [openedSSHKey.data])
-
-  useEffect(() => {
-    fetchSSHKeysById(sshKeyId)
-
-    return () => {
-      resetOpenedSSHKeyData()
-    }
-  }, [])
 
   return (<ViewDetails data={sshKeys} />)
 }

@@ -1,4 +1,5 @@
 import React from 'react'
+import { useFormContext } from 'react-hook-form'
 
 import {
   Input,
@@ -11,12 +12,8 @@ import {
 import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import { Img } from './styled'
 
-interface FormContextProp {
-  useFormContext: any;
-}
-
-const BuildingStep = (props: FormContextProp) => {
-  const { register, errors } = props.useFormContext()
+const BuildingStep = () => {
+  const { register, errors } = useFormContext()
 
   return (<>
     <Text

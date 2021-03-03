@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import {
   Input,
@@ -8,11 +8,7 @@ import {
   Label
 } from '../../../components/Forms'
 
-interface BuildingStepProps {
-  useFormContext: any;
-}
-
-const BuildingStep = (props: BuildingStepProps) => {
+const BuildingStep = () => {
   const {
     setValue,
     register,
@@ -20,7 +16,7 @@ const BuildingStep = (props: BuildingStepProps) => {
     errors,
     clearErrors,
     watch
-  } = props.useFormContext()
+  } = useFormContext()
 
   const watchFieldPortFrom = watch(['port_from'])
 

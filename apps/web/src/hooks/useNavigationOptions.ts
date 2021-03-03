@@ -223,13 +223,6 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
       activeColor: getColor('navigationActiveSection'),
     },
     {
-      ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
-      brokenSequence: false,
-      onClick: navigateTo(`${navigateBasePath}/ssh-keys/`),
-      active: (window.location.pathname.includes('ssh-keys/')),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
       ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
       brokenSequence: false,
       onClick: navigateTo(`${navigateBasePath}/daemons/`),
@@ -250,17 +243,17 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
         activeColor: getColor('navigationActiveSection')
       },
       {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
-        active: (window.location.pathname.includes('cronjobs/')),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
         active: (window.location.pathname.includes('network/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
+        active: (window.location.pathname.includes('ssh-keys/')),
         activeColor: getColor('navigationActiveSection'),
       },
       {
@@ -287,7 +280,7 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
 
 const handleGetActionLabel = (action: Action) => {
   if (!(action.type === SdkModels.ActionType.Remove)) {
-    return `${action.resource.data?.name}`
+    return `${action.resource.data.name}`
   }
   if (action.status === SdkModels.ActionStatus.Completed) {
     return 'Action removed'
@@ -498,13 +491,14 @@ const useNavigationOptions = (): Route[] => {
                 SslCertificate,
                 NetworkRule,
                 Server,
+                SshKey,
+                Cronjob,
                 Service,
-                Cronjob
               } = SdkModels.ResourceType
 
               const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
-              const migratedToEnvironment = [NetworkRule, Server, Service, Cronjob].includes(action.resource.type)
+              const migratedToEnvironment = [NetworkRule, Server, SshKey, Cronjob, Service].includes(action.resource.type)
               const noMigratedToEnvironment = ![Deployment, SslCertificate].includes(action.resource.type)
 
               if (migratedToEnvironment) {
@@ -516,8 +510,8 @@ const useNavigationOptions = (): Route[] => {
           }
 
           const navigationBreadCrumbToModule = () => {
-            const { Server, Cronjob, NetworkRule, Service } = SdkModels.ResourceType
-            if ([Server, Cronjob, NetworkRule, Service].includes(action.resource.type)) {
+            const { NetworkRule, Server, SshKey, Cronjob, Service } = SdkModels.ResourceType
+            if ([NetworkRule, Server, SshKey, Cronjob, Service].includes(action.resource.type)) {
               navigate(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`)
             } else {
               navigate(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
@@ -1728,9 +1722,11 @@ const useNavigationOptions = (): Route[] => {
   const navigationOptionsSshKeys: Route[] = useMemo((): Route[] => {
     let optionsSshKeys: Route[] = []
 
-    if (openedProject.data !== null) {
+    if (openedProject.data !== null && openedEnvironment.data !== null) {
       const project: SdkModels.Project = openedProject.data
-      const navigateBasePath = `/projects/${project.id}/ssh-keys`
+      const environment: SdkModels.Environment = openedEnvironment.data
+
+      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/ssh-keys`
 
       const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.SshKey)
 
@@ -1744,13 +1740,22 @@ const useNavigationOptions = (): Route[] => {
           list: [],
         },
         {
+          label: `${environment.name}`,
+          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          list: [],
+          icon: {
+            name: 'cubes',
+            bgColor: getColor('environment')
+          }
+        },
+        {
           label: 'SSH Keys',
           icon: {
             name: 'key',
             bgColor: getColor('sshKey')
           },
           onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id),
+          list: navigationModuleOptions(project.id, environment.id),
         },
       ]
 
@@ -1759,7 +1764,7 @@ const useNavigationOptions = (): Route[] => {
         optionsSshKeys = [
           ...optionsSshKeys,
           {
-            regex: '/projects/[0-9]+/ssh-keys/[0-9]+[/]?$',
+            regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbSshKey,
@@ -1787,11 +1792,6 @@ const useNavigationOptions = (): Route[] => {
                   typeAction: SubMenuButtonType.Dialog,
                   onClick: handleOpenDeleteDialog(),
                 },
-                {
-                  label: 'SERVERS',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: () => navigate(`${navigateBasePath}/sync/`),
-                },
               ],
               deleteDialog: {
                 module: 'sshkeys'
@@ -1804,7 +1804,7 @@ const useNavigationOptions = (): Route[] => {
       optionsSshKeys = [
         ...optionsSshKeys,
         {
-          regex: '/projects/[0-9]+/ssh-keys[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbSshKey,
@@ -1837,7 +1837,7 @@ const useNavigationOptions = (): Route[] => {
           },
         },
         {
-          regex: '/projects/[0-9]+/ssh-keys/add[/]?$',
+          regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: breadcrumbSshKey,
@@ -1857,7 +1857,8 @@ const useNavigationOptions = (): Route[] => {
     return optionsSshKeys
   }, [
     openedProject.data,
-    openedSSHKey.data
+    openedEnvironment.data,
+    openedSSHKey.data,
   ])
 
   const navigationOptionsCronJobs: Route[] = useMemo((): Route[] => {
