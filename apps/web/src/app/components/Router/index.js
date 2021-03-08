@@ -219,27 +219,6 @@ const Router = () => {
               </OpenedEnvironmentWrapper>
             </BaseWrapper>
 
-            <BaseWrapper path='daemons'>
-              <NotFound default subject='daemon' />
-
-              <Daemons.Summary path='/' />
-              <Daemons.New path='add' />
-
-              <BaseWrapper path=':daemonId'>
-                <Daemons.Details path='/' />
-                <Daemons.Edit path='edit' />
-              </BaseWrapper>
-            </BaseWrapper>
-
-            <BaseWrapper path='ssh-keys'>
-              <NotFound default subject='SSH key' />
-
-              <SSHKeys.Summary path='/' />
-              <SSHKeys.New path='add' />
-
-              <SSHKeys.Details path=':sshKeyId' />
-            </BaseWrapper>
-
             <BaseWrapper path='applications'>
               <NotFound default subject='application' />
 
