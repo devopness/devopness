@@ -122,10 +122,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: true
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment,
-          loading: true
         }
       }
 
@@ -134,15 +130,9 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         ...state,
         environments: {
           ...state.environments,
-          data: state.environments.data
-            ?.filter(environment => (environment.id !== action.payload)),
-          loading: false,
-          success: 'Environment successfully deleted',
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment,
           data: null,
           loading: false,
+          success: 'Environment successfully deleted',
         }
       }
 
@@ -151,11 +141,6 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         ...state,
         environments: {
           ...state.environments,
-          error: action.payload,
-          loading: false,
-        },
-        openedEnvironment: {
-          ...state.openedEnvironment,
           error: action.payload,
           loading: false
         }
@@ -176,7 +161,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         openedEnvironment: {
           ...state.openedEnvironment,
           data: action.payload,
-          success: 'New environment added, link the servers of your choices.',
+          success: 'Your Environment was successfully created!',
           loading: false
         }
       }

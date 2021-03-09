@@ -30,7 +30,11 @@ export interface NetworkRulesProps {
   };
 }
 
-const NetworkRulesForm = () => {
+interface NetworkRulesFormProps {
+  projectId: string;
+}
+
+const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
   const { openedEnvironment } = useEnvironments()
 
   const {
@@ -68,7 +72,7 @@ const NetworkRulesForm = () => {
       }]
     }
 
-    addNetworkRule(networkModelData)
+    addNetworkRule(Number(projectId), networkModelData)
   }
 
   const onCancel = () => {

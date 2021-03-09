@@ -48,8 +48,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     environments,
     openedEnvironment,
     deleteEnvironmentById,
-    resetEnvironmentData,
-    fetchEnvironmentsByProjectId
   } = useEnvironments()
   const {
     cronJobs,
@@ -187,10 +185,8 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   useEffect(() => {
     switch (deleteDialog.module) {
       case 'environments':
-        if (environments.success) {
-          resetEnvironmentData()
-          fetchEnvironmentsByProjectId()
-          navigate(`/projects/${openedProject.data?.id}/environments/`)
+        if (environments.success && openedProject.data) {
+          navigate(`/projects/${openedProject.data.id}/environments/`)
         }
         break
       case 'cronjobs':

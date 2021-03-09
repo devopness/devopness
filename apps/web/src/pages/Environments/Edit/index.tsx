@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import useFormError from '../../../hooks/useFormError'
@@ -35,11 +35,13 @@ interface TypeOptions extends SdkModels.EnvironmentOptionType {
   label?: string;
 }
 
-const EditEnvironment = () => {
+interface EditEnvironmentProps {
+  environmentId: string;
+}
+
+const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<TypeOptions[]>([])
   const [changedValues, setChangedValues] = useState(false)
-
-  const { environmentId } = useParams()
 
   const {
     setValue,
@@ -56,8 +58,6 @@ const EditEnvironment = () => {
     openedEnvironment,
     updateEnvironment,
     resetEnvironmentError,
-    fetchEnvironmentsByProjectId,
-    resetEnvironmentData,
   } = useEnvironments()
 
   const {
@@ -79,8 +79,7 @@ const EditEnvironment = () => {
     })
   }
 
-  const onCancel = (event: any) => {
-    event.preventDefault()
+  const onCancel = () => {
     navigate(-1)
   }
 
@@ -93,31 +92,28 @@ const EditEnvironment = () => {
     setValue('name', environment.name)
   }
 
-  const handleTypeOptions = () => {
+  const handleTypeOptions = (environmentData: SdkModels.Environment) => {
     const { environments } = staticData
 
     if (environments.types) {
-      const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => {
-        return {
-          label: type.human_readable,
-          ...type
-        }
-      })
+      const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => ({
+        label: type.human_readable,
+        ...type
+      }))
 
       setTypeOptions(typeOptionsData)
-
-      if (openedEnvironment.data !== null) {
-        handleSetFormData(typeOptionsData, openedEnvironment.data)
-      }
+      handleSetFormData(typeOptionsData, environmentData)
     }
   }
 
   const handleFormChanges = () => {
-    const changedType = (watchAllFields.type?.value !== openedEnvironment.data?.type)
-    const changedName = (watchAllFields.name !== openedEnvironment.data?.name)
+    if (openedEnvironment.data !== null) {
+      const changedType = (watchAllFields.type?.value !== openedEnvironment.data.type)
+      const changedName = (watchAllFields.name !== openedEnvironment.data.name)
 
-    if (changedType || changedName) {
-      setChangedValues(true)
+      if (changedType || changedName) {
+        setChangedValues(true)
+      }
     }
   }
 
@@ -129,17 +125,13 @@ const EditEnvironment = () => {
 
   useEffect(() => {
     if (openedEnvironment.success) {
-      fetchEnvironmentsByProjectId()
       navigate(-1)
     }
-  }, [
-    openedEnvironment.error,
-    openedEnvironment.success
-  ])
+  }, [openedEnvironment.success])
 
   useEffect(() => {
-    if (staticData.environments.types) {
-      handleTypeOptions()
+    if (openedEnvironment.data !== null && staticData.environments.types) {
+      handleTypeOptions(openedEnvironment.data)
     }
   }, [
     openedEnvironment.data,
@@ -149,7 +141,6 @@ const EditEnvironment = () => {
   useEffect(() => {
     fetchEnvironmentOptions()
     return () => {
-      resetEnvironmentData()
       resetOptions()
     }
   }, [])
@@ -158,7 +149,7 @@ const EditEnvironment = () => {
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title={`Edit Environment: ${openedEnvironment.data?.name || '-'}`}
+          title={`Edit Environment: ${openedEnvironment.data ? openedEnvironment.data.name : '-'}`}
           subTitle={`
             With Devopness, you can organize project resources
             by as many environments as you wish, possibiliting a

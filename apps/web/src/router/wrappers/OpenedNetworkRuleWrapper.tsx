@@ -19,10 +19,14 @@ const OpenedNetworkRuleWrapper = ({ children, networkId }: PropsWithChildren<Ope
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadNetworkRule() {
-    if (!networkId) {
+    if (!networkId || isNaN(Number(networkId))) {
       navigate('/404')
     } else if (openedNetworkRule.data === null) {
-      fetchNetworkRuleById(Number(networkId))
+      const pathNetworkContext = `/network/${networkId}`
+      const isNetworkContext = hookLocation.location.href.includes(pathNetworkContext)
+      if (isNetworkContext) {
+        fetchNetworkRuleById(Number(networkId))
+      }
     }
     return function cleanupNetworkRule() {
       resetOpenedNetworkData()

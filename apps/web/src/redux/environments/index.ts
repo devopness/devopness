@@ -48,8 +48,17 @@ export const useEnvironments = () => {
     resetEnvironmentData: () => dispatch(actionCreators.resetEnvironmentData()),
   }
 
-  useNotificationWithEffect(() => actions.resetEnvironmentsSuccess(), environments.success, 'success')
-  useNotificationWithEffect(() => actions.resetEnvironmentSuccess(), openedEnvironment.success, 'success')
+  const getTypeError = (error: any) => {
+    if (error && error.status === 403) {
+      return 'Forbidden'
+    }
+    return null
+  }
+
+  useNotificationWithEffect(actions.resetEnvironmentSuccess, openedEnvironment.success, 'success')
+  useNotificationWithEffect(actions.resetEnvironmentError, openedEnvironment.error, getTypeError(openedEnvironment.error))
+  useNotificationWithEffect(actions.resetEnvironmentsSuccess, environments.success, 'success')
+  useNotificationWithEffect(actions.resetEnvironmentsError, environments.error, getTypeError(environments.error))
 
   return {
     ...state,

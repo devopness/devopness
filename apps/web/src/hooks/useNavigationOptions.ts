@@ -270,19 +270,19 @@ const navigationModuleOptions = (
         active: window.location.pathname.includes('services/'),
         activeColor: getColor('navigationActiveSection'),
       },
+      {
+        icon: undefined,
+        badge: undefined,
+        brokenSequence: true,
+        label: 'Overview',
+        onClick: navigateTo(`${navigateBasePathEnvironment}/`),
+        active: (window.location.pathname === `${navigateBasePath}/`),
+        activeColor: getColor('navigationActivePage'),
+      }
     ]
   }
 
-  return [
-    ...moduleOptions,
-    {
-      brokenSequence: true,
-      label: 'Overview',
-      onClick: navigateTo(`/projects/${projectId}/environments/`),
-      active: window.location.pathname === `${navigateBasePath}/`,
-      activeColor: getColor('navigationActivePage'),
-    },
-  ]
+  return moduleOptions
 }
 
 const handleGetActionLabel = (action: Action) => {
@@ -381,8 +381,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Source Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Source Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [{ label: 'All source providers', list: [] }],
           submenuButtons: [
@@ -401,8 +401,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Source Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Source Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [
             {
@@ -427,7 +427,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => {} },
+              { label: 'Profile', list: [], onClick: () => { } },
               {
                 label: 'Source Providers',
                 list: [],
@@ -482,8 +482,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Cloud Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Cloud Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [{ label: 'All cloud providers', list: [] }],
           submenuButtons: [
@@ -502,8 +502,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Cloud Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Cloud Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [
             {
@@ -526,7 +526,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => {} },
+              { label: 'Profile', list: [], onClick: () => { } },
               {
                 label: 'Cloud Providers',
                 list: [],
@@ -742,7 +742,7 @@ const useNavigationOptions = (): Route[] => {
             {
               label: 'Projects',
               list: [],
-              onClick: () => {},
+              onClick: () => { },
             },
           ],
           subcrumbs: [
@@ -776,7 +776,7 @@ const useNavigationOptions = (): Route[] => {
         regex: '/projects/add[/]?$',
         meta: {
           breadcrumbsStyle,
-          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => {} }],
+          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => { } }],
           subcrumbs: [
             {
               label: 'All projects',
@@ -810,7 +810,7 @@ const useNavigationOptions = (): Route[] => {
               },
               {
                 label: 'Overview',
-                onClick: () => {},
+                onClick: () => { },
                 list: navigationModuleOptions(project.id),
               },
             ],
@@ -828,7 +828,7 @@ const useNavigationOptions = (): Route[] => {
                   bgColor: getMiniCardBackground(openedProject.data?.id),
                 },
                 label: `${openedProject.data?.name}`,
-                onClick: () => {},
+                onClick: () => { },
                 list: [
                   {
                     label: 'All projects',
@@ -873,7 +873,7 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: 'Environments',
-          onClick: () => {},
+          onClick: () => { },
           list: [],
           icon: {
             name: 'cubes',
@@ -907,20 +907,17 @@ const useNavigationOptions = (): Route[] => {
                   },
                   label: `${environment.name}`,
                   list: [],
-                  onClick: () => {},
+                  onClick: () => { },
                 },
                 {
                   label: 'Overview',
                   list: navigationModuleOptions(project.id, environment.id),
-                  onClick: () => {},
+                  onClick: () => { },
                 },
               ],
               subcrumbs: [{ label: 'Summary', list: [] }],
-              submenuButtons: [],
-              deleteDialog: {
-                module: 'environments',
-              },
-            },
+              submenuButtons: []
+            }
           },
           {
             regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
@@ -944,8 +941,20 @@ const useNavigationOptions = (): Route[] => {
                 },
                 { label: 'Edit', list: [] },
               ],
-              submenuButtons: [],
-            },
+              submenuButtons: [
+                {
+                  color: getColor('gray30'),
+                  icon: 'delete',
+                  label: 'REMOVE',
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  typeAction: SubMenuButtonType.Dialog,
+                  onClick: handleOpenDeleteDialog(),
+                }
+              ],
+              deleteDialog: {
+                module: 'environments'
+              }
+            }
           },
         ]
       }
@@ -1426,7 +1435,7 @@ const useNavigationOptions = (): Route[] => {
                 {
                   title:
                     getApplicationSslState(openedApplication.data) ===
-                    'inaccessible'
+                      'inaccessible'
                       ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
                       : undefined,
                   icon: isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',
@@ -2693,7 +2702,7 @@ const useNavigationOptions = (): Route[] => {
 export const defaultNavigation: Route = {
   regex: '',
   meta: {
-    breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
+    breadcrumbs: [{ label: '...', list: [], onClick: () => { } }],
     subcrumbs: [],
     submenuButtons: [],
     breadcrumbsStyle: {

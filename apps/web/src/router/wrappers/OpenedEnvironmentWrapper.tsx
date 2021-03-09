@@ -23,7 +23,11 @@ const OpenedEnvironmentWrapper = ({ children, projectId, environmentId }: PropsW
     if (!environmentId || isNaN(environmentId)) {
       navigate('/404')
     } else {
-      fetchEnvironmentById(environmentId)
+      const pathEnvironmentContext = `/environments/${environmentId}`
+      const isEnvironmentContext = hookLocation.location.href.includes(pathEnvironmentContext)
+      if (isEnvironmentContext) {
+        fetchEnvironmentById(environmentId)
+      }
     }
 
     return function cleanupEnvironment() {
@@ -32,7 +36,10 @@ const OpenedEnvironmentWrapper = ({ children, projectId, environmentId }: PropsW
   }, [hookLocation, environmentId])
 
   useEffect(() => {
-    if (openedEnvironment.data !== null) {
+    const pathToEnvironmentEdit = `/projects/${projectId}/environments/${environmentId}/edit`
+    const isEnvironmentEdit = hookLocation.location.href.includes(pathToEnvironmentEdit)
+
+    if ((!isEnvironmentEdit) && openedEnvironment.data !== null) {
       const { servers } = openedEnvironment.data
 
       if (Array.isArray(servers) && servers.length === 0) {

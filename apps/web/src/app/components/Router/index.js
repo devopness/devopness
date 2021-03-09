@@ -284,11 +284,7 @@ const Router = () => {
         </PrivateRouteWrapper>
 
         {/* This is temporary redirect for a removed route, until we have removed all references to it */}
-        <Redirect
-          noThrow
-          from='/projects/:projectId'
-          to='/projects/:projectId/edit'
-        />
+        <Redirect noThrow from='/projects/:projectId' to='/projects/:projectId/environments' />
 
         <Redirect noThrow from='*' to='/projects' />
       </ReachRouter>

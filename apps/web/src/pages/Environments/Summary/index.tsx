@@ -23,7 +23,11 @@ interface EnvironmentCardData {
   pathViewModules: string;
 }
 
-const EnvironmentSummary = () => {
+interface EnvironmentProps {
+  projectId: string;
+}
+
+const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<EnvironmentCardData[]>([])
 
   const {
@@ -38,8 +42,8 @@ const EnvironmentSummary = () => {
         .map((environment) => ({
           title: environment.name,
           subtitle: environment.type_human_readable || '',
-          pathEdit: `${environment.id}/edit/`,
-          pathViewModules: `${environment.id}/`,
+          pathEdit: `/projects/${projectId}/environments/${environment.id}/edit/`,
+          pathViewModules: `/projects/${projectId}/environments/${environment.id}/`,
         }))
 
       setEnvironmentCardData(newEnvironmentsCardData)
@@ -49,7 +53,7 @@ const EnvironmentSummary = () => {
   useEffect(() => {
     fetchEnvironmentsByProjectId()
 
-    return function cleanupEnvironments () {
+    return function cleanupEnvironments() {
       resetEnvironmentsData()
     }
   }, [])
