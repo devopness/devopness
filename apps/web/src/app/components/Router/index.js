@@ -56,26 +56,25 @@ import ProgressViewerUtils from '../../../utils/ProgressViewerUtils'
 // INFO Template
 
 import PrivatePage2 from '../../../router/PrivatePage'
+import CloudProviders from 'src/pages/Profile/CloudProviders'
 
 const RouteWrapperProps = {
-  as: PropTypes.oneOfType([PropTypes.func, PropTypes.node])
+  as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
 }
 
-function PublicRouteWrapper ({ as: Component, ...props }) {
+function PublicRouteWrapper({ as: Component, ...props }) {
   const { isLogged } = useAuth()
 
   if (isLogged) {
     return <Redirect noThrow to='/projects' />
   }
 
-  return (
-    <Component {...props} />
-  )
+  return <Component {...props} />
 }
 
 PublicRouteWrapper.propTypes = RouteWrapperProps
 
-function PrivateRouteWrapper ({ as: Component, ...props }) {
+function PrivateRouteWrapper({ as: Component, ...props }) {
   const { isLogged } = useAuth()
 
   if (!isLogged) {
@@ -83,7 +82,11 @@ function PrivateRouteWrapper ({ as: Component, ...props }) {
   }
 
   return (
-    isLogged && <PrivatePage2><Component {...props} /></PrivatePage2>
+    isLogged && (
+      <PrivatePage2>
+        <Component {...props} />
+      </PrivatePage2>
+    )
   )
 }
 
@@ -97,7 +100,10 @@ const Router = () => {
         <PublicRouteWrapper as={SignUp} path='signup' />
 
         <PublicRouteWrapper as={ForgotPassword} path='/forgot-password' />
-        <PublicRouteWrapper as={ConfirmSubscription} path='/profile/confirm-subscription' />
+        <PublicRouteWrapper
+          as={ConfirmSubscription}
+          path='/profile/confirm-subscription'
+        />
         <PublicRouteWrapper as={ResetPassword} path='/profile/reset-password' />
 
         <PrivateRouteWrapper as={BaseWrapper} path='profile'>
@@ -105,6 +111,10 @@ const Router = () => {
             <NotFound default subject='source provider' />
             <SourceProviders.Summary path='/' />
             <SourceProviders.Details path=':sourceProviderId' />
+          </BaseWrapper>
+
+          <BaseWrapper path='cloud-providers'>
+            <CloudProviders.New path='add' />
           </BaseWrapper>
         </PrivateRouteWrapper>
         <PrivateRouteWrapper as={BaseWrapper} path='actions/'>
@@ -206,7 +216,6 @@ const Router = () => {
                     <CronJobs.Summary path='/' />
                   </EnvironmentCronJobsWrapper>
                 </BaseWrapper>
-
               </OpenedEnvironmentWrapper>
             </BaseWrapper>
 
@@ -270,14 +279,16 @@ const Router = () => {
 
                 <SSL.New path='ssl' />
               </ApplicationWrapper>
-
             </BaseWrapper>
-
           </OpenedProjectWrapper>
         </PrivateRouteWrapper>
 
         {/* This is temporary redirect for a removed route, until we have removed all references to it */}
-        <Redirect noThrow from='/projects/:projectId' to='/projects/:projectId/edit' />
+        <Redirect
+          noThrow
+          from='/projects/:projectId'
+          to='/projects/:projectId/edit'
+        />
 
         <Redirect noThrow from='*' to='/projects' />
       </ReachRouter>

@@ -3,7 +3,7 @@
  * reducers and epics (redux-observables).
  *
  * Change it every time you add a new duck.
-*/
+ */
 import { combineReducers } from 'redux'
 import { combineEpics } from 'redux-observable'
 
@@ -31,6 +31,7 @@ import * as ssl from '../app/redux/ssl'
 import * as pipelines from '../redux/pipelines'
 import * as services from './services'
 import * as log from './log'
+import * as cloudProviders from './cloud-providers'
 
 import { RESET_STATE } from './constants'
 
@@ -58,6 +59,7 @@ export const initialState: InitialStateRoot = {
   pipelines: pipelines.initialState,
   services: services.initialState,
   log: log.initialState,
+  cloudProviders: cloudProviders.initialState,
 }
 
 // Reducers
@@ -84,13 +86,12 @@ const combinedReducer = combineReducers({
   pipelines: pipelines.reducer,
   services: services.reducer,
   log: log.reducer,
+  cloudProviders: cloudProviders.reducer,
 })
 
 export const rootReducer = (state: any = initialState, action: any) =>
   // reset redux state
-  action.type === RESET_STATE
-    ? initialState
-    : combinedReducer(state, action)
+  action.type === RESET_STATE ? initialState : combinedReducer(state, action)
 
 // Epics
 export const rootEpic = combineEpics(
@@ -114,4 +115,5 @@ export const rootEpic = combineEpics(
   pipelines.epics,
   services.epics,
   log.epics,
+  cloudProviders.epics,
 )

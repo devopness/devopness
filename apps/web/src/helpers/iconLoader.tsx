@@ -1,6 +1,10 @@
 import React from 'react'
 import { GoKey, GoGitCommit } from 'react-icons/go'
-import { AiOutlineDeploymentUnit, AiOutlineCheck } from 'react-icons/ai'
+import {
+  AiOutlineDeploymentUnit,
+  AiOutlineCheck,
+  AiOutlineCloudServer,
+} from 'react-icons/ai'
 import { BiGitBranch } from 'react-icons/bi'
 import {
   FaAws,
@@ -32,7 +36,7 @@ import {
   MdTimerOff,
   MdPersonOutline,
   MdLens,
-  MdAdd
+  MdAdd,
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsFillGearFill } from 'react-icons/bs'
@@ -55,9 +59,9 @@ import phpSVG from '../assets/images/icons_svgs/php.svg'
 import pythonSVG from '../assets/images/icons_svgs/python.svg'
 
 interface IconList {
-  type: string;
-  accessor: string;
-  component: any;
+  type: string
+  accessor: string
+  component: any
 }
 
 export const iconList: IconList[] = [
@@ -101,6 +105,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'lens', component: MdLens },
   { type: 'icon', accessor: 'launch', component: GrLaunch },
   { type: 'icon', accessor: 'connect', component: GrConnect },
+  { type: 'icon', accessor: 'cloudServer', component: AiOutlineCloudServer },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
@@ -117,14 +122,24 @@ export const iconList: IconList[] = [
   { type: 'image', accessor: 'laravel', component: laravelSVG },
 ]
 
-const iconLoader = (accessorName?: string, size?: number, color?: string): JSX.Element => {
-  const [Icon] = iconList.filter(({ accessor }) => (accessor === accessorName))
+const iconLoader = (
+  accessorName?: string,
+  size?: number,
+  color?: string,
+): JSX.Element => {
+  const [Icon] = iconList.filter(({ accessor }) => accessor === accessorName)
   switch (Icon?.type) {
     case 'icon':
       const IconElement = Icon.component
       return <IconElement size={size} color={color} />
     case 'image':
-      return <img width={`${size || 12}px`} height={`${size || 12}px`} src={Icon.component} />
+      return (
+        <img
+          width={`${size || 12}px`}
+          height={`${size || 12}px`}
+          src={Icon.component}
+        />
+      )
   }
   return <></>
 }

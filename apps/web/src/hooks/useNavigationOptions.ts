@@ -33,7 +33,7 @@ export interface Route {
   /**
    * Route regex
    */
-  regex: string;
+  regex: string
   /**
    * Navigate settings
    */
@@ -41,53 +41,58 @@ export interface Route {
     /**
      * Breadcrumbs settings
      */
-    breadcrumbs: CrumbProps[];
+    breadcrumbs: CrumbProps[]
     /**
      * Subcrumbs settings
      */
-    subcrumbs: NavigateOptionProps[];
+    subcrumbs: NavigateOptionProps[]
     /**
      * Button settings in the submenu
      */
-    submenuButtons: SubMenuButtonProps[];
+    submenuButtons: SubMenuButtonProps[]
     /**
      * Dialog box setting to remove records
      */
-    deleteDialog?: DeleteDialogProps;
+    deleteDialog?: DeleteDialogProps
     /**
      * Breadcrumb style manually
      */
     breadcrumbsStyle: {
-      borderColor: string;
-      backgroundColor: string;
+      borderColor: string
+      backgroundColor: string
     }
-  };
+  }
 }
 interface Resource extends SdkModels.Resource {
   data: {
-    name?: string;
-  };
+    name?: string
+  }
 }
 
 interface Action extends SdkModels.Action {
-  resource: Resource;
+  resource: Resource
 }
 
 interface CrumbConfigurationOptionProps {
-  label: string;
-  resourceType?: SdkModels.ResourceType;
+  label: string
+  resourceType?: SdkModels.ResourceType
   breadcrumbsStyle: {
-    borderColor: string;
-    backgroundColor: string;
-  };
-  navigationPath: string;
-  icon?: CrumbAvatar;
-  badge?: CrumbAvatar;
+    borderColor: string
+    backgroundColor: string
+  }
+  navigationPath: string
+  icon?: CrumbAvatar
+  badge?: CrumbAvatar
 }
 
 const navigateTo = (to: string) => () => navigate(to)
 
-const openedServiceEnvironmentId = (service: SdkModels.Service): SdkModels.ServiceReload | SdkModels.ServiceStatusUpdate | SdkModels.ServiceRestart => {
+const openedServiceEnvironmentId = (
+  service: SdkModels.Service,
+):
+  | SdkModels.ServiceReload
+  | SdkModels.ServiceStatusUpdate
+  | SdkModels.ServiceRestart => {
   if (Array.isArray(service.environments) && service.environments.length) {
     return { environment_id: service.environments[0].id }
   }
@@ -99,9 +104,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
     label: 'Not Found',
     breadcrumbsStyle: {
       borderColor: '#dfe6ff',
-      backgroundColor: '#FFF'
+      backgroundColor: '#FFF',
     },
-    navigationPath: ''
+    navigationPath: '',
   }
 
   if (!resourceType) {
@@ -115,9 +120,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       resourceType: SdkModels.ResourceType.Server,
       breadcrumbsStyle: {
         borderColor: '#0496F5',
-        backgroundColor: '#EBFAFB'
+        backgroundColor: '#EBFAFB',
       },
-      navigationPath: 'servers'
+      navigationPath: 'servers',
     },
     {
       label: 'Applications',
@@ -127,7 +132,7 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
         borderColor: '#786efd',
         backgroundColor: '#f2f2fa',
       },
-      navigationPath: 'applications'
+      navigationPath: 'applications',
     },
     {
       label: 'Services',
@@ -135,9 +140,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       resourceType: SdkModels.ResourceType.Service,
       breadcrumbsStyle: {
         borderColor: '#B5A7A2',
-        backgroundColor: '#FAF8F1'
+        backgroundColor: '#FAF8F1',
       },
-      navigationPath: 'services'
+      navigationPath: 'services',
     },
     {
       label: 'SSH Keys',
@@ -145,9 +150,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       resourceType: SdkModels.ResourceType.SshKey,
       breadcrumbsStyle: {
         borderColor: '#F67771',
-        backgroundColor: '#FFF3F3'
+        backgroundColor: '#FFF3F3',
       },
-      navigationPath: 'ssh-keys'
+      navigationPath: 'ssh-keys',
     },
     {
       label: 'Cron jobs',
@@ -155,9 +160,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       resourceType: SdkModels.ResourceType.Cronjob,
       breadcrumbsStyle: {
         borderColor: '#A39015',
-        backgroundColor: '#F6F4E7'
+        backgroundColor: '#F6F4E7',
       },
-      navigationPath: 'cronjobs'
+      navigationPath: 'cronjobs',
     },
     {
       label: 'Daemons',
@@ -165,9 +170,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       resourceType: SdkModels.ResourceType.Daemon,
       breadcrumbsStyle: {
         borderColor: '#537E8C',
-        backgroundColor: '#EDF2F3'
+        backgroundColor: '#EDF2F3',
       },
-      navigationPath: 'daemons'
+      navigationPath: 'daemons',
     },
     {
       label: 'Network rules',
@@ -175,9 +180,9 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       resourceType: SdkModels.ResourceType.NetworkRule,
       breadcrumbsStyle: {
         borderColor: '#F8BF4D',
-        backgroundColor: '#FFF9F0'
+        backgroundColor: '#FFF9F0',
       },
-      navigationPath: 'network'
+      navigationPath: 'network',
     },
     {
       label: 'Deployments',
@@ -187,29 +192,31 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
         borderColor: '#786efd',
         backgroundColor: '#f2f2fa',
       },
-      navigationPath: 'applications'
+      navigationPath: 'applications',
     },
     {
       label: 'SSL Certificate',
       resourceType: SdkModels.ResourceType.SslCertificate,
       breadcrumbsStyle: {
         borderColor: '#dfe6ff',
-        backgroundColor: '#FFF'
+        backgroundColor: '#FFF',
       },
-      navigationPath: ''
+      navigationPath: '',
     },
   ]
 
-  return crumbsByModuleResource.find((crumb) => crumb.resourceType === resourceType) || crumbDefault
+  return (
+    crumbsByModuleResource.find(crumb => crumb.resourceType === resourceType) ||
+    crumbDefault
+  )
 }
 
-const navigationModuleOptions = (projectId: number, environmentId?: number): DropdownOption[] => {
+const navigationModuleOptions = (
+  projectId: number,
+  environmentId?: number,
+): DropdownOption[] => {
   const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
-    const {
-      label,
-      icon,
-      badge
-    } = getCrumbConfigurationOption(resourceType)
+    const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
     return { label, icon, badge }
   }
 
@@ -219,7 +226,7 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
       ...getDropdownModuleOption(SdkModels.ResourceType.Application),
       brokenSequence: false,
       onClick: navigateTo(`${navigateBasePath}/applications/`),
-      active: (window.location.pathname.includes('applications/')),
+      active: window.location.pathname.includes('applications/'),
       activeColor: getColor('navigationActiveSection'),
     },
   ]
@@ -232,35 +239,35 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
         ...getDropdownModuleOption(SdkModels.ResourceType.Server),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
-        active: (window.location.pathname.includes('servers/')),
-        activeColor: getColor('navigationActiveSection')
+        active: window.location.pathname.includes('servers/'),
+        activeColor: getColor('navigationActiveSection'),
       },
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
-        active: (window.location.pathname.includes('network/')),
+        active: window.location.pathname.includes('network/'),
         activeColor: getColor('navigationActiveSection'),
       },
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
-        active: (window.location.pathname.includes('ssh-keys/')),
+        active: window.location.pathname.includes('ssh-keys/'),
         activeColor: getColor('navigationActiveSection'),
       },
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
-        active: (window.location.pathname.includes('daemons/')),
+        active: window.location.pathname.includes('daemons/'),
         activeColor: getColor('navigationActiveSection'),
       },
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.Service),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/services/`),
-        active: (window.location.pathname.includes('services/')),
+        active: window.location.pathname.includes('services/'),
         activeColor: getColor('navigationActiveSection'),
       },
     ]
@@ -272,9 +279,9 @@ const navigationModuleOptions = (projectId: number, environmentId?: number): Dro
       brokenSequence: true,
       label: 'Overview',
       onClick: navigateTo(`/projects/${projectId}/environments/`),
-      active: (window.location.pathname === `${navigateBasePath}/`),
+      active: window.location.pathname === `${navigateBasePath}/`,
       activeColor: getColor('navigationActivePage'),
-    }
+    },
   ]
 }
 
@@ -324,35 +331,43 @@ const useNavigationOptions = (): Route[] => {
   const { location } = useLocation()
   const { openedAction } = useActions()
 
-  const handleOpenDeleteDialog = useCallback(() => () => setDeleteDialog(true), [])
+  const handleOpenDeleteDialog = useCallback(
+    () => () => setDeleteDialog(true),
+    [],
+  )
 
-  const handleLinkProvider = useCallback((providerName: SdkModels.SocialAccountProvider) => () => {
-    if (providers.links) {
-      const selectedLinkProvider = providers.links[providerName]
-      window.location.replace(selectedLinkProvider)
-    }
-  }, [providers.links])
+  const handleLinkProvider = useCallback(
+    (providerName: SdkModels.SocialAccountProvider) => () => {
+      if (providers.links) {
+        const selectedLinkProvider = providers.links[providerName]
+        window.location.replace(selectedLinkProvider)
+      }
+    },
+    [providers.links],
+  )
 
   const providersAdd = [
     {
       label: 'Bitbucket',
       icon: { name: 'bitbucket' },
-      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket)
+      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket),
     },
     {
       label: 'GitLab',
       icon: { name: 'gitlab' },
-      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab)
+      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab),
     },
     {
       label: 'GitHub',
       icon: { name: 'github' },
-      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github)
-    }
+      onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github),
+    },
   ]
 
   const applicationSslState = getApplicationSslState(openedApplication.data)
-  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(applicationSslState)
+  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
+    applicationSslState,
+  )
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -366,8 +381,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => { } },
-            { label: 'Source Providers', list: [], onClick: () => { } },
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Source Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [{ label: 'All source providers', list: [] }],
           submenuButtons: [
@@ -376,30 +391,30 @@ const useNavigationOptions = (): Route[] => {
               backgroundColor: getColor('provider'),
               borderColor: getColor('provider'),
               typeAction: SubMenuButtonType.Dropdown,
-              list: providersAdd
-            }
-          ]
-        }
+              list: providersAdd,
+            },
+          ],
+        },
       },
       {
         regex: '/profile/source-providers/add[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => { } },
-            { label: 'Source Providers', list: [], onClick: () => { } },
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Source Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
             {
               label: 'All source providers',
               list: [],
-              onClick: navigateTo('/profile/source-providers/')
+              onClick: navigateTo('/profile/source-providers/'),
             },
-            { label: 'Add', list: [] }
+            { label: 'Add', list: [] },
           ],
-          submenuButtons: []
-        }
-      }
+          submenuButtons: [],
+        },
+      },
     ]
 
     const navigateBasePath = `/profile`
@@ -412,11 +427,11 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => { } },
+              { label: 'Profile', list: [], onClick: () => {} },
               {
                 label: 'Source Providers',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/source-providers/`)
+                onClick: navigateTo(`${navigateBasePath}/source-providers/`),
               },
             ],
             subcrumbs: [
@@ -425,10 +440,12 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All source providers',
-                    onClick: navigateTo(`${navigateBasePath}/source-providers/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(
+                      `${navigateBasePath}/source-providers/`,
+                    ),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -438,17 +455,114 @@ const useNavigationOptions = (): Route[] => {
                 buttonType: ButtonType.OutlinedAuxiliary,
                 typeAction: SubMenuButtonType.Dialog,
                 onClick: handleOpenDeleteDialog(),
-              }
+              },
             ],
             deleteDialog: {
-              module: 'source-providers'
-            }
-          }
-        }
+              module: 'source-providers',
+            },
+          },
+        },
       ]
     }
 
     return optionsSourceProviders
+  }, [openedProvider.data, providers.links])
+
+  const navigationOptionsCloudProviders: Route[] = useMemo((): Route[] => {
+    const breadcrumbsStyle = {
+      borderColor: '#786efd',
+      backgroundColor: '#f2f2fa',
+    }
+
+    const navigateBasePath = `/profile`
+
+    let optionsCloudProviders: Route[] = [
+      {
+        regex: '/profile/cloud-providers[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: [
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Cloud Providers', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [{ label: 'All cloud providers', list: [] }],
+          submenuButtons: [
+            {
+              label: 'ADD CLOUD PROVIDER',
+              backgroundColor: getColor('provider'),
+              borderColor: getColor('provider'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${navigateBasePath}/cloud-providers/add`),
+            },
+          ],
+        },
+      },
+      {
+        regex: '/profile/cloud-providers/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: [
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Cloud Providers', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [
+            {
+              label: 'All cloud providers',
+              list: [],
+              onClick: navigateTo('/profile/cloud-providers/'),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      },
+    ]
+
+    if (openedProvider.data !== null) {
+      optionsCloudProviders = [
+        ...optionsCloudProviders,
+        {
+          regex: '/profile/cloud-providers/[0-9]+[/]?$',
+          meta: {
+            breadcrumbsStyle,
+            breadcrumbs: [
+              { label: 'Profile', list: [], onClick: () => {} },
+              {
+                label: 'Cloud Providers',
+                list: [],
+                onClick: navigateTo(`${navigateBasePath}/cloud-providers/`),
+              },
+            ],
+            subcrumbs: [
+              {
+                label: `${openedProvider.data.provider_human_readable}`,
+                list: [
+                  {
+                    label: 'All cloud providers',
+                    onClick: navigateTo(`${navigateBasePath}/cloud-providers/`),
+                  },
+                ],
+              },
+            ],
+            submenuButtons: [
+              {
+                color: getColor('gray30'),
+                icon: 'delete',
+                label: 'REMOVE',
+                buttonType: ButtonType.OutlinedAuxiliary,
+                typeAction: SubMenuButtonType.Dialog,
+                onClick: handleOpenDeleteDialog(),
+              },
+            ],
+            deleteDialog: {
+              module: 'cloud-providers',
+            },
+          },
+        },
+      ]
+    }
+
+    return optionsCloudProviders
   }, [openedProvider.data, providers.links])
 
   const navigationOptionsActions: Route[] = useMemo((): Route[] => {
@@ -460,12 +574,14 @@ const useNavigationOptions = (): Route[] => {
       if (action && action.project?.id) {
         const navigateBasePath = `/projects/${action.project.id}`
 
-        const navigateCrumbSettings = getCrumbConfigurationOption(action.resource.type)
+        const navigateCrumbSettings = getCrumbConfigurationOption(
+          action.resource.type,
+        )
 
         if (action.project?.id && action.environment?.id) {
           const navigateBasePathEnvironment = `/projects/${action.project.id}/environments/${action.environment.id}`
 
-          const actionTypeRemove = (action.type === SdkModels.ActionType.Remove)
+          const actionTypeRemove = action.type === SdkModels.ActionType.Remove
 
           const handleGetDropdownOptions = (action: Action) => {
             const { Deployment, SslCertificate } = SdkModels.ResourceType
@@ -475,12 +591,16 @@ const useNavigationOptions = (): Route[] => {
             return [
               {
                 label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
-                onClick: navigateTo(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
+                onClick: navigateTo(
+                  `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`,
+                ),
               },
               {
                 label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
-                onClick: navigateTo(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add/`)
-              }
+                onClick: navigateTo(
+                  `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add/`,
+                ),
+              },
             ]
           }
 
@@ -499,8 +619,18 @@ const useNavigationOptions = (): Route[] => {
 
               const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
-              const migratedToEnvironment = [NetworkRule, Server, SshKey, Daemon, Cronjob, Service].includes(action.resource.type)
-              const noMigratedToEnvironment = ![Deployment, SslCertificate].includes(action.resource.type)
+              const migratedToEnvironment = [
+                NetworkRule,
+                Server,
+                SshKey,
+                Daemon,
+                Cronjob,
+                Service,
+              ].includes(action.resource.type)
+              const noMigratedToEnvironment = ![
+                Deployment,
+                SslCertificate,
+              ].includes(action.resource.type)
 
               if (migratedToEnvironment) {
                 navigate(`${navigateBasePathEnvironment}/${routePath}/`)
@@ -511,11 +641,26 @@ const useNavigationOptions = (): Route[] => {
           }
 
           const navigationBreadCrumbToModule = () => {
-            const { NetworkRule, Server, Daemon, Cronjob, Service, SshKey } = SdkModels.ResourceType
-            if ([NetworkRule, Server, Daemon, Cronjob, Service, SshKey].includes(action.resource.type)) {
-              navigate(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`)
+            const {
+              NetworkRule,
+              Server,
+              Daemon,
+              Cronjob,
+              Service,
+              SshKey,
+            } = SdkModels.ResourceType
+            if (
+              [NetworkRule, Server, Daemon, Cronjob, Service, SshKey].includes(
+                action.resource.type,
+              )
+            ) {
+              navigate(
+                `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`,
+              )
             } else {
-              navigate(`${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`)
+              navigate(
+                `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`,
+              )
             }
           }
 
@@ -527,40 +672,51 @@ const useNavigationOptions = (): Route[] => {
                 breadcrumbs: [
                   {
                     badge: {
-                      bgColor: getMiniCardBackground(action.project.id)
+                      bgColor: getMiniCardBackground(action.project.id),
                     },
                     label: `${action.project.name}`,
                     list: [],
-                    onClick: navigateTo(`/projects/${action.project.id}/environments/`)
+                    onClick: navigateTo(
+                      `/projects/${action.project.id}/environments/`,
+                    ),
                   },
                   {
                     label: `${action.environment.name}`,
                     list: [],
-                    onClick: navigateTo(`/projects/${action.project.id}/environments/${action.environment.id}/`),
+                    onClick: navigateTo(
+                      `/projects/${action.project.id}/environments/${action.environment.id}/`,
+                    ),
                     icon: {
                       name: 'cubes',
-                      bgColor: getColor('environment')
+                      bgColor: getColor('environment'),
                     },
                   },
                   {
                     label: navigateCrumbSettings.label,
-                    list: navigationModuleOptions(action.project.id, action.environment.id),
+                    list: navigationModuleOptions(
+                      action.project.id,
+                      action.environment.id,
+                    ),
                     onClick: navigationBreadCrumbToModule,
-                    icon: navigateCrumbSettings.icon
+                    icon: navigateCrumbSettings.icon,
                   },
                 ],
                 subcrumbs: [
                   {
                     label: handleGetActionLabel(action),
-                    list: actionTypeRemove ? [] : handleGetDropdownOptions(action),
-                    onClick: actionTypeRemove ? undefined : handleSubcrumbNavigateTo
+                    list: actionTypeRemove
+                      ? []
+                      : handleGetDropdownOptions(action),
+                    onClick: actionTypeRemove
+                      ? undefined
+                      : handleSubcrumbNavigateTo,
                   },
                   { label: `#${action.id}`, list: [] },
                 ],
                 submenuButtons: [],
-                breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle
-              }
-            }
+                breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
+              },
+            },
           ]
         }
       }
@@ -574,7 +730,7 @@ const useNavigationOptions = (): Route[] => {
 
     const breadcrumbsStyle = {
       borderColor: '#dfe6ff',
-      backgroundColor: '#FFF'
+      backgroundColor: '#FFF',
     }
 
     let optionsProjects: Route[] = [
@@ -586,40 +742,52 @@ const useNavigationOptions = (): Route[] => {
             {
               label: 'Projects',
               list: [],
-              onClick: () => { }
-            }
+              onClick: () => {},
+            },
           ],
-          subcrumbs: [{
-            label: 'All projects',
-            list: [
-              { label: 'All projects', onClick: navigateTo(`${navigateBasePath}/`), active: true, activeColor: getColor('navigationActivePage') },
-              { label: 'Add project', onClick: navigateTo(`${navigateBasePath}/add/`) }
-            ]
-          }],
+          subcrumbs: [
+            {
+              label: 'All projects',
+              list: [
+                {
+                  label: 'All projects',
+                  onClick: navigateTo(`${navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add project',
+                  onClick: navigateTo(`${navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ],
           submenuButtons: [
             {
               color: getColor('white'),
               label: 'ADD PROJECT',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${navigateBasePath}/add/`)
-            }
-          ]
-        }
+              onClick: navigateTo(`${navigateBasePath}/add/`),
+            },
+          ],
+        },
       },
       {
         regex: '/projects/add[/]?$',
         meta: {
           breadcrumbsStyle,
-          breadcrumbs: [
-            { label: 'Projects', list: [], onClick: () => { } }
-          ],
+          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => {} }],
           subcrumbs: [
-            { label: 'All projects', list: [], onClick: navigateTo(`${navigateBasePath}/`) },
-            { label: 'Add', list: [] }
+            {
+              label: 'All projects',
+              list: [],
+              onClick: navigateTo(`${navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
           ],
-          submenuButtons: []
-        }
-      }
+          submenuButtons: [],
+        },
+      },
     ]
 
     if (openedProject.data !== null) {
@@ -634,7 +802,7 @@ const useNavigationOptions = (): Route[] => {
             breadcrumbs: [
               {
                 badge: {
-                  bgColor: getMiniCardBackground(project.id)
+                  bgColor: getMiniCardBackground(project.id),
                 },
                 label: `${project.name}`,
                 onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -642,13 +810,13 @@ const useNavigationOptions = (): Route[] => {
               },
               {
                 label: 'Overview',
-                onClick: () => { },
+                onClick: () => {},
                 list: navigationModuleOptions(project.id),
-              }
+              },
             ],
             subcrumbs: [{ label: 'Summary', list: [] }],
-            submenuButtons: []
-          }
+            submenuButtons: [],
+          },
         },
         {
           regex: '/projects/[0-9]+/edit[/]?$',
@@ -656,25 +824,27 @@ const useNavigationOptions = (): Route[] => {
             breadcrumbsStyle,
             breadcrumbs: [
               {
-                badge: { bgColor: getMiniCardBackground(openedProject.data?.id) },
+                badge: {
+                  bgColor: getMiniCardBackground(openedProject.data?.id),
+                },
                 label: `${openedProject.data?.name}`,
-                onClick: () => { },
+                onClick: () => {},
                 list: [
                   {
                     label: 'All projects',
-                    onClick: navigateTo(`${navigateBasePath}/`)
+                    onClick: navigateTo(`${navigateBasePath}/`),
                   },
                   {
                     label: 'Add project',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
                 ],
-              }
+              },
             ],
             subcrumbs: [{ label: 'Setup', list: [] }],
-            submenuButtons: []
-          }
-        }
+            submenuButtons: [],
+          },
+        },
       ]
     }
 
@@ -689,13 +859,13 @@ const useNavigationOptions = (): Route[] => {
       const navigateBasePath = `/projects/${project.id}/environments`
       const breadcrumbsStyle = {
         borderColor: '#FF8700',
-        backgroundColor: '#FFF6F0'
+        backgroundColor: '#FFF6F0',
       }
 
       const breadcrumbEnvironments: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`${navigateBasePath}/`),
@@ -703,11 +873,11 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: 'Environments',
-          onClick: () => { },
+          onClick: () => {},
           list: [],
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
+            bgColor: getColor('environment'),
           },
         },
       ]
@@ -724,7 +894,7 @@ const useNavigationOptions = (): Route[] => {
               breadcrumbs: [
                 {
                   badge: {
-                    bgColor: getMiniCardBackground(project.id)
+                    bgColor: getMiniCardBackground(project.id),
                   },
                   label: `${project.name}`,
                   onClick: navigateTo(`${navigateBasePath}/`),
@@ -733,24 +903,24 @@ const useNavigationOptions = (): Route[] => {
                 {
                   icon: {
                     name: 'cubes',
-                    bgColor: getColor('environment')
+                    bgColor: getColor('environment'),
                   },
                   label: `${environment.name}`,
                   list: [],
-                  onClick: () => { },
+                  onClick: () => {},
                 },
                 {
                   label: 'Overview',
                   list: navigationModuleOptions(project.id, environment.id),
-                  onClick: () => { },
-                }
+                  onClick: () => {},
+                },
               ],
               subcrumbs: [{ label: 'Summary', list: [] }],
               submenuButtons: [],
               deleteDialog: {
-                module: 'environments'
-              }
-            }
+                module: 'environments',
+              },
+            },
           },
           {
             regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
@@ -763,19 +933,19 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All environments',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add environment',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/`),
                 },
-                { label: 'Edit', list: [] }
+                { label: 'Edit', list: [] },
               ],
-              submenuButtons: []
-            }
+              submenuButtons: [],
+            },
           },
         ]
       }
@@ -795,14 +965,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All environments',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add environment',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -810,10 +980,10 @@ const useNavigationOptions = (): Route[] => {
                 backgroundColor: getColor('environment'),
                 borderColor: getColor('environment'),
                 typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`)
-              }
-            ]
-          }
+                onClick: navigateTo(`${navigateBasePath}/add/`),
+              },
+            ],
+          },
         },
         {
           regex: '/projects/[0-9]+/environments/add[/]?$',
@@ -824,12 +994,12 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All environments',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
-          }
+            submenuButtons: [],
+          },
         },
       ]
     }
@@ -846,12 +1016,14 @@ const useNavigationOptions = (): Route[] => {
 
       const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/servers`
 
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Server)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.Server,
+      )
 
       const breadcrumbServers: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -859,18 +1031,20 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: `${environment.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          onClick: navigateTo(
+            `/projects/${project.id}/environments/${environment.id}/`,
+          ),
           list: [],
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
-          }
+            bgColor: getColor('environment'),
+          },
         },
         {
           label: 'Servers',
           icon: {
             name: 'server',
-            bgColor: getColor('server')
+            bgColor: getColor('server'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id, environment.id),
@@ -892,26 +1066,29 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All servers',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add server',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                }
+                },
               ],
               submenuButtons: [
                 {
                   label: 'Redefine connection',
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${server.id}/redefine-connection/`)
-                }
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${server.id}/redefine-connection/`,
+                  ),
+                },
               ],
-            }
+            },
           },
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
@@ -919,15 +1096,16 @@ const useNavigationOptions = (): Route[] => {
                 {
                   label: `${server.hostname}`,
                   list: [],
-                  onClick: navigateTo(`${navigateBasePath}/${server.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${server.id}/`),
                 },
-                { label: 'Connect', list: [] }
+                { label: 'Connect', list: [] },
               ],
               submenuButtons: [],
-            }
+            },
           },
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbServers,
@@ -937,19 +1115,19 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All servers',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add server',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
                 },
-                { label: 'Redefine connection', list: [] }
+                { label: 'Redefine connection', list: [] },
               ],
-              submenuButtons: []
-            }
-          }
+              submenuButtons: [],
+            },
+          },
         ]
       }
 
@@ -968,14 +1146,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All servers',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add server',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -984,8 +1162,8 @@ const useNavigationOptions = (): Route[] => {
                 borderColor: getColor('server'),
                 typeAction: SubMenuButtonType.Link,
                 onClick: navigateTo(`${navigateBasePath}/add/`),
-              }
-            ]
+              },
+            ],
           },
         },
         {
@@ -997,22 +1175,18 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All servers',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
 
     return optionsServers
-  }, [
-    openedProject.data,
-    openedServer.data,
-    openedEnvironment.data
-  ])
+  }, [openedProject.data, openedServer.data, openedEnvironment.data])
 
   const navigationOptionsApplications: Route[] = useMemo((): Route[] => {
     let optionsApplications: Route[] = []
@@ -1020,12 +1194,14 @@ const useNavigationOptions = (): Route[] => {
     if (openedProject.data !== null) {
       const project: SdkModels.Project = openedProject.data
       const navigateBasePath = `/projects/${project.id}/applications`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Application)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.Application,
+      )
 
       const breadcrumbApplications: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -1035,7 +1211,7 @@ const useNavigationOptions = (): Route[] => {
           label: 'Applications',
           icon: {
             name: 'devices',
-            bgColor: getColor('applications')
+            bgColor: getColor('applications'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id),
@@ -1045,11 +1221,44 @@ const useNavigationOptions = (): Route[] => {
       if (openedApplication.data !== null) {
         const application: SdkModels.Application = openedApplication.data
         const applicationActionOptions = [
-          { label: 'Deploy', onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`), active: window.location.pathname.includes('/deploy/'), activeColor: getColor('navigationActivePage') },
-          { label: 'Deployments', onClick: navigateTo(`${navigateBasePath}/${application.id}/deployments/`), active: window.location.pathname.includes('deployments'), activeColor: getColor('navigationActivePage') },
-          { label: 'SSL', onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`), active: window.location.pathname.includes('ssl'), activeColor: getColor('navigationActivePage') },
-          { label: 'Pipeline', onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`), active: window.location.pathname.includes('pipeline'), activeColor: getColor('navigationActivePage') },
-          { label: 'Variables', onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`), active: window.location.pathname.includes('variables'), activeColor: getColor('navigationActivePage') },
+          {
+            label: 'Deploy',
+            onClick: navigateTo(
+              `${navigateBasePath}/${application.id}/deploy/`,
+            ),
+            active: window.location.pathname.includes('/deploy/'),
+            activeColor: getColor('navigationActivePage'),
+          },
+          {
+            label: 'Deployments',
+            onClick: navigateTo(
+              `${navigateBasePath}/${application.id}/deployments/`,
+            ),
+            active: window.location.pathname.includes('deployments'),
+            activeColor: getColor('navigationActivePage'),
+          },
+          {
+            label: 'SSL',
+            onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
+            active: window.location.pathname.includes('ssl'),
+            activeColor: getColor('navigationActivePage'),
+          },
+          {
+            label: 'Pipeline',
+            onClick: navigateTo(
+              `${navigateBasePath}/${application.id}/pipeline/`,
+            ),
+            active: window.location.pathname.includes('pipeline'),
+            activeColor: getColor('navigationActivePage'),
+          },
+          {
+            label: 'Variables',
+            onClick: navigateTo(
+              `${navigateBasePath}/${application.id}/variables/`,
+            ),
+            active: window.location.pathname.includes('variables'),
+            activeColor: getColor('navigationActivePage'),
+          },
         ]
 
         if (openedVariable.data !== null) {
@@ -1058,7 +1267,8 @@ const useNavigationOptions = (): Route[] => {
           optionsApplications = [
             ...optionsApplications,
             {
-              regex: '/projects/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
+              regex:
+                '/projects/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
               meta: {
                 breadcrumbsStyle,
                 breadcrumbs: breadcrumbApplications,
@@ -1069,21 +1279,25 @@ const useNavigationOptions = (): Route[] => {
                       {
                         label: 'All applications',
                         onClick: navigateTo(`${navigateBasePath}/`),
-                        active: (window.location.pathname === `${navigateBasePath}/applications/`),
-                        activeColor: getColor('navigationActivePage')
+                        active:
+                          window.location.pathname ===
+                          `${navigateBasePath}/applications/`,
+                        activeColor: getColor('navigationActivePage'),
                       },
                       {
                         label: 'Add application',
-                        onClick: navigateTo(`${navigateBasePath}/add/`)
-                      }
+                        onClick: navigateTo(`${navigateBasePath}/add/`),
+                      },
                     ],
-                    onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                    onClick: navigateTo(
+                      `${navigateBasePath}/${application.id}/`,
+                    ),
                   },
                   {
                     label: `${variable.key}`,
                     list: applicationActionOptions,
                   },
-                  { label: 'Edit', list: [] }
+                  { label: 'Edit', list: [] },
                 ],
                 submenuButtons: [
                   {
@@ -1093,13 +1307,13 @@ const useNavigationOptions = (): Route[] => {
                     buttonType: ButtonType.OutlinedAuxiliary,
                     typeAction: SubMenuButtonType.Dialog,
                     onClick: handleOpenDeleteDialog(),
-                  }
+                  },
                 ],
                 deleteDialog: {
                   module: 'variables',
-                  label: 'You are about to delete this Variable'
-                }
-              }
+                  label: 'You are about to delete this Variable',
+                },
+              },
             },
           ]
         }
@@ -1109,7 +1323,8 @@ const useNavigationOptions = (): Route[] => {
           optionsApplications = [
             ...optionsApplications,
             {
-              regex: '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+[/]?$',
+              regex:
+                '/projects/[0-9]+/applications/[0-9]+/deployments/[0-9]+[/]?$',
               meta: {
                 breadcrumbsStyle,
                 breadcrumbs: breadcrumbApplications,
@@ -1119,19 +1334,23 @@ const useNavigationOptions = (): Route[] => {
                     list: [
                       {
                         label: 'All applications',
-                        onClick: navigateTo(`${navigateBasePath}/`)
+                        onClick: navigateTo(`${navigateBasePath}/`),
                       },
                       {
                         label: 'Add application',
-                        onClick: navigateTo(`${navigateBasePath}/add/`)
-                      }
+                        onClick: navigateTo(`${navigateBasePath}/add/`),
+                      },
                     ],
-                    onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                    onClick: navigateTo(
+                      `${navigateBasePath}/${application.id}/`,
+                    ),
                   },
                   {
                     label: 'Deployments',
                     list: applicationActionOptions,
-                    onClick: navigateTo(`${navigateBasePath}/${application.id}/deployments/`)
+                    onClick: navigateTo(
+                      `${navigateBasePath}/${application.id}/deployments/`,
+                    ),
                   },
                   { label: `#${deploy.id}`, list: [] },
                 ],
@@ -1140,10 +1359,12 @@ const useNavigationOptions = (): Route[] => {
                     label: 'DEPLOY',
                     buttonType: ButtonType.OutlinedSecondary,
                     typeAction: SubMenuButtonType.Link,
-                    onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`),
-                  }
-                ]
-              }
+                    onClick: navigateTo(
+                      `${navigateBasePath}/${application.id}/deploy/`,
+                    ),
+                  },
+                ],
+              },
             },
           ]
         }
@@ -1161,14 +1382,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
-                }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
               ],
               submenuButtons: [
                 {
@@ -1177,7 +1398,9 @@ const useNavigationOptions = (): Route[] => {
                   label: 'EDIT',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/edit/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/edit/`,
+                  ),
                 },
                 {
                   color: getColor('gray30'),
@@ -1185,44 +1408,62 @@ const useNavigationOptions = (): Route[] => {
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dropdown,
                   list: [
-                    { label: 'Pipeline', onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`) },
-                    { label: 'Variables', onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`) },
+                    {
+                      label: 'Pipeline',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${application.id}/pipeline/`,
+                      ),
+                    },
+                    {
+                      label: 'Variables',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${application.id}/variables/`,
+                      ),
+                    },
                     { label: 'Remove', onClick: handleOpenDeleteDialog() },
                   ],
                 },
                 {
-                  title: getApplicationSslState(openedApplication.data) === 'inaccessible'
-                    ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
-                    : undefined,
-                  icon: (isSslInactiveOrInaccessible)
-                    ? 'lockOpen'
-                    : 'lock',
-                  color: (isSslInactiveOrInaccessible)
+                  title:
+                    getApplicationSslState(openedApplication.data) ===
+                    'inaccessible'
+                      ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
+                      : undefined,
+                  icon: isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',
+                  color: isSslInactiveOrInaccessible
                     ? getColor('gray30')
                     : getColor('success50'),
                   label: 'SSL',
-                  disabled: getApplicationSslState(openedApplication.data) === 'inaccessible',
+                  disabled:
+                    getApplicationSslState(openedApplication.data) ===
+                    'inaccessible',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   notAppear: openedApplication.data?.type !== 'web',
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/ssl/`,
+                  ),
                 },
                 {
                   label: 'DEPLOYMENTS',
                   buttonType: ButtonType.OutlinedSecondary,
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/deployments/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deployments/`,
+                  ),
                 },
                 {
                   typeAction: SubMenuButtonType.Link,
                   label: 'DEPLOY',
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`)
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deploy/`,
+                  ),
                 },
               ],
               deleteDialog: {
-                module: 'applications'
-              }
-            }
+                module: 'applications',
+              },
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/edit[/]?$',
@@ -1235,19 +1476,19 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
-                { label: 'Edit', list: [] }
+                { label: 'Edit', list: [] },
               ],
-              submenuButtons: []
-            }
+              submenuButtons: [],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/pipeline[/]?$',
@@ -1260,34 +1501,38 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
                 {
                   label: 'Pipeline',
-                  list: applicationActionOptions
-                }
+                  list: applicationActionOptions,
+                },
               ],
               submenuButtons: [
                 {
                   label: 'DEPLOY',
                   typeAction: SubMenuButtonType.Link,
                   buttonType: ButtonType.OutlinedSecondary,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`)
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deploy/`,
+                  ),
                 },
                 {
                   label: 'ADD STEP',
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/add/`)
-                }
-              ]
-            }
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/pipeline/add/`,
+                  ),
+                },
+              ],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
@@ -1300,24 +1545,26 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
                 {
                   label: 'Pipeline',
                   list: applicationActionOptions,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`)
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/pipeline/`,
+                  ),
                 },
-                { label: 'Add', list: [] }
+                { label: 'Add', list: [] },
               ],
-              submenuButtons: []
-            }
+              submenuButtons: [],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/variables[/]?$',
@@ -1330,31 +1577,35 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
-                { label: 'Variables', list: applicationActionOptions }
+                { label: 'Variables', list: applicationActionOptions },
               ],
               submenuButtons: [
                 {
                   typeAction: SubMenuButtonType.Link,
                   label: 'DEPLOY',
                   buttonType: ButtonType.OutlinedSecondary,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`)
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deploy/`,
+                  ),
                 },
                 {
                   label: 'ADD VARIABLES',
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/add/`)
-                }
-              ]
-            }
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/variables/add/`,
+                  ),
+                },
+              ],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/variables/add[/]?$',
@@ -1367,20 +1618,20 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
                 { label: 'Variables', list: applicationActionOptions },
-                { label: 'Add', list: [] }
+                { label: 'Add', list: [] },
               ],
-              submenuButtons: []
-            }
+              submenuButtons: [],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/deploy[/]?$',
@@ -1393,19 +1644,19 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
                 { label: 'Deploy', list: applicationActionOptions },
               ],
-              submenuButtons: []
-            }
+              submenuButtons: [],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/deployments[/]?$',
@@ -1418,14 +1669,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
                 { label: 'Deployments', list: applicationActionOptions },
               ],
@@ -1434,10 +1685,12 @@ const useNavigationOptions = (): Route[] => {
                   typeAction: SubMenuButtonType.Link,
                   buttonType: ButtonType.OutlinedSecondary,
                   label: 'DEPLOY',
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`)
-                }
-              ]
-            }
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deploy/`,
+                  ),
+                },
+              ],
+            },
           },
           {
             regex: '/projects/[0-9]+/applications/[0-9]+/ssl[/]?$',
@@ -1450,14 +1703,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
                 { label: 'SSL', list: applicationActionOptions },
               ],
@@ -1470,21 +1723,24 @@ const useNavigationOptions = (): Route[] => {
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
                   onClick: handleOpenDeleteDialog(),
-                  title: application.ssl_certificates?.length === 0
-                    ? 'There’s  no SSL certificate to remove'
-                    : undefined
+                  title:
+                    application.ssl_certificates?.length === 0
+                      ? 'There’s  no SSL certificate to remove'
+                      : undefined,
                 },
                 {
                   typeAction: SubMenuButtonType.Link,
                   label: 'DEPLOY',
                   buttonType: ButtonType.OutlinedSecondary,
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`)
-                }
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deploy/`,
+                  ),
+                },
               ],
               deleteDialog: {
-                module: 'ssl_certificates'
-              }
-            }
+                module: 'ssl_certificates',
+              },
+            },
           },
         ]
       }
@@ -1502,24 +1758,30 @@ const useNavigationOptions = (): Route[] => {
                 list: [
                   {
                     label: 'All applications',
-                    onClick: navigateTo(`/projects/${project.id}/applications/`),
+                    onClick: navigateTo(
+                      `/projects/${project.id}/applications/`,
+                    ),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add application',
-                    onClick: navigateTo(`/projects/${project.id}/applications/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(
+                      `/projects/${project.id}/applications/add/`,
+                    ),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
                 label: 'ADD APPLICATION',
                 typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`/projects/${project.id}/applications/add/`),
-              }
-            ]
+                onClick: navigateTo(
+                  `/projects/${project.id}/applications/add/`,
+                ),
+              },
+            ],
           },
         },
         {
@@ -1531,13 +1793,13 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All applications',
                 list: [],
-                onClick: navigateTo(`/projects/${project.id}/applications/`)
+                onClick: navigateTo(`/projects/${project.id}/applications/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
     return optionsApplications
@@ -1545,7 +1807,7 @@ const useNavigationOptions = (): Route[] => {
     openedProject.data,
     openedApplication.data,
     openedVariable.data,
-    openedDeployment.data
+    openedDeployment.data,
   ])
 
   const navigationOptionsServices: Route[] = useMemo((): Route[] => {
@@ -1556,12 +1818,14 @@ const useNavigationOptions = (): Route[] => {
       const environment: SdkModels.Environment = openedEnvironment.data
 
       const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/services`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Service)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.Service,
+      )
 
       const breadcrumbServices: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -1570,17 +1834,19 @@ const useNavigationOptions = (): Route[] => {
         {
           label: `${environment.name}`,
           list: [],
-          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          onClick: navigateTo(
+            `/projects/${project.id}/environments/${environment.id}/`,
+          ),
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
+            bgColor: getColor('environment'),
           },
         },
         {
           label: 'Services',
           icon: {
             name: 'fillGearFill',
-            bgColor: getColor('service')
+            bgColor: getColor('service'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id, environment.id),
@@ -1602,14 +1868,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All services',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add service',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
-                }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
               ],
               submenuButtons: [
                 {
@@ -1620,7 +1886,9 @@ const useNavigationOptions = (): Route[] => {
                   typeAction: SubMenuButtonType.Dialog,
                   onClick: handleOpenDeleteDialog(),
                   disabled: service.auto_generated,
-                  title: service.auto_generated ? 'Auto-generated services cannot be removed.' : undefined
+                  title: service.auto_generated
+                    ? 'Auto-generated services cannot be removed.'
+                    : undefined,
                 },
                 {
                   color: getColor('white'),
@@ -1631,32 +1899,41 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Status',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(service)
-                        updateStatusServiceById(service.id, serviceEnvironmentId)
-                      }
+                        const serviceEnvironmentId = openedServiceEnvironmentId(
+                          service,
+                        )
+                        updateStatusServiceById(
+                          service.id,
+                          serviceEnvironmentId,
+                        )
+                      },
                     },
                     {
                       label: 'Reload',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(service)
+                        const serviceEnvironmentId = openedServiceEnvironmentId(
+                          service,
+                        )
                         reloadServiceById(service.id, serviceEnvironmentId)
-                      }
+                      },
                     },
                     {
                       label: 'Restart',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(service)
+                        const serviceEnvironmentId = openedServiceEnvironmentId(
+                          service,
+                        )
                         restartServiceById(service.id, serviceEnvironmentId)
-                      }
+                      },
                     },
                   ],
                 },
               ],
               deleteDialog: {
-                module: 'services'
-              }
-            }
-          }
+                module: 'services',
+              },
+            },
+          },
         ]
       }
 
@@ -1675,14 +1952,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All services',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add service',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -1691,8 +1968,8 @@ const useNavigationOptions = (): Route[] => {
                 borderColor: getColor('service'),
                 typeAction: SubMenuButtonType.Link,
                 onClick: navigateTo(`${navigateBasePath}/add/`),
-              }
-            ]
+              },
+            ],
           },
         },
         {
@@ -1704,21 +1981,17 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All services',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
     return optionsServices
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-    openedService.data
-  ])
+  }, [openedProject.data, openedEnvironment.data, openedService.data])
 
   const navigationOptionsSshKeys: Route[] = useMemo((): Route[] => {
     let optionsSshKeys: Route[] = []
@@ -1729,12 +2002,14 @@ const useNavigationOptions = (): Route[] => {
 
       const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/ssh-keys`
 
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.SshKey)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.SshKey,
+      )
 
       const breadcrumbSshKey: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -1742,18 +2017,20 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: `${environment.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          onClick: navigateTo(
+            `/projects/${project.id}/environments/${environment.id}/`,
+          ),
           list: [],
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
-          }
+            bgColor: getColor('environment'),
+          },
         },
         {
           label: 'SSH Keys',
           icon: {
             name: 'key',
-            bgColor: getColor('sshKey')
+            bgColor: getColor('sshKey'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id, environment.id),
@@ -1775,14 +2052,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All SSH keys',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add SSH key',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
-                }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
               ],
               submenuButtons: [
                 {
@@ -1795,10 +2072,10 @@ const useNavigationOptions = (): Route[] => {
                 },
               ],
               deleteDialog: {
-                module: 'sshkeys'
-              }
-            }
-          }
+                module: 'sshkeys',
+              },
+            },
+          },
         ]
       }
 
@@ -1817,14 +2094,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All SSH Keys',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add SSH Key',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -1833,8 +2110,8 @@ const useNavigationOptions = (): Route[] => {
                 borderColor: getColor('sshKey'),
                 typeAction: SubMenuButtonType.Link,
                 onClick: navigateTo(`${navigateBasePath}/add/`),
-              }
-            ]
+              },
+            ],
           },
         },
         {
@@ -1846,21 +2123,17 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All SSH Keys',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
     return optionsSshKeys
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-    openedSSHKey.data,
-  ])
+  }, [openedProject.data, openedEnvironment.data, openedSSHKey.data])
 
   const navigationOptionsCronJobs: Route[] = useMemo((): Route[] => {
     let optionsCronJobs: Route[] = []
@@ -1870,12 +2143,14 @@ const useNavigationOptions = (): Route[] => {
       const environment: SdkModels.Environment = openedEnvironment.data
 
       const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/cronjobs`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Cronjob)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.Cronjob,
+      )
 
       const breadcrumbCronJob: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -1883,18 +2158,20 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: `${environment.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          onClick: navigateTo(
+            `/projects/${project.id}/environments/${environment.id}/`,
+          ),
           list: [],
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
-          }
+            bgColor: getColor('environment'),
+          },
         },
         {
           label: 'Cron jobs',
           icon: {
             name: 'alarmOn',
-            bgColor: getColor('cronJob')
+            bgColor: getColor('cronJob'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id, environment.id),
@@ -1916,14 +2193,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All cronjobs',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add cronjob',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
-                }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
               ],
               submenuButtons: [
                 {
@@ -1932,11 +2209,13 @@ const useNavigationOptions = (): Route[] => {
                   label: 'EDIT',
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/${cronjob.id}/edit/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${cronjob.id}/edit/`,
+                  ),
                   disabled: Boolean(cronjob.application),
                   title: cronjob.application
                     ? 'Cron jobs required by an application cannot be edited.'
-                    : undefined
+                    : undefined,
                 },
                 {
                   color: getColor('gray30'),
@@ -1949,15 +2228,16 @@ const useNavigationOptions = (): Route[] => {
                   title: openedCronJob.data?.auto_generated
                     ? 'Autogenerated daemons required by an application are only removed from the removal of the application itself'
                     : undefined,
-                }
+                },
               ],
               deleteDialog: {
-                module: 'cronjobs'
-              }
-            }
+                module: 'cronjobs',
+              },
+            },
           },
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbCronJob,
@@ -1967,20 +2247,20 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All cron jobs',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add cron job',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${cronjob.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${cronjob.id}/`),
                 },
-                { label: 'Edit', list: [] }
+                { label: 'Edit', list: [] },
               ],
-              submenuButtons: []
-            }
-          }
+              submenuButtons: [],
+            },
+          },
         ]
       }
 
@@ -1999,14 +2279,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All cron jobs',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add cron job',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -2015,8 +2295,8 @@ const useNavigationOptions = (): Route[] => {
                 borderColor: getColor('cronJob'),
                 typeAction: SubMenuButtonType.Link,
                 onClick: navigateTo(`${navigateBasePath}/add/`),
-              }
-            ]
+              },
+            ],
           },
         },
         {
@@ -2028,21 +2308,17 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All cron jobs',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
     return optionsCronJobs
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-    openedCronJob.data,
-  ])
+  }, [openedProject.data, openedEnvironment.data, openedCronJob.data])
 
   const navigationOptionsDaemons: Route[] = useMemo((): Route[] => {
     let optionsDaemons: Route[] = []
@@ -2052,12 +2328,14 @@ const useNavigationOptions = (): Route[] => {
       const environment: SdkModels.Environment = openedEnvironment.data
 
       const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/daemons`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.Daemon)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.Daemon,
+      )
 
       const breadcrumbDaemons: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -2066,17 +2344,19 @@ const useNavigationOptions = (): Route[] => {
         {
           label: `${environment.name}`,
           list: [],
-          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          onClick: navigateTo(
+            `/projects/${project.id}/environments/${environment.id}/`,
+          ),
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
+            bgColor: getColor('environment'),
           },
         },
         {
           label: 'Daemons',
           icon: {
             name: 'eye2Line',
-            bgColor: getColor('daemon')
+            bgColor: getColor('daemon'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id, environment.id),
@@ -2098,14 +2378,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All daemons',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add daemon',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
-                }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
               ],
               submenuButtons: [
                 {
@@ -2118,7 +2398,7 @@ const useNavigationOptions = (): Route[] => {
                   disabled: Boolean(daemon.application),
                   title: daemon.application
                     ? 'Daemons required by an application cannot be edited.'
-                    : undefined
+                    : undefined,
                 },
                 {
                   color: getColor('gray30'),
@@ -2130,16 +2410,17 @@ const useNavigationOptions = (): Route[] => {
                   disabled: openedDaemon.data?.auto_generated,
                   title: openedDaemon.data?.auto_generated
                     ? 'Autogenerated daemons required by an application are only removed from the removal of the application itself'
-                    : undefined
-                }
+                    : undefined,
+                },
               ],
               deleteDialog: {
-                module: 'daemons'
-              }
-            }
+                module: 'daemons',
+              },
+            },
           },
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/edit[/]?$',
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/edit[/]?$',
             meta: {
               breadcrumbsStyle,
               breadcrumbs: breadcrumbDaemons,
@@ -2149,20 +2430,20 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All daemons',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add daemon',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
                   ],
-                  onClick: navigateTo(`${navigateBasePath}/${daemon.id}/`)
+                  onClick: navigateTo(`${navigateBasePath}/${daemon.id}/`),
                 },
-                { label: 'Edit', list: [] }
+                { label: 'Edit', list: [] },
               ],
-              submenuButtons: []
-            }
-          }
+              submenuButtons: [],
+            },
+          },
         ]
       }
 
@@ -2181,14 +2462,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All daemons',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add daemon',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -2197,8 +2478,8 @@ const useNavigationOptions = (): Route[] => {
                 borderColor: getColor('daemon'),
                 typeAction: SubMenuButtonType.Link,
                 onClick: navigateTo(`${navigateBasePath}/add/`),
-              }
-            ]
+              },
+            ],
           },
         },
         {
@@ -2210,21 +2491,17 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All daemons',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
     return optionsDaemons
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-    openedDaemon.data
-  ])
+  }, [openedProject.data, openedEnvironment.data, openedDaemon.data])
 
   const navigationOptionsNetworkRules: Route[] = useMemo((): Route[] => {
     let optionsNetworkRules: Route[] = []
@@ -2235,12 +2512,14 @@ const useNavigationOptions = (): Route[] => {
 
       const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/network`
 
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(SdkModels.ResourceType.NetworkRule)
+      const { breadcrumbsStyle } = getCrumbConfigurationOption(
+        SdkModels.ResourceType.NetworkRule,
+      )
 
       const breadcrumbNetworks: CrumbProps[] = [
         {
           badge: {
-            bgColor: getMiniCardBackground(project.id)
+            bgColor: getMiniCardBackground(project.id),
           },
           label: `${project.name}`,
           onClick: navigateTo(`/projects/${project.id}/environments/`),
@@ -2248,18 +2527,20 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: `${environment.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/${environment.id}/`),
+          onClick: navigateTo(
+            `/projects/${project.id}/environments/${environment.id}/`,
+          ),
           list: [],
           icon: {
             name: 'cubes',
-            bgColor: getColor('environment')
-          }
+            bgColor: getColor('environment'),
+          },
         },
         {
           label: 'Network rules',
           icon: {
             name: 'security',
-            bgColor: getColor('network')
+            bgColor: getColor('network'),
           },
           onClick: navigateTo(`${navigateBasePath}/`),
           list: navigationModuleOptions(project.id, environment.id),
@@ -2281,14 +2562,14 @@ const useNavigationOptions = (): Route[] => {
                   list: [
                     {
                       label: 'All network rules',
-                      onClick: navigateTo(`${navigateBasePath}/`)
+                      onClick: navigateTo(`${navigateBasePath}/`),
                     },
                     {
                       label: 'Add network rule',
-                      onClick: navigateTo(`${navigateBasePath}/add/`)
-                    }
-                  ]
-                }
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
               ],
               submenuButtons: [
                 {
@@ -2303,13 +2584,13 @@ const useNavigationOptions = (): Route[] => {
                   label: 'SERVERS',
                   typeAction: SubMenuButtonType.Link,
                   onClick: navigateTo(`${navigateBasePath}/sync/`),
-                }
+                },
               ],
               deleteDialog: {
-                module: 'network'
-              }
-            }
-          }
+                module: 'network',
+              },
+            },
+          },
         ]
       }
 
@@ -2328,14 +2609,14 @@ const useNavigationOptions = (): Route[] => {
                     label: 'All network rules',
                     onClick: navigateTo(`${navigateBasePath}/`),
                     active: true,
-                    activeColor: getColor('navigationActivePage')
+                    activeColor: getColor('navigationActivePage'),
                   },
                   {
                     label: 'Add network rule',
-                    onClick: navigateTo(`${navigateBasePath}/add/`)
-                  }
-                ]
-              }
+                    onClick: navigateTo(`${navigateBasePath}/add/`),
+                  },
+                ],
+              },
             ],
             submenuButtons: [
               {
@@ -2344,8 +2625,8 @@ const useNavigationOptions = (): Route[] => {
                 borderColor: getColor('network'),
                 typeAction: SubMenuButtonType.Link,
                 onClick: navigateTo(`${navigateBasePath}/add/`),
-              }
-            ]
+              },
+            ],
           },
         },
         {
@@ -2357,26 +2638,23 @@ const useNavigationOptions = (): Route[] => {
               {
                 label: 'All network rules',
                 list: [],
-                onClick: navigateTo(`${navigateBasePath}/`)
+                onClick: navigateTo(`${navigateBasePath}/`),
               },
-              { label: 'Add', list: [] }
+              { label: 'Add', list: [] },
             ],
-            submenuButtons: []
+            submenuButtons: [],
           },
-        }
+        },
       ]
     }
     return optionsNetworkRules
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-    openedNetworkRule.data
-  ])
+  }, [openedProject.data, openedEnvironment.data, openedNetworkRule.data])
 
   const handleMountNavigation = (): void => {
     setNavigationOptions([
       ...navigationOptionsActions,
       ...navigationOptionsSourceProviders,
+      ...navigationOptionsCloudProviders,
       ...navigationOptionsProjects,
       ...navigationOptionsEnvironments,
       ...navigationOptionsServers,
@@ -2406,7 +2684,7 @@ const useNavigationOptions = (): Route[] => {
     openedNetworkRule.loading,
     openedVariable.loading,
     openedDeployment.loading,
-    openedAction.data
+    openedAction.data,
   ])
 
   return navigationOptions
@@ -2415,14 +2693,14 @@ const useNavigationOptions = (): Route[] => {
 export const defaultNavigation: Route = {
   regex: '',
   meta: {
-    breadcrumbs: [{ label: '...', list: [], onClick: () => { } }],
+    breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
     subcrumbs: [],
     submenuButtons: [],
     breadcrumbsStyle: {
       borderColor: '#dfe6ff',
-      backgroundColor: '#FFF'
-    }
-  }
+      backgroundColor: '#FFF',
+    },
+  },
 }
 
 export default useNavigationOptions

@@ -16,6 +16,7 @@ import variables from './variables'
 import ssl from './ssl'
 import services from './services'
 import logs from './logs'
+import cloudProviders from './cloud-providers'
 
 export {
   users,
@@ -36,4 +37,5 @@ export {
   ssl,
   services,
   logs,
+  cloudProviders,
 }

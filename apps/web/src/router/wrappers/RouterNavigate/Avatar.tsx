@@ -4,7 +4,10 @@ import { navigate } from '@reach/router'
 import { useProfile } from '../../../app/redux/profile'
 import { useAuth } from '../../../redux/auth'
 
-import Dropdown, { Variation, DropdownOption } from '../../../components/Dropdown'
+import Dropdown, {
+  Variation,
+  DropdownOption,
+} from '../../../components/Dropdown'
 
 import { ContentAvatar, InitialLetter } from './styled'
 
@@ -14,15 +17,20 @@ const Avatar = () => {
 
   const options: DropdownOption[] = [
     {
+      label: 'Cloud Providers',
+      icon: { name: 'cloudServer' },
+      onClick: () => navigate('/profile/cloud-providers/'),
+    },
+    {
       label: 'Source Providers',
       icon: { name: 'codeBadge' },
-      onClick: () => navigate('/profile/source-providers/')
+      onClick: () => navigate('/profile/source-providers/'),
     },
     {
       label: 'Logout',
       icon: { name: 'logout' },
-      onClick: () => logout()
-    }
+      onClick: () => logout(),
+    },
   ]
 
   const getProfileNameInitials = (): string => {
