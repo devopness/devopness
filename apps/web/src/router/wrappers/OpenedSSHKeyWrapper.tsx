@@ -20,10 +20,14 @@ const OpenedSSHKeyWrapper = ({ children, sshKeyId }: PropsWithChildren<OpenedSSH
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadNetworkRule() {
-    if (!sshKeyId) {
+    if (!sshKeyId || isNaN(Number(sshKeyId))) {
       navigate('/404')
     } else if (openedSSHKey.data === null) {
-      fetchSSHKeysById(Number(sshKeyId))
+      const pathSSHKeyContext = `/ssh-keys/${sshKeyId}`
+      const isSSHKeyContext = hookLocation.location.href.includes(pathSSHKeyContext)
+      if (isSSHKeyContext) {
+        fetchSSHKeysById(Number(sshKeyId))
+      }
     }
     return function cleanupNetworkRule() {
       resetOpenedSSHKeyData()

@@ -19,10 +19,14 @@ const EnvironmentServicesWrapper = ({ children, environmentId }: PropsWithChildr
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironmentServices() {
-    if (!environmentId) {
+    if (!environmentId || isNaN(Number(environmentId))) {
       navigate('/404')
     } else if (services.data === null) {
-      fetchListEnvironmentServices(Number(environmentId))
+      const pathServicesContext = `/environments/${environmentId}/services`
+      const isServicesContext = hookLocation.location.href.includes(pathServicesContext)
+      if (isServicesContext) {
+        fetchListEnvironmentServices(Number(environmentId))
+      }
     }
     return function cleanupEnvironmentServices() {
       resetServicesData()

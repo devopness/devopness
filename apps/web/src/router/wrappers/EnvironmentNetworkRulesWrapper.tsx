@@ -19,10 +19,14 @@ const EnvironmentNetworkRulesWrapper = ({ children, environmentId }: PropsWithCh
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironmentNetworkRules() {
-    if (!environmentId) {
+    if (!environmentId || isNaN(Number(environmentId))) {
       navigate('/404')
     } else if (network.data === null) {
-      fetchListEnvironmentNetworkRules(Number(environmentId))
+      const pathNetworksContext = `/environments/${environmentId}/network`
+      const isNetworksContext = hookLocation.location.href.includes(pathNetworksContext)
+      if (isNetworksContext) {
+        fetchListEnvironmentNetworkRules(Number(environmentId))
+      }
     }
     return function cleanupEnvironmentNetworkRules() {
       resetNetworkData()

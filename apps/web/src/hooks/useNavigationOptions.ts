@@ -250,6 +250,13 @@ const navigationModuleOptions = (
         activeColor: getColor('navigationActiveSection'),
       },
       {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
+        active: (window.location.pathname.includes('cronjobs/')),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
         ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
         brokenSequence: false,
         onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
@@ -571,14 +578,14 @@ const useNavigationOptions = (): Route[] => {
     if (openedAction.data !== null) {
       const action: Action = openedAction.data
 
-      if (action && action.project?.id) {
+      if (action && action.project) {
         const navigateBasePath = `/projects/${action.project.id}`
 
         const navigateCrumbSettings = getCrumbConfigurationOption(
           action.resource.type,
         )
 
-        if (action.project?.id && action.environment?.id) {
+        if (action.environment) {
           const navigateBasePathEnvironment = `/projects/${action.project.id}/environments/${action.environment.id}`
 
           const actionTypeRemove = action.type === SdkModels.ActionType.Remove

@@ -20,10 +20,14 @@ const OpenedCronJobWrapper = ({ children, cronjobId }: PropsWithChildren<OpenedC
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadNetworkRule() {
-    if (!cronjobId) {
+    if (!cronjobId || isNaN(Number(cronjobId))) {
       navigate('/404')
     } else if (openedCronJob.data === null) {
-      fetchCronJobsById(Number(cronjobId))
+      const pathCronJobContext = `/cronjobs/${cronjobId}`
+      const isCronJobContext = hookLocation.location.href.includes(pathCronJobContext)
+      if (isCronJobContext) {
+        fetchCronJobsById(Number(cronjobId))
+      }
     }
     return function cleanupNetworkRule() {
       resetOpenedCronJobData()

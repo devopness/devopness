@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { PropsWithChildren } from 'react'
 import { navigate } from '@reach/router'
 
 import { useAuth } from '../../redux/auth'
 
-const PublicWrapper: React.FC = (props) => {
+const PublicWrapper = (props: PropsWithChildren<unknown>) => {
   const { activeUserAccount } = useAuth()
 
   if (location.pathname.includes('/profile/confirm-subscription')) {

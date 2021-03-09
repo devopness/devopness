@@ -17,10 +17,14 @@ const OpenedDeploymentWrapper = ({ children, deployId }: PropsWithChildren<Opene
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadDeployment() {
-    if (!deployId || isNaN(deployId)) {
+    if (!deployId || isNaN(Number(deployId))) {
       navigate('/404')
     } else {
-      fetchDeployment(deployId)
+      const pathDeploymentContext = `/deployments/${deployId}`
+      const isDeploymentContext = hookLocation.location.href.includes(pathDeploymentContext)
+      if (isDeploymentContext) {
+        fetchDeployment(Number(deployId))
+      }
     }
 
     return function cleanupDeployment() {

@@ -19,10 +19,14 @@ const OpenedServiceWrapper = ({ children, serviceId }: PropsWithChildren<OpenedS
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadNetworkRule() {
-    if (!serviceId) {
+    if (!serviceId || isNaN(Number(serviceId))) {
       navigate('/404')
     } else if (openedService.data === null) {
-      fetchServiceById(Number(serviceId))
+      const pathServiceContext = `/services/${serviceId}`
+      const isServiceContext = hookLocation.location.href.includes(pathServiceContext)
+      if (isServiceContext) {
+        fetchServiceById(Number(serviceId))
+      }
     }
     return function cleanupNetworkRule() {
       resetOpenedServiceData()

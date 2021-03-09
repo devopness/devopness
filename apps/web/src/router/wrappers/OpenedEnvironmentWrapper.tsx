@@ -20,7 +20,7 @@ const OpenedEnvironmentWrapper = ({ children, projectId, environmentId }: PropsW
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironment() {
-    if (!environmentId || isNaN(environmentId)) {
+    if (!environmentId || isNaN(Number(environmentId))) {
       navigate('/404')
     } else {
       const pathEnvironmentContext = `/environments/${environmentId}`

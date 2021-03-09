@@ -19,10 +19,14 @@ const EnvironmentSSHKeysWrapper = ({ children, environmentId }: PropsWithChildre
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironmentNetworkRules() {
-    if (!environmentId) {
+    if (!environmentId || isNaN(Number(environmentId))) {
       navigate('/404')
     } else if (sshKeys.data === null) {
-      fetchListEnvironmentSshKeys(Number(environmentId))
+      const pathSshKeysContext = `/environments/${environmentId}/ssh-keys`
+      const isSshKeysContext = hookLocation.location.href.includes(pathSshKeysContext)
+      if (isSshKeysContext) {
+        fetchListEnvironmentSshKeys(Number(environmentId))
+      }
     }
     return function cleanupEnvironmentNetworkRules() {
       resetSSHKeysData()

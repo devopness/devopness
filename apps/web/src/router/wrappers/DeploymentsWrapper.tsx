@@ -20,10 +20,14 @@ const DeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<Deplo
 
   useEffect(function loadApplicationDeployments() {
     // TODO: check if applicationId it's not the current opened application deployments, so we don't fetch it again
-    if (!applicationId || isNaN(applicationId)) {
+    if (!applicationId || isNaN(Number(applicationId))) {
       navigate('/404')
     } else {
-      fetchDeploymentsByApplicationId()
+      const pathDeploymentsContext = `/applications/${applicationId}/deployments`
+      const isDeploymentsContext = hookLocation.location.href.includes(pathDeploymentsContext)
+      if (isDeploymentsContext) {
+        fetchDeploymentsByApplicationId()
+      }
     }
 
     return function cleanupApplicationDeployments() {

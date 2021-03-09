@@ -19,10 +19,14 @@ const OpenedServerWrapper = ({ children, serverId }: PropsWithChildren<OpenedSer
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironmentNetworkRules() {
-    if (!serverId) {
+    if (!serverId || isNaN(Number(serverId))) {
       navigate('/404')
     } else if (openedServer.data === null) {
-      fetchServerById(Number(serverId))
+      const pathServerContext = `/servers/${serverId}`
+      const isServerContext = hookLocation.location.href.includes(pathServerContext)
+      if (isServerContext) {
+        fetchServerById(Number(serverId))
+      }
     }
     return function cleanupEnvironmentNetworkRules() {
       resetOpenedServerData()

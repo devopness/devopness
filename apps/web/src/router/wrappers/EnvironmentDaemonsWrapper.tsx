@@ -19,10 +19,14 @@ const EnvironmentDaemonsWrapper = ({ children, environmentId }: PropsWithChildre
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadEnvironmentDaemons() {
-    if (!environmentId) {
+    if (!environmentId || isNaN(Number(environmentId))) {
       navigate('/404')
     } else if (daemons.data === null) {
-      fetchListEnvironmentDaemons(Number(environmentId))
+      const pathDaemonsContext = `/environments/${environmentId}/daemons`
+      const isDaemonsContext = hookLocation.location.href.includes(pathDaemonsContext)
+      if (isDaemonsContext) {
+        fetchListEnvironmentDaemons(Number(environmentId))
+      }
     }
     return function cleanupEnvironmentDaemons() {
       resetDaemonsData()

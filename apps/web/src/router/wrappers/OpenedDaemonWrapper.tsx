@@ -19,10 +19,14 @@ const OpenedDaemonWrapper = ({ children, daemonId }: PropsWithChildren<OpenedDae
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(function loadDaemon() {
-    if (!daemonId) {
+    if (!daemonId || isNaN(Number(daemonId))) {
       navigate('/404')
     } else if (openedDaemon.data === null) {
-      fetchDaemonById(Number(daemonId))
+      const pathDaemonContext = `/daemons/${daemonId}`
+      const isDaemonContext = hookLocation.location.href.includes(pathDaemonContext)
+      if (isDaemonContext) {
+        fetchDaemonById(Number(daemonId))
+      }
     }
     return function cleanupDaemon() {
       resetOpenedDaemonData()
