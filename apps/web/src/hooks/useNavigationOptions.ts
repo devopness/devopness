@@ -65,8 +65,9 @@ export interface Route {
 }
 interface Resource extends SdkModels.Resource {
   data: {
-    name?: string
-  }
+    name?: string;
+    application_id?: number;
+  };
 }
 
 interface Action extends SdkModels.Action {
@@ -185,7 +186,7 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       navigationPath: 'network',
     },
     {
-      label: 'Deployments',
+      label: 'Applications',
       icon: { name: 'devices', bgColor: getColor('applications') },
       resourceType: SdkModels.ResourceType.Deployment,
       breadcrumbsStyle: {
@@ -195,13 +196,13 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
       navigationPath: 'applications',
     },
     {
-      label: 'SSL Certificate',
+      label: 'Applications',
       resourceType: SdkModels.ResourceType.SslCertificate,
       breadcrumbsStyle: {
         borderColor: '#dfe6ff',
         backgroundColor: '#FFF',
       },
-      navigationPath: '',
+      navigationPath: 'applications'
     },
   ]
 
@@ -293,13 +294,16 @@ const navigationModuleOptions = (
 }
 
 const handleGetActionLabel = (action: Action) => {
-  if (!(action.type === SdkModels.ActionType.Remove)) {
-    return `${action.resource.data.name}`
+  const { InProgress, Pending } = SdkModels.ActionStatus
+
+  if (action.type === SdkModels.ActionType.Remove) {
+    if ([InProgress, Pending].includes(action.status)) {
+      return 'Removing action'
+    } else {
+      return `${action.resource.type_human_readable} removed`
+    }
   }
-  if (action.status === SdkModels.ActionStatus.Completed) {
-    return 'Action removed'
-  }
-  return 'Removing action'
+  return `${action.resource.data.name}`
 }
 
 const getApplicationSslState = (application: SdkModels.Application): string => {
@@ -590,26 +594,16 @@ const useNavigationOptions = (): Route[] => {
 
           const actionTypeRemove = action.type === SdkModels.ActionType.Remove
 
-          const handleGetDropdownOptions = (action: Action) => {
-            const { Deployment, SslCertificate } = SdkModels.ResourceType
-            if ([Deployment, SslCertificate].includes(action.resource.type)) {
-              return []
+          const handleGetDropdownOptions = () => ([
+            {
+              label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
+              onClick: navigateTo(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`)
+            },
+            {
+              label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
+              onClick: navigateTo(`${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/add/`)
             }
-            return [
-              {
-                label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
-                onClick: navigateTo(
-                  `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/`,
-                ),
-              },
-              {
-                label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
-                onClick: navigateTo(
-                  `${navigateBasePath}/${navigateCrumbSettings.navigationPath}/add/`,
-                ),
-              },
-            ]
-          }
+          ])
 
           const handleSubcrumbNavigateTo = () => {
             if (action.type !== SdkModels.ActionType.Remove) {
@@ -624,7 +618,7 @@ const useNavigationOptions = (): Route[] => {
                 Service,
               } = SdkModels.ResourceType
 
-              const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
+              let routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
               const migratedToEnvironment = [
                 NetworkRule,
@@ -632,16 +626,19 @@ const useNavigationOptions = (): Route[] => {
                 SshKey,
                 Daemon,
                 Cronjob,
-                Service,
+                Service
               ].includes(action.resource.type)
-              const noMigratedToEnvironment = ![
-                Deployment,
-                SslCertificate,
-              ].includes(action.resource.type)
+
+              const belongApplicationModule = [Deployment, SslCertificate].includes(action.resource.type)
+              const { application_id } = action.resource.data
+
+              if (belongApplicationModule && application_id) {
+                routePath = `${navigateCrumbSettings.navigationPath}/${application_id}`
+              }
 
               if (migratedToEnvironment) {
                 navigate(`${navigateBasePathEnvironment}/${routePath}/`)
-              } else if (noMigratedToEnvironment) {
+              } else {
                 navigate(`${navigateBasePath}/${routePath}/`)
               }
             }
@@ -711,12 +708,8 @@ const useNavigationOptions = (): Route[] => {
                 subcrumbs: [
                   {
                     label: handleGetActionLabel(action),
-                    list: actionTypeRemove
-                      ? []
-                      : handleGetDropdownOptions(action),
-                    onClick: actionTypeRemove
-                      ? undefined
-                      : handleSubcrumbNavigateTo,
+                    list: handleGetDropdownOptions(),
+                    onClick: actionTypeRemove ? undefined : handleSubcrumbNavigateTo
                   },
                   { label: `#${action.id}`, list: [] },
                 ],
