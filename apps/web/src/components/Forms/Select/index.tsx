@@ -37,12 +37,13 @@ interface SelectComponentProps extends SelectProps<OptionTypeBase> {
   inputref?: React.RefObject<HTMLInputElement> | any;
   error?: Record<string, any>;
   dataError?: Record<string, any>;
-  isDisabled?: boolean;
   publicStyle?: {
     fontStyleValue?: string;
     fontStylePlaceholder?: string;
   };
   isLoading?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
 }
 
 const Select = (props: SelectComponentProps) => {
@@ -60,11 +61,11 @@ const Select = (props: SelectComponentProps) => {
     }),
     placeholder: (provided: any) => ({
       ...provided,
-      color: props?.error ? '#9198A5' : '#ABB4C5',
+      color: props.error ? '#9198A5' : '#ABB4C5',
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
-      fontStyle: props?.publicStyle?.fontStylePlaceholder
+      fontStyle: props.publicStyle?.fontStylePlaceholder
     })
   }
 
@@ -100,7 +101,7 @@ const Select = (props: SelectComponentProps) => {
     }
 
     const noMatching = () => {
-      if (props?.selectProps?.inputValue) {
+      if (props.selectProps.inputValue) {
         return (
           <NoOption>No matching itens for "{props.selectProps.inputValue}"...</NoOption>
         )
@@ -146,8 +147,8 @@ const Select = (props: SelectComponentProps) => {
 
   const Placeholder = useCallback((args: any) => {
     const hasDataError = hasErrorWithNoOptions(
-      args?.selectProps?.options,
-      args?.selectProps?.dataError
+      args?.selectProps.options,
+      args?.selectProps.dataError
     )
 
     return (
@@ -168,28 +169,31 @@ const Select = (props: SelectComponentProps) => {
   }
 
   const dataError = {
-    hasDataError: hasErrorWithNoOptions(props?.options, props?.dataError),
-    dataErrorMessage: getResponse4xxErrorMessage(props?.dataError)
+    hasDataError: hasErrorWithNoOptions(props.options, props.dataError),
+    dataErrorMessage: getResponse4xxErrorMessage(props.dataError)
   }
 
   return (
     <Container>
       <ReactSelect
         classNamePrefix='devopness'
-        className={`translate ${props?.className}`}
+        className={`translate ${props.className || ''}`}
         styles={customStyles}
         theme={customTheme}
-        options={props?.options}
-        placeholder={props?.placeholder}
+        options={props.options}
+        placeholder={props.placeholder}
         components={componentConfiguration}
-        hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
+        hasError={(Boolean(props.error) || Boolean(props.dataError))}
         blurInputOnSelect
+        isSearchable={!props.readOnly}
+        menuIsOpen={props.readOnly ? false : undefined}
+        isDisabled={props.disabled}
         {...props}
       />
 
       {
-        (Boolean(props?.error) || Boolean(props?.dataError)) &&
-        <ErrorMessageComponent error={props?.error} dataError={dataError} />
+        (Boolean(props.error) || Boolean(props.dataError)) &&
+        <ErrorMessageComponent error={props.error} dataError={dataError} />
       }
     </Container>
   )

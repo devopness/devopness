@@ -39,14 +39,15 @@ interface SelectProps {
   error?: Record<string, any> | any;
   dataError?: Record<string, any>;
   defaultValue?: string;
-  isDisabled?: boolean;
   publicStyle?: {
     fontStyleValue?: string;
     fontStylePlaceholder?: string;
   };
-  isLoading?: boolean;
   hideFirstIcon?: boolean;
   hideSecondIcon?: boolean;
+  isLoading?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
 }
 
 const SelectCustom = (props: SelectProps) => {
@@ -236,6 +237,9 @@ const SelectCustom = (props: SelectProps) => {
         placeholder={props?.placeholder}
         hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
         hideFirstIcon={Boolean(props?.hideFirstIcon)}
+        isSearchable={!props.readOnly}
+        menuIsOpen={props.readOnly ? false : undefined}
+        isDisabled={props.disabled}
         {...props}
       />
 

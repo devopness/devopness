@@ -10,7 +10,6 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   ref?: any;
   type: string;
   removeArrows?: boolean;
-  disabled?: boolean;
   error?: object | null;
   inputref?: any;
   publicStyle?: {

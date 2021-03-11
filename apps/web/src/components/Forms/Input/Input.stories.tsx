@@ -11,13 +11,14 @@ export const Default = () => (
   <Container>
     <Label value='Site' />
     <Input
-      readOnly={boolean('Disabled', false)}
       name='name'
       type='text'
       placeholder={text('Placeholder', 'www.devopness.com')}
       publicStyle={{
         fontStylePlaceholder: text('Placeholder font style', 'normal')
       }}
+      disabled={boolean('Disabled', false)}
+      readOnly={boolean('Read only', false)}
     />
   </Container>
 )

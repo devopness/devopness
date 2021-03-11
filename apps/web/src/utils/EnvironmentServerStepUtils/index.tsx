@@ -190,12 +190,13 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
     <Controller
       key='environment'
       name='environment'
-      render={(props) => (<Select {...props} isDisabled />)}
+      render={(props) => (<Select {...props} />)}
       options={[]}
       defaultValue={null}
       error={errors?.environment}
       rules={{ required: true }}
       control={control}
+      readOnly
     />
     <Table<ListEnvironmentServersProps>
       columns={columns}

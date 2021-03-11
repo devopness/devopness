@@ -186,7 +186,7 @@ const EditVariable = () => {
           key='hidden'
           name='hidden'
           defaultValue={null}
-          isDisabled={openedVariable.data?.hidden || false}
+          readOnly={openedVariable.data?.hidden || false}
           options={[
             { label: 'Hidden', value: true },
             { label: 'Display', value: false },

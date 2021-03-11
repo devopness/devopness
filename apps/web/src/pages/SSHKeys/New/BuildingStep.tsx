@@ -70,6 +70,7 @@ const BuildingStep = () => {
       error={errors?.to_os_user}
       inputref={register({ required: true })}
       disabled
+      readOnly
     />
   </>)
 }

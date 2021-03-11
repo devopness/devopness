@@ -1,17 +1,18 @@
 import styled, { css } from 'styled-components'
-import Select, { OptionsType } from 'react-select'
+import Select from 'react-select'
 
 import { getColor, getFont } from '../../../helpers/theme'
 import { removeBlueMark } from '../../../helpers/styles'
 
 interface PropsStyled {
   optionSelected?: boolean;
-  isDisabled?: boolean;
   hasError?: boolean;
   publicStyle?: {
     fontStyleValue?: string;
     fontStylePlaceholder?: string;
   };
+  isDisabled?: boolean;
+  readOnly?: boolean;
 }
 
 const ellipsisStyle = css`
@@ -21,9 +22,17 @@ const ellipsisStyle = css`
   overflow: hidden;
 `
 
+const handleReactSelectBorderColor = (readOnly?: boolean, disabled?: boolean, hasError?: boolean) => {
+  if (!(readOnly || disabled)) {
+    const colorName = hasError ? 'error' : 'primary'
+    return `border: 1px solid ${getColor(colorName)}`
+  }
+  return `border: 1px solid ${getColor('gray20')}`
+}
+
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
-  opacity: ${(props: PropsStyled) => props.isDisabled ? '0.5' : '1'};
+  opacity: ${(props: PropsStyled) => (props.isDisabled || props.readOnly) ? '0.5' : '1'};
 
   .devopness__control, > div {
     min-height: 34px;
@@ -39,7 +48,7 @@ export const ReactSelect = styled(Select)`
     font-style: ${(props: PropsStyled) => props.publicStyle?.fontStyleValue || 'normal'};
 
     &--is-focused,&:hover {
-      border-color: ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'primary')};
+      border-color: ${(props: PropsStyled) => handleReactSelectBorderColor(props.readOnly, props.isDisabled, props.hasError)};
       box-shadow: none;
     }
   }
@@ -82,6 +91,15 @@ export const ReactSelect = styled(Select)`
     box-shadow: none;
     box-sizing: border-box;
   }
+
+  .devopness__dropdown-indicator {
+    ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+
+    &--is-focused, &:hover {
+      ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+    }
+  }
+
   &&& input {
     ${removeBlueMark};
   }

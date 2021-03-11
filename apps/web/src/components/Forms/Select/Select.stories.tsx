@@ -15,13 +15,14 @@ export const Default = () => (
         fontStyleValue: text('value font style', 'normal'),
         fontStylePlaceholder: text('Placeholder font style', 'normal')
       }}
-      isDisabled={boolean('Disabled', false)}
       options={[
         { value: 'GitHub', label: 'GitHub' },
         { value: 'Gitlab', label: 'Gitlab' },
         { value: 'Bitbucket', label: 'Bitbucket' }
       ]}
       placeholder={text('Placeholder', 'Select...')}
+      disabled={boolean('Disabled', false)}
+      readOnly={boolean('Read only', true)}
     />
   </Container>
 )
@@ -91,7 +92,6 @@ export const SelectCreateLink = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
-      isDisabled={boolean('Disabled', false)}
       options={[
         { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
@@ -99,6 +99,8 @@ export const SelectCreateLink = () => (
         { icon: select('Create link Icon', createLinkIcons, 'add'), value: 'Connect a new source provider account', label: text('Create Link Name', 'Connect a new source provider account'), isCreateLink: true }
       ]}
       placeholder={text('Placeholder', 'Select...')}
+      disabled={boolean('Disabled', false)}
+      readOnly={boolean('Read only', true)}
     />
   </Container>
 )

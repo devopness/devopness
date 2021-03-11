@@ -98,7 +98,7 @@ const RepositoryStep = () => {
       options={[]}
       error={errors?.source_provider}
       rules={{ required: true }}
-      isDisabled
+      readOnly
     />
 
     <Label key='repository_label' value='Repository' />
@@ -111,7 +111,7 @@ const RepositoryStep = () => {
       options={[]}
       error={errors?.repository}
       rules={{ required: true }}
-      isDisabled
+      readOnly
     />
 
     <Label
@@ -134,7 +134,7 @@ const RepositoryStep = () => {
       options={[]}
       error={errors?.application_type}
       rules={{ required: true }}
-      isDisabled
+      readOnly
     />
 
     <Label key='name_label' value={isWeb ? 'Domain-name' : 'Name'} />
@@ -150,7 +150,7 @@ const RepositoryStep = () => {
       control={control}
       error={errors?.name || errors?.domain_name}
       rules={{ required: true }}
-      disabled
+      readOnly
     />
   </>)
 }

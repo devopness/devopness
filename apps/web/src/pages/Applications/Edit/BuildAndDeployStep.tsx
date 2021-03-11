@@ -70,7 +70,7 @@ const BuildAndDeployStep = () => {
       defaultValue='Edit the build command in your Application pipeline'
       error={errors?.build_command}
       publicStyle={{ fontStyleValue: 'italic' }}
-      disabled
+      readOnly
       inputref={register()}
     />
 
@@ -93,7 +93,7 @@ const BuildAndDeployStep = () => {
       defaultValue={null}
       error={errors?.run_type}
       rules={{ required: true }}
-      isDisabled
+      readOnly
     />
 
     <Label
@@ -114,27 +114,23 @@ const BuildAndDeployStep = () => {
       inputref={register({ required: true })}
     />
 
-    {
-      <>
-        <Label
-          key='listening_address_label'
-          value={`Private listening address ${isRequiredListeningAddress ? '' : '(optional)'}`}
-          help
-          helpValue={`
-            Combination of IP address and listen port of your application
-            that will be configured in the web server
-          `}
-        />
-        <Input
-          type='text'
-          key='listening_address'
-          name='listening_address'
-          placeholder='http://000.000.000.00:8080'
-          error={errors?.listening_address}
-          inputref={register({ required: isRequiredListeningAddress })}
-        />
-      </>
-    }
+    <Label
+      key='listening_address_label'
+      value={`Private listening address ${isRequiredListeningAddress ? '' : '(optional)'}`}
+      help
+      helpValue={`
+        Combination of IP address and listen port of your application
+        that will be configured in the web server
+      `}
+    />
+    <Input
+      type='text'
+      key='listening_address'
+      name='listening_address'
+      placeholder='http://000.000.000.00:8080'
+      error={errors?.listening_address}
+      inputref={register({ required: isRequiredListeningAddress })}
+    />
   </>)
 }
 

@@ -108,7 +108,7 @@ const CredentialStep = (props: CredentialStepProps) => {
           label: 'Yes',
           value: true
         }}
-        isDisabled={props.onboarding}
+        readOnly={props.onboarding}
         error={errors?.validate_access_to_server}
         rules={{ required: true }}
         control={control}

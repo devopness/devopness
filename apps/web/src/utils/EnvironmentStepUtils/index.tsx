@@ -262,7 +262,7 @@ const EnvironmentStep = (props: EnvironmentStepProps) => {
       error={errors?.environment}
       rules={{ required: true }}
       control={control}
-      isDisabled={props?.disableSelect}
+      readOnly={props?.disableSelect}
       blurInputOnSelect
     />
 

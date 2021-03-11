@@ -239,7 +239,7 @@ const StackStep = () => {
       error={errors?.programming_language}
       rules={{ required: true }}
       control={control}
-      isDisabled
+      readOnly
     />
 
     <Label

@@ -13,6 +13,7 @@ interface PropsStyled {
     fontStylePlaceholder?: string;
   };
   isCreateLink?: boolean;
+  readOnly?: boolean;
 }
 
 const ellipsisStyle = css`
@@ -22,24 +23,32 @@ const ellipsisStyle = css`
   overflow: hidden;
 `
 
+const handleReactSelectBorderColor = (readOnly?: boolean, disabled?: boolean, hasError?: boolean) => {
+  if (!(readOnly || disabled)) {
+    const colorName = hasError ? 'error' : 'primary'
+    return `border: 1px solid ${getColor(colorName)}`
+  }
+  return `border: 1px solid ${getColor('gray20')}`
+}
+
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
-  opacity: ${(props: PropsStyled) => props.isDisabled ? '0.5' : '1'};
+  opacity: ${(props: PropsStyled) => (props.isDisabled || props.readOnly) ? '0.5' : '1'};
 
   .devopness__control, > div {
     min-height: 34px;
     border-radius: 20px 20px;
     overflow: hidden;
     padding: 0 9px;
-    cursor: pointer;
     font-size: 13px;
     color: ${getColor('primary')};
-    background: ${(props: PropsStyled) => getColor(props?.hasError ? 'lightError' : 'grayBackground')};
-    border: 1px solid ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
+    background: ${(props: PropsStyled) => getColor(props.hasError ? 'lightError' : 'grayBackground')};
     font-style: ${(props: PropsStyled) => props.publicStyle?.fontStyleValue || 'normal'};
+    border: 1px solid ${(props: PropsStyled) => getColor(props.hasError ? 'error' : 'stroke')};
+    cursor: ${(props: PropsStyled) => (props.isDisabled || props.readOnly) ? 'normal' : 'pointer'};
 
-    &--is-focused,&:hover {
-      border-color: ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'primary')};
+    &--is-focused, &:hover {
+      ${(props: PropsStyled) => handleReactSelectBorderColor(props.readOnly, props.isDisabled, props.hasError)};
       box-shadow: none;
     }
   }
@@ -77,9 +86,17 @@ export const ReactSelect = styled(Select)`
     padding: 0;
     margin: 0;
     margin-top: -2px;
-    border-color: ${(props: PropsStyled) => getColor(!props?.hasError ? 'primary' : 'error')};
+    border-color: ${(props: PropsStyled) => getColor(!props.hasError ? 'primary' : 'error')};
     border-top: none;
     box-shadow: none;
+  }
+
+  .devopness__dropdown-indicator {
+    ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+
+    &--is-focused, &:hover {
+      ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+    }
   }
 
   &&& input {
@@ -116,8 +133,8 @@ const createLinkIcon = css`
 export const Icon = styled.span<PropsStyled>`
   font-size: 20px;
   line-height: 0;
-  margin-left: ${(props: PropsStyled) => !props?.optionSelected ? '6px' : '0'};
-  margin-right: ${(props: PropsStyled) => props?.optionSelected ? '6px' : '0'};
+  margin-left: ${(props: PropsStyled) => props.optionSelected ? '0px' : '6px'};
+  margin-right: ${(props: PropsStyled) => props.optionSelected ? '6px' : '0px'};
   ${props => props.isCreateLink && createLinkIcon};
 `
 

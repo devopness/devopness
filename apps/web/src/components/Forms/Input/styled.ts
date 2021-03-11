@@ -15,6 +15,14 @@ interface PropsStyled {
   readOnly?: boolean;
 }
 
+const handleInputTextBorderColor = (readOnly?: boolean, disabled?: boolean, hasError?: boolean) => {
+  if (!(readOnly || disabled)) {
+    const colorName = hasError ? 'error' : 'primary'
+    return `border: 1px solid ${getColor(colorName)}`
+  }
+  return `border: 1px solid ${getColor('gray20')}`
+}
+
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
@@ -44,38 +52,32 @@ const InputTypeNumberRemoveArrows = css`
 `
 
 export const InputText = styled.input<PropsStyled>`
-
-
   max-width: 100%;
   width: 100%;
   height: 34px;
-  border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
-  background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
   font-size: 13px;
   border-radius: 30px 30px;
   padding: 12px 15px;
   box-sizing: border-box;
-  pointer-events: ${({ disabled }) => (disabled ? 'none' : 'all')};
-  opacity: ${props => props.readOnly ? '0.5' : '1'};
-  font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
+  border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
+  background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
   color: ${getColor('secondary')};
-
+  font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
+  opacity: ${props => (props.disabled || props.readOnly) ? '0.5' : '1'};
 
   &:hover, &:focus {
-    border-color: ${({ hasError }) => getColor(hasError ? 'error' : 'primary')};
-    ${props => props.readOnly && `border: 1px solid ${getColor('stroke')}`}
+    ${(props) => handleInputTextBorderColor(props.readOnly, props.disabled, props.hasError)};
   }
+
   &::placeholder {
     font-size: 13px;
     color: ${({ hasError }) => getColor(hasError ? 'gray50' : 'gray')};
     font-style: ${(props) => props.publicStyle?.fontStylePlaceholder || 'normal'};
-
   }
+
   ${(props) => {
-    if (props?.type === 'number') {
-      return props?.removeArrows ? InputTypeNumberRemoveArrows : InputTypeNumber
+    if (props.type === 'number') {
+      return props.removeArrows ? InputTypeNumberRemoveArrows : InputTypeNumber
     }
-  }
-}
-
+  }}
 `
