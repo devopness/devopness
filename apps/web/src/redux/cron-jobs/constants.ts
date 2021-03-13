@@ -1,4 +1,4 @@
-import { createAction } from '../../../helpers/redux'
+import { CreateActionProps, createAction } from '../../helpers/redux'
 
 const duckNamePrefix = 'CRON_JOBS'
 
@@ -65,3 +65,5 @@ export const resetCronJobsSuccess = createAction(RESET_CRON_JOBS_SUCCESS)
 export const resetOpenedCronJobData = createAction(RESET_OPENED_CRON_JOB_DATA)
 export const resetOpenedCronJobsError = createAction(RESET_OPENED_CRON_JOB_ERROR)
 export const resetOpenedCronJobsSuccess = createAction(RESET_OPENED_CRON_JOB_SUCCESS)
+
+export type Actions = CreateActionProps

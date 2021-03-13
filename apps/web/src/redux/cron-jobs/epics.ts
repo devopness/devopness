@@ -1,41 +1,33 @@
-/**
- * NOTE: Epics are used to take care of side-effects in redux.
- * They are action streamers which can be subscribed.
- *
- * Refs: [rxjs, redux-observable]
- */
-import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap } from 'rxjs/operators'
-
-import { cronJobs } from '../../../services/devopness'
-
 import {
-  // Actions
+  ADD_CRON_JOBS,
+  Actions,
+  DELETE_CRON_JOBS,
+  FETCH_CRON_JOBS_BY_ID,
+  FETCH_CRON_JOBS_BY_PROJECT_ID,
+  FETCH_LIST_ENVIRONMENT_CRON_JOBS,
+  UPDATE_CRON_JOB,
+  addCronJobsDone,
+  addCronJobsError,
+  deleteCronJobsDone,
+  deleteCronJobsError,
+  fetchCronJobsByIdDone,
+  fetchCronJobsByIdError,
   fetchCronJobsByProjectIdDone,
   fetchCronJobsByProjectIdError,
   fetchListEnvironmentCronJobsDone,
   fetchListEnvironmentCronJobsError,
-  fetchCronJobsByIdDone,
-  fetchCronJobsByIdError,
-  addCronJobsDone,
-  addCronJobsError,
   updateCronJobDone,
   updateCronJobError,
-  deleteCronJobsDone,
-  deleteCronJobsError,
-
-  // Types
-  FETCH_CRON_JOBS_BY_PROJECT_ID,
-  FETCH_LIST_ENVIRONMENT_CRON_JOBS,
-  FETCH_CRON_JOBS_BY_ID,
-  ADD_CRON_JOBS,
-  UPDATE_CRON_JOB,
-  DELETE_CRON_JOBS,
 } from './constants'
+import { ActionsObservable, combineEpics, ofType } from 'redux-observable'
 
-export const fetchCronJobsByProjectId = action$ => action$.pipe(
+import { CreateActionProps } from '../../helpers/redux'
+import { cronJobs } from '../../services/devopness'
+import { mergeMap } from 'rxjs/operators'
+
+export const fetchCronJobsByProjectId = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_CRON_JOBS_BY_PROJECT_ID),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     cronJobs.fetchCronJobsByProjectId(
       action.payload.params.projectId,
       fetchCronJobsByProjectIdDone,
@@ -43,9 +35,9 @@ export const fetchCronJobsByProjectId = action$ => action$.pipe(
     )),
 )
 
-export const fetchListEnvironmentCronJobs = action$ => action$.pipe(
+export const fetchListEnvironmentCronJobs = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_LIST_ENVIRONMENT_CRON_JOBS),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     cronJobs.fetchListEnvironmentCronJobs(
       action.payload.params.environmentId,
       fetchListEnvironmentCronJobsDone,
@@ -53,9 +45,9 @@ export const fetchListEnvironmentCronJobs = action$ => action$.pipe(
     )),
 )
 
-export const fetchCronJobsById = action$ => action$.pipe(
+export const fetchCronJobsById = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_CRON_JOBS_BY_ID),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     cronJobs.fetchCronJobsById(
       action.payload.params.cronJobId,
       fetchCronJobsByIdDone,
@@ -63,9 +55,9 @@ export const fetchCronJobsById = action$ => action$.pipe(
     )),
 )
 
-export const addCronJobs = action$ => action$.pipe(
+export const addCronJobs = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(ADD_CRON_JOBS),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     cronJobs.addCronJobs(
       action.payload.params.projectId,
       action.payload.params.data,
@@ -74,9 +66,9 @@ export const addCronJobs = action$ => action$.pipe(
     )),
 )
 
-export const updateCronJob = (action$) => action$.pipe(
+export const updateCronJob = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(UPDATE_CRON_JOB),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     cronJobs.updateCronJob(
       action.payload.params.data.id,
       action.payload.params.data,
@@ -85,9 +77,9 @@ export const updateCronJob = (action$) => action$.pipe(
     ))
 )
 
-export const deleteCronJobs = action$ => action$.pipe(
+export const deleteCronJobs = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(DELETE_CRON_JOBS),
-  mergeMap(action =>
+  mergeMap<CreateActionProps, any>(action =>
     cronJobs.deleteCronJobs(
       action.payload.params.keyId,
       deleteCronJobsDone,

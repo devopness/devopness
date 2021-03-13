@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
-
-import { useCronJobs } from 'src/app/redux/cron-jobs'
 import ViewDetails, { Details, DetailsItemTypes } from 'src/components/ViewDetails'
+
+import { SdkModels } from '@devopness/sdk-js'
+import { useCronJobs } from 'src/redux/cron-jobs'
 
 const CronJobDetails = () => {
   const [cronJobDetail, setCronJobDetail] = useState<Details[]>([])
@@ -37,7 +37,7 @@ const CronJobDetails = () => {
   }
 
   useEffect(() => {
-    formatDetailsToComponent(openedCronJob.data)
+    openedCronJob.data && formatDetailsToComponent(openedCronJob.data)
   }, [])
 
   return (<ViewDetails data={cronJobDetail} />)

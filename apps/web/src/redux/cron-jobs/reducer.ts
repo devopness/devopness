@@ -1,9 +1,14 @@
-/**
- * NOTE: this file is the reducer, function which effectively changes
- * redux state.
- */
 import * as actions from './constants'
 
+import { GenericData, GenericDataList } from '../type'
+
+import { CreateActionProps } from '../../helpers/redux'
+import { SdkModels } from '@devopness/sdk-js'
+
+export interface InitialStateCronJob {
+  cronJobs: GenericDataList<SdkModels.CronJob>;
+  openedCronJob: GenericData<SdkModels.CronJob>;
+}
 export const initialState = {
   cronJobs: {
     data: null,
@@ -19,7 +24,10 @@ export const initialState = {
   }
 }
 
-export default (state = initialState, action) => {
+export default (
+  state: InitialStateCronJob = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID:
     case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS:

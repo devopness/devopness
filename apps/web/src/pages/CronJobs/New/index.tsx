@@ -1,21 +1,19 @@
-import React, { useState, useEffect } from 'react'
-import { navigate } from '@reach/router'
-import { SdkModels } from '@devopness/sdk-js'
 import {
-  useForm,
   FormProvider,
+  useForm,
   useFormContext
 } from 'react-hook-form'
-
-import { useCronJobs } from 'src/app/redux/cron-jobs'
-import { useProjects } from 'src/app/redux/projects'
-import { useEnvironments } from 'src/redux/environments'
-
-import { Container } from '../../../components/Forms'
+import React, { useEffect, useState } from 'react'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import BuildingStep from './BuildingStep'
+import { Container } from '../../../components/Forms'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
+import { useCronJobs } from 'src/redux/cron-jobs'
+import { useEnvironments } from 'src/redux/environments'
+import { useProjects } from 'src/app/redux/projects'
 
 export interface SelectOption {
   label: string;

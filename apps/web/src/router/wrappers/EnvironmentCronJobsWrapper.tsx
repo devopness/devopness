@@ -1,10 +1,9 @@
 import React, { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 import Loader from 'src/app/components/core/Loader'
-
-import { useCronJobs } from 'src/app/redux/cron-jobs'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import { navigate } from '@reach/router'
+import { useCronJobs } from 'src/redux/cron-jobs'
 
 interface EnvironmentCronJobsWrapperProps {
   environmentId: string;

@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
-import { Controller } from 'react-hook-form'
+import { Input, Label, Select, Text } from '../../../components/Forms'
+import React, { useEffect, useState } from 'react'
 
-import { useCronJobs } from '../../../app/redux/cron-jobs'
+import { Controller } from 'react-hook-form'
+import { SdkModels } from '@devopness/sdk-js'
+import { useCronJobs } from 'src/redux/cron-jobs'
 import { useStaticData } from '../../../app/redux/static-data'
-import { Text, Label, Input, Select } from '../../../components/Forms'
 
 export interface SelectOption {
   label: string;

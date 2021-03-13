@@ -1,39 +1,31 @@
-/**
- * NOTE: this file is used to aggregate all redux initialStates,
- * reducers and epics (redux-observables).
- *
- * Change it every time you add a new duck.
- */
-import { combineReducers } from 'redux'
-import { combineEpics } from 'redux-observable'
-
-import { InitialStateRoot } from './type'
-
-import * as auth from './auth'
-import * as projects from '../app/redux/projects'
-import * as environments from './environments'
-import * as servers from './servers'
-import * as staticData from '../app/redux/static-data'
-import * as profile from '../app/redux/profile'
-import * as sshKeys from '../app/redux/ssh-keys'
-import * as deployments from '../app/redux/deployments'
-import * as cronJobs from '../app/redux/cron-jobs'
-import * as daemons from '../app/redux/daemons'
 import * as actions from '../app/redux/actions'
 import * as applications from '../app/redux/applications'
+import * as auth from './auth'
+import * as cloudProviders from './cloud-providers'
+import * as cronJobs from 'src/redux/cron-jobs'
+import * as daemons from '../app/redux/daemons'
+import * as deployments from '../app/redux/deployments'
+import * as environments from './environments'
+import * as log from './log'
+import * as network from '../redux/network'
+import * as pipelines from '../redux/pipelines'
+import * as profile from '../app/redux/profile'
+import * as projects from '../app/redux/projects'
 import * as providers from '../redux/source-providers'
 import * as repositories from '../app/redux/repositories'
-import * as network from '../redux/network'
 import * as routes from '../app/redux/routes'
+import * as servers from './servers'
+import * as services from './services'
+import * as sshKeys from '../app/redux/ssh-keys'
+import * as ssl from '../app/redux/ssl'
+import * as staticData from '../app/redux/static-data'
 import * as ui from '../app/redux/ui'
 import * as variables from '../redux/variables'
-import * as ssl from '../app/redux/ssl'
-import * as pipelines from '../redux/pipelines'
-import * as services from './services'
-import * as log from './log'
-import * as cloudProviders from './cloud-providers'
 
+import { InitialStateRoot } from './type'
 import { RESET_STATE } from './constants'
+import { combineEpics } from 'redux-observable'
+import { combineReducers } from 'redux'
 
 // Initial State
 export const initialState: InitialStateRoot = {

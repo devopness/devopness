@@ -1,19 +1,16 @@
-import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
-import { Column, Cell, RowOriginalProps } from 'react-table'
-import { SdkModels } from '@devopness/sdk-js'
-
+import { ActionsContainer, ButtonLink } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
+import { Cell, Column, RowOriginalProps } from 'react-table'
+import React, { useEffect, useState } from 'react'
+
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { SdkModels } from '@devopness/sdk-js'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
-
-import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-
-import { useCronJobs } from 'src/app/redux/cron-jobs'
-
-import { ActionsContainer, ButtonLink } from './styled'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { navigate } from '@reach/router'
+import { useCronJobs } from 'src/redux/cron-jobs'
 
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
 
@@ -116,7 +113,7 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   ]
 
   useEffect(() => {
-    setTableData(cronJobs.data)
+    cronJobs.data && setTableData(cronJobs.data)
   }, [])
 
   return (

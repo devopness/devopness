@@ -1,11 +1,12 @@
-import { useSelector, useDispatch } from 'react-redux'
-
-import { useNotificationWithEffect } from 'src/hooks/notification'
 import * as actionCreators from './constants'
 
-// Make easy to import all important ducks information
-import reducer, { initialState } from './reducer'
+import reducer, { InitialStateCronJob, initialState } from './reducer'
+import { useDispatch, useSelector } from 'react-redux'
+
+import { InitialStateRoot } from '../type'
+import { SdkModels } from '@devopness/sdk-js'
 import epics from './epics'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 
 export {
   epics,
@@ -13,11 +14,10 @@ export {
   initialState,
 }
 
-// Setup redux hook
 export const useCronJobs = () => {
-  const state = useSelector(state => state.cronJobs) // select duck from store
+  const state = useSelector<InitialStateRoot, InitialStateCronJob>(state => state.cronJobs)
 
-  const getParameter = (entryPoint) => {
+  const getParameter = (entryPoint: string) => {
     const href = window.location.href
     const matchId = href.match(`${entryPoint}`)
     const splitedMatch = matchId ? matchId[0].split('/') : []
@@ -28,21 +28,21 @@ export const useCronJobs = () => {
   const projectId = getParameter('/projects/[0-9]+')
 
   const dispatch = useDispatch()
-  const actions = { // set actions with dispatch
-    addCronJobs: (data) => dispatch(actionCreators.addCronJobs({
+  const actions = {
+    addCronJobs: (data: SdkModels.CronJobCreate) => dispatch(actionCreators.addCronJobs({
       params: { data, projectId }
     })),
-    updateCronJob: data => dispatch(actionCreators.updateCronJob({ params: { data } })),
+    updateCronJob: (data: SdkModels.CronJobUpdate) => dispatch(actionCreators.updateCronJob({ params: { data } })),
     fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({
       params: { projectId }
     })),
-    fetchListEnvironmentCronJobs: environmentId => dispatch(actionCreators.fetchListEnvironmentCronJobs({
+    fetchListEnvironmentCronJobs: (environmentId: number) => dispatch(actionCreators.fetchListEnvironmentCronJobs({
       params: { environmentId }
     })),
-    fetchCronJobsById: cronJobId => dispatch(actionCreators.fetchCronJobsById({
+    fetchCronJobsById: (cronJobId: number) => dispatch(actionCreators.fetchCronJobsById({
       params: { cronJobId }
     })),
-    deleteCronJobs: keyId => dispatch(actionCreators.deleteCronJobs({
+    deleteCronJobs: (keyId: number) => dispatch(actionCreators.deleteCronJobs({
       params: { keyId, projectId }
     })),
     resetCronJobData: () => dispatch(actionCreators.resetCronJobData()),

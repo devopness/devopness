@@ -1,22 +1,20 @@
-import React, { useState, useEffect, memo } from 'react'
-import { navigate } from '@reach/router'
-
-import { useUI } from '../../app/redux/ui'
-import { useProjects } from '../../app/redux/projects'
-import { useApplications } from '../../app/redux/applications'
-import { useEnvironments } from '../../redux/environments'
-import { useCronJobs } from '../../app/redux/cron-jobs'
-import { useSSHKeys } from '../../app/redux/ssh-keys'
-import { useDaemons } from '../../app/redux/daemons'
-import { useNetwork } from '../../redux/network'
-import { useSourceProviders } from '../../redux/source-providers'
-import { useServices } from '../../redux/services'
-import { useSSL } from '../../app/redux/ssl'
-import { useVariables } from '../../redux/variables'
-
-import DeleteDialog from '../../app/components/core/DeleteDialog'
+import React, { memo, useEffect, useState } from 'react'
 
 import { Container } from './styled'
+import DeleteDialog from '../../app/components/core/DeleteDialog'
+import { navigate } from '@reach/router'
+import { useApplications } from '../../app/redux/applications'
+import { useCronJobs } from '../../redux/cron-jobs'
+import { useDaemons } from '../../app/redux/daemons'
+import { useEnvironments } from '../../redux/environments'
+import { useNetwork } from '../../redux/network'
+import { useProjects } from '../../app/redux/projects'
+import { useSSHKeys } from '../../app/redux/ssh-keys'
+import { useSSL } from '../../app/redux/ssl'
+import { useServices } from '../../redux/services'
+import { useSourceProviders } from '../../redux/source-providers'
+import { useUI } from '../../app/redux/ui'
+import { useVariables } from '../../redux/variables'
 
 export interface DeleteDialogProps {
   /** Module name */

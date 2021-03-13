@@ -1,16 +1,15 @@
-import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
-import { SdkModels } from '@devopness/sdk-js'
-import { useForm, FormProvider, useFormContext } from 'react-hook-form'
-
-import { useProjects } from 'src/app/redux/projects'
-import { useCronJobs } from 'src/app/redux/cron-jobs'
-import { useEnvironments } from 'src/redux/environments'
-
-import { Container, Steppers } from 'src/components/Forms'
-import { StepperDataProps } from 'src/components/Forms/Steppers'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import BuildingStep, { SelectOption } from './BuildingStep'
+import { Container, Steppers } from 'src/components/Forms'
+import { FormProvider, useForm, useFormContext } from 'react-hook-form'
+import React, { useEffect, useState } from 'react'
+
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import { SdkModels } from '@devopness/sdk-js'
+import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { navigate } from '@reach/router'
+import { useCronJobs } from 'src/redux/cron-jobs'
+import { useEnvironments } from 'src/redux/environments'
+import { useProjects } from 'src/app/redux/projects'
 
 interface EditCronJobFormProps {
   name: string;
@@ -117,7 +116,7 @@ const EditCronJob = ({ projectId, environmentId, cronjobId }: EditCronJobProps) 
   }, [error, success])
 
   useEffect(() => {
-    handleSelectedServers(openedCronJob.data)
+    openedCronJob.data && handleSelectedServers(openedCronJob.data)
   }, [])
 
   const externalStepValidation = (stepNumber: number) => {
