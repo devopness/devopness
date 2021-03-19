@@ -79,13 +79,17 @@ const MODULE_ICONS = {
     iconName: 'devices',
     bgColorIcon: getColor('applications')
   },
-  [SdkModels.ResourceType.Cronjob]: {
-    iconName: 'alarmOn',
-    bgColorIcon: getColor('cronJob')
-  },
   [SdkModels.ResourceType.Deployment]: {
     iconName: 'devices',
     bgColorIcon: getColor('applications')
+  },
+  [SdkModels.ResourceType.SslCertificate]: {
+    iconName: 'devices',
+    bgColorIcon: getColor('applications')
+  },
+  [SdkModels.ResourceType.Cronjob]: {
+    iconName: 'alarmOn',
+    bgColorIcon: getColor('cronJob')
   },
   [SdkModels.ResourceType.Daemon]: {
     iconName: 'eye2Line',
@@ -104,10 +108,6 @@ const MODULE_ICONS = {
     bgColorIcon: getColor('service')
   },
   [SdkModels.ResourceType.SshKey]: {
-    iconName: 'key',
-    bgColorIcon: getColor('sshKey')
-  },
-  [SdkModels.ResourceType.SslCertificate]: {
     iconName: 'key',
     bgColorIcon: getColor('sshKey')
   },

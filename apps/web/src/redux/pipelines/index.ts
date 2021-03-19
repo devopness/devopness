@@ -16,25 +16,22 @@ export {
 
 export const usePipelines = () => {
   const state = useSelector<InitialStateRoot, InitialStatePipelines>(state => state.pipelines)
-  const { pipelines } = state
-
-  const getParameter = (entryPoint: string): number => {
-    const href = window.location.href
-    const matchId = href.match(`${entryPoint}`)
-    const splitedMatch = matchId ? matchId[0].split('/') : []
-
-    const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
-    return parameter
-  }
-
-  const applicationId = getParameter('/applications/[0-9]+')
-
   const dispatch = useDispatch()
 
   const actions = {
-    fetchApplicationPipelines: () => dispatch(actionCreators.fetchApplicationPipelines(applicationId)),
-    addPipelineToApplication: (applicationScriptCreate: SdkModels.ScriptCreate) => dispatch(actionCreators.addPipelineToApplication({ applicationId, applicationScriptCreate })),
-    deleteScript: (scriptId: number) => dispatch(actionCreators.deleteScript({ scriptId })),
+    fetchApplicationPipelines: (applicationId: number) => {
+      return dispatch(actionCreators.fetchApplicationPipelines({
+        params: { applicationId }
+      }))
+    },
+    addPipelineToApplication: (applicationId: number, applicationScriptCreate: SdkModels.ScriptCreate) => {
+      return dispatch(actionCreators.addPipelineToApplication({
+        params: { applicationId, applicationScriptCreate }
+      }))
+    },
+    deletePipeline: (scriptId: number) => dispatch(actionCreators.deletePipeline({
+      params: { scriptId }
+    })),
     resetApplicationPipelinesDone: () => dispatch(actionCreators.resetApplicationPipelinesDone()),
     resetApplicationPipelinesError: () => dispatch(actionCreators.resetApplicationPipelinesError()),
     resetApplicationPipelinesData: () => dispatch(actionCreators.resetApplicationPipelinesData()),
@@ -50,8 +47,8 @@ export const usePipelines = () => {
     return null
   }
 
-  useNotificationWithEffect(() => actions.resetApplicationPipelinesDone(), pipelines.error, getTypeError(pipelines.error))
-  useNotificationWithEffect(() => actions.resetApplicationPipelinesError(), pipelines.success, 'success')
+  useNotificationWithEffect(actions.resetApplicationPipelinesError, state.pipelines.success, 'success')
+  useNotificationWithEffect(actions.resetApplicationPipelinesDone, state.pipelines.error, getTypeError(state.pipelines.error))
 
   return {
     ...state,

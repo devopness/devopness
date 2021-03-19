@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { useProjects } from 'app/redux/projects'
+
 import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
@@ -14,30 +14,33 @@ export {
 
 // Setup redux hook
 export const useDeployments = () => {
-  const state = useSelector(state => state.deployments) // select duck from store
-  const { openedProject } = useProjects()
-
-  const getParameter = (entryPoint) => {
-    const href = window.location.href
-    const matchId = href.match(`${entryPoint}`)
-    const splitedMatch = matchId ? matchId[0].split('/') : []
-
-    const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
-    return parameter
-  }
-
-  const applicationId = getParameter('/applications/[0-9]+')
+  const state = useSelector(state => state.deployments)
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    fetchDeploymentsByProjectId: data => dispatch(actionCreators.fetchDeploymentsByProjectId({ data, projectId: openedProject.data?.id })),
-    fetchDeployment: deployId => dispatch(actionCreators.fetchDeployment({ deployId })),
-    fetchDeploymentsByApplicationId: () => dispatch(actionCreators.fetchDeploymentsByApplicationId({ applicationId })),
-    fetchDeploymentStepLog: (deploymentId, deploymentStepOrder) => dispatch(actionCreators.fetchDeploymentStepLog({ deploymentId, deploymentStepOrder })),
-    addApplicationDeployment: (data) => dispatch(actionCreators.addApplicationDeployment({
-      data,
-      applicationId
+    fetchDeploymentsByProjectId: (projectId, data) => {
+      return dispatch(actionCreators.fetchDeploymentsByProjectId({
+        params: { projectId, data }
+      }))
+    },
+    fetchDeployment: (deployId) => dispatch(actionCreators.fetchDeployment({
+      params: { deployId }
     })),
+    fetchDeploymentsByApplicationId: (applicationId) => {
+      return dispatch(actionCreators.fetchDeploymentsByApplicationId({
+        params: { applicationId }
+      }))
+    },
+    fetchDeploymentStepLog: (deploymentId, deploymentStepOrder) => {
+      return dispatch(actionCreators.fetchDeploymentStepLog({
+        params: { deploymentId, deploymentStepOrder }
+      }))
+    },
+    addApplicationDeployment: (applicationId, data) => {
+      return dispatch(actionCreators.addApplicationDeployment({
+        params: { applicationId, data }
+      }))
+    },
     resetProjectDeployments: () => dispatch(actionCreators.resetProjectDeployments()),
     resetApplicationDeployments: () => dispatch(actionCreators.resetApplicationDeployments()),
     resetApplicationDeploymentsError: () => dispatch(actionCreators.resetApplicationDeploymentsError()),

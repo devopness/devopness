@@ -1,67 +1,53 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
+import PropTypes from 'prop-types'
 
-import { useProjects } from 'app/redux/projects'
 import { useApplications } from 'app/redux/applications'
+import { useEnvironments } from 'src/redux/environments'
 
-import {
-  Container,
-  Steppers,
-} from '../../../components/Forms'
+import { Container, Steppers } from 'src/components/Forms'
 
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
-
-const NewApplication = () => {
-  const [submitting, setSubmitting] = useState(false)
-
+const ApplicationForm = ({ projectId, environmentId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
 
-  const { openedProject } = useProjects()
-  const {
-    openedApplication,
-    applications,
-    addApplication,
-    resetApplicationsError,
-  } = useApplications()
-
-  const { error, success } = applications
+  const { applications, addApplication } = useApplications()
+  const { openedEnvironment } = useEnvironments()
 
   const onSubmit = (formData) => {
     const newApplicationformData = {
-      source_provider_id: formData.source_provider?.value?.id,
       name: '',
-      type: formData.application_type?.value,
-      repository: formData.repository?.value?.full_name,
       default_branch: 'master',
-      push_to_deploy: false,
-      programming_language: formData.programming_language?.value?.language,
-      framework: formData.programming_language?.value?.framework,
-      engine_version: formData.engine_version?.value,
       app_directory: '',
+      deployments_keep: 1,
+      project_id: projectId,
+      push_to_deploy: false,
+      source_provider_id: formData.source_provider.value.id,
+      type: formData.application_type.value,
+      repository: formData.repository.value.full_name,
+      programming_language: formData.programming_language.value.language,
+      framework: formData.programming_language.value.framework,
+      engine_version: formData.engine_version.value,
       root_directory: formData.root_directory,
       public_directory: formData.public_directory,
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
       build_command: formData.build_command,
-      deployments_keep: 1,
-      install_dependencies_dev: formData.install_dependencies?.install_dependencies_dev,
-      install_dependencies_prod: formData.install_dependencies?.install_dependencies_prod,
-      project_id: 0,
+      install_dependencies_dev: formData.install_dependencies.install_dependencies_dev,
+      install_dependencies_prod: formData.install_dependencies.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
       environments: [
         {
-          id: formData.environment?.value,
-          name: formData.environment?.label,
-          servers: formData.environment?.servers
+          id: formData.environment.value,
+          name: formData.environment.label,
+          servers: formData.environment.servers
         }
       ]
     }
@@ -74,24 +60,18 @@ const NewApplication = () => {
     } else {
       newApplicationformData.name = formData.name
     }
-    addApplication(newApplicationformData)
-    setSubmitting(true)
+    addApplication(projectId, newApplicationformData)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/applications/`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/applications/`)
   }
 
   useEffect(() => {
-    if (success && openedApplication.data) {
-      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data.id}/`)
+    if (applications.success) {
+      navigate(`/projects/${projectId}/environments/${environmentId}/applications/`)
     }
-    setSubmitting(false)
-
-    return function clearErrors() {
-      (error !== null) && resetApplicationsError()
-    }
-  }, [error, success, openedApplication.data])
+  }, [applications.success])
 
   const steppers = [
     {
@@ -112,11 +92,10 @@ const NewApplication = () => {
       ]
     },
     {
-      label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='In which environment will this application be available?'
-        headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={EMPTY_SERVERS}
+      label: 'Servers',
+      component: <EnvironmentServerStepUtils
+        moduleName='Applications'
+        openedEnvironment={openedEnvironment.data}
       />,
       validateFields: ['environment']
     },
@@ -191,10 +170,10 @@ const NewApplication = () => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => onCancel()}
-          submitting={submitting}
-          error={error}
-          success={success}
+          onCancel={onCancel}
+          submitting={applications.loading}
+          error={applications.error}
+          success={applications.success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
@@ -202,4 +181,9 @@ const NewApplication = () => {
   )
 }
 
-export default NewApplication
+ApplicationForm.propTypes = {
+  projectId: PropTypes.string,
+  environmentId: PropTypes.string,
+}
+
+export default ApplicationForm

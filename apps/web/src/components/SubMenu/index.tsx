@@ -66,10 +66,10 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
 
         switch (typeAction) {
           case 'dropdown':
-            return (<Fragment>
+            return (
               <Dropdown
-                id={`dropdown${index}`}
-                key={`dropdown${index}`}
+                id={`dropdown_submenu${index}`}
+                key={`dropdown_submenu${index}`}
                 variation={Variation.DefaultButton}
                 label={label}
                 items={list}
@@ -82,14 +82,15 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
                   ...restProps
                 }}
               />
-            </Fragment>)
+            )
           default:
             return (
               <Button
-                key={`button${index}`}
+                id={`button_submenu_${index}`}
+                key={`button_submenu_${index}`}
                 noMargin
                 onClick={onClick}
-                typeSize={'medium'}
+                typeSize='medium'
                 {...restProps}
               >
                 {label}

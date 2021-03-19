@@ -15,12 +15,17 @@ export {
 
 export const useSSL = () => {
   const state = useSelector<any, InitialState>(state => state.ssl)
-  const { ssl } = state
-
   const dispatch = useDispatch()
+
   const actions = {
-    addSSL: (applicationId: number, sslCertificateCreate: SdkModels.SslCertificateCreate) => dispatch(actionCreators.addSSL({ applicationId, sslCertificateCreate })),
-    deleteSSL: (sslCertificateId: number) => dispatch(actionCreators.deleteSSL({ sslCertificateId })),
+    addSSL: (applicationId: number, sslCertificateCreate: SdkModels.SslCertificateCreate) => {
+      return dispatch(actionCreators.addSSL({
+        params: { applicationId, sslCertificateCreate }
+      }))
+    },
+    deleteSSL: (sslCertificateId: number) => dispatch(actionCreators.deleteSSL({
+      params: { sslCertificateId }
+    })),
     resetSSLDone: () => dispatch(actionCreators.resetSSLDone()),
     resetSSLError: () => dispatch(actionCreators.resetSSLError()),
     resetSSLData: () => dispatch(actionCreators.resetSSLData())
@@ -33,8 +38,7 @@ export const useSSL = () => {
     return null
   }
 
-  useNotificationWithEffect(() => actions.resetSSLDone(), ssl.error, getTypeError(ssl.error))
-  useNotificationWithEffect(() => actions.resetSSLError(), ssl.success, 'success')
+  useNotificationWithEffect(actions.resetSSLDone, state.ssl.error, getTypeError(state.ssl.error))
 
   return {
     ...state,

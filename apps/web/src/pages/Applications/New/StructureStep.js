@@ -1,15 +1,15 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 import { useFormContext } from 'react-hook-form'
+import PropTypes from 'prop-types'
 
 import {
   Input,
   Text,
   Label,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 
 const StructureStep = ({ headerTitle, headerSubTitle }) => {
-  const { register, errors } = useFormContext()
+  const { register, formState } = useFormContext()
 
   return (<>
     <Text
@@ -26,9 +26,7 @@ const StructureStep = ({ headerTitle, headerSubTitle }) => {
       key='root_directory'
       name='root_directory'
       placeholder='/e..g.: /src or /lib/src'
-
-      variant='outlined'
-      error={errors?.root_directory}
+      error={formState.errors?.root_directory}
       inputref={register({ required: false })}
     />
 
@@ -41,9 +39,7 @@ const StructureStep = ({ headerTitle, headerSubTitle }) => {
       key='public_directory'
       name='public_directory'
       placeholder='/public'
-
-      variant='outlined'
-      error={errors?.public_directory}
+      error={formState.errors?.public_directory}
       inputref={register({ required: true })}
     />
   </>)

@@ -1,4 +1,4 @@
-import { createAction, CreateActionProps } from '../../helpers/redux'
+import { createAction } from 'src/helpers/redux'
 
 const duckNamePrefix = 'APPLICATION_PIPELINE'
 
@@ -18,9 +18,9 @@ export const RESET_OPENED_APPLICATION_PIPELINES_ERROR = `${duckNamePrefix}/RESET
 export const RESET_OPENED_APPLICATION_PIPELINES_SUCCESS = `${duckNamePrefix}/RESET_OPENED_APPLICATION_PIPELINES_SUCCESS`
 export const RESET_OPENED_APPLICATION_PIPELINES_DATA = `${duckNamePrefix}/RESET_OPENED_APPLICATION_PIPELINES_DATA`
 
-export const DELETE_SCRIPT = `${duckNamePrefix}/DELETE_SCRIPT`
-export const DELETE_SCRIPT_DONE = `${duckNamePrefix}/DELETE_SCRIPT_DONE`
-export const DELETE_SCRIPT_ERROR = `${duckNamePrefix}/DELETE_SCRIPT_ERROR`
+export const DELETE_PIPELINE = `${duckNamePrefix}/DELETE_PIPELINE`
+export const DELETE_PIPELINE_DONE = `${duckNamePrefix}/DELETE_PIPELINE_DONE`
+export const DELETE_PIPELINE_ERROR = `${duckNamePrefix}/DELETE_PIPELINE_ERROR`
 
 export const fetchApplicationPipelines = createAction(FETCH_APPLICATION_PIPELINES)
 export const fetchApplicationPipelinesDone = createAction(FETCH_APPLICATION_PIPELINES_DONE)
@@ -38,8 +38,6 @@ export const resetOpenedApplicationPipelinesDone = createAction(RESET_OPENED_APP
 export const resetOpenedApplicationPipelinesError = createAction(RESET_OPENED_APPLICATION_PIPELINES_SUCCESS)
 export const resetOpenedApplicationPipelinesData = createAction(RESET_OPENED_APPLICATION_PIPELINES_DATA)
 
-export const deleteScript = createAction(DELETE_SCRIPT)
-export const deleteScriptDone = createAction(DELETE_SCRIPT_DONE)
-export const deleteScriptError = createAction(DELETE_SCRIPT_ERROR)
-
-export type Actions = CreateActionProps
+export const deletePipeline = createAction(DELETE_PIPELINE)
+export const deletePipelineDone = createAction(DELETE_PIPELINE_DONE)
+export const deletePipelineError = createAction(DELETE_PIPELINE_ERROR)

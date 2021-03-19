@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-import { getColor } from '../../../../helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 interface StyledProps {
   withEllipsis?: boolean;

@@ -4,7 +4,7 @@ export const EMAIL = 'Field must be a valid email!'
 export const PASSWORD = 'Password should have at least 6 characters!'
 export const AT_LEAST_100 = 'SSH keys must be at least 100 chars longer!'
 
-interface ErrorData{
+interface ErrorData {
   errors: [];
   message: string;
   status: string;
@@ -48,9 +48,24 @@ export const defaultErrorMessages = {
 
 export const getResponse4xxErrorMessage = (error: Record<string, any> | undefined) => {
   const regexForCode4xx = /^[4][0-9]{2}$/
-  if (regexForCode4xx.test(error?.status)) {
-    return error?.message
+  if (error) {
+    let statusCode = null
+
+    if (Object.keys(error).includes('status')) {
+      statusCode = error.status
+    }
+
+    if (regexForCode4xx.test(statusCode)) {
+      if (Object.keys(error).includes('message')) {
+        return error.message || null
+      } else if (Object.keys(error).includes('errors')) {
+        const hasPropertyMessage = Object.keys(error.errors).includes('message')
+        if (hasPropertyMessage) {
+          return error.errors.message
+        }
+      }
+    }
   }
 
-  return null
+  return defaultErrorMessages.required
 }

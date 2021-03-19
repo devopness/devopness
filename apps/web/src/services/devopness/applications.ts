@@ -2,44 +2,66 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  addApplication: (projectId: number, application: SdkModels.ApplicationCreate, ...others: Function[]) => {
+  fetchApplications: (projectId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
+    () => devopnessApi.projects.applications.listProjectApplications(projectId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  fetchListEnvironmentApplications: (environmentId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
+    () => devopnessApi.environments.applications.listEnvironmentApplications(environmentId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  fetchApplicationById: (applicationId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
+    () => devopnessApi.applications.getApplication(applicationId),
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
+  ),
+  addApplication: (projectId: number, application: SdkModels.ApplicationCreate, callbackSuccess: Function, callbackError: Function) => {
     return handleApiResponse(
       () => devopnessApi.projects.applications.addApplicationToProject(projectId, application),
-      ...others
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
     )
   },
-  updateApplication: (application: SdkModels.ApplicationUpdate, ...others: Function[]) => {
+  updateApplication: (application: SdkModels.ApplicationUpdate, callbackSuccess: Function, callbackError: Function) => {
     return handleApiResponse(
       () => devopnessApi.applications.updateApplication(application.id, application),
-      ...others
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
     )
   },
-  fetchApplications: (projectId: number, ...others: Function[]) => handleApiResponse(
-    () => devopnessApi.projects.applications.listProjectApplications(projectId),
-    ...others
-  ),
-  fetchApplication: (applicationId: number, ...others: Function[]) => handleApiResponse(
-    () => devopnessApi.applications.getApplication(applicationId),
-    ...others
-  ),
-  deleteApplication: (applicationId: number, ...others: Function[]) => handleApiResponse(
+  deleteApplication: (applicationId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.applications.deleteApplication(applicationId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  listApplicationScripts: (applicationId: number, ...others: Function[]) => handleApiResponse(
+  listApplicationScripts: (applicationId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.applications.listApplicationScripts(applicationId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
   addScriptToApplication: (
     applicationId: number,
     applicationScriptCreate: SdkModels.ScriptCreate,
-    ...others: Function[]
+    callbackSuccess: Function, callbackError: Function
   ) => handleApiResponse(
     () => devopnessApi.applications.addScriptToApplication(applicationId, applicationScriptCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  deleteScript: (scriptId: number, ...others: Function[]) => handleApiResponse(
+  deleteScript: (scriptId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.scripts.deleteScript(scriptId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
 }

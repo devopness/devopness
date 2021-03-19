@@ -39,46 +39,28 @@ export default (state = initialState, action) => {
         ...state,
         projectDeployments: {
           ...state.projectDeployments,
-          senderPath: window.location.href,
           loading: true,
-        },
-        applicationDeployments: {
-          ...state.applicationDeployments,
-          loading: true,
+        }
+      }
+
+    case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE:
+      return {
+        ...state,
+        projectDeployments: {
+          ...state.projectDeployments,
+          data: action.payload.data,
+          loading: false,
         }
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR:
-      if (state.projectDeployments.senderPath === window.location.href) {
-        return {
-          ...state,
-          projectDeployments: {
-            ...state.projectDeployments,
-            error: action.payload,
-            loading: false,
-          },
-          applicationDeployments: {
-            ...state.applicationDeployments,
-            error: action.payload,
-            loading: false,
-          }
-        }
-      } else {
-        return state
-      }
-
-    case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE:
-      if (state.projectDeployments.senderPath === window.location.href) {
-        return {
-          ...state,
-          projectDeployments: {
-            ...state.projectDeployments,
-            data: action.payload,
-            loading: false,
-          }
-        }
-      } else {
-        return state
+      return {
+        ...state,
+        projectDeployments: {
+          ...state.projectDeployments,
+          error: action.payload,
+          loading: false,
+        },
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_APP_ID:
@@ -95,7 +77,7 @@ export default (state = initialState, action) => {
         ...state,
         applicationDeployments: {
           ...state.applicationDeployments,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -124,7 +106,7 @@ export default (state = initialState, action) => {
         ...state,
         openedDeployment: {
           ...state.openedDeployment,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -153,7 +135,7 @@ export default (state = initialState, action) => {
         ...state,
         actionStepLog: {
           ...state.actionStepLog,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -171,34 +153,10 @@ export default (state = initialState, action) => {
     case actions.ADD_DEPLOYMENTS:
       return {
         ...state,
-        projectDeployments: {
-          ...state.projectDeployments,
-          senderPath: window.location.href,
-          loading: true,
-        },
         applicationDeployments: {
           ...state.applicationDeployments,
           loading: true,
         }
-      }
-
-    case actions.ADD_DEPLOYMENTS_ERROR:
-      if (state.projectDeployments.senderPath === window.location.href) {
-        return {
-          ...state,
-          projectDeployments: {
-            ...state.projectDeployments,
-            error: action.payload,
-            loading: false,
-          },
-          applicationDeployments: {
-            ...state.applicationDeployments,
-            error: action.payload,
-            loading: false,
-          }
-        }
-      } else {
-        return state
       }
 
     case actions.ADD_DEPLOYMENTS_DONE:
@@ -206,8 +164,18 @@ export default (state = initialState, action) => {
         ...state,
         applicationDeployments: {
           ...state.applicationDeployments,
-          data: action.payload,
-          success: 'Deployment process initialized',
+          actionId: action.payload.actionId,
+          success: 'Deployment process initialized, please wait.',
+          loading: false,
+        }
+      }
+
+    case actions.ADD_DEPLOYMENTS_ERROR:
+      return {
+        ...state,
+        applicationDeployments: {
+          ...state.applicationDeployments,
+          error: action.payload,
           loading: false,
         }
       }

@@ -18,7 +18,6 @@ export const initialState = {
     loading: false,
   },
   frameworks: {
-    frameworkOptions: null,
     data: null,
     error: null,
     success: null,
@@ -26,30 +25,10 @@ export const initialState = {
   }
 }
 
-const setApplicationsFormFrameworkOptions = (frameworks) => {
-  if (frameworks) {
-    const frameworkOptions = frameworks.language_runtimes.map(language =>
-      language.frameworks.map(framework => (
-        {
-          label: framework.displayable_name === ''
-            ? `${language.displayable_name}`
-            : `${language.displayable_name}/${framework.displayable_name}`,
-          value: {
-            language: language.name,
-            framework: framework.name,
-            public_directory: framework.defaults.public_directory,
-            deploymentSettings: [framework.defaults.deployment_settings]
-          }
-        })
-      )
-    )
-    return frameworkOptions.flat()
-  }
-}
-
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.FETCH_APPLICATIONS:
+    case actions.FETCH_LIST_ENVIRONMENT_APPLICATIONS:
       return {
         ...state,
         applications: {
@@ -59,16 +38,18 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_APPLICATIONS_DONE:
+    case actions.FETCH_LIST_ENVIRONMENT_APPLICATIONS_DONE:
       return {
         ...state,
         applications: {
           ...state.applications,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         },
       }
 
     case actions.FETCH_APPLICATIONS_ERROR:
+    case actions.FETCH_LIST_ENVIRONMENT_APPLICATIONS_ERROR:
       return {
         ...state,
         applications: {
@@ -78,7 +59,7 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.FETCH_APPLICATION:
+    case actions.FETCH_APPLICATION_BY_ID:
       return {
         ...state,
         openedApplication: {
@@ -87,18 +68,17 @@ export default (state = initialState, action) => {
         }
       }
 
-    case actions.FETCH_APPLICATION_DONE:
+    case actions.FETCH_APPLICATION_BY_ID_DONE:
       return {
-        ...state,
         ...state,
         openedApplication: {
           ...state.openedApplication,
-          data: action.payload,
+          data: action.payload.data,
           loading: false
         }
       }
 
-    case actions.FETCH_APPLICATION_ERROR:
+    case actions.FETCH_APPLICATION_BY_ID_ERROR:
       return {
         ...state,
         openedApplication: {
@@ -124,10 +104,6 @@ export default (state = initialState, action) => {
           ...state.applications,
           loading: false,
           success: 'Application added to project! Now you may configure pipelines and variable or just deploy it!'
-        },
-        openedApplication: {
-          ...state.openedApplication,
-          data: action?.payload
         }
       }
 
@@ -155,6 +131,7 @@ export default (state = initialState, action) => {
         ...state,
         applications: {
           ...state.applications,
+          actionId: action.payload.actionId,
           success: 'Application successfully deleted',
           loading: false,
         }
@@ -179,6 +156,16 @@ export default (state = initialState, action) => {
         }
       }
 
+    case actions.FETCH_APPLICATION_FRAMEWORKS_DONE:
+      return {
+        ...state,
+        frameworks: {
+          ...state.frameworks,
+          data: action.payload.data,
+          loading: false,
+        }
+      }
+
     case actions.FETCH_APPLICATION_FRAMEWORKS_ERROR:
       return {
         ...state,
@@ -189,22 +176,11 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.FETCH_APPLICATION_FRAMEWORKS_DONE:
-      return {
-        ...state,
-        frameworks: {
-          ...state.frameworks,
-          data: action.payload,
-          frameworkOptions: setApplicationsFormFrameworkOptions(action.payload),
-          loading: false,
-        }
-      }
-
     case actions.UPDATE_APPLICATION:
       return {
         ...state,
-        applications: {
-          ...state.applications,
+        openedApplication: {
+          ...state.openedApplication,
           loading: true,
         }
       }
@@ -212,8 +188,8 @@ export default (state = initialState, action) => {
     case actions.UPDATE_APPLICATION_DONE:
       return {
         ...state,
-        applications: {
-          ...state.applications,
+        openedApplication: {
+          ...state.openedApplication,
           success: 'Application changes was saved! Deploy it to apply the changes online!',
           loading: false,
         },
@@ -222,10 +198,25 @@ export default (state = initialState, action) => {
     case actions.UPDATE_APPLICATION_ERROR:
       return {
         ...state,
-        applications: {
-          ...state.applications,
+        openedApplication: {
+          ...state.openedApplication,
           error: action.payload,
           loading: false,
+        },
+      }
+
+    case actions.RESET_APPLICATIONS_DATA:
+      return {
+        ...state,
+        applications: initialState.applications
+      }
+
+    case actions.RESET_APPLICATIONS_SUCCESS:
+      return {
+        ...state,
+        applications: {
+          ...state.applications,
+          success: null,
         },
       }
 
@@ -238,25 +229,28 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.RESET_APPLICATIONS_SUCCESS:
-      return {
-        ...state,
-        applications: {
-          ...state.applications,
-          success: null,
-        },
-      }
-
-    case actions.RESET_OPENED_APPLICATION:
+    case actions.RESET_OPENED_APPLICATION_DATA:
       return {
         ...state,
         openedApplication: initialState.openedApplication
       }
 
-    case actions.RESET_APPLICATIONS:
+    case actions.RESET_OPENED_APPLICATION_SUCCESS:
       return {
         ...state,
-        applications: initialState.applications
+        openedApplication: {
+          ...state.openedApplication,
+          success: null,
+        },
+      }
+
+    case actions.RESET_OPENED_APPLICATION_ERROR:
+      return {
+        ...state,
+        openedApplication: {
+          ...state.openedApplication,
+          error: null,
+        },
       }
 
     default:

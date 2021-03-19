@@ -5,12 +5,11 @@ import Loader from '../../app/components/core/Loader'
 import { useDeployments } from '../../app/redux/deployments'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
-export interface DeploymentsWrapperProps {
-  projectId: number;
-  applicationId: number;
+export interface ApplicationDeploymentsWrapperProps {
+  applicationId: string;
 }
 
-const DeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<DeploymentsWrapperProps>) => {
+const ApplicationDeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<ApplicationDeploymentsWrapperProps>) => {
   const {
     applicationDeployments,
     fetchDeploymentsByApplicationId,
@@ -22,11 +21,11 @@ const DeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<Deplo
     // TODO: check if applicationId it's not the current opened application deployments, so we don't fetch it again
     if (!applicationId || isNaN(Number(applicationId))) {
       navigate('/404')
-    } else {
+    } else if (applicationDeployments.data === null) {
       const pathDeploymentsContext = `/applications/${applicationId}/deployments`
       const isDeploymentsContext = hookLocation.location.href.includes(pathDeploymentsContext)
       if (isDeploymentsContext) {
-        fetchDeploymentsByApplicationId()
+        fetchDeploymentsByApplicationId(applicationId)
       }
     }
 
@@ -42,4 +41,4 @@ const DeploymentsWrapper = ({ applicationId, children }: PropsWithChildren<Deplo
   return children
 }
 
-export default DeploymentsWrapper
+export default ApplicationDeploymentsWrapper

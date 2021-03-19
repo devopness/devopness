@@ -2,27 +2,34 @@ import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useFormContext } from 'react-hook-form'
 
-import { useApplications } from '../../../app/redux/applications'
+import { useApplications } from 'src/app/redux/applications'
 
-import { Text, Label, Input } from '../../../components/Forms'
+import { Text, Label, Input } from 'src/components/Forms'
 
 const StructureStep = () => {
   const { openedApplication } = useApplications()
 
-  const { register, errors, setValue } = useFormContext()
+  const {
+    formState,
+    register,
+    setValue
+  } = useFormContext()
 
-  const handleSetDefaultValues = () => {
-    const { root_directory, public_directory }: SdkModels.Application = openedApplication.data
+  const handleSetDefaultValues = (applicationData: SdkModels.Application) => {
+    const { root_directory, public_directory } = applicationData
 
-    root_directory && setValue('root_directory', root_directory)
-    public_directory && setValue('public_directory', public_directory)
+    if (root_directory) {
+      setValue('root_directory', root_directory)
+    }
+
+    if (public_directory) {
+      setValue('public_directory', public_directory)
+    }
   }
 
   useEffect(() => {
-    if (openedApplication.data) {
-      handleSetDefaultValues()
-    }
-  }, [openedApplication.data])
+    handleSetDefaultValues(openedApplication.data)
+  }, [])
 
   return (<>
     <Text
@@ -42,7 +49,7 @@ const StructureStep = () => {
       key='root_directory'
       name='root_directory'
       placeholder='/e..g.: /src or /lib/src'
-      error={errors?.root_directory}
+      error={formState.errors?.root_directory}
       inputref={register({ required: false })}
     />
 
@@ -55,7 +62,7 @@ const StructureStep = () => {
       key='public_directory'
       name='public_directory'
       placeholder='/public'
-      error={errors?.public_directory}
+      error={formState.errors?.public_directory}
       inputref={register({ required: true })}
     />
   </>)

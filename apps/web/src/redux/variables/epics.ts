@@ -5,7 +5,6 @@ import { CreateActionProps } from '../../helpers/redux'
 import { variables } from '../../services/devopness'
 
 import {
-  Actions,
   // Actions
   fetchApplicationVariablesDone,
   fetchApplicationVariablesError,
@@ -15,67 +14,89 @@ import {
   deleteApplicationVariablesError,
   updateApplicationVariableDone,
   updateApplicationVariableError,
-  getVariableDone,
-  getVariableError,
+  fetchVariableDone,
+  fetchVariableError,
 
   // Types
   FETCH_APPLICATION_VARIABLE,
-  GET_VARIABLE,
+  FETCH_VARIABLE,
   ADD_VARIABLE_APPLICATION,
   DELETE_APPLICATION_VARIABLE,
   UPDATE_APPLICATION_VARIABLE,
 } from './constants'
 
-export const fetchApplicationVariables = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const fetchApplicationVariables = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(FETCH_APPLICATION_VARIABLE),
-  mergeMap<CreateActionProps, any>(action => variables.listApplicationVariables(
-    action.payload?.applicationId,
-    fetchApplicationVariablesDone,
-    fetchApplicationVariablesError,
-  )),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.applicationId) {
+      return variables.listApplicationVariables(
+        action.payload.params.applicationId,
+        fetchApplicationVariablesDone,
+        fetchApplicationVariablesError,
+      )
+    }
+  })
 )
 
-export const getVariable = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(GET_VARIABLE),
-  mergeMap<CreateActionProps, any>(action => variables.getVariable(
-    action.payload?.variableId,
-    getVariableDone,
-    getVariableError,
-  )),
+export const fetchVariable = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_VARIABLE),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.variableId) {
+      return variables.getVariable(
+        action.payload.params.variableId,
+        fetchVariableDone,
+        fetchVariableError,
+      )
+    }
+  })
 )
 
-export const addVariableToApplication = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const addVariableToApplication = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(ADD_VARIABLE_APPLICATION),
-  mergeMap<CreateActionProps, any>(action => variables.addVariableToApplication(
-    action.payload?.applicationId,
-    action.payload?.applicationVariableCreate,
-    addVariableToApplicationDone,
-    addVariableToApplicationError,
-  )),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.applicationId && action.payload.params.applicationVariableCreate) {
+      return variables.addVariableToApplication(
+        action.payload.params.applicationId,
+        action.payload.params.applicationVariableCreate,
+        addVariableToApplicationDone,
+        addVariableToApplicationError,
+      )
+    }
+  })
 )
 
-export const updateVariable = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const updateVariable = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(UPDATE_APPLICATION_VARIABLE),
-  mergeMap<CreateActionProps, any>(action => variables.updateVariable(
-    action.payload?.variableId,
-    action.payload?.variableData,
-    updateApplicationVariableDone,
-    updateApplicationVariableError,
-  )),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.variableId && action.payload.params.variableData) {
+      return variables.updateVariable(
+        action.payload.params.variableId,
+        action.payload.params.variableData,
+        updateApplicationVariableDone,
+        updateApplicationVariableError,
+      )
+    }
+  })
 )
 
-export const deleteVariable = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const deleteVariable = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(DELETE_APPLICATION_VARIABLE),
-  mergeMap<CreateActionProps, any>(action => variables.deleteVariable(
-    action.payload?.variableId,
-    () => deleteApplicationVariablesDone({ variableId: action.payload?.variableId }),
-    deleteApplicationVariablesError,
-  )),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.variableId) {
+      return variables.deleteVariable(
+        action.payload.params.variableId,
+        () => deleteApplicationVariablesDone({
+          data: { variableId: action.payload.params.variableId }
+        }),
+        deleteApplicationVariablesError,
+      )
+    }
+  })
 )
 
 export default combineEpics(
   fetchApplicationVariables,
-  getVariable,
+  fetchVariable,
   addVariableToApplication,
   deleteVariable,
   updateVariable

@@ -2,7 +2,6 @@ import React, {
   useCallback,
   useEffect,
   useState,
-  memo,
   Fragment
 } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
@@ -10,15 +9,15 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import branchStepImage from 'assets/images/deploy_application.png'
 
-import { useRepositories } from '../../../../app/redux/repositories'
+import { useRepositories } from 'src/app/redux/repositories'
 
-import { Text, Label, SelectCustom, Illustration } from '../../../../components/Forms'
+import { Text, Label, SelectCustom, Illustration } from 'src/components/Forms'
 
 import { Img } from './styled'
 
 interface Application extends SdkModels.Application {
   last_deployments?: {
-    live: SdkModels.Deployment
+    live?: SdkModels.Deployment
   }
 }
 interface BranchStepProps {
@@ -32,7 +31,25 @@ interface OptionsProps {
   value: any;
 }
 
-const BranchStep = (props: BranchStepProps) => {
+const handleFormatSelectData = (branch: SdkModels.RepositoryBranch) => {
+  let branchData: string = '-'
+  let commitData: string = '-'
+
+  if (branch.name) {
+    branchData = branch.name
+  }
+  if (branch.commit && branch.commit.hash && branch.commit.message) {
+    commitData = `(${branch.commit.hash.slice(0, 8)}) ${branch.commit.message}`
+  }
+  return {
+    icon: 'branch',
+    branch: branchData,
+    commit: commitData,
+    value: branch
+  }
+}
+
+const BranchStep = ({ openedApplication }: BranchStepProps) => {
   const [branchOptions, setBranchOptions] = useState<OptionsProps[]>([])
 
   const {
@@ -44,51 +61,50 @@ const BranchStep = (props: BranchStepProps) => {
   const { control, errors, setValue } = useFormContext()
 
   const handleFetchRepository = useCallback(() => {
-    const application: SdkModels.Application = props.openedApplication
+    const { source_provider, repository_owner, repository_name } = openedApplication
 
-    if (application?.source_provider && application?.repository_owner && application?.repository_name) {
+    if (source_provider && repository_owner && repository_name) {
       fetchRepository({
-        providerId: application?.source_provider?.id,
-        repositoryOwner: application?.repository_owner,
-        repositoryName: application?.repository_name,
+        providerId: source_provider.id,
+        repositoryOwner: repository_owner,
+        repositoryName: repository_name,
       })
     }
-  }, [props.openedApplication])
+  }, [openedApplication])
 
-  const handleFindLastDeployment = useCallback((repository: SdkModels.Repository): SdkModels.Repository | null => {
-    if (props.openedApplication?.last_deployments?.live) {
-      const lastDeploy = props.openedApplication?.last_deployments?.live
-      const branch = repository.branches?.find(branch => (branch.name === lastDeploy.commit.branch))
+  const handleFindLastDeployment = useCallback((repository: SdkModels.Repository): SdkModels.RepositoryBranch | null => {
+    if (openedApplication.last_deployments && Array.isArray(repository.branches)) {
+      const lastDeploy = openedApplication.last_deployments.live
 
-      return branch || null
+      if (lastDeploy && lastDeploy.commit && lastDeploy.commit.branch) {
+        const branchFound = repository.branches.find(branch => {
+          return (branch.name === lastDeploy.commit.branch)
+        })
+
+        return branchFound || null
+      }
+      return null
     }
 
     return null
-  }, [props.openedApplication])
+  }, [openedApplication])
 
-  const handleFormatSelectData = useCallback((branch: SdkModels.RepositoryBranch) => ({
-    icon: 'branch',
-    branch: `${branch.name}`,
-    commit: `(${branch.commit?.hash?.slice(0, 8)}) ${branch.commit?.message}`,
-    value: branch
-  }), [])
-
-  const handleBranchSelectOptions = useCallback(() => {
-    const repository: SdkModels.Repository = openedRepository.data
-
-    const branchOptions: OptionsProps[] = repository.branches?.map(handleFormatSelectData) || []
-    const lastDeployment = handleFindLastDeployment(repository)
+  const handleBranchSelectOptions = (repository: SdkModels.Repository) => {
+    const lastDeployment: SdkModels.RepositoryBranch | null = handleFindLastDeployment(repository)
 
     if (lastDeployment) {
       const optionDefault = handleFormatSelectData(lastDeployment)
       setValue('branch', optionDefault)
     }
-    setBranchOptions(branchOptions)
-  }, [openedRepository.data])
+    if (Array.isArray(repository.branches)) {
+      const branchOptions: OptionsProps[] = repository.branches.map(handleFormatSelectData)
+      setBranchOptions(branchOptions)
+    }
+  }
 
   useEffect(() => {
     if (openedRepository.data) {
-      handleBranchSelectOptions()
+      handleBranchSelectOptions(openedRepository.data)
     }
   }, [openedRepository.data])
 
@@ -98,7 +114,7 @@ const BranchStep = (props: BranchStepProps) => {
     return () => {
       resetOpenedRepository()
     }
-  }, [props.openedApplication])
+  }, [openedApplication])
 
   return (
     <Fragment>
@@ -114,7 +130,7 @@ const BranchStep = (props: BranchStepProps) => {
       </Illustration>
       <Label value='Select a branch' />
       <Controller
-        as={<SelectCustom isLoading={openedRepository?.loading} />}
+        as={<SelectCustom isLoading={openedRepository.loading} />}
         key='branch'
         name='branch'
         options={branchOptions}
@@ -128,4 +144,4 @@ const BranchStep = (props: BranchStepProps) => {
   )
 }
 
-export default memo(BranchStep)
+export default BranchStep

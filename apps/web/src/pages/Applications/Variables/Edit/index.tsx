@@ -1,13 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 
-import { useProjects } from '../../../../app/redux/projects'
-import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../redux/variables'
+import { useVariables } from 'src/redux/variables'
 
-import useFormError from '../../../../hooks/useFormError'
+import useFormError from 'src/hooks/useFormError'
 
 import {
   Container,
@@ -18,7 +16,7 @@ import {
   TextArea,
   Select,
   Button,
-} from '../../../../components/Forms'
+} from 'src/components/Forms'
 
 import {
   GridButtons,
@@ -26,7 +24,7 @@ import {
   ConfirmButton,
 } from './styled'
 
-interface FormData {
+interface VariableFormData {
   key: string;
   value: string;
   hidden: {
@@ -35,18 +33,17 @@ interface FormData {
   }
 }
 
-const EditVariable = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface EditVariableProps {
+  projectId: string;
+  environmentId: string;
+  applicationId: string;
+}
 
-  const { openedProject } = useProjects()
-  const { openedApplication } = useApplications()
+const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableProps) => {
   const {
-    fetchApplicationVariables,
-    getVariable,
     openedVariable,
     updateApplicationVariable,
     resetVariableStateError,
-    resetOpenedVariableData
   } = useVariables()
 
   const {
@@ -58,25 +55,13 @@ const EditVariable = () => {
     getValues
   } = useForm()
 
-  const { error, success } = openedVariable
-
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(error, setError, fieldList, resetVariableStateError)
-
-  const getParameter = (entryPoint: string): number => {
-    const href = window.location.href
-    const matchId = href.match(`${entryPoint}`)
-    const splitedMatch = matchId ? matchId[0].split('/') : []
-
-    const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
-    return parameter
-  }
-
-  const variableId = getParameter('/variables/[0-9]+')
+  useFormError(openedVariable.error, setError, fieldList, resetVariableStateError)
 
   const handleFormValues = (variableData: SdkModels.Variable) => {
     setValue('key', variableData.key)
     setValue('value', variableData.value)
+
     if (variableData.hidden) {
       setValue('hidden', { label: 'Hidden', value: true })
     } else {
@@ -84,52 +69,35 @@ const EditVariable = () => {
     }
   }
 
-  const onSubmit = (newData: FormData) => {
-    if (openedVariable.data?.id) {
-      const variableIdValue: number = openedVariable.data.id
+  const onSubmit = (newData: VariableFormData) => {
+    if (openedVariable.data && openedVariable.data.id) {
       const variableUpdateData: SdkModels.VariableUpdate = {
+        id: openedVariable.data.id,
         target: SdkModels.VariableTarget.AppConfigFile,
         type: SdkModels.VariableType.Variable,
-        id: variableIdValue,
-        application_id: openedApplication.data?.id,
+        application_id: Number(applicationId),
         hidden: newData.hidden.value,
         key: newData.key,
         value: newData.value,
       }
 
-      updateApplicationVariable(variableIdValue, variableUpdateData)
-      setSubmitting(true)
+      updateApplicationVariable(openedVariable.data.id, variableUpdateData)
     }
   }
 
-  const onCancel = (event: any): void => {
-    event.preventDefault()
-    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
+  const onCancel = (): void => {
+    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
   }
 
   useEffect(() => {
-    if (success) {
-      fetchApplicationVariables()
-      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
+    if (openedVariable.success) {
+      navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
     }
-
-    setSubmitting(false)
-  }, [error, success])
+  }, [openedVariable.success])
 
   useEffect(() => {
-    if (openedVariable.data) {
-      handleFormValues(openedVariable.data)
-    }
-  }, [openedVariable.data])
-
-  useEffect(() => {
-    if (variableId) {
-      getVariable(variableId)
-    }
-    return () => {
-      resetOpenedVariableData()
-    }
-  }, [variableId])
+    openedVariable.data && handleFormValues(openedVariable.data)
+  }, [])
 
   return (
     <Container noTopMargin>
@@ -150,47 +118,42 @@ const EditVariable = () => {
         <Label value='Key' />
         <Controller
           control={control}
-          as={<Input type='text' />}
-          defaultValue={null}
-          className={''}
+          render={(props) => (<Input type='text' {...props} />)}
           key='key'
           name='key'
-          placeholder=''
           error={errors?.key}
           rules={{ required: true }}
+          defaultValue={''}
         />
 
         <Label value='Value' />
         <Controller
           control={control}
-          as={<TextArea />}
-          defaultValue={null}
-          className={''}
+          render={(props) => (<TextArea {...props} />)}
           type='text'
           key='value'
           name='value'
-          placeholder=''
-          disabled={openedVariable.data?.hidden || false}
+          disabled={openedVariable.data ? Boolean(openedVariable.data.hidden) : false}
           error={errors?.value}
           rules={{ required: true }}
+          defaultValue={''}
         />
 
         <Label
           value='Value visibility'
           help
-          helpValue={'We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface.'}
+          helpValue='We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface.'
         />
         <Controller
           control={control}
-          as={<Select />}
+          render={(props) => (<Select
+            {...props}
+            options={[{ label: 'Hidden', value: true }, { label: 'Display', value: false }]}
+            readOnly={openedVariable.data?.hidden || false}
+          />)}
           key='hidden'
           name='hidden'
           defaultValue={null}
-          readOnly={openedVariable.data?.hidden || false}
-          options={[
-            { label: 'Hidden', value: true },
-            { label: 'Display', value: false },
-          ]}
           error={errors?.hidden}
           rules={{ required: true }}
         />
@@ -198,15 +161,19 @@ const EditVariable = () => {
           <CancelButton>
             <Button
               type='button'
-              disabled={submitting}
+              disabled={openedVariable.loading}
               buttonType='outlinedSecondary'
-              onClick={(event) => onCancel(event)}
+              onClick={onCancel}
             >
               CANCEL
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type='submit' loading={submitting}>
+            <Button
+              type='submit'
+              disabled={openedVariable.loading}
+              loading={openedVariable.loading}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>

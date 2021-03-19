@@ -17,45 +17,34 @@ export {
 export const useVariables = () => {
   const state = useSelector<InitialStateRoot, InitialStateVariables>(state => state.variables)
 
-  const getParameter = (entryPoint: string): number => {
-    const href = window.location.href
-    const matchId = href.match(`${entryPoint}`)
-    const splitedMatch = matchId ? matchId[0].split('/') : []
-
-    const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
-    return parameter
-  }
-
-  const applicationId = getParameter('/applications/[0-9]+')
-
   const dispatch = useDispatch()
 
   const actions = {
-    fetchApplicationVariables: () => dispatch(actionCreators.fetchApplicationVariables({
-      applicationId
+    fetchApplicationVariables: (applicationId: number) => dispatch(actionCreators.fetchApplicationVariables({
+      params: { applicationId }
     })),
-    getVariable: (variableId: number) => dispatch(actionCreators.getVariable({
-      variableId
+    fetchVariable: (variableId: number) => dispatch(actionCreators.fetchVariable({
+      params: { variableId }
     })),
-    addVariableToApplication: (applicationVariableCreate: SdkModels.VariableCreate) => {
+    addVariableToApplication: (applicationId: number, applicationVariableCreate: SdkModels.VariableCreate) => {
       return dispatch(actionCreators.addVariableToApplication({
-        applicationId,
-        applicationVariableCreate
+        params: { applicationId, applicationVariableCreate }
       }))
     },
     updateApplicationVariable: (variableId: number, variableData: SdkModels.VariableUpdate) => {
       return dispatch(actionCreators.updateApplicationVariable({
-        variableId,
-        variableData
+        params: { variableId, variableData }
       }))
     },
     deleteVariable: (variableId: number) => dispatch(actionCreators.deleteApplicationVariables({
-      variableId
+      params: { variableId }
     })),
     resetVariableStateSuccess: () => dispatch(actionCreators.resetVariableStateSuccess()),
     resetVariableStateError: () => dispatch(actionCreators.resetVariableStateError()),
-    resetOpenedVariableData: () => dispatch(actionCreators.resetOpenedVariableData()),
     resetVariablesData: () => dispatch(actionCreators.resetVariablesData()),
+    resetOpenedVariableData: () => dispatch(actionCreators.resetOpenedVariableData()),
+    resetOpenedVariableSuccess: () => dispatch(actionCreators.resetOpenedVariableSuccess()),
+    resetOpenedVariableError: () => dispatch(actionCreators.resetOpenedVariableError()),
   }
 
   const getTypeError = (error: any) => {
@@ -65,9 +54,9 @@ export const useVariables = () => {
     return null
   }
 
-  useNotificationWithEffect(() => actions.resetVariableStateError(), state.variables.error, getTypeError(state.variables.error))
-  useNotificationWithEffect(() => actions.resetVariableStateSuccess(), state.variables.success, 'success')
-  useNotificationWithEffect(() => actions.resetVariableStateSuccess(), state.openedVariable.success, 'success')
+  useNotificationWithEffect(actions.resetVariableStateError, state.variables.error, getTypeError(state.variables.error))
+  useNotificationWithEffect(actions.resetVariableStateSuccess, state.variables.success, 'success')
+  useNotificationWithEffect(actions.resetOpenedVariableSuccess, state.openedVariable.success, 'success')
 
   return {
     ...state,

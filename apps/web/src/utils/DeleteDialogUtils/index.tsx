@@ -39,8 +39,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     applications,
     openedApplication,
     deleteApplication,
-    resetOpenedApplication,
-    fetchApplications
   } = useApplications()
   const {
     environments,
@@ -51,26 +49,21 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     cronJobs,
     openedCronJob,
     deleteCronJobs,
-    resetCronJobData,
-    fetchCronJobsByProjectId
   } = useCronJobs()
   const {
     deleteSSHKeys,
     sshKeys,
     openedSSHKey,
-    resetSSHKeysData,
   } = useSSHKeys()
   const {
     daemons,
     openedDaemon,
     deleteDaemon,
-    resetDaemonsData,
   } = useDaemons()
   const {
     deleteNetworkRule,
     network,
     openedNetworkRule,
-    resetNetworkData,
   } = useNetwork()
   const {
     fetchProviders,
@@ -83,7 +76,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedService,
     services,
     deleteServiceById,
-    resetServicesData,
   } = useServices()
   const {
     deleteSSL,
@@ -93,41 +85,40 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const {
     variables,
     openedVariable,
-    resetOpenedVariableData,
     deleteVariable,
   } = useVariables()
 
   const handleDelete = () => {
     switch (deleteDialog.module) {
       case 'environments':
-        deleteEnvironmentById(moduleData?.id)
+        deleteEnvironmentById(moduleData.id)
         break
       case 'cronjobs':
-        deleteCronJobs(moduleData?.id)
+        deleteCronJobs(moduleData.id)
         break
       case 'sshkeys':
-        deleteSSHKeys(moduleData?.id)
+        deleteSSHKeys(moduleData.id)
         break
       case 'daemons':
-        deleteDaemon(moduleData?.id)
+        deleteDaemon(moduleData.id)
         break
       case 'network':
-        deleteNetworkRule(moduleData?.id)
+        deleteNetworkRule(moduleData.id)
         break
       case 'source-providers':
-        deleteProviderById(moduleData?.id)
+        deleteProviderById(moduleData.id)
         break
       case 'applications':
-        deleteApplication(moduleData?.id)
+        deleteApplication(moduleData.id)
         break
       case 'services':
-        deleteServiceById(moduleData?.id)
+        deleteServiceById(moduleData.id)
         break
       case 'ssl_certificates':
-        deleteSSL(moduleData?.ssl_certificates?.[0].id)
+        deleteSSL(moduleData.ssl_certificates?.[0].id)
         break
       case 'variables':
-        deleteVariable(moduleData?.id)
+        deleteVariable(moduleData.id)
         break
     }
 
@@ -156,7 +147,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         setModuleData(openedNetworkRule.data)
         break
       case 'source-providers':
-        openedProvider?.data && setModuleData({ name: openedProvider.data.provider, ...openedProvider.data })
+        if (openedProvider.data) {
+          setModuleData({
+            name: openedProvider.data.provider,
+            ...openedProvider.data
+          })
+        }
         break
       case 'applications':
         setModuleData(openedApplication.data)
@@ -165,7 +161,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         setModuleData(openedService.data)
         break
       case 'variables':
-        setModuleData({ name: openedVariable.data?.key, ...openedVariable.data })
+        if (openedVariable.data) {
+          setModuleData({
+            name: openedVariable.data.key,
+            ...openedVariable.data
+          })
+        }
         break
     }
   }, [
@@ -189,26 +190,21 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'cronjobs':
         if (cronJobs.success) {
-          resetCronJobData()
-          fetchCronJobsByProjectId()
-          navigate(`/actions/${cronJobs.actionId}/`)
+          cronJobs.actionId && navigate(`/actions/${cronJobs.actionId}/`)
         }
         break
       case 'sshkeys':
         if (sshKeys.success) {
-          resetSSHKeysData()
           sshKeys.actionId && navigate(`/actions/${sshKeys.actionId}/`)
         }
         break
       case 'daemons':
         if (daemons.success) {
-          resetDaemonsData()
           daemons.actionId && navigate(`/actions/${daemons.actionId}/`)
         }
         break
       case 'network':
         if (network.success) {
-          resetNetworkData()
           network.actionId && navigate(`/actions/${network.actionId}/`)
         }
         break
@@ -221,27 +217,23 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'applications':
         if (applications.success) {
-          resetOpenedApplication()
-          fetchApplications()
-          navigate(`/projects/${openedProject.data?.id}/applications/`)
+          applications.actionId && navigate(`/actions/${applications.actionId}/`)
         }
         break
       case 'services':
         if (services.success) {
-          resetServicesData()
           services.actionId && navigate(`/actions/${services.actionId}/`)
         }
         break
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/ssl/`)
+          navigate(`/projects/${openedProject.data.id}/applications/${openedApplication.data.id}/ssl/`)
         }
         break
       case 'variables':
-        if (variables.success) {
-          resetOpenedVariableData()
-          navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
+        if (variables.success && openedEnvironment.data) {
+          navigate(`/projects/${openedProject.data.id}/environments/${openedEnvironment.data.id}/applications/${openedApplication.data.id}/variables/`)
         }
         break
     }

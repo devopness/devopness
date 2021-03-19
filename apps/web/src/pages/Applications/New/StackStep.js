@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import PropTypes from 'prop-types'
 import { Controller, useFormContext } from 'react-hook-form'
+import PropTypes from 'prop-types'
 
 import { useStaticData } from 'app/redux/static-data'
 
@@ -8,7 +8,7 @@ import {
   Text,
   Label,
   Select,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 
 const StackStep = ({ headerTitle, headerSubTitle }) => {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState([])
@@ -21,7 +21,7 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
   } = useStaticData()
 
   const {
-    errors,
+    formState,
     control,
     watch,
     setValue
@@ -149,30 +149,39 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
       `}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={languagesAndFrameworks}
+        error={formState.errors?.programming_language}
+        {...controllerProps}
+      />)}
       key='programming_language'
       name='programming_language'
-      options={languagesAndFrameworks}
-      defaultValue={null}
-      error={errors?.programming_language}
       rules={{ required: true }}
-      control={control}
+      defaultValue={null}
     />
 
     <Label
       key='engine_version_label'
       value='Engine Version'
       help
-      helpValue={`The engine version is the specific version of your stack which support your application.`}
+      helpValue={`
+        The engine version is the specific version of your stack which
+        support your application.
+      `}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={programmingLanguageSelected?.engine_versions || []}
+        error={formState.errors?.engine_version}
+        {...controllerProps}
+      />)}
       key='engine_version'
       name='engine_version'
-      control={control}
-      options={programmingLanguageSelected?.engine_versions || []}
       defaultValue={null}
-      error={errors?.engine_version}
       rules={{ required: true }}
     />
 
@@ -181,18 +190,21 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
       value='Install for this environment dependencies of:'
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[
+          { label: 'Production', value: 1, install_dependencies_dev: false, install_dependencies_prod: true },
+          { label: 'Dev', value: 2, install_dependencies_dev: true, install_dependencies_prod: false },
+          { label: 'Both', value: 3, install_dependencies_dev: true, install_dependencies_prod: true },
+          { label: 'None', value: 4, install_dependencies_dev: false, install_dependencies_prod: false },
+        ]}
+        error={formState.errors?.install_dependencies}
+        {...controllerProps}
+      />)}
       key='install_dependencies'
       name='install_dependencies'
-      control={control}
-      options={[
-        { label: 'Production', value: 1, install_dependencies_dev: false, install_dependencies_prod: true },
-        { label: 'Dev', value: 2, install_dependencies_dev: true, install_dependencies_prod: false },
-        { label: 'Both', value: 3, install_dependencies_dev: true, install_dependencies_prod: true },
-        { label: 'None', value: 4, install_dependencies_dev: false, install_dependencies_prod: false },
-      ]}
       defaultValue={null}
-      error={errors?.install_dependencies}
       rules={{ required: true }}
     />
   </>)

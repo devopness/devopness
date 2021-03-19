@@ -1,19 +1,26 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useApplications } from '../../../app/redux/applications'
-import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
+import { useApplications } from 'src/app/redux/applications'
+import ViewDetails, { Details, DetailsItemTypes } from 'src/components/ViewDetails'
 
 const ApplicationDetails = () => {
-  const [ApplicationDetail, setApplicationDetail] = useState<Details[]>([])
+  const [applicationDetail, setApplicationDetail] = useState<Details[]>([])
 
   const { openedApplication } = useApplications()
 
-  const hasSslCertificate: boolean = openedApplication.data?.ssl_certificates?.length !== 0
+  const hasSslCertificate: boolean = (openedApplication.data.ssl_certificates.length > 0)
 
-  const formatDetailsToComponent = (application: SdkModels.Application) => {
-    const { source_provider, environments } = application
-    const [environmentData] = environments
+  const formatDetailsToComponent = useCallback((application: SdkModels.Application) => {
+    const [environmentData] = application.environments
+
+    let providerHumanReadable: SdkModels.SourceProviderDisplayableName | undefined
+    let providerUserNickname: string | undefined
+
+    if (application.source_provider) {
+      providerHumanReadable = application.source_provider.provider_human_readable
+      providerUserNickname = application.source_provider.provider_user_nickname
+    }
 
     const detailsToComponent: Details[] = [
       {
@@ -27,8 +34,8 @@ const ApplicationDetails = () => {
       {
         category: 'Repository',
         items: [
-          { label: 'Source provider', value: (source_provider && source_provider.provider_human_readable), type: DetailsItemTypes.Text },
-          { label: 'Source provider user', value: (source_provider && source_provider.provider_user_nickname), type: DetailsItemTypes.Text },
+          { label: 'Source provider', value: providerHumanReadable, type: DetailsItemTypes.Text },
+          { label: 'Source provider user', value: providerUserNickname, type: DetailsItemTypes.Text },
           { label: 'Repository', value: application.repository, type: DetailsItemTypes.Text },
         ]
       },
@@ -76,16 +83,13 @@ const ApplicationDetails = () => {
     ]
 
     setApplicationDetail(detailsToComponent)
-  }
+  }, [setApplicationDetail])
 
   useEffect(() => {
-    if (openedApplication.data) {
-      const application: SdkModels.Application = openedApplication.data
-      application?.id && formatDetailsToComponent(application)
-    }
-  }, [openedApplication.data])
+    formatDetailsToComponent(openedApplication.data)
+  }, [])
 
-  return (<ViewDetails data={ApplicationDetail} hasSslCertificate={hasSslCertificate} />)
+  return (<ViewDetails data={applicationDetail} hasSslCertificate={hasSslCertificate} />)
 }
 
 export default ApplicationDetails

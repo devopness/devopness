@@ -15,29 +15,39 @@ export {
 
 // Setup redux hook
 export const useApplications = () => {
-  const state = useSelector(state => state.applications) // select duck from store
-  const { applications } = state
-
-  const href = window.location.href
-  const matchProjectId = href.match('/projects/[0-9]+')
-  const splitedMatch = matchProjectId ? matchProjectId[0].split('/') : []
-  const projectId = splitedMatch[splitedMatch.length - 1]
+  const state = useSelector(state => state.applications)
 
   const dispatch = useDispatch()
-  const actions = { // set actions with dispatch
-    addApplication: application => dispatch(actionCreators.addApplication({ application, projectId })),
-    updateApplication: application => dispatch(actionCreators.updateApplication(application)),
-    fetchApplications: () => dispatch(actionCreators.fetchApplications({ projectId: projectId })),
-    resetApplications: () => dispatch(actionCreators.resetApplications()),
-    resetApplicationsError: data => dispatch(actionCreators.resetApplicationsError({ data })),
-    resetApplicationsSuccess: data => dispatch(actionCreators.resetApplicationsSuccess({ data })),
-    fetchApplication: applicationId => dispatch(actionCreators.fetchApplication(applicationId)),
-    deleteApplication: appId => dispatch(actionCreators.deleteApplication(appId)),
-    resetOpenedApplication: () => dispatch(actionCreators.resetOpenedApplication()),
+  const actions = {
+    fetchApplications: (projectId) => dispatch(actionCreators.fetchApplications({
+      params: { projectId }
+    })),
+    fetchApplicationById: (applicationId) => dispatch(actionCreators.fetchApplicationById({
+      params: { applicationId }
+    })),
+    fetchListEnvironmentApplications: (environmentId) => dispatch(actionCreators.fetchListEnvironmentApplications({
+      params: { environmentId }
+    })),
     fetchApplicationFrameworks: () => dispatch(actionCreators.fetchApplicationFrameworks()),
+    addApplication: (projectId, application) => dispatch(actionCreators.addApplication({
+      params: { application, projectId }
+    })),
+    updateApplication: (application) => dispatch(actionCreators.updateApplication({
+      params: { application }
+    })),
+    deleteApplication: (applicationId) => dispatch(actionCreators.deleteApplication({
+      params: { applicationId }
+    })),
+    resetApplicationsData: () => dispatch(actionCreators.resetApplicationsData()),
+    resetApplicationsError: () => dispatch(actionCreators.resetApplicationsError()),
+    resetApplicationsSuccess: () => dispatch(actionCreators.resetApplicationsSuccess()),
+    resetOpenedApplication: () => dispatch(actionCreators.resetOpenedApplicationData()),
+    resetOpenedApplicationError: () => dispatch(actionCreators.resetOpenedApplicationError()),
+    resetOpenedApplicationSuccess: () => dispatch(actionCreators.resetOpenedApplicationSuccess()),
   }
 
-  useNotificationWithEffect(() => actions.resetApplicationsSuccess(), applications.success, 'success')
+  useNotificationWithEffect(actions.resetApplicationsSuccess, state.applications.success, 'success')
+  useNotificationWithEffect(actions.resetApplicationsSuccess, state.openedApplication.success, 'success')
 
   return {
     ...state,

@@ -3,21 +3,18 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useProjects } from '../../../app/redux/projects'
-import { useApplications } from '../../../app/redux/applications'
+import { useApplications } from 'src/app/redux/applications'
+import { useEnvironments } from 'src/redux/environments'
 
-import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
-import EnvironmentStepUtils from '../../../utils/EnvironmentStepUtils'
-import { getImageAssetURLFor } from '../../../helpers/assets'
-
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditApplicationFormProps {
   root_directory: string;
@@ -71,102 +68,83 @@ interface EditApplicationFormProps {
   listening_address?: string;
 }
 
-const EditApplication = () => {
-  const [submitting, setSubmitting] = useState(false)
+interface EditApplicationProps {
+  projectId: string;
+  environmentId: string;
+  applicationId: string;
+}
 
+const EditApplication = ({ projectId, environmentId, applicationId }: EditApplicationProps) => {
+  const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
   const useFormMethods = useForm<EditApplicationFormProps>({ mode: 'onBlur' })
 
-  const { openedProject } = useProjects()
-  const {
-    applications,
-    openedApplication,
-    updateApplication,
-    resetApplicationsError,
-  } = useApplications()
-
-  const { error, success } = applications
+  const { openedEnvironment } = useEnvironments()
+  const { openedApplication, updateApplication } = useApplications()
 
   const onSubmit = (formData: EditApplicationFormProps) => {
-    const openedApplicationData: SdkModels.Application | null = openedApplication.data
-
-    if (openedApplicationData !== null) {
-      const updateApplicationData: SdkModels.ApplicationUpdate = {
-        id: openedApplicationData.id,
-        project_id: openedApplicationData.project_id,
-        name: '',
-        source_provider_id: formData.source_provider?.value?.id,
-        type: formData.application_type?.value,
-        repository: formData.repository?.value,
-        default_branch: 'master',
-        push_to_deploy: false,
-        programming_language: formData.programming_language?.value?.language,
-        framework: formData.programming_language?.value?.framework,
-        engine_version: formData.engine_version?.value,
-        root_directory: formData.root_directory,
-        public_directory: formData.public_directory,
-        entrypoint: formData.entrypoint,
-        listening_address: formData.listening_address,
-        deployments_keep: 1,
-        install_dependencies_dev: formData.install_dependencies?.install_dependencies_dev,
-        install_dependencies_prod: formData.install_dependencies?.install_dependencies_prod,
-        requires_daemon: formData.run_type.value,
-        environments: [
-          {
-            id: formData.environment.value,
-            name: formData.environment.label,
-            servers: formData.environment.servers
-          }
-        ]
-      }
-
-      if (formData.application_type.value === SdkModels.ApplicationType.Web) {
-        if (formData.domain_name) {
-          updateApplicationData.domain_name = formData.domain_name
-          updateApplicationData.name = formData.domain_name
+    const updateApplicationData: SdkModels.ApplicationUpdate = {
+      id: Number(applicationId),
+      project_id: Number(projectId),
+      name: '',
+      source_provider_id: formData.source_provider?.value?.id,
+      type: formData.application_type?.value,
+      repository: formData.repository?.value,
+      default_branch: 'master',
+      push_to_deploy: false,
+      programming_language: formData.programming_language?.value?.language,
+      framework: formData.programming_language?.value?.framework,
+      engine_version: formData.engine_version?.value,
+      root_directory: formData.root_directory,
+      public_directory: formData.public_directory,
+      entrypoint: formData.entrypoint,
+      listening_address: formData.listening_address,
+      deployments_keep: 1,
+      install_dependencies_dev: formData.install_dependencies?.install_dependencies_dev,
+      install_dependencies_prod: formData.install_dependencies?.install_dependencies_prod,
+      requires_daemon: formData.run_type.value,
+      environments: [
+        {
+          id: formData.environment.value,
+          name: formData.environment.label,
+          servers: formData.environment.servers
         }
-      } else {
-        updateApplicationData.name = formData.name
-      }
-
-      updateApplication(updateApplicationData)
-      setSubmitting(true)
+      ]
     }
+
+    if (formData.application_type.value === SdkModels.ApplicationType.Web) {
+      if (formData.domain_name) {
+        updateApplicationData.domain_name = formData.domain_name
+        updateApplicationData.name = formData.domain_name
+      }
+    } else {
+      updateApplicationData.name = formData.name
+    }
+
+    updateApplication(updateApplicationData)
   }
 
   const onCancel = () => {
-    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data.id}/`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
   }
 
-  const handleSetDefaultValues = () => {
-    const applicationData: SdkModels.Application = openedApplication.data
+  const handleSelectedServers = (applicationData: SdkModels.Application) => {
+    const applicationServers = applicationData.servers
 
-    if (applicationData?.environments?.length) {
-      const environment = applicationData.environments[0]
-      const environmentStep = {
-        label: environment.name,
-        value: environment.id,
-        servers: applicationData.servers?.map((server: SdkModels.Server) => (server.id)),
-      }
-
-      useFormMethods.setValue('environment', environmentStep)
+    if (Array.isArray(applicationServers) && applicationServers.length > 0) {
+      const listIndexServers = applicationServers.map((server: SdkModels.Server) => (server.id))
+      setListSelectedServers(listIndexServers)
     }
   }
 
   useEffect(() => {
-    if (openedApplication.data) {
-      handleSetDefaultValues()
+    if (openedApplication.success) {
+      navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
     }
-  }, [openedApplication.data])
+  }, [openedApplication.success])
 
   useEffect(() => {
-    setSubmitting(false)
-    if (success && openedApplication.data?.id) {
-      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data.id}/`)
-    }
-    return function clearErrors() {
-      (error !== null) && resetApplicationsError()
-    }
-  }, [error, success])
+    handleSelectedServers(openedApplication.data)
+  }, [])
 
   const steppers: StepperDataProps<EditApplicationFormProps>[] = [
     {
@@ -176,16 +154,16 @@ const EditApplication = () => {
         'source_provider',
         'repository',
         'application_type',
+        'domain_name',
+        'name'
       ]
     },
     {
-      label: 'Environment',
-      component: <EnvironmentStepUtils
-        headerTitle='In which environment will this application be available?'
-        headerSubTitle='Select at least one server for the chosen environment'
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={submitting}
-        disableSelect
+      label: 'Servers',
+      component: <EnvironmentServerStepUtils
+        moduleName='Applications'
+        openedEnvironment={openedEnvironment.data}
+        listSelectedServers={listSelectedServers}
       />,
       validateFields: ['environment']
     },
@@ -216,20 +194,11 @@ const EditApplication = () => {
   ]
 
   const externalStepValidation = (stepNumber: number) => {
-    const { environment, domain_name, name } = useFormMethods.getValues()
+    const formValues = useFormMethods.getValues()
 
     switch (stepNumber) {
-      case 0:
-        if (domain_name === null) {
-          useFormMethods.trigger('domain_name')
-          return false
-        } else if (name === null) {
-          useFormMethods.trigger('name')
-          return false
-        }
-        return true
       case 1:
-        if (environment !== null && environment.servers.length === 0) {
+        if (formValues.environment !== null && formValues.environment.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
             message: 'A environment must have at least one server checked.'
@@ -254,9 +223,9 @@ const EditApplication = () => {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={submitting}
-          error={error}
-          success={success}
+          submitting={openedApplication.loading}
+          error={openedApplication.error}
+          success={openedApplication.success}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>

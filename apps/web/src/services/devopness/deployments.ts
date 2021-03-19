@@ -2,24 +2,33 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  fetchDeploymentsByProjectId: (projectId: number, ...others: Function[]) => handleApiResponse(
+  fetchDeploymentsByProjectId: (projectId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.projects.deployments.listProjectDeployments(projectId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchDeploymentsByApplicationId: (applicationId: number, ...others: Function[]) => handleApiResponse(
+  fetchDeploymentsByApplicationId: (applicationId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.applications.listApplicationDeployments(applicationId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchDeployment: (deploymentId: number, ...others: Function[]) => handleApiResponse(
+  fetchDeployment: (deploymentId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.deployments.getDeployment(deploymentId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
   addApplicationDeployment: (
     applicationId: number,
     applicationDeploymentCreate: SdkModels.DeploymentCreate,
-    ...others: Function[]
+    callbackSuccess: Function,
+    callbackError: Function
   ) => handleApiResponse(
     () => devopnessApi.applications.deployApplication(applicationId, applicationDeploymentCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   )
 }

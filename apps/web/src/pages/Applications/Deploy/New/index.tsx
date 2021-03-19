@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
-import { useApplications } from '../../../../app/redux/applications'
-import { useDeployments } from '../../../../app/redux/deployments'
+import { useApplications } from 'src/app/redux/applications'
+import { useDeployments } from 'src/app/redux/deployments'
 
-import { Container, Steppers } from '../../../../components/Forms'
+import { Container, Steppers } from 'src/components/Forms'
 
 import BranchStep from './BranchStep'
 import Deploytep from './DeployStep'
@@ -19,40 +19,39 @@ export interface DeployFormProps {
   };
 }
 
-const DeployForm = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface DeployProps {
+  projectId: string;
+  environmentId: string;
+  applicationId: string;
+}
 
+const DeployForm = ({ projectId, environmentId, applicationId }: DeployProps) => {
   const useFormMethods = useForm<DeployFormProps>({ mode: 'onBlur' })
 
-  const {
-    openedApplication,
-  } = useApplications()
+  const { openedApplication } = useApplications()
   const {
     addApplicationDeployment,
     applicationDeployments,
-    resetApplicationDeploymentsError,
+    resetApplicationDeployments
   } = useDeployments()
 
-  const { error, success } = applicationDeployments
-
   const onSubmit = (formData: DeployFormProps): void => {
-    if (formData.branch?.value?.name) {
+    const { name, commit } = formData.branch.value
+
+    if (name && commit) {
       const createData: SdkModels.DeploymentCreate = {
         type: SdkModels.DeploymentType.Deploy,
-        branch: formData.branch.value.name,
-        hash: formData.branch?.value.commit?.hash
+        branch: name,
+        hash: commit.hash
       }
 
-      addApplicationDeployment(createData)
+      addApplicationDeployment(applicationId, createData)
     }
-    setSubmitting(true)
   }
 
-  const onCancel = useCallback(() => {
-    if (openedApplication.data?.project_id) {
-      navigate(`/projects/${openedApplication.data?.project_id}/applications/`)
-    }
-  }, [openedApplication.data])
+  const onCancel = () => {
+    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
+  }
 
   const steppers = [
     {
@@ -74,18 +73,14 @@ const DeployForm = () => {
   ]
 
   useEffect(() => {
-    setSubmitting(false)
-    if (success && openedApplication.data && applicationDeployments.data) {
-      const projectId = openedApplication.data?.project_id
-      const applicationId = openedApplication.data?.id
-      const deployId = applicationDeployments.data?.id
+    if (applicationDeployments.success) {
+      applicationDeployments.actionId && navigate(`/actions/${applicationDeployments.actionId}/`)
+    }
 
-      navigate(`/projects/${projectId}/applications/${applicationId}/deployments/${deployId}/`)
+    return function clearApplicationDeploymentData() {
+      resetApplicationDeployments()
     }
-    return function clearErrors() {
-      (error !== null) && resetApplicationDeploymentsError()
-    }
-  }, [error, success])
+  }, [applicationDeployments.success])
 
   return (
     <Container noTopMargin>
@@ -95,9 +90,9 @@ const DeployForm = () => {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={submitting}
-          error={error}
-          success={success}
+          submitting={applicationDeployments.loading}
+          error={applicationDeployments.error}
+          success={applicationDeployments.success}
         />
       </FormProvider>
     </Container>

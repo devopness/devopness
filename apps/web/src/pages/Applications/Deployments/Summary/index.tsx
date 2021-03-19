@@ -4,16 +4,16 @@ import { Column, Cell } from 'react-table'
 import moment from 'moment'
 import { SdkModels } from '@devopness/sdk-js'
 
-import Button from '../../../../components/Button'
-import Table from '../../../../components/Table'
-import Tooltip from '../../../../components/Tooltip'
-import TimerCounter from '../../../../components/TimerCounter'
+import Button from 'src/components/Button'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
+import TimerCounter from 'src/components/TimerCounter'
 
-import { useDeployments } from '../../../../app/redux/deployments'
+import { useDeployments } from 'src/app/redux/deployments'
 
-import iconLoader from '../../../../helpers/iconLoader'
-import { getColor } from '../../../../helpers/theme'
-import { getImageAssetURLFor } from '../../../../helpers/assets'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import {
   ActionsContainer,
@@ -140,26 +140,34 @@ const Deployments = () => {
       accessor: 'commit',
       Header: 'Branch',
       Cell: (data: Cell<DeploymentData>) => {
-        const values = data.row.original
-        if (!(values.commit?.branch && values.commit?.hash)) {
-          return '—'
-        }
+        const { commit }: DeploymentData = data.row.original
 
-        return (<Tooltip key={data.row.id} title={<>{values?.commit.message}</>}>
-          <Link href={values?.commit?.url} target='_blank'>
-            <WrapperCommit>
-              <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
-              <BranchAndHash>({values?.commit.hash})</BranchAndHash>
-            </WrapperCommit>
-          </Link>
-        </Tooltip>)
+        if ((commit.message && commit.branch && commit.hash)) {
+          return (<Tooltip key={data.row.id} title={<>{commit.message}</>}>
+            <Link href={commit.url} target='_blank'>
+              <WrapperCommit>
+                <BranchAndHash withEllipsis>{commit.branch}</BranchAndHash>
+                <BranchAndHash>({commit.hash})</BranchAndHash>
+              </WrapperCommit>
+            </Link>
+          </Tooltip>)
+        }
+        return '—'
       }
     },
     {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<DeploymentData>) => (<ActionsContainer key={data.row.id}>
-        <Button type='button' typeSize={'medium'} onClick={() => navigate(`${data.row.original?.id}/`)}>
+        <Button
+          type='button'
+          typeSize='medium'
+          onClick={() => {
+            if (data.row.original.last_action) {
+              navigate(`/actions/${data.row.original.last_action.id}/`)
+            }
+          }}
+        >
           LOGS
         </Button>
       </ActionsContainer>)

@@ -3,66 +3,49 @@ import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 import { Column, Cell } from 'react-table'
 
-import { usePipelines } from '../../../../redux/pipelines'
-import { useStaticData } from '../../../../app/redux/static-data'
+import { usePipelines } from 'src/redux/pipelines'
+import { useStaticData } from 'src/app/redux/static-data'
 
-import Table from '../../../../components/Table'
-import Tooltip from '../../../../components/Tooltip'
-import DeleteDialog from '../../../../app/components/core/DeleteDialog'
-import Button, { ButtonType } from '../../../../components/Button'
-import CopyToClipboard from '../../../../components/CopyToClipboard'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
+import DeleteDialog from 'src/app/components/core/DeleteDialog'
+import Button, { ButtonType } from 'src/components/Button'
+import CopyToClipboard from 'src/components/CopyToClipboard'
 
-import { getColor } from '../../../../helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 import { ActionsContainer } from './styled'
-import { getImageAssetURLFor } from '../../../../helpers/assets'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface PipelineData {
-  id?: number;
-  name?: string;
-  trigger_event?: string;
+  id: number;
+  name: string;
+  trigger_event: string;
   trigger_type?: string;
+  source_code: string;
   default?: boolean;
-  source_code?: string;
   created_at?: string;
   updated_at?: string;
   actions?: any;
 }
 
-const Pipelines = (): JSX.Element => {
+interface PipelineDeleteData {
+  id: number;
+  name: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+const PipelinesSummary = () => {
   const [tableData, setTableData] = useState<PipelineData[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
-  const [deleteItemData, setDeleteItemData] = useState<PipelineData | null>()
+  const [deleteItemData, setDeleteItemData] = useState<PipelineDeleteData | null>(null)
+  const [staticSteps, setStaticSteps] = useState<PipelineData[]>([])
 
-  const {
-    pipelines,
-    fetchApplicationPipelines,
-    deleteScript,
-    resetApplicationPipelinesData
-  } = usePipelines()
-
-  const {
-    staticData,
-    fetchApplicationOptions
-  } = useStaticData()
-
-  const { applications: { deployment_steps } } = staticData
-  const staticSteps: PipelineData[] | null = deployment_steps?.map((
-    staticStep: SdkModels.DeploymentDefaultStep,
-    index: number
-  ) => {
-    return {
-      id: index,
-      name: staticStep?.human_readable,
-      trigger_event: staticStep?.value,
-      default: true,
-      source_code: '—',
-      created_at: '',
-      updated_at: ''
-    }
-  }) || null
+  const { pipelines, deletePipeline } = usePipelines()
+  const { staticData, fetchApplicationOptions } = useStaticData()
 
   const handleDeleteDialog = (pipelineData: PipelineData): void => {
     const deleteItem = {
@@ -77,8 +60,8 @@ const Pipelines = (): JSX.Element => {
   }
 
   const handleDeleteStepPipeline = (): void => {
-    if (deleteItemData?.id) {
-      deleteScript(deleteItemData.id)
+    if (deleteItemData && deleteItemData.id) {
+      deletePipeline(deleteItemData.id)
       setDeleteDialogIsOpen(false)
       setDeleteItemData(null)
     }
@@ -90,34 +73,93 @@ const Pipelines = (): JSX.Element => {
     </Tooltip>
   )
 
+  useEffect(() => {
+    if (pipelines.data && (staticSteps.length > 0)) {
+      const pipelinesData: PipelineData[] = pipelines.data
+
+      const steps = staticSteps.map((staticStep: PipelineData) => {
+        const group = pipelinesData
+          .filter(({ trigger_event }) => {
+            return (trigger_event === staticStep.trigger_event)
+          })
+
+        const filterByType = (type: string) => {
+          return group.filter(({ trigger_type }) => (trigger_type === type))
+        }
+
+        return [
+          ...filterByType('before'),
+          staticStep,
+          ...filterByType('after')
+        ]
+      }).reduce((acc, curr) => ([...acc, ...curr]))
+
+      setTableData(steps)
+    }
+  }, [pipelines.data, staticSteps])
+
+  useEffect(() => {
+    if (staticData.applications.deployment_steps) {
+      const staticSteps = staticData.applications.deployment_steps.map((
+        staticStep: SdkModels.DeploymentDefaultStep,
+        index: number
+      ) => ({
+        id: index,
+        name: staticStep.human_readable,
+        trigger_event: staticStep.value,
+        default: true,
+        source_code: '—',
+        created_at: '',
+        updated_at: ''
+      }))
+
+      setStaticSteps(staticSteps)
+    }
+  }, [staticData.applications.deployment_steps])
+
+  useEffect(() => {
+    fetchApplicationOptions()
+  }, [])
+
   const columns: Column<PipelineData>[] = [
     {
       accessor: 'name',
       Header: 'Steps',
-      Cell: (data: Cell<PipelineData>) => (data.value || '—')
+      Cell: (data: Cell<PipelineData>) => (data.row.original.name || '—')
     },
     {
       accessor: 'source_code',
       Header: 'Command',
       Cell: (data: Cell<PipelineData>) => {
-        if (data.row.original?.default) {
+        if (data.row.original.default) {
           return handleAddTooltipCell(data.value)
+        } else if (data.row.original.source_code) {
+          return (
+            <CopyToClipboard index={`command${data.row.index}`}>
+              {handleAddTooltipCell(data.row.original.source_code)}
+            </CopyToClipboard>
+          )
         }
-        return (<CopyToClipboard index={`command${data.row.index}`}>
-          {handleAddTooltipCell(data.value)}
-        </CopyToClipboard>)
+        return '—'
       }
     },
     {
       accessor: 'updated_at',
       Header: 'Updated At',
-      Cell: (data: Cell<PipelineData>) => handleAddTooltipCell(moment(data.value).format('DD MMM YYYY, HH:mm a'))
+      Cell: (data: Cell<PipelineData>) => {
+        const { updated_at } = data.row.original
+        if (!updated_at) {
+          return '—'
+        }
+        const formatedValue = moment(updated_at).format('DD MMM YYYY, HH:mm a')
+        return handleAddTooltipCell(formatedValue)
+      }
     },
     {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<PipelineData>) => {
-        if (data.row.original?.default) {
+        if (data.row.original.default) {
           return <ActionsContainer key={data.row.id} />
         }
 
@@ -139,37 +181,6 @@ const Pipelines = (): JSX.Element => {
     },
   ]
 
-  useEffect(() => {
-    if (pipelines.data && staticData) {
-      const pipelinesData: PipelineData[] = pipelines.data
-      const steps = staticSteps?.map((staticStep: PipelineData) => {
-        const group = pipelinesData
-          .filter(({ trigger_event }) => {
-            return (trigger_event === staticStep?.trigger_event)
-          })
-
-        const filterByType = (type: string) => group
-          .filter(({ trigger_type }) => (trigger_type === type))
-
-        return [
-          ...filterByType('before'),
-          staticStep,
-          ...filterByType('after')
-        ]
-      }).reduce((acc, curr) => ([...acc, ...curr]))
-
-      steps && setTableData(steps)
-    }
-  }, [pipelines.data, staticData])
-
-  useEffect(() => {
-    fetchApplicationPipelines()
-    fetchApplicationOptions()
-    return () => {
-      resetApplicationPipelinesData()
-    }
-  }, [])
-
   return (
     <Fragment>
       <DeleteDialog
@@ -177,7 +188,7 @@ const Pipelines = (): JSX.Element => {
         handleClose={() => setDeleteDialogIsOpen(false)}
         isOpen={deleteDialogIsOpen}
         onDelete={handleDeleteStepPipeline}
-        item={deleteItemData || []}
+        item={deleteItemData}
       />
       <Table<PipelineData>
         columns={columns}
@@ -191,4 +202,4 @@ const Pipelines = (): JSX.Element => {
   )
 }
 
-export default Pipelines
+export default PipelinesSummary

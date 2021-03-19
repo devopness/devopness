@@ -2,18 +2,17 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 import { Cell, Column } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
 
-import { useApplications } from '../../../app/redux/applications'
-import { useRepositories } from '../../../app/redux/repositories'
-import { useSourceProviders } from '../../../redux/source-providers'
+import { useApplications } from 'src/app/redux/applications'
 
-import CellWrapper from '../../../components/Table/CellWrapper'
-import ListTable from '../../../components/Table'
-import Tooltip from '../../../components/Tooltip'
-import Button, { ButtonType } from '../../../components/Button'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import ListTable from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
+import Button, { ButtonType } from 'src/components/Button'
 
-import { getColor } from '../../../helpers/theme'
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import {
   ActionsContainer,
@@ -34,47 +33,68 @@ interface ApplicationTableData {
   source_provider?: SdkModels.SourceProvider | null;
   hasSslCertificates: boolean;
   type: SdkModels.ApplicationType;
-  commit: SdkModels.Commit;
+  last_deployments?: {
+    live: SdkModels.Deployment;
+  };
   actions?: any;
 }
 
-interface Application extends SdkModels.Application {
+interface ApplicationData extends SdkModels.Application {
   last_deployments?: {
     live: SdkModels.Deployment
   }
 }
 
-const ApplicationSummary = () => {
-  const [loadData, setLoadData] = useState<boolean>(true)
-  const [tableData, setTableData] = useState<ApplicationTableData[]>([])
+interface ApplicationProps {
+  projectId: number;
+  environmentId: number;
+}
 
-  const { resetOpenedRepository } = useRepositories()
-  const { openedProvider } = useSourceProviders()
-  const { applications, fetchApplications } = useApplications()
+const formatDate = (dateToFormat: string) => {
+  return moment.utc(dateToFormat).local().format('MMMM DD, YYYY, HH:mm:ss')
+}
 
-  const handleSortApplicationList = (unorderedApplicationList: Application[], order?: 'asc' | 'desc') => {
-    const sortApplicationListAscending = unorderedApplicationList
-      .sort((a, b) => {
-        if (a.created_at && b.created_at) {
-          return new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
-        }
-        return 0
-      })
-
-    return (order === 'desc')
-      ? sortApplicationListAscending.reverse()
-      : sortApplicationListAscending
+const formatUrl = (value: string, hasSslCertificate: boolean) => {
+  if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
+    const protocol: string = hasSslCertificate ? 'https' : 'http'
+    return `${protocol}://${value}`
   }
 
-  const handleTableData = useCallback(() => {
-    const applicationList: Application[] = applications.data
+  return value
+}
 
-    const orderedApplicationList: Application[] = handleSortApplicationList(applicationList, 'asc')
+const handleSortApplicationList = (unorderedApplicationList: ApplicationData[], order?: 'asc' | 'desc') => {
+  const sortApplicationListAscending = unorderedApplicationList
+    .sort((a, b) => {
+      if (a.created_at && b.created_at) {
+        return new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+      }
+      return 0
+    })
 
-    const tableListData: ApplicationTableData[] = orderedApplicationList.map((application: Application) => {
-      const branch: string | undefined = application.last_deployments?.live?.commit?.branch
-      const hash: string | undefined = application.last_deployments?.live?.commit?.hash
-      const sslCertificates: number = application.ssl_certificates?.length || 0
+  return (order === 'desc')
+    ? sortApplicationListAscending.reverse()
+    : sortApplicationListAscending
+}
+
+const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
+  const [tableData, setTableData] = useState<ApplicationTableData[]>([])
+
+  const { applications } = useApplications()
+
+  const basePath = `/projects/${projectId}/environments/${environmentId}`
+
+  const handleTableData = useCallback((applicationList: ApplicationData[]) => {
+    const orderedApplicationList: ApplicationData[] = handleSortApplicationList(applicationList, 'asc')
+
+    const applicationTableData: ApplicationTableData[] = orderedApplicationList.map((application: ApplicationData) => {
+      const { last_deployments, ssl_certificates } = application
+
+      let hasSslCertificates: boolean = false
+
+      if (Array.isArray(ssl_certificates)) {
+        hasSslCertificates = (ssl_certificates.length > 0)
+      }
 
       return {
         id: application.id,
@@ -84,27 +104,20 @@ const ApplicationSummary = () => {
         stack: `${application.programming_language}/${application.framework}`,
         repository: application.repository,
         source_provider: application.source_provider,
-        hasSslCertificates: (sslCertificates > 0),
         type: application.type,
-        commit: {
-          // ...application.last_deployments?.live?.commit,
-          branch: (branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch,
-          hash: hash?.slice(0, 8)
-        }
+        hasSslCertificates,
+        last_deployments
       }
     })
 
-    setTableData(tableListData)
-  }, [applications.data])
+    setTableData(applicationTableData)
+  }, [setTableData])
 
-  const formatUrl = (value: string, hasSslCertificate: boolean) => {
-    if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
-      const protocol: string = hasSslCertificate ? 'https' : 'http'
-      return `${protocol}://${value}`
+  useEffect(() => {
+    if (Array.isArray(applications.data)) {
+      handleTableData(applications.data)
     }
-
-    return value
-  }
+  }, [applications.data])
 
   const columns: Column<ApplicationTableData>[] = [
     {
@@ -136,9 +149,9 @@ const ApplicationSummary = () => {
       accessor: 'stack',
       Header: 'Stack',
       Cell: (data: Cell<ApplicationTableData>) => {
-        const values: ApplicationTableData = data.row.original
-        const icon = values.programming_language.toLowerCase()
-        const value = `${values.programming_language}/${values.framework}`
+        const applicationData: ApplicationTableData = data.row.original
+        const icon = applicationData.programming_language.toLowerCase()
+        const value = `${applicationData.programming_language}/${applicationData.framework}`
 
         return (
           <CellWrapper
@@ -156,15 +169,23 @@ const ApplicationSummary = () => {
       accessor: 'repository',
       Header: 'Repository',
       Cell: (data: Cell<ApplicationTableData>) => {
-        const values = data.row.original
-        const icon: string | undefined = values.source_provider?.provider?.toLowerCase()
+        const applicationData = data.row.original
+        let icon: string | undefined
+
+        if (applicationData.source_provider) {
+          icon = applicationData.source_provider.provider.toLowerCase()
+        }
+
+        if (!(applicationData.repository && icon)) {
+          return '—'
+        }
 
         return (
           <CellWrapper
             icon={icon}
             value={
-              <Tooltip title={`${values.repository}`} enableOnlyWithEllipsisPoints>
-                {values.repository}
+              <Tooltip title={applicationData.repository} enableOnlyWithEllipsisPoints>
+                {applicationData.repository}
               </Tooltip>
             }
           />
@@ -172,20 +193,36 @@ const ApplicationSummary = () => {
       }
     },
     {
-      accessor: 'commit',
+      accessor: 'last_deployments',
       Header: 'Current Version',
       Cell: (data: Cell<ApplicationTableData>) => {
-        const values = data.row.original
+        const applicationData = data.row.original
+        const lastDeployments = applicationData.last_deployments
 
-        if (!(values.commit?.branch && values.commit?.hash)) {
+        if (!lastDeployments || !(lastDeployments && lastDeployments.live)) {
           return '—'
         }
 
-        return (<Tooltip key={data.row.id} title={`${values?.commit?.message}`}>
-          <Link href={values?.commit?.url} target='_blank'>
+        const liveDeployment = lastDeployments.live
+        const commit = liveDeployment.commit
+        const completedAt = liveDeployment.completed_at
+
+        if (!(commit && completedAt) || !(commit.url && commit.branch && commit.hash)) {
+          return '—'
+        }
+
+        const branch = (commit.branch.length >= 25)
+          ? `${commit.branch.slice(0, 25)}...`
+          : commit.branch
+        const hash = commit.hash.slice(0, 8)
+
+        const deployedAt = `Deployed at: ${formatDate(completedAt)}`
+
+        return (<Tooltip key={data.row.id} title={deployedAt}>
+          <Link href={commit.url} target='_blank'>
             <WrapperCommit>
-              <BranchAndHash withEllipsis>{values?.commit.branch}</BranchAndHash>
-              <BranchAndHash>({values?.commit.hash})</BranchAndHash>
+              <BranchAndHash withEllipsis>{branch}</BranchAndHash>
+              <BranchAndHash>({hash})</BranchAndHash>
             </WrapperCommit>
           </Link>
         </Tooltip>)
@@ -194,20 +231,24 @@ const ApplicationSummary = () => {
     {
       accessor: 'actions',
       Header: '',
-      Cell: ({ row }: Cell<ApplicationTableData>) => (
-        <ActionsContainer key={row.id} >
+      Cell: (data: Cell<ApplicationTableData>) => (
+        <ActionsContainer key={data.row.id} >
           <Button
             type='button'
-            typeSize={'medium'}
+            typeSize='medium'
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${row.original.id}/`)}
+            onClick={() => {
+              navigate(`${basePath}/applications/${data.row.original.id}/`)
+            }}
           >
             Details
           </Button>
           <Button
             type='button'
-            typeSize={'medium'}
-            onClick={() => navigate(`${row.original.id}/deploy/`)}
+            typeSize='medium'
+            onClick={() => {
+              navigate(`${basePath}/applications/${data.row.original.id}/deploy/`)
+            }}
           >
             Deploy
           </Button>
@@ -216,28 +257,12 @@ const ApplicationSummary = () => {
     },
   ]
 
-  useEffect(() => {
-    resetOpenedRepository()
-  }, [openedProvider])
-
-  useEffect(() => {
-    if (applications.data) {
-      handleTableData()
-      setLoadData(false)
-    }
-  }, [applications.data])
-
-  useEffect(() => {
-    fetchApplications()
-    setLoadData(true)
-  }, [])
-
   return (
     <ListTable<ApplicationTableData>
       columns={columns}
       data={tableData}
       buttonLoadingEffect
-      loading={loadData}
+      loading={applications.loading}
       hoverColor={getColor('lightApplications')}
       skeletonImage={EMPTY_APPLICATIONS}
     />

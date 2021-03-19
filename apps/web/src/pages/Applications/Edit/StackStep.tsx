@@ -2,14 +2,11 @@ import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useStaticData } from '../../../app/redux/static-data'
-import { useApplications } from '../../../app/redux/applications'
+import { useStaticData } from 'src/app/redux/static-data'
+import { useApplications } from 'src/app/redux/applications'
 
-import {
-  Text,
-  Label,
-  Select,
-} from '../../../components/Forms'
+import { Text, Label } from 'src/components/Forms'
+import Select, { OptionProps } from 'src/components/Forms/Select'
 
 interface InstallDependenceOptions extends SdkModels.LanguageRuntimeFrameworkDefaults {
   label: string;
@@ -17,7 +14,7 @@ interface InstallDependenceOptions extends SdkModels.LanguageRuntimeFrameworkDef
 }
 
 const StackStep = () => {
-  const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<Record<string, any>[]>([])
+  const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<OptionProps[]>([])
   const [programmingLanguageSelected, setProgrammingLanguageSelected] = useState<Record<string, any>>({})
 
   const { openedApplication } = useApplications()
@@ -29,7 +26,7 @@ const StackStep = () => {
   } = useStaticData()
 
   const {
-    errors,
+    formState,
     control,
     watch,
     setValue
@@ -47,11 +44,12 @@ const StackStep = () => {
 
     const frameworkList = [].concat(...frameworks)
     const languagesAndFrameworks = [].concat(...languages, frameworkList)
+
     return languagesAndFrameworks
   }
 
   const handleFormatSelectOptionsEngine = (engines: Record<string, any>[]): InstallDependenceOptions[] => {
-    if (engines?.length) {
+    if (engines.length) {
       return engines.map((engine: Record<string, any>) => ({
         label: engine.version,
         value: engine.version
@@ -92,8 +90,8 @@ const StackStep = () => {
     }
   }
 
-  const handleFormatLanguageRuntimes = (languagesRuntimes: Record<string, any>[]) => {
-    const listLanguagesAndFrameworks = languagesRuntimes.map((languageData: Record<string, any>) => {
+  const handleFormatLanguageRuntimes = (languagesRuntimes: SdkModels.LanguageRuntime[]) => {
+    const listLanguagesAndFrameworks = languagesRuntimes.map((languageData: SdkModels.LanguageRuntime) => {
       const frameworksList: SdkModels.LanguageRuntimeFramework[] = languageData.frameworks
 
       const engineVersions: InstallDependenceOptions[] = handleFormatSelectOptionsEngine(languageData.engine_versions)
@@ -176,7 +174,7 @@ const StackStep = () => {
   const handleLanguageAndFrameworkOptions = () => {
     const languagesAndFrameworks: SdkModels.LanguageRuntime[] | null = applications.language_runtimes
 
-    if (languagesAndFrameworks?.length) {
+    if (languagesAndFrameworks && languagesAndFrameworks.length) {
       const resultFormatLanguageRuntimes: Record<string, any>[] = handleFormatLanguageRuntimes(languagesAndFrameworks)
 
       const languagesAndFrameworksSelectOptions = resultFormatLanguageRuntimes.map(item => ({
@@ -231,15 +229,18 @@ const StackStep = () => {
       `}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={languagesAndFrameworks}
+        error={formState.errors?.programming_language}
+        readOnly
+        {...controllerProps}
+      />)}
       key='programming_language'
       name='programming_language'
-      options={languagesAndFrameworks}
-      defaultValue={null}
-      error={errors?.programming_language}
       rules={{ required: true }}
-      control={control}
-      readOnly
+      defaultValue={null}
     />
 
     <Label
@@ -249,26 +250,32 @@ const StackStep = () => {
       helpValue={`The engine version is the specific version of your stack which support your application.`}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={programmingLanguageSelected?.engine_versions || []}
+        error={formState.errors?.engine_version}
+        {...controllerProps}
+      />)}
       key='engine_version'
       name='engine_version'
-      control={control}
-      options={programmingLanguageSelected?.engine_versions || []}
-      defaultValue={null}
-      error={errors?.engine_version}
       rules={{ required: true }}
+      defaultValue={null}
     />
 
     <Label key='install_dependencies_label' value='Install for this environment dependencies of:' />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={installDependencesOptions}
+        error={formState.errors?.install_dependencies}
+        {...controllerProps}
+      />)}
       key='install_dependencies'
       name='install_dependencies'
-      defaultValue={null}
-      control={control}
-      options={installDependencesOptions}
-      error={errors?.install_dependencies}
       rules={{ required: true }}
+      defaultValue={null}
     />
   </>)
 }

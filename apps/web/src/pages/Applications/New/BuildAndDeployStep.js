@@ -1,22 +1,22 @@
 import React, { useState, useEffect } from 'react'
-import PropTypes from 'prop-types'
 import { Controller, useFormContext } from 'react-hook-form'
+import PropTypes from 'prop-types'
 
 import {
   Input,
   Text,
   Label,
   Select,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 
 const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
   const [hasListeningAddress, setHasListeningAddress] = useState(false)
   const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState(false)
 
   const {
-    register,
-    errors,
+    formState,
     control,
+    register,
     watch,
   } = useFormContext()
 
@@ -70,7 +70,7 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
       name='build_command'
       placeholder='npm run build'
       variant='outlined'
-      error={errors?.build_command}
+      error={formState.errors?.build_command}
       inputref={register}
     />
 
@@ -85,16 +85,19 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
       `}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[
+          { label: 'Yes', value: true },
+          { label: 'No', value: false }
+        ]}
+        error={formState.errors?.run_type}
+        {...controllerProps}
+      />)}
       key='run_type'
       name='run_type'
-      control={control}
-      options={[
-        { label: 'Yes', value: true },
-        { label: 'No', value: false }
-      ]}
       defaultValue={null}
-      error={errors?.run_type}
       rules={{ required: true }}
     />
 
@@ -113,7 +116,7 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
       name='entrypoint'
       placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
       variant='outlined'
-      error={errors?.entrypoint}
+      error={formState.errors?.entrypoint}
       inputref={register({ required: true })}
     />
 
@@ -138,7 +141,7 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
                 name='listening_address'
                 placeholder='http://000.000.000.00:8080'
                 variant='outlined'
-                error={errors?.listening_address}
+                error={formState.errors?.listening_address}
                 inputref={register({ required: true })}
               />
             )
@@ -149,7 +152,7 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
                 name='listening_address'
                 placeholder='http://000.000.000.00:8080'
                 variant='outlined'
-                error={errors?.listening_address}
+                error={formState.errors?.listening_address}
                 inputref={register}
               />
             )

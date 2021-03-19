@@ -6,7 +6,6 @@ import { getColor } from '../../../helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-import { getResponse4xxErrorMessage } from '../../../helpers/forms'
 
 import {
   ReactSelect,
@@ -21,20 +20,19 @@ import {
   NoOption,
 } from './styled'
 
-interface Option {
-  icon?: any;
-  value: string;
+export interface OptionProps {
+  icon?: string;
+  value: any;
   label: string;
   isCreateLink?: boolean;
 }
 
 interface SelectComponentProps extends SelectProps<OptionTypeBase> {
-  options?: Option[];
+  options?: OptionProps[];
   className?: string;
   placeholder?: string;
   name?: string;
   type?: string;
-  inputref?: React.RefObject<HTMLInputElement> | any;
   error?: Record<string, any>;
   dataError?: Record<string, any>;
   publicStyle?: {
@@ -42,8 +40,99 @@ interface SelectComponentProps extends SelectProps<OptionTypeBase> {
     fontStylePlaceholder?: string;
   };
   isLoading?: boolean;
+  inputref?: React.MutableRefObject<any>;
   disabled?: boolean;
   readOnly?: boolean;
+}
+
+const LoadingMessage = () => (
+  <Wrapper>
+    <BoxLoader>
+      <Loader
+        variant='circleBubble'
+        color={getColor('primary')}
+        size={5}
+        text=''
+      />
+    </BoxLoader>
+  </Wrapper>
+)
+
+const NoOptionsMessage = (props: any) => {
+  const noOptions = () => {
+    if (props.options.length === 0) {
+      return (
+        <NoOption>No options...</NoOption>
+      )
+    }
+  }
+
+  const noMatching = () => {
+    if (props.selectProps.inputValue) {
+      return (
+        <NoOption>No matching itens for "{props.selectProps.inputValue}"...</NoOption>
+      )
+    }
+  }
+
+  return (
+    <Wrapper>
+      {noOptions()}
+      {noMatching()}
+    </Wrapper>
+  )
+}
+
+const DropdownIndicator = (props: any) => (
+  <components.DropdownIndicator {...props}>
+    {iconLoader('sortIcon')}
+  </components.DropdownIndicator>
+)
+
+const Option = (props: any) => (
+  <components.Option {...props}>
+    <OptionValue isCreateLink={props.data.isCreateLink}>
+      {props.data?.icon && <Icon isCreateLink={props.data.isCreateLink}>{iconLoader(props.data.icon, 18)}</Icon>}
+      <OptionLabel>{props.data.label}</OptionLabel>
+    </OptionValue>
+  </components.Option>
+)
+
+const SingleValue = (props: any) => (
+  <OptionSelected>
+    {props.data?.icon && <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>}
+    <OptionSelectedLabel>{props.data.label}</OptionSelectedLabel>
+  </OptionSelected>
+)
+
+const Placeholder = (args: any) => {
+  const hasError = Boolean(Object.keys(args.selectProps).includes('error'))
+  if (hasError && args.selectProps.error) {
+    const error = args.selectProps.error
+    const isTypeRequired = Object.keys(error).includes('type') && error.type === 'required'
+
+    if (!isTypeRequired) {
+      return (
+        <components.Placeholder {...args}>
+          Error loading data
+        </components.Placeholder>
+      )
+    }
+  }
+
+  return (
+    <components.Placeholder {...args}>Select...</components.Placeholder>
+  )
+}
+
+const reactSelectCustomComponents = {
+  Option,
+  SingleValue,
+  DropdownIndicator,
+  LoadingIndicator: () => null,
+  LoadingMessage,
+  NoOptionsMessage,
+  Placeholder
 }
 
 const Select = (props: SelectComponentProps) => {
@@ -69,109 +158,14 @@ const Select = (props: SelectComponentProps) => {
     })
   }
 
-  const customTheme = (theme: any) => ({
+  const customTheme = useCallback((theme: any) => ({
     ...theme,
     colors: {
       ...theme.colors,
       primary50: '#786efdcc',
       primary: '#786efdcc',
     },
-  })
-
-  const LoadingMessage = useCallback(() => (
-    <Wrapper>
-      <BoxLoader>
-        <Loader
-          variant='circleBubble'
-          color={getColor('primary')}
-          size={5}
-          text=''
-        />
-      </BoxLoader>
-    </Wrapper>
-  ), [])
-
-  const NoOptionsMessage = useCallback((props: any) => {
-    const noOptions = () => {
-      if (props.options.length === 0) {
-        return (
-          <NoOption>No options...</NoOption>
-        )
-      }
-    }
-
-    const noMatching = () => {
-      if (props.selectProps.inputValue) {
-        return (
-          <NoOption>No matching itens for "{props.selectProps.inputValue}"...</NoOption>
-        )
-      }
-    }
-
-    return (
-      <Wrapper>
-        {noOptions()}
-        {noMatching()}
-      </Wrapper>
-    )
-  }, [])
-
-  const DropdownIndicator = useCallback((props: any) => (
-    <components.DropdownIndicator {...props}>
-      {iconLoader('sortIcon')}
-    </components.DropdownIndicator>
-  ), [])
-
-  const Option = useCallback((props: any) => (
-    <components.Option {...props}>
-      <OptionValue isCreateLink={props.data.isCreateLink}>
-        {props.data?.icon && <Icon isCreateLink={props.data.isCreateLink}>{iconLoader(props.data.icon, 18)}</Icon>}
-        <OptionLabel>{props.data.label}</OptionLabel>
-      </OptionValue>
-    </components.Option>
-  ), [])
-
-  const SingleValue = useCallback((props: any) => (
-    <OptionSelected>
-      {props.data?.icon && <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>}
-      <OptionSelectedLabel>{props.data.label}</OptionSelectedLabel>
-    </OptionSelected>
-  ), [])
-
-  const hasErrorWithNoOptions = (options: any, dataError: Record<string, any> | undefined) => {
-    const hasNoOptions = options?.length === 0
-    const hasError = dataError !== undefined
-
-    return hasNoOptions && hasError
-  }
-
-  const Placeholder = useCallback((args: any) => {
-    const hasDataError = hasErrorWithNoOptions(
-      args?.selectProps.options,
-      args?.selectProps.dataError
-    )
-
-    return (
-      <components.Placeholder {...args}>
-        {hasDataError ? 'Error loading data' : 'Select...'}
-      </components.Placeholder>
-    )
-  }, [])
-
-  const componentConfiguration = {
-    Option,
-    SingleValue,
-    DropdownIndicator,
-    LoadingIndicator: () => null,
-    LoadingMessage,
-    NoOptionsMessage,
-    Placeholder
-  }
-
-  const dataError = {
-    hasDataError: hasErrorWithNoOptions(props.options, props.dataError),
-    dataErrorMessage: getResponse4xxErrorMessage(props.dataError)
-  }
+  }), [])
 
   return (
     <Container>
@@ -180,11 +174,12 @@ const Select = (props: SelectComponentProps) => {
         className={`translate ${props.className || ''}`}
         styles={customStyles}
         theme={customTheme}
+        components={reactSelectCustomComponents}
         options={props.options}
         placeholder={props.placeholder}
-        components={componentConfiguration}
-        hasError={(Boolean(props.error) || Boolean(props.dataError))}
+        hasError={Boolean(props.error)}
         blurInputOnSelect
+        ref={props.inputref}
         isSearchable={!props.readOnly}
         menuIsOpen={props.readOnly ? false : undefined}
         isDisabled={props.disabled}
@@ -192,8 +187,7 @@ const Select = (props: SelectComponentProps) => {
       />
 
       {
-        (Boolean(props.error) || Boolean(props.dataError)) &&
-        <ErrorMessageComponent error={props.error} dataError={dataError} />
+        Boolean(props.error) && <ErrorMessageComponent error={props.error} />
       }
     </Container>
   )

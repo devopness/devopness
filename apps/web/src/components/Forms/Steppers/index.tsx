@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect } from 'react'
 import { SdkExceptions } from '@devopness/sdk-js'
 import clsx from 'clsx'
 import Step from '@material-ui/core/Step'
@@ -145,7 +145,7 @@ function StepForm<T>({
 
   useFormError(error, useFormMethods.setError, fieldList)
 
-  const stepFieldsMemoized = useMemo(() => {
+  const getStepFields = () => {
     const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
 
     const stepFields: any[] = validateFields.filter((fieldName) => {
@@ -153,7 +153,7 @@ function StepForm<T>({
     })
 
     return stepFields
-  }, [steppersData, stepCurrent])
+  }
 
   const getStepFieldsError = (stepFields: string[]) => {
     const listKeysError = Object.keys(useFormMethods.formState.errors)
@@ -166,13 +166,15 @@ function StepForm<T>({
   }
 
   const handleActionButtonInErrorStep = () => {
-    const stepFieldsError: string[] = getStepFieldsError(stepFieldsMemoized)
+    const stepFields = getStepFields()
+    const stepFieldsError: string[] = getStepFieldsError(stepFields)
 
     setStepWithError(stepFieldsError.length > 0)
   }
 
   const validateFormBeforeExecuteAction = async (action: Function) => {
-    let isValid = await useFormMethods.trigger(stepFieldsMemoized)
+    const stepFields = getStepFields()
+    let isValid = await useFormMethods.trigger(stepFields)
 
     if (isValid && externalStepValidation) {
       isValid = externalStepValidation(stepCurrent)
@@ -183,13 +185,11 @@ function StepForm<T>({
     }
   }
 
-  const handleCancel = (event: React.FormEvent) => {
-    event.preventDefault()
+  const handleCancel = () => {
     onCancel()
   }
 
-  const handlePrev = (event: React.FormEvent) => {
-    event.preventDefault()
+  const handlePrev = () => {
     setStepCurrent((stepCurrent) => (stepCurrent - 1))
   }
 
@@ -275,7 +275,7 @@ function StepForm<T>({
             {
               steppersData.map((item, index) => (
                 <Step
-                  key={index}
+                  key={`step${index}`}
                   className={
                     clsx(classesStep.root, { [classesStep.active]: (index === stepCurrent) })
                   }
@@ -317,7 +317,7 @@ function StepForm<T>({
               key='cancel'
               type='button'
               buttonType='outlinedSecondary'
-              onClick={(event) => handleCancel(event)}
+              onClick={handleCancel}
               disabled={disabledCancel || submitting}
             >Cancel</Button>
           </CancelButton>
@@ -329,7 +329,7 @@ function StepForm<T>({
                 type='button'
                 buttonType='outlinedAuxiliary'
                 icon='leftArrow'
-                onClick={(event) => handlePrev(event)}
+                onClick={handlePrev}
                 disabled={submitting}
               >
                 Previous

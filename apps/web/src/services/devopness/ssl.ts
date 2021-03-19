@@ -5,17 +5,32 @@ export default {
   addSSL: (
     applicationId: number,
     sslCertificateCreate: SdkModels.SslCertificateCreate,
-    ...others: Function[]
+    callbackSuccess: Function,
+    callbackError: Function
   ) => handleApiResponse(
     () => devopnessApi.applications.addSslCertificateToApplication(applicationId, sslCertificateCreate),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  fetchSSLCertificate: (sslCertificateId: number, ...others: Function[]) => handleApiResponse(
+  fetchSSLCertificate: (
+    sslCertificateId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.sslCertificates.getSslCertificate(sslCertificateId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   ),
-  deleteSSL: (sslCertificateId: number, ...others: Function[]) => handleApiResponse(
+  deleteSSL: (
+    sslCertificateId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) => handleApiResponse(
     () => devopnessApi.sslCertificates.deleteSslCertificate(sslCertificateId),
-    ...others
+    callbackSuccess,
+    callbackError,
+    { handleResponse: (response) => response }
   )
 }

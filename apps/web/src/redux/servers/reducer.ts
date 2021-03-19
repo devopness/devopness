@@ -60,7 +60,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          error: action.payload.data,
+          error: action.payload,
           loading: false
         }
       }
@@ -92,7 +92,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         servers: {
           ...state.servers,
-          error: action.payload.data,
+          error: action.payload,
           loading: false,
         }
       }
@@ -119,16 +119,12 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
       }
 
     case actionCreator.ADD_SERVER_ERROR:
-      const contentError = action.payload
-        ? { error: action.payload.data }
-        : {}
-
       return {
         ...state,
         openedServer: {
           ...state.openedServer,
-          ...contentError,
-          loading: false
+          loading: false,
+          error: action.payload,
         }
       }
 
@@ -156,7 +152,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          error: action.payload.data,
+          error: action.payload,
           loading: false,
         },
       }
@@ -185,7 +181,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          error: action.payload.data,
+          error: action.payload,
           loading: false,
         },
       }
@@ -201,8 +197,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         servers: {
           ...state.servers,
-          success: null,
-          loading: false,
+          success: null
         }
       }
 
@@ -211,8 +206,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         servers: {
           ...state.servers,
-          error: null,
-          loading: false,
+          error: null
         }
       }
 
@@ -227,8 +221,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          success: null,
-          loading: false,
+          success: null
         }
       }
     case actionCreator.RESET_OPENED_SERVER_ERROR:
@@ -237,7 +230,6 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         openedServer: {
           ...state.openedServer,
           error: null,
-          loading: false,
         }
       }
 

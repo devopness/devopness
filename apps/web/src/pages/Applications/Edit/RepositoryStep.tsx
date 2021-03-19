@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useApplications } from '../../../app/redux/applications'
+import { useApplications } from 'src/app/redux/applications'
 
 import {
   Text,
   Input,
   Label,
   Select,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 
 interface ApplicationTypeOptionsProps {
   label: string;
@@ -19,21 +19,16 @@ interface ApplicationTypeOptionsProps {
 const RepositoryStep = () => {
   const [isWeb, setIsWeb] = useState<boolean>(false)
 
-  const { errors, control, watch, setValue } = useFormContext()
+  const {
+    formState,
+    control,
+    register,
+    setValue
+  } = useFormContext()
 
   const { openedApplication } = useApplications()
 
-  const watchApplicationType: ApplicationTypeOptionsProps = watch('application_type')
-
-  const openedApplicationData: SdkModels.Application | null = openedApplication.data
-
   const handleSetDefaultValues = (application: SdkModels.Application) => {
-    if (application.type === SdkModels.ApplicationType.Web) {
-      setValue('domain_name', application.domain_name)
-    } else {
-      setValue('name', application.name)
-    }
-
     if (application.source_provider) {
       const {
         provider,
@@ -65,19 +60,17 @@ const RepositoryStep = () => {
     if (applicationType) {
       setValue('application_type', applicationType)
     }
+    setIsWeb(application.type === SdkModels.ApplicationType.Web)
+    if (application.type === SdkModels.ApplicationType.Web) {
+      setValue('domain_name', application.domain_name)
+    } else {
+      setValue('name', application.name)
+    }
   }
 
   useEffect(() => {
-    if (watchApplicationType) {
-      setIsWeb(watchApplicationType.value === SdkModels.ApplicationType.Web)
-    }
-  }, [watchApplicationType])
-
-  useEffect(() => {
-    if (openedApplicationData) {
-      handleSetDefaultValues(openedApplicationData)
-    }
-  }, [openedApplicationData])
+    openedApplication.data && handleSetDefaultValues(openedApplication.data)
+  }, [])
 
   return (<>
     <Text
@@ -90,28 +83,34 @@ const RepositoryStep = () => {
 
     <Label key='source_provider_label' value='Source provider' />
     <Controller
-      defaultValue={null}
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[]}
+        error={formState.errors?.source_provider}
+        readOnly
+        {...controllerProps}
+      />)}
       key='source_provider'
       name='source_provider'
-      control={control}
-      options={[]}
-      error={errors?.source_provider}
       rules={{ required: true }}
-      readOnly
+      defaultValue={null}
     />
 
     <Label key='repository_label' value='Repository' />
     <Controller
-      defaultValue={null}
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[]}
+        error={formState.errors?.repository}
+        readOnly
+        {...controllerProps}
+      />)}
       key='repository'
       name='repository'
-      control={control}
-      options={[]}
-      error={errors?.repository}
       rules={{ required: true }}
-      readOnly
+      defaultValue={null}
     />
 
     <Label
@@ -126,32 +125,46 @@ const RepositoryStep = () => {
       `}
     />
     <Controller
-      defaultValue={null}
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[]}
+        error={formState.errors?.application_type}
+        readOnly
+        {...controllerProps}
+      />)}
       key='application_type'
       name='application_type'
-      control={control}
-      options={[]}
-      error={errors?.application_type}
       rules={{ required: true }}
-      readOnly
+      defaultValue={null}
     />
 
-    <Label key='name_label' value={isWeb ? 'Domain-name' : 'Name'} />
-    <Controller
-      defaultValue={null}
-      as={<Input type='text' />}
-      key='domain_name'
-      name={
-        (openedApplicationData?.type === SdkModels.ApplicationType.Web)
-          ? 'domain_name'
-          : 'name'
-      }
-      control={control}
-      error={errors?.name || errors?.domain_name}
-      rules={{ required: true }}
-      readOnly
-    />
+    <Label key='domain_name_label' value={isWeb ? 'Domain-name' : 'Name'} />
+    {
+      (openedApplication.data.type === SdkModels.ApplicationType.Web)
+        ? (
+          <Input
+            type='text'
+            key='domain_name'
+            name='domain_name'
+            placeholder='www.myawesomewebsite.com'
+            error={formState.errors?.domain_name}
+            inputref={register({ required: true })}
+            readOnly
+          />
+        )
+        : (
+          <Input
+            type='text'
+            key='name'
+            name='name'
+            placeholder='My Awesome Web site'
+            error={formState.errors?.name}
+            inputref={register({ required: true })}
+            readOnly
+          />
+        )
+    }
   </>)
 }
 

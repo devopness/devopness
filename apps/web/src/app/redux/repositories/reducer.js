@@ -26,17 +26,8 @@ export default (state = initialState, action) => {
         ...state,
         repositories: {
           ...state.repositories,
-          loading: true,
+          loading: true
         },
-      }
-    case actions.FETCH_REPOSITORY:
-      return {
-        ...state,
-        openedRepository: {
-          ...state.openedRepository,
-          data: initialState.data,
-          loading: true,
-        }
       }
 
     case actions.FETCH_REPOSITORIES_ERROR:
@@ -48,15 +39,6 @@ export default (state = initialState, action) => {
           loading: false,
         },
       }
-    case actions.FETCH_REPOSITORY_ERROR:
-      return {
-        ...state,
-        openedRepository: {
-          ...state.openedRepository,
-          loading: false,
-          error: action.payload,
-        },
-      }
 
     case actions.FETCH_REPOSITORIES_DONE:
       return {
@@ -65,6 +47,26 @@ export default (state = initialState, action) => {
           ...state.repositories,
           data: action.payload,
           loading: false,
+        },
+      }
+
+    case actions.FETCH_REPOSITORY:
+      return {
+        ...state,
+        openedRepository: {
+          ...state.openedRepository,
+          data: initialState.data,
+          loading: true,
+        }
+      }
+
+    case actions.FETCH_REPOSITORY_ERROR:
+      return {
+        ...state,
+        openedRepository: {
+          ...state.openedRepository,
+          loading: false,
+          error: action.payload,
         },
       }
 

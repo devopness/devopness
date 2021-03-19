@@ -5,7 +5,7 @@
  * Refs: [rxjs, redux-observable]
  */
 import { ofType, combineEpics } from 'redux-observable'
-import { mergeMap, map } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 
 import { applications, staticData } from '../../../services/devopness'
 
@@ -13,8 +13,10 @@ import {
   // Actions
   fetchApplicationsDone,
   fetchApplicationsError,
-  fetchApplicationDone,
-  fetchApplicationError,
+  fetchListEnvironmentApplicationsDone,
+  fetchListEnvironmentApplicationsError,
+  fetchApplicationByIdDone,
+  fetchApplicationByIdError,
   fetchApplicationFrameworksDone,
   fetchApplicationFrameworksError,
   addApplicationDone,
@@ -25,7 +27,8 @@ import {
   deleteApplicationError,
 
   // Types
-  FETCH_APPLICATION,
+  FETCH_APPLICATION_BY_ID,
+  FETCH_LIST_ENVIRONMENT_APPLICATIONS,
   FETCH_APPLICATIONS,
   FETCH_APPLICATION_FRAMEWORKS,
   ADD_APPLICATION,
@@ -35,68 +38,97 @@ import {
 
 export const fetchApplications = action$ => action$.pipe(
   ofType(FETCH_APPLICATIONS),
-  mergeMap(action =>
-    applications.fetchApplications(
-      action.payload.projectId,
-      fetchApplicationsDone,
-      fetchApplicationsError,
-    )),
+  mergeMap(action => {
+    if (action.payload.params.projectId) {
+      return applications.fetchApplications(
+        action.payload.params.projectId,
+        fetchApplicationsDone,
+        fetchApplicationsError,
+      )
+    }
+  })
 )
 
-export const fetchApplication = action$ => action$.pipe(
-  ofType(FETCH_APPLICATION),
-  mergeMap(action =>
-    applications.fetchApplication(
-      action.payload,
-      fetchApplicationDone,
-      fetchApplicationError,
-    )),
+export const fetchListEnvironmentApplications = action$ => action$.pipe(
+  ofType(FETCH_LIST_ENVIRONMENT_APPLICATIONS),
+  mergeMap(action => {
+    if (action.payload.params.environmentId) {
+      return applications.fetchListEnvironmentApplications(
+        action.payload.params.environmentId,
+        fetchListEnvironmentApplicationsDone,
+        fetchListEnvironmentApplicationsError,
+      )
+    }
+  })
+)
+
+export const fetchApplicationById = action$ => action$.pipe(
+  ofType(FETCH_APPLICATION_BY_ID),
+  mergeMap(action => {
+    if (action.payload.params.applicationId) {
+      return applications.fetchApplicationById(
+        action.payload.params.applicationId,
+        fetchApplicationByIdDone,
+        fetchApplicationByIdError,
+      )
+    }
+  })
 )
 
 export const fetchApplicationFrameworks = action$ => action$.pipe(
   ofType(FETCH_APPLICATION_FRAMEWORKS),
-  mergeMap(() =>
-    staticData.listApplicationOptions(
+  mergeMap(() => {
+    return staticData.listApplicationOptions(
       fetchApplicationFrameworksDone,
       fetchApplicationFrameworksError,
-    )),
+    )
+  })
 )
 
 export const addApplication = action$ => action$.pipe(
   ofType(ADD_APPLICATION),
-  mergeMap(action =>
-    applications.addApplication(
-      action.payload.projectId,
-      action.payload.application,
-      addApplicationDone,
-      addApplicationError,
-    )),
+  mergeMap(action => {
+    if (action.payload.params.projectId && action.payload.params.application) {
+      return applications.addApplication(
+        action.payload.params.projectId,
+        action.payload.params.application,
+        addApplicationDone,
+        addApplicationError,
+      )
+    }
+  })
 )
 
 export const updateApplication = action$ => action$.pipe(
   ofType(UPDATE_APPLICATION),
-  map(action => action.payload),
-  mergeMap(application =>
-    applications.updateApplication(
-      application,
-      updateApplicationDone,
-      updateApplicationError,
-    )),
+  mergeMap(action => {
+    if (action.payload.params.application) {
+      return applications.updateApplication(
+        action.payload.params.application,
+        updateApplicationDone,
+        updateApplicationError,
+      )
+    }
+  })
 )
 
 export const deleteApplication = action$ => action$.pipe(
   ofType(DELETE_APPLICATION),
-  mergeMap(action =>
-    applications.deleteApplication(
-      action.payload,
-      () => deleteApplicationDone(action.payload.appId),
-      deleteApplicationError,
-    )),
+  mergeMap(action => {
+    if (action.payload.params.applicationId) {
+      return applications.deleteApplication(
+        action.payload.params.applicationId,
+        deleteApplicationDone,
+        deleteApplicationError,
+      )
+    }
+  })
 )
 
 export default combineEpics(
   fetchApplications,
-  fetchApplication,
+  fetchListEnvironmentApplications,
+  fetchApplicationById,
   fetchApplicationFrameworks,
   addApplication,
   updateApplication,

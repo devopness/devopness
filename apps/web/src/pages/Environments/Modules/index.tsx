@@ -52,15 +52,11 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   const { openedEnvironment } = useEnvironments()
 
   const navigationBase = {
-    project: '/',
     projectEnvironment: '/'
   }
 
-  if (projectId) {
-    navigationBase.project = `/projects/${projectId}/`
-    if (environmentId) {
-      navigationBase.projectEnvironment = `/projects/${projectId}/environments/${environmentId}/`
-    }
+  if (projectId && environmentId) {
+    navigationBase.projectEnvironment = `/projects/${projectId}/environments/${environmentId}/`
   }
 
   const schema = [
@@ -80,8 +76,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('applications'),
       backgroundColor: getColor('lightApplications'),
       label: 'Applications',
-      pathRight: `${navigationBase.project}applications/`,
-      pathLeft: `${navigationBase.project}applications/add/`,
+      pathRight: `${navigationBase.projectEnvironment}applications/`,
+      pathLeft: `${navigationBase.projectEnvironment}applications/add/`,
       indicator: moduleData.applications
     },
     {

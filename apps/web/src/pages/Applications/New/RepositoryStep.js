@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useSourceProviders } from '../../../redux/source-providers'
+import { useSourceProviders } from 'src/redux/source-providers'
 import { useRepositories } from 'app/redux/repositories'
 
 import {
@@ -11,36 +11,49 @@ import {
   Input,
   Label,
   Select,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
+
+const defaultSourceProvidersOptions = [{
+  icon: 'add',
+  label: 'Connect a new source provider account',
+  value: 'redirect',
+  isCreateLink: true
+}]
 
 const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
-  const [sourceProvidersOptions, setSourceProvidersOptions] = useState([{ icon: 'add', label: 'Connect a new source provider account', value: 'redirect', isCreateLink: true }])
+  const [sourceProvidersOptions, setSourceProvidersOptions] = useState(defaultSourceProvidersOptions)
   const [repositoriesOptions, setRepositoriesOptions] = useState([])
   const [isWeb, setIsWeb] = useState(false)
 
   const {
-    errors,
+    formState,
     control,
     watch,
     register,
-    setValue,
+    setValue
   } = useFormContext()
 
   const { fetchProviders, providers } = useSourceProviders()
-  const { fetchRepositories, repositories, resetRepositories } = useRepositories()
+  const {
+    fetchRepositories,
+    repositories,
+    resetRepositories
+  } = useRepositories()
 
   const watchSourceProvider = watch('source_provider')
   const watchApplicationType = watch('application_type')
 
   useEffect(() => {
-    if (watchApplicationType) {
-      setIsWeb(watchApplicationType.value === 'web')
+    if (watchApplicationType && Object.keys(watchApplicationType).includes('value')) {
+      const isApplicationTypeWeb = watchApplicationType.value === 'web'
+
+      setIsWeb(isApplicationTypeWeb)
     }
   }, [watchApplicationType])
 
   useEffect(() => {
-    if (providers.data && providers.data.length > 0) {
-      const options = providers.data.map((sourceProvider) => {
+    if (Array.isArray(providers.data)) {
+      const sourceProvidersOptions = providers.data.map((sourceProvider) => {
         return {
           icon: sourceProvider.provider,
           label: `${sourceProvider.provider_human_readable} (${sourceProvider.provider_user_nickname})`,
@@ -48,35 +61,33 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
         }
       })
 
-      const connectAnotherAccount = { icon: 'add', label: 'Connect a new source provider account', value: 'redirect', isCreateLink: true }
-      setSourceProvidersOptions([...options, connectAnotherAccount])
+      setSourceProvidersOptions([...sourceProvidersOptions, ...defaultSourceProvidersOptions])
     }
   }, [providers.data])
 
   useEffect(() => {
-    if (repositories.data && repositories.data.length > 0) {
-      const options = repositories.data.map((repository) => {
-        return {
-          label: `${repository.full_name} (${repository.user_name})`,
-          value: repository
-        }
-      })
+    if (Array.isArray(repositories.data)) {
+      const repositoriesOptions = repositories.data.map((repository) => ({
+        label: `${repository.full_name} (${repository.user_name})`,
+        value: repository
+      }))
 
-      setRepositoriesOptions(options)
+      setRepositoriesOptions(repositoriesOptions)
     }
   }, [repositories.data])
 
   useEffect(() => {
-    resetRepositories()
-    setRepositoriesOptions([])
-    setValue('repository', null)
-
-    if (watchSourceProvider && watchSourceProvider.value) {
+    if (watchSourceProvider && Object.keys(watchSourceProvider).includes('value')) {
       if (watchSourceProvider.value === 'redirect') {
         navigate('/profile/source-providers/')
-      } else {
+      } else if (watchSourceProvider.value.id) {
+        setValue('repository', null)
         fetchRepositories(watchSourceProvider.value.id)
       }
+    }
+
+    return function clearRepositories() {
+      return resetRepositories()
     }
   }, [watchSourceProvider])
 
@@ -95,14 +106,17 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
       value='Source provider'
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={sourceProvidersOptions}
+        error={formState.errors?.source_provider}
+        {...controllerProps}
+      />)}
       key='source_provider'
       name='source_provider'
-      control={control}
-      options={sourceProvidersOptions}
-      defaultValue={null}
-      error={errors?.source_provider}
       rules={{ required: true }}
+      defaultValue={null}
     />
 
     <Label
@@ -110,17 +124,20 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
       value='Repository'
     />
     <Controller
-      as={<Select
-        dataError={repositories?.error}
-        isLoading={repositories?.loading}
-      />}
+      control={control}
+      render={(controllerProps) => (
+        <Select
+          options={repositoriesOptions}
+          inputref={controllerProps.ref}
+          isLoading={repositories.loading}
+          error={formState.errors?.repository || repositories?.error}
+          {...controllerProps}
+        />
+      )}
       key='repository'
       name='repository'
-      control={control}
-      options={repositoriesOptions}
-      defaultValue={null}
-      error={errors?.repository}
       rules={{ required: true }}
+      defaultValue={null}
     />
 
     <Label
@@ -135,16 +152,19 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
       `}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[
+          { label: 'Web', value: 'web' },
+          { label: 'Non-Web', value: 'non-web' },
+        ]}
+        error={formState.errors?.application_type}
+        {...controllerProps}
+      />)}
       key='application_type'
       name='application_type'
-      control={control}
-      options={[
-        { label: 'Web', value: 'web' },
-        { label: 'Non-Web', value: 'non-web' },
-      ]}
       defaultValue={null}
-      error={errors?.application_type}
       rules={{ required: true }}
     />
 
@@ -157,7 +177,7 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
             key='domain_name'
             name='domain_name'
             placeholder='www.myawesomewebsite.com'
-            error={errors?.domain_name}
+            error={formState.errors?.domain_name}
             inputref={register({ required: true })}
           />
         )
@@ -167,7 +187,7 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
             key='name'
             name='name'
             placeholder='My Awesome Web site'
-            error={errors?.name}
+            error={formState.errors?.name}
             inputref={register({ required: true })}
           />
         )

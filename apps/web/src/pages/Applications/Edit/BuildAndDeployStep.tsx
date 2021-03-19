@@ -2,21 +2,27 @@ import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useApplications } from '../../../app/redux/applications'
+import { useApplications } from 'src/app/redux/applications'
 
 import {
   Input,
   Text,
   Label,
   Select,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 
 const BuildAndDeployStep = () => {
   const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState<boolean>(false)
 
   const { openedApplication } = useApplications()
 
-  const { register, errors, control, watch, setValue } = useFormContext()
+  const {
+    formState,
+    control,
+    register,
+    watch,
+    setValue
+  } = useFormContext()
 
   const watchFieldsStackForm = watch(['programming_language'])
   const watchFieldsBuildForm = watch(['run_type'])
@@ -68,7 +74,7 @@ const BuildAndDeployStep = () => {
       key='build_command'
       name='build_command'
       defaultValue='Edit the build command in your Application pipeline'
-      error={errors?.build_command}
+      error={formState.errors?.build_command}
       publicStyle={{ fontStyleValue: 'italic' }}
       readOnly
       inputref={register()}
@@ -85,15 +91,18 @@ const BuildAndDeployStep = () => {
       `}
     />
     <Controller
-      as={<Select />}
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[]}
+        error={formState.errors?.run_type}
+        readOnly
+        {...controllerProps}
+      />)}
       key='run_type'
       name='run_type'
-      control={control}
-      options={[]}
-      defaultValue={null}
-      error={errors?.run_type}
       rules={{ required: true }}
-      readOnly
+      defaultValue={null}
     />
 
     <Label
@@ -110,7 +119,7 @@ const BuildAndDeployStep = () => {
       key='entrypoint'
       name='entrypoint'
       placeholder='e.g.: index.js or server.js or index.php or my-site.wsgi:application'
-      error={errors?.entrypoint}
+      error={formState.errors?.entrypoint}
       inputref={register({ required: true })}
     />
 
@@ -128,7 +137,7 @@ const BuildAndDeployStep = () => {
       key='listening_address'
       name='listening_address'
       placeholder='http://000.000.000.00:8080'
-      error={errors?.listening_address}
+      error={formState.errors?.listening_address}
       inputref={register({ required: isRequiredListeningAddress })}
     />
   </>)

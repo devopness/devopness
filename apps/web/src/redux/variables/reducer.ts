@@ -7,6 +7,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
+import { array } from '@storybook/addon-knobs'
 
 export interface InitialStateVariables {
   variables: GenericDataList<SdkModels.Variable>;
@@ -28,10 +29,16 @@ export const initialState: InitialStateVariables = {
   }
 }
 
-const removeVariableOfTheList = (variables: SdkModels.Variable[], variableId: number) => {
-  return variables?.filter(variable => {
-    return variable.id !== variableId
-  })
+const handleRemoveVariableById = (variableId: number, variables: GenericDataList<SdkModels.Variable>) => {
+  let newListVariables: SdkModels.Variable[] = []
+
+  if (variables.data) {
+    newListVariables = variables.data.filter((variable) => {
+      return (variable.id !== variableId)
+    })
+  }
+
+  return newListVariables
 }
 
 export default (state: InitialStateVariables = initialState, action: CreateActionProps) => {
@@ -50,7 +57,7 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
         ...state,
         variables: {
           ...state.variables,
-          data: action.payload,
+          data: action.payload.data,
           loading: false
         }
       }
@@ -65,7 +72,7 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
         }
       }
 
-    case actions.GET_VARIABLE:
+    case actions.FETCH_VARIABLE:
       return {
         ...state,
         openedVariable: {
@@ -74,7 +81,7 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
         }
       }
 
-    case actions.GET_VARIABLE_ERROR:
+    case actions.FETCH_VARIABLE_ERROR:
       return {
         ...state,
         openedVariable: {
@@ -84,12 +91,12 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
         }
       }
 
-    case actions.GET_VARIABLE_DONE:
+    case actions.FETCH_VARIABLE_DONE:
       return {
         ...state,
         openedVariable: {
           ...state.openedVariable,
-          data: action.payload,
+          data: action.payload.data,
           loading: false,
         }
       }
@@ -162,17 +169,13 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
       }
 
     case actions.DELETE_APPLICATION_VARIABLE_DONE:
-      const variableData = state.variables.data
-        ? removeVariableOfTheList(state.variables.data, action.payload?.variableId)
-        : null
-
       return {
         ...state,
         variables: {
           ...state.variables,
-          data: variableData,
-          success: 'Application variable successfully removed',
-          loading: false
+          loading: false,
+          data: handleRemoveVariableById(action.payload.data.variableId, state.variables),
+          success: 'Application variable successfully deleted',
         }
       }
 
@@ -181,33 +184,25 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
         ...state,
         variables: {
           ...state.variables,
+          loading: false,
           error: action.payload,
-          loading: false
         }
       }
 
-    case actions.RESET_VARIABLE_STATE_ERROR:
+    case actions.RESET_VARIABLES_ERROR:
       return {
         ...state,
         variables: {
           ...state.variables,
           error: null,
         },
-        openedVariable: {
-          ...state.openedVariable,
-          error: null,
-        }
       }
 
-    case actions.RESET_VARIABLE_STATE_SUCCESS:
+    case actions.RESET_VARIABLES_SUCCESS:
       return {
         ...state,
         variables: {
           ...state.variables,
-          success: null,
-        },
-        openedVariable: {
-          ...state.openedVariable,
           success: null,
         }
       }
@@ -215,25 +210,31 @@ export default (state: InitialStateVariables = initialState, action: CreateActio
     case actions.RESET_VARIABLES_DATA:
       return {
         ...state,
-        variables: {
-          ...state.variables,
-          data: null
-        },
+        variables: initialState.variables
+      }
+
+    case actions.RESET_OPENED_VARIABLE_ERROR:
+      return {
+        ...state,
         openedVariable: {
           ...state.openedVariable,
+          error: null,
+        }
+      }
+
+    case actions.RESET_OPENED_VARIABLE_SUCCESS:
+      return {
+        ...state,
+        openedVariable: {
+          ...state.openedVariable,
+          success: null,
         }
       }
 
     case actions.RESET_OPENED_VARIABLE_DATA:
       return {
         ...state,
-        variables: {
-          ...state.variables,
-        },
-        openedVariable: {
-          ...state.openedVariable,
-          data: null
-        }
+        openedVariable: initialState.openedVariable
       }
 
     default:

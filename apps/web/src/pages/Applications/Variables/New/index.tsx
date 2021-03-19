@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 
 import { useForm, Controller } from 'react-hook-form'
 
-import { useProjects } from '../../../../app/redux/projects'
-import { useApplications } from '../../../../app/redux/applications'
-import { useVariables } from '../../../../redux/variables'
+import { useVariables } from 'src/redux/variables'
 
 import {
   Container,
@@ -17,7 +15,7 @@ import {
   TextArea,
   Select,
   Button,
-} from '../../../../components/Forms'
+} from 'src/components/Forms'
 
 import {
   GridButtons,
@@ -26,15 +24,16 @@ import {
 } from './styled'
 import useFormError from 'src/hooks/useFormError'
 
-const NewVariable = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface VariableFormProps {
+  projectId: string;
+  environmentId: string;
+  applicationId: string;
+}
 
-  const { openedProject } = useProjects()
-  const { openedApplication } = useApplications()
+const VariableForm = ({ projectId, environmentId, applicationId }: VariableFormProps) => {
   const {
-    addVariableToApplication,
-    fetchApplicationVariables,
     variables,
+    addVariableToApplication,
     resetVariableStateError
   } = useVariables()
 
@@ -47,35 +46,28 @@ const NewVariable = () => {
     getValues
   } = useForm()
 
-  const { error, success } = variables
-
   const fieldList: string[] = Object.keys(getValues())
   useFormError(variables.error, setError, fieldList, resetVariableStateError)
 
   const onSubmit = (newData: Record<string, any>) => {
-    addVariableToApplication({
+    addVariableToApplication(Number(applicationId), {
       target: SdkModels.VariableTarget.AppConfigFile,
       type: SdkModels.VariableType.Variable,
       key: newData.key,
       value: newData.value,
       hidden: newData.hidden.value,
     })
-    setSubmitting(true)
   }
 
-  const onCancel = (event: any): void => {
-    event.preventDefault()
-    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
+  const onCancel = (): void => {
+    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
   }
 
   useEffect(() => {
-    if (success) {
-      fetchApplicationVariables()
-      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/variables/`)
+    if (variables.success) {
+      navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
     }
-
-    setSubmitting(false)
-  }, [error, success])
+  }, [variables.success])
 
   return (
     <Container noTopMargin>
@@ -87,15 +79,14 @@ const NewVariable = () => {
         <Text
           title={`Easy control of your application's environment variables`}
           subTitle={`
-              The environment variable is a dynamic name value that can affect the way your
-              application behaves. With devopness you can manage these variables and can even
-              hide these values for security.
-            `}
+            The environment variable is a dynamic name value that can affect the way your
+            application behaves. With devopness you can manage these variables and can even
+            hide these values for security.
+          `}
         />
 
         <Label value='Key' />
         <Input
-          className={''}
           type='text'
           key='key'
           name='key'
@@ -106,7 +97,6 @@ const NewVariable = () => {
 
         <Label value='Value' />
         <TextArea
-          className={''}
           type='text'
           key='value'
           name='value'
@@ -122,14 +112,16 @@ const NewVariable = () => {
         />
         <Controller
           control={control}
-          as={<Select />}
+          render={(props) => (<Select
+            {...props}
+            options={[
+              { label: 'Hidden', value: true },
+              { label: 'Display', value: false },
+            ]}
+          />)}
           key='hidden'
           name='hidden'
           defaultValue={null}
-          options={[
-            { label: 'Hidden', value: true },
-            { label: 'Display', value: false },
-          ]}
           error={errors?.hidden}
           rules={{ required: true }}
         />
@@ -137,15 +129,15 @@ const NewVariable = () => {
           <CancelButton>
             <Button
               type='button'
-              disabled={submitting}
+              disabled={variables.loading}
               buttonType='outlinedSecondary'
-              onClick={(event) => onCancel(event)}
+              onClick={onCancel}
             >
               CANCEL
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type='submit' loading={submitting}>
+            <Button type='submit' disabled={variables.loading} loading={variables.loading}>
               CONFIRM
             </Button>
           </ConfirmButton>
@@ -155,4 +147,4 @@ const NewVariable = () => {
   )
 }
 
-export default NewVariable
+export default VariableForm

@@ -1,10 +1,8 @@
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
+import { CreateActionProps } from 'src/helpers/redux'
 
-import { ActionProps } from './reducer'
-import { Actions } from './constants'
-
-import { ssl } from '../../../services/devopness'
+import { ssl } from 'src/services/devopness'
 
 import {
   // Actions
@@ -18,24 +16,31 @@ import {
   DELETE_SSL
 } from './constants'
 
-export const addSSL = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const addSSL = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(ADD_SSL),
-  mergeMap<ActionProps, any>(action => ssl.addSSL(
-    action.payload?.applicationId,
-    action.payload?.sslCertificateCreate,
-    addSSLDone,
-    addSSLError,
-  )),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.applicationId && action.payload.params.sslCertificateCreate) {
+      return ssl.addSSL(
+        action.payload.params.applicationId,
+        action.payload.params.sslCertificateCreate,
+        addSSLDone,
+        addSSLError,
+      )
+    }
+  }),
 )
 
-export const deleteSSL = (action$: ActionsObservable<Actions>) => action$.pipe(
+export const deleteSSL = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
   ofType(DELETE_SSL),
-  mergeMap<ActionProps, any>(action =>
-    ssl.deleteSSL(
-      action.payload.sslCertificateId,
-      () => deleteSSLDone(action.payload),
-      deleteSSLError,
-    )),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.sslCertificateId) {
+      return ssl.deleteSSL(
+        action.payload.params.sslCertificateId,
+        deleteSSLDone,
+        deleteSSLError,
+      )
+    }
+  }),
 )
 
 export default combineEpics(

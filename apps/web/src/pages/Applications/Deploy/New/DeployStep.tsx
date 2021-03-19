@@ -10,14 +10,14 @@ import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
 import { Column, Cell, RowOriginalProps } from 'react-table'
 
-import iconLoader from '../../../../helpers/iconLoader'
-import { getColor } from '../../../../helpers/theme'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
-import { Text } from '../../../../components/Forms'
-import CellWrapper from '../../../../components/Table/CellWrapper'
-import Table from '../../../../components/Table'
-import MaterialCheckbox from '../../../../app/components/core/MaterialCheckbox'
-import { getImageAssetURLFor } from '../../../../helpers/assets'
+import { Text } from 'src/components/Forms'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Table from 'src/components/Table'
+import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import {
   ContentInformation,
@@ -42,6 +42,7 @@ interface Application extends SdkModels.Application {
     live: SdkModels.Deployment
   }
 }
+
 interface DeployStepProps {
   openedApplication: Application;
 }
@@ -68,7 +69,18 @@ interface ServerTableDataProps {
   actions?: any;
 }
 
-const DeployStep = (props: DeployStepProps) => {
+const formatCommitDate = (committedAt: string) => {
+  if (!committedAt) {
+    return '-'
+  }
+
+  return moment
+    .utc(committedAt)
+    .local()
+    .format('MMMM, DD, YYYY, HH:mm:ss')
+}
+
+const DeployStep = ({ openedApplication }: DeployStepProps) => {
   const [confirmInformation, setConfirmInformations] = useState<ConfirmInformations>({
     applicationWeb: false,
     applicationDomainName: '',
@@ -106,45 +118,52 @@ const DeployStep = (props: DeployStepProps) => {
     setLoadingTable(false)
   }, [])
 
-  const formatCommitDate = useCallback(() => {
-    return moment
-      .utc(watchBranchField?.value.commit.committed_at)
-      .local()
-      .format('MMMM, DD, YYYY, HH:mm:ss')
-  }, [watchBranchField?.value])
-
   const handleMountInformations = useCallback(() => {
-    if (watchBranchField?.value) {
+    if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
       const repositoryBranch = watchBranchField.value
 
-      const commitedAt = formatCommitDate()
+      const applicationWeb = (openedApplication.type === SdkModels.ApplicationType.Web)
+      const applicationName = openedApplication.name
+      const applicationDomainName = openedApplication.domain_name
+      const environmentName = openedApplication.environments[0].name
       const responsibleByCommit = repositoryBranch.commit.author_name
-      const applicationWeb = props.openedApplication.type === SdkModels.ApplicationType.Web
-      const applicationName = props.openedApplication.name
-      const applicationDomainName = props.openedApplication.domain_name
-      const environmentName = props.openedApplication?.environments[0]?.name
+      const commitedAt = formatCommitDate(repositoryBranch.commit.committed_at)
 
       setConfirmInformations({
         applicationWeb,
         applicationName,
         applicationDomainName,
         environmentName,
+        commitedAt,
+        responsibleByCommit,
         branch: repositoryBranch.name,
         commit: repositoryBranch.commit.message,
-        commitHash: repositoryBranch.commit.hash?.slice(0, 8),
+        commitHash: repositoryBranch.commit.hash.slice(0, 8),
         commitUrl: repositoryBranch.commit.url,
-        commitedAt,
-        responsibleByCommit
       })
     }
   }, [watchBranchField])
 
-  const liveApplication = props.openedApplication?.last_deployments?.live
-  const liveApplicationCommitHash = liveApplication?.commit?.hash
-  const requestedCommitHash = watchBranchField?.value?.commit?.hash
+  let liveApplicationCommitHash: string | undefined
+  let requestedCommitHash: string | undefined
+
+  if (openedApplication.last_deployments) {
+    let liveApplication = openedApplication.last_deployments.live
+
+    if (liveApplication && liveApplication.commit && liveApplication.commit.hash) {
+      liveApplicationCommitHash = liveApplication.commit.hash
+
+      if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
+        requestedCommitHash = watchBranchField.value.commit.hash
+      }
+    }
+  }
 
   const isCommitHashesEquals = (liveCommitHash: string | undefined, requestedCommitHash: string | undefined) => {
-    return liveCommitHash === requestedCommitHash
+    if (liveCommitHash && requestedCommitHash) {
+      return liveCommitHash === requestedCommitHash
+    }
+    return false
   }
 
   const columns: Column<ServerTableDataProps>[] = [
@@ -166,10 +185,10 @@ const DeployStep = (props: DeployStepProps) => {
           <MaterialCheckbox
             id='header-checkbox'
             key='header-checkbox'
-            onClick={() => { }}
             isChecked={allChecked}
             size='medium'
             error={null}
+            onClick
             disabled
           />
         </Grid>
@@ -182,10 +201,10 @@ const DeployStep = (props: DeployStepProps) => {
             <MaterialCheckbox
               id={`row-checkbox${server.id}`}
               key={`row-checkbox${server.id}`}
-              onClick={() => { }}
               isChecked={allChecked || applicationLinkedServers?.includes(server.id)}
               size='medium'
               error={null}
+              onClick
               disabled
             />
           </Grid>
@@ -195,13 +214,13 @@ const DeployStep = (props: DeployStepProps) => {
   ]
 
   useEffect(() => {
-    if (props.openedApplication?.servers) {
-      handleTableRows(props.openedApplication.servers)
+    if (openedApplication?.servers) {
+      handleTableRows(openedApplication.servers)
     }
-  }, [props.openedApplication])
+  }, [openedApplication])
 
   useEffect(() => {
-    if (watchBranchField && props.openedApplication) {
+    if (watchBranchField && openedApplication) {
       handleMountInformations()
     }
   }, [watchBranchField])

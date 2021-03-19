@@ -6,7 +6,6 @@ import { getColor } from '../../../helpers/theme'
 
 import Loader from '../../../app/components/core/Loader'
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-import { getResponse4xxErrorMessage } from '../../../helpers/forms'
 
 import { BiGitBranch } from 'react-icons/bi'
 import { GoGitCommit } from 'react-icons/go'
@@ -23,14 +22,14 @@ import {
   NoOption,
 } from './styled'
 
-interface Option {
+interface OptionProps {
   value: string;
   branch?: string;
   commit?: string;
 }
 
 interface SelectProps {
-  options?: Option[];
+  options?: OptionProps[];
   className?: string;
   placeholder?: string;
   name?: string;
@@ -48,6 +47,112 @@ interface SelectProps {
   isLoading?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
+}
+
+const LoadingMessage = () => (
+  <Wrapper>
+    <BoxLoader>
+      <Loader
+        variant='circleBubble'
+        color={getColor('primary')}
+        size={5}
+        text=''
+      />
+    </BoxLoader>
+  </Wrapper>
+)
+
+const NoOptionsMessage = (props: any) => {
+  const inputValue = props.selectProps.inputValue
+
+  const noOptions = () => {
+    if (props.options.length === 0 && !inputValue) {
+      return (
+        <NoOption>No options...</NoOption>
+      )
+    }
+  }
+
+  const noMatching = () => {
+    if (inputValue) {
+      return (
+        <NoOption>No match itens for "{inputValue}"</NoOption>
+      )
+    }
+  }
+
+  return (
+    <Wrapper>
+      {noOptions()}
+      {noMatching()}
+    </Wrapper>
+  )
+}
+
+const DropdownIndicator = (props: any) => (
+  <components.DropdownIndicator {...props}>
+    {iconLoader('sortIcon')}
+  </components.DropdownIndicator>
+)
+
+const Option = (props: any) => {
+  return (
+    <components.Option {...props}>
+      <OptionValue>
+        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
+      </OptionValue>
+      <OptionValue>
+        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        <OptionLabel>{props.data.commit}</OptionLabel>
+      </OptionValue>
+    </components.Option>
+  )
+}
+
+const SingleValue = (props: any) => {
+  return (
+    <OptionSelected>
+      <OptionValue>
+        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
+      </OptionValue>
+      <OptionValue>
+        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        <OptionLabel>{props.data.commit}</OptionLabel>
+      </OptionValue>
+    </OptionSelected>
+  )
+}
+
+const Placeholder = (args: any) => {
+  const hasError = Boolean(Object.keys(args.selectProps).includes('error'))
+  if (hasError && args.selectProps.error) {
+    const error = args.selectProps.error
+    const isTypeRequired = Object.keys(error).includes('type') && error.type === 'required'
+
+    if (!isTypeRequired) {
+      return (
+        <components.Placeholder {...args}>
+          Error loading data
+        </components.Placeholder>
+      )
+    }
+  }
+
+  return (
+    <components.Placeholder {...args}>Select...</components.Placeholder>
+  )
+}
+
+const reactSelectCustomComponents = {
+  Option,
+  SingleValue,
+  DropdownIndicator,
+  LoadingIndicator: () => null,
+  LoadingMessage,
+  NoOptionsMessage,
+  Placeholder
 }
 
 const SelectCustom = (props: SelectProps) => {
@@ -84,137 +189,26 @@ const SelectCustom = (props: SelectProps) => {
     }),
     placeholder: (provided: any) => ({
       ...provided,
-      color: props?.error ? '#9198A5' : '#ABB4C5',
+      color: props.error ? '#9198A5' : '#ABB4C5',
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
-      fontStyle: props?.publicStyle?.fontStylePlaceholder
+      fontStyle: props.publicStyle?.fontStylePlaceholder
     })
   }
 
-  const customTheme = (theme: any) => ({
+  const customTheme = useCallback((theme: any) => ({
     ...theme,
     colors: {
       ...theme.colors,
       primary50: '#786efdcc',
       primary: '#786efdcc',
     },
-  })
+  }), [])
 
-  const LoadingMessage = useCallback(() => (
-    <Wrapper>
-      <BoxLoader>
-        <Loader
-          variant='circleBubble'
-          color={getColor('primary')}
-          size={5}
-          text=''
-        />
-      </BoxLoader>
-    </Wrapper>
-  ), [])
-
-  const NoOptionsMessage = useCallback((props: any) => {
-    const inputValue = props?.selectProps?.inputValue
-
-    const noOptions = () => {
-      if (props?.options.length === 0 && !inputValue) {
-        return (
-          <NoOption>No options...</NoOption>
-        )
-      }
-    }
-
-    const noMatching = () => {
-      if (inputValue) {
-        return (
-          <NoOption>No match itens for "{inputValue}"</NoOption>
-        )
-      }
-    }
-
-    return (
-      <Wrapper>
-        {noOptions()}
-        {noMatching()}
-      </Wrapper>
-    )
-  }, [])
-
-  const DropdownIndicator = useCallback((props: any) => (
-    <components.DropdownIndicator {...props}>
-      {iconLoader('sortIcon')}
-    </components.DropdownIndicator>
-  ), [])
-
-  const Option = useCallback((props: any) => {
-    return (
-      <components.Option {...props}>
-        <OptionValue>
-          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
-          <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-        </OptionValue>
-        <OptionValue>
-          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
-          <OptionLabel>{props.data.commit}</OptionLabel>
-        </OptionValue>
-      </components.Option>
-    )
-  }, [])
-
-  const SingleValue = useCallback((props: any) => {
-    return (
-      <OptionSelected>
-        <OptionValue>
-          {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
-          <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-        </OptionValue>
-        <OptionValue>
-          {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
-          <OptionLabel>{props.data.commit}</OptionLabel>
-        </OptionValue>
-      </OptionSelected>
-    )
-  }, [])
-
-  const hasErrorWithNoOptions = (options: any, dataError: Record<string, any> | undefined) => {
-    const hasNoOptions = options?.length === 0
-    const hasError = dataError !== undefined
-
-    return hasNoOptions && hasError
-  }
-
-  const Placeholder = useCallback((args: any) => {
-    const hasDataError = hasErrorWithNoOptions(
-      args?.selectProps?.options,
-      args?.selectProps?.dataError
-    )
-
-    return (
-      <components.Placeholder {...args}>
-        {hasDataError ? 'Error data loading' : 'Select...'}
-      </components.Placeholder>
-    )
-  }, [])
-
-  const componentConfiguration = {
-    Option,
-    SingleValue,
-    DropdownIndicator,
-    LoadingIndicator: () => null,
-    LoadingMessage,
-    NoOptionsMessage,
-    Placeholder
-  }
-
-  const dataError = {
-    hasDataError: hasErrorWithNoOptions(props?.options, props?.dataError),
-    dataErrorMessage: getResponse4xxErrorMessage(props?.dataError)
-  }
-
-  const getOptionLabel = (option: any) => {
+  const getOptionLabel = useCallback((option: any) => {
     return `${option.branch} ${option.commit}`
-  }
+  }, [])
 
   const customFilter = createFilter({
     ignoreCase: true,
@@ -227,25 +221,26 @@ const SelectCustom = (props: SelectProps) => {
     <Container>
       <ReactSelect
         classNamePrefix='devopness'
-        className={`translate ${props?.className}`}
+        className={`translate ${props.className || ''}`}
         styles={customStyles}
         theme={customTheme}
+        components={reactSelectCustomComponents}
         filterOption={customFilter}
-        options={props?.options}
-        getOptionLabel={getOptionLabel}
-        components={componentConfiguration}
-        placeholder={props?.placeholder}
-        hasError={(Boolean(props?.error) || Boolean(props?.dataError))}
-        hideFirstIcon={Boolean(props?.hideFirstIcon)}
+        options={props.options}
+        placeholder={props.placeholder}
+        hasError={Boolean(props.error)}
+        blurInputOnSelect
+        ref={props.inputref}
         isSearchable={!props.readOnly}
         menuIsOpen={props.readOnly ? false : undefined}
         isDisabled={props.disabled}
+        getOptionLabel={getOptionLabel}
+        hideFirstIcon={Boolean(props.hideFirstIcon)}
         {...props}
       />
 
       {
-        (Boolean(props?.error) || Boolean(props?.dataError)) &&
-        <ErrorMessageComponent error={props?.error} dataError={dataError} />
+        Boolean(props.error) && <ErrorMessageComponent error={props.error} />
       }
     </Container>
   )

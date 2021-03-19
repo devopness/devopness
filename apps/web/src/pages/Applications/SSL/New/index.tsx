@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 
-import { useProjects } from '../../../../app/redux/projects'
-import { useApplications } from '../../../../app/redux/applications'
-import { useSSL } from '../../../../app/redux/ssl'
+import { useApplications } from 'src/app/redux/applications'
+import { useSSL } from 'src/app/redux/ssl'
 
-import useFormError from '../../../../hooks/useFormError'
+import useFormError from 'src/hooks/useFormError'
 
 import {
   Label,
@@ -17,7 +16,7 @@ import {
   Container,
   Button,
   Alert
-} from '../../../../components/Forms'
+} from 'src/components/Forms'
 
 import {
   GridButtons,
@@ -33,15 +32,19 @@ interface FormData {
   };
 };
 
-const NewSSL: React.FC = (): JSX.Element => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+interface SSLFormProps {
+  projectId: string;
+  environmentId: string;
+  applicationId: string;
+}
 
-  const { openedProject } = useProjects()
-  const { openedApplication, fetchApplications } = useApplications()
+const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
+  const { openedApplication } = useApplications()
   const {
     addSSL,
     ssl,
-    resetSSLError
+    resetSSLError,
+    resetSSLData
   } = useSSL()
 
   const {
@@ -53,26 +56,22 @@ const NewSSL: React.FC = (): JSX.Element => {
     getValues
   } = useForm<FormData>()
 
-  const { error, success } = ssl
-
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(error, setError, fieldList, resetSSLError)
+  useFormError(ssl.error, setError, fieldList, resetSSLError)
 
-  const onSubmit = (data: FormData): void => {
+  const onSubmit = (formData: FormData): void => {
     const sslCertificateCreate: SdkModels.SslCertificateCreate = {
-      domains: [data.domain],
-      issuer: data.issuer.value,
+      domains: [formData.domain],
+      issuer: formData.issuer.value,
       type: SdkModels.SslCertificateType.SingleDomain,
       validation_level: SdkModels.SslCertificateValidationLevel.DV,
     }
 
-    setSubmitting(true)
-    addSSL(openedApplication.data?.id, sslCertificateCreate)
+    addSSL(Number(applicationId), sslCertificateCreate)
   }
 
-  const onCancel = (event: any): void => {
-    event.preventDefault()
-    navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/`)
+  const onCancel = (): void => {
+    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
   }
 
   const SSLCertificateIssuers = [
@@ -83,12 +82,13 @@ const NewSSL: React.FC = (): JSX.Element => {
   ]
 
   useEffect(() => {
-    if (success) {
-      fetchApplications()
-      navigate(`/projects/${openedProject.data?.id}/applications/${openedApplication.data?.id}/`)
+    if (ssl.success) {
+      ssl.actionId && navigate(`/actions/${ssl.actionId}/`)
     }
-    setSubmitting(false)
-  }, [error, success])
+    return () => {
+      resetSSLData()
+    }
+  }, [ssl.success])
 
   useEffect(() => {
     if (openedApplication.data !== null) {
@@ -156,9 +156,9 @@ const NewSSL: React.FC = (): JSX.Element => {
           <CancelButton>
             <Button
               type='button'
-              disabled={submitting}
+              disabled={ssl.loading}
               buttonType='outlinedSecondary'
-              onClick={(event) => onCancel(event)}
+              onClick={onCancel}
             >
               CANCEL
             </Button>
@@ -166,8 +166,8 @@ const NewSSL: React.FC = (): JSX.Element => {
           <ConfirmButton>
             <Button
               type='submit'
-              disabled={submitting}
-              loading={submitting}
+              disabled={ssl.loading}
+              loading={ssl.loading}
             >
               CONFIRM
             </Button>
@@ -179,4 +179,4 @@ const NewSSL: React.FC = (): JSX.Element => {
   )
 }
 
-export default NewSSL
+export default SSLForm

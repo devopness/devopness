@@ -19,8 +19,8 @@ const CredentialStep = (props: CredentialStepProps) => {
 
   const {
     control,
-    errors,
-    register
+    register,
+    formState
   } = useFormContext()
 
   useEffect(() => {
@@ -46,14 +46,16 @@ const CredentialStep = (props: CredentialStepProps) => {
 
       <Label value='Provider' />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (<Select
+          options={providerOptions}
+          error={formState.errors?.blueprint?.provider || formState.errors?.provider}
+          {...controllerProps}
+        />)}
         key='provider'
         name='provider'
-        options={providerOptions}
         defaultValue={null}
-        error={errors?.blueprint?.provider || errors?.provider}
         rules={{ required: true }}
-        control={control}
       />
 
       <Label
@@ -67,7 +69,7 @@ const CredentialStep = (props: CredentialStepProps) => {
       <Input
         type='text'
         name='hostname'
-        error={errors?.hostname}
+        error={formState.errors?.hostname}
         inputref={register({ required: true })}
       />
 
@@ -75,7 +77,7 @@ const CredentialStep = (props: CredentialStepProps) => {
       <Input
         type='text'
         name='ip_address'
-        error={errors?.ip_address}
+        error={formState.errors?.ip_address}
         inputref={register({ required: true })}
       />
 
@@ -84,7 +86,7 @@ const CredentialStep = (props: CredentialStepProps) => {
         type='number'
         removeArrows
         name='ssh_port'
-        error={errors?.ssh_port}
+        error={formState.errors?.ssh_port}
         inputref={register({ required: true })}
       />
 
@@ -97,22 +99,24 @@ const CredentialStep = (props: CredentialStepProps) => {
         `}
       />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (<Select
+          options={[
+            { label: 'Yes', value: true },
+            { label: 'No', value: false },
+          ]}
+          defaultValue={{
+            label: 'Yes',
+            value: true
+          }}
+          error={formState.errors?.validate_access_to_server}
+          readOnly={props.onboarding}
+          blurInputOnSelect
+          {...controllerProps}
+        />)}
         key='validate_web_public_access'
         name='validate_web_public_access'
-        options={[
-          { label: 'Yes', value: true },
-          { label: 'No', value: false },
-        ]}
-        defaultValue={{
-          label: 'Yes',
-          value: true
-        }}
-        readOnly={props.onboarding}
-        error={errors?.validate_access_to_server}
         rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
       />
     </>
   )

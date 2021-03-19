@@ -3,9 +3,9 @@
  * redux state.
  */
 import * as actions from './constants'
-import { SdkModels, SdkExceptions, ApiResponse } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
-import { CreateActionProps } from '../../helpers/redux'
+import { CreateActionProps } from 'src/helpers/redux'
 import { GenericData, GenericDataList } from '../type'
 
 export interface InitialStatePipelines {
@@ -28,10 +28,16 @@ export const initialState: InitialStatePipelines = {
   }
 }
 
-const removeScriptOfThePipelines = (scripts: SdkModels.Script[], scriptId: number) => {
-  return scripts?.filter(pipeline => {
-    return pipeline.id !== scriptId
-  })
+const handleRemovePipelineById = (pipelineId: number, pipelines: GenericDataList<SdkModels.Script>) => {
+  let newListPipelines: SdkModels.Script[] = []
+
+  if (pipelines.data) {
+    newListPipelines = pipelines.data.filter((pipeline) => {
+      return (pipeline.id !== pipelineId)
+    })
+  }
+
+  return newListPipelines
 }
 
 export default (state: InitialStatePipelines = initialState, action: CreateActionProps): InitialStatePipelines => {
@@ -50,7 +56,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         ...state,
         pipelines: {
           ...state.pipelines,
-          data: action.payload,
+          data: action.payload.data,
           loading: false
         }
       }
@@ -79,7 +85,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         ...state,
         pipelines: {
           ...state.pipelines,
-          success: 'New application pipeline step added',
+          success: 'New application pipeline step added.',
           loading: false,
         }
       }
@@ -94,7 +100,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         }
       }
 
-    case actions.DELETE_SCRIPT:
+    case actions.DELETE_PIPELINE:
       return {
         ...state,
         pipelines: {
@@ -103,22 +109,18 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         }
       }
 
-    case actions.DELETE_SCRIPT_DONE:
-      const pipelineData = state.pipelines.data
-        ? removeScriptOfThePipelines(state.pipelines.data, action.payload?.scriptId)
-        : null
-
+    case actions.DELETE_PIPELINE_DONE:
       return {
         ...state,
         pipelines: {
           ...state.pipelines,
           loading: false,
-          data: pipelineData,
+          data: handleRemovePipelineById(action.payload.data.pipelineRemoved, state.pipelines),
           success: 'Pipeline script successfully deleted',
         }
       }
 
-    case actions.DELETE_SCRIPT_ERROR:
+    case actions.DELETE_PIPELINE_ERROR:
       return {
         ...state,
         pipelines: {
