@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import React, { Fragment, useState } from 'react'
 import styled from 'styled-components'
-import { withKnobs, text, boolean, select } from '@storybook/addon-knobs'
-import { storiesOf } from '@storybook/react'
 import { Cell, Column, RowOriginalProps } from 'react-table'
+import { withKnobs, text, boolean, select, color } from '@storybook/addon-knobs'
+import { action } from '@storybook/addon-actions'
+import { storiesOf } from '@storybook/react'
 
 import Table from './'
 import CellWrapper from './CellWrapper'
@@ -10,6 +11,7 @@ import Button, { ButtonType } from '../../components/Button'
 import Container from '../../components/Forms/Container'
 import { CheckboxRow, CheckboxFather } from '../../app/components/core/MaterialCheckbox/tableCheckbox'
 import Tooltip from '../../components/Tooltip'
+import Pagination from '../../components/Pagination'
 import LoggerUtils from '../../utils/LoggerUtils'
 import { getColor } from '../../helpers/theme'
 import iconLoader from '../../helpers/iconLoader'
@@ -143,7 +145,7 @@ const columnsDefault: Column<RowData>[] = [
       return (<CellWrapper
         icon={row.original.icon}
         value={row.original.name}
-        iconBackgroundColor={text('Icon background color', getColor('primary'))}
+        iconBackgroundColor={color('Icon background color', getColor('primary'))}
       />)
     }
   },
@@ -165,7 +167,7 @@ const Default = () => (
   <Table<RowData>
     columns={columnsDefault}
     data={rowsDefault}
-    hoverColor={text('Hover Color', getColor('background'))}
+    hoverColor={color('Hover Color', getColor('background'))}
     disabledTable={boolean('Disabled table', false)}
     buttonLoadingEffect
   />
@@ -202,7 +204,7 @@ const Empty = () => {
     <Table<RowData>
       columns={columnsEmptyTable}
       data={[]}
-      hoverColor={text('Hover Color', getColor('background'))}
+      hoverColor={color('Hover Color', getColor('background'))}
       emptyTableMessage={text('Empty Table Message', 'You do not have any items created for this module. To create use the Add button above.')}
       skeletonImage={select('Empty image', optionsImage, imageDefault)}
     />
@@ -220,7 +222,7 @@ const WithCheckbox = () => {
         return (<CellWrapper
           icon={row.original.icon}
           value={row.original.name}
-          iconBackgroundColor={text('Icon background color', getColor('primary'))}
+          iconBackgroundColor={color('Icon background color', getColor('primary'))}
         />)
       }
     },
@@ -252,7 +254,7 @@ const WithCheckbox = () => {
     <Table<RowData>
       columns={columnsWithCheckbox}
       data={rowsDefault}
-      hoverColor={text('Hover Color', getColor('background'))}
+      hoverColor={color('Hover Color', getColor('background'))}
     />
   )
 }
@@ -266,8 +268,8 @@ const setCustomTooltip = (items: string[]) => (
     }
     disableHover={!items.length}
     styles={{
-      backgroundColor: text('TooltipBackgroundColor', getColor('environment')),
-      color: text('TooltipColor', getColor('white')),
+      backgroundColor: color('TooltipBackgroundColor', getColor('environment')),
+      color: color('TooltipColor', getColor('white')),
     }}
   >
     <CircleText>{items.length}</CircleText>
@@ -330,7 +332,7 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
               {data.value}
             </Tooltip>
           }
-          iconBackgroundColor={text('Color', getColor('primary'))}
+          iconBackgroundColor={color('Color', getColor('primary'))}
         />
       )
     }
@@ -388,7 +390,7 @@ const WithTooltip = () => (
   <Table<RowTooltipTable>
     columns={columnsWithTooltip}
     data={rowsWithTooltip}
-    hoverColor={text('Hover Color', getColor('background'))}
+    hoverColor={color('Hover Color', getColor('background'))}
     buttonLoadingEffect
   />
 )
@@ -580,7 +582,7 @@ const columnsWithActionStates: Column<WithActionStatesData>[] = [
       return (<CellWrapper
         icon={row.original.icon}
         value={row.original.name}
-        iconBackgroundColor={text('Icon background color', getColor('primary'))}
+        iconBackgroundColor={color('Icon background color', getColor('primary'))}
       />)
     }
   },
@@ -608,7 +610,7 @@ const WithActionStates = () => (
   <Table<WithActionStatesData>
     columns={columnsWithActionStates}
     data={rowsWithActionStates}
-    hoverColor={text('Hover Color', getColor('background'))}
+    hoverColor={color('Hover Color', getColor('background'))}
     disabledTable={boolean('Disabled table', false)}
     buttonLoadingEffect
   />
