@@ -1,40 +1,31 @@
 import React from 'react'
 import { action } from '@storybook/addon-actions'
-import { withKnobs, boolean, text, radios } from '@storybook/addon-knobs'
-
+import { withKnobs, boolean, text, radios, color } from '@storybook/addon-knobs'
+import { storiesOf } from '@storybook/react'
 import { makeStyles } from '@material-ui/core/styles'
 import Grid from '@material-ui/core/Grid'
 
 import { getColor } from '../../helpers/theme'
 import Button, { ButtonType } from '.'
 
-export default {
-  title: 'Button',
-  component: Button,
-  decorators: [withKnobs],
-}
-
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
   root: {
     marginTop: 40
   }
 }))
 
-export const Default = () => {
+const Default = () => {
   const classes = useStyles()
 
   const isDisabled = boolean('Disabled', false)
 
   const label = text('Label', 'Default')
 
-  const typeSizeDefault = undefined
-
   const optionsSize = {
-    'Default': undefined,
+    'Default': 'default',
     'Medium': 'medium'
   }
-
-  const typeSize = radios('Size', optionsSize, typeSizeDefault)
+  const typeSize = radios('Button size', optionsSize, 'default')
 
   const buttonTypeDefault = undefined
 
@@ -57,23 +48,30 @@ export const Default = () => {
 
   const iconOrLoading = radios('Add icon or loading', optionsIconOrLoading, defaultValue)
 
-  const color = text('Color', getColor('white'))
-  const backgroundColor = text('Background color', getColor('primary'))
-  const borderColor = text('Border color', getColor('primary'))
+  const customizeManually = boolean('Customize manually', false)
+  let buttonColor
+  let backgroundColor
+  let borderColor
+
+  if (customizeManually) {
+    buttonColor = color('Color', getColor('white'))
+    backgroundColor = color('Background color', getColor('primary'))
+    borderColor = color('Border color', getColor('primary'))
+  }
 
   return (
     <Grid container className={classes.root}>
       <Grid item xs={3}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            typeSize={typeSize}
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
             buttonType={buttonType}
             disabled={isDisabled}
             onClick={action('clicked')}
             icon={(iconOrLoading === 'icon' && 'leftArrow') || undefined}
             loading={iconOrLoading === 'loading'}
 
-            color={color}
+            color={buttonColor}
             backgroundColor={backgroundColor}
             borderColor={borderColor}
           >
@@ -85,29 +83,57 @@ export const Default = () => {
   )
 }
 
-export const OutlinedSecondary = () => {
+const Primary = () => {
+  const classes = useStyles()
+
+  const isDisabled = boolean('Disabled', false)
+  const label = text('Label', 'Default')
+
+  const optionsSize = {
+    'Default': 'default',
+    'Medium': 'medium'
+  }
+  const typeSize = radios('Button size', optionsSize, 'default')
+
+  return (
+    <Grid container className={classes.root}>
+      <Grid item xs={3}>
+        <Grid container justify='center' className={classes.root}>
+          <Button
+            type='button'
+            onClick={action('clicked')}
+            disabled={isDisabled}
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
+          >
+            {label}
+          </Button>
+        </Grid>
+      </Grid>
+    </Grid>
+  )
+}
+
+const Secondary = () => {
   const classes = useStyles()
   const isDisabled = boolean('Disabled', false)
   const buttonLabel = text('Label', 'Default')
 
+  const optionsSize = {
+    'Default': 'default',
+    'Medium': 'medium'
+  }
+  const typeSize = radios('Button size', optionsSize, 'default')
+
   return (
     <Grid container className={classes.root}>
-      <Grid item xs={6}>
+      <Grid item xs={12}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
+            onClick={action('clicked')}
+            disabled={isDisabled}
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
             buttonType={ButtonType.OutlinedSecondary}
-            disabled={isDisabled}
-            onClick={action('clicked')}
-          >
-            {buttonLabel}
-          </Button>
-        </Grid>
-        <Grid container justify='center' className={classes.root}>
-          <Button
-            buttonType={ButtonType.OutlinedSecondary}
-            typeSize='medium'
-            disabled={isDisabled}
-            onClick={action('clicked')}
           >
             {buttonLabel}
           </Button>
@@ -117,29 +143,27 @@ export const OutlinedSecondary = () => {
   )
 }
 
-export const OutlinedAuxiliary = () => {
+const Auxiliary = () => {
   const classes = useStyles()
   const isDisabled = boolean('Disabled', false)
   const buttonLabel = text('Label', 'Default')
 
+  const optionsSize = {
+    'Default': 'default',
+    'Medium': 'medium'
+  }
+  const typeSize = radios('Button size', optionsSize, 'default')
+
   return (
     <Grid container className={classes.root}>
-      <Grid item xs={6}>
+      <Grid item xs={12}>
         <Grid container justify='center' className={classes.root}>
           <Button
+            type='button'
+            onClick={action('clicked')}
+            disabled={isDisabled}
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
             buttonType={ButtonType.OutlinedAuxiliary}
-            disabled={isDisabled}
-            onClick={action('clicked')}
-          >
-            {buttonLabel}
-          </Button>
-        </Grid>
-        <Grid container justify='center' className={classes.root}>
-          <Button
-            buttonType={ButtonType.OutlinedAuxiliary}
-            typeSize='medium'
-            disabled={isDisabled}
-            onClick={action('clicked')}
           >
             {buttonLabel}
           </Button>
@@ -149,29 +173,27 @@ export const OutlinedAuxiliary = () => {
   )
 }
 
-export const BorderLess = () => {
+const BorderLess = () => {
   const classes = useStyles()
   const isDisabled = boolean('Disabled', false)
   const buttonLabel = text('Label', 'Default')
 
+  const optionsSize = {
+    'Default': 'default',
+    'Medium': 'medium'
+  }
+  const typeSize = radios('Button size', optionsSize, 'default')
+
   return (
     <Grid container className={classes.root}>
-      <Grid item xs={6}>
+      <Grid item xs={12}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            buttonType={ButtonType.Borderless}
-            disabled={isDisabled}
+            type='button'
             onClick={action('clicked')}
-          >
-            {buttonLabel}
-          </Button>
-        </Grid>
-        <Grid container justify='center' className={classes.root}>
-          <Button
-            typeSize='medium'
-            buttonType={ButtonType.Borderless}
             disabled={isDisabled}
-            onClick={action('clicked')}
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
+            buttonType={ButtonType.Borderless}
           >
             {buttonLabel}
           </Button>
@@ -181,70 +203,103 @@ export const BorderLess = () => {
   )
 }
 
-export const Loading = () => {
+const Loading = () => {
   const classes = useStyles()
   const isDisabled = boolean('Disabled', false)
+
+  const typeOrientationDefault = 'left'
+  const optionsOrientation: Record<string, string> = {
+    'Loading on the left': 'left',
+    'Loading on the right': 'right'
+  }
+  const revertOrientation = radios('Loading orientation', optionsOrientation, typeOrientationDefault)
+
   const buttonLabel = text('Label', 'Default')
+
+  const optionsSize = {
+    'Default': 'default',
+    'Medium': 'medium'
+  }
+  const typeSize = radios('Size', optionsSize, 'default')
+
+  const buttonTypeDefault = undefined
+
+  const optionsTypeSize: Record<string, any> = {
+    'Default': undefined,
+    'Outlined Secondary': ButtonType.OutlinedSecondary,
+    'Outlined Auxiliary': ButtonType.OutlinedAuxiliary,
+    'Border Less': ButtonType.Borderless,
+  }
+
+  const buttonType = radios('Type Button', optionsTypeSize, buttonTypeDefault)
 
   return (
     <Grid container className={classes.root}>
-      <Grid item xs={6}>
+      <Grid item xs={12}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            disabled={isDisabled}
-            color={getColor('white')}
+            type='button'
             onClick={action('clicked')}
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
+            disabled={isDisabled}
+            buttonType={buttonType}
+            revertOrientation={(revertOrientation !== 'left')}
             loading
           >
             {buttonLabel}
           </Button>
         </Grid>
-        <Grid container justify='center' className={classes.root}>
-          <Button
-            typeSize='medium'
-            disabled={isDisabled}
-            color={getColor('white')}
-            onClick={action('clicked')}
-            loading
-          >
-            {buttonLabel}
-          </Button>
-        </Grid>
       </Grid>
     </Grid>
   )
 }
 
-export const Icon = () => {
+const Icon = () => {
   const classes = useStyles()
   const isDisabled = boolean('Disabled', false)
 
-  const typeOrientationDefault = 0
-  const optionsOrientation: Record<string, number> = { 'Left': 0, 'Right': 1 }
-  const revertOrientation = radios('Orientation', optionsOrientation, typeOrientationDefault)
-
   const buttonLabel = text('Label', 'Default')
+
+  const optionsSize = {
+    'Default': 'default',
+    'Medium': 'medium'
+  }
+  const typeSize = radios('Button size', optionsSize, 'default')
+
+  const optionsTypeSize: Record<string, any> = {
+    'Default': undefined,
+    'Outlined Secondary': ButtonType.OutlinedSecondary,
+    'Outlined Auxiliary': ButtonType.OutlinedAuxiliary,
+    'Border Less': ButtonType.Borderless,
+  }
+  const buttonType = radios('Type Button', optionsTypeSize, undefined)
+
+  const typeOrientationDefault = 'left'
+  const optionsOrientation: Record<string, string> = {
+    'Icon on the left': 'left',
+    'Icon on the right': 'right'
+  }
+  const revertOrientation = radios('Icon orientation', optionsOrientation, typeOrientationDefault)
+
+  const iconDefault = 'leftArrow'
+  const iconOptions = {
+    'Icon right arrow': 'rightArrow',
+    'Icon left arrow': 'leftArrow',
+  }
+  const iconSelected = radios('Select icon:', iconOptions, iconDefault)
 
   return (
     <Grid container className={classes.root}>
-      <Grid item xs={6}>
+      <Grid item xs={12}>
         <Grid container justify='center' className={classes.root}>
           <Button
-            revertOrientation={!!revertOrientation}
-            disabled={isDisabled}
+            type='button'
             onClick={action('clicked')}
-            icon='leftArrow'
-          >
-            {buttonLabel}
-          </Button>
-        </Grid>
-        <Grid container justify='center' className={classes.root}>
-          <Button
-            revertOrientation={!!revertOrientation}
-            typeSize='medium'
             disabled={isDisabled}
-            onClick={action('clicked')}
-            icon='leftArrow'
+            typeSize={(typeSize !== 'default') ? typeSize : undefined}
+            revertOrientation={revertOrientation !== 'left'}
+            icon={iconSelected}
+            buttonType={buttonType}
           >
             {buttonLabel}
           </Button>
@@ -253,3 +308,13 @@ export const Icon = () => {
     </Grid>
   )
 }
+
+storiesOf('Components/Button', module)
+  .addDecorator(withKnobs)
+  .add('Default', () => <Default />)
+  .add('Primary', () => <Primary />)
+  .add('Secondary', () => <Secondary />)
+  .add('Auxiliary', () => <Auxiliary />)
+  .add('Border Less', () => <BorderLess />)
+  .add('Loading', () => <Loading />)
+  .add('Icon', () => <Icon />)

@@ -4,26 +4,26 @@ import { getColor, getFont } from '../../helpers/theme'
 
 import { ButtonProps } from './index'
 
-const backgroundColor = (buttonType?: string, value?: string) => {
+const backgroundColor = (buttonType?: string) => {
   switch (buttonType) {
     case 'borderless':
       return 'transparent'
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
-      return value || getColor('white')
+      return getColor('white')
     default:
-      return value || getColor('primary')
+      return getColor('primary')
   }
 }
 
-const getTextColor = (buttonType?: string, value?: string) => {
+const getTextColor = (buttonType?: string) => {
   switch (buttonType) {
     case 'borderless':
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
-      return value || getColor('primary')
+      return getColor('primary')
     default:
-      return value || getColor('white')
+      return getColor('white')
   }
 }
 
@@ -36,16 +36,16 @@ const getBorderStyle = (buttonType?: string) => {
   }
 }
 
-const getBorderColor = (buttonType?: string, value?: string) => {
+const getBorderColor = (buttonType?: string) => {
   switch (buttonType) {
     case 'borderless':
       return getColor('transparent')
     case 'outlinedSecondary':
-      return value || getColor('primary')
+      return getColor('primary')
     case 'outlinedAuxiliary':
-      return value || getColor('gray30')
+      return getColor('gray30')
     default:
-      return value || getColor('primary')
+      return getColor('primary')
   }
 }
 
@@ -72,22 +72,21 @@ export const BaseButton = styled.button<ButtonProps>`
   justify-content: center;
   align-items: center;
   ${(props) => props.revertOrientation && 'flex-direction: row-reverse;'}
-  cursor: pointer;
-  border: 1px;
-  border-radius: 25px;
-  font-family: ${getFont('robotoDefault')};
-  text-transform: uppercase;
-  padding: 5px 15px;
-  font-size: 13px;
-  margin: ${(props) => props.noMargin ? '0' : '0 15px'};
-
-  border-width: ${(props) => getBorderWidth(props.typeSize)};
-  border-style: ${(props) => getBorderStyle(props.buttonType)};
-  border-color: ${(props) => getBorderColor(props.buttonType, props.borderColor)};
-  color: ${(props) => getTextColor(props.buttonType, props.color)};
-  background-color: ${(props) => backgroundColor(props.buttonType, props.backgroundColor)};
   height: ${(props) => getTypeSize(props.typeSize)};
   line-height: 1;
+  font-family: ${getFont('robotoDefault')};
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 5px 15px;
+  margin: ${(props) => props.noMargin ? '0' : '0 15px'};
+  border: 1px;
+  border-radius: 25px;
+  border-width: ${(props) => getBorderWidth(props.typeSize)};
+  border-style: ${(props) => getBorderStyle(props.buttonType)};
+  border-color: ${(props) => props.borderColor || getBorderColor(props.buttonType)};
+  color: ${(props) => props.color || getTextColor(props.buttonType)};
+  background-color: ${(props) => props.backgroundColor || backgroundColor(props.buttonType)};
   transition: filter 0.3s;
 
   &:hover:enabled, &:focus {
@@ -105,14 +104,28 @@ export const BaseButton = styled.button<ButtonProps>`
   user-select: none; /* Standard syntax */
 `
 
-export const SmallWrapper = styled.div<ButtonProps>`
+export const ContentLoading = styled.div<ButtonProps>`
   width: 13px;
   height: 13px;
+
   ${(props) => {
     if (props.revertOrientation) {
-      return props.icon ? 'margin-left: 9px' : 'margin-left: 10px'
+      return 'margin-left: 10px'
     } else {
-      return props.icon ? 'margin-right: 9px' : 'margin-right: 10px'
+      return 'margin-right: 10px'
+    }
+  }};
+`
+
+export const ContentIcon = styled.div<ButtonProps>`
+  width: 13px;
+  height: 13px;
+
+  ${(props) => {
+    if (props.revertOrientation) {
+      return 'margin-left: 9px'
+    } else {
+      return 'margin-right: 9px'
     }
   }};
 `

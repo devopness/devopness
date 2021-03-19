@@ -2,13 +2,18 @@ import React, { ButtonHTMLAttributes } from 'react'
 
 import CircleBubble from '../../app/components/core/Loader/CircleBubble'
 import iconLoader from '../../helpers/iconLoader'
+import { getColor } from '../../helpers/theme'
 
-import { BaseButton, SmallWrapper } from './styled'
+import {
+  BaseButton,
+  ContentLoading,
+  ContentIcon
+} from './styled'
 
 export enum ButtonType {
-  Borderless = "borderless",
-  OutlinedSecondary = "outlinedSecondary",
-  OutlinedAuxiliary = "outlinedAuxiliary",
+  Borderless = 'borderless',
+  OutlinedSecondary = 'outlinedSecondary',
+  OutlinedAuxiliary = 'outlinedAuxiliary',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -17,70 +22,104 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * the "medium" variation that changes to 27px
    * */
   typeSize?: string;
-  /** style variation type */
-  buttonType?: ButtonType;
-  /** Icon name */
+  /**
+   * Icon name */
   icon?: string;
-  /** Enable button loading animation */
+  /**
+   * Enable button loading animation */
   loading?: boolean;
   /**
    * With the property "revertOrientation" it is possible to change the positioning of
    * the elements inside the button as "icon" or "loading"
    * */
   revertOrientation?: boolean;
-  /** Customize elements color */
+  /**
+   * Predefined style variations for the button */
+  buttonType?: ButtonType;
+  /** `Warning`: This property overrides the style defined by the `buttonType` property!
+   *
+   * Customize elements color
+   * */
   color?: string;
-  /** Customize background color */
+  /** `Warning`: This property overrides the style defined by the `buttonType` property!
+   *
+   * Customize background color
+   * */
   backgroundColor?: string;
-  /** Customize border color */
+  /** `Warning`: This property overrides the style defined by the `buttonType` property!
+   *
+   * Customize border color
+   * */
   borderColor?: string;
   /**
    * The button component has a 15px margin on its sides, to remove activate the "noMargin" property
    * */
   noMargin?: boolean;
-  children?: React.ReactNode;
 }
 
-const Button = (props: ButtonProps): JSX.Element => {
+const getTextColor = (buttonType?: string) => {
+  switch (buttonType) {
+    case 'borderless':
+    case 'outlinedSecondary':
+    case 'outlinedAuxiliary':
+      return getColor('primary')
+    default:
+      return getColor('white')
+  }
+}
+
+const Button = ({
+  typeSize,
+  buttonType,
+  icon,
+  loading = false,
+  revertOrientation,
+  color,
+  backgroundColor,
+  borderColor,
+  noMargin,
+  disabled,
+  onClick,
+  title,
+  children
+}: ButtonProps): JSX.Element => {
   const customizeStyle = {
-    color: props?.color,
-    backgroundColor: props?.backgroundColor,
-    borderColor: props?.borderColor,
+    color,
+    backgroundColor,
+    borderColor,
   }
 
-  const handleLoadingAndIcons = (revertOrientation?: boolean) => {
-    if (props?.loading) {
-      return <SmallWrapper revertOrientation={revertOrientation}>
-        <CircleBubble color={props?.color} size={2} />
-      </SmallWrapper>
+  const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
+    if (loading) {
+      return <ContentLoading revertOrientation={revertOrientation}>
+        <CircleBubble color={getTextColor(buttonType)} size={2} />
+      </ContentLoading>
     } else {
-      return <SmallWrapper
-        icon={props?.icon}
-        revertOrientation={revertOrientation}
-      >
-        {iconLoader(props?.icon, 13)}
-      </SmallWrapper>
+      return <ContentIcon icon={icon} revertOrientation={revertOrientation}>
+        {iconLoader(icon, 13)}
+      </ContentIcon>
     }
   }
 
   return (
     <BaseButton
-      typeSize={props?.typeSize}
-      buttonType={props?.buttonType}
-      revertOrientation={props?.revertOrientation}
-      noMargin={props?.noMargin}
-      disabled={props?.disabled}
-      type={props?.type}
+      typeSize={typeSize}
+      buttonType={buttonType}
+      revertOrientation={revertOrientation}
+      noMargin={noMargin}
+      disabled={disabled}
       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-        if (props?.onClick) {
-          props?.onClick(event)
+        if (onClick) {
+          onClick(event)
         }
       }}
-      title={props?.title}
+      title={title}
       {...customizeStyle}
     >
-      { (props?.loading || props?.icon) && handleLoadingAndIcons(props?.revertOrientation)}
-      <span className='translate'>{props.children}</span>
+      {
+        Boolean(loading || icon) && handleLoadingAndIcons(revertOrientation)
+      }
+      <span className='translate'>{children}</span>
     </BaseButton>
   )
 }
