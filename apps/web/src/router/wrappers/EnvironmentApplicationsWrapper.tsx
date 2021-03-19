@@ -22,7 +22,11 @@ const EnvironmentApplicationsWrapper = ({ children, environmentId }: PropsWithCh
     if (!environmentId) {
       navigate('/404')
     } else if (applications.data === null) {
-      fetchListEnvironmentApplications(Number(environmentId))
+      const pathApplicationsContext = `/environments/${environmentId}/applications`
+      const isApplicationsContext = hookLocation.location.href.includes(pathApplicationsContext)
+      if (isApplicationsContext) {
+        fetchListEnvironmentApplications(Number(environmentId))
+      }
     }
     return function cleanupApplication() {
       resetApplicationsData()

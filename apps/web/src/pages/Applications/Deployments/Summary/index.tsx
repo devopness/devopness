@@ -63,9 +63,7 @@ const Deployments = () => {
     return (order === 'desc') ? sortDeploymentListAscending.reverse() : sortDeploymentListAscending
   }
 
-  const handleTableData = () => {
-    const deploymentList: SdkModels.Deployment[] = applicationDeployments.data
-
+  const handleTableData = (deploymentList: SdkModels.Deployment[]) => {
     const orderedDeploymentList = handleSortDeploymentList(deploymentList, 'desc')
 
     const tableListData = orderedDeploymentList.map((deploy) => {
@@ -176,7 +174,7 @@ const Deployments = () => {
 
   useEffect(() => {
     if (Array.isArray(applicationDeployments.data)) {
-      handleTableData()
+      handleTableData(applicationDeployments.data)
     }
   }, [applicationDeployments.data])
 

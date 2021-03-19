@@ -74,8 +74,10 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
   ]
 
   useEffect(() => {
-    services.data && setTableData(services.data)
-  }, [])
+    if (Array.isArray(services.data)) {
+      setTableData(services.data)
+    }
+  }, [services.data])
 
   return (
     <Table<ServiceData>

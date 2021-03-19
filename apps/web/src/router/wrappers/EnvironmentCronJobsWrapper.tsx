@@ -1,7 +1,6 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
-import Loader from 'src/app/components/core/Loader'
 import { navigate } from '@reach/router'
 import { useCronJobs } from 'src/redux/cron-jobs'
 
@@ -31,10 +30,6 @@ const EnvironmentCronJobsWrapper = ({ children, environmentId }: PropsWithChildr
       resetCronJobData()
     }
   }, [hookLocation, environmentId])
-
-  if (cronJobs.data === null) {
-    return (<Loader />)
-  }
 
   return children
 }

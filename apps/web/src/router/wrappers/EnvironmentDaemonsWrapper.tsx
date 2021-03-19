@@ -1,7 +1,5 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
-
-import Loader from 'src/app/components/core/Loader'
 
 import { useDaemons } from 'src/app/redux/daemons'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -32,10 +30,6 @@ const EnvironmentDaemonsWrapper = ({ children, environmentId }: PropsWithChildre
       resetDaemonsData()
     }
   }, [hookLocation, environmentId])
-
-  if (daemons.data === null) {
-    return (<Loader />)
-  }
 
   return children
 }

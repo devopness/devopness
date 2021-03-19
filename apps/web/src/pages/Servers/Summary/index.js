@@ -83,7 +83,7 @@ const ServerSummary = ({ projectId, environmentId }) => {
     if (Array.isArray(servers.data)) {
       handleMountTableData(servers.data)
     }
-  }, [servers.loading])
+  }, [servers.data])
 
   return (
     <Table

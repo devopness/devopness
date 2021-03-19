@@ -65,7 +65,7 @@ const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
   ]
 
   useEffect(() => {
-    if (network.data !== null) {
+    if (Array.isArray(network.data)) {
       setTableData(network.data)
     }
   }, [network.data])

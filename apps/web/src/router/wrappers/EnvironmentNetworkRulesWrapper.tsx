@@ -1,7 +1,5 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
-
-import Loader from '../../app/components/core/Loader'
 
 import { useNetwork } from 'src/redux/network'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -32,10 +30,6 @@ const EnvironmentNetworkRulesWrapper = ({ children, environmentId }: PropsWithCh
       resetNetworkData()
     }
   }, [hookLocation, environmentId])
-
-  if (network.data === null) {
-    return (<Loader />)
-  }
 
   return children
 }

@@ -105,8 +105,10 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   ]
 
   useEffect(() => {
-    setTableData(daemons.data)
-  }, [])
+    if (Array.isArray(daemons.data)) {
+      setTableData(daemons.data)
+    }
+  }, [daemons.data])
 
   return (
     <Table<DaemonData>

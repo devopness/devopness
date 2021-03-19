@@ -1,7 +1,5 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
-
-import Loader from '../../app/components/core/Loader'
 
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -32,10 +30,6 @@ const EnvironmentSSHKeysWrapper = ({ children, environmentId }: PropsWithChildre
       resetSSHKeysData()
     }
   }, [hookLocation, environmentId])
-
-  if (sshKeys.data === null) {
-    return (<Loader />)
-  }
 
   return children
 }

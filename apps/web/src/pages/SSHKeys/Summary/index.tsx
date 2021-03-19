@@ -79,7 +79,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   ]
 
   useEffect(() => {
-    if (sshKeys.data !== null) {
+    if (Array.isArray(sshKeys.data)) {
       setTableData(sshKeys.data)
     }
   }, [sshKeys.data])

@@ -113,8 +113,10 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   ]
 
   useEffect(() => {
-    cronJobs.data && setTableData(cronJobs.data)
-  }, [])
+    if (Array.isArray(cronJobs.data)) {
+      setTableData(cronJobs.data)
+    }
+  }, [cronJobs.data])
 
   return (
     <Table<CronJobData>

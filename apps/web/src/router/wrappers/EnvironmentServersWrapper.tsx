@@ -1,7 +1,5 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
-
-import Loader from '../../app/components/core/Loader'
 
 import { useServers } from 'src/redux/servers'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -32,10 +30,6 @@ const EnvironmentServersWrapper = ({ children, environmentId }: PropsWithChildre
       resetServersData()
     }
   }, [hookLocation, environmentId])
-
-  if (servers.data === null) {
-    return (<Loader />)
-  }
 
   return children
 }

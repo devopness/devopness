@@ -1,7 +1,6 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
 
-import Loader from '../../app/components/core/Loader'
 import { useDeployments } from '../../app/redux/deployments'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
@@ -33,10 +32,6 @@ const ApplicationDeploymentsWrapper = ({ applicationId, children }: PropsWithChi
       resetApplicationDeployments()
     }
   }, [hookLocation, applicationId])
-
-  if (applicationDeployments.data === null) {
-    return <Loader />
-  }
 
   return children
 }
