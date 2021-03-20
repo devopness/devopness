@@ -114,6 +114,7 @@ const Router = () => {
           <BaseWrapper path='source-providers'>
             <NotFound default subject='source provider' />
             <SourceProviders.Summary path='/' />
+            <SourceProviders.New path='/add' />
             <SourceProviders.Details path=':sourceProviderId' />
           </BaseWrapper>
 

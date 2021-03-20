@@ -8,20 +8,20 @@ import * as actions from './constants'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { GenericData, GenericDataList } from '../type'
-import { initial } from 'lodash'
 
 interface ProvidersData extends GenericDataList<SdkModels.SourceProvider> {
-  links: Record<SdkModels.SocialAccountProvider, string> | null,
+  links: Record<SdkModels.SocialAccountProvider, string> | null
 }
 
 export interface InitialStateProviders {
-  providers: ProvidersData;
-  openedProvider: GenericData<SdkModels.SourceProvider>,
+  providers: ProvidersData
+  openedProvider: GenericData<SdkModels.SourceProvider>
   links: {
-    loading: boolean,
-    errors: any,
-    success: boolean,
-    selectedProvider: string | null,
+    data: SdkModels.SourceProvider | null
+    loading: boolean
+    error: any
+    success: boolean
+    selectedProvider: string | null
   }
 }
 
@@ -40,19 +40,23 @@ export const initialState: InitialStateProviders = {
     loading: false,
   },
   links: {
-    errors: null,
+    data: null,
+    error: null,
     success: false,
     loading: false,
     selectedProvider: null,
-  }
+  },
 }
 
 export interface ActionProps {
-  type: string;
-  payload?: any;
+  type: string
+  payload?: any
 }
 
-export default (state: InitialStateProviders = initialState, action: ActionProps) => {
+export default (
+  state: InitialStateProviders = initialState,
+  action: ActionProps,
+) => {
   switch (action.type) {
     case actions.FETCH_SOURCE_PROVIDERS:
       return {
@@ -63,8 +67,8 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         },
         openedProvider: {
           ...state.openedProvider,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_SOURCE_PROVIDERS_DONE:
@@ -74,7 +78,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
           ...state.providers,
           data: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SOURCE_PROVIDERS_ERROR:
@@ -83,7 +87,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           loading: false,
-          error: action.payload
+          error: action.payload,
         },
       }
 
@@ -93,7 +97,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         openedProvider: {
           ...state.openedProvider,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_SOURCE_PROVIDER_BY_ID_DONE:
@@ -113,7 +117,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         openedProvider: {
           ...state.openedProvider,
           loading: false,
-          error: action.payload
+          error: action.payload,
         },
       }
 
@@ -123,7 +127,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_SOURCE_PROVIDERS_LINKS_DONE:
@@ -133,10 +137,10 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
           ...state.providers,
           links: {
             ...state.providers.links,
-            [action.payload.provider]: action.payload.connect_url
+            [action.payload.provider]: action.payload.connect_url,
           },
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SOURCE_PROVIDERS_LINKS_ERROR:
@@ -155,7 +159,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           loading: true,
-        }
+        },
       }
 
     case actions.DELETE_SOURCE_PROVIDER_BY_ID_DONE:
@@ -174,7 +178,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           loading: false,
-          error: action.payload
+          error: action.payload,
         },
       }
 
@@ -184,7 +188,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         links: {
           ...state.links,
           loading: true,
-        }
+        },
       }
 
     case actions.ADD_SOCIAL_SOURCE_PROVIDER_DONE:
@@ -193,9 +197,10 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         links: {
           ...state.links,
           selectedProvider: action.payload.provider,
+          data: action.payload,
           loading: false,
           success: true,
-        }
+        },
       }
 
     case actions.ADD_SOCIAL_SOURCE_PROVIDER_ERROR:
@@ -203,9 +208,10 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         ...state,
         links: {
           ...state.links,
+          data: null,
           loading: false,
-          ...action.payload,
-        }
+          error: action.payload.errors,
+        },
       }
 
     case actions.RESET_SOURCE_PROVIDERS_DATA:
@@ -220,7 +226,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_SOURCE_PROVIDERS_SUCCESS:
@@ -229,19 +235,19 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         providers: {
           ...state.providers,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_SOURCE_PROVIDER_DATA:
       return {
         ...state,
-        openedProvider: initialState.openedProvider
+        openedProvider: initialState.openedProvider,
       }
 
     case actions.RESET_LINKS_DATA:
       return {
         ...state,
-        links: initialState.links
+        links: initialState.links,
       }
 
     case actions.RESET_LINKS_SUCCESS:
@@ -250,7 +256,7 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         links: {
           ...state.links,
           success: initialState.links.success,
-        }
+        },
       }
 
     case actions.RESET_LINKS_ERROR:
@@ -258,20 +264,22 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         ...state,
         links: {
           ...state.links,
-          errors: initialState.links.errors,
-        }
+          error: initialState.links.error,
+        },
       }
 
     case actions.SELECT_PROVIDER:
-      const provider = state.providers.data
-        ?.find(provider => provider.id === parseInt(action.payload)) || null
+      const provider =
+        state.providers.data?.find(
+          provider => provider.id === parseInt(action.payload),
+        ) || null
 
       return {
         ...state,
         openedProvider: {
           ...state.openedProvider,
-          data: provider
-        }
+          data: provider,
+        },
       }
 
     case actions.SET_PROVIDERS:
@@ -279,8 +287,8 @@ export default (state: InitialStateProviders = initialState, action: ActionProps
         ...state,
         providers: {
           ...state.providers,
-          data: action.payload
-        }
+          data: action.payload,
+        },
       }
 
     default:

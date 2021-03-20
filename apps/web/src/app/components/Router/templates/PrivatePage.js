@@ -12,14 +12,9 @@ import { useApplications } from 'app/redux/applications'
 import { useActions } from 'app/redux/actions'
 import { useRepositories } from 'app/redux/repositories'
 import { useRoutes } from 'app/redux/routes'
-import { useNotifications } from 'src/hooks/notification'
 
 // TODO re-enable fetch profile providers and repos for Github insertion
-const PrivatePage = ({
-  authPath,
-  children,
-  ...restProps
-}) => {
+const PrivatePage = ({ authPath, children, ...restProps }) => {
   const { href } = useLocation()
   const { setPath } = useRoutes()
   const { isLogged } = useAuth()
@@ -28,16 +23,7 @@ const PrivatePage = ({
   const actions = useActions()
   const repositories = useRepositories()
   const applications = useApplications()
-  const {
-    links,
-    openedProvider,
-    fetchProviders,
-    addSourceProvider,
-    resetLinksSuccess,
-    resetLinksError
-  } = useSourceProviders()
-
-  const { notifyWarning, notifySuccess } = useNotifications()
+  const { openedProvider } = useSourceProviders()
 
   const getInitialResources = () => {
     profile.fetchProfile()
@@ -47,50 +33,6 @@ const PrivatePage = ({
   const startPolling = () => {
     if (!actions.isPooling) {
       actions.startPolling()
-    }
-  }
-
-  const params = new URLSearchParams(restProps.location.search)
-
-  const handleProvider = () => {
-    const provider = params.get('provider')
-    const code = params.get('code')
-    const error = params.get('error')
-
-    if (provider || code || error) {
-      if (provider && code) {
-        const parsedCode = code.replace('/', '')
-        const parsedProvider = provider.replace('/', '')
-
-        addSourceProvider(parsedProvider, parsedCode)
-      }
-
-      if (error) {
-        notifyWarning(error)
-        navigate('/profile/source-providers/')
-      }
-    }
-  }
-
-  const handleProvidersLinksErrors = () => {
-    if (links.errors !== null) {
-      if (Array.isArray(links.errors?.provider)) {
-        notifyWarning(links.errors?.provider[0])
-      } else if (Array.isArray(links.errors?.provider_user_id)) {
-        notifyWarning(links.errors?.provider_user_id[0])
-      }
-      resetLinksError()
-      navigate('/profile/source-providers/')
-    }
-  }
-
-  const handleProvidersLinksSuccess = () => {
-    if (links.success && links.selectedProvider) {
-      resetLinksSuccess()
-      fetchProviders()
-
-      notifySuccess(`Your ${links.selectedProvider} account was linked successfully!`)
-      navigate('/profile/source-providers/')
     }
   }
 
@@ -114,34 +56,7 @@ const PrivatePage = ({
 
   useEffect(() => {
     handleRepositories()
-  }, [
-    openedProvider.data,
-    applications?.openedApplication
-  ])
-
-  useEffect(() => {
-    const debouncer = setTimeout(() => handleProvidersLinksSuccess(), 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [links?.success])
-
-  useEffect(() => {
-    const debouncer = setTimeout(() => handleProvidersLinksErrors(), 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [links.errors])
-
-  useEffect(() => {
-    const debouncer = setTimeout(() => handleProvider(), 500)
-
-    return () => {
-      clearTimeout(debouncer)
-    }
-  }, [])
+  }, [openedProvider.data, applications?.openedApplication])
 
   useEffect(() => {
     profile.fetchProfile()
@@ -161,20 +76,11 @@ const PrivatePage = ({
     }
   }, [])
 
-  return (
-    <PrivatePageTemplate
-      {...restProps}
-    >
-      {children}
-    </PrivatePageTemplate>
-  )
+  return <PrivatePageTemplate {...restProps}>{children}</PrivatePageTemplate>
 }
 
 PrivatePage.propTypes = {
-  children: PropTypes.oneOfType([
-    PropTypes.object,
-    PropTypes.array,
-  ]).isRequired,
+  children: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
   authPath: PropTypes.string,
   path: PropTypes.string,
 }

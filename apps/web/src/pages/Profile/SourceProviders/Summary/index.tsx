@@ -14,17 +14,19 @@ import { getImageAssetURLFor } from '../../../../helpers/assets'
 
 import { ActionsContainer } from './styled'
 
-const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor('source_providers_module.svg')
+const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor(
+  'source_providers_module.svg',
+)
 
 interface SourceProviderData extends SdkModels.SourceProvider {
-  actions?: any;
+  actions?: any
 }
 
 const handleColorsAndIconToProvider = (data: Cell<SourceProviderData>) => {
   const providerName = data.value.toLowerCase()
   const modelResponse = {
     icon: providerName,
-    color: getColor('provider')
+    color: getColor('provider'),
   }
 
   switch (providerName) {
@@ -51,46 +53,44 @@ const columns: Column<SourceProviderData>[] = [
     Header: 'Provider',
     Cell: (data: Cell<SourceProviderData>) => {
       const { color, icon } = handleColorsAndIconToProvider(data)
-      return <CellWrapper
-        icon={icon}
-        iconBackgroundColor={color}
-        value={data.value}
-      />
-    }
+      return (
+        <CellWrapper
+          icon={icon}
+          iconBackgroundColor={color}
+          value={data.value}
+        />
+      )
+    },
   },
   {
     accessor: 'provider_user_nickname',
     Header: 'Account',
-    Cell: (data: Cell<SourceProviderData>) => (data.value || '—')
+    Cell: (data: Cell<SourceProviderData>) => data.value || '—',
   },
   {
     accessor: 'actions',
     Header: '',
     Cell: (data: Cell<SourceProviderData>) => (
-      <ActionsContainer key={data.row.id} >
+      <ActionsContainer key={data.row.id}>
         <Button
-          typeSize={'medium'}
+          typeSize='medium'
           buttonType={ButtonType.OutlinedSecondary}
           onClick={() => navigate(`${data.row.original.id}/`)}
         >
           Details
         </Button>
       </ActionsContainer>
-    )
+    ),
   },
 ]
 
 const SourceProviders = () => {
   const [tableData, setTableData] = useState<SourceProviderData[]>([])
 
-  const {
-    providers,
-    fetchProviders,
-    fetchProviderLink,
-  } = useSourceProviders()
+  const { providers, fetchProviders, fetchProviderLink } = useSourceProviders()
 
   useEffect(() => {
-    if (providers.data) {
+    if (providers.data !== null) {
       setTableData(providers.data)
     }
   }, [providers.data])
