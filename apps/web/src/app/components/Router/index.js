@@ -3,14 +3,12 @@ import PropTypes from 'prop-types'
 import { Router as ReachRouter, Redirect } from '@reach/router'
 
 import { useAuth } from 'src/redux/auth'
-
 import Loader from 'app/components/core/Loader'
 
 // INFO Route Wrappers
 import BaseWrapper from './wrappers/Base'
 import ProjectsWrapper from './wrappers/ProjectsWrapper'
 import OpenedProjectWrapper from './wrappers/OpenedProjectWrapper'
-
 import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
 import ApplicationPipelinesWrapper from 'src/router/wrappers/ApplicationPipelinesWrapper'
 import OpenedEnvironmentWrapper from 'src/router/wrappers/OpenedEnvironmentWrapper'
@@ -31,15 +29,13 @@ import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapp
 import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
 import VariableWrapper from 'src/router/wrappers/VariableWrapper'
 
-// INFO Routes
+// INFO Route pages
 import NotFound from 'src/pages/404'
-
 import Login from 'src/pages/Account/Login'
 import SignUp from 'src/pages/Account/SignUp'
 import ForgotPassword from 'src/pages/Account/ForgotPassword'
 import ResetPassword from 'src/pages/Account/ResetPassword'
 import ConfirmSubscription from 'src/pages/Account/ConfirmSubscription'
-
 import Servers from 'src/pages/Servers'
 import Environments from 'src/pages/Environments'
 import Projects from 'src/pages/Projects'
@@ -55,12 +51,12 @@ import Variables from 'src/pages/Applications/Variables'
 import SSL from 'src/pages/Applications/SSL'
 import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
+import CloudProviders from 'src/pages/Profile/CloudProviders'
+
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
 
 // INFO Template
-
-import PrivatePage2 from 'src/router/PrivatePage'
-import CloudProviders from 'src/pages/Profile/CloudProviders'
+import PrivatePage from 'src/router/templates/PrivatePage'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
@@ -87,15 +83,16 @@ function PrivateRouteWrapper({ as: Component, ...props }) {
 
   return (
     isLogged && (
-      <PrivatePage2>
+      <PrivatePage>
         <Component {...props} />
-      </PrivatePage2>
+      </PrivatePage>
     )
   )
 }
 
 PrivateRouteWrapper.propTypes = RouteWrapperProps
 
+// INFO Routes
 const Router = () => {
   return (
     <Suspense fallback={<Loader />}>

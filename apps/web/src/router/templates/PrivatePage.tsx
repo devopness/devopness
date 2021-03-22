@@ -1,16 +1,29 @@
 import { navigate } from '@reach/router'
-import React, { Fragment, PropsWithChildren, useCallback, useEffect, useMemo } from 'react'
+import React, {
+  Fragment,
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useMemo
+} from 'react'
 
-import { ImageThemes } from '../components/BreadCrumbs/CrumbImage'
-import { Nav, PageContainer } from './wrappers/RouterNavigate/styled'
-import { Route } from '../hooks/useNavigationOptions'
-import { useActions } from '../app/redux/actions'
-import { useProfile } from '../app/redux/profile'
-import Avatar from './wrappers/RouterNavigate/Avatar'
-import BreadCrumbs from '../components/BreadCrumbs'
-import DeleteDialogUtils from '../utils/DeleteDialogUtils'
-import Submenu from '../components/SubMenu'
-import useNavigate from '../hooks/useNavigate'
+import { Nav, PageContainer } from '../wrappers/RouterNavigate/styled'
+import Avatar from '../wrappers/RouterNavigate/Avatar'
+
+import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
+
+import BreadCrumbs from 'src/components/BreadCrumbs'
+import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
+import Submenu from 'src/components/SubMenu'
+import Signature from 'src/components/Signature'
+
+import { useActions } from 'src/app/redux/actions'
+import { useProfile } from 'src/app/redux/profile'
+
+import useNavigate from 'src/hooks/useNavigate'
+import { Route } from 'src/hooks/useNavigationOptions'
+
+import { GridPrivatePages } from './styled'
 
 interface PrivatePageProps { }
 
@@ -45,7 +58,7 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   }, [navigateHook])
 
   return (
-    <Fragment>
+    <GridPrivatePages>
       <Nav>
         <Avatar />
         <BreadCrumbs
@@ -61,9 +74,14 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
           navigateButtons={navigateHook.meta.submenuButtons}
         />
       </Nav>
-      {deleteDialogUtils}
-      <PageContainer>{children}</PageContainer>
-    </Fragment>
+      <PageContainer>
+        <Fragment>
+          {deleteDialogUtils}
+          {children}
+        </Fragment>
+      </PageContainer>
+      <Signature />
+    </GridPrivatePages>
   )
 }
 
