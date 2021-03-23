@@ -14,29 +14,24 @@ import Button, { ButtonType } from 'src/components/Button'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
-import {
-  ActionsContainer,
-  Link,
-  WrapperCommit,
-  BranchAndHash
-} from './styled'
+import { ActionsContainer, Link, WrapperCommit, BranchAndHash } from './styled'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface ApplicationTableData {
-  id: number;
-  name: string;
-  programming_language: string;
-  framework: string;
-  stack: string;
-  repository?: string | null;
-  source_provider?: SdkModels.SourceProvider | null;
-  hasSslCertificates: boolean;
-  type: SdkModels.ApplicationType;
+  id: number
+  name: string
+  programming_language: string
+  framework: string
+  stack: string
+  repository?: string | null
+  source_provider?: SdkModels.SourceProvider | null
+  hasSslCertificates: boolean
+  type: SdkModels.ApplicationType
   last_deployments?: {
-    live: SdkModels.Deployment;
-  };
-  actions?: any;
+    live: SdkModels.Deployment
+  }
+  actions?: any
 }
 
 interface ApplicationData extends SdkModels.Application {
@@ -46,8 +41,8 @@ interface ApplicationData extends SdkModels.Application {
 }
 
 interface ApplicationProps {
-  projectId: number;
-  environmentId: number;
+  projectId: number
+  environmentId: number
 }
 
 const formatDate = (dateToFormat: string) => {
@@ -63,20 +58,6 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
   return value
 }
 
-const handleSortApplicationList = (unorderedApplicationList: ApplicationData[], order?: 'asc' | 'desc') => {
-  const sortApplicationListAscending = unorderedApplicationList
-    .sort((a, b) => {
-      if (a.created_at && b.created_at) {
-        return new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
-      }
-      return 0
-    })
-
-  return (order === 'desc')
-    ? sortApplicationListAscending.reverse()
-    : sortApplicationListAscending
-}
-
 const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
 
@@ -84,34 +65,37 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 
-  const handleTableData = useCallback((applicationList: ApplicationData[]) => {
-    const orderedApplicationList: ApplicationData[] = handleSortApplicationList(applicationList, 'asc')
+  const handleTableData = useCallback(
+    (applicationList: ApplicationData[]) => {
+      const applicationTableData: ApplicationTableData[] = applicationList.map(
+        (application: ApplicationData) => {
+          const { last_deployments, ssl_certificates } = application
 
-    const applicationTableData: ApplicationTableData[] = orderedApplicationList.map((application: ApplicationData) => {
-      const { last_deployments, ssl_certificates } = application
+          let hasSslCertificates: boolean = false
 
-      let hasSslCertificates: boolean = false
+          if (Array.isArray(ssl_certificates)) {
+            hasSslCertificates = ssl_certificates.length > 0
+          }
 
-      if (Array.isArray(ssl_certificates)) {
-        hasSslCertificates = (ssl_certificates.length > 0)
-      }
+          return {
+            id: application.id,
+            name: application.name,
+            programming_language: application.programming_language,
+            framework: application.framework,
+            stack: `${application.programming_language}/${application.framework}`,
+            repository: application.repository,
+            source_provider: application.source_provider,
+            type: application.type,
+            hasSslCertificates,
+            last_deployments,
+          }
+        }
+      )
 
-      return {
-        id: application.id,
-        name: application.name,
-        programming_language: application.programming_language,
-        framework: application.framework,
-        stack: `${application.programming_language}/${application.framework}`,
-        repository: application.repository,
-        source_provider: application.source_provider,
-        type: application.type,
-        hasSslCertificates,
-        last_deployments
-      }
-    })
-
-    setTableData(applicationTableData)
-  }, [setTableData])
+      setTableData(applicationTableData)
+    },
+    [setTableData]
+  )
 
   useEffect(() => {
     if (Array.isArray(applications.data)) {
@@ -128,22 +112,31 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
 
         return (
           <CellWrapper
-            icon='devices'
+            icon="devices"
             iconBackgroundColor={getColor('applications')}
             value={
-              <Tooltip title={applicationData.name} enableOnlyWithEllipsisPoints>
-                {
-                  (applicationData.type === SdkModels.ApplicationType.Web)
-                    ? <Link href={formatUrl(applicationData.name, applicationData.hasSslCertificates)} target='_blank'>
-                      {applicationData.name}
-                    </Link>
-                    : applicationData.name
-                }
+              <Tooltip
+                title={applicationData.name}
+                enableOnlyWithEllipsisPoints
+              >
+                {applicationData.type === SdkModels.ApplicationType.Web ? (
+                  <Link
+                    href={formatUrl(
+                      applicationData.name,
+                      applicationData.hasSslCertificates
+                    )}
+                    target="_blank"
+                  >
+                    {applicationData.name}
+                  </Link>
+                ) : (
+                  applicationData.name
+                )}
               </Tooltip>
             }
           />
         )
-      }
+      },
     },
     {
       accessor: 'stack',
@@ -163,7 +156,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
             }
           />
         )
-      }
+      },
     },
     {
       accessor: 'repository',
@@ -184,13 +177,16 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
           <CellWrapper
             icon={icon}
             value={
-              <Tooltip title={applicationData.repository} enableOnlyWithEllipsisPoints>
+              <Tooltip
+                title={applicationData.repository}
+                enableOnlyWithEllipsisPoints
+              >
                 {applicationData.repository}
               </Tooltip>
             }
           />
         )
-      }
+      },
     },
     {
       accessor: 'last_deployments',
@@ -207,35 +203,41 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
         const commit = liveDeployment.commit
         const completedAt = liveDeployment.completed_at
 
-        if (!(commit && completedAt) || !(commit.url && commit.branch && commit.hash)) {
+        if (
+          !(commit && completedAt) ||
+          !(commit.url && commit.branch && commit.hash)
+        ) {
           return '—'
         }
 
-        const branch = (commit.branch.length >= 25)
-          ? `${commit.branch.slice(0, 25)}...`
-          : commit.branch
+        const branch =
+          commit.branch.length >= 25
+            ? `${commit.branch.slice(0, 25)}...`
+            : commit.branch
         const hash = commit.hash.slice(0, 8)
 
         const deployedAt = `Deployed at: ${formatDate(completedAt)}`
 
-        return (<Tooltip key={data.row.id} title={deployedAt}>
-          <Link href={commit.url} target='_blank'>
-            <WrapperCommit>
-              <BranchAndHash withEllipsis>{branch}</BranchAndHash>
-              <BranchAndHash>({hash})</BranchAndHash>
-            </WrapperCommit>
-          </Link>
-        </Tooltip>)
-      }
+        return (
+          <Tooltip key={data.row.id} title={deployedAt}>
+            <Link href={commit.url} target="_blank">
+              <WrapperCommit>
+                <BranchAndHash withEllipsis>{branch}</BranchAndHash>
+                <BranchAndHash>({hash})</BranchAndHash>
+              </WrapperCommit>
+            </Link>
+          </Tooltip>
+        )
+      },
     },
     {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<ApplicationTableData>) => (
-        <ActionsContainer key={data.row.id} >
+        <ActionsContainer key={data.row.id}>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
             onClick={() => {
               navigate(`${basePath}/applications/${data.row.original.id}/`)
@@ -244,16 +246,18 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
             Details
           </Button>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
             onClick={() => {
-              navigate(`${basePath}/applications/${data.row.original.id}/deploy/`)
+              navigate(
+                `${basePath}/applications/${data.row.original.id}/deploy/`
+              )
             }}
           >
             Deploy
           </Button>
         </ActionsContainer>
-      )
+      ),
     },
   ]
 
