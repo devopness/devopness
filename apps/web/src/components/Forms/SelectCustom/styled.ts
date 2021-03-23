@@ -5,14 +5,14 @@ import { getColor, getFont } from '../../../helpers/theme'
 import { removeBlueMark } from '../../../helpers/styles'
 
 interface PropsStyled {
-  optionSelected?: boolean;
-  hasError?: boolean;
+  optionSelected?: boolean
+  hasError?: boolean
   publicStyle?: {
-    fontStyleValue?: string;
-    fontStylePlaceholder?: string;
-  };
-  isDisabled?: boolean;
-  readOnly?: boolean;
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
+  isDisabled?: boolean
+  readOnly?: boolean
 }
 
 const ellipsisStyle = css`
@@ -22,33 +22,49 @@ const ellipsisStyle = css`
   overflow: hidden;
 `
 
-const handleReactSelectBorderColor = (readOnly?: boolean, disabled?: boolean, hasError?: boolean) => {
-  if (!(readOnly || disabled)) {
-    const colorName = hasError ? 'error' : 'primary'
-    return `border: 1px solid ${getColor(colorName)}`
+const handleReactSelectBorderColor = (
+  readOnly?: boolean,
+  disabled?: boolean,
+  hasError?: boolean
+) => {
+  if (readOnly || disabled) {
+    return `border: 1px solid ${getColor('gray20')}`
   }
-  return `border: 1px solid ${getColor('gray20')}`
+  const colorName = hasError ? 'error' : 'primary'
+  return `border: 1px solid ${getColor(colorName)}`
 }
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
-  opacity: ${(props: PropsStyled) => (props.isDisabled || props.readOnly) ? '0.5' : '1'};
+  opacity: ${(props: PropsStyled) =>
+    props.isDisabled || props.readOnly ? '0.5' : '1'};
 
-  .devopness__control, > div {
+  .devopness__control,
+  > div {
     min-height: 34px;
     border-radius: 16px 16px;
     height: 46px;
     overflow: hidden;
     padding: 0 9px;
-    cursor: pointer;
     font-size: 13px;
     color: ${getColor('primary')};
-    background: ${(props: PropsStyled) => getColor(props?.hasError ? 'lightError' : 'grayBackground')};
-    border: 1px solid ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
-    font-style: ${(props: PropsStyled) => props.publicStyle?.fontStyleValue || 'normal'};
+    background: ${(props: PropsStyled) =>
+      getColor(props.hasError ? 'lightError' : 'grayBackground')};
+    font-style: ${(props: PropsStyled) =>
+      props.publicStyle?.fontStyleValue || 'normal'};
+    border: 1px solid
+      ${(props: PropsStyled) => getColor(props.hasError ? 'error' : 'stroke')};
+    cursor: ${(props: PropsStyled) =>
+      props.isDisabled || props.readOnly ? 'normal' : 'pointer'};
 
-    &--is-focused,&:hover {
-      border-color: ${(props: PropsStyled) => handleReactSelectBorderColor(props.readOnly, props.isDisabled, props.hasError)};
+    &--is-focused,
+    &:hover {
+      ${(props: PropsStyled) =>
+        handleReactSelectBorderColor(
+          props.readOnly,
+          props.isDisabled,
+          props.hasError
+        )};
       box-shadow: none;
     }
   }
@@ -70,7 +86,8 @@ export const ReactSelect = styled(Select)`
     color: ${getColor('gray40')};
     height: 46px;
 
-    &--is-selected, &--is-focused {
+    &--is-selected,
+    &--is-focused {
       background-color: ${getColor('primary')};
       color: ${getColor('white')};
     }
@@ -86,17 +103,23 @@ export const ReactSelect = styled(Select)`
     padding: 0;
     margin: 0;
     margin-top: -2px;
-    border-color: ${(props: PropsStyled) => getColor(!props?.hasError ? 'primary' : 'error')};
+    border-color: ${(props: PropsStyled) =>
+      getColor(props.hasError ? 'error' : 'primary')};
     border-top: none;
     box-shadow: none;
     box-sizing: border-box;
   }
 
   .devopness__dropdown-indicator {
-    ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+    ${(props: PropsStyled) =>
+      props.readOnly || props.isDisabled ? `color: ${getColor('gray20')}` : ''};
 
-    &--is-focused, &:hover {
-      ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+    &--is-focused,
+    &:hover {
+      ${(props: PropsStyled) =>
+        props.readOnly || props.isDisabled
+          ? `color: ${getColor('gray20')}`
+          : ''};
     }
   }
 

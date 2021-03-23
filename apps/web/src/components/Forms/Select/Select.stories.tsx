@@ -13,16 +13,16 @@ export const Default = () => (
     <Select
       publicStyle={{
         fontStyleValue: text('value font style', 'normal'),
-        fontStylePlaceholder: text('Placeholder font style', 'normal')
+        fontStylePlaceholder: text('Placeholder font style', 'normal'),
       }}
       options={[
         { value: 'GitHub', label: 'GitHub' },
         { value: 'Gitlab', label: 'Gitlab' },
-        { value: 'Bitbucket', label: 'Bitbucket' }
+        { value: 'Bitbucket', label: 'Bitbucket' },
       ]}
       placeholder={text('Placeholder', 'Select...')}
       disabled={boolean('Disabled', false)}
-      readOnly={boolean('Read only', true)}
+      readOnly={boolean('Read only', false)}
     />
   </Container>
 )
@@ -30,17 +30,13 @@ export const Default = () => (
 export const SelectError = () => {
   const defaultError = {
     type: 'required',
-    message: text('Error message', '*You need to fill this field')
+    message: text('Error message', '*You need to fill this field'),
   }
 
   return (
     <Container>
       <Label value={text('Label', 'Providers')} />
-      <Select
-        options={[]}
-        placeholder='Select...'
-        error={defaultError}
-      />
+      <Select options={[]} placeholder="Select..." error={defaultError} />
     </Container>
   )
 }
@@ -52,9 +48,9 @@ export const SelectIcon = () => (
       options={[
         { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' }
+        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
       ]}
-      placeholder='Select...'
+      placeholder="Select..."
     />
   </Container>
 )
@@ -67,7 +63,7 @@ export const SelectLoading = () => {
       <Label value={text('Label', 'Providers')} />
       <Select
         options={[]}
-        placeholder='Select...'
+        placeholder="Select..."
         isLoading={withLoadingState}
       />
     </Container>
@@ -76,17 +72,16 @@ export const SelectLoading = () => {
 
 export const SelectHelp = () => (
   <Container>
-    <Label value={text('Label', 'Providers')} help={boolean('Help ', true)} helpValue={text('Tooltip Text', 'Help here!')} />
-    <Select
-      options={[]}
-      placeholder='Select...'
+    <Label
+      value={text('Label', 'Providers')}
+      help={boolean('Help ', true)}
+      helpValue={text('Tooltip Text', 'Help here!')}
     />
+    <Select options={[]} placeholder="Select..." />
   </Container>
 )
 
-const createLinkIcons = [
-  'add', 'connect', 'launch', 'edit', 'settings'
-]
+const createLinkIcons = ['add', 'connect', 'launch', 'edit', 'settings']
 
 export const SelectCreateLink = () => (
   <Container>
@@ -96,7 +91,15 @@ export const SelectCreateLink = () => (
         { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
         { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
-        { icon: select('Create link Icon', createLinkIcons, 'add'), value: 'Connect a new source provider account', label: text('Create Link Name', 'Connect a new source provider account'), isCreateLink: true }
+        {
+          icon: select('Create link Icon', createLinkIcons, 'add'),
+          value: 'Connect a new source provider account',
+          label: text(
+            'Create Link Name',
+            'Connect a new source provider account'
+          ),
+          isCreateLink: true,
+        },
       ]}
       placeholder={text('Placeholder', 'Select...')}
       disabled={boolean('Disabled', false)}

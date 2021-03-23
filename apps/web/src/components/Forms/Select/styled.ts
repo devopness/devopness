@@ -5,15 +5,15 @@ import { getColor, getFont } from '../../../helpers/theme'
 import { removeBlueMark } from '../../../helpers/styles'
 
 interface PropsStyled {
-  optionSelected?: boolean;
-  isDisabled?: boolean;
-  hasError?: boolean;
+  optionSelected?: boolean
+  isDisabled?: boolean
+  hasError?: boolean
   publicStyle?: {
-    fontStyleValue?: string;
-    fontStylePlaceholder?: string;
-  };
-  isCreateLink?: boolean;
-  readOnly?: boolean;
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
+  isCreateLink?: boolean
+  readOnly?: boolean
 }
 
 const ellipsisStyle = css`
@@ -23,32 +23,48 @@ const ellipsisStyle = css`
   overflow: hidden;
 `
 
-const handleReactSelectBorderColor = (readOnly?: boolean, disabled?: boolean, hasError?: boolean) => {
-  if (!(readOnly || disabled)) {
-    const colorName = hasError ? 'error' : 'primary'
-    return `border: 1px solid ${getColor(colorName)}`
+const handleReactSelectBorderColor = (
+  readOnly?: boolean,
+  disabled?: boolean,
+  hasError?: boolean
+) => {
+  if (readOnly || disabled) {
+    return `border: 1px solid ${getColor('gray20')}`
   }
-  return `border: 1px solid ${getColor('gray20')}`
+  const colorName = hasError ? 'error' : 'primary'
+  return `border: 1px solid ${getColor(colorName)}`
 }
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
-  opacity: ${(props: PropsStyled) => (props.isDisabled || props.readOnly) ? '0.5' : '1'};
+  opacity: ${(props: PropsStyled) =>
+    props.isDisabled || props.readOnly ? '0.5' : '1'};
 
-  .devopness__control, > div {
+  .devopness__control,
+  > div {
     min-height: 34px;
     border-radius: 20px 20px;
     overflow: hidden;
     padding: 0 9px;
     font-size: 13px;
     color: ${getColor('primary')};
-    background: ${(props: PropsStyled) => getColor(props.hasError ? 'lightError' : 'grayBackground')};
-    font-style: ${(props: PropsStyled) => props.publicStyle?.fontStyleValue || 'normal'};
-    border: 1px solid ${(props: PropsStyled) => getColor(props.hasError ? 'error' : 'stroke')};
-    cursor: ${(props: PropsStyled) => (props.isDisabled || props.readOnly) ? 'normal' : 'pointer'};
+    background: ${(props: PropsStyled) =>
+      getColor(props.hasError ? 'lightError' : 'grayBackground')};
+    font-style: ${(props: PropsStyled) =>
+      props.publicStyle?.fontStyleValue || 'normal'};
+    border: 1px solid
+      ${(props: PropsStyled) => getColor(props.hasError ? 'error' : 'stroke')};
+    cursor: ${(props: PropsStyled) =>
+      props.isDisabled || props.readOnly ? 'normal' : 'pointer'};
 
-    &--is-focused, &:hover {
-      ${(props: PropsStyled) => handleReactSelectBorderColor(props.readOnly, props.isDisabled, props.hasError)};
+    &--is-focused,
+    &:hover {
+      ${(props: PropsStyled) =>
+        handleReactSelectBorderColor(
+          props.readOnly,
+          props.isDisabled,
+          props.hasError
+        )};
       box-shadow: none;
     }
   }
@@ -71,7 +87,8 @@ export const ReactSelect = styled(Select)`
     height: 34px;
     padding: 0;
 
-    &--is-selected, &--is-focused {
+    &--is-selected,
+    &--is-focused {
       background-color: ${getColor('primary')};
       color: ${getColor('white')};
     }
@@ -86,16 +103,22 @@ export const ReactSelect = styled(Select)`
     padding: 0;
     margin: 0;
     margin-top: -2px;
-    border-color: ${(props: PropsStyled) => getColor(!props.hasError ? 'primary' : 'error')};
+    border-color: ${(props: PropsStyled) =>
+      getColor(props.hasError ? 'error' : 'primary')};
     border-top: none;
     box-shadow: none;
   }
 
   .devopness__dropdown-indicator {
-    ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+    ${(props: PropsStyled) =>
+      props.readOnly || props.isDisabled ? `color: ${getColor('gray20')}` : ''};
 
-    &--is-focused, &:hover {
-      ${(props: PropsStyled) => (props.readOnly || props.isDisabled) ? `color: ${getColor('gray20')}` : ''};
+    &--is-focused,
+    &:hover {
+      ${(props: PropsStyled) =>
+        props.readOnly || props.isDisabled
+          ? `color: ${getColor('gray20')}`
+          : ''};
     }
   }
 
@@ -124,8 +147,7 @@ export const OptionSelected = styled.div`
 
   ${ellipsisStyle}
 `
-export const OptionSelectedLabel = styled.span`
-`
+export const OptionSelectedLabel = styled.span``
 const createLinkIcon = css`
   color: ${getColor('gray50')};
 `
@@ -133,9 +155,11 @@ const createLinkIcon = css`
 export const Icon = styled.span<PropsStyled>`
   font-size: 20px;
   line-height: 0;
-  margin-left: ${(props: PropsStyled) => props.optionSelected ? '0px' : '6px'};
-  margin-right: ${(props: PropsStyled) => props.optionSelected ? '6px' : '0px'};
-  ${props => props.isCreateLink && createLinkIcon};
+  margin-left: ${(props: PropsStyled) =>
+    props.optionSelected ? '0px' : '6px'};
+  margin-right: ${(props: PropsStyled) =>
+    props.optionSelected ? '6px' : '0px'};
+  ${(props) => props.isCreateLink && createLinkIcon};
 `
 
 const createLink = css`
@@ -153,13 +177,13 @@ export const OptionValue = styled.div<PropsStyled>`
   align-items: center;
   height: 100%;
   color: ${getColor('secondary')};
-  ${props => props.isCreateLink ? createLink : defaultValue};
+  ${(props) => (props.isCreateLink ? createLink : defaultValue)};
 
   &:hover {
     color: ${getColor('white')};
   }
 
-  &:hover ${Icon}{
+  &:hover ${Icon} {
     color: ${getColor('white')};
   }
 `
