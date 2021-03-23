@@ -12,8 +12,7 @@ export const breakpoints = {
   xxLarge: 1920,
 }
 
-export const isMobile = () =>
-  window.innerWidth < breakpoints.medium
+export const isMobile = () => window.innerWidth < breakpoints.medium
 
 export const mediaQueryUpTo = (breakpoint: string, styles: string) =>
   css`
@@ -77,7 +76,7 @@ const theme = {
     none: 'none',
     stroke: '#E3E8F9',
     modalHeader: '#F3F7FE',
-    background: '#f8f9ff',
+    background: '#f8faff',
     avatarStroke: '#ff8700',
     basic: '#9498a2',
     transparent: 'transparent',
@@ -107,12 +106,7 @@ const theme = {
     provider_gitLab: '#694DBF',
     provider_bitbucket: '#0747A6',
 
-    counterColors: [
-      '#786efd',
-      '#fcc139',
-      '#fd6ef3',
-      '#8fbeff',
-    ],
+    counterColors: ['#786efd', '#fcc139', '#fd6ef3', '#8fbeff'],
   },
 
   miniCardBg: [
@@ -126,7 +120,7 @@ const theme = {
     '#f2fb6e',
     '#bcaaa4',
     '#ffd7ac',
-    '#fd6ef3'
+    '#fd6ef3',
   ],
 
   fonts: {
@@ -151,8 +145,9 @@ export const getCounterColor = (index: number) => {
     : colors[(index + 1) % colors.length]
 }
 
-export const getPropsColor = (defaultColor = 'primary') =>
-  ({ color = defaultColor }) => getColor(color)
+export const getPropsColor = (defaultColor = 'primary') => ({
+  color = defaultColor,
+}) => getColor(color)
 
 export const getMiniCardBackground = (index: number) => {
   const bgColors = theme.miniCardBg
@@ -161,8 +156,9 @@ export const getMiniCardBackground = (index: number) => {
     : bgColors[(index + 1) % bgColors.length]
 }
 
-export const getPropsBackground = (defaultColor = 'background') =>
-  ({ background = defaultColor }) => getBgColor(background)
+export const getPropsBackground = (defaultColor = 'background') => ({
+  background = defaultColor,
+}) => getBgColor(background)
 
 export const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
@@ -172,7 +168,9 @@ export const getOpacity = (color: string, opacity: number) =>
   `${color}${(opacity * 255).toString(16)}`
 
 // Filter props used only on styles
-export const propsFilter = (Component: typeof React.Component, propsList = []) =>
-  (props: any) => <Component {...omit(props, propsList)} />
+export const propsFilter = (
+  Component: typeof React.Component,
+  propsList = []
+) => (props: any) => <Component {...omit(props, propsList)} />
 
 export default theme

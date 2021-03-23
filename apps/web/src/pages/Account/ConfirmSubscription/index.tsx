@@ -28,7 +28,7 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
         userId: Number(userId),
         activationHash: token,
         expires: Number(expires),
-        signature: signature?.replace('/', '')
+        signature: signature?.replace('/', ''),
       }
 
       activeUserAccount(activeUserAccountData)
@@ -37,22 +37,25 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
     }
   }, [])
 
-  useEffect(function checkActivationStatus() {
-    if (confirmSubscription.success || confirmSubscription.error) {
-      /**
-       * TODO: for now, Login component is handling the return from user activation,
-       * but it would be better if we split responsability.
-       */
-      navigate('/login/')
-    }
-  }, [confirmSubscription.success, confirmSubscription.error])
+  useEffect(
+    function checkActivationStatus() {
+      if (confirmSubscription.success || confirmSubscription.error) {
+        /**
+         * TODO: for now, Login component is handling the return from user activation,
+         * but it would be better if we split responsability.
+         */
+        navigate('/login/')
+      }
+    },
+    [confirmSubscription.success, confirmSubscription.error]
+  )
 
   return (
     <MainContainer>
       <Grid container spacing={0}>
         <Grid item lg={4} md={4} xs={12} sm={12}>
-          <Cover background='primary' logo='white'>
-            <img src={LOGIN_STARSHIP} alt='' className='starship' />
+          <Cover backgroundColor="primary" logo="white">
+            <img src={LOGIN_STARSHIP} alt="" className="starship" />
           </Cover>
         </Grid>
         <Grid item lg={8} md={8} xs={12} sm={12}>

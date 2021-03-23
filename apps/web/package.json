@@ -96,7 +96,7 @@
     "@types/react-select": "^4.0.12",
     "@types/react-table": "^7.0.28",
     "@types/storybook__react": "^5.2.1",
-    "@types/styled-components": "^5.1.2",
+    "@types/styled-components": "^5.1.9",
     "@types/webfontloader": "^1.6.32",
     "@typescript-eslint/eslint-plugin": "^4.17.0",
     "@typescript-eslint/parser": "^4.18.0",
@@ -134,7 +134,7 @@
     "react-redux": "^7.1.0",
     "serve": "^11.3.0",
     "standard": "^12.0.1",
-    "styled-components": "^4.3.2",
+    "styled-components": "^5.2.1",
     "ts-loader": "^8.0.3"
   },
   "alias": {

@@ -1,21 +1,26 @@
 import styled from 'styled-components'
 import { Link as LinkReachRouter } from '@reach/router'
 
-import {
-  getFont,
-  getColor,
-  getPropsBackground,
-  getPropsColor,
-} from '../../../helpers/theme'
+import { getFont, getColor, getPropsBackground } from '../../../helpers/theme'
 
 export const MainContainer = styled.div`
   overflow: hidden;
 
   & h5 {
-    @media(max-height: 768px){
+    @media (max-height: 768px) {
       padding: 20px 15%;
     }
   }
+`
+
+export const Switch = styled.div`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-self: end;
+  max-width: 100%;
+  max-height: 100%;
+  background-color: ${getPropsBackground()};
 `
 
 export const ContainerForm = styled.div`
@@ -34,14 +39,15 @@ export const Link = styled(LinkReachRouter)`
   letter-spacing: 0;
   padding-bottom: 10px;
 
-  &:hover, &:focus {
+  &:hover,
+  &:focus {
     color: ${getColor('gray40')};
   }
 `
 
 export const GridButtons = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
+  grid-template-columns: 1fr auto;
   grid-column-gap: 30px;
   align-items: center;
 `
@@ -54,48 +60,4 @@ export const LeftButton = styled.div`
 export const RightButton = styled.div`
   grid-column: 6 / 7;
   grid-row: 1 / 2;
-`
-
-export const Switch = styled.div`
-  background-color: ${getPropsBackground()};
-  position: relative;
-  max-width: 545px;
-  max-height: calc(100vh - 108px);
-
-  & .imageCover {
-      width:100%;
-      left: 0;
-      bottom:0;
-      position: absolute;
-      max-height: 90%;
-
-    & img {
-      max-width: 100%;
-    }
-  }
-
-  & > .switcher {
-      margin: 0 40px;
-      padding: 3px;
-      display: flex;
-      background-color: ${getPropsBackground('stroke')};
-      border-radius: 20px;
-
-    span {
-      flex-grow: 1;
-      margin: 0;
-      font-size: .8em;
-      padding: 10px;
-      color: ${getPropsColor()};
-      border-radius: 20px 20px;
-      text-transform: uppercase;
-      font-family: ${getFont('robotoDefault')};
-      cursor: pointer;
-    }
-
-    .selected {
-      background-color: ${getPropsColor()};
-      color: ${getPropsBackground()};
-    }
-  }
 `

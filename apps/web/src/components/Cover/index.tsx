@@ -1,27 +1,44 @@
-import React, { PropsWithChildren } from 'react'
+import React, { Fragment, PropsWithChildren } from 'react'
 import { withBreakpoints } from 'react-breakpoints'
 
-import Logo from '../../app/components/core/Logo'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { Container } from './styled'
 
+const variants: Record<string, any> = {
+  white: getImageAssetURLFor('logo_devopness_beta.png'),
+  colored: getImageAssetURLFor('logo_devopness_alfa.png'),
+}
+
 interface CoverProps {
-  logo?: any
+  logo: string
   className?: string
   breakpoints: Record<string, any>
   currentBreakpoint?: any
+  backgroundColor?: string
 }
 
-const Cover = (props: PropsWithChildren<CoverProps>): JSX.Element => (
-  <React.Fragment>
-    {props?.breakpoints[props?.currentBreakpoint] >
-      props?.breakpoints.mobile && (
-        <Container className={props?.className} {...props}>
-          <Logo variant={props?.logo} />
-          {props?.children}
+const Cover = ({
+  breakpoints,
+  currentBreakpoint,
+  className,
+  logo = 'colored',
+  backgroundColor = 'background',
+  children,
+}: PropsWithChildren<CoverProps>) => {
+  const viewPortMobile = breakpoints.mobile
+  const viewPortCurrentBreakpoint = breakpoints[currentBreakpoint]
+
+  return (
+    <Fragment>
+      {viewPortCurrentBreakpoint > viewPortMobile && (
+        <Container className={className} backgroundColor={backgroundColor}>
+          <img src={variants[logo]} alt="devopness" />
+          {children}
         </Container>
       )}
-  </React.Fragment>
-)
+    </Fragment>
+  )
+}
 
 export default withBreakpoints(Cover)

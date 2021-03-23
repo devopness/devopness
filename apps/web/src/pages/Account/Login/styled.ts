@@ -7,7 +7,7 @@ export const MainContainer = styled.div`
   overflow: hidden;
 
   & h5 {
-    @media(max-height: 768px){
+    @media (max-height: 768px) {
       padding: 20px 15%;
     }
   }
@@ -35,14 +35,15 @@ export const Link = styled(LinkReachRouter)`
   letter-spacing: 0;
   padding-bottom: 10px;
 
-  &:hover, &:focus {
+  &:hover,
+  &:focus {
     color: ${getColor('gray40')};
   }
 `
 
 export const GridButtons = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
+  grid-template-columns: 1fr auto;
   grid-column-gap: 30px;
   align-items: center;
 `

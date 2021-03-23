@@ -1,39 +1,28 @@
 import styled from 'styled-components'
 
-import { getPropsBackground, getFont, getColor, mediaQueryUpTo } from '../../helpers/theme'
+import {
+  getPropsBackground,
+  getFont,
+  getColor,
+  mediaQueryUpTo,
+} from '../../helpers/theme'
 
 interface CoverProps {
-  tittleUp?: boolean;
-  padding?: string;
-  moreSpace?: boolean;
-  background?: any;
+  backgroundColor: string
 }
 
 export const Container = styled.div<CoverProps>`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: 82px 1fr;
   align-items: center;
-
+  height: 100vh;
   max-width: 100%;
-  height: 100${props => props.tittleUp ? '%' : 'vh'};
-  background-color: ${getPropsBackground()};
+  background-color: ${(props) => getColor(props.backgroundColor)};
   text-align: center;
 
   @media (max-width: 960px) {
     display: none;
-  }
-
-  & h5 {
-    font-size: 30px;
-    ${mediaQueryUpTo('xLarge', `font-size: 25px;`)}
-  }
-
-  & > h5 {
-    font-family: ${getFont('robotoMontserrat')};
-    letter-spacing: .09em;
-    color: ${getColor('secondary')};
-    padding: ${props => props.padding || 0} ${props => props.moreSpace ? 10 : 20}%;
   }
 
   & img {
@@ -43,21 +32,21 @@ export const Container = styled.div<CoverProps>`
     &:nth-child(2) {
       width: 100%;
       margin-top: 120px;
-      margin-bottom: ${props => props.tittleUp ? -200 : 0}px;
+      margin-bottom: 0px;
 
-      @media(max-height: 768px) {
-        margin-bottom: ${props => props.tittleUp ? -250 : -100}px;
+      @media (max-height: 768px) {
+        margin-bottom: -100px;
         margin-top: 40px;
       }
 
-      @media(max-width: 1024px) {
-        margin-bottom: ${props => props.tittleUp ? -150 : -100}px;
+      @media (max-width: 1024px) {
+        margin-bottom: -100px;
         margin-top: 40px;
       }
     }
   }
 
-  & video{
+  & video {
     max-width: 100%;
     max-height: 100%;
   }

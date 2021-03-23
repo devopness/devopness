@@ -15,7 +15,7 @@ import {
   Button,
   Text,
   Container,
-  Alert
+  Alert,
 } from '../../../components/Forms'
 
 import {
@@ -31,7 +31,9 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
 const ResetPassword: React.FC = (): JSX.Element => {
-  const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+  const [displayAlertErrors, setDisplayAlertErrors] = useState<
+    Record<string, any>
+  >()
 
   const params = new URLSearchParams(window.location.search)
 
@@ -41,13 +43,13 @@ const ResetPassword: React.FC = (): JSX.Element => {
     errors,
     setError,
     watch,
-    getValues
+    getValues,
   } = useForm<SdkModels.UserPasswordReset>()
 
   const {
     resetUserPassword,
     resetPassword,
-    resetPasswordResetLinkError
+    resetPasswordResetLinkError,
   } = useAuth()
 
   const { success, error, loading } = resetPassword
@@ -68,7 +70,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
 
   const handleDisplayAlert = (alertErrors?: Record<string, any>) => {
     if (alertErrors) {
-      return (<Alert type='warning' alertDescription={alertErrors.message} />)
+      return <Alert type="warning" alertDescription={alertErrors.message} />
     }
   }
 
@@ -91,77 +93,81 @@ const ResetPassword: React.FC = (): JSX.Element => {
     }
   }, [])
 
-  return (<MainContainer>
-    <Grid container spacing={0}>
-      <Grid item lg={4} md={4} xs={12} sm={12}>
-        <Cover background='primary' logo='white'>
-          <img src={LOGIN_STARSHIP} alt='' className='starship' />
-        </Cover>
-      </Grid>
-      <Grid item lg={8} md={8} xs={12} sm={12}>
-        <ContainerForm>
-          <Container>
-            {handleDisplayAlert(displayAlertErrors)}
+  return (
+    <MainContainer>
+      <Grid container spacing={0}>
+        <Grid item lg={4} md={4} xs={12} sm={12}>
+          <Cover backgroundColor="primary" logo="white">
+            <img src={LOGIN_STARSHIP} alt="" className="starship" />
+          </Cover>
+        </Grid>
+        <Grid item lg={8} md={8} xs={12} sm={12}>
+          <ContainerForm>
+            <Container>
+              {handleDisplayAlert(displayAlertErrors)}
 
-            <form onSubmit={
-              handleSubmit((data) => {
-                onSubmit(data)
-              })
-            }
-            >
-              <Text
-                title='Change your password'
-                subTitle='Enter and confirm your new password to retrieve your access.'
-              />
-              <Label value='New password' />
-              <Input
-                name='password'
-                type='password'
-                placeholder='+8 characters'
-                error={errors?.password}
-                inputref={register({
-                  required: 'You must specify a password',
-                  validate: value => {
-                    return value.length >= 8 || 'The password must be at least 8 characters.'
-                  }
+              <form
+                onSubmit={handleSubmit((data) => {
+                  onSubmit(data)
                 })}
-              />
-              <Label value='Confirm new password' />
-              <Input
-                name='password_confirmation'
-                type='password'
-                placeholder='+8 characters'
-                error={errors?.password_confirmation}
-                inputref={register({
-                  required: 'You must specify a password',
-                  validate: value => value === watch('password') || 'The passwords do not match'
-                })}
-              />
-              <GridButtons>
-                <RightButton>
-                  <Button
-                    type='submit'
-                    loading={loading}
-                    disabled={loading}
-                  >Reset password</Button>
-                </RightButton>
-                <LeftButton>
-                  <Button
-                    type='button'
-                    buttonType='outlinedAuxiliary'
-                    onClick={() => navigate('/login/')}
-                    icon='leftArrow'
-                  >
-                    Back
-                  </Button>
-                </LeftButton>
-              </GridButtons>
-            </form>
-          </Container>
-        </ContainerForm>
+              >
+                <Text
+                  title="Change your password"
+                  subTitle="Enter and confirm your new password to retrieve your access."
+                />
+                <Label value="New password" />
+                <Input
+                  name="password"
+                  type="password"
+                  placeholder="+8 characters"
+                  error={errors?.password}
+                  inputref={register({
+                    required: 'You must specify a password',
+                    validate: (value) => {
+                      return (
+                        value.length >= 8 ||
+                        'The password must be at least 8 characters.'
+                      )
+                    },
+                  })}
+                />
+                <Label value="Confirm new password" />
+                <Input
+                  name="password_confirmation"
+                  type="password"
+                  placeholder="+8 characters"
+                  error={errors?.password_confirmation}
+                  inputref={register({
+                    required: 'You must specify a password',
+                    validate: (value) =>
+                      value === watch('password') ||
+                      'The passwords do not match',
+                  })}
+                />
+                <GridButtons>
+                  <RightButton>
+                    <Button type="submit" loading={loading} disabled={loading}>
+                      Reset password
+                    </Button>
+                  </RightButton>
+                  <LeftButton>
+                    <Button
+                      type="button"
+                      buttonType="outlinedAuxiliary"
+                      onClick={() => navigate('/login/')}
+                      icon="leftArrow"
+                    >
+                      Back
+                    </Button>
+                  </LeftButton>
+                </GridButtons>
+              </form>
+            </Container>
+          </ContainerForm>
+        </Grid>
       </Grid>
-    </Grid>
-  </MainContainer>)
+    </MainContainer>
+  )
 }
 
 export default ResetPassword

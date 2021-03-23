@@ -34,15 +34,13 @@ import { getAssetURLFor } from '../../../helpers/assets'
 const VIDEO_SIGN_UP = getAssetURLFor('images/signup_devopness.mp4')
 
 const SignUp: React.FC = (): JSX.Element => {
-  const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+  const [displayAlertErrors, setDisplayAlertErrors] = useState<
+    Record<string, any>
+  >()
 
-  const {
-    register,
-    handleSubmit,
-    errors,
-    setError,
-    getValues
-  } = useForm<SdkModels.UserCreate>()
+  const { register, handleSubmit, errors, setError, getValues } = useForm<
+    SdkModels.UserCreate
+  >()
 
   const {
     errorResponse,
@@ -51,17 +49,18 @@ const SignUp: React.FC = (): JSX.Element => {
     setSignupDone,
     setRequestErrors,
     resetErrors,
-    loading
+    loading,
   } = useAuth()
 
   const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
 
   const handleDisplayAlert = (alertErrors: any) => {
     if (alertErrors) {
-      const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
-      const alertType = (alertErrors?.success?.message ? 'success' : 'error')
+      const alertMessage =
+        alertErrors?.success?.message || alertErrors?.error?.message
+      const alertType = alertErrors?.success?.message ? 'success' : 'error'
 
-      return (<Alert type={alertType} alertDescription={alertMessage} />)
+      return <Alert type={alertType} alertDescription={alertMessage} />
     }
   }
 
@@ -80,70 +79,69 @@ const SignUp: React.FC = (): JSX.Element => {
     }
   }, [errorResponse])
 
-  return (<MainContainer>
-    <Grid container spacing={0}>
-      <Grid item lg={4} md={4} xs={12} sm={12}>
-        <Cover
-          message=''
-          logo='colored'
-          padding='40px'
-          renderBelow
-          moreSpace
-        >
-          <Switch>
-            <video autoPlay loop muted >
-              <source src={VIDEO_SIGN_UP} type='video/mp4' />
-            </video>
-          </Switch>
-        </Cover>
-      </Grid>
-      <Grid item lg={8} md={8} xs={12} sm={12}>
-        <ContainerForm>
-          <Container>
-            {handleDisplayAlert(displayAlertErrors)}
+  return (
+    <MainContainer>
+      <Grid container spacing={0}>
+        <Grid item lg={4} md={4} xs={12} sm={12}>
+          <Cover logo="colored">
+            <Switch>
+              <video autoPlay loop muted>
+                <source src={VIDEO_SIGN_UP} type="video/mp4" />
+              </video>
+            </Switch>
+          </Cover>
+        </Grid>
+        <Grid item lg={8} md={8} xs={12} sm={12}>
+          <ContainerForm>
+            <Container>
+              {handleDisplayAlert(displayAlertErrors)}
 
-            <form onSubmit={
-              handleSubmit((data) => {
-                onSubmit(data)
-              })
-            }
-            >
-              <Text title='Sign up to Devopness' subTitle='' />
-              <Label value='Email Address' />
-              <Input
-                name='email'
-                type='email'
-                placeholder='your@mail.com'
-                error={errors?.email}
-                inputref={register({ required: true })}
-              />
-              <Label value='Password' />
-              <Input
-                name='password'
-                type='password'
-                autoComplete='current-password'
-                placeholder='+8 characters'
-                error={errors?.password}
-                inputref={register({ required: true })}
-              />
-              <GridButtons>
-                <RightButton>
-                  <Button
-                    type='submit'
-                    loading={loading.authKey}
-                    disabled={loading.authKey}
-                  >Sign Up</Button>
-                </RightButton>
-                <LeftButton>
-                  <Link className='translate' to='/login/'>Sign in instead</Link>
-                </LeftButton>
-              </GridButtons>
-            </form>
-          </Container>
-        </ContainerForm>
+              <form
+                onSubmit={handleSubmit((data) => {
+                  onSubmit(data)
+                })}
+              >
+                <Text title="Sign up to Devopness" subTitle="" />
+                <Label value="Email Address" />
+                <Input
+                  name="email"
+                  type="email"
+                  placeholder="your@mail.com"
+                  error={errors?.email}
+                  inputref={register({ required: true })}
+                />
+                <Label value="Password" />
+                <Input
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="+8 characters"
+                  error={errors?.password}
+                  inputref={register({ required: true })}
+                />
+                <GridButtons>
+                  <RightButton>
+                    <Button
+                      type="submit"
+                      loading={loading.authKey}
+                      disabled={loading.authKey}
+                    >
+                      Sign Up
+                    </Button>
+                  </RightButton>
+                  <LeftButton>
+                    <Link className="translate" to="/login/">
+                      Sign in instead
+                    </Link>
+                  </LeftButton>
+                </GridButtons>
+              </form>
+            </Container>
+          </ContainerForm>
+        </Grid>
       </Grid>
-    </Grid>
-  </MainContainer>)
+    </MainContainer>
+  )
 }
 
 export default SignUp

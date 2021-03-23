@@ -10,7 +10,7 @@ import {
   Button,
   Text,
   Container,
-  Alert
+  Alert,
 } from '../../../components/Forms'
 
 import {
@@ -32,7 +32,9 @@ import { parse } from 'query-string'
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
 const Login: React.FC = (): JSX.Element => {
-  const [displayAlertErrors, setDisplayAlertErrors] = useState<Record<string, any>>()
+  const [displayAlertErrors, setDisplayAlertErrors] = useState<
+    Record<string, any>
+  >()
   const location = useLocation()
   const searchParams = parse(location.search)
 
@@ -42,23 +44,22 @@ const Login: React.FC = (): JSX.Element => {
     errorResponse,
     resetPassword,
     loading,
-    confirmSubscription
+    confirmSubscription,
   } = useAuth()
 
-  const {
-    register,
-    handleSubmit,
-    errors
-  } = useForm<SdkModels.LoginCredentials>()
+  const { register, handleSubmit, errors } = useForm<
+    SdkModels.LoginCredentials
+  >()
 
   const onSubmit = (data: SdkModels.LoginCredentials) => login(data)
 
   const handleDisplayAlert = (alertErrors: any) => {
     if (alertErrors) {
-      const alertMessage = (alertErrors?.success?.message || alertErrors?.error?.message)
-      const alertType = (alertErrors?.success?.message ? 'success' : 'error')
+      const alertMessage =
+        alertErrors?.success?.message || alertErrors?.error?.message
+      const alertType = alertErrors?.success?.message ? 'success' : 'error'
 
-      return (<Alert type={alertType} alertDescription={alertMessage} />)
+      return <Alert type={alertType} alertDescription={alertMessage} />
     }
   }
 
@@ -66,21 +67,21 @@ const Login: React.FC = (): JSX.Element => {
     if (searchParams.registration_completed) {
       setDisplayAlertErrors({
         success: {
-          message: 'Successfully sign up! You can login now :)'
+          message: 'Successfully sign up! You can login now :)',
         },
       })
     }
     if (searchParams.send_password_reset_link) {
       setDisplayAlertErrors({
         success: {
-          message: searchParams.send_password_reset_link
+          message: searchParams.send_password_reset_link,
         },
       })
     }
     if (searchParams.password_reseted) {
       setDisplayAlertErrors({
         success: {
-          message: searchParams.password_reseted
+          message: searchParams.password_reseted,
         },
       })
     }
@@ -104,63 +105,79 @@ const Login: React.FC = (): JSX.Element => {
     confirmSubscription.error,
   ])
 
-  return (<MainContainer>
-    <Grid container spacing={0}>
-      <Grid item lg={4} md={4} xs={12} sm={12}>
-        <Cover background='primary' logo='white'>
-          <img src={LOGIN_STARSHIP} alt='' className='starship' />
-        </Cover>
-      </Grid>
-      <Grid item lg={8} md={8} xs={12} sm={12}>
-        <ContainerForm>
-          <Container>
-            {handleDisplayAlert(displayAlertErrors)}
+  return (
+    <MainContainer>
+      <Grid container spacing={0}>
+        <Grid item lg={4} md={4} xs={12} sm={12}>
+          <Cover backgroundColor="primary" logo="white">
+            <img src={LOGIN_STARSHIP} className="starship" alt="" />
+          </Cover>
+        </Grid>
+        <Grid item lg={8} md={8} xs={12} sm={12}>
+          <ContainerForm>
+            <Container>
+              {handleDisplayAlert(displayAlertErrors)}
 
-            <form onSubmit={handleSubmit(onSubmit)}>
-              <Text title='Sign in to Devopness' />
-              <Label value='Email Address' />
-              <Input
-                type='text'
-                tabIndex={1}
-                name='email'
-                autoComplete='email'
-                placeholder='your@mail.com'
-                error={errors?.email}
-                inputref={register({ required: true })}
-              />
-              <ContentFlex>
-                <Label value='Password' />
-                <Link className='translate' to='/forgot-password/' tabIndex={4}>Forgot password?</Link>
-              </ContentFlex>
-              <Input type='password' autoComplete='off' style={{ display: 'none' }} />
-              <Input
-                tabIndex={2}
-                name='password'
-                type='password'
-                autoComplete='current-password'
-                placeholder='+8 characters'
-                error={errors?.password}
-                inputref={register({ required: true })}
-              />
-              <GridButtons>
-                <RightButton>
-                  <Button
-                    type='submit'
-                    loading={loading.authKey}
-                    disabled={loading.authKey}
-                    tabIndex={3}
-                  >Sign in</Button>
-                </RightButton>
-                <LeftButton>
-                  <Link className='translate' to='/signup/' tabIndex={5}>Create an account</Link>
-                </LeftButton>
-              </GridButtons>
-            </form>
-          </Container>
-        </ContainerForm>
+              <form onSubmit={handleSubmit(onSubmit)}>
+                <Text title="Sign in to Devopness" />
+                <Label value="Email Address" />
+                <Input
+                  type="text"
+                  tabIndex={1}
+                  name="email"
+                  autoComplete="email"
+                  placeholder="your@mail.com"
+                  error={errors?.email}
+                  inputref={register({ required: true })}
+                />
+                <ContentFlex>
+                  <Label value="Password" />
+                  <Link
+                    className="translate"
+                    to="/forgot-password/"
+                    tabIndex={4}
+                  >
+                    Forgot password?
+                  </Link>
+                </ContentFlex>
+                <Input
+                  type="password"
+                  autoComplete="off"
+                  style={{ display: 'none' }}
+                />
+                <Input
+                  tabIndex={2}
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="+8 characters"
+                  error={errors?.password}
+                  inputref={register({ required: true })}
+                />
+                <GridButtons>
+                  <RightButton>
+                    <Button
+                      type="submit"
+                      loading={loading.authKey}
+                      disabled={loading.authKey}
+                      tabIndex={3}
+                    >
+                      Sign in
+                    </Button>
+                  </RightButton>
+                  <LeftButton>
+                    <Link className="translate" to="/signup/" tabIndex={5}>
+                      Create an account
+                    </Link>
+                  </LeftButton>
+                </GridButtons>
+              </form>
+            </Container>
+          </ContainerForm>
+        </Grid>
       </Grid>
-    </Grid>
-  </MainContainer>)
+    </MainContainer>
+  )
 }
 
 export default Login
