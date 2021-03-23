@@ -23,6 +23,8 @@ export const setActionList = createAction(SET_ACTION_LIST)
 export const setActionListError = createAction(SET_ACTION_LIST_ERROR)
 
 export const stopPollingOpenedAction = createAction(STOP_POLLING_OPENED_ACTION)
-export const startPollingOpenedAction = createAction(START_POLLING_OPENED_ACTION)
+export const startPollingOpenedAction = createAction(
+  START_POLLING_OPENED_ACTION,
+)
 export const setOpenedAction = createAction(SET_OPENED_ACTION)
 export const setOpenedActionError = createAction(SET_OPENED_ACTION_ERROR)

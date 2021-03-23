@@ -11,5 +11,5 @@ export default {
   Details,
   New,
   Setup,
-  Edit
+  Edit,
 }

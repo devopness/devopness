@@ -9,14 +9,14 @@ export const initialState = {
     isPolling: false,
     data: null,
     loading: false,
-    errors: null
+    errors: null,
   },
   openedAction: {
     isPolling: false,
     data: null,
     loading: false,
-    errors: null
-  }
+    errors: null,
+  },
 }
 
 export default (state = initialState, action) => {
@@ -27,7 +27,7 @@ export default (state = initialState, action) => {
         actions: {
           ...state.actions,
           isPolling: true,
-        }
+        },
       }
 
     case constants.STOP_POLLING:
@@ -36,8 +36,8 @@ export default (state = initialState, action) => {
         actions: {
           isPolling: false,
           data: null,
-          errors: null
-        }
+          errors: null,
+        },
       }
 
     case constants.SET_ACTION_LIST:
@@ -45,8 +45,8 @@ export default (state = initialState, action) => {
         ...state,
         actions: {
           ...state.actions,
-          data: action.payload
-        }
+          data: action.payload,
+        },
       }
 
     case constants.SET_ACTION_LIST_ERROR:
@@ -55,8 +55,8 @@ export default (state = initialState, action) => {
         actions: {
           ...state.actions,
           isPolling: false,
-          errors: action.payload
-        }
+          errors: action.payload,
+        },
       }
 
     case constants.START_POLLING_OPENED_ACTION:
@@ -65,7 +65,7 @@ export default (state = initialState, action) => {
         openedAction: {
           ...state.openedAction,
           isPolling: true,
-        }
+        },
       }
 
     case constants.STOP_POLLING_OPENED_ACTION:
@@ -75,8 +75,8 @@ export default (state = initialState, action) => {
           isPolling: false,
           data: null,
           loading: false,
-          errors: null
-        }
+          errors: null,
+        },
       }
 
     case constants.SET_OPENED_ACTION:
@@ -84,8 +84,8 @@ export default (state = initialState, action) => {
         ...state,
         openedAction: {
           ...state.openedAction,
-          data: action.payload
-        }
+          data: action.payload,
+        },
       }
 
     case constants.SET_OPENED_ACTION_ERROR:
@@ -94,8 +94,8 @@ export default (state = initialState, action) => {
         openedAction: {
           ...state.openedAction,
           isPolling: false,
-          errors: action.payload
-        }
+          errors: action.payload,
+        },
       }
     default:
       return state

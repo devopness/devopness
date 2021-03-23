@@ -20,8 +20,8 @@ const Server = ({ projectId, environmentId, serverId }) => {
           { label: 'Hostname', value: server.hostname, type: 'text' },
           { label: 'IP', value: server.ip_address, type: 'text' },
           { label: 'Port', value: server.ssh_port, type: 'text' },
-          { label: 'Configuration status', value: server.status, type: 'text' }
-        ]
+          { label: 'Configuration status', value: server.status, type: 'text' },
+        ],
       },
       {
         category: 'Details',
@@ -29,7 +29,7 @@ const Server = ({ projectId, environmentId, serverId }) => {
           { label: 'Last updated', value: server.updated_at, type: 'date' },
           { label: 'Created at', value: server.created_at, type: 'date' },
           { label: 'Created by', value: server.created_by_user?.name, type: 'text' },
-        ]
+        ],
       },
     ]
 

@@ -1,9 +1,9 @@
 import styled from 'styled-components'
 
 export const StatusContent = styled.div`
-  display: flex;
-  aling-items: center;
-`
+         display: flex;
+         align-items: center;
+       `
 
 interface IconContentProps {
   icon?: string;

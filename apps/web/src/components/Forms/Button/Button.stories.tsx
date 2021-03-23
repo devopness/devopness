@@ -9,10 +9,10 @@ import Grid from '@material-ui/core/Grid'
 import { getColor } from '../../../helpers/theme'
 import Button from '.'
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
   root: {
-    marginTop: 40
-  }
+    marginTop: 40,
+  },
 }))
 
 export const Default = () => {

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { SdkExceptions } from '@devopness/sdk-js'
 import { ErrorOption } from 'react-hook-form'
+
+import { SdkExceptions } from '@devopness/sdk-js'
 
 const useFormError = (
   /**
@@ -18,38 +19,40 @@ const useFormError = (
   /**
    * Error clearing function
    */
-  cleanResourceError?: Function,
+  cleanResourceError?: Function
 ) => {
   const handleSetFormErrors = (errors: Record<string, string>[]) => {
-    Object.entries(errors)
-      .map(([name, message]) => {
-        const splitedName = name.split('.')
+    Object.entries(errors).map(([name, message]) => {
+      const splitedName = name.split('.')
 
-        const parsedName = (splitedName.length > 1)
+      const parsedName =
+        splitedName.length > 1
           ? splitedName[splitedName.length - 1]
           : splitedName[0]
 
-        if (validateFields.includes(parsedName)) {
-          setError(parsedName, { type: 'api', message: message[0] })
-        }
-      })
+      if (validateFields.includes(parsedName)) {
+        setError(parsedName, { type: 'api', message: message[0] })
+      }
+    })
   }
 
-  useEffect(function handleErrors() {
-    if (resourceError) {
-      if (resourceError.errors) {
-        handleSetFormErrors(resourceError.errors)
-      }
+  useEffect(
+    function handleErrors() {
+      if (resourceError) {
+        if (resourceError.errors) {
+          handleSetFormErrors(resourceError.errors)
+        }
+        const debounceCleanError: number | undefined = window.setTimeout(() => {
+          cleanResourceError && cleanResourceError()
+        }, 1000)
 
-      const debounceCleanError: number = setTimeout(() => {
-        cleanResourceError && cleanResourceError()
-      }, 1000)
-
-      return function handleClearTimeout() {
-        clearTimeout(debounceCleanError)
+        return function handleClearTimeout() {
+          clearTimeout(debounceCleanError)
+        }
       }
-    }
-  }, [resourceError])
+    },
+    [resourceError]
+  )
 }
 
 export default useFormError

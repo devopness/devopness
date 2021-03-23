@@ -18,7 +18,7 @@ import {
 
   // Types
   FETCH_REPOSITORIES,
-  FETCH_REPOSITORY
+  FETCH_REPOSITORY,
 } from './constants'
 
 export const fetchRepositories = action$ => action$.pipe(

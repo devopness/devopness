@@ -8,7 +8,7 @@ import {
   mergeMap,
   map,
   switchMap,
-  takeUntil
+  takeUntil,
 } from 'rxjs/operators'
 
 import { actions } from '../../../services/devopness'
@@ -23,13 +23,13 @@ import {
   setActionList,
   setActionListError,
   setOpenedAction,
-  setOpenedActionError
+  setOpenedActionError,
 } from './constants'
 
 export const poolingGetActions = action$ => {
   const stopPolling$ = action$
     .pipe(
-      ofType(STOP_POLLING)
+      ofType(STOP_POLLING),
     )
 
   return action$.pipe(
@@ -40,10 +40,10 @@ export const poolingGetActions = action$ => {
           takeUntil(stopPolling$),
           switchMap(() => actions.getActions(
             setActionList,
-            setActionListError
+            setActionListError,
           )),
-        )
-    )
+        ),
+    ),
   )
 }
 
@@ -63,14 +63,14 @@ export const poolingGetAction = action$ => {
           switchMap(() => actions.getAction(
             actionId,
             setOpenedAction,
-            setOpenedActionError
+            setOpenedActionError,
           )),
-        )
-    )
+        ),
+    ),
   )
 }
 
 export default combineEpics(
   poolingGetActions,
-  poolingGetAction
+  poolingGetAction,
 )

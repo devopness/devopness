@@ -7,7 +7,7 @@ import * as actions from './constants'
 export const initialState = {
   ui: {
     anchorEditApp: null,
-    deleteDialogOpen: false
+    deleteDialogOpen: false,
   },
 }
 
@@ -17,8 +17,8 @@ export default (state = initialState, action) => {
       return {
         ui: {
           ...state.ui,
-          deleteDialogOpen: action.payload
-        }
+          deleteDialogOpen: action.payload,
+        },
       }
 
     default:

@@ -39,7 +39,7 @@ Button.propTypes = {
 }
 
 Button.defaultProps = {
-  variant: 'contained'
+  variant: 'contained',
 }
 
 export default Button

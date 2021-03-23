@@ -10,7 +10,7 @@ const OpenedProjectWrapper = ({ children, projectId }) => {
   const {
     fetchProject,
     openedProject,
-    resetOpenedProject
+    resetOpenedProject,
   } = useProjects()
 
   useEffect(function loadProject () {

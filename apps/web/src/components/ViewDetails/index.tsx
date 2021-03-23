@@ -16,10 +16,10 @@ import {
 } from './styled'
 
 export enum DetailsItemTypes {
-  Boolean = "bool",
-  Text = "text",
-  Date = "date",
-  Url = "url",
+  Boolean = 'bool',
+  Text = 'text',
+  Date = 'date',
+  Url = 'url',
 }
 
 export interface DetailsItem {
@@ -39,9 +39,13 @@ export interface ViewDetailsProps {
   hasSslCertificate?: boolean;
 }
 
-const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
+const ViewDetails = (
+  props: ViewDetailsProps
+): JSX.Element => {
   const formatDate = (value: string) => {
-    return moment(value).format('MMMM DD, YYYY, HH:mm:ss')
+    return moment(value).format(
+      'MMMM DD, YYYY, HH:mm:ss'
+    )
   }
 
   const formatBoolean = (value: any) => {
@@ -103,7 +107,6 @@ const ViewDetails = (props: ViewDetailsProps): JSX.Element => {
         </>)
     }
   }
-
 
   if (!props.data?.length) {
     return <LoadingSkeleton />

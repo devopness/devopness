@@ -58,7 +58,7 @@ const ServerSummary = ({ projectId, environmentId }) => {
             value={data.value}
           />
         )
-      }
+      },
     },
     { accessor: 'ip', Header: 'ip address' },
     { accessor: 'ssh', Header: 'SSH PORT' },
@@ -75,8 +75,8 @@ const ServerSummary = ({ projectId, environmentId }) => {
             Details
           </Button>
         </ActionsContainer>
-      )
-    }
+      ),
+    },
   ]
 
   useEffect(() => {

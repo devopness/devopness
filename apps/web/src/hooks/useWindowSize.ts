@@ -8,7 +8,6 @@ const useWindowSize = () => {
   }
 
   useEffect(() => {
-
     window.addEventListener('resize', updateSize)
 
     updateSize()

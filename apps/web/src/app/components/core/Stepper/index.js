@@ -25,7 +25,7 @@ const Component = ({ steps, currentStepIndex, goToStep }) => {
             key={index}
             selected={index === currentStepIndex}
             onClick={() => goToStep(index)}
-          />
+          />,
         )}
       </StepManager>
 
@@ -42,8 +42,8 @@ Component.propTypes = {
         onConfirm: PropTypes.func,
         onCancel: PropTypes.func,
         isInvalidForm: PropTypes.bool,
-      }
-    ))
+      },
+    )),
 }
 export { ActionsControl }
 export default Component

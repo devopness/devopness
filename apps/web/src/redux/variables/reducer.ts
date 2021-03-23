@@ -7,7 +7,6 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
-import { array } from '@storybook/addon-knobs'
 
 export interface InitialStateVariables {
   variables: GenericDataList<SdkModels.Variable>;

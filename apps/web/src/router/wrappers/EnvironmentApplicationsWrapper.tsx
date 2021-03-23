@@ -1,20 +1,21 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
-
-import Loader from '../../app/components/core/Loader'
 
 import { useApplications } from 'src/app/redux/applications'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface EnvironmentApplicationsWrapperProps {
-  environmentId: string;
+  environmentId: string
 }
 
-const EnvironmentApplicationsWrapper = ({ children, environmentId }: PropsWithChildren<EnvironmentApplicationsWrapperProps>) => {
+const EnvironmentApplicationsWrapper = ({
+  children,
+  environmentId,
+}: PropsWithChildren<EnvironmentApplicationsWrapperProps>) => {
   const {
     applications,
     fetchListEnvironmentApplications,
-    resetApplicationsData
+    resetApplicationsData,
   } = useApplications()
   const hookLocation: NavigateHistoryProps = useLocation()
 

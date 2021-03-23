@@ -21,5 +21,5 @@ export {
   Illustration,
   Alert,
   TextArea,
-  SelectCustom
+  SelectCustom,
 }

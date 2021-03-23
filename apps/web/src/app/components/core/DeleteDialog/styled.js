@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import CoreButton from 'app/components/core/Button'
 import {
   Input,
-  Label
+  Label,
 } from '../../../../components/Forms'
 import { getFont, getColor } from 'src/helpers/theme'
 

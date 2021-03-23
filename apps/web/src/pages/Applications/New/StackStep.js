@@ -12,7 +12,10 @@ import {
 
 const StackStep = ({ headerTitle, headerSubTitle }) => {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState([])
-  const [programmingLanguageSelected, setProgrammingLanguageSelected] = useState({})
+  const [
+    programmingLanguageSelected,
+    setProgrammingLanguageSelected,
+  ] = useState({})
 
   const {
     fetchApplicationOptions,
@@ -24,7 +27,7 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
     formState,
     control,
     watch,
-    setValue
+    setValue,
   } = useFormContext()
 
   const { applications } = staticData
@@ -44,32 +47,43 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
 
   const handleFormatSelectOptionsEngine = (engines) => {
     if (engines && engines.length) {
-      return engines.map(engine => ({ label: engine.version, value: engine.version }))
+      return engines.map((engine) => ({
+        label: engine.version,
+        value: engine.version,
+      }))
     } else {
       return [{ label: 'None', value: 'none' }]
     }
   }
 
-  const handleGetModel = (name, displayable_name, engine_versions, framework, requires_daemon) => ({
+  const handleGetModel = (
+    name,
+    displayable_name,
+    engine_versions,
+    framework,
+    requires_daemon,
+  ) => ({
     language: name,
     name: name,
     displayable_name: displayable_name,
     engine_versions: engine_versions,
     framework: framework,
-    requires_daemon: requires_daemon
+    requires_daemon: requires_daemon,
   })
 
   const handleFormatLanguageRuntimes = (languagesRuntimes) => {
     const listLanguagesAndFrameworks = languagesRuntimes.map((languageData) => {
       const frameworkNone = languageData.frameworks.find(({ name }) => (name === 'none'))
-      const engineVersions = handleFormatSelectOptionsEngine(languageData.engine_versions)
+      const engineVersions = handleFormatSelectOptionsEngine(
+        languageData.engine_versions,
+      )
 
       const language = handleGetModel(
         languageData.name,
         languageData.name_human_readable,
         engineVersions,
         frameworkNone.name,
-        frameworkNone.defaults.requires_daemon
+        frameworkNone.defaults.requires_daemon,
       )
 
       const frameworks = languageData.frameworks
@@ -79,7 +93,7 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
           `${languageData.name_human_readable} / ${frameworkData.name_human_readable}`,
           engineVersions,
           frameworkData.name,
-          frameworkData.defaults.requires_daemon
+          frameworkData.defaults.requires_daemon,
         ))
 
       return { language, frameworks }
@@ -109,7 +123,9 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
 
   useEffect(() => {
     if (applications.language_runtimes) {
-      const languagesAndFrameworks = handleFormatLanguageRuntimes(applications.language_runtimes)
+      const languagesAndFrameworks = handleFormatLanguageRuntimes(
+        applications.language_runtimes,
+      )
       setLanguagesAndFrameworks(languagesAndFrameworks.map(item => ({
         icon: item.name,
         label: item.displayable_name,
@@ -125,7 +141,7 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
       label: 'Production',
       value: 1,
       install_dependencies_dev: false,
-      install_dependencies_prod: true
+      install_dependencies_prod: true,
     }
 
     setValue('install_dependencies', installDependence)

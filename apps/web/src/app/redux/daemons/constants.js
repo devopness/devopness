@@ -35,12 +35,22 @@ export const RESET_OPENED_DAEMON_SUCCESS = `${duckNamePrefix}/RESET_OPENED_DAEMO
 export const RESET_OPENED_DAEMON_DATA = `${duckNamePrefix}/RESET_OPENED_DAEMON_DATA`
 
 export const fetchDaemonsByProjectId = createAction(FETCH_DAEMONS_BY_PROJECT_ID)
-export const fetchDaemonsByProjectIdDone = createAction(FETCH_DAEMONS_BY_PROJECT_ID_DONE)
-export const fetchDaemonsByProjectIdError = createAction(FETCH_DAEMONS_BY_PROJECT_ID_ERROR)
+export const fetchDaemonsByProjectIdDone = createAction(
+  FETCH_DAEMONS_BY_PROJECT_ID_DONE,
+)
+export const fetchDaemonsByProjectIdError = createAction(
+  FETCH_DAEMONS_BY_PROJECT_ID_ERROR,
+)
 
-export const fetchListEnvironmentDaemons = createAction(FETCH_LIST_ENVIRONMENT_DAEMONS)
-export const fetchListEnvironmentDaemonsDone = createAction(FETCH_LIST_ENVIRONMENT_DAEMONS_DONE)
-export const fetchListEnvironmentDaemonsError = createAction(FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR)
+export const fetchListEnvironmentDaemons = createAction(
+  FETCH_LIST_ENVIRONMENT_DAEMONS,
+)
+export const fetchListEnvironmentDaemonsDone = createAction(
+  FETCH_LIST_ENVIRONMENT_DAEMONS_DONE,
+)
+export const fetchListEnvironmentDaemonsError = createAction(
+  FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR,
+)
 
 export const fetchDaemonById = createAction(FETCH_DAEMON_BY_ID)
 export const fetchDaemonByIdDone = createAction(FETCH_DAEMON_BY_ID_DONE)
@@ -63,5 +73,7 @@ export const resetDaemonsSuccess = createAction(RESET_DAEMONS_SUCCESS)
 export const resetDaemonsData = createAction(RESET_DAEMONS_DATA)
 
 export const resetOpenedDaemonError = createAction(RESET_OPENED_DAEMON_ERROR)
-export const resetOpenedDaemonSuccess = createAction(RESET_OPENED_DAEMON_SUCCESS)
+export const resetOpenedDaemonSuccess = createAction(
+  RESET_OPENED_DAEMON_SUCCESS
+)
 export const resetOpenedDaemonData = createAction(RESET_OPENED_DAEMON_DATA)

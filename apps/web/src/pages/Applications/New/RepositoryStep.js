@@ -57,7 +57,7 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
         return {
           icon: sourceProvider.provider,
           label: `${sourceProvider.provider_human_readable} (${sourceProvider.provider_user_nickname})`,
-          value: sourceProvider
+          value: sourceProvider,
         }
       })
 

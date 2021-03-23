@@ -29,7 +29,7 @@ export const initialState = {
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
 export default (state = initialState, action) => {
@@ -40,7 +40,7 @@ export default (state = initialState, action) => {
         projectDeployments: {
           ...state.projectDeployments,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE:
@@ -69,7 +69,7 @@ export default (state = initialState, action) => {
         applicationDeployments: {
           ...state.applicationDeployments,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_APP_ID_DONE:
@@ -79,7 +79,7 @@ export default (state = initialState, action) => {
           ...state.applicationDeployments,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENTS_BY_APP_ID_ERROR:
@@ -89,7 +89,7 @@ export default (state = initialState, action) => {
           ...state.applicationDeployments,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENT:
@@ -98,7 +98,7 @@ export default (state = initialState, action) => {
         openedDeployment: {
           ...state.openedDeployment,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENT_DONE:
@@ -108,7 +108,7 @@ export default (state = initialState, action) => {
           ...state.openedDeployment,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENT_ERROR:
@@ -117,8 +117,8 @@ export default (state = initialState, action) => {
         openedDeployment: {
           ...state.openedDeployment,
           loading: false,
-          error: action.payload
-        }
+          error: action.payload,
+        },
       }
 
     case actions.FETCH_DEPLOYMENT_STEP_LOG:
@@ -127,7 +127,7 @@ export default (state = initialState, action) => {
         actionStepLog: {
           ...state.actionStepLog,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENT_STEP_LOG_DONE:
@@ -137,7 +137,7 @@ export default (state = initialState, action) => {
           ...state.actionStepLog,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_DEPLOYMENT_STEP_LOG_ERROR:
@@ -147,7 +147,7 @@ export default (state = initialState, action) => {
           ...state.actionStepLog,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.ADD_DEPLOYMENTS:
@@ -156,7 +156,7 @@ export default (state = initialState, action) => {
         applicationDeployments: {
           ...state.applicationDeployments,
           loading: true,
-        }
+        },
       }
 
     case actions.ADD_DEPLOYMENTS_DONE:
@@ -177,7 +177,7 @@ export default (state = initialState, action) => {
           ...state.applicationDeployments,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.RESET_APPLICATION_DEPLOYMENTS_ERROR:
@@ -186,7 +186,7 @@ export default (state = initialState, action) => {
         applicationDeployments: {
           ...state.applicationDeployments,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_APPLICATION_DEPLOYMENTS_DONE:
@@ -195,13 +195,13 @@ export default (state = initialState, action) => {
         applicationDeployments: {
           ...state.applicationDeployments,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_APPLICATION_DEPLOYMENTS:
       return {
         ...state,
-        applicationDeployments: initialState.applicationDeployments
+        applicationDeployments: initialState.applicationDeployments,
       }
 
     case actions.RESET_OPENED_DEPLOYMENT_ERROR:
@@ -210,7 +210,7 @@ export default (state = initialState, action) => {
         openedDeployment: {
           ...state.openedDeployment,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_DEPLOYMENT_DONE:
@@ -219,25 +219,25 @@ export default (state = initialState, action) => {
         openedDeployment: {
           ...state.openedDeployment,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_DEPLOYMENT:
       return {
         ...state,
-        openedDeployment: initialState.openedDeployment
+        openedDeployment: initialState.openedDeployment,
       }
 
     case actions.RESET_PROJECT_DEPLOYMENTS:
       return {
         ...state,
-        projectDeployments: initialState.projectDeployments
+        projectDeployments: initialState.projectDeployments,
       }
 
     case actions.RESET_DEPLOYMENT_STEP_LOG:
       return {
         ...state,
-        actionStepLog: initialState.actionStepLog
+        actionStepLog: initialState.actionStepLog,
       }
 
     default:

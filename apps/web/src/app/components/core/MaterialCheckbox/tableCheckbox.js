@@ -4,25 +4,34 @@ import PropTypes from 'prop-types'
 import { Grid } from './styled'
 import MaterialCheckbox from './index'
 
-export const CheckboxFather = ({ data, selected, setSelected, stroke = false }) => {
+export const CheckboxFather = ({
+  data,
+  selected,
+  setSelected,
+  stroke = false,
+}) => {
   const checkboxFatherSelected = (list) => {
-    if (list.every(e => selected.includes(e.id))) return true
+    if (list.every((e) => selected.includes(e.id))) return true
     return false
   }
 
   const checkboxFatherHandler = (list) => {
-    if (list.every(e => selected.includes(e.id))) {
+    if (list.every((e) => selected.includes(e.id))) {
       setSelected([])
       return
     }
     const selectedClone = []
-    list.forEach(e => selectedClone.push(e.id))
+    list.forEach((e) => selectedClone.push(e.id))
     setSelected(selectedClone)
   }
 
   return (
     <Grid header>
-      <MaterialCheckbox stroke={stroke} onClick={() => checkboxFatherHandler(data.rows)} isChecked={checkboxFatherSelected(data.rows)} />
+      <MaterialCheckbox
+        stroke={stroke}
+        onClick={() => checkboxFatherHandler(data.rows)}
+        isChecked={checkboxFatherSelected(data.rows)}
+      />
     </Grid>
   )
 }
@@ -48,7 +57,10 @@ export const CheckboxRow = ({ data, selected, setSelected }) => {
 
   return (
     <Grid>
-      <MaterialCheckbox onClick={() => checkboxRowHandler(data.row.id)} isChecked={checkboxSelected(data.row.id)} />
+      <MaterialCheckbox
+        onClick={() => checkboxRowHandler(data.row.id)}
+        isChecked={checkboxSelected(data.row.id)}
+      />
     </Grid>
   )
 }
@@ -57,11 +69,11 @@ CheckboxFather.propTypes = {
   data: PropTypes.object,
   selected: PropTypes.array,
   setSelected: PropTypes.func,
-  stroke: PropTypes.bool
+  stroke: PropTypes.bool,
 }
 
 CheckboxRow.propTypes = {
   data: PropTypes.object,
   selected: PropTypes.array,
-  setSelected: PropTypes.func
+  setSelected: PropTypes.func,
 }

@@ -13,7 +13,7 @@ import {
 
   // Types
   ADD_SSL,
-  DELETE_SSL
+  DELETE_SSL,
 } from './constants'
 
 export const addSSL = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(

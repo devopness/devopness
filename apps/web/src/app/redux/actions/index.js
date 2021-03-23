@@ -55,19 +55,24 @@ export const useActions = () => {
     },
     getActionsByResourceType: (type) => {
       if (state.actions.data && type) {
-        const results = state.actions.data.filter(action => (action.resource.type === type))
+        const results = state.actions.data.filter(
+          (action) => action.resource.type === type,
+        )
         return results
       }
 
       return []
-    }
+    },
   }
 
-  const actions = { // set actions with dispatch
+  const actions = {
+    // set actions with dispatch
     stopPolling: () => dispatch(actionCreators.stopPolling()),
     startPolling: () => dispatch(actionCreators.startPolling()),
-    startPollingOpenedAction: (actionId) => dispatch(actionCreators.startPollingOpenedAction(actionId)),
-    stopPollingOpenedAction: () => dispatch(actionCreators.stopPollingOpenedAction()),
+    startPollingOpenedAction: (actionId) =>
+      dispatch(actionCreators.startPollingOpenedAction(actionId)),
+    stopPollingOpenedAction: () =>
+      dispatch(actionCreators.stopPollingOpenedAction()),
   }
 
   return {

@@ -21,9 +21,9 @@ export const ActionsContainer = styled.div`
 `
 
 export const StatusContent = styled.div`
-  display: flex;
-  aling-items: center;
-`
+         display: flex;
+         align-items: center;
+       `
 
 interface Props {
   icon?: string;

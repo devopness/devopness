@@ -16,8 +16,8 @@ export default (state = initialState, action) => {
       return {
         routes: {
           ...state.routes,
-          path: action.payload
-        }
+          path: action.payload,
+        },
       }
 
     default:

@@ -119,26 +119,28 @@ export const Text = styled.span`
   user-select: none;
 `
 
-export const ContentIconArrow = styled.span<ContentIconArrowProps>`
-  grid-area: iconArrow;
-  z-index: ${props => (props.zIndex + 2)};
+export const ContentIconArrow =
+ styled.span<ContentIconArrowProps>`
+    grid-area: iconArrow;
+    z-index: ${(props) => props.zIndex + 2};
 
-  span {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: 0.3s;
-    border-radius: 20px
-    height: 24px;
-    width: 24px;
+    span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+      border-radius: 20px;
+      height: 24px;
+      width: 24px;
 
-    &:hover {
-      background-color: ${getColor('gray20')};
+      &:hover {
+        background-color: ${getColor('gray20')};
+      }
+
+      svg {
+        color: ${getColor('gray40')};
+        fill: ${getColor('gray40')};
+      }
+      
     }
-
-    svg {
-      color: ${getColor('gray40')};
-      fill: ${getColor('gray40')};
-    }
-  }
-`
+  `

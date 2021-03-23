@@ -103,5 +103,5 @@ export default combineEpics(
   fetchDeploymentsByApplicationId,
   addApplicationDeployment,
   fetchDeployment,
-  fetchDeploymentStepLog
+  fetchDeploymentStepLog,
 )

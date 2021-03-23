@@ -24,23 +24,26 @@ export const useProjects = () => {
 
   function getActions () {
     return {
-      fetchProjects: data => dispatch(actionCreator.fetchProjects(data)),
-      fetchProject: data => dispatch(actionCreator.fetchProject(data)),
-      addProject: data => {
+      fetchProjects: (data) => dispatch(actionCreator.fetchProjects(data)),
+      fetchProject: (data) => dispatch(actionCreator.fetchProject(data)),
+      addProject: (data) => {
         dispatch(actionCreator.addProject(data))
         dispatch(actionCreator.fetchProjects(data))
       },
-      updateProject: data => {
+      updateProject: (data) => {
         dispatch(actionCreator.updateProject(data))
         dispatch(actionCreator.fetchProjects(data))
       },
-      changeCurrentProject: data => dispatch(actionCreator.changeCurrentProject(data)),
+      changeCurrentProject: (data) =>
+        dispatch(actionCreator.changeCurrentProject(data)),
       resetProjects: () => dispatch(actionCreator.resetProjects()),
       resetProjectsDone: () => dispatch(actionCreator.resetProjectsDone()),
       resetProjectsError: () => dispatch(actionCreator.resetProjectsError()),
       resetOpenedProject: () => dispatch(actionCreator.resetOpenedProject()),
-      resetOpenedProjectDone: () => dispatch(actionCreator.resetOpenedProjectDone()),
-      resetOpenedProjectError: () => dispatch(actionCreator.resetOpenedProjectError()),
+      resetOpenedProjectDone: () =>
+        dispatch(actionCreator.resetOpenedProjectDone()),
+      resetOpenedProjectError: () =>
+        dispatch(actionCreator.resetOpenedProjectError()),
     }
   }
 
@@ -57,7 +60,11 @@ export const useProjects = () => {
     return null
   }
 
-  useNotificationWithEffect(() => actions.current.resetProjectsError(), projects.error, getTypeError(projects.error))
+  useNotificationWithEffect(
+    () => actions.current.resetProjectsError(),
+    projects.error,
+    getTypeError(projects.error),
+  )
 
   return {
     ...state,

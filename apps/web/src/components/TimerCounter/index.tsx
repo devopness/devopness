@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback, memo } from 'react'
+
 import moment from 'moment'
 
 import Tooltip from '../../components/Tooltip'
-
 import { Container } from './styled'
 
 interface CounterProps {
@@ -22,7 +22,7 @@ const Counter = ({
   timerFinalDate,
   resetTimer,
   stopTimer,
-  startTimer
+  startTimer,
 }: CounterProps): JSX.Element => {
   const [intervalEventCounter, setIntervalEventCounter] = useState<number>(0)
   const [timerState, setTimerState] = useState<string>('—')
@@ -51,11 +51,11 @@ const Counter = ({
     stopTimer,
     resetTimer,
     timerStartDate,
-    timerFinalDate
+    timerFinalDate,
   ])
 
   const handleStartTimerCounter = useCallback((): void => {
-    const intervalIndex = setInterval(() => handleTimerState(), 1000)
+    const intervalIndex: any = setInterval(() => handleTimerState(), 1000)
     setIntervalEventCounter(intervalIndex)
   }, [])
 

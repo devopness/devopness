@@ -4,7 +4,7 @@ import Select from 'react-select'
 import {
   getColor,
   getFont,
-  getPropsColor
+  getPropsColor,
 } from 'src/helpers/theme'
 import { removeBlueMark } from 'src/helpers/styles'
 

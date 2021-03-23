@@ -19,12 +19,16 @@ export const useRepositories = () => {
   const { repositories } = state
 
   const dispatch = useDispatch()
-  const actions = { // set actions with dispatch
-    fetchRepository: data => dispatch(actionCreators.fetchRepository(data)),
-    fetchRepositories: providerId => dispatch(actionCreators.fetchRepositories(providerId)),
-    selectRepository: data => dispatch(actionCreators.selectRepository(data)),
-    resetOpenedRepository: data => dispatch(actionCreators.resetOpenedRepository(data)),
-    resetRepositories: data => dispatch(actionCreators.resetRepositories(data)),
+  const actions = {
+    // set actions with dispatch
+    fetchRepository: (data) => dispatch(actionCreators.fetchRepository(data)),
+    fetchRepositories: (providerId) =>
+      dispatch(actionCreators.fetchRepositories(providerId)),
+    selectRepository: (data) => dispatch(actionCreators.selectRepository(data)),
+    resetOpenedRepository: (data) =>
+      dispatch(actionCreators.resetOpenedRepository(data)),
+    resetRepositories: (data) =>
+      dispatch(actionCreators.resetRepositories(data)),
   }
 
   useNotificationWithEffect(() => actions.resetRepositoriesSuccess(), repositories.success, 'success')

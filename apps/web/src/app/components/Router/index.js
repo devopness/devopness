@@ -62,7 +62,7 @@ const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
 }
 
-function PublicRouteWrapper({ as: Component, ...props }) {
+function PublicRouteWrapper ({ as: Component, ...props }) {
   const { isLogged } = useAuth()
 
   if (isLogged) {
@@ -74,7 +74,7 @@ function PublicRouteWrapper({ as: Component, ...props }) {
 
 PublicRouteWrapper.propTypes = RouteWrapperProps
 
-function PrivateRouteWrapper({ as: Component, ...props }) {
+function PrivateRouteWrapper ({ as: Component, ...props }) {
   const { isLogged } = useAuth()
 
   if (!isLogged) {

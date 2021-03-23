@@ -10,8 +10,8 @@ import Button, { ButtonType } from '.'
 
 const useStyles = makeStyles(() => ({
   root: {
-    marginTop: 40
-  }
+    marginTop: 40,
+  },
 }))
 
 const Default = () => {

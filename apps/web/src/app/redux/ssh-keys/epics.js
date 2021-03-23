@@ -27,7 +27,7 @@ import {
   FETCH_LIST_ENVIRONMENT_SSH_KEYS,
   ADD_SSH_KEYS,
   DELETE_SSH_KEYS,
-  FETCH_SSH_KEYS_BY_ID
+  FETCH_SSH_KEYS_BY_ID,
 } from './constants'
 
 export const fetchSSHKeysByProjectId = action$ => action$.pipe(

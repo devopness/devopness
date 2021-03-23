@@ -21,7 +21,7 @@ export const initialState = {
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
 export default (
@@ -47,7 +47,7 @@ export default (
           ...state.cronJobs,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR:
@@ -58,7 +58,7 @@ export default (
           ...state.cronJobs,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_CRON_JOBS_BY_ID:
@@ -66,8 +66,8 @@ export default (
         ...state,
         openedCronJob: {
           ...state.openedCronJob,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_CRON_JOBS_BY_ID_DONE:
@@ -77,7 +77,7 @@ export default (
           ...state.openedCronJob,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_CRON_JOBS_BY_ID_ERROR:
@@ -87,7 +87,7 @@ export default (
           ...state.openedCronJob,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.ADD_CRON_JOBS:
@@ -96,7 +96,7 @@ export default (
         cronJobs: {
           ...state.cronJobs,
           loading: true,
-        }
+        },
       }
 
     case actions.ADD_CRON_JOBS_DONE:
@@ -107,7 +107,7 @@ export default (
           actionId: action.payload.actionId,
           success: 'Adding new cron job, please wait.',
           loading: false,
-        }
+        },
       }
 
     case actions.ADD_CRON_JOBS_ERROR:
@@ -117,7 +117,7 @@ export default (
           ...state.cronJobs,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.UPDATE_CRON_JOB:
@@ -126,8 +126,8 @@ export default (
         openedCronJob: {
           ...state.openedCronJob,
           success: null,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.UPDATE_CRON_JOB_DONE:
@@ -137,8 +137,8 @@ export default (
           ...state.openedCronJob,
           actionId: action.payload.actionId,
           success: 'Updating cron job, please wait.',
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.UPDATE_CRON_JOB_ERROR:
@@ -147,8 +147,8 @@ export default (
         openedCronJob: {
           ...state.openedCronJob,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.DELETE_CRON_JOBS:
@@ -157,7 +157,7 @@ export default (
         cronJobs: {
           ...state.cronJobs,
           loading: true,
-        }
+        },
       }
 
     case actions.DELETE_CRON_JOBS_DONE:
@@ -168,7 +168,7 @@ export default (
           actionId: action.payload.actionId,
           success: 'Removing cron job, wait.',
           loading: false,
-        }
+        },
       }
 
     case actions.DELETE_CRON_JOBS_ERROR:
@@ -178,7 +178,7 @@ export default (
           ...state.cronJobs,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.RESET_CRON_JOBS_ERROR:
@@ -187,7 +187,7 @@ export default (
         cronJobs: {
           ...state.cronJobs,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_CRON_JOBS_SUCCESS:
@@ -196,13 +196,13 @@ export default (
         cronJobs: {
           ...state.cronJobs,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_CRON_JOBS_DATA:
       return {
         ...state,
-        cronJobs: initialState.cronJobs
+        cronJobs: initialState.cronJobs,
       }
 
     case actions.RESET_OPENED_CRON_JOB_ERROR:
@@ -211,7 +211,7 @@ export default (
         openedCronJob: {
           ...state.openedCronJob,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_CRON_JOB_SUCCESS:
@@ -220,13 +220,13 @@ export default (
         openedCronJob: {
           ...state.openedCronJob,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_CRON_JOB_DATA:
       return {
         ...state,
-        openedCronJob: initialState.openedCronJob
+        openedCronJob: initialState.openedCronJob,
       }
 
     default:

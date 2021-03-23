@@ -8,11 +8,11 @@ import Check from 'app/components/core/icons/Check'
 const MultiSelect = ({
   label,
   onChange,
-  value
+  value,
 }) => {
   const toggleCheck = (index) => {
     const newOptions = (value.map((option, i) =>
-      i === index ? { ...value[i], value: !value[i].value } : value[i]
+      i === index ? { ...value[i], value: !value[i].value } : value[i],
     ))
 
     onChange(newOptions)
@@ -29,12 +29,13 @@ const MultiSelect = ({
           value.map((option, index) => {
             return (
               <Option>
-                <Selector checked={option.value} onClick={() => toggleCheck(index)} >
+                <Selector
+                  checked={option.value}
+                  onClick={() => toggleCheck(index)}
+                >
                   <Check />
                 </Selector>
-                <label>
-                  {option.label}
-                </label>
+                <label>{option.label}</label>
               </Option>
             )
           })

@@ -6,17 +6,16 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { ActionProps } from './reducer'
-import { Actions } from './constants'
 
 import { staticData } from '../../../services/devopness'
 
 import {
+  Actions,
   FETCH_APPLICATION_OPTIONS,
   FETCH_CRONJOB_OPTIONS,
   FETCH_ENVIRONMENT_OPTIONS,
   FETCH_SERVICE_OPTIONS,
   FETCH_SERVER_OPTIONS,
-
   fetchApplicationOptionsSuccess,
   fetchApplicationOptionsError,
   fetchCronJobOptionsSuccess,

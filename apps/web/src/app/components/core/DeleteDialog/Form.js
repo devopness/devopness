@@ -7,7 +7,7 @@ import {
   Button,
   CancelButton,
   InputStyled,
-  LabelStyled
+  LabelStyled,
 } from './styled'
 
 const Form = ({ handleClose, onDelete, labelDelete }) => {
@@ -45,7 +45,7 @@ const Form = ({ handleClose, onDelete, labelDelete }) => {
 Form.propTypes = {
   onDelete: PropTypes.func,
   handleClose: PropTypes.func,
-  labelDelete: PropTypes.string
+  labelDelete: PropTypes.string,
 }
 
 export default Form

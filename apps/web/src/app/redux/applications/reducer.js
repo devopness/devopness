@@ -22,7 +22,7 @@ export const initialState = {
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
 export default (state = initialState, action) => {
@@ -34,7 +34,7 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_APPLICATIONS_DONE:
@@ -64,8 +64,8 @@ export default (state = initialState, action) => {
         ...state,
         openedApplication: {
           ...state.openedApplication,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_APPLICATION_BY_ID_DONE:
@@ -84,8 +84,8 @@ export default (state = initialState, action) => {
         openedApplication: {
           ...state.openedApplication,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.ADD_APPLICATION:
@@ -94,7 +94,7 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           loading: true,
-        }
+        },
       }
 
     case actions.ADD_APPLICATION_DONE:
@@ -113,7 +113,7 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           loading: false,
-          error: action.payload
+          error: action.payload,
         },
       }
 
@@ -123,7 +123,7 @@ export default (state = initialState, action) => {
         applications: {
           ...state.applications,
           loading: true,
-        }
+        },
       }
 
     case actions.DELETE_APPLICATION_DONE:
@@ -134,7 +134,7 @@ export default (state = initialState, action) => {
           actionId: action.payload.actionId,
           success: 'Application successfully deleted',
           loading: false,
-        }
+        },
       }
 
     case actions.DELETE_APPLICATION_ERROR:
@@ -153,7 +153,7 @@ export default (state = initialState, action) => {
         frameworks: {
           ...state.frameworks,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_APPLICATION_FRAMEWORKS_DONE:
@@ -182,7 +182,7 @@ export default (state = initialState, action) => {
         openedApplication: {
           ...state.openedApplication,
           loading: true,
-        }
+        },
       }
 
     case actions.UPDATE_APPLICATION_DONE:
@@ -232,7 +232,7 @@ export default (state = initialState, action) => {
     case actions.RESET_OPENED_APPLICATION_DATA:
       return {
         ...state,
-        openedApplication: initialState.openedApplication
+        openedApplication: initialState.openedApplication,
       }
 
     case actions.RESET_OPENED_APPLICATION_SUCCESS:

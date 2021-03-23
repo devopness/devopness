@@ -6,7 +6,15 @@ import Tooltip from 'app/components/core/Tooltip'
 
 import { Container, Label, InputText, ErrorMessage, FlexBox, QuestionIcon } from './styled'
 
-const Input = ({ className, label, inputref, error, tooltip, tooltipDescription, ...restProps }) => {
+const Input = ({
+  className,
+  label,
+  inputref,
+  error,
+  tooltip,
+  tooltipDescription,
+  ...restProps
+}) => {
   return (
     <Container className={className}>
       <FlexBox>
@@ -14,7 +22,7 @@ const Input = ({ className, label, inputref, error, tooltip, tooltipDescription,
         {tooltip && (
           <Tooltip
             title={tooltipDescription}
-            placement='bottom-end'
+            placement="bottom-end"
             styles={{
               backgroundColor: getColor('gray40'),
               color: getColor('white'),
@@ -25,10 +33,13 @@ const Input = ({ className, label, inputref, error, tooltip, tooltipDescription,
         )}
       </FlexBox>
 
-      <InputText type='text' {...restProps} ref={inputref} hasError={Boolean(error)} />
-      {Boolean(error) &&
-        <ErrorMessage error={error} />
-      }
+      <InputText
+        type="text"
+        {...restProps}
+        ref={inputref}
+        hasError={Boolean(error)}
+      />
+      {Boolean(error) && <ErrorMessage error={error} />}
     </Container>
   )
 }

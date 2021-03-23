@@ -15,7 +15,7 @@ const DeleteDialog = ({
   item,
   label,
   hearderTitle,
-  labelFormDelete
+  labelFormDelete,
 }) => {
   const data = item ? [item] : []
 
@@ -37,24 +37,24 @@ const DeleteDialog = ({
     <Dialog
       isOpen={isOpen}
       handleClose={handleClose}
-      maxWidth='lg'
-      className='dialog'
-      title='Delete'
+      maxWidth="lg"
+      className="dialog"
+      title="Delete"
     >
       <Container>
-        <Header className='translate'>{hearderTitle || 'Are you sure?'}</Header>
-        <SubText className='translate'>{label}</SubText>
+        <Header className="translate">{hearderTitle || 'Are you sure?'}</Header>
+        <SubText className="translate">{label}</SubText>
 
         <TableContainer>
           <Table columns={columns} data={data} bigHeader>
             <Column columnId={item?.name ? 'name' : 'command'} size={4} />
 
-            <Column columnId='created_at' size={4}>
-              {value => moment(value).format('LL')}
+            <Column columnId="created_at" size={4}>
+              {(value) => moment(value).format('LL')}
             </Column>
 
-            <Column columnId='updated_at' size={4}>
-              {value => moment(value).format('LL')}
+            <Column columnId="updated_at" size={4}>
+              {(value) => moment(value).format('LL')}
             </Column>
           </Table>
         </TableContainer>
@@ -76,6 +76,6 @@ DeleteDialog.propTypes = {
   item: PropTypes.object,
   label: PropTypes.string,
   hearderTitle: PropTypes.string,
-  labelFormDelete: PropTypes.string
+  labelFormDelete: PropTypes.string,
 }
 export default DeleteDialog

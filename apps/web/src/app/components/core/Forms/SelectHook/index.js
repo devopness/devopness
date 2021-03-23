@@ -17,7 +17,7 @@ import {
   Icon,
   OptionLabel,
   Wrapper,
-  NoOption
+  NoOption,
 } from './styled'
 
 const LoadingMessage = () => (
@@ -41,7 +41,9 @@ const DropdownIndicator = props => (
 const Option = (props) => (
   <components.Option {...props}>
     <OptionValue>
-      {props.data?.icon && <Icon noSelected>{iconLoader(props.data.icon, 18)}</Icon>}
+      {props.data?.icon && (
+        <Icon noSelected>{iconLoader(props.data.icon, 18)}</Icon>
+      )}
       <OptionLabel>{props.data.label}</OptionLabel>
     </OptionValue>
   </components.Option>
@@ -67,17 +69,24 @@ const customStyles = {
     height: '13px',
     fontFamily: 'Roboto',
     fontSize: '13px',
-  })
+  }),
 }
 
-const Select = ({ label, className, error, options, placeholder, ...restProps }) => {
+const Select = ({
+  label,
+  className,
+  error,
+  options,
+  placeholder,
+  ...restProps
+}) => {
   const componentConfiguration = {
     Option,
     SingleValue,
     DropdownIndicator,
     LoadingIndicator: () => null,
     LoadingMessage,
-    NoOptionsMessage
+    NoOptionsMessage,
   }
 
   return (
@@ -85,7 +94,7 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
       {label && <Label>{label}</Label>}
 
       <ReactSelect
-        classNamePrefix='devopness'
+        classNamePrefix="devopness"
         className={className}
         styles={customStyles}
         options={options}
@@ -105,7 +114,7 @@ Select.propTypes = {
       icon: PropTypes.node,
       value: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
-    })
+    }),
   ),
   className: PropTypes.string,
   label: PropTypes.string,
@@ -114,11 +123,11 @@ Select.propTypes = {
 }
 
 Option.propTypes = {
-  data: PropTypes.any
+  data: PropTypes.any,
 }
 
 SingleValue.propTypes = {
-  data: PropTypes.any
+  data: PropTypes.any,
 }
 
 export default Select

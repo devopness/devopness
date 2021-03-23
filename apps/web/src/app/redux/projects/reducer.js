@@ -15,7 +15,7 @@ export const initialState = {
     data: null,
     success: null,
     error: null,
-    loading: false
+    loading: false,
   },
 }
 
@@ -35,8 +35,8 @@ export default (state = initialState, action) => {
         ...state,
         projects: {
           ...state.projects,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_PROJECTS_DONE:
@@ -46,7 +46,7 @@ export default (state = initialState, action) => {
           ...state.projects,
           data: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_PROJECTS_ERROR:
@@ -55,8 +55,8 @@ export default (state = initialState, action) => {
         projects: {
           ...state.projects,
           loading: false,
-          error: action.payload
-        }
+          error: action.payload,
+        },
       }
 
     case actions.FETCH_PROJECT:
@@ -64,8 +64,8 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_PROJECT_ERROR:
@@ -74,8 +74,8 @@ export default (state = initialState, action) => {
         openedProject: {
           ...state.openedProject,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.FETCH_PROJECT_DONE:
@@ -86,8 +86,8 @@ export default (state = initialState, action) => {
           openedProject: {
             ...state.openedProject,
             data: action.payload,
-            loading: false
-          }
+            loading: false,
+          },
         }
       } else {
         return state
@@ -98,7 +98,7 @@ export default (state = initialState, action) => {
         ...state,
         projects: {
           ...state.projects,
-          loading: true
+          loading: true,
         },
       }
 
@@ -113,8 +113,8 @@ export default (state = initialState, action) => {
           ...state.projects,
           data: [...(state.projects.data || []), action.payload],
           loading: false,
-          success: 'Project succefully created'
-        }
+          success: 'Project succefully created',
+        },
       }
 
     case actions.ADD_PROJECT_ERROR:
@@ -123,7 +123,7 @@ export default (state = initialState, action) => {
         projects: {
           ...state.projects,
           loading: false,
-          error: action.payload
+          error: action.payload,
         },
       }
 
@@ -132,7 +132,7 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          loading: true
+          loading: true,
         },
       }
 
@@ -163,9 +163,9 @@ export default (state = initialState, action) => {
           ...state.openedProject,
           data: {
             ...state.openedProject.data,
-            ...action.payload
-          }
-        }
+            ...action.payload,
+          },
+        },
       }
 
     case actions.RESET_PROJECTS_DONE:
@@ -174,7 +174,7 @@ export default (state = initialState, action) => {
         projects: {
           ...state.projects,
           loading: false,
-          success: null
+          success: null,
         },
       }
 
@@ -184,7 +184,7 @@ export default (state = initialState, action) => {
         projects: {
           ...state.projects,
           loading: false,
-          error: null
+          error: null,
         },
       }
 
@@ -200,7 +200,7 @@ export default (state = initialState, action) => {
         openedProject: {
           ...state.openedProject,
           loading: false,
-          success: null
+          success: null,
         },
       }
 
@@ -210,7 +210,7 @@ export default (state = initialState, action) => {
         openedProject: {
           ...state.openedProject,
           loading: false,
-          error: null
+          error: null,
         },
       }
 

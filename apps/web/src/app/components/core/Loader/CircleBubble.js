@@ -16,7 +16,7 @@ const CircleBubble = ({ color, ...restProps }) => (<>
 </>)
 
 CircleBubble.propTypes = {
-  color: PropTypes.string
+  color: PropTypes.string,
 }
 
 export default CircleBubble

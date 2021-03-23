@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import pick from 'lodash/pick'
 export const REQUIRED = 'Field is required!'
 export const EMAIL = 'Field must be a valid email!'
@@ -11,42 +12,43 @@ interface ErrorData {
 }
 
 export const propsToValues = {
-  fromInitialState: (initialState: any) =>
-    (props: any) => pick(
+  fromInitialState: (initialState: any) => (props: any) =>
+    pick(
       Object.assign({}, initialState, props),
       Object.keys(initialState)
-    )
+    ),
 }
 
-export const isSubmitDisabled = (form: any) => (
-  form.errors && form.touched &&
+export const isSubmitDisabled = (form: any) =>
+  form.errors &&
+  form.touched &&
   Object.keys(form.errors).length &&
   Object.keys(form.touched).length &&
   !form.isValid
-)
-
+// TODO: rever essa logica, acredito ser
+// possivel fazer sem Object.entries
 export const parseFetchErrors = (error: ErrorData) => {
   const { errors, message } = error
-  const parsedErrors = errors ? Object.entries(errors).map(([key, value]) => value[0]) : []
+  const parsedErrors = errors
+    ? Object.entries(errors).map(([key, value]) => value[0])
+    : []
   const parsedMessage = message
 
-  const errorMessages = [
-    parsedMessage,
-    ...parsedErrors
-  ].filter(x => x)
+  const errorMessages = [parsedMessage, ...parsedErrors].filter((x) => x)
 
   return errorMessages
 }
 
-export const hasError = (touched: [], errors: [], name: number) => (
+export const hasError = (touched: [], errors: [], name: number) =>
   Boolean(touched[name] && errors[name])
-)
 
 export const defaultErrorMessages = {
   required: 'This field is required!',
 }
 
-export const getResponse4xxErrorMessage = (error: Record<string, any> | undefined) => {
+export const getResponse4xxErrorMessage = (
+  error: Record<string, any> | undefined
+) => {
   const regexForCode4xx = /^[4][0-9]{2}$/
   if (error) {
     let statusCode = null

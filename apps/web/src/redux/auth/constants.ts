@@ -58,9 +58,9 @@ export const sendPasswordResetLinkError = createAction(SEND_PASSWORD_RESET_LINK_
 export const resetPasswordResetLinkError = createAction(RESET_SEND_PASSWORD_RESET_LINK_ERROR)
 export const resetPasswordResetLinkSuccess = createAction(RESET_SEND_PASSWORD_RESET_LINK_SUCCESS)
 
-export const resetUserPassword = createAction(RESET_USER_PASSWORD);
-export const resetUserPasswordDone = createAction(RESET_USER_PASSWORD_DONE);
-export const resetUserPasswordError = createAction(RESET_USER_PASSWORD_ERROR);
+export const resetUserPassword = createAction(RESET_USER_PASSWORD)
+export const resetUserPasswordDone = createAction(RESET_USER_PASSWORD_DONE)
+export const resetUserPasswordError = createAction(RESET_USER_PASSWORD_ERROR)
 
 export const activeUserAccount = createAction(ACTIVE_USER_ACCOUNT)
 export const activeUserAccountDone = createAction(ACTIVE_USER_ACCOUNT_DONE)

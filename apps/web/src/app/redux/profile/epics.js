@@ -21,7 +21,7 @@ import {
 export const fetchProfile = action$ => action$.pipe(
   ofType(FETCH_PROFILE),
   mergeMap(() =>
-    users.getMyProfile(fetchProfileDone, fetchProfileError)
+    users.getMyProfile(fetchProfileDone, fetchProfileError),
   ),
 )
 

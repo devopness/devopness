@@ -20,11 +20,11 @@ const StepManager = ({ steps, skipTo, handleSubmit, ...restProps }) => {
   )
 
   const previousStep = () => setStep(
-    hasPrevious ? step - 1 : step
+    hasPrevious ? step - 1 : step,
   )
 
   const setStepOnCLick = (index, step) => setStep(
-    index <= lastVisited ? index : step
+    index <= lastVisited ? index : step,
   )
 
   return (

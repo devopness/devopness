@@ -11,12 +11,19 @@ const DropdownIndicator = props => (
   </components.DropdownIndicator>
 )
 
-const Select = ({ label, className, error, options, placeholder, ...restProps }) => (
+const Select = ({
+  label,
+  className,
+  error,
+  options,
+  placeholder,
+  ...restProps
+}) => (
   <Container>
     {label && <Label>{label}</Label>}
 
     <ReactSelect
-      classNamePrefix='devopness'
+      classNamePrefix="devopness"
       className={className}
       options={options}
       placeholder={placeholder}
@@ -24,9 +31,7 @@ const Select = ({ label, className, error, options, placeholder, ...restProps })
       hasError={Boolean(error)}
       {...restProps}
     />
-    {Boolean(error) &&
-      <ErrorMessageComponent error={error} />
-    }
+    {Boolean(error) && <ErrorMessageComponent error={error} />}
   </Container>
 )
 

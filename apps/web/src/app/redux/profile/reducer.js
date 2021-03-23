@@ -10,7 +10,7 @@ import {
   FETCH_PROFILE_DONE,
   FETCH_PROFILE_ERROR,
   SET_ONBOARDING_FINISHED,
-  CHECK_ONBOARDING_FINISHED
+  CHECK_ONBOARDING_FINISHED,
 } from './constants'
 
 const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
@@ -54,7 +54,7 @@ export default (state = initialState, action) => {
         profile: {
           ...state.profile,
           loading: true,
-        }
+        },
       }
 
     case FETCH_PROFILE_DONE:
@@ -64,7 +64,7 @@ export default (state = initialState, action) => {
           ...state.profile,
           loading: false,
           data: action.payload,
-        }
+        },
       }
 
     case FETCH_PROFILE_ERROR:
@@ -74,7 +74,7 @@ export default (state = initialState, action) => {
           ...state.profile,
           loading: false,
           errors: action.payload,
-        }
+        },
       }
 
     default:

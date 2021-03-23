@@ -73,8 +73,8 @@ export const updateCronJob = (action$: ActionsObservable<Actions>) => action$.pi
       action.payload.params.data.id,
       action.payload.params.data,
       updateCronJobDone,
-      updateCronJobError
-    ))
+      updateCronJobError,
+    )),
 )
 
 export const deleteCronJobs = (action$: ActionsObservable<Actions>) => action$.pipe(

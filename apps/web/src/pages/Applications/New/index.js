@@ -88,8 +88,8 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         'repository',
         'application_type',
         'domain_name',
-        'name'
-      ]
+        'name',
+      ],
     },
     {
       label: 'Servers',
@@ -97,7 +97,7 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         moduleName='Applications'
         openedEnvironment={openedEnvironment.data}
       />,
-      validateFields: ['environment']
+      validateFields: ['environment'],
     },
     {
       label: 'Stack',
@@ -113,7 +113,7 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         'programming_language',
         'engine_version',
         'install_dependencies',
-      ]
+      ],
     },
     {
       label: 'Structure',
@@ -124,7 +124,7 @@ const ApplicationForm = ({ projectId, environmentId }) => {
           the specifics that your deployment and public files may need.
         `}
       />,
-      validateFields: ['root_directory', 'public_directory']
+      validateFields: ['root_directory', 'public_directory'],
     },
     {
       label: 'Build and deploy',
@@ -136,9 +136,9 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         'build_command',
         'run_type',
         'entrypoint',
-        'listening_address'
-      ]
-    }
+        'listening_address',
+      ],
+    },
   ]
 
   const externalStepValidation = (stepNumber) => {
@@ -146,14 +146,17 @@ const ApplicationForm = ({ projectId, environmentId }) => {
 
     switch (stepNumber) {
       case 1:
-        if (formValues.environment !== null && formValues.environment.servers.length === 0) {
+        if (
+          formValues.environment !== null &&
+          formValues.environment.servers.length === 0
+        ) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }

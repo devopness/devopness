@@ -23,6 +23,10 @@ API_BASE_URL ='https://test-api.devopness.com'
 
 > Note: The application needs to be rebuilt and restarted to recognize changes in the `.env` file
 
+## Code style:
+in order to ensure the same code style for every contributor we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/)
+and you need to add these extensions on your vs code
+
 ## Useful commands
 
 ### yarn start

@@ -34,13 +34,25 @@ export const RESET_OPENED_CRON_JOB_ERROR = `${duckNamePrefix}/RESET_OPENED_CRON_
 export const RESET_OPENED_CRON_JOB_SUCCESS = `${duckNamePrefix}/RESET_OPENED_CRON_JOB_SUCCESS`
 export const RESET_OPENED_CRON_JOB_DATA = `${duckNamePrefix}/RESET_OPENED_CRON_JOB_DATA`
 
-export const fetchCronJobsByProjectId = createAction(FETCH_CRON_JOBS_BY_PROJECT_ID)
-export const fetchCronJobsByProjectIdDone = createAction(FETCH_CRON_JOBS_BY_PROJECT_ID_DONE)
-export const fetchCronJobsByProjectIdError = createAction(FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR)
+export const fetchCronJobsByProjectId = createAction(
+  FETCH_CRON_JOBS_BY_PROJECT_ID,
+)
+export const fetchCronJobsByProjectIdDone = createAction(
+  FETCH_CRON_JOBS_BY_PROJECT_ID_DONE,
+)
+export const fetchCronJobsByProjectIdError = createAction(
+  FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR,
+)
 
-export const fetchListEnvironmentCronJobs = createAction(FETCH_LIST_ENVIRONMENT_CRON_JOBS)
-export const fetchListEnvironmentCronJobsDone = createAction(FETCH_LIST_ENVIRONMENT_CRON_JOBS_DONE)
-export const fetchListEnvironmentCronJobsError = createAction(FETCH_LIST_ENVIRONMENT_CRON_JOBS_ERROR)
+export const fetchListEnvironmentCronJobs = createAction(
+  FETCH_LIST_ENVIRONMENT_CRON_JOBS,
+)
+export const fetchListEnvironmentCronJobsDone = createAction(
+  FETCH_LIST_ENVIRONMENT_CRON_JOBS_DONE,
+)
+export const fetchListEnvironmentCronJobsError = createAction(
+  FETCH_LIST_ENVIRONMENT_CRON_JOBS_ERROR,
+)
 
 export const fetchCronJobsById = createAction(FETCH_CRON_JOBS_BY_ID)
 export const fetchCronJobsByIdDone = createAction(FETCH_CRON_JOBS_BY_ID_DONE)

@@ -48,9 +48,12 @@ export const useCronJobs = () => {
     resetCronJobData: () => dispatch(actionCreators.resetCronJobData()),
     resetCronJobsError: () => dispatch(actionCreators.resetCronJobsError()),
     resetCronJobsSuccess: () => dispatch(actionCreators.resetCronJobsSuccess()),
-    resetOpenedCronJobData: () => dispatch(actionCreators.resetOpenedCronJobData()),
-    resetOpenedCronJobsError: () => dispatch(actionCreators.resetOpenedCronJobsError()),
-    resetOpenedCronJobsSuccess: () => dispatch(actionCreators.resetOpenedCronJobsSuccess()),
+    resetOpenedCronJobData: () =>
+      dispatch(actionCreators.resetOpenedCronJobData()),
+    resetOpenedCronJobsError: () =>
+      dispatch(actionCreators.resetOpenedCronJobsError()),
+    resetOpenedCronJobsSuccess: () =>
+      dispatch(actionCreators.resetOpenedCronJobsSuccess()),
   }
 
   useNotificationWithEffect(actions.resetCronJobsSuccess, state.cronJobs.success, 'success')

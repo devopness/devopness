@@ -65,11 +65,11 @@ const Card = (props: CardProps) => (
     </Header>
     <Footer>
       <Tooltip title={(props.actionButton === 'edit' ? 'Edit' : 'Add')}>
-      <IconContent
+        <IconContent
           visible={props?.showActionButton || false}
           onClick={props?.onClickAction}
         >
-           {(props.actionButton === 'edit') ? iconLoader('edit', 13, getColor('gray50')) : iconLoader('add', 20, getColor('gray50'))}
+          {(props.actionButton === 'edit') ? iconLoader('edit', 13, getColor('gray50')) : iconLoader('add', 20, getColor('gray50'))}
         </IconContent>
       </Tooltip>
       {

@@ -1,5 +1,4 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { get } from 'lodash'
 
 import * as actionCreators from './constants'
 import { useNotificationWithEffect } from '../../hooks/notification'
@@ -10,46 +9,59 @@ import epics from './epics'
 import { SdkModels } from '@devopness/sdk-js'
 import { InitialStateRoot } from '../type'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 // NOTE Increment when more providers are available
 const providersList = ['github', 'bitbucket', 'gitlab']
 
 // Setup redux hook
 export const useSourceProviders = () => {
-  const state = useSelector<InitialStateRoot, InitialStateProviders>(state => state.providers) // select duck from store
+  const state = useSelector<InitialStateRoot, InitialStateProviders>(
+    (state) => state.providers
+  ) // select duck from store
   const { providers } = state
 
   const dispatch = useDispatch()
 
-  const actions = { // set actions with dispatch
+  const actions = {
+    // set actions with dispatch
     fetchProviders: () => dispatch(actionCreators.fetchProviders()),
     fetchProviderById: (sourceProviderId: number) => {
       dispatch(actionCreators.fetchProviderById({ sourceProviderId }))
     },
-    fetchProviderLink: () => providersList.map((socialAccountProviderName) => {
-      dispatch(actionCreators.fetchProviderLink({ socialAccountProviderName }))
-    }),
-    addSourceProvider: (provider: SdkModels.SourceProviderName, callback_code: string) => {
-      return dispatch(actionCreators.addSourceProvider({ provider, callback_code }))
+    fetchProviderLink: () =>
+      providersList.map((socialAccountProviderName) => {
+        dispatch(
+          actionCreators.fetchProviderLink({ socialAccountProviderName })
+        )
+      }),
+    addSourceProvider: (
+      provider: SdkModels.SourceProviderName,
+      callback_code: string
+    ) => {
+      return dispatch(
+        actionCreators.addSourceProvider({ provider, callback_code })
+      )
     },
     deleteProviderById: (sourceProviderId: number) => {
       dispatch(actionCreators.deleteProviderById({ sourceProviderId }))
     },
     resetProvidersData: () => dispatch(actionCreators.resetProvidersData()),
     resetProvidersError: () => dispatch(actionCreators.resetProvidersError()),
-    resetProvidersSuccess: () => dispatch(actionCreators.resetProvidersSuccess()),
-    resetOpenedProviderData: () => dispatch(actionCreators.resetOpenedProviderData()),
-    resetOpenedProviderError: () => dispatch(actionCreators.resetOpenedProviderError()),
-    resetOpenedProviderSuccess: () => dispatch(actionCreators.resetOpenedProviderSuccess()),
+    resetProvidersSuccess: () =>
+      dispatch(actionCreators.resetProvidersSuccess()),
+    resetOpenedProviderData: () =>
+      dispatch(actionCreators.resetOpenedProviderData()),
+    resetOpenedProviderError: () =>
+      dispatch(actionCreators.resetOpenedProviderError()),
+    resetOpenedProviderSuccess: () =>
+      dispatch(actionCreators.resetOpenedProviderSuccess()),
     resetLinksError: () => dispatch(actionCreators.resetLinksError()),
     resetLinksSuccess: () => dispatch(actionCreators.resetLinksSuccess()),
-    setProviders: (data: SdkModels.SourceProvider[]) => dispatch(actionCreators.setProviders(data)),
-    selectProvider: (providerId: number) => dispatch(actionCreators.selectProvider(providerId)),
+    setProviders: (data: SdkModels.SourceProvider[]) =>
+      dispatch(actionCreators.setProviders(data)),
+    selectProvider: (providerId: number) =>
+      dispatch(actionCreators.selectProvider(providerId)),
   }
 
   const getTypeError = (error: any) => {
@@ -59,8 +71,16 @@ export const useSourceProviders = () => {
     return null
   }
 
-  useNotificationWithEffect(() => actions.resetProvidersError(), providers.error, getTypeError(providers.error))
-  useNotificationWithEffect(() => actions.resetProvidersSuccess(), providers.success, 'success')
+  useNotificationWithEffect(
+    () => actions.resetProvidersError(),
+    providers.error,
+    getTypeError(providers.error)
+  )
+  useNotificationWithEffect(
+    () => actions.resetProvidersSuccess(),
+    providers.success,
+    'success'
+  )
 
   return {
     ...state,

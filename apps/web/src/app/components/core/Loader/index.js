@@ -8,14 +8,14 @@ import {
   PageLoader,
   CircleLoader,
   LoaderContainer,
-  CircleBubble
+  CircleBubble,
 } from './styled'
 
 const variants = {
   bar: BarLoader,
   page: PageLoader,
   circle: CircleLoader,
-  circleBubble: CircleBubble
+  circleBubble: CircleBubble,
 }
 
 const Loader = ({ text = '', variant = 'page', ...restProps }) => {

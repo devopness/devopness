@@ -24,12 +24,12 @@ CircleCounter.propTypes = {
   data: PropTypes.shape({
     type: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
-    counterTypes: PropTypes.array
+    counterTypes: PropTypes.array,
   }).isRequired,
 }
 
 CircleCounter.defaultProps = {
-  small: false
+  small: false,
 }
 
 export default CircleCounter

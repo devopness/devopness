@@ -64,9 +64,15 @@ export const deleteApplication = createAction(DELETE_APPLICATION)
 export const deleteApplicationDone = createAction(DELETE_APPLICATION_DONE)
 export const deleteApplicationError = createAction(DELETE_APPLICATION_ERROR)
 
-export const fetchApplicationFrameworks = createAction(FETCH_APPLICATION_FRAMEWORKS)
-export const fetchApplicationFrameworksDone = createAction(FETCH_APPLICATION_FRAMEWORKS_DONE)
-export const fetchApplicationFrameworksError = createAction(FETCH_APPLICATION_FRAMEWORKS_ERROR)
+export const fetchApplicationFrameworks = createAction(
+  FETCH_APPLICATION_FRAMEWORKS,
+)
+export const fetchApplicationFrameworksDone = createAction(
+  FETCH_APPLICATION_FRAMEWORKS_DONE,
+)
+export const fetchApplicationFrameworksError = createAction(
+  FETCH_APPLICATION_FRAMEWORKS_ERROR,
+)
 
 export const resetApplicationsData = createAction(RESET_APPLICATIONS_DATA)
 export const resetApplicationsSuccess = createAction(RESET_APPLICATIONS_SUCCESS)

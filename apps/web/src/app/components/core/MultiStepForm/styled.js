@@ -7,7 +7,7 @@ const ColorSwitch = (props, isBorder) => (
   // Check background and border colors with @Rafael
   getColor(props.selected
     ? 'primary'
-    : isBorder ? 'inputFontColor' : 'secondaryVariant'
+    : isBorder ? 'inputFontColor' : 'secondaryVariant',
   )
 )
 

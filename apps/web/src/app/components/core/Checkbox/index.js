@@ -5,16 +5,19 @@ import {
   CheckboxContainer,
   HiddenCheckbox,
   StyledCheckbox,
-  Icon
+  Icon,
 } from './styled'
 
 const Checkbox = ({ className, checked, callback, ...props }) => {
   return (
-    <CheckboxContainer className={className} onClick={() => callback && callback()}>
+    <CheckboxContainer
+      className={className}
+      onClick={() => callback && callback()}
+    >
       <HiddenCheckbox checked={checked} {...props} />
       <StyledCheckbox checked={checked}>
-        <Icon viewBox='0 0 24 24'>
-          <polyline points='20 6 9 17 4 12' />
+        <Icon viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12" />
         </Icon>
       </StyledCheckbox>
     </CheckboxContainer>

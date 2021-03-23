@@ -11,7 +11,9 @@ import {
 
 const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
   const [hasListeningAddress, setHasListeningAddress] = useState(false)
-  const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState(false)
+  const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState(
+    false,
+  )
 
   const {
     formState,

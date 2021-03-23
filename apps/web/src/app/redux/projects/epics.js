@@ -24,7 +24,7 @@ import {
   ADD_PROJECT,
   UPDATE_PROJECT,
   FETCH_PROJECTS,
-  FETCH_PROJECT
+  FETCH_PROJECT,
 } from './constants'
 
 export const fetchProjects = action$ => action$.pipe(
@@ -44,7 +44,7 @@ export const addProject = action$ => action$.pipe(
       project,
       addProjectDone,
       addProjectError,
-    ))
+    )),
 )
 
 export const updateProject = action$ => action$.pipe(
@@ -56,7 +56,7 @@ export const updateProject = action$ => action$.pipe(
       project,
       () => updateProjectDone({ payload: project }),
       updateProjectError,
-    ))
+    )),
 )
 
 export const fetchProject = action$ => action$.pipe(

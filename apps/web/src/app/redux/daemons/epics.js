@@ -81,8 +81,8 @@ export const updateDaemon = action$ => action$.pipe(
       action.payload.params.data.id,
       action.payload.params.data,
       updateDaemonDone,
-      updateDaemonError
-    ))
+      updateDaemonError,
+    )),
 )
 
 export const deleteDaemon = action$ => action$.pipe(
