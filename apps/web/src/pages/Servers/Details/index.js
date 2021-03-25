@@ -16,8 +16,12 @@ const Server = ({ projectId, environmentId, serverId }) => {
       {
         category: 'Server',
         items: [
-          { label: 'Name', value: server.name, type: 'text' },
           { label: 'Hostname', value: server.hostname, type: 'text' },
+          {
+            label: 'Provider',
+            value: server.provider_name_human_readable,
+            type: 'text',
+          },
           { label: 'IP', value: server.ip_address, type: 'text' },
           { label: 'Port', value: server.ssh_port, type: 'text' },
           { label: 'Configuration status', value: server.status, type: 'text' },
@@ -28,7 +32,11 @@ const Server = ({ projectId, environmentId, serverId }) => {
         items: [
           { label: 'Last updated', value: server.updated_at, type: 'date' },
           { label: 'Created at', value: server.created_at, type: 'date' },
-          { label: 'Created by', value: server.created_by_user?.name, type: 'text' },
+          {
+            label: 'Created by',
+            value: server.created_by_user?.name,
+            type: 'text',
+          },
         ],
       },
     ]
@@ -39,7 +47,9 @@ const Server = ({ projectId, environmentId, serverId }) => {
   const detailNavigation = (server) => {
     if (server) {
       const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
-      const serverFinishedProccess = ['completed', 'failed'].includes(server.status)
+      const serverFinishedProccess = ['completed', 'failed'].includes(
+        server.status
+      )
 
       if (!serverFinishedProccess) {
         navigate(`${pathToServerDetails}/setup/`)
@@ -54,7 +64,7 @@ const Server = ({ projectId, environmentId, serverId }) => {
     }
   }, [openedServer.data])
 
-  return (<ViewDetails data={serverData} />)
+  return <ViewDetails data={serverData} />
 }
 
 Server.propTypes = {
