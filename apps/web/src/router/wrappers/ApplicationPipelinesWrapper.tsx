@@ -21,17 +21,17 @@ const ApplicationPipelinesWrapper = ({ applicationId, children }: PropsWithChild
     if (!applicationId) {
       navigate('/404')
     } else if (pipelines.data === null) {
-      fetchApplicationPipelines(Number(applicationId))
+      const pathPipelinesContext = `/applications/${applicationId}/pipeline`
+      const isPipelinesContext = hookLocation.location.href.includes(pathPipelinesContext)
+      if (isPipelinesContext) {
+        fetchApplicationPipelines(Number(applicationId))
+      }
     }
 
     return function cleanupApplicationPipelines() {
       resetApplicationPipelinesData()
     }
   }, [hookLocation, applicationId])
-
-  if (pipelines.data === null) {
-    return <Loader />
-  }
 
   return children
 }

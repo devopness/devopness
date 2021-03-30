@@ -28,6 +28,7 @@ export interface InitialStateProviders {
 export const initialState: InitialStateProviders = {
   providers: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,
@@ -55,7 +56,7 @@ export interface ActionProps {
 
 export default (
   state: InitialStateProviders = initialState,
-  action: ActionProps,
+  action: ActionProps
 ) => {
   switch (action.type) {
     case actions.FETCH_SOURCE_PROVIDERS:
@@ -271,7 +272,7 @@ export default (
     case actions.SELECT_PROVIDER:
       const provider =
         state.providers.data?.find(
-          provider => provider.id === parseInt(action.payload),
+          (provider) => provider.id === parseInt(action.payload)
         ) || null
 
       return {

@@ -8,43 +8,77 @@ import reducer, { initialState, InitialStateVariables } from './reducer'
 import epics from './epics'
 import { InitialStateRoot } from '../type'
 
-export {
-  epics,
-  reducer,
-  initialState
+export { epics, reducer, initialState }
+
+interface PaginateProps {
+  page?: number
+  perPage?: number
 }
 
 export const useVariables = () => {
-  const state = useSelector<InitialStateRoot, InitialStateVariables>(state => state.variables)
+  const state = useSelector<InitialStateRoot, InitialStateVariables>(
+    (state) => state.variables
+  )
 
   const dispatch = useDispatch()
 
   const actions = {
-    fetchApplicationVariables: (applicationId: number) => dispatch(actionCreators.fetchApplicationVariables({
-      params: { applicationId }
-    })),
-    fetchVariable: (variableId: number) => dispatch(actionCreators.fetchVariable({
-      params: { variableId }
-    })),
-    addVariableToApplication: (applicationId: number, applicationVariableCreate: SdkModels.VariableCreate) => {
-      return dispatch(actionCreators.addVariableToApplication({
-        params: { applicationId, applicationVariableCreate }
-      }))
+    fetchApplicationVariables: (
+      applicationId: number,
+      pagination?: PaginateProps
+    ) => {
+      return dispatch(
+        actionCreators.fetchApplicationVariables({
+          params: {
+            applicationId,
+            pagination: { ...(pagination || {}) },
+          },
+        })
+      )
     },
-    updateApplicationVariable: (variableId: number, variableData: SdkModels.VariableUpdate) => {
-      return dispatch(actionCreators.updateApplicationVariable({
-        params: { variableId, variableData }
-      }))
+    fetchVariable: (variableId: number) =>
+      dispatch(
+        actionCreators.fetchVariable({
+          params: { variableId },
+        })
+      ),
+    addVariableToApplication: (
+      applicationId: number,
+      applicationVariableCreate: SdkModels.VariableCreate
+    ) => {
+      return dispatch(
+        actionCreators.addVariableToApplication({
+          params: { applicationId, applicationVariableCreate },
+        })
+      )
     },
-    deleteVariable: (variableId: number) => dispatch(actionCreators.deleteApplicationVariables({
-      params: { variableId }
-    })),
-    resetVariableStateSuccess: () => dispatch(actionCreators.resetVariableStateSuccess()),
-    resetVariableStateError: () => dispatch(actionCreators.resetVariableStateError()),
+    updateApplicationVariable: (
+      variableId: number,
+      variableData: SdkModels.VariableUpdate
+    ) => {
+      return dispatch(
+        actionCreators.updateApplicationVariable({
+          params: { variableId, variableData },
+        })
+      )
+    },
+    deleteVariable: (variableId: number) =>
+      dispatch(
+        actionCreators.deleteApplicationVariables({
+          params: { variableId },
+        })
+      ),
+    resetVariableStateSuccess: () =>
+      dispatch(actionCreators.resetVariableStateSuccess()),
+    resetVariableStateError: () =>
+      dispatch(actionCreators.resetVariableStateError()),
     resetVariablesData: () => dispatch(actionCreators.resetVariablesData()),
-    resetOpenedVariableData: () => dispatch(actionCreators.resetOpenedVariableData()),
-    resetOpenedVariableSuccess: () => dispatch(actionCreators.resetOpenedVariableSuccess()),
-    resetOpenedVariableError: () => dispatch(actionCreators.resetOpenedVariableError()),
+    resetOpenedVariableData: () =>
+      dispatch(actionCreators.resetOpenedVariableData()),
+    resetOpenedVariableSuccess: () =>
+      dispatch(actionCreators.resetOpenedVariableSuccess()),
+    resetOpenedVariableError: () =>
+      dispatch(actionCreators.resetOpenedVariableError()),
   }
 
   const getTypeError = (error: any) => {
@@ -54,9 +88,21 @@ export const useVariables = () => {
     return null
   }
 
-  useNotificationWithEffect(actions.resetVariableStateError, state.variables.error, getTypeError(state.variables.error))
-  useNotificationWithEffect(actions.resetVariableStateSuccess, state.variables.success, 'success')
-  useNotificationWithEffect(actions.resetOpenedVariableSuccess, state.openedVariable.success, 'success')
+  useNotificationWithEffect(
+    actions.resetVariableStateError,
+    state.variables.error,
+    getTypeError(state.variables.error)
+  )
+  useNotificationWithEffect(
+    actions.resetVariableStateSuccess,
+    state.variables.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetOpenedVariableSuccess,
+    state.openedVariable.success,
+    'success'
+  )
 
   return {
     ...state,

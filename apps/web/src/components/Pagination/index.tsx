@@ -1,21 +1,33 @@
-import React, { memo, MouseEventHandler } from 'react'
+import React, {
+  memo,
+  MouseEventHandler,
+  PropsWithChildren
+} from 'react'
 
 import Button, { ButtonType } from '../Button'
 
 import {
   ContainerPagination,
-  PaginationContent
+  PaginationContent,
+  TableGridWithPagination
 } from './styled'
 
-interface PaginationProps {
+export interface PaginationActionProps {
   disableAllActions?: boolean;
   disablePreviousActions?: boolean;
   disableNextActions?: boolean;
   hideFirstAndLastButton?: boolean;
+}
+
+export interface PaginationProps extends PaginationActionProps {
   firstPaginateAction: MouseEventHandler<HTMLButtonElement>;
   previousPaginateAction: MouseEventHandler<HTMLButtonElement>;
   nextPaginateAction: MouseEventHandler<HTMLButtonElement>;
   lastPaginateAction: MouseEventHandler<HTMLButtonElement>;
+}
+
+export const TableGridWithPaginationComponent = function ({ children }: PropsWithChildren<unknown>) {
+  return (<TableGridWithPagination>{children}</TableGridWithPagination>)
 }
 
 const Pagination = ({

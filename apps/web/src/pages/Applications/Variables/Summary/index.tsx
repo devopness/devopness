@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { useEffect, useState, Fragment } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { Cell, Column } from 'react-table'
@@ -9,46 +9,60 @@ import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
+import Pagination, {
+  TableGridWithPaginationComponent,
+} from 'src/components/Pagination'
 
 import { getColor } from 'src/helpers/theme'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useVariables } from 'src/redux/variables'
 
-import { getImageAssetURLFor } from 'src/helpers/assets'
+import usePagination from 'src/hooks/usePagination'
 
 import { ActionsContainer } from './styled'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeleteVariable {
-  id: number;
-  name: string;
-  created_at: string;
-  updated_at: string;
+  id: number
+  name: string
+  created_at: string
+  updated_at: string
 }
 
 interface VariablesData extends SdkModels.Variable {
-  actions?: any;
+  actions?: any
 }
 
 interface VariablesProps {
-  projectId: string;
-  environmentId: string;
-  applicationId: string;
+  projectId: string
+  environmentId: string
+  applicationId: string
 }
 
-const Variables = ({ projectId, environmentId, applicationId }: VariablesProps) => {
+const Variables = ({
+  projectId,
+  environmentId,
+  applicationId,
+}: VariablesProps) => {
   const [tableData, setTableData] = useState<VariablesData[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
-  const [deleteItemData, setDeleteItemData] = useState<DeleteVariable | null>(null)
+  const [deleteItemData, setDeleteItemData] = useState<DeleteVariable | null>(
+    null
+  )
 
-  const { variables, deleteVariable } = useVariables()
+  const {
+    variables,
+    fetchApplicationVariables,
+    deleteVariable,
+  } = useVariables()
 
   const handleDeleteDialog = (variableData: Record<string, any>): void => {
     const deleteItem = {
       id: variableData.id,
       name: variableData.key,
       created_at: variableData.created_at,
-      updated_at: variableData.updated_at
+      updated_at: variableData.updated_at,
     }
 
     setDeleteDialogIsOpen(true)
@@ -68,15 +82,23 @@ const Variables = ({ projectId, environmentId, applicationId }: VariablesProps) 
       const variablesData: VariablesData[] = variables.map((variable) => ({
         ...variable,
         projectId: Number(projectId),
-        applicationId: Number(applicationId)
+        applicationId: Number(applicationId),
       }))
 
       setTableData(variablesData)
     }
   }
 
+  const getPageVariables = (page: number) => {
+    fetchApplicationVariables(Number(applicationId), { page })
+  }
+
+  const paginationProps = usePagination(variables.pageCount, getPageVariables)
+
   useEffect(() => {
-    variables.data && mountVariableData(variables.data)
+    if (Array.isArray(variables.data)) {
+      mountVariableData(variables.data)
+    }
   }, [variables.data])
 
   const columns: Column<VariablesData>[] = [
@@ -89,23 +111,30 @@ const Variables = ({ projectId, environmentId, applicationId }: VariablesProps) 
             {data.row.original.key}
           </CopyToClipboard>
         )
-      }
+      },
     },
     {
       accessor: 'value',
       Header: 'Value',
       Cell: (data: Cell<VariablesData>) => {
         if (data.row.original.hidden) {
-          return <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
-            {data.value}
-          </Tooltip>
+          return (
+            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+              {data.value}
+            </Tooltip>
+          )
         }
-        return <CopyToClipboard index={`value${data.row.index}`}>
-          <Tooltip title={data.row.original.value} enableOnlyWithEllipsisPoints>
-            {data.row.original.value}
-          </Tooltip>
-        </CopyToClipboard>
-      }
+        return (
+          <CopyToClipboard index={`value${data.row.index}`}>
+            <Tooltip
+              title={data.row.original.value}
+              enableOnlyWithEllipsisPoints
+            >
+              {data.row.original.value}
+            </Tooltip>
+          </CopyToClipboard>
+        )
+      },
     },
     {
       accessor: 'created_at',
@@ -121,31 +150,33 @@ const Variables = ({ projectId, environmentId, applicationId }: VariablesProps) 
           )
         }
         return '—'
-      }
+      },
     },
     {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<VariablesData>) => {
         return (
-          <ActionsContainer key={data.row.id} >
+          <ActionsContainer key={data.row.id}>
             <Button
-              type='button'
-              typeSize='medium'
+              type="button"
+              typeSize="medium"
               color={getColor('gray50')}
-              icon='edit'
+              icon="edit"
               buttonType={ButtonType.OutlinedAuxiliary}
               onClick={() => {
-                navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/${data.row.original.id}/edit/`)
+                navigate(
+                  `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/${data.row.original.id}/edit/`
+                )
               }}
             >
               EDIT
             </Button>
             <Button
-              type='button'
-              typeSize='medium'
+              type="button"
+              typeSize="medium"
               color={getColor('gray50')}
-              icon='delete'
+              icon="delete"
               buttonType={ButtonType.OutlinedAuxiliary}
               onClick={() => {
                 handleDeleteDialog(data.row.original)
@@ -155,27 +186,32 @@ const Variables = ({ projectId, environmentId, applicationId }: VariablesProps) 
             </Button>
           </ActionsContainer>
         )
-      }
+      },
     },
   ]
 
   return (
     <Fragment>
       <DeleteDialog
-        label='You are about to delete this variable'
+        label="You are about to delete this variable"
         handleClose={() => setDeleteDialogIsOpen(false)}
         isOpen={deleteDialogIsOpen}
         onDelete={handleDeleteVariable}
         item={deleteItemData}
       />
-      <Table<VariablesData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightApplications')}
-        skeletonImage={EMPTY_APPLICATIONS}
-        loading={variables.loading}
-        buttonLoadingEffect
-      />
+      <TableGridWithPaginationComponent>
+        <Table<VariablesData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightApplications')}
+          skeletonImage={EMPTY_APPLICATIONS}
+          loading={variables.loading}
+          buttonLoadingEffect
+        />
+        {variables.pageCount !== null && variables.pageCount > 1 && (
+          <Pagination {...paginationProps} />
+        )}
+      </TableGridWithPaginationComponent>
     </Fragment>
   )
 }

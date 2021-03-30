@@ -18,6 +18,7 @@ export interface GenericData<T> {
 
 export interface GenericDataList<T> {
   actionId?: number
+  pageCount: number | null
   data: T[] | null
   error: any
   success: any

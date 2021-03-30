@@ -6,12 +6,13 @@ import { CreateActionProps } from '../../helpers/redux'
 import { SdkModels } from '@devopness/sdk-js'
 
 export interface InitialStateCronJob {
-  cronJobs: GenericDataList<SdkModels.CronJob>;
-  openedCronJob: GenericData<SdkModels.CronJob>;
+  cronJobs: GenericDataList<SdkModels.CronJob>
+  openedCronJob: GenericData<SdkModels.CronJob>
 }
 export const initialState = {
   cronJobs: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,

@@ -4,10 +4,15 @@ import { SdkModels } from '@devopness/sdk-js'
 export default {
   listApplicationVariables: (
     applicationId: number,
+    pagination: Record<string, number>,
     callbackSuccess: Function,
-    callbackError: Function
+    callbackError: Function,
   ) => handleApiResponse(
-    () => devopnessApi.applications.listApplicationVariables(applicationId),
+    () => devopnessApi.applications.listApplicationVariables(
+      applicationId,
+      pagination.page,
+      pagination.perPage
+    ),
     callbackSuccess,
     callbackError,
     { handleResponse: (response) => response }

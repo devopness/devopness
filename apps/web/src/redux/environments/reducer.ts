@@ -9,13 +9,14 @@ import { GenericData, GenericDataList } from '../type'
 import * as actions from './constants'
 
 export interface InitialStateEnvironment {
-  environments: GenericDataList<SdkModels.Environment>;
-  openedEnvironment: GenericData<SdkModels.Environment>;
+  environments: GenericDataList<SdkModels.Environment>
+  openedEnvironment: GenericData<SdkModels.Environment>
 }
 
 export const initialState: InitialStateEnvironment = {
   environments: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,
@@ -25,10 +26,13 @@ export const initialState: InitialStateEnvironment = {
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
-export default (state: InitialStateEnvironment = initialState, action: CreateActionProps) => {
+export default (
+  state: InitialStateEnvironment = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID:
       return {
@@ -36,7 +40,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE:
@@ -46,7 +50,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.environments,
           data: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR:
@@ -55,7 +59,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_ENVIRONMENT_BY_ID:
@@ -64,7 +68,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         openedEnvironment: {
           ...state.openedEnvironment,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_ENVIRONMENT_BY_ID_DONE:
@@ -73,8 +77,8 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         openedEnvironment: {
           ...state.openedEnvironment,
           data: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.FETCH_ENVIRONMENT_BY_ID_ERROR:
@@ -84,7 +88,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.openedEnvironment,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.LINK_SERVERS:
@@ -93,7 +97,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           loading: true,
-        }
+        },
       }
 
     case actions.LINK_SERVERS_DONE:
@@ -103,7 +107,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.environments,
           loading: false,
           success: 'Servers were successfully linked',
-        }
+        },
       }
 
     case actions.LINK_SERVERS_ERROR:
@@ -113,7 +117,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.environments,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.DELETE_ENVIRONMENT_BY_ID:
@@ -121,8 +125,8 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         ...state,
         environments: {
           ...state.environments,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.DELETE_ENVIRONMENT_BY_ID_DONE:
@@ -133,7 +137,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           data: null,
           loading: false,
           success: 'Environment successfully deleted',
-        }
+        },
       }
 
     case actions.DELETE_ENVIRONMENT_BY_ID_ERROR:
@@ -142,8 +146,8 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.ADD_ENVIRONMENTS:
@@ -151,8 +155,8 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         ...state,
         openedEnvironment: {
           ...state.openedEnvironment,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.ADD_ENVIRONMENTS_DONE:
@@ -162,8 +166,8 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.openedEnvironment,
           data: action.payload,
           success: 'Your Environment was successfully created!',
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.ADD_ENVIRONMENTS_ERROR:
@@ -172,8 +176,8 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         openedEnvironment: {
           ...state.openedEnvironment,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.UPDATE_ENVIRONMENT:
@@ -183,7 +187,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.openedEnvironment,
           success: null,
           loading: true,
-        }
+        },
       }
 
     case actions.UPDATE_ENVIRONMENT_DONE:
@@ -193,7 +197,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.openedEnvironment,
           loading: false,
           success: 'The environment was update successfully',
-        }
+        },
       }
 
     case actions.UPDATE_ENVIRONMENT_ERROR:
@@ -203,7 +207,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
           ...state.openedEnvironment,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.RESET_ENVIRONMENTS_ERROR:
@@ -212,7 +216,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_ENVIRONMENTS_SUCCESS:
@@ -221,7 +225,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         environments: {
           ...state.environments,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_ENVIRONMENTS_DATA:
@@ -236,7 +240,7 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         openedEnvironment: {
           ...state.openedEnvironment,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_ENVIRONMENT_SUCCESS:
@@ -245,13 +249,13 @@ export default (state: InitialStateEnvironment = initialState, action: CreateAct
         openedEnvironment: {
           ...state.openedEnvironment,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_ENVIRONMENT_DATA:
       return {
         ...state,
-        openedEnvironment: initialState.openedEnvironment
+        openedEnvironment: initialState.openedEnvironment,
       }
 
     default:

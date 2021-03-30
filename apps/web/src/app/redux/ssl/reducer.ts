@@ -8,13 +8,14 @@ import { GenericData, GenericDataList } from 'src/redux/type'
 import { CreateActionProps } from 'src/helpers/redux'
 
 export interface InitialState {
-  ssl: GenericDataList<SdkModels.SslCertificate[]>,
+  ssl: GenericDataList<SdkModels.SslCertificate[]>
   openedSSL: GenericData<SdkModels.SslCertificate>
 }
 
 export const initialState: InitialState = {
   ssl: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,
@@ -24,18 +25,21 @@ export const initialState: InitialState = {
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
-export default (state = initialState, action: CreateActionProps): InitialState => {
+export default (
+  state = initialState,
+  action: CreateActionProps
+): InitialState => {
   switch (action.type) {
     case actions.ADD_SSL:
       return {
         ...state,
         ssl: {
           ...state.ssl,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.ADD_SSL_DONE:
@@ -46,8 +50,8 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           actionId: action.payload.actionId,
           data: action.payload.data,
           success: 'Applying SSL certificate, please wait.',
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.ADD_SSL_ERROR:
@@ -56,8 +60,8 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         ssl: {
           ...state.ssl,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.DELETE_SSL:
@@ -65,8 +69,8 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         ...state,
         ssl: {
           ...state.ssl,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.DELETE_SSL_DONE:
@@ -76,8 +80,8 @@ export default (state = initialState, action: CreateActionProps): InitialState =
           ...state.ssl,
           actionId: action.payload.actionId,
           success: 'Removing SSL certificate, please wait.',
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.DELETE_SSL_ERROR:
@@ -86,8 +90,8 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         ssl: {
           ...state.ssl,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.RESET_SSL_ERROR:
@@ -96,7 +100,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
         ssl: {
           ...state.ssl,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_SSL_SUCCESS:
@@ -111,7 +115,7 @@ export default (state = initialState, action: CreateActionProps): InitialState =
     case actions.RESET_SSL_DATA:
       return {
         ...state,
-        ssl: initialState.ssl
+        ssl: initialState.ssl,
       }
 
     default:

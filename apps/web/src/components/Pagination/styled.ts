@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 
 interface PaginationContentProps {
-  hideFirstAndLastButton: boolean;
+  hideFirstAndLastButton: boolean
 }
 
 export const ContainerPagination = styled.div`
@@ -13,15 +13,24 @@ export const ContainerPagination = styled.div`
 `
 
 const hideFirstAndLastButton = css`
-  & > button:nth-child(1), > button:nth-child(4) {
+  & > button:nth-child(1),
+  > button:nth-child(4) {
     visibility: hidden;
   }
 `
 
 export const PaginationContent = styled.div<PaginationContentProps>`
   display: flex;
-  & > button:nth-child(1),  > button:nth-child(2), > button:nth-child(3) {
+  & > button:nth-child(1),
+  > button:nth-child(2),
+  > button:nth-child(3) {
     margin-right: 15px;
   }
-  ${props => props.hideFirstAndLastButton && hideFirstAndLastButton}
+  ${(props) => props.hideFirstAndLastButton && hideFirstAndLastButton}
+`
+
+export const TableGridWithPagination = styled.div`
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: calc(100vh - 149px);
 `

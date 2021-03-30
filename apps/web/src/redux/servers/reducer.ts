@@ -10,31 +10,35 @@ import { GenericData, GenericDataList } from '../type'
 import * as actionCreator from './constants'
 
 interface ServerProps extends GenericData<SdkModels.Server> {
-  connect_command: string | null;
+  connect_command: string | null
 }
 
 export interface InitialStateServers {
-  servers: GenericDataList<SdkModels.Server>,
-  openedServer: ServerProps,
+  servers: GenericDataList<SdkModels.Server>
+  openedServer: ServerProps
 }
 
 export const initialState: InitialStateServers = {
   servers: {
     data: null,
+    pageCount: null,
     loading: false,
     error: null,
-    success: null
+    success: null,
   },
   openedServer: {
     connect_command: null,
     data: null,
     loading: false,
     error: null,
-    success: null
-  }
+    success: null,
+  },
 }
 
-export default (state: InitialStateServers = initialState, action: CreateActionProps) => {
+export default (
+  state: InitialStateServers = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actionCreator.FETCH_SERVER_BY_ID:
       return {
@@ -42,7 +46,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         openedServer: {
           ...state.openedServer,
           loading: true,
-        }
+        },
       }
 
     case actionCreator.FETCH_SERVER_BY_ID_DONE:
@@ -51,8 +55,8 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         openedServer: {
           ...state.openedServer,
           data: action.payload.data,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actionCreator.FETCH_SERVER_BY_ID_ERROR:
@@ -61,8 +65,8 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         openedServer: {
           ...state.openedServer,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID:
@@ -72,7 +76,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         servers: {
           ...state.servers,
           loading: true,
-        }
+        },
       }
 
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_DONE:
@@ -94,7 +98,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
           ...state.servers,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actionCreator.ADD_SERVER:
@@ -103,7 +107,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         openedServer: {
           ...state.openedServer,
           loading: true,
-        }
+        },
       }
 
     case actionCreator.ADD_SERVER_DONE:
@@ -115,7 +119,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
           data: action.payload.data,
           success: 'Server successfuly created',
           loading: false,
-        }
+        },
       }
 
     case actionCreator.ADD_SERVER_ERROR:
@@ -125,7 +129,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
           ...state.openedServer,
           loading: false,
           error: action.payload,
-        }
+        },
       }
 
     case actionCreator.FETCH_CONNECTION_COMMAND:
@@ -189,7 +193,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
     case actionCreator.RESET_SERVERS_DATA:
       return {
         ...state,
-        servers: initialState.servers
+        servers: initialState.servers,
       }
 
     case actionCreator.RESET_SERVERS_DONE:
@@ -197,8 +201,8 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         servers: {
           ...state.servers,
-          success: null
-        }
+          success: null,
+        },
       }
 
     case actionCreator.RESET_SERVERS_ERROR:
@@ -206,8 +210,8 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         servers: {
           ...state.servers,
-          error: null
-        }
+          error: null,
+        },
       }
 
     case actionCreator.RESET_OPENED_SERVER_DATA:
@@ -221,8 +225,8 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         ...state,
         openedServer: {
           ...state.openedServer,
-          success: null
-        }
+          success: null,
+        },
       }
     case actionCreator.RESET_OPENED_SERVER_ERROR:
       return {
@@ -230,7 +234,7 @@ export default (state: InitialStateServers = initialState, action: CreateActionP
         openedServer: {
           ...state.openedServer,
           error: null,
-        }
+        },
       }
 
     default:

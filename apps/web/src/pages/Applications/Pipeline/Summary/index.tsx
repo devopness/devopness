@@ -74,7 +74,7 @@ const PipelinesSummary = () => {
   )
 
   useEffect(() => {
-    if (pipelines.data && (staticSteps.length > 0)) {
+    if (Array.isArray(pipelines.data) && (staticSteps.length > 0)) {
       const pipelinesData: PipelineData[] = pipelines.data
 
       const steps = staticSteps.map((staticStep: PipelineData) => {

@@ -1064,7 +1064,7 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@devopness/sdk-js@^1.83.1":
+"@devopness/sdk-js@^1.83.2":
   version "1.83.2"
   resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-1.83.2.tgz#4a5163baf66b5ce79b895a8624e9464d5099e176"
   integrity sha512-GOXuB7r3xfIIRmbQxTs2ij8NIjn2umkg8a3d/dV9/KFGU9NkESlpE3hUBOObKcGOenEoQGYZ8JeFopg2wWz+zw==

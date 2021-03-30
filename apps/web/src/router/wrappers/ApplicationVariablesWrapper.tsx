@@ -21,17 +21,17 @@ const ApplicationVariablesWrapper = ({ applicationId, children }: PropsWithChild
     if (!applicationId) {
       navigate('/404')
     } else if (variables.data === null) {
-      fetchApplicationVariables(Number(applicationId))
+      const pathVariablesContext = `/applications/${applicationId}/variables`
+      const isVariablesContext = hookLocation.location.href.includes(pathVariablesContext)
+      if (isVariablesContext) {
+        fetchApplicationVariables(Number(applicationId))
+      }
     }
 
     return function cleanupApplicationVariables() {
       resetVariablesData()
     }
   }, [hookLocation, applicationId])
-
-  if (variables.data === null) {
-    return <Loader />
-  }
 
   return children
 }

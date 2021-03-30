@@ -9,14 +9,15 @@ import { GenericData, GenericDataList } from '../type'
 import * as actions from './constants'
 
 export interface InitialStateServices {
-  services: GenericDataList<SdkModels.Service>,
-  openedService: GenericData<SdkModels.Service>,
-  actions: GenericData<SdkModels.Service>,
+  services: GenericDataList<SdkModels.Service>
+  openedService: GenericData<SdkModels.Service>
+  actions: GenericData<SdkModels.Service>
 }
 
 export const initialState: InitialStateServices = {
   services: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,
@@ -31,19 +32,22 @@ export const initialState: InitialStateServices = {
     data: null,
     error: null,
     success: null,
-    loading: false
+    loading: false,
   },
 }
 
-export default (state: InitialStateServices = initialState, action: CreateActionProps) => {
+export default (
+  state: InitialStateServices = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actions.FETCH_SERVICE_BY_ID:
       return {
         ...state,
         openedService: {
           ...state.openedService,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_SERVICE_BY_ID_DONE:
@@ -53,7 +57,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.openedService,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SERVICE_BY_ID_ERROR:
@@ -63,7 +67,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.openedService,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID:
@@ -73,7 +77,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         services: {
           ...state.services,
           loading: true,
-        }
+        },
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
@@ -84,7 +88,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.services,
           data: action.payload.data,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
@@ -95,7 +99,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.services,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.DELETE_SERVICE_BY_ID:
@@ -104,7 +108,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         services: {
           ...state.services,
           loading: true,
-        }
+        },
       }
 
     case actions.DELETE_SERVICE_BY_ID_DONE:
@@ -114,8 +118,8 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.services,
           actionId: action.payload.actionId,
           success: 'Removing service, please wait.',
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.DELETE_SERVICE_BY_ID_ERROR:
@@ -124,7 +128,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         services: {
           ...state.services,
           error: action.payload,
-        }
+        },
       }
 
     case actions.ADD_SERVICES_TO_PROJECT:
@@ -133,7 +137,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         services: {
           ...state.services,
           loading: true,
-        }
+        },
       }
 
     case actions.ADD_SERVICES_TO_PROJECT_DONE:
@@ -144,7 +148,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           actionId: action.payload.actionId,
           success: 'Adding service, please wait.',
           loading: false,
-        }
+        },
       }
 
     case actions.ADD_SERVICES_TO_PROJECT_ERROR:
@@ -154,7 +158,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.services,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.RELOAD_SERVICE_BY_ID:
@@ -165,7 +169,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
         actions: {
           ...state.actions,
           loading: true,
-        }
+        },
       }
 
     case actions.RELOAD_SERVICE_BY_ID_DONE:
@@ -178,7 +182,7 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           actionId: action.payload.actionId,
           success: 'Action running, please wait.',
           loading: false,
-        }
+        },
       }
 
     case actions.RELOAD_SERVICE_BY_ID_ERROR:
@@ -190,25 +194,25 @@ export default (state: InitialStateServices = initialState, action: CreateAction
           ...state.actions,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.RESET_SERVICE_ACTIONS:
       return {
         ...state,
-        actions: initialState.actions
+        actions: initialState.actions,
       }
 
     case actions.RESET_SERVICES_DATA:
       return {
         ...state,
-        services: initialState.services
+        services: initialState.services,
       }
 
     case actions.RESET_OPENED_SERVICE_DATA:
       return {
         ...state,
-        openedService: initialState.openedService
+        openedService: initialState.openedService,
       }
 
     default:

@@ -9,13 +9,14 @@ import { CreateActionProps } from 'src/helpers/redux'
 import { GenericData, GenericDataList } from '../type'
 
 export interface InitialStatePipelines {
-  pipelines: GenericDataList<SdkModels.Script>;
-  openedPipeline: GenericData<SdkModels.Script>;
+  pipelines: GenericDataList<SdkModels.Script>
+  openedPipeline: GenericData<SdkModels.Script>
 }
 
 export const initialState: InitialStatePipelines = {
   pipelines: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,
@@ -25,30 +26,31 @@ export const initialState: InitialStatePipelines = {
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
-const handleRemovePipelineById = (pipelineId: number, pipelines: GenericDataList<SdkModels.Script>) => {
-  let newListPipelines: SdkModels.Script[] = []
-
-  if (pipelines.data) {
-    newListPipelines = pipelines.data.filter((pipeline) => {
-      return (pipeline.id !== pipelineId)
-    })
+const handleRemovePipelineById = (
+  pipelineId: number,
+  pipelines: GenericDataList<SdkModels.Script>
+) => {
+  if (Array.isArray(pipelines.data)) {
+    return pipelines.data.filter((pipeline) => pipeline.id !== pipelineId)
   }
-
-  return newListPipelines
+  return []
 }
 
-export default (state: InitialStatePipelines = initialState, action: CreateActionProps): InitialStatePipelines => {
+export default (
+  state: InitialStatePipelines = initialState,
+  action: CreateActionProps
+): InitialStatePipelines => {
   switch (action.type) {
     case actions.FETCH_APPLICATION_PIPELINES:
       return {
         ...state,
         pipelines: {
           ...state.pipelines,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_APPLICATION_PIPELINES_DONE:
@@ -57,8 +59,8 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           data: action.payload.data,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.FETCH_APPLICATION_PIPELINES_ERROR:
@@ -67,8 +69,8 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.ADD_PIPELINE_APPLICATION:
@@ -76,7 +78,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         ...state,
         pipelines: {
           ...state.pipelines,
-          loading: true
+          loading: true,
         },
       }
 
@@ -87,7 +89,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
           ...state.pipelines,
           success: 'New application pipeline step added.',
           loading: false,
-        }
+        },
       }
 
     case actions.ADD_PIPELINE_APPLICATION_ERROR:
@@ -96,8 +98,8 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.DELETE_PIPELINE:
@@ -105,8 +107,8 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         ...state,
         pipelines: {
           ...state.pipelines,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.DELETE_PIPELINE_DONE:
@@ -115,9 +117,12 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           loading: false,
-          data: handleRemovePipelineById(action.payload.data.pipelineRemoved, state.pipelines),
+          data: handleRemovePipelineById(
+            action.payload.data.pipelineRemoved,
+            state.pipelines
+          ),
           success: 'Pipeline script successfully deleted',
-        }
+        },
       }
 
     case actions.DELETE_PIPELINE_ERROR:
@@ -126,8 +131,8 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.RESET_APPLICATION_PIPELINES_ERROR:
@@ -136,7 +141,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_APPLICATION_PIPELINES_SUCCESS:
@@ -145,13 +150,13 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         pipelines: {
           ...state.pipelines,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_APPLICATION_PIPELINES_DATA:
       return {
         ...state,
-        pipelines: initialState.pipelines
+        pipelines: initialState.pipelines,
       }
 
     case actions.RESET_OPENED_APPLICATION_PIPELINES_ERROR:
@@ -160,7 +165,7 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         openedPipeline: {
           ...state.openedPipeline,
           error: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_APPLICATION_PIPELINES_SUCCESS:
@@ -169,13 +174,13 @@ export default (state: InitialStatePipelines = initialState, action: CreateActio
         openedPipeline: {
           ...state.openedPipeline,
           success: null,
-        }
+        },
       }
 
     case actions.RESET_OPENED_APPLICATION_PIPELINES_DATA:
       return {
         ...state,
-        openedPipeline: initialState.openedPipeline
+        openedPipeline: initialState.openedPipeline,
       }
 
     default:

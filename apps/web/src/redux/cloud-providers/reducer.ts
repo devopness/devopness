@@ -15,6 +15,7 @@ export interface InitialStateCloudProvider {
 export const initialState: InitialStateCloudProvider = {
   credentials: {
     data: null,
+    pageCount: null,
     error: null,
     success: null,
     loading: false,
@@ -23,7 +24,7 @@ export const initialState: InitialStateCloudProvider = {
 
 export default (
   state: InitialStateCloudProvider = initialState,
-  action: CreateActionProps,
+  action: CreateActionProps
 ) => {
   switch (action.type) {
     case actions.ADD_CREDENTIAL:
