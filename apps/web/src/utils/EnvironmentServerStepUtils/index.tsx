@@ -48,7 +48,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
   const {
     setValue,
     control,
-    errors,
+    formState,
     clearErrors,
   } = useFormContext()
 
@@ -64,7 +64,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
   }
 
   const handleSelectedServer = (selectAllServers: boolean, serverId?: number): void => {
-    if (errors?.environment || errors?.servers) {
+    if (formState.errors?.environment || formState.errors?.servers) {
       clearErrors(['environment', 'servers'])
     }
 
@@ -104,11 +104,16 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
   }
 
   const handleTableData = (environment: SdkModels.Environment): void => {
-    if (Array.isArray(environment?.servers)) {
-      const environmentServers = environment.servers.map((server: SdkModels.Server) => ({
-        id: server.id,
-        name: server.hostname
-      }))
+    if (Array.isArray(environment.servers)) {
+      const environmentServers = environment.servers
+        .filter((server: SdkModels.Server) => {
+          return (server.status === SdkModels.ActionStatus.Completed)
+        })
+        .map((server: SdkModels.Server) => ({
+          id: server.id,
+          name: server.hostname
+        }))
+
       setTableData(environmentServers)
       setValue('environment', {
         label: environment.name,
@@ -118,11 +123,11 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
     }
   }
 
-  const noServerCheckedError = useCallback((errors: Record<string, any>) => {
-    if (errors?.servers && tableData.length) {
-      return <ErrorMessage className='' error={errors?.servers} />
+  const noServerCheckedError = useCallback(() => {
+    if (formState.errors?.servers && tableData.length) {
+      return <ErrorMessage className='' error={formState.errors?.servers} />
     }
-  }, [errors?.servers, tableData])
+  }, [formState.errors, tableData])
 
   const setTooltipInTextTable = (value: string) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>
@@ -148,7 +153,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
             id='header'
             onClick={() => handleSelectedServer(true)}
             isChecked={allChecked}
-            error={errors?.servers}
+            error={formState.errors?.servers}
             disabled={!tableData.length}
             size='medium'
           />
@@ -161,7 +166,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
             id={`server${data.row.original.id}`}
             onClick={() => handleSelectedServer(false, data.row.original.id)}
             isChecked={isChecked}
-            error={errors?.servers}
+            error={formState.errors?.servers}
             disabled={!tableData.length}
             size='medium'
           />
@@ -188,15 +193,18 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
 
     <Label value='Environment' />
     <Controller
+      control={control}
+      render={(controllerProps) => (<Select
+        inputref={controllerProps.ref}
+        options={[]}
+        error={formState.errors?.environment}
+        readOnly
+        {...controllerProps}
+      />)}
       key='environment'
       name='environment'
-      render={(props) => (<Select {...props} />)}
-      options={[]}
-      defaultValue={null}
-      error={errors?.environment}
       rules={{ required: true }}
-      control={control}
-      readOnly
+      defaultValue={null}
     />
     <Table<ListEnvironmentServersProps>
       columns={columns}
@@ -212,7 +220,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
       disabledTable={(tableData.length === 0)}
     />
 
-    { errors && noServerCheckedError(errors)}
+    {formState.errors && noServerCheckedError()}
   </Fragment>)
 }
 
