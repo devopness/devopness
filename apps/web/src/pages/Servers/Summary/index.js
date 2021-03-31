@@ -2,17 +2,30 @@ import React, { useEffect, useState } from 'react'
 import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
-import Table from '../../../components/Table'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Button from '../../../components/Button'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Button, { ButtonType } from 'src/components/Button'
+import CopyToClipboard from 'src/components/CopyToClipboard'
 
 import { useServers } from 'src/redux/servers'
 
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { ActionsContainer } from './styled'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
+
+const handleGetProviderIcon = (providerName) => {
+  switch (providerName) {
+    case 'self-hosted':
+      return iconLoader('server', 12, getColor('secondary'))
+    case 'aws':
+      return iconLoader('aws', 14)
+    case 'digitalocean':
+      return iconLoader('digitalocean', 12)
+  }
+}
 
 const ServerSummary = ({ projectId, environmentId }) => {
   const [tableData, setTableData] = useState([])
@@ -20,7 +33,7 @@ const ServerSummary = ({ projectId, environmentId }) => {
   const { servers } = useServers()
 
   const detailNavigation = (serverId) => {
-    const server = tableData.find(server => (server.id === serverId))
+    const server = tableData.find((server) => server.id === serverId)
 
     if (server) {
       const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
@@ -33,43 +46,64 @@ const ServerSummary = ({ projectId, environmentId }) => {
   }
 
   const handleMountTableData = (serverData) => {
-    const formatServersData = serverData.map(server => (
-      {
-        id: server.id,
-        name: server.name,
-        ip: server.ip_address,
-        ssh: server.ssh_port,
-        status: server.status,
-      }
-    ))
+    const formatServersData = serverData.map((server) => ({
+      id: server.id,
+      hostname: server.hostname,
+      provider_name: server.provider_name,
+      provider_name_human_readable: server.provider_name_human_readable,
+      ip: server.ip_address,
+      status: server.status,
+    }))
 
     setTableData(formatServersData)
   }
 
   const columns = [
     {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: data => {
+      accessor: 'hostname',
+      Header: 'Hostname',
+      Cell: (data) => {
         return (
           <CellWrapper
             iconBackgroundColor={getColor('server')}
-            icon='server'
+            icon="server"
             value={data.value}
           />
         )
       },
     },
-    { accessor: 'ip', Header: 'ip address' },
-    { accessor: 'ssh', Header: 'SSH PORT' },
+    {
+      accessor: 'provider_name_human_readable',
+      Header: 'Provider',
+      Cell: (data) => (
+        <CellWrapper value={data.row.original.provider_name_human_readable}>
+          {handleGetProviderIcon(data.row.original.provider_name)}
+        </CellWrapper>
+      ),
+    },
+    {
+      accessor: 'ip',
+      Header: 'ip address',
+      Cell: (data) => {
+        if (data.row.original.ip) {
+          return (
+            <CopyToClipboard index={`command${data.row.index}`}>
+              {data.row.original.ip}
+            </CopyToClipboard>
+          )
+        }
+        return '—'
+      },
+    },
     {
       accessor: 'actions',
       Header: '',
-      Cell: data => (
+      Cell: (data) => (
         <ActionsContainer>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
+            buttonType={ButtonType.OutlinedSecondary}
             onClick={() => detailNavigation(data.row.original.id)}
           >
             Details

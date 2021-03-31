@@ -1,25 +1,38 @@
-import React from 'react'
+import React, { PropsWithChildren, useMemo } from 'react'
 
 import { TableCellWrapper, TableCellIcon, TableCellValue } from './styled'
 import iconLoader from '../../helpers/iconLoader'
 
 interface CellWrapperProps {
-  icon?: string;
-  value: any;
-  iconBackgroundColor?: string;
+  icon?: string
+  value: any
+  iconColor?: string
+  iconBackgroundColor?: string
 }
 
-const CellWrapper = ({ icon, value, iconBackgroundColor = 'transparent' }: CellWrapperProps) => (
-  <TableCellWrapper>
-    {
-      icon && (
+const CellWrapper = ({
+  icon,
+  value,
+  iconBackgroundColor = 'transparent',
+  iconColor = 'white',
+  children,
+}: PropsWithChildren<CellWrapperProps>) => {
+  return (
+    <TableCellWrapper>
+      {children ? (
         <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
-          {iconLoader(icon, 12)}
+          {children}
         </TableCellIcon>
-      )
-    }
-    <TableCellValue>{value}</TableCellValue>
-  </TableCellWrapper>
-)
+      ) : (
+        icon && (
+          <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
+            {iconLoader(icon, 12, iconColor)}
+          </TableCellIcon>
+        )
+      )}
+      <TableCellValue>{value}</TableCellValue>
+    </TableCellWrapper>
+  )
+}
 
 export default CellWrapper

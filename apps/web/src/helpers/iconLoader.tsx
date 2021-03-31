@@ -7,8 +7,6 @@ import {
 } from 'react-icons/ai'
 import { BiGitBranch } from 'react-icons/bi'
 import {
-  FaAws,
-  FaDigitalOcean,
   FaServer,
   FaSort,
   FaCog,
@@ -57,6 +55,8 @@ import laravelSVG from '../assets/images/icons_svgs/laravel.svg'
 import nodejsSVG from '../assets/images/icons_svgs/nodejs.svg'
 import phpSVG from '../assets/images/icons_svgs/php.svg'
 import pythonSVG from '../assets/images/icons_svgs/python.svg'
+import awsSVG from '../assets/images/icons_svgs/aws.svg'
+import digitaloceanSVG from '../assets/images/icons_svgs/digitalocean.svg'
 
 interface IconList {
   type: string
@@ -69,10 +69,22 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'server', component: FaServer },
   { type: 'icon', accessor: 'sortIcon', component: FaSort },
   { type: 'icon', accessor: 'add', component: MdAdd },
-  { type: 'icon', accessor: 'downArrow', component: MdKeyboardArrowDown },
+  {
+    type: 'icon',
+    accessor: 'downArrow',
+    component: MdKeyboardArrowDown,
+  },
   { type: 'icon', accessor: 'upArrow', component: MdKeyboardArrowUp },
-  { type: 'icon', accessor: 'leftArrow', component: MdKeyboardArrowLeft },
-  { type: 'icon', accessor: 'rightArrow', component: MdKeyboardArrowRight },
+  {
+    type: 'icon',
+    accessor: 'leftArrow',
+    component: MdKeyboardArrowLeft,
+  },
+  {
+    type: 'icon',
+    accessor: 'rightArrow',
+    component: MdKeyboardArrowRight,
+  },
   { type: 'icon', accessor: 'config', component: FaCog },
   { type: 'icon', accessor: 'error', component: MdError },
   { type: 'icon', accessor: 'warning', component: MdWarning },
@@ -92,11 +104,13 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'logout', component: FiLogOut },
   { type: 'icon', accessor: 'snooze', component: MdSnooze },
   { type: 'icon', accessor: 'timeroff', component: MdTimerOff },
-  { type: 'icon', accessor: 'deploy', component: AiOutlineDeploymentUnit },
+  {
+    type: 'icon',
+    accessor: 'deploy',
+    component: AiOutlineDeploymentUnit,
+  },
   { type: 'icon', accessor: 'outlineCheck', component: AiOutlineCheck },
   { type: 'icon', accessor: 'settings', component: MdSettings },
-  { type: 'icon', accessor: 'aws', component: FaAws },
-  { type: 'icon', accessor: 'digitalOcean', component: FaDigitalOcean },
   { type: 'icon', accessor: 'branch', component: BiGitBranch },
   { type: 'icon', accessor: 'commit', component: GoGitCommit },
   { type: 'icon', accessor: 'user', component: MdPersonOutline },
@@ -105,13 +119,21 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'lens', component: MdLens },
   { type: 'icon', accessor: 'launch', component: GrLaunch },
   { type: 'icon', accessor: 'connect', component: GrConnect },
-  { type: 'icon', accessor: 'cloudServer', component: AiOutlineCloudServer },
+  {
+    type: 'icon',
+    accessor: 'cloudServer',
+    component: AiOutlineCloudServer,
+  },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
   { type: 'image', accessor: 'gitlab', component: gitlabSVG },
   { type: 'image', accessor: 'bitbucket', component: bitbucketSVG },
-  { type: 'image', accessor: 'bitbucket_white', component: bitbucketWhiteSVG },
+  {
+    type: 'image',
+    accessor: 'bitbucket_white',
+    component: bitbucketWhiteSVG,
+  },
   { type: 'image', accessor: 'docker', component: dockerSVG },
   { type: 'image', accessor: 'dotnetcore', component: c_sharpSVGsvg },
   { type: 'image', accessor: 'html', component: htmlSVG },
@@ -120,12 +142,18 @@ export const iconList: IconList[] = [
   { type: 'image', accessor: 'python', component: pythonSVG },
   { type: 'image', accessor: 'aspnetcore', component: dotnetSVG },
   { type: 'image', accessor: 'laravel', component: laravelSVG },
+  { type: 'image', accessor: 'aws', component: awsSVG },
+  {
+    type: 'image',
+    accessor: 'digitalocean',
+    component: digitaloceanSVG,
+  },
 ]
 
 const iconLoader = (
   accessorName?: string,
   size?: number,
-  color?: string,
+  color?: string
 ): JSX.Element => {
   const [Icon] = iconList.filter(({ accessor }) => accessor === accessorName)
   switch (Icon?.type) {
