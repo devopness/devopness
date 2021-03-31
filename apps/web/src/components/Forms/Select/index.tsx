@@ -21,38 +21,38 @@ import {
 } from './styled'
 
 export interface OptionProps {
-  icon?: string;
-  value: any;
-  label: string;
-  isCreateLink?: boolean;
+  icon?: string
+  value: any
+  label: string
+  isCreateLink?: boolean
 }
 
 interface SelectComponentProps extends SelectProps<OptionTypeBase> {
-  options?: OptionProps[];
-  className?: string;
-  placeholder?: string;
-  name?: string;
-  type?: string;
-  error?: Record<string, any>;
-  dataError?: Record<string, any>;
+  options?: OptionProps[]
+  className?: string
+  placeholder?: string
+  name?: string
+  type?: string
+  error?: Record<string, any>
+  dataError?: Record<string, any>
   publicStyle?: {
-    fontStyleValue?: string;
-    fontStylePlaceholder?: string;
-  };
-  isLoading?: boolean;
-  inputref?: React.MutableRefObject<any>;
-  disabled?: boolean;
-  readOnly?: boolean;
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
+  isLoading?: boolean
+  inputref?: React.MutableRefObject<any>
+  disabled?: boolean
+  readOnly?: boolean
 }
 
 const LoadingMessage = () => (
   <Wrapper>
     <BoxLoader>
       <Loader
-        variant='circleBubble'
+        variant="circleBubble"
         color={getColor('primary')}
         size={5}
-        text=''
+        text=""
       />
     </BoxLoader>
   </Wrapper>
@@ -61,16 +61,16 @@ const LoadingMessage = () => (
 const NoOptionsMessage = (props: any) => {
   const noOptions = () => {
     if (props.options.length === 0) {
-      return (
-        <NoOption>No options...</NoOption>
-      )
+      return <NoOption>No options...</NoOption>
     }
   }
 
   const noMatching = () => {
     if (props.selectProps.inputValue) {
       return (
-        <NoOption>No matching itens for "{props.selectProps.inputValue}"...</NoOption>
+        <NoOption>
+          No matching itens for "{props.selectProps.inputValue}"...
+        </NoOption>
       )
     }
   }
@@ -92,7 +92,11 @@ const DropdownIndicator = (props: any) => (
 const Option = (props: any) => (
   <components.Option {...props}>
     <OptionValue isCreateLink={props.data.isCreateLink}>
-      {props.data?.icon && <Icon isCreateLink={props.data.isCreateLink}>{iconLoader(props.data.icon, 18)}</Icon>}
+      {props.data?.icon && (
+        <Icon isCreateLink={props.data.isCreateLink}>
+          {iconLoader(props.data.icon, 18)}
+        </Icon>
+      )}
       <OptionLabel>{props.data.label}</OptionLabel>
     </OptionValue>
   </components.Option>
@@ -100,7 +104,9 @@ const Option = (props: any) => (
 
 const SingleValue = (props: any) => (
   <OptionSelected>
-    {props.data?.icon && <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>}
+    {props.data?.icon && (
+      <Icon optionSelected>{iconLoader(props.data.icon, 18)}</Icon>
+    )}
     <OptionSelectedLabel>{props.data.label}</OptionSelectedLabel>
   </OptionSelected>
 )
@@ -109,7 +115,8 @@ const Placeholder = (args: any) => {
   const hasError = Boolean(Object.keys(args.selectProps).includes('error'))
   if (hasError && args.selectProps.error) {
     const error = args.selectProps.error
-    const isTypeRequired = Object.keys(error).includes('type') && error.type === 'required'
+    const isTypeRequired =
+      Object.keys(error).includes('type') && error.type === 'required'
 
     if (!isTypeRequired) {
       return (
@@ -120,9 +127,7 @@ const Placeholder = (args: any) => {
     }
   }
 
-  return (
-    <components.Placeholder {...args}>Select...</components.Placeholder>
-  )
+  return <components.Placeholder {...args}>Select...</components.Placeholder>
 }
 
 const reactSelectCustomComponents = {
@@ -132,14 +137,14 @@ const reactSelectCustomComponents = {
   LoadingIndicator: () => null,
   LoadingMessage,
   NoOptionsMessage,
-  Placeholder
+  Placeholder,
 }
 
 const Select = (props: SelectComponentProps) => {
   const customStyles = {
     control: (base: any) => ({
       ...base,
-      boxShadow: 'none'
+      boxShadow: 'none',
     }),
     menuList: (provided: any) => ({
       ...provided,
@@ -154,23 +159,26 @@ const Select = (props: SelectComponentProps) => {
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
-      fontStyle: props.publicStyle?.fontStylePlaceholder
-    })
+      fontStyle: props.publicStyle?.fontStylePlaceholder,
+    }),
   }
 
-  const customTheme = useCallback((theme: any) => ({
-    ...theme,
-    colors: {
-      ...theme.colors,
-      primary50: '#786efdcc',
-      primary: '#786efdcc',
-    },
-  }), [])
+  const customTheme = useCallback(
+    (theme: any) => ({
+      ...theme,
+      colors: {
+        ...theme.colors,
+        primary50: '#786efdcc',
+        primary: '#786efdcc',
+      },
+    }),
+    []
+  )
 
   return (
     <Container>
       <ReactSelect
-        classNamePrefix='devopness'
+        classNamePrefix="devopness"
         className={`translate ${props.className || ''}`}
         styles={customStyles}
         theme={customTheme}
@@ -186,9 +194,7 @@ const Select = (props: SelectComponentProps) => {
         {...props}
       />
 
-      {
-        Boolean(props.error) && <ErrorMessageComponent error={props.error} />
-      }
+      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
     </Container>
   )
 }

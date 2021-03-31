@@ -23,40 +23,40 @@ import {
 } from './styled'
 
 interface OptionProps {
-  value: string;
-  branch?: string;
-  commit?: string;
+  value: string
+  branch?: string
+  commit?: string
 }
 
 interface SelectProps {
-  options?: OptionProps[];
-  className?: string;
-  placeholder?: string;
-  name?: string;
-  type?: string;
-  inputref?: React.RefObject<HTMLInputElement> | any;
-  error?: Record<string, any> | any;
-  dataError?: Record<string, any>;
-  defaultValue?: string;
+  options?: OptionProps[]
+  className?: string
+  placeholder?: string
+  name?: string
+  type?: string
+  inputref?: React.RefObject<HTMLInputElement> | any
+  error?: Record<string, any> | any
+  dataError?: Record<string, any>
+  defaultValue?: string
   publicStyle?: {
-    fontStyleValue?: string;
-    fontStylePlaceholder?: string;
-  };
-  hideFirstIcon?: boolean;
-  hideSecondIcon?: boolean;
-  isLoading?: boolean;
-  disabled?: boolean;
-  readOnly?: boolean;
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
+  hideFirstIcon?: boolean
+  hideSecondIcon?: boolean
+  isLoading?: boolean
+  disabled?: boolean
+  readOnly?: boolean
 }
 
 const LoadingMessage = () => (
   <Wrapper>
     <BoxLoader>
       <Loader
-        variant='circleBubble'
+        variant="circleBubble"
         color={getColor('primary')}
         size={5}
-        text=''
+        text=""
       />
     </BoxLoader>
   </Wrapper>
@@ -67,17 +67,13 @@ const NoOptionsMessage = (props: any) => {
 
   const noOptions = () => {
     if (props.options.length === 0 && !inputValue) {
-      return (
-        <NoOption>No options...</NoOption>
-      )
+      return <NoOption>No options...</NoOption>
     }
   }
 
   const noMatching = () => {
     if (inputValue) {
-      return (
-        <NoOption>No match itens for "{inputValue}"</NoOption>
-      )
+      return <NoOption>No match itens for "{inputValue}"</NoOption>
     }
   }
 
@@ -99,11 +95,15 @@ const Option = (props: any) => {
   return (
     <components.Option {...props}>
       <OptionValue>
-        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        {props.selectProps.hideFirstIcon !== true && (
+          <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />
+        )}
         <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
       </OptionValue>
       <OptionValue>
-        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        {props.selectProps.hideSecondIcon !== true && (
+          <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />
+        )}
         <OptionLabel>{props.data.commit}</OptionLabel>
       </OptionValue>
     </components.Option>
@@ -114,11 +114,15 @@ const SingleValue = (props: any) => {
   return (
     <OptionSelected>
       <OptionValue>
-        {(props.selectProps.hideFirstIcon !== true) && <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        {props.selectProps.hideFirstIcon !== true && (
+          <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />
+        )}
         <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
       </OptionValue>
       <OptionValue>
-        {(props.selectProps.hideSecondIcon !== true) && <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />}
+        {props.selectProps.hideSecondIcon !== true && (
+          <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />
+        )}
         <OptionLabel>{props.data.commit}</OptionLabel>
       </OptionValue>
     </OptionSelected>
@@ -129,7 +133,8 @@ const Placeholder = (args: any) => {
   const hasError = Boolean(Object.keys(args.selectProps).includes('error'))
   if (hasError && args.selectProps.error) {
     const error = args.selectProps.error
-    const isTypeRequired = Object.keys(error).includes('type') && error.type === 'required'
+    const isTypeRequired =
+      Object.keys(error).includes('type') && error.type === 'required'
 
     if (!isTypeRequired) {
       return (
@@ -140,9 +145,7 @@ const Placeholder = (args: any) => {
     }
   }
 
-  return (
-    <components.Placeholder {...args}>Select...</components.Placeholder>
-  )
+  return <components.Placeholder {...args}>Select...</components.Placeholder>
 }
 
 const reactSelectCustomComponents = {
@@ -152,14 +155,14 @@ const reactSelectCustomComponents = {
   LoadingIndicator: () => null,
   LoadingMessage,
   NoOptionsMessage,
-  Placeholder
+  Placeholder,
 }
 
 const SelectCustom = (props: SelectProps) => {
   const customStyles = {
     control: (base: any) => ({
       ...base,
-      boxShadow: 'none'
+      boxShadow: 'none',
     }),
     menuList: (provided: any) => ({
       ...provided,
@@ -172,7 +175,7 @@ const SelectCustom = (props: SelectProps) => {
         background: '#9398A4',
         borderRadius: '50px',
         border: '2px solid #F5F6FF',
-        height: '25px'
+        height: '25px',
       },
       '::-webkit-scrollbar': {
         width: '16px',
@@ -180,12 +183,12 @@ const SelectCustom = (props: SelectProps) => {
       },
       '::-webkit-scrollbar-track-piece:end': {
         marginBottom: '20px',
-        background: 'transparent'
+        background: 'transparent',
       },
       '::-webkit-scrollbar-track-piece:start': {
         marginTop: '10px',
-        background: 'transparent'
-      }
+        background: 'transparent',
+      },
     }),
     placeholder: (provided: any) => ({
       ...provided,
@@ -193,18 +196,21 @@ const SelectCustom = (props: SelectProps) => {
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
-      fontStyle: props.publicStyle?.fontStylePlaceholder
-    })
+      fontStyle: props.publicStyle?.fontStylePlaceholder,
+    }),
   }
 
-  const customTheme = useCallback((theme: any) => ({
-    ...theme,
-    colors: {
-      ...theme.colors,
-      primary50: '#786efdcc',
-      primary: '#786efdcc',
-    },
-  }), [])
+  const customTheme = useCallback(
+    (theme: any) => ({
+      ...theme,
+      colors: {
+        ...theme.colors,
+        primary50: '#786efdcc',
+        primary: '#786efdcc',
+      },
+    }),
+    []
+  )
 
   const getOptionLabel = useCallback((option: any) => {
     return `${option.branch} ${option.commit}`
@@ -220,7 +226,7 @@ const SelectCustom = (props: SelectProps) => {
   return (
     <Container>
       <ReactSelect
-        classNamePrefix='devopness'
+        classNamePrefix="devopness"
         className={`translate ${props.className || ''}`}
         styles={customStyles}
         theme={customTheme}
@@ -239,9 +245,7 @@ const SelectCustom = (props: SelectProps) => {
         {...props}
       />
 
-      {
-        Boolean(props.error) && <ErrorMessageComponent error={props.error} />
-      }
+      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
     </Container>
   )
 }

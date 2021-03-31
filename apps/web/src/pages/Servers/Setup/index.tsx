@@ -29,9 +29,14 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
   const useFormMethods = useForm<SetupFormProps>({ mode: 'onBlur' })
 
   const filterAction = (action: SdkModels.Action) => {
-    const actionServers = (action.servers || [])
-    if ((actionServers.length > 0) && openedServer.data !== null) {
-      return (actionServers[0].server_id === openedServer.data.id)
+    const { InProgress, Pending } = SdkModels.ActionStatus
+    const statusOfSetupLoader = [InProgress, Pending]
+
+    if (statusOfSetupLoader.includes(action.status)) {
+      const actionServers = (action.servers || [])
+      if ((actionServers.length > 0) && openedServer.data !== null) {
+        return (actionServers[0].server_id === openedServer.data.id)
+      }
     }
     return false
   }
