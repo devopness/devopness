@@ -156,6 +156,9 @@ const Variables = ({
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<VariablesData>) => {
+        let titleEditButton = data.row.original.hidden
+          ? 'This variable is hidden, to modify this variable values you need to delete and recreate it'
+          : undefined
         return (
           <ActionsContainer key={data.row.id}>
             <Button
@@ -169,6 +172,8 @@ const Variables = ({
                   `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/${data.row.original.id}/edit/`
                 )
               }}
+              title={titleEditButton}
+              disabled={data.row.original.hidden}
             >
               EDIT
             </Button>

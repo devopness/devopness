@@ -1639,7 +1639,13 @@ const useNavigationOptions = (): Route[] => {
                   ],
                   onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
                 },
-                { label: 'Variables', list: applicationActionOptions },
+                {
+                  label: 'Variables',
+                  list: applicationActionOptions,
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/variables/`
+                  ),
+                },
                 { label: 'Add', list: [] },
               ],
               submenuButtons: [],

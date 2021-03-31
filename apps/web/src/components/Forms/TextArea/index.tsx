@@ -1,36 +1,33 @@
 import React, { TextareaHTMLAttributes } from 'react'
 
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-import {
-  Container,
-  StyledTextarea,
-} from './styled'
+import { Container, StyledTextarea } from './styled'
 
-interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>{
-  id?: string;
-  type?: string;
-  name?: string;
-  readOnly?: boolean;
-  disabled?: boolean;
-  className?: string;
-  inputref?: React.RefObject<HTMLInputElement> | any;
-  error?: Record<string, any> | any;
-  placeholder?: string;
-  noResize?: boolean;
-  variant?: string;
-  ref?: any;
+interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  id?: string
+  type?: string
+  name?: string
+  readOnly?: boolean
+  disabled?: boolean
+  className?: string
+  inputref?: React.RefObject<HTMLInputElement> | any
+  error?: Record<string, any> | any
+  placeholder?: string
+  noResize?: boolean
+  variant?: string
+  ref?: any
 }
 
 const TextArea = (props: TextAreaProps): JSX.Element => {
   return (
-    <Container className={props?.className}>
+    <Container className={props.className}>
       <StyledTextarea
-        type='text'
-        hasError={Boolean(props?.error)}
-        ref={props?.inputref}
+        type="text"
+        hasError={Boolean(props.error)}
+        ref={props.inputref}
         {...props}
       />
-      {Boolean(props?.error) && <ErrorMessageComponent error={props?.error} />}
+      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
     </Container>
   )
 }

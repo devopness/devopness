@@ -47,9 +47,10 @@ const EditVariable = ({
   } = useVariables()
 
   const {
-    handleSubmit,
     formState,
     control,
+    handleSubmit,
+    register,
     setError,
     setValue,
     getValues,
@@ -128,29 +129,25 @@ const EditVariable = ({
         />
 
         <Label value="Key" />
-        <Controller
-          control={control}
-          render={(props) => <Input type="text" {...props} />}
+        <Input
+          type="text"
           key="key"
           name="key"
           error={formState.errors?.key}
-          rules={{ required: true }}
-          defaultValue={''}
+          inputref={register({ required: true })}
         />
 
         <Label value="Value" />
-        <Controller
-          control={control}
-          render={(props) => <TextArea {...props} />}
+        <TextArea
           type="text"
           key="value"
           name="value"
+          placeholder=""
+          error={formState.errors?.value}
           disabled={
             openedVariable.data ? Boolean(openedVariable.data.hidden) : false
           }
-          error={formState.errors?.value}
-          rules={{ required: true }}
-          defaultValue={''}
+          inputref={register({ required: true })}
         />
 
         <Label
@@ -191,7 +188,7 @@ const EditVariable = ({
           <ConfirmButton>
             <Button
               type="submit"
-              disabled={openedVariable.loading}
+              disabled={openedVariable.loading || openedVariable.data?.hidden}
               loading={openedVariable.loading}
             >
               CONFIRM
