@@ -17,33 +17,33 @@ import {
   Button,
 } from 'src/components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import useFormError from 'src/hooks/useFormError'
 
 interface VariableFormProps {
-  projectId: string;
-  environmentId: string;
-  applicationId: string;
+  projectId: string
+  environmentId: string
+  applicationId: string
 }
 
-const VariableForm = ({ projectId, environmentId, applicationId }: VariableFormProps) => {
+const VariableForm = ({
+  projectId,
+  environmentId,
+  applicationId,
+}: VariableFormProps) => {
   const {
     variables,
     addVariableToApplication,
-    resetVariableStateError
+    resetVariableStateError,
   } = useVariables()
 
   const {
     handleSubmit,
     register,
-    errors,
+    formState,
     control,
     setError,
-    getValues
+    getValues,
   } = useForm()
 
   const fieldList: string[] = Object.keys(getValues())
@@ -60,21 +60,28 @@ const VariableForm = ({ projectId, environmentId, applicationId }: VariableFormP
   }
 
   const onCancel = (): void => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`
+    )
   }
 
   useEffect(() => {
     if (variables.success) {
-      navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
+      navigate(
+        `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`
+      )
     }
   }, [variables.success])
 
   return (
     <Container noTopMargin>
-      <Alert type='warning' alertDescription={`
+      <Alert
+        type="warning"
+        alertDescription={`
           The variables created, edited or removed are only updated in the
           application environment in the next deploy.
-        `} />
+        `}
+      />
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title={`Easy control of your application's environment variables`}
@@ -85,59 +92,66 @@ const VariableForm = ({ projectId, environmentId, applicationId }: VariableFormP
           `}
         />
 
-        <Label value='Key' />
+        <Label value="Key" />
         <Input
-          type='text'
-          key='key'
-          name='key'
-          placeholder=''
-          error={errors?.key}
+          type="text"
+          key="key"
+          name="key"
+          placeholder=""
+          error={formState.errors?.key}
           inputref={register({ required: true })}
         />
 
-        <Label value='Value' />
+        <Label value="Value" />
         <TextArea
-          type='text'
-          key='value'
-          name='value'
-          placeholder=''
-          error={errors?.value}
+          type="text"
+          key="value"
+          name="value"
+          placeholder=""
+          error={formState.errors?.value}
           inputref={register({ required: true })}
         />
 
         <Label
-          value='Value visibility'
+          value="Value visibility"
           help
-          helpValue='We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface.'
+          helpValue="We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface."
         />
         <Controller
           control={control}
-          render={(props) => (<Select
-            {...props}
-            options={[
-              { label: 'Hidden', value: true },
-              { label: 'Display', value: false },
-            ]}
-          />)}
-          key='hidden'
-          name='hidden'
-          defaultValue={null}
-          error={errors?.hidden}
+          render={(controllerProps) => (
+            <Select
+              inputref={controllerProps.ref}
+              options={[
+                { label: 'Display', value: false },
+                { label: 'Hidden', value: true },
+              ]}
+              error={formState.errors?.hidden}
+              {...controllerProps}
+            />
+          )}
+          key="hidden"
+          name="hidden"
           rules={{ required: true }}
+          defaultValue={{ label: 'Display', value: false }}
         />
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
+              type="button"
               disabled={variables.loading}
-              buttonType='outlinedSecondary'
+              buttonType="outlinedSecondary"
               onClick={onCancel}
             >
               CANCEL
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type='submit' disabled={variables.loading} loading={variables.loading}>
+            <Button
+              type="submit"
+              disabled={variables.loading}
+              loading={variables.loading}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>

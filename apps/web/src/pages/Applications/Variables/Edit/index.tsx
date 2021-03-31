@@ -18,28 +18,28 @@ import {
   Button,
 } from 'src/components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 interface VariableFormData {
-  key: string;
-  value: string;
+  key: string
+  value: string
   hidden: {
-    label: string;
-    value: boolean;
+    label: string
+    value: boolean
   }
 }
 
 interface EditVariableProps {
-  projectId: string;
-  environmentId: string;
-  applicationId: string;
+  projectId: string
+  environmentId: string
+  applicationId: string
 }
 
-const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableProps) => {
+const EditVariable = ({
+  projectId,
+  environmentId,
+  applicationId,
+}: EditVariableProps) => {
   const {
     openedVariable,
     updateApplicationVariable,
@@ -48,15 +48,20 @@ const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableP
 
   const {
     handleSubmit,
-    errors,
+    formState,
     control,
     setError,
     setValue,
-    getValues
+    getValues,
   } = useForm()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(openedVariable.error, setError, fieldList, resetVariableStateError)
+  useFormError(
+    openedVariable.error,
+    setError,
+    fieldList,
+    resetVariableStateError
+  )
 
   const handleFormValues = (variableData: SdkModels.Variable) => {
     setValue('key', variableData.key)
@@ -86,12 +91,16 @@ const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableP
   }
 
   const onCancel = (): void => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`
+    )
   }
 
   useEffect(() => {
     if (openedVariable.success) {
-      navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`)
+      navigate(
+        `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`
+      )
     }
   }, [openedVariable.success])
 
@@ -101,10 +110,13 @@ const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableP
 
   return (
     <Container noTopMargin>
-      <Alert type='warning' alertDescription={`
+      <Alert
+        type="warning"
+        alertDescription={`
         The variables created, edited or removed are only updated in the
         application environment in the next deploy.
-      `} />
+      `}
+      />
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title={`Easy control of your application's environment variables`}
@@ -115,54 +127,62 @@ const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableP
             `}
         />
 
-        <Label value='Key' />
+        <Label value="Key" />
         <Controller
           control={control}
-          render={(props) => (<Input type='text' {...props} />)}
-          key='key'
-          name='key'
-          error={errors?.key}
+          render={(props) => <Input type="text" {...props} />}
+          key="key"
+          name="key"
+          error={formState.errors?.key}
           rules={{ required: true }}
           defaultValue={''}
         />
 
-        <Label value='Value' />
+        <Label value="Value" />
         <Controller
           control={control}
-          render={(props) => (<TextArea {...props} />)}
-          type='text'
-          key='value'
-          name='value'
-          disabled={openedVariable.data ? Boolean(openedVariable.data.hidden) : false}
-          error={errors?.value}
+          render={(props) => <TextArea {...props} />}
+          type="text"
+          key="value"
+          name="value"
+          disabled={
+            openedVariable.data ? Boolean(openedVariable.data.hidden) : false
+          }
+          error={formState.errors?.value}
           rules={{ required: true }}
           defaultValue={''}
         />
 
         <Label
-          value='Value visibility'
+          value="Value visibility"
           help
-          helpValue='We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface.'
+          helpValue="We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface."
         />
         <Controller
           control={control}
-          render={(props) => (<Select
-            {...props}
-            options={[{ label: 'Hidden', value: true }, { label: 'Display', value: false }]}
-            readOnly={openedVariable.data?.hidden || false}
-          />)}
-          key='hidden'
-          name='hidden'
-          defaultValue={null}
-          error={errors?.hidden}
+          render={(controllerProps) => (
+            <Select
+              inputref={controllerProps.ref}
+              options={[
+                { label: 'Display', value: false },
+                { label: 'Hidden', value: true },
+              ]}
+              error={formState.errors?.hidden}
+              readOnly={openedVariable.data?.hidden || false}
+              {...controllerProps}
+            />
+          )}
+          key="hidden"
+          name="hidden"
           rules={{ required: true }}
+          defaultValue={null}
         />
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
+              type="button"
               disabled={openedVariable.loading}
-              buttonType='outlinedSecondary'
+              buttonType="outlinedSecondary"
               onClick={onCancel}
             >
               CANCEL
@@ -170,7 +190,7 @@ const EditVariable = ({ projectId, environmentId, applicationId }: EditVariableP
           </CancelButton>
           <ConfirmButton>
             <Button
-              type='submit'
+              type="submit"
               disabled={openedVariable.loading}
               loading={openedVariable.loading}
             >
