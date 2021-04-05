@@ -4,18 +4,25 @@
  */
 import { SdkModels } from '@devopness/sdk-js'
 import { CreateActionProps } from '../../helpers/redux'
-import { GenericDataList } from '../type'
+import { GenericData, GenericDataList } from '../type'
 
 import * as actions from './constants'
 
 export interface InitialStateCloudProvider {
-  credentials: GenericDataList<SdkModels.Credential[]>
+  credentials: GenericDataList<SdkModels.Credential>
+  openedCredential: GenericData<SdkModels.Credential>
 }
 
 export const initialState: InitialStateCloudProvider = {
   credentials: {
     data: null,
     pageCount: null,
+    error: null,
+    success: null,
+    loading: false,
+  },
+  openedCredential: {
+    data: null,
     error: null,
     success: null,
     loading: false,
@@ -30,22 +37,56 @@ export default (
     case actions.ADD_CREDENTIAL:
       return {
         ...state,
-        credentials: {
-          ...state.credentials,
+        openedCredential: {
+          ...state.openedCredential,
           loading: true,
         },
       }
+
     case actions.ADD_CREDENTIAL_DONE:
       return {
         ...state,
-        credentials: {
-          ...state.credentials,
+        openedCredential: {
+          ...state.openedCredential,
           data: action.payload,
           loading: false,
           success: 'Cloud provider credentials successfully added!',
         },
       }
+
     case actions.ADD_CREDENTIAL_ERROR:
+      return {
+        ...state,
+        openedCredential: {
+          ...state.openedCredential,
+          loading: false,
+          error: action.payload,
+        },
+      }
+
+    case actions.FETCH_CREDENTIALS:
+      return {
+        ...state,
+        credentials: {
+          ...state.credentials,
+          page: action.payload.params.paginator.page,
+          perPage: action.payload.params.paginator.perPage,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_CREDENTIALS_DONE: {
+      return {
+        ...state,
+        credentials: {
+          ...state.credentials,
+          loading: false,
+          data: action.payload,
+        },
+      }
+    }
+
+    case actions.FETCH_CREDENTIALS_ERROR:
       return {
         ...state,
         credentials: {
@@ -54,6 +95,7 @@ export default (
           error: action.payload,
         },
       }
+
     case actions.RESET_CREDENTIALS_SUCCESS:
       return {
         ...state,
@@ -62,6 +104,7 @@ export default (
           success: null,
         },
       }
+
     case actions.RESET_CREDENTIALS_ERROR:
       return {
         ...state,
@@ -70,10 +113,35 @@ export default (
           error: null,
         },
       }
+
     case actions.RESET_CREDENTIAL_DATA:
       return {
         ...state,
         credentials: initialState.credentials,
+      }
+
+    case actions.RESET_OPENED_CREDENTIAL_SUCCESS:
+      return {
+        ...state,
+        openedCredential: {
+          ...state.openedCredential,
+          success: null,
+        },
+      }
+
+    case actions.RESET_OPENED_CREDENTIAL_ERROR:
+      return {
+        ...state,
+        openedCredential: {
+          ...state.openedCredential,
+          error: null,
+        },
+      }
+
+    case actions.RESET_OPENED_CREDENTIAL_DATA:
+      return {
+        ...state,
+        openedCredential: initialState.openedCredential,
       }
 
     default:

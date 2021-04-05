@@ -1,7 +1,7 @@
 import Container from './Container'
 import Button from './Button'
 import Input from './Input'
-import Select from './Select'
+import Select, { OptionProps } from './Select'
 import Steppers from './Steppers'
 import Text from './Text'
 import Label from './Label'
@@ -22,4 +22,5 @@ export {
   Alert,
   TextArea,
   SelectCustom,
+  OptionProps,
 }

@@ -7,6 +7,7 @@ import { InitialStateProviders } from './source-providers/reducer'
 import { InitialStateVariables } from './variables/reducer'
 import { InitialStateLog } from './log/reducer'
 import { InitialStateCloudProvider } from './cloud-providers/reducer'
+
 export interface GenericData<T> {
   actionId?: number
   data: T | null

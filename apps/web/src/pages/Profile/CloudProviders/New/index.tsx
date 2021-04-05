@@ -31,19 +31,19 @@ const NewCLoudProvider = () => {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
   const {
     addCredential,
-    resetCredentialsError,
-    resetCredentialsSuccess,
-    credentials,
+    resetOpenedCredentialError,
+    resetOpenedCredentialSuccess,
+    openedCredential,
   } = useCloudProviders()
   const { notifySuccess } = useNotifications()
 
   const fieldList = Object.keys(useFormMethods.getValues())
 
   useFormError(
-    credentials.error,
+    openedCredential.error,
     useFormMethods.setError,
     fieldList,
-    resetCredentialsError,
+    resetOpenedCredentialError,
   )
 
   const steppersData = [
@@ -75,12 +75,12 @@ const NewCLoudProvider = () => {
   }
 
   useEffect(() => {
-    if (credentials.success !== null) {
-      notifySuccess(credentials.success)
-      resetCredentialsSuccess()
+    if (openedCredential.success !== null) {
+      notifySuccess(openedCredential.success)
+      resetOpenedCredentialSuccess()
       navigate('/profile/cloud-providers/')
     }
-  }, [credentials.success])
+  }, [openedCredential.success])
 
   return (
     <Container noTopMargin>
@@ -90,9 +90,9 @@ const NewCLoudProvider = () => {
           steppersData={steppersData}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          disabledConfirm={credentials.loading}
-          error={credentials.error}
-          submitting={credentials.loading}
+          disabledConfirm={openedCredential.loading}
+          error={openedCredential.error}
+          submitting={openedCredential.loading}
         />
       </FormProvider>
     </Container>

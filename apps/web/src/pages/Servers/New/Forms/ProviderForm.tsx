@@ -1,0 +1,198 @@
+import React, { useEffect, useMemo } from 'react'
+import { Controller, useFormContext } from 'react-hook-form'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { Label, Input, Select } from 'src/components/Forms'
+
+interface DigitalOceanFormProps {
+  providerSettings?: SdkModels.Provider
+}
+
+export const ProviderHandler = (provider?: SdkModels.Provider) => {
+  const findCloudService = (code: string) => {
+    return provider?.cloud_services.find(
+      (cloudService) => cloudService.code === code
+    )
+  }
+
+  const findRegionByCloudServiceCode = (
+    cloudServiceCode: string,
+    value: string
+  ) => {
+    const cloudService = findCloudService(cloudServiceCode)
+
+    return cloudService?.regions.find((region) => region.value === value)
+  }
+
+  return { findCloudService, findRegionByCloudServiceCode }
+}
+
+const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
+  const { errors, register, control, watch, setValue } = useFormContext()
+
+  const watchCloudService = watch('cloud_service')
+  const watchRegion = watch('region')
+
+  const providerHandler = ProviderHandler(providerSettings)
+
+  const cloudServiceOptions = useMemo(() => {
+    if (providerSettings) {
+      return providerSettings.cloud_services.map((cloudService) => ({
+        label: cloudService.name,
+        value: cloudService.code,
+      }))
+    }
+    return []
+  }, [providerSettings])
+
+  const regionOptions = useMemo(() => {
+    setValue('region', '')
+
+    if (watchCloudService && Object.keys(watchCloudService).includes('value')) {
+      const cloudService = providerHandler.findCloudService(
+        watchCloudService.value
+      )
+
+      if (cloudService) {
+        return cloudService.regions.map((region) => ({
+          label: region.human_readable,
+          value: region.value,
+        }))
+      }
+    }
+    return []
+  }, [watchCloudService])
+
+  const instanceOptions = useMemo(() => {
+    setValue('instance', '')
+
+    if (
+      watchCloudService &&
+      watchRegion &&
+      Object.keys(watchCloudService).includes('value') &&
+      Object.keys(watchRegion).includes('value')
+    ) {
+      const region = providerHandler.findRegionByCloudServiceCode(
+        watchCloudService.value,
+        watchRegion.value
+      )
+
+      if (region) {
+        return region.available_instances.map((availableInstance) => ({
+          label: availableInstance.name,
+          value: availableInstance.name,
+        }))
+      }
+    }
+    return []
+  }, [watchCloudService, watchRegion])
+
+  useEffect(() => {
+    if (providerSettings && providerSettings.cloud_services.length > 0) {
+      const availableCloudService = providerSettings.cloud_services[0]
+      setValue('cloud_service', {
+        label: availableCloudService.name,
+        value: availableCloudService.code,
+      })
+    }
+  }, [providerSettings])
+
+  return (
+    <>
+      <Label
+        value="Hostname"
+        help
+        helpValue={`
+          The hostname must not contain spaces, underscores, accented characters or uppercase letters.
+        `}
+      />
+      <Input
+        type="text"
+        name="hostname"
+        error={errors?.hostname}
+        inputref={register({ required: true })}
+      />
+
+      <Label
+        value="Validate web access to server"
+        help
+        helpValue={`
+          Publish a simple landing page in the root domain of your web server
+          to access via IP server.
+        `}
+      />
+      <Controller
+        as={<Select />}
+        key="validate_web_public_access"
+        name="validate_web_public_access"
+        options={[
+          { label: 'Yes', value: true },
+          { label: 'No', value: false },
+        ]}
+        defaultValue={{
+          label: 'Yes',
+          value: true,
+        }}
+        error={errors?.validate_access_to_server}
+        rules={{ required: true }}
+        control={control}
+        blurInputOnSelect
+      />
+
+      <Label value="Cloud service" />
+      <Controller
+        as={<Select readOnly />}
+        key="cloud_service"
+        name="cloud_service"
+        options={cloudServiceOptions}
+        defaultValue={null}
+        error={errors?.cloud_service}
+        rules={{ required: true }}
+        control={control}
+        blurInputOnSelect
+      />
+
+      <Label value="Region" />
+      <Controller
+        as={<Select />}
+        key="region"
+        name="region"
+        options={regionOptions}
+        defaultValue={null}
+        error={errors?.region}
+        rules={{ required: true }}
+        control={control}
+        blurInputOnSelect
+      />
+
+      <Label value="OS" />
+      <Controller
+        as={<Select />}
+        key="os"
+        name="os"
+        options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
+        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
+        error={errors?.os}
+        rules={{ required: true }}
+        control={control}
+        isDisabled
+        blurInputOnSelect
+      />
+
+      <Label value="Instance" />
+      <Controller
+        as={<Select />}
+        key="instance"
+        name="instance"
+        options={instanceOptions}
+        defaultValue={null}
+        error={errors?.instance}
+        rules={{ required: true }}
+        control={control}
+        blurInputOnSelect
+      />
+    </>
+  )
+}
+
+export default ProviderForm

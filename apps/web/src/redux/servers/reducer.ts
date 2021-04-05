@@ -27,6 +27,7 @@ export const initialState: InitialStateServers = {
     success: null,
   },
   openedServer: {
+    actionId: undefined,
     connect_command: null,
     data: null,
     loading: false,
@@ -127,8 +128,8 @@ export default (
         ...state,
         openedServer: {
           ...state.openedServer,
-          loading: false,
           error: action.payload,
+          loading: false,
         },
       }
 
