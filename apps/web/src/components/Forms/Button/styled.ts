@@ -1,20 +1,20 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from '../../../helpers/theme'
 
 interface CustomButton {
-  backgroundColor?: string;
-  color?: string;
-  borderColor?: string;
+  backgroundColor?: string
+  color?: string
+  borderColor?: string
 }
 
 interface StyledProps {
-  noMargin?: boolean;
-  typeSize?: string;
-  buttonType?: string;
-  custom?: CustomButton;
-  icon?: boolean;
-  alingEnd?: boolean;
+  noMargin?: boolean
+  typeSize?: string
+  buttonType?: string
+  custom?: CustomButton
+  icon?: boolean
+  alignEnd?: boolean
 }
 
 const backgroundColor = (buttonType?: string, custom?: CustomButton) => {
@@ -81,52 +81,56 @@ const getTypeSize = (typeSize?: string) => {
 }
 
 export const WrapperButtons = styled.div<StyledProps>`
-  display: flex;
-  justify-content: ${(props) => props.alingEnd && 'flex-end'};
-  align-items: center;
+  ${({ alignEnd }) => css`
+    display: flex;
+    justify-content: ${alignEnd && 'flex-end'};
+    align-items: center;
 
-  width: 100%;
-  height: 126px;
+    width: 100%;
+    height: 126px;
+  `}
 `
 
 export const BaseButton = styled.button<StyledProps>`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  border: 1px;
-  border-radius: 25px;
-  font-family: ${getFont('robotoDefault')};
-  text-transform: uppercase;
-  padding: 5px 15px;
-  font-size: 13px;
+  ${({ typeSize, buttonType, custom }) => css`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px;
+    border-radius: 25px;
+    font-family: ${getFont('robotoDefault')};
+    text-transform: uppercase;
+    padding: 5px 15px;
+    font-size: 13px;
 
-  border-width: ${(props) => getBorderWidth(props.typeSize)};
-  border-style: ${(props) => getBorderStyle(props.buttonType)};
-  border-color: ${(props) => getBorderColor(props.buttonType, props.custom)};
-  color: ${(props) => getTextColor(props.buttonType, props.custom)};
-  background-color: ${(props) => backgroundColor(props.buttonType, props.custom)};
-  height: ${(props) => getTypeSize(props.typeSize)};
-  line-height: 1;
-  transition: filter 0.3s;
+    border-width: ${getBorderWidth(typeSize)};
+    border-style: ${getBorderStyle(buttonType)};
+    border-color: ${getBorderColor(buttonType, custom)};
+    color: ${getTextColor(buttonType, custom)};
+    background-color: ${backgroundColor(buttonType, custom)};
+    height: ${getTypeSize(typeSize)};
+    line-height: 1;
+    transition: filter 0.3s;
 
-  &:hover:enabled, &:focus {
-    filter: brightness(75%);
-  }
+    &:hover:enabled {
+      filter: brightness(75%);
+    }
 
-  &:disabled {
-    opacity: 0.5;
-    cursor: initial;
-    cursor: not-allowed;
-  }
+    &:disabled {
+      opacity: 0.5;
+      cursor: initial;
+      cursor: not-allowed;
+    }
 
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none; /* IE 10 and IE 11 */
-  user-select: none; /* Standard syntax */
+    user-select: none;
+  `}
 `
 
 export const SmallWrapper = styled.div<StyledProps>`
-  width: 13px;
-  height: 13px;
-  margin-right: ${(props) => props.icon ? '9px' : '10px'};
+  ${({ icon }) => css`
+    width: 13px;
+    height: 13px;
+    margin-right: ${icon ? '9px' : '10px'};
+  `}
 `

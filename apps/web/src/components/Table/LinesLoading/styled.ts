@@ -21,7 +21,7 @@ const skelleton = css`
 `
 
 interface LoadingWrapperProps {
-  alingEnd?: boolean;
+  alignEnd?: boolean
 }
 
 export const ButtonWrapper = styled.div`
@@ -60,6 +60,6 @@ export const LoadingIcon = styled.div`
 
 export const LoadingWrapper = styled.div<LoadingWrapperProps>`
   display: flex;
-  justify-content: ${(props) => props.alingEnd && 'flex-end'};
+  justify-content: ${(props) => props.alignEnd && 'flex-end'};
   align-items: center;
 `

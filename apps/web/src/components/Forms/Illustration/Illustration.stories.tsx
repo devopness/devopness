@@ -10,7 +10,6 @@ import Illustration from '.'
 
 import logoPNG from 'assets/images/logo.png'
 import repoConnect from 'assets/images/repo-connect.png'
-import logoDevopnessAlfa from 'assets/images/logo_devopness_alfa.png'
 
 import tetrisLoader from 'assets/images/tetris-loader.gif'
 
@@ -21,9 +20,10 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 const LOADER_GIF = getImageAssetURLFor('loader.gif')
 const LAUNCH_GIF = getImageAssetURLFor('launch.gif')
 const UBUNTU_SVG = getImageAssetURLFor('ubuntu_dvpn.svg')
+const LOGO_DEVOPNESS_ALFA = getImageAssetURLFor('logo_devopness_alfa.png')
 
 type StyledProps = {
-  imagePath: string;
+  imagePath: string
 }
 
 const WrapperContainer = styled.div`
@@ -41,10 +41,10 @@ const Img = styled.img`
 `
 
 const ImageSVG = styled.div<StyledProps>`
-  background :${props => `url(${props.imagePath})`};
-  background-position:center;
-  background-size:contain;
-  background-repeat:no-repeat;
+  background: ${(props) => `url(${props.imagePath})`};
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   height: 84px;
   width: 84px;
 `
@@ -53,7 +53,7 @@ export const Default = () => {
   const optionsImages = {
     image1: logoPNG,
     image2: repoConnect,
-    image3: logoDevopnessAlfa
+    image3: LOGO_DEVOPNESS_ALFA,
   }
 
   const imageSelected = radios('Images:', optionsImages, optionsImages.image1)
@@ -73,7 +73,7 @@ export const Gifs = () => {
   const optionsImages = {
     image1: LOADER_GIF,
     image2: LAUNCH_GIF,
-    image3: tetrisLoader
+    image3: tetrisLoader,
   }
 
   const imageSelected = radios('Images:', optionsImages, optionsImages.image1)
@@ -93,7 +93,7 @@ export const SVG = () => {
   const optionsImages = {
     image1: UBUNTU_SVG,
     image2: imagePlaceholderSVG,
-    image3: wolfSVG
+    image3: wolfSVG,
   }
 
   const imageSelected = radios('Images:', optionsImages, optionsImages.image1)

@@ -1,9 +1,9 @@
-import { create } from '@storybook/theming/create';
+import { create } from '@storybook/theming/create'
 
-import logo from '../src/assets/images/logo_devopness_alfa.png'
+import { getImageAssetURLFor } from '../src/helpers/assets'
 
 export default create({
   brandTitle: 'My custom storybook',
   brandUrl: 'https://www.devopness.com/',
-  brandImage: logo,
-});
+  brandImage: getImageAssetURLFor('logo_devopness_alfa.png'),
+})

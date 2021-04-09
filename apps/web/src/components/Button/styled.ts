@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from '../../helpers/theme'
 
@@ -68,64 +68,64 @@ const getTypeSize = (typeSize?: string) => {
 }
 
 export const BaseButton = styled.button<ButtonProps>`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  ${(props) => props.revertOrientation && 'flex-direction: row-reverse;'}
-  height: ${(props) => getTypeSize(props.typeSize)};
-  line-height: 1;
-  font-family: ${getFont('robotoDefault')};
-  font-size: 13px;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 5px 15px;
-  margin: ${(props) => props.noMargin ? '0' : '0 15px'};
-  border: 1px;
-  border-radius: 25px;
-  border-width: ${(props) => getBorderWidth(props.typeSize)};
-  border-style: ${(props) => getBorderStyle(props.buttonType)};
-  border-color: ${(props) => props.borderColor || getBorderColor(props.buttonType)};
-  color: ${(props) => props.color || getTextColor(props.buttonType)};
-  background-color: ${(props) => props.backgroundColor || backgroundColor(props.buttonType)};
-  transition: filter 0.3s;
+  ${({
+    typeSize,
+    noMargin,
+    buttonType,
+    revertOrientation,
+    color,
+    borderColor,
+    backgroundColor: bgColor,
+  }) => css`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    ${revertOrientation && 'flex-direction: row-reverse;'}
+    height: ${getTypeSize(typeSize)};
+    line-height: 1;
+    font-family: ${getFont('robotoDefault')};
+    font-size: 13px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 5px 15px;
+    margin: ${noMargin ? '0' : '0 15px'};
+    border: 1px;
+    border-radius: 25px;
+    border-width: ${getBorderWidth(typeSize)};
+    border-style: ${getBorderStyle(buttonType)};
+    border-color: ${borderColor || getBorderColor(buttonType)};
+    color: ${color || getTextColor(buttonType)};
+    background-color: ${bgColor || backgroundColor(buttonType)};
+    transition: filter 0.3s;
 
-  &:hover:enabled, &:focus {
-    filter: brightness(75%);
-  }
+    &:hover:enabled {
+      filter: brightness(75%);
+    }
 
-  &:disabled {
-    opacity: 0.5;
-    cursor: initial;
-    cursor: not-allowed;
-  }
-
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none; /* IE 10 and IE 11 */
-  user-select: none; /* Standard syntax */
+    &:disabled {
+      opacity: 0.5;
+      cursor: initial;
+      cursor: not-allowed;
+    }
+    
+    user-select: none;
+  `}
 `
 
 export const ContentLoading = styled.div<ButtonProps>`
-  width: 13px;
-  height: 13px;
+  ${({ revertOrientation }) => css`
+    width: 13px;
+    height: 13px;
 
-  ${(props) => {
-    if (props.revertOrientation) {
-      return 'margin-left: 10px'
-    } else {
-      return 'margin-right: 10px'
-    }
-  }};
+    ${revertOrientation ? 'margin-left: 10px' : 'margin-right: 10px'}
+  `}
 `
 
 export const ContentIcon = styled.div<ButtonProps>`
-  width: 13px;
-  height: 13px;
+  ${({ revertOrientation }) => css`
+    width: 13px;
+    height: 13px;
 
-  ${(props) => {
-    if (props.revertOrientation) {
-      return 'margin-left: 9px'
-    } else {
-      return 'margin-right: 9px'
-    }
-  }};
+    ${revertOrientation ? 'margin-left: 9px' : 'margin-right: 9px'}
+  `}
 `
