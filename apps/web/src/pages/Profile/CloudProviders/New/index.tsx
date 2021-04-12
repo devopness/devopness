@@ -27,7 +27,7 @@ interface CloudProviderForm {
   secret: string
 }
 
-const NewCLoudProvider = () => {
+const NewCloudProvider = () => {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
   const {
     addCredential,
@@ -43,7 +43,7 @@ const NewCLoudProvider = () => {
     openedCredential.error,
     useFormMethods.setError,
     fieldList,
-    resetOpenedCredentialError,
+    resetOpenedCredentialError
   )
 
   const steppersData = [
@@ -99,4 +99,4 @@ const NewCLoudProvider = () => {
   )
 }
 
-export default NewCLoudProvider
+export default NewCloudProvider
