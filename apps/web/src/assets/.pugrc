@@ -1,7 +1,0 @@
-{
-  locals: {
-    title: "Devopness",
-    themeColor: "#786efd",
-    favicon: "../assets/images/logo.png",
-  }
-}
