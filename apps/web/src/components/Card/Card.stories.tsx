@@ -1,4 +1,4 @@
-import React, { useState, Fragment } from 'react'
+import React, { useState } from 'react'
 import { storiesOf } from '@storybook/react'
 import {
   number,
@@ -13,7 +13,7 @@ import { action } from '@storybook/addon-actions'
 
 import Container from '../Forms/Container'
 import Card from './'
-import Loading from './Loading'
+import CardLoading from './Loading'
 
 const Default = () => {
   const options: Record<string, string> = {
@@ -49,31 +49,36 @@ const Default = () => {
   const showLoadingSkeleton = boolean('Show loading skeleton', false)
 
   return (
-    <Fragment>
-      <Container>
-        {showLoadingSkeleton ? (
-          <Loading />
-        ) : (
-          <Card
-            title={titleText}
-            subtitle={subtitleText}
-            indicator={indicator}
-            headerBackgroundColor={headerBackgroundColor}
-            avatarWrapperBackgroundColor={avatarWrapperBackgroundColor}
-            icon={options[icon]}
-            onClickView={action('View Clicked')}
-            onClickAction={action('Add Clicked')}
-            showIndicator={showIndicator}
-            showActionButton={showActionButton}
-            showViewButton={showViewButton}
-            actionButton={select('Action Button', ['add', 'edit'], 'add')}
-          />
-        )}
-      </Container>
-    </Fragment>
+    <Container>
+      {showLoadingSkeleton ? (
+        <CardLoading />
+      ) : (
+        <Card
+          title={titleText}
+          subtitle={subtitleText}
+          indicator={indicator}
+          headerBackgroundColor={headerBackgroundColor}
+          avatarWrapperBackgroundColor={avatarWrapperBackgroundColor}
+          icon={options[icon]}
+          onClickView={action('View Clicked')}
+          onClickAction={action('Add Clicked')}
+          showIndicator={showIndicator}
+          showActionButton={showActionButton}
+          showViewButton={showViewButton}
+          actionButton={select('Action Button', ['add', 'edit'], 'add')}
+        />
+      )}
+    </Container>
   )
 }
 
-storiesOf('Components/Card/Default', module)
+const Loading = () => (
+  <Container>
+    <CardLoading />
+  </Container>
+)
+
+storiesOf('Components/Card', module)
   .addDecorator(withKnobs)
   .add('Default', () => <Default />)
+  .add('Loading', () => <Loading />)

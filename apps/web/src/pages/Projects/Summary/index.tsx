@@ -3,6 +3,7 @@ import { navigate } from '@reach/router'
 
 import Section from '../../../app/components/core/Section/index.js'
 import Card from '../../../components/Card'
+import CardLoading from '../../../components/Card/Loading'
 
 import { useProjects } from '../../../app/redux/projects/index.js'
 import { useServers } from '../../../redux/servers'
@@ -12,10 +13,14 @@ import { getMiniCardBackground } from '../../../helpers/theme'
 import { ComponentContainer, GridContainer } from './styled'
 
 interface ProjectInterface {
-  name: string;
-  id: number;
-  logo_url: string;
-  updated_at: string;
+  name: string
+  id: number
+  logo_url: string
+  updated_at: string
+}
+
+interface ListCardsProps {
+  projects: ProjectInterface[]
 }
 
 const handleOpenProject = (projectId: number) => () => {
@@ -23,6 +28,26 @@ const handleOpenProject = (projectId: number) => () => {
 }
 const handleEditProject = (projectId: number) => () => {
   navigate(`/projects/${projectId}/edit/`)
+}
+
+const ListCards = ({ projects }: ListCardsProps) => {
+  return (
+    <React.Fragment>
+      {projects.map((project: ProjectInterface, key: number) => (
+        <Card
+          key={project.id}
+          title={project.name}
+          avatarWrapperBackgroundColor={getMiniCardBackground(key)}
+          onClickView={handleOpenProject(project.id)}
+          onClickAction={handleEditProject(project.id)}
+          actionButton="edit"
+          hideSubtitle
+          showViewButton
+          showActionButton
+        />
+      ))}
+    </React.Fragment>
+  )
 }
 
 const SummaryProjectsPage = () => {
@@ -41,21 +66,11 @@ const SummaryProjectsPage = () => {
     <Section>
       <ComponentContainer>
         <GridContainer>
-          {
-            (projects?.data || []).map((project: ProjectInterface, key: number) => (
-              <Card
-                key={project.id}
-                title={project.name}
-                avatarWrapperBackgroundColor={getMiniCardBackground(key)}
-                onClickView={handleOpenProject(project.id)}
-                onClickAction={handleEditProject(project.id)}
-                actionButton='edit'
-                hideSubtitle
-                showViewButton
-                showActionButton
-              />
-            ))
-          }
+          {projects.loading || !projects.data ? (
+            [Array.from(Array(3)).map(() => <CardLoading />)]
+          ) : (
+            <ListCards projects={projects.data || []} />
+          )}
         </GridContainer>
       </ComponentContainer>
     </Section>

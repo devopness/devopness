@@ -4,21 +4,19 @@ import { navigate } from '@reach/router'
 import { useEnvironments } from 'src/redux/environments'
 
 import Card from 'src/components/Card'
+import CardLoading from 'src/components/Card/Loading'
+
 import { getColor } from 'src/helpers/theme'
-import {
-  ComponentContainer,
-  GridContainer,
-  Section,
-} from './styled'
+import { ComponentContainer, GridContainer, Section } from './styled'
 
 interface ModuleCountProps {
-  servers: number;
-  applications: number;
-  services: number;
-  cron_jobs: number;
-  daemons: number;
-  network_rules: number;
-  ssh_keys: number;
+  servers: number
+  applications: number
+  services: number
+  cron_jobs: number
+  daemons: number
+  network_rules: number
+  ssh_keys: number
 }
 
 const handleNavigateTo = (modulePath: string) => () => {
@@ -26,8 +24,21 @@ const handleNavigateTo = (modulePath: string) => () => {
 }
 
 interface ModulesProps {
-  projectId: string;
-  environmentId: string;
+  projectId: string
+  environmentId: string
+}
+
+interface ListCardsProps {
+  environmentModules: {
+    type: string
+    icon: string
+    color: any
+    backgroundColor: any
+    label: string
+    pathRight: string
+    pathLeft: string
+    indicator: number
+  }[]
 }
 
 const handleCountModuleList = (list?: unknown[]) => {
@@ -44,22 +55,48 @@ const defaultModuleData: ModuleCountProps = {
   cron_jobs: 0,
   daemons: 0,
   network_rules: 0,
-  ssh_keys: 0
+  ssh_keys: 0,
+}
+
+const ListCards = ({ environmentModules }: ListCardsProps) => {
+  return (
+    <React.Fragment>
+      {environmentModules.map((environmentModule) => (
+        <Card
+          key={environmentModule.label}
+          title={environmentModule.label}
+          headerBackgroundColor={environmentModule.backgroundColor}
+          avatarWrapperBackgroundColor={environmentModule.color}
+          showIndicator
+          showViewButton
+          showActionButton
+          indicator={environmentModule.indicator}
+          onClickView={handleNavigateTo(environmentModule.pathRight)}
+          onClickAction={handleNavigateTo(environmentModule.pathLeft)}
+          icon={environmentModule.icon}
+          actionButton="add"
+          hideSubtitle
+        />
+      ))}
+    </React.Fragment>
+  )
 }
 
 const Modules = ({ projectId, environmentId }: ModulesProps) => {
-  const [moduleData, setModuleData] = useState<ModuleCountProps>(defaultModuleData)
+  const [moduleData, setModuleData] = useState<ModuleCountProps>(
+    defaultModuleData
+  )
   const { openedEnvironment } = useEnvironments()
 
   const navigationBase = {
-    projectEnvironment: '/'
+    projectEnvironment: '/',
   }
 
   if (projectId && environmentId) {
     navigationBase.projectEnvironment = `/projects/${projectId}/environments/${environmentId}/`
   }
 
-  const schema = [
+  const environmentModules = [
     {
       type: 'machines',
       icon: 'server',
@@ -68,7 +105,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'Server',
       pathRight: `${navigationBase.projectEnvironment}servers/`,
       pathLeft: `${navigationBase.projectEnvironment}servers/add/`,
-      indicator: moduleData.servers
+      indicator: moduleData.servers,
     },
     {
       type: 'Apps',
@@ -78,7 +115,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'Applications',
       pathRight: `${navigationBase.projectEnvironment}applications/`,
       pathLeft: `${navigationBase.projectEnvironment}applications/add/`,
-      indicator: moduleData.applications
+      indicator: moduleData.applications,
     },
     {
       type: 'Services',
@@ -88,7 +125,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'Services',
       pathRight: `${navigationBase.projectEnvironment}services/`,
       pathLeft: `${navigationBase.projectEnvironment}services/add/`,
-      indicator: moduleData.services
+      indicator: moduleData.services,
     },
     {
       type: 'Keys',
@@ -98,7 +135,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'SSH Keys',
       pathRight: `${navigationBase.projectEnvironment}ssh-keys/`,
       pathLeft: `${navigationBase.projectEnvironment}ssh-keys/add/`,
-      indicator: moduleData.ssh_keys
+      indicator: moduleData.ssh_keys,
     },
     {
       type: 'Jobs',
@@ -108,7 +145,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'Cron Jobs',
       pathRight: `${navigationBase.projectEnvironment}cronjobs/`,
       pathLeft: `${navigationBase.projectEnvironment}cronjobs/add/`,
-      indicator: moduleData.cron_jobs
+      indicator: moduleData.cron_jobs,
     },
     {
       type: 'Daemons',
@@ -118,7 +155,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'Daemons',
       pathRight: `${navigationBase.projectEnvironment}daemons/`,
       pathLeft: `${navigationBase.projectEnvironment}daemons/add/`,
-      indicator: moduleData.daemons
+      indicator: moduleData.daemons,
     },
     {
       type: 'Rules',
@@ -128,7 +165,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       label: 'Network Rules',
       pathRight: `${navigationBase.projectEnvironment}network/`,
       pathLeft: `${navigationBase.projectEnvironment}network/add/`,
-      indicator: moduleData.network_rules
+      indicator: moduleData.network_rules,
     },
   ]
 
@@ -155,25 +192,11 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     <ComponentContainer>
       <Section>
         <GridContainer>
-          {
-            schema.map((cardData) => (
-              <Card
-                key={cardData.label}
-                title={cardData.label}
-                headerBackgroundColor={cardData.backgroundColor}
-                avatarWrapperBackgroundColor={cardData.color}
-                showIndicator
-                showViewButton
-                showActionButton
-                indicator={cardData.indicator}
-                onClickView={handleNavigateTo(cardData.pathRight)}
-                onClickAction={handleNavigateTo(cardData.pathLeft)}
-                icon={cardData.icon}
-                actionButton='add'
-                hideSubtitle
-              />
-            ))
-          }
+          {openedEnvironment.loading || !openedEnvironment.data ? (
+            [Array.from(Array(7)).map(() => <CardLoading />)]
+          ) : (
+            <ListCards environmentModules={environmentModules} />
+          )}
         </GridContainer>
       </Section>
     </ComponentContainer>

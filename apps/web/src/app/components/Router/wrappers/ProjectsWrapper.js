@@ -1,18 +1,23 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { navigate } from '@reach/router'
 
-import Loader from 'app/components/core/Loader'
-
 import { useProjects } from 'app/redux/projects'
+import useLocation from 'src/hooks/useLocation'
 
 const ProjectsWrapper = ({ children }) => {
   const { projects, resetProjects, fetchProjects } = useProjects()
+  const hookLocation = useLocation()
 
-  useEffect(function loadProjects () {
-    resetProjects()
-    fetchProjects()
-  }, [])
+  useEffect(
+    function loadProjects() {
+      fetchProjects()
+      return function clearProjects() {
+        resetProjects()
+      }
+    },
+    [hookLocation]
+  )
 
   useEffect(() => {
     if (!projects.loading && projects.data) {
@@ -21,10 +26,6 @@ const ProjectsWrapper = ({ children }) => {
       }
     }
   }, [projects.loading, projects.data])
-
-  if (projects.loading) {
-    return <Loader />
-  }
 
   return children
 }
