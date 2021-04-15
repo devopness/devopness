@@ -128,7 +128,7 @@ const Router = () => {
         {/* [!] The projects/add is outside the /projects route wrapper because
         ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
         being redirected back to /projects */}
-        <PrivateRouteWrapper as={ProjectsWrapper} path="projects/add">
+        <PrivateRouteWrapper as={BaseWrapper} path="projects/add">
           <Projects.New path="/" />
         </PrivateRouteWrapper>
 
