@@ -13,26 +13,30 @@ const EnvironmentApplicationsWrapper = ({
   environmentId,
 }: PropsWithChildren<EnvironmentApplicationsWrapperProps>) => {
   const {
-    applications,
     fetchListEnvironmentApplications,
     resetApplicationsData,
   } = useApplications()
   const hookLocation: NavigateHistoryProps = useLocation()
 
-  useEffect(function loadApplication() {
-    if (!environmentId) {
-      navigate('/404')
-    } else if (applications.data === null) {
-      const pathApplicationsContext = `/environments/${environmentId}/applications`
-      const isApplicationsContext = hookLocation.location.href.includes(pathApplicationsContext)
-      if (isApplicationsContext) {
-        fetchListEnvironmentApplications(Number(environmentId))
+  useEffect(
+    function loadApplication() {
+      if (!environmentId || isNaN(Number(environmentId))) {
+        navigate('/404')
+      } else {
+        const pathApplicationsContext = `/environments/${environmentId}/applications`
+        const isApplicationsContext = hookLocation.location.href.includes(
+          pathApplicationsContext
+        )
+        if (isApplicationsContext) {
+          fetchListEnvironmentApplications(Number(environmentId))
+        }
       }
-    }
-    return function cleanupApplication() {
-      resetApplicationsData()
-    }
-  }, [hookLocation, environmentId])
+      return function cleanupApplication() {
+        resetApplicationsData()
+      }
+    },
+    [hookLocation, environmentId]
+  )
 
   return children
 }

@@ -1,10 +1,4 @@
-import React, {
-  useEffect,
-  useState,
-  useCallback,
-  memo,
-  Fragment
-} from 'react'
+import React, { useEffect, useState, useCallback, memo, Fragment } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
@@ -17,7 +11,10 @@ import { Text } from 'src/components/Forms'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
 import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
+
 import { getImageAssetURLFor } from 'src/helpers/assets'
+
+import { useApplications } from 'src/app/redux/applications'
 
 import {
   ContentInformation,
@@ -43,30 +40,26 @@ interface Application extends SdkModels.Application {
   }
 }
 
-interface DeployStepProps {
-  openedApplication: Application;
-}
-
 interface ConfirmInformations {
-  applicationWeb: boolean;
-  applicationName: string;
-  applicationDomainName?: string;
-  environmentName: string;
-  branch: string;
-  commit: string;
-  commitHash: string;
-  commitUrl: string;
-  commitedAt: string;
-  responsibleByCommit: string;
+  applicationWeb: boolean
+  applicationName: string
+  applicationDomainName?: string
+  environmentName: string
+  branch: string
+  commit: string
+  commitHash: string
+  commitUrl: string
+  commitedAt: string
+  responsibleByCommit: string
 }
 
 interface ServerTableDataProps {
-  id: number;
+  id: number
   name: {
-    value: string;
-    icon: string;
-  },
-  actions?: any;
+    value: string
+    icon: string
+  }
+  actions?: any
 }
 
 const formatCommitDate = (committedAt: string) => {
@@ -74,14 +67,13 @@ const formatCommitDate = (committedAt: string) => {
     return '-'
   }
 
-  return moment
-    .utc(committedAt)
-    .local()
-    .format('MMMM, DD, YYYY, HH:mm:ss')
+  return moment.utc(committedAt).local().format('MMMM, DD, YYYY, HH:mm:ss')
 }
 
-const DeployStep = ({ openedApplication }: DeployStepProps) => {
-  const [confirmInformation, setConfirmInformations] = useState<ConfirmInformations>({
+const DeployStep = () => {
+  const [confirmInformation, setConfirmInformations] = useState<
+    ConfirmInformations
+  >({
     applicationWeb: false,
     applicationDomainName: '',
     applicationName: '-',
@@ -91,66 +83,84 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
     commitHash: '-',
     commitUrl: '-',
     commitedAt: '-',
-    responsibleByCommit: '-'
+    responsibleByCommit: '-',
   })
   const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
   const [allChecked, setAllChecked] = useState<boolean>(false)
   const [loadingTable, setLoadingTable] = useState<boolean>(false)
-  const [applicationLinkedServers, setApplicationLinkedServers] = useState<number[]>([])
+  const [applicationLinkedServers, setApplicationLinkedServers] = useState<
+    number[]
+  >([])
 
   const { watch } = useFormContext()
+  const { openedApplication } = useApplications()
 
   const watchBranchField = watch('branch')
 
-  const handleTableRows = useCallback((servers: SdkModels.Server[]): void => {
-    const applicationLinkedServers: number[] = servers.map((server: SdkModels.Server) => (server.id))
-    const serversTableData = servers.map((server: SdkModels.Server) => ({
-      id: server.id,
-      name: {
-        value: server.hostname,
-        icon: 'server'
+  const handleTableRows = useCallback(
+    (servers: SdkModels.Server[]): void => {
+      const applicationLinkedServers: number[] = servers.map(
+        (server: SdkModels.Server) => server.id
+      )
+      const serversTableData = servers.map((server: SdkModels.Server) => ({
+        id: server.id,
+        name: {
+          value: server.hostname,
+          icon: 'server',
+        },
+      }))
+
+      setAllChecked(true)
+      setTableData(serversTableData)
+      setApplicationLinkedServers(applicationLinkedServers)
+      setLoadingTable(false)
+    },
+    [setAllChecked, setTableData, setApplicationLinkedServers, setLoadingTable]
+  )
+
+  const handleMountInformations = useCallback(
+    (application: Application) => {
+      if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
+        const repositoryBranch = watchBranchField.value
+
+        const applicationWeb =
+          application.type === SdkModels.ApplicationType.Web
+        const applicationName = application.name
+        const applicationDomainName = application.domain_name
+        const environmentName = application.environments[0].name
+        const responsibleByCommit = repositoryBranch.commit.author_name
+        const commitedAt = formatCommitDate(
+          repositoryBranch.commit.committed_at
+        )
+
+        setConfirmInformations({
+          applicationWeb,
+          applicationName,
+          applicationDomainName,
+          environmentName,
+          commitedAt,
+          responsibleByCommit,
+          branch: repositoryBranch.name,
+          commit: repositoryBranch.commit.message,
+          commitHash: repositoryBranch.commit.hash.slice(0, 8),
+          commitUrl: repositoryBranch.commit.url,
+        })
       }
-    }))
-
-    setAllChecked(true)
-    setTableData(serversTableData)
-    setApplicationLinkedServers(applicationLinkedServers)
-    setLoadingTable(false)
-  }, [])
-
-  const handleMountInformations = useCallback(() => {
-    if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
-      const repositoryBranch = watchBranchField.value
-
-      const applicationWeb = (openedApplication.type === SdkModels.ApplicationType.Web)
-      const applicationName = openedApplication.name
-      const applicationDomainName = openedApplication.domain_name
-      const environmentName = openedApplication.environments[0].name
-      const responsibleByCommit = repositoryBranch.commit.author_name
-      const commitedAt = formatCommitDate(repositoryBranch.commit.committed_at)
-
-      setConfirmInformations({
-        applicationWeb,
-        applicationName,
-        applicationDomainName,
-        environmentName,
-        commitedAt,
-        responsibleByCommit,
-        branch: repositoryBranch.name,
-        commit: repositoryBranch.commit.message,
-        commitHash: repositoryBranch.commit.hash.slice(0, 8),
-        commitUrl: repositoryBranch.commit.url,
-      })
-    }
-  }, [watchBranchField])
+    },
+    [openedApplication.data, watchBranchField]
+  )
 
   let liveApplicationCommitHash: string | undefined
   let requestedCommitHash: string | undefined
 
-  if (openedApplication.last_deployments) {
-    let liveApplication = openedApplication.last_deployments.live
+  if (openedApplication.data.last_deployments) {
+    let liveApplication = openedApplication.data.last_deployments.live
 
-    if (liveApplication && liveApplication.commit && liveApplication.commit.hash) {
+    if (
+      liveApplication &&
+      liveApplication.commit &&
+      liveApplication.commit.hash
+    ) {
       liveApplicationCommitHash = liveApplication.commit.hash
 
       if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
@@ -159,7 +169,10 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
     }
   }
 
-  const isCommitHashesEquals = (liveCommitHash: string | undefined, requestedCommitHash: string | undefined) => {
+  const isCommitHashesEquals = (
+    liveCommitHash: string | undefined,
+    requestedCommitHash: string | undefined
+  ) => {
     if (liveCommitHash && requestedCommitHash) {
       return liveCommitHash === requestedCommitHash
     }
@@ -176,17 +189,17 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
           icon={data.row.original.name.icon}
           value={data.row.original.name.value}
         />
-      )
+      ),
     },
     {
       accessor: 'actions',
       Header: () => (
         <Grid key={'gridHeader'} header>
           <MaterialCheckbox
-            id='header-checkbox'
-            key='header-checkbox'
+            id="header-checkbox"
+            key="header-checkbox"
             isChecked={allChecked}
-            size='medium'
+            size="medium"
             error={null}
             onClick
             disabled
@@ -201,34 +214,36 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
             <MaterialCheckbox
               id={`row-checkbox${server.id}`}
               key={`row-checkbox${server.id}`}
-              isChecked={allChecked || applicationLinkedServers?.includes(server.id)}
-              size='medium'
+              isChecked={
+                allChecked || applicationLinkedServers?.includes(server.id)
+              }
+              size="medium"
               error={null}
               onClick
               disabled
             />
           </Grid>
         )
-      }
+      },
     },
   ]
 
   useEffect(() => {
-    if (openedApplication?.servers) {
-      handleTableRows(openedApplication.servers)
+    if (openedApplication.data && openedApplication.data?.servers) {
+      handleTableRows(openedApplication.data.servers)
     }
-  }, [openedApplication])
+  }, [openedApplication.data])
 
   useEffect(() => {
-    if (watchBranchField && openedApplication) {
-      handleMountInformations()
+    if (openedApplication.data && watchBranchField) {
+      handleMountInformations(openedApplication.data)
     }
-  }, [watchBranchField])
+  }, [openedApplication.data, watchBranchField])
 
   return (
     <Fragment>
       <Text
-        title='Ready to deploy?'
+        title="Ready to deploy?"
         subTitle={`
           Confirm the branch, commit and servers you want to deploy your Application.
           You can always click in the hyperlink of the commit for more information.
@@ -241,26 +256,34 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
               {iconLoader('devices', 12)}
             </ContentIcon>
             <ContentValue>
-              Application
-              {' '}
-              {
-                confirmInformation.applicationWeb
-                  ? <Link href={`http://${confirmInformation.applicationDomainName}`} target='_blank' rel='noreferrer noopener'>
-                    {confirmInformation.applicationName}
-                  </Link>
-                  : confirmInformation.applicationName
-              }
+              Application{' '}
+              {confirmInformation.applicationWeb ? (
+                <Link
+                  href={`http://${confirmInformation.applicationDomainName}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {confirmInformation.applicationName}
+                </Link>
+              ) : (
+                confirmInformation.applicationName
+              )}
             </ContentValue>
           </ApplicationInformation>
           <ApplicationInformation>
             <ContentIcon backgroundColor={getColor('environment')}>
               {iconLoader('cubes', 12)}
             </ContentIcon>
-            <ContentValue>Environment: {confirmInformation.environmentName}</ContentValue>
+            <ContentValue>
+              Environment: {confirmInformation.environmentName}
+            </ContentValue>
           </ApplicationInformation>
         </ContentApplicationInformation>
         <ContentBranchInformation
-          hasWarning={isCommitHashesEquals(liveApplicationCommitHash, requestedCommitHash)}
+          hasWarning={isCommitHashesEquals(
+            liveApplicationCommitHash,
+            requestedCommitHash
+          )}
         >
           <BranchInformation>
             <ContentIcon
@@ -269,7 +292,9 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
             >
               {iconLoader('branch', 13)}
             </ContentIcon>
-            <BranchDescription>Branch: {confirmInformation.branch}</BranchDescription>
+            <BranchDescription>
+              Branch: {confirmInformation.branch}
+            </BranchDescription>
           </BranchInformation>
           <BranchInformation>
             <ContentIcon
@@ -279,14 +304,14 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
               {iconLoader('commit', 13)}
             </ContentIcon>
             <CommitDescription>
-              Commit: <Link
+              Commit:{' '}
+              <Link
                 href={`${confirmInformation.commitUrl}`}
-                target='_blank'
-                rel='noreferrer noopener'
+                target="_blank"
+                rel="noreferrer noopener"
               >
                 ({confirmInformation.commitHash})
-              </Link>
-              {' '}
+              </Link>{' '}
               {confirmInformation.commit}
             </CommitDescription>
           </BranchInformation>
@@ -298,11 +323,15 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
               {iconLoader('user', 16)}
             </ContentIcon>
             <CommitedAtDescription>
-              Commited at: {confirmInformation.commitedAt}{' . '}
+              Commited at: {confirmInformation.commitedAt}
+              {' . '}
               By: {confirmInformation.responsibleByCommit}
             </CommitedAtDescription>
           </BranchInformation>
-          {isCommitHashesEquals(liveApplicationCommitHash, requestedCommitHash) &&
+          {isCommitHashesEquals(
+            liveApplicationCommitHash,
+            requestedCommitHash
+          ) && (
             <BranchInformationAlert>
               <ContentIcon
                 backgroundColor={getColor('transparent')}
@@ -314,7 +343,7 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
                 This commit is already included in your last successful deploy.
               </CommitDescription>
             </BranchInformationAlert>
-          }
+          )}
         </ContentBranchInformation>
       </ContentInformation>
       <Table<ServerTableDataProps>
@@ -323,7 +352,7 @@ const DeployStep = ({ openedApplication }: DeployStepProps) => {
         hoverColor={getColor('background')}
         smallContainer
         loading={loadingTable}
-        emptyTableMessage='Loading servers of the application'
+        emptyTableMessage="Loading servers of the application"
         skeletonImage={EMPTY_SERVERS}
       />
     </Fragment>

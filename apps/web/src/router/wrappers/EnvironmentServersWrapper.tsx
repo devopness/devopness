@@ -5,31 +5,35 @@ import { useServers } from 'src/redux/servers'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface EnvironmentServersWrapperProps {
-  environmentId: string;
+  environmentId: string
 }
 
-const EnvironmentServersWrapper = ({ children, environmentId }: PropsWithChildren<EnvironmentServersWrapperProps>) => {
-  const {
-    servers,
-    fetchListEnvironmentServers,
-    resetServersData
-  } = useServers()
+const EnvironmentServersWrapper = ({
+  children,
+  environmentId,
+}: PropsWithChildren<EnvironmentServersWrapperProps>) => {
+  const { fetchListEnvironmentServers, resetServersData } = useServers()
   const hookLocation: NavigateHistoryProps = useLocation()
 
-  useEffect(function loadEnvironmentNetworkRules() {
-    if (!environmentId || isNaN(Number(environmentId))) {
-      navigate('/404')
-    } else if (servers.data === null) {
-      const pathServersContext = `/environments/${environmentId}/servers`
-      const isServersContext = hookLocation.location.href.includes(pathServersContext)
-      if (isServersContext) {
-        fetchListEnvironmentServers(Number(environmentId))
+  useEffect(
+    function loadEnvironmentNetworkRules() {
+      if (!environmentId || isNaN(Number(environmentId))) {
+        navigate('/404')
+      } else {
+        const pathServersContext = `/environments/${environmentId}/servers`
+        const isServersContext = hookLocation.location.href.includes(
+          pathServersContext
+        )
+        if (isServersContext) {
+          fetchListEnvironmentServers(Number(environmentId))
+        }
       }
-    }
-    return function cleanupEnvironmentNetworkRules() {
-      resetServersData()
-    }
-  }, [hookLocation, environmentId])
+      return function cleanupEnvironmentNetworkRules() {
+        resetServersData()
+      }
+    },
+    [hookLocation, environmentId]
+  )
 
   return children
 }

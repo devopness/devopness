@@ -1,21 +1,21 @@
-import { navigate } from '@reach/router'
 import React, {
+  Suspense,
   Fragment,
   PropsWithChildren,
-  useCallback,
   useEffect,
-  useMemo
+  useMemo,
 } from 'react'
+import { navigate } from '@reach/router'
 
-import { Nav, PageContainer } from '../wrappers/RouterNavigate/styled'
 import Avatar from '../wrappers/RouterNavigate/Avatar'
+import Loader from '../../app/components/core/Loader'
 
 import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
 
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import Submenu from 'src/components/SubMenu'
-import Signature from 'src/components/Signature'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { useActions } from 'src/app/redux/actions'
 import { useProfile } from 'src/app/redux/profile'
@@ -23,9 +23,13 @@ import { useProfile } from 'src/app/redux/profile'
 import useNavigate from 'src/hooks/useNavigate'
 import { Route } from 'src/hooks/useNavigationOptions'
 
-import { GridPrivatePages } from './styled'
+import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
 
-interface PrivatePageProps { }
+interface PrivatePageProps {}
+
+const navigateToProjects = () => {
+  navigate('/projects/')
+}
 
 const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   const { isPolling, startPolling, stopPolling } = useActions()
@@ -40,19 +44,16 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
     if (!isPolling) {
       startPolling()
     }
-
     return () => {
       stopPolling()
     }
   }, [])
 
-  const navigateToProjects = useCallback(() => {
-    navigate('/projects/')
-  }, [])
-
   const deleteDialogUtils: JSX.Element = useMemo(() => {
     if (navigateHook.meta?.deleteDialog) {
-      return <DeleteDialogUtils deleteDialog={navigateHook.meta?.deleteDialog} />
+      return (
+        <DeleteDialogUtils deleteDialog={navigateHook.meta?.deleteDialog} />
+      )
     }
     return <Fragment />
   }, [navigateHook])
@@ -74,13 +75,18 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
           navigateButtons={navigateHook.meta.submenuButtons}
         />
       </Nav>
-      <PageContainer>
-        <Fragment>
+      <Suspense fallback={<Loader />}>
+        <PageContainer>
           {deleteDialogUtils}
           {children}
-        </Fragment>
-      </PageContainer>
-      <Signature />
+        </PageContainer>
+      </Suspense>
+      <Footer>
+        <Img
+          src={getImageAssetURLFor('signature.svg')}
+          alt="Made by Devopness"
+        />
+      </Footer>
     </GridPrivatePages>
   )
 }

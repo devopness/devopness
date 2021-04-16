@@ -13,36 +13,41 @@ import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import BuildingStep, { SelectOption } from './BuildingStep'
 
 interface EditDaemonFormProps {
-  name: string;
-  command: string;
-  working_directory: string;
-  process_count: number;
-  run_as_user: SelectOption;
-  auto_generated?: boolean;
+  name: string
+  command: string
+  working_directory: string
+  process_count: number
+  run_as_user: SelectOption
+  auto_generated?: boolean
   environment: {
-    label: string;
-    value: number;
-    servers: number[];
+    label: string
+    value: number
+    servers: number[]
   }
 }
 
 interface EditDaemonProps {
-  projectId: number;
-  environmentId: number;
-  daemonId: number;
+  projectId: number
+  environmentId: number
+  daemonId: number
 }
 
-const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => {
+const EditDaemon = ({
+  projectId,
+  environmentId,
+  daemonId,
+}: EditDaemonProps) => {
   const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
 
   const { openedEnvironment } = useEnvironments()
+  const { openedDaemon, updateDaemon } = useDaemons()
 
   const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
 
-  const { openedDaemon, updateDaemon } = useDaemons()
-
   const handleCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/daemons/${daemonId}/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/daemons/${daemonId}/`
+    )
   }
 
   const handleSubmit = (daemon: EditDaemonFormProps) => {
@@ -53,11 +58,13 @@ const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => 
       working_directory: daemon.working_directory,
       process_count: daemon.process_count,
       run_as_user: daemon.run_as_user.value,
-      environments: [{
-        id: daemon.environment.value,
-        name: daemon.environment.label,
-        servers: daemon.environment.servers
-      }]
+      environments: [
+        {
+          id: daemon.environment.value,
+          name: daemon.environment.label,
+          servers: daemon.environment.servers,
+        },
+      ],
     }
 
     updateDaemon(updateDaemonData)
@@ -67,7 +74,9 @@ const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => 
     const cronjobServers = cronjob.servers
 
     if (Array.isArray(cronjobServers) && cronjobServers.length > 0) {
-      const listIndexServers = cronjobServers.map((server: SdkModels.Server) => (server.id))
+      const listIndexServers = cronjobServers.map(
+        (server: SdkModels.Server) => server.id
+      )
       setListSelectedServers(listIndexServers)
     }
   }
@@ -76,11 +85,11 @@ const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => 
     if (openedDaemon.success) {
       navigate(`/actions/${openedDaemon.actionId}/`)
     }
-  }, [openedDaemon.success])
+  }, [openedDaemon.success, openedDaemon.actionId])
 
   useEffect(() => {
-    handleSelectedServers(openedDaemon.data)
-  }, [])
+    openedDaemon.data && handleSelectedServers(openedDaemon.data)
+  }, [openedDaemon.data])
 
   const steppers: StepperDataProps<EditDaemonFormProps>[] = [
     {
@@ -91,18 +100,20 @@ const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => 
         'command',
         'working_directory',
         'run_as_user',
-        'process_count'
-      ]
+        'process_count',
+      ],
     },
     {
       label: 'Servers',
-      component: <EnvironmentServerStepUtils
-        moduleName='Daemons'
-        openedEnvironment={openedEnvironment.data}
-        listSelectedServers={listSelectedServers}
-      />,
-      validateFields: ['environment']
-    }
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="Daemons"
+          openedEnvironment={openedEnvironment.data}
+          listSelectedServers={listSelectedServers}
+        />
+      ),
+      validateFields: ['environment'],
+    },
   ]
 
   const externalStepValidation = (step: number) => {
@@ -113,11 +124,11 @@ const EditDaemon = ({ projectId, environmentId, daemonId }: EditDaemonProps) => 
         if (environment !== null && environment.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }

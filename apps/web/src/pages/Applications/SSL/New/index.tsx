@@ -15,37 +15,28 @@ import {
   Text,
   Container,
   Button,
-  Alert
+  Alert,
 } from 'src/components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 interface FormData {
-  domain: string;
+  domain: string
   issuer: {
-    label: string;
+    label: string
     value: SdkModels.SslCertificateIssuer
-  };
-};
+  }
+}
 
 interface SSLFormProps {
-  projectId: string;
-  environmentId: string;
-  applicationId: string;
+  projectId: string
+  environmentId: string
+  applicationId: string
 }
 
 const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   const { openedApplication } = useApplications()
-  const {
-    addSSL,
-    ssl,
-    resetSSLError,
-    resetSSLData
-  } = useSSL()
+  const { addSSL, ssl, resetSSLError, resetSSLData } = useSSL()
 
   const {
     handleSubmit,
@@ -53,7 +44,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
     errors,
     setError,
     setValue,
-    getValues
+    getValues,
   } = useForm<FormData>()
 
   const fieldList: string[] = Object.keys(getValues())
@@ -71,19 +62,21 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   }
 
   const onCancel = (): void => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
+    )
   }
 
   const SSLCertificateIssuers = [
     {
       label: `Let's Encrypt`,
-      value: SdkModels.SslCertificateIssuer.LetsEncrypt
-    }
+      value: SdkModels.SslCertificateIssuer.LetsEncrypt,
+    },
   ]
 
   useEffect(() => {
-    if (ssl.success) {
-      ssl.actionId && navigate(`/actions/${ssl.actionId}/`)
+    if (ssl.success && ssl.actionId) {
+      navigate(`/actions/${ssl.actionId}/`)
     }
     return () => {
       resetSSLData()
@@ -91,7 +84,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   }, [ssl.success])
 
   useEffect(() => {
-    if (openedApplication.data !== null) {
+    if (openedApplication.data) {
       const application: SdkModels.Application = openedApplication.data
       if (application.domain_name) {
         setValue('domain', application.domain_name)
@@ -111,7 +104,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
       />
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title='Increase the security of your application with a SSL Certificate'
+          title="Increase the security of your application with a SSL Certificate"
           subTitle={`
             Secure the communication between your users and the website ensuring that
             data including usernames, passwords, and credit card information is sent without
@@ -119,12 +112,12 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
           `}
         />
 
-        <Label value='Domain' />
+        <Label value="Domain" />
         <Controller
           defaultValue={''}
-          as={<Input type='text' />}
-          key='domain'
-          name='domain'
+          as={<Input type="text" />}
+          key="domain"
+          name="domain"
           control={control}
           error={errors?.domain}
           rules={{ required: true }}
@@ -132,8 +125,8 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
         />
 
         <Label
-          key='issuer_label'
-          value='Certificate Authority'
+          key="issuer_label"
+          value="Certificate Authority"
           help
           helpValue={`
             Let's Encrypt is a free, automated, and open certificate authority brought to you
@@ -143,8 +136,8 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
         />
         <Controller
           as={<Select />}
-          key='issuer'
-          name='issuer'
+          key="issuer"
+          name="issuer"
           options={SSLCertificateIssuers}
           defaultValue={SSLCertificateIssuers[0]}
           error={errors?.issuer}
@@ -155,25 +148,20 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
+              type="button"
               disabled={ssl.loading}
-              buttonType='outlinedSecondary'
+              buttonType="outlinedSecondary"
               onClick={onCancel}
             >
               CANCEL
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button
-              type='submit'
-              disabled={ssl.loading}
-              loading={ssl.loading}
-            >
+            <Button type="submit" disabled={ssl.loading} loading={ssl.loading}>
               CONFIRM
             </Button>
           </ConfirmButton>
         </GridButtons>
-
       </form>
     </Container>
   )

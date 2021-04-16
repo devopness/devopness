@@ -3,7 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 import { navigate } from '@reach/router'
 
-import { useApplications } from 'src/app/redux/applications'
 import { useDeployments } from 'src/app/redux/deployments'
 
 import { Container, Steppers } from 'src/components/Forms'
@@ -13,26 +12,29 @@ import Deploytep from './DeployStep'
 
 export interface DeployFormProps {
   branch: {
-    icon: string;
-    label: string;
-    value: SdkModels.RepositoryBranch;
-  };
+    icon: string
+    label: string
+    value: SdkModels.RepositoryBranch
+  }
 }
 
 interface DeployProps {
-  projectId: string;
-  environmentId: string;
-  applicationId: string;
+  projectId: string
+  environmentId: string
+  applicationId: string
 }
 
-const DeployForm = ({ projectId, environmentId, applicationId }: DeployProps) => {
+const DeployForm = ({
+  projectId,
+  environmentId,
+  applicationId,
+}: DeployProps) => {
   const useFormMethods = useForm<DeployFormProps>({ mode: 'onBlur' })
 
-  const { openedApplication } = useApplications()
   const {
     addApplicationDeployment,
     applicationDeployments,
-    resetApplicationDeployments
+    resetApplicationDeployments,
   } = useDeployments()
 
   const onSubmit = (formData: DeployFormProps): void => {
@@ -42,7 +44,7 @@ const DeployForm = ({ projectId, environmentId, applicationId }: DeployProps) =>
       const createData: SdkModels.DeploymentCreate = {
         type: SdkModels.DeploymentType.Deploy,
         branch: name,
-        hash: commit.hash
+        hash: commit.hash,
       }
 
       addApplicationDeployment(applicationId, createData)
@@ -50,31 +52,28 @@ const DeployForm = ({ projectId, environmentId, applicationId }: DeployProps) =>
   }
 
   const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
+    )
   }
 
   const steppers = [
     {
       label: 'Branch',
-      component: <BranchStep
-        key='branch_step'
-        openedApplication={openedApplication.data}
-      />,
-      validateFields: ['branch']
+      component: <BranchStep key="branch_step" />,
+      validateFields: ['branch'],
     },
     {
       label: 'Deploy',
-      component: <Deploytep
-        key='deploy_step'
-        openedApplication={openedApplication.data}
-      />,
-      validateFields: []
+      component: <Deploytep key="deploy_step" />,
+      validateFields: [],
     },
   ]
 
   useEffect(() => {
     if (applicationDeployments.success) {
-      applicationDeployments.actionId && navigate(`/actions/${applicationDeployments.actionId}/`)
+      applicationDeployments.actionId &&
+        navigate(`/actions/${applicationDeployments.actionId}/`)
     }
 
     return function clearApplicationDeploymentData() {

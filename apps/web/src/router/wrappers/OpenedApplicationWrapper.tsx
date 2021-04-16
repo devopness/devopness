@@ -1,37 +1,40 @@
-import React, { PropsWithChildren, useEffect } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { navigate } from '@reach/router'
-
-import Loader from '../../app/components/core/Loader'
 
 import { useApplications } from 'src/app/redux/applications'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface OpenedApplicationWrapperProps {
-  applicationId: string;
+  applicationId: string
 }
 
-const OpenedApplicationWrapper = ({ children, applicationId }: PropsWithChildren<OpenedApplicationWrapperProps>) => {
-  const {
-    openedApplication,
-    fetchApplicationById,
-    resetOpenedApplication
-  } = useApplications()
+const OpenedApplicationWrapper = ({
+  children,
+  applicationId,
+}: PropsWithChildren<OpenedApplicationWrapperProps>) => {
+  const { fetchApplicationById, resetOpenedApplication } = useApplications()
   const hookLocation: NavigateHistoryProps = useLocation()
 
-  useEffect(function loadApplication() {
-    if (!applicationId) {
-      navigate('/404')
-    } else if (openedApplication.data === null) {
-      fetchApplicationById(Number(applicationId))
-    }
-    return function cleanupApplication() {
-      resetOpenedApplication()
-    }
-  }, [hookLocation, applicationId])
+  useEffect(
+    function loadApplication() {
+      if (!applicationId || isNaN(Number(applicationId))) {
+        navigate('/404')
+      } else {
+        const pathApplicationContext = `/applications/${applicationId}`
+        const isApplicationContext = hookLocation.location.href.includes(
+          pathApplicationContext
+        )
+        if (isApplicationContext) {
+          fetchApplicationById(Number(applicationId))
+        }
+      }
 
-  if (openedApplication.data === null) {
-    return (<Loader />)
-  }
+      return function cleanupApplication() {
+        resetOpenedApplication()
+      }
+    },
+    [hookLocation, applicationId]
+  )
 
   return children
 }

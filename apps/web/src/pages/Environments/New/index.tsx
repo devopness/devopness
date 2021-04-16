@@ -15,25 +15,21 @@ import {
   Select,
   Text,
   Container,
-  Button
+  Button,
 } from '../../../components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 interface FormData {
   type: {
-    label: string;
-    value: any;
-  };
-  name: string;
-};
+    label: string
+    value: any
+  }
+  name: string
+}
 
 interface TypeOptions extends SdkModels.EnvironmentOptionType {
-  label?: string;
+  label?: string
 }
 
 const NewEnvironment = () => {
@@ -41,11 +37,7 @@ const NewEnvironment = () => {
 
   const { openedProject } = useProjects()
 
-  const {
-    fetchEnvironmentOptions,
-    staticData,
-    resetOptions
-  } = useStaticData()
+  const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
 
   const {
     register,
@@ -53,7 +45,7 @@ const NewEnvironment = () => {
     errors,
     setError,
     control,
-    getValues
+    getValues,
   } = useForm<FormData>()
 
   const {
@@ -63,7 +55,12 @@ const NewEnvironment = () => {
   } = useEnvironments()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(openedEnvironment.error, setError, fieldList, resetEnvironmentError)
+  useFormError(
+    openedEnvironment.error,
+    setError,
+    fieldList,
+    resetEnvironmentError
+  )
 
   const onSubmit = (data: FormData): void => {
     addEnvironment({
@@ -80,25 +77,24 @@ const NewEnvironment = () => {
     const { environments } = staticData
 
     if (environments.types) {
-      const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => {
-        return {
-          label: type.human_readable,
-          ...type
+      const typeOptionsData = environments.types.map(
+        (type: SdkModels.EnvironmentOptionType) => {
+          return {
+            label: type.human_readable,
+            ...type,
+          }
         }
-      })
+      )
 
       setTypeOptions(typeOptionsData)
     }
   }
 
   useEffect(() => {
-    if (openedEnvironment.success && (openedEnvironment.data !== null)) {
+    if (openedEnvironment.success && openedEnvironment.data) {
       navigate(`/projects/${openedProject.data?.id}/environments/`)
     }
-  }, [
-    openedEnvironment.error,
-    openedEnvironment.success
-  ])
+  }, [openedProject.data, openedEnvironment.success])
 
   useEffect(() => {
     if (staticData.environments.types) {
@@ -118,7 +114,7 @@ const NewEnvironment = () => {
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title='Ease your project management by gathering its resources by environments'
+          title="Ease your project management by gathering its resources by environments"
           subTitle={`
             With Devopness, you can organize project resources
             by as many environments as you wish, possibiliting a
@@ -128,7 +124,7 @@ const NewEnvironment = () => {
         />
 
         <Label
-          value='Type'
+          value="Type"
           help
           helpValue={`
             The environment type doesn't apply any changes in your configuration,
@@ -137,28 +133,28 @@ const NewEnvironment = () => {
         />
         <Controller
           as={<Select />}
-          name='type'
+          name="type"
           control={control}
           options={typeOptions}
           defaultValue={null}
-          placeholder='Select a Environment type'
+          placeholder="Select a Environment type"
           error={errors?.type}
           rules={{ required: true }}
         />
 
-        <Label value='Name' />
+        <Label value="Name" />
         <Input
-          type='text'
-          name='name'
-          placeholder='Environment name'
+          type="text"
+          name="name"
+          placeholder="Environment name"
           error={errors?.name}
           inputref={register({ required: true })}
         />
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
-              buttonType='outlinedSecondary'
+              type="button"
+              buttonType="outlinedSecondary"
               onClick={onCancel}
               disabled={openedEnvironment.loading}
             >
@@ -167,7 +163,7 @@ const NewEnvironment = () => {
           </CancelButton>
           <ConfirmButton>
             <Button
-              type='submit'
+              type="submit"
               disabled={openedEnvironment.loading}
               loading={openedEnvironment.loading}
             >

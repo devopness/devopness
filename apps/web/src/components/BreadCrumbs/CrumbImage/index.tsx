@@ -3,57 +3,53 @@ import React, { memo } from 'react'
 import Tooltip from '../../../components/Tooltip'
 import { getColor } from '../../../helpers/theme'
 
-import {
-  Container,
-  NodeContent,
-  ContentImage,
-} from './styled'
+import { Container, NodeContent, ContentImage } from './styled'
 
 export enum ImageThemes {
   Purple = 'purple',
-  Dark = 'dark'
+  Dark = 'dark',
 }
 
 interface CrumbImageProps {
   /**
    * Change the border color
    */
-  borderColor: string;
+  borderColor: string
   /**
    * Enable/Disable animation hide and resize of image
    */
-  animationHideAndResizeImage: boolean;
+  animationHideAndResizeImage: boolean
   /**
    * Default themes.
    * options: 'purple'; 'dark';
    */
-  theme: ImageThemes;
+  theme: ImageThemes
   /**
    * Call method by clicking on the image crumb
    */
-  imageOnClick(): void;
+  imageOnClick(): void
 }
 
 const CrumbImage = ({
   borderColor,
   imageOnClick,
   theme,
-  animationHideAndResizeImage
+  animationHideAndResizeImage = false,
 }: CrumbImageProps) => {
   return (
     <Container
-      id='container-crumb'
-      className='container-crumb'
+      id="container-crumb"
+      className="container-crumb"
       borderColor={borderColor}
     >
       <Tooltip
-        title='Back to projects'
-        placement='bottom-end'
+        title="Back to projects"
+        placement="bottom-end"
         styles={{ backgroundColor: getColor('gray40') }}
       >
         <NodeContent
-          id='node-content'
-          className='node-content'
+          id="node-content"
+          className="node-content"
           onClick={imageOnClick}
         >
           <ContentImage

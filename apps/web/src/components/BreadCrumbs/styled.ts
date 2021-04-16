@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 interface StyledProps {
-  borderColor: string;
-  backgroundColor: string;
+  borderColor: string
+  backgroundColor: string
 }
 
 export const Container = styled.div<StyledProps>`
@@ -9,7 +9,7 @@ export const Container = styled.div<StyledProps>`
   max-width: 100%;
   height: 63px;
   border-bottom: 1px solid;
-  border-color: ${props => props.borderColor};
-  background-color: ${props => props.backgroundColor};
+  border-color: ${(props) => props.borderColor};
+  background-color: ${(props) => props.backgroundColor};
   position: relative;
 `

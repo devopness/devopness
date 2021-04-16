@@ -17,64 +17,68 @@ import BuildAndDeployStep from './BuildAndDeployStep'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditApplicationFormProps {
-  root_directory: string;
-  public_directory: string;
-  entrypoint: string;
+  root_directory: string
+  public_directory: string
+  entrypoint: string
   source_provider: {
-    icon: string;
-    label: string;
+    icon: string
+    label: string
     value: {
-      id: number;
-      provider: string;
-      user_id: number;
-      created_at: string;
-      updated_at: string;
-      provider_user_nickname: string;
-      provider_human_readable: string;
-    };
-  };
-  repository: { label: string; value: string; };
-  application_type: {
-    label: string;
-    value: SdkModels.ApplicationType;
-  };
-  name: string;
-  domain_name?: string;
-  environment: {
-    label: string;
-    value: number;
-    servers: number[]
-  };
-  programming_language: {
-    icon: string;
-    label: string;
-    value: {
-      name: string;
-      language: string;
-      displayable_name: string;
-      engine_versions: { label: string; value: string; }[];
-      framework: string;
-      requires_daemon: false;
+      id: number
+      provider: string
+      user_id: number
+      created_at: string
+      updated_at: string
+      provider_user_nickname: string
+      provider_human_readable: string
     }
-  };
-  engine_version: { label: string; value: string; };
+  }
+  repository: { label: string; value: string }
+  application_type: {
+    label: string
+    value: SdkModels.ApplicationType
+  }
+  name: string
+  domain_name?: string
+  environment: {
+    label: string
+    value: number
+    servers: number[]
+  }
+  programming_language: {
+    icon: string
+    label: string
+    value: {
+      name: string
+      language: string
+      displayable_name: string
+      engine_versions: { label: string; value: string }[]
+      framework: string
+      requires_daemon: false
+    }
+  }
+  engine_version: { label: string; value: string }
   install_dependencies: {
-    label: string;
-    value: boolean;
-    install_dependencies_dev: boolean;
-    install_dependencies_prod: boolean;
-  };
-  run_type: { label: string; value: boolean; };
-  listening_address?: string;
+    label: string
+    value: boolean
+    install_dependencies_dev: boolean
+    install_dependencies_prod: boolean
+  }
+  run_type: { label: string; value: boolean }
+  listening_address?: string
 }
 
 interface EditApplicationProps {
-  projectId: string;
-  environmentId: string;
-  applicationId: string;
+  projectId: string
+  environmentId: string
+  applicationId: string
 }
 
-const EditApplication = ({ projectId, environmentId, applicationId }: EditApplicationProps) => {
+const EditApplication = ({
+  projectId,
+  environmentId,
+  applicationId,
+}: EditApplicationProps) => {
   const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
   const useFormMethods = useForm<EditApplicationFormProps>({ mode: 'onBlur' })
 
@@ -99,16 +103,18 @@ const EditApplication = ({ projectId, environmentId, applicationId }: EditApplic
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
       deployments_keep: 1,
-      install_dependencies_dev: formData.install_dependencies?.install_dependencies_dev,
-      install_dependencies_prod: formData.install_dependencies?.install_dependencies_prod,
+      install_dependencies_dev:
+        formData.install_dependencies?.install_dependencies_dev,
+      install_dependencies_prod:
+        formData.install_dependencies?.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
       environments: [
         {
           id: formData.environment.value,
           name: formData.environment.label,
-          servers: formData.environment.servers
-        }
-      ]
+          servers: formData.environment.servers,
+        },
+      ],
     }
 
     if (formData.application_type.value === SdkModels.ApplicationType.Web) {
@@ -124,27 +130,33 @@ const EditApplication = ({ projectId, environmentId, applicationId }: EditApplic
   }
 
   const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
+    )
   }
 
   const handleSelectedServers = (applicationData: SdkModels.Application) => {
     const applicationServers = applicationData.servers
 
     if (Array.isArray(applicationServers) && applicationServers.length > 0) {
-      const listIndexServers = applicationServers.map((server: SdkModels.Server) => (server.id))
+      const listIndexServers = applicationServers.map(
+        (server: SdkModels.Server) => server.id
+      )
       setListSelectedServers(listIndexServers)
     }
   }
 
   useEffect(() => {
     if (openedApplication.success) {
-      navigate(`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`)
+      navigate(
+        `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
+      )
     }
   }, [openedApplication.success])
 
   useEffect(() => {
-    handleSelectedServers(openedApplication.data)
-  }, [])
+    openedApplication.data && handleSelectedServers(openedApplication.data)
+  }, [openedApplication.data])
 
   const steppers: StepperDataProps<EditApplicationFormProps>[] = [
     {
@@ -155,17 +167,19 @@ const EditApplication = ({ projectId, environmentId, applicationId }: EditApplic
         'repository',
         'application_type',
         'domain_name',
-        'name'
-      ]
+        'name',
+      ],
     },
     {
       label: 'Servers',
-      component: <EnvironmentServerStepUtils
-        moduleName='Applications'
-        openedEnvironment={openedEnvironment.data}
-        listSelectedServers={listSelectedServers}
-      />,
-      validateFields: ['environment']
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="Applications"
+          openedEnvironment={openedEnvironment.data}
+          listSelectedServers={listSelectedServers}
+        />
+      ),
+      validateFields: ['environment'],
     },
     {
       label: 'Stack',
@@ -174,12 +188,12 @@ const EditApplication = ({ projectId, environmentId, applicationId }: EditApplic
         'programming_language',
         'engine_version',
         'install_dependencies',
-      ]
+      ],
     },
     {
       label: 'Structure',
       component: <StructureStep />,
-      validateFields: ['root_directory', 'public_directory']
+      validateFields: ['root_directory', 'public_directory'],
     },
     {
       label: 'Build and deploy',
@@ -188,9 +202,9 @@ const EditApplication = ({ projectId, environmentId, applicationId }: EditApplic
         'build_command',
         'run_type',
         'entrypoint',
-        'listening_address'
-      ]
-    }
+        'listening_address',
+      ],
+    },
   ]
 
   const externalStepValidation = (stepNumber: number) => {
@@ -198,14 +212,17 @@ const EditApplication = ({ projectId, environmentId, applicationId }: EditApplic
 
     switch (stepNumber) {
       case 1:
-        if (formValues.environment !== null && formValues.environment.servers.length === 0) {
+        if (
+          formValues.environment !== null &&
+          formValues.environment.servers.length === 0
+        ) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }

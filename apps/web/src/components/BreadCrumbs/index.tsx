@@ -11,64 +11,76 @@ interface CrumbAvatar {
   /**
    * icon name
    */
-  name?: string;
+  name?: string
   /**
    * Style background color
    */
-  bgColor?: string;
+  bgColor?: string
 }
 
 export interface CrumbProps {
   /**
    * Standard description
    */
-  label: string;
+  label: string
   /**
    * Crumb on click
    */
-  onClick: Function;
+  onClick: Function
   /**
    * Crumb icon
    */
-  icon?: CrumbAvatar;
+  icon?: CrumbAvatar
   /**
    * Crumb badge avatar with first letter of the crumb
    */
-  badge?: CrumbAvatar;
+  badge?: CrumbAvatar
   /**
    * Listing of alternate paths
    */
-  list: DropdownOption[];
+  list: DropdownOption[]
 }
 
 export interface BreadCrumbProps {
   /**
    * Listing of bread crumbs
    */
-  navigateCrumbs: CrumbProps[];
+  navigateCrumbs: CrumbProps[]
   /**
    * Primary color:
    * changes the color of the edges
    */
-  borderColor: string;
+  borderColor: string
   /**
    * Secondary color:
    * changes the background-color
    */
-  backgroundColor: string;
+  backgroundColor: string
   /**
    * Enable/Disable animation hide and resize of image
    */
-  animationHideAndResizeImage: boolean;
+  animationHideAndResizeImage: boolean
   /**
    * Default themes.
    * options: 'purple'; 'dark';
    */
-  theme: ImageThemes;
+  theme: ImageThemes
   /**
    * Call method by clicking on the image crumb
    */
-  imageOnClick(): void;
+  imageOnClick(): void
+}
+
+const handleCrumbList = (navigateCrumbs: CrumbProps[], borderColor: string) => {
+  return navigateCrumbs.map((crumb, index) => (
+    <Crumb
+      key={`crumb${index + 1}`}
+      backgroundColorToArrow={borderColor}
+      index={index + 1}
+      total={navigateCrumbs.length + 1}
+      crumbValue={crumb}
+    />
+  ))
 }
 
 const BreadCrumbs = ({
@@ -77,33 +89,25 @@ const BreadCrumbs = ({
   backgroundColor,
   animationHideAndResizeImage,
   theme,
-  imageOnClick
-}: BreadCrumbProps) => (
-  <Container
-    id='container-breadcrumb'
-    className='container-breadcrumb'
-    borderColor={borderColor}
-    backgroundColor={backgroundColor}
-  >
-    <CrumbImage
-      key='crumbDefault'
+  imageOnClick,
+}: BreadCrumbProps) => {
+  return (
+    <Container
+      id="container-breadcrumb"
+      className="container-breadcrumb"
       borderColor={borderColor}
-      imageOnClick={imageOnClick}
-      animationHideAndResizeImage={animationHideAndResizeImage}
-      theme={theme}
-    />
-    {
-      navigateCrumbs.map((crumb, index) => (
-        <Crumb
-          key={`crumb${(index + 1)}`}
-          backgroundColorToArrow={borderColor}
-          index={(index + 1)}
-          total={(navigateCrumbs.length + 1)}
-          crumbValue={crumb}
-        />
-      ))
-    }
-  </Container>
-)
+      backgroundColor={backgroundColor}
+    >
+      <CrumbImage
+        key="crumbDefault"
+        borderColor={borderColor}
+        imageOnClick={imageOnClick}
+        animationHideAndResizeImage={animationHideAndResizeImage}
+        theme={theme}
+      />
+      {handleCrumbList(navigateCrumbs, borderColor)}
+    </Container>
+  )
+}
 
 export default BreadCrumbs

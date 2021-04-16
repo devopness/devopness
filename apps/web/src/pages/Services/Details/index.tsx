@@ -5,18 +5,17 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useNotifications } from '../../../hooks/notification'
 import { useServices } from '../../../redux/services'
 
-import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
+import ViewDetails, {
+  Details,
+  DetailsItemTypes,
+} from '../../../components/ViewDetails'
 
 const ServiceDetails = () => {
   const [serviceDetail, setServiceDetail] = useState<Details[]>([])
 
   const { notifySuccess, notifyWarning } = useNotifications()
 
-  const {
-    openedService,
-    actions,
-    resetServiceActions
-  } = useServices()
+  const { openedService, actions, resetServiceActions } = useServices()
 
   const formatDetailsToComponent = (service: SdkModels.Service) => {
     let createdByUsername: string | undefined
@@ -29,19 +28,47 @@ const ServiceDetails = () => {
       {
         category: 'Service',
         items: [
-          { label: 'Name', value: service.type_human_readable, type: DetailsItemTypes.Text },
-          { label: 'Version', value: service.version, type: DetailsItemTypes.Text },
-          { label: 'Description', value: service.description, type: DetailsItemTypes.Text },
-          { label: 'Auto Generated', value: service.auto_generated, type: DetailsItemTypes.Boolean },
-        ]
+          {
+            label: 'Name',
+            value: service.type_human_readable,
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Version',
+            value: service.version,
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Description',
+            value: service.description,
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Auto Generated',
+            value: service.auto_generated,
+            type: DetailsItemTypes.Boolean,
+          },
+        ],
       },
       {
         category: 'Details',
         items: [
-          { label: 'Last updated', value: service.updated_at, type: DetailsItemTypes.Date },
-          { label: 'Created at', value: service.created_at, type: DetailsItemTypes.Date },
-          { label: 'Created by', value: createdByUsername, type: DetailsItemTypes.Text },
-        ]
+          {
+            label: 'Last updated',
+            value: service.updated_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Created at',
+            value: service.created_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Created by',
+            value: createdByUsername,
+            type: DetailsItemTypes.Text,
+          },
+        ],
       },
     ]
 
@@ -64,9 +91,9 @@ const ServiceDetails = () => {
 
   useEffect(() => {
     openedService.data && formatDetailsToComponent(openedService.data)
-  }, [])
+  }, [openedService.data])
 
-  return (<ViewDetails data={serviceDetail} />)
+  return <ViewDetails data={serviceDetail} />
 }
 
 export default ServiceDetails

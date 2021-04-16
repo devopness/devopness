@@ -107,7 +107,7 @@ const EditVariable = ({
 
   useEffect(() => {
     openedVariable.data && handleFormValues(openedVariable.data)
-  }, [])
+  }, [openedVariable.data])
 
   return (
     <Container noTopMargin>
