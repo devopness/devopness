@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 import { getColor } from '../../../helpers/theme'
 
-const skelleton = css`
+const skeleton = css`
   background-color: ${getColor('loadingSkeleton')};
   animation-name: color;
   animation-duration: 1.6s;
@@ -24,28 +24,28 @@ export const AvatarLoading = styled.div`
   width: 36px;
   height: 36px;
   border-radius: 5px;
-  ${skelleton}
+  ${skeleton}
 `
 
 export const LoadingBar = styled.div`
   width: 50%;
   height: 18px;
   border-radius: 2px;
-  ${skelleton}
+  ${skeleton}
 `
 
 export const LoadingIcon = styled.div`
   width: 25px;
   height: 25px;
   border-radius: 20px;
-  ${skelleton}
+  ${skeleton}
 `
 
 export const LoadingBarLink = styled.div`
   width: 20%;
   height: 14px;
   border-radius: 2px;
-  ${skelleton}
+  ${skeleton}
 `
 
 export const Container = styled.div`

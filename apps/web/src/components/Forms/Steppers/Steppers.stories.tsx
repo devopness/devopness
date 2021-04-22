@@ -10,8 +10,8 @@ import Steppers, { StepperDataProps } from '.'
 export const Default = (): JSX.Element => {
   const [loadingSubmit, setLoadingSubmit] = useState(false)
   const [steppersData, setSteppers] = useState<StepperDataProps<any>[]>([
-    { label: 'Step', component: (<Fragment />), validateFields: [] },
-    { label: 'Very large label', component: (<Fragment />), validateFields: [] }
+    { label: 'Step', component: <Fragment />, validateFields: [] },
+    { label: 'Very large label', component: <Fragment />, validateFields: [] },
   ])
 
   const useFormMethods = useForm()
@@ -20,8 +20,8 @@ export const Default = (): JSX.Element => {
     if (steppersData.length < 6) {
       const defaultStep: StepperDataProps<any> = {
         label,
-        component: (<></>),
-        validateFields: []
+        component: <></>,
+        validateFields: [],
       }
 
       setSteppers([...steppersData, defaultStep])
@@ -31,7 +31,9 @@ export const Default = (): JSX.Element => {
   }
 
   const removeStep = () => {
-    const newSteppers = steppersData.filter((_, index) => (index < (steppersData.length - 1)))
+    const newSteppers = steppersData.filter(
+      (_, index) => index < steppersData.length - 1
+    )
 
     setSteppers(newSteppers)
   }
