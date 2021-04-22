@@ -91,6 +91,10 @@ const DeployStep = () => {
   const [applicationLinkedServers, setApplicationLinkedServers] = useState<
     number[]
   >([])
+  const [commitHash, setCommitHash] = useState({
+    liveApplicationCommitHash: null,
+    requestedCommitHash: null,
+  })
 
   const { watch } = useFormContext()
   const { openedApplication } = useApplications()
@@ -150,28 +154,9 @@ const DeployStep = () => {
     [openedApplication.data, watchBranchField]
   )
 
-  let liveApplicationCommitHash: string | undefined
-  let requestedCommitHash: string | undefined
-
-  if (openedApplication.data.last_deployments) {
-    let liveApplication = openedApplication.data.last_deployments.live
-
-    if (
-      liveApplication &&
-      liveApplication.commit &&
-      liveApplication.commit.hash
-    ) {
-      liveApplicationCommitHash = liveApplication.commit.hash
-
-      if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
-        requestedCommitHash = watchBranchField.value.commit.hash
-      }
-    }
-  }
-
   const isCommitHashesEquals = (
-    liveCommitHash: string | undefined,
-    requestedCommitHash: string | undefined
+    liveCommitHash: string | null,
+    requestedCommitHash: string | null
   ) => {
     if (liveCommitHash && requestedCommitHash) {
       return liveCommitHash === requestedCommitHash
@@ -237,6 +222,19 @@ const DeployStep = () => {
   useEffect(() => {
     if (openedApplication.data && watchBranchField) {
       handleMountInformations(openedApplication.data)
+
+      if (openedApplication.data?.last_deployments?.live) {
+        let liveApplication = openedApplication.data.last_deployments.live
+
+        if (liveApplication?.commit?.hash) {
+          if (watchBranchField?.hasOwnProperty('value')) {
+            setCommitHash({
+              liveApplicationCommitHash: liveApplication.commit.hash,
+              requestedCommitHash: watchBranchField.value.commit.hash,
+            })
+          }
+        }
+      }
     }
   }, [openedApplication.data, watchBranchField])
 
@@ -281,8 +279,8 @@ const DeployStep = () => {
         </ContentApplicationInformation>
         <ContentBranchInformation
           hasWarning={isCommitHashesEquals(
-            liveApplicationCommitHash,
-            requestedCommitHash
+            commitHash.liveApplicationCommitHash,
+            commitHash.requestedCommitHash
           )}
         >
           <BranchInformation>
@@ -329,8 +327,8 @@ const DeployStep = () => {
             </CommitedAtDescription>
           </BranchInformation>
           {isCommitHashesEquals(
-            liveApplicationCommitHash,
-            requestedCommitHash
+            commitHash.liveApplicationCommitHash,
+            commitHash.requestedCommitHash
           ) && (
             <BranchInformationAlert>
               <ContentIcon

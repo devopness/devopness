@@ -114,7 +114,9 @@ const BranchStep = () => {
   }, [openedRepository.data])
 
   useEffect(() => {
-    handleFetchRepository(openedApplication.data)
+    if (openedApplication.data) {
+      handleFetchRepository(openedApplication.data)
+    }
 
     return () => {
       resetOpenedRepository()
