@@ -21,28 +21,12 @@ export const Container = styled.div<CoverProps>`
   background-color: ${(props) => getColor(props.backgroundColor)};
   text-align: center;
 
-  @media (max-width: 960px) {
-    display: none;
-  }
-
   & img {
     margin: 0 auto;
-    margin-top: 40px;
+    align-self: flex-end;
 
     &:nth-child(2) {
       width: 100%;
-      margin-top: 120px;
-      margin-bottom: 0px;
-
-      @media (max-height: 768px) {
-        margin-bottom: -100px;
-        margin-top: 40px;
-      }
-
-      @media (max-width: 1024px) {
-        margin-bottom: -100px;
-        margin-top: 40px;
-      }
     }
   }
 
