@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { navigate, RouteComponentProps } from '@reach/router'
+import { RouteComponentProps } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -10,25 +10,29 @@ import Button, { ButtonType } from '../../../components/Button'
 
 import { useNetwork } from '../../../redux/network'
 import { getColor } from '../../../helpers/theme'
-
 import { getImageAssetURLFor } from '../../../helpers/assets'
+import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
 
 const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
 
 interface NetworkRuleData extends SdkModels.NetworkRule {
-  actions?: any;
+  actions?: any
 }
 
-interface NetworkRuleProps extends RouteComponentProps { }
+interface NetworkRuleProps extends RouteComponentProps {}
 
 const setTooltipOfText = (value: string) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>{value}</Tooltip>
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    {value}
+  </Tooltip>
 )
 
 const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
   const [tableData, setTableData] = useState<NetworkRuleData[]>([])
+  const { navigate } = useLocation()
+
   const { network } = useNetwork()
 
   const columns: Column<NetworkRuleData>[] = [
@@ -37,11 +41,11 @@ const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
       Header: 'Name',
       Cell: (data: Cell<NetworkRuleData>) => (
         <CellWrapper
-          icon='security'
+          icon="security"
           iconBackgroundColor={getColor('network')}
           value={setTooltipOfText(data.row.original.name)}
         />
-      )
+      ),
     },
     { accessor: 'port_from', Header: 'Port' },
     { accessor: 'ip_address_from', Header: 'From IP Address' },
@@ -50,17 +54,17 @@ const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<NetworkRuleData>) => (
-        <ActionsContainer key={data.row.id} >
+        <ActionsContainer key={data.row.id}>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
             onClick={() => navigate(`${uri}${path}${data.row.original.id}/`)}
           >
             Details
           </Button>
         </ActionsContainer>
-      )
+      ),
     },
   ]
 

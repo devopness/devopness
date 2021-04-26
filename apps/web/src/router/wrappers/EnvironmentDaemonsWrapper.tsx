@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useDaemons } from 'src/app/redux/daemons'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const EnvironmentDaemonsWrapper = ({
   useEffect(
     function loadEnvironmentDaemons() {
       if (!environmentId || isNaN(Number(environmentId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'environments/[0-9]+/daemons[/]?$'
         const isDaemonsContext = Boolean(

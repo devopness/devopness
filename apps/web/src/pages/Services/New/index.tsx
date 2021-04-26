@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import { useServices } from 'src/redux/services'
 import { useEnvironments } from 'src/redux/environments'
 
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -35,6 +35,7 @@ interface ServiceProps {
 }
 
 const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
+  const { navigate } = useLocation()
   const { services, addServiceToProject, resetServicesData } = useServices()
   const { openedEnvironment } = useEnvironments()
 

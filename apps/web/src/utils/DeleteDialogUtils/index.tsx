@@ -2,7 +2,6 @@ import React, { memo, useEffect, useState } from 'react'
 
 import { Container } from './styled'
 import DeleteDialog from '../../app/components/core/DeleteDialog'
-import { navigate } from '@reach/router'
 import { useApplications } from '../../app/redux/applications'
 import { useCronJobs } from '../../redux/cron-jobs'
 import { useDaemons } from '../../app/redux/daemons'
@@ -15,6 +14,8 @@ import { useServices } from '../../redux/services'
 import { useSourceProviders } from '../../redux/source-providers'
 import { useUI } from '../../app/redux/ui'
 import { useVariables } from '../../redux/variables'
+
+import useLocation from 'src/hooks/useLocation'
 
 export interface DeleteDialogProps {
   /** Module name */
@@ -32,7 +33,7 @@ interface DeleteDialogUtilsProps {
 
 const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const [moduleData, setModuleData] = useState<any>({})
-
+  const { navigate } = useLocation()
   const { ui, setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
   const {

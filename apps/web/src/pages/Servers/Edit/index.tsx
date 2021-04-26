@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
 import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useForm } from 'react-hook-form'
-import { navigate } from '@reach/router'
 
 import { useServers } from '../../../redux/servers'
 import useFormError from '../../../hooks/useFormError'
 import { useNotifications } from '../../../hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 
 import {
   Input,
@@ -13,22 +13,19 @@ import {
   Container,
   Text,
   Button,
-  Alert
+  Alert,
 } from '../../../components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 interface FormProps {
-  hostname: string;
-  ip_address: string;
-  ssh_port: number;
+  hostname: string
+  ip_address: string
+  ssh_port: number
 }
 
 const Edit = () => {
+  const { navigate } = useLocation()
   const { openedServer, updateServer } = useServers()
 
   const {
@@ -37,7 +34,7 @@ const Edit = () => {
     errors,
     setValue,
     setError,
-    getValues
+    getValues,
   } = useForm()
 
   const { notifySuccess } = useNotifications()
@@ -47,7 +44,7 @@ const Edit = () => {
 
   const handleDisplayAlertError = (error: SdkExceptions.ErrorResponseData) => {
     if (error.message) {
-      return <Alert type='error' alertDescription={error.message} />
+      return <Alert type="error" alertDescription={error.message} />
     }
   }
 
@@ -62,7 +59,7 @@ const Edit = () => {
       const serverUpdate: SdkModels.ServerUpdate = {
         id: openedServer.data.id,
         ip_address: newData.ip_address,
-        ssh_port: Number(newData.ssh_port)
+        ssh_port: Number(newData.ssh_port),
       }
       updateServer(openedServer.data.id, serverUpdate)
     }
@@ -77,10 +74,7 @@ const Edit = () => {
       notifySuccess(openedServer.success)
       navigate(-1)
     }
-  }, [
-    openedServer.success,
-    openedServer.error
-  ])
+  }, [openedServer.success, openedServer.error])
 
   useEffect(() => {
     if (openedServer.data !== null) {
@@ -90,19 +84,18 @@ const Edit = () => {
 
   return (
     <Container noTopMargin>
-      {
-        (openedServer.error !== null) && handleDisplayAlertError(openedServer.error)
-      }
+      {openedServer.error !== null &&
+        handleDisplayAlertError(openedServer.error)}
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title='Redefine the connection from Devopness to your server'
+          title="Redefine the connection from Devopness to your server"
           subTitle={`
             If you changed the IP or port used to connect via SSH to this servers Devopness will
             need to know the new configuration in order to still operating in this server.
           `}
         />
         <Label
-          value='Hostname'
+          value="Hostname"
           help
           helpValue={`
             To prevent mistakes in the redefinition, Devopness will connect  in the new IP to
@@ -110,23 +103,23 @@ const Edit = () => {
           `}
         />
         <Input
-          name='hostname'
-          type='text'
+          name="hostname"
+          type="text"
           error={errors?.hostname}
           inputref={register({ required: true })}
           disabled
         />
-        <Label value='IP Address' />
+        <Label value="IP Address" />
         <Input
-          name='ip_address'
-          type='text'
+          name="ip_address"
+          type="text"
           error={errors?.ip_address}
           inputref={register({ required: true })}
         />
-        <Label value='SSH Port' />
+        <Label value="SSH Port" />
         <Input
-          name='ssh_port'
-          type='number'
+          name="ssh_port"
+          type="number"
           removeArrows
           error={errors?.ssh_port}
           inputref={register({ required: true })}
@@ -135,9 +128,9 @@ const Edit = () => {
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
+              type="button"
               disabled={openedServer.loading}
-              buttonType='outlinedSecondary'
+              buttonType="outlinedSecondary"
               onClick={onCancel}
             >
               CANCEL
@@ -145,7 +138,7 @@ const Edit = () => {
           </CancelButton>
           <ConfirmButton>
             <Button
-              type='submit'
+              type="submit"
               disabled={openedServer.loading}
               loading={openedServer.loading}
             >

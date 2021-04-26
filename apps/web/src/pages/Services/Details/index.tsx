@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
+import useLocation from 'src/hooks/useLocation'
 import { useNotifications } from '../../../hooks/notification'
 import { useServices } from '../../../redux/services'
 
@@ -12,6 +12,7 @@ import ViewDetails, {
 
 const ServiceDetails = () => {
   const [serviceDetail, setServiceDetail] = useState<Details[]>([])
+  const { navigate } = useLocation()
 
   const { notifySuccess, notifyWarning } = useNotifications()
 

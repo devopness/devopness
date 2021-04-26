@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useServers } from 'src/redux/servers'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const EnvironmentServersWrapper = ({
   useEffect(
     function loadEnvironmentNetworkRules() {
       if (!environmentId || isNaN(Number(environmentId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'environments/[0-9]+/servers[/]?$'
         const isServersContext = Boolean(

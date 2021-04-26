@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import { useApplications } from 'src/app/redux/applications'
@@ -15,6 +14,7 @@ import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import useLocation from 'src/hooks/useLocation'
 
 interface EditApplicationFormProps {
   root_directory: string
@@ -81,6 +81,7 @@ const EditApplication = ({
 }: EditApplicationProps) => {
   const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
   const useFormMethods = useForm<EditApplicationFormProps>({ mode: 'onBlur' })
+  const { navigate } = useLocation()
 
   const { openedEnvironment } = useEnvironments()
   const { openedApplication, updateApplication } = useApplications()

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import moment from 'moment'
 import { SdkModels } from '@devopness/sdk-js'
@@ -10,7 +9,7 @@ import Tooltip from 'src/components/Tooltip'
 import TimerCounter from 'src/components/TimerCounter'
 
 import { useDeployments } from 'src/app/redux/deployments'
-
+import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -21,50 +20,72 @@ import {
   IconContent,
   Link,
   WrapperCommit,
-  BranchAndHash
+  BranchAndHash,
 } from './styled'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeploymentData extends SdkModels.Deployment {
-  duration?: any;
-  actions?: any;
+  duration?: any
+  actions?: any
 }
 
 const Deployments = () => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
-
+  const { navigate } = useLocation()
   const { applicationDeployments } = useDeployments()
 
   const getStatusColor = (statusName: string) => {
     const statusList = [
-      { icon: 'checkCircle', status: 'completed', label: 'Success', color: 'success50' },
+      {
+        icon: 'checkCircle',
+        status: 'completed',
+        label: 'Success',
+        color: 'success50',
+      },
       { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
       { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
-      { icon: 'lens', status: 'in-progress', label: 'In progress', color: 'progress50' }
+      {
+        icon: 'lens',
+        status: 'in-progress',
+        label: 'In progress',
+        color: 'progress50',
+      },
     ]
 
-    const [statusObject] = statusList.filter(({ status }) => (status === statusName))
+    const [statusObject] = statusList.filter(
+      ({ status }) => status === statusName
+    )
 
     return statusObject
   }
 
-  const handleFormatData = (date: string) => moment(date).format('DD MMM YYYY, HH:mm a')
+  const handleFormatData = (date: string) =>
+    moment(date).format('DD MMM YYYY, HH:mm a')
 
-  const handleSortDeploymentList = (unorderedDeploymentList: SdkModels.Deployment[], order?: 'asc' | 'desc') => {
-    const sortDeploymentListAscending = unorderedDeploymentList
-      .sort((a, b) => {
-        if (a.created_at && b.created_at) {
-          return new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
-        }
-        return 0
-      })
+  const handleSortDeploymentList = (
+    unorderedDeploymentList: SdkModels.Deployment[],
+    order?: 'asc' | 'desc'
+  ) => {
+    const sortDeploymentListAscending = unorderedDeploymentList.sort((a, b) => {
+      if (a.created_at && b.created_at) {
+        return (
+          new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        )
+      }
+      return 0
+    })
 
-    return (order === 'desc') ? sortDeploymentListAscending.reverse() : sortDeploymentListAscending
+    return order === 'desc'
+      ? sortDeploymentListAscending.reverse()
+      : sortDeploymentListAscending
   }
 
   const handleTableData = (deploymentList: SdkModels.Deployment[]) => {
-    const orderedDeploymentList = handleSortDeploymentList(deploymentList, 'desc')
+    const orderedDeploymentList = handleSortDeploymentList(
+      deploymentList,
+      'desc'
+    )
 
     const tableListData = orderedDeploymentList.map((deploy) => {
       const branch = deploy.commit?.branch
@@ -74,8 +95,11 @@ const Deployments = () => {
         ...deploy,
         commit: {
           ...deploy.commit,
-          branch: ((branch && branch?.length >= 25) ? `${branch?.slice(0, 25)}...` : branch),
-          hash: hash?.slice(0, 8)
+          branch:
+            branch && branch?.length >= 25
+              ? `${branch?.slice(0, 25)}...`
+              : branch,
+          hash: hash?.slice(0, 8),
         },
       }
     })
@@ -110,29 +134,34 @@ const Deployments = () => {
         if (deploy.status) {
           const { icon, label, color } = getStatusColor(deploy.status)
 
-          return (<StatusContent key={deploy.id}>
-            <IconContent color={color} >{iconLoader(icon, 13)}</IconContent>
-            <span>{label}</span>
-          </StatusContent>)
+          return (
+            <StatusContent key={deploy.id}>
+              <IconContent color={color}>{iconLoader(icon, 13)}</IconContent>
+              <span>{label}</span>
+            </StatusContent>
+          )
         }
         return '—'
-      }
+      },
     },
     {
       accessor: 'created_at',
       Header: 'Start Time',
       Cell: (data: Cell<DeploymentData>) => {
-        const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user?.name})`
-        return <Tooltip
-          title={createAtTooltip}
-          enableOnlyWithEllipsisPoints
-        >{createAtTooltip}</Tooltip>
-      }
+        const createAtTooltip = `${handleFormatData(data.value)} (by ${
+          data.row.original.triggered_by_user?.name
+        })`
+        return (
+          <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
+            {createAtTooltip}
+          </Tooltip>
+        )
+      },
     },
     {
       accessor: 'duration',
       Header: 'Duration',
-      Cell: (data: Cell<DeploymentData>) => counterComponent(data)
+      Cell: (data: Cell<DeploymentData>) => counterComponent(data),
     },
     {
       accessor: 'commit',
@@ -140,35 +169,39 @@ const Deployments = () => {
       Cell: (data: Cell<DeploymentData>) => {
         const { commit }: DeploymentData = data.row.original
 
-        if ((commit.message && commit.branch && commit.hash)) {
-          return (<Tooltip key={data.row.id} title={<>{commit.message}</>}>
-            <Link href={commit.url} target='_blank'>
-              <WrapperCommit>
-                <BranchAndHash withEllipsis>{commit.branch}</BranchAndHash>
-                <BranchAndHash>({commit.hash})</BranchAndHash>
-              </WrapperCommit>
-            </Link>
-          </Tooltip>)
+        if (commit.message && commit.branch && commit.hash) {
+          return (
+            <Tooltip key={data.row.id} title={<>{commit.message}</>}>
+              <Link href={commit.url} target="_blank">
+                <WrapperCommit>
+                  <BranchAndHash withEllipsis>{commit.branch}</BranchAndHash>
+                  <BranchAndHash>({commit.hash})</BranchAndHash>
+                </WrapperCommit>
+              </Link>
+            </Tooltip>
+          )
         }
         return '—'
-      }
+      },
     },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<DeploymentData>) => (<ActionsContainer key={data.row.id}>
-        <Button
-          type='button'
-          typeSize='medium'
-          onClick={() => {
-            if (data.row.original.last_action) {
-              navigate(`/actions/${data.row.original.last_action.id}/`)
-            }
-          }}
-        >
-          LOGS
-        </Button>
-      </ActionsContainer>)
+      Cell: (data: Cell<DeploymentData>) => (
+        <ActionsContainer key={data.row.id}>
+          <Button
+            type="button"
+            typeSize="medium"
+            onClick={() => {
+              if (data.row.original.last_action) {
+                navigate(`/actions/${data.row.original.last_action.id}/`)
+              }
+            }}
+          >
+            LOGS
+          </Button>
+        </ActionsContainer>
+      ),
     },
   ]
 
@@ -178,14 +211,16 @@ const Deployments = () => {
     }
   }, [applicationDeployments.data])
 
-  return (<Table<DeploymentData>
-    columns={columns}
-    data={tableData}
-    hoverColor={getColor('lightApplications')}
-    skeletonImage={EMPTY_APPLICATIONS}
-    loading={applicationDeployments.loading}
-    buttonLoadingEffect
-  />)
+  return (
+    <Table<DeploymentData>
+      columns={columns}
+      data={tableData}
+      hoverColor={getColor('lightApplications')}
+      skeletonImage={EMPTY_APPLICATIONS}
+      loading={applicationDeployments.loading}
+      buttonLoadingEffect
+    />
+  )
 }
 
 export default Deployments

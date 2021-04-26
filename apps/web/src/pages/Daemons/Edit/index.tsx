@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -11,6 +10,7 @@ import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
+import useLocation from 'src/hooks/useLocation'
 
 interface EditDaemonFormProps {
   name: string
@@ -38,7 +38,7 @@ const EditDaemon = ({
   daemonId,
 }: EditDaemonProps) => {
   const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
-
+  const { navigate } = useLocation()
   const { openedEnvironment } = useEnvironments()
   const { openedDaemon, updateDaemon } = useDaemons()
 

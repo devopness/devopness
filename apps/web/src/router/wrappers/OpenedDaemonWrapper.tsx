@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useDaemons } from 'src/app/redux/daemons'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const OpenedDaemonWrapper = ({
   useEffect(
     function loadDaemon() {
       if (!daemonId || isNaN(Number(daemonId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathDaemonContext = `/daemons/${daemonId}`
         const isDaemonContext = hookLocation.location.href.includes(

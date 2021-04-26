@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
-import { navigate } from '@reach/router'
 
 import { useDeployments } from 'src/app/redux/deployments'
-
 import { Container, Steppers } from 'src/components/Forms'
+import useLocation from 'src/hooks/useLocation'
 
 import BranchStep from './BranchStep'
 import Deploytep from './DeployStep'
@@ -30,7 +29,7 @@ const DeployForm = ({
   applicationId,
 }: DeployProps) => {
   const useFormMethods = useForm<DeployFormProps>({ mode: 'onBlur' })
-
+  const { navigate } = useLocation()
   const {
     addApplicationDeployment,
     applicationDeployments,

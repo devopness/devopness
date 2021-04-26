@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useDeployments } from '../../app/redux/deployments'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -22,7 +21,7 @@ const ApplicationDeploymentsWrapper = ({
     function loadApplicationDeployments() {
       // TODO: check if applicationId it's not the current opened application deployments, so we don't fetch it again
       if (!applicationId || isNaN(Number(applicationId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'applications/[0-9]+/deployments[/]?$'
         const isDeploymentsContext = Boolean(

@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { Cell, Column } from 'react-table'
 
 import Table from 'src/components/Table'
@@ -11,45 +10,50 @@ import CellWrapper from 'src/components/Table/CellWrapper'
 import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
 
 import { ActionsContainer } from './styled'
+import useLocation from 'src/hooks/useLocation'
 
 interface CloudProviderData extends SdkModels.Credential {
   actions?: any
 }
 
-const columns: Column<CloudProviderData>[] = [
-  {
-    accessor: 'provider',
-    Header: 'Provider',
-    Cell: (data: Cell<CloudProviderData>) => (
-      <CellWrapper icon={data.value.acronym} value={data.value.name} />
-    ),
-  },
-  {
-    accessor: 'name',
-    Header: 'Name',
-    Cell: (data: Cell<CloudProviderData>) => data.value || '-',
-  },
-  {
-    accessor: 'actions',
-    Header: '',
-    Cell: (data: Cell<CloudProviderData>) => (
-      <ActionsContainer>
-        <Button
-          typeSize="medium"
-          buttonType={ButtonType.OutlinedSecondary}
-          onClick={() => navigate(`${data.row.original.id}`)}
-        >
-          Details
-        </Button>
-      </ActionsContainer>
-    ),
-  },
-]
-
 const CloudProvidersSummary = () => {
   const [tableData, setTableData] = useState<CloudProviderData[]>([])
+  const { navigate } = useLocation()
 
   const { credentials, fetchCredentials } = useCloudProviders()
+
+  const columns: Column<CloudProviderData>[] = useMemo(
+    () => [
+      {
+        accessor: 'provider',
+        Header: 'Provider',
+        Cell: (data: Cell<CloudProviderData>) => (
+          <CellWrapper icon={data.value.acronym} value={data.value.name} />
+        ),
+      },
+      {
+        accessor: 'name',
+        Header: 'Name',
+        Cell: (data: Cell<CloudProviderData>) => data.value || '-',
+      },
+      {
+        accessor: 'actions',
+        Header: '',
+        Cell: (data: Cell<CloudProviderData>) => (
+          <ActionsContainer>
+            <Button
+              typeSize="medium"
+              buttonType={ButtonType.OutlinedSecondary}
+              onClick={() => navigate(`${data.row.original.id}`)}
+            >
+              Details
+            </Button>
+          </ActionsContainer>
+        ),
+      },
+    ],
+    [navigate]
+  )
 
   useEffect(() => {
     if (credentials.data !== null) {

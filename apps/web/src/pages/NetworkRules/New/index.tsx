@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -11,6 +10,7 @@ import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import BuildingStep from './BuildingStep'
+import useLocation from 'src/hooks/useLocation'
 
 export interface NetworkRulesProps {
   name: string
@@ -35,6 +35,8 @@ interface NetworkRulesFormProps {
 }
 
 const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
+  const { navigate } = useLocation()
+
   const { openedEnvironment } = useEnvironments()
 
   const { network, addNetworkRule, resetNetworkData } = useNetwork()

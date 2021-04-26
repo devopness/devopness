@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useApplications } from 'src/app/redux/applications'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -21,7 +20,7 @@ const EnvironmentApplicationsWrapper = ({
   useEffect(
     function loadApplication() {
       if (!environmentId || isNaN(Number(environmentId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'environments/[0-9]+/applications[/]?$'
         const isApplicationsContext = Boolean(

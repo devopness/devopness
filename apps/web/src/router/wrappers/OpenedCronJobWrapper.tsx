@@ -1,7 +1,6 @@
 import { PropsWithChildren, useEffect } from 'react'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
-import { navigate } from '@reach/router'
 import { useCronJobs } from 'src/redux/cron-jobs'
 
 interface OpenedCronJobWrapperProps {
@@ -18,7 +17,7 @@ const OpenedCronJobWrapper = ({
   useEffect(
     function loadNetworkRule() {
       if (!cronjobId || isNaN(Number(cronjobId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathCronJobContext = `/cronjobs/${cronjobId}`
         const isCronJobContext = hookLocation.location.href.includes(

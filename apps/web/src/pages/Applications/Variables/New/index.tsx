@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 
 import { useForm, Controller } from 'react-hook-form'
 
@@ -19,6 +18,7 @@ import {
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
 
 interface VariableFormProps {
   projectId: string
@@ -31,6 +31,7 @@ const VariableForm = ({
   environmentId,
   applicationId,
 }: VariableFormProps) => {
+  const { navigate } = useLocation()
   const {
     variables,
     addVariableToApplication,

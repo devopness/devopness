@@ -1,7 +1,4 @@
-import React, { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
-
-import Loader from '../../app/components/core/Loader'
+import { PropsWithChildren, useEffect } from 'react'
 
 import { useNetwork } from 'src/redux/network'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -14,17 +11,13 @@ const OpenedNetworkRuleWrapper = ({
   children,
   networkId,
 }: PropsWithChildren<OpenedNetworkRuleWrapperProps>) => {
-  const {
-    openedNetworkRule,
-    fetchNetworkRuleById,
-    resetOpenedNetworkData,
-  } = useNetwork()
+  const { fetchNetworkRuleById, resetOpenedNetworkData } = useNetwork()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
     function loadNetworkRule() {
       if (!networkId || isNaN(Number(networkId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathNetworkContext = `/network/${networkId}`
         const isNetworkContext = hookLocation.location.href.includes(
@@ -40,10 +33,6 @@ const OpenedNetworkRuleWrapper = ({
     },
     [hookLocation, networkId]
   )
-
-  if (openedNetworkRule.data === null) {
-    return <Loader />
-  }
 
   return children
 }

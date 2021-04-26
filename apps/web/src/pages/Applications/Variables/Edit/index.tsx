@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 
 import { useVariables } from 'src/redux/variables'
 
 import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
 
 import {
   Container,
@@ -40,6 +40,7 @@ const EditVariable = ({
   environmentId,
   applicationId,
 }: EditVariableProps) => {
+  const { navigate } = useLocation()
   const {
     openedVariable,
     updateApplicationVariable,

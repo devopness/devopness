@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 
 import { useStaticData } from 'src/app/redux/static-data'
 import { Container } from 'src/components/Forms'
@@ -10,6 +9,7 @@ import { useServers } from 'src/redux/servers'
 import { useEnvironments } from 'src/redux/environments'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
 
 import OriginStep from './OriginStep'
 import SpecificationsStep, {
@@ -120,6 +120,7 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
     label: 'Specifications',
     validateFields: [],
   })
+  const { navigate } = useLocation()
 
   const { credentials } = useCloudProviders()
   const { openedEnvironment } = useEnvironments()

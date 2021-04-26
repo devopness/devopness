@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
+import useLocation from 'src/hooks/useLocation'
 
 import Card from '../../../components/Card'
 import CardLoading from '../../../components/Card/Loading'
@@ -24,11 +24,13 @@ interface ListCardsProps {
   environmentsCardData: EnvironmentCardData[]
 }
 
-const navigateTo = (modulePath: string) => () => {
-  navigate(modulePath)
-}
-
 const ListCards = ({ environmentsCardData }: ListCardsProps) => {
+  const { navigate } = useLocation()
+
+  const navigateTo = (modulePath: string) => () => {
+    navigate(modulePath)
+  }
+
   return (
     <React.Fragment>
       {environmentsCardData.map((environmentCardData: EnvironmentCardData) => (

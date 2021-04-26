@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const EnvironmentSSHKeysWrapper = ({
   useEffect(
     function loadEnvironmentNetworkRules() {
       if (!environmentId || isNaN(Number(environmentId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'environments/[0-9]+/ssh-keys[/]?$'
         const isSshKeysContext = Boolean(

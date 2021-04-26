@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
+import useLocation from 'src/hooks/useLocation'
 import { getImageAssetURLFor } from '../../../helpers/assets'
-
 import { useServices } from '../../../redux/services'
 
 import Table from '../../../components/Table'
@@ -19,16 +18,17 @@ import { ActionsContainer } from './styled'
 const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
 interface ServiceData extends SdkModels.Service {
-  actions?: any;
+  actions?: any
 }
 
 interface ServiceProps {
-  projectId: number;
-  environmentId: number;
+  projectId: number
+  environmentId: number
 }
 
 const Services = ({ projectId, environmentId }: ServiceProps) => {
   const [tableData, setTableData] = useState<ServiceData[]>([])
+  const { navigate } = useLocation()
 
   const { services } = useServices()
 
@@ -38,20 +38,23 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
       Header: 'Service',
       Cell: (data: Cell<ServiceData>) => (
         <CellWrapper
-          icon='fillGearFill'
+          icon="fillGearFill"
           value={
-            <Tooltip title={data.row.original.name} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={data.row.original.name}
+              enableOnlyWithEllipsisPoints
+            >
               {data.row.original.name}
             </Tooltip>
           }
           iconBackgroundColor={getColor('service')}
         />
-      )
+      ),
     },
     {
       accessor: 'version',
       Header: 'Version',
-      Cell: (data: Cell<ServiceData>) => (data.row.original.version || '—')
+      Cell: (data: Cell<ServiceData>) => data.row.original.version || '—',
     },
     {
       accessor: 'actions',
@@ -59,17 +62,19 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
       Cell: (data: Cell<ServiceData>) => (
         <ActionsContainer key={data.row.id}>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
             onClick={() => {
-              navigate(`/projects/${projectId}/environments/${environmentId}/services/${data.row.original.id}/`)
+              navigate(
+                `/projects/${projectId}/environments/${environmentId}/services/${data.row.original.id}/`
+              )
             }}
           >
             Details
           </Button>
         </ActionsContainer>
-      )
+      ),
     },
   ]
 

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useEnvironments } from 'src/redux/environments'
 
@@ -8,6 +7,7 @@ import CardLoading from 'src/components/Card/Loading'
 
 import { getColor } from 'src/helpers/theme'
 import { ComponentContainer, GridContainer, Section } from './styled'
+import useLocation from 'src/hooks/useLocation'
 
 interface ModuleCountProps {
   servers: number
@@ -17,10 +17,6 @@ interface ModuleCountProps {
   daemons: number
   network_rules: number
   ssh_keys: number
-}
-
-const handleNavigateTo = (modulePath: string) => () => {
-  navigate(modulePath)
 }
 
 interface ModulesProps {
@@ -59,6 +55,12 @@ const defaultModuleData: ModuleCountProps = {
 }
 
 const ListCards = ({ environmentModules }: ListCardsProps) => {
+  const { navigate } = useLocation()
+
+  const handleNavigateTo = (modulePath: string) => () => {
+    navigate(modulePath)
+  }
+
   return (
     <React.Fragment>
       {environmentModules.map((environmentModule) => (

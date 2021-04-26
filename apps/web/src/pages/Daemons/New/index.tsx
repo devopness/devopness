@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import { useDaemons } from 'src/app/redux/daemons'
@@ -10,6 +9,7 @@ import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import useLocation from 'src/hooks/useLocation'
 
 interface DaemonFormProps {
   name: string
@@ -31,6 +31,7 @@ interface DaemonProps {
 }
 
 const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
+  const { navigate } = useLocation()
   const { openedEnvironment } = useEnvironments()
   const { addDaemons, daemons, resetDaemonsData } = useDaemons()
 

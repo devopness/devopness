@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useServices } from 'src/redux/services'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const OpenedServiceWrapper = ({
   useEffect(
     function loadNetworkRule() {
       if (!serviceId || isNaN(Number(serviceId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathServiceContext = `/services/${serviceId}`
         const isServiceContext = hookLocation.location.href.includes(

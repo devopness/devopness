@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useApplications } from 'src/app/redux/applications'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const OpenedApplicationWrapper = ({
   useEffect(
     function loadApplication() {
       if (!applicationId || isNaN(Number(applicationId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathApplicationContext = `/applications/${applicationId}`
         const isApplicationContext = hookLocation.location.href.includes(

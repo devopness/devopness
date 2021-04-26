@@ -1,20 +1,17 @@
 import React, { useCallback, useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import useQuery from 'src/hooks/useQuery'
 import { useSourceProviders } from 'src/redux/source-providers'
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 
 import Loader from 'src/app/components/core/Loader'
-
-const navigateToSourceProviders = () => {
-  navigate('/profile/source-providers/')
-}
 
 const NewSourceProvider = () => {
   const { notifyWarning, notifySuccess } = useNotifications()
   const query = useQuery()
+  const { navigate } = useLocation()
 
   const {
     links,
@@ -22,6 +19,10 @@ const NewSourceProvider = () => {
     resetLinksError,
     resetLinksSuccess,
   } = useSourceProviders()
+
+  const navigateToSourceProviders = useCallback(() => {
+    navigate('/profile/source-providers/')
+  }, [navigate])
 
   const handleAddSourceProvider = useCallback(() => {
     if (query.has('error')) {
@@ -59,7 +60,7 @@ const NewSourceProvider = () => {
       resetLinksSuccess()
 
       notifySuccess(
-        `Your ${links.selectedProvider} account was linked successfully!`,
+        `Your ${links.selectedProvider} account was linked successfully!`
       )
 
       navigateToSourceProviders()

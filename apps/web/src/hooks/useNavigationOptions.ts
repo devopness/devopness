@@ -1,21 +1,23 @@
-import { CrumbAvatar, DropdownOption } from '../components/Dropdown'
-import { SubMenuButtonProps, SubMenuButtonType } from '../components/SubMenu'
-import { getColor, getMiniCardBackground } from '../helpers/theme'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-
-import { ButtonType } from '../components/Button'
-import { CrumbProps } from '../components/BreadCrumbs'
-import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
-import { NavigateOptionProps } from '../components/SubMenu/Navigate'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+
+import { CrumbAvatar, DropdownOption } from '../components/Dropdown'
+import { SubMenuButtonProps, SubMenuButtonType } from '../components/SubMenu'
+import { ButtonType } from '../components/Button'
+import { CrumbProps } from '../components/BreadCrumbs'
+import { NavigateOptionProps } from '../components/SubMenu/Navigate'
+
+import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
+
+import { getColor, getMiniCardBackground } from '../helpers/theme'
+
 import { useActions } from '../app/redux/actions'
 import { useApplications } from '../app/redux/applications'
 import { useCronJobs } from 'src/redux/cron-jobs'
 import { useDaemons } from '../app/redux/daemons'
 import { useDeployments } from '../app/redux/deployments'
 import { useEnvironments } from '../redux/environments'
-import useLocation from './useLocation'
 import { useNetwork } from '../redux/network'
 import { useProjects } from '../app/redux/projects'
 import { useSSHKeys } from '../app/redux/ssh-keys'
@@ -24,6 +26,7 @@ import { useServices } from '../redux/services'
 import { useSourceProviders } from '../redux/source-providers'
 import { useUI } from '../app/redux/ui'
 import { useVariables } from '../redux/variables'
+import useLocation from './useLocation'
 
 export interface Route {
   /**
@@ -83,7 +86,12 @@ interface CrumbConfigurationOptionProps {
   badge?: CrumbAvatar
 }
 
-const navigateTo = (to: string) => () => navigate(to)
+const navigateTo = (to: string) => () =>
+  navigate(to, {
+    state: {
+      previous_pathname: location.pathname,
+    },
+  })
 
 const openedServiceEnvironmentId = (
   service: SdkModels.Service
@@ -625,7 +633,7 @@ const useNavigationOptions = (): Route[] => {
           ]
 
           const handleBreadCrumbNavigateTo = () => {
-            navigate(
+            navigateTo(
               `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
             )
           }
@@ -646,7 +654,7 @@ const useNavigationOptions = (): Route[] => {
                 routePath = `${navigateCrumbSettings.navigationPath}/${application_id}`
               }
 
-              navigate(`${navigateBasePathEnvironment}/${routePath}/`)
+              navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
             }
           }
 

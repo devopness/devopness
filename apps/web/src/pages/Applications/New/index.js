@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 import PropTypes from 'prop-types'
 
@@ -14,10 +13,11 @@ import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import { useLocation } from '@reach/router'
 
 const ApplicationForm = ({ projectId, environmentId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
-
+  const { navigate } = useLocation()
   const { applications, addApplication } = useApplications()
   const { openedEnvironment } = useEnvironments()
 
@@ -40,16 +40,18 @@ const ApplicationForm = ({ projectId, environmentId }) => {
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
       build_command: formData.build_command,
-      install_dependencies_dev: formData.install_dependencies.install_dependencies_dev,
-      install_dependencies_prod: formData.install_dependencies.install_dependencies_prod,
+      install_dependencies_dev:
+        formData.install_dependencies.install_dependencies_dev,
+      install_dependencies_prod:
+        formData.install_dependencies.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
       environments: [
         {
           id: formData.environment.value,
           name: formData.environment.label,
-          servers: formData.environment.servers
-        }
-      ]
+          servers: formData.environment.servers,
+        },
+      ],
     }
 
     if (formData.application_type.value === 'web') {
@@ -64,25 +66,31 @@ const ApplicationForm = ({ projectId, environmentId }) => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/applications/`)
+    navigate(
+      `/projects/${projectId}/environments/${environmentId}/applications/`
+    )
   }
 
   useEffect(() => {
     if (applications.success) {
-      navigate(`/projects/${projectId}/environments/${environmentId}/applications/`)
+      navigate(
+        `/projects/${projectId}/environments/${environmentId}/applications/`
+      )
     }
   }, [applications.success])
 
   const steppers = [
     {
       label: 'Repository',
-      component: <RepositoryStep
-        headerTitle='Connect your code!'
-        headerSubTitle={`
+      component: (
+        <RepositoryStep
+          headerTitle="Connect your code!"
+          headerSubTitle={`
           To create an application on devopness you need to grant access
           to your code provider account with the desired repository of your solution.
         `}
-      />,
+        />
+      ),
       validateFields: [
         'source_provider',
         'repository',
@@ -93,22 +101,26 @@ const ApplicationForm = ({ projectId, environmentId }) => {
     },
     {
       label: 'Servers',
-      component: <EnvironmentServerStepUtils
-        moduleName='Applications'
-        openedEnvironment={openedEnvironment.data}
-      />,
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="Applications"
+          openedEnvironment={openedEnvironment.data}
+        />
+      ),
       validateFields: ['environment'],
     },
     {
       label: 'Stack',
-      component: <StackStep
-        headerTitle='What technologies your application is built on?'
-        headerSubTitle={`
+      component: (
+        <StackStep
+          headerTitle="What technologies your application is built on?"
+          headerSubTitle={`
           Enter the name and technological specifications of
           your application and Devopness will provide the setup
           on the servers where the application will be available.
         `}
-      />,
+        />
+      ),
       validateFields: [
         'programming_language',
         'engine_version',
@@ -117,21 +129,25 @@ const ApplicationForm = ({ projectId, environmentId }) => {
     },
     {
       label: 'Structure',
-      component: <StructureStep
-        headerTitle={`Define your repository's directory layout!`}
-        headerSubTitle={`
+      component: (
+        <StructureStep
+          headerTitle={`Define your repository's directory layout!`}
+          headerSubTitle={`
           Here you can define the directory structure to contemplate
           the specifics that your deployment and public files may need.
         `}
-      />,
+        />
+      ),
       validateFields: ['root_directory', 'public_directory'],
     },
     {
       label: 'Build and deploy',
-      component: <BuildAndDeployStep
-        headerTitle='Assemble and Kick-off settings'
-        headerSubTitle='Inform how to gather and build the resources into your application to start it in the way you want it.'
-      />,
+      component: (
+        <BuildAndDeployStep
+          headerTitle="Assemble and Kick-off settings"
+          headerSubTitle="Inform how to gather and build the resources into your application to start it in the way you want it."
+        />
+      ),
       validateFields: [
         'build_command',
         'run_type',

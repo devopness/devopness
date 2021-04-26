@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
+import useLocation from 'src/hooks/useLocation'
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
 import { useEnvironments } from 'src/redux/environments'
 
@@ -34,6 +34,7 @@ interface SSHKeyProps {
 
 const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
   const useFormMethods = useForm<SSHKeyFormProps>({ mode: 'onBlur' })
+  const { navigate } = useLocation()
 
   const { sshKeys, addSSHKeys, resetSSHKeysData } = useSSHKeys()
   const { openedEnvironment } = useEnvironments()

@@ -1,5 +1,5 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate, RouteComponentProps } from '@reach/router'
+import { RouteComponentProps } from '@reach/router'
 
 import { useProjects } from 'src/app/redux/projects'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +18,7 @@ const OpenedProjectWrapper = ({
   useEffect(
     function loadProject() {
       if (!projectId || isNaN(Number(projectId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         fetchProject(projectId)
       }

@@ -1,5 +1,5 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate, RouteComponentProps } from '@reach/router'
+import { RouteComponentProps } from '@reach/router'
 
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import { useProjects } from 'src/app/redux/projects'
@@ -12,7 +12,7 @@ const ProjectsWrapper = ({
 
   useEffect(() => {
     if (Array.isArray(projects.data) && projects.data.length === 0) {
-      navigate(`/projects/add/`)
+      hookLocation.navigate(`/projects/add/`)
     }
   }, [projects.data])
 

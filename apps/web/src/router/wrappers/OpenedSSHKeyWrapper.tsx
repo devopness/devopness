@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
 
@@ -19,7 +18,7 @@ const OpenedSSHKeyWrapper = ({
   useEffect(
     function loadNetworkRule() {
       if (!sshKeyId || isNaN(Number(sshKeyId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathSSHKeyContext = `/ssh-keys/${sshKeyId}`
         const isSSHKeyContext = hookLocation.location.href.includes(

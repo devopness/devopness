@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useVariables } from 'src/redux/variables'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const ApplicationVariablesWrapper = ({
   useEffect(
     function loadApplicationVariables() {
       if (!applicationId || isNaN(Number(applicationId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'applications/[0-9]+/variables[/]?$'
         const isVariablesContext = Boolean(

@@ -1,29 +1,53 @@
 import { useState, useEffect } from 'react'
 import {
   globalHistory,
+  navigate,
   HistoryListenerParameter,
   HistoryLocation,
-  NavigateFn
+  NavigateOptions,
 } from '@reach/router'
 
+interface HistoryLocationProps extends HistoryLocation {
+  state: {
+    previous_pathname?: string
+  }
+}
+
 export interface NavigateHistoryProps {
-  location: HistoryLocation;
-  navigate: NavigateFn;
+  location: HistoryLocationProps
+  navigate: (
+    to: string | number,
+    options?: NavigateOptions<{}> | undefined
+  ) => Promise<void>
 }
 
 const useLocation = () => {
   const initialState: NavigateHistoryProps = {
     location: globalHistory.location,
-    navigate: globalHistory.navigate,
+    navigate: (to: any, options?: NavigateOptions<{}>) => {
+      if (isNaN(Number(to))) {
+        const newOptions = {
+          ...options,
+          state: {
+            ...options?.state,
+            previous_pathname: globalHistory.location.pathname,
+          },
+        }
+        return navigate(to, newOptions)
+      }
+      return navigate(to)
+    },
   }
 
   const [state, setState] = useState<NavigateHistoryProps>(initialState)
 
   useEffect(() => {
-    const removeListener = globalHistory.listen(({ location }: HistoryListenerParameter) => {
-      const newState = Object.assign({}, initialState, { location })
-      setState(newState)
-    })
+    const removeListener = globalHistory.listen(
+      ({ location }: HistoryListenerParameter) => {
+        const newState = Object.assign({}, initialState, { location })
+        setState(newState)
+      }
+    )
 
     return () => {
       removeListener()

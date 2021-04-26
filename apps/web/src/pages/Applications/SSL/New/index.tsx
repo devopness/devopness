@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { useForm, Controller } from 'react-hook-form'
 
 import { useApplications } from 'src/app/redux/applications'
@@ -19,6 +18,7 @@ import {
 } from 'src/components/Forms'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import useLocation from 'src/hooks/useLocation'
 
 interface FormData {
   domain: string
@@ -35,6 +35,7 @@ interface SSLFormProps {
 }
 
 const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
+  const { navigate } = useLocation()
   const { openedApplication } = useApplications()
   const { addSSL, ssl, resetSSLError, resetSSLData } = useSSL()
 

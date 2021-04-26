@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
-import { navigate } from '@reach/router'
 
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
 
 import { Container, Steppers } from 'src/components/Forms'
 
@@ -29,6 +29,8 @@ interface CloudProviderForm {
 
 const NewCloudProvider = () => {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
+  const { location, navigate } = useLocation()
+
   const {
     addCredential,
     resetOpenedCredentialError,
@@ -71,14 +73,22 @@ const NewCloudProvider = () => {
   }
 
   const onCancel = () => {
-    navigate('/profile/cloud-providers')
+    if (location.state?.previous_pathname) {
+      navigate(location.state.previous_pathname)
+    } else {
+      navigate('/profile/cloud-providers')
+    }
   }
 
   useEffect(() => {
     if (openedCredential.success !== null) {
       notifySuccess(openedCredential.success)
       resetOpenedCredentialSuccess()
-      navigate('/profile/cloud-providers/')
+      if (location.state?.previous_pathname) {
+        navigate(location.state.previous_pathname)
+      } else {
+        navigate('/profile/cloud-providers')
+      }
     }
   }, [openedCredential.success])
 

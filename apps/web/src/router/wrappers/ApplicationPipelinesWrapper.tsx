@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { usePipelines } from 'src/redux/pipelines'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -21,7 +20,7 @@ const ApplicationPipelinesWrapper = ({
   useEffect(
     function loadApplicationPipelines() {
       if (!applicationId || isNaN(Number(applicationId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const regexContext = 'applications/[0-9]+/pipeline[/]?$'
         const isPipelinesContext = Boolean(

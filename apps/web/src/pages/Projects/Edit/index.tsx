@@ -1,25 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
-import { navigate } from '@reach/router'
-
 import { useForm } from 'react-hook-form'
 import { useProjects } from '../../../app/redux/projects'
 import { useNotifications } from '../../../hooks/notification'
 import useFormError from '../../../hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
 
 import {
   Label,
   Input,
   Text,
   Container,
-  Button
+  Button,
 } from '../../../components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 export interface EditProjectsProps {
   projectId: number
@@ -27,6 +22,7 @@ export interface EditProjectsProps {
 
 const EditProjects = ({ projectId }: EditProjectsProps) => {
   const [changed, setChanged] = useState<boolean>(false)
+  const { navigate } = useLocation()
 
   const {
     openedProject,
@@ -34,7 +30,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     updateProject,
     changeCurrentProject,
     resetOpenedProjectError,
-    resetOpenedProjectDone
+    resetOpenedProjectDone,
   } = useProjects()
 
   const { notifySuccess } = useNotifications()
@@ -45,22 +41,29 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     errors,
     setValue,
     setError,
-    getValues
+    getValues,
   } = useForm()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(openedProject.error, setError, fieldList, resetOpenedProjectError)
+  useFormError(
+    openedProject.error,
+    setError,
+    fieldList,
+    resetOpenedProjectError
+  )
 
-  const onSubmit = useCallback((newData: Record<string, any>) => {
-    changeCurrentProject({ ...newData })
+  const onSubmit = useCallback(
+    (newData: Record<string, any>) => {
+      changeCurrentProject({ ...newData })
 
-    updateProject({ ...openedProject.data, ...newData })
-  }, [changeCurrentProject, updateProject])
+      updateProject({ ...openedProject.data, ...newData })
+    },
+    [changeCurrentProject, updateProject]
+  )
 
-  const onCancel = useCallback((event: any): void => {
-    event.preventDefault()
+  const onCancel = (): void => {
     navigate('/projects/')
-  }, [])
+  }
 
   useEffect(() => {
     if (openedProject.success) {
@@ -89,11 +92,11 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           `}
         />
 
-        <Label value='Project Name' />
+        <Label value="Project Name" />
         <Input
-          name='name'
-          type='text'
-          placeholder='Your project'
+          name="name"
+          type="text"
+          placeholder="Your project"
           error={errors?.name}
           defaultValue={openedProject.data?.name}
           inputref={register({ required: true })}
@@ -106,9 +109,9 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
+              type="button"
               disabled={openedProject.loading}
-              buttonType='outlinedSecondary'
+              buttonType="outlinedSecondary"
               onClick={onCancel}
             >
               CANCEL
@@ -116,7 +119,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           </CancelButton>
           <ConfirmButton>
             <Button
-              type='submit'
+              type="submit"
               disabled={!changed}
               loading={openedProject.loading}
             >

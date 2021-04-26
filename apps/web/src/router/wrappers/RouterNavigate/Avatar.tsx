@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
-import { navigate } from '@reach/router'
 
+import useLocation from 'src/hooks/useLocation'
 import { useProfile } from '../../../app/redux/profile'
 import { useAuth } from '../../../redux/auth'
 
@@ -14,6 +14,7 @@ import { ContentAvatar, InitialLetter } from './styled'
 const Avatar = () => {
   const { logout } = useAuth()
   const { profile } = useProfile()
+  const { navigate } = useLocation()
 
   const options: DropdownOption[] = [
     {
@@ -54,7 +55,7 @@ const Avatar = () => {
   return (
     <ContentAvatar>
       <Dropdown
-        id='breadcrumb-dropdown'
+        id="breadcrumb-dropdown"
         items={options}
         variation={Variation.ClickableContainer}
         content={<InitialLetter>{getProfileNameInitials()}</InitialLetter>}

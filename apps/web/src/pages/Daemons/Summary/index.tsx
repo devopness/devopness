@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -12,18 +11,19 @@ import { useDaemons } from 'src/app/redux/daemons'
 
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer, ButtonLink } from './styled'
 
 const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
 
 interface DaemonData extends SdkModels.Daemon {
-  actions?: any;
+  actions?: any
 }
 
 interface DaemonProps {
-  projectId: number;
-  environmentId: number;
+  projectId: number
+  environmentId: number
 }
 
 const setTooltipOfText = (value: any) => (
@@ -34,7 +34,7 @@ const setTooltipOfText = (value: any) => (
 
 const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   const [tableData, setTableData] = useState<DaemonData[]>([])
-
+  const { navigate } = useLocation()
   const { daemons } = useDaemons()
 
   const columns: Column<DaemonData>[] = [
@@ -44,20 +44,22 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
       Cell: (data: Cell<DaemonData>) => (
         <CellWrapper
           iconBackgroundColor={getColor('daemon')}
-          icon='eye2Line'
+          icon="eye2Line"
           value={setTooltipOfText(data.row.original.name)}
         />
-      )
+      ),
     },
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: Cell<DaemonData>) => setTooltipOfText(data.row.original.command)
+      Cell: (data: Cell<DaemonData>) =>
+        setTooltipOfText(data.row.original.command),
     },
     {
       accessor: 'run_as_user',
       Header: 'Run as',
-      Cell: (data: Cell<DaemonData>) => setTooltipOfText(data.row.original.run_as_user)
+      Cell: (data: Cell<DaemonData>) =>
+        setTooltipOfText(data.row.original.run_as_user),
     },
     {
       accessor: 'application',
@@ -68,12 +70,15 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
         if (application) {
           return (
             <CellWrapper
-              icon='devices'
+              icon="devices"
               iconBackgroundColor={getColor('applications')}
               value={
                 <Tooltip title={application.name} enableOnlyWithEllipsisPoints>
                   <ButtonLink
-                    onClick={() => navigate(`../applications/${application.id}/`)}>
+                    onClick={() =>
+                      navigate(`../applications/${application.id}/`)
+                    }
+                  >
                     {application.name}
                   </ButtonLink>
                 </Tooltip>
@@ -82,26 +87,28 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
           )
         }
         return '—'
-      }
+      },
     },
     {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<DaemonData>) => (
-        <ActionsContainer key={data.row.id} >
+        <ActionsContainer key={data.row.id}>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
             onClick={() => {
-              navigate(`/projects/${projectId}/environments/${environmentId}/daemons/${data.row.original.id}/`)
+              navigate(
+                `/projects/${projectId}/environments/${environmentId}/daemons/${data.row.original.id}/`
+              )
             }}
           >
             Details
           </Button>
         </ActionsContainer>
-      )
-    }
+      ),
+    },
   ]
 
   useEffect(() => {

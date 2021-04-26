@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { navigate } from '@reach/router'
 
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import { Text, Label, Select, OptionProps } from 'src/components/Forms'
+import useLocation from 'src/hooks/useLocation'
 
 export enum DefaultSelectOptions {
   EXISTING_SERVER = 'self-hosted',
@@ -28,6 +28,7 @@ interface OriginStepProps {
 
 const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
   const { errors, control, watch } = useFormContext()
+  const { navigate } = useLocation()
 
   const { credentials, fetchCredentials } = useCloudProviders()
 

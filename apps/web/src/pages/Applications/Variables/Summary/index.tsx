@@ -1,6 +1,5 @@
 import React, { useEffect, useState, Fragment } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { Cell, Column } from 'react-table'
 import moment from 'moment'
 
@@ -20,6 +19,7 @@ import { useVariables } from 'src/redux/variables'
 import usePagination from 'src/hooks/usePagination'
 
 import { ActionsContainer } from './styled'
+import useLocation from 'src/hooks/useLocation'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -50,7 +50,7 @@ const Variables = ({
   const [deleteItemData, setDeleteItemData] = useState<DeleteVariable | null>(
     null
   )
-
+  const { navigate } = useLocation()
   const {
     variables,
     fetchApplicationVariables,

@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useEnvironments } from '../../redux/environments'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -24,7 +23,7 @@ const OpenedEnvironmentWrapper = ({
   useEffect(
     function loadEnvironment() {
       if (!environmentId || isNaN(Number(environmentId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathEnvironmentContext = `/environments/${environmentId}`
         const isEnvironmentContext = hookLocation.location.href.includes(
@@ -55,7 +54,7 @@ const OpenedEnvironmentWrapper = ({
         const pathAddServer = `/projects/${projectId}/environments/${environmentId}/servers/add/`
 
         if (!location.href.includes(pathAddServer)) {
-          navigate(pathAddServer)
+          hookLocation.navigate(pathAddServer)
         }
       }
     }

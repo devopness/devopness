@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 
 import useFormError from '../../../hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import { useEnvironments } from '../../../redux/environments'
+import useLocation from 'src/hooks/useLocation'
 
 import {
   Label,
@@ -14,34 +14,31 @@ import {
   Select,
   Text,
   Container,
-  Button
+  Button,
 } from '../../../components/Forms'
 
-import {
-  GridButtons,
-  CancelButton,
-  ConfirmButton,
-} from './styled'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 interface FormData {
   type: {
-    label: string;
-    value: any;
-  };
-  name: string;
-};
+    label: string
+    value: any
+  }
+  name: string
+}
 
 interface TypeOptions extends SdkModels.EnvironmentOptionType {
-  label?: string;
+  label?: string
 }
 
 interface EditEnvironmentProps {
-  environmentId: string;
+  environmentId: string
 }
 
 const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<TypeOptions[]>([])
   const [changedValues, setChangedValues] = useState(false)
+  const { navigate } = useLocation()
 
   const {
     setValue,
@@ -51,7 +48,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     watch,
     control,
     errors,
-    getValues
+    getValues,
   } = useForm<FormData>()
 
   const {
@@ -60,14 +57,15 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     resetEnvironmentError,
   } = useEnvironments()
 
-  const {
-    fetchEnvironmentOptions,
-    staticData,
-    resetOptions
-  } = useStaticData()
+  const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(openedEnvironment.error, setError, fieldList, resetEnvironmentError)
+  useFormError(
+    openedEnvironment.error,
+    setError,
+    fieldList,
+    resetEnvironmentError
+  )
 
   const watchAllFields = watch()
 
@@ -75,7 +73,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     updateEnvironment({
       id: environmentId,
       type: data.type.value,
-      name: data.name
+      name: data.name,
     })
   }
 
@@ -83,8 +81,11 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     navigate(-1)
   }
 
-  const handleSetFormData = (typeOptionsData: TypeOptions[], environment: SdkModels.Environment) => {
-    const typeOption: any = typeOptionsData.find(typeOption => {
+  const handleSetFormData = (
+    typeOptionsData: TypeOptions[],
+    environment: SdkModels.Environment
+  ) => {
+    const typeOption: any = typeOptionsData.find((typeOption) => {
       return typeOption.value === environment.type
     })
 
@@ -96,10 +97,12 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     const { environments } = staticData
 
     if (environments.types) {
-      const typeOptionsData = environments.types.map((type: SdkModels.EnvironmentOptionType) => ({
-        label: type.human_readable,
-        ...type
-      }))
+      const typeOptionsData = environments.types.map(
+        (type: SdkModels.EnvironmentOptionType) => ({
+          label: type.human_readable,
+          ...type,
+        })
+      )
 
       setTypeOptions(typeOptionsData)
       handleSetFormData(typeOptionsData, environmentData)
@@ -108,8 +111,9 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
 
   const handleFormChanges = () => {
     if (openedEnvironment.data !== null) {
-      const changedType = (watchAllFields.type?.value !== openedEnvironment.data.type)
-      const changedName = (watchAllFields.name !== openedEnvironment.data.name)
+      const changedType =
+        watchAllFields.type?.value !== openedEnvironment.data.type
+      const changedName = watchAllFields.name !== openedEnvironment.data.name
 
       if (changedType || changedName) {
         setChangedValues(true)
@@ -133,10 +137,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     if (openedEnvironment.data !== null && staticData.environments.types) {
       handleTypeOptions(openedEnvironment.data)
     }
-  }, [
-    openedEnvironment.data,
-    staticData.environments.types,
-  ])
+  }, [openedEnvironment.data, staticData.environments.types])
 
   useEffect(() => {
     fetchEnvironmentOptions()
@@ -149,7 +150,9 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title={`Edit Environment: ${openedEnvironment.data ? openedEnvironment.data.name : '-'}`}
+          title={`Edit Environment: ${
+            openedEnvironment.data ? openedEnvironment.data.name : '-'
+          }`}
           subTitle={`
             With Devopness, you can organize project resources
             by as many environments as you wish, possibiliting a
@@ -158,7 +161,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
           `}
         />
         <Label
-          value='Type'
+          value="Type"
           help
           helpValue={`
             The environment type doesn't apply any changes in your configuration,
@@ -167,8 +170,8 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
         />
         <Controller
           as={<Select />}
-          name='type'
-          placeholder='Select a Environment type'
+          name="type"
+          placeholder="Select a Environment type"
           control={control}
           options={typeOptions}
           defaultValue={null}
@@ -176,19 +179,19 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
           rules={{ required: true }}
         />
 
-        <Label value='Name' />
+        <Label value="Name" />
         <Input
-          type='text'
-          name='name'
-          placeholder='Environment name'
+          type="text"
+          name="name"
+          placeholder="Environment name"
           error={errors?.name}
           inputref={register({ required: true })}
         />
         <GridButtons>
           <CancelButton>
             <Button
-              type='button'
-              buttonType='outlinedSecondary'
+              type="button"
+              buttonType="outlinedSecondary"
               onClick={onCancel}
               disabled={openedEnvironment.loading}
             >
@@ -196,7 +199,11 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type='submit' disabled={!changedValues} loading={openedEnvironment.loading}>
+            <Button
+              type="submit"
+              disabled={!changedValues}
+              loading={openedEnvironment.loading}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>

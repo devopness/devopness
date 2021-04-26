@@ -1,5 +1,4 @@
 import { PropsWithChildren, useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import { useServers } from 'src/redux/servers'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -18,7 +17,7 @@ const OpenedServerWrapper = ({
   useEffect(
     function loadEnvironmentNetworkRules() {
       if (!serverId || isNaN(Number(serverId))) {
-        navigate('/404')
+        hookLocation.navigate('/404')
       } else {
         const pathServerContext = `/servers/${serverId}`
         const isServerContext = hookLocation.location.href.includes(

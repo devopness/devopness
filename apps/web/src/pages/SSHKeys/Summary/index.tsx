@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 
 import { getImageAssetURLFor } from '../../../helpers/assets'
 
@@ -13,24 +12,26 @@ import Tooltip from '../../../components/Tooltip'
 import Button from '../../../components/Button'
 
 import { getColor } from 'src/helpers/theme'
+import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
 
 const EMPTY_SSH_KEYS = getImageAssetURLFor('servers_module.svg')
 
 interface SshKeyData extends SdkModels.SshKey {
-  name: string;
-  fingerprint: string;
-  actions?: any;
+  name: string
+  fingerprint: string
+  actions?: any
 }
 
 interface SshKeysProps {
-  projectId: string;
-  environmentId: string;
+  projectId: string
+  environmentId: string
 }
 
 const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   const [tableData, setTableData] = useState<SshKeyData[]>([])
+  const { navigate } = useLocation()
 
   const { sshKeys } = useSSHKeys()
 
@@ -40,7 +41,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
       Header: 'Name key',
       Cell: (data: Cell<SshKeyData>) => (
         <CellWrapper
-          icon='key'
+          icon="key"
           iconBackgroundColor={getColor('sshKey')}
           value={
             <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
@@ -48,7 +49,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
             </Tooltip>
           }
         />
-      )
+      ),
     },
     {
       accessor: 'fingerprint',
@@ -57,24 +58,26 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
         <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
           {data.value}
         </Tooltip>
-      )
+      ),
     },
     {
       accessor: 'actions',
       Header: '',
       Cell: (data: Cell<SshKeyData>) => (
-        <ActionsContainer key={data.row.id} >
+        <ActionsContainer key={data.row.id}>
           <Button
-            type='button'
-            typeSize='medium'
+            type="button"
+            typeSize="medium"
             onClick={() => {
-              navigate(`/projects/${projectId}/environments/${environmentId}/ssh-keys/${data.row.original.id}/`)
+              navigate(
+                `/projects/${projectId}/environments/${environmentId}/ssh-keys/${data.row.original.id}/`
+              )
             }}
           >
             Details
           </Button>
         </ActionsContainer>
-      )
+      ),
     },
   ]
 

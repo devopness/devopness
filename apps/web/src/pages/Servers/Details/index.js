@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
 import { useServers } from '../../../redux/servers'
-
+import useLocation from 'src/hooks/useLocation'
 import ViewDetails from '../../../components/ViewDetails'
 
 const Server = ({ projectId, environmentId, serverId }) => {
   const [serverData, setServerData] = useState([])
+  const { navigate } = useLocation()
 
   const { openedServer } = useServers()
 

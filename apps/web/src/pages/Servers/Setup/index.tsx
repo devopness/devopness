@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
 import { find } from 'lodash'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
@@ -12,17 +11,19 @@ import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
 import InstructionStep from './InstructionStep'
 import ConnectionStep from './ConnectionStep'
+import useLocation from 'src/hooks/useLocation'
 
 interface SetupFormProps {
-  connect_command: string;
+  connect_command: string
 }
 
 interface SetupProps {
-  projectId: number;
-  environmentId: number;
+  projectId: number
+  environmentId: number
 }
 
 const SetupForm = ({ projectId, environmentId }: SetupProps) => {
+  const { navigate } = useLocation()
   const { openedServer, fetchConnectionCommand } = useServers()
   const { getActionsByResourceType } = useActions()
 
@@ -33,9 +34,9 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
     const statusOfSetupLoader = [InProgress, Pending]
 
     if (statusOfSetupLoader.includes(action.status)) {
-      const actionServers = (action.servers || [])
-      if ((actionServers.length > 0) && openedServer.data !== null) {
-        return (actionServers[0].server_id === openedServer.data.id)
+      const actionServers = action.servers || []
+      if (actionServers.length > 0 && openedServer.data !== null) {
+        return actionServers[0].server_id === openedServer.data.id
       }
     }
     return false
@@ -75,16 +76,20 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
     {
       label: 'Instruction',
       component: <InstructionStep />,
-      validateFields: []
+      validateFields: [],
     },
     {
       label: 'Connection',
-      component: <ConnectionStep
-        connectCommand={openedServer.connect_command}
-        useFormContext={useFormContext}
-        ip_address={(openedServer.data !== null) ? openedServer.data.ip_address : ''}
-      />,
-      validateFields: ['connect_command']
+      component: (
+        <ConnectionStep
+          connectCommand={openedServer.connect_command}
+          useFormContext={useFormContext}
+          ip_address={
+            openedServer.data !== null ? openedServer.data.ip_address : ''
+          }
+        />
+      ),
+      validateFields: ['connect_command'],
     },
   ]
 

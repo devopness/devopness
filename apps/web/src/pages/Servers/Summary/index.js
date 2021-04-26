@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import PropTypes from 'prop-types'
 
 import Table from 'src/components/Table'
@@ -8,7 +7,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 
 import { useServers } from 'src/redux/servers'
-
+import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -29,6 +28,7 @@ const handleGetProviderIcon = (providerName) => {
 
 const ServerSummary = ({ projectId, environmentId }) => {
   const [tableData, setTableData] = useState([])
+  const { navigate } = useLocation()
 
   const { servers } = useServers()
 

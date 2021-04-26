@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import { navigate } from '@reach/router'
 
 import Section from '../../../app/components/core/Section/index.js'
 import Card from '../../../components/Card'
@@ -8,6 +7,7 @@ import CardLoading from '../../../components/Card/Loading'
 import { useProjects } from '../../../app/redux/projects/index.js'
 import { useServers } from '../../../redux/servers'
 
+import useLocation from 'src/hooks/useLocation'
 import { getMiniCardBackground } from '../../../helpers/theme'
 
 import { ComponentContainer, GridContainer } from './styled'
@@ -23,14 +23,16 @@ interface ListCardsProps {
   projects: ProjectInterface[]
 }
 
-const handleOpenProject = (projectId: number) => () => {
-  navigate(`/projects/${projectId}/environments/`)
-}
-const handleEditProject = (projectId: number) => () => {
-  navigate(`/projects/${projectId}/edit/`)
-}
-
 const ListCards = ({ projects }: ListCardsProps) => {
+  const { navigate } = useLocation()
+
+  const handleOpenProject = (projectId: number) => () => {
+    navigate(`/projects/${projectId}/environments/`)
+  }
+  const handleEditProject = (projectId: number) => () => {
+    navigate(`/projects/${projectId}/edit/`)
+  }
+
   return (
     <React.Fragment>
       {projects.map((project: ProjectInterface, key: number) => (

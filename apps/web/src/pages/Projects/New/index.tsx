@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
-import {
-  useForm,
-  FormProvider,
-  useFormContext
-} from 'react-hook-form'
+import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
 
@@ -15,13 +10,15 @@ import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 import WelcomeProjectStep from './WelcomeProjectStep'
 import ProjectStep from './ProjectStep'
 import FormStep from './FormStep'
+import useLocation from 'src/hooks/useLocation'
 
 export interface ProjectFormProps {
-  name: string;
+  name: string
 }
 
 const ProjectForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
+  const { navigate } = useLocation()
 
   const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
 
@@ -31,7 +28,7 @@ const ProjectForm = () => {
     projects,
     fetchProjects,
     resetProjects,
-    resetProjectsError
+    resetProjectsError,
   } = useProjects()
 
   const { error, success } = projects
@@ -65,7 +62,7 @@ const ProjectForm = () => {
       }
     }
     return function clearErrors() {
-      (error !== null) && resetProjectsError()
+      error !== null && resetProjectsError()
     }
   }, [error, success])
 
@@ -75,8 +72,8 @@ const ProjectForm = () => {
     {
       label: 'Name',
       component: <FormStep useFormContext={useFormContext} />,
-      validateFields: ['name']
-    }
+      validateFields: ['name'],
+    },
   ]
 
   return (

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import { Cell, Column } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
@@ -11,6 +10,7 @@ import ListTable from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
 
+import useLocation from 'src/hooks/useLocation'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
@@ -60,7 +60,7 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
 
 const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
-
+  const { navigate } = useLocation()
   const { applications } = useApplications()
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`

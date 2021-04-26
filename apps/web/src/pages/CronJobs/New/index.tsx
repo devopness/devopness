@@ -6,10 +6,10 @@ import BuildingStep from './BuildingStep'
 import { Container } from '../../../components/Forms'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { useCronJobs } from 'src/redux/cron-jobs'
 import { useEnvironments } from 'src/redux/environments'
 import { useProjects } from 'src/app/redux/projects'
+import useLocation from 'src/hooks/useLocation'
 
 export interface SelectOption {
   label: string
@@ -34,7 +34,7 @@ interface CronJobProps {
 
 const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
-
+  const { navigate } = useLocation()
   const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
 
   const { openedProject } = useProjects()

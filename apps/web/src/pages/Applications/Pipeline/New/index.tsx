@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { navigate } from '@reach/router'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, Controller } from 'react-hook-form'
 
 import { usePipelines } from 'src/redux/pipelines'
 import { useStaticData } from 'src/app/redux/static-data'
+import useLocation from 'src/hooks/useLocation'
 import {
   Container,
   Text,
@@ -33,7 +33,7 @@ const PipelineForm = ({
 }: PipelineFormProps) => {
   const [scriptsCurrent, setScriptsCurrent] = useState<SdkModels.Script[]>([])
   const [newScriptOrder, setNewScriptOrder] = useState<number>(0)
-
+  const { navigate } = useLocation()
   const { pipelines, addPipelineToApplication } = usePipelines()
   const { staticData, fetchApplicationOptions } = useStaticData()
 
