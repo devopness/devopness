@@ -20,9 +20,9 @@ const EnvironmentNetworkRulesWrapper = ({
       if (!environmentId || isNaN(Number(environmentId))) {
         navigate('/404')
       } else {
-        const pathNetworksContext = `/environments/${environmentId}/network`
-        const isNetworksContext = hookLocation.location.href.includes(
-          pathNetworksContext
+        const regexContext = 'environments/[0-9]+/network[/]?$'
+        const isNetworksContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isNetworksContext) {
           fetchListEnvironmentNetworkRules(Number(environmentId))

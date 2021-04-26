@@ -81,7 +81,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
     return () => {
       resetSSLData()
     }
-  }, [ssl.success])
+  }, [ssl.success, ssl.actionId])
 
   useEffect(() => {
     if (openedApplication.data) {

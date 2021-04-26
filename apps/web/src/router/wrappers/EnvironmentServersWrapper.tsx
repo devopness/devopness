@@ -20,9 +20,9 @@ const EnvironmentServersWrapper = ({
       if (!environmentId || isNaN(Number(environmentId))) {
         navigate('/404')
       } else {
-        const pathServersContext = `/environments/${environmentId}/servers`
-        const isServersContext = hookLocation.location.href.includes(
-          pathServersContext
+        const regexContext = 'environments/[0-9]+/servers[/]?$'
+        const isServersContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isServersContext) {
           fetchListEnvironmentServers(Number(environmentId))

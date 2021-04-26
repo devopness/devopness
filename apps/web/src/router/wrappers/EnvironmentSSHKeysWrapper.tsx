@@ -20,9 +20,9 @@ const EnvironmentSSHKeysWrapper = ({
       if (!environmentId || isNaN(Number(environmentId))) {
         navigate('/404')
       } else {
-        const pathSshKeysContext = `/environments/${environmentId}/ssh-keys`
-        const isSshKeysContext = hookLocation.location.href.includes(
-          pathSshKeysContext
+        const regexContext = 'environments/[0-9]+/ssh-keys[/]?$'
+        const isSshKeysContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isSshKeysContext) {
           fetchListEnvironmentSshKeys(Number(environmentId))

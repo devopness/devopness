@@ -20,9 +20,9 @@ const VariableWrapper = ({
       if (!variableId) {
         navigate('/404')
       } else {
-        const pathVariablesContext = `/variables/${variableId}`
-        const isVariablesContext = hookLocation.location.href.includes(
-          pathVariablesContext
+        const regexContext = '/variables/[0-9]+/[/]?$'
+        const isVariablesContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isVariablesContext) {
           fetchVariable(Number(variableId))

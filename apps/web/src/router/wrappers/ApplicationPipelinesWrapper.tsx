@@ -23,9 +23,9 @@ const ApplicationPipelinesWrapper = ({
       if (!applicationId || isNaN(Number(applicationId))) {
         navigate('/404')
       } else {
-        const pathPipelinesContext = `/applications/${applicationId}/pipeline`
-        const isPipelinesContext = hookLocation.location.href.includes(
-          pathPipelinesContext
+        const regexContext = 'applications/[0-9]+/pipeline[/]?$'
+        const isPipelinesContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isPipelinesContext) {
           fetchApplicationPipelines(Number(applicationId))

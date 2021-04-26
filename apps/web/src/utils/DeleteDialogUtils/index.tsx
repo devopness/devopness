@@ -18,16 +18,16 @@ import { useVariables } from '../../redux/variables'
 
 export interface DeleteDialogProps {
   /** Module name */
-  module: string;
+  module: string
   /** Label to confirm action in dialog box */
-  label?: string;
-};
+  label?: string
+}
 
 interface DeleteDialogUtilsProps {
   /**
    * Dialog box setting to remove records
    * */
-  deleteDialog: DeleteDialogProps;
+  deleteDialog: DeleteDialogProps
 }
 
 const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
@@ -39,6 +39,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     applications,
     openedApplication,
     deleteApplication,
+    resetApplicationsData,
   } = useApplications()
   const {
     environments,
@@ -49,21 +50,20 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     cronJobs,
     openedCronJob,
     deleteCronJobs,
+    resetCronJobData,
   } = useCronJobs()
   const {
     deleteSSHKeys,
     sshKeys,
     openedSSHKey,
+    resetSSHKeysData,
   } = useSSHKeys()
-  const {
-    daemons,
-    openedDaemon,
-    deleteDaemon,
-  } = useDaemons()
+  const { daemons, openedDaemon, deleteDaemon, resetDaemonsData } = useDaemons()
   const {
     deleteNetworkRule,
     network,
     openedNetworkRule,
+    resetNetworkData,
   } = useNetwork()
   const {
     fetchProviders,
@@ -76,17 +76,10 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedService,
     services,
     deleteServiceById,
+    resetServicesData,
   } = useServices()
-  const {
-    deleteSSL,
-    ssl,
-    resetSSLData
-  } = useSSL()
-  const {
-    variables,
-    openedVariable,
-    deleteVariable,
-  } = useVariables()
+  const { deleteSSL, ssl, resetSSLData } = useSSL()
+  const { variables, openedVariable, deleteVariable } = useVariables()
 
   const handleDelete = () => {
     switch (deleteDialog.module) {
@@ -150,7 +143,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         if (openedProvider.data) {
           setModuleData({
             name: openedProvider.data.provider,
-            ...openedProvider.data
+            ...openedProvider.data,
           })
         }
         break
@@ -164,7 +157,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         if (openedVariable.data) {
           setModuleData({
             name: openedVariable.data.key,
-            ...openedVariable.data
+            ...openedVariable.data,
           })
         }
         break
@@ -178,7 +171,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedProvider.data,
     openedApplication.data,
     openedService.data,
-    openedVariable.data
+    openedVariable.data,
   ])
 
   useEffect(() => {
@@ -189,23 +182,27 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         }
         break
       case 'cronjobs':
-        if (cronJobs.success) {
-          cronJobs.actionId && navigate(`/actions/${cronJobs.actionId}/`)
+        if (cronJobs.success && cronJobs.actionId) {
+          resetCronJobData()
+          navigate(`/actions/${cronJobs.actionId}/`)
         }
         break
       case 'sshkeys':
-        if (sshKeys.success) {
-          sshKeys.actionId && navigate(`/actions/${sshKeys.actionId}/`)
+        if (sshKeys.success && sshKeys.actionId) {
+          resetSSHKeysData()
+          navigate(`/actions/${sshKeys.actionId}/`)
         }
         break
       case 'daemons':
-        if (daemons.success) {
-          daemons.actionId && navigate(`/actions/${daemons.actionId}/`)
+        if (daemons.success && daemons.actionId) {
+          resetDaemonsData()
+          navigate(`/actions/${daemons.actionId}/`)
         }
         break
       case 'network':
-        if (network.success) {
-          network.actionId && navigate(`/actions/${network.actionId}/`)
+        if (network.success && network.actionId) {
+          resetNetworkData()
+          navigate(`/actions/${network.actionId}/`)
         }
         break
       case 'source-providers':
@@ -216,47 +213,43 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         }
         break
       case 'applications':
-        if (applications.success) {
-          applications.actionId && navigate(`/actions/${applications.actionId}/`)
+        if (applications.success && applications.actionId) {
+          resetApplicationsData()
+          navigate(`/actions/${applications.actionId}/`)
         }
         break
       case 'services':
-        if (services.success) {
-          services.actionId && navigate(`/actions/${services.actionId}/`)
+        if (services.success && services.actionId) {
+          resetServicesData()
+          navigate(`/actions/${services.actionId}/`)
         }
         break
       case 'ssl_certificates':
         if (services.success) {
           resetSSLData()
-          navigate(`/projects/${openedProject.data.id}/applications/${openedApplication.data.id}/ssl/`)
+          navigate(
+            `/projects/${openedProject.data.id}/applications/${openedApplication.data.id}/ssl/`
+          )
         }
         break
       case 'variables':
         if (variables.success && openedEnvironment.data) {
-          navigate(`/projects/${openedProject.data.id}/environments/${openedEnvironment.data.id}/applications/${openedApplication.data.id}/variables/`)
+          navigate(
+            `/projects/${openedProject.data.id}/environments/${openedEnvironment.data.id}/applications/${openedApplication.data.id}/variables/`
+          )
         }
         break
     }
   }, [
-    environments.error,
     environments.success,
-    cronJobs.error,
     cronJobs.success,
-    sshKeys.error,
     sshKeys.success,
-    daemons.error,
     daemons.success,
-    network.error,
     network.success,
-    providers.error,
     providers.success,
-    applications.error,
     applications.success,
-    services.error,
     services.success,
-    ssl.error,
     ssl.success,
-    variables.error,
     variables.success,
   ])
 

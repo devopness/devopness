@@ -16,26 +16,26 @@ import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface ServiceFormProps {
   type: {
-    label: string;
-    value: SdkModels.ServiceName;
-  };
-  version: Record<string, string>;
-  auto_start: boolean;
-  initial_state: SdkModels.ServiceInitialState,
+    label: string
+    value: SdkModels.ServiceName
+  }
+  version: Record<string, string>
+  auto_start: boolean
+  initial_state: SdkModels.ServiceInitialState
   environment: {
-    label: string;
-    value: number;
-    servers: Array<number>;
-  };
+    label: string
+    value: number
+    servers: Array<number>
+  }
 }
 
 interface ServiceProps {
-  projectId: number;
-  environmentId: number;
+  projectId: number
+  environmentId: number
 }
 
 const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
-  const { services, addServiceToProject } = useServices()
+  const { services, addServiceToProject, resetServicesData } = useServices()
   const { openedEnvironment } = useEnvironments()
 
   const { notifySuccess } = useNotifications()
@@ -50,11 +50,11 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
         if (formValues.environment.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }
@@ -69,11 +69,13 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
       type: formData.type.value,
       auto_start: true,
       initial_state: SdkModels.ServiceInitialState.Started,
-      environments: [{
-        id: formData.environment.value,
-        name: formData.environment.label,
-        servers: formData.environment.servers
-      }],
+      environments: [
+        {
+          id: formData.environment.value,
+          name: formData.environment.label,
+          servers: formData.environment.servers,
+        },
+      ],
       version: formData.version.value,
     }
 
@@ -88,16 +90,18 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: ['type', 'version']
+      validateFields: ['type', 'version'],
     },
     {
       label: 'Environment',
-      component: <EnvironmentServerStepUtils
-        moduleName='Services'
-        openedEnvironment={openedEnvironment.data}
-      />,
-      validateFields: ['environment']
-    }
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="Services"
+          openedEnvironment={openedEnvironment.data}
+        />
+      ),
+      validateFields: ['environment'],
+    },
   ]
 
   useEffect(() => {
@@ -107,7 +111,11 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
         navigate(`/actions/${services.actionId}/`)
       }
     }
-  }, [services.success])
+
+    return () => {
+      resetServicesData()
+    }
+  }, [services.success, services.actionId])
 
   return (
     <Container noTopMargin>

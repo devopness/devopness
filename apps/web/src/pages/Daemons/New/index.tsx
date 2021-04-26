@@ -12,27 +12,27 @@ import BuildingStep, { SelectOption } from './BuildingStep'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface DaemonFormProps {
-  name: string;
-  command: string;
-  working_directory: string;
-  process_count: number;
-  run_as_user: SelectOption;
-  auto_generated?: boolean;
+  name: string
+  command: string
+  working_directory: string
+  process_count: number
+  run_as_user: SelectOption
+  auto_generated?: boolean
   environment: {
-    label: string;
-    value: number;
-    servers: number[];
+    label: string
+    value: number
+    servers: number[]
   }
 }
 
 interface DaemonProps {
-  projectId: number;
-  environmentId: number;
+  projectId: number
+  environmentId: number
 }
 
 const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
   const { openedEnvironment } = useEnvironments()
-  const { addDaemons, daemons } = useDaemons()
+  const { addDaemons, daemons, resetDaemonsData } = useDaemons()
 
   const useFormMethods = useForm<DaemonFormProps>({ mode: 'onBlur' })
 
@@ -44,10 +44,12 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
       process_count: data.process_count,
       run_as_user: data.run_as_user.value,
       auto_generated: data.auto_generated,
-      environments: [{
-        id: data.environment.value,
-        servers: data.environment.servers
-      }]
+      environments: [
+        {
+          id: data.environment.value,
+          servers: data.environment.servers,
+        },
+      ],
     })
   }
 
@@ -59,7 +61,10 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
     if (daemons.success) {
       navigate(`/actions/${daemons.actionId}/`)
     }
-  }, [daemons.success])
+    return () => {
+      resetDaemonsData()
+    }
+  }, [daemons.success, daemons.actionId])
 
   const steppers: StepperDataProps<DaemonFormProps>[] = [
     {
@@ -70,17 +75,19 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
         'command',
         'working_directory',
         'run_as_user',
-        'process_count'
-      ]
+        'process_count',
+      ],
     },
     {
       label: 'Servers',
-      component: <EnvironmentServerStepUtils
-        moduleName='Daemons'
-        openedEnvironment={openedEnvironment.data}
-      />,
-      validateFields: ['environment']
-    }
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="Daemons"
+          openedEnvironment={openedEnvironment.data}
+        />
+      ),
+      validateFields: ['environment'],
+    },
   ]
 
   const externalStepValidation = (step: number) => {
@@ -91,11 +98,11 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
         if (environment !== null && environment.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }

@@ -20,9 +20,9 @@ const ApplicationVariablesWrapper = ({
       if (!applicationId || isNaN(Number(applicationId))) {
         navigate('/404')
       } else {
-        const pathVariablesContext = `/applications/${applicationId}/variables`
-        const isVariablesContext = hookLocation.location.href.includes(
-          pathVariablesContext
+        const regexContext = 'applications/[0-9]+/variables[/]?$'
+        const isVariablesContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isVariablesContext) {
           fetchApplicationVariables(Number(applicationId))

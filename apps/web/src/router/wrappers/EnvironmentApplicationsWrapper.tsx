@@ -23,9 +23,9 @@ const EnvironmentApplicationsWrapper = ({
       if (!environmentId || isNaN(Number(environmentId))) {
         navigate('/404')
       } else {
-        const pathApplicationsContext = `/environments/${environmentId}/applications`
-        const isApplicationsContext = hookLocation.location.href.includes(
-          pathApplicationsContext
+        const regexContext = 'environments/[0-9]+/applications[/]?$'
+        const isApplicationsContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isApplicationsContext) {
           fetchListEnvironmentApplications(Number(environmentId))

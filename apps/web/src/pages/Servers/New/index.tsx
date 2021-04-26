@@ -215,10 +215,7 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
         navigate(
           `/projects/${projectId}/environments/${environmentId}/servers/${openedServer.data.id}/`
         )
-        return
-      }
-
-      if (openedServer.actionId) {
+      } else if (openedServer.actionId) {
         navigate(`/actions/${openedServer.actionId}/`)
       }
     }

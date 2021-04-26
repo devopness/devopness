@@ -14,42 +14,40 @@ import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface SSHKeyFormProps {
   type: {
-    label: string;
-    value: number;
-  };
-  name: string;
-  public_key: string;
+    label: string
+    value: number
+  }
+  name: string
+  public_key: string
   environment: {
-    label: string,
-    value: number,
+    label: string
+    value: number
     servers: Array<number>
-  };
-  to_os_user: string;
+  }
+  to_os_user: string
 }
 
 interface SSHKeyProps {
-  projectId: string;
-  environmentId: string;
+  projectId: string
+  environmentId: string
 }
 
 const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
   const useFormMethods = useForm<SSHKeyFormProps>({ mode: 'onBlur' })
 
-  const {
-    sshKeys,
-    addSSHKeys,
-    resetSSHKeysError
-  } = useSSHKeys()
+  const { sshKeys, addSSHKeys, resetSSHKeysData } = useSSHKeys()
   const { openedEnvironment } = useEnvironments()
 
   const onSubmit = (data: SSHKeyFormProps) => {
     const sshkeyData: SdkModels.SshKeyCreate = {
       name: data.name,
       public_key: data.public_key,
-      environments: [{
-        id: data.environment.value,
-        servers: data.environment.servers
-      }]
+      environments: [
+        {
+          id: data.environment.value,
+          servers: data.environment.servers,
+        },
+      ],
     }
 
     addSSHKeys(sshkeyData)
@@ -64,7 +62,7 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
       navigate(`/actions/${sshKeys.actionId}/`)
     }
     return () => {
-      resetSSHKeysError()
+      resetSSHKeysData()
     }
   }, [sshKeys.success])
 
@@ -72,20 +70,18 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: [
-        'name',
-        'public_key',
-        'to_os_user'
-      ]
+      validateFields: ['name', 'public_key', 'to_os_user'],
     },
     {
       label: 'Environment',
-      component: <EnvironmentServerStepUtils
-        moduleName='SSH Keys'
-        openedEnvironment={openedEnvironment.data}
-      />,
-      validateFields: ['environment']
-    }
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="SSH Keys"
+          openedEnvironment={openedEnvironment.data}
+        />
+      ),
+      validateFields: ['environment'],
+    },
   ]
 
   const externalStepValidation = (stepNumber: number) => {
@@ -96,11 +92,11 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
         if (environment !== null && environment?.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }

@@ -20,9 +20,9 @@ const EnvironmentCronJobsWrapper = ({
       if (!environmentId || isNaN(Number(environmentId))) {
         navigate('/404')
       } else {
-        const pathCronjobsContext = `/environments/${environmentId}/cronjobs`
-        const isCronjobsContext = hookLocation.location.href.includes(
-          pathCronjobsContext
+        const regexContext = 'environments/[0-9]+/cronjobs[/]?$'
+        const isCronjobsContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isCronjobsContext) {
           fetchListEnvironmentCronJobs(Number(environmentId))

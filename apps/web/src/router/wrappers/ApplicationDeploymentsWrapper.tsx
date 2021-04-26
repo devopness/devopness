@@ -24,9 +24,9 @@ const ApplicationDeploymentsWrapper = ({
       if (!applicationId || isNaN(Number(applicationId))) {
         navigate('/404')
       } else {
-        const pathDeploymentsContext = `/applications/${applicationId}/deployments`
-        const isDeploymentsContext = hookLocation.location.href.includes(
-          pathDeploymentsContext
+        const regexContext = 'applications/[0-9]+/deployments[/]?$'
+        const isDeploymentsContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isDeploymentsContext) {
           fetchDeploymentsByApplicationId(applicationId)

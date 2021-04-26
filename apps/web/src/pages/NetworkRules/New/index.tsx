@@ -13,35 +13,31 @@ import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import BuildingStep from './BuildingStep'
 
 export interface NetworkRulesProps {
-  name: string;
-  type: string;
+  name: string
+  type: string
   protocol: {
-    label: string;
-    value: any;
-  };
-  ip_address_from: string;
-  ip_address_to: string;
-  port_from: number;
-  port_to: number;
+    label: string
+    value: any
+  }
+  ip_address_from: string
+  ip_address_to: string
+  port_from: number
+  port_to: number
   environment: {
-    label: string,
-    value: number,
+    label: string
+    value: number
     servers: Array<number>
-  };
+  }
 }
 
 interface NetworkRulesFormProps {
-  projectId: string;
+  projectId: string
 }
 
 const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
   const { openedEnvironment } = useEnvironments()
 
-  const {
-    network,
-    addNetworkRule,
-    resetNetworkRulesError,
-  } = useNetwork()
+  const { network, addNetworkRule, resetNetworkData } = useNetwork()
 
   const useFormMethods = useForm<NetworkRulesProps>({
     defaultValues: {
@@ -54,7 +50,7 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
       port_to: undefined,
       environment: undefined,
     },
-    mode: 'onBlur'
+    mode: 'onBlur',
   })
 
   const onSubmit = (data: NetworkRulesProps) => {
@@ -66,10 +62,12 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
       ip_address_to: data.ip_address_to,
       port_from: data.port_from,
       port_to: data.port_from,
-      environments: [{
-        id: data.environment.value,
-        servers: data.environment.servers
-      }]
+      environments: [
+        {
+          id: data.environment.value,
+          servers: data.environment.servers,
+        },
+      ],
     }
 
     addNetworkRule(Number(projectId), networkModelData)
@@ -84,24 +82,26 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
       navigate(`/actions/${network.actionId}/`)
     }
     return function clearErrors() {
-      (network.error !== null) && resetNetworkRulesError()
+      resetNetworkData()
     }
-  }, [network.success, network.error, network.actionId])
+  }, [network.success, network.actionId])
 
   const steppers: StepperDataProps<NetworkRulesProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: ['name', 'port_from', 'ip_address_to', 'protocol']
+      validateFields: ['name', 'port_from', 'ip_address_to', 'protocol'],
     },
     {
       label: 'Servers',
-      component: <EnvironmentServerStepUtils
-        moduleName='Network Rules'
-        openedEnvironment={openedEnvironment.data}
-      />,
-      validateFields: ['environment']
-    }
+      component: (
+        <EnvironmentServerStepUtils
+          moduleName="Network Rules"
+          openedEnvironment={openedEnvironment.data}
+        />
+      ),
+      validateFields: ['environment'],
+    },
   ]
 
   const externalStepValidation = (stepNumber: number) => {
@@ -112,11 +112,11 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
         if (formValues.environment.servers.length === 0) {
           useFormMethods.setError('environment', {
             type: 'manual',
-            message: 'A environment must have at least one server checked.'
+            message: 'A environment must have at least one server checked.',
           })
           useFormMethods.setError('servers', {
             type: 'manual',
-            message: 'You need to select a server!'
+            message: 'You need to select a server!',
           })
           return false
         }
