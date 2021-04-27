@@ -201,15 +201,3 @@ export const TableCellValue = styled.div`
   text-overflow: ellipsis;
   white-space: nowrap;
 `
-
-export const TableCellIcon = styled.div<CellIconProps>`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 20px;
-  min-height: 20px;
-  border-radius: 5px;
-  color: white;
-  background-color: ${(props) => props.iconBackgroundColor};
-  margin-right: 10px;
-`

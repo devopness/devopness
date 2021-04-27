@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { Link as LinkReachRouter } from '@reach/router'
 import CoreText from '../../../app/components/core/Text'
 
 import { getColor } from '../../../helpers/theme'
@@ -19,16 +20,8 @@ export const Text = styled(CoreText)`
   color: ${getColor('secondaryVariant')};
 `
 
-export const Link = styled.a`
+export const Link = styled(LinkReachRouter)`
+  color: ${getColor('primary')};
   text-decoration: none;
-  color: ${getColor('primary')};
-`
-export const ButtonLink = styled.button`
-  color: ${getColor('primary')};
-  background-color: transparent;
-  border: none;
-  margin: 0;
-  padding: 0;
   cursor: pointer;
-  text-overflow: ellipsis;
 `

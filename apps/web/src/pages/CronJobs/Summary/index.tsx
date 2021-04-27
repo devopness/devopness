@@ -1,15 +1,15 @@
-import { ActionsContainer, ButtonLink } from './styled'
-import Button, { ButtonType } from 'src/components/Button'
-import { Cell, Column, RowOriginalProps } from 'react-table'
 import React, { useEffect, useState } from 'react'
-
-import CellWrapper from 'src/components/Table/CellWrapper'
+import { Cell, Column, RowOriginalProps } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
-import Table from 'src/components/Table'
-import Tooltip from 'src/components/Tooltip'
-import { getColor } from 'src/helpers/theme'
+
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useCronJobs } from 'src/redux/cron-jobs'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
+import Button, { ButtonType } from 'src/components/Button'
+import { getColor } from 'src/helpers/theme'
+import { ActionsContainer, Link } from './styled'
 import useLocation from 'src/hooks/useLocation'
 
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
@@ -87,13 +87,9 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
                   title={`${application.name}`}
                   enableOnlyWithEllipsisPoints
                 >
-                  <ButtonLink
-                    onClick={() =>
-                      navigate(`../applications/${application.id}/`)
-                    }
-                  >
+                  <Link to={`../applications/${application.id}/`}>
                     {application.name}
-                  </ButtonLink>
+                  </Link>
                 </Tooltip>
               }
             />

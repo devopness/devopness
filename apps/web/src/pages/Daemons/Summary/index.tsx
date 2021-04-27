@@ -13,7 +13,7 @@ import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
 
-import { ActionsContainer, ButtonLink } from './styled'
+import { ActionsContainer, Link } from './styled'
 
 const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
 
@@ -74,13 +74,9 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
               iconBackgroundColor={getColor('applications')}
               value={
                 <Tooltip title={application.name} enableOnlyWithEllipsisPoints>
-                  <ButtonLink
-                    onClick={() =>
-                      navigate(`../applications/${application.id}/`)
-                    }
-                  >
+                  <Link to={`../applications/${application.id}/`}>
                     {application.name}
-                  </ButtonLink>
+                  </Link>
                 </Tooltip>
               }
             />

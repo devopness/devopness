@@ -1,7 +1,7 @@
-import React, { PropsWithChildren, useMemo } from 'react'
+import React, { PropsWithChildren, memo } from 'react'
 
+import iconLoader from 'src/helpers/iconLoader'
 import { TableCellWrapper, TableCellIcon, TableCellValue } from './styled'
-import iconLoader from '../../helpers/iconLoader'
 
 interface CellWrapperProps {
   icon?: string
@@ -35,4 +35,4 @@ const CellWrapper = ({
   )
 }
 
-export default CellWrapper
+export default memo(CellWrapper)
