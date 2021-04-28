@@ -19,9 +19,9 @@ const OpenedApplicationWrapper = ({
       if (!applicationId || isNaN(Number(applicationId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathApplicationContext = `/applications/${applicationId}`
-        const isApplicationContext = hookLocation.location.href.includes(
-          pathApplicationContext
+        const regexContext = '/applications/[0-9]+'
+        const isApplicationContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isApplicationContext) {
           fetchApplicationById(Number(applicationId))

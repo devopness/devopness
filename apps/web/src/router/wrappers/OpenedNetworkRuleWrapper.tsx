@@ -19,9 +19,9 @@ const OpenedNetworkRuleWrapper = ({
       if (!networkId || isNaN(Number(networkId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathNetworkContext = `/network/${networkId}`
-        const isNetworkContext = hookLocation.location.href.includes(
-          pathNetworkContext
+        const regexContext = '/network/[0-9]+'
+        const isNetworkContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isNetworkContext) {
           fetchNetworkRuleById(Number(networkId))

@@ -20,7 +20,13 @@ const OpenedProjectWrapper = ({
       if (!projectId || isNaN(Number(projectId))) {
         hookLocation.navigate('/404')
       } else {
-        fetchProject(projectId)
+        const regexContext = '/projects/[0-9]+'
+        const isProjectsContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
+        )
+        if (isProjectsContext) {
+          fetchProject(projectId)
+        }
       }
 
       return function cleanupProject() {

@@ -19,9 +19,9 @@ const OpenedServiceWrapper = ({
       if (!serviceId || isNaN(Number(serviceId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathServiceContext = `/services/${serviceId}`
-        const isServiceContext = hookLocation.location.href.includes(
-          pathServiceContext
+        const regexContext = '/services/[0-9]+'
+        const isServiceContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isServiceContext) {
           fetchServiceById(Number(serviceId))

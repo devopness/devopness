@@ -19,7 +19,7 @@ const VariableWrapper = ({
       if (!variableId) {
         hookLocation.navigate('/404')
       } else {
-        const regexContext = '/variables/[0-9]+/[/]?$'
+        const regexContext = '/variables/[0-9]+/edit[/]?$'
         const isVariablesContext = Boolean(
           hookLocation.location.pathname.match(regexContext)
         )

@@ -19,9 +19,9 @@ const OpenedDaemonWrapper = ({
       if (!daemonId || isNaN(Number(daemonId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathDaemonContext = `/daemons/${daemonId}`
-        const isDaemonContext = hookLocation.location.href.includes(
-          pathDaemonContext
+        const regexContext = '/daemons/[0-9]+'
+        const isDaemonContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isDaemonContext) {
           fetchDaemonById(Number(daemonId))

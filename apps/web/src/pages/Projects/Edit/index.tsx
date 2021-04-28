@@ -52,27 +52,36 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     resetOpenedProjectError
   )
 
-  const onSubmit = useCallback(
-    (newData: Record<string, any>) => {
-      changeCurrentProject({ ...newData })
+  const onSubmit = (newData: Record<string, any>) => {
+    changeCurrentProject({ ...newData })
 
-      updateProject({ ...openedProject.data, ...newData })
-    },
-    [changeCurrentProject, updateProject]
-  )
+    updateProject({ ...openedProject.data, ...newData })
+  }
 
   const onCancel = (): void => {
     navigate('/projects/')
   }
 
+  const handleInputChange = (event: any) => {
+    const isDifferent = event.target.value !== openedProject.data?.name
+    setChanged(isDifferent)
+  }
+
   useEffect(() => {
     if (openedProject.success) {
-      notifySuccess('Name edited with sucess!')
+      notifySuccess('Name edited with success!')
       resetOpenedProjectDone()
       fetchProject(projectId)
       setChanged(false)
     }
-  }, [openedProject.success])
+  }, [
+    notifySuccess,
+    resetOpenedProjectDone,
+    fetchProject,
+    setChanged,
+    projectId,
+    openedProject.success,
+  ])
 
   useEffect(() => {
     if (openedProject.data) {
@@ -100,10 +109,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           error={errors?.name}
           defaultValue={openedProject.data?.name}
           inputref={register({ required: true })}
-          onChange={(event: any) => {
-            setChanged(event.target.value !== openedProject.data?.name)
-            return event
-          }}
+          onChange={handleInputChange}
         />
 
         <GridButtons>

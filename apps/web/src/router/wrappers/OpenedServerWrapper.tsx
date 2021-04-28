@@ -19,9 +19,9 @@ const OpenedServerWrapper = ({
       if (!serverId || isNaN(Number(serverId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathServerContext = `/servers/${serverId}`
-        const isServerContext = hookLocation.location.href.includes(
-          pathServerContext
+        const regexContext = '/servers/[0-9]+'
+        const isServerContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isServerContext) {
           fetchServerById(Number(serverId))

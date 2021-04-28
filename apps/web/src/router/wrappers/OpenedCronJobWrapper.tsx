@@ -19,9 +19,9 @@ const OpenedCronJobWrapper = ({
       if (!cronjobId || isNaN(Number(cronjobId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathCronJobContext = `/cronjobs/${cronjobId}`
-        const isCronJobContext = hookLocation.location.href.includes(
-          pathCronJobContext
+        const regexContext = '/cronjobs/[0-9]+'
+        const isCronJobContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isCronJobContext) {
           fetchCronJobsById(Number(cronjobId))

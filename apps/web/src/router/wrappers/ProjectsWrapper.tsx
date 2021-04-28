@@ -16,19 +16,22 @@ const ProjectsWrapper = ({
     }
   }, [projects.data])
 
-  useEffect(function loadProjects() {
-    const pathProjectsContext = '/projects'
-    const isProjectsContext = hookLocation.location.href.includes(
-      pathProjectsContext
-    )
-    if (isProjectsContext) {
-      fetchProjects()
-    }
+  useEffect(
+    function loadProjects() {
+      const regexContext = '/projects[/]?$'
+      const isProjectsContext = Boolean(
+        hookLocation.location.pathname.match(regexContext)
+      )
+      if (isProjectsContext) {
+        fetchProjects()
+      }
 
-    return function clearProjects() {
-      resetProjects()
-    }
-  }, [])
+      return function clearProjects() {
+        resetProjects()
+      }
+    },
+    [hookLocation]
+  )
 
   return children
 }

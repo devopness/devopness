@@ -25,9 +25,9 @@ const OpenedEnvironmentWrapper = ({
       if (!environmentId || isNaN(Number(environmentId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathEnvironmentContext = `/environments/${environmentId}`
-        const isEnvironmentContext = hookLocation.location.href.includes(
-          pathEnvironmentContext
+        const regexContext = '/environments/[0-9]+'
+        const isEnvironmentContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isEnvironmentContext) {
           fetchEnvironmentById(environmentId)

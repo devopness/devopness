@@ -20,9 +20,9 @@ const OpenedSSHKeyWrapper = ({
       if (!sshKeyId || isNaN(Number(sshKeyId))) {
         hookLocation.navigate('/404')
       } else {
-        const pathSSHKeyContext = `/ssh-keys/${sshKeyId}`
-        const isSSHKeyContext = hookLocation.location.href.includes(
-          pathSSHKeyContext
+        const regexContext = '/ssh-keys/[0-9]+'
+        const isSSHKeyContext = Boolean(
+          hookLocation.location.pathname.match(regexContext)
         )
         if (isSSHKeyContext) {
           fetchSSHKeysById(Number(sshKeyId))
