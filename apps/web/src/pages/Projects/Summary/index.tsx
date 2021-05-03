@@ -69,7 +69,11 @@ const SummaryProjectsPage = () => {
       <ComponentContainer>
         <GridContainer>
           {projects.loading || !projects.data ? (
-            [Array.from(Array(3)).map(() => <CardLoading />)]
+            [
+              Array.from(Array(3)).map((_, index) => (
+                <CardLoading key={`cardloading_${index}`} />
+              )),
+            ]
           ) : (
             <ListCards projects={projects.data || []} />
           )}

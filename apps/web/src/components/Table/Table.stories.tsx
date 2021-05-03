@@ -571,7 +571,7 @@ const dataWithSteps: WithStepsTableData[] = [
   },
 ]
 
-const renderRowSubComponentTableData = () => {
+const customSubRowInjectionTableData = () => {
   let output = `Install JS dependencies yarn\nRunning node v14.15.4 (npm v6.14.10)\nyarn install v1.22.5\n[1/4] Resolving packages...\n[2/4] Fetching packages...\ninfo fsevents@2.2.1: The platform "linux" is incompatible with this module.\ninfo "fsevents@2.2.1" is an optional dependency and failed compatibility check.\nExcluding it from installation.\ninfo fsevents@2.1.3: The platform "linux" is incompatible with this module.\ninfo "fsevents@2.1.3" is an optional dependency and failed compatibility check.\nExcluding it from installation.\ninfo fsevents@1.2.13: The platform "linux" is incompatible with this module.\ninfo "fsevents@1.2.13" is an optional dependency and failed compatibility check.\nExcluding it from installation.\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nDone in 123.96s.\nInstall JS dependencies npm ci\nInstall JS dependencies npm install\n\nFront-end JS`
   return <LoggerUtils text={output} />
 }
@@ -582,7 +582,7 @@ const WithSteps = () => (
     data={dataWithSteps}
     hoverColor="#f8f9ff"
     buttonLoadingEffect
-    renderRowSubComponent={renderRowSubComponentTableData}
+    customSubRowInjection={customSubRowInjectionTableData}
   />
 )
 

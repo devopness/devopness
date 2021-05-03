@@ -50,7 +50,7 @@ export const LoadingButton = styled.div`
   ${skeleton}
 `
 
-export const LoadingIcon = styled.div`
+export const CheckboxLoading = styled.div`
   width: 20px;
   height: 20px;
   border-radius: 5px;

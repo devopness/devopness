@@ -24,7 +24,6 @@ import ProgressViewerHeader, {
   ProgressViewerHeaderData,
 } from 'src/components/ProgressViewerHeader'
 import TimerCounter from 'src/components/TimerCounter'
-
 import { StatusContent, IconContent } from './styled'
 
 interface ProgressViewerUtilsProps {
@@ -51,8 +50,8 @@ interface ProgressViewerUtilsData {
     updated_at: string | undefined
   }
   status: SdkModels.ActionStatus | undefined
-  server_id: number
-  order: number
+  server_id: number | null
+  order: number | null
   disabled: boolean
   fixedLine?: {
     activated: boolean
@@ -61,6 +60,7 @@ interface ProgressViewerUtilsData {
   }
   rowType: RowTypes
   subRows: ProgressViewerUtilsData[]
+  expanded?: boolean
 }
 
 interface Resource extends SdkModels.Resource {
@@ -213,6 +213,13 @@ const counterComponent = (actionStep: SdkModels.ActionStep) => {
   )
 }
 
+const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) => {
+  if (resourceType) {
+    return MODULE_ICONS[resourceType]
+  }
+  return MODULE_ICONS.application
+}
+
 const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
   const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
 
@@ -287,22 +294,15 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
     return ''
   }, [openedActionData?.started_at])
 
-  const getModuleIcon = () => {
-    if (openedActionData !== null) {
-      return MODULE_ICONS[openedActionData.resource.type]
-    }
-    return MODULE_ICONS.application
-  }
-
   const progressViewerHeaderData: ProgressViewerHeaderData = {
     actionName: openedActionData?.type_human_readable || '',
     moduleName: openedActionData?.resource?.type_human_readable || '',
-    moduleIcon: getModuleIcon(),
+    moduleIcon: getModuleIcon(openedActionData?.resource?.type),
     registeredModuleName: openedActionData?.resource?.data?.name || '',
     showModuleSubDescription: false,
     environmentName: openedActionData?.environment?.name || '',
     status: openedActionData?.status || SdkModels.ActionStatus.Pending,
-    startedAt: startedAt,
+    startedAt,
     triggeredBy: openedActionData?.triggered_by_user?.name || '',
     successCounter: openedActionData?.summary?.servers.completed || 0,
     failedCounter: openedActionData?.summary?.servers.failed || 0,
@@ -312,6 +312,7 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
   const progressViewerTableData: ProgressViewerUtilsData[] = useMemo(() => {
     if (openedActionData !== null && Array.isArray(openedActionData.servers)) {
       const servers: SdkModels.ServerAction[] = openedActionData.servers
+      const hasOneServer = servers.length === 1
 
       const tableData: ProgressViewerUtilsData[] = servers.map(
         (server: SdkModels.ServerAction) => {
@@ -345,6 +346,7 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
           )
 
           const serverRow: ProgressViewerUtilsData = {
+            expanded: hasOneServer && server.status !== Pending,
             name: `${server?.server_name}`,
             duration: {
               id: server.server_id,
@@ -366,14 +368,13 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
                 LINE_COLOR_BY_STATUS.row[server.status || Pending].hover,
             },
             rowType: RowTypes.Row,
-            server_id: server.server_id || 0,
-            order: 0,
+            server_id: null,
+            order: null,
           }
 
           if (stepsServer.length === 1) {
             return {
               ...serverRow,
-              rowType: RowTypes.Row,
               subRows: [],
               server_id: subRowsStepsServer[0].server_id,
               order: subRowsStepsServer[0].order,
@@ -388,13 +389,14 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
     return []
   }, [openedActionData])
 
-  const renderRowSubComponentTableData = (
-    row: Row<ProgressViewerUtilsData>
-  ) => {
+  const customSubRowInjection = (row: Row<ProgressViewerUtilsData>) => {
     const { server_id, order } = row.original
-    const stepLog: ActionLog | null = findActionLogStep(server_id, order)
-    const logOutput = stepLog !== null ? stepLog.actionLogOutput : ''
-    return <LoggerUtils text={logOutput} />
+    if (server_id && order) {
+      const stepLog: ActionLog | null = findActionLogStep(server_id, order)
+      const logOutput = stepLog !== null ? stepLog.actionLogOutput : ''
+      return <LoggerUtils text={logOutput} />
+    }
+    return <div />
   }
 
   const columns: Column<ProgressViewerUtilsData>[] = [
@@ -448,38 +450,17 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
             server_id,
             order,
           }: RowOriginalProps<ProgressViewerUtilsData> = data.row.original
+          const { Pending, InProgress } = SdkModels.ActionStatus
+          const { Row, SubRow } = RowTypes
 
-          const subRowsEmpty = subRows.length === 0
+          const serverIsWaiting = rowType === Row && status === Pending
+          const serverWithoutSubRows = rowType === Row && subRows.length === 0
+          const showLogButton = serverWithoutSubRows || rowType === SubRow
+          const rowIsExpanded = data.row.original.expanded
 
-          const isSubRow =
-            (rowType === RowTypes.Row && subRowsEmpty) ||
-            rowType === RowTypes.SubRow
-
-          if (status && isSubRow) {
-            const { Pending, InProgress } = SdkModels.ActionStatus
-            const disabledButton = status
-              ? [Pending, InProgress].includes(status)
-              : status
-
-            return (
-              <Button
-                type="button"
-                typeSize="medium"
-                icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
-                onClick={() => {
-                  handleFetchActionStepLog(server_id, order)
-                  data.row.toggleRowExpanded()
-                }}
-                disabled={disabledButton}
-                revertOrientation
-              >
-                LOG
-              </Button>
-            )
-          }
           // Use the row.canExpand and row.getToggleRowExpandedProps prop getter
           // to build the toggle for expanding a row
-          if (data.row.canExpand) {
+          if (serverIsWaiting || data.row.canExpand) {
             return (
               <Button
                 type="button"
@@ -490,11 +471,34 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
                 onClick={() => {
                   data.row.toggleRowExpanded()
                 }}
+                disabled={serverIsWaiting || rowIsExpanded}
+                loading={serverIsWaiting}
               >
                 STEPS
               </Button>
             )
+          } else if (showLogButton) {
+            const disabledButton = status === Pending || status === InProgress
+
+            return (
+              <Button
+                type="button"
+                typeSize="medium"
+                icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
+                onClick={() => {
+                  if (server_id && order) {
+                    handleFetchActionStepLog(server_id, order)
+                  }
+                  data.row.toggleRowExpanded()
+                }}
+                disabled={disabledButton || rowIsExpanded}
+                revertOrientation
+              >
+                LOG
+              </Button>
+            )
           }
+
           return null
         }
         return null
@@ -541,7 +545,7 @@ const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
         hoverColor={currentRoute().background}
         loading={!openedActionData}
         emptyTableMessage="You have no action at this time."
-        renderRowSubComponent={renderRowSubComponentTableData}
+        customSubRowInjection={customSubRowInjection}
         buttonLoadingEffect
       />
     </Fragment>

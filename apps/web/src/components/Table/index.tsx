@@ -12,11 +12,13 @@ import {
   TableOptions,
   Cell,
   TableRowProps,
+  HeaderGroup,
+  Row,
 } from 'react-table'
 
 import EmptyTable from './EmptyTable'
 import LinesLoading from './LinesLoading'
-import { LoadingIcon, LoadingWrapper } from './LinesLoading/styled'
+import { CheckboxLoading, LoadingWrapper } from './LinesLoading/styled'
 
 import {
   TableWrapper,
@@ -29,51 +31,38 @@ import {
 function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
   const [dataTable, setDataTable] = useState<T[]>([])
 
-  const skipPageResetRef = useRef<boolean | null>(null)
-
-  const tableInstance: TableInstance<T> = useTable<T>(
-    {
-      columns: props.columns,
-      data: dataTable,
-      autoResetPage: !skipPageResetRef.current,
-      autoResetExpanded: !skipPageResetRef.current,
-      autoResetGroupBy: !skipPageResetRef.current,
-      autoResetSelectedRows: !skipPageResetRef.current,
-      autoResetSortBy: !skipPageResetRef.current,
-      autoResetFilters: !skipPageResetRef.current,
-      autoResetRowState: !skipPageResetRef.current,
-    },
-    useExpanded
-  )
+  const skipPageRef = useRef<any>({
+    autoReset: false,
+  })
 
   useEffect(() => {
-    // When data gets updated with this function, set a flag
-    // to disable all of the auto resetting
-    skipPageResetRef.current = true
     if (Array.isArray(props.data)) {
+      // When data gets updated with this function, set a flag
+      // to disable all of the auto resetting
+      skipPageRef.current.autoReset = true
       setDataTable(props.data)
     }
   }, [props.data])
 
   useEffect(() => {
     // After the table has updated, always remove the flag
-    skipPageResetRef.current = false
+    skipPageRef.current.autoReset = false
   }, [])
 
-  const getColumnHeader = (
-    columnHeader: React.ReactNode,
-    isLastColumn: boolean
-  ) => {
-    if (props.loading && !props.buttonLoadingEffect && isLastColumn) {
-      return (
-        <LoadingWrapper alignEnd>
-          <LoadingIcon />
-        </LoadingWrapper>
-      )
-    } else {
-      return columnHeader
-    }
-  }
+  const tableInstance: TableInstance<T> = useTable<T>(
+    {
+      ...props,
+      data: dataTable,
+      autoResetPage: !skipPageRef.current.autoReset,
+      autoResetGroupBy: !skipPageRef.current.autoReset,
+      autoResetSelectedRows: !skipPageRef.current.autoReset,
+      autoResetSortBy: !skipPageRef.current.autoReset,
+      autoResetFilters: !skipPageRef.current.autoReset,
+      autoResetRowState: !skipPageRef.current.autoReset,
+      autoResetExpanded: !skipPageRef.current.autoReset,
+    },
+    useExpanded
+  )
 
   return (
     <TableWrapper smallContainer>
@@ -84,18 +73,28 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         {...tableInstance.getTableProps()}
       >
         <thead>
-          {tableInstance.headerGroups.map((headerGroup) => (
+          {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => (
             <tr {...headerGroup.getHeaderGroupProps()}>
-              {headerGroup.headers.map((columnHeader, indexHeader) => {
-                const isLastColumn =
-                  indexHeader + 1 === tableInstance.visibleColumns.length
-                const cellRender = columnHeader.render('Header')
-                return (
-                  <th className="translate" {...columnHeader.getHeaderProps()}>
-                    {getColumnHeader(cellRender, isLastColumn)}
-                  </th>
-                )
-              })}
+              {headerGroup.headers.map(
+                (headerGroup: HeaderGroup<T>, index: number) => {
+                  const { loading, buttonLoadingEffect } = props
+                  const activeCheckboxLoading = loading && !buttonLoadingEffect
+                  const numberOfColumns = tableInstance.columns.length
+                  const isLastHeader = index + 1 === numberOfColumns
+
+                  return (
+                    <th className="translate" {...headerGroup.getHeaderProps()}>
+                      {activeCheckboxLoading && isLastHeader ? (
+                        <LoadingWrapper alignEnd>
+                          <CheckboxLoading />
+                        </LoadingWrapper>
+                      ) : (
+                        headerGroup.render('Header')
+                      )}
+                    </th>
+                  )
+                }
+              )}
             </tr>
           ))}
         </thead>
@@ -108,7 +107,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
               buttonLoadingEffect={props.buttonLoadingEffect}
             />
           ) : (
-            tableInstance.rows.map((row) => {
+            tableInstance.rows.map((row: Row<T>) => {
               tableInstance.prepareRow(row)
               const rowProps: TableRowProps = row.getRowProps()
 
@@ -138,7 +137,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
                   </TableTr>
                   {row.subRows?.length === 0 &&
                     row.isExpanded &&
-                    props.renderRowSubComponent && (
+                    props.customSubRowInjection && (
                       <TableTr
                         key={`expanded-tr-${row.index}`}
                         className="expanded-tr"
@@ -148,7 +147,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
                           colSpan={tableInstance.visibleColumns.length}
                           className="expanded-td"
                         >
-                          {props.renderRowSubComponent(row)}
+                          {props.customSubRowInjection(row)}
                         </td>
                       </TableTr>
                     )}

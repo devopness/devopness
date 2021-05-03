@@ -91,7 +91,11 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
       <Section>
         <Grid>
           {environments.loading || !environments.data ? (
-            [Array.from(Array(3)).map(() => <CardLoading />)]
+            [
+              Array.from(Array(3)).map((_, index) => (
+                <CardLoading key={`cardloading_${index}`} />
+              )),
+            ]
           ) : (
             <ListCards environmentsCardData={environmentsCardData} />
           )}

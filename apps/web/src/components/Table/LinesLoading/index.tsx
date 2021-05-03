@@ -5,7 +5,7 @@ import {
   ButtonWrapper,
   LoadingBar,
   LoadingButton,
-  LoadingIcon,
+  CheckboxLoading,
   LoadingWrapper,
 } from './styled'
 
@@ -19,14 +19,14 @@ const createIntegerList = (size: number) =>
   Array.from(Array(size), (_, index) => index)
 
 const LOADING_EFFECTS = {
-  LOADING_ICON: <LoadingIcon />,
-  LOADING_BUTTON: (
+  CHECKBOX_LOADING: <CheckboxLoading />,
+  BUTTON_LOADING: (
     <ButtonWrapper>
       <LoadingButton />
       <LoadingButton />
     </ButtonWrapper>
   ),
-  LOADING_BAR: <LoadingBar />,
+  BAR_LOADING: <LoadingBar />,
 }
 
 const collumnLoadingEffect = (
@@ -34,19 +34,19 @@ const collumnLoadingEffect = (
   numberOfColumns: number,
   buttonLoadingEffect: boolean
 ) => {
-  const { LOADING_BUTTON, LOADING_ICON, LOADING_BAR } = LOADING_EFFECTS
+  const { BUTTON_LOADING, CHECKBOX_LOADING, BAR_LOADING } = LOADING_EFFECTS
 
   if (columnOrder === numberOfColumns) {
     return (
       <LoadingWrapper alignEnd>
-        {buttonLoadingEffect ? LOADING_BUTTON : LOADING_ICON}
+        {buttonLoadingEffect ? BUTTON_LOADING : CHECKBOX_LOADING}
       </LoadingWrapper>
     )
   }
   return (
     <LoadingWrapper>
-      {columnOrder === 1 && LOADING_ICON}
-      {LOADING_BAR}
+      {columnOrder === 1 && CHECKBOX_LOADING}
+      {BAR_LOADING}
     </LoadingWrapper>
   )
 }

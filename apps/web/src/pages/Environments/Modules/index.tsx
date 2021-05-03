@@ -195,7 +195,11 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       <Section>
         <GridContainer>
           {openedEnvironment.loading || !openedEnvironment.data ? (
-            [Array.from(Array(7)).map(() => <CardLoading />)]
+            [
+              Array.from(Array(7)).map((_, index) => (
+                <CardLoading key={`cardloading_${index}`} />
+              )),
+            ]
           ) : (
             <ListCards environmentModules={environmentModules} />
           )}
