@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import PropTypes from 'prop-types'
 import { Router as ReachRouter, Redirect } from '@reach/router'
 
@@ -52,6 +52,7 @@ import SSL from 'src/pages/Applications/SSL'
 import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
+import Loader from '../../../app/components/core/Loader'
 
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
 
@@ -73,6 +74,15 @@ function PublicRouteWrapper({ as: Component, ...props }) {
 }
 
 PublicRouteWrapper.propTypes = RouteWrapperProps
+
+function RouteWrapper({ Component, fallback, ...props }) {
+  const fallbackComponent = fallback || <Loader />
+  return (
+    <Suspense fallback={fallbackComponent}>
+      <Component {...props} />
+    </Suspense>
+  )
+}
 
 function PrivateRouteWrapper({ as: Component, ...props }) {
   const { isLogged } = useAuth()
@@ -137,8 +147,16 @@ const Router = () => {
         <Projects.New path="/" />
       </PrivateRouteWrapper>
 
-      <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
-        <Projects.Summary path="/" />
+      <PrivateRouteWrapper
+        as={ProjectsWrapper}
+        fallback="teste"
+        path="projects"
+      >
+        <RouteWrapper
+          path="/"
+          Component={Projects.Summary}
+          fallback={<h1>ESSE SERA O LOAD</h1>}
+        />
 
         <OpenedProjectWrapper path=":projectId">
           <NotFound default subject="project" />
@@ -174,7 +192,11 @@ const Router = () => {
                   <Servers.Edit path="/redefine-connection/" />
                 </OpenedServerWrapper>
                 <EnvironmentServersWrapper path="/">
-                  <Servers.Summary path="/" />
+                  <RouteWrapper
+                    path="/"
+                    Component={Servers.Summary}
+                  />
+
                 </EnvironmentServersWrapper>
               </PublicWrapper>
 
