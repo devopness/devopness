@@ -27,6 +27,7 @@ import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentAppli
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
 import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
 import VariableWrapper from 'src/router/wrappers/VariableWrapper'
+import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
 
 // INFO Route pages
 import NotFound from 'src/pages/404'
@@ -114,9 +115,16 @@ const Router = () => {
         </PublicWrapper>
 
         <PublicWrapper path="cloud-providers">
+          <CloudProviders.Summary path="/" />
+
           <CloudProviders.New path="add" />
+
+          <OpenedCloudProviderWrapper path=":credentialId">
+            <CloudProviders.Details path="/" />
+          </OpenedCloudProviderWrapper>
         </PublicWrapper>
       </PrivateRouteWrapper>
+
       <PrivateRouteWrapper as={PublicWrapper} path="actions/">
         <NotFound default subject="action" />
         <ProgressViewerUtils path=":actionId" />

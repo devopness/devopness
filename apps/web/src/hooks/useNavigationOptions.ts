@@ -26,6 +26,7 @@ import { useServices } from '../redux/services'
 import { useSourceProviders } from '../redux/source-providers'
 import { useUI } from '../app/redux/ui'
 import { useVariables } from '../redux/variables'
+import { useCloudProviders } from 'src/redux/cloud-providers'
 import useLocation from './useLocation'
 
 export interface Route {
@@ -349,6 +350,7 @@ const useNavigationOptions = (): Route[] => {
   const { setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
   const { openedProvider, providers } = useSourceProviders()
+  const { openedCredential } = useCloudProviders()
   const { openedEnvironment } = useEnvironments()
   const { openedApplication } = useApplications()
   const { openedServer } = useServers()
@@ -521,7 +523,25 @@ const useNavigationOptions = (): Route[] => {
             { label: 'Profile', list: [], onClick: () => {} },
             { label: 'Cloud Providers', list: [], onClick: () => {} },
           ],
-          subcrumbs: [{ label: 'All cloud providers', list: [] }],
+          subcrumbs: [
+            {
+              label: 'All cloud providers',
+              list: [
+                {
+                  label: 'All cloud providers',
+                  onClick: navigateTo(`${navigateBasePath}/cloud-providers`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add cloud provider',
+                  onClick: navigateTo(
+                    `${navigateBasePath}/cloud-providers/add`
+                  ),
+                },
+              ],
+            },
+          ],
           submenuButtons: [
             {
               label: 'ADD CLOUD PROVIDER',
@@ -554,7 +574,7 @@ const useNavigationOptions = (): Route[] => {
       },
     ]
 
-    if (openedProvider.data !== null) {
+    if (openedCredential.data !== null) {
       optionsCloudProviders = [
         ...optionsCloudProviders,
         {
@@ -571,11 +591,17 @@ const useNavigationOptions = (): Route[] => {
             ],
             subcrumbs: [
               {
-                label: `${openedProvider.data.provider_human_readable}`,
+                label: `${openedCredential.data.name}`,
                 list: [
                   {
                     label: 'All cloud providers',
                     onClick: navigateTo(`${navigateBasePath}/cloud-providers/`),
+                  },
+                  {
+                    label: 'Add cloud provider',
+                    onClick: navigateTo(
+                      `${navigateBasePath}/cloud-providers/add`
+                    ),
                   },
                 ],
               },
@@ -599,7 +625,7 @@ const useNavigationOptions = (): Route[] => {
     }
 
     return optionsCloudProviders
-  }, [openedProvider.data, providers.links])
+  }, [openedCredential.data])
 
   const navigationOptionsActions: Route[] = useMemo((): Route[] => {
     let optionsActions: Route[] = []
@@ -2709,6 +2735,7 @@ const useNavigationOptions = (): Route[] => {
     openedVariable.loading,
     openedDeployment.loading,
     openedAction.data,
+    openedCredential.data,
   ])
 
   return navigationOptions

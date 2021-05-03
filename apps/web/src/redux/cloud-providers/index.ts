@@ -15,11 +15,11 @@ export const useCloudProviders = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    addCredential: (credentialCreate: SdkModels.CredentialCreate) => {
-      return dispatch(actionCreators.addCredential({ credentialCreate }))
-    },
-    fetchCredentials: (paginator?: Paginator<void>) => {
-      return dispatch(
+    addCredential: (credentialCreate: SdkModels.CredentialCreate) =>
+      dispatch(actionCreators.addCredential({ credentialCreate })),
+
+    fetchCredentials: (paginator?: Paginator<void>) =>
+      dispatch(
         actionCreators.fetchCredentials({
           params: {
             paginator: {
@@ -28,8 +28,18 @@ export const useCloudProviders = () => {
             },
           },
         })
-      )
-    },
+      ),
+
+    fetchCredentialById: (credentialId: number) =>
+      dispatch(
+        actionCreators.fetchCredentialById({ params: { credentialId } })
+      ),
+
+    deleteCredentialById: (credentialId: number) =>
+      dispatch(
+        actionCreators.deleteCredentialById({ params: { credentialId } })
+      ),
+
     // * Reset Opened Credential
     resetOpenedCredentialSuccess: () => {
       return dispatch(actionCreators.resetOpenedCredentialsSuccess())

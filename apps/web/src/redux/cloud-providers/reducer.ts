@@ -96,6 +96,64 @@ export default (
         },
       }
 
+    case actions.FETCH_CREDENTIAL_BY_ID:
+      return {
+        ...state,
+        openedCredential: {
+          ...state.openedCredential,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_CREDENTIAL_BY_ID_DONE:
+      return {
+        ...state,
+        openedCredential: {
+          ...state.openedCredential,
+          loading: false,
+          data: action.payload,
+        },
+      }
+
+    case actions.FETCH_CREDENTIAL_BY_ID_ERROR:
+      return {
+        ...state,
+        openedCredential: {
+          ...state.openedCredential,
+          loading: false,
+          error: action.payload,
+        },
+      }
+
+    case actions.DELETE_CREDENTIAL_BY_ID:
+      return {
+        ...state,
+        credentials: {
+          ...state.credentials,
+          loading: true,
+        },
+      }
+
+    case actions.DELETE_CREDENTIAL_BY_ID_DONE:
+      return {
+        ...state,
+        credentials: {
+          ...state.credentials,
+          success:
+            'Your  cloud provider credential was successfully removed from devopness',
+          loading: false,
+        },
+      }
+
+    case actions.DELETE_CREDENTIAL_BY_ID_ERROR:
+      return {
+        ...state,
+        credentials: {
+          ...state.credentials,
+          error: action.payload,
+        },
+      }
+
     case actions.RESET_CREDENTIALS_SUCCESS:
       return {
         ...state,

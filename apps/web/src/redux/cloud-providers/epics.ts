@@ -15,11 +15,17 @@ import {
   // constants
   ADD_CREDENTIAL,
   FETCH_CREDENTIALS,
+  FETCH_CREDENTIAL_BY_ID,
+  DELETE_CREDENTIAL_BY_ID,
   // actionCreators
   addCredentialDone,
   addCredentialError,
   fetchCredentialsDone,
   fetchCredentialsError,
+  fetchCredentialByIdDone,
+  fetchCredentialByIdError,
+  deleteCredentialByIdDone,
+  deleteCredentialByIdError,
 } from './constants'
 
 export const addCredential = (action$: ActionsObservable<CreateActionProps>) =>
@@ -48,4 +54,37 @@ export const fetchCredentials = (
     )
   )
 
-export default combineEpics(addCredential, fetchCredentials)
+export const fetchCredentialById = (
+  action$: ActionsObservable<CreateActionProps>
+) =>
+  action$.pipe(
+    ofType(FETCH_CREDENTIAL_BY_ID),
+    mergeMap<CreateActionProps, any>((action) =>
+      cloudProviders.fetchCredentialById(
+        action.payload.params.credentialId,
+        fetchCredentialByIdDone,
+        fetchCredentialByIdError
+      )
+    )
+  )
+
+export const deleteCredentialById = (
+  action$: ActionsObservable<CreateActionProps>
+) =>
+  action$.pipe(
+    ofType(DELETE_CREDENTIAL_BY_ID),
+    mergeMap<CreateActionProps, any>((action) =>
+      cloudProviders.deleteCredentialById(
+        action.payload.params.credentialId,
+        deleteCredentialByIdDone,
+        deleteCredentialByIdError
+      )
+    )
+  )
+
+export default combineEpics(
+  addCredential,
+  fetchCredentials,
+  fetchCredentialById,
+  deleteCredentialById
+)

@@ -6,7 +6,7 @@ export default {
   addCredential: (body: SdkModels.CredentialCreate, ...others: Function[]) =>
     handleApiResponse(
       () => devopnessApi.cloudProviders.addCredential(body),
-      ...others,
+      ...others
     ),
 
   listCredentials: (paginator: Paginator<void>, ...others: Function[]) =>
@@ -14,8 +14,20 @@ export default {
       () =>
         devopnessApi.cloudProviders.listCredentials(
           paginator.page,
-          paginator.perPage,
+          paginator.perPage
         ),
-      ...others,
+      ...others
+    ),
+
+  fetchCredentialById: (credentialId: number, ...others: Function[]) =>
+    handleApiResponse(
+      () => devopnessApi.cloudProviders.getCredential(credentialId),
+      ...others
+    ),
+
+  deleteCredentialById: (credentialId: number, ...others: Function[]) =>
+    handleApiResponse(
+      () => devopnessApi.cloudProviders.deleteCredential(credentialId),
+      ...others
     ),
 }

@@ -11,6 +11,14 @@ export const FETCH_CREDENTIALS = `${duckNamePrefix}/FETCH_CREDENTIALS`
 export const FETCH_CREDENTIALS_DONE = `${duckNamePrefix}/FETCH_CREDENTIALS_DONE`
 export const FETCH_CREDENTIALS_ERROR = `${duckNamePrefix}/FETCH_CREDENTIALS_ERROR`
 
+export const FETCH_CREDENTIAL_BY_ID = `${duckNamePrefix}/FETCH_CREDENTIAL_BY_ID`
+export const FETCH_CREDENTIAL_BY_ID_DONE = `${duckNamePrefix}/FETCH_CREDENTIAL_BY_ID_DONE`
+export const FETCH_CREDENTIAL_BY_ID_ERROR = `${duckNamePrefix}/FETCH_CREDENTIAL_BY_ID_ERROR`
+
+export const DELETE_CREDENTIAL_BY_ID = `${duckNamePrefix}/DELETE_CREDENTIAL_BY_ID`
+export const DELETE_CREDENTIAL_BY_ID_DONE = `${duckNamePrefix}/DELETE_CREDENTIAL_BY_ID_DONE`
+export const DELETE_CREDENTIAL_BY_ID_ERROR = `${duckNamePrefix}/DELETE_CREDENTIAL_BY_ID_ERROR`
+
 export const RESET_OPENED_CREDENTIAL_DATA = `${duckNamePrefix}/RESET_OPENED_CREDENTIAL_DATA`
 export const RESET_OPENED_CREDENTIAL_ERROR = `${duckNamePrefix}/RESET_OPENED_CREDENTIAL_ERROR`
 export const RESET_OPENED_CREDENTIAL_SUCCESS = `${duckNamePrefix}/RESET_OPENED_CREDENTIAL_SUCCESS`
@@ -29,14 +37,28 @@ export const fetchCredentials = createAction(FETCH_CREDENTIALS)
 export const fetchCredentialsDone = createAction(FETCH_CREDENTIALS_DONE)
 export const fetchCredentialsError = createAction(FETCH_CREDENTIALS_ERROR)
 
+export const fetchCredentialById = createAction(FETCH_CREDENTIAL_BY_ID)
+export const fetchCredentialByIdDone = createAction(FETCH_CREDENTIAL_BY_ID_DONE)
+export const fetchCredentialByIdError = createAction(
+  FETCH_CREDENTIAL_BY_ID_ERROR
+)
+
+export const deleteCredentialById = createAction(DELETE_CREDENTIAL_BY_ID)
+export const deleteCredentialByIdDone = createAction(
+  DELETE_CREDENTIAL_BY_ID_DONE
+)
+export const deleteCredentialByIdError = createAction(
+  DELETE_CREDENTIAL_BY_ID_ERROR
+)
+
 export const resetOpenedCredentialData = createAction(
-  RESET_OPENED_CREDENTIAL_DATA,
+  RESET_OPENED_CREDENTIAL_DATA
 )
 export const resetOpenedCredentialError = createAction(
-  RESET_OPENED_CREDENTIAL_ERROR,
+  RESET_OPENED_CREDENTIAL_ERROR
 )
 export const resetOpenedCredentialsSuccess = createAction(
-  RESET_OPENED_CREDENTIAL_SUCCESS,
+  RESET_OPENED_CREDENTIAL_SUCCESS
 )
 
 export const resetCredentialsError = createAction(RESET_CREDENTIALS_ERROR)

@@ -14,6 +14,7 @@ import { useServices } from '../../redux/services'
 import { useSourceProviders } from '../../redux/source-providers'
 import { useUI } from '../../app/redux/ui'
 import { useVariables } from '../../redux/variables'
+import { useCloudProviders } from 'src/redux/cloud-providers'
 
 import useLocation from 'src/hooks/useLocation'
 
@@ -36,6 +37,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { navigate } = useLocation()
   const { ui, setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
+  const {
+    credentials,
+    openedCredential,
+    deleteCredentialById,
+    resetCredentialData,
+  } = useCloudProviders()
   const {
     applications,
     openedApplication,
@@ -102,6 +109,9 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'source-providers':
         deleteProviderById(moduleData.id)
         break
+      case 'cloud-providers':
+        deleteCredentialById(moduleData.id)
+        break
       case 'applications':
         deleteApplication(moduleData.id)
         break
@@ -147,6 +157,9 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
             ...openedProvider.data,
           })
         }
+        break
+      case 'cloud-providers':
+        setModuleData(openedCredential.data)
         break
       case 'applications':
         setModuleData(openedApplication.data)
@@ -213,6 +226,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           navigate(`/profile/source-providers/`)
         }
         break
+      case 'cloud-providers':
+        if (credentials.success) {
+          resetCredentialData()
+          navigate(`/profile/cloud-providers/`)
+        }
+        break
       case 'applications':
         if (applications.success && applications.actionId) {
           resetApplicationsData()
@@ -252,6 +271,8 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     services.success,
     ssl.success,
     variables.success,
+    credentials.error,
+    credentials.success,
   ])
 
   return (
