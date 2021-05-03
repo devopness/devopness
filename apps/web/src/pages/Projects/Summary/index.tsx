@@ -37,7 +37,7 @@ const ListCards = ({ projects }: ListCardsProps) => {
     <React.Fragment>
       {projects.map((project: ProjectInterface, key: number) => (
         <Card
-          key={project.id}
+          key={project.name}
           title={project.name}
           avatarWrapperBackgroundColor={getMiniCardBackground(key)}
           onClickView={handleOpenProject(project.id)}

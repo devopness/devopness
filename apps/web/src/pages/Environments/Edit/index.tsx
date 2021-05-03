@@ -11,11 +11,11 @@ import useLocation from 'src/hooks/useLocation'
 import {
   Label,
   Input,
-  Select,
   Text,
   Container,
   Button,
 } from '../../../components/Forms'
+import Select, { OptionProps } from 'src/components/Forms/Select'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
@@ -27,16 +27,12 @@ interface FormData {
   name: string
 }
 
-interface TypeOptions extends SdkModels.EnvironmentOptionType {
-  label?: string
-}
-
 interface EditEnvironmentProps {
   environmentId: string
 }
 
 const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
-  const [typeOptions, setTypeOptions] = useState<TypeOptions[]>([])
+  const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const [changedValues, setChangedValues] = useState(false)
   const { navigate } = useLocation()
 
@@ -47,7 +43,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     handleSubmit,
     watch,
     control,
-    errors,
+    formState,
     getValues,
   } = useForm<FormData>()
 
@@ -82,7 +78,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   }
 
   const handleSetFormData = (
-    typeOptionsData: TypeOptions[],
+    typeOptionsData: OptionProps[],
     environment: SdkModels.Environment
   ) => {
     const typeOption: any = typeOptionsData.find((typeOption) => {
@@ -150,15 +146,21 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title={`Edit Environment: ${
-            openedEnvironment.data ? openedEnvironment.data.name : '-'
-          }`}
+          title="Edit Environment"
           subTitle={`
             With Devopness, you can organize project resources
             by as many environments as you wish, possibiliting a
             reduction of mean time to repair and better organizational
             control and migration.
           `}
+        />
+        <Label value="Name" />
+        <Input
+          type="text"
+          name="name"
+          placeholder="Environment name"
+          error={formState.errors?.name}
+          inputref={register({ required: true })}
         />
         <Label
           value="Type"
@@ -169,23 +171,19 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
           `}
         />
         <Controller
-          as={<Select />}
-          name="type"
-          placeholder="Select a Environment type"
           control={control}
-          options={typeOptions}
-          defaultValue={null}
-          error={errors?.type}
+          render={(controllerProps) => (
+            <Select
+              inputref={controllerProps.ref}
+              options={typeOptions}
+              error={formState.errors?.type}
+              {...controllerProps}
+            />
+          )}
+          key="type"
+          name="type"
           rules={{ required: true }}
-        />
-
-        <Label value="Name" />
-        <Input
-          type="text"
-          name="name"
-          placeholder="Environment name"
-          error={errors?.name}
-          inputref={register({ required: true })}
+          defaultValue={null}
         />
         <GridButtons>
           <CancelButton>
