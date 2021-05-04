@@ -659,28 +659,32 @@ const useNavigationOptions = (): Route[] => {
           ]
 
           const handleBreadCrumbNavigateTo = () => {
-            navigateTo(
+            return navigateTo(
               `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
             )
           }
 
           const handleSubcrumbNavigateTo = () => {
-            if (action.type !== SdkModels.ActionType.Remove) {
+            if (!actionTypeRemove && action.resource.data !== null) {
               const { Deployment, SslCertificate } = SdkModels.ResourceType
-
-              let routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
 
               const belongApplicationModule = [
                 Deployment,
                 SslCertificate,
               ].includes(action.resource.type)
-              const { application_id } = action.resource.data
+              const applicationId = action.resource.data.application_id
 
-              if (belongApplicationModule && application_id) {
-                routePath = `${navigateCrumbSettings.navigationPath}/${application_id}`
+              if (belongApplicationModule && applicationId) {
+                let routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
+                return navigateTo(
+                  `${navigateBasePathEnvironment}/${routePath}/`
+                )
+              } else {
+                let routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
+                return navigateTo(
+                  `${navigateBasePathEnvironment}/${routePath}/`
+                )
               }
-
-              navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
             }
           }
 
@@ -717,7 +721,7 @@ const useNavigationOptions = (): Route[] => {
                       action.project.id,
                       action.environment.id
                     ),
-                    onClick: handleBreadCrumbNavigateTo,
+                    onClick: handleBreadCrumbNavigateTo(),
                     icon: navigateCrumbSettings.icon,
                   },
                 ],
@@ -727,7 +731,7 @@ const useNavigationOptions = (): Route[] => {
                     list: handleGetDropdownOptions(),
                     onClick: actionTypeRemove
                       ? undefined
-                      : handleSubcrumbNavigateTo,
+                      : handleSubcrumbNavigateTo(),
                   },
                   { label: `#${action.id}`, list: [] },
                 ],
@@ -1149,6 +1153,7 @@ const useNavigationOptions = (): Route[] => {
                       onClick: navigateTo(`${navigateBasePath}/add/`),
                     },
                   ],
+                  onClick: navigateTo(`${navigateBasePath}/${server.id}/`),
                 },
                 { label: 'Redefine connection', list: [] },
               ],
@@ -2700,7 +2705,7 @@ const useNavigationOptions = (): Route[] => {
     return optionsNetworkRules
   }, [openedProject.data, openedEnvironment.data, openedNetworkRule.data])
 
-  const handleMountNavigation = (): void => {
+  useEffect(() => {
     setNavigationOptions([
       ...navigationOptionsActions,
       ...navigationOptionsSourceProviders,
@@ -2715,11 +2720,8 @@ const useNavigationOptions = (): Route[] => {
       ...navigationOptionsDaemons,
       ...navigationOptionsNetworkRules,
     ])
-  }
-
-  useEffect(() => {
-    handleMountNavigation()
   }, [
+    setNavigationOptions,
     location,
     openedProject.loading,
     openedProvider.loading,

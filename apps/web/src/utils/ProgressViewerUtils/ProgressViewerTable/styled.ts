@@ -1,14 +1,14 @@
 import styled from 'styled-components'
 
-export const StatusContent = styled.div`
-         display: flex;
-         align-items: center;
-       `
-
 interface IconContentProps {
-  icon?: string;
-  revertOrientation?: boolean;
+  icon?: string
+  revertOrientation?: boolean
 }
+
+export const StatusContent = styled.div`
+  display: flex;
+  align-items: center;
+`
 
 export const IconContent = styled.div<IconContentProps>`
   width: 13px;
