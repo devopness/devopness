@@ -818,39 +818,19 @@ const useNavigationOptions = (): Route[] => {
       optionsProjects = [
         ...optionsProjects,
         {
-          regex: '/projects/[0-9]+[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: [
-              {
-                badge: {
-                  bgColor: getMiniCardBackground(project.id),
-                },
-                label: `${project.name}`,
-                onClick: navigateTo(`/projects/${project.id}/environments/`),
-                list: [],
-              },
-              {
-                label: 'Overview',
-                onClick: () => {},
-                list: navigationModuleOptions(project.id),
-              },
-            ],
-            subcrumbs: [{ label: 'Summary', list: [] }],
-            submenuButtons: [],
-          },
-        },
-        {
           regex: '/projects/[0-9]+/edit[/]?$',
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
               {
-                badge: {
-                  bgColor: getMiniCardBackground(openedProject.data?.id),
-                },
-                label: `${openedProject.data?.name}`,
+                label: 'Projects',
                 onClick: () => {},
+                list: [],
+              },
+            ],
+            subcrumbs: [
+              {
+                label: `${project.name}`,
                 list: [
                   {
                     label: 'All projects',
@@ -861,9 +841,12 @@ const useNavigationOptions = (): Route[] => {
                     onClick: navigateTo(`${navigateBasePath}/add/`),
                   },
                 ],
+                onClick: navigateTo(
+                  `${navigateBasePath}/${project.id}/environments/`
+                ),
               },
+              { label: 'Edit', list: [] },
             ],
-            subcrumbs: [{ label: 'Setup', list: [] }],
             submenuButtons: [],
           },
         },
@@ -2723,19 +2706,19 @@ const useNavigationOptions = (): Route[] => {
   }, [
     setNavigationOptions,
     location,
-    openedProject.loading,
-    openedProvider.loading,
     providers.links,
-    openedEnvironment.loading,
-    openedServer.loading,
-    openedApplication.loading,
-    openedService.loading,
-    openedSSHKey.loading,
-    openedCronJob.loading,
-    openedDaemon.loading,
-    openedNetworkRule.loading,
-    openedVariable.loading,
-    openedDeployment.loading,
+    openedProvider.data,
+    openedProject.data,
+    openedEnvironment.data,
+    openedServer.data,
+    openedApplication.data,
+    openedService.data,
+    openedSSHKey.data,
+    openedCronJob.data,
+    openedDaemon.data,
+    openedNetworkRule.data,
+    openedVariable.data,
+    openedDeployment.data,
     openedAction.data,
     openedCredential.data,
   ])

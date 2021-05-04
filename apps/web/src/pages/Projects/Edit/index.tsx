@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { useForm } from 'react-hook-form'
 import { useProjects } from '../../../app/redux/projects'
@@ -26,11 +26,8 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
 
   const {
     openedProject,
-    fetchProject,
     updateProject,
-    changeCurrentProject,
     resetOpenedProjectError,
-    resetOpenedProjectDone,
   } = useProjects()
 
   const { notifySuccess } = useNotifications()
@@ -38,7 +35,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   const {
     register,
     handleSubmit,
-    errors,
+    formState,
     setValue,
     setError,
     getValues,
@@ -53,12 +50,10 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   )
 
   const onSubmit = (newData: Record<string, any>) => {
-    changeCurrentProject({ ...newData })
-
     updateProject({ ...openedProject.data, ...newData })
   }
 
-  const onCancel = (): void => {
+  const backToProjects = (): void => {
     navigate('/projects/')
   }
 
@@ -69,19 +64,10 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
 
   useEffect(() => {
     if (openedProject.success) {
-      notifySuccess('Name edited with success!')
-      resetOpenedProjectDone()
-      fetchProject(projectId)
-      setChanged(false)
+      notifySuccess('The project was successfully updated')
+      backToProjects()
     }
-  }, [
-    notifySuccess,
-    resetOpenedProjectDone,
-    fetchProject,
-    setChanged,
-    projectId,
-    openedProject.success,
-  ])
+  }, [projectId, openedProject.success])
 
   useEffect(() => {
     if (openedProject.data) {
@@ -90,10 +76,10 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   }, [openedProject.data])
 
   return (
-    <Container noTopMargin>
+    <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title={`Edit project : ${openedProject.data?.name || ''}`}
+          title="Edit project"
           subTitle={`
             The project name is a important label but don’t have any
             direct effect in their modules and access if you change it.
@@ -106,7 +92,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           name="name"
           type="text"
           placeholder="Your project"
-          error={errors?.name}
+          error={formState.errors?.name}
           defaultValue={openedProject.data?.name}
           inputref={register({ required: true })}
           onChange={handleInputChange}
@@ -118,7 +104,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
               type="button"
               disabled={openedProject.loading}
               buttonType="outlinedSecondary"
-              onClick={onCancel}
+              onClick={backToProjects}
             >
               CANCEL
             </Button>
