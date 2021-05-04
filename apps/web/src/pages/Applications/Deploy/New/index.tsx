@@ -23,13 +23,9 @@ interface DeployProps {
   applicationId: string
 }
 
-const DeployForm = ({
-  projectId,
-  environmentId,
-  applicationId,
-}: DeployProps) => {
+const DeployForm = ({ applicationId }: DeployProps) => {
   const useFormMethods = useForm<DeployFormProps>({ mode: 'onBlur' })
-  const { navigate } = useLocation()
+  const { navigate, location } = useLocation()
   const {
     addApplicationDeployment,
     applicationDeployments,
@@ -51,9 +47,13 @@ const DeployForm = ({
   }
 
   const onCancel = () => {
-    navigate(
-      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
-    )
+    const { previous_pathname } = location.state
+    if (previous_pathname) {
+      navigate(previous_pathname)
+    } else {
+      const backToApplicationDetails = '../'
+      navigate(backToApplicationDetails)
+    }
   }
 
   const steppers = [
