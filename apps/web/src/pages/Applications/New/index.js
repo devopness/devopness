@@ -13,7 +13,7 @@ import StructureStep from './StructureStep'
 import BuildAndDeployStep from './BuildAndDeployStep'
 
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
-import { useLocation } from '@reach/router'
+import useLocation from 'src/hooks/useLocation'
 
 const ApplicationForm = ({ projectId, environmentId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
