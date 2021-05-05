@@ -37,8 +37,8 @@ interface ProgressViewerTableData {
     updated_at: string | undefined
   }
   status: SdkModels.ActionStatus | undefined
-  server_id: number
-  order: number
+  server_id: number | null
+  order: number | null
   disabled: boolean
   fixedLine?: {
     activated: boolean
@@ -47,6 +47,7 @@ interface ProgressViewerTableData {
   }
   rowType: RowTypes
   subRows: ProgressViewerTableData[]
+  expanded?: boolean
 }
 
 interface Resource extends SdkModels.Resource {
@@ -222,6 +223,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   const progressViewerTableData: ProgressViewerTableData[] = useMemo(() => {
     if (openedActionData !== null && Array.isArray(openedActionData.servers)) {
       const servers: SdkModels.ServerAction[] = openedActionData.servers
+      const hasOneServer = servers.length === 1
 
       const tableData: ProgressViewerTableData[] = servers.map(
         (server: SdkModels.ServerAction) => {
@@ -255,6 +257,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
           )
 
           const serverRow: ProgressViewerTableData = {
+            expanded: hasOneServer && server.status !== Pending,
             name: `${server?.server_name}`,
             duration: {
               id: server.server_id,
@@ -276,14 +279,13 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                 LINE_COLOR_BY_STATUS.row[server.status || Pending].hover,
             },
             rowType: RowTypes.Row,
-            server_id: server.server_id || 0,
-            order: 0,
+            server_id: null,
+            order: null,
           }
 
           if (stepsServer.length === 1) {
             return {
               ...serverRow,
-              rowType: RowTypes.Row,
               subRows: [],
               server_id: subRowsStepsServer[0].server_id,
               order: subRowsStepsServer[0].order,
@@ -298,13 +300,14 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     return []
   }, [openedActionData])
 
-  const renderRowSubComponentTableData = (
-    row: Row<ProgressViewerTableData>
-  ) => {
+  const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
     const { server_id, order } = row.original
-    const stepLog: ActionLog | null = findActionLogStep(server_id, order)
-    const logOutput = stepLog !== null ? stepLog.actionLogOutput : ''
-    return <LoggerUtils text={logOutput} />
+    if (server_id && order) {
+      const stepLog: ActionLog | null = findActionLogStep(server_id, order)
+      const logOutput = stepLog !== null ? stepLog.actionLogOutput : ''
+      return <LoggerUtils text={logOutput} />
+    }
+    return <div />
   }
 
   const columns: Column<ProgressViewerTableData>[] = [
@@ -358,38 +361,17 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
             server_id,
             order,
           }: RowOriginalProps<ProgressViewerTableData> = data.row.original
+          const { Pending, InProgress } = SdkModels.ActionStatus
+          const { Row, SubRow } = RowTypes
 
-          const subRowsEmpty = subRows.length === 0
+          const serverIsWaiting = rowType === Row && status === Pending
+          const serverWithoutSubRows = rowType === Row && subRows.length === 0
+          const showLogButton = serverWithoutSubRows || rowType === SubRow
+          const rowIsExpanded = data.row.original.expanded
 
-          const isSubRow =
-            (rowType === RowTypes.Row && subRowsEmpty) ||
-            rowType === RowTypes.SubRow
-
-          if (status && isSubRow) {
-            const { Pending, InProgress } = SdkModels.ActionStatus
-            const disabledButton = status
-              ? [Pending, InProgress].includes(status)
-              : status
-
-            return (
-              <Button
-                type="button"
-                typeSize="medium"
-                icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
-                onClick={() => {
-                  handleFetchActionStepLog(server_id, order)
-                  data.row.toggleRowExpanded()
-                }}
-                disabled={disabledButton}
-                revertOrientation
-              >
-                LOG
-              </Button>
-            )
-          }
           // Use the row.canExpand and row.getToggleRowExpandedProps prop getter
           // to build the toggle for expanding a row
-          if (data.row.canExpand) {
+          if (serverIsWaiting || data.row.canExpand) {
             return (
               <Button
                 type="button"
@@ -400,11 +382,34 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                 onClick={() => {
                   data.row.toggleRowExpanded()
                 }}
+                disabled={serverIsWaiting || rowIsExpanded}
+                loading={serverIsWaiting}
               >
                 STEPS
               </Button>
             )
+          } else if (showLogButton) {
+            const disabledButton = status === Pending || status === InProgress
+
+            return (
+              <Button
+                type="button"
+                typeSize="medium"
+                icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
+                onClick={() => {
+                  if (server_id && order) {
+                    handleFetchActionStepLog(server_id, order)
+                  }
+                  data.row.toggleRowExpanded()
+                }}
+                disabled={disabledButton || rowIsExpanded}
+                revertOrientation
+              >
+                LOG
+              </Button>
+            )
           }
+
           return null
         }
         return null
@@ -428,7 +433,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       hoverColor={currentRoute().background}
       loading={!openedActionData}
       emptyTableMessage="You have no action at this time."
-      renderRowSubComponent={renderRowSubComponentTableData}
+      customSubRowInjection={customSubRowInjection}
       buttonLoadingEffect
     />
   )

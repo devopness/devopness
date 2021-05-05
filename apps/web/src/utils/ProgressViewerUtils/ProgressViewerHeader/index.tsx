@@ -59,9 +59,9 @@ const MODULE_ICONS = {
   },
 }
 
-const getModuleIcon = (type?: SdkModels.ResourceType) => {
-  if (type) {
-    return MODULE_ICONS[type]
+const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) => {
+  if (resourceType) {
+    return MODULE_ICONS[resourceType]
   }
   return MODULE_ICONS.application
 }
@@ -89,7 +89,7 @@ const ProgressViewerHeader = () => {
       showModuleSubDescription: false,
       environmentName: openedActionData?.environment?.name || '',
       status: openedActionData?.status || SdkModels.ActionStatus.Pending,
-      startedAt: startedAt,
+      startedAt,
       triggeredBy: openedActionData?.triggered_by_user?.name || '',
       successCounter: openedActionData?.summary?.servers.completed || 0,
       failedCounter: openedActionData?.summary?.servers.failed || 0,
