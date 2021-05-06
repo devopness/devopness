@@ -2,46 +2,34 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import {
-  Label,
-  Select,
-  Text
-} from 'src/components/Forms'
+import { Label, Select, Text } from 'src/components/Forms'
 
 import { useStaticData } from 'src/app/redux/static-data'
 
 interface SelectOption {
-  label: string;
-  value: any;
+  label: string
+  value: any
 }
 
 interface ServiceType extends SdkModels.ServiceType {
-  label: string;
+  label: string
 }
 
 const BuildingStep = () => {
   const [typeOptions, setTypeOptions] = useState<ServiceType[]>([])
   const [supportedVersions, setSupportedVersions] = useState<SelectOption[]>([])
 
-  const {
-    control,
-    errors,
-    watch,
-    setValue
-  } = useFormContext()
+  const { control, formState, watch, setValue } = useFormContext()
 
-  const {
-    fetchServiceOptions,
-    staticData,
-    resetOptions
-  } = useStaticData()
+  const { fetchServiceOptions, staticData, resetOptions } = useStaticData()
 
   const handleSetServiceOptions = (types: SdkModels.ServiceType[]): void => {
-    const typeOptions: ServiceType[] = types
-      .map((type: SdkModels.ServiceType) => ({
+    const typeOptions: ServiceType[] = types.map(
+      (type: SdkModels.ServiceType) => ({
         label: type.human_readable,
         ...type,
-      }))
+      })
+    )
 
     setTypeOptions(typeOptions)
   }
@@ -49,11 +37,12 @@ const BuildingStep = () => {
   const handleSupportedVersions = (service: ServiceType): void => {
     setValue('version', null)
 
-    const supportedVersions: SelectOption[] = service.supported_versions
-      .map((support: SdkModels.ServiceTypeSupportedVersions): SelectOption => ({
-        label: (support.version || '—'),
-        value: (support.version || '—')
-      }))
+    const supportedVersions: SelectOption[] = service.supported_versions.map(
+      (support: SdkModels.ServiceTypeSupportedVersions): SelectOption => ({
+        label: support.version || '—',
+        value: support.version || '—',
+      })
+    )
 
     setSupportedVersions(supportedVersions)
   }
@@ -83,34 +72,45 @@ const BuildingStep = () => {
   return (
     <>
       <Text
-        title='Manage essential background services for your solution'
+        title="Manage essential background services for your solution"
         subTitle={`
           Applications often rely on background processes, such as web servers or databases,
           to deliver results. With devopness, you can easily manage these services in one place.          Applications often rely on background processes, such as web servers or databases, to deliver results. With devopness, you can easily manage these services in one place.
         `}
       />
 
-      <Label value='Service' />
+      <Label value="Service" />
       <Controller
-        key='service_type'
-        as={<Select />}
-        name='type'
         control={control}
-        options={typeOptions}
-        error={errors?.type}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={typeOptions}
+            error={formState.errors?.type}
+            {...controllerProps}
+          />
+        )}
+        key="type"
+        name="type"
         rules={{ required: true }}
+        defaultValue={null}
       />
 
-      <Label value='Version' />
+      <Label value="Version" />
       <Controller
-        key='service_version'
-        as={<Select />}
-        defaultValue={null}
-        name='version'
         control={control}
-        options={supportedVersions}
-        error={errors?.version}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={supportedVersions}
+            error={formState.errors?.version}
+            {...controllerProps}
+          />
+        )}
+        key="version"
+        name="version"
         rules={{ required: true }}
+        defaultValue={null}
       />
     </>
   )

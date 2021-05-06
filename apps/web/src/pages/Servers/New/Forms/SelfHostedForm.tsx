@@ -17,7 +17,7 @@ export const selfHostedStepDetails: StepDetails = {
 }
 
 const SelfHostedForm = () => {
-  const { errors, register, control } = useFormContext()
+  const { formState, register, control } = useFormContext()
 
   return (
     <>
@@ -39,7 +39,7 @@ const SelfHostedForm = () => {
       <Input
         type="text"
         name="hostname"
-        error={errors?.hostname}
+        error={formState.errors?.hostname}
         inputref={register({ required: true })}
       />
 
@@ -47,7 +47,7 @@ const SelfHostedForm = () => {
       <Input
         type="text"
         name="ip_address"
-        error={errors?.ip_address}
+        error={formState.errors?.ip_address}
         inputref={register({ required: true })}
       />
 
@@ -57,22 +57,26 @@ const SelfHostedForm = () => {
         removeArrows
         name="ssh_port"
         placeholder="22"
-        error={errors?.ssh_port}
+        error={formState.errors?.ssh_port}
         inputref={register({ required: true })}
       />
 
       <Label value="OS" />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
+            error={formState.errors?.os}
+            isDisabled
+            {...controllerProps}
+          />
+        )}
         key="os"
         name="os"
-        options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
-        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
-        error={errors?.os}
         rules={{ required: true }}
-        control={control}
-        isDisabled
-        blurInputOnSelect
+        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
       />
 
       <Label
@@ -84,21 +88,26 @@ const SelfHostedForm = () => {
         `}
       />
       <Controller
-        as={<Select />}
-        key="validate_web_public_access"
-        name="validate_web_public_access"
-        options={[
-          { label: 'Yes', value: true },
-          { label: 'No', value: false },
-        ]}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={[
+              { label: 'Yes', value: true },
+              { label: 'No', value: false },
+            ]}
+            error={formState.errors?.validate_access_to_server}
+            isDisabled
+            {...controllerProps}
+          />
+        )}
+        key="validate_access_to_server"
+        name="validate_access_to_server"
+        rules={{ required: true }}
         defaultValue={{
           label: 'Yes',
           value: true,
         }}
-        error={errors?.validate_access_to_server}
-        rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
       />
     </>
   )

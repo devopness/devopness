@@ -52,7 +52,7 @@ const BranchStep = () => {
     resetOpenedRepository,
   } = useRepositories()
 
-  const { control, errors, setValue } = useFormContext()
+  const { control, setValue, formState } = useFormContext()
 
   const handleFetchRepository = useCallback((application: Application) => {
     const { source_provider, repository_owner, repository_name } = application
@@ -137,15 +137,20 @@ const BranchStep = () => {
       </Illustration>
       <Label value="Select a branch" />
       <Controller
-        as={<SelectCustom isLoading={openedRepository.loading} />}
+        control={control}
+        render={(controllerProps) => (
+          <SelectCustom
+            inputref={controllerProps.ref}
+            options={branchOptions}
+            error={formState.errors?.branch || formState.errors?.hash}
+            isLoading={openedRepository.loading}
+            {...controllerProps}
+          />
+        )}
         key="branch"
         name="branch"
-        options={branchOptions}
-        defaultValue={null}
-        error={errors?.branch || errors?.hash}
         rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
+        defaultValue={null}
       />
     </Fragment>
   )

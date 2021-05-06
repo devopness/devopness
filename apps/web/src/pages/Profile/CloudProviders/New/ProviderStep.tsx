@@ -5,7 +5,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { CloudProviderValues } from '.'
 
 const ProviderStep = () => {
-  const { errors } = useFormContext()
+  const { formState, control } = useFormContext()
 
   const cloudProvidersDefault = [
     {
@@ -21,22 +21,28 @@ const ProviderStep = () => {
   return (
     <>
       <Text
-        title='Choose your Cloud Provider'
+        title="Choose your Cloud Provider"
         subTitle={`
           Add new servers faster by launching instances directly from
           Devopness via credentials of your Cloud provider account!
         `}
       />
-      <Label value='Source Provider' />
+      <Label value="Source Provider" />
       <Controller
-        render={props => <Select {...props} options={cloudProvidersDefault} />}
-        defaultValue={null}
-        name='provider_id'
-        key='provider_id'
-        options={cloudProvidersDefault}
-        placeholder='Select...'
-        error={errors?.provider_id}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={cloudProvidersDefault}
+            error={formState.errors?.provider_id}
+            placeholder="Select..."
+            {...controllerProps}
+          />
+        )}
+        name="provider_id"
+        key="provider_id"
         rules={{ required: true }}
+        defaultValue={null}
       />
     </>
   )

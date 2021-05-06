@@ -1,47 +1,32 @@
 import React, { useEffect, useState } from 'react'
-import { Controller } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from '../../../app/redux/static-data'
 
-import {
-  Input,
-  Select,
-  Text,
-  Label
-} from '../../../components/Forms'
+import { Input, Text, Label } from '../../../components/Forms'
+import Select, { OptionProps } from 'src/components/Forms/Select'
 
 interface SelectOption {
-  label: string;
-  value: any;
+  label: string
+  value: any
 }
 
 interface BuildingStepProps {
-  useFormContext: any;
-  userOptions: SelectOption[];
+  userOptions: SelectOption[]
 }
 
-interface CronJobFrequency extends SdkModels.CronJobFrequency {
-  label?: SdkModels.CronJobPattern;
-}
+const BuildingStep = ({ userOptions }: BuildingStepProps) => {
+  const [frequencyOptions, setFrequencyOptions] = useState<OptionProps[]>([])
 
-const BuildingStep = (props: BuildingStepProps) => {
-  const [frequencyOptions, setFrequencyOptions] = useState<CronJobFrequency[]>([])
+  const { setValue, register, control, formState } = useFormContext()
 
-  const {
-    setValue,
-    register,
-    control,
-    errors,
-  } = props.useFormContext()
+  const { fetchCronJobOptions, staticData, resetOptions } = useStaticData()
 
-  const {
-    fetchCronJobOptions,
-    staticData,
-    resetOptions,
-  } = useStaticData()
-
-  const handleSetOptionDefault = (field: string, option: Record<string, any>) => {
+  const handleSetOptionDefault = (
+    field: string,
+    option: Record<string, any>
+  ) => {
     setValue(field, option)
   }
 
@@ -49,22 +34,23 @@ const BuildingStep = (props: BuildingStepProps) => {
     if (staticData.cronjobs.frequencies !== null) {
       const { frequencies } = staticData.cronjobs
 
-      let frequencyOptionsData: CronJobFrequency[] = frequencies
-        .map((frequency: SdkModels.CronJobFrequency) => ({
+      let frequencyOptionsData: OptionProps[] = frequencies.map(
+        (frequency: SdkModels.CronJobFrequency) => ({
           label: frequency.human_readable,
-          ...frequency,
-        }))
+          value: frequency.value,
+        })
+      )
 
       setFrequencyOptions(frequencyOptionsData)
     }
   }
 
   useEffect(() => {
-    const [firstOption] = props.userOptions
+    const [firstOption] = userOptions
     if (firstOption) {
       handleSetOptionDefault('run_as_user', firstOption)
     }
-  }, [props.userOptions])
+  }, [userOptions])
 
   useEffect(() => {
     handleSetFrequencyOptions()
@@ -78,84 +64,95 @@ const BuildingStep = (props: BuildingStepProps) => {
     }
   }, [])
 
-  return (<>
-    <Text
-      title='Schedule Tasks to automate your routine'
-      subTitle='A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed.'
-    />
+  return (
+    <>
+      <Text
+        title="Schedule Tasks to automate your routine"
+        subTitle="A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed."
+      />
 
-    <Label value='Name' />
-    <Input
-      type='text'
-      key='name'
-      name='name'
-      placeholder='Ex: cron with env'
-      error={errors?.name}
-      inputref={register({ required: true })}
-    />
+      <Label value="Name" />
+      <Input
+        type="text"
+        key="name"
+        name="name"
+        placeholder="Ex: cron with env"
+        error={formState.errors?.name}
+        inputref={register({ required: true })}
+      />
 
-    <Label value='Command' />
-    <Input
-      type='text'
-      key='command'
-      name='command'
-      placeholder='Ex: echo devopness rocks!'
-      error={errors?.command}
-      inputref={register({ required: true })}
-    />
+      <Label value="Command" />
+      <Input
+        type="text"
+        key="command"
+        name="command"
+        placeholder="Ex: echo devopness rocks!"
+        error={formState.errors?.command}
+        inputref={register({ required: true })}
+      />
 
-    {
-      props.userOptions && (<>
-        <Label
-          value='Run as'
-          help
-          helpValue={`
+      {userOptions && (
+        <>
+          <Label
+            value="Run as"
+            help
+            helpValue={`
           We recommend running your Cron jobs
           under a system user account that has
           only the required privileges for the task.
           Using root for a Cron job should be very
           rare and avoided whenever possible.
           `}
-        />
-        <Controller
-          as={<Select />}
-          key='run_as_user'
-          name='run_as_user'
-          options={props.userOptions}
-          defaultValue={null}
-          placeholder='Select a user'
-          error={errors?.run_as_user}
-          rules={{ required: true }}
-          control={control}
-        />
-      </>)
-    }
+          />
+          <Controller
+            control={control}
+            render={(controllerProps) => (
+              <Select
+                inputref={controllerProps.ref}
+                options={userOptions}
+                error={formState.errors?.run_as_user}
+                {...controllerProps}
+              />
+            )}
+            key="run_as_user"
+            name="run_as_user"
+            placeholder="Select a user"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+        </>
+      )}
 
-    {
-      frequencyOptions &&
-      (<>
-        <Label
-          value='Frequency'
-          help
-          helpValue={`
+      {frequencyOptions && (
+        <>
+          <Label
+            value="Frequency"
+            help
+            helpValue={`
           All daily basis tasks run at 00:00,
           machines configurated by devopness use
           the UTC+00 timezone by default.`}
-        />
-        <Controller
-          as={<Select />}
-          key='pattern'
-          name='pattern'
-          options={frequencyOptions}
-          defaultValue={null}
-          placeholder='Select a frequency'
-          error={errors?.pattern}
-          rules={{ required: true }}
-          control={control}
-        />
-      </>)
-    }
-  </>)
+          />
+          <Controller
+            control={control}
+            render={(controllerProps) => (
+              <Select
+                inputref={controllerProps.ref}
+                options={frequencyOptions}
+                error={formState.errors?.pattern}
+                {...controllerProps}
+              />
+            )}
+            key="pattern"
+            name="pattern"
+            placeholder="Select a frequency"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+        </>
+      )}
+    </>
+  )
 }
 
 export default BuildingStep

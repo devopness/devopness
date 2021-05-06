@@ -12,11 +12,11 @@ import useLocation from 'src/hooks/useLocation'
 import {
   Label,
   Input,
-  Select,
   Text,
   Container,
   Button,
 } from '../../../components/Forms'
+import Select, { OptionProps } from 'src/components/Forms/Select'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
@@ -28,12 +28,8 @@ interface FormData {
   name: string
 }
 
-interface TypeOptions extends SdkModels.EnvironmentOptionType {
-  label?: string
-}
-
 const NewEnvironment = () => {
-  const [typeOptions, setTypeOptions] = useState<TypeOptions[]>([])
+  const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
 
   const { openedProject } = useProjects()
@@ -43,7 +39,7 @@ const NewEnvironment = () => {
   const {
     register,
     handleSubmit,
-    errors,
+    formState,
     setError,
     control,
     getValues,
@@ -133,14 +129,20 @@ const NewEnvironment = () => {
           `}
         />
         <Controller
-          as={<Select />}
-          name="type"
           control={control}
-          options={typeOptions}
-          defaultValue={null}
+          render={(controllerProps) => (
+            <Select
+              inputref={controllerProps.ref}
+              options={typeOptions}
+              error={formState.errors?.type}
+              {...controllerProps}
+            />
+          )}
+          key="type"
+          name="type"
           placeholder="Select a Environment type"
-          error={errors?.type}
           rules={{ required: true }}
+          defaultValue={null}
         />
 
         <Label value="Name" />
@@ -148,7 +150,7 @@ const NewEnvironment = () => {
           type="text"
           name="name"
           placeholder="Environment name"
-          error={errors?.name}
+          error={formState.errors?.name}
           inputref={register({ required: true })}
         />
         <GridButtons>

@@ -42,10 +42,11 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   const {
     handleSubmit,
     control,
-    errors,
+    formState,
     setError,
     setValue,
     getValues,
+    register,
   } = useForm<FormData>()
 
   const fieldList: string[] = Object.keys(getValues())
@@ -68,7 +69,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
     )
   }
 
-  const SSLCertificateIssuers = [
+  const SSL_CERTIFICATE_ISSUERS = [
     {
       label: `Let's Encrypt`,
       value: SdkModels.SslCertificateIssuer.LetsEncrypt,
@@ -114,17 +115,14 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
         />
 
         <Label value="Domain" />
-        <Controller
-          defaultValue={''}
-          as={<Input type="text" />}
+        <Input
+          type="text"
           key="domain"
           name="domain"
-          control={control}
-          error={errors?.domain}
-          rules={{ required: true }}
-          disabled
+          error={formState.errors?.domain}
+          inputref={register({ required: true })}
+          readOnly
         />
-
         <Label
           key="issuer_label"
           value="Certificate Authority"
@@ -136,14 +134,19 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
           `}
         />
         <Controller
-          as={<Select />}
+          control={control}
+          render={(controllerProps) => (
+            <Select
+              inputref={controllerProps.ref}
+              options={SSL_CERTIFICATE_ISSUERS}
+              error={formState.errors?.issuer}
+              {...controllerProps}
+            />
+          )}
           key="issuer"
           name="issuer"
-          options={SSLCertificateIssuers}
-          defaultValue={SSLCertificateIssuers[0]}
-          error={errors?.issuer}
           rules={{ required: true }}
-          control={control}
+          defaultValue={SSL_CERTIFICATE_ISSUERS[0]}
         />
 
         <GridButtons>

@@ -1,4 +1,4 @@
-import { FormProvider, useForm, useFormContext } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import React, { useEffect, useState } from 'react'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 
@@ -96,12 +96,7 @@ const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
   const steppers: StepperDataProps<CronJobsFormProps>[] = [
     {
       label: 'Building',
-      component: (
-        <BuildingStep
-          useFormContext={useFormContext}
-          userOptions={userOptions}
-        />
-      ),
+      component: <BuildingStep userOptions={userOptions} />,
       validateFields: ['name', 'command', 'pattern', 'run_as_user'],
     },
     {

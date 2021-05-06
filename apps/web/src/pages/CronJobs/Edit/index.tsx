@@ -1,6 +1,6 @@
 import BuildingStep, { SelectOption } from './BuildingStep'
 import { Container, Steppers } from 'src/components/Forms'
-import { FormProvider, useForm, useFormContext } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import React, { useEffect, useState } from 'react'
 
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
@@ -95,12 +95,7 @@ const EditCronJob = ({
   const steppers: StepperDataProps<EditCronJobFormProps>[] = [
     {
       label: 'Building',
-      component: (
-        <BuildingStep
-          useFormContext={useFormContext}
-          userOptions={userOptions}
-        />
-      ),
+      component: <BuildingStep userOptions={userOptions} />,
       validateFields: ['name', 'command', 'pattern', 'run_as_user'],
     },
     {

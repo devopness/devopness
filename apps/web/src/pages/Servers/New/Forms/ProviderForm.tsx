@@ -28,7 +28,7 @@ export const ProviderHandler = (provider?: SdkModels.Provider) => {
 }
 
 const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
-  const { errors, register, control, watch, setValue } = useFormContext()
+  const { formState, register, control, watch, setValue } = useFormContext()
 
   const watchCloudService = watch('cloud_service')
   const watchRegion = watch('region')
@@ -109,7 +109,7 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       <Input
         type="text"
         name="hostname"
-        error={errors?.hostname}
+        error={formState.errors?.hostname}
         inputref={register({ required: true })}
       />
 
@@ -122,74 +122,94 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
         `}
       />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={[
+              { label: 'Yes', value: true },
+              { label: 'No', value: false },
+            ]}
+            error={formState.errors?.validate_web_public_access}
+            {...controllerProps}
+          />
+        )}
         key="validate_web_public_access"
         name="validate_web_public_access"
-        options={[
-          { label: 'Yes', value: true },
-          { label: 'No', value: false },
-        ]}
+        rules={{ required: true }}
         defaultValue={{
           label: 'Yes',
           value: true,
         }}
-        error={errors?.validate_access_to_server}
-        rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
       />
 
       <Label value="Cloud service" />
       <Controller
-        as={<Select readOnly />}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={cloudServiceOptions}
+            error={formState.errors?.cloud_service}
+            {...controllerProps}
+          />
+        )}
         key="cloud_service"
         name="cloud_service"
-        options={cloudServiceOptions}
-        defaultValue={null}
-        error={errors?.cloud_service}
         rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
+        defaultValue={null}
       />
 
       <Label value="Region" />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={regionOptions}
+            error={formState.errors?.region}
+            {...controllerProps}
+          />
+        )}
         key="region"
         name="region"
-        options={regionOptions}
-        defaultValue={null}
-        error={errors?.region}
         rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
+        defaultValue={null}
       />
 
       <Label value="OS" />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
+            error={formState.errors?.os}
+            isDisabled
+            {...controllerProps}
+          />
+        )}
         key="os"
         name="os"
-        options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
-        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
-        error={errors?.os}
         rules={{ required: true }}
-        control={control}
-        isDisabled
-        blurInputOnSelect
+        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
       />
 
       <Label value="Instance" />
       <Controller
-        as={<Select />}
+        control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={instanceOptions}
+            error={formState.errors?.instance}
+            {...controllerProps}
+          />
+        )}
         key="instance"
         name="instance"
-        options={instanceOptions}
-        defaultValue={null}
-        error={errors?.instance}
         rules={{ required: true }}
-        control={control}
-        blurInputOnSelect
+        defaultValue={null}
       />
     </>
   )

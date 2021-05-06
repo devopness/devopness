@@ -5,20 +5,10 @@ import { useForm, Controller } from 'react-hook-form'
 import { usePipelines } from 'src/redux/pipelines'
 import { useStaticData } from 'src/app/redux/static-data'
 import useLocation from 'src/hooks/useLocation'
-import {
-  Container,
-  Text,
-  Label,
-  Input,
-  Select,
-  Button,
-} from 'src/components/Forms'
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import { Container, Text, Label, Input, Button } from 'src/components/Forms'
+import Select, { OptionProps } from 'src/components/Forms/Select'
 
-interface SelectStaticStepOption {
-  label?: string
-  value?: string
-}
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 interface PipelineFormProps {
   projectId: string
@@ -37,11 +27,11 @@ const PipelineForm = ({
   const { pipelines, addPipelineToApplication } = usePipelines()
   const { staticData, fetchApplicationOptions } = useStaticData()
 
-  const { handleSubmit, register, errors, control, watch } = useForm()
+  const { handleSubmit, register, formState, control, watch } = useForm()
 
   const { applications } = staticData
 
-  let staticSteps: SelectStaticStepOption[] = []
+  let staticSteps: OptionProps[] = []
 
   if (applications.deployment_steps) {
     staticSteps = applications.deployment_steps.map(
@@ -120,7 +110,7 @@ const PipelineForm = ({
           key="name"
           name="name"
           placeholder="Step name"
-          error={errors?.name}
+          error={formState.errors?.name}
           inputref={register({ required: true })}
         />
         <Label value="Command" />
@@ -129,7 +119,7 @@ const PipelineForm = ({
           key="source_code"
           name="source_code"
           placeholder='e.g. echo "start application" '
-          error={errors?.source_code}
+          error={formState.errors?.source_code}
           inputref={register({ required: true })}
         />
         <Label
@@ -138,14 +128,19 @@ const PipelineForm = ({
           helpValue="Your script is gonna be placed in the last position of the selected group."
         />
         <Controller
-          as={<Select />}
+          control={control}
+          render={(controllerProps) => (
+            <Select
+              inputref={controllerProps.ref}
+              options={staticSteps}
+              error={formState.errors?.trigger_event}
+              {...controllerProps}
+            />
+          )}
           key="trigger_event"
           name="trigger_event"
-          options={staticSteps}
-          defaultValue={null}
-          error={errors?.trigger_event}
           rules={{ required: true }}
-          control={control}
+          defaultValue={null}
         />
         <GridButtons>
           <CancelButton>

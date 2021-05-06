@@ -27,7 +27,7 @@ interface OriginStepProps {
 }
 
 const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
-  const { errors, control, watch } = useFormContext()
+  const { formState, control, watch } = useFormContext()
   const { navigate } = useLocation()
 
   const { credentials, fetchCredentials } = useCloudProviders()
@@ -90,17 +90,21 @@ const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
         `}
       />
       <Label value="Source Provider" />
-
       <Controller
-        as={<Select />}
-        defaultValue={null}
-        name="credential_id"
-        key="credential_id"
-        options={cloudProviderOptions}
-        placeholder="Select..."
-        error={errors?.credential_id}
-        rules={{ required: true }}
         control={control}
+        render={(controllerProps) => (
+          <Select
+            inputref={controllerProps.ref}
+            options={cloudProviderOptions}
+            error={formState.errors?.credential_id}
+            {...controllerProps}
+          />
+        )}
+        key="credential_id"
+        name="credential_id"
+        placeholder="Select..."
+        rules={{ required: true }}
+        defaultValue={null}
       />
     </>
   )
