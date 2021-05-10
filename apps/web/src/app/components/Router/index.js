@@ -26,7 +26,7 @@ import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
 import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
-import VariableWrapper from 'src/router/wrappers/VariableWrapper'
+import OpenedVariableWrapper from 'src/router/wrappers/OpenedVariableWrapper'
 import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
 
 // INFO Route pages
@@ -254,9 +254,9 @@ const Router = () => {
                   <PublicWrapper path="variables">
                     <NotFound default subject="variables" />
                     <Variables.New path="add" />
-                    <VariableWrapper path=":variableId">
+                    <OpenedVariableWrapper path=":variableId">
                       <Variables.Edit path="edit" />
-                    </VariableWrapper>
+                    </OpenedVariableWrapper>
                     <ApplicationVariablesWrapper path="/">
                       <Variables.Summary path="/" />
                     </ApplicationVariablesWrapper>

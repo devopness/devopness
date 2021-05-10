@@ -30,17 +30,11 @@ interface VariableFormData {
 }
 
 interface EditVariableProps {
-  projectId: string
-  environmentId: string
   applicationId: string
 }
 
-const EditVariable = ({
-  projectId,
-  environmentId,
-  applicationId,
-}: EditVariableProps) => {
-  const { navigate } = useLocation()
+const EditVariable = ({ applicationId }: EditVariableProps) => {
+  const { navigate, location } = useLocation()
   const {
     openedVariable,
     updateApplicationVariable,
@@ -76,6 +70,16 @@ const EditVariable = ({
     }
   }
 
+  const backToVariables = () => {
+    const { previous_search, previous_pathname } = location.state
+    if (previous_pathname) {
+      navigate(previous_pathname + previous_search)
+    } else {
+      const backVariableList = '../../'
+      navigate(backVariableList)
+    }
+  }
+
   const onSubmit = (newData: VariableFormData) => {
     if (openedVariable.data && openedVariable.data.id) {
       const variableUpdateData: SdkModels.VariableUpdate = {
@@ -93,16 +97,12 @@ const EditVariable = ({
   }
 
   const onCancel = (): void => {
-    navigate(
-      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`
-    )
+    backToVariables()
   }
 
   useEffect(() => {
     if (openedVariable.success) {
-      navigate(
-        `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/variables/`
-      )
+      backToVariables()
     }
   }, [openedVariable.success])
 

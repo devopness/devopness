@@ -9,7 +9,9 @@ import {
 
 interface HistoryLocationProps extends HistoryLocation {
   state: {
+    previous_href?: string
     previous_pathname?: string
+    previous_search?: string
   }
 }
 
@@ -30,7 +32,9 @@ const useLocation = () => {
           ...options,
           state: {
             ...options?.state,
+            previous_href: globalHistory.location.href,
             previous_pathname: globalHistory.location.pathname,
+            previous_search: globalHistory.location.search,
           },
         }
         return navigate(to, newOptions)
