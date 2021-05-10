@@ -51,11 +51,9 @@ const Variables = ({
     null
   )
   const { navigate } = useLocation()
-  const {
-    variables,
-    fetchApplicationVariables,
-    deleteVariable,
-  } = useVariables()
+  const { variables, deleteVariable } = useVariables()
+
+  const paginationProps = usePagination(variables.pageCount)
 
   const handleDeleteDialog = (variableData: Record<string, any>): void => {
     const deleteItem = {
@@ -88,12 +86,6 @@ const Variables = ({
       setTableData(variablesData)
     }
   }
-
-  const getPageVariables = (page: number) => {
-    fetchApplicationVariables(Number(applicationId), { page })
-  }
-
-  const paginationProps = usePagination(variables.pageCount, getPageVariables)
 
   useEffect(() => {
     if (Array.isArray(variables.data)) {

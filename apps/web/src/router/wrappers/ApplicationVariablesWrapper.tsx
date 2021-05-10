@@ -2,7 +2,8 @@ import { PropsWithChildren, useEffect } from 'react'
 
 import { useVariables } from 'src/redux/variables'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
-
+// import useQuery from 'src/hooks/useQuery'
+import { getPagingQueryParameters } from 'src/helpers/pagination'
 export interface ApplicationVariablesWrapperProps {
   applicationId: string
 }
@@ -14,6 +15,17 @@ const ApplicationVariablesWrapper = ({
   const { fetchApplicationVariables, resetVariablesData } = useVariables()
   const hookLocation: NavigateHistoryProps = useLocation()
 
+  const handleFetchApplicationVariables = () => {
+    const urlSearchParams: URLSearchParams = new URLSearchParams(
+      hookLocation.location.search
+    )
+    let pagination
+    if (urlSearchParams) {
+      pagination = getPagingQueryParameters(urlSearchParams)
+    }
+    fetchApplicationVariables(Number(applicationId), pagination)
+  }
+
   useEffect(
     function loadApplicationVariables() {
       if (!applicationId || isNaN(Number(applicationId))) {
@@ -24,7 +36,7 @@ const ApplicationVariablesWrapper = ({
           hookLocation.location.pathname.match(regexContext)
         )
         if (isVariablesContext) {
-          fetchApplicationVariables(Number(applicationId))
+          handleFetchApplicationVariables()
         }
       }
 

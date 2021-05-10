@@ -1,33 +1,31 @@
-import React, {
-  memo,
-  MouseEventHandler,
-  PropsWithChildren
-} from 'react'
+import React, { memo, MouseEventHandler, PropsWithChildren } from 'react'
 
 import Button, { ButtonType } from '../Button'
 
 import {
   ContainerPagination,
   PaginationContent,
-  TableGridWithPagination
+  TableGridWithPagination,
 } from './styled'
 
-export interface PaginationActionProps {
-  disableAllActions?: boolean;
-  disablePreviousActions?: boolean;
-  disableNextActions?: boolean;
-  hideFirstAndLastButton?: boolean;
+export interface ConfigurationActionsProps {
+  disableAllActions?: boolean
+  disablePreviousActions?: boolean
+  disableNextActions?: boolean
+  hideFirstAndLastButton?: boolean
 }
 
-export interface PaginationProps extends PaginationActionProps {
-  firstPaginateAction: MouseEventHandler<HTMLButtonElement>;
-  previousPaginateAction: MouseEventHandler<HTMLButtonElement>;
-  nextPaginateAction: MouseEventHandler<HTMLButtonElement>;
-  lastPaginateAction: MouseEventHandler<HTMLButtonElement>;
+export interface PaginationActionsProps extends ConfigurationActionsProps {
+  firstPaginateAction: MouseEventHandler<HTMLButtonElement>
+  previousPaginateAction: MouseEventHandler<HTMLButtonElement>
+  nextPaginateAction: MouseEventHandler<HTMLButtonElement>
+  lastPaginateAction: MouseEventHandler<HTMLButtonElement>
 }
 
-export const TableGridWithPaginationComponent = function ({ children }: PropsWithChildren<unknown>) {
-  return (<TableGridWithPagination>{children}</TableGridWithPagination>)
+export const TableGridWithPaginationComponent = function ({
+  children,
+}: PropsWithChildren<unknown>) {
+  return <TableGridWithPagination>{children}</TableGridWithPagination>
 }
 
 const Pagination = ({
@@ -39,44 +37,52 @@ const Pagination = ({
   previousPaginateAction,
   nextPaginateAction,
   lastPaginateAction,
-}: PaginationProps) => (
+}: PaginationActionsProps) => (
   <ContainerPagination>
     <PaginationContent hideFirstAndLastButton={hideFirstAndLastButton}>
       <Button
-        type='button'
+        type="button"
         buttonType={ButtonType.OutlinedAuxiliary}
-        typeSize='medium'
+        typeSize="medium"
         noMargin
         onClick={firstPaginateAction}
         disabled={disableAllActions || disablePreviousActions}
-      >First</Button>
+      >
+        First
+      </Button>
       <Button
-        type='button'
+        type="button"
         buttonType={ButtonType.OutlinedSecondary}
-        typeSize='medium'
-        icon='leftArrow'
+        typeSize="medium"
+        icon="leftArrow"
         noMargin
         onClick={previousPaginateAction}
         disabled={disableAllActions || disablePreviousActions}
-      >Previous</Button>
+      >
+        Previous
+      </Button>
       <Button
-        type='button'
+        type="button"
         buttonType={ButtonType.OutlinedSecondary}
-        typeSize='medium'
-        icon='rightArrow'
+        typeSize="medium"
+        icon="rightArrow"
         revertOrientation
         noMargin
         onClick={nextPaginateAction}
         disabled={disableAllActions || disableNextActions}
-      >Next</Button>
+      >
+        Next
+      </Button>
       <Button
-        type='button'
+        type="button"
         buttonType={ButtonType.OutlinedAuxiliary}
-        typeSize='medium'
+        typeSize="medium"
         noMargin
         onClick={lastPaginateAction}
         disabled={disableAllActions || disableNextActions}
-      >Last</Button>
+      >
+        Last
+      </Button>
     </PaginationContent>
   </ContainerPagination>
 )

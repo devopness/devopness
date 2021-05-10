@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
-import useQuery from 'src/hooks/useQuery'
 import { useSourceProviders } from 'src/redux/source-providers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -10,8 +9,8 @@ import Loader from 'src/app/components/core/Loader'
 
 const NewSourceProvider = () => {
   const { notifyWarning, notifySuccess } = useNotifications()
-  const query = useQuery()
   const { navigate } = useLocation()
+  const query: URLSearchParams = new URLSearchParams(location.search)
 
   const {
     links,

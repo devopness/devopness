@@ -1,74 +1,96 @@
 import { useEffect, useState } from 'react'
 
 import {
-  PaginationActionProps,
-  PaginationProps,
+  ConfigurationActionsProps,
+  PaginationActionsProps,
 } from 'src/components/Pagination'
+import {
+  getPagingQueryParameters,
+  PagingQueryParameters,
+} from 'src/helpers/pagination'
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
-const defaultActionController: PaginationActionProps = {
+const defaultConfigurationActions: ConfigurationActionsProps = {
   disableAllActions: false,
   disablePreviousActions: false,
   disableNextActions: false,
   hideFirstAndLastButton: false,
 }
 
-const usePagination = (
-  pageCount: number | null,
-  callbackGetPageData: (page: number) => void
-): PaginationProps => {
-  const [currentPage, setCurrentPage] = useState<number>(1)
-  const [actionController, setActionController] = useState<
-    PaginationActionProps
-  >(defaultActionController)
+const usePagination = (pageCount: number | null): PaginationActionsProps => {
+  const [configurationActions, setConfigurationActions] = useState<
+    ConfigurationActionsProps
+  >(defaultConfigurationActions)
+  const { navigate, location }: NavigateHistoryProps = useLocation()
 
-  const handleActionController = (currentPage: number) => {
-    const localActionController = { ...defaultActionController }
+  const urlSearchParams: URLSearchParams = new URLSearchParams(location.search)
+
+  const pagingQueryParameters: PagingQueryParameters = getPagingQueryParameters(
+    urlSearchParams
+  )
+
+  const getPathNameWithoutTheLastSlash = () => {
+    return location.pathname.replace(/\/$/, '')
+  }
+
+  const navigateToPagination = (page: number, perPage?: number) => {
+    if (Number(page) && urlSearchParams) {
+      urlSearchParams.set('page', `${page}`)
+      if (perPage && Number(perPage)) {
+        urlSearchParams.set('per_page', `${perPage}`)
+      }
+      const queryParam = urlSearchParams.toString()
+      const urlPathName = getPathNameWithoutTheLastSlash()
+      navigate(`${urlPathName}?${queryParam}`)
+    }
+  }
+
+  const handleConfigurationActions = (currentPage: number) => {
+    const action = { ...defaultConfigurationActions }
 
     if (!pageCount || pageCount === 1) {
-      localActionController.disableAllActions = true
+      action.disableAllActions = true
     } else if (currentPage === 1) {
-      localActionController.disablePreviousActions = true
+      action.disablePreviousActions = true
     } else if (currentPage === pageCount) {
-      localActionController.disableNextActions = true
+      action.disableNextActions = true
     }
 
-    setActionController(localActionController)
+    setConfigurationActions(action)
   }
 
   const firstPaginateAction = () => {
-    handleActionController(1)
-    setCurrentPage(1)
-    callbackGetPageData(1)
+    handleConfigurationActions(1)
+    navigateToPagination(1, pagingQueryParameters?.perPage)
   }
 
   const previousPaginateAction = () => {
-    const page = currentPage - 1
-    handleActionController(page)
-    setCurrentPage(page)
-    callbackGetPageData(page)
+    if (pagingQueryParameters.page > 1) {
+      const page = pagingQueryParameters.page - 1
+      handleConfigurationActions(page)
+      navigateToPagination(page, pagingQueryParameters?.perPage)
+    }
   }
 
   const nextPaginateAction = () => {
-    const page = currentPage + 1
-    handleActionController(page)
-    setCurrentPage(page)
-    callbackGetPageData(page)
+    const page = pagingQueryParameters.page + 1
+    handleConfigurationActions(page)
+    navigateToPagination(page, pagingQueryParameters?.perPage)
   }
 
   const lastPaginateAction = () => {
     if (pageCount && !isNaN(pageCount)) {
-      handleActionController(pageCount)
-      setCurrentPage(pageCount)
-      callbackGetPageData(pageCount)
+      handleConfigurationActions(pageCount)
+      navigateToPagination(pageCount, pagingQueryParameters?.perPage)
     }
   }
 
   useEffect(() => {
-    handleActionController(1)
+    handleConfigurationActions(pagingQueryParameters.page)
   }, [pageCount])
 
   return {
-    ...actionController,
+    ...configurationActions,
     firstPaginateAction,
     previousPaginateAction,
     nextPaginateAction,
