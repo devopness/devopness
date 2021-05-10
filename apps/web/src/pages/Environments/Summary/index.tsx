@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+import React, { useEffect, useState, useCallback } from 'react'
+
 import useLocation from 'src/hooks/useLocation'
 
 import Card from '../../../components/Card'
@@ -56,16 +58,15 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
-
   const {
     environments,
     fetchEnvironmentsByProjectId,
     resetEnvironmentsData,
   } = useEnvironments()
 
-  useEffect(() => {
-    if (Array.isArray(environments.data)) {
-      const newEnvironmentsCardData: EnvironmentCardData[] = environments.data.map(
+  const mountEnvironmentCardData = useCallback(
+    (environments: SdkModels.Environment[]) => {
+      const newEnvironmentsCardData: EnvironmentCardData[] = environments.map(
         (environment) => ({
           title: environment.name,
           subtitle: environment.type_human_readable || '',
@@ -75,6 +76,17 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
       )
 
       setEnvironmentCardData(newEnvironmentsCardData)
+    },
+    [setEnvironmentCardData]
+  )
+
+  useEffect(() => {
+    if (environments.data) {
+      const hasEnvironments = Boolean(environments.data.length)
+
+      if (hasEnvironments) {
+        mountEnvironmentCardData(environments.data)
+      }
     }
   }, [environments.data])
 

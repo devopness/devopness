@@ -3,6 +3,8 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
 import { useProjects } from '../../../app/redux/projects'
+import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
@@ -10,7 +12,6 @@ import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 import WelcomeProjectStep from './WelcomeProjectStep'
 import ProjectStep from './ProjectStep'
 import FormStep from './FormStep'
-import useLocation from 'src/hooks/useLocation'
 
 export interface ProjectFormProps {
   name: string
@@ -19,6 +20,10 @@ export interface ProjectFormProps {
 const ProjectForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
   const { navigate } = useLocation()
+  const [
+    persistedOnboarding,
+    setPersistedOnboarding,
+  ] = usePersistedLocalStorage('on_boarding', 'false')
 
   const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
 
@@ -33,6 +38,8 @@ const ProjectForm = () => {
 
   const { error, success } = projects
 
+  const onBoarding = persistedOnboarding.includes('true')
+
   const onSubmit = (project: ProjectFormProps) => {
     const projectCreate: SdkModels.ProjectCreate = {
       name: project.name,
@@ -41,11 +48,7 @@ const ProjectForm = () => {
     setSubmitting(true)
   }
 
-  const onCancel = () => {
-    if (projects.data?.length >= 1) {
-      navigate('/projects/')
-    }
-  }
+  const onCancel = () => navigate('/projects/')
 
   useEffect(() => {
     setSubmitting(false)
@@ -58,10 +61,11 @@ const ProjectForm = () => {
         fetchProjects()
         navigate('/projects/')
       } else if (openedProject.data?.id) {
-        navigate(`/projects/${openedProject.data.id}/`)
+        navigate(`/projects/${openedProject.data.id}/environments`)
       }
     }
     return function clearErrors() {
+      setPersistedOnboarding('false')
       error !== null && resetProjectsError()
     }
   }, [error, success])
@@ -84,7 +88,7 @@ const ProjectForm = () => {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          disabledCancel={projects.data?.length === 0}
+          disabledCancel={onBoarding}
           submitting={submitting}
           error={error}
           success={success}
