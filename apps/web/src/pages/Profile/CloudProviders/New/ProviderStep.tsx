@@ -30,9 +30,9 @@ const ProviderStep = () => {
       <Label value="Source Provider" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={cloudProvidersDefault}
             error={formState.errors?.provider_id}
             placeholder="Select..."

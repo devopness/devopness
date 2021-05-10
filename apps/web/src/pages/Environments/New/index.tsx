@@ -130,9 +130,9 @@ const NewEnvironment = () => {
         />
         <Controller
           control={control}
-          render={(controllerProps) => (
+          render={({ ref, ...controllerProps }) => (
             <Select
-              inputref={controllerProps.ref}
+              inputref={ref}
               options={typeOptions}
               error={formState.errors?.type}
               {...controllerProps}

@@ -92,9 +92,9 @@ const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
       <Label value="Source Provider" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={cloudProviderOptions}
             error={formState.errors?.credential_id}
             {...controllerProps}

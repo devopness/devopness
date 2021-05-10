@@ -292,9 +292,9 @@ const StackStep = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={languagesAndFrameworks}
             error={formState.errors?.programming_language}
             readOnly
@@ -315,9 +315,9 @@ const StackStep = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={programmingLanguageSelected?.engine_versions || []}
             error={formState.errors?.engine_version}
             {...controllerProps}
@@ -335,9 +335,9 @@ const StackStep = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={installDependencesOptions}
             error={formState.errors?.install_dependencies}
             {...controllerProps}

@@ -1,164 +1,67 @@
-import React, { useCallback } from 'react'
-import { components, createFilter } from 'react-select'
+import React, { memo, useCallback } from 'react'
+import { createFilter } from 'react-select'
 
-import iconLoader from '../../../helpers/iconLoader'
-import { getColor } from '../../../helpers/theme'
-
-import Loader from '../../../app/components/core/Loader'
-import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-
-import { BiGitBranch } from 'react-icons/bi'
-import { GoGitCommit } from 'react-icons/go'
+import ErrorMessageComponent from 'src/app/components/core/ErrorMessage'
 
 import {
-  ReactSelect,
-  Container,
-  OptionSelected,
-  OptionLabelBranch,
-  OptionValue,
-  OptionLabel,
-  Wrapper,
-  BoxLoader,
-  NoOption,
-} from './styled'
+  Option,
+  SingleValue,
+  DropdownIndicator,
+  LoadingMessage,
+  NoOptionsMessage,
+  Placeholder,
+} from './CustomComponents'
 
-interface OptionProps {
+import { Container, ReactSelect } from './styled'
+
+export interface OptionProps {
   value: string
   branch?: string
   commit?: string
 }
 
 interface SelectProps {
-  options?: OptionProps[]
+  options: OptionProps[]
   className?: string
   placeholder?: string
-  name?: string
-  type?: string
-  inputref?: React.RefObject<HTMLInputElement> | any
-  error?: Record<string, any> | any
-  dataError?: Record<string, any>
-  defaultValue?: string
+  name: string
+  isLoading?: boolean
+  error?: Record<string, any>
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
   }
-  hideFirstIcon?: boolean
-  hideSecondIcon?: boolean
-  isLoading?: boolean
   disabled?: boolean
   readOnly?: boolean
-}
+  inputRef?: React.RefObject<HTMLSelectElement>
 
-const LoadingMessage = () => (
-  <Wrapper>
-    <BoxLoader>
-      <Loader
-        variant="circleBubble"
-        color={getColor('primary')}
-        size={5}
-        text=""
-      />
-    </BoxLoader>
-  </Wrapper>
-)
-
-const NoOptionsMessage = (props: any) => {
-  const inputValue = props.selectProps.inputValue
-
-  const noOptions = () => {
-    if (props.options.length === 0 && !inputValue) {
-      return <NoOption>No options...</NoOption>
-    }
-  }
-
-  const noMatching = () => {
-    if (inputValue) {
-      return <NoOption>No match itens for "{inputValue}"</NoOption>
-    }
-  }
-
-  return (
-    <Wrapper>
-      {noOptions()}
-      {noMatching()}
-    </Wrapper>
-  )
-}
-
-const DropdownIndicator = (props: any) => (
-  <components.DropdownIndicator {...props}>
-    {iconLoader('sortIcon')}
-  </components.DropdownIndicator>
-)
-
-const Option = (props: any) => {
-  return (
-    <components.Option {...props}>
-      <OptionValue>
-        {props.selectProps.hideFirstIcon !== true && (
-          <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-      </OptionValue>
-      <OptionValue>
-        {props.selectProps.hideSecondIcon !== true && (
-          <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabel>{props.data.commit}</OptionLabel>
-      </OptionValue>
-    </components.Option>
-  )
-}
-
-const SingleValue = (props: any) => {
-  return (
-    <OptionSelected>
-      <OptionValue>
-        {props.selectProps.hideFirstIcon !== true && (
-          <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabelBranch>{props.data.branch}</OptionLabelBranch>
-      </OptionValue>
-      <OptionValue>
-        {props.selectProps.hideSecondIcon !== true && (
-          <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabel>{props.data.commit}</OptionLabel>
-      </OptionValue>
-    </OptionSelected>
-  )
-}
-
-const Placeholder = (args: any) => {
-  const hasError = Boolean(Object.keys(args.selectProps).includes('error'))
-  if (hasError && args.selectProps.error) {
-    const error = args.selectProps.error
-    const isTypeRequired =
-      Object.keys(error).includes('type') && error.type === 'required'
-
-    if (!isTypeRequired) {
-      return (
-        <components.Placeholder {...args}>
-          Error loading data
-        </components.Placeholder>
-      )
-    }
-  }
-
-  return <components.Placeholder {...args}>Select...</components.Placeholder>
+  defaultValue?: string
+  hideFirstIcon?: boolean
+  hideSecondIcon?: boolean
 }
 
 const reactSelectCustomComponents = {
   Option,
   SingleValue,
   DropdownIndicator,
-  LoadingIndicator: () => null,
   LoadingMessage,
   NoOptionsMessage,
   Placeholder,
+  LoadingIndicator: () => null,
 }
 
-const SelectCustom = (props: SelectProps) => {
+const SelectCustom = ({
+  publicStyle,
+  className,
+  options,
+  placeholder,
+  error,
+  inputRef,
+  readOnly,
+  disabled,
+  hideFirstIcon,
+  ...restProps
+}: SelectProps) => {
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -192,11 +95,11 @@ const SelectCustom = (props: SelectProps) => {
     }),
     placeholder: (provided: any) => ({
       ...provided,
-      color: props.error ? '#9198A5' : '#ABB4C5',
+      color: error ? '#9198A5' : '#ABB4C5',
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
-      fontStyle: props.publicStyle?.fontStylePlaceholder,
+      fontStyle: publicStyle?.fontStylePlaceholder,
     }),
   }
 
@@ -227,27 +130,27 @@ const SelectCustom = (props: SelectProps) => {
     <Container>
       <ReactSelect
         classNamePrefix="devopness"
-        className={`translate ${props.className || ''}`}
+        className={`translate ${className || ''}`}
         styles={customStyles}
         theme={customTheme}
         components={reactSelectCustomComponents}
         filterOption={customFilter}
-        options={props.options}
-        placeholder={props.placeholder}
-        hasError={Boolean(props.error)}
+        options={options}
+        placeholder={placeholder}
+        hasError={Boolean(error)}
         blurInputOnSelect
-        ref={props.inputref}
-        isSearchable={!props.readOnly}
-        menuIsOpen={props.readOnly ? false : undefined}
-        isDisabled={props.disabled}
+        inputRef={inputRef}
+        isSearchable={!readOnly}
+        menuIsOpen={readOnly ? false : undefined}
+        isDisabled={disabled}
         getOptionLabel={getOptionLabel}
-        hideFirstIcon={Boolean(props.hideFirstIcon)}
-        {...props}
+        hideFirstIcon={Boolean(hideFirstIcon)}
+        {...restProps}
       />
 
-      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
+      {Boolean(error) && <ErrorMessageComponent error={error} />}
     </Container>
   )
 }
 
-export default SelectCustom
+export default memo(SelectCustom)

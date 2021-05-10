@@ -129,9 +129,9 @@ const PipelineForm = ({
         />
         <Controller
           control={control}
-          render={(controllerProps) => (
+          render={({ ref, ...controllerProps }) => (
             <Select
-              inputref={controllerProps.ref}
+              inputref={ref}
               options={staticSteps}
               error={formState.errors?.trigger_event}
               {...controllerProps}

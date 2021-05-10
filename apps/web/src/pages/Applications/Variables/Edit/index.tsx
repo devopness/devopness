@@ -158,9 +158,9 @@ const EditVariable = ({
         />
         <Controller
           control={control}
-          render={(controllerProps) => (
+          render={({ ref, ...controllerProps }) => (
             <Select
-              inputref={controllerProps.ref}
+              inputref={ref}
               options={[
                 { label: 'Display', value: false },
                 { label: 'Hidden', value: true },

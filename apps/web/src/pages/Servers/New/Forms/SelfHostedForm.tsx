@@ -64,9 +64,9 @@ const SelfHostedForm = () => {
       <Label value="OS" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
             error={formState.errors?.os}
             isDisabled
@@ -89,9 +89,9 @@ const SelfHostedForm = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[
               { label: 'Yes', value: true },
               { label: 'No', value: false },

@@ -11,6 +11,7 @@ export const Default = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
+      name="select-name"
       publicStyle={{
         fontStyleValue: text('value font style', 'normal'),
         fontStylePlaceholder: text('Placeholder font style', 'normal'),
@@ -36,7 +37,12 @@ export const SelectError = () => {
   return (
     <Container>
       <Label value={text('Label', 'Providers')} />
-      <Select options={[]} placeholder="Select..." error={defaultError} />
+      <Select
+        name="select-name"
+        options={[]}
+        placeholder="Select..."
+        error={defaultError}
+      />
     </Container>
   )
 }
@@ -45,6 +51,7 @@ export const SelectIcon = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
+      name="select-name"
       options={[
         { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
@@ -62,6 +69,7 @@ export const SelectLoading = () => {
     <Container>
       <Label value={text('Label', 'Providers')} />
       <Select
+        name="select-name"
         options={[]}
         placeholder="Select..."
         isLoading={withLoadingState}
@@ -77,7 +85,7 @@ export const SelectHelp = () => (
       help={boolean('Help ', true)}
       helpValue={text('Tooltip Text', 'Help here!')}
     />
-    <Select options={[]} placeholder="Select..." />
+    <Select name="select-name" options={[]} placeholder="Select..." />
   </Container>
 )
 
@@ -87,6 +95,7 @@ export const SelectCreateLink = () => (
   <Container>
     <Label value={text('Label', 'Providers')} />
     <Select
+      name="select-name"
       options={[
         { icon: 'github', value: 'GitHub', label: 'GitHub' },
         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },

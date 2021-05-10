@@ -87,9 +87,9 @@ const BuildAndDeployStep = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[]}
             error={formState.errors?.run_type}
             readOnly

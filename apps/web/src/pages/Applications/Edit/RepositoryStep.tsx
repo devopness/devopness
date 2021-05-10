@@ -75,9 +75,9 @@ const RepositoryStep = () => {
       <Label key="source_provider_label" value="Source provider" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[]}
             error={formState.errors?.source_provider}
             readOnly
@@ -93,9 +93,9 @@ const RepositoryStep = () => {
       <Label key="repository_label" value="Repository" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[]}
             error={formState.errors?.repository}
             readOnly
@@ -121,9 +121,9 @@ const RepositoryStep = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[]}
             error={formState.errors?.application_type}
             readOnly

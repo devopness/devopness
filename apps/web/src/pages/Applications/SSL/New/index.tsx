@@ -135,9 +135,9 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
         />
         <Controller
           control={control}
-          render={(controllerProps) => (
+          render={({ ref, ...controllerProps }) => (
             <Select
-              inputref={controllerProps.ref}
+              inputref={ref}
               options={SSL_CERTIFICATE_ISSUERS}
               error={formState.errors?.issuer}
               {...controllerProps}

@@ -110,9 +110,9 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
           />
           <Controller
             control={control}
-            render={(controllerProps) => (
+            render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={controllerProps.ref}
+                inputref={ref}
                 options={props.userOptions}
                 error={formState.errors?.run_as_user}
                 {...controllerProps}
@@ -139,9 +139,9 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
           />
           <Controller
             control={control}
-            render={(controllerProps) => (
+            render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={controllerProps.ref}
+                inputref={ref}
                 options={frequencyOptions}
                 error={formState.errors?.pattern}
                 {...controllerProps}

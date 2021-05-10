@@ -3,15 +3,15 @@ const path = require('path')
 module.exports = {
   webpackFinal: async (config) => {
     config.resolve.alias = {
-      "src": path.resolve(__dirname, "../src/"),
-      "app": path.resolve(__dirname, "../src/app/"),
-      "assets": path.resolve(__dirname, "../src/assets/")
+      src: path.resolve(__dirname, '../src/'),
+      app: path.resolve(__dirname, '../src/app/'),
+      assets: path.resolve(__dirname, '../src/assets/'),
     }
 
     config.optimization = {
       minimize: false,
       minimizer: [],
-    };
+    }
 
     config.module.rules.push({
       test: /\.(ts|tsx)$/,
@@ -20,25 +20,28 @@ module.exports = {
           loader: require.resolve('ts-loader'),
         },
       ],
-    });
+    })
 
-    config.resolve.extensions.push('.ts', '.tsx');
+    config.resolve.extensions.push('.ts', '.tsx')
 
     config.resolve.modules = [
       ...(config.resolve.modules || []),
 
-      path.resolve(__dirname, "../src")
-    ];
+      path.resolve(__dirname, '../src'),
+    ]
 
-    return config;
+    return config
   },
-  stories: ['../**/*.stories.@(js|jsx|ts|tsx)'],
+  stories: [
+    'src/**/*.stories.@(js|jsx|ts|tsx)',
+    '../stories/**/*.stories.@(js|jsx|ts|tsx)',
+  ],
   addons: [
     '@storybook/addon-actions',
     '@storybook/addon-links',
     '@storybook/addon-notes/register',
     '@storybook/addon-knobs/register',
-    '@storybook/addon-docs'
+    '@storybook/addon-docs',
   ],
   typescript: {
     check: false,
@@ -46,7 +49,8 @@ module.exports = {
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {
       shouldExtractLiteralValuesFromEnum: true,
-      propFilter: (prop) => (prop.parent ? !/node_modules/.test(prop.parent.fileName) : true),
+      propFilter: (prop) =>
+        prop.parent ? !/node_modules/.test(prop.parent.fileName) : true,
     },
   },
-};
+}

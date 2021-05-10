@@ -9,15 +9,30 @@ import Label from '../Label'
 
 export const Default = () => {
   const options = [
-    { value: 'Fix/DFE_462-Change-application', branch: 'Fix/DFE_462-Change-application-terms-lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun', commit: 'bdf1ab7e enhc.: Changes:' },
-    { value: 'enh/dgf-991_breadcrumb-home-crumb', branch: 'enh/dgf-991_breadcrumb-home-crumb', commit: '(bdf1ab7e) enhc.: Changes: lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun' },
-    { value: 'enh/DGF-662-storybook_dynamic-error-return', branch: 'enh/DGF-662-storybook_dynamic-error-return', commit: '(bdf1ab7e) enhc.: Changes:' },
+    {
+      value: 'Fix/DFE_462-Change-application',
+      branch:
+        'Fix/DFE_462-Change-application-terms-lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
+      commit: 'bdf1ab7e enhc.: Changes:',
+    },
+    {
+      value: 'enh/dgf-991_breadcrumb-home-crumb',
+      branch: 'enh/dgf-991_breadcrumb-home-crumb',
+      commit:
+        '(bdf1ab7e) enhc.: Changes: lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
+    },
+    {
+      value: 'enh/DGF-662-storybook_dynamic-error-return',
+      branch: 'enh/DGF-662-storybook_dynamic-error-return',
+      commit: '(bdf1ab7e) enhc.: Changes:',
+    },
   ]
 
   return (
     <Container>
       <Label value={text('Label', 'Select a Branch')} />
       <SelectCustom
+        name="select-custom-name"
         options={options}
         hideFirstIcon={boolean('Hide Fisrt Icon', false)}
         hideSecondIcon={boolean('Hide Second Icon', false)}
@@ -32,16 +47,17 @@ export const SelectError = () => {
   const withErrorState = boolean('Error State', true)
   const defaultError = {
     type: 'required',
-    message: text('Error message', '*You need to fill thes field')
+    message: text('Error message', '*You need to fill thes field'),
   }
 
   return (
     <Container>
       <Label value={text('Label', 'Select a Branch')} />
       <SelectCustom
+        name="select-custom-name"
         options={[]}
-        placeholder='Select...'
-        error={withErrorState && defaultError}
+        placeholder="Select..."
+        error={withErrorState ? defaultError : undefined}
       />
     </Container>
   )
@@ -54,6 +70,7 @@ export const SelectLoading = () => {
     <Container>
       <Label value={text('Label', 'Select a Branch')} />
       <SelectCustom
+        name="select-custom-name"
         options={[]}
         isLoading={withLoadingState}
       />
@@ -63,10 +80,12 @@ export const SelectLoading = () => {
 
 export const SelectHelp = () => (
   <Container>
-    <Label value={text('Label', 'Select a Branch')} help={boolean('Help ', true)} helpValue={text('Tooltip Text', 'Help here!')} />
-    <SelectCustom
-      options={[]}
+    <Label
+      value={text('Label', 'Select a Branch')}
+      help={boolean('Help ', true)}
+      helpValue={text('Tooltip Text', 'Help here!')}
     />
+    <SelectCustom name="select-custom-name" options={[]} />
   </Container>
 )
 

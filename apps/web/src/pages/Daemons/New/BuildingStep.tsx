@@ -120,17 +120,17 @@ const BuildingStep = () => {
               />
               <Controller
                 control={control}
-                render={(controllerProps) => (
+                render={({ ref, ...controllerProps }) => (
                   <Select
-                    inputref={controllerProps.ref}
+                    inputRef={ref}
                     options={userOptions}
                     error={formState.errors?.run_as_user}
+                    placeholder="Select a user"
                     {...controllerProps}
                   />
                 )}
                 key="run_as_user"
                 name="run_as_user"
-                placeholder="Select a user"
                 rules={{ required: true }}
                 defaultValue={null}
               />

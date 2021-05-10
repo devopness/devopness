@@ -123,9 +123,9 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[
               { label: 'Yes', value: true },
               { label: 'No', value: false },
@@ -146,9 +146,9 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       <Label value="Cloud service" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={cloudServiceOptions}
             error={formState.errors?.cloud_service}
             {...controllerProps}
@@ -163,9 +163,9 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       <Label value="Region" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={regionOptions}
             error={formState.errors?.region}
             {...controllerProps}
@@ -180,9 +180,9 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       <Label value="OS" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
             error={formState.errors?.os}
             isDisabled
@@ -198,9 +198,9 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       <Label value="Instance" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={instanceOptions}
             error={formState.errors?.instance}
             {...controllerProps}

@@ -82,9 +82,9 @@ const BuildingStep = () => {
       <Label value="Service" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={typeOptions}
             error={formState.errors?.type}
             {...controllerProps}
@@ -99,9 +99,9 @@ const BuildingStep = () => {
       <Label value="Version" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={supportedVersions}
             error={formState.errors?.version}
             {...controllerProps}

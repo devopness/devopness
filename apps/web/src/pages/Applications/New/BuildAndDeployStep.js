@@ -78,9 +78,9 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[
               { label: 'Yes', value: true },
               { label: 'No', value: false },

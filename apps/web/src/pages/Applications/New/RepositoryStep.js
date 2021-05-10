@@ -104,9 +104,9 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
       <Label key="source_provider_label" value="Source provider" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={sourceProvidersOptions}
             error={formState.errors?.source_provider}
             {...controllerProps}
@@ -121,10 +121,10 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
       <Label key="repository_label" value="Repository" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
             options={repositoriesOptions}
-            inputref={controllerProps.ref}
+            inputref={ref}
             isLoading={repositories.loading}
             error={formState.errors?.repository || repositories?.error}
             {...controllerProps}
@@ -149,9 +149,9 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={[
               { label: 'Web', value: 'web' },
               { label: 'Non-Web', value: 'non-web' },

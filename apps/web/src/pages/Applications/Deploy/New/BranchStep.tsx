@@ -138,9 +138,9 @@ const BranchStep = () => {
       <Label value="Select a branch" />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <SelectCustom
-            inputref={controllerProps.ref}
+            inputRef={ref}
             options={branchOptions}
             error={formState.errors?.branch || formState.errors?.hash}
             isLoading={openedRepository.loading}

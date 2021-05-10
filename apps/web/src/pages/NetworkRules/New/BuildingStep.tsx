@@ -107,9 +107,9 @@ const BuildingStep = () => {
       />
       <Controller
         control={control}
-        render={(controllerProps) => (
+        render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={controllerProps.ref}
+            inputref={ref}
             options={protocolOptions}
             error={formState.errors?.protocol}
             {...controllerProps}
