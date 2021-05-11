@@ -36,7 +36,17 @@ interface ListEnvironmentServersProps {
   actions?: any
 }
 
-const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
+const setTooltipInTextTable = (value: string) => (
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    {value}
+  </Tooltip>
+)
+
+const EnvironmentServerStepUtils = ({
+  moduleName,
+  openedEnvironment,
+  listSelectedServers,
+}: EnvironmentServerStepUtilsProps) => {
   const [tableData, setTableData] = useState<ListEnvironmentServersProps[]>([])
   const [indexListSelectedServers, setIndexListSelectedServers] = useState<
     number[]
@@ -45,20 +55,76 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
 
   const { setValue, control, formState, clearErrors } = useFormContext()
 
-  const handleSetEnvironmentServersData = (
+  const handleServersLinkedToTheEnvironment = (
     newIndexListSelectedServers: number[]
   ) => {
-    setIndexListSelectedServers(newIndexListSelectedServers)
-    if (props.openedEnvironment !== null) {
+    if (openedEnvironment !== null) {
       setValue('environment', {
-        label: props.openedEnvironment.name,
-        value: props.openedEnvironment.id,
+        label: openedEnvironment.name,
+        value: openedEnvironment.id,
         servers: newIndexListSelectedServers,
       })
     }
   }
 
-  const handleSelectedServer = (
+  const filterActiveServer = (servers?: SdkModels.ServerRelation[]) => {
+    if (servers && Array.isArray(servers)) {
+      return servers.filter((server: SdkModels.Server) => {
+        return server.status === SdkModels.ActionStatus.Completed
+      })
+    }
+    return []
+  }
+
+  const handleAllEnvironmentServers = (allChecked: boolean) => {
+    const activeServers: SdkModels.ServerRelation[] = filterActiveServer(
+      openedEnvironment?.servers
+    )
+
+    const indexListEnvironmentServers: number[] = activeServers.map(
+      ({ id }) => id
+    )
+    const indexListSelectedServersCurrent = allChecked
+      ? indexListEnvironmentServers
+      : []
+
+    handleServersLinkedToTheEnvironment(indexListSelectedServersCurrent)
+    setIndexListSelectedServers(indexListSelectedServersCurrent)
+    setAllChecked(allChecked)
+  }
+
+  const handleOneEnvironmentServers = (serverId: number) => {
+    const activeServers: SdkModels.ServerRelation[] = filterActiveServer(
+      openedEnvironment?.servers
+    )
+    const indexListEnvironmentServers: number[] = activeServers.map(
+      ({ id }) => id
+    )
+
+    const isIncluded = indexListSelectedServers.includes(serverId)
+
+    let indexListSelectedServersCurrent: number[] = []
+
+    if (isIncluded) {
+      const removeIndexServer = indexListSelectedServers.filter(
+        (indexServer) => indexServer !== serverId
+      )
+      indexListSelectedServersCurrent = removeIndexServer
+    } else {
+      indexListSelectedServersCurrent = [...indexListSelectedServers, serverId]
+    }
+
+    const numberServersSelected = indexListEnvironmentServers.length
+    const currentNumberSelectedServers = indexListSelectedServersCurrent.length
+
+    const isAllSelected = numberServersSelected === currentNumberSelectedServers
+
+    handleServersLinkedToTheEnvironment(indexListSelectedServersCurrent)
+    setIndexListSelectedServers(indexListSelectedServersCurrent)
+    setAllChecked(isAllSelected)
+  }
+
+  const toggleServerSelection = (
     selectAllServers: boolean,
     serverId?: number
   ): void => {
@@ -66,68 +132,25 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
       clearErrors(['environment', 'servers'])
     }
 
-    const environmentServers: SdkModels.ServerRelation[] | undefined =
-      props.openedEnvironment?.servers
-
-    if (Array.isArray(environmentServers) && environmentServers.length) {
-      const indexListEnvironmentServers: number[] = environmentServers.map(
-        ({ id }) => id
-      )
-
-      if (selectAllServers) {
-        setAllChecked((allChecked) => {
-          const newEnvironmentServersData = allChecked
-            ? []
-            : indexListEnvironmentServers
-          handleSetEnvironmentServersData(newEnvironmentServersData)
-
-          return !allChecked
-        })
-      } else if (serverId) {
-        const isIncluded = indexListSelectedServers.includes(serverId)
-        let indexListSelectedServersCurrent: number[] = []
-
-        if (isIncluded) {
-          const removeIndexServer = indexListSelectedServers.filter(
-            (indexServer) => {
-              return indexServer !== serverId
-            }
-          )
-          indexListSelectedServersCurrent = removeIndexServer
-        } else {
-          indexListSelectedServersCurrent = [
-            ...indexListSelectedServers,
-            serverId,
-          ]
-        }
-
-        handleSetEnvironmentServersData(indexListSelectedServersCurrent)
-
-        const isAllSelected =
-          indexListSelectedServersCurrent.length ===
-          indexListEnvironmentServers.length
-        setAllChecked(isAllSelected)
-      }
+    if (selectAllServers) {
+      const allIsChecked = !allChecked
+      handleAllEnvironmentServers(allIsChecked)
+    } else if (serverId) {
+      handleOneEnvironmentServers(serverId)
     }
   }
 
-  const handleTableData = (environment: SdkModels.Environment): void => {
-    if (Array.isArray(environment.servers)) {
-      const environmentServers = environment.servers
-        .filter((server: SdkModels.Server) => {
-          return server.status === SdkModels.ActionStatus.Completed
-        })
-        .map((server: SdkModels.Server) => ({
+  const mountTableData = (environment: SdkModels.Environment): void => {
+    if (environment.servers && Array.isArray(environment.servers)) {
+      const activeServers = filterActiveServer(environment.servers)
+      const environmentServers = activeServers.map(
+        (server: SdkModels.Server) => ({
           id: server.id,
           name: server.hostname,
-        }))
+        })
+      )
 
       setTableData(environmentServers)
-      setValue('environment', {
-        label: environment.name,
-        value: environment.id,
-        servers: [],
-      })
     }
   }
 
@@ -137,20 +160,14 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
     }
   }, [formState.errors, tableData])
 
-  const setTooltipInTextTable = (value: string) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
-      {value}
-    </Tooltip>
-  )
-
   const columns: Column<ListEnvironmentServersProps>[] = [
     {
       accessor: 'name',
       Header: 'Servers',
       Cell: (data: Cell<ListEnvironmentServersProps>) => (
         <CellWrapper
-          iconBackgroundColor={getColor('server')}
           icon="server"
+          iconBackgroundColor={getColor('server')}
           value={setTooltipInTextTable(data.row.original.name)}
         />
       ),
@@ -161,7 +178,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
         <Grid key="gridHeader" header>
           <MaterialCheckbox
             id="header"
-            onClick={() => handleSelectedServer(true)}
+            onClick={() => toggleServerSelection(true)}
             isChecked={allChecked}
             error={formState.errors?.servers}
             disabled={!tableData.length}
@@ -170,13 +187,15 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
         </Grid>
       ),
       Cell: (data: Cell<ListEnvironmentServersProps>) => {
-        const isChecked: boolean =
-          allChecked || indexListSelectedServers.includes(data.row.original.id)
+        const isIncluded = indexListSelectedServers.includes(
+          data.row.original.id
+        )
+        const isChecked: boolean = allChecked || isIncluded
         return (
           <Grid key={data.row.index}>
             <MaterialCheckbox
               id={`server${data.row.original.id}`}
-              onClick={() => handleSelectedServer(false, data.row.original.id)}
+              onClick={() => toggleServerSelection(false, data.row.original.id)}
               isChecked={isChecked}
               error={formState.errors?.servers}
               disabled={!tableData.length}
@@ -189,19 +208,23 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
   ]
 
   useEffect(() => {
-    if (props.openedEnvironment) {
-      handleTableData(props.openedEnvironment)
-
-      if (Array.isArray(props.listSelectedServers)) {
-        handleSetEnvironmentServersData(props.listSelectedServers)
+    if (openedEnvironment) {
+      mountTableData(openedEnvironment)
+      setValue('environment', {
+        label: openedEnvironment.name,
+        value: openedEnvironment.id,
+        servers: [],
+      })
+      if (listSelectedServers && Array.isArray(listSelectedServers)) {
+        handleServersLinkedToTheEnvironment(listSelectedServers)
       }
     }
-  }, [props.openedEnvironment, props.listSelectedServers])
+  }, [openedEnvironment, listSelectedServers])
 
   return (
     <Fragment>
       <Text
-        title={`In which servers this ${props.moduleName} will be added?`}
+        title={`In which servers this ${moduleName} will be added?`}
         subTitle="Select at least one server of your current environment"
       />
 
@@ -228,7 +251,7 @@ const EnvironmentServerStepUtils = (props: EnvironmentServerStepUtilsProps) => {
         hoverColor={getColor('background')}
         smallContainer
         emptyTableMessage={
-          Array.isArray(props.openedEnvironment?.servers)
+          Array.isArray(openedEnvironment?.servers)
             ? 'This Environment has no servers to be linked.'
             : 'No data to display.'
         }
