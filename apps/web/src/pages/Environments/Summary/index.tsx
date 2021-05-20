@@ -3,13 +3,12 @@ import React, { useEffect, useState, useCallback } from 'react'
 
 import useLocation from 'src/hooks/useLocation'
 
-import Card from '../../../components/Card'
-import CardLoading from '../../../components/Card/Loading'
+import Card from 'src/components/Card'
+import CardLoading from 'src/components/Card/Loading'
+import CardContainer from 'src/components/Container/Card'
 
-import { getColor } from '../../../helpers/theme'
-import { useEnvironments } from '../../../redux/environments'
-
-import { Container, Section, Grid } from './styled'
+import { getColor } from 'src/helpers/theme'
+import { useEnvironments } from 'src/redux/environments'
 
 interface EnvironmentCardData {
   title: string
@@ -99,21 +98,17 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   }, [])
 
   return (
-    <Container>
-      <Section>
-        <Grid>
-          {environments.loading || !environments.data ? (
-            [
-              Array.from(Array(3)).map((_, index) => (
-                <CardLoading key={`cardloading_${index}`} />
-              )),
-            ]
-          ) : (
-            <ListCards environmentsCardData={environmentsCardData} />
-          )}
-        </Grid>
-      </Section>
-    </Container>
+    <CardContainer>
+      {environments.loading || !environments.data ? (
+        [
+          Array.from(Array(3)).map((_, index) => (
+            <CardLoading key={`cardloading_${index}`} />
+          )),
+        ]
+      ) : (
+        <ListCards environmentsCardData={environmentsCardData} />
+      )}
+    </CardContainer>
   )
 }
 

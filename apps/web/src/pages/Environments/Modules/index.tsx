@@ -4,9 +4,9 @@ import { useEnvironments } from 'src/redux/environments'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
+import CardContainer from 'src/components/Container/Card'
 
 import { getColor } from 'src/helpers/theme'
-import { ComponentContainer, GridContainer, Section } from './styled'
 import useLocation from 'src/hooks/useLocation'
 
 interface ModuleCountProps {
@@ -191,21 +191,18 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   }, [openedEnvironment.data])
 
   return (
-    <ComponentContainer>
-      <Section>
-        <GridContainer>
-          {openedEnvironment.loading || !openedEnvironment.data ? (
-            [
-              Array.from(Array(7)).map((_, index) => (
-                <CardLoading key={`cardloading_${index}`} />
-              )),
-            ]
-          ) : (
-            <ListCards environmentModules={environmentModules} />
-          )}
-        </GridContainer>
-      </Section>
-    </ComponentContainer>
+    <CardContainer>
+      {openedEnvironment.loading || !openedEnvironment.data ? (
+        [
+          Array.from(Array(7)).map((_, index) => (
+            <CardLoading key={`cardloading_${index}`} />
+          )),
+        ]
+      ) : (
+        <ListCards environmentModules={environmentModules} />
+      )}
+    </CardContainer>
   )
 }
+
 export default Modules

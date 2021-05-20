@@ -46,6 +46,10 @@ export const Container = styled.article<StyledProps>`
   cursor: pointer;
   transition: background-color 0.5s;
   background-color: white;
+  height: 100%;
+  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box; /* Firefox, other Gecko */
+  box-sizing: border-box; /* Opera/IE 8+ */
 
   &:before {
     content: '';

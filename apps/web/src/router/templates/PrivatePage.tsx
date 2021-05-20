@@ -8,13 +8,13 @@ import React, {
 import { navigate } from '@reach/router'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
-import Loader from '../../app/components/core/Loader'
 
 import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
 
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import Submenu from 'src/components/SubMenu'
+import LoadStarship from 'src/components/LoadStarship'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { useActions } from 'src/app/redux/actions'
@@ -75,7 +75,7 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
           navigateButtons={navigateHook.meta.submenuButtons}
         />
       </Nav>
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={<LoadStarship />}>
         <PageContainer>
           {deleteDialogUtils}
           {children}

@@ -1,17 +1,14 @@
 import React, { useEffect } from 'react'
 
-import Section from '../../../app/components/core/Section/index.js'
-import Card from '../../../components/Card'
-import CardLoading from '../../../components/Card/Loading'
+import Card from 'src/components/Card'
+import CardContainer from 'src/components/Container/Card'
+import CardLoading from 'src/components/Card/Loading'
 
-import { useProjects } from '../../../app/redux/projects/index.js'
-import { useServers } from '../../../redux/servers'
+import { useProjects } from 'src/app/redux/projects/index.js'
+import { useServers } from 'src/redux/servers'
 
 import useLocation from 'src/hooks/useLocation'
-import { getMiniCardBackground } from '../../../helpers/theme'
-
-import { ComponentContainer, GridContainer } from './styled'
-
+import { getMiniCardBackground } from 'src/helpers/theme'
 interface ProjectInterface {
   name: string
   id: number
@@ -65,21 +62,17 @@ const SummaryProjectsPage = () => {
   }, [])
 
   return (
-    <Section>
-      <ComponentContainer>
-        <GridContainer>
-          {projects.loading || !projects.data ? (
-            [
-              Array.from(Array(3)).map((_, index) => (
-                <CardLoading key={`cardloading_${index}`} />
-              )),
-            ]
-          ) : (
-            <ListCards projects={projects.data || []} />
-          )}
-        </GridContainer>
-      </ComponentContainer>
-    </Section>
+    <CardContainer>
+      {projects.loading || !projects.data ? (
+        [
+          Array.from(Array(3)).map((_, index) => (
+            <CardLoading key={`cardloading_${index}`} />
+          )),
+        ]
+      ) : (
+        <ListCards projects={projects.data || []} />
+      )}
+    </CardContainer>
   )
 }
 

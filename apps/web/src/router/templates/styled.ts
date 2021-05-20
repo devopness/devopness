@@ -18,6 +18,7 @@ export const Nav = styled.div`
   top: 0px;
   z-index: 999;
   background: ${getColor('white')};
+  height: 105px;
 `
 
 export const PageContainer = styled.div`

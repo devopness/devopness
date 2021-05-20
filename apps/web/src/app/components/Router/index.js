@@ -52,31 +52,28 @@ import SSL from 'src/pages/Applications/SSL'
 import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
-import Loader from '../../../app/components/core/Loader'
+import LoadStarship from 'src/components/LoadStarship'
 
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
+
+import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 
 // INFO Template
 import PrivatePage from 'src/router/templates/PrivatePage'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
+  fallback: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
 }
 
-function PublicRouteWrapper({ as: Component, ...props }) {
+function PublicRouteWrapper({ as: Component, fallback, ...props }) {
+  const fallbackComponent = fallback || <LoadStarship />
   const { isLogged } = useAuth()
 
   if (isLogged) {
     return <Redirect noThrow to="/projects" />
   }
 
-  return <Component {...props} />
-}
-
-PublicRouteWrapper.propTypes = RouteWrapperProps
-
-function RouteWrapper({ Component, fallback, ...props }) {
-  const fallbackComponent = fallback || <Loader />
   return (
     <Suspense fallback={fallbackComponent}>
       <Component {...props} />
@@ -84,7 +81,19 @@ function RouteWrapper({ Component, fallback, ...props }) {
   )
 }
 
-function PrivateRouteWrapper({ as: Component, ...props }) {
+PublicRouteWrapper.propTypes = RouteWrapperProps
+
+function RouteWrapper({ Component, fallback, ...props }) {
+  const fallbackComponent = fallback || <LoadStarship />
+  return (
+    <Suspense fallback={fallbackComponent}>
+      <Component {...props} />
+    </Suspense>
+  )
+}
+
+function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
+  const fallbackComponent = fallback || <LoadStarship />
   const { isLogged } = useAuth()
 
   if (!isLogged) {
@@ -94,7 +103,9 @@ function PrivateRouteWrapper({ as: Component, ...props }) {
   return (
     isLogged && (
       <PrivatePage>
-        <Component {...props} />
+        <Suspense fallback={fallbackComponent}>
+          <Component {...props} />
+        </Suspense>
       </PrivatePage>
     )
   )
@@ -105,200 +116,203 @@ PrivateRouteWrapper.propTypes = RouteWrapperProps
 // INFO Routes
 const Router = () => {
   return (
-    <ReachRouter>
-      <PublicRouteWrapper as={Login} path="login" />
-      <PublicRouteWrapper as={SignUp} path="signup" />
+    <Suspense fallback={<LoadStarship fullContainer />}>
+      <ReachRouter>
+        <PublicRouteWrapper as={Login} path="login" />
+        <PublicRouteWrapper as={SignUp} path="signup" />
 
-      <PublicRouteWrapper as={ForgotPassword} path="/forgot-password" />
-      <PublicRouteWrapper
-        as={ConfirmSubscription}
-        path="/profile/confirm-subscription"
-      />
-      <PublicRouteWrapper as={ResetPassword} path="/profile/reset-password" />
+        <PublicRouteWrapper as={ForgotPassword} path="/forgot-password" />
+        <PublicRouteWrapper
+          as={ConfirmSubscription}
+          path="/profile/confirm-subscription"
+        />
+        <PublicRouteWrapper as={ResetPassword} path="/profile/reset-password" />
 
-      <PrivateRouteWrapper as={PublicWrapper} path="profile">
-        <PublicWrapper path="source-providers">
-          <NotFound default subject="source provider" />
-          <SourceProviders.Summary path="/" />
-          <SourceProviders.New path="/add" />
-          <SourceProviders.Details path=":sourceProviderId" />
-        </PublicWrapper>
+        <PrivateRouteWrapper as={PublicWrapper} path="profile">
+          <PublicWrapper path="source-providers">
+            <NotFound default subject="source provider" />
+            <SourceProviders.Summary path="/" />
+            <SourceProviders.New path="/add" />
+            <SourceProviders.Details path=":sourceProviderId" />
+          </PublicWrapper>
 
-        <PublicWrapper path="cloud-providers">
-          <CloudProviders.Summary path="/" />
+          <PublicWrapper path="cloud-providers">
+            <CloudProviders.Summary path="/" />
 
-          <CloudProviders.New path="add" />
+            <CloudProviders.New path="add" />
 
-          <OpenedCloudProviderWrapper path=":credentialId">
-            <CloudProviders.Details path="/" />
-          </OpenedCloudProviderWrapper>
-        </PublicWrapper>
-      </PrivateRouteWrapper>
+            <OpenedCloudProviderWrapper path=":credentialId">
+              <CloudProviders.Details path="/" />
+            </OpenedCloudProviderWrapper>
+          </PublicWrapper>
+        </PrivateRouteWrapper>
 
-      <PrivateRouteWrapper as={PublicWrapper} path="actions/">
-        <NotFound default subject="action" />
-        <ProgressViewerUtils path=":actionId" />
-      </PrivateRouteWrapper>
+        <PrivateRouteWrapper as={PublicWrapper} path="actions/">
+          <NotFound default subject="action" />
+          <ProgressViewerUtils path=":actionId" />
+        </PrivateRouteWrapper>
 
-      {/* [!] The projects/add is outside the /projects route wrapper because
+        {/* [!] The projects/add is outside the /projects route wrapper because
       ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
       being redirected back to /projects */}
-      <PrivateRouteWrapper as={PublicWrapper} path="projects/add">
-        <Projects.New path="/" />
-      </PrivateRouteWrapper>
+        <PrivateRouteWrapper as={PublicWrapper} path="projects/add">
+          <Projects.New path="/" />
+        </PrivateRouteWrapper>
 
-      <PrivateRouteWrapper
-        as={ProjectsWrapper}
-        fallback="teste"
-        path="projects"
-      >
-        <RouteWrapper
-          path="/"
-          Component={Projects.Summary}
-          fallback={<h1>ESSE SERA O LOAD</h1>}
+        <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
+          <RouteWrapper
+            path="/"
+            Component={Projects.Summary}
+            fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+          />
+
+          <OpenedProjectWrapper path=":projectId">
+            <NotFound default subject="project" />
+            <Projects.Edit path="edit" />
+
+            <PublicWrapper path="environments">
+              <NotFound default subject="environment" />
+
+              <RouteWrapper
+                path="/"
+                Component={Environments.Summary}
+                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+              />
+              <Environments.New path="add" />
+
+              <OpenedEnvironmentWrapper path=":environmentId">
+                <RouteWrapper
+                  path="/"
+                  Component={Environments.Modules}
+                  fallback={<CardLoadEffectGenerator numberOfCards={7} />}
+                />
+
+                <Environments.Edit path="edit" />
+
+                <PublicWrapper path="network">
+                  <NotFound default subject="network" />
+                  <NetworkRules.New path="add" />
+                  <OpenedNetworkRuleWrapper path=":networkId">
+                    <NetworkRules.Details path="/" />
+                  </OpenedNetworkRuleWrapper>
+                  <EnvironmentNetworkRulesWrapper path="/">
+                    <NetworkRules.Summary path="/" />
+                  </EnvironmentNetworkRulesWrapper>
+                </PublicWrapper>
+
+                <PublicWrapper path="servers">
+                  <NotFound default subject="servers" />
+                  <Servers.New path="add" />
+                  <OpenedServerWrapper path=":serverId">
+                    <Servers.Details path="/" />
+                    <Servers.Setup path="/setup/" />
+                    <Servers.Edit path="/redefine-connection/" />
+                  </OpenedServerWrapper>
+                  <EnvironmentServersWrapper path="/">
+                    <RouteWrapper path="/" Component={Servers.Summary} />
+                  </EnvironmentServersWrapper>
+                </PublicWrapper>
+
+                <PublicWrapper path="daemons">
+                  <NotFound default subject="daemon" />
+                  <Daemons.New path="add" />
+                  <OpenedDaemonWrapper path=":daemonId">
+                    <Daemons.Details path="/" />
+                    <Daemons.Edit path="edit" />
+                  </OpenedDaemonWrapper>
+                  <EnvironmentDaemonsWrapper path="/">
+                    <Daemons.Summary path="/" />
+                  </EnvironmentDaemonsWrapper>
+                </PublicWrapper>
+
+                <PublicWrapper path="ssh-keys">
+                  <NotFound default subject="SSH key" />
+                  <SSHKeys.New path="add" />
+                  <OpenedSSHKeyWrapper path=":sshKeyId">
+                    <SSHKeys.Details path="/" />
+                  </OpenedSSHKeyWrapper>
+                  <EnvironmentSSHKeysWrapper path="/">
+                    <SSHKeys.Summary path="/" />
+                  </EnvironmentSSHKeysWrapper>
+                </PublicWrapper>
+
+                <PublicWrapper path="services">
+                  <NotFound default subject="service" />
+                  <Services.New path="add" />
+                  <OpenedServiceWrapper path=":serviceId">
+                    <Services.Details path="/" />
+                  </OpenedServiceWrapper>
+                  <EnvironmentServicesWrapper path="/">
+                    <Services.Summary path="/" />
+                  </EnvironmentServicesWrapper>
+                </PublicWrapper>
+
+                <PublicWrapper path="cronjobs">
+                  <NotFound default subject="cronjob" />
+                  <CronJobs.New path="add" />
+                  <OpenedCronJobWrapper path=":cronjobId">
+                    <CronJobs.Details path="/" />
+                    <CronJobs.Edit path="edit" />
+                  </OpenedCronJobWrapper>
+                  <EnvironmentCronJobsWrapper path="/">
+                    <CronJobs.Summary path="/" />
+                  </EnvironmentCronJobsWrapper>
+                </PublicWrapper>
+
+                <PublicWrapper path="applications">
+                  <NotFound default subject="application" />
+                  <Applications.New path="add" />
+                  <EnvironmentApplicationsWrapper path="/">
+                    <Applications.Summary path="/" />
+                  </EnvironmentApplicationsWrapper>
+
+                  <OpenedApplicationWrapper path=":applicationId">
+                    <Applications.Details path="/" />
+                    <Applications.Edit path="edit" />
+
+                    <SSL.New path="ssl" />
+                    <Deploy.New path="deploy" />
+
+                    <PublicWrapper path="deployments">
+                      <NotFound default subject="deployments" />
+                      <ApplicationDeploymentsWrapper path="/">
+                        <Deployments.Summary path="/" />
+                      </ApplicationDeploymentsWrapper>
+                    </PublicWrapper>
+
+                    <ApplicationPipelinesWrapper path="pipeline">
+                      <NotFound default subject="pipeline" />
+                      <Pipeline.Summary path="/" />
+                      <Pipeline.New path="add" />
+                    </ApplicationPipelinesWrapper>
+
+                    <PublicWrapper path="variables">
+                      <NotFound default subject="variables" />
+                      <Variables.New path="add" />
+                      <OpenedVariableWrapper path=":variableId">
+                        <Variables.Edit path="edit" />
+                      </OpenedVariableWrapper>
+                      <ApplicationVariablesWrapper path="/">
+                        <Variables.Summary path="/" />
+                      </ApplicationVariablesWrapper>
+                    </PublicWrapper>
+                  </OpenedApplicationWrapper>
+                </PublicWrapper>
+              </OpenedEnvironmentWrapper>
+            </PublicWrapper>
+          </OpenedProjectWrapper>
+        </PrivateRouteWrapper>
+
+        {/* This is temporary redirect for a removed route, until we have removed all references to it */}
+        <Redirect
+          noThrow
+          from="/projects/:projectId"
+          to="/projects/:projectId/environments"
         />
 
-        <OpenedProjectWrapper path=":projectId">
-          <NotFound default subject="project" />
-          <Projects.Edit path="edit" />
-
-          <PublicWrapper path="environments">
-            <NotFound default subject="environment" />
-
-            <Environments.Summary path="/" />
-            <Environments.New path="add" />
-
-            <OpenedEnvironmentWrapper path=":environmentId">
-              <Environments.Modules path="/" />
-              <Environments.Edit path="edit" />
-
-              <PublicWrapper path="network">
-                <NotFound default subject="network" />
-                <NetworkRules.New path="add" />
-                <OpenedNetworkRuleWrapper path=":networkId">
-                  <NetworkRules.Details path="/" />
-                </OpenedNetworkRuleWrapper>
-                <EnvironmentNetworkRulesWrapper path="/">
-                  <NetworkRules.Summary path="/" />
-                </EnvironmentNetworkRulesWrapper>
-              </PublicWrapper>
-
-              <PublicWrapper path="servers">
-                <NotFound default subject="servers" />
-                <Servers.New path="add" />
-                <OpenedServerWrapper path=":serverId">
-                  <Servers.Details path="/" />
-                  <Servers.Setup path="/setup/" />
-                  <Servers.Edit path="/redefine-connection/" />
-                </OpenedServerWrapper>
-                <EnvironmentServersWrapper path="/">
-                  <RouteWrapper
-                    path="/"
-                    Component={Servers.Summary}
-                  />
-
-                </EnvironmentServersWrapper>
-              </PublicWrapper>
-
-              <PublicWrapper path="daemons">
-                <NotFound default subject="daemon" />
-                <Daemons.New path="add" />
-                <OpenedDaemonWrapper path=":daemonId">
-                  <Daemons.Details path="/" />
-                  <Daemons.Edit path="edit" />
-                </OpenedDaemonWrapper>
-                <EnvironmentDaemonsWrapper path="/">
-                  <Daemons.Summary path="/" />
-                </EnvironmentDaemonsWrapper>
-              </PublicWrapper>
-
-              <PublicWrapper path="ssh-keys">
-                <NotFound default subject="SSH key" />
-                <SSHKeys.New path="add" />
-                <OpenedSSHKeyWrapper path=":sshKeyId">
-                  <SSHKeys.Details path="/" />
-                </OpenedSSHKeyWrapper>
-                <EnvironmentSSHKeysWrapper path="/">
-                  <SSHKeys.Summary path="/" />
-                </EnvironmentSSHKeysWrapper>
-              </PublicWrapper>
-
-              <PublicWrapper path="services">
-                <NotFound default subject="service" />
-                <Services.New path="add" />
-                <OpenedServiceWrapper path=":serviceId">
-                  <Services.Details path="/" />
-                </OpenedServiceWrapper>
-                <EnvironmentServicesWrapper path="/">
-                  <Services.Summary path="/" />
-                </EnvironmentServicesWrapper>
-              </PublicWrapper>
-
-              <PublicWrapper path="cronjobs">
-                <NotFound default subject="cronjob" />
-                <CronJobs.New path="add" />
-                <OpenedCronJobWrapper path=":cronjobId">
-                  <CronJobs.Details path="/" />
-                  <CronJobs.Edit path="edit" />
-                </OpenedCronJobWrapper>
-                <EnvironmentCronJobsWrapper path="/">
-                  <CronJobs.Summary path="/" />
-                </EnvironmentCronJobsWrapper>
-              </PublicWrapper>
-
-              <PublicWrapper path="applications">
-                <NotFound default subject="application" />
-                <Applications.New path="add" />
-                <EnvironmentApplicationsWrapper path="/">
-                  <Applications.Summary path="/" />
-                </EnvironmentApplicationsWrapper>
-
-                <OpenedApplicationWrapper path=":applicationId">
-                  <Applications.Details path="/" />
-                  <Applications.Edit path="edit" />
-
-                  <SSL.New path="ssl" />
-                  <Deploy.New path="deploy" />
-
-                  <PublicWrapper path="deployments">
-                    <NotFound default subject="deployments" />
-                    <ApplicationDeploymentsWrapper path="/">
-                      <Deployments.Summary path="/" />
-                    </ApplicationDeploymentsWrapper>
-                  </PublicWrapper>
-
-                  <ApplicationPipelinesWrapper path="pipeline">
-                    <NotFound default subject="pipeline" />
-                    <Pipeline.Summary path="/" />
-                    <Pipeline.New path="add" />
-                  </ApplicationPipelinesWrapper>
-
-                  <PublicWrapper path="variables">
-                    <NotFound default subject="variables" />
-                    <Variables.New path="add" />
-                    <OpenedVariableWrapper path=":variableId">
-                      <Variables.Edit path="edit" />
-                    </OpenedVariableWrapper>
-                    <ApplicationVariablesWrapper path="/">
-                      <Variables.Summary path="/" />
-                    </ApplicationVariablesWrapper>
-                  </PublicWrapper>
-                </OpenedApplicationWrapper>
-              </PublicWrapper>
-            </OpenedEnvironmentWrapper>
-          </PublicWrapper>
-        </OpenedProjectWrapper>
-      </PrivateRouteWrapper>
-
-      {/* This is temporary redirect for a removed route, until we have removed all references to it */}
-      <Redirect
-        noThrow
-        from="/projects/:projectId"
-        to="/projects/:projectId/environments"
-      />
-
-      <Redirect noThrow from="*" to="/projects" />
-    </ReachRouter>
+        <Redirect noThrow from="*" to="/projects" />
+      </ReachRouter>
+    </Suspense>
   )
 }
 
