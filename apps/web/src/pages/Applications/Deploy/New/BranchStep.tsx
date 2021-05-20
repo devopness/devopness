@@ -140,7 +140,7 @@ const BranchStep = () => {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <SelectCustom
-            inputRef={ref}
+            inputref={ref}
             options={branchOptions}
             error={formState.errors?.branch || formState.errors?.hash}
             isLoading={openedRepository.loading}

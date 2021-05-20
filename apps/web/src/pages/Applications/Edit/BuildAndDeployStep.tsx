@@ -7,9 +7,10 @@ import { useApplications } from 'src/app/redux/applications'
 import { Input, Text, Label, Select } from 'src/components/Forms'
 
 const BuildAndDeployStep = () => {
-  const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState<
-    boolean
-  >(false)
+  const [
+    isRequiredListeningAddress,
+    setIsRequiredListeningAddress,
+  ] = useState<boolean>(false)
 
   const { openedApplication } = useApplications()
 

@@ -122,7 +122,7 @@ const BuildingStep = () => {
                 control={control}
                 render={({ ref, ...controllerProps }) => (
                   <Select
-                    inputRef={ref}
+                    inputref={ref}
                     options={userOptions}
                     error={formState.errors?.run_as_user}
                     placeholder="Select a user"

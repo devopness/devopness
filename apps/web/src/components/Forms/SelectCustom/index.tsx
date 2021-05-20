@@ -33,8 +33,7 @@ interface SelectProps {
   }
   disabled?: boolean
   readOnly?: boolean
-  inputRef?: React.RefObject<HTMLSelectElement>
-
+  inputref?: React.RefObject<HTMLSelectElement>
   defaultValue?: string
   hideFirstIcon?: boolean
   hideSecondIcon?: boolean
@@ -56,7 +55,7 @@ const SelectCustom = ({
   options,
   placeholder,
   error,
-  inputRef,
+  inputref,
   readOnly,
   disabled,
   hideFirstIcon,
@@ -139,7 +138,7 @@ const SelectCustom = ({
         placeholder={placeholder}
         hasError={Boolean(error)}
         blurInputOnSelect
-        inputRef={inputRef}
+        inputRef={inputref}
         isSearchable={!readOnly}
         menuIsOpen={readOnly ? false : undefined}
         isDisabled={disabled}

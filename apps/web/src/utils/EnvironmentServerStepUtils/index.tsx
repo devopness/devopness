@@ -236,7 +236,7 @@ const EnvironmentServerStepUtils = ({
         name="environment"
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputRef={ref}
+            inputref={ref}
             options={[]}
             error={formState.errors?.environment}
             readOnly

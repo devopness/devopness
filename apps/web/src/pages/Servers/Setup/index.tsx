@@ -61,10 +61,10 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
   }
 
   useEffect(() => {
-    if (openedServer.data !== null && openedServer.connect_command === null) {
+    if (openedServer.data !== null) {
       fetchConnectionCommand(openedServer.data.id)
     }
-  }, [openedServer.connect_command])
+  }, [openedServer.data])
 
   useEffect(() => {
     if (openedServerAction) {

@@ -96,13 +96,12 @@ const SelfHostedForm = () => {
               { label: 'Yes', value: true },
               { label: 'No', value: false },
             ]}
-            error={formState.errors?.validate_access_to_server}
-            isDisabled
+            error={formState.errors?.validate_web_public_access}
             {...controllerProps}
           />
         )}
-        key="validate_access_to_server"
-        name="validate_access_to_server"
+        key="validate_web_public_access"
+        name="validate_web_public_access"
         rules={{ required: true }}
         defaultValue={{
           label: 'Yes',

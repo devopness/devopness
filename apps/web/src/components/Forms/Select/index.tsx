@@ -37,7 +37,7 @@ interface SelectComponentProps extends SelectProps<OptionTypeBase> {
   }
   disabled?: boolean
   readOnly?: boolean
-  inputRef?: React.RefObject<HTMLSelectElement>
+  inputref?: React.RefObject<HTMLSelectElement>
 }
 
 const reactSelectCustomComponents = {
@@ -51,7 +51,7 @@ const reactSelectCustomComponents = {
 }
 
 const Select = ({
-  inputRef,
+  inputref,
   className,
   readOnly,
   disabled,
@@ -107,7 +107,7 @@ const Select = ({
   return (
     <Container>
       <ReactSelect
-        inputRef={inputRef}
+        inputRef={inputref}
         classNamePrefix="devopness"
         className={`translate ${className || ''}`}
         theme={customTheme}
