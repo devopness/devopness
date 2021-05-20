@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useSSHKeys } from '../../../app/redux/ssh-keys'
-import ViewDetails, { Details, DetailsItemTypes } from '../../../components/ViewDetails'
+import { useSSHKeys } from 'src/app/redux/ssh-keys'
+import ViewDetails, {
+  Details,
+  DetailsItemTypes,
+} from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
 
 const SSHKeys = () => {
-  const [sshKeys, setSSHKeys] = useState<Details[]>([])
+  const [sshKeysDetails, setSSHKeysDetails] = useState<Details[]>([])
 
   const { openedSSHKey } = useSSHKeys()
 
@@ -15,20 +19,36 @@ const SSHKeys = () => {
         category: 'SSH Keys',
         items: [
           { label: 'Name', value: sshKey.name, type: DetailsItemTypes.Text },
-          { label: 'Fingerprint', value: sshKey.fingerprint, type: DetailsItemTypes.Text },
-        ]
+          {
+            label: 'Fingerprint',
+            value: sshKey.fingerprint,
+            type: DetailsItemTypes.Text,
+          },
+        ],
       },
       {
         category: 'Details',
         items: [
-          { label: 'Last updated', value: sshKey.updated_at, type: DetailsItemTypes.Date },
-          { label: 'Created at', value: sshKey.created_at, type: DetailsItemTypes.Date },
-          { label: 'Created by', value: sshKey.created_by_user?.name, type: DetailsItemTypes.Text },
-        ]
+          {
+            label: 'Last updated',
+            value: sshKey.updated_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Created at',
+            value: sshKey.created_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Created by',
+            value: sshKey.created_by_user?.name,
+            type: DetailsItemTypes.Text,
+          },
+        ],
       },
     ]
 
-    setSSHKeys(detailsToComponent)
+    setSSHKeysDetails(detailsToComponent)
   }
 
   useEffect(() => {
@@ -37,7 +57,12 @@ const SSHKeys = () => {
     }
   }, [openedSSHKey.data])
 
-  return (<ViewDetails data={sshKeys} />)
+  return (
+    <>
+      {openedSSHKey.loading && <Loading />}
+      {!openedSSHKey.loading && <ViewDetails data={sshKeysDetails} />}
+    </>
+  )
 }
 
 export default SSHKeys

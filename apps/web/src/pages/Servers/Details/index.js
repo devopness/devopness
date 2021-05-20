@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
-import { useServers } from '../../../redux/servers'
+import { useServers } from 'src/redux/servers'
 import useLocation from 'src/hooks/useLocation'
-import ViewDetails from '../../../components/ViewDetails'
+import ViewDetails from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
 
 const Server = ({ projectId, environmentId, serverId }) => {
-  const [serverData, setServerData] = useState([])
+  const [serverDetails, setServerDetails] = useState([])
   const { navigate } = useLocation()
 
   const { openedServer } = useServers()
@@ -41,7 +42,7 @@ const Server = ({ projectId, environmentId, serverId }) => {
       },
     ]
 
-    setServerData(detailsToComponent)
+    setServerDetails(detailsToComponent)
   }
 
   const detailNavigation = (server) => {
@@ -64,7 +65,12 @@ const Server = ({ projectId, environmentId, serverId }) => {
     }
   }, [openedServer.data])
 
-  return <ViewDetails data={serverData} />
+  return (
+    <>
+      {openedServer.loading && <Loading />}
+      {!openedServer.loading && <ViewDetails data={serverDetails} />}
+    </>
+  )
 }
 
 Server.propTypes = {

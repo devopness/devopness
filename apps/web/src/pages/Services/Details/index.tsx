@@ -2,16 +2,17 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
 import useLocation from 'src/hooks/useLocation'
-import { useNotifications } from '../../../hooks/notification'
-import { useServices } from '../../../redux/services'
+import { useNotifications } from 'src/hooks/notification'
+import { useServices } from 'src/redux/services'
 
 import ViewDetails, {
   Details,
   DetailsItemTypes,
-} from '../../../components/ViewDetails'
+} from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
 
 const ServiceDetails = () => {
-  const [serviceDetail, setServiceDetail] = useState<Details[]>([])
+  const [serviceDetails, setServiceDetails] = useState<Details[]>([])
   const { navigate } = useLocation()
 
   const { notifySuccess, notifyWarning } = useNotifications()
@@ -73,7 +74,7 @@ const ServiceDetails = () => {
       },
     ]
 
-    setServiceDetail(detailsToComponent)
+    setServiceDetails(detailsToComponent)
   }
 
   useEffect(() => {
@@ -94,7 +95,12 @@ const ServiceDetails = () => {
     openedService.data && formatDetailsToComponent(openedService.data)
   }, [openedService.data])
 
-  return <ViewDetails data={serviceDetail} />
+  return (
+    <>
+      {openedService.loading && <Loading />}
+      {!openedService.loading && <ViewDetails data={serviceDetails} />}
+    </>
+  )
 }
 
 export default ServiceDetails

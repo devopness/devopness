@@ -2,39 +2,63 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import { useSourceProviders } from '../../../../redux/source-providers'
+import { useSourceProviders } from 'src/redux/source-providers'
 
-import ViewDetails, { Details, DetailsItemTypes } from '../../../../components/ViewDetails'
+import ViewDetails, {
+  Details,
+  DetailsItemTypes,
+} from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
 
 const SourceProviderDetails = () => {
-  const [sourceProviderDetail, setSourceProviderDetail] = useState<Details[]>([])
+  const [sourceProviderDetails, setSourceProviderDetails] = useState<Details[]>(
+    []
+  )
   const { sourceProviderId } = useParams()
 
   const {
     openedProvider,
     fetchProviderById,
-    resetOpenedProviderData
+    resetOpenedProviderData,
   } = useSourceProviders()
 
-  const formatDetailsToComponent = (sourceProvider: SdkModels.SourceProvider) => {
+  const formatDetailsToComponent = (
+    sourceProvider: SdkModels.SourceProvider
+  ) => {
     const detailsToComponent: Details[] = [
       {
         category: 'Source Provider',
         items: [
-          { label: 'Provider', value: sourceProvider.provider_human_readable, type: DetailsItemTypes.Text },
-          { label: 'User name', value: sourceProvider.provider_user_nickname, type: DetailsItemTypes.Text },
-        ]
+          {
+            label: 'Provider',
+            value: sourceProvider.provider_human_readable,
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'User name',
+            value: sourceProvider.provider_user_nickname,
+            type: DetailsItemTypes.Text,
+          },
+        ],
       },
       {
         category: 'Details',
         items: [
-          { label: 'Created at', value: sourceProvider.created_at, type: DetailsItemTypes.Date },
-          { label: 'Updated at', value: sourceProvider.updated_at, type: DetailsItemTypes.Date },
-        ]
+          {
+            label: 'Created at',
+            value: sourceProvider.created_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Updated at',
+            value: sourceProvider.updated_at,
+            type: DetailsItemTypes.Date,
+          },
+        ],
       },
     ]
 
-    setSourceProviderDetail(detailsToComponent)
+    setSourceProviderDetails(detailsToComponent)
   }
 
   useEffect(() => {
@@ -53,7 +77,12 @@ const SourceProviderDetails = () => {
     }
   }, [])
 
-  return (<ViewDetails data={sourceProviderDetail} />)
+  return (
+    <>
+      {openedProvider.loading && <Loading />}
+      {!openedProvider.loading && <ViewDetails data={sourceProviderDetails} />}
+    </>
+  )
 }
 
 export default SourceProviderDetails

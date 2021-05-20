@@ -7,6 +7,8 @@ import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
+
 import { useNotifications } from 'src/hooks/notification'
 
 const CloudProviderDetails = () => {
@@ -71,7 +73,12 @@ const CloudProviderDetails = () => {
     }
   }, [openedCredential.data, formatDetailsToComponent])
 
-  return <ViewDetails data={credentialDetails} />
+  return (
+    <>
+      {openedCredential.loading && <Loading />}
+      {!openedCredential.loading && <ViewDetails data={credentialDetails} />}
+    </>
+  )
 }
 
 export default CloudProviderDetails

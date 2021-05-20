@@ -3,12 +3,13 @@ import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useCronJobs } from 'src/redux/cron-jobs'
 
 const CronJobDetails = () => {
-  const [cronJobDetail, setCronJobDetail] = useState<Details[]>([])
+  const [cronJobDetails, setCronJobDetails] = useState<Details[]>([])
 
   const { openedCronJob } = useCronJobs()
 
@@ -72,14 +73,19 @@ const CronJobDetails = () => {
       },
     ]
 
-    setCronJobDetail(detailsToComponent)
+    setCronJobDetails(detailsToComponent)
   }
 
   useEffect(() => {
     openedCronJob.data && formatDetailsToComponent(openedCronJob.data)
   }, [openedCronJob.data])
 
-  return <ViewDetails data={cronJobDetail} />
+  return (
+    <>
+      {openedCronJob.loading && <Loading />}
+      {!openedCronJob.loading && <ViewDetails data={cronJobDetails} />}
+    </>
+  )
 }
 
 export default CronJobDetails

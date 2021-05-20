@@ -52,6 +52,7 @@ import SSL from 'src/pages/Applications/SSL'
 import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
+import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import LoadStarship from 'src/components/LoadStarship'
 
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
@@ -172,7 +173,6 @@ const Router = () => {
 
             <PublicWrapper path="environments">
               <NotFound default subject="environment" />
-
               <RouteWrapper
                 path="/"
                 Component={Environments.Summary}
@@ -181,19 +181,18 @@ const Router = () => {
               <Environments.New path="add" />
 
               <OpenedEnvironmentWrapper path=":environmentId">
-                <RouteWrapper
-                  path="/"
-                  Component={Environments.Modules}
-                  fallback={<CardLoadEffectGenerator numberOfCards={7} />}
-                />
-
+                <Environments.Modules path="/" />
                 <Environments.Edit path="edit" />
 
                 <PublicWrapper path="network">
                   <NotFound default subject="network" />
                   <NetworkRules.New path="add" />
                   <OpenedNetworkRuleWrapper path=":networkId">
-                    <NetworkRules.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={NetworkRules.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                   </OpenedNetworkRuleWrapper>
                   <EnvironmentNetworkRulesWrapper path="/">
                     <NetworkRules.Summary path="/" />
@@ -204,7 +203,11 @@ const Router = () => {
                   <NotFound default subject="servers" />
                   <Servers.New path="add" />
                   <OpenedServerWrapper path=":serverId">
-                    <Servers.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Servers.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                     <Servers.Setup path="/setup/" />
                     <Servers.Edit path="/redefine-connection/" />
                   </OpenedServerWrapper>
@@ -217,7 +220,11 @@ const Router = () => {
                   <NotFound default subject="daemon" />
                   <Daemons.New path="add" />
                   <OpenedDaemonWrapper path=":daemonId">
-                    <Daemons.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Daemons.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                     <Daemons.Edit path="edit" />
                   </OpenedDaemonWrapper>
                   <EnvironmentDaemonsWrapper path="/">
@@ -229,7 +236,11 @@ const Router = () => {
                   <NotFound default subject="SSH key" />
                   <SSHKeys.New path="add" />
                   <OpenedSSHKeyWrapper path=":sshKeyId">
-                    <SSHKeys.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={SSHKeys.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                   </OpenedSSHKeyWrapper>
                   <EnvironmentSSHKeysWrapper path="/">
                     <SSHKeys.Summary path="/" />
@@ -240,7 +251,11 @@ const Router = () => {
                   <NotFound default subject="service" />
                   <Services.New path="add" />
                   <OpenedServiceWrapper path=":serviceId">
-                    <Services.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Services.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                   </OpenedServiceWrapper>
                   <EnvironmentServicesWrapper path="/">
                     <Services.Summary path="/" />
@@ -251,7 +266,11 @@ const Router = () => {
                   <NotFound default subject="cronjob" />
                   <CronJobs.New path="add" />
                   <OpenedCronJobWrapper path=":cronjobId">
-                    <CronJobs.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={CronJobs.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                     <CronJobs.Edit path="edit" />
                   </OpenedCronJobWrapper>
                   <EnvironmentCronJobsWrapper path="/">
@@ -267,7 +286,11 @@ const Router = () => {
                   </EnvironmentApplicationsWrapper>
 
                   <OpenedApplicationWrapper path=":applicationId">
-                    <Applications.Details path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Applications.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                     <Applications.Edit path="edit" />
 
                     <SSL.New path="ssl" />

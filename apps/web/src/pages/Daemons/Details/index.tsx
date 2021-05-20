@@ -6,6 +6,7 @@ import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
 
 interface Daemon extends SdkModels.Daemon {
   created_by_user: {
@@ -14,7 +15,7 @@ interface Daemon extends SdkModels.Daemon {
 }
 
 const DaemonDetails = () => {
-  const [daemonDetail, setDaemonDetail] = useState<Details[]>([])
+  const [daemonDetails, setDaemonDetails] = useState<Details[]>([])
 
   const { openedDaemon } = useDaemons()
 
@@ -78,14 +79,19 @@ const DaemonDetails = () => {
       },
     ]
 
-    setDaemonDetail(detailsToComponent)
+    setDaemonDetails(detailsToComponent)
   }
 
   useEffect(() => {
     openedDaemon.data && formatDetailsToComponent(openedDaemon.data)
   }, [openedDaemon.data])
 
-  return <ViewDetails data={daemonDetail} />
+  return (
+    <>
+      {openedDaemon.loading && <Loading />}
+      {!openedDaemon.loading && <ViewDetails data={daemonDetails} />}
+    </>
+  )
 }
 
 export default DaemonDetails
