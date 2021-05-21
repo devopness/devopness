@@ -258,8 +258,13 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
             })
           )
 
+          const hasManyStep = stepsServer.length > 1
+          const noPending = server.status !== Pending
+
+          const isExpandedDefault = hasOneServer && hasManyStep && noPending
+
           const serverRow: ProgressViewerTableData = {
-            expanded: hasOneServer && server.status !== Pending,
+            expanded: isExpandedDefault,
             name: `${server?.server_name}`,
             duration: {
               id: server.server_id,
