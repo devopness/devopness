@@ -75,7 +75,11 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
   const { isLogged } = useAuth()
 
   if (isLogged) {
-    return <Redirect noThrow to="/projects" />
+    const previousPathname = props.location.state?.previous_pathname
+    const previousSearch = props.location.state?.previous_search
+    const redirectTo = previousPathname + (previousSearch || '')
+    const pathName = redirectTo || '/projects'
+    return <Redirect noThrow to={pathName} />
   }
 
   return (
@@ -101,7 +105,19 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   const { isLogged } = useAuth()
 
   if (!isLogged) {
-    return <Redirect noThrow to="/login" />
+    return (
+      <Redirect
+        noThrow
+        to="/login"
+        state={{
+          previous_href: props.location.href,
+          previous_pathname: props.location.pathname,
+          previous_search: props.location.search,
+        }}
+        location={{ search: '' }}
+        replace
+      />
+    )
   }
 
   return (
