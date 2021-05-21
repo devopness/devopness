@@ -17,8 +17,6 @@ import {
 } from 'react-table'
 
 import EmptyTable from './EmptyTable'
-import LinesLoading from './LinesLoading'
-import { CheckboxLoading, LoadingWrapper } from './LinesLoading/styled'
 
 import {
   TableWrapper,
@@ -75,89 +73,68 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         <thead>
           {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => (
             <tr {...headerGroup.getHeaderGroupProps()}>
-              {headerGroup.headers.map(
-                (headerGroup: HeaderGroup<T>, index: number) => {
-                  const { loading, buttonLoadingEffect } = props
-                  const activeCheckboxLoading = loading && !buttonLoadingEffect
-                  const numberOfColumns = tableInstance.columns.length
-                  const isLastHeader = index + 1 === numberOfColumns
-
-                  return (
-                    <th className="translate" {...headerGroup.getHeaderProps()}>
-                      {activeCheckboxLoading && isLastHeader ? (
-                        <LoadingWrapper alignEnd>
-                          <CheckboxLoading />
-                        </LoadingWrapper>
-                      ) : (
-                        headerGroup.render('Header')
-                      )}
-                    </th>
-                  )
-                }
-              )}
+              {headerGroup.headers.map((headerGroup: HeaderGroup<T>) => {
+                return (
+                  <th className="translate" {...headerGroup.getHeaderProps()}>
+                    {headerGroup.render('Header')}
+                  </th>
+                )
+              })}
             </tr>
           ))}
         </thead>
 
         <tbody {...tableInstance.getTableBodyProps()}>
-          {props.loading ? (
-            <LinesLoading
-              smallContainer={props.smallContainer}
-              numberOfColumns={tableInstance.visibleColumns.length}
-              buttonLoadingEffect={props.buttonLoadingEffect}
-            />
-          ) : (
-            tableInstance.rows.map((row: Row<T>) => {
-              tableInstance.prepareRow(row)
-              const rowProps: TableRowProps = row.getRowProps()
+          {tableInstance.rows.map((row: Row<T>) => {
+            tableInstance.prepareRow(row)
+            const rowProps: TableRowProps = row.getRowProps()
 
-              return (
-                <Fragment key={`fragment-${rowProps.key}`}>
-                  <TableTr
-                    hoverColor={props.hoverColor}
-                    fixedLineEnabled={row.original?.fixedLine?.activated}
-                    lineBackgroundColor={
-                      row.original?.fixedLine?.lineBackgroundColor
-                    }
-                    lineHoverColor={row.original?.fixedLine?.lineHoverColor}
-                    disabledRow={row.original?.disabled || props.disabledTable}
-                    numberOfColumns={tableInstance.visibleColumns.length}
-                    {...rowProps}
-                  >
-                    {row.cells.map((cell: Cell<T, any>) => (
+            return (
+              <Fragment key={`fragment-${rowProps.key}`}>
+                <TableTr
+                  lineBackgroundColor={
+                    row.original?.fixedLine?.lineBackgroundColor
+                  }
+                  lineHoverColor={row.original?.fixedLine?.lineHoverColor}
+                  hoverColor={props.hoverColor}
+                  numberOfColumns={tableInstance.visibleColumns.length}
+                  fixedLineEnabled={row.original?.fixedLine?.activated}
+                  disabledRow={row.original?.disabled || props.disabledTable}
+                  {...rowProps}
+                >
+                  {row.cells.map((cell: Cell<T, any>) => (
+                    <td
+                      className="translate normal-td"
+                      {...cell.getCellProps()}
+                    >
+                      <TableCellWrapper className="cell-wrapper">
+                        <TableCellValue>{cell.render('Cell')}</TableCellValue>
+                      </TableCellWrapper>
+                    </td>
+                  ))}
+                </TableTr>
+                {row.subRows?.length === 0 &&
+                  row.isExpanded &&
+                  props.customSubRowInjection && (
+                    <TableTr
+                      key={`expanded-tr-${row.index}`}
+                      className="expanded-tr"
+                    >
                       <td
-                        className="translate normal-td"
-                        {...cell.getCellProps()}
+                        key={`expanded-td-${row.index}`}
+                        colSpan={tableInstance.visibleColumns.length}
+                        className="expanded-td"
                       >
-                        <TableCellWrapper className="cell-wrapper">
-                          <TableCellValue>{cell.render('Cell')}</TableCellValue>
-                        </TableCellWrapper>
+                        {props.customSubRowInjection(row)}
                       </td>
-                    ))}
-                  </TableTr>
-                  {row.subRows?.length === 0 &&
-                    row.isExpanded &&
-                    props.customSubRowInjection && (
-                      <TableTr
-                        key={`expanded-tr-${row.index}`}
-                        className="expanded-tr"
-                      >
-                        <td
-                          key={`expanded-td-${row.index}`}
-                          colSpan={tableInstance.visibleColumns.length}
-                          className="expanded-td"
-                        >
-                          {props.customSubRowInjection(row)}
-                        </td>
-                      </TableTr>
-                    )}
-                </Fragment>
-              )
-            })
-          )}
+                    </TableTr>
+                  )}
+              </Fragment>
+            )
+          })}
         </tbody>
       </BaseTable>
-      {!props.loading && dataTable.length === 0 && (
+      {dataTable.length === 0 && (
         <EmptyTable
           emptyImage={props.skeletonImage}
           smallContainer={props.smallContainer}

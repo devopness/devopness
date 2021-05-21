@@ -3,12 +3,14 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Cell, Column } from 'react-table'
 
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import { getColor } from 'src/helpers/theme'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import Button, { ButtonType } from 'src/components/Button'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { ActionsContainer } from './styled'
 import useLocation from 'src/hooks/useLocation'
 
@@ -66,14 +68,19 @@ const CloudProvidersSummary = () => {
   }, [])
 
   return (
-    <Table<CloudProviderData>
-      columns={columns}
-      data={tableData}
-      loading={credentials.loading}
-      hoverColor={getColor('lightProvider')}
-      skeletonImage={EMPTY_CLOUD_PROVIDERS}
-      buttonLoadingEffect
-    />
+    <>
+      {credentials.loading && (
+        <LoadingTable cells={loadingTableCells.cloud_providers} />
+      )}
+      {!credentials.loading && credentials.data && (
+        <Table<CloudProviderData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightProvider')}
+          skeletonImage={EMPTY_CLOUD_PROVIDERS}
+        />
+      )}
+    </>
   )
 }
 

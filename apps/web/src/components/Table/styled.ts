@@ -33,11 +33,6 @@ interface TableTrProps {
   numberOfColumns?: number
   fixedLineEnabled?: boolean
   disabledRow?: boolean
-  loadingEffect?: boolean
-}
-
-interface CellIconProps {
-  iconBackgroundColor?: string
 }
 
 export const TableWrapper = styled.div<TableWrapperProps>`
@@ -89,8 +84,11 @@ export const BaseTable = styled.table<BaseTableProps>`
 `
 
 export const TableTr = styled.tr<TableTrProps>`
-  background-color: ${(props) =>
-    props.fixedLineEnabled && (props.lineBackgroundColor || props.hoverColor)};
+  background-color: ${function (props) {
+    return (
+      props.fixedLineEnabled && (props.lineBackgroundColor || props.hoverColor)
+    )
+  }};
   opacity: ${(props) => props.disabledRow && 0.3};
   pointer-events: ${(props) => props.disabledRow && 'none'};
 
@@ -98,8 +96,9 @@ export const TableTr = styled.tr<TableTrProps>`
     padding: 0 15px;
     height: 42px;
     border-bottom: 1px solid ${getColor('stroke')};
-    max-width: ${(props) =>
-      props.numberOfColumns ? 100 / props.numberOfColumns : 100}vmax;
+    max-width: ${function (props) {
+      return `${props.numberOfColumns ? 100 / props.numberOfColumns : 100}vmax`
+    }};
 
     &:first-child {
       padding-left: 0;
@@ -118,15 +117,21 @@ export const TableTr = styled.tr<TableTrProps>`
 
   .normal-td {
     position: relative;
-    background-color: ${(props) =>
-      props.fixedLineEnabled &&
-      (props.lineBackgroundColor || props.hoverColor)};
+    background-color: ${function (props) {
+      return (
+        props.fixedLineEnabled &&
+        (props.lineBackgroundColor || props.hoverColor)
+      )
+    }};
 
     &:first-child {
       &:before {
-        ${(props) =>
-          props.fixedLineEnabled &&
-          pseudoBorderStyled(props.lineBackgroundColor || props.hoverColor)};
+        ${function ({ fixedLineEnabled, lineBackgroundColor, hoverColor }) {
+          return (
+            fixedLineEnabled &&
+            pseudoBorderStyled(lineBackgroundColor || hoverColor)
+          )
+        }};
         left: -26px;
         border-radius: 25px 0 0 25px;
         border-left: 1px solid ${getColor('stroke')};
@@ -135,9 +140,12 @@ export const TableTr = styled.tr<TableTrProps>`
 
     &:last-child {
       &:before {
-        ${(props) =>
-          props.fixedLineEnabled &&
-          pseudoBorderStyled(props.lineBackgroundColor || props.hoverColor)};
+        ${function ({ fixedLineEnabled, lineBackgroundColor, hoverColor }) {
+          return (
+            fixedLineEnabled &&
+            pseudoBorderStyled(lineBackgroundColor || hoverColor)
+          )
+        }};
         right: -26px;
         border-radius: 0 25px 25px 0;
         border-right: 1px solid ${getColor('stroke')};
@@ -152,14 +160,13 @@ export const TableTr = styled.tr<TableTrProps>`
   &:hover {
     .normal-td {
       position: relative;
-      background-color: ${(props) =>
-        !props.loadingEffect && (props.lineHoverColor || props.hoverColor)};
+      background-color: ${(props) => props.lineHoverColor || props.hoverColor};
 
       &:first-child {
         &:before {
-          ${(props) =>
-            !props.loadingEffect &&
-            pseudoBorderStyled(props.lineHoverColor || props.hoverColor)};
+          ${function ({ lineHoverColor, hoverColor }) {
+            return pseudoBorderStyled(lineHoverColor || hoverColor)
+          }};
           left: -26px;
           border-radius: 25px 0 0 25px;
           border-left: 1px solid ${getColor('stroke')};
@@ -167,9 +174,9 @@ export const TableTr = styled.tr<TableTrProps>`
       }
       &:last-child {
         &:before {
-          ${(props) =>
-            !props.loadingEffect &&
-            pseudoBorderStyled(props.lineHoverColor || props.hoverColor)};
+          ${function ({ lineHoverColor, hoverColor }) {
+            return pseudoBorderStyled(lineHoverColor || hoverColor)
+          }};
           right: -26px;
           border-radius: 0 25px 25px 0;
           border-right: 1px solid ${getColor('stroke')};

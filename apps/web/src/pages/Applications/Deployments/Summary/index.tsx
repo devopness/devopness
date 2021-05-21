@@ -5,9 +5,11 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import Button from 'src/components/Button'
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import TimerCounter from 'src/components/TimerCounter'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { useDeployments } from 'src/app/redux/deployments'
 import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
@@ -212,14 +214,19 @@ const Deployments = () => {
   }, [applicationDeployments.data])
 
   return (
-    <Table<DeploymentData>
-      columns={columns}
-      data={tableData}
-      hoverColor={getColor('lightApplications')}
-      skeletonImage={EMPTY_APPLICATIONS}
-      loading={applicationDeployments.loading}
-      buttonLoadingEffect
-    />
+    <>
+      {applicationDeployments.loading && (
+        <LoadingTable cells={loadingTableCells.application_deploymnets} />
+      )}
+      {!applicationDeployments.loading && applicationDeployments.data && (
+        <Table<DeploymentData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightApplications')}
+          skeletonImage={EMPTY_APPLICATIONS}
+        />
+      )}
+    </>
   )
 }
 

@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { useServers } from 'src/redux/servers'
 import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
@@ -120,14 +122,17 @@ const ServerSummary = ({ projectId, environmentId }) => {
   }, [servers.data])
 
   return (
-    <Table
-      columns={columns}
-      data={tableData}
-      hoverColor={getColor('lightServer')}
-      loading={servers.loading}
-      skeletonImage={EMPTY_SERVERS}
-      buttonLoadingEffect
-    />
+    <>
+      {servers.loading && <LoadingTable cells={loadingTableCells.servers} />}
+      {!servers.loading && servers.data && (
+        <Table
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightServer')}
+          skeletonImage={EMPTY_SERVERS}
+        />
+      )}
+    </>
   )
 }
 

@@ -7,11 +7,13 @@ import { usePipelines } from 'src/redux/pipelines'
 import { useStaticData } from 'src/app/redux/static-data'
 
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { getColor } from 'src/helpers/theme'
 
 import { ActionsContainer } from './styled'
@@ -20,28 +22,31 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface PipelineData {
-  id: number;
-  name: string;
-  trigger_event: string;
-  trigger_type?: string;
-  source_code: string;
-  default?: boolean;
-  created_at?: string;
-  updated_at?: string;
-  actions?: any;
+  id: number
+  name: string
+  trigger_event: string
+  trigger_type?: string
+  source_code: string
+  default?: boolean
+  created_at?: string
+  updated_at?: string
+  actions?: any
 }
 
 interface PipelineDeleteData {
-  id: number;
-  name: string;
-  created_at?: string;
-  updated_at?: string;
+  id: number
+  name: string
+  created_at?: string
+  updated_at?: string
 }
 
 const PipelinesSummary = () => {
   const [tableData, setTableData] = useState<PipelineData[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
-  const [deleteItemData, setDeleteItemData] = useState<PipelineDeleteData | null>(null)
+  const [
+    deleteItemData,
+    setDeleteItemData,
+  ] = useState<PipelineDeleteData | null>(null)
   const [staticSteps, setStaticSteps] = useState<PipelineData[]>([])
 
   const { pipelines, deletePipeline } = usePipelines()
@@ -52,7 +57,7 @@ const PipelinesSummary = () => {
       id: pipelineData.id,
       name: pipelineData.name,
       created_at: pipelineData.created_at,
-      updated_at: pipelineData.updated_at
+      updated_at: pipelineData.updated_at,
     }
 
     setDeleteDialogIsOpen(true)
@@ -74,25 +79,26 @@ const PipelinesSummary = () => {
   )
 
   useEffect(() => {
-    if (Array.isArray(pipelines.data) && (staticSteps.length > 0)) {
+    if (Array.isArray(pipelines.data) && staticSteps.length > 0) {
       const pipelinesData: PipelineData[] = pipelines.data
 
-      const steps = staticSteps.map((staticStep: PipelineData) => {
-        const group = pipelinesData
-          .filter(({ trigger_event }) => {
-            return (trigger_event === staticStep.trigger_event)
+      const steps = staticSteps
+        .map((staticStep: PipelineData) => {
+          const group = pipelinesData.filter(({ trigger_event }) => {
+            return trigger_event === staticStep.trigger_event
           })
 
-        const filterByType = (type: string) => {
-          return group.filter(({ trigger_type }) => (trigger_type === type))
-        }
+          const filterByType = (type: string) => {
+            return group.filter(({ trigger_type }) => trigger_type === type)
+          }
 
-        return [
-          ...filterByType('before'),
-          staticStep,
-          ...filterByType('after')
-        ]
-      }).reduce((acc, curr) => ([...acc, ...curr]))
+          return [
+            ...filterByType('before'),
+            staticStep,
+            ...filterByType('after'),
+          ]
+        })
+        .reduce((acc, curr) => [...acc, ...curr])
 
       setTableData(steps)
     }
@@ -100,18 +106,17 @@ const PipelinesSummary = () => {
 
   useEffect(() => {
     if (staticData.applications.deployment_steps) {
-      const staticSteps = staticData.applications.deployment_steps.map((
-        staticStep: SdkModels.DeploymentDefaultStep,
-        index: number
-      ) => ({
-        id: index,
-        name: staticStep.human_readable,
-        trigger_event: staticStep.value,
-        default: true,
-        source_code: '—',
-        created_at: '',
-        updated_at: ''
-      }))
+      const staticSteps = staticData.applications.deployment_steps.map(
+        (staticStep: SdkModels.DeploymentDefaultStep, index: number) => ({
+          id: index,
+          name: staticStep.human_readable,
+          trigger_event: staticStep.value,
+          default: true,
+          source_code: '—',
+          created_at: '',
+          updated_at: '',
+        })
+      )
 
       setStaticSteps(staticSteps)
     }
@@ -125,7 +130,7 @@ const PipelinesSummary = () => {
     {
       accessor: 'name',
       Header: 'Steps',
-      Cell: (data: Cell<PipelineData>) => (data.row.original.name || '—')
+      Cell: (data: Cell<PipelineData>) => data.row.original.name || '—',
     },
     {
       accessor: 'source_code',
@@ -141,7 +146,7 @@ const PipelinesSummary = () => {
           )
         }
         return '—'
-      }
+      },
     },
     {
       accessor: 'updated_at',
@@ -153,7 +158,7 @@ const PipelinesSummary = () => {
         }
         const formatedValue = moment(updated_at).format('DD MMM YYYY, HH:mm a')
         return handleAddTooltipCell(formatedValue)
-      }
+      },
     },
     {
       accessor: 'actions',
@@ -164,12 +169,12 @@ const PipelinesSummary = () => {
         }
 
         return (
-          <ActionsContainer key={data.row.original.id} >
+          <ActionsContainer key={data.row.original.id}>
             <Button
-              type='button'
-              typeSize='medium'
+              type="button"
+              typeSize="medium"
               color={getColor('gray50')}
-              icon='delete'
+              icon="delete"
               buttonType={ButtonType.OutlinedAuxiliary}
               onClick={() => handleDeleteDialog(data.row.original)}
             >
@@ -177,27 +182,32 @@ const PipelinesSummary = () => {
             </Button>
           </ActionsContainer>
         )
-      }
+      },
     },
   ]
 
   return (
     <Fragment>
       <DeleteDialog
-        label='You are about to delete this step pipeline'
+        label="You are about to delete this step pipeline"
         handleClose={() => setDeleteDialogIsOpen(false)}
         isOpen={deleteDialogIsOpen}
         onDelete={handleDeleteStepPipeline}
         item={deleteItemData}
       />
-      <Table<PipelineData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightApplications')}
-        loading={pipelines.loading}
-        skeletonImage={EMPTY_APPLICATIONS}
-        buttonLoadingEffect
-      />
+      <>
+        {pipelines.loading && (
+          <LoadingTable cells={loadingTableCells.application_pipelines} />
+        )}
+        {!pipelines.loading && pipelines.data && (
+          <Table<PipelineData>
+            columns={columns}
+            data={tableData}
+            hoverColor={getColor('lightApplications')}
+            skeletonImage={EMPTY_APPLICATIONS}
+          />
+        )}
+      </>
     </Fragment>
   )
 }

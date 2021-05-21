@@ -1,0 +1,156 @@
+import { HeaderVariation, RowVariation } from 'src/components/Table/Loading'
+
+const loadingTableCells = {
+  applications: [
+    { name: 'NAME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'STACK', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'REPOSITORY', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'CURRENT VERSION', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  application_deploy: [
+    { name: 'SERVERS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: '',
+      headerVariation: HeaderVariation.CHECKBOX_EFFECT,
+      rowVariation: RowVariation.CHECKBOX_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  application_deploymnets: [
+    { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'START TIME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'DURATION', rowVariation: RowVariation.ONE_BUTTON_EFFECT },
+    { name: 'BRANCH', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  application_pipelines: [
+    { name: 'STEPS', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'UPDATED AT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  application_variables: [
+    { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'VALUE', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'CREATE AT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  cronjobs: [
+    { name: 'NAME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'FREQUENCY', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'RUN AS', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: 'REQUIRED BY',
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  daemons: [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Command', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'Run as', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: 'Required By',
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  network_rules: [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Port', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: 'From IP Address',
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
+    { name: 'Protocol', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  cloud_providers: [
+    { name: 'PROVIDER', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'NAME', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  source_providers: [
+    { name: 'PROVIDER', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'ACCOUNT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  servers: [
+    { name: 'Hostname', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Provider', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Ip address', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  services: [
+    { name: 'SERVICE', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'VERSION', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  ssh_keys: [
+    { name: 'NAME KEY', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'FINGERPRINT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  progress_viewer_table: [
+    { name: 'Servers', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Duration', rowVariation: RowVariation.ONE_BUTTON_EFFECT },
+    { name: 'Status', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+}
+
+export default loadingTableCells

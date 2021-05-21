@@ -2,15 +2,20 @@ import React, { useEffect, useState } from 'react'
 import { Cell, Column, RowOriginalProps } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { useCronJobs } from 'src/redux/cron-jobs'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
+
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { useCronJobs } from 'src/redux/cron-jobs'
 import { getColor } from 'src/helpers/theme'
-import { ActionsContainer, Link } from './styled'
 import useLocation from 'src/hooks/useLocation'
+
+import { ActionsContainer, Link } from './styled'
 
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
 
@@ -127,14 +132,17 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   }, [cronJobs.data])
 
   return (
-    <Table<CronJobData>
-      columns={columns}
-      data={tableData}
-      loading={cronJobs.loading}
-      hoverColor={getColor('lightCronJob')}
-      skeletonImage={EMPTY_CRON_JOBS}
-      buttonLoadingEffect
-    />
+    <>
+      {cronJobs.loading && <LoadingTable cells={loadingTableCells.cronjobs} />}
+      {!cronJobs.loading && cronJobs.data && (
+        <Table<CronJobData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightCronJob')}
+          skeletonImage={EMPTY_CRON_JOBS}
+        />
+      )}
+    </>
   )
 }
 

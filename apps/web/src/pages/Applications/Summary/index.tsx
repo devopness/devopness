@@ -7,9 +7,11 @@ import { useApplications } from 'src/app/redux/applications'
 
 import CellWrapper from 'src/components/Table/CellWrapper'
 import ListTable from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import useLocation from 'src/hooks/useLocation'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -262,14 +264,19 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   ]
 
   return (
-    <ListTable<ApplicationTableData>
-      columns={columns}
-      data={tableData}
-      buttonLoadingEffect
-      loading={applications.loading}
-      hoverColor={getColor('lightApplications')}
-      skeletonImage={EMPTY_APPLICATIONS}
-    />
+    <>
+      {applications.loading && (
+        <LoadingTable cells={loadingTableCells.applications} />
+      )}
+      {!applications.loading && applications.data && (
+        <ListTable<ApplicationTableData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightApplications')}
+          skeletonImage={EMPTY_APPLICATIONS}
+        />
+      )}
+    </>
   )
 }
 

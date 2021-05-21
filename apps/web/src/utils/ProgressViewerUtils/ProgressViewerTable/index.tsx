@@ -12,9 +12,11 @@ import { useLog } from 'src/redux/log'
 import Button, { ButtonType } from 'src/components/Button'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import TimerCounter from 'src/components/TimerCounter'
 import LoggerUtils from '../../LoggerUtils'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { StatusContent, IconContent } from './styled'
 
 interface ProgressViewerTableProps {
@@ -427,15 +429,20 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   }, [openedActionStepLog.data])
 
   return (
-    <Table<ProgressViewerTableData>
-      columns={columns}
-      data={progressViewerTableData}
-      hoverColor={currentRoute().background}
-      loading={!openedActionData}
-      emptyTableMessage="You have no action at this time."
-      customSubRowInjection={customSubRowInjection}
-      buttonLoadingEffect
-    />
+    <>
+      {!openedActionData && (
+        <LoadingTable cells={loadingTableCells.progress_viewer_table} />
+      )}
+      {openedActionData && openedActionStepLog.data && (
+        <Table<ProgressViewerTableData>
+          columns={columns}
+          data={progressViewerTableData}
+          hoverColor={currentRoute().background}
+          emptyTableMessage="You have no action at this time."
+          customSubRowInjection={customSubRowInjection}
+        />
+      )}
+    </>
   )
 }
 

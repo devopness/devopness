@@ -4,11 +4,13 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 
-import { useDaemons } from 'src/app/redux/daemons'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 
+import { useDaemons } from 'src/app/redux/daemons'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
@@ -114,14 +116,17 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   }, [daemons.data])
 
   return (
-    <Table<DaemonData>
-      columns={columns}
-      data={tableData}
-      loading={daemons.loading}
-      hoverColor={getColor('lightDaemon')}
-      skeletonImage={EMPTY_DAEMONS}
-      buttonLoadingEffect
-    />
+    <>
+      {daemons.loading && <LoadingTable cells={loadingTableCells.daemons} />}
+      {!daemons.loading && daemons.data && (
+        <Table<DaemonData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightDaemon')}
+          skeletonImage={EMPTY_DAEMONS}
+        />
+      )}
+    </>
   )
 }
 

@@ -7,10 +7,12 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 import { useServices } from '../../../redux/services'
 
 import Table from '../../../components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { getColor } from '../../../helpers/theme'
 
 import { ActionsContainer } from './styled'
@@ -85,14 +87,17 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
   }, [services.data])
 
   return (
-    <Table<ServiceData>
-      columns={columns}
-      data={tableData}
-      hoverColor={getColor('lightService')}
-      loading={services.loading}
-      skeletonImage={EMPTY_SERVICES}
-      buttonLoadingEffect
-    />
+    <>
+      {services.loading && <LoadingTable cells={loadingTableCells.services} />}
+      {!services.loading && services.data && (
+        <Table<ServiceData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightService')}
+          skeletonImage={EMPTY_SERVICES}
+        />
+      )}
+    </>
   )
 }
 

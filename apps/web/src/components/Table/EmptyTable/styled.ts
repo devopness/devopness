@@ -1,40 +1,37 @@
 import styled from 'styled-components'
 import { getColor } from '../../../helpers/theme'
 
-interface EmptyTableWrapperProps {
-  smallContainer?: boolean;
+interface EmptyTableProps {
+  smallContainer?: boolean
 }
 
-interface EmptyTableImageProps {
-  smallContainer?: boolean;
-}
-
-interface EmptyTableLessImageProps {
-  smallContainer?: boolean;
-}
-
-export const EmptyTableWrapper = styled.div<EmptyTableWrapperProps>`
+export const EmptyTableWrapper = styled.div<EmptyTableProps>`
   display: flex;
   align-items: center;
   flex-direction: column;
+  row-gap: ${({ smallContainer }) => (smallContainer ? 22 : 40)}px;
   width: 100%;
-  padding-top: ${(props) => props.smallContainer ? 42 : 63}px;
+  padding-top: ${({ smallContainer }) => (smallContainer ? 42 : 63)}px;
   font-family: 'Roboto', sans-serif;
   font-size: 14px;
 `
 
-export const EmptyTableImage = styled.img<EmptyTableImageProps>`
-  width: ${(props) => props.smallContainer ? '72' : '170'}px;
-  height: ${(props) => props.smallContainer ? '72' : '170'}px;
-  margin-bottom: ${(props) => props.smallContainer ? '22' : '40'}px;
+export const EmptyTableImage = styled.img<EmptyTableProps>`
+  width: ${({ smallContainer }) => (smallContainer ? 72 : 170)}px;
+  height: ${({ smallContainer }) => (smallContainer ? 72 : 170)}px;
+  margin-bottom: ${({ smallContainer }) => (smallContainer ? 22 : 40)}px;
+  border-radius: 5px;
   object-fit: cover;
 `
 
-export const EmptyTableLessImage = styled.div<EmptyTableLessImageProps>`
-  width: ${(props) => props.smallContainer ? '72' : '170'}px;
-  height: ${(props) => props.smallContainer ? '72' : '170'}px;
-  margin-bottom: ${(props) => props.smallContainer ? '22' : '40'}px;
+export const EmptyBox = styled.div<EmptyTableProps>`
+  width: ${({ smallContainer }) => (smallContainer ? 72 : 170)}px;
+  height: ${({ smallContainer }) => (smallContainer ? 72 : 170)}px;
   background-color: ${getColor('primary')};
+  border-radius: 5px;
+  -moz-box-shadow: inset 0 0 10px ${getColor('gray')};
+  -webkit-box-shadow: inset 0 0 10px ${getColor('gray')};
+  box-shadow: inset 0 0 10px ${getColor('gray')};
 `
 
 export const EmptyTableText = styled.div`

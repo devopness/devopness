@@ -5,6 +5,7 @@ import moment from 'moment'
 
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
@@ -12,6 +13,7 @@ import Pagination, {
   TableGridWithPaginationComponent,
 } from 'src/components/Pagination'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useVariables } from 'src/redux/variables'
@@ -196,19 +198,22 @@ const Variables = ({
         onDelete={handleDeleteVariable}
         item={deleteItemData}
       />
-      <TableGridWithPaginationComponent>
-        <Table<VariablesData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightApplications')}
-          skeletonImage={EMPTY_APPLICATIONS}
-          loading={variables.loading}
-          buttonLoadingEffect
-        />
-        {variables.pageCount !== null && variables.pageCount > 1 && (
-          <Pagination {...paginationProps} />
-        )}
-      </TableGridWithPaginationComponent>
+      {variables.loading && (
+        <LoadingTable cells={loadingTableCells.application_variables} />
+      )}
+      {!variables.loading && variables.data && (
+        <TableGridWithPaginationComponent>
+          <Table<VariablesData>
+            columns={columns}
+            data={tableData}
+            hoverColor={getColor('lightApplications')}
+            skeletonImage={EMPTY_APPLICATIONS}
+          />
+          {variables.pageCount !== null && variables.pageCount > 1 && (
+            <Pagination {...paginationProps} />
+          )}
+        </TableGridWithPaginationComponent>
+      )}
     </Fragment>
   )
 }

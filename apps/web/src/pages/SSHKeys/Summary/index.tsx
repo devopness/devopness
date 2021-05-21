@@ -7,10 +7,12 @@ import { getImageAssetURLFor } from '../../../helpers/assets'
 import { useSSHKeys } from '../../../app/redux/ssh-keys'
 
 import Table from '../../../components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button from '../../../components/Button'
 
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
 
@@ -88,14 +90,19 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   }, [sshKeys.data])
 
   return (
-    <Table<SshKeyData>
-      columns={columns}
-      data={tableData}
-      hoverColor={getColor('lightSshKey')}
-      loading={sshKeys.loading}
-      skeletonImage={EMPTY_SSH_KEYS}
-      buttonLoadingEffect
-    />
+    <>
+      {sshKeys.loading && <LoadingTable cells={loadingTableCells.ssh_keys} />}
+      {!sshKeys.loading && sshKeys.data && (
+        <Table<SshKeyData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightSshKey')}
+          loading={sshKeys.loading}
+          skeletonImage={EMPTY_SSH_KEYS}
+          buttonLoadingEffect
+        />
+      )}
+    </>
   )
 }
 

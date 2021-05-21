@@ -62,6 +62,9 @@ import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 // INFO Template
 import PrivatePage from 'src/router/templates/PrivatePage'
 
+import LoadingTable from 'src/components/Table/Loading'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
   fallback: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
@@ -132,13 +135,25 @@ const Router = () => {
         <PrivateRouteWrapper as={PublicWrapper} path="profile">
           <PublicWrapper path="source-providers">
             <NotFound default subject="source provider" />
-            <SourceProviders.Summary path="/" />
+            <RouteWrapper
+              path="/"
+              Component={SourceProviders.Summary}
+              fallback={
+                <LoadingTable cells={loadingTableCells.source_providers} />
+              }
+            />
             <SourceProviders.New path="/add" />
             <SourceProviders.Details path=":sourceProviderId" />
           </PublicWrapper>
 
           <PublicWrapper path="cloud-providers">
-            <CloudProviders.Summary path="/" />
+            <RouteWrapper
+              path="/"
+              Component={CloudProviders.Summary}
+              fallback={
+                <LoadingTable cells={loadingTableCells.cloud_providers} />
+              }
+            />
 
             <CloudProviders.New path="add" />
 
@@ -195,7 +210,13 @@ const Router = () => {
                     />
                   </OpenedNetworkRuleWrapper>
                   <EnvironmentNetworkRulesWrapper path="/">
-                    <NetworkRules.Summary path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={NetworkRules.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.network_rules} />
+                      }
+                    />
                   </EnvironmentNetworkRulesWrapper>
                 </PublicWrapper>
 
@@ -212,7 +233,13 @@ const Router = () => {
                     <Servers.Edit path="/redefine-connection/" />
                   </OpenedServerWrapper>
                   <EnvironmentServersWrapper path="/">
-                    <RouteWrapper path="/" Component={Servers.Summary} />
+                    <RouteWrapper
+                      path="/"
+                      Component={Servers.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.servers} />
+                      }
+                    />
                   </EnvironmentServersWrapper>
                 </PublicWrapper>
 
@@ -228,7 +255,13 @@ const Router = () => {
                     <Daemons.Edit path="edit" />
                   </OpenedDaemonWrapper>
                   <EnvironmentDaemonsWrapper path="/">
-                    <Daemons.Summary path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Daemons.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.daemons} />
+                      }
+                    />
                   </EnvironmentDaemonsWrapper>
                 </PublicWrapper>
 
@@ -243,7 +276,13 @@ const Router = () => {
                     />
                   </OpenedSSHKeyWrapper>
                   <EnvironmentSSHKeysWrapper path="/">
-                    <SSHKeys.Summary path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={SSHKeys.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.ssh_keys} />
+                      }
+                    />
                   </EnvironmentSSHKeysWrapper>
                 </PublicWrapper>
 
@@ -258,7 +297,13 @@ const Router = () => {
                     />
                   </OpenedServiceWrapper>
                   <EnvironmentServicesWrapper path="/">
-                    <Services.Summary path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Services.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.services} />
+                      }
+                    />
                   </EnvironmentServicesWrapper>
                 </PublicWrapper>
 
@@ -274,7 +319,13 @@ const Router = () => {
                     <CronJobs.Edit path="edit" />
                   </OpenedCronJobWrapper>
                   <EnvironmentCronJobsWrapper path="/">
-                    <CronJobs.Summary path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={CronJobs.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.cronjobs} />
+                      }
+                    />
                   </EnvironmentCronJobsWrapper>
                 </PublicWrapper>
 
@@ -282,7 +333,13 @@ const Router = () => {
                   <NotFound default subject="application" />
                   <Applications.New path="add" />
                   <EnvironmentApplicationsWrapper path="/">
-                    <Applications.Summary path="/" />
+                    <RouteWrapper
+                      path="/"
+                      Component={Applications.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.applications} />
+                      }
+                    />
                   </EnvironmentApplicationsWrapper>
 
                   <OpenedApplicationWrapper path=":applicationId">
@@ -299,13 +356,29 @@ const Router = () => {
                     <PublicWrapper path="deployments">
                       <NotFound default subject="deployments" />
                       <ApplicationDeploymentsWrapper path="/">
-                        <Deployments.Summary path="/" />
+                        <RouteWrapper
+                          path="/"
+                          Component={Deployments.Summary}
+                          fallback={
+                            <LoadingTable
+                              cells={loadingTableCells.application_deploymnets}
+                            />
+                          }
+                        />
                       </ApplicationDeploymentsWrapper>
                     </PublicWrapper>
 
                     <ApplicationPipelinesWrapper path="pipeline">
                       <NotFound default subject="pipeline" />
-                      <Pipeline.Summary path="/" />
+                      <RouteWrapper
+                        path="/"
+                        Component={Pipeline.Summary}
+                        fallback={
+                          <LoadingTable
+                            cells={loadingTableCells.application_pipelines}
+                          />
+                        }
+                      />
                       <Pipeline.New path="add" />
                     </ApplicationPipelinesWrapper>
 
@@ -316,7 +389,15 @@ const Router = () => {
                         <Variables.Edit path="edit" />
                       </OpenedVariableWrapper>
                       <ApplicationVariablesWrapper path="/">
-                        <Variables.Summary path="/" />
+                        <RouteWrapper
+                          path="/"
+                          Component={Variables.Summary}
+                          fallback={
+                            <LoadingTable
+                              cells={loadingTableCells.application_variables}
+                            />
+                          }
+                        />
                       </ApplicationVariablesWrapper>
                     </PublicWrapper>
                   </OpenedApplicationWrapper>

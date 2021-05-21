@@ -4,8 +4,10 @@ import { SkeletonEffect } from './styled'
 
 interface SkeletonProps {
   className?: string
-  width: number
-  height: number
+  widthPercent?: number
+  heightPercent?: number
+  width?: number
+  height?: number
   borderRadius?: number
 }
 

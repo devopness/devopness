@@ -4,6 +4,8 @@ import { Cell, Column, RowOriginalProps } from 'react-table'
 import { withKnobs, text, boolean, select, color } from '@storybook/addon-knobs'
 import { storiesOf } from '@storybook/react'
 
+import LoadingTable, { RowVariation } from './Loading'
+
 import Table from './'
 import CellWrapper from './CellWrapper'
 import Button, { ButtonType } from '../../components/Button'
@@ -208,42 +210,23 @@ const Default = () => (
     data={rowsDefault}
     hoverColor={color('Hover Color', getColor('background'))}
     disabledTable={boolean('Disabled table', false)}
-    buttonLoadingEffect
   />
 )
 
 const Loading = () => {
-  const columns: Column<RowData>[] = [
+  const headers = [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Framework', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'Language', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'Public Directory', rowVariation: RowVariation.BAR_EFFECT },
     {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (data: Cell<RowData>) => data.value || '—',
-    },
-    {
-      accessor: 'framework',
-      Header: 'Framework',
-      Cell: (data: Cell<RowData>) => data.value || '—',
-    },
-    {
-      accessor: 'lang',
-      Header: 'Language',
-      Cell: (data: Cell<RowData>) => data.value || '—',
-    },
-    {
-      accessor: 'directory',
-      Header: 'Public Directory',
-      Cell: (data: Cell<RowData>) => data.value || '—',
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
     },
   ]
-  return (
-    <Table<RowData>
-      columns={columns}
-      data={[]}
-      hoverColor={getColor('background')}
-      loading
-      buttonLoadingEffect
-    />
-  )
+
+  return <LoadingTable cells={headers} />
 }
 
 const Empty = () => {
@@ -479,7 +462,6 @@ const WithTooltip = () => (
     columns={columnsWithTooltip}
     data={rowsWithTooltip}
     hoverColor={color('Hover Color', getColor('background'))}
-    buttonLoadingEffect
   />
 )
 
@@ -581,7 +563,6 @@ const WithSteps = () => (
     columns={columnsWithSteps}
     data={dataWithSteps}
     hoverColor="#f8f9ff"
-    buttonLoadingEffect
     customSubRowInjection={customSubRowInjectionTableData}
   />
 )
@@ -731,7 +712,6 @@ const WithActionStates = () => (
     data={rowsWithActionStates}
     hoverColor={color('Hover Color', getColor('background'))}
     disabledTable={boolean('Disabled table', false)}
-    buttonLoadingEffect
   />
 )
 
@@ -826,17 +806,22 @@ const columnsMediunSizeTableRowData: Column<MediunSizeTableRowData>[] = [
   },
 ]
 
-const MediunSizeTableLoading = () => (
-  <Container>
-    <Table<MediunSizeTableRowData>
-      loading={boolean('Loading', true)}
-      columns={columnsMediunSizeTableRowData}
-      data={[]}
-      hoverColor={text('Hover Color', '#f8f9ff')}
-      smallContainer
-    />
-  </Container>
-)
+const MediunSizeTableLoading = () => {
+  const headers = [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ]
+
+  return (
+    <Container>
+      <LoadingTable cells={headers} lines={3} smallContainer />
+    </Container>
+  )
+}
 
 const MediunSizeTableEmpty = () => {
   const emptyImage = select('Empty image', optionsImage, '')
@@ -855,7 +840,6 @@ const MediunSizeTableEmpty = () => {
         hoverColor={hoverColor}
         emptyTableMessage={emptyTableMessage}
         skeletonImage={emptyImage}
-        buttonLoadingEffect
       />
     </Container>
   )

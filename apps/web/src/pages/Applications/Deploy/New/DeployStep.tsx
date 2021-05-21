@@ -10,10 +10,12 @@ import { getColor } from 'src/helpers/theme'
 import { Text } from 'src/components/Forms'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
+import LoadingTable from 'src/components/Table/Loading'
 import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
 
-import { getImageAssetURLFor } from 'src/helpers/assets'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useApplications } from 'src/app/redux/applications'
 
 import {
@@ -71,9 +73,10 @@ const formatCommitDate = (committedAt: string) => {
 }
 
 const DeployStep = () => {
-  const [confirmInformation, setConfirmInformations] = useState<
-    ConfirmInformations
-  >({
+  const [
+    confirmInformation,
+    setConfirmInformations,
+  ] = useState<ConfirmInformations>({
     applicationWeb: false,
     applicationDomainName: '',
     applicationName: '-',
@@ -344,15 +347,20 @@ const DeployStep = () => {
           )}
         </ContentBranchInformation>
       </ContentInformation>
-      <Table<ServerTableDataProps>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('background')}
-        smallContainer
-        loading={loadingTable}
-        emptyTableMessage="Loading servers of the application"
-        skeletonImage={EMPTY_SERVERS}
-      />
+
+      {loadingTable && (
+        <LoadingTable cells={loadingTableCells.application_deploy} />
+      )}
+      {!loadingTable && (
+        <Table<ServerTableDataProps>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('background')}
+          smallContainer
+          emptyTableMessage="Loading servers of the application"
+          skeletonImage={EMPTY_SERVERS}
+        />
+      )}
     </Fragment>
   )
 }

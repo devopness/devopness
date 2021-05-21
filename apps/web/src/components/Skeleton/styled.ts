@@ -2,6 +2,8 @@ import styled, { css } from 'styled-components'
 import { getColor } from 'src/helpers/theme'
 
 interface SkeletonProps {
+  widthPercent?: number
+  heightPercent?: number
   width?: number
   height?: number
   borderRadius?: number
@@ -27,8 +29,10 @@ const skeleton = css`
 `
 
 export const SkeletonEffect = styled.div<SkeletonProps>`
-  width: ${(props) => props.width || 36}px;
-  height: ${(props) => props.height || 36}px;
-  border-radius: ${(props) => props.borderRadius || 5}px;
+  width: ${({ widthPercent, width }) =>
+    widthPercent ? `${widthPercent}%` : `${width || 1}px`};
+  height: ${({ heightPercent, height }) =>
+    heightPercent ? `${heightPercent}%` : `${height || 1}px`};
+  border-radius: ${(props) => props.borderRadius || 0}px;
   ${skeleton}
 `
