@@ -94,7 +94,7 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
       validateFields: ['type', 'version'],
     },
     {
-      label: 'Environment',
+      label: 'Servers',
       component: (
         <EnvironmentServerStepUtils
           moduleName="Services"

@@ -59,6 +59,8 @@ const EnvironmentServerStepUtils = ({
     newIndexListSelectedServers: number[]
   ) => {
     if (openedEnvironment !== null) {
+      setIndexListSelectedServers(newIndexListSelectedServers)
+
       setValue('environment', {
         label: openedEnvironment.name,
         value: openedEnvironment.id,

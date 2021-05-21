@@ -435,10 +435,10 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
   return (
     <>
-      {!openedActionData && (
+      {openedActionData === null && (
         <LoadingTable cells={loadingTableCells.progress_viewer_table} />
       )}
-      {openedActionData && openedActionStepLog.data && (
+      {openedActionData !== null && (
         <Table<ProgressViewerTableData>
           columns={columns}
           data={progressViewerTableData}

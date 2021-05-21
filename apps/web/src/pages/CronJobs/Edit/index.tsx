@@ -88,6 +88,7 @@ const EditCronJob = ({
       const listIndexServers = cronjobServers.map(
         (server: SdkModels.Server) => server.id
       )
+
       setListSelectedServers(listIndexServers)
     }
   }
@@ -99,7 +100,7 @@ const EditCronJob = ({
       validateFields: ['name', 'command', 'pattern', 'run_as_user'],
     },
     {
-      label: 'Environment',
+      label: 'Servers',
       component: (
         <EnvironmentServerStepUtils
           moduleName="Cron Jobs"
@@ -124,8 +125,10 @@ const EditCronJob = ({
   }, [error, success])
 
   useEffect(() => {
-    openedCronJob.data && handleSelectedServers(openedCronJob.data)
-  }, [])
+    if (openedCronJob.data) {
+      handleSelectedServers(openedCronJob.data)
+    }
+  }, [openedCronJob.data])
 
   const externalStepValidation = (stepNumber: number) => {
     const formValues: EditCronJobFormProps = useFormMethods.getValues()

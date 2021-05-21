@@ -74,7 +74,7 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
       validateFields: ['name', 'public_key', 'to_os_user'],
     },
     {
-      label: 'Environment',
+      label: 'Servers',
       component: (
         <EnvironmentServerStepUtils
           moduleName="SSH Keys"
