@@ -5,18 +5,23 @@ export const COOKIE_REFRESH_KEY = 'refresh_token'
 
 const cookies = [COOKIE_KEY, COOKIE_REFRESH_KEY]
 
-const setCookie = (cookieName: string, cookieValue: string, expiresDays?: number) => {
-  let expires = ''
+const getExpireDate = (expiresDays: number | undefined) => {
+  if (!expiresDays) return ''
+  const DAY = 24 * 60 * 60 * 1000
+  const date = new Date()
 
-  if (expiresDays) {
-    const DAY = 24 * 60 * 60 * 1000
-    const date = new Date()
+  date.setTime(date.getTime() + expiresDays * DAY)
+  return date.toUTCString()
+}
 
-    date.setTime(date.getTime() + (expiresDays * DAY))
-    expires = date.toUTCString()
-  }
-
-  document.cookie = `${cookieName}=${cookieValue}; expires=${expires}; path=/`
+export const setCookie = (
+  cookieName: string,
+  cookieValue: string,
+  expiresDays?: number
+) => {
+  document.cookie = `${cookieName}=${cookieValue}; expires=${getExpireDate(
+    expiresDays
+  )}; path=/`
 }
 
 export const getCookie = (cookieName: string) => {

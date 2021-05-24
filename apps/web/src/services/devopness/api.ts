@@ -1,5 +1,5 @@
 import { DevopnessApiClient, ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { of, from, Observable } from 'rxjs'
+import { of, from, EMPTY, Observable } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
 
@@ -10,7 +10,8 @@ import {
   deleteCookies,
   cookieHandler,
   getCookie,
-  COOKIE_REFRESH_KEY
+  setCookie,
+  COOKIE_REFRESH_KEY,
 } from '../../helpers/cookie'
 
 import { setIsLogged } from '../../redux/auth/constants'
@@ -27,15 +28,11 @@ const setApiAccessToken = (newToken: string) => {
 
 const refreshHandler = () => {
   const options: SdkModels.UserRefreshTokenCreate = {
-    refresh_token: getCookie(COOKIE_REFRESH_KEY)
+    refresh_token: getCookie(COOKIE_REFRESH_KEY),
   }
-
   const promise = users.refreshToken(options)
 
-  return from(promise)
-    .pipe(
-      map(item => cookieHandler(item.data))
-    )
+  return from(promise).pipe(map((item) => cookieHandler(item.data)))
 }
 
 export interface HandleApiResponseOptions<T> {
@@ -58,15 +55,20 @@ function handleApiResponse<T>(
   if (!(callbackSuccess && callbackError)) {
     return from(promise())
   } else {
-    return from(promise())
-      .pipe(
-        map((response: ApiResponse<T>) => {
-          return callbackSuccess(options.handleResponse(response))
-        }),
-        catchError((error: SdkExceptions.ApiError<T>) => {
-          return errorControl(error, promise, callbackSuccess, callbackError, options)
-        })
-      )
+    return from(promise()).pipe(
+      map((response: ApiResponse<T>) => {
+        return callbackSuccess(options.handleResponse(response))
+      }),
+      catchError((error: SdkExceptions.ApiError<T>) => {
+        return errorControl(
+          error,
+          promise,
+          callbackSuccess,
+          callbackError,
+          options
+        )
+      })
+    )
   }
 }
 
@@ -76,37 +78,55 @@ function errorControl<T>(
   callbackSuccess: Function,
   callbackError: Function,
   options: HandleApiResponseOptions<T> = {
-    handleResponse: (response: ApiResponse<T>) => response?.data
+    handleResponse: (response: ApiResponse<T>) => response?.data,
   }
 ): Observable<any> {
+  const timeoutRequest = 300
+  const proceedRequest = () =>
+    handleApiResponse(promise, callbackSuccess, callbackError, options)
+  const getIsRefreshingToken = () => getCookie('is_refreshing_token')
+
+  const retryGetToken = (count: number = 1): void => {
+    const maxCallWait = 10
+    if (count >= maxCallWait) setCookie('is_refreshing_token', '')
+    if (getIsRefreshingToken()) {
+      setTimeout(() => retryGetToken(count + 1), timeoutRequest)
+    } else {
+      proceedRequest()
+    }
+  }
+
   switch (error.status) {
     case 401:
       if (!hasRefreshCookie()) {
         deleteCookies()
 
-        return of(
-          callbackError(error),
-          setIsLogged(false)
-        )
+        return of(callbackError(error), setIsLogged(false))
       } else {
-        return refreshHandler()
-          .pipe(
-            switchMap(() => handleApiResponse(promise, callbackSuccess, callbackError, options)),
-            catchError((error: SdkExceptions.ApiError<T>) => {
-              // NOTE: if fail to refresh token, logout user
-              deleteCookies()
-              return of(
-                callbackError(error),
-                setIsLogged(false)
-              )
-            }),
-          )
+        if (getIsRefreshingToken()) {
+          setTimeout(retryGetToken, timeoutRequest)
+          return EMPTY
+        } else {
+          setCookie('is_refreshing_token', 'true')
+        }
+
+        return refreshHandler().pipe(
+          switchMap(() => {
+            setCookie('is_refreshing_token', '')
+            return proceedRequest()
+          }),
+          catchError((error: SdkExceptions.ApiError<T>) => {
+            setCookie('is_refreshing_token', '')
+            deleteCookies()
+            return of(callbackError(error), setIsLogged(false))
+          })
+        )
       }
     case 403:
       return of(callbackError(error))
     case 404:
       navigate('/404')
-      return of()
+      return EMPTY
     default:
       return of(callbackError(error))
   }
