@@ -19,6 +19,24 @@ const BuildAndDeployStep = () => {
   const watchFieldsStackForm = watch(['programming_language'])
   const watchFieldsBuildForm = watch(['run_type'])
 
+  const handleFillingInData = (application: SdkModels.Application) => {
+    const { entrypoint, listening_address, requires_daemon } = application
+
+    if (entrypoint) {
+      setValue('entrypoint', entrypoint)
+    }
+
+    if (listening_address) {
+      setValue('listening_address', listening_address)
+    }
+
+    const dynamicProccessDaemon = requires_daemon
+      ? { label: 'Yes', value: true }
+      : { label: 'No', value: false }
+
+    setValue('run_type', dynamicProccessDaemon)
+  }
+
   useEffect(() => {
     if (watchFieldsStackForm?.programming_language) {
       const programmingLanguage = watchFieldsStackForm?.programming_language
@@ -35,13 +53,7 @@ const BuildAndDeployStep = () => {
 
   useEffect(() => {
     if (openedApplication.data) {
-      const {
-        entrypoint,
-        listening_address,
-      }: SdkModels.Application = openedApplication.data
-
-      entrypoint && setValue('entrypoint', entrypoint)
-      listening_address && setValue('listening_address', listening_address)
+      handleFillingInData(openedApplication.data)
     }
   }, [openedApplication.data])
 

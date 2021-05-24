@@ -215,17 +215,6 @@ const StackStep = () => {
       setValue('install_dependencies', installDependenceCurrent)
   }
 
-  const handleChangeOptionLanguage = (option: InstallDependenceOptions) => {
-    if (option) {
-      const isRequiredDaemon = option.value.requires_daemon
-      const dynamicProccessDaemon = isRequiredDaemon
-        ? { label: 'Yes', value: true }
-        : { label: 'No', value: false }
-
-      setValue('run_type', dynamicProccessDaemon)
-    }
-  }
-
   const handleLanguageAndFrameworkOptions = () => {
     const languagesAndFrameworks: SdkModels.LanguageRuntime[] | null =
       applications.language_runtimes
@@ -252,7 +241,6 @@ const StackStep = () => {
   useEffect(() => {
     if (watchProgrammingLanguage) {
       setProgrammingLanguageSelected(watchProgrammingLanguage.value)
-      handleChangeOptionLanguage(watchProgrammingLanguage)
     }
   }, [watchProgrammingLanguage])
 
