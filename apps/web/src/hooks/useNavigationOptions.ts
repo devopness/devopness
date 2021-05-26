@@ -286,15 +286,6 @@ const navigationModuleOptions = (
         active: window.location.pathname.includes('services/'),
         activeColor: getColor('navigationActiveSection'),
       },
-      {
-        icon: undefined,
-        badge: undefined,
-        brokenSequence: true,
-        label: 'Overview',
-        onClick: navigateTo(`${navigateBasePathEnvironment}/`),
-        active: window.location.pathname === `${navigateBasePath}/`,
-        activeColor: getColor('navigationActivePage'),
-      },
     ]
   }
 
@@ -455,7 +446,7 @@ const useNavigationOptions = (): Route[] => {
       },
     ]
 
-    const navigateBasePath = `/profile`
+    const navigateBasePath = '/profile'
 
     if (openedProvider.data !== null) {
       optionsSourceProviders = [
@@ -512,7 +503,7 @@ const useNavigationOptions = (): Route[] => {
       backgroundColor: '#f2f2fa',
     }
 
-    const navigateBasePath = `/profile`
+    const navigateBasePath = '/profile'
 
     let optionsCloudProviders: Route[] = [
       {
@@ -675,12 +666,12 @@ const useNavigationOptions = (): Route[] => {
               const applicationId = action.resource.data.application_id
 
               if (belongApplicationModule && applicationId) {
-                let routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
+                const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
                 return navigateTo(
                   `${navigateBasePathEnvironment}/${routePath}/`
                 )
               } else {
-                let routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
+                const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
                 return navigateTo(
                   `${navigateBasePathEnvironment}/${routePath}/`
                 )
@@ -912,11 +903,6 @@ const useNavigationOptions = (): Route[] => {
                   },
                   label: `${environment.name}`,
                   list: [],
-                  onClick: () => {},
-                },
-                {
-                  label: 'Overview',
-                  list: navigationModuleOptions(project.id, environment.id),
                   onClick: () => {},
                 },
               ],
