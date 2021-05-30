@@ -2604,11 +2604,6 @@ const useNavigationOptions = (): Route[] => {
                   typeAction: SubMenuButtonType.Dialog,
                   onClick: handleOpenDeleteDialog(),
                 },
-                {
-                  label: 'SERVERS',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/sync/`),
-                },
               ],
               deleteDialog: {
                 module: 'network',

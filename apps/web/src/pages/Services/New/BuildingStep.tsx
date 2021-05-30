@@ -75,7 +75,7 @@ const BuildingStep = () => {
         title="Manage essential background services for your solution"
         subTitle={`
           Applications often rely on background processes, such as web servers or databases,
-          to deliver results. With devopness, you can easily manage these services in one place.          Applications often rely on background processes, such as web servers or databases, to deliver results. With devopness, you can easily manage these services in one place.
+          to deliver results. With devopness, you can easily manage these services in one place.
         `}
       />
 

@@ -10,6 +10,7 @@ import Loading from 'src/components/ViewDetails/Loading'
 
 interface Daemon extends SdkModels.Daemon {
   created_by_user: {
+    name: string
     email: string
   }
 }
@@ -72,7 +73,7 @@ const DaemonDetails = () => {
           },
           {
             label: 'Created by',
-            value: daemon.created_by_user?.email,
+            value: daemon.created_by_user?.name,
             type: DetailsItemTypes.Text,
           },
         ],
