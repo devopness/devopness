@@ -31,6 +31,6 @@ export const PaginationContent = styled.div<PaginationContentProps>`
 
 export const TableGridWithPagination = styled.div`
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr;
   height: calc(100vh - 149px);
 `
