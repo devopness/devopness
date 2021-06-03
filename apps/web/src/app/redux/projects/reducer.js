@@ -79,18 +79,13 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_PROJECT_DONE:
-      const projectId = getParameter('/projects/[0-9]+')
-      if (action?.payload?.id === parseInt(projectId)) {
-        return {
-          ...state,
-          openedProject: {
-            ...state.openedProject,
-            data: action.payload,
-            loading: false,
-          },
-        }
-      } else {
-        return state
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          data: action.payload,
+          loading: false,
+        },
       }
 
     case actions.ADD_PROJECT:
@@ -105,15 +100,15 @@ export default (state = initialState, action) => {
     case actions.ADD_PROJECT_DONE:
       return {
         ...state,
-        openedProject: {
-          ...state.openedProject,
-          data: action.payload,
-        },
+        // openedProject: {
+        //   ...state.openedProject,
+        //   data: action.payload,
+        // },
         projects: {
           ...state.projects,
           data: [...(state.projects.data || []), action.payload],
           loading: false,
-          success: 'Project succefully created',
+          success: 'Created project',
         },
       }
 

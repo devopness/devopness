@@ -10,14 +10,9 @@ interface OpenedEnvironmentWrapperProps {
 
 const OpenedEnvironmentWrapper = ({
   children,
-  projectId,
   environmentId,
 }: PropsWithChildren<OpenedEnvironmentWrapperProps>) => {
-  const {
-    openedEnvironment,
-    fetchEnvironmentById,
-    resetEnvironmentData,
-  } = useEnvironments()
+  const { fetchEnvironmentById, resetEnvironmentData } = useEnvironments()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
@@ -40,25 +35,6 @@ const OpenedEnvironmentWrapper = ({
     },
     [hookLocation, environmentId]
   )
-
-  useEffect(() => {
-    const pathToEnvironmentEdit = `/projects/${projectId}/environments/${environmentId}/edit`
-    const isEnvironmentEdit = hookLocation.location.href.includes(
-      pathToEnvironmentEdit
-    )
-
-    if (!isEnvironmentEdit && openedEnvironment.data !== null) {
-      const { servers } = openedEnvironment.data
-
-      if (Array.isArray(servers) && servers.length === 0) {
-        const pathAddServer = `/projects/${projectId}/environments/${environmentId}/servers/add/`
-
-        if (!location.href.includes(pathAddServer)) {
-          hookLocation.navigate(pathAddServer)
-        }
-      }
-    }
-  }, [openedEnvironment.data])
 
   return children
 }

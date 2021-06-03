@@ -83,6 +83,10 @@ interface StepFormProps<T> {
    */
   disabledCancel?: boolean
   /**
+   * This property is used to hide the Cancel button
+   */
+  hiddenCancelButton?: boolean
+  /**
    * This property informs the component that the form has been submitted,
    * and blocks the buttons to prevent any user action during the process.
    */
@@ -127,6 +131,7 @@ function StepForm<T>({
   disabledNext,
   disabledConfirm,
   disabledCancel,
+  hiddenCancelButton,
   submitting,
   useFormMethods,
   error,
@@ -333,7 +338,7 @@ function StepForm<T>({
           <NextAndConfirmButton>
             {handleNextAndConfirmButton()}
           </NextAndConfirmButton>
-          <CancelButton>
+          <CancelButton hiddenButton={hiddenCancelButton}>
             <Button
               key="cancel"
               type="button"

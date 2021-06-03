@@ -9,23 +9,21 @@ import * as actionCreator from './constants'
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 // Setup redux hook
 export const useProjects = () => {
-  const state = useSelector(state => state.projects)
+  const state = useSelector((state) => state.projects)
   const { projects } = state
 
   const dispatch = useDispatch()
 
-  function getActions () {
+  function getActions() {
     return {
-      fetchProjects: (data) => dispatch(actionCreator.fetchProjects(data)),
-      fetchProject: (data) => dispatch(actionCreator.fetchProject(data)),
+      fetchProjects: () => dispatch(actionCreator.fetchProjects()),
+      fetchProject: (projectId) => {
+        return dispatch(actionCreator.fetchProject({ projectId }))
+      },
       addProject: (data) => {
         dispatch(actionCreator.addProject(data))
         dispatch(actionCreator.fetchProjects(data))
@@ -34,16 +32,19 @@ export const useProjects = () => {
         dispatch(actionCreator.updateProject(data))
         dispatch(actionCreator.fetchProjects(data))
       },
-      changeCurrentProject: (data) =>
-        dispatch(actionCreator.changeCurrentProject(data)),
+      changeCurrentProject: (data) => {
+        return dispatch(actionCreator.changeCurrentProject(data))
+      },
       resetProjects: () => dispatch(actionCreator.resetProjects()),
       resetProjectsDone: () => dispatch(actionCreator.resetProjectsDone()),
       resetProjectsError: () => dispatch(actionCreator.resetProjectsError()),
       resetOpenedProject: () => dispatch(actionCreator.resetOpenedProject()),
-      resetOpenedProjectDone: () =>
-        dispatch(actionCreator.resetOpenedProjectDone()),
-      resetOpenedProjectError: () =>
-        dispatch(actionCreator.resetOpenedProjectError()),
+      resetOpenedProjectDone: () => {
+        return dispatch(actionCreator.resetOpenedProjectDone())
+      },
+      resetOpenedProjectError: () => {
+        return dispatch(actionCreator.resetOpenedProjectError())
+      },
     }
   }
 
@@ -61,11 +62,15 @@ export const useProjects = () => {
   }
 
   useNotificationWithEffect(
-    () => actions.current.resetProjectsError(),
-    projects.error,
-    getTypeError(projects.error),
+    actions.current.resetProjectsDone,
+    projects.success,
+    'success'
   )
-
+  useNotificationWithEffect(
+    actions.current.resetProjectsError,
+    projects.error,
+    getTypeError(projects.error)
+  )
   return {
     ...state,
     ...actions.current,

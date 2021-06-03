@@ -13,17 +13,15 @@ const OpenedProjectWrapper = ({
   projectId,
 }: PropsWithChildren<OpenedProjectWrapperProps>) => {
   const { fetchProject, resetOpenedProject } = useProjects()
-  const hookLocation: NavigateHistoryProps = useLocation()
+  const { location, navigate }: NavigateHistoryProps = useLocation()
 
   useEffect(
     function loadProject() {
       if (!projectId || isNaN(Number(projectId))) {
-        hookLocation.navigate('/404')
+        navigate('/404')
       } else {
         const regexContext = '/projects/[0-9]+'
-        const isProjectsContext = Boolean(
-          hookLocation.location.pathname.match(regexContext)
-        )
+        const isProjectsContext = Boolean(location.pathname.match(regexContext))
         if (isProjectsContext) {
           fetchProject(projectId)
         }
@@ -33,7 +31,7 @@ const OpenedProjectWrapper = ({
         resetOpenedProject()
       }
     },
-    [hookLocation, projectId]
+    [location, navigate, projectId]
   )
 
   return children

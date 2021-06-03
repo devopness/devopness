@@ -81,9 +81,13 @@ const combinedReducer = combineReducers({
   cloudProviders: cloudProviders.reducer,
 })
 
-export const rootReducer = (state: any = initialState, action: any) =>
-  // reset redux state
-  action.type === RESET_STATE ? initialState : combinedReducer(state, action)
+export const rootReducer = (state: any = initialState, action: any) => {
+  if (action.type === RESET_STATE) {
+    localStorage.clear()
+    return initialState
+  }
+  return combinedReducer(state, action)
+}
 
 // Epics
 export const rootEpic = combineEpics(
@@ -107,5 +111,5 @@ export const rootEpic = combineEpics(
   pipelines.epics,
   services.epics,
   log.epics,
-  cloudProviders.epics,
+  cloudProviders.epics
 )

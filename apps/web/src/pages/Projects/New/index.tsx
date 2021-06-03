@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { useForm, FormProvider, useFormContext } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { useProjects } from '../../../app/redux/projects'
+import { useProjects } from 'src/app/redux/projects'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
-import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import { Label, Input, Container, Button } from 'src/components/Forms'
+
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
 import WelcomeProjectStep from './WelcomeProjectStep'
-import ProjectStep from './ProjectStep'
+import ProjectHearder from './ProjectHearder'
 import FormStep from './FormStep'
+
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
 export interface ProjectFormProps {
   name: string
@@ -20,25 +23,22 @@ export interface ProjectFormProps {
 const ProjectForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
   const { navigate } = useLocation()
-  const [
-    persistedOnboarding,
-    setPersistedOnboarding,
-  ] = usePersistedLocalStorage('on_boarding', 'false')
+  const [persistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
 
   const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
 
   const {
     addProject,
+    fetchProject,
     openedProject,
     projects,
-    fetchProjects,
-    resetProjects,
     resetProjectsError,
   } = useProjects()
 
-  const { error, success } = projects
-
-  const onBoarding = persistedOnboarding.includes('true')
+  const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   const onSubmit = (project: ProjectFormProps) => {
     const projectCreate: SdkModels.ProjectCreate = {
@@ -48,52 +48,109 @@ const ProjectForm = () => {
     setSubmitting(true)
   }
 
-  const onCancel = () => navigate('/projects/')
+  const navigateToProjects = () => navigate('../')
+
+  const navigateToTheProjectEnvironments = (
+    projectId: number,
+    environmentId: number
+  ) => {
+    navigate(`../${projectId}/environments/${environmentId}/edit`)
+  }
+
+  useEffect(() => {
+    /**
+     * TO DO: remove this extra call to to `GET /projects/{id}` as it will no longer be needed once API starts returning `environments` in the `POST /projects` response
+     * */
+    if (openedProject.data) {
+      const project = openedProject.data
+      const [firstEnvironment] = project.environments
+
+      navigateToTheProjectEnvironments(project.id, firstEnvironment.id)
+    }
+  }, [openedProject.data])
 
   useEffect(() => {
     setSubmitting(false)
 
-    if (success) {
-      const latestProjectListUpdate = projects.data
-
-      if (latestProjectListUpdate.length > 0) {
-        resetProjects()
-        fetchProjects()
-        navigate('/projects/')
-      } else if (openedProject.data?.id) {
-        navigate(`/projects/${openedProject.data.id}/environments`)
+    if (projects.data && projects.success) {
+      if (projectOnBoarding) {
+        const [firstProject] = projects.data
+        /**
+         * TO DO: remove this extra call to to `GET /projects/{id}` as it will no longer be needed once API starts returning `environments` in the `POST /projects` response
+         * */
+        fetchProject(firstProject.id)
+      } else {
+        navigateToProjects()
       }
     }
-    return function clearErrors() {
-      setPersistedOnboarding('false')
-      error !== null && resetProjectsError()
+  }, [projects.loading, projects.error, projects.success])
+
+  useEffect(() => {
+    return () => {
+      projects.error !== null && resetProjectsError()
     }
-  }, [error, success])
+  }, [])
 
   const steppers: StepperDataProps<ProjectFormProps>[] = [
-    { label: 'Welcome', component: <WelcomeProjectStep />, validateFields: [] },
-    { label: 'Project', component: <ProjectStep />, validateFields: [] },
     {
-      label: 'Name',
-      component: <FormStep useFormContext={useFormContext} />,
+      label: 'Welcome',
+      component: <WelcomeProjectStep />,
+      validateFields: [],
+    },
+    {
+      label: 'Project',
+      component: <FormStep />,
       validateFields: ['name'],
     },
   ]
 
   return (
-    <Container noTopMargin>
-      <FormProvider {...useFormMethods}>
-        <Steppers<ProjectFormProps>
-          useFormMethods={useFormMethods}
-          steppersData={steppers}
-          onSubmit={onSubmit}
-          onCancel={onCancel}
-          disabledCancel={onBoarding}
-          submitting={submitting}
-          error={error}
-          success={success}
-        />
-      </FormProvider>
+    <Container noTopMargin={projectOnBoarding}>
+      {projectOnBoarding && (
+        <FormProvider {...useFormMethods}>
+          <Steppers<ProjectFormProps>
+            useFormMethods={useFormMethods}
+            steppersData={steppers}
+            onSubmit={onSubmit}
+            onCancel={navigateToProjects}
+            disabledCancel={projectOnBoarding}
+            hiddenCancelButton={projectOnBoarding}
+            submitting={submitting}
+            error={projects.error}
+            success={projects.success}
+          />
+        </FormProvider>
+      )}
+      {!projectOnBoarding && (
+        <form onSubmit={useFormMethods.handleSubmit(onSubmit)}>
+          <ProjectHearder />
+          <Label value="Project name" />
+          <Input
+            key="project_name"
+            name="name"
+            type="text"
+            error={useFormMethods.formState.errors?.name}
+            inputref={useFormMethods.register({ required: true })}
+          />
+          <GridButtons>
+            <CancelButton>
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={navigateToProjects}
+                disabled={submitting}
+              >
+                CANCEL
+              </Button>
+            </CancelButton>
+            <ConfirmButton>
+              <Button type="submit" disabled={submitting} loading={submitting}>
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      )}
     </Container>
   )
 }

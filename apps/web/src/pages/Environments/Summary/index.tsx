@@ -1,7 +1,8 @@
 import { SdkModels } from '@devopness/sdk-js'
 import React, { useEffect, useState, useCallback } from 'react'
 
-import useLocation from 'src/hooks/useLocation'
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -26,7 +27,7 @@ interface ListCardsProps {
 }
 
 const ListCards = ({ environmentsCardData }: ListCardsProps) => {
-  const { navigate } = useLocation()
+  const { navigate }: NavigateHistoryProps = useLocation()
 
   const navigateTo = (modulePath: string) => () => {
     navigate(modulePath)
@@ -62,6 +63,10 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     fetchEnvironmentsByProjectId,
     resetEnvironmentsData,
   } = useEnvironments()
+  const [, setPersistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
 
   const mountEnvironmentCardData = useCallback(
     (environments: SdkModels.Environment[]) => {
@@ -79,17 +84,18 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     [setEnvironmentCardData]
   )
 
+  const handleEnvironmentsData = (environments: SdkModels.Environment[]) => {
+    mountEnvironmentCardData(environments)
+  }
+
   useEffect(() => {
     if (environments.data) {
-      const hasEnvironments = Boolean(environments.data.length)
-
-      if (hasEnvironments) {
-        mountEnvironmentCardData(environments.data)
-      }
+      handleEnvironmentsData(environments.data)
     }
   }, [environments.data])
 
   useEffect(() => {
+    setPersistedProjectOnboarding('false')
     fetchEnvironmentsByProjectId()
 
     return function cleanupEnvironments() {

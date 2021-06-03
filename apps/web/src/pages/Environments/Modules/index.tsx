@@ -7,7 +7,9 @@ import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 
 import { getColor } from 'src/helpers/theme'
+
 import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
 interface ModuleCountProps {
   servers: number
@@ -89,7 +91,10 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     defaultModuleData
   )
   const { openedEnvironment } = useEnvironments()
-
+  const [, setPersistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
   const navigationBase = {
     projectEnvironment: '/',
   }
@@ -184,6 +189,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
         network_rules: handleCountModuleList(environmentData.network_rules),
       })
     }
+    setPersistedProjectOnboarding('false')
 
     return () => {
       setModuleData(defaultModuleData)

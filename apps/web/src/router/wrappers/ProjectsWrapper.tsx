@@ -9,24 +9,20 @@ const ProjectsWrapper = ({
   children,
 }: PropsWithChildren<RouteComponentProps>) => {
   const { projects, resetProjects, fetchProjects } = useProjects()
-  const [, setPersistedOnboarding] = usePersistedLocalStorage(
-    'on_boarding',
+  const [, setPersistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
     'false'
   )
   const { navigate, location }: NavigateHistoryProps = useLocation()
 
   useEffect(() => {
-    if (projects.data) {
-      const hasProjects = Boolean(projects.data.length)
-
-      if (!hasProjects) {
-        setPersistedOnboarding('true')
+    if (!projects.loading && projects.data) {
+      if (projects.data.length === 0) {
+        setPersistedProjectOnboarding('true')
         navigate(`/projects/add/`)
-      } else {
-        setPersistedOnboarding('false')
       }
     }
-  }, [projects.data])
+  }, [projects.loading, projects.data])
 
   useEffect(
     function loadProjects() {

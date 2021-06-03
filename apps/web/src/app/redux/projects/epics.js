@@ -27,51 +27,50 @@ import {
   FETCH_PROJECT,
 } from './constants'
 
-export const fetchProjects = action$ => action$.pipe(
-  ofType(FETCH_PROJECTS),
-  mergeMap(() =>
-    projects.getProjects(
-      fetchProjectsDone,
-      fetchProjectsError,
-    )),
-)
+export const fetchProjects = (action$) =>
+  action$.pipe(
+    ofType(FETCH_PROJECTS),
+    mergeMap(() => projects.getProjects(fetchProjectsDone, fetchProjectsError))
+  )
 
-export const addProject = action$ => action$.pipe(
-  ofType(ADD_PROJECT),
-  map(action => pickBy(action.payload, value => Boolean(value))),
-  mergeMap(project =>
-    projects.addProject(
-      project,
-      addProjectDone,
-      addProjectError,
-    )),
-)
+export const addProject = (action$) =>
+  action$.pipe(
+    ofType(ADD_PROJECT),
+    map((action) => pickBy(action.payload, (value) => Boolean(value))),
+    mergeMap((project) =>
+      projects.addProject(project, addProjectDone, addProjectError)
+    )
+  )
 
-export const updateProject = action$ => action$.pipe(
-  ofType(UPDATE_PROJECT),
-  map(action => pickBy(action.payload, value => Boolean(value))),
-  mergeMap(project =>
-    projects.updateProject(
-      project.id,
-      project,
-      () => updateProjectDone({ payload: project }),
-      updateProjectError,
-    )),
-)
+export const updateProject = (action$) =>
+  action$.pipe(
+    ofType(UPDATE_PROJECT),
+    map((action) => pickBy(action.payload, (value) => Boolean(value))),
+    mergeMap((project) =>
+      projects.updateProject(
+        project.id,
+        project,
+        () => updateProjectDone({ payload: project }),
+        updateProjectError
+      )
+    )
+  )
 
-export const fetchProject = action$ => action$.pipe(
-  ofType(FETCH_PROJECT),
-  mergeMap(action =>
-    projects.fetchProjectById(
-      action.payload,
-      fetchProjectDone,
-      fetchProjectError,
-    )),
-)
+export const fetchProject = (action$) =>
+  action$.pipe(
+    ofType(FETCH_PROJECT),
+    mergeMap((action) =>
+      projects.fetchProjectById(
+        action.payload.projectId,
+        fetchProjectDone,
+        fetchProjectError
+      )
+    )
+  )
 
 export default combineEpics(
   fetchProjects,
   fetchProject,
   addProject,
-  updateProject,
+  updateProject
 )

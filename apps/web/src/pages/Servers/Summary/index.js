@@ -8,11 +8,16 @@ import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
+
 import { useServers } from 'src/redux/servers'
+
 import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+
 import { ActionsContainer } from './styled'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
@@ -31,8 +36,11 @@ const handleGetProviderIcon = (providerName) => {
 const ServerSummary = ({ projectId, environmentId }) => {
   const [tableData, setTableData] = useState([])
   const { navigate } = useLocation()
-
   const { servers } = useServers()
+  const [, setPersistedLocalStorage] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
 
   const detailNavigation = (serverId) => {
     const server = tableData.find((server) => server.id === serverId)
@@ -119,6 +127,7 @@ const ServerSummary = ({ projectId, environmentId }) => {
     if (Array.isArray(servers.data)) {
       handleMountTableData(servers.data)
     }
+    setPersistedLocalStorage('false')
   }, [servers.data])
 
   return (

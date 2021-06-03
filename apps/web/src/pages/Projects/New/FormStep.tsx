@@ -1,46 +1,26 @@
 import React from 'react'
+import { useFormContext } from 'react-hook-form'
 
-import {
-  Text,
-  Illustration,
-  Label,
-  Input
-} from '../../../components/Forms'
+import ProjectHearder from './ProjectHearder'
 
-import formStepImage from 'assets/images/create_projectstep3.png'
+import { Label, Input } from 'src/components/Forms'
 
-import { Img } from './styled'
+const FormStep = () => {
+  const { register, errors } = useFormContext()
 
-interface FormStepProps {
-  useFormContext: any;
-}
-
-const FormStep = (props: FormStepProps) => {
-  const {
-    register,
-    errors,
-  } = props.useFormContext()
-
-  return (<>
-    <Text
-      title={`Your tasks become Devopness modules, and it's time to define your project name`}
-      subTitle={`
-        His routine work toward infrastructure turns into modules within the
-        Devopness system in which help manage and optimize every process of these demands routine.
-      `}
-    />
-    <Illustration>
-      <Img src={formStepImage} />
-    </Illustration>
-    <Label value='Project name' />
-    <Input
-      key='project_name'
-      name='name'
-      type='text'
-      error={errors?.name}
-      inputref={register({ required: true })}
-    />
-  </>)
+  return (
+    <>
+      <ProjectHearder />
+      <Label value="Project name" />
+      <Input
+        key="project_name"
+        name="name"
+        type="text"
+        error={errors?.name}
+        inputref={register({ required: true })}
+      />
+    </>
+  )
 }
 
 export default FormStep

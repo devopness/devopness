@@ -1,18 +1,14 @@
-import React, { useEffect, useState } from 'react'
-
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { useProjects } from '../../../app/redux/projects'
-import { useNotifications } from '../../../hooks/notification'
-import useFormError from '../../../hooks/useFormError'
+
+import { useProjects } from 'src/app/redux/projects'
+import { useNotifications } from 'src/hooks/notification'
+import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 
-import {
-  Label,
-  Input,
-  Text,
-  Container,
-  Button,
-} from '../../../components/Forms'
+import ProjectHearder from '../New/ProjectHearder'
+
+import { Label, Input, Container, Button } from 'src/components/Forms'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
@@ -21,7 +17,6 @@ export interface EditProjectsProps {
 }
 
 const EditProjects = ({ projectId }: EditProjectsProps) => {
-  const [changed, setChanged] = useState<boolean>(false)
   const { navigate } = useLocation()
 
   const {
@@ -57,11 +52,6 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     navigate('/projects/')
   }
 
-  const handleInputChange = (event: any) => {
-    const isDifferent = event.target.value !== openedProject.data?.name
-    setChanged(isDifferent)
-  }
-
   useEffect(() => {
     if (openedProject.success) {
       notifySuccess('The project was successfully updated')
@@ -78,15 +68,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   return (
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Text
-          title="Edit project"
-          subTitle={`
-            The project name is a important label but don’t have any
-            direct effect in their modules and access if you change it.
-            But we strongly suggest using the name of your web solution in it.
-          `}
-        />
-
+        <ProjectHearder />
         <Label value="Project Name" />
         <Input
           name="name"
@@ -95,9 +77,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           error={formState.errors?.name}
           defaultValue={openedProject.data?.name}
           inputref={register({ required: true })}
-          onChange={handleInputChange}
         />
-
         <GridButtons>
           <CancelButton>
             <Button
@@ -112,10 +92,9 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           <ConfirmButton>
             <Button
               type="submit"
-              disabled={!changed}
-              loading={openedProject.loading}
+              loading={openedProject.data !== null && openedProject.loading}
             >
-              SAVE
+              CONFIRM
             </Button>
           </ConfirmButton>
         </GridButtons>

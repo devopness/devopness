@@ -2,15 +2,21 @@ import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
 import { useServers } from 'src/redux/servers'
+
 import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+
 import ViewDetails from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 
 const Server = ({ projectId, environmentId, serverId }) => {
   const [serverDetails, setServerDetails] = useState([])
-  const { navigate } = useLocation()
-
   const { openedServer } = useServers()
+  const { navigate } = useLocation()
+  const [, setPersistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
 
   const formatDetailsToComponent = (server) => {
     const detailsToComponent = [
@@ -63,6 +69,7 @@ const Server = ({ projectId, environmentId, serverId }) => {
       detailNavigation(openedServer.data)
       formatDetailsToComponent(openedServer.data)
     }
+    setPersistedProjectOnboarding('false')
   }, [openedServer.data])
 
   return (

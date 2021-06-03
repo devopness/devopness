@@ -179,16 +179,9 @@ const Router = () => {
           </PublicWrapper>
         </PrivateRouteWrapper>
 
-        <PrivateRouteWrapper as={PublicWrapper} path="actions/">
+        <PrivateRouteWrapper as={PublicWrapper} path="/actions">
           <NotFound default subject="action" />
           <ProgressViewerUtils path=":actionId" />
-        </PrivateRouteWrapper>
-
-        {/* [!] The projects/add is outside the /projects route wrapper because
-      ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
-      being redirected back to /projects */}
-        <PrivateRouteWrapper as={PublicWrapper} path="projects/add">
-          <Projects.New path="/" />
         </PrivateRouteWrapper>
 
         <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
@@ -421,6 +414,13 @@ const Router = () => {
               </OpenedEnvironmentWrapper>
             </PublicWrapper>
           </OpenedProjectWrapper>
+        </PrivateRouteWrapper>
+
+        {/* [!] The projects/add is outside the /projects route wrapper because
+          ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
+          being redirected back to /projects */}
+        <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
+          <Projects.New path="/" />
         </PrivateRouteWrapper>
 
         {/* This is temporary redirect for a removed route, until we have removed all references to it */}

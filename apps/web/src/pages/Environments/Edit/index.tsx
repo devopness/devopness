@@ -6,7 +6,9 @@ import useFormError from '../../../hooks/useFormError'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import { useEnvironments } from '../../../redux/environments'
+
 import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
 import {
   Label,
@@ -35,7 +37,10 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const [changedValues, setChangedValues] = useState(false)
   const { navigate } = useLocation()
-
+  const [persistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
   const {
     setValue,
     setError,
@@ -54,6 +59,8 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   } = useEnvironments()
 
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
+
+  const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(
@@ -125,7 +132,11 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
 
   useEffect(() => {
     if (openedEnvironment.success) {
-      navigate(-1)
+      if (projectOnBoarding) {
+        navigate('./servers/add/')
+      } else {
+        navigate('../')
+      }
     }
   }, [openedEnvironment.success])
 
