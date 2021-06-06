@@ -2,9 +2,11 @@ import React from 'react'
 
 import { Text, Illustration } from 'src/components/Forms'
 
-import projectImage from 'assets/images/add-project-image.png'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { Img } from './styled'
+
+const projectImage = getImageAssetURLFor('add-project-image.png')
 
 const ProjectHearder = () => (
   <>
