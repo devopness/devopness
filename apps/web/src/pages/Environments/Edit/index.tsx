@@ -2,25 +2,26 @@ import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import useFormError from '../../../hooks/useFormError'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
-import { useStaticData } from '../../../app/redux/static-data'
-import { useEnvironments } from '../../../redux/environments'
+import { useStaticData } from 'src/app/redux/static-data'
+import { useEnvironments } from 'src/redux/environments'
 
+import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
 import {
+  Text,
+  Illustration,
   Label,
   Input,
-  Text,
   Container,
   Button,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
 import Select, { OptionProps } from 'src/components/Forms/Select'
 
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
-
+import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
 interface FormData {
   type: {
     label: string
@@ -33,9 +34,10 @@ interface EditEnvironmentProps {
   environmentId: string
 }
 
+const environmentImage = getImageAssetURLFor('add-environment-image.png')
+
 const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
-  const [changedValues, setChangedValues] = useState(false)
   const { navigate } = useLocation()
   const [persistedProjectOnboarding] = usePersistedLocalStorage(
     '@project_on_boarding',
@@ -46,7 +48,6 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     setError,
     register,
     handleSubmit,
-    watch,
     control,
     formState,
     getValues,
@@ -69,8 +70,6 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     fieldList,
     resetEnvironmentError
   )
-
-  const watchAllFields = watch()
 
   const onSubmit = (data: FormData) => {
     updateEnvironment({
@@ -112,24 +111,6 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     }
   }
 
-  const handleFormChanges = () => {
-    if (openedEnvironment.data !== null) {
-      const changedType =
-        watchAllFields.type?.value !== openedEnvironment.data.type
-      const changedName = watchAllFields.name !== openedEnvironment.data.name
-
-      if (changedType || changedName) {
-        setChangedValues(true)
-      }
-    }
-  }
-
-  useEffect(() => {
-    if (watchAllFields.name || watchAllFields.type) {
-      handleFormChanges()
-    }
-  }, [watchAllFields.name, watchAllFields.type])
-
   useEffect(() => {
     if (openedEnvironment.success) {
       if (projectOnBoarding) {
@@ -157,7 +138,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title="Edit Environment"
+          title="Ease your project management by gathering its resources by environments"
           subTitle={`
             With Devopness, you can organize project resources
             by as many environments as you wish, possibiliting a
@@ -165,6 +146,9 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
             control and migration.
           `}
         />
+        <Illustration>
+          <Img src={environmentImage} />
+        </Illustration>
         <Label value="Name" />
         <Input
           type="text"
@@ -198,21 +182,19 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
         />
         <GridButtons>
           <CancelButton>
-            <Button
-              type="button"
-              buttonType="outlinedSecondary"
-              onClick={onCancel}
-              disabled={openedEnvironment.loading}
-            >
-              CANCEL
-            </Button>
+            {!projectOnBoarding && (
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={onCancel}
+                disabled={openedEnvironment.loading}
+              >
+                CANCEL
+              </Button>
+            )}
           </CancelButton>
           <ConfirmButton>
-            <Button
-              type="submit"
-              disabled={!changedValues}
-              loading={openedEnvironment.loading}
-            >
+            <Button type="submit" loading={openedEnvironment.loading}>
               CONFIRM
             </Button>
           </ConfirmButton>

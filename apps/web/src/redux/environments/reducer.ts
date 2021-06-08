@@ -165,7 +165,7 @@ export default (
         openedEnvironment: {
           ...state.openedEnvironment,
           data: action.payload,
-          success: 'Your Environment was successfully created!',
+          success: 'Created environment',
           loading: false,
         },
       }
@@ -196,7 +196,7 @@ export default (
         openedEnvironment: {
           ...state.openedEnvironment,
           loading: false,
-          success: 'The environment was update successfully',
+          success: 'Updated environment',
         },
       }
 

@@ -87,6 +87,11 @@ interface CrumbConfigurationOptionProps {
   badge?: CrumbAvatar
 }
 
+const isProjectOnBoarding = () => {
+  const storageValue = localStorage.getItem('@project_on_boarding')
+  return storageValue?.includes('true')
+}
+
 const navigateTo = (to: string) => () =>
   navigate(to, {
     state: {
@@ -937,6 +942,7 @@ const useNavigationOptions = (): Route[] => {
                   color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
+                  disabled: isProjectOnBoarding(),
                   buttonType: ButtonType.OutlinedAuxiliary,
                   typeAction: SubMenuButtonType.Dialog,
                   onClick: handleOpenDeleteDialog(),

@@ -1,36 +1,30 @@
 import React, { memo, InputHTMLAttributes } from 'react'
 
 import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
-import {
-  Container,
-  InputText,
-} from './styled'
+import { Container, InputText } from './styled'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  ref?: any;
-  type: string;
-  removeArrows?: boolean;
-  error?: object | null;
-  inputref?: any;
+  ref?: any
+  type: string
+  removeArrows?: boolean
+  error?: any
+  inputref?: any
   publicStyle?: {
-    fontStyleValue?: string;
-    fontStylePlaceholder?: string;
-  };
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
 }
 
 const Input = (props: InputProps) => {
   return (
     <Container>
       <InputText
-        className='translate'
+        className="translate"
         ref={props.inputref}
         hasError={Boolean(props.error)}
         {...props}
       />
-      {
-        Boolean(props.error) &&
-        <ErrorMessageComponent error={props.error} />
-      }
+      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
     </Container>
   )
 }

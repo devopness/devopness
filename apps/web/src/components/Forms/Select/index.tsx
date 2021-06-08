@@ -30,7 +30,7 @@ interface SelectComponentProps extends SelectProps<OptionTypeBase> {
   placeholder?: string
   name: string
   isLoading?: boolean
-  error?: Record<string, any>
+  error?: any
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string

@@ -9,16 +9,21 @@ import { useEnvironments } from '../../../redux/environments'
 import { useProjects } from '../../../app/redux/projects'
 import useLocation from 'src/hooks/useLocation'
 
+import { getImageAssetURLFor } from 'src/helpers/assets'
+
 import {
+  Text,
+  Illustration,
   Label,
   Input,
-  Text,
   Container,
   Button,
 } from '../../../components/Forms'
 import Select, { OptionProps } from 'src/components/Forms/Select'
 
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
+
+const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
 interface FormData {
   type: {
@@ -67,7 +72,7 @@ const NewEnvironment = () => {
   }
 
   const onCancel = (): void => {
-    navigate(`/projects/${openedProject.data?.id}/environments/`)
+    navigate(-1)
   }
 
   const handleTypeOptions = () => {
@@ -89,7 +94,7 @@ const NewEnvironment = () => {
 
   useEffect(() => {
     if (openedEnvironment.success && openedEnvironment.data) {
-      navigate(`/projects/${openedProject.data?.id}/environments/`)
+      navigate(-1)
     }
   }, [openedProject.data, openedEnvironment.success])
 
@@ -119,7 +124,17 @@ const NewEnvironment = () => {
             control and migration.
           `}
         />
-
+        <Illustration>
+          <Img src={environmentImage} />
+        </Illustration>
+        <Label value="Name" />
+        <Input
+          type="text"
+          name="name"
+          placeholder="Environment name"
+          error={formState.errors?.name}
+          inputref={register({ required: true })}
+        />
         <Label
           value="Type"
           help
@@ -143,15 +158,6 @@ const NewEnvironment = () => {
           placeholder="Select a Environment type"
           rules={{ required: true }}
           defaultValue={null}
-        />
-
-        <Label value="Name" />
-        <Input
-          type="text"
-          name="name"
-          placeholder="Environment name"
-          error={formState.errors?.name}
-          inputref={register({ required: true })}
         />
         <GridButtons>
           <CancelButton>
