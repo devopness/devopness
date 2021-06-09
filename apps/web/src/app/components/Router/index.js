@@ -57,6 +57,8 @@ import LoadStarship from 'src/components/LoadStarship'
 
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
 
+import Container from 'src/components/Forms/Container'
+import LoadingForm from 'src/components/Forms/Loading'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 
 // INFO Template
@@ -193,7 +195,15 @@ const Router = () => {
 
           <OpenedProjectWrapper path=":projectId">
             <NotFound default subject="project" />
-            <Projects.Edit path="edit" />
+            <RouteWrapper
+              path="edit"
+              Component={Projects.Edit}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
 
             <PublicWrapper path="environments">
               <NotFound default subject="environment" />
@@ -202,15 +212,39 @@ const Router = () => {
                 Component={Environments.Summary}
                 fallback={<CardLoadEffectGenerator numberOfCards={3} />}
               />
-              <Environments.New path="add" />
+              <RouteWrapper
+                path="add"
+                Component={Environments.New}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
 
               <OpenedEnvironmentWrapper path=":environmentId">
                 <Environments.Modules path="/" />
-                <Environments.Edit path="edit" />
+                <RouteWrapper
+                  path="edit"
+                  Component={Environments.Edit}
+                  fallback={
+                    <Container>
+                      <LoadingForm />
+                    </Container>
+                  }
+                />
 
                 <PublicWrapper path="network">
                   <NotFound default subject="network" />
-                  <NetworkRules.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={NetworkRules.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <OpenedNetworkRuleWrapper path=":networkId">
                     <RouteWrapper
                       path="/"
@@ -231,15 +265,39 @@ const Router = () => {
 
                 <PublicWrapper path="servers">
                   <NotFound default subject="servers" />
-                  <Servers.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={Servers.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <OpenedServerWrapper path=":serverId">
                     <RouteWrapper
                       path="/"
                       Component={Servers.Details}
                       fallback={<ViewDetailsLoading />}
                     />
-                    <Servers.Setup path="/setup/" />
-                    <Servers.Edit path="/redefine-connection/" />
+                    <RouteWrapper
+                      path="/setup/"
+                      Component={Servers.Setup}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <RouteWrapper
+                      path="/redefine-connection/"
+                      Component={Servers.Edit}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
                   </OpenedServerWrapper>
                   <EnvironmentServersWrapper path="/">
                     <RouteWrapper
@@ -254,14 +312,30 @@ const Router = () => {
 
                 <PublicWrapper path="daemons">
                   <NotFound default subject="daemon" />
-                  <Daemons.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={Daemons.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <OpenedDaemonWrapper path=":daemonId">
                     <RouteWrapper
                       path="/"
                       Component={Daemons.Details}
                       fallback={<ViewDetailsLoading />}
                     />
-                    <Daemons.Edit path="edit" />
+                    <RouteWrapper
+                      path="edit"
+                      Component={Daemons.Edit}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
                   </OpenedDaemonWrapper>
                   <EnvironmentDaemonsWrapper path="/">
                     <RouteWrapper
@@ -276,7 +350,15 @@ const Router = () => {
 
                 <PublicWrapper path="ssh-keys">
                   <NotFound default subject="SSH key" />
-                  <SSHKeys.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={SSHKeys.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <OpenedSSHKeyWrapper path=":sshKeyId">
                     <RouteWrapper
                       path="/"
@@ -297,7 +379,15 @@ const Router = () => {
 
                 <PublicWrapper path="services">
                   <NotFound default subject="service" />
-                  <Services.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={Services.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <OpenedServiceWrapper path=":serviceId">
                     <RouteWrapper
                       path="/"
@@ -318,14 +408,30 @@ const Router = () => {
 
                 <PublicWrapper path="cronjobs">
                   <NotFound default subject="cronjob" />
-                  <CronJobs.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={CronJobs.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <OpenedCronJobWrapper path=":cronjobId">
                     <RouteWrapper
                       path="/"
                       Component={CronJobs.Details}
                       fallback={<ViewDetailsLoading />}
                     />
-                    <CronJobs.Edit path="edit" />
+                    <RouteWrapper
+                      path="edit"
+                      Component={CronJobs.Edit}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
                   </OpenedCronJobWrapper>
                   <EnvironmentCronJobsWrapper path="/">
                     <RouteWrapper
@@ -340,7 +446,15 @@ const Router = () => {
 
                 <PublicWrapper path="applications">
                   <NotFound default subject="application" />
-                  <Applications.New path="add" />
+                  <RouteWrapper
+                    path="add"
+                    Component={Applications.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   <EnvironmentApplicationsWrapper path="/">
                     <RouteWrapper
                       path="/"
@@ -357,10 +471,33 @@ const Router = () => {
                       Component={Applications.Details}
                       fallback={<ViewDetailsLoading />}
                     />
-                    <Applications.Edit path="edit" />
-
-                    <SSL.New path="ssl" />
-                    <Deploy.New path="deploy" />
+                    <RouteWrapper
+                      path="edit"
+                      Component={Applications.Edit}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <RouteWrapper
+                      path="ssl"
+                      Component={SSL.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <RouteWrapper
+                      path="deploy"
+                      Component={Deploy.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
 
                     <PublicWrapper path="deployments">
                       <NotFound default subject="deployments" />
@@ -388,14 +525,38 @@ const Router = () => {
                           />
                         }
                       />
-                      <Pipeline.New path="add" />
+                      <RouteWrapper
+                        path="add"
+                        Component={Pipeline.New}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </ApplicationPipelinesWrapper>
 
                     <PublicWrapper path="variables">
                       <NotFound default subject="variables" />
-                      <Variables.New path="add" />
+                      <RouteWrapper
+                        path="add"
+                        Component={Variables.New}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                       <OpenedVariableWrapper path=":variableId">
-                        <Variables.Edit path="edit" />
+                        <RouteWrapper
+                          path="edit"
+                          Component={Variables.Edit}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
                       </OpenedVariableWrapper>
                       <ApplicationVariablesWrapper path="/">
                         <RouteWrapper
@@ -420,7 +581,15 @@ const Router = () => {
           ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
           being redirected back to /projects */}
         <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
-          <Projects.New path="/" />
+          <RouteWrapper
+            path="/"
+            Component={Projects.New}
+            fallback={
+              <Container>
+                <LoadingForm />
+              </Container>
+            }
+          />
         </PrivateRouteWrapper>
 
         {/* This is temporary redirect for a removed route, until we have removed all references to it */}
