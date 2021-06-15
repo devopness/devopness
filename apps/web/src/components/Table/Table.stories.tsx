@@ -34,7 +34,6 @@ const EMPTY_SSH_KEYS = getImageAssetURLFor('ssh_keys_module.svg')
 const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
 const optionsImage = {
-  None: null,
   Applications: EMPTY_APPLICATIONS,
   'Cron jobs': EMPTY_CRON_JOBS,
   Daemons: EMPTY_DAEMONS,
@@ -230,8 +229,6 @@ const Loading = () => {
 }
 
 const Empty = () => {
-  const imageDefault = ''
-
   const columnsEmptyTable: Column<RowData>[] = [
     {
       accessor: 'name',
@@ -258,12 +255,12 @@ const Empty = () => {
     <Table<RowData>
       columns={columnsEmptyTable}
       data={[]}
-      hoverColor={color('Hover Color', getColor('background'))}
+      hoverColor={getColor('background')}
+      skeletonImage={select('Empty image', optionsImage, EMPTY_APPLICATIONS)}
       emptyTableMessage={text(
         'Empty Table Message',
         'You do not have any items created for this module. To create use the Add button above.'
       )}
-      skeletonImage={select('Empty image', optionsImage, imageDefault)}
     />
   )
 }
@@ -823,27 +820,21 @@ const MediunSizeTableLoading = () => {
   )
 }
 
-const MediunSizeTableEmpty = () => {
-  const emptyImage = select('Empty image', optionsImage, '')
-  const emptyTableMessage = text(
-    'Empty Table Message',
-    'You do not have any items created for this module. To create use the Add button above.'
-  )
-  const hoverColor = text('Hover Color', '#f8f9ff')
-
-  return (
-    <Container>
-      <Table<MediunSizeTableRowData>
-        smallContainer
-        columns={columnsMediunSizeTableRowData}
-        data={[]}
-        hoverColor={hoverColor}
-        emptyTableMessage={emptyTableMessage}
-        skeletonImage={emptyImage}
-      />
-    </Container>
-  )
-}
+const MediunSizeTableEmpty = () => (
+  <Container>
+    <Table<MediunSizeTableRowData>
+      smallContainer
+      columns={columnsMediunSizeTableRowData}
+      data={[]}
+      hoverColor={getColor('background')}
+      skeletonImage={select('Empty image', optionsImage, EMPTY_APPLICATIONS)}
+      emptyTableMessage={text(
+        'Empty Table Message',
+        'You do not have any items created for this module. To create use the Add button above.'
+      )}
+    />
+  </Container>
+)
 
 storiesOf('Components/Table/Medium size', module)
   .addDecorator(withKnobs)

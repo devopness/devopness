@@ -7,9 +7,14 @@ import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
+import EmptyData from 'src/components/EmptyData'
 
+import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
 import { useEnvironments } from 'src/redux/environments'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+
+const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
 
 interface EnvironmentCardData {
   title: string
@@ -104,17 +109,35 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   }, [])
 
   return (
-    <CardContainer>
-      {environments.loading || !environments.data ? (
-        [
-          Array.from(Array(3)).map((_, index) => (
-            <CardLoading key={`cardloading_${index}`} />
-          )),
-        ]
-      ) : (
-        <ListCards environmentsCardData={environmentsCardData} />
-      )}
-    </CardContainer>
+    <>
+      <IF
+        condition={
+          environments.loading ||
+          (Array.isArray(environments.data) && environments.data.length > 0)
+        }
+        conponent={
+          <CardContainer>
+            {environments.loading && [
+              Array.from(Array(3)).map((_, index) => (
+                <CardLoading key={`cardloading_${index}`} />
+              )),
+            ]}
+            {!environments.loading && (
+              <ListCards environmentsCardData={environmentsCardData} />
+            )}
+          </CardContainer>
+        }
+      />
+
+      <IF
+        condition={
+          !environments.loading &&
+          Array.isArray(environments.data) &&
+          environments.data.length === 0
+        }
+        conponent={<EmptyData image={EMPTY_ENVIRONMENTS} />}
+      />
+    </>
   )
 }
 

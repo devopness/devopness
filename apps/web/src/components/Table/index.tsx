@@ -15,8 +15,7 @@ import {
   HeaderGroup,
   Row,
 } from 'react-table'
-
-import EmptyTable from './EmptyTable'
+import EmptyData from '../EmptyData'
 
 import {
   TableWrapper,
@@ -135,10 +134,10 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         </tbody>
       </BaseTable>
       {dataTable.length === 0 && (
-        <EmptyTable
-          emptyImage={props.skeletonImage}
-          smallContainer={props.smallContainer}
-          emptyTableMessage={props.emptyTableMessage}
+        <EmptyData
+          smallContainer={Boolean(props.smallContainer)}
+          image={props.skeletonImage}
+          message={props.emptyTableMessage || ''}
         />
       )}
     </TableWrapper>
