@@ -8,36 +8,57 @@ import reducer, { initialState, InitialStatePipelines } from './reducer'
 import epics from './epics'
 import { InitialStateRoot } from '../type'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 export const usePipelines = () => {
-  const state = useSelector<InitialStateRoot, InitialStatePipelines>(state => state.pipelines)
+  const state = useSelector<InitialStateRoot, InitialStatePipelines>(
+    (state) => state.pipelines
+  )
   const dispatch = useDispatch()
 
   const actions = {
     fetchApplicationPipelines: (applicationId: number) => {
-      return dispatch(actionCreators.fetchApplicationPipelines({
-        params: { applicationId }
-      }))
+      return dispatch(
+        actionCreators.fetchApplicationPipelines({
+          params: { applicationId },
+        })
+      )
     },
-    addPipelineToApplication: (applicationId: number, applicationScriptCreate: SdkModels.ScriptCreate) => {
-      return dispatch(actionCreators.addPipelineToApplication({
-        params: { applicationId, applicationScriptCreate }
-      }))
+    addPipelineToApplication: (
+      applicationId: number,
+      applicationScriptCreate: SdkModels.ScriptCreate
+    ) => {
+      return dispatch(
+        actionCreators.addPipelineToApplication({
+          params: { applicationId, applicationScriptCreate },
+        })
+      )
     },
-    deletePipeline: (scriptId: number) => dispatch(actionCreators.deletePipeline({
-      params: { scriptId }
-    })),
-    resetApplicationPipelinesDone: () => dispatch(actionCreators.resetApplicationPipelinesDone()),
-    resetApplicationPipelinesError: () => dispatch(actionCreators.resetApplicationPipelinesError()),
-    resetApplicationPipelinesData: () => dispatch(actionCreators.resetApplicationPipelinesData()),
-    resetOpenedApplicationPipelinesDone: () => dispatch(actionCreators.resetOpenedApplicationPipelinesDone()),
-    resetOpenedApplicationPipelinesError: () => dispatch(actionCreators.resetOpenedApplicationPipelinesError()),
-    resetOpenedApplicationPipelinesData: () => dispatch(actionCreators.resetOpenedApplicationPipelinesData()),
+    deletePipeline: (scriptId: number) => {
+      return dispatch(
+        actionCreators.deletePipeline({
+          params: { scriptId },
+        })
+      )
+    },
+    resetApplicationPipelinesDone: () => {
+      return dispatch(actionCreators.resetApplicationPipelinesDone())
+    },
+    resetApplicationPipelinesError: () => {
+      return dispatch(actionCreators.resetApplicationPipelinesError())
+    },
+    resetApplicationPipelinesData: () => {
+      return dispatch(actionCreators.resetApplicationPipelinesData())
+    },
+    resetOpenedApplicationPipelinesDone: () => {
+      return dispatch(actionCreators.resetOpenedApplicationPipelinesDone())
+    },
+    resetOpenedApplicationPipelinesError: () => {
+      return dispatch(actionCreators.resetOpenedApplicationPipelinesError())
+    },
+    resetOpenedApplicationPipelinesData: () => {
+      return dispatch(actionCreators.resetOpenedApplicationPipelinesData())
+    },
   }
 
   const getTypeError = (error: any) => {
@@ -47,8 +68,16 @@ export const usePipelines = () => {
     return null
   }
 
-  useNotificationWithEffect(actions.resetApplicationPipelinesError, state.pipelines.success, 'success')
-  useNotificationWithEffect(actions.resetApplicationPipelinesDone, state.pipelines.error, getTypeError(state.pipelines.error))
+  useNotificationWithEffect(
+    actions.resetApplicationPipelinesDone,
+    state.pipelines.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetApplicationPipelinesError,
+    state.pipelines.error,
+    getTypeError(state.pipelines.error)
+  )
 
   return {
     ...state,

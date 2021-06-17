@@ -12,6 +12,7 @@ import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
 
 import { getColor, getMiniCardBackground } from '../helpers/theme'
 
+import { useProfile } from '../app/redux/profile'
 import { useActions } from '../app/redux/actions'
 import { useApplications } from '../app/redux/applications'
 import { useCronJobs } from 'src/redux/cron-jobs'
@@ -233,8 +234,6 @@ const navigationModuleOptions = (
     const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
     return { label, icon, badge }
   }
-
-  const navigateBasePath = `/projects/${projectId}`
   let moduleOptions: DropdownOption[] = []
 
   if (environmentId) {
@@ -343,6 +342,7 @@ const getApplicationSslState = (application: SdkModels.Application): string => {
 const useNavigationOptions = (): Route[] => {
   const [navigationOptions, setNavigationOptions] = useState<Route[]>([])
 
+  const { profile } = useProfile()
   const { setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
   const { openedProvider, providers } = useSourceProviders()
@@ -402,6 +402,37 @@ const useNavigationOptions = (): Route[] => {
   const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
     applicationSslState
   )
+
+  const isOwnerEnvironment = useMemo(() => {
+    const environmentData = openedEnvironment.data
+    const profileData = profile.data
+
+    if (environmentData !== null && profileData !== null) {
+      const isOwner = profileData.id === environmentData.created_by_user?.id
+      return isOwner
+    }
+    return false
+  }, [openedEnvironment.data, profile.data])
+
+  const buttonAddMembers: SubMenuButtonProps | undefined = useMemo(() => {
+    const projectData = openedProject.data
+    const environmentData = openedEnvironment.data
+
+    if (projectData !== null && environmentData !== null) {
+      const disabledButtonTitle =
+        'Only the owner of the project can manage members'
+
+      return {
+        label: 'ADD MEMBERS',
+        backgroundColor: getColor('environment'),
+        borderColor: getColor('environment'),
+        typeAction: SubMenuButtonType.Link,
+        onClick: navigateTo('../members/add/'),
+        disabled: !isOwnerEnvironment,
+        title: isOwnerEnvironment ? '' : disabledButtonTitle,
+      }
+    }
+  }, [openedProject.data, openedEnvironment.data, isOwnerEnvironment])
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -912,7 +943,13 @@ const useNavigationOptions = (): Route[] => {
                 },
               ],
               subcrumbs: [{ label: 'Summary', list: [] }],
-              submenuButtons: [],
+              submenuButtons: [
+                {
+                  label: 'MEMBERS',
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(`${navigateBasePath}/members/`),
+                },
+              ],
             },
           },
           {
@@ -951,6 +988,67 @@ const useNavigationOptions = (): Route[] => {
               deleteDialog: {
                 module: 'environments',
               },
+            },
+          },
+          {
+            regex: '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: [
+                {
+                  badge: {
+                    bgColor: getMiniCardBackground(project.id),
+                  },
+                  label: `${project.name}`,
+                  onClick: navigateTo(`${navigateBasePath}/`),
+                  list: [],
+                },
+                {
+                  icon: {
+                    name: 'cubes',
+                    bgColor: getColor('environment'),
+                  },
+                  label: `${environment.name}`,
+                  list: [],
+                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/`),
+                },
+                {
+                  label: 'Members',
+                  onClick: () => {},
+                  list: [],
+                },
+              ],
+              subcrumbs: [
+                {
+                  label: 'All members',
+                  list: [
+                    {
+                      label: 'All members',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${environment.id}/members/`
+                      ),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add members',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${environment.id}/members/add/`
+                      ),
+                    },
+                  ],
+                },
+              ],
+              submenuButtons: buttonAddMembers ? [buttonAddMembers] : [],
+            },
+          },
+          {
+            regex: '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
+              subcrumbs: [],
+              submenuButtons: [],
             },
           },
         ]
@@ -2693,6 +2791,7 @@ const useNavigationOptions = (): Route[] => {
   }, [
     setNavigationOptions,
     location,
+    profile.data,
     providers.links,
     openedProvider.data,
     openedProject.data,

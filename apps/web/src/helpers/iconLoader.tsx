@@ -15,6 +15,9 @@ import {
   FaCubes,
   FaCopy,
   FaRegCopy,
+  FaUserCheck,
+  FaUserClock,
+  FaUserTimes,
 } from 'react-icons/fa'
 import {
   MdKeyboardArrowDown,
@@ -86,6 +89,9 @@ export const iconList: IconList[] = [
     component: MdKeyboardArrowRight,
   },
   { type: 'icon', accessor: 'config', component: FaCog },
+  { type: 'icon', accessor: 'userCheck', component: FaUserCheck },
+  { type: 'icon', accessor: 'userClock', component: FaUserClock },
+  { type: 'icon', accessor: 'userTimes', component: FaUserTimes },
   { type: 'icon', accessor: 'error', component: MdError },
   { type: 'icon', accessor: 'warning', component: MdWarning },
   { type: 'icon', accessor: 'checkCircle', component: MdCheckCircle },

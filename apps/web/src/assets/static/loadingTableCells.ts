@@ -151,6 +151,16 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  environment_invitations: [
+    { name: 'MEMBER', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'MAIL', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'STATUS', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
 }
 
 export default loadingTableCells

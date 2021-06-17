@@ -17,6 +17,8 @@ import ssl from './ssl'
 import services from './services'
 import logs from './logs'
 import cloudProviders from './cloud-providers'
+import invitations from './invitations'
+import teams from './teams'
 
 export {
   users,
@@ -38,4 +40,6 @@ export {
   services,
   logs,
   cloudProviders,
+  invitations,
+  teams,
 }

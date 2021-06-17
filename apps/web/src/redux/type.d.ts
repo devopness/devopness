@@ -7,6 +7,8 @@ import { InitialStateProviders } from './source-providers/reducer'
 import { InitialStateVariables } from './variables/reducer'
 import { InitialStateLog } from './log/reducer'
 import { InitialStateCloudProvider } from './cloud-providers/reducer'
+import { InitialStateInvitation } from './invitations/reducer'
+import { InitialStateTeam } from './teams/reducer'
 
 export interface GenericData<T> {
   actionId?: number
@@ -50,4 +52,6 @@ export interface InitialStateRoot {
   services: InitialStateServices
   log: InitialStateLog
   cloudProviders: InitialStateCloudProvider
+  invitations: InitialStateInvitation
+  teams: InitialStateTeam
 }

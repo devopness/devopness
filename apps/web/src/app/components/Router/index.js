@@ -28,6 +28,7 @@ import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapp
 import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
 import OpenedVariableWrapper from 'src/router/wrappers/OpenedVariableWrapper'
 import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
+import EnvironmentInvitationsWrapper from 'src/router/wrappers/EnvironmentInvitationsWrapper'
 
 // INFO Route pages
 import NotFound from 'src/pages/404'
@@ -38,6 +39,7 @@ import ResetPassword from 'src/pages/Account/ResetPassword'
 import ConfirmSubscription from 'src/pages/Account/ConfirmSubscription'
 import Servers from 'src/pages/Servers'
 import Environments from 'src/pages/Environments'
+import Invitations from 'src/pages/Environments/Invitations'
 import Projects from 'src/pages/Projects'
 import CronJobs from 'src/pages/CronJobs'
 import SSHKeys from 'src/pages/SSHKeys'
@@ -92,6 +94,10 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
 }
 
 PublicRouteWrapper.propTypes = RouteWrapperProps
+
+const CreationInProgress = () => (
+  <p>This functionality will be available soon.</p>
+)
 
 function RouteWrapper({ Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
@@ -165,6 +171,7 @@ const Router = () => {
           </PublicWrapper>
 
           <PublicWrapper path="cloud-providers">
+            <NotFound default subject="cloud provider" />
             <RouteWrapper
               path="/"
               Component={CloudProviders.Summary}
@@ -186,7 +193,24 @@ const Router = () => {
           <ProgressViewerUtils path=":actionId" />
         </PrivateRouteWrapper>
 
+        {/* [!] The projects/add is outside the /projects route wrapper because
+          ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
+          being redirected back to /projects */}
+        <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
+          <NotFound default subject="project" />
+          <RouteWrapper
+            path="/"
+            Component={Projects.New}
+            fallback={
+              <Container>
+                <LoadingForm />
+              </Container>
+            }
+          />
+        </PrivateRouteWrapper>
+
         <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
+          <NotFound default subject="projects" />
           <RouteWrapper
             path="/"
             Component={Projects.Summary}
@@ -206,7 +230,7 @@ const Router = () => {
             />
 
             <PublicWrapper path="environments">
-              <NotFound default subject="environment" />
+              <NotFound default subject="environments" />
               <RouteWrapper
                 path="/"
                 Component={Environments.Summary}
@@ -223,7 +247,13 @@ const Router = () => {
               />
 
               <OpenedEnvironmentWrapper path=":environmentId">
-                <Environments.Modules path="/" />
+                <NotFound default subject="environment" />
+
+                <RouteWrapper
+                  path="/"
+                  Component={Environments.Modules}
+                  fallback={<CardLoadEffectGenerator numberOfCards={7} />}
+                />
                 <RouteWrapper
                   path="edit"
                   Component={Environments.Edit}
@@ -234,6 +264,19 @@ const Router = () => {
                   }
                 />
 
+                <CreationInProgress path="/members/add/" />
+
+                <EnvironmentInvitationsWrapper path="members">
+                  <RouteWrapper
+                    path="/"
+                    Component={Invitations.Summary}
+                    fallback={
+                      <LoadingTable
+                        cells={loadingTableCells.environment_invitations}
+                      />
+                    }
+                  />
+                </EnvironmentInvitationsWrapper>
                 <PublicWrapper path="network">
                   <NotFound default subject="network" />
                   <RouteWrapper
@@ -575,21 +618,6 @@ const Router = () => {
               </OpenedEnvironmentWrapper>
             </PublicWrapper>
           </OpenedProjectWrapper>
-        </PrivateRouteWrapper>
-
-        {/* [!] The projects/add is outside the /projects route wrapper because
-          ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
-          being redirected back to /projects */}
-        <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
-          <RouteWrapper
-            path="/"
-            Component={Projects.New}
-            fallback={
-              <Container>
-                <LoadingForm />
-              </Container>
-            }
-          />
         </PrivateRouteWrapper>
 
         {/* This is temporary redirect for a removed route, until we have removed all references to it */}

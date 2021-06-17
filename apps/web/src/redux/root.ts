@@ -21,6 +21,8 @@ import * as ssl from '../app/redux/ssl'
 import * as staticData from '../app/redux/static-data'
 import * as ui from '../app/redux/ui'
 import * as variables from '../redux/variables'
+import * as invitations from '../redux/invitations'
+import * as teams from '../redux/teams'
 
 import { InitialStateRoot } from './type'
 import { RESET_STATE } from './constants'
@@ -52,6 +54,8 @@ export const initialState: InitialStateRoot = {
   services: services.initialState,
   log: log.initialState,
   cloudProviders: cloudProviders.initialState,
+  invitations: invitations.initialState,
+  teams: teams.initialState,
 }
 
 // Reducers
@@ -79,6 +83,8 @@ const combinedReducer = combineReducers({
   services: services.reducer,
   log: log.reducer,
   cloudProviders: cloudProviders.reducer,
+  invitations: invitations.reducer,
+  teams: teams.reducer,
 })
 
 export const rootReducer = (state: any = initialState, action: any) => {
@@ -111,5 +117,7 @@ export const rootEpic = combineEpics(
   pipelines.epics,
   services.epics,
   log.epics,
-  cloudProviders.epics
+  cloudProviders.epics,
+  invitations.epics,
+  teams.epics
 )

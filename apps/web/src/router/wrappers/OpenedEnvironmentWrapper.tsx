@@ -1,6 +1,8 @@
 import { PropsWithChildren, useEffect } from 'react'
 
 import { useEnvironments } from '../../redux/environments'
+import { useProfile } from '../../app/redux/profile'
+
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface OpenedEnvironmentWrapperProps {
@@ -12,8 +14,35 @@ const OpenedEnvironmentWrapper = ({
   children,
   environmentId,
 }: PropsWithChildren<OpenedEnvironmentWrapperProps>) => {
-  const { fetchEnvironmentById, resetEnvironmentData } = useEnvironments()
+  const {
+    openedEnvironment,
+    fetchEnvironmentById,
+    resetEnvironmentData,
+  } = useEnvironments()
+  const { profile } = useProfile()
+
   const hookLocation: NavigateHistoryProps = useLocation()
+
+  useEffect(() => {
+    const environmentData = openedEnvironment.data
+    const profileData = profile.data
+
+    if (environmentData !== null && profile !== null) {
+      const isOwner = profileData.id === environmentData.created_by_user?.id
+
+      const regexContextAdd =
+        '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$'
+      const isEnvironmentInvitationsAddContext = Boolean(
+        location.pathname.match(regexContextAdd)
+      )
+
+      const ownerOnlyAccess = Boolean(isEnvironmentInvitationsAddContext)
+
+      if (!isOwner && ownerOnlyAccess) {
+        hookLocation.navigate('/projects')
+      }
+    }
+  }, [openedEnvironment.data, profile.data])
 
   useEffect(
     function loadEnvironment() {
@@ -24,7 +53,7 @@ const OpenedEnvironmentWrapper = ({
         const isEnvironmentContext = Boolean(
           hookLocation.location.pathname.match(regexContext)
         )
-        if (isEnvironmentContext) {
+        if (isEnvironmentContext && environmentId) {
           fetchEnvironmentById(environmentId)
         }
       }
