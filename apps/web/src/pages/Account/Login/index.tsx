@@ -47,9 +47,11 @@ const Login: React.FC = (): JSX.Element => {
     confirmSubscription,
   } = useAuth()
 
-  const { register, handleSubmit, errors } = useForm<
-    SdkModels.LoginCredentials
-  >()
+  const {
+    register,
+    handleSubmit,
+    errors,
+  } = useForm<SdkModels.LoginCredentials>()
 
   const onSubmit = (data: SdkModels.LoginCredentials) => login(data)
 
@@ -122,7 +124,7 @@ const Login: React.FC = (): JSX.Element => {
                 <Text title="Sign in to Devopness" />
                 <Label value="Email Address" />
                 <Input
-                  type="text"
+                  type="email"
                   tabIndex={1}
                   name="email"
                   autoComplete="email"

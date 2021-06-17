@@ -95,10 +95,6 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
 
 PublicRouteWrapper.propTypes = RouteWrapperProps
 
-const CreationInProgress = () => (
-  <p>This functionality will be available soon.</p>
-)
-
 function RouteWrapper({ Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
   return (
@@ -195,9 +191,9 @@ const Router = () => {
 
         {/* [!] The projects/add is outside the /projects route wrapper because
           ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
-          being redirected back to /projects */}
+        being redirected back to /projects */}
         <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
-          <NotFound default subject="project" />
+          <NotFound default subject="projects" />
           <RouteWrapper
             path="/"
             Component={Projects.New}
@@ -264,7 +260,10 @@ const Router = () => {
                   }
                 />
 
-                <CreationInProgress path="/members/add/" />
+                <RouteWrapper
+                  path="/members/add/"
+                  Component={Invitations.New}
+                />
 
                 <EnvironmentInvitationsWrapper path="members">
                   <RouteWrapper

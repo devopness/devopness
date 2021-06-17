@@ -14,8 +14,11 @@ import { invitations } from '../../services/devopness'
 import {
   Actions,
   FETCH_ENVIRONMENT_INVITATIONS,
+  SEND_ENVIRONMENT_INVITATION,
   fetchEnvironmentInvitationsDone,
   fetchEnvironmentInvitationsError,
+  sendEnvironmentInvitationDone,
+  sendEnvironmentInvitationError,
 } from './constants'
 
 export const fetchEnvironmentInvitations = (
@@ -32,4 +35,22 @@ export const fetchEnvironmentInvitations = (
     })
   )
 
-export default combineEpics(fetchEnvironmentInvitations)
+export const sendEnvironmentInvitation = (
+  action$: ActionsObservable<Actions>
+) =>
+  action$.pipe(
+    ofType(SEND_ENVIRONMENT_INVITATION),
+    mergeMap<CreateActionProps, any>((action) => {
+      return invitations.sendInvitation(
+        action.payload.environmentId,
+        action.payload.params,
+        sendEnvironmentInvitationDone,
+        sendEnvironmentInvitationError
+      )
+    })
+  )
+
+export default combineEpics(
+  fetchEnvironmentInvitations,
+  sendEnvironmentInvitation
+)

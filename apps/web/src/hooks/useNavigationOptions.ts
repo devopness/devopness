@@ -417,19 +417,19 @@ const useNavigationOptions = (): Route[] => {
   const buttonAddMembers: SubMenuButtonProps | undefined = useMemo(() => {
     const projectData = openedProject.data
     const environmentData = openedEnvironment.data
-
     if (projectData !== null && environmentData !== null) {
-      const disabledButtonTitle =
-        'Only the owner of the project can manage members'
+      const navigateBasePath = `/projects/${projectData.id}/environments/${environmentData.id}/`
 
       return {
         label: 'ADD MEMBERS',
         backgroundColor: getColor('environment'),
         borderColor: getColor('environment'),
         typeAction: SubMenuButtonType.Link,
-        onClick: navigateTo('../members/add/'),
+        onClick: navigateTo(`${navigateBasePath}members/add/`),
         disabled: !isOwnerEnvironment,
-        title: isOwnerEnvironment ? '' : disabledButtonTitle,
+        title: isOwnerEnvironment
+          ? ''
+          : 'Only the owner of the project can manage members',
       }
     }
   }, [openedProject.data, openedEnvironment.data, isOwnerEnvironment])
@@ -947,7 +947,9 @@ const useNavigationOptions = (): Route[] => {
                 {
                   label: 'MEMBERS',
                   typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(`${navigateBasePath}/members/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${environment.id}/members/`
+                  ),
                 },
               ],
             },
@@ -1046,8 +1048,52 @@ const useNavigationOptions = (): Route[] => {
             regex: '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
             meta: {
               breadcrumbsStyle,
-              breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
-              subcrumbs: [],
+              breadcrumbs: [
+                {
+                  badge: {
+                    bgColor: getMiniCardBackground(project.id),
+                  },
+                  label: `${project.name}`,
+                  onClick: navigateTo(`${navigateBasePath}/`),
+                  list: [],
+                },
+                {
+                  icon: {
+                    name: 'cubes',
+                    bgColor: getColor('environment'),
+                  },
+                  label: `${environment.name}`,
+                  list: [],
+                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/`),
+                },
+                {
+                  label: 'Members',
+                  onClick: () => {},
+                  list: [],
+                },
+              ],
+              subcrumbs: [
+                {
+                  label: 'Add members',
+                  list: [
+                    {
+                      label: 'All members',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${environment.id}/members/`
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add members',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${environment.id}/members/add/`
+                      ),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                  ],
+                },
+              ],
               submenuButtons: [],
             },
           },

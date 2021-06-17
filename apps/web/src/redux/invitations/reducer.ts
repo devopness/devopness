@@ -4,18 +4,25 @@
  */
 import { SdkModels } from '@devopness/sdk-js'
 import { CreateActionProps } from '../../helpers/redux'
-import { GenericDataList } from '../type'
+import { GenericDataList, GenericData } from '../type'
 
 import * as actions from './constants'
 
 export interface InitialStateInvitation {
   invitations: GenericDataList<SdkModels.Invitation>
+  invitation: GenericData<SdkModels.Invitation>
 }
 
 export const initialState: InitialStateInvitation = {
   invitations: {
     data: null,
     pageCount: null,
+    error: null,
+    success: null,
+    loading: false,
+  },
+  invitation: {
+    data: null,
     error: null,
     success: null,
     loading: false,
@@ -56,10 +63,63 @@ export default (
         },
       }
 
+    case actions.SEND_ENVIRONMENT_INVITATION:
+      return {
+        ...state,
+        invitation: {
+          ...state.invitation,
+          loading: true,
+        },
+      }
+
+    case actions.SEND_ENVIRONMENT_INVITATION_DONE:
+      return {
+        ...state,
+        invitation: {
+          ...state.invitation,
+          success: 'Member invited',
+          loading: false,
+        },
+      }
+
+    case actions.SEND_ENVIRONMENT_INVITATION_ERROR:
+      return {
+        ...state,
+        invitation: {
+          ...state.invitation,
+          error: action.payload.error,
+          loading: false,
+        },
+      }
+
     case actions.RESET_ENVIRONMENT_INVITATIONS_DATA:
       return {
         ...state,
         invitations: initialState.invitations,
+      }
+
+    case actions.RESET_ENVIRONMENT_INVITATION_DATA:
+      return {
+        ...state,
+        invitation: initialState.invitation,
+      }
+
+    case actions.RESET_ENVIRONMENT_INVITATION_ERROR:
+      return {
+        ...state,
+        invitation: {
+          ...state.invitation,
+          error: null,
+        },
+      }
+
+    case actions.RESET_ENVIRONMENT_INVITATION_SUCCESS:
+      return {
+        ...state,
+        invitation: {
+          ...state.invitation,
+          success: null,
+        },
       }
 
     default:
