@@ -138,7 +138,6 @@ const SignUp = () => {
                 <Input
                   name="email"
                   type="email"
-                  placeholder="your@mail.com"
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />
@@ -147,7 +146,6 @@ const SignUp = () => {
                   name="password"
                   type="password"
                   autoComplete="password"
-                  placeholder="+8 characters"
                   error={errors?.password}
                   inputref={register({ required: true })}
                 />

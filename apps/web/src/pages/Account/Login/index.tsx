@@ -176,7 +176,6 @@ const Login = () => {
                   tabIndex={1}
                   name="email"
                   autoComplete="email"
-                  placeholder="your@mail.com"
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />
@@ -191,16 +190,10 @@ const Login = () => {
                   </Link>
                 </ContentFlex>
                 <Input
-                  type="password"
-                  autoComplete="off"
-                  style={{ display: 'none' }}
-                />
-                <Input
                   tabIndex={2}
                   name="password"
                   type="password"
                   autoComplete="current-password"
-                  placeholder="+8 characters"
                   error={errors?.password}
                   inputref={register({ required: true })}
                 />
