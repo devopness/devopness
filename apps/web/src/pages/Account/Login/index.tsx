@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Grid } from '@material-ui/core'
 import { SdkModels } from '@devopness/sdk-js'
+import { useLocation } from '@reach/router'
+import queryString from 'query-string'
 
-import Cover from '../../../components/Cover'
+import Cover from 'src/components/Cover'
 import {
   Input,
   Label,
@@ -11,7 +13,11 @@ import {
   Text,
   Container,
   Alert,
-} from '../../../components/Forms'
+} from 'src/components/Forms'
+
+import { useAuth } from 'src/redux/auth'
+
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import {
   MainContainer,
@@ -23,26 +29,41 @@ import {
   RightButton,
 } from './styled'
 
-import { useAuth } from '../../../redux/auth'
-
-import { getImageAssetURLFor } from '../../../helpers/assets'
-import { useLocation } from '@reach/router'
-import { parse } from 'query-string'
-
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
-const Login: React.FC = (): JSX.Element => {
-  const [displayAlertErrors, setDisplayAlertErrors] = useState<
-    Record<string, any>
-  >()
-  const location = useLocation()
-  const searchParams = parse(location.search)
+interface AlertStateProps {
+  success: boolean
+  warning: boolean
+  error: boolean
+  message: string
+}
 
-  let {
+const defaultInitialAlertState: AlertStateProps = {
+  success: false,
+  warning: false,
+  error: false,
+  message: '',
+}
+
+const handleGetMessage = (message: string | string[]) => {
+  if (Array.isArray(message)) {
+    return message.length ? message[0] : ''
+  }
+  return message
+}
+
+const Login = () => {
+  const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
+    defaultInitialAlertState
+  )
+
+  const location = useLocation()
+  const searchParams = queryString.parse(location.search)
+
+  const {
     login,
     setRequestErrors,
     errorResponse,
-    resetPassword,
     loading,
     confirmSubscription,
   } = useAuth()
@@ -55,57 +76,84 @@ const Login: React.FC = (): JSX.Element => {
 
   const onSubmit = (data: SdkModels.LoginCredentials) => login(data)
 
-  const handleDisplayAlert = (alertErrors: any) => {
-    if (alertErrors) {
-      const alertMessage =
-        alertErrors?.success?.message || alertErrors?.error?.message
-      const alertType = alertErrors?.success?.message ? 'success' : 'error'
+  const alertLogin = useMemo(() => {
+    const { success, warning, error, message } = displayAlert
+    const alertType =
+      (success && 'success') || (warning && 'warning') || (error && 'error')
 
-      return <Alert type={alertType} alertDescription={alertMessage} />
+    if (alertType && Boolean(message)) {
+      return <Alert type={alertType} alertDescription={message} />
     }
+
+    return <Fragment />
+  }, [displayAlert])
+
+  const handleSetDisplayAlertSuccess = (message: string) => {
+    setDisplayAlert({
+      ...defaultInitialAlertState,
+      success: true,
+      message: message,
+    })
+  }
+
+  const handleSetDisplayAlertWarning = (message: string) => {
+    setDisplayAlert({
+      ...defaultInitialAlertState,
+      warning: true,
+      message: message,
+    })
+  }
+
+  const handleSetDisplayAlertError = (message: string) => {
+    setDisplayAlert({
+      ...defaultInitialAlertState,
+      error: true,
+      message: message,
+    })
+  }
+
+  const unmountComponent = () => {
+    setDisplayAlert(defaultInitialAlertState)
   }
 
   useEffect(() => {
-    if (searchParams.registration_completed) {
-      setDisplayAlertErrors({
-        success: {
-          message: 'Successfully sign up! You can login now :)',
-        },
-      })
-    }
-    if (searchParams.send_password_reset_link) {
-      setDisplayAlertErrors({
-        success: {
-          message: searchParams.send_password_reset_link,
-        },
-      })
-    }
-    if (searchParams.password_reseted) {
-      setDisplayAlertErrors({
-        success: {
-          message: searchParams.password_reseted,
-        },
-      })
-    }
-  }, [])
-
-  useEffect(() => {
     if (errorResponse) {
-      setDisplayAlertErrors({ error: errorResponse })
+      const message = errorResponse?.message
+      handleSetDisplayAlertError(message)
       setRequestErrors(null)
     }
   }, [errorResponse])
 
   useEffect(() => {
-    if (confirmSubscription.success || confirmSubscription.error) {
-      setDisplayAlertErrors(confirmSubscription)
+    if (confirmSubscription.success) {
+      const message = confirmSubscription.success?.message
+      handleSetDisplayAlertSuccess(message)
     }
-  }, [
-    resetPassword.success,
-    resetPassword.error,
-    confirmSubscription.success,
-    confirmSubscription.error,
-  ])
+
+    if (confirmSubscription.error) {
+      const message = confirmSubscription.error?.message
+      handleSetDisplayAlertError(message)
+    }
+  }, [confirmSubscription.success, confirmSubscription.error])
+
+  useEffect(() => {
+    if (searchParams.registration_completed) {
+      const message = 'Successfully sign up! You can login now :)'
+      handleSetDisplayAlertSuccess(message)
+    }
+
+    if (searchParams.send_password_reset_link) {
+      const message = handleGetMessage(searchParams.send_password_reset_link)
+      handleSetDisplayAlertWarning(message)
+    }
+
+    if (searchParams.password_reseted) {
+      const message = handleGetMessage(searchParams.password_reseted)
+      handleSetDisplayAlertSuccess(message)
+    }
+
+    return unmountComponent
+  }, [])
 
   return (
     <MainContainer>
@@ -118,7 +166,7 @@ const Login: React.FC = (): JSX.Element => {
         <Grid item lg={8} md={8} xs={12} sm={12}>
           <ContainerForm>
             <Container>
-              {handleDisplayAlert(displayAlertErrors)}
+              {alertLogin}
 
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Text title="Sign in to Devopness" />
