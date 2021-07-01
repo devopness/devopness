@@ -52,7 +52,7 @@ const logoutHandler = () => {
 
   const result = setIsLogged(false)
   // TODO: ideally this should be in a callback for logout action, when called from the logout click in Avatar component
-  navigate('/login', { replace: true })
+  navigate('/signin', { replace: true })
 
   return result
 }

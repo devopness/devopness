@@ -160,7 +160,7 @@ const SignUp = () => {
                     </Button>
                   </RightButton>
                   <LeftButton>
-                    <Link className="translate" to="/login/">
+                    <Link className="translate" to="/signin/">
                       Sign in instead
                     </Link>
                   </LeftButton>

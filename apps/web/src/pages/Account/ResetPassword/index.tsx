@@ -76,7 +76,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
 
   useEffect(() => {
     if (success) {
-      navigate(`/login?password_reseted=${success.message}`)
+      navigate(`/signin?password_reseted=${success.message}`)
     } else if (error?.errors) {
       const fieldsErrors: any = error.errors
       const [message] = fieldsErrors?.token || fieldsErrors?.email
@@ -89,7 +89,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
 
   useEffect(() => {
     if (!(params?.get('token') && params?.get('email'))) {
-      navigate('/login/')
+      navigate('/signin/')
     }
   }, [])
 
@@ -154,7 +154,7 @@ const ResetPassword: React.FC = (): JSX.Element => {
                     <Button
                       type="button"
                       buttonType="outlinedAuxiliary"
-                      onClick={() => navigate('/login/')}
+                      onClick={() => navigate('/signin/')}
                       icon="leftArrow"
                     >
                       Back

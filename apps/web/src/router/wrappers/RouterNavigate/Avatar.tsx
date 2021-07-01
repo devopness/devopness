@@ -24,11 +24,11 @@ const Avatar = () => {
     },
     {
       label: 'Source Providers',
-      icon: { name: 'codeBadge' },
+      icon: { name: 'gitBranch' },
       onClick: () => navigate('/profile/source-providers/'),
     },
     {
-      label: 'Logout',
+      label: 'Signout',
       icon: { name: 'logout' },
       onClick: () => logout(),
     },

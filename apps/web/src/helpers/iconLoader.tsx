@@ -41,7 +41,7 @@ import {
 } from 'react-icons/md'
 import { RiEye2Line } from 'react-icons/ri'
 import { BsFillGearFill } from 'react-icons/bs'
-import { FiLogOut } from 'react-icons/fi'
+import { FiLogOut, FiGitBranch } from 'react-icons/fi'
 import { DiCodeBadge } from 'react-icons/di'
 import { GrConnect, GrLaunch } from 'react-icons/gr'
 
@@ -129,6 +129,11 @@ export const iconList: IconList[] = [
     type: 'icon',
     accessor: 'cloudServer',
     component: AiOutlineCloudServer,
+  },
+  {
+    type: 'icon',
+    accessor: 'gitBranch',
+    component: FiGitBranch,
   },
 
   { type: 'image', accessor: 'github', component: githubSVG },

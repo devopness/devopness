@@ -112,7 +112,7 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
     return (
       <Redirect
         noThrow
-        to="/login"
+        to="/signin"
         state={{
           previous_href: props.location.href,
           previous_pathname: props.location.pathname,
@@ -142,7 +142,7 @@ const Router = () => {
   return (
     <Suspense fallback={<LoadStarship fullContainer />}>
       <ReachRouter>
-        <PublicRouteWrapper as={Login} path="login" />
+        <PublicRouteWrapper as={Login} path="signin" />
         <PublicRouteWrapper as={SignUp} path="signup" />
 
         <PublicRouteWrapper as={ForgotPassword} path="/forgot-password" />

@@ -33,7 +33,7 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
 
       activeUserAccount(activeUserAccountData)
     } else {
-      navigate('/login/')
+      navigate('/signin/')
     }
   }, [])
 
@@ -44,7 +44,7 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
          * TODO: for now, Login component is handling the return from user activation,
          * but it would be better if we split responsability.
          */
-        navigate('/login/')
+        navigate('/signin/')
       }
     },
     [confirmSubscription.success, confirmSubscription.error]

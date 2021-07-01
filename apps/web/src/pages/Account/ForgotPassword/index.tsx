@@ -59,7 +59,7 @@ const ForgotPassword = (): JSX.Element => {
   useEffect(() => {
     if (success && finish === true && loading === false) {
       setFinish(false)
-      navigate(`/login/?send_password_reset_link=${success.message}`)
+      navigate(`/signin/?send_password_reset_link=${success.message}`)
     }
   }, [success, finish])
 
@@ -113,7 +113,7 @@ const ForgotPassword = (): JSX.Element => {
                     <Button
                       type="button"
                       buttonType="outlinedAuxiliary"
-                      onClick={() => navigate('/login/')}
+                      onClick={() => navigate('/signin/')}
                       icon="leftArrow"
                     >
                       Back
