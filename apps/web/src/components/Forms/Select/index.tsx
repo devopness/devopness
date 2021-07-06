@@ -5,7 +5,7 @@ import {
   Props as SelectProps,
 } from 'react-select'
 
-import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
+import ErrorMessageComponent from 'src/app/components/core/ErrorMessage'
 import {
   Option,
   SingleValue,
@@ -19,6 +19,7 @@ import { ReactSelect, Container } from './styled'
 
 export interface OptionProps {
   icon?: string
+  iconSize?: number
   value: any
   label: string
   isCreateLink?: boolean

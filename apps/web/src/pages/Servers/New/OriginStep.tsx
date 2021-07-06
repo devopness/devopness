@@ -2,8 +2,18 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { useCloudProviders } from 'src/redux/cloud-providers'
-import { Text, Label, Select, OptionProps } from 'src/components/Forms'
+import {
+  Text,
+  Label,
+  Select,
+  OptionProps,
+  Illustration,
+} from 'src/components/Forms'
 import useLocation from 'src/hooks/useLocation'
+
+import addServerImage from 'src/assets/images/add-server-image.png'
+
+import { Img } from './styled'
 
 export enum DefaultSelectOptions {
   EXISTING_SERVER = 'self-hosted',
@@ -11,13 +21,16 @@ export enum DefaultSelectOptions {
 }
 
 const connectExistingServerOption: OptionProps = {
+  icon: 'server',
+  iconSize: 14,
   label: 'Connect a existing server',
   value: DefaultSelectOptions.EXISTING_SERVER,
+  isCreateLink: true,
 }
 
 const connectCloudProvider: OptionProps = {
-  icon: 'add',
-  label: 'Connect a cloud provider',
+  icon: 'cloudServer',
+  label: 'Connect a new cloud provider',
   value: DefaultSelectOptions.ADD_CLOUD_PROVIDER,
   isCreateLink: true,
 }
@@ -46,6 +59,7 @@ const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
     const options: OptionProps[] = credentials.data
       .filter((credential) => credential.active)
       .map((credential) => ({
+        icon: `${credential.provider?.acronym}`,
         value: String(credential.id),
         label: credential.name,
       }))
@@ -89,7 +103,10 @@ const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
           credentials or connect your existing server manually via SSH.
         `}
       />
-      <Label value="Source Provider" />
+      <Illustration>
+        <Img src={addServerImage} />
+      </Illustration>
+      <Label value="Provision type" />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (

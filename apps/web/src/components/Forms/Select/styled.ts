@@ -79,11 +79,12 @@ export const ReactSelect = styled(Select)`
     font-style: ${handleReactSelectFontStyle};
     border: ${handleReactSelectBorderColorDefault};
     cursor: ${handleReactSelectCursor};
+  }
 
+  .devopness__control {
     &--is-focused,
     &:hover {
       ${handleReactSelectBorderColorWithEvent};
-      box-shadow: none;
     }
   }
 

@@ -1,12 +1,15 @@
 import React from 'react'
-import { GoKey, GoGitCommit } from 'react-icons/go'
 import {
+  // Github Octicons icons
+  GoKey,
+  GoGitCommit,
+  // Ant Design Icons
   AiOutlineDeploymentUnit,
   AiOutlineCheck,
   AiOutlineCloudServer,
-} from 'react-icons/ai'
-import { BiGitBranch } from 'react-icons/bi'
-import {
+  // BoxIcons
+  BiGitBranch,
+  // Font Awesome
   FaServer,
   FaSort,
   FaCog,
@@ -18,8 +21,7 @@ import {
   FaUserCheck,
   FaUserClock,
   FaUserTimes,
-} from 'react-icons/fa'
-import {
+  // Material Design icons
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
   MdKeyboardArrowLeft,
@@ -38,28 +40,36 @@ import {
   MdPersonOutline,
   MdLens,
   MdAdd,
-} from 'react-icons/md'
-import { RiEye2Line } from 'react-icons/ri'
-import { BsFillGearFill } from 'react-icons/bs'
-import { FiLogOut, FiGitBranch } from 'react-icons/fi'
-import { DiCodeBadge } from 'react-icons/di'
-import { GrConnect, GrLaunch } from 'react-icons/gr'
+  // Remix Icon
+  RiEye2Line,
+  // Bootstrap Icons
+  BsFillGearFill,
+  // Feather
+  FiLogOut,
+  FiGitBranch,
+  // Devicons
+  DiCodeBadge,
+  // Grommet-Icons
+  GrConnect,
+  GrLaunch,
+} from 'react-icons/all'
+import { getImageAssetURLFor } from './assets'
 
-import bitbucketSVG from '../assets/images/icons_svgs/bitbucket.svg'
-import bitbucketWhiteSVG from '../assets/images/icons_svgs/bitbucket_white.svg'
-import githubSVG from '../assets/images/icons_svgs/github.svg'
-import githubWhiteSVG from '../assets/images/icons_svgs/github_white.svg'
-import gitlabSVG from '../assets/images/icons_svgs/gitlab.svg'
-import c_sharpSVGsvg from '../assets/images/icons_svgs/c_sharp.svg'
-import dockerSVG from '../assets/images/icons_svgs/docker.svg'
-import dotnetSVG from '../assets/images/icons_svgs/dotnet.svg'
-import htmlSVG from '../assets/images/icons_svgs/html.svg'
-import laravelSVG from '../assets/images/icons_svgs/laravel.svg'
-import nodejsSVG from '../assets/images/icons_svgs/nodejs.svg'
-import phpSVG from '../assets/images/icons_svgs/php.svg'
-import pythonSVG from '../assets/images/icons_svgs/python.svg'
-import awsSVG from '../assets/images/icons_svgs/aws.svg'
-import digitaloceanSVG from '../assets/images/icons_svgs/digitalocean.svg'
+const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')
+const bitbucketWhiteSVG = getImageAssetURLFor('icons_svgs/bitbucket_white.svg')
+const githubSVG = getImageAssetURLFor('icons_svgs/github.svg')
+const githubWhiteSVG = getImageAssetURLFor('icons_svgs/github_white.svg')
+const gitlabSVG = getImageAssetURLFor('icons_svgs/gitlab.svg')
+const c_sharpSVGsvg = getImageAssetURLFor('icons_svgs/c_sharp.svg')
+const dockerSVG = getImageAssetURLFor('icons_svgs/docker.svg')
+const dotnetSVG = getImageAssetURLFor('icons_svgs/dotnet.svg')
+const htmlSVG = getImageAssetURLFor('icons_svgs/html.svg')
+const laravelSVG = getImageAssetURLFor('icons_svgs/laravel.svg')
+const nodejsSVG = getImageAssetURLFor('icons_svgs/nodejs.svg')
+const phpSVG = getImageAssetURLFor('icons_svgs/php.svg')
+const pythonSVG = getImageAssetURLFor('icons_svgs/python.svg')
+const awsSVG = getImageAssetURLFor('icons_svgs/aws.svg')
+const digitaloceanSVG = getImageAssetURLFor('icons_svgs/digitalocean.svg')
 
 interface IconList {
   type: string

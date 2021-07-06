@@ -10,21 +10,30 @@ import iconLoader from 'src/helpers/iconLoader'
 import { OptionProps } from '../index'
 import { OptionValue, Icon, OptionLabel } from './styled'
 
-export default (
-  args: OptionReactSelectProps<
-    OptionsType<OptionProps>,
-    boolean,
-    GroupTypeBase<OptionsType<OptionProps>>
-  >
-) => (
-  <components.Option {...args}>
-    <OptionValue isCreateLink={args.data.isCreateLink}>
-      {args.data?.icon && (
-        <Icon isCreateLink={args.data.isCreateLink}>
-          {iconLoader(args.data.icon, 18)}
+const defaultIconSize = 18
+
+const getIcon = (iconName: string, iconSize: number = defaultIconSize) => {
+  return iconLoader(iconName, iconSize)
+}
+
+const Option = ({
+  data,
+  ...args
+}: OptionReactSelectProps<
+  OptionsType<OptionProps>,
+  boolean,
+  GroupTypeBase<OptionsType<OptionProps>>
+>) => (
+  <components.Option {...args} data={data}>
+    <OptionValue isCreateLink={data.isCreateLink}>
+      {data.icon && (
+        <Icon isCreateLink={data.isCreateLink}>
+          {getIcon(data.icon, data.iconSize)}
         </Icon>
       )}
-      <OptionLabel>{args.data.label}</OptionLabel>
+      <OptionLabel>{data.label}</OptionLabel>
     </OptionValue>
   </components.Option>
 )
+
+export default React.memo(Option)
