@@ -27,7 +27,7 @@ const OpenedEnvironmentWrapper = ({
     const environmentData = openedEnvironment.data
     const profileData = profile.data
 
-    if (environmentData !== null && profile !== null) {
+    if (environmentData !== null && profileData !== null) {
       const isOwner = profileData.id === environmentData.created_by_user?.id
 
       const regexContextAdd =

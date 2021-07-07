@@ -19,15 +19,6 @@ export const initialState = {
   },
 }
 
-const getParameter = (entryPoint) => {
-  const href = window.location.href
-  const matchId = href.match(`${entryPoint}`)
-  const splitedMatch = matchId ? matchId[0].split('/') : []
-
-  const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
-  return parameter
-}
-
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.FETCH_PROJECTS:

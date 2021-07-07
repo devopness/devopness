@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 
 import { useEnvironments } from 'src/redux/environments'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
+
+import Servers from 'src/pages/Servers'
 
 import { getColor } from 'src/helpers/theme'
 
@@ -176,6 +178,15 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     },
   ]
 
+  const haveActiveServers = useMemo(() => {
+    if (openedEnvironment.data !== null) {
+      const servers = openedEnvironment.data.servers || []
+      const serverActive = servers.find((server) => server.active)
+      return Boolean(serverActive)
+    }
+    return false
+  }, [openedEnvironment.data])
+
   useEffect(() => {
     if (openedEnvironment.data !== null) {
       const environmentData = openedEnvironment.data
@@ -197,17 +208,23 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   }, [openedEnvironment.data])
 
   return (
-    <CardContainer>
-      {openedEnvironment.loading || !openedEnvironment.data ? (
-        [
-          Array.from(Array(7)).map((_, index) => (
-            <CardLoading key={`cardloading_${index}`} />
-          )),
-        ]
-      ) : (
-        <ListCards environmentModules={environmentModules} />
+    <>
+      {!openedEnvironment.loading && !haveActiveServers && (
+        <Servers.NoActiveServers />
       )}
-    </CardContainer>
+      {(openedEnvironment.loading || haveActiveServers) && (
+        <CardContainer>
+          {(openedEnvironment.loading || !openedEnvironment.data) && [
+            Array.from(Array(7)).map((_, index) => (
+              <CardLoading key={`cardloading_${index}`} />
+            )),
+          ]}
+          {!openedEnvironment.loading && openedEnvironment.data && (
+            <ListCards environmentModules={environmentModules} />
+          )}
+        </CardContainer>
+      )}
+    </>
   )
 }
 
