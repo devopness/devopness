@@ -51,12 +51,18 @@ const SelfHostedForm = () => {
         inputref={register({ required: true })}
       />
 
-      <Label value="SSH Port" />
+      <Label
+        value="SSH Port"
+        help
+        helpValue={`
+          The network port used by the SSH service running on the server. Usually port 22.
+        `}
+      />
       <Input
         type="number"
         removeArrows
         name="ssh_port"
-        placeholder="22"
+        defaultValue={22}
         error={formState.errors?.ssh_port}
         inputref={register({ required: true })}
       />
