@@ -111,7 +111,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       icon: 'server',
       color: getColor('server'),
       backgroundColor: getColor('lightServer'),
-      label: 'Server',
+      label: 'Servers',
       pathRight: `${navigationBase.projectEnvironment}servers/`,
       pathLeft: `${navigationBase.projectEnvironment}servers/add/`,
       indicator: moduleData.servers,
