@@ -3,9 +3,9 @@ import moment from 'moment'
 
 import {
   Container,
-  SectionDetail,
+  DetailViewSection,
+  LineWrapper,
   Title,
-  Row,
   Paragraph,
   Label,
   Text,
@@ -43,26 +43,23 @@ export interface DetailsContentProps {
 }
 
 const formatDate = (value: string) => {
-  return moment(value).format('MMMM DD, YYYY, HH:mm:ss')
-}
-
-const formatBoolean = (value: any) => {
-  if ([true, false, 1, 0].includes(value)) {
-    return value ? 'Yes' : 'No'
+  if (value) {
+    return moment(value).format('MMMM DD, YYYY, HH:mm:ss')
   }
-
-  return 'Invalid boolean'
+  return '—'
 }
 
 const formatValueByType = (value: any, type: DetailsItemTypes) => {
-  if (value && type === 'bool') {
-    return formatBoolean(value)
+  if (value) {
+    if (type === 'bool') {
+      return value ? 'Yes' : 'No'
+    }
+    if (type === 'date') {
+      return formatDate(value)
+    }
+    return value
   }
-
-  if (value && type === 'date') {
-    return formatDate(value)
-  }
-  return value || '—'
+  return '—'
 }
 
 const DetailsContent = ({
@@ -73,12 +70,17 @@ const DetailsContent = ({
 }: DetailsContentProps) => {
   if (type === 'url') {
     const formatUrl = (value: string) => {
-      if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
-        const protocol: string = hasSslCertificate ? 'https' : 'http'
-        return `${protocol}://${value}`
+      if (value) {
+        if (
+          value.indexOf('https://') === -1 &&
+          value.indexOf('http://') === -1
+        ) {
+          const protocol: string = hasSslCertificate ? 'https' : 'http'
+          return `${protocol}://${value}`
+        }
       }
 
-      return value
+      return '—'
     }
 
     return (
@@ -122,17 +124,17 @@ const ViewDetails = ({ data, hasSslCertificate }: ViewDetailsProps) => {
 
   return (
     <Container>
-      {data.map((detail, indexDetail) => (
-        <SectionDetail key={indexDetail}>
-          <Row>
+      {data.map((detail) => (
+        <DetailViewSection key={detail.category}>
+          <LineWrapper>
             <Title className="translate">{detail.category}</Title>
-          </Row>
-          {detail.items.map((item, indexItem) => (
-            <Row key={`row${indexItem}`} className="translate">
+          </LineWrapper>
+          {detail.items.map((item) => (
+            <LineWrapper key={`row${item.label}`} className="translate">
               {handleDetailsContent(item)}
-            </Row>
+            </LineWrapper>
           ))}
-        </SectionDetail>
+        </DetailViewSection>
       ))}
     </Container>
   )

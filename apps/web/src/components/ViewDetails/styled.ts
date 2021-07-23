@@ -11,12 +11,12 @@ export const Container = styled.div`
   margin-bottom: 42px;
 `
 
-export const SectionDetail = styled.div`
+export const DetailViewSection = styled.div`
   grid-column: 2 / 3;
   border-bottom: 1px solid ${getColor('stroke')};
 `
 
-export const Row = styled.div`
+export const LineWrapper = styled.div`
   display: flex;
   align-items: center;
   min-height: 42px;

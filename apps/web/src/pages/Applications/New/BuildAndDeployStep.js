@@ -5,47 +5,45 @@ import PropTypes from 'prop-types'
 import { Input, Text, Label, Select } from 'src/components/Forms'
 
 const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
-  const [hasListeningAddress, setHasListeningAddress] = useState(false)
+  const [isWebApp, setIsWebApp] = useState(false)
   const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState(
     false
   )
 
-  const { formState, control, register, watch, trigger } = useFormContext()
+  const { formState, control, register, watch, clearErrors } = useFormContext()
 
-  const watchFieldsRepositoryForm = watch(['application_type'])
-  const watchFieldsStackForm = watch(['programming_language'])
-  const watchFieldsBuildForm = watch(['run_type'])
+  const watchFieldApplicationType = watch('application_type')
+  const watchFieldProgrammingLanguage = watch('programming_language')
+  const watchFieldRunType = watch('run_type')
 
   useEffect(() => {
-    const { application_type } = watchFieldsRepositoryForm
-    if (application_type && application_type.hasOwnProperty('value')) {
-      const applicationTypeIsWeb = application_type.value === 'web'
-      setHasListeningAddress(applicationTypeIsWeb)
+    setIsWebApp(() => {
+      if (watchFieldApplicationType) {
+        return watchFieldApplicationType.value === 'web'
+      }
+      return false
+    })
+  }, [watchFieldApplicationType])
+
+  useEffect(() => {
+    if (watchFieldProgrammingLanguage) {
+      const stack = watchFieldProgrammingLanguage.value
+      setIsRequiredListeningAddress(stack.requires_daemon)
     }
-  }, [watchFieldsRepositoryForm])
+  }, [watchFieldProgrammingLanguage])
 
   useEffect(() => {
-    const { programming_language } = watchFieldsStackForm
-    if (programming_language && programming_language.hasOwnProperty('value')) {
-      const isRequiredDaemon = programming_language.value.requires_daemon
-      setIsRequiredListeningAddress(isRequiredDaemon)
-    }
-  }, [watchFieldsStackForm])
-
-  useEffect(() => {
-    const { run_type } = watchFieldsBuildForm
-    if (run_type && run_type.hasOwnProperty('value')) {
-      setIsRequiredListeningAddress(run_type.value)
-      if (!run_type.value) {
-        trigger('listening_address')
+    if (watchFieldRunType) {
+      setIsRequiredListeningAddress(watchFieldRunType.value)
+      if (!watchFieldRunType.value) {
+        clearErrors('listening_address')
       }
     }
-  }, [watchFieldsBuildForm])
+  }, [watchFieldRunType])
 
   return (
     <>
       <Text title={headerTitle} subTitle={headerSubTitle} />
-
       <Label
         key="build_command_label"
         value="Build command (Optional)"
@@ -114,7 +112,7 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
         inputref={register({ required: true })}
       />
 
-      {hasListeningAddress && (
+      {isWebApp && (
         <>
           <Label
             key="listening_address_label"

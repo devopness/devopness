@@ -15,9 +15,11 @@ import BuildAndDeployStep from './BuildAndDeployStep'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import useLocation from 'src/hooks/useLocation'
 
-const ApplicationForm = ({ projectId, environmentId }) => {
+const ApplicationForm = ({ projectId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
+
   const { navigate } = useLocation()
+
   const { applications, addApplication } = useApplications()
   const { openedEnvironment } = useEnvironments()
 
@@ -65,17 +67,13 @@ const ApplicationForm = ({ projectId, environmentId }) => {
     addApplication(projectId, newApplicationformData)
   }
 
-  const onCancel = () => {
-    navigate(
-      `/projects/${projectId}/environments/${environmentId}/applications/`
-    )
+  const backToProjects = () => {
+    navigate('../')
   }
 
   useEffect(() => {
     if (applications.success) {
-      navigate(
-        `/projects/${projectId}/environments/${environmentId}/applications/`
-      )
+      backToProjects()
     }
   }, [applications.success])
 
@@ -86,9 +84,9 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         <RepositoryStep
           headerTitle="Connect your code!"
           headerSubTitle={`
-          To create an application on devopness you need to grant access
-          to your code provider account with the desired repository of your solution.
-        `}
+            To create an application on devopness you need to grant access
+            to your code provider account with the desired repository of your solution.
+          `}
         />
       ),
       validateFields: [
@@ -115,10 +113,10 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         <StackStep
           headerTitle="What technologies your application is built on?"
           headerSubTitle={`
-          Enter the name and technological specifications of
-          your application and Devopness will provide the setup
-          on the servers where the application will be available.
-        `}
+            Enter the name and technological specifications of
+            your application and Devopness will provide the setup
+            on the servers where the application will be available.
+          `}
         />
       ),
       validateFields: [
@@ -133,9 +131,9 @@ const ApplicationForm = ({ projectId, environmentId }) => {
         <StructureStep
           headerTitle={`Define your repository's directory layout!`}
           headerSubTitle={`
-          Here you can define the directory structure to contemplate
-          the specifics that your deployment and public files may need.
-        `}
+            Here you can define the directory structure to contemplate
+            the specifics that your deployment and public files may need.
+          `}
         />
       ),
       validateFields: ['root_directory', 'public_directory'],
@@ -189,7 +187,7 @@ const ApplicationForm = ({ projectId, environmentId }) => {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={onCancel}
+          onCancel={backToProjects}
           submitting={applications.loading}
           error={applications.error}
           success={applications.success}

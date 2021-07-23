@@ -6,6 +6,13 @@ import { useStaticData } from 'app/redux/static-data'
 
 import { Text, Label, Select } from 'src/components/Forms'
 
+const defaultInstallDependence = {
+  label: 'Production',
+  value: 1,
+  install_dependencies_dev: false,
+  install_dependencies_prod: true,
+}
+
 const StackStep = ({ headerTitle, headerSubTitle }) => {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState([])
   const [
@@ -117,27 +124,20 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
       const languagesAndFrameworks = handleFormatLanguageRuntimes(
         applications.language_runtimes
       )
-      setLanguagesAndFrameworks(
-        languagesAndFrameworks.map((item) => ({
-          icon: item.name,
-          label: item.displayable_name,
-          value: item,
-        }))
-      )
+
+      const stackList = languagesAndFrameworks.map((item) => ({
+        icon: item.name,
+        label: item.displayable_name,
+        value: item,
+      }))
+
+      setLanguagesAndFrameworks(stackList)
     }
   }, [applications.language_runtimes])
 
   useEffect(() => {
     fetchApplicationOptions()
-
-    const installDependence = {
-      label: 'Production',
-      value: 1,
-      install_dependencies_dev: false,
-      install_dependencies_prod: true,
-    }
-
-    setValue('install_dependencies', installDependence)
+    setValue('install_dependencies', defaultInstallDependence)
 
     return () => resetOptions()
   }, [])

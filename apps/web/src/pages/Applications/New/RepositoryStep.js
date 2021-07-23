@@ -23,7 +23,9 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
   )
   const [repositoriesOptions, setRepositoriesOptions] = useState([])
   const [isWeb, setIsWeb] = useState(false)
+
   const { navigate } = useLocation()
+
   const { formState, control, watch, register, setValue } = useFormContext()
 
   const { fetchProviders, providers } = useSourceProviders()
@@ -37,25 +39,12 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
   const watchApplicationType = watch('application_type')
 
   useEffect(() => {
-    if (
-      watchApplicationType &&
-      Object.keys(watchApplicationType).includes('value')
-    ) {
-      const isApplicationTypeWeb = watchApplicationType.value === 'web'
-
-      setIsWeb(isApplicationTypeWeb)
-    }
-  }, [watchApplicationType])
-
-  useEffect(() => {
     if (Array.isArray(providers.data)) {
-      const sourceProvidersOptions = providers.data.map((sourceProvider) => {
-        return {
-          icon: sourceProvider.provider,
-          label: `${sourceProvider.provider_human_readable} (${sourceProvider.provider_user_nickname})`,
-          value: sourceProvider,
-        }
-      })
+      const sourceProvidersOptions = providers.data.map((sourceProvider) => ({
+        icon: sourceProvider.provider,
+        label: `${sourceProvider.provider_human_readable} (${sourceProvider.provider_user_nickname})`,
+        value: sourceProvider,
+      }))
 
       setSourceProvidersOptions([
         ...sourceProvidersOptions,
@@ -76,13 +65,17 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
   }, [repositories.data])
 
   useEffect(() => {
-    if (
-      watchSourceProvider &&
-      Object.keys(watchSourceProvider).includes('value')
-    ) {
+    if (watchApplicationType && watchApplicationType.hasOwnProperty('value')) {
+      const isApplicationTypeWeb = watchApplicationType.value === 'web'
+      setIsWeb(isApplicationTypeWeb)
+    }
+  }, [watchApplicationType])
+
+  useEffect(() => {
+    if (watchSourceProvider && watchSourceProvider.hasOwnProperty('value')) {
       if (watchSourceProvider.value === 'redirect') {
         navigate('/profile/source-providers/')
-      } else if (watchSourceProvider.value.id) {
+      } else if (watchSourceProvider.value?.id) {
         setValue('repository', null)
         fetchRepositories(watchSourceProvider.value.id)
       }
