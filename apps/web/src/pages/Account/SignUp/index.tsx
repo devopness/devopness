@@ -48,6 +48,7 @@ const SignUp = () => {
   const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
     defaultInitialAlertState
   )
+  const [registeredEmail, setRegisteredEmail] = useState<string>('')
 
   const {
     register,
@@ -55,7 +56,6 @@ const SignUp = () => {
     errors,
     setError,
     getValues,
-    reset,
   } = useForm<SdkModels.UserCreate>()
 
   const {
@@ -67,9 +67,13 @@ const SignUp = () => {
     resetErrors,
   } = useAuth()
 
-  const { warning, error, message } = displayAlert
+  const onSubmit = (data: SdkModels.UserCreate) => {
+    signUp(data)
+    setRegisteredEmail(data.email)
+  }
 
   const alertSignUp = useMemo(() => {
+    const { warning, error, message } = displayAlert
     const alertType = (warning && 'warning') || (error && 'error')
 
     if (alertType) {
@@ -77,26 +81,28 @@ const SignUp = () => {
     }
 
     return <Fragment />
-  }, [warning, error, message])
+  }, [displayAlert.warning, displayAlert.error, displayAlert.message])
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(errorResponse, setError, fieldList)
 
-  const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
-
-  const clearForm = () => reset()
-
-  const clearSignupDone = () => setSignupDone(false)
+  const willUnmountComponent = () => {
+    setDisplayAlert({
+      warning: false,
+      error: false,
+      message: '',
+    })
+    setSignupDone(false)
+  }
 
   useEffect(() => {
     if (signupDone) {
       setDisplayAlert({
         ...defaultInitialAlertState,
         warning: true,
-        message: 'Please check your email for further instructions.',
+        message: `An email has been sent to ${registeredEmail} with further instructions.`,
       })
-      clearSignupDone()
-      clearForm()
+      setRegisteredEmail('')
     }
   }, [signupDone])
 
@@ -107,18 +113,11 @@ const SignUp = () => {
         error: true,
         message: errorResponse?.message || 'An error occurred!',
       })
-      clearSignupDone()
       resetErrors()
     }
   }, [errorResponse?.message])
 
-  useEffect(() => {
-    return function unmountComponent() {
-      setDisplayAlert(defaultInitialAlertState)
-      clearSignupDone()
-      clearForm()
-    }
-  }, [setDisplayAlert])
+  useEffect(() => willUnmountComponent, [])
 
   return (
     <MainContainer>
