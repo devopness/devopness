@@ -55,6 +55,7 @@ const SignUp = () => {
     errors,
     setError,
     getValues,
+    reset,
   } = useForm<SdkModels.UserCreate>()
 
   const {
@@ -66,53 +67,58 @@ const SignUp = () => {
     resetErrors,
   } = useAuth()
 
-  const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
+  const { warning, error, message } = displayAlert
 
   const alertSignUp = useMemo(() => {
-    const { warning, error, message } = displayAlert
     const alertType = (warning && 'warning') || (error && 'error')
 
-    if (alertType && Boolean(message)) {
+    if (alertType) {
       return <Alert type={alertType} alertDescription={message} />
     }
 
     return <Fragment />
-  }, [displayAlert])
+  }, [warning, error, message])
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(errorResponse, setError, fieldList)
 
-  const unmountComponent = () => {
-    setDisplayAlert({
-      warning: false,
-      error: false,
-      message: '',
-    })
-    setSignupDone(false)
-  }
+  const onSubmit = (data: SdkModels.UserCreate) => signUp(data)
+
+  const clearForm = () => reset()
+
+  const clearSignupDone = () => setSignupDone(false)
 
   useEffect(() => {
     if (signupDone) {
       setDisplayAlert({
-        error: false,
+        ...defaultInitialAlertState,
         warning: true,
         message: 'Please check your email for further instructions.',
       })
+      clearSignupDone()
+      clearForm()
     }
   }, [signupDone])
 
   useEffect(() => {
-    if (errorResponse) {
+    if (errorResponse?.message) {
       setDisplayAlert({
-        warning: false,
+        ...defaultInitialAlertState,
         error: true,
-        message: errorResponse?.message,
+        message: errorResponse?.message || 'An error occurred!',
       })
+      clearSignupDone()
       resetErrors()
     }
-  }, [errorResponse])
+  }, [errorResponse?.message])
 
-  useEffect(() => unmountComponent, [])
+  useEffect(() => {
+    return function unmountComponent() {
+      setDisplayAlert(defaultInitialAlertState)
+      clearSignupDone()
+      clearForm()
+    }
+  }, [setDisplayAlert])
 
   return (
     <MainContainer>
@@ -139,14 +145,6 @@ const SignUp = () => {
                   name="email"
                   type="email"
                   error={errors?.email}
-                  inputref={register({ required: true })}
-                />
-                <Label value="Password" />
-                <Input
-                  name="password"
-                  type="password"
-                  autoComplete="password"
-                  error={errors?.password}
                   inputref={register({ required: true })}
                 />
                 <GridButtons>

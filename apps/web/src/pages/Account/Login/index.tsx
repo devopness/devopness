@@ -78,15 +78,21 @@ const Login = () => {
 
   const alertLogin = useMemo(() => {
     const { success, warning, error, message } = displayAlert
+    const activeAlert = success || warning || error
     const alertType =
       (success && 'success') || (warning && 'warning') || (error && 'error')
 
-    if (alertType && Boolean(message)) {
+    if (activeAlert && alertType) {
       return <Alert type={alertType} alertDescription={message} />
     }
 
     return <Fragment />
-  }, [displayAlert])
+  }, [
+    displayAlert.message,
+    displayAlert.success,
+    displayAlert.warning,
+    displayAlert.error,
+  ])
 
   const handleSetDisplayAlertSuccess = (message: string) => {
     setDisplayAlert({
