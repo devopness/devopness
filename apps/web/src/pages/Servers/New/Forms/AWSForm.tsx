@@ -74,11 +74,16 @@ const AWSForm = ({ providerSettings }: AWSFormProps) => {
 
       <ProviderForm providerSettings={providerSettings} />
 
-      <Label value="Storage" />
+      <Label
+        value="Disk size EBS (GB)"
+        help
+        helpValue="Volume size must be at least 8 GB."
+      />
       <Input
         type="number"
         name="storage_size"
-        placeholder="10"
+        defaultValue="8"
+        min="8"
         error={errors?.storage_size}
         inputref={register({ required: true })}
       />
