@@ -71,7 +71,6 @@ const AWSForm = ({ providerSettings }: AWSFormProps) => {
           The credential is gonna be used to provision a server and, after that, make the setup to permit Devopness help you in your daily basis work.
         `}
       />
-      <Label value="Cloud - AWS" />
 
       <ProviderForm providerSettings={providerSettings} />
 

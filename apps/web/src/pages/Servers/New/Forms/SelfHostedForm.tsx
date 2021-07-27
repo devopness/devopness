@@ -1,9 +1,14 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { Text, Label, Input, Select } from 'src/components/Forms'
 
+import { getRandomCharacters } from 'src/helpers/random'
+import { servers } from 'src/services/devopness'
+
 import { StepDetails } from '../SpecificationsStep'
+import { useEnvironments } from 'src/redux/environments'
+import { useProjects } from 'src/app/redux/projects'
 
 export const selfHostedStepDetails: StepDetails = {
   label: 'Self-hosted',
@@ -17,7 +22,42 @@ export const selfHostedStepDetails: StepDetails = {
 }
 
 const SelfHostedForm = () => {
-  const { formState, register, control } = useFormContext()
+  const { openedProject } = useProjects()
+  const { openedEnvironment } = useEnvironments()
+
+  const { formState, register, control, setValue, watch } = useFormContext()
+
+  const handleSetValue = (fieldName: string, value: string | number) => {
+    setValue(fieldName, value, { shouldValidate: true })
+  }
+
+  const handleServerNameGenerator = () => {
+    if (openedProject.data?.name && openedEnvironment.data?.name) {
+      const randomCaracters = getRandomCharacters('charactersAndnumbers', 2)
+      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCaracters}`
+      handleSetValue('servername', newServerName)
+    }
+  }
+
+  const handleChangeHostName = (serverName: string = '') => {
+    const convertToHostname = servers.convertToHostname(serverName)
+    handleSetValue('hostname', convertToHostname)
+  }
+
+  const watchServername = watch(['servername'])
+
+  useEffect(() => {
+    const serverName = watchServername.servername
+    if (serverName !== null) {
+      handleChangeHostName(serverName)
+    }
+  }, [watchServername])
+
+  useEffect(() => {
+    if (openedProject.data?.name && openedEnvironment.data?.name) {
+      handleServerNameGenerator()
+    }
+  }, [openedProject.data, openedEnvironment.data])
 
   return (
     <>
@@ -27,7 +67,14 @@ const SelfHostedForm = () => {
           To connect an existing server to Devopness, provide an IP and SSH for SSH access and make sure it's are using Ubuntu 18.
         `}
       />
-      <Label value="Self-hosted" />
+
+      <Label value="Server name" />
+      <Input
+        type="text"
+        name="servername"
+        error={formState.errors?.servername}
+        inputref={register({ required: true })}
+      />
 
       <Label
         value="Hostname"
@@ -41,6 +88,7 @@ const SelfHostedForm = () => {
         name="hostname"
         error={formState.errors?.hostname}
         inputref={register({ required: true })}
+        readOnly
       />
 
       <Label value="Public IP Address" />
