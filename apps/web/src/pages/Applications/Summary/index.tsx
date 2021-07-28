@@ -6,10 +6,11 @@ import moment from 'moment'
 import { useApplications } from 'src/app/redux/applications'
 
 import CellWrapper from 'src/components/Table/CellWrapper'
-import ListTable from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
+import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import useLocation from 'src/hooks/useLocation'
@@ -264,19 +265,20 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   ]
 
   return (
-    <>
-      {applications.loading && (
-        <LoadingTable cells={loadingTableCells.applications} />
-      )}
-      {!applications.loading && applications.data && (
-        <ListTable<ApplicationTableData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightApplications')}
-          skeletonImage={EMPTY_APPLICATIONS}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={applications.loading}
+      loadingTableCells={loadingTableCells.applications}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_APPLICATIONS,
+      }}
+    >
+      <Table<ApplicationTableData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightApplications')}
+      />
+    </TableWrapper>
   )
 }
 

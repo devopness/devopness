@@ -4,9 +4,10 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
@@ -146,17 +147,20 @@ const InvitationsSummary = ({ environmentId }: any) => {
         onDelete={handleDeleteTeamMember}
         item={deleteItemData}
       />
-      {!invitations.data && invitations.loading && (
-        <LoadingTable cells={loadingTableCells.environment_invitations} />
-      )}
-      {invitations.data && !invitations.loading && (
+      <TableWrapper
+        isLoading={invitations.loading}
+        loadingTableCells={loadingTableCells.environment_invitations}
+        isEmpty={!tableData?.length}
+        emptyData={{
+          image: EMPTY_ENVIRONMENTS,
+        }}
+      >
         <Table<InvitationData>
           columns={columns}
           data={tableData}
           hoverColor={getColor('lightApplications')}
-          skeletonImage={EMPTY_ENVIRONMENTS}
         />
-      )}
+      </TableWrapper>
     </Fragment>
   )
 }

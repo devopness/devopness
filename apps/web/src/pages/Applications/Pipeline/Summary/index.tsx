@@ -7,11 +7,12 @@ import { usePipelines } from 'src/redux/pipelines'
 import { useStaticData } from 'src/app/redux/static-data'
 
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { getColor } from 'src/helpers/theme'
@@ -195,19 +196,20 @@ const PipelinesSummary = () => {
         onDelete={handleDeleteStepPipeline}
         item={deleteItemData}
       />
-      <>
-        {pipelines.loading && (
-          <LoadingTable cells={loadingTableCells.application_pipelines} />
-        )}
-        {!pipelines.loading && pipelines.data && (
-          <Table<PipelineData>
-            columns={columns}
-            data={tableData}
-            hoverColor={getColor('lightApplications')}
-            skeletonImage={EMPTY_APPLICATIONS}
-          />
-        )}
-      </>
+      <TableWrapper
+        isLoading={pipelines.loading}
+        loadingTableCells={loadingTableCells.application_pipelines}
+        isEmpty={!tableData?.length}
+        emptyData={{
+          image: EMPTY_APPLICATIONS,
+        }}
+      >
+        <Table<PipelineData>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('lightApplications')}
+        />
+      </TableWrapper>
     </Fragment>
   )
 }

@@ -13,6 +13,8 @@ import Table from 'src/components/Table'
 import LoadingTable from 'src/components/Table/Loading'
 import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
 
+import TableWrapper from 'src/common/TableWrapper'
+
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -347,20 +349,23 @@ const DeployStep = () => {
           )}
         </ContentBranchInformation>
       </ContentInformation>
-
-      {loadingTable && (
-        <LoadingTable cells={loadingTableCells.application_deploy} />
-      )}
-      {!loadingTable && (
+      <TableWrapper
+        isLoading={loadingTable}
+        loadingTableCells={loadingTableCells.application_deploy}
+        isEmpty={!loadingTable && !tableData?.length}
+        emptyData={{
+          image: EMPTY_SERVERS,
+          message: 'Loading servers of the application',
+          smallContainer: true,
+        }}
+      >
         <Table<ServerTableDataProps>
           columns={columns}
           data={tableData}
           hoverColor={getColor('background')}
           smallContainer
-          emptyTableMessage="Loading servers of the application"
-          skeletonImage={EMPTY_SERVERS}
         />
-      )}
+      </TableWrapper>
     </Fragment>
   )
 }

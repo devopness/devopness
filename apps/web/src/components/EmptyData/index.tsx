@@ -7,7 +7,7 @@ const defaultMessageEmptyTable = `
   To create use the Add button above.
 `
 
-interface EmptyDataProps {
+export interface EmptyDataProps {
   /**
    * Enables style settings for small containers
    */
@@ -25,7 +25,7 @@ interface EmptyDataProps {
 const EmptyData = ({ smallContainer, image, message }: EmptyDataProps) => (
   <EmptyDataContainer>
     <ImgContainer smallContainer={Boolean(smallContainer)}>
-      <Img src={image} alt="Empty content image" />
+      <Img src={image} alt="Empty data logo" loading="lazy" />
     </ImgContainer>
     <EmptyDataText>{message || defaultMessageEmptyTable}</EmptyDataText>
   </EmptyDataContainer>

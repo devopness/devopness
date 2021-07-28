@@ -8,6 +8,7 @@ import Table from 'src/components/Table'
 import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
 import Tooltip from 'src/components/Tooltip'
 import { Label, Select, Text } from 'src/components/Forms'
+import TableWrapper from 'src/common/TableWrapper'
 
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -247,19 +248,22 @@ const EnvironmentServerStepUtils = ({
         )}
         rules={{ required: true }}
       />
-      <Table<ListEnvironmentServersProps>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('background')}
-        smallContainer
-        emptyTableMessage={
-          Array.isArray(openedEnvironment?.servers)
+      <TableWrapper
+        isEmpty={!tableData?.length}
+        emptyData={{
+          image: EMPTY_SERVERS,
+          message: Array.isArray(openedEnvironment?.servers)
             ? 'This Environment has no servers to be linked.'
-            : 'No data to display.'
-        }
-        skeletonImage={EMPTY_SERVERS}
-        disabledTable={tableData.length === 0}
-      />
+            : 'No data to display.',
+          smallContainer: true,
+        }}
+      >
+        <Table<ListEnvironmentServersProps>
+          columns={columns}
+          data={tableData}
+          hoverColor={getColor('background')}
+        />
+      </TableWrapper>
 
       {formState.errors && noServerCheckedError()}
     </Fragment>

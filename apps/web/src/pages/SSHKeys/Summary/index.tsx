@@ -2,19 +2,21 @@ import React, { useEffect, useState } from 'react'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
+import Button from 'src/components/Button'
 
-import { useSSHKeys } from '../../../app/redux/ssh-keys'
+import TableWrapper from 'src/common/TableWrapper'
 
-import Table from '../../../components/Table'
-import LoadingTable from 'src/components/Table/Loading'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Tooltip from '../../../components/Tooltip'
-import Button from '../../../components/Button'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+
+import { useSSHKeys } from 'src/app/redux/ssh-keys'
+
+import useLocation from 'src/hooks/useLocation'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import { getColor } from 'src/helpers/theme'
-import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
 
@@ -90,19 +92,20 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   }, [sshKeys.data])
 
   return (
-    <>
-      {sshKeys.loading && <LoadingTable cells={loadingTableCells.ssh_keys} />}
-      {!sshKeys.loading && sshKeys.data && (
-        <Table<SshKeyData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightSshKey')}
-          loading={sshKeys.loading}
-          skeletonImage={EMPTY_SSH_KEYS}
-          buttonLoadingEffect
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={sshKeys.loading}
+      loadingTableCells={loadingTableCells.ssh_keys}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_SSH_KEYS,
+      }}
+    >
+      <Table<SshKeyData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightSshKey')}
+      />
+    </TableWrapper>
   )
 }
 

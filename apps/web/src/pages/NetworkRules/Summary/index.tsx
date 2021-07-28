@@ -4,10 +4,11 @@ import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
 import Table from '../../../components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import Button, { ButtonType } from '../../../components/Button'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { useNetwork } from '../../../redux/network'
@@ -77,19 +78,20 @@ const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
   }, [network.data])
 
   return (
-    <>
-      {network.loading && (
-        <LoadingTable cells={loadingTableCells.network_rules} />
-      )}
-      {!network.loading && network.data && (
-        <Table<NetworkRuleData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightNetwork')}
-          skeletonImage={EMPTY_NETWORK_RULES}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={network.loading}
+      loadingTableCells={loadingTableCells.network_rules}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_NETWORK_RULES,
+      }}
+    >
+      <Table<NetworkRuleData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightNetwork')}
+      />
+    </TableWrapper>
   )
 }
 

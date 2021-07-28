@@ -4,9 +4,10 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
@@ -116,17 +117,20 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   }, [daemons.data])
 
   return (
-    <>
-      {daemons.loading && <LoadingTable cells={loadingTableCells.daemons} />}
-      {!daemons.loading && daemons.data && (
-        <Table<DaemonData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightDaemon')}
-          skeletonImage={EMPTY_DAEMONS}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={daemons.loading}
+      loadingTableCells={loadingTableCells.daemons}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_DAEMONS,
+      }}
+    >
+      <Table<DaemonData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightDaemon')}
+      />
+    </TableWrapper>
   )
 }
 

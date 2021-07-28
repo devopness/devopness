@@ -22,13 +22,15 @@ export enum HeaderVariation {
   BAR_EFFECT = 'BAR_EFFECT',
 }
 
+export interface CellProps {
+  name: string
+  rowVariation: RowVariation
+  headerVariation?: HeaderVariation
+  alignEnd?: boolean
+}
+
 export interface LoadingProps {
-  cells: {
-    name: string
-    rowVariation: RowVariation
-    headerVariation?: HeaderVariation
-    alignEnd?: boolean
-  }[]
+  cells: CellProps[]
   lines?: number
   smallContainer?: boolean
 }

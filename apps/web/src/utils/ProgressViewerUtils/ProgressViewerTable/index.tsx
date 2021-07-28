@@ -12,12 +12,19 @@ import { useLog } from 'src/redux/log'
 import Button, { ButtonType } from 'src/components/Button'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import TimerCounter from 'src/components/TimerCounter'
-import LoggerUtils from '../../LoggerUtils'
+
+import TableWrapper from 'src/common/TableWrapper'
+
+import LoggerUtils from 'src/utils/LoggerUtils'
+
+import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
+
 import { StatusContent, IconContent } from './styled'
+
+const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 
 interface ProgressViewerTableProps {
   actionId: number
@@ -434,20 +441,22 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   }, [openedActionStepLog.data])
 
   return (
-    <>
-      {openedActionData === null && (
-        <LoadingTable cells={loadingTableCells.progress_viewer_table} />
-      )}
-      {openedActionData !== null && (
-        <Table<ProgressViewerTableData>
-          columns={columns}
-          data={progressViewerTableData}
-          hoverColor={currentRoute().background}
-          emptyTableMessage="You have no action at this time."
-          customSubRowInjection={customSubRowInjection}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={openedActionData === null}
+      loadingTableCells={loadingTableCells.progress_viewer_table}
+      isEmpty={!progressViewerTableData.length}
+      emptyData={{
+        image: EMPTY_ACTIONS,
+        message: 'You have no action at this time.',
+      }}
+    >
+      <Table<ProgressViewerTableData>
+        columns={columns}
+        data={progressViewerTableData}
+        hoverColor={currentRoute().background}
+        customSubRowInjection={customSubRowInjection}
+      />
+    </TableWrapper>
   )
 }
 

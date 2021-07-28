@@ -5,13 +5,16 @@ import { Column, Cell } from 'react-table'
 import { useSourceProviders } from '../../../../redux/source-providers'
 
 import Table from '../../../../components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from '../../../../components/Table/CellWrapper'
 import Button, { ButtonType } from '../../../../components/Button'
 
+import TableWrapper from 'src/common/TableWrapper'
+
 import loadingTableCells from 'src/assets/static/loadingTableCells'
+
 import { getColor } from '../../../../helpers/theme'
 import { getImageAssetURLFor } from '../../../../helpers/assets'
+
 import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
@@ -107,19 +110,20 @@ const SourceProviders = () => {
   }, [])
 
   return (
-    <>
-      {providers.loading && (
-        <LoadingTable cells={loadingTableCells.source_providers} />
-      )}
-      {!providers.loading && providers.data && (
-        <Table<SourceProviderData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightProvider')}
-          skeletonImage={EMPTY_SOURCE_PROVIDERS}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={providers.loading}
+      loadingTableCells={loadingTableCells.source_providers}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_SOURCE_PROVIDERS,
+      }}
+    >
+      <Table<SourceProviderData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightProvider')}
+      />
+    </TableWrapper>
   )
 }
 

@@ -2,18 +2,21 @@ import React, { useEffect, useState } from 'react'
 import { Column, Cell } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 
-import useLocation from 'src/hooks/useLocation'
-import { getImageAssetURLFor } from '../../../helpers/assets'
-import { useServices } from '../../../redux/services'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
+import Button, { ButtonType } from 'src/components/Button'
 
-import Table from '../../../components/Table'
-import LoadingTable from 'src/components/Table/Loading'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Tooltip from '../../../components/Tooltip'
-import Button, { ButtonType } from '../../../components/Button'
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import { getColor } from '../../../helpers/theme'
+
+import useLocation from 'src/hooks/useLocation'
+
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+
+import { useServices } from 'src/redux/services'
 
 import { ActionsContainer } from './styled'
 
@@ -87,17 +90,20 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
   }, [services.data])
 
   return (
-    <>
-      {services.loading && <LoadingTable cells={loadingTableCells.services} />}
-      {!services.loading && services.data && (
-        <Table<ServiceData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightService')}
-          skeletonImage={EMPTY_SERVICES}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={services.loading}
+      loadingTableCells={loadingTableCells.services}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_SERVICES,
+      }}
+    >
+      <Table<ServiceData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightService')}
+      />
+    </TableWrapper>
   )
 }
 

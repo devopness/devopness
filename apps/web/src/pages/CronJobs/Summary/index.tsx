@@ -4,9 +4,10 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import Button, { ButtonType } from 'src/components/Button'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
@@ -132,17 +133,20 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   }, [cronJobs.data])
 
   return (
-    <>
-      {cronJobs.loading && <LoadingTable cells={loadingTableCells.cronjobs} />}
-      {!cronJobs.loading && cronJobs.data && (
-        <Table<CronJobData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightCronJob')}
-          skeletonImage={EMPTY_CRON_JOBS}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={cronJobs.loading}
+      loadingTableCells={loadingTableCells.cronjobs}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_CRON_JOBS,
+      }}
+    >
+      <Table<CronJobData>
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightCronJob')}
+      />
+    </TableWrapper>
   )
 }
 

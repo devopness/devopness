@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
+
+import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
@@ -131,17 +132,20 @@ const ServerSummary = ({ projectId, environmentId }) => {
   }, [servers.data])
 
   return (
-    <>
-      {servers.loading && <LoadingTable cells={loadingTableCells.servers} />}
-      {!servers.loading && servers.data && (
-        <Table
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightServer')}
-          skeletonImage={EMPTY_SERVERS}
-        />
-      )}
-    </>
+    <TableWrapper
+      isLoading={servers.loading}
+      loadingTableCells={loadingTableCells.servers}
+      isEmpty={!tableData?.length}
+      emptyData={{
+        image: EMPTY_SERVERS,
+      }}
+    >
+      <Table
+        columns={columns}
+        data={tableData}
+        hoverColor={getColor('lightServer')}
+      />
+    </TableWrapper>
   )
 }
 
