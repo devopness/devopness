@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react'
+import React, { PropsWithChildren, memo } from 'react'
 
 import LoadingTable from 'src/components/Table/Loading'
 import EmptyData from 'src/components/EmptyData'
@@ -36,15 +36,20 @@ function TableWrapper({
       )
     }
     return (
-      <TableGridWithPaginationComponent>
-        {children}
-        {paginationData && paginationData.pageCount > 1 && (
-          <Pagination {...paginationData.paginationProps} />
+      <React.Fragment>
+        {!paginationData && children}
+        {paginationData && (
+          <TableGridWithPaginationComponent>
+            {children}
+            {paginationData.pageCount > 1 && (
+              <Pagination {...paginationData.paginationProps} />
+            )}
+          </TableGridWithPaginationComponent>
         )}
-      </TableGridWithPaginationComponent>
+      </React.Fragment>
     )
   }
   return <React.Fragment />
 }
 
-export default TableWrapper
+export default memo(TableWrapper)
