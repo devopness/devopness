@@ -86,7 +86,6 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
           {tableInstance.rows.map((row: Row<T>) => {
             tableInstance.prepareRow(row)
             const rowProps: TableRowProps = row.getRowProps()
-
             return (
               <Fragment key={`fragment-${rowProps.key}`}>
                 <TableTr

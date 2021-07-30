@@ -14,8 +14,11 @@ import { teams } from '../../services/devopness'
 import {
   Actions,
   DELETE_TEAM_MEMBER,
+  LIST_TEAM_MEMBERS,
   deleteTeamMemberDone,
   deleteTeamMemberError,
+  listTeamMembersDone,
+  listTeamMembersError,
 } from './constants'
 
 export const deleteTeamMember = (action$: ActionsObservable<Actions>) =>
@@ -31,4 +34,16 @@ export const deleteTeamMember = (action$: ActionsObservable<Actions>) =>
     })
   )
 
-export default combineEpics(deleteTeamMember)
+export const listTeamMembers = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(LIST_TEAM_MEMBERS),
+    mergeMap<CreateActionProps, any>((action) => {
+      return teams.listTeamMembers(
+        action.payload.teamId,
+        listTeamMembersDone,
+        listTeamMembersError
+      )
+    })
+  )
+
+export default combineEpics(deleteTeamMember, listTeamMembers)

@@ -17,6 +17,9 @@ export const useTeams = () => {
   const dispatch = useDispatch()
 
   const actions = {
+    listTeamMembers: (teamId: number) => {
+      return dispatch(actionCreators.listTeamMembers({ teamId }))
+    },
     deleteTeamMember: (teamId: number, memberId: number) => {
       return dispatch(
         actionCreators.deleteTeamMember({
@@ -25,14 +28,14 @@ export const useTeams = () => {
         })
       )
     },
-    resetEnvironmentTeamsSuccess: () => {
-      return dispatch(actionCreators.resetEnvironmentTeamsSuccess())
+    resetTeamMemberSuccess: () => {
+      return dispatch(actionCreators.resetTeamMemberSuccess())
     },
-    resetEnvironmentTeamsError: () => {
-      return dispatch(actionCreators.resetEnvironmentTeamsError())
+    resetTeamMemberError: () => {
+      return dispatch(actionCreators.resetTeamMemberError())
     },
-    resetEnvironmentTeamsData: () => {
-      return dispatch(actionCreators.resetEnvironmentTeamsData())
+    resetTeamMemberData: () => {
+      return dispatch(actionCreators.resetTeamMemberData())
     },
   }
 
@@ -44,9 +47,9 @@ export const useTeams = () => {
   }
 
   useNotificationWithEffect(
-    actions.resetEnvironmentTeamsError,
-    state.teams.error,
-    getTypeError(state.teams.error)
+    actions.resetTeamMemberError,
+    state.members.error,
+    getTypeError(state.members.error)
   )
 
   return {

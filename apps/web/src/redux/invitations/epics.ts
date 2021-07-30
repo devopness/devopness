@@ -7,6 +7,8 @@
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
+import { SendEnvironmentInvitation } from './types'
+
 import { CreateActionProps } from '../../helpers/redux'
 
 import { invitations } from '../../services/devopness'
@@ -40,11 +42,13 @@ export const sendEnvironmentInvitation = (
 ) =>
   action$.pipe(
     ofType(SEND_ENVIRONMENT_INVITATION),
-    mergeMap<CreateActionProps, any>((action) => {
+    mergeMap<CreateActionProps<SendEnvironmentInvitation>, any>((action) => {
       return invitations.sendInvitation(
-        action.payload.environmentId,
-        action.payload.params,
-        sendEnvironmentInvitationDone,
+        action.payload!.environmentId,
+        action.payload!.params,
+        () => {
+          return sendEnvironmentInvitationDone(action.payload!.params)
+        },
         sendEnvironmentInvitationError
       )
     })

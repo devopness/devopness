@@ -1,8 +1,8 @@
-export interface CreateActionProps {
-  type: string;
-  payload?: any;
+export interface CreateActionProps<T = any> {
+  type: string
+  payload?: T
 }
 
-export const createAction = (type: string) => {
-  return (payload?: any): CreateActionProps => ({ type, payload })
+export function createAction<T = any>(type: string) {
+  return (payload?: T): CreateActionProps<T> => ({ type, payload })
 }

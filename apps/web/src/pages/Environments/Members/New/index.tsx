@@ -17,7 +17,7 @@ import {
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
-interface NewInvitationProps {
+interface NewMemberProps {
   environmentId: string
 }
 
@@ -31,7 +31,7 @@ const handleDisplayAlertError = (errors: any) => {
   }
 }
 
-const NewInvitation = ({ environmentId }: NewInvitationProps) => {
+const NewMember = ({ environmentId }: NewMemberProps) => {
   const { navigate } = useLocation()
   const {
     invitation,
@@ -116,4 +116,4 @@ const NewInvitation = ({ environmentId }: NewInvitationProps) => {
   )
 }
 
-export default NewInvitation
+export default NewMember

@@ -155,6 +155,10 @@ const loadingTableCells = {
     { name: 'MEMBER', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'MAIL', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'STATUS', rowVariation: RowVariation.BAR_EFFECT },
+  ],
+  environment_members: [
+    { name: 'USER', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'MAIL', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,

@@ -1,4 +1,5 @@
 import { createAction, CreateActionProps } from '../../helpers/redux'
+import { SendEnvironmentInvitation } from './types'
 
 const duckNamePrefix = 'INVITATIONS'
 
@@ -25,7 +26,7 @@ export const fetchEnvironmentInvitationsDone = createAction(
 export const fetchEnvironmentInvitationsError = createAction(
   FETCH_ENVIRONMENT_INVITATIONS_ERROR
 )
-export const sendEnvironmentInvitation = createAction(
+export const sendEnvironmentInvitation = createAction<SendEnvironmentInvitation>(
   SEND_ENVIRONMENT_INVITATION
 )
 export const sendEnvironmentInvitationDone = createAction(

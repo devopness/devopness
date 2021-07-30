@@ -10,10 +10,18 @@ import * as actions from './constants'
 
 export interface InitialStateTeam {
   teams: GenericDataList<SdkModels.MemberRelation>
+  members: GenericDataList<SdkModels.MemberRelation>
 }
 
 export const initialState: InitialStateTeam = {
   teams: {
+    data: null,
+    pageCount: null,
+    error: null,
+    success: null,
+    loading: false,
+  },
+  members: {
     data: null,
     pageCount: null,
     error: null,
@@ -27,11 +35,40 @@ export default (
   action: CreateActionProps
 ) => {
   switch (action.type) {
+    case actions.LIST_TEAM_MEMBERS:
+      return {
+        ...state,
+        members: {
+          ...state.members,
+          loading: true,
+        },
+      }
+
+    case actions.LIST_TEAM_MEMBERS_DONE:
+      return {
+        ...state,
+        members: {
+          ...state.members,
+          data: action.payload.data,
+          loading: false,
+        },
+      }
+
+    case actions.LIST_TEAM_MEMBERS_ERROR:
+      return {
+        ...state,
+        members: {
+          ...state.members,
+          error: action.payload.error,
+          loading: false,
+        },
+      }
+
     case actions.DELETE_TEAM_MEMBER:
       return {
         ...state,
-        teams: {
-          ...state.teams,
+        members: {
+          ...state.members,
           loading: true,
         },
       }
@@ -39,45 +76,45 @@ export default (
     case actions.DELETE_TEAM_MEMBER_DONE:
       return {
         ...state,
-        teams: {
-          ...state.teams,
+        members: {
+          ...state.members,
+          success: 'Team member removed.',
           loading: false,
-          success: 'Member removed.',
         },
       }
 
     case actions.DELETE_TEAM_MEMBER_ERROR:
       return {
         ...state,
-        teams: {
-          ...state.teams,
+        members: {
+          ...state.members,
           error: action.payload.error,
           loading: false,
         },
       }
 
-    case actions.RESET_TEAMS_SUCCESS:
+    case actions.RESET_TEAM_MEMBER_SUCCESS:
       return {
         ...state,
-        teams: {
-          ...state.teams,
+        members: {
+          ...state.members,
           success: null,
         },
       }
 
-    case actions.RESET_TEAMS_ERROR:
+    case actions.RESET_TEAM_MEMBER_ERROR:
       return {
         ...state,
-        teams: {
-          ...state.teams,
+        members: {
+          ...state.members,
           error: null,
         },
       }
 
-    case actions.RESET_TEAMS_DATA:
+    case actions.RESET_TEAM_MEMBER_DATA:
       return {
         ...state,
-        teams: initialState.teams,
+        members: initialState.members,
       }
 
     default:

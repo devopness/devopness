@@ -73,11 +73,12 @@ export default (
       }
 
     case actions.SEND_ENVIRONMENT_INVITATION_DONE:
+      const emailAddress = action.payload?.email || 'email'
       return {
         ...state,
         invitation: {
           ...state.invitation,
-          success: 'Member invited',
+          success: `Invitation sent to ${emailAddress} to confirm membership`,
           loading: false,
         },
       }

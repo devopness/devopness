@@ -403,36 +403,36 @@ const useNavigationOptions = (): Route[] => {
     applicationSslState
   )
 
-  const isOwnerEnvironment = useMemo(() => {
+  const isTheCreator = useMemo(() => {
     const environmentData = openedEnvironment.data
     const profileData = profile.data
 
     if (environmentData !== null && profileData !== null) {
-      const isOwner = profileData.id === environmentData.created_by_user?.id
-      return isOwner
+      return Boolean(profileData.id === environmentData.created_by_user?.id)
     }
     return false
   }, [openedEnvironment.data, profile.data])
 
-  const buttonAddMembers: SubMenuButtonProps | undefined = useMemo(() => {
+  const buttonAddMember: SubMenuButtonProps | undefined = useMemo(() => {
     const projectData = openedProject.data
     const environmentData = openedEnvironment.data
+
     if (projectData !== null && environmentData !== null) {
       const navigateBasePath = `/projects/${projectData.id}/environments/${environmentData.id}/`
 
       return {
-        label: 'ADD MEMBERS',
+        label: 'ADD MEMBER',
         backgroundColor: getColor('environment'),
         borderColor: getColor('environment'),
         typeAction: SubMenuButtonType.Link,
         onClick: navigateTo(`${navigateBasePath}members/add/`),
-        disabled: !isOwnerEnvironment,
-        title: isOwnerEnvironment
+        disabled: !isTheCreator,
+        title: isTheCreator
           ? ''
           : 'Only the owner of the project can manage members',
       }
     }
-  }, [openedProject.data, openedEnvironment.data, isOwnerEnvironment])
+  }, [openedProject.data, openedEnvironment.data, isTheCreator])
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -1033,7 +1033,7 @@ const useNavigationOptions = (): Route[] => {
                       activeColor: getColor('navigationActivePage'),
                     },
                     {
-                      label: 'Add members',
+                      label: 'Add member',
                       onClick: navigateTo(
                         `${navigateBasePath}/${environment.id}/members/add/`
                       ),
@@ -1041,7 +1041,7 @@ const useNavigationOptions = (): Route[] => {
                   ],
                 },
               ],
-              submenuButtons: buttonAddMembers ? [buttonAddMembers] : [],
+              submenuButtons: buttonAddMember ? [buttonAddMember] : [],
             },
           },
           {
@@ -1074,7 +1074,7 @@ const useNavigationOptions = (): Route[] => {
               ],
               subcrumbs: [
                 {
-                  label: 'Add members',
+                  label: 'Add member',
                   list: [
                     {
                       label: 'All members',
@@ -1084,7 +1084,7 @@ const useNavigationOptions = (): Route[] => {
                       activeColor: getColor('navigationActivePage'),
                     },
                     {
-                      label: 'Add members',
+                      label: 'Add member',
                       onClick: navigateTo(
                         `${navigateBasePath}/${environment.id}/members/add/`
                       ),

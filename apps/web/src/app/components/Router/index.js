@@ -28,7 +28,6 @@ import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapp
 import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
 import OpenedVariableWrapper from 'src/router/wrappers/OpenedVariableWrapper'
 import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
-import EnvironmentInvitationsWrapper from 'src/router/wrappers/EnvironmentInvitationsWrapper'
 
 // INFO Route pages
 import NotFound from 'src/pages/404'
@@ -39,7 +38,7 @@ import ResetPassword from 'src/pages/Account/ResetPassword'
 import ConfirmSubscription from 'src/pages/Account/ConfirmSubscription'
 import Servers from 'src/pages/Servers'
 import Environments from 'src/pages/Environments'
-import Invitations from 'src/pages/Environments/Invitations'
+import Members from 'src/pages/Environments/Members'
 import Projects from 'src/pages/Projects'
 import CronJobs from 'src/pages/CronJobs'
 import SSHKeys from 'src/pages/SSHKeys'
@@ -260,22 +259,19 @@ const Router = () => {
                   }
                 />
 
-                <RouteWrapper
-                  path="/members/add/"
-                  Component={Invitations.New}
-                />
+                <RouteWrapper path="/members/add/" Component={Members.New} />
 
-                <EnvironmentInvitationsWrapper path="members">
+                <PublicWrapper path="members">
                   <RouteWrapper
                     path="/"
-                    Component={Invitations.Summary}
+                    Component={Members.Summary}
                     fallback={
                       <LoadingTable
-                        cells={loadingTableCells.environment_invitations}
+                        cells={loadingTableCells.environment_members}
                       />
                     }
                   />
-                </EnvironmentInvitationsWrapper>
+                </PublicWrapper>
                 <PublicWrapper path="network">
                   <NotFound default subject="network" />
                   <RouteWrapper
