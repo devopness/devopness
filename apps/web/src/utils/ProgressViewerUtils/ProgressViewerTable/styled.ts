@@ -1,5 +1,7 @@
 import styled from 'styled-components'
 
+import { DrawerContainerProps } from './ProgressViewerDrawer'
+
 interface IconContentProps {
   icon?: string
   revertOrientation?: boolean
@@ -20,4 +22,13 @@ export const IconContent = styled.div<IconContentProps>`
       return icon ? 'margin-right: 9px' : 'margin-right: 10px'
     }
   }};
+`
+
+export const FlexContainer = styled.div`
+  display: flex;
+`
+
+export const DrawerContainer = styled.main<DrawerContainerProps>`
+  width: ${({ active }) => (active ? 'calc(100vw - 320px)' : '100vw')};
+  box-sizing: border-box;
 `

@@ -31,6 +31,7 @@ export const EmptyDataContainer = styled.div`
 `
 
 export const EmptyDataText = styled.div`
-  width: 330px;
+  max-width: 330px;
+  width: 100%;
   text-align: center;
 `

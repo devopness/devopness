@@ -22,7 +22,14 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
-import { StatusContent, IconContent } from './styled'
+import ProgressViewerDrawer from './ProgressViewerDrawer'
+
+import {
+  FlexContainer,
+  DrawerContainer,
+  StatusContent,
+  IconContent,
+} from './styled'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 
@@ -170,8 +177,21 @@ const counterComponent = (actionStep: SdkModels.ActionStep) => {
   )
 }
 
+const isFinishingProcess = (
+  oldStatus: SdkModels.ActionStatus,
+  newStatus: SdkModels.ActionStatus
+) => {
+  const { Pending, InProgress, Completed, Failed } = SdkModels.ActionStatus
+
+  const inProcess = [Pending, InProgress].includes(oldStatus)
+  const isFinished = [Completed, Failed].includes(newStatus)
+
+  return inProcess && isFinished
+}
+
 const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
+  const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
 
   const { openedAction } = useActions()
 
@@ -181,7 +201,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     resetOpenedActionStepLog,
   } = useLog()
 
-  const openedActionData: Action = openedAction.data
+  const openedActionData: Action | null = openedAction.data
 
   const findActionLogStep = useCallback(
     (serverId: number, stepOrder: number): ActionLog | null => {
@@ -209,7 +229,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     }
   }
 
-  const handleActionLogStorage = useCallback((): void => {
+  const handleActionLogStorage = () => {
     if (openedActionStepLog.data) {
       const { server, step }: SdkModels.ActionStepLog = openedActionStepLog.data
 
@@ -227,7 +247,24 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
         return actionLogStorage
       })
     }
-  }, [openedActionStepLog.data])
+  }
+
+  const showRecentActions = useMemo(() => {
+    if (openedActionData !== null) {
+      const hasActionStatus = Boolean(actionStatus)
+      const isFinishing =
+        hasActionStatus &&
+        isFinishingProcess(actionStatus!, openedActionData.status)
+
+      if (actionStatus !== openedActionData.status) {
+        setActionStatus(openedActionData.status)
+      }
+
+      return isFinishing
+    }
+
+    return false
+  }, [openedActionData])
 
   const progressViewerTableData: ProgressViewerTableData[] = useMemo(() => {
     if (openedActionData !== null && Array.isArray(openedActionData.servers)) {
@@ -237,32 +274,35 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       const tableData: ProgressViewerTableData[] = servers.map(
         (server: SdkModels.ServerAction) => {
           const stepsServer: SdkModels.ActionStep[] = server.steps || []
-          const { Pending, Failed, InProgress } = SdkModels.ActionStatus
+          const { Pending, InProgress, Failed } = SdkModels.ActionStatus
 
           const subRowsStepsServer: ProgressViewerTableData[] = stepsServer.map(
-            (step) => ({
-              name: step.name,
-              duration: {
-                id: step.id,
+            (step) => {
+              return {
+                name: step.name,
+                duration: {
+                  id: step.id,
+                  status: step.status,
+                  started_at: step.started_at,
+                  completed_at: step.completed_at,
+                  created_at: step.created_at,
+                  updated_at: step.updated_at,
+                },
                 status: step.status,
-                started_at: step.started_at,
-                completed_at: step.completed_at,
-                created_at: step.created_at,
-                updated_at: step.updated_at,
-              },
-              status: step.status,
-              subRows: [],
-              disabled: step.status === Pending,
-              fixedLine: {
-                activated: step.status === InProgress,
-                lineBackgroundColor:
-                  LINE_COLOR_BY_STATUS.subRow[step.status].background,
-                lineHoverColor: LINE_COLOR_BY_STATUS.subRow[step.status].hover,
-              },
-              rowType: RowTypes.SubRow,
-              server_id: server.server_id || 0,
-              order: step.order,
-            })
+                subRows: [],
+                disabled: step.status === Pending,
+                fixedLine: {
+                  activated: step.status === InProgress,
+                  lineBackgroundColor:
+                    LINE_COLOR_BY_STATUS.subRow[step.status].background,
+                  lineHoverColor:
+                    LINE_COLOR_BY_STATUS.subRow[step.status].hover,
+                },
+                rowType: RowTypes.SubRow,
+                server_id: server.server_id || 0,
+                order: step.order,
+              }
+            }
           )
 
           const hasManyStep = stepsServer.length > 1
@@ -435,28 +475,34 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     if (openedActionStepLog.data !== null) {
       handleActionLogStorage()
     }
+
     return () => {
       resetOpenedActionStepLog()
     }
   }, [openedActionStepLog.data])
 
   return (
-    <TableWrapper
-      isLoading={openedActionData === null}
-      loadingTableCells={loadingTableCells.progress_viewer_table}
-      isEmpty={!progressViewerTableData.length}
-      emptyData={{
-        image: EMPTY_ACTIONS,
-        message: 'You have no action at this time.',
-      }}
-    >
-      <Table<ProgressViewerTableData>
-        columns={columns}
-        data={progressViewerTableData}
-        hoverColor={currentRoute().background}
-        customSubRowInjection={customSubRowInjection}
-      />
-    </TableWrapper>
+    <FlexContainer>
+      <DrawerContainer active={showRecentActions}>
+        <TableWrapper
+          isLoading={openedActionData === null}
+          loadingTableCells={loadingTableCells.progress_viewer_table}
+          isEmpty={!progressViewerTableData.length}
+          emptyData={{
+            image: EMPTY_ACTIONS,
+            message: 'You have no action at this time.',
+          }}
+        >
+          <Table<ProgressViewerTableData>
+            columns={columns}
+            data={progressViewerTableData}
+            hoverColor={currentRoute().background}
+            customSubRowInjection={customSubRowInjection}
+          />
+        </TableWrapper>
+      </DrawerContainer>
+      <ProgressViewerDrawer active={showRecentActions} />
+    </FlexContainer>
   )
 }
 
