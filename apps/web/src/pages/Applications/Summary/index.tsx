@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Cell, Column } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
@@ -21,26 +21,10 @@ import { ActionsContainer, Link, WrapperCommit, BranchAndHash } from './styled'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface ApplicationTableData {
-  id: number
-  name: string
-  programming_language: string
-  framework: string
+interface ApplicationTableData extends SdkModels.Application {
   stack: string
-  repository?: string | null
-  source_provider?: SdkModels.SourceProvider | null
   hasSslCertificates: boolean
-  type: SdkModels.ApplicationType
-  last_deployments?: {
-    live: SdkModels.Deployment
-  }
   actions?: any
-}
-
-interface ApplicationData extends SdkModels.Application {
-  last_deployments?: {
-    live: SdkModels.Deployment
-  }
 }
 
 interface ApplicationProps {
@@ -68,37 +52,29 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 
-  const handleTableData = useCallback(
-    (applicationList: ApplicationData[]) => {
-      const applicationTableData: ApplicationTableData[] = applicationList.map(
-        (application: ApplicationData) => {
-          const { last_deployments, ssl_certificates } = application
+  const handleTableData = (applications: SdkModels.Application[]) => {
+    const tableData: ApplicationTableData[] = applications.map(
+      (application) => {
+        const {
+          ssl_certificates,
+          programming_language,
+          framework,
+        } = application
 
-          let hasSslCertificates: boolean = false
+        const hasSslCertificates = Array.isArray(ssl_certificates)
+          ? ssl_certificates.length > 0
+          : false
 
-          if (Array.isArray(ssl_certificates)) {
-            hasSslCertificates = ssl_certificates.length > 0
-          }
-
-          return {
-            id: application.id,
-            name: application.name,
-            programming_language: application.programming_language,
-            framework: application.framework,
-            stack: `${application.programming_language}/${application.framework}`,
-            repository: application.repository,
-            source_provider: application.source_provider,
-            type: application.type,
-            hasSslCertificates,
-            last_deployments,
-          }
+        return {
+          ...application,
+          stack: `${programming_language}/${framework}`,
+          hasSslCertificates,
         }
-      )
+      }
+    )
 
-      setTableData(applicationTableData)
-    },
-    [setTableData]
-  )
+    setTableData(tableData)
+  }
 
   useEffect(() => {
     if (Array.isArray(applications.data)) {

@@ -5,38 +5,38 @@ import {
   GroupTypeBase,
 } from 'react-select'
 
-import { BiGitBranch } from 'react-icons/bi'
-import { GoGitCommit } from 'react-icons/go'
-
 import { OptionProps } from '../index'
-import {
-  OptionSelected,
-  OptionValue,
-  OptionLabel,
-  OptionLabelBranch,
-} from './styled'
+import { OptionBody } from './Option'
 
-export default (
-  args: OptionReactSelectProps<
-    OptionsType<OptionProps>,
-    boolean,
-    GroupTypeBase<OptionsType<OptionProps>>
-  >
-) => {
+import { OptionSelected } from './styled'
+
+export default ({
+  data,
+  ...args
+}: OptionReactSelectProps<
+  OptionsType<OptionProps>,
+  boolean,
+  GroupTypeBase<OptionsType<OptionProps>>
+>) => {
+  const iconOption: string = data.iconOption
+  const option: string = data.option
+  const optionDescription: string = data.optionDescription
+  const iconOptionDescription: string = data.iconOptionDescription
+
+  const { hideFirstIcon, hideSecondIcon } = args.selectProps
+
+  const optionConfiguration = {
+    hideFirstIcon,
+    iconOption,
+    option,
+    hideSecondIcon,
+    iconOptionDescription,
+    optionDescription,
+  }
+
   return (
     <OptionSelected>
-      <OptionValue>
-        {args.selectProps.hideFirstIcon !== true && (
-          <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabelBranch>{args.data.branch}</OptionLabelBranch>
-      </OptionValue>
-      <OptionValue>
-        {args.selectProps.hideSecondIcon !== true && (
-          <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabel>{args.data.commit}</OptionLabel>
-      </OptionValue>
+      <OptionBody optionConfiguration={optionConfiguration} />
     </OptionSelected>
   )
 }

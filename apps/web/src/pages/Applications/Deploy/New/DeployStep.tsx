@@ -38,12 +38,6 @@ import {
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
-interface Application extends SdkModels.Application {
-  last_deployments?: {
-    live: SdkModels.Deployment
-  }
-}
-
 interface ConfirmInformations {
   applicationWeb: boolean
   applicationName: string
@@ -128,7 +122,7 @@ const DeployStep = () => {
   )
 
   const handleMountInformations = useCallback(
-    (application: Application) => {
+    (application: SdkModels.Application) => {
       if (watchBranchField && Object.keys(watchBranchField).includes('value')) {
         const repositoryBranch = watchBranchField.value
 

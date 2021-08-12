@@ -4,7 +4,7 @@ import Popover, { PopoverOrigin } from '@material-ui/core/Popover'
 import PopupState, {
   bindTrigger,
   bindPopover,
-  InjectedProps as PopupStateProps
+  InjectedProps as PopupStateProps,
 } from 'material-ui-popup-state'
 
 import Tooltip from '../../components/Tooltip'
@@ -17,43 +17,43 @@ import {
   MenuOption,
   Text,
   ClickableContainer,
-  ContentBadge
+  ContentBadge,
 } from './styled'
 
 export interface CrumbAvatar {
   /**
    * icon name
    */
-  name?: string;
+  name?: string
   /**
    * Style background color
    */
-  bgColor?: string;
+  bgColor?: string
 }
 
 export interface DropdownOption {
   /**
    * Used only to separate items
    * */
-  brokenSequence?: boolean;
+  brokenSequence?: boolean
   /**
    * Icon of the option.
    * */
-  icon?: CrumbAvatar;
+  icon?: CrumbAvatar
   /**
    * Badge with first letter of label
    */
-  badge?: CrumbAvatar;
+  badge?: CrumbAvatar
   /**
    * Description of the option.
    * */
-  label: string;
+  label: string
   /**
    * Callback is triggered when the option is clicked.
    * */
-  active?: boolean;
-  activeColor?: string;
-  onClick?: Function;
+  active?: boolean
+  activeColor?: string
+  onClick?: Function
 }
 
 export enum Variation {
@@ -73,7 +73,7 @@ interface DropdownProps {
    *
    * help: https://material-ui.com/components/popover/#anchor-playground
    */
-  anchorOrigin?: PopoverOrigin;
+  anchorOrigin?: PopoverOrigin
   /**
    * This is the point on the popover which
    * will attach to the anchor's origin.
@@ -84,43 +84,43 @@ interface DropdownProps {
    *
    * help: https://material-ui.com/components/popover/#anchor-playground
    */
-  transformOrigin?: PopoverOrigin;
+  transformOrigin?: PopoverOrigin
   /**
    * The id attribute is used to identify the element that activated the component.
    * */
-  id: string;
+  id: string
   /**
    * Options listed in the component.
    * */
-  items?: DropdownOption[];
+  items?: DropdownOption[]
   /**
    * Variation of trigger elements.
    * */
-  variation: Variation;
+  variation: Variation
   /** Use only with the variation equal to 'DefaultButton'
    *
    * Button label will be clicked when using the 'DefaultButton' variation.
    * Default value: 'Open Popover'
    * */
-  label?: string;
+  label?: string
   /** Use only with the variation equal to 'DefaultButton'
    *
    * Modify the button style from its available properties.
    * */
-  buttonProps?: ButtonProps;
+  buttonProps?: ButtonProps
   /** Use only with the variation equal to 'ClickableContainer'
    *
    * Element that will be used as anchor when clicked.
    */
-  content?: React.ReactNode;
+  content?: React.ReactNode
   /**
    * Get popup state.
    */
-  handleGetPopupState?: (popupState: PopupStateProps) => void;
+  handleGetPopupState?: (popupState: PopupStateProps) => void
   /**
    * Get item clicked.
    */
-  handleOptionClicked?: (itemClicked: DropdownOption) => void;
+  handleOptionClicked?: (itemClicked: DropdownOption) => void
 }
 
 const Dropdown = ({
@@ -129,19 +129,28 @@ const Dropdown = ({
   buttonProps,
   ...props
 }: DropdownProps) => {
-  const handleElementAnchor = (popupTrigger: any, popupState: PopupStateProps) => {
+  const handleElementAnchor = (
+    popupTrigger: any,
+    popupState: PopupStateProps
+  ) => {
     if (props.variation === Variation.DefaultButton) {
-      return <Button
-        noMargin
-        typeSize='medium'
-        icon={popupState.isOpen ? 'upArrow' : 'downArrow'}
-        {...buttonProps}
-        {...popupTrigger}
-      >
-        {props?.label?.length ? props.label : 'Open Popover'}
-      </Button>
+      return (
+        <Button
+          noMargin
+          typeSize="medium"
+          icon={popupState.isOpen ? 'upArrow' : 'downArrow'}
+          {...buttonProps}
+          {...popupTrigger}
+        >
+          {props?.label?.length ? props.label : 'Open Popover'}
+        </Button>
+      )
     } else if (props.variation === Variation.ClickableContainer) {
-      return <ClickableContainer {...popupTrigger}>{props?.content}</ClickableContainer>
+      return (
+        <ClickableContainer {...popupTrigger}>
+          {props?.content}
+        </ClickableContainer>
+      )
     }
   }
 
@@ -152,76 +161,67 @@ const Dropdown = ({
   )
 
   return (
-    <PopupState variant='popover' popupId='demo-popup-popover'>
-      {
-        (popupState: PopupStateProps) => {
-          const popupTrigger = { ...bindTrigger(popupState) }
+    <PopupState variant="popover" popupId="demo-popup-popover">
+      {(popupState: PopupStateProps) => {
+        const popupTrigger = { ...bindTrigger(popupState) }
 
-          if (popupState.anchorEl) {
-            handleGetPopupState && handleGetPopupState(popupState)
-          }
-
-          return (
-            <React.Fragment>
-              {handleElementAnchor(popupTrigger, popupState)}
-              <Popover
-                PaperProps={{
-                  style: {
-                    marginTop: '10px',
-                    backgroundColor: '#FFF',
-                    width: '200px',
-                    borderRadius: '8px',
-                    boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
-                    maxHeight: '420px'
-                  }
-                }}
-                {...bindPopover(popupState)}
-                {...props}
-              >
-                {
-                  props.items &&
-                  <MenuContainer>
-                    {
-                      props.items?.map((option: DropdownOption, index: number) => {
-                        return (
-                          <MenuOption
-                            key={`option${index}`}
-                            active={option.active}
-                            activeColor={option.activeColor}
-                            brokenSequence={option?.brokenSequence}
-                            onClick={() => {
-                              handleOptionClicked && handleOptionClicked(option)
-                              option?.onClick && option.onClick()
-                              popupState.close()
-                            }}
-                          >
-                            {
-                              option?.badge &&
-                              <ContentBadge bgColor={option?.badge?.bgColor}>
-                                {option.label[0]}
-                              </ContentBadge>
-                            }
-                            {
-                              option?.icon &&
-                              <ContentBadge
-                                bgColor={option.icon?.bgColor}
-                              >
-                                {iconLoader(option.icon?.name, 12)}
-                              </ContentBadge>
-                            }
-                            {setTooltipOfText(option.label)}
-                          </MenuOption>
-                        )
-                      })
-                    }
-                  </MenuContainer>
-                }
-              </Popover >
-            </React.Fragment >
-          )
+        if (popupState.anchorEl) {
+          handleGetPopupState && handleGetPopupState(popupState)
         }
-      }
-    </PopupState >
+
+        return (
+          <React.Fragment>
+            {handleElementAnchor(popupTrigger, popupState)}
+            <Popover
+              PaperProps={{
+                style: {
+                  marginTop: '10px',
+                  backgroundColor: '#FFF',
+                  width: '200px',
+                  borderRadius: '8px',
+                  boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+                  maxHeight: '420px',
+                },
+              }}
+              {...bindPopover(popupState)}
+              {...props}
+            >
+              {props.items && (
+                <MenuContainer>
+                  {props.items?.map((option: DropdownOption, index: number) => {
+                    return (
+                      <MenuOption
+                        key={`option${index}`}
+                        active={option.active}
+                        activeColor={option.activeColor}
+                        brokenSequence={option?.brokenSequence}
+                        onClick={() => {
+                          handleOptionClicked && handleOptionClicked(option)
+                          option?.onClick && option.onClick()
+                          popupState.close()
+                        }}
+                      >
+                        {option?.badge && (
+                          <ContentBadge bgColor={option?.badge?.bgColor}>
+                            {option.label[0]}
+                          </ContentBadge>
+                        )}
+                        {option?.icon?.name && (
+                          <ContentBadge bgColor={option.icon?.bgColor}>
+                            {iconLoader(option.icon.name, 12)}
+                          </ContentBadge>
+                        )}
+                        {setTooltipOfText(option.label)}
+                      </MenuOption>
+                    )
+                  })}
+                </MenuContainer>
+              )}
+            </Popover>
+          </React.Fragment>
+        )
+      }}
+    </PopupState>
   )
 }
 

@@ -15,9 +15,11 @@ import {
 import { Container, ReactSelect } from './styled'
 
 export interface OptionProps {
-  value: string
-  branch?: string
-  commit?: string
+  value: any
+  option: string
+  optionDescription: string
+  iconOption?: string
+  iconOptionDescription?: string
 }
 
 interface SelectProps {

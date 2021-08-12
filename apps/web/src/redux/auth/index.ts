@@ -12,13 +12,6 @@ import { stopPolling } from '../../app/redux/actions/constants'
 
 export { epics, reducer, initialState }
 
-interface ActiveUserAccountData {
-  userId: number
-  activationHash: string
-  expires: number
-  signature: string
-}
-
 // Setup redux hook
 export const useAuth = () => {
   // select duck from store
@@ -57,8 +50,8 @@ export const useAuth = () => {
       dispatch(actionCreators.resetPasswordResetLinkSuccess()),
     resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset) =>
       dispatch(actionCreators.resetUserPassword({ userPasswordReset })),
-    activeUserAccount: (activeUserAccountData: ActiveUserAccountData) =>
-      dispatch(actionCreators.activeUserAccount(activeUserAccountData)),
+    activeUserAccount: (userAccountActivate: SdkModels.UserAccountActivate) =>
+      dispatch(actionCreators.activeUserAccount({ userAccountActivate })),
   }
 
   return {

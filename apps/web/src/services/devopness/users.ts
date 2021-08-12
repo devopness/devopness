@@ -73,20 +73,11 @@ export default {
       ...others
     ),
   activeUserAccount: (
-    userId: number,
-    activationHash: string,
-    expires: number,
-    signature: string,
+    userAccountActivate: SdkModels.UserAccountActivate,
     ...others: Function[]
   ) =>
     handleApiResponse(
-      () =>
-        devopnessApi.users.activateUser(
-          userId,
-          activationHash,
-          expires,
-          signature
-        ),
+      () => devopnessApi.users.activateUser(userAccountActivate),
       ...others
     ),
 }

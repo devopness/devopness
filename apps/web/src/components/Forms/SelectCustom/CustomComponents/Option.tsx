@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import {
   components,
   OptionsType,
@@ -6,33 +6,79 @@ import {
   GroupTypeBase,
 } from 'react-select'
 
-import { BiGitBranch } from 'react-icons/bi'
-import { GoGitCommit } from 'react-icons/go'
+import iconLoader from 'src/helpers/iconLoader'
 
 import { OptionProps } from '../index'
-import { OptionValue, OptionLabel, OptionLabelBranch } from './styled'
+import { OptionValue, FirstOption, SecondOption } from './styled'
 
-export default (
-  args: OptionReactSelectProps<
-    OptionsType<OptionProps>,
-    boolean,
-    GroupTypeBase<OptionsType<OptionProps>>
-  >
-) => {
+interface OptionConfigurationProps {
+  hideFirstIcon: any
+  iconOption: string
+  option: string
+  hideSecondIcon: any
+  iconOptionDescription: string
+  optionDescription: string
+}
+
+interface OptionBodyProps {
+  optionConfiguration: OptionConfigurationProps
+}
+
+export const OptionBody = ({ optionConfiguration }: OptionBodyProps) => {
+  const {
+    hideFirstIcon,
+    iconOption,
+    option,
+    hideSecondIcon,
+    iconOptionDescription,
+    optionDescription,
+  } = optionConfiguration
+
   return (
-    <components.Option {...args}>
+    <>
       <OptionValue>
-        {args.selectProps.hideFirstIcon !== true && (
-          <BiGitBranch opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabelBranch>{args.data.branch}</OptionLabelBranch>
+        {!hideFirstIcon && iconOption && iconLoader(iconOption, 13, '', 0.5)}
+        <FirstOption>{option}</FirstOption>
       </OptionValue>
       <OptionValue>
-        {args.selectProps.hideSecondIcon !== true && (
-          <GoGitCommit opacity={0.5} size={13} style={{ minWidth: '13px' }} />
-        )}
-        <OptionLabel>{args.data.commit}</OptionLabel>
+        {!hideSecondIcon &&
+          iconOptionDescription &&
+          iconLoader(iconOptionDescription, 13, '', 0.5)}
+        <SecondOption>{optionDescription}</SecondOption>
       </OptionValue>
+    </>
+  )
+}
+
+const Option = ({
+  data,
+  ...args
+}: OptionReactSelectProps<
+  OptionsType<OptionProps>,
+  boolean,
+  GroupTypeBase<OptionsType<OptionProps>>
+>) => {
+  const iconOption: string = data.iconOption
+  const option: string = data.option
+  const optionDescription: string = data.optionDescription
+  const iconOptionDescription: string = data.iconOptionDescription
+
+  const { hideFirstIcon, hideSecondIcon } = args.selectProps
+
+  const optionConfiguration = {
+    hideFirstIcon,
+    iconOption,
+    option,
+    hideSecondIcon,
+    iconOptionDescription,
+    optionDescription,
+  }
+
+  return (
+    <components.Option {...args} data={data}>
+      <OptionBody optionConfiguration={optionConfiguration} />
     </components.Option>
   )
 }
+
+export default memo(Option)

@@ -8,8 +8,10 @@ import { useEnvironments } from 'src/redux/environments'
 import { useProjects } from 'src/app/redux/projects'
 
 import { getRandomCharacters } from 'src/helpers/random'
+import { convertBytesToGB } from 'src/helpers/format'
 
 import { Label, Input, Select } from 'src/components/Forms'
+import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
 interface DigitalOceanFormProps {
   providerSettings?: SdkModels.Provider
@@ -32,6 +34,23 @@ export const ProviderHandler = (provider?: SdkModels.Provider) => {
   }
 
   return { findCloudService, findRegionByCloudServiceCode }
+}
+
+const handleFormatInstanceOption = (
+  availableInstance: SdkModels.CloudInstance
+): OptionProps => {
+  const { name, family, vcpus, memory, default_disk_size } = availableInstance
+  const vcpusStr = `vCPUs: ${vcpus}`
+  const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
+  const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
+
+  return {
+    value: name,
+    option: `${name} (${family})`,
+    optionDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
+    iconOption: 'server',
+    iconOptionDescription: 'storage',
+  }
 }
 
 const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
@@ -76,22 +95,14 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
   const instanceOptions = useMemo(() => {
     setValue('instance', '')
 
-    if (
-      watchCloudService &&
-      watchRegion &&
-      Object.keys(watchCloudService).includes('value') &&
-      Object.keys(watchRegion).includes('value')
-    ) {
+    if (watchCloudService?.value && watchRegion?.value) {
       const region = providerHandler.findRegionByCloudServiceCode(
         watchCloudService.value,
         watchRegion.value
       )
 
       if (region) {
-        return region.available_instances.map((availableInstance) => ({
-          label: availableInstance.name,
-          value: availableInstance.name,
-        }))
+        return region.available_instances.map(handleFormatInstanceOption)
       }
     }
     return []
@@ -250,7 +261,7 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
-          <Select
+          <SelectCustom
             inputref={ref}
             options={instanceOptions}
             error={formState.errors?.instance}

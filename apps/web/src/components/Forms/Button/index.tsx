@@ -1,7 +1,7 @@
 import React from 'react'
 
-import CircleBubble from '../../../app/components/core/Loader/CircleBubble'
-import iconLoader from '../../../helpers/iconLoader'
+import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
+import iconLoader from 'src/helpers/iconLoader'
 
 import { WrapperButtons, BaseButton, SmallWrapper } from './styled'
 
@@ -19,43 +19,59 @@ interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   children: any
 }
 
-const Button = (props: ButtonProps): JSX.Element => {
-  const handleLoadingAndIcons = () => {
-    if (props.loading) {
-      return (
-        <SmallWrapper>
-          <CircleBubble color={props.color || 'white'} size={2} />
-        </SmallWrapper>
-      )
-    } else {
-      return <SmallWrapper icon>{iconLoader(props.icon, 13)}</SmallWrapper>
-    }
+const handleLoadingAndIcons = (
+  loading = false,
+  iconName = '',
+  color = 'white'
+) => {
+  if (loading) {
+    return (
+      <SmallWrapper>
+        <CircleBubble color={color} size={2} />
+      </SmallWrapper>
+    )
   }
 
-  return (
-    <WrapperButtons alignEnd={props.alignEnd}>
-      <BaseButton
-        typeSize={props.typeSize}
-        buttonType={props.buttonType}
-        custom={{
-          color: props.color,
-          backgroundColor: props.backgroundColor,
-          borderColor: props.borderColor,
-        }}
-        disabled={props.disabled}
-        type={props.type}
-        onClick={(event) => {
-          if (props.onClick) {
-            props.onClick(event)
-          }
-        }}
-        tabIndex={props.tabIndex}
-      >
-        {(props.loading || props.icon) && handleLoadingAndIcons()}
-        <span className="translate">{props.children}</span>
-      </BaseButton>
-    </WrapperButtons>
-  )
+  return <SmallWrapper icon>{iconLoader(iconName, 13)}</SmallWrapper>
 }
+
+const Button = ({
+  type,
+  typeSize,
+  buttonType,
+  color,
+  backgroundColor,
+  borderColor,
+  disabled,
+  alignEnd,
+  onClick,
+  tabIndex,
+  loading,
+  icon,
+  children,
+}: ButtonProps) => (
+  <WrapperButtons alignEnd={alignEnd}>
+    <BaseButton
+      typeSize={typeSize}
+      buttonType={buttonType}
+      custom={{
+        color: color,
+        backgroundColor: backgroundColor,
+        borderColor: borderColor,
+      }}
+      disabled={disabled}
+      type={type}
+      onClick={(event) => {
+        if (onClick) {
+          onClick(event)
+        }
+      }}
+      tabIndex={tabIndex}
+    >
+      {(loading || icon) && handleLoadingAndIcons(loading, icon, color)}
+      <span className="translate">{children}</span>
+    </BaseButton>
+  </WrapperButtons>
+)
 
 export default Button

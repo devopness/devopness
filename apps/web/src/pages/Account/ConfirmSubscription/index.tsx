@@ -7,34 +7,35 @@ import { MainContainer, LoaderContainer } from './styled'
 import { useAuth } from '../../../redux/auth'
 
 import { getImageAssetURLFor } from '../../../helpers/assets'
-import { useLocation, navigate } from '@reach/router'
+import {
+  // useLocation,
+  navigate,
+} from '@reach/router'
+// import { SdkModels } from '@devopness/sdk-js'
 
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
 const ConfirmSubscription: React.FC = (): JSX.Element => {
-  const { activeUserAccount, confirmSubscription } = useAuth()
-  const location = useLocation()
+  const {
+    // activeUserAccount,
+    confirmSubscription,
+  } = useAuth()
+  // const location = useLocation()
 
   useEffect(function activateUseAccount() {
-    const urlParams = new URLSearchParams(location.search)
-    const userId = urlParams.get('user_id')
-    const token = urlParams.get('token')
-    const expires = urlParams.get('expires')
-    const signature = urlParams.get('signature')
-
-    // TODO: should we improve this validation?
-    if (userId && token && signature) {
-      const activeUserAccountData = {
-        userId: Number(userId),
-        activationHash: token,
-        expires: Number(expires),
-        signature: signature?.replace('/', ''),
-      }
-
-      activeUserAccount(activeUserAccountData)
-    } else {
-      navigate('/signin/')
-    }
+    // TODO: Does not work on SDK version 1.89
+    // const urlParams = new URLSearchParams(location.search)
+    // const token = urlParams.get('token')
+    // const expires = urlParams.get('expires')
+    // const signature = urlParams.get('signature')
+    // const activeUserAccountData = {
+    //   userId: Number(userId),
+    //   activationHash: token,
+    //   expires: Number(expires),
+    //   signature: signature?.replace('/', ''),
+    // }
+    // activeUserAccount(activeUserAccountData)
+    navigate('/signin/')
   }, [])
 
   useEffect(

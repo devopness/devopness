@@ -4,11 +4,7 @@ import CircleBubble from '../../app/components/core/Loader/CircleBubble'
 import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 
-import {
-  BaseButton,
-  ContentLoading,
-  ContentIcon
-} from './styled'
+import { BaseButton, ContentLoading, ContentIcon } from './styled'
 
 export enum ButtonType {
   Borderless = 'borderless',
@@ -21,40 +17,40 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * By default the button component is 34px high, the "typeSize" property contains
    * the "medium" variation that changes to 27px
    * */
-  typeSize?: string;
+  typeSize?: string
   /**
    * Icon name */
-  icon?: string;
+  icon?: string
   /**
    * Enable button loading animation */
-  loading?: boolean;
+  loading?: boolean
   /**
    * With the property "revertOrientation" it is possible to change the positioning of
    * the elements inside the button as "icon" or "loading"
    * */
-  revertOrientation?: boolean;
+  revertOrientation?: boolean
   /**
    * Predefined style variations for the button */
-  buttonType?: ButtonType;
+  buttonType?: ButtonType
   /** `Warning`: This property overrides the style defined by the `buttonType` property!
    *
    * Customize elements color
    * */
-  color?: string;
+  color?: string
   /** `Warning`: This property overrides the style defined by the `buttonType` property!
    *
    * Customize background color
    * */
-  backgroundColor?: string;
+  backgroundColor?: string
   /** `Warning`: This property overrides the style defined by the `buttonType` property!
    *
    * Customize border color
    * */
-  borderColor?: string;
+  borderColor?: string
   /**
    * The button component has a 15px margin on its sides, to remove activate the "noMargin" property
    * */
-  noMargin?: boolean;
+  noMargin?: boolean
 }
 
 const getTextColor = (buttonType?: string) => {
@@ -81,7 +77,7 @@ const Button = ({
   disabled,
   onClick,
   title,
-  children
+  children,
 }: ButtonProps): JSX.Element => {
   const customizeStyle = {
     color,
@@ -91,13 +87,19 @@ const Button = ({
 
   const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
     if (loading) {
-      return <ContentLoading revertOrientation={revertOrientation}>
-        <CircleBubble color={getTextColor(buttonType)} size={2} />
-      </ContentLoading>
-    } else {
-      return <ContentIcon icon={icon} revertOrientation={revertOrientation}>
-        {iconLoader(icon, 13)}
-      </ContentIcon>
+      return (
+        <ContentLoading revertOrientation={revertOrientation}>
+          <CircleBubble color={getTextColor(buttonType)} size={2} />
+        </ContentLoading>
+      )
+    }
+
+    if (icon) {
+      return (
+        <ContentIcon icon={icon} revertOrientation={revertOrientation}>
+          {iconLoader(icon, 13)}
+        </ContentIcon>
+      )
     }
   }
 
@@ -116,10 +118,8 @@ const Button = ({
       title={title}
       {...customizeStyle}
     >
-      {
-        Boolean(loading || icon) && handleLoadingAndIcons(revertOrientation)
-      }
-      <span className='translate'>{children}</span>
+      {Boolean(loading || icon) && handleLoadingAndIcons(revertOrientation)}
+      <span className="translate">{children}</span>
     </BaseButton>
   )
 }

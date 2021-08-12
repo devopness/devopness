@@ -4,27 +4,33 @@ import { storiesOf } from '@storybook/react'
 import { withKnobs, text, boolean } from '@storybook/addon-knobs'
 
 import Container from '../Container'
-import SelectCustom from '.'
+import SelectCustom, { OptionProps } from '.'
 import Label from '../Label'
 
 export const Default = () => {
-  const options = [
+  const options: OptionProps[] = [
     {
       value: 'Fix/DFE_462-Change-application',
-      branch:
+      iconOption: 'branch',
+      iconOptionDescription: 'commit',
+      option:
         'Fix/DFE_462-Change-application-terms-lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
-      commit: 'bdf1ab7e enhc.: Changes:',
+      optionDescription: 'bdf1ab7e enhc.: Changes:',
     },
     {
       value: 'enh/dgf-991_breadcrumb-home-crumb',
-      branch: 'enh/dgf-991_breadcrumb-home-crumb',
-      commit:
+      iconOption: 'branch',
+      iconOptionDescription: 'commit',
+      option: 'enh/dgf-991_breadcrumb-home-crumb',
+      optionDescription:
         '(bdf1ab7e) enhc.: Changes: lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
     },
     {
       value: 'enh/DGF-662-storybook_dynamic-error-return',
-      branch: 'enh/DGF-662-storybook_dynamic-error-return',
-      commit: '(bdf1ab7e) enhc.: Changes:',
+      iconOption: 'branch',
+      iconOptionDescription: 'commit',
+      option: 'enh/DGF-662-storybook_dynamic-error-return',
+      optionDescription: '(bdf1ab7e) enhc.: Changes:',
     },
   ]
 

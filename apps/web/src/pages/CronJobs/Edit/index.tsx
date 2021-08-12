@@ -85,9 +85,7 @@ const EditCronJob = ({
     const cronjobServers = cronjob.servers
 
     if (Array.isArray(cronjobServers) && cronjobServers.length > 0) {
-      const listIndexServers = cronjobServers.map(
-        (server: SdkModels.Server) => server.id
-      )
+      const listIndexServers = cronjobServers.map((server) => server.id)
 
       setListSelectedServers(listIndexServers)
     }

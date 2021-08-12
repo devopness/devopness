@@ -16,24 +16,29 @@ export const OptionSelected = styled.div`
   font-size: 13px;
   min-width: 0;
   color: ${getColor('gray40')};
+  margin-right: 6px;
   ${ellipsisStyle}
 `
 export const OptionValue = styled.div`
   display: flex;
   justify-content: flex-start;
   align-items: center;
+
+  path,
+  circle,
+  polygon {
+    stroke: currentColor;
+  }
 `
 
-export const OptionLabel = styled.span`
+export const FirstOption = styled.span`
   padding-left: 6px;
-  padding-right: 15px;
+  font-weight: 500;
   ${ellipsisStyle}
 `
 
-export const OptionLabelBranch = styled.span`
+export const SecondOption = styled.span`
   padding-left: 6px;
-  font-weight: 500;
-  padding-right: 15px;
   ${ellipsisStyle}
 `
 

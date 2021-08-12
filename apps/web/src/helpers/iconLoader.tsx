@@ -52,6 +52,9 @@ import {
   // Grommet-Icons
   GrConnect,
   GrLaunch,
+  GrStorage,
+  // Heroicons
+  HiOutlineServer,
 } from 'react-icons/all'
 import { getImageAssetURLFor } from './assets'
 
@@ -145,6 +148,8 @@ export const iconList: IconList[] = [
     accessor: 'gitBranch',
     component: FiGitBranch,
   },
+  { type: 'icon', accessor: 'outlineServer', component: HiOutlineServer },
+  { type: 'icon', accessor: 'storage', component: GrStorage },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
@@ -172,15 +177,17 @@ export const iconList: IconList[] = [
 ]
 
 const iconLoader = (
-  accessorName?: string,
-  size?: number,
-  color?: string
+  accessorName: string,
+  size: number = 13,
+  color: string = '',
+  opacity: number = 1
 ): JSX.Element => {
   const [Icon] = iconList.filter(({ accessor }) => accessor === accessorName)
+
   switch (Icon?.type) {
     case 'icon':
       const IconElement = Icon.component
-      return <IconElement size={size} color={color} />
+      return <IconElement opacity={opacity} size={size} color={color} />
     case 'image':
       return (
         <img

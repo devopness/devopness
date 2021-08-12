@@ -1104,10 +1104,10 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@devopness/sdk-js@^1.88.0":
-  version "1.88.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-1.88.0.tgz#a8a4f94af7c93c2657c8ec9e34c51de25e1f75bb"
-  integrity sha512-4RpumSPpUYu8W0vuwv6GSifT9pSIR5YjeHT/NIAQN0GJA3CSvBsArWDt+sDyFono8HKSnSDv8Y4JDWpKOvlaOQ==
+"@devopness/sdk-js@^1.89.0":
+  version "1.89.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-1.89.0.tgz#6078b678f4f91932167d14fc0de2b3c02cd705df"
+  integrity sha512-3O8cm1ufzz303hiwmyQu7gqQGJEIka3Haahy5ndx/8GL/u5orue/ZDKvd33c7iW/4wNuyK24XJRPixexfG3wYg==
   dependencies:
     "@types/parse-link-header" "^1.0.0"
     axios "^0.21.0"
@@ -13760,12 +13760,10 @@ react-hook-form@^6.15.4:
   resolved "https://registry.yarnpkg.com/react-hook-form/-/react-hook-form-6.15.7.tgz#e5ad7a9f73b0311ee770c56951276a3b85b06656"
   integrity sha512-cfJoBCF/hEjrgfto+70pLDi/F5IBWr5hQhYDFklxb+zyttQORVs+y70OaY4Z4V3IZFeY5oN3ECzEwBaiO1tT1A==
 
-react-icons@^3.10.0:
-  version "3.11.0"
-  resolved "https://registry.yarnpkg.com/react-icons/-/react-icons-3.11.0.tgz#2ca2903dfab8268ca18ebd8cc2e879921ec3b254"
-  integrity sha512-JRgiI/vdF6uyBgyZhVyYJUZAop95Sy4XDe/jmT3R/bKliFWpO/uZBwvSjWEdxwzec7SYbEPNPck0Kff2tUGM2Q==
-  dependencies:
-    camelcase "^5.0.0"
+react-icons@^4.2.0:
+  version "4.2.0"
+  resolved "https://registry.yarnpkg.com/react-icons/-/react-icons-4.2.0.tgz#6dda80c8a8f338ff96a1851424d63083282630d0"
+  integrity sha512-rmzEDFt+AVXRzD7zDE21gcxyBizD/3NqjbX6cmViAgdqfJ2UiLer8927/QhhrXQV7dEj/1EGuOTPp7JnLYVJKQ==
 
 react-input-autosize@^3.0.0:
   version "3.0.0"

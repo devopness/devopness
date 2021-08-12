@@ -10,7 +10,7 @@ import {
   NodeContent,
   ContentBadge,
   Text,
-  ContentIconArrow
+  ContentIconArrow,
 } from './styled'
 
 interface Crumb {
@@ -18,22 +18,27 @@ interface Crumb {
    * Primary color
    * - changes the border color
    */
-  backgroundColorToArrow: string;
+  backgroundColorToArrow: string
   /**
    * Size crumbs
    */
-  total: number;
+  total: number
   /**
    * Index crumb
    */
-  index: number;
+  index: number
   /**
    * current crumb
    */
-  crumbValue: CrumbProps;
+  crumbValue: CrumbProps
 }
 
-const CrumbContent = ({ backgroundColorToArrow, total, index, crumbValue }: Crumb) => {
+const CrumbContent = ({
+  backgroundColorToArrow,
+  total,
+  index,
+  crumbValue,
+}: Crumb) => {
   const [crumb, setCrumb] = useState<DropdownOption | CrumbProps>()
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
 
@@ -41,9 +46,12 @@ const CrumbContent = ({ backgroundColorToArrow, total, index, crumbValue }: Crum
     setIsOpenedDropdown(popupState.isOpen)
   }
 
-  const handleCrumbClicked = useCallback((crumbClicked: DropdownOption) => {
-    setCrumb(crumbClicked)
-  }, [crumb])
+  const handleCrumbClicked = useCallback(
+    (crumbClicked: DropdownOption) => {
+      setCrumb(crumbClicked)
+    },
+    [crumb]
+  )
 
   useEffect(() => {
     setCrumb(crumbValue)
@@ -51,61 +59,54 @@ const CrumbContent = ({ backgroundColorToArrow, total, index, crumbValue }: Crum
 
   return (
     <Container
-      id='container-crumb'
-      className='container-crumb'
+      id="container-crumb"
+      className="container-crumb"
       backgroundColorToArrow={backgroundColorToArrow}
-      last={total === (index + 1)}
+      last={total === index + 1}
       zIndex={total - index}
     >
       <NodeContent
-        id='node-content'
-        className='node-content'
+        id="node-content"
+        className="node-content"
         order={index}
         zIndex={total - index}
         onClick={() => {
           crumbValue.onClick()
         }}
       >
-        {
-          crumb?.badge?.bgColor &&
+        {crumb?.badge?.bgColor && (
           <ContentBadge
-            id='content-badge'
-            className='content-badge'
+            id="content-badge"
+            className="content-badge"
             badgeBgColor={crumb?.badge?.bgColor}
           >
             {crumb.label[0]}
           </ContentBadge>
-        }
-        {
-          crumb?.icon &&
+        )}
+        {crumb?.icon?.bgColor && crumb.icon?.name && (
           <ContentBadge
-            id='content-icon'
-            className='content-icon'
-            badgeBgColor={crumb?.icon?.bgColor}
+            id="content-icon"
+            className="content-icon"
+            badgeBgColor={crumb.icon?.bgColor}
           >
-            {iconLoader(crumb.icon?.name, 14)}
+            {iconLoader(crumb.icon.name, 14)}
           </ContentBadge>
-        }
-        {
-          crumb?.label &&
-          <Text
-            id='content-text'
-            className='content-text'
-          >
-            {crumb?.label}
+        )}
+        {crumb?.label && (
+          <Text id="content-text" className="content-text">
+            {crumb.label}
           </Text>
-        }
+        )}
       </NodeContent>
 
-      {
-        (crumbValue.list.length > 0) &&
+      {crumbValue.list.length > 0 && (
         <ContentIconArrow
-          id='content-icon-arrow'
-          className='content-icon-arrow'
+          id="content-icon-arrow"
+          className="content-icon-arrow"
           zIndex={total - index}
         >
           <Dropdown
-            id='default-dropdown'
+            id="default-dropdown"
             items={crumbValue.list}
             variation={Variation.ClickableContainer}
             buttonProps={{ revertOrientation: true }}
@@ -113,7 +114,9 @@ const CrumbContent = ({ backgroundColorToArrow, total, index, crumbValue }: Crum
             handleOptionClicked={handleCrumbClicked}
             content={
               <span>
-                {isOpenedDropdown ? iconLoader('upArrow', 15) : iconLoader('downArrow', 15)}
+                {isOpenedDropdown
+                  ? iconLoader('upArrow', 15)
+                  : iconLoader('downArrow', 15)}
               </span>
             }
             anchorOrigin={{
@@ -126,7 +129,7 @@ const CrumbContent = ({ backgroundColorToArrow, total, index, crumbValue }: Crum
             }}
           />
         </ContentIconArrow>
-      }
+      )}
     </Container>
   )
 }

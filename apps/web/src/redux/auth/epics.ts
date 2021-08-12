@@ -125,10 +125,7 @@ export const activeUserAccount = (action$: ActionsObservable<Actions>) =>
     ofType(ACTIVE_USER_ACCOUNT),
     mergeMap<CreateActionProps, any>((action) =>
       users.activeUserAccount(
-        action.payload.userId,
-        action.payload.activationHash,
-        action.payload.expires,
-        action.payload.signature,
+        action.payload.userAccountActivate,
         activeUserAccountDone,
         activeUserAccountError
       )

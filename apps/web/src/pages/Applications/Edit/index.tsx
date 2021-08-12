@@ -140,9 +140,7 @@ const EditApplication = ({
     const applicationServers = applicationData.servers
 
     if (Array.isArray(applicationServers) && applicationServers.length > 0) {
-      const listIndexServers = applicationServers.map(
-        (server: SdkModels.Server) => server.id
-      )
+      const listIndexServers = applicationServers.map((server) => server.id)
       setListSelectedServers(listIndexServers)
     }
   }

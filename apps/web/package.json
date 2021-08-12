@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@babel/register": "^7.6.2",
-    "@devopness/sdk-js": "^1.88.0",
+    "@devopness/sdk-js": "^1.89.0",
     "@fortawesome/fontawesome-svg-core": "^1.2.21",
     "@fortawesome/free-brands-svg-icons": "^5.11.2",
     "@fortawesome/free-solid-svg-icons": "^5.10.1",
@@ -59,7 +59,7 @@
     "react-dom": "^16.8.6",
     "react-highlight": "^0.12.0",
     "react-hook-form": "^6.15.4",
-    "react-icons": "^3.10.0",
+    "react-icons": "^4.2.0",
     "react-lazylog": "^4.5.3",
     "react-select": "^4.2.1",
     "react-table": "^7.0.4",

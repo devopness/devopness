@@ -72,7 +72,7 @@ const EnvironmentServerStepUtils = ({
 
   const filterActiveServer = (servers?: SdkModels.ServerRelation[]) => {
     if (servers && Array.isArray(servers)) {
-      return servers.filter((server: SdkModels.Server) => {
+      return servers.filter((server: SdkModels.ServerRelation) => {
         return server.status === SdkModels.ActionStatus.Completed
       })
     }
@@ -146,12 +146,10 @@ const EnvironmentServerStepUtils = ({
   const mountTableData = (environment: SdkModels.Environment): void => {
     if (environment.servers && Array.isArray(environment.servers)) {
       const activeServers = filterActiveServer(environment.servers)
-      const environmentServers = activeServers.map(
-        (server: SdkModels.Server) => ({
-          id: server.id,
-          name: server.hostname,
-        })
-      )
+      const environmentServers = activeServers.map((server) => ({
+        id: server.id,
+        name: server.hostname,
+      }))
 
       setTableData(environmentServers)
     }
