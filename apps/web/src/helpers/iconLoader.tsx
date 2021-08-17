@@ -7,8 +7,6 @@ import {
   AiOutlineDeploymentUnit,
   AiOutlineCheck,
   AiOutlineCloudServer,
-  // BoxIcons
-  BiGitBranch,
   // Font Awesome
   FaServer,
   FaSort,
@@ -54,7 +52,7 @@ import {
   GrLaunch,
   GrStorage,
   // Heroicons
-  HiOutlineServer,
+  FiServer,
 } from 'react-icons/all'
 import { getImageAssetURLFor } from './assets'
 
@@ -130,7 +128,7 @@ export const iconList: IconList[] = [
   },
   { type: 'icon', accessor: 'outlineCheck', component: AiOutlineCheck },
   { type: 'icon', accessor: 'settings', component: MdSettings },
-  { type: 'icon', accessor: 'branch', component: BiGitBranch },
+  { type: 'icon', accessor: 'branch', component: FiGitBranch },
   { type: 'icon', accessor: 'commit', component: GoGitCommit },
   { type: 'icon', accessor: 'user', component: MdPersonOutline },
   { type: 'icon', accessor: 'copy', component: FaCopy },
@@ -148,7 +146,7 @@ export const iconList: IconList[] = [
     accessor: 'gitBranch',
     component: FiGitBranch,
   },
-  { type: 'icon', accessor: 'outlineServer', component: HiOutlineServer },
+  { type: 'icon', accessor: 'outlineServer', component: FiServer },
   { type: 'icon', accessor: 'storage', component: GrStorage },
 
   { type: 'image', accessor: 'github', component: githubSVG },

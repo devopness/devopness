@@ -10,7 +10,6 @@
     "url": "git+https://gitlab.com/devopness/devopness-web-app.git"
   },
   "scripts": {
-    "prestart": "yarn && rm -rf .cache .parcel-cache",
     "start": "tsc --noEmit && parcel src/assets/index.html -p 9000 --dist-dir public --open",
     "build": "rm -rf public && NODE_ENV=production parcel build src/assets/index.html --no-scope-hoist --dist-dir public --no-source-maps",
     "serve": "serve -s ./public -l 9000",
@@ -59,7 +58,7 @@
     "react-dom": "^16.8.6",
     "react-highlight": "^0.12.0",
     "react-hook-form": "^6.15.4",
-    "react-icons": "^4.2.0",
+    "react-icons": "3.10.0",
     "react-lazylog": "^4.5.3",
     "react-select": "^4.2.1",
     "react-table": "^7.0.4",
