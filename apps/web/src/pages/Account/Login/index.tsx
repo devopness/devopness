@@ -60,13 +60,7 @@ const Login = () => {
   const location = useLocation()
   const searchParams = queryString.parse(location.search)
 
-  const {
-    login,
-    setRequestErrors,
-    errorResponse,
-    loading,
-    confirmSubscription,
-  } = useAuth()
+  const { login, setRequestErrors, errorResponse, loading } = useAuth()
 
   const {
     register,
@@ -76,7 +70,7 @@ const Login = () => {
 
   const onSubmit = (data: SdkModels.LoginCredentials) => login(data)
 
-  const alertLogin = useMemo(() => {
+  const feedbackAlert = useMemo(() => {
     const { success, warning, error, message } = displayAlert
     const activeAlert = success || warning || error
     const alertType =
@@ -93,14 +87,6 @@ const Login = () => {
     displayAlert.warning,
     displayAlert.error,
   ])
-
-  const handleSetDisplayAlertSuccess = (message: string) => {
-    setDisplayAlert({
-      ...defaultInitialAlertState,
-      success: true,
-      message: message,
-    })
-  }
 
   const handleSetDisplayAlertWarning = (message: string) => {
     setDisplayAlert({
@@ -131,33 +117,10 @@ const Login = () => {
   }, [errorResponse])
 
   useEffect(() => {
-    if (confirmSubscription.success) {
-      const message = confirmSubscription.success?.message
-      handleSetDisplayAlertSuccess(message)
-    }
-
-    if (confirmSubscription.error) {
-      const message = confirmSubscription.error?.message
-      handleSetDisplayAlertError(message)
-    }
-  }, [confirmSubscription.success, confirmSubscription.error])
-
-  useEffect(() => {
-    if (searchParams.registration_completed) {
-      const message = 'Successfully sign up! You can login now :)'
-      handleSetDisplayAlertSuccess(message)
-    }
-
     if (searchParams.send_password_reset_link) {
       const message = handleGetMessage(searchParams.send_password_reset_link)
       handleSetDisplayAlertWarning(message)
     }
-
-    if (searchParams.password_reseted) {
-      const message = handleGetMessage(searchParams.password_reseted)
-      handleSetDisplayAlertSuccess(message)
-    }
-
     return unmountComponent
   }, [])
 
@@ -172,7 +135,7 @@ const Login = () => {
         <Grid item lg={8} md={8} xs={12} sm={12}>
           <ContainerForm>
             <Container>
-              {alertLogin}
+              {feedbackAlert}
 
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Text title="Sign in to Devopness" />

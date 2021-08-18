@@ -30,9 +30,10 @@ export const RESET_USER_PASSWORD = `${duckNamePrefix}/RESET_USER_PASSWORD`
 export const RESET_USER_PASSWORD_DONE = `${duckNamePrefix}/RESET_USER_PASSWORD_DONE`
 export const RESET_USER_PASSWORD_ERROR = `${duckNamePrefix}/RESET_USER_PASSWORD_ERROR`
 
-export const ACTIVE_USER_ACCOUNT = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT`
-export const ACTIVE_USER_ACCOUNT_DONE = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT_DONE`
-export const ACTIVE_USER_ACCOUNT_ERROR = `${duckNamePrefix}/ACTIVE_USER_ACCOUNT_ERROR`
+export const ACTIVATE_USER_ACCOUNT = `${duckNamePrefix}/ACTIVATE_USER_ACCOUNT`
+export const ACTIVATE_USER_ACCOUNT_DONE = `${duckNamePrefix}/ACTIVATE_USER_ACCOUNT_DONE`
+export const ACTIVATE_USER_ACCOUNT_ERROR = `${duckNamePrefix}/ACTIVATE_USER_ACCOUNT_ERROR`
+export const RESET_ACTIVATE_USER_ACCOUNT_DATA = `${duckNamePrefix}/RESET_ACTIVATE_USER_ACCOUNT_DATA`
 
 // Redux Actions (format: { type, payload })
 export const login = createAction(LOGIN)
@@ -49,21 +50,32 @@ export const resetErrors = createAction(RESET_ERRORS)
 
 export const setSignupDone = createAction(SET_SIGNUP_DONE)
 
-export const validateAuthKey = createAction(VALIDATE_AUTH_KEY)
-
 export const sendPasswordResetLink = createAction(SEND_PASSWORD_RESET_LINK)
-export const sendPasswordResetLinkDone = createAction(SEND_PASSWORD_RESET_LINK_DONE)
-export const sendPasswordResetLinkError = createAction(SEND_PASSWORD_RESET_LINK_ERROR)
+export const sendPasswordResetLinkDone = createAction(
+  SEND_PASSWORD_RESET_LINK_DONE
+)
+export const sendPasswordResetLinkError = createAction(
+  SEND_PASSWORD_RESET_LINK_ERROR
+)
 
-export const resetPasswordResetLinkError = createAction(RESET_SEND_PASSWORD_RESET_LINK_ERROR)
-export const resetPasswordResetLinkSuccess = createAction(RESET_SEND_PASSWORD_RESET_LINK_SUCCESS)
+export const resetPasswordResetLinkError = createAction(
+  RESET_SEND_PASSWORD_RESET_LINK_ERROR
+)
+export const resetPasswordResetLinkSuccess = createAction(
+  RESET_SEND_PASSWORD_RESET_LINK_SUCCESS
+)
 
 export const resetUserPassword = createAction(RESET_USER_PASSWORD)
 export const resetUserPasswordDone = createAction(RESET_USER_PASSWORD_DONE)
 export const resetUserPasswordError = createAction(RESET_USER_PASSWORD_ERROR)
 
-export const activeUserAccount = createAction(ACTIVE_USER_ACCOUNT)
-export const activeUserAccountDone = createAction(ACTIVE_USER_ACCOUNT_DONE)
-export const activeUserAccountError = createAction(ACTIVE_USER_ACCOUNT_ERROR)
+export const activateUserAccount = createAction(ACTIVATE_USER_ACCOUNT)
+export const activateUserAccountDone = createAction(ACTIVATE_USER_ACCOUNT_DONE)
+export const activateUserAccountError = createAction(
+  ACTIVATE_USER_ACCOUNT_ERROR
+)
+export const resetActivateUserAccountData = createAction(
+  RESET_ACTIVATE_USER_ACCOUNT_DATA
+)
 
 export type Actions = CreateActionProps

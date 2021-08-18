@@ -23,11 +23,6 @@ export const GridButtons = styled.div`
   align-items: center;
 `
 
-export const LeftButton = styled.div`
-  grid-column: 1 / 4;
-  grid-row: 1 / 2;
-`
-
 export const RightButton = styled.div`
   grid-column: 6 / 7;
   grid-row: 1 / 2;

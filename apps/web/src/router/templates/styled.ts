@@ -12,7 +12,7 @@ export const GridPrivatePages = styled.div`
   height: 100vh;
 `
 
-export const Nav = styled.div`
+export const Nav = styled.nav`
   grid-area: navigation;
   position: sticky;
   top: 0px;
@@ -21,7 +21,7 @@ export const Nav = styled.div`
   height: 105px;
 `
 
-export const PageContainer = styled.div`
+export const PageContainer = styled.main`
   grid-area: main;
   position: relative;
   max-width: 100%;
@@ -29,7 +29,7 @@ export const PageContainer = styled.div`
   overflow-x: hidden;
 `
 
-export const Footer = styled.div`
+export const Footer = styled.footer`
   grid-area: footer;
   display: flex;
   justify-content: center;

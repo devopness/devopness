@@ -72,7 +72,7 @@ const SignUp = () => {
     setRegisteredEmail(data.email)
   }
 
-  const alertSignUp = useMemo(() => {
+  const feedbackAlert = useMemo(() => {
     const { warning, error, message } = displayAlert
     const alertType = (warning && 'warning') || (error && 'error')
 
@@ -134,7 +134,7 @@ const SignUp = () => {
         <Grid item lg={8} md={8} xs={12} sm={12}>
           <ContainerForm>
             <Container>
-              {alertSignUp}
+              {feedbackAlert}
 
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Text title="Sign up to Devopness" />

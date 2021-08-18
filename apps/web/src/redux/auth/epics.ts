@@ -6,17 +6,13 @@
  */
 import { navigate } from '@reach/router'
 import pick from 'lodash/pick'
-import { map, mergeMap } from 'rxjs/operators'
+import { mergeMap } from 'rxjs/operators'
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 
-import { users } from '../../services/devopness'
+import { users } from 'src/services/devopness'
 
-import { CreateActionProps } from '../../helpers/redux'
-import {
-  cookieHandler,
-  hasRefreshCookie,
-  deleteCookies,
-} from '../../helpers/cookie'
+import { CreateActionProps } from 'src/helpers/redux'
+import { cookieHandler, deleteCookies } from 'src/helpers/cookie'
 
 import {
   Actions,
@@ -28,16 +24,15 @@ import {
   sendPasswordResetLinkError,
   resetUserPasswordDone,
   resetUserPasswordError,
-  activeUserAccountDone,
-  activeUserAccountError,
+  activateUserAccountDone,
+  activateUserAccountError,
   // Types
   LOGIN,
   LOGOUT,
   SIGN_UP,
-  VALIDATE_AUTH_KEY,
   SEND_PASSWORD_RESET_LINK,
   RESET_USER_PASSWORD,
-  ACTIVE_USER_ACCOUNT,
+  ACTIVATE_USER_ACCOUNT,
 } from './constants'
 
 const loginHandler = (response: any) => {
@@ -113,31 +108,23 @@ export const resetUserPassword = (action$: ActionsObservable<Actions>) =>
     )
   )
 
-export const validateAuthKey = (action$: ActionsObservable<Actions>) =>
+export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
-    ofType(VALIDATE_AUTH_KEY),
-    map(hasRefreshCookie),
-    map((isValidKey) => setIsLogged(Boolean(isValidKey)))
-  )
-
-export const activeUserAccount = (action$: ActionsObservable<Actions>) =>
-  action$.pipe(
-    ofType(ACTIVE_USER_ACCOUNT),
-    mergeMap<CreateActionProps, any>((action) =>
-      users.activeUserAccount(
+    ofType(ACTIVATE_USER_ACCOUNT),
+    mergeMap<CreateActionProps, any>((action) => {
+      return users.activeUserAccount(
         action.payload.userAccountActivate,
-        activeUserAccountDone,
-        activeUserAccountError
+        activateUserAccountDone,
+        activateUserAccountError
       )
-    )
+    })
   )
 
 export default combineEpics(
-  validateAuthKey,
   logout,
   login,
   signup,
   sendPasswordResetLink,
   resetUserPassword,
-  activeUserAccount
+  activateUserAccount
 )

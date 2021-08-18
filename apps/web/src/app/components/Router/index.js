@@ -31,11 +31,8 @@ import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderW
 
 // INFO Route pages
 import NotFound from 'src/pages/404'
-import Login from 'src/pages/Account/Login'
-import SignUp from 'src/pages/Account/SignUp'
-import ForgotPassword from 'src/pages/Account/ForgotPassword'
-import ResetPassword from 'src/pages/Account/ResetPassword'
-import ConfirmSubscription from 'src/pages/Account/ConfirmSubscription'
+
+import Account from 'src/pages/Account'
 import Servers from 'src/pages/Servers'
 import Environments from 'src/pages/Environments'
 import Members from 'src/pages/Environments/Members'
@@ -53,19 +50,19 @@ import SSL from 'src/pages/Applications/SSL'
 import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
+
+import Container from 'src/components/Forms/Container'
+import LoadingForm from 'src/components/Forms/Loading'
+import LoadingTable from 'src/components/Table/Loading'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import LoadStarship from 'src/components/LoadStarship'
 
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
-
-import Container from 'src/components/Forms/Container'
-import LoadingForm from 'src/components/Forms/Loading'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 
 // INFO Template
 import PrivatePage from 'src/router/templates/PrivatePage'
 
-import LoadingTable from 'src/components/Table/Loading'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 const RouteWrapperProps = {
@@ -82,7 +79,7 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
     const previousSearch = props.location.state?.previous_search
     const redirectTo = previousPathname + (previousSearch || '')
     const pathName = redirectTo || '/projects'
-    return <Redirect noThrow to={pathName} />
+    return <Redirect noThrow to={pathName} location={{ search: '' }} replace />
   }
 
   return (
@@ -141,15 +138,13 @@ const Router = () => {
   return (
     <Suspense fallback={<LoadStarship fullContainer />}>
       <ReachRouter>
-        <PublicRouteWrapper as={Login} path="signin" />
-        <PublicRouteWrapper as={SignUp} path="signup" />
-
-        <PublicRouteWrapper as={ForgotPassword} path="/forgot-password" />
+        <PublicRouteWrapper as={Account.Login} path="signin" />
+        <PublicRouteWrapper as={Account.SignUp} path="signup" />
         <PublicRouteWrapper
-          as={ConfirmSubscription}
-          path="/profile/confirm-subscription"
+          as={Account.ForgotPassword}
+          path="/forgot-password"
         />
-        <PublicRouteWrapper as={ResetPassword} path="/profile/reset-password" />
+        <PublicRouteWrapper as={Account.AccountVerify} path="/account/verify" />
 
         <PrivateRouteWrapper as={PublicWrapper} path="profile">
           <PublicWrapper path="source-providers">

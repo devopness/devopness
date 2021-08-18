@@ -74,10 +74,13 @@ export default {
     ),
   activeUserAccount: (
     userAccountActivate: SdkModels.UserAccountActivate,
-    ...others: Function[]
+    callbackSuccess: Function,
+    callbackError: Function
   ) =>
     handleApiResponse(
       () => devopnessApi.users.activateUser(userAccountActivate),
-      ...others
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
     ),
 }

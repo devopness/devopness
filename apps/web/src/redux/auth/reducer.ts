@@ -8,22 +8,22 @@ import { hasRefreshCookie } from '../../helpers/cookie'
 import { GenericData } from '../type'
 
 export interface InitialStateAuth {
-  isLogged: boolean;
-  signupDone: boolean;
+  isLogged: boolean
+  signupDone: boolean
   loading: {
     authKey: boolean
-  },
-  errorResponse?: any;
-  passwordResetLink: GenericData<any>;
-  resetPassword: GenericData<any>;
-  confirmSubscription: GenericData<any>;
+  }
+  errorResponse?: any
+  passwordResetLink: GenericData<any>
+  resetPassword: GenericData<any>
+  activeUserAccount: GenericData<any>
 }
 
 export const initialState: InitialStateAuth = {
   isLogged: Boolean(hasRefreshCookie()),
   signupDone: false,
   loading: {
-    authKey: false
+    authKey: false,
   },
   errorResponse: null,
   passwordResetLink: {
@@ -38,20 +38,22 @@ export const initialState: InitialStateAuth = {
     success: null,
     error: null,
   },
-  confirmSubscription: {
+  activeUserAccount: {
     data: null,
     loading: false,
     success: null,
     error: null,
-  }
+  },
 }
 
-export default (state: InitialStateAuth = initialState, action: CreateActionProps) => {
+export default (
+  state: InitialStateAuth = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actions.LOGIN:
     case actions.LOGOUT:
     case actions.SIGN_UP:
-    case actions.VALIDATE_AUTH_KEY:
       return {
         ...state,
         loading: {
@@ -98,8 +100,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         ...state,
         passwordResetLink: {
           ...state.passwordResetLink,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.SEND_PASSWORD_RESET_LINK_DONE:
@@ -108,8 +110,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         passwordResetLink: {
           ...state.passwordResetLink,
           success: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.SEND_PASSWORD_RESET_LINK_ERROR:
@@ -118,8 +120,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         passwordResetLink: {
           ...state.passwordResetLink,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.RESET_SEND_PASSWORD_RESET_LINK_ERROR:
@@ -127,8 +129,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         ...state,
         passwordResetLink: {
           ...state.passwordResetLink,
-          error: initialState.passwordResetLink.error
-        }
+          error: initialState.passwordResetLink.error,
+        },
       }
 
     case actions.RESET_SEND_PASSWORD_RESET_LINK_SUCCESS:
@@ -136,8 +138,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         ...state,
         passwordResetLink: {
           ...state.passwordResetLink,
-          success: initialState.passwordResetLink.success
-        }
+          success: initialState.passwordResetLink.success,
+        },
       }
 
     case actions.RESET_USER_PASSWORD:
@@ -145,8 +147,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         ...state,
         resetPassword: {
           ...state.resetPassword,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.RESET_USER_PASSWORD_DONE:
@@ -155,8 +157,8 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         resetPassword: {
           ...state.resetPassword,
           success: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.RESET_USER_PASSWORD_ERROR:
@@ -165,40 +167,43 @@ export default (state: InitialStateAuth = initialState, action: CreateActionProp
         resetPassword: {
           ...state.resetPassword,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
-    case actions.ACTIVE_USER_ACCOUNT:
+    case actions.ACTIVATE_USER_ACCOUNT:
       return {
         ...state,
-        confirmSubscription: {
-          ...state.confirmSubscription,
+        activeUserAccount: {
+          ...state.activeUserAccount,
           loading: true,
-        }
+        },
       }
 
-    case actions.ACTIVE_USER_ACCOUNT_ERROR:
+    case actions.ACTIVATE_USER_ACCOUNT_DONE:
       return {
         ...state,
-        confirmSubscription: {
-          ...state.confirmSubscription,
+        activeUserAccount: {
+          ...state.activeUserAccount,
+          loading: false,
+          success: 'Access credentials updated.',
+        },
+      }
+
+    case actions.ACTIVATE_USER_ACCOUNT_ERROR:
+      return {
+        ...state,
+        activeUserAccount: {
+          ...state.activeUserAccount,
           loading: false,
           error: action.payload,
-        }
+        },
       }
 
-    case actions.ACTIVE_USER_ACCOUNT_DONE:
+    case actions.RESET_ACTIVATE_USER_ACCOUNT_DATA:
       return {
         ...state,
-        confirmSubscription: {
-          ...state.confirmSubscription,
-          loading: false,
-          success: {
-            message: 'Your activation was sucessful and you may now sign in at any time!',
-            ...action.payload,
-          },
-        }
+        activeUserAccount: state.activeUserAccount,
       }
 
     default:
