@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components'
 
 import { getColor } from 'src/helpers/theme'
 
-interface PropsStyled {
+interface OptionProps {
   optionSelected?: boolean
   isCreateLink?: boolean
 }
@@ -12,21 +12,6 @@ const ellipsisStyle = css`
   max-width: calc(100% - 16px);
   white-space: nowrap;
   overflow: hidden;
-`
-
-const createLinkIcon = css`
-  color: ${getColor('gray50')};
-`
-
-const createLink = css`
-  justify-content: center;
-  border-top: 1px solid ${getColor('stroke')};
-  font-weight: bold;
-`
-
-const defaultValue = css`
-  justify-content: flex-start;
-  padding-left: 15px;
 `
 
 export const Wrapper = styled.div`
@@ -46,46 +31,42 @@ export const NoOption = styled.div`
   color: ${getColor('gray40')};
 `
 
-export const Icon = styled.span<PropsStyled>`
-  font-size: 20px;
-  line-height: 0;
-  margin-left: ${({ optionSelected }: PropsStyled) =>
-    optionSelected ? '0px' : '6px'};
-  margin-right: ${({ optionSelected }: PropsStyled) =>
-    optionSelected ? '6px' : '0px'};
-  ${({ isCreateLink }) => isCreateLink && createLinkIcon};
+export const OptionSelectedWrapper = styled.div`
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  width: 100%;
+  font-size: 13px;
+  min-width: 0;
+  color: ${getColor('gray40')};
+  margin-right: 6px;
+  ${ellipsisStyle}
 `
 
-export const OptionValue = styled.div<PropsStyled>`
+export const OptionWrapper = styled.div<OptionProps>`
   display: flex;
   align-items: center;
-  ${({ isCreateLink }) => (isCreateLink ? createLink : defaultValue)};
+  justify-content: flex-start;
+  ${({ isCreateLink }) =>
+    isCreateLink &&
+    css`
+      justify-content: center;
+      border-top: 1px solid ${getColor('stroke')};
+      font-weight: bold;
+    `};
   height: 100%;
   color: ${getColor('secondary')};
+  padding-left: 15px;
 
-  &:hover {
-    color: ${getColor('white')};
-  }
-
-  &:hover ${Icon} {
-    color: ${getColor('white')};
+  path,
+  circle,
+  polygon {
+    stroke: currentColor;
   }
 `
 
 export const OptionLabel = styled.span`
+  grid-column: 2 / 3;
   padding-left: 6px;
   ${ellipsisStyle}
 `
-
-export const OptionSelected = styled.div`
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  font-size: 13px;
-  min-width: 0;
-  color: ${getColor('gray40')};
-
-  ${ellipsisStyle}
-`
-
-export const OptionSelectedLabel = styled.span``

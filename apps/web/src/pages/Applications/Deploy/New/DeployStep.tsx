@@ -10,7 +10,6 @@ import { getColor } from 'src/helpers/theme'
 import { Text } from 'src/components/Forms'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
-import LoadingTable from 'src/components/Table/Loading'
 import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
 
 import TableWrapper from 'src/common/TableWrapper'
@@ -103,7 +102,7 @@ const DeployStep = () => {
   const handleTableRows = useCallback(
     (servers: SdkModels.Server[]): void => {
       const applicationLinkedServers: number[] = servers.map(
-        (server: SdkModels.Server) => server.id
+        (server) => server.id
       )
       const serversTableData = servers.map((server: SdkModels.Server) => ({
         id: server.id,

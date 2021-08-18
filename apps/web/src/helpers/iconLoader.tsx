@@ -1,9 +1,8 @@
 import React from 'react'
+
 import {
-  // Github Octicons icons
   GoKey,
   GoGitCommit,
-  // Ant Design Icons
   AiOutlineDeploymentUnit,
   AiOutlineCheck,
   AiOutlineCloudServer,
@@ -19,7 +18,6 @@ import {
   FaUserCheck,
   FaUserClock,
   FaUserTimes,
-  // Material Design icons
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
   MdKeyboardArrowLeft,
@@ -175,7 +173,7 @@ export const iconList: IconList[] = [
 ]
 
 const iconLoader = (
-  accessorName: string,
+  accessorName: string = '',
   size: number = 13,
   color: string = '',
   opacity: number = 1

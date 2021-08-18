@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import {
   components,
   OptionsType,
@@ -8,12 +8,27 @@ import {
 import iconLoader from 'src/helpers/iconLoader'
 
 import { OptionProps } from '../index'
-import { OptionValue, Icon, OptionLabel } from './styled'
+import { OptionWrapper, OptionLabel } from './styled'
 
-const defaultIconSize = 18
+interface OptionConfigurationProps {
+  iconName: string
+  option: string
+  iconSize?: number
+}
 
-const getIcon = (iconName: string, iconSize: number = defaultIconSize) => {
-  return iconLoader(iconName, iconSize)
+interface OptionBodyProps {
+  optionConfiguration: OptionConfigurationProps
+}
+
+export const OptionBody = ({ optionConfiguration }: OptionBodyProps) => {
+  const { iconName, iconSize, option } = optionConfiguration
+
+  return (
+    <>
+      {iconName && iconLoader(iconName, iconSize || 13, '', 0.5)}
+      <OptionLabel>{option}</OptionLabel>
+    </>
+  )
 }
 
 const Option = ({
@@ -23,17 +38,20 @@ const Option = ({
   OptionsType<OptionProps>,
   boolean,
   GroupTypeBase<OptionsType<OptionProps>>
->) => (
-  <components.Option {...args} data={data}>
-    <OptionValue isCreateLink={data.isCreateLink}>
-      {data.icon && (
-        <Icon isCreateLink={data.isCreateLink}>
-          {getIcon(data.icon, data.iconSize)}
-        </Icon>
-      )}
-      <OptionLabel>{data.label}</OptionLabel>
-    </OptionValue>
-  </components.Option>
-)
+>) => {
+  const optionConfiguration = {
+    iconName: data.icon,
+    iconSize: data.iconSize || 18,
+    option: data.label,
+  }
 
-export default React.memo(Option)
+  return (
+    <components.Option {...args} data={data}>
+      <OptionWrapper isCreateLink={data.isCreateLink}>
+        <OptionBody optionConfiguration={optionConfiguration} />
+      </OptionWrapper>
+    </components.Option>
+  )
+}
+
+export default memo(Option)

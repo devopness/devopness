@@ -1,5 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { OriginStepProps, ProvidersAcronym } from './New.types'
 
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import {
@@ -15,84 +18,97 @@ import addServerImage from 'src/assets/images/add-server-image.png'
 
 import { Img } from './styled'
 
-export enum DefaultSelectOptions {
-  EXISTING_SERVER = 'self-hosted',
-  ADD_CLOUD_PROVIDER = 'add-cloud-provider',
-}
-
-const connectExistingServerOption: OptionProps = {
-  icon: 'server',
-  iconSize: 14,
-  label: 'Connect a existing server',
-  value: DefaultSelectOptions.EXISTING_SERVER,
-  isCreateLink: true,
-}
-
 const connectCloudProvider: OptionProps = {
   icon: 'cloudServer',
-  label: 'Connect a new cloud provider',
-  value: DefaultSelectOptions.ADD_CLOUD_PROVIDER,
+  label: 'Add cloud provider',
+  value: 'add-cloud-provider',
+  iconSize: 14,
   isCreateLink: true,
 }
 
-interface OriginStepProps {
-  onCredentialIdChange: (credentialId: string) => void
+const cloudProviderOptions: OptionProps[] = [
+  {
+    label: 'Amazon Web Series',
+    icon: ProvidersAcronym.AWS,
+    value: ProvidersAcronym.AWS,
+  },
+  {
+    label: 'DigitalOcean',
+    icon: ProvidersAcronym.DIGITAL_OCEAN,
+    value: ProvidersAcronym.DIGITAL_OCEAN,
+  },
+  {
+    label: 'Custom (Connect an existing server)',
+    icon: 'server',
+    value: ProvidersAcronym.SELF_HOSTED,
+    iconSize: 14,
+  },
+]
+
+const getCredentialsActive = (credentials: SdkModels.Credential[]) => {
+  const actives = credentials.filter((credential) => credential.active)
+  return actives
 }
 
-const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
-  const { formState, control, watch } = useFormContext()
+const OriginStep = ({ onChangeProvider }: OriginStepProps) => {
+  const [credentialOptions, setCredentialOptions] = useState<OptionProps[]>([])
+
+  const { formState, control, watch, setValue } = useFormContext()
+
   const { navigate } = useLocation()
 
   const { credentials, fetchCredentials } = useCloudProviders()
 
-  const [cloudProviderOptions, setCloudProviderOptions] = useState<
-    OptionProps[]
-  >([connectCloudProvider])
-
+  const watchProvisionSettings = watch('provision_settings')
   const watchCredentialId = watch('credential_id')
 
-  const handleCloudProviderOptions = useCallback(() => {
-    if (credentials.data === null) {
-      return
+  const credentialsActive = useMemo(() => {
+    if (Array.isArray(credentials.data)) {
+      return getCredentialsActive(credentials.data)
     }
 
-    const options: OptionProps[] = credentials.data
-      .filter((credential) => credential.active)
+    return []
+  }, [credentials.data])
+
+  const getCredentialsOptions = (providerAcronym: 'aws' | 'digitalocean') => {
+    const options: OptionProps[] = credentialsActive
+      .filter(({ provider }) => provider?.acronym === providerAcronym)
       .map((credential) => ({
-        icon: `${credential.provider?.acronym}`,
-        value: String(credential.id),
+        value: credential.id,
         label: credential.name,
       }))
 
-    options.push(connectExistingServerOption)
-    options.push(connectCloudProvider)
+    return options
+  }
 
-    setCloudProviderOptions(options)
-  }, [credentials.data])
-
-  const handleCredentialIdSelected = useCallback(() => {
-    if (!watchCredentialId || !watchCredentialId.value) {
-      return
-    }
-
-    onCredentialIdChange(watchCredentialId.value)
-
-    if (watchCredentialId.value === DefaultSelectOptions.ADD_CLOUD_PROVIDER) {
+  useEffect(() => {
+    const provisionSettings = watchCredentialId?.value
+    if (provisionSettings === 'add-cloud-provider') {
       navigate('/profile/cloud-providers/add')
     }
   }, [watchCredentialId])
 
   useEffect(() => {
+    const provisionSettings = watchProvisionSettings?.value as ProvidersAcronym
+
+    if (provisionSettings) {
+      onChangeProvider(provisionSettings)
+
+      if (provisionSettings !== ProvidersAcronym.SELF_HOSTED) {
+        const credentialsOptions = getCredentialsOptions(provisionSettings)
+
+        setValue('credential_id', null)
+        setCredentialOptions([...credentialsOptions, connectCloudProvider])
+      }
+      if (provisionSettings === ProvidersAcronym.SELF_HOSTED) {
+        setCredentialOptions([])
+      }
+    }
+  }, [watchProvisionSettings])
+
+  useEffect(() => {
     fetchCredentials()
   }, [])
-
-  useEffect(() => {
-    handleCloudProviderOptions()
-  }, [credentials.data, handleCloudProviderOptions])
-
-  useEffect(() => {
-    handleCredentialIdSelected()
-  }, [watchCredentialId, handleCredentialIdSelected])
 
   return (
     <>
@@ -106,23 +122,46 @@ const OriginStep = ({ onCredentialIdChange }: OriginStepProps) => {
       <Illustration>
         <Img src={addServerImage} />
       </Illustration>
-      <Label value="Provision type" />
+
+      <Label value="Cloud provider" />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
             inputref={ref}
             options={cloudProviderOptions}
-            error={formState.errors?.credential_id}
+            error={formState.errors?.provision_settings}
             {...controllerProps}
           />
         )}
-        key="credential_id"
-        name="credential_id"
+        key="provision_settings"
+        name="provision_settings"
         placeholder="Select..."
         rules={{ required: true }}
         defaultValue={null}
       />
+
+      {credentialOptions.length > 0 && (
+        <>
+          <Label value="Credential" />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={credentialOptions}
+                error={formState.errors?.credential_id}
+                {...controllerProps}
+              />
+            )}
+            key="credential_id"
+            name="credential_id"
+            placeholder="Select..."
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+        </>
+      )}
     </>
   )
 }

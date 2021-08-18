@@ -1,9 +1,9 @@
 import React from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 
-import { Text, Label } from 'src/components/Forms'
-import { StepDetails } from '../SpecificationsStep'
+import { Text } from 'src/components/Forms'
 import ProviderForm from './ProviderForm'
+
+import { StepDetails } from '../New.types'
 
 export const digitalOceanStepDetails: StepDetails = {
   label: 'Cloud - DigitalOcean',
@@ -17,24 +17,17 @@ export const digitalOceanStepDetails: StepDetails = {
   ],
 }
 
-interface DigitalOceanFormProps {
-  providerSettings?: SdkModels.Provider
-}
+const DigitalOceanForm = () => (
+  <>
+    <Text
+      title="Provisioning and setup a server"
+      subTitle={`
+        The credential is gonna be used to provision a server and, after that, make the setup to permit Devopness help you in your daily basis work.
+      `}
+    />
 
-const DigitalOceanForm = ({ providerSettings }: DigitalOceanFormProps) => {
-  return (
-    <>
-      <Text
-        title='Provisioning and setup a server'
-        subTitle={`
-          The credential is gonna be used to provision a server and, after that, make the setup to permit Devopness help you in your daily basis work.
-        `}
-      />
-      <Label value='Cloud - Digital Ocean' />
-
-      <ProviderForm providerSettings={providerSettings} />
-    </>
-  )
-}
+    <ProviderForm providerName="digitalocean" />
+  </>
+)
 
 export default DigitalOceanForm

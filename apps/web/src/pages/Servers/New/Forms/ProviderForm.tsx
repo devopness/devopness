@@ -6,6 +6,7 @@ import { servers } from 'src/services/devopness'
 
 import { useEnvironments } from 'src/redux/environments'
 import { useProjects } from 'src/app/redux/projects'
+import { useStaticData } from 'src/app/redux/static-data'
 
 import { getRandomCharacters } from 'src/helpers/random'
 import { convertBytesToGB } from 'src/helpers/format'
@@ -14,55 +15,73 @@ import { Label, Input, Select } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
 interface DigitalOceanFormProps {
-  providerSettings?: SdkModels.Provider
+  providerName: string
 }
 
 export const ProviderHandler = (provider?: SdkModels.Provider) => {
-  const findCloudService = (code: string) => {
-    return provider?.cloud_services.find(
-      (cloudService) => cloudService.code === code
-    )
+  const findCloudService = (cloudServiceCode: string) => {
+    const cloudServices = provider?.cloud_services
+
+    if (cloudServices) {
+      return cloudServices.find(({ code }) => code === cloudServiceCode)
+    }
   }
 
   const findRegionByCloudServiceCode = (
     cloudServiceCode: string,
-    value: string
+    cloudServiceRegion: string
   ) => {
     const cloudService = findCloudService(cloudServiceCode)
+    const cloudServiceRegions = cloudService?.regions
 
-    return cloudService?.regions.find((region) => region.value === value)
+    if (cloudServiceRegions) {
+      return cloudServiceRegions.find((region) => {
+        return region.value === cloudServiceRegion
+      })
+    }
   }
 
   return { findCloudService, findRegionByCloudServiceCode }
 }
 
-const handleFormatInstanceOption = (
-  availableInstance: SdkModels.CloudInstance
-): OptionProps => {
-  const { name, family, vcpus, memory, default_disk_size } = availableInstance
-  const vcpusStr = `vCPUs: ${vcpus}`
-  const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
-  const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
-
-  return {
-    value: name,
-    option: `${name} (${family})`,
-    optionDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
-    iconOption: 'server',
-    iconOptionDescription: 'storage',
-  }
-}
-
-const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
+const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
+  const { fetchServerOptions, staticData } = useStaticData()
 
   const { formState, register, control, setValue, watch } = useFormContext()
 
   const watchCloudService = watch('cloud_service')
   const watchRegion = watch('region')
 
+  const providerSettings = useMemo(() => {
+    const { providers } = staticData.servers
+
+    if (Array.isArray(providers)) {
+      return providers.find((provider) => provider.value === providerName)
+    }
+  }, [staticData.servers.providers])
+
   const providerHandler = ProviderHandler(providerSettings)
+
+  const handleSetValue = (fieldName: string, value: string | number) => {
+    setValue(fieldName, value, { shouldValidate: true })
+  }
+
+  const handleServerNameGenerator = () => {
+    if (openedProject.data?.name && openedEnvironment.data?.name) {
+      const randomCaracters = getRandomCharacters('charactersAndnumbers')
+      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCaracters}`
+      handleSetValue('servername', newServerName)
+    }
+  }
+
+  const handleChangeHostName = (serverName: string) => {
+    const convertToHostname = servers.convertToHostname(serverName)
+    handleSetValue('hostname', convertToHostname)
+  }
+
+  const watchServername = watch('servername', '')
 
   const cloudServiceOptions = useMemo(() => {
     if (providerSettings) {
@@ -77,7 +96,7 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
   const regionOptions = useMemo(() => {
     setValue('region', '')
 
-    if (watchCloudService && Object.keys(watchCloudService).includes('value')) {
+    if (watchCloudService?.value) {
       const cloudService = providerHandler.findCloudService(
         watchCloudService.value
       )
@@ -102,35 +121,36 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       )
 
       if (region) {
-        return region.available_instances.map(handleFormatInstanceOption)
+        return region.available_instances.map(
+          (availableInstance: SdkModels.CloudInstance): OptionProps => {
+            const {
+              name,
+              family,
+              vcpus,
+              memory,
+              default_disk_size,
+            } = availableInstance
+            const vcpusStr = `vCPUs: ${vcpus}`
+            const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
+            const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
+
+            return {
+              value: name,
+              option: `${name} (${family})`,
+              optionDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
+              iconOption: 'server',
+              iconOptionDescription: 'storage',
+            }
+          }
+        )
       }
     }
     return []
   }, [watchCloudService, watchRegion])
 
-  const handleSetValue = (fieldName: string, value: string | number) => {
-    setValue(fieldName, value, { shouldValidate: true })
-  }
-
-  const handleServerNameGenerator = () => {
-    if (openedProject.data?.name && openedEnvironment.data?.name) {
-      const randomCaracters = getRandomCharacters('charactersAndnumbers')
-      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCaracters}`
-      handleSetValue('servername', newServerName)
-    }
-  }
-
-  const handleChangeHostName = (serverName: string = '') => {
-    const convertToHostname = servers.convertToHostname(serverName)
-    handleSetValue('hostname', convertToHostname)
-  }
-
-  const watchServername = watch(['servername'])
-
   useEffect(() => {
-    const serverName = watchServername.servername
-    if (serverName !== null) {
-      handleChangeHostName(serverName)
+    if (watchServername !== null) {
+      handleChangeHostName(watchServername)
     }
   }, [watchServername])
 
@@ -149,6 +169,10 @@ const ProviderForm = ({ providerSettings }: DigitalOceanFormProps) => {
       })
     }
   }, [providerSettings])
+
+  useEffect(() => {
+    fetchServerOptions()
+  }, [])
 
   return (
     <>

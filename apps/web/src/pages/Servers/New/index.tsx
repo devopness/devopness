@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
-import { useStaticData } from 'src/app/redux/static-data'
 import { useServers } from 'src/redux/servers'
 import { useEnvironments } from 'src/redux/environments'
 import { useCloudProviders } from 'src/redux/cloud-providers'
@@ -14,34 +13,12 @@ import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 
 import OriginStep from './OriginStep'
-import SpecificationsStep, {
-  ProvidersAcronym,
-  StepDetails,
-} from './SpecificationsStep'
+import SpecificationsStep from './SpecificationsStep'
+import { awsStepDetails } from './Forms/AWSForm'
+import { digitalOceanStepDetails } from './Forms/DigitalOceanForm'
+import { selfHostedStepDetails } from './Forms/SelfHostedForm'
 
-interface AddServerProps {
-  credential_id: SelectOption<string | number>
-  environment: SelectOption<number>
-  hostname: string
-  ip_address: string
-  ssh_port: number
-  validate_web_public_access: SelectOption<boolean>
-  cloud_service: SelectOption<string>
-  instance: SelectOption<string>
-  region: SelectOption<string>
-  self_hosted: boolean
-  storage_size: number
-}
-
-interface ServerProps {
-  projectId: string
-  environmentId: string
-}
-
-interface SelectOption<T> {
-  label: string
-  value: T
-}
+import { StepDetails, ProvidersAcronym, AddServerProps } from './New.types'
 
 const makeServerCreateDataForSelfHosted = (
   formData: AddServerProps,
@@ -114,15 +91,11 @@ const makeServerCreateDataForAWS = (
   },
 })
 
-const AddServer = ({ projectId, environmentId }: ServerProps) => {
-  const [selectedCredentialId, setSelectedCredentialId] = useState('')
-  const [
-    specificationsStepDetails,
-    setSpecificationsStepDetails,
-  ] = useState<StepDetails>({
-    label: 'Specifications',
-    validateFields: [],
-  })
+const AddServer = () => {
+  const [provider, setProvider] = useState<ProvidersAcronym>(
+    ProvidersAcronym.SELF_HOSTED
+  )
+
   const { navigate } = useLocation()
 
   const { credentials } = useCloudProviders()
@@ -133,7 +106,6 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
     resetOpenedServerError,
     resetOpenedServerData,
   } = useServers()
-  const { fetchServerOptions, staticData } = useStaticData()
 
   const useFormMethods = useForm<AddServerProps>({ mode: 'onBlur' })
   const fieldList = Object.keys(useFormMethods.getValues())
@@ -145,20 +117,14 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
     resetOpenedServerError
   )
 
-  const handleCredentialIdChange = (credentialId: string) => {
-    setSelectedCredentialId(credentialId)
+  const handleChangeProvider = (provider: ProvidersAcronym) => {
+    setProvider(provider)
   }
 
-  const handleStepDetailsChange = (stepDetails: StepDetails) => {
-    setSpecificationsStepDetails(stepDetails)
-  }
-
-  const getSelectedProviderAcronym = (
-    credentialId: string
-  ): ProvidersAcronym | undefined => {
+  const getSelectedProviderAcronym = (credentialId: number) => {
     if (Array.isArray(credentials.data)) {
       const selectedCredential = credentials.data.find(
-        (credential) => String(credential.id) === credentialId
+        (credential) => credential.id === credentialId
       )
 
       if (selectedCredential && selectedCredential.provider) {
@@ -171,12 +137,12 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
     formData: AddServerProps,
     environmentId: number
   ): SdkModels.ServerCreate | undefined => {
-    if (formData.credential_id.value === ProvidersAcronym.SELF_HOSTED) {
+    if (provider === ProvidersAcronym.SELF_HOSTED) {
       return makeServerCreateDataForSelfHosted(formData, environmentId)
     }
 
     const selectedProvider = getSelectedProviderAcronym(
-      String(formData.credential_id.value)
+      formData.credential_id.value
     )
 
     if (selectedProvider === ProvidersAcronym.DIGITAL_OCEAN) {
@@ -191,7 +157,6 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
   const onSubmit = (formData: AddServerProps): void => {
     if (openedEnvironment.data !== null) {
       const environmentId = openedEnvironment.data.id
-
       const serverCreateData = makeServerCreateData(formData, environmentId)
 
       if (serverCreateData) {
@@ -201,49 +166,53 @@ const AddServer = ({ projectId, environmentId }: ServerProps) => {
   }
 
   const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/servers/`)
+    navigate('../')
   }
 
-  useEffect(() => {
-    fetchServerOptions()
-  }, [])
+  const specificationsStepDetails: StepDetails = useMemo(() => {
+    if (provider === ProvidersAcronym.SELF_HOSTED) {
+      return selfHostedStepDetails
+    } else if (provider === ProvidersAcronym.AWS) {
+      return awsStepDetails
+    } else if (provider === ProvidersAcronym.DIGITAL_OCEAN) {
+      return digitalOceanStepDetails
+    }
+
+    return {
+      label: 'Specifications',
+      validateFields: [],
+    }
+  }, [provider])
 
   useEffect(() => {
     if (openedServer.success) {
       resetOpenedServerData()
 
-      if (
-        selectedCredentialId === ProvidersAcronym.SELF_HOSTED &&
-        openedServer.data
-      ) {
-        navigate(
-          `/projects/${projectId}/environments/${environmentId}/servers/${openedServer.data.id}/`
-        )
-      } else if (openedServer.actionId) {
+      if (openedServer.actionId) {
         navigate(`/actions/${openedServer.actionId}/`)
       }
     }
-  }, [openedServer.success, openedServer.actionId, openedServer.data])
+  }, [openedServer.success, openedServer.actionId])
+
+  useEffect(() => {
+    const existingServer = provider === ProvidersAcronym.SELF_HOSTED
+
+    if (existingServer && openedServer.data) {
+      navigate(`../${openedServer.data.id}/`)
+    }
+  }, [provider, openedServer.data])
 
   const steppers: StepperDataProps<AddServerProps>[] = [
     {
       label: 'Origin',
       component: (
-        <OriginStep
-          key="origin_step"
-          onCredentialIdChange={handleCredentialIdChange}
-        />
+        <OriginStep key="origin_step" onChangeProvider={handleChangeProvider} />
       ),
-      validateFields: ['credential_id'],
+      validateFields: ['provision_settings', 'credential_id'],
     },
     {
       label: specificationsStepDetails.label,
-      component: (
-        <SpecificationsStep
-          providers={staticData.servers.providers || []}
-          onStepDetailsChange={handleStepDetailsChange}
-        />
-      ),
+      component: <SpecificationsStep provider={provider} />,
       validateFields: specificationsStepDetails.validateFields,
     },
   ]

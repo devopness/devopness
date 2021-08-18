@@ -23,7 +23,9 @@ const ConfirmSubscription: React.FC = (): JSX.Element => {
   // const location = useLocation()
 
   useEffect(function activateUseAccount() {
-    // TODO: Does not work on SDK version 1.89
+    /**
+     * TODO: Does not work on SDK version 1.89
+     */
     // const urlParams = new URLSearchParams(location.search)
     // const token = urlParams.get('token')
     // const expires = urlParams.get('expires')

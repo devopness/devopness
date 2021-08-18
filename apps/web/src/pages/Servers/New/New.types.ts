@@ -1,0 +1,40 @@
+import { SdkModels } from '@devopness/sdk-js'
+
+export enum ProvidersAcronym {
+  SELF_HOSTED = 'self-hosted',
+  AWS = 'aws',
+  DIGITAL_OCEAN = 'digitalocean',
+}
+
+export interface StepDetails {
+  label: string
+  validateFields: string[]
+}
+
+export interface SpecificationsStepProps {
+  provider: ProvidersAcronym
+}
+
+export interface OriginStepProps {
+  onChangeProvider: (credentialId: ProvidersAcronym) => void
+}
+
+export interface AddServerProps {
+  credential_id: SelectOption<number>
+  provision_settings: SelectOption<string>
+  environment: SelectOption<number>
+  hostname: string
+  ip_address: string
+  ssh_port: number
+  validate_web_public_access: SelectOption<boolean>
+  cloud_service: SelectOption<string>
+  instance: SelectOption<string>
+  region: SelectOption<string>
+  self_hosted: boolean
+  storage_size: number
+}
+
+export interface SelectOption<T> {
+  label: string
+  value: T
+}
