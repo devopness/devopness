@@ -1,57 +1,70 @@
 import React from 'react'
 
-import {
-  GoKey,
-  GoGitCommit,
-  AiOutlineDeploymentUnit,
-  AiOutlineCheck,
-  AiOutlineCloudServer,
-  // Font Awesome
-  FaServer,
-  FaSort,
-  FaCog,
-  FaLockOpen,
-  FaLock,
-  FaCubes,
-  FaCopy,
-  FaRegCopy,
-  FaUserCheck,
-  FaUserClock,
-  FaUserTimes,
-  MdKeyboardArrowDown,
-  MdKeyboardArrowUp,
-  MdKeyboardArrowLeft,
-  MdKeyboardArrowRight,
-  MdCheckCircle,
-  MdError,
-  MdWarning,
-  MdAlarmOn,
-  MdDelete,
-  MdEdit,
-  MdSecurity,
-  MdDevices,
-  MdSettings,
-  MdSnooze,
-  MdTimerOff,
-  MdPersonOutline,
-  MdLens,
-  MdAdd,
-  // Remix Icon
-  RiEye2Line,
-  // Bootstrap Icons
-  BsFillGearFill,
-  // Feather
-  FiLogOut,
-  FiGitBranch,
-  // Devicons
-  DiCodeBadge,
-  // Grommet-Icons
-  GrConnect,
-  GrLaunch,
-  GrStorage,
-  // Heroicons
-  FiServer,
-} from 'react-icons/all'
+// Github Octicons icons
+import { GoKey } from '@react-icons/all-files/go/GoKey'
+import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
+
+// Ant Design Icons
+import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDeploymentUnit'
+import { AiOutlineCloudServer } from '@react-icons/all-files/ai/AiOutlineCloudServer'
+import { AiOutlineCheck } from '@react-icons/all-files/ai/AiOutlineCheck'
+
+// BoxIcons
+import { BiGitBranch } from '@react-icons/all-files/bi/BiGitBranch'
+
+// Font Awesome
+import { FaServer } from '@react-icons/all-files/fa/FaServer'
+import { FaSort } from '@react-icons/all-files/fa/FaSort'
+import { FaCog } from '@react-icons/all-files/fa/FaCog'
+import { FaLockOpen } from '@react-icons/all-files/fa/FaLockOpen'
+import { FaLock } from '@react-icons/all-files/fa/FaLock'
+import { FaCubes } from '@react-icons/all-files/fa/FaCubes'
+import { FaCopy } from '@react-icons/all-files/fa/FaCopy'
+import { FaRegCopy } from '@react-icons/all-files/fa/FaRegCopy'
+import { FaUserCheck } from '@react-icons/all-files/fa/FaUserCheck'
+import { FaUserClock } from '@react-icons/all-files/fa/FaUserClock'
+import { FaUserTimes } from '@react-icons/all-files/fa/FaUserTimes'
+
+// Material Design icons
+import { MdKeyboardArrowDown } from '@react-icons/all-files/md/MdKeyboardArrowDown'
+import { MdKeyboardArrowUp } from '@react-icons/all-files/md/MdKeyboardArrowUp'
+import { MdKeyboardArrowLeft } from '@react-icons/all-files/md/MdKeyboardArrowLeft'
+import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowRight'
+import { MdCheckCircle } from '@react-icons/all-files/md/MdCheckCircle'
+import { MdError } from '@react-icons/all-files/md/MdError'
+import { MdWarning } from '@react-icons/all-files/md/MdWarning'
+import { MdAlarmOn } from '@react-icons/all-files/md/MdAlarmOn'
+import { MdDelete } from '@react-icons/all-files/md/MdDelete'
+import { MdEdit } from '@react-icons/all-files/md/MdEdit'
+import { MdSecurity } from '@react-icons/all-files/md/MdSecurity'
+import { MdDevices } from '@react-icons/all-files/md/MdDevices'
+import { MdSettings } from '@react-icons/all-files/md/MdSettings'
+import { MdSnooze } from '@react-icons/all-files/md/MdSnooze'
+import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
+import { MdPersonOutline } from '@react-icons/all-files/md/MdPersonOutline'
+import { MdLens } from '@react-icons/all-files/md/MdLens'
+import { MdAdd } from '@react-icons/all-files/md/MdAdd'
+
+// Remix Icon
+import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
+
+// Bootstrap Icons
+import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
+
+// Feather
+import { FiLogOut } from '@react-icons/all-files/fi/FiLogOut'
+import { FiGitBranch } from '@react-icons/all-files/fi/FiGitBranch'
+
+// Devicons
+import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
+
+// Devicons
+import { FiServer } from '@react-icons/all-files/fi/FiServer'
+
+// Grommet-Icons
+import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
+import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
+import { GrStorage } from '@react-icons/all-files/gr/GrStorage'
 import { getImageAssetURLFor } from './assets'
 
 const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')

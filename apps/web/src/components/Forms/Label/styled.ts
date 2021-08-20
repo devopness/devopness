@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { BsQuestionCircleFill } from 'react-icons/bs'
+import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircleFill'
 
 import { getColor, getFont } from '../../../helpers/theme'
 

@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 import ErrorMessageComponent from 'app/components/core/ErrorMessage'
 
-import { BsQuestionCircleFill } from 'react-icons/bs'
+import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircleFill'
 
 import {
   getColor,
