@@ -93,6 +93,11 @@ const AccessCredentials = () => {
   const fieldList: string[] = Object.keys(getValues())
   useFormError(activeUserAccount.error, setError, fieldList)
 
+  const handleDisableForm = (disable = false) => {
+    setIsLoading(disable)
+    setIsDisableForm(disable)
+  }
+
   const onSubmit = (formData: FormProps) => {
     const { email, token } = searchParams
 
@@ -108,8 +113,7 @@ const AccessCredentials = () => {
       email: userAccountActivate.email,
       password: userAccountActivate.password,
     })
-    setIsLoading(true)
-    setIsDisableForm(true)
+    handleDisableForm(true)
   }
 
   const handleDynamicLogin = (credentials: SdkModels.LoginCredentials) => {
@@ -121,7 +125,7 @@ const AccessCredentials = () => {
 
     if (name && email && token) {
       setValue('name', name)
-      setIsDisableForm(false)
+      handleDisableForm(false)
     }
   }
 
@@ -143,7 +147,7 @@ const AccessCredentials = () => {
         error: true,
         message: activeUserAccount?.error?.message || 'An error occurred!',
       })
-      setIsLoading(false)
+      handleDisableForm(false)
       resetActivateUserAccountData()
     }
   }, [activeUserAccount?.error])
@@ -168,15 +172,14 @@ const AccessCredentials = () => {
         message: message,
       })
       setRequestErrors(null)
-      setIsLoading(false)
+      handleDisableForm(false)
     }
   }, [errorResponse])
 
   useEffect(() => {
     if (isLogged && !loading) {
       notifySuccess(activeUserAccount.success)
-      setIsLoading(false)
-      setIsDisableForm(false)
+      handleDisableForm(false)
     }
   }, [isLogged, loading])
 
