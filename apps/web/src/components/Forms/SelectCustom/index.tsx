@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react'
-import { createFilter } from 'react-select'
+import { createFilter, NamedProps } from 'react-select'
 
 import ErrorMessageComponent from 'src/app/components/core/ErrorMessage'
 
@@ -15,17 +15,14 @@ import {
 import { Container, ReactSelect } from './styled'
 
 export interface OptionProps {
+  label: string
+  iconNameLabel?: string
+  labelDescription: string
+  iconNameLabelDescription?: string
   value: any
-  option: string
-  optionDescription: string
-  iconOption?: string
-  iconOptionDescription?: string
 }
 
-interface SelectProps {
-  options: OptionProps[]
-  className?: string
-  placeholder?: string
+interface SelectProps extends NamedProps {
   name: string
   isLoading?: boolean
   error?: Record<string, any>
@@ -33,12 +30,12 @@ interface SelectProps {
     fontStyleValue?: string
     fontStylePlaceholder?: string
   }
-  disabled?: boolean
-  readOnly?: boolean
   inputref?: React.RefObject<HTMLSelectElement>
-  defaultValue?: string
+  readOnly?: boolean
+  disabled?: boolean
   hideFirstIcon?: boolean
   hideSecondIcon?: boolean
+  options: OptionProps[]
 }
 
 const reactSelectCustomComponents = {
@@ -52,10 +49,8 @@ const reactSelectCustomComponents = {
 }
 
 const SelectCustom = ({
-  publicStyle,
   className,
-  options,
-  placeholder,
+  publicStyle,
   error,
   inputref,
   readOnly,
@@ -116,35 +111,31 @@ const SelectCustom = ({
     []
   )
 
-  const getOptionLabel = useCallback((option: any) => {
-    return `${option.branch} ${option.commit}`
-  }, [])
-
   const customFilter = createFilter({
     ignoreCase: true,
     ignoreAccents: true,
     trim: true,
+    stringify: (option) => {
+      return `${option.data.label} ${option.data.labelDescription}`
+    },
     matchFrom: 'any',
   })
 
   return (
     <Container>
       <ReactSelect
+        inputRef={inputref}
         classNamePrefix="devopness"
         className={`translate ${className || ''}`}
         styles={customStyles}
         theme={customTheme}
         components={reactSelectCustomComponents}
         filterOption={customFilter}
-        options={options}
-        placeholder={placeholder}
         hasError={Boolean(error)}
         blurInputOnSelect
-        inputRef={inputref}
         isSearchable={!readOnly}
         menuIsOpen={readOnly ? false : undefined}
         isDisabled={disabled}
-        getOptionLabel={getOptionLabel}
         hideFirstIcon={Boolean(hideFirstIcon)}
         {...restProps}
       />

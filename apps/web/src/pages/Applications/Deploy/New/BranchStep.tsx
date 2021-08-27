@@ -12,23 +12,21 @@ import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
 import { Img } from './styled'
 
-const handleFormatSelectData = (
-  branch: SdkModels.RepositoryBranch
-): OptionProps => {
-  const option = {
-    iconOption: 'branch',
-    option: '-',
-    iconOptionDescription: 'commit',
-    optionDescription: '-',
+const handleFormatSelectData = (branch: SdkModels.RepositoryBranch) => {
+  const option: OptionProps = {
+    label: '',
+    iconNameLabel: 'branch',
+    labelDescription: '-',
+    iconNameLabelDescription: 'commit',
     value: branch,
   }
 
   if (branch.name) {
-    option.option = branch.name
+    option.label = branch.name
   }
 
   if (branch.commit && branch.commit.hash && branch.commit.message) {
-    option.optionDescription = `(${branch.commit.hash.slice(0, 8)}) ${
+    option.labelDescription = `(${branch.commit.hash.slice(0, 8)}) ${
       branch.commit.message
     }`
   }
@@ -64,7 +62,7 @@ const BranchStep = () => {
   )
 
   const handleFindLastDeployment = useCallback(
-    (repository: SdkModels.Repository): SdkModels.RepositoryBranch | null => {
+    (repository: SdkModels.Repository) => {
       if (
         openedApplication.data &&
         openedApplication.data.last_deployments &&
@@ -96,10 +94,9 @@ const BranchStep = () => {
       const optionDefault = handleFormatSelectData(lastDeployment)
       setValue('branch', optionDefault)
     }
+
     if (Array.isArray(repository.branches)) {
-      const branchOptions: OptionProps[] = repository.branches.map(
-        handleFormatSelectData
-      )
+      const branchOptions = repository.branches.map(handleFormatSelectData)
 
       setBranchOptions(branchOptions)
     }

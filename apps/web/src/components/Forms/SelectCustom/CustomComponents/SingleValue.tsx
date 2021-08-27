@@ -6,7 +6,7 @@ import {
 } from 'react-select'
 
 import { OptionProps } from '../index'
-import { OptionBody } from './Option'
+import { OptionBody, OptionConfigurationProps } from './Option'
 
 import { OptionSelected } from './styled'
 
@@ -18,20 +18,20 @@ export default ({
   boolean,
   GroupTypeBase<OptionsType<OptionProps>>
 >) => {
-  const iconOption: string = data.iconOption
-  const option: string = data.option
-  const optionDescription: string = data.optionDescription
-  const iconOptionDescription: string = data.iconOptionDescription
+  const iconNameLabel: string = data.iconNameLabel
+  const label: string = data.label
+  const labelDescription: string = data.labelDescription
+  const iconNameLabelDescription: string = data.iconNameLabelDescription
 
   const { hideFirstIcon, hideSecondIcon } = args.selectProps
 
-  const optionConfiguration = {
+  const optionConfiguration: OptionConfigurationProps = {
     hideFirstIcon,
-    iconOption,
-    option,
     hideSecondIcon,
-    iconOptionDescription,
-    optionDescription,
+    label,
+    iconNameLabel,
+    labelDescription,
+    iconNameLabelDescription,
   }
 
   return (

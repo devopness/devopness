@@ -134,13 +134,15 @@ const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
             const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
             const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
 
-            return {
+            const option: OptionProps = {
+              label: `${name} (${family})`,
+              iconNameLabel: 'server',
+              labelDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
+              iconNameLabelDescription: 'storage',
               value: name,
-              option: `${name} (${family})`,
-              optionDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
-              iconOption: 'server',
-              iconOptionDescription: 'storage',
             }
+
+            return option
           }
         )
       }

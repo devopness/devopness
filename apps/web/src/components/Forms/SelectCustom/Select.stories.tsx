@@ -11,26 +11,26 @@ export const Default = () => {
   const options: OptionProps[] = [
     {
       value: 'Fix/DFE_462-Change-application',
-      iconOption: 'branch',
-      iconOptionDescription: 'commit',
-      option:
+      iconNameLabel: 'branch',
+      iconNameLabelDescription: 'commit',
+      label:
         'Fix/DFE_462-Change-application-terms-lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
-      optionDescription: 'bdf1ab7e enhc.: Changes:',
+      labelDescription: 'bdf1ab7e enhc.: Changes:',
     },
     {
       value: 'enh/dgf-991_breadcrumb-home-crumb',
-      iconOption: 'branch',
-      iconOptionDescription: 'commit',
-      option: 'enh/dgf-991_breadcrumb-home-crumb',
-      optionDescription:
+      iconNameLabel: 'branch',
+      iconNameLabelDescription: 'commit',
+      label: 'enh/dgf-991_breadcrumb-home-crumb',
+      labelDescription:
         '(bdf1ab7e) enhc.: Changes: lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
     },
     {
       value: 'enh/DGF-662-storybook_dynamic-error-return',
-      iconOption: 'branch',
-      iconOptionDescription: 'commit',
-      option: 'enh/DGF-662-storybook_dynamic-error-return',
-      optionDescription: '(bdf1ab7e) enhc.: Changes:',
+      iconNameLabel: 'branch',
+      iconNameLabelDescription: 'commit',
+      label: 'enh/DGF-662-storybook_dynamic-error-return',
+      labelDescription: '(bdf1ab7e) enhc.: Changes:',
     },
   ]
 
