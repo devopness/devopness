@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 import { getFont } from 'src/helpers/theme'
 
-import { DrawerContainerProps } from './'
+import { DrawerContainerProps } from './ProgressViewerDrawer.types'
 
 export const DrawerContainer = styled.aside<DrawerContainerProps>`
   width: ${({ active }) => (active ? 320 : 0)}px;

@@ -45,8 +45,9 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
           key={environmentCardData.title}
           title={environmentCardData.title}
           subtitle={environmentCardData.subtitle}
-          headerBackgroundColor={getColor('lightEnvironment')}
           avatarWrapperBackgroundColor={getColor('environment')}
+          headerBackgroundColor={getColor('lightEnvironment')}
+          headerBorderBottomColor={getColor('environment')}
           showActionButton
           showViewButton
           actionButton="edit"

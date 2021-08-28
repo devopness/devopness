@@ -39,6 +39,7 @@ const Default = () => {
   const showIndicator = boolean('Show Indicator', true)
   const indicator = number('Indicator', 3)
   const headerBackgroundColor = color('Header Background Color', '#FFF')
+  const headerBorderBottomColor = color('Header Border Bottom Color', '#FFF')
   const avatarWrapperBackgroundColor = color(
     'Avatar Background Color',
     '#FFC03B'
@@ -58,6 +59,7 @@ const Default = () => {
           subtitle={subtitleText}
           indicator={indicator}
           headerBackgroundColor={headerBackgroundColor}
+          headerBorderBottomColor={headerBorderBottomColor}
           avatarWrapperBackgroundColor={avatarWrapperBackgroundColor}
           icon={options[icon]}
           onClickView={action('View Clicked')}

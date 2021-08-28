@@ -17,9 +17,10 @@ import Button, { ButtonType } from '../Button'
 import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 
-interface CardProps {
+export interface CardProps {
   title: string
   headerBackgroundColor?: string
+  headerBorderBottomColor?: string
   avatarWrapperBackgroundColor: string
   indicator?: number
   subtitle?: string
@@ -37,7 +38,7 @@ const Card = (props: CardProps) => (
   <Container>
     <Header
       headerBackgroundColor={props.headerBackgroundColor}
-      color={props.avatarWrapperBackgroundColor}
+      headerBorderBottomColor={props.headerBorderBottomColor}
     >
       <Grid singleLineGrid={props.hideSubtitle}>
         <AvatarWrapper

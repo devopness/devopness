@@ -30,7 +30,6 @@ interface ModulesProps {
 
 interface ListCardsProps {
   environmentModules: {
-    type: string
     icon: string
     color: any
     backgroundColor: any
@@ -71,8 +70,9 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
         <Card
           key={environmentModule.label}
           title={environmentModule.label}
-          headerBackgroundColor={environmentModule.backgroundColor}
           avatarWrapperBackgroundColor={environmentModule.color}
+          headerBackgroundColor={environmentModule.backgroundColor}
+          headerBorderBottomColor={environmentModule.color}
           showIndicator
           showViewButton
           showActionButton
@@ -107,7 +107,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
 
   const environmentModules = [
     {
-      type: 'machines',
       icon: 'server',
       color: getColor('server'),
       backgroundColor: getColor('lightServer'),
@@ -117,7 +116,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       indicator: moduleData.servers,
     },
     {
-      type: 'Apps',
       icon: 'devices',
       color: getColor('applications'),
       backgroundColor: getColor('lightApplications'),
@@ -127,7 +125,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       indicator: moduleData.applications,
     },
     {
-      type: 'Services',
       icon: 'fillGearFill',
       color: getColor('service'),
       backgroundColor: getColor('lightService'),
@@ -137,7 +134,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       indicator: moduleData.services,
     },
     {
-      type: 'Keys',
       icon: 'key',
       color: getColor('sshKey'),
       backgroundColor: getColor('lightSshKey'),
@@ -147,7 +143,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       indicator: moduleData.ssh_keys,
     },
     {
-      type: 'Jobs',
       icon: 'alarmOn',
       color: getColor('cronJob'),
       backgroundColor: getColor('lightCronJob'),
@@ -157,7 +152,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       indicator: moduleData.cron_jobs,
     },
     {
-      type: 'Daemons',
       icon: 'eye2Line',
       color: getColor('daemon'),
       backgroundColor: getColor('lightDaemon'),
@@ -167,7 +161,6 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       indicator: moduleData.daemons,
     },
     {
-      type: 'Rules',
       icon: 'security',
       color: getColor('network'),
       backgroundColor: getColor('lightNetwork'),
