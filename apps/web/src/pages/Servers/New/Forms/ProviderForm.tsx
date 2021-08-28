@@ -11,7 +11,7 @@ import { useStaticData } from 'src/app/redux/static-data'
 import { getRandomCharacters } from 'src/helpers/random'
 import { convertBytesToGB } from 'src/helpers/format'
 
-import { Label, Input, Select } from 'src/components/Forms'
+import { Text, Label, Select } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
 interface DigitalOceanFormProps {
@@ -82,16 +82,6 @@ const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
   }
 
   const watchServername = watch('servername', '')
-
-  const cloudServiceOptions = useMemo(() => {
-    if (providerSettings) {
-      return providerSettings.cloud_services.map((cloudService) => ({
-        label: cloudService.name,
-        value: cloudService.code,
-      }))
-    }
-    return []
-  }, [providerSettings])
 
   const regionOptions = useMemo(() => {
     setValue('region', '')
@@ -173,79 +163,20 @@ const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
   }, [providerSettings])
 
   useEffect(() => {
+    register('cloud_service')
+
     fetchServerOptions()
   }, [])
 
   return (
     <>
-      <Label value="Server name" />
-      <Input
-        type="text"
-        name="servername"
-        error={formState.errors?.servername}
-        inputref={register({ required: true })}
-      />
-
-      <Label
-        value="Hostname"
-        help
-        helpValue={`
-          The hostname must not contain spaces, underscores, accented characters or uppercase letters.
+      <Text
+        title="Choose an instance type"
+        subTitle={`
+          We suggest choosing servers closer to who will access your data, to
+          reduce the response time between click and the action to be performed
+          for your users.
         `}
-      />
-      <Input
-        type="text"
-        name="hostname"
-        error={formState.errors?.hostname}
-        inputref={register({ required: true })}
-        readOnly
-      />
-
-      <Label
-        value="Validate web access to server"
-        help
-        helpValue={`
-          Publish a simple landing page in the root domain of your web server
-          to access via IP server.
-        `}
-      />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={[
-              { label: 'Yes', value: true },
-              { label: 'No', value: false },
-            ]}
-            error={formState.errors?.validate_web_public_access}
-            {...controllerProps}
-          />
-        )}
-        key="validate_web_public_access"
-        name="validate_web_public_access"
-        rules={{ required: true }}
-        defaultValue={{
-          label: 'Yes',
-          value: true,
-        }}
-      />
-
-      <Label value="Cloud service" />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={cloudServiceOptions}
-            error={formState.errors?.cloud_service}
-            {...controllerProps}
-          />
-        )}
-        key="cloud_service"
-        name="cloud_service"
-        rules={{ required: true }}
-        defaultValue={null}
       />
 
       <Label value="Region" />
@@ -263,24 +194,6 @@ const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
         name="region"
         rules={{ required: true }}
         defaultValue={null}
-      />
-
-      <Label value="OS" />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
-            error={formState.errors?.os}
-            isDisabled
-            {...controllerProps}
-          />
-        )}
-        key="os"
-        name="os"
-        rules={{ required: true }}
-        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
       />
 
       <Label value="Instance" />

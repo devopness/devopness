@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 
-import { Text, Label, Input, Select } from 'src/components/Forms'
+import { Text, Label, Input } from 'src/components/Forms'
 
 import { servers } from 'src/services/devopness'
 
@@ -13,21 +13,15 @@ import { useProjects } from 'src/app/redux/projects'
 import { StepDetails } from '../New.types'
 
 export const selfHostedStepDetails: StepDetails = {
-  label: 'Self-hosted',
-  validateFields: [
-    'provider',
-    'hostname',
-    'ip_address',
-    'ssh_port',
-    'validate_web_public_access',
-  ],
+  label: 'Custom',
+  validateFields: ['ip_address', 'ssh_port'],
 }
 
 const SelfHostedForm = () => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
 
-  const { formState, register, control, setValue, watch } = useFormContext()
+  const { formState, register, setValue, watch } = useFormContext()
 
   const watchServername = watch('servername', '')
 
@@ -63,34 +57,11 @@ const SelfHostedForm = () => {
   return (
     <>
       <Text
-        title="Connect and configure a server"
+        title="Connect via IP Address"
         subTitle={`
-          To connect an existing server to Devopness, provide an IP and SSH for SSH access and make sure it's are using Ubuntu 18.
+          To connect a custom (existing) server to Devopness, provide IP and
+          SSH Port for remote access to your server.
         `}
-      />
-
-      <Label value="Server name" />
-      <Input
-        type="text"
-        name="servername"
-        error={formState.errors?.servername}
-        inputref={register({ required: true })}
-      />
-
-      <Label
-        value="Hostname"
-        help
-        helpValue={`
-          The hostname must not contain spaces, underscores, accented characters
-          or uppercase letters.
-        `}
-      />
-      <Input
-        type="text"
-        name="hostname"
-        error={formState.errors?.hostname}
-        inputref={register({ required: true })}
-        readOnly
       />
 
       <Label value="Public IP Address" />
@@ -115,54 +86,6 @@ const SelfHostedForm = () => {
         defaultValue={22}
         error={formState.errors?.ssh_port}
         inputref={register({ required: true })}
-      />
-
-      <Label value="OS" />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
-            error={formState.errors?.os}
-            isDisabled
-            {...controllerProps}
-          />
-        )}
-        key="os"
-        name="os"
-        rules={{ required: true }}
-        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
-      />
-
-      <Label
-        value="Validate web access to server"
-        help
-        helpValue={`
-          Publish a simple landing page in the root domain of your web server
-          to access via IP server.
-        `}
-      />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={[
-              { label: 'Yes', value: true },
-              { label: 'No', value: false },
-            ]}
-            error={formState.errors?.validate_web_public_access}
-            {...controllerProps}
-          />
-        )}
-        key="validate_web_public_access"
-        name="validate_web_public_access"
-        rules={{ required: true }}
-        defaultValue={{
-          label: 'Yes',
-          value: true,
-        }}
       />
     </>
   )

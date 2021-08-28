@@ -1,5 +1,3 @@
-import { SdkModels } from '@devopness/sdk-js'
-
 export enum ProvidersAcronym {
   SELF_HOSTED = 'self-hosted',
   AWS = 'aws',
@@ -19,7 +17,7 @@ export interface OriginStepProps {
   onChangeProvider: (credentialId: ProvidersAcronym) => void
 }
 
-export interface AddServerProps {
+export interface CreateServerProps {
   credential_id: SelectOption<number>
   provision_settings: SelectOption<string>
   environment: SelectOption<number>

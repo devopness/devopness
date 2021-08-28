@@ -6,7 +6,7 @@ import DigitalOceanForm from './Forms/DigitalOceanForm'
 
 import { SpecificationsStepProps, ProvidersAcronym } from './New.types'
 
-const SpecificationsStep = ({ provider }: SpecificationsStepProps) => {
+const SpecificationsStep2 = ({ provider }: SpecificationsStepProps) => {
   if (provider === ProvidersAcronym.DIGITAL_OCEAN) {
     return <DigitalOceanForm />
   }
@@ -21,4 +21,4 @@ const SpecificationsStep = ({ provider }: SpecificationsStepProps) => {
   return <React.Fragment />
 }
 
-export default SpecificationsStep
+export default SpecificationsStep2

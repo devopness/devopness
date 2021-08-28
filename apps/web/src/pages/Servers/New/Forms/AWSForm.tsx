@@ -8,16 +8,8 @@ import ProviderForm from './ProviderForm'
 import { StepDetails } from '../New.types'
 
 export const awsStepDetails: StepDetails = {
-  label: 'Cloud - AWS',
-  validateFields: [
-    'hostname',
-    'validate_web_public_access',
-    'cloud_service',
-    'region',
-    'os',
-    'instance',
-    'storage_size',
-  ],
+  label: 'Amazon Web Services',
+  validateFields: ['region', 'instance', 'storage_size'],
 }
 
 const AWSForm = () => {
@@ -25,14 +17,6 @@ const AWSForm = () => {
 
   return (
     <>
-      <Text
-        title="Provisioning and setup a server"
-        subTitle={`
-          The credential is gonna be used to provision a server and, after that,
-          make the setup to permit Devopness help you in your daily basis work.
-        `}
-      />
-
       <ProviderForm providerName="aws" />
 
       <Label

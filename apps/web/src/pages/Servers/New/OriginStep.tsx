@@ -28,7 +28,7 @@ const connectCloudProvider: OptionProps = {
 
 const cloudProviderOptions: OptionProps[] = [
   {
-    label: 'Amazon Web Series',
+    label: 'Amazon Web Services',
     icon: ProvidersAcronym.AWS,
     value: ProvidersAcronym.AWS,
   },

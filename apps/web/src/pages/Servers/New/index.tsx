@@ -13,15 +13,16 @@ import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 
 import OriginStep from './OriginStep'
-import SpecificationsStep from './SpecificationsStep'
+import SpecificationsStep2 from './SpecificationsStep2'
+import SpecificationsStep3 from './SpecificationsStep3'
 import { awsStepDetails } from './Forms/AWSForm'
 import { digitalOceanStepDetails } from './Forms/DigitalOceanForm'
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
 
-import { StepDetails, ProvidersAcronym, AddServerProps } from './New.types'
+import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
 
 const makeServerCreateDataForSelfHosted = (
-  formData: AddServerProps,
+  formData: CreateServerProps,
   environmentId: number
 ): SdkModels.ServerCreate => ({
   hostname: formData.hostname,
@@ -29,7 +30,7 @@ const makeServerCreateDataForSelfHosted = (
   ssh_port: formData.ssh_port,
   blueprint: {
     services: [{ name: SdkModels.ServiceName.Supervisor }],
-    validate_web_public_access: formData.validate_web_public_access.value,
+    validate_web_public_access: false,
   },
   environments: [{ id: environmentId }],
   provision_settings: {
@@ -38,12 +39,12 @@ const makeServerCreateDataForSelfHosted = (
 })
 
 const makeServerCreateDataForDigitalOcean = (
-  formData: AddServerProps,
+  formData: CreateServerProps,
   environmentId: number
 ): SdkModels.ServerCreate => ({
   hostname: formData.hostname,
   blueprint: {
-    validate_web_public_access: formData.validate_web_public_access.value,
+    validate_web_public_access: false,
   },
   environments: [{ id: environmentId }],
   provision_settings: {
@@ -65,12 +66,12 @@ const makeServerCreateDataForDigitalOcean = (
 })
 
 const makeServerCreateDataForAWS = (
-  formData: AddServerProps,
+  formData: CreateServerProps,
   environmentId: number
 ): SdkModels.ServerCreate => ({
   hostname: formData.hostname,
   blueprint: {
-    validate_web_public_access: formData.validate_web_public_access.value,
+    validate_web_public_access: false,
   },
   environments: [{ id: environmentId }],
   provision_settings: {
@@ -92,9 +93,7 @@ const makeServerCreateDataForAWS = (
 })
 
 const AddServer = () => {
-  const [provider, setProvider] = useState<ProvidersAcronym>(
-    ProvidersAcronym.SELF_HOSTED
-  )
+  const [provider, setProvider] = useState<ProvidersAcronym | undefined>()
 
   const { navigate } = useLocation()
 
@@ -107,7 +106,7 @@ const AddServer = () => {
     resetOpenedServerData,
   } = useServers()
 
-  const useFormMethods = useForm<AddServerProps>({ mode: 'onBlur' })
+  const useFormMethods = useForm<CreateServerProps>({ mode: 'onBlur' })
   const fieldList = Object.keys(useFormMethods.getValues())
 
   useFormError(
@@ -134,7 +133,7 @@ const AddServer = () => {
   }
 
   const makeServerCreateData = (
-    formData: AddServerProps,
+    formData: CreateServerProps,
     environmentId: number
   ): SdkModels.ServerCreate | undefined => {
     if (provider === ProvidersAcronym.SELF_HOSTED) {
@@ -154,9 +153,10 @@ const AddServer = () => {
     }
   }
 
-  const onSubmit = (formData: AddServerProps): void => {
+  const onSubmit = (formData: CreateServerProps): void => {
     if (openedEnvironment.data !== null) {
       const environmentId = openedEnvironment.data.id
+
       const serverCreateData = makeServerCreateData(formData, environmentId)
 
       if (serverCreateData) {
@@ -169,6 +169,18 @@ const AddServer = () => {
     navigate('../')
   }
 
+  const handleRedirectAfterSuccess = () => {
+    const { SELF_HOSTED, AWS, DIGITAL_OCEAN } = ProvidersAcronym
+
+    const isSelfHosted = provider === SELF_HOSTED
+    const isProviders = provider === AWS || provider === DIGITAL_OCEAN
+    if (openedServer.data && isSelfHosted) {
+      navigate(`../${openedServer.data.id}/setup/`)
+    } else if (openedServer.actionId && isProviders) {
+      navigate(`/actions/${openedServer.actionId}/`)
+    }
+  }
+
   const specificationsStepDetails: StepDetails = useMemo(() => {
     if (provider === ProvidersAcronym.SELF_HOSTED) {
       return selfHostedStepDetails
@@ -179,30 +191,19 @@ const AddServer = () => {
     }
 
     return {
-      label: 'Specifications',
+      label: 'Cloud provider',
       validateFields: [],
     }
   }, [provider])
 
   useEffect(() => {
     if (openedServer.success) {
+      handleRedirectAfterSuccess()
       resetOpenedServerData()
-
-      if (openedServer.actionId) {
-        navigate(`/actions/${openedServer.actionId}/`)
-      }
     }
-  }, [openedServer.success, openedServer.actionId])
+  }, [openedServer.success, openedServer.actionId, openedServer.data, provider])
 
-  useEffect(() => {
-    const existingServer = provider === ProvidersAcronym.SELF_HOSTED
-
-    if (existingServer && openedServer.data) {
-      navigate(`../${openedServer.data.id}/`)
-    }
-  }, [provider, openedServer.data])
-
-  const steppers: StepperDataProps<AddServerProps>[] = [
+  const steppers: StepperDataProps<CreateServerProps>[] = [
     {
       label: 'Origin',
       component: (
@@ -212,15 +213,20 @@ const AddServer = () => {
     },
     {
       label: specificationsStepDetails.label,
-      component: <SpecificationsStep provider={provider} />,
+      component: <SpecificationsStep2 provider={provider!} />,
       validateFields: specificationsStepDetails.validateFields,
+    },
+    {
+      label: 'Server OS',
+      component: <SpecificationsStep3 provider={provider!} />,
+      validateFields: ['os', 'servername', 'hostname'],
     },
   ]
 
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<AddServerProps>
+        <Steppers<CreateServerProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
