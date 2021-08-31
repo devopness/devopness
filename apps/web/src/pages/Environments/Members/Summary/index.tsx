@@ -54,15 +54,22 @@ const InvitationsSummary = () => {
   const { openedEnvironment } = useEnvironments()
   const { profile } = useProfile()
 
-  const teamId = useMemo(() => {
-    const environment = openedEnvironment.data
+  const environmentData = openedEnvironment.data
 
-    if (environment !== null) {
-      const [firstTeam] = environment.teams
+  const hasTeams = useMemo(() => {
+    if (environmentData !== null) {
+      return environmentData.teams.length > 0
+    }
+    return true
+  }, [environmentData])
+
+  const teamId = useMemo(() => {
+    if (environmentData !== null) {
+      const [firstTeam] = environmentData.teams
       return firstTeam ? firstTeam.id : null
     }
     return null
-  }, [openedEnvironment.data])
+  }, [environmentData])
 
   const handleDeleteDialog = (memberData: SdkModels.MemberRelation): void => {
     if (teamId) {
@@ -185,7 +192,7 @@ const InvitationsSummary = () => {
         item={deleteItemData}
       />
       <TableWrapper
-        isLoading={members.loading || members.data === null}
+        isLoading={(members.loading || members.data === null) && hasTeams}
         loadingTableCells={loadingTableCells.environment_members}
         isEmpty={!tableData?.length}
         emptyData={{
