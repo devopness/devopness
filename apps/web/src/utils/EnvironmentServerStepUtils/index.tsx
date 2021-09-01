@@ -226,7 +226,7 @@ const EnvironmentServerStepUtils = ({
     <Fragment>
       <Text
         title={`In which servers this ${moduleName} will be added?`}
-        subTitle="Select at least one server of your current environment"
+        subTitle="Select at least one server of your current environment."
       />
 
       <Label value="Environment" />
