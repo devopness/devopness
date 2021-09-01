@@ -76,17 +76,19 @@ const BuildingStep = ({ userOptions }: BuildingStepProps) => {
         type="text"
         key="name"
         name="name"
-        placeholder="Ex: cron with env"
         error={formState.errors?.name}
         inputref={register({ required: true })}
       />
 
-      <Label value="Command" />
+      <Label
+        help
+        helpValue={`The actual command/script to run. For example 'php /home/devopness/default/artisan schedule:run'. `}
+        value="Command"
+      />
       <Input
         type="text"
         key="command"
         name="command"
-        placeholder="Ex: echo devopness rocks!"
         error={formState.errors?.command}
         inputref={register({ required: true })}
       />
