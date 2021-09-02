@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import ErrorMessageComponent from '../../app/components/core/ErrorMessage'
+import ErrorMessageComponent from '../../components/ErrorMessage'
 
 import { getFont } from '../../helpers/theme'
 

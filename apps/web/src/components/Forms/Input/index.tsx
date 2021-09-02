@@ -1,6 +1,6 @@
 import React, { memo, InputHTMLAttributes } from 'react'
 
-import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
+import ErrorMessageComponent from '../../ErrorMessage'
 import { Container, InputText } from './styled'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {

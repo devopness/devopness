@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react'
 import { createFilter, NamedProps } from 'react-select'
 
-import ErrorMessageComponent from 'src/app/components/core/ErrorMessage'
+import ErrorMessageComponent from 'src/components/ErrorMessage'
 
 import {
   Option,
@@ -25,7 +25,7 @@ export interface OptionProps {
 interface SelectProps extends NamedProps {
   name: string
   isLoading?: boolean
-  error?: Record<string, any>
+  error?: any
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string

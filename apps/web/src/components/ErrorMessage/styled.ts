@@ -1,8 +1,13 @@
 import styled from 'styled-components'
 
 import { getColor } from 'src/helpers/theme'
+import { ReactNode } from 'react'
 
-export const ErrorMessage = styled.span`
+interface PropsStyled {
+  children: ReactNode[]
+}
+
+export const ErrorMessage = styled.span<PropsStyled>`
   font-size: 0.8em;
   font-weight: 400;
   margin-top: 5px;

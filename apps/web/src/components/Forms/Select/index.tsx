@@ -5,7 +5,7 @@ import {
   Props as SelectProps,
 } from 'react-select'
 
-import ErrorMessageComponent from 'src/app/components/core/ErrorMessage'
+import ErrorMessageComponent from 'src/components/ErrorMessage'
 import {
   Option,
   SingleValue,

@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from 'src/helpers/theme'
-import ErrorMessageComponent from 'src/app/components/core/ErrorMessage'
+import ErrorMessageComponent from 'src/components/ErrorMessage'
 
 interface StyledProps {
   backgroundColor?: string;

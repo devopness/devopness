@@ -1,6 +1,6 @@
 import React, { TextareaHTMLAttributes } from 'react'
 
-import ErrorMessageComponent from '../../../app/components/core/ErrorMessage'
+import ErrorMessageComponent from '../../ErrorMessage'
 import { Container, StyledTextarea } from './styled'
 
 interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
