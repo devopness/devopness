@@ -30,13 +30,7 @@ const ProjectForm = () => {
 
   const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
 
-  const {
-    addProject,
-    fetchProject,
-    openedProject,
-    projects,
-    resetProjectsError,
-  } = useProjects()
+  const { addProject, openedProject, resetOpenedProject } = useProjects()
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
@@ -54,42 +48,24 @@ const ProjectForm = () => {
     projectId: number,
     environmentId: number
   ) => {
-    navigate(`../${projectId}/environments/${environmentId}/edit`)
+    navigate(`/projects/${projectId}/environments/${environmentId}/edit`)
+  }
+
+  const unmountComponent = () => {
+    resetOpenedProject()
   }
 
   useEffect(() => {
-    /**
-     * TO DO: remove this extra call to to `GET /projects/{id}` as it will no longer be needed once API starts returning `environments` in the `POST /projects` response
-     * */
-    if (openedProject.data) {
+    if (openedProject.data && openedProject.success) {
       const project = openedProject.data
       const [firstEnvironment] = project.environments
 
       navigateToTheProjectEnvironments(project.id, firstEnvironment.id)
     }
-  }, [openedProject.data])
-
-  useEffect(() => {
     setSubmitting(false)
+  }, [openedProject.data, openedProject.success, openedProject.error])
 
-    if (projects.data && projects.success) {
-      if (projectOnBoarding) {
-        const [firstProject] = projects.data
-        /**
-         * TO DO: remove this extra call to to `GET /projects/{id}` as it will no longer be needed once API starts returning `environments` in the `POST /projects` response
-         * */
-        fetchProject(firstProject.id)
-      } else {
-        navigateToProjects()
-      }
-    }
-  }, [projects.loading, projects.error, projects.success])
-
-  useEffect(() => {
-    return () => {
-      projects.error !== null && resetProjectsError()
-    }
-  }, [])
+  useEffect(() => unmountComponent, [])
 
   const steppers: StepperDataProps<ProjectFormProps>[] = [
     {
@@ -116,8 +92,8 @@ const ProjectForm = () => {
             disabledCancel={projectOnBoarding}
             hiddenCancelButton={projectOnBoarding}
             submitting={submitting}
-            error={projects.error}
-            success={projects.success}
+            error={openedProject.error}
+            success={openedProject.success}
           />
         </FormProvider>
       )}

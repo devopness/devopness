@@ -82,8 +82,8 @@ export default (state = initialState, action) => {
     case actions.ADD_PROJECT:
       return {
         ...state,
-        projects: {
-          ...state.projects,
+        openedProject: {
+          ...state.openedProject,
           loading: true,
         },
       }
@@ -91,13 +91,9 @@ export default (state = initialState, action) => {
     case actions.ADD_PROJECT_DONE:
       return {
         ...state,
-        // openedProject: {
-        //   ...state.openedProject,
-        //   data: action.payload,
-        // },
-        projects: {
-          ...state.projects,
-          data: [...(state.projects.data || []), action.payload],
+        openedProject: {
+          ...state.openedProject,
+          data: action.payload,
           loading: false,
           success: 'Created project',
         },
@@ -106,8 +102,8 @@ export default (state = initialState, action) => {
     case actions.ADD_PROJECT_ERROR:
       return {
         ...state,
-        projects: {
-          ...state.projects,
+        openedProject: {
+          ...state.openedProject,
           loading: false,
           error: action.payload,
         },

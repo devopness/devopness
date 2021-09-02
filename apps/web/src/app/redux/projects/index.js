@@ -14,7 +14,7 @@ export { epics, reducer, initialState }
 // Setup redux hook
 export const useProjects = () => {
   const state = useSelector((state) => state.projects)
-  const { projects } = state
+  const { openedProject } = state
 
   const dispatch = useDispatch()
 
@@ -26,11 +26,9 @@ export const useProjects = () => {
       },
       addProject: (data) => {
         dispatch(actionCreator.addProject(data))
-        dispatch(actionCreator.fetchProjects(data))
       },
       updateProject: (data) => {
         dispatch(actionCreator.updateProject(data))
-        dispatch(actionCreator.fetchProjects(data))
       },
       changeCurrentProject: (data) => {
         return dispatch(actionCreator.changeCurrentProject(data))
@@ -63,13 +61,13 @@ export const useProjects = () => {
 
   useNotificationWithEffect(
     actions.current.resetProjectsDone,
-    projects.success,
+    openedProject.success,
     'success'
   )
   useNotificationWithEffect(
     actions.current.resetProjectsError,
-    projects.error,
-    getTypeError(projects.error)
+    openedProject.error,
+    getTypeError(openedProject.error)
   )
   return {
     ...state,
