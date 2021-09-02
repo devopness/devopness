@@ -116,7 +116,7 @@ const VariableForm = ({
         <Label
           value="Value visibility"
           help
-          helpValue="We suggest to store sensible values ​​using the option of visibility hidden, with this option enabled we gonna stop showing, and even traffic,  this information in our web interface."
+          helpValue="This variable can be Hidden and for safety it cannot be modified. If you need to make it visible, you should choose the Display option."
         />
         <Controller
           control={control}
