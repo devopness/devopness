@@ -10,7 +10,7 @@ import { getColor } from 'src/helpers/theme'
 import { Text } from 'src/components/Forms'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
-import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
 
 import TableWrapper from 'src/common/TableWrapper'
 
@@ -184,7 +184,6 @@ const DeployStep = () => {
             isChecked={allChecked}
             size="medium"
             error={null}
-            onClick
             disabled
           />
         </Grid>
@@ -202,7 +201,6 @@ const DeployStep = () => {
               }
               size="medium"
               error={null}
-              onClick
               disabled
             />
           </Grid>

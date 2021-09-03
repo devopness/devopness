@@ -5,7 +5,7 @@ import { Cell, Column } from 'react-table'
 
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
-import MaterialCheckbox from 'src/app/components/core/MaterialCheckbox'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Tooltip from 'src/components/Tooltip'
 import { Label, Select, Text } from 'src/components/Forms'
 import TableWrapper from 'src/common/TableWrapper'

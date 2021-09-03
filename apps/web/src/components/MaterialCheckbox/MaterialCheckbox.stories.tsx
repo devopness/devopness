@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 
-import MaterialCheckbox from 'app/components/core/MaterialCheckbox'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
 
 export default {
   title: 'Material Checkbox',
@@ -22,13 +22,24 @@ export const Default = () => {
   return (
     <Grid>
       <h2>Normal Checkbox</h2>
-      <MaterialCheckbox isChecked={isActiveFirst} onClick={() => setActiveFirst(!isActiveFirst)} />
+      <MaterialCheckbox
+        isChecked={isActiveFirst}
+        onClick={() => setActiveFirst(!isActiveFirst)}
+      />
 
       <h2>Stroked Checkbox</h2>
-      <MaterialCheckbox stroke isChecked={isActiveSecond} onClick={() => setActiveSecond(!isActiveSecond)} />
+      <MaterialCheckbox
+        stroke
+        isChecked={isActiveSecond}
+        onClick={() => setActiveSecond(!isActiveSecond)}
+      />
 
       <h2>Check box with error</h2>
-      <MaterialCheckbox error={!isActiveError} isChecked={isActiveError} onClick={() => setActiveError(!isActiveError)} />
+      <MaterialCheckbox
+        error={!isActiveError}
+        isChecked={isActiveError}
+        onClick={() => setActiveError(!isActiveError)}
+      />
     </Grid>
   )
 }

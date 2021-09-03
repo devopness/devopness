@@ -10,10 +10,7 @@ import Table from './'
 import CellWrapper from './CellWrapper'
 import Button, { ButtonType } from '../../components/Button'
 import Container from '../../components/Forms/Container'
-import {
-  CheckboxRow,
-  CheckboxFather,
-} from '../../app/components/core/MaterialCheckbox/tableCheckbox'
+import { HeadCheckbox, RowCheckbox } from './TableCheckbox.stories'
 import Tooltip from '../../components/Tooltip'
 import LoggerUtils from '../../utils/LoggerUtils'
 import { getColor } from '../../helpers/theme'
@@ -99,7 +96,7 @@ interface RowTooltipTable {
   actions?: React.ReactNode
 }
 
-interface MediunSizeTableRowData {
+interface MediumSizeTableRowData {
   name: {
     value: string
     icon: string
@@ -304,7 +301,7 @@ const WithCheckbox = () => {
       accessor: 'actions',
       Header: (data: Cell<RowData>) => {
         return (
-          <CheckboxFather
+          <HeadCheckbox
             data={data}
             selected={checkedRows}
             setSelected={setCheckedRows}
@@ -313,7 +310,7 @@ const WithCheckbox = () => {
       },
       Cell: (data: Cell<RowData>) => {
         return (
-          <CheckboxRow
+          <RowCheckbox
             data={data}
             selected={checkedRows}
             setSelected={setCheckedRows}
@@ -722,14 +719,14 @@ storiesOf('Components/Table/Maximum size', module)
   .add('With steps', () => <WithSteps />)
   .add('With action states', () => <WithActionStates />)
 
-const MediunSizeTableDefaultWithCheckbox = () => {
+const MediumSizeTableDefaultWithCheckbox = () => {
   const [checkedRows, setCheckedRows] = useState([])
 
-  const columnsMinimumTableDefalt: Column<MediunSizeTableRowData>[] = [
+  const columnsMinimumTableDefalt: Column<MediumSizeTableRowData>[] = [
     {
       accessor: 'name',
       Header: 'Servers name',
-      Cell: (data: Cell<MediunSizeTableRowData>) => {
+      Cell: (data: Cell<MediumSizeTableRowData>) => {
         return (
           <CellWrapper
             icon={data.value.icon}
@@ -741,18 +738,18 @@ const MediunSizeTableDefaultWithCheckbox = () => {
     },
     {
       accessor: 'actions',
-      Header: (data: Cell<MediunSizeTableRowData>) => {
+      Header: (data: Cell<MediumSizeTableRowData>) => {
         return (
-          <CheckboxFather
+          <HeadCheckbox
             data={data}
             selected={checkedRows}
             setSelected={setCheckedRows}
           />
         )
       },
-      Cell: (data: Cell<MediunSizeTableRowData>) => {
+      Cell: (data: Cell<MediumSizeTableRowData>) => {
         return (
-          <CheckboxRow
+          <RowCheckbox
             data={data}
             selected={checkedRows}
             setSelected={setCheckedRows}
@@ -762,7 +759,7 @@ const MediunSizeTableDefaultWithCheckbox = () => {
     },
   ]
 
-  const mediunSizeTableRowData: MediunSizeTableRowData[] = [
+  const MediumSizeTableRowData: MediumSizeTableRowData[] = [
     { name: { value: 'Machine 1', icon: 'aws' } },
     { name: { value: 'Machine 2', icon: 'server' } },
     { name: { value: 'Machine 3', icon: 'digitalOcean' } },
@@ -770,21 +767,24 @@ const MediunSizeTableDefaultWithCheckbox = () => {
 
   return (
     <Container>
-      <Table<MediunSizeTableRowData>
+      <Table<MediumSizeTableRowData>
         smallContainer
         columns={columnsMinimumTableDefalt}
-        data={mediunSizeTableRowData}
+        data={MediumSizeTableRowData}
         hoverColor={text('Hover Color', '#f8f9ff')}
       />
     </Container>
   )
 }
 
-const columnsMediunSizeTableRowData: Column<MediunSizeTableRowData>[] = [
+const getColumnsMediumSizeTableRowData = (
+  checkedRows: string[],
+  setCheckedRows: any
+): Column<MediumSizeTableRowData>[] => [
   {
     accessor: 'name',
     Header: 'Servers name',
-    Cell: (data: Cell<MediunSizeTableRowData>) => {
+    Cell: (data: Cell<MediumSizeTableRowData>) => {
       return (
         <CellWrapper
           icon={data.value.icon}
@@ -796,14 +796,24 @@ const columnsMediunSizeTableRowData: Column<MediunSizeTableRowData>[] = [
   },
   {
     accessor: 'actions',
-    Header: (data: Cell<MediunSizeTableRowData>) => (
-      <CheckboxFather data={data} />
+    Header: (data: Cell<MediumSizeTableRowData>) => (
+      <HeadCheckbox
+        data={data}
+        selected={checkedRows}
+        setSelected={setCheckedRows}
+      />
     ),
-    Cell: (data: Cell<MediunSizeTableRowData>) => <CheckboxRow data={data} />,
+    Cell: (data: Cell<MediumSizeTableRowData>) => (
+      <RowCheckbox
+        data={data}
+        selected={checkedRows}
+        setSelected={setCheckedRows}
+      />
+    ),
   },
 ]
 
-const MediunSizeTableLoading = () => {
+const MediumSizeTableLoading = () => {
   const headers = [
     { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     {
@@ -820,24 +830,28 @@ const MediunSizeTableLoading = () => {
   )
 }
 
-const MediunSizeTableEmpty = () => (
-  <Container>
-    <Table<MediunSizeTableRowData>
-      smallContainer
-      columns={columnsMediunSizeTableRowData}
-      data={[]}
-      hoverColor={getColor('background')}
-      skeletonImage={select('Empty image', optionsImage, EMPTY_APPLICATIONS)}
-      emptyTableMessage={text(
-        'Empty Table Message',
-        'You do not have any items created for this module. To create use the Add button above.'
-      )}
-    />
-  </Container>
-)
+const MediumSizeTableEmpty = () => {
+  const [checkedRows, setCheckedRows] = useState([])
+
+  return (
+    <Container>
+      <Table<MediumSizeTableRowData>
+        smallContainer
+        columns={getColumnsMediumSizeTableRowData(checkedRows, setCheckedRows)}
+        data={[]}
+        hoverColor={getColor('background')}
+        skeletonImage={select('Empty image', optionsImage, EMPTY_APPLICATIONS)}
+        emptyTableMessage={text(
+          'Empty Table Message',
+          'You do not have any items created for this module. To create use the Add button above.'
+        )}
+      />
+    </Container>
+  )
+}
 
 storiesOf('Components/Table/Medium size', module)
   .addDecorator(withKnobs)
-  .add('Default with checkbox', () => <MediunSizeTableDefaultWithCheckbox />)
-  .add('Loading', () => <MediunSizeTableLoading />)
-  .add('Empty', () => <MediunSizeTableEmpty />)
+  .add('Default with checkbox', () => <MediumSizeTableDefaultWithCheckbox />)
+  .add('Loading', () => <MediumSizeTableLoading />)
+  .add('Empty', () => <MediumSizeTableEmpty />)
