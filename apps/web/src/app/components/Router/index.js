@@ -70,6 +70,16 @@ const RouteWrapperProps = {
   fallback: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
 }
 
+function App({ children }) {
+  const { isLogged } = useAuth()
+
+  if (isLogged) {
+    return <PrivatePage>{children}</PrivatePage>
+  }
+
+  return children
+}
+
 function PublicRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
   const { isLogged } = useAuth()
@@ -121,13 +131,9 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   }
 
   return (
-    isLogged && (
-      <PrivatePage>
-        <Suspense fallback={fallbackComponent}>
-          <Component {...props} />
-        </Suspense>
-      </PrivatePage>
-    )
+    <Suspense fallback={fallbackComponent}>
+      <Component {...props} />
+    </Suspense>
   )
 }
 
@@ -138,97 +144,84 @@ const Router = () => {
   return (
     <Suspense fallback={<LoadStarship fullContainer />}>
       <ReachRouter>
-        <PublicRouteWrapper as={Account.Login} path="signin" />
-        <PublicRouteWrapper as={Account.SignUp} path="signup" />
-        <PublicRouteWrapper
-          as={Account.ForgotPassword}
-          path="/forgot-password"
-        />
-        <PublicRouteWrapper as={Account.AccountVerify} path="/account/verify" />
+        <App path="/">
+          <PublicRouteWrapper as={Account.Login} path="signin" />
+          <PublicRouteWrapper as={Account.SignUp} path="signup" />
+          <PublicRouteWrapper
+            as={Account.ForgotPassword}
+            path="/forgot-password"
+          />
+          <PublicRouteWrapper
+            as={Account.AccountVerify}
+            path="/account/verify"
+          />
 
-        <PrivateRouteWrapper as={PublicWrapper} path="profile">
-          <PublicWrapper path="source-providers">
-            <NotFound default subject="source provider" />
-            <RouteWrapper
-              path="/"
-              Component={SourceProviders.Summary}
-              fallback={
-                <LoadingTable cells={loadingTableCells.source_providers} />
-              }
-            />
-            <SourceProviders.New path="/add" />
-            <SourceProviders.Details path=":sourceProviderId" />
-          </PublicWrapper>
+          <PrivateRouteWrapper as={PublicWrapper} path="profile">
+            <PublicWrapper path="source-providers">
+              <NotFound default subject="source provider" />
+              <RouteWrapper
+                path="/"
+                Component={SourceProviders.Summary}
+                fallback={
+                  <LoadingTable cells={loadingTableCells.source_providers} />
+                }
+              />
+              <SourceProviders.New path="/add" />
+              <SourceProviders.Details path=":sourceProviderId" />
+            </PublicWrapper>
 
-          <PublicWrapper path="cloud-providers">
-            <NotFound default subject="cloud provider" />
-            <RouteWrapper
-              path="/"
-              Component={CloudProviders.Summary}
-              fallback={
-                <LoadingTable cells={loadingTableCells.cloud_providers} />
-              }
-            />
+            <PublicWrapper path="cloud-providers">
+              <NotFound default subject="cloud provider" />
+              <RouteWrapper
+                path="/"
+                Component={CloudProviders.Summary}
+                fallback={
+                  <LoadingTable cells={loadingTableCells.cloud_providers} />
+                }
+              />
 
-            <CloudProviders.New path="add" />
+              <CloudProviders.New path="add" />
 
-            <OpenedCloudProviderWrapper path=":credentialId">
-              <CloudProviders.Details path="/" />
-            </OpenedCloudProviderWrapper>
-          </PublicWrapper>
-        </PrivateRouteWrapper>
+              <OpenedCloudProviderWrapper path=":credentialId">
+                <CloudProviders.Details path="/" />
+              </OpenedCloudProviderWrapper>
+            </PublicWrapper>
+          </PrivateRouteWrapper>
 
-        <PrivateRouteWrapper as={PublicWrapper} path="/actions">
-          <NotFound default subject="action" />
-          <ProgressViewerUtils path=":actionId" />
-        </PrivateRouteWrapper>
+          <PrivateRouteWrapper as={PublicWrapper} path="/actions">
+            <NotFound default subject="action" />
+            <ProgressViewerUtils path=":actionId" />
+          </PrivateRouteWrapper>
 
-        {/* [!] The projects/add is outside the /projects route wrapper because
+          {/* [!] The projects/add is outside the /projects route wrapper because
           ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
         being redirected back to /projects */}
-        <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
-          <NotFound default subject="projects" />
-          <RouteWrapper
-            path="/"
-            Component={Projects.New}
-            fallback={
-              <Container>
-                <LoadingForm />
-              </Container>
-            }
-          />
-        </PrivateRouteWrapper>
-
-        <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
-          <NotFound default subject="projects" />
-          <RouteWrapper
-            path="/"
-            Component={Projects.Summary}
-            fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-          />
-
-          <OpenedProjectWrapper path=":projectId">
-            <NotFound default subject="project" />
+          <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
+            <NotFound default subject="projects" />
             <RouteWrapper
-              path="edit"
-              Component={Projects.Edit}
+              path="/"
+              Component={Projects.New}
               fallback={
                 <Container>
                   <LoadingForm />
                 </Container>
               }
             />
+          </PrivateRouteWrapper>
 
-            <PublicWrapper path="environments">
-              <NotFound default subject="environments" />
+          <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
+            <NotFound default subject="projects" />
+            <RouteWrapper
+              path="/"
+              Component={Projects.Summary}
+              fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+            />
+
+            <OpenedProjectWrapper path=":projectId">
+              <NotFound default subject="project" />
               <RouteWrapper
-                path="/"
-                Component={Environments.Summary}
-                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-              />
-              <RouteWrapper
-                path="add"
-                Component={Environments.New}
+                path="edit"
+                Component={Projects.Edit}
                 fallback={
                   <Container>
                     <LoadingForm />
@@ -236,17 +229,16 @@ const Router = () => {
                 }
               />
 
-              <OpenedEnvironmentWrapper path=":environmentId">
-                <NotFound default subject="environment" />
-
+              <PublicWrapper path="environments">
+                <NotFound default subject="environments" />
                 <RouteWrapper
                   path="/"
-                  Component={Environments.Modules}
-                  fallback={<CardLoadEffectGenerator numberOfCards={7} />}
+                  Component={Environments.Summary}
+                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
                 <RouteWrapper
-                  path="edit"
-                  Component={Environments.Edit}
+                  path="add"
+                  Component={Environments.New}
                   fallback={
                     <Container>
                       <LoadingForm />
@@ -254,370 +246,395 @@ const Router = () => {
                   }
                 />
 
-                <RouteWrapper path="/members/add/" Component={Members.New} />
+                <OpenedEnvironmentWrapper path=":environmentId">
+                  <NotFound default subject="environment" />
 
-                <PublicWrapper path="members">
                   <RouteWrapper
                     path="/"
-                    Component={Members.Summary}
-                    fallback={
-                      <LoadingTable
-                        cells={loadingTableCells.environment_members}
-                      />
-                    }
+                    Component={Environments.Modules}
+                    fallback={<CardLoadEffectGenerator numberOfCards={7} />}
                   />
-                </PublicWrapper>
-                <PublicWrapper path="network">
-                  <NotFound default subject="network" />
                   <RouteWrapper
-                    path="add"
-                    Component={NetworkRules.New}
+                    path="edit"
+                    Component={Environments.Edit}
                     fallback={
                       <Container>
                         <LoadingForm />
                       </Container>
                     }
                   />
-                  <OpenedNetworkRuleWrapper path=":networkId">
-                    <RouteWrapper
-                      path="/"
-                      Component={NetworkRules.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  </OpenedNetworkRuleWrapper>
-                  <EnvironmentNetworkRulesWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={NetworkRules.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.network_rules} />
-                      }
-                    />
-                  </EnvironmentNetworkRulesWrapper>
-                </PublicWrapper>
 
-                <PublicWrapper path="servers">
-                  <NotFound default subject="servers" />
-                  <RouteWrapper
-                    path="add"
-                    Component={Servers.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <OpenedServerWrapper path=":serverId">
-                    <RouteWrapper
-                      path="/"
-                      Component={Servers.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path="/setup/"
-                      Component={Servers.Setup}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                    <RouteWrapper
-                      path="/redefine-connection/"
-                      Component={Servers.Edit}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                  </OpenedServerWrapper>
-                  <EnvironmentServersWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={Servers.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.servers} />
-                      }
-                    />
-                  </EnvironmentServersWrapper>
-                </PublicWrapper>
+                  <RouteWrapper path="/members/add/" Component={Members.New} />
 
-                <PublicWrapper path="daemons">
-                  <NotFound default subject="daemon" />
-                  <RouteWrapper
-                    path="add"
-                    Component={Daemons.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <OpenedDaemonWrapper path=":daemonId">
+                  <PublicWrapper path="members">
                     <RouteWrapper
                       path="/"
-                      Component={Daemons.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path="edit"
-                      Component={Daemons.Edit}
+                      Component={Members.Summary}
                       fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                  </OpenedDaemonWrapper>
-                  <EnvironmentDaemonsWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={Daemons.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.daemons} />
-                      }
-                    />
-                  </EnvironmentDaemonsWrapper>
-                </PublicWrapper>
-
-                <PublicWrapper path="ssh-keys">
-                  <NotFound default subject="SSH key" />
-                  <RouteWrapper
-                    path="add"
-                    Component={SSHKeys.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <OpenedSSHKeyWrapper path=":sshKeyId">
-                    <RouteWrapper
-                      path="/"
-                      Component={SSHKeys.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  </OpenedSSHKeyWrapper>
-                  <EnvironmentSSHKeysWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={SSHKeys.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.ssh_keys} />
-                      }
-                    />
-                  </EnvironmentSSHKeysWrapper>
-                </PublicWrapper>
-
-                <PublicWrapper path="services">
-                  <NotFound default subject="service" />
-                  <RouteWrapper
-                    path="add"
-                    Component={Services.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <OpenedServiceWrapper path=":serviceId">
-                    <RouteWrapper
-                      path="/"
-                      Component={Services.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  </OpenedServiceWrapper>
-                  <EnvironmentServicesWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={Services.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.services} />
-                      }
-                    />
-                  </EnvironmentServicesWrapper>
-                </PublicWrapper>
-
-                <PublicWrapper path="cronjobs">
-                  <NotFound default subject="cronjob" />
-                  <RouteWrapper
-                    path="add"
-                    Component={CronJobs.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <OpenedCronJobWrapper path=":cronjobId">
-                    <RouteWrapper
-                      path="/"
-                      Component={CronJobs.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path="edit"
-                      Component={CronJobs.Edit}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                  </OpenedCronJobWrapper>
-                  <EnvironmentCronJobsWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={CronJobs.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.cronjobs} />
-                      }
-                    />
-                  </EnvironmentCronJobsWrapper>
-                </PublicWrapper>
-
-                <PublicWrapper path="applications">
-                  <NotFound default subject="application" />
-                  <RouteWrapper
-                    path="add"
-                    Component={Applications.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <EnvironmentApplicationsWrapper path="/">
-                    <RouteWrapper
-                      path="/"
-                      Component={Applications.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.applications} />
-                      }
-                    />
-                  </EnvironmentApplicationsWrapper>
-
-                  <OpenedApplicationWrapper path=":applicationId">
-                    <RouteWrapper
-                      path="/"
-                      Component={Applications.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path="edit"
-                      Component={Applications.Edit}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                    <RouteWrapper
-                      path="ssl"
-                      Component={SSL.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                    <RouteWrapper
-                      path="deploy"
-                      Component={Deploy.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-
-                    <PublicWrapper path="deployments">
-                      <NotFound default subject="deployments" />
-                      <ApplicationDeploymentsWrapper path="/">
-                        <RouteWrapper
-                          path="/"
-                          Component={Deployments.Summary}
-                          fallback={
-                            <LoadingTable
-                              cells={loadingTableCells.application_deploymnets}
-                            />
-                          }
+                        <LoadingTable
+                          cells={loadingTableCells.environment_members}
                         />
-                      </ApplicationDeploymentsWrapper>
-                    </PublicWrapper>
-
-                    <ApplicationPipelinesWrapper path="pipeline">
-                      <NotFound default subject="pipeline" />
+                      }
+                    />
+                  </PublicWrapper>
+                  <PublicWrapper path="network">
+                    <NotFound default subject="network" />
+                    <RouteWrapper
+                      path="add"
+                      Component={NetworkRules.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <OpenedNetworkRuleWrapper path=":networkId">
                       <RouteWrapper
                         path="/"
-                        Component={Pipeline.Summary}
+                        Component={NetworkRules.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                    </OpenedNetworkRuleWrapper>
+                    <EnvironmentNetworkRulesWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={NetworkRules.Summary}
                         fallback={
                           <LoadingTable
-                            cells={loadingTableCells.application_pipelines}
+                            cells={loadingTableCells.network_rules}
                           />
                         }
                       />
-                      <RouteWrapper
-                        path="add"
-                        Component={Pipeline.New}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </ApplicationPipelinesWrapper>
+                    </EnvironmentNetworkRulesWrapper>
+                  </PublicWrapper>
 
-                    <PublicWrapper path="variables">
-                      <NotFound default subject="variables" />
+                  <PublicWrapper path="servers">
+                    <NotFound default subject="servers" />
+                    <RouteWrapper
+                      path="add"
+                      Component={Servers.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <OpenedServerWrapper path=":serverId">
                       <RouteWrapper
-                        path="add"
-                        Component={Variables.New}
+                        path="/"
+                        Component={Servers.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                      <RouteWrapper
+                        path="/setup/"
+                        Component={Servers.Setup}
                         fallback={
                           <Container>
                             <LoadingForm />
                           </Container>
                         }
                       />
-                      <OpenedVariableWrapper path=":variableId">
+                      <RouteWrapper
+                        path="/redefine-connection/"
+                        Component={Servers.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                    </OpenedServerWrapper>
+                    <EnvironmentServersWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={Servers.Summary}
+                        fallback={
+                          <LoadingTable cells={loadingTableCells.servers} />
+                        }
+                      />
+                    </EnvironmentServersWrapper>
+                  </PublicWrapper>
+
+                  <PublicWrapper path="daemons">
+                    <NotFound default subject="daemon" />
+                    <RouteWrapper
+                      path="add"
+                      Component={Daemons.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <OpenedDaemonWrapper path=":daemonId">
+                      <RouteWrapper
+                        path="/"
+                        Component={Daemons.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                      <RouteWrapper
+                        path="edit"
+                        Component={Daemons.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                    </OpenedDaemonWrapper>
+                    <EnvironmentDaemonsWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={Daemons.Summary}
+                        fallback={
+                          <LoadingTable cells={loadingTableCells.daemons} />
+                        }
+                      />
+                    </EnvironmentDaemonsWrapper>
+                  </PublicWrapper>
+
+                  <PublicWrapper path="ssh-keys">
+                    <NotFound default subject="SSH key" />
+                    <RouteWrapper
+                      path="add"
+                      Component={SSHKeys.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <OpenedSSHKeyWrapper path=":sshKeyId">
+                      <RouteWrapper
+                        path="/"
+                        Component={SSHKeys.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                    </OpenedSSHKeyWrapper>
+                    <EnvironmentSSHKeysWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={SSHKeys.Summary}
+                        fallback={
+                          <LoadingTable cells={loadingTableCells.ssh_keys} />
+                        }
+                      />
+                    </EnvironmentSSHKeysWrapper>
+                  </PublicWrapper>
+
+                  <PublicWrapper path="services">
+                    <NotFound default subject="service" />
+                    <RouteWrapper
+                      path="add"
+                      Component={Services.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <OpenedServiceWrapper path=":serviceId">
+                      <RouteWrapper
+                        path="/"
+                        Component={Services.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                    </OpenedServiceWrapper>
+                    <EnvironmentServicesWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={Services.Summary}
+                        fallback={
+                          <LoadingTable cells={loadingTableCells.services} />
+                        }
+                      />
+                    </EnvironmentServicesWrapper>
+                  </PublicWrapper>
+
+                  <PublicWrapper path="cronjobs">
+                    <NotFound default subject="cronjob" />
+                    <RouteWrapper
+                      path="add"
+                      Component={CronJobs.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <OpenedCronJobWrapper path=":cronjobId">
+                      <RouteWrapper
+                        path="/"
+                        Component={CronJobs.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                      <RouteWrapper
+                        path="edit"
+                        Component={CronJobs.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                    </OpenedCronJobWrapper>
+                    <EnvironmentCronJobsWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={CronJobs.Summary}
+                        fallback={
+                          <LoadingTable cells={loadingTableCells.cronjobs} />
+                        }
+                      />
+                    </EnvironmentCronJobsWrapper>
+                  </PublicWrapper>
+
+                  <PublicWrapper path="applications">
+                    <NotFound default subject="application" />
+                    <RouteWrapper
+                      path="add"
+                      Component={Applications.New}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                    <EnvironmentApplicationsWrapper path="/">
+                      <RouteWrapper
+                        path="/"
+                        Component={Applications.Summary}
+                        fallback={
+                          <LoadingTable
+                            cells={loadingTableCells.applications}
+                          />
+                        }
+                      />
+                    </EnvironmentApplicationsWrapper>
+
+                    <OpenedApplicationWrapper path=":applicationId">
+                      <RouteWrapper
+                        path="/"
+                        Component={Applications.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                      <RouteWrapper
+                        path="edit"
+                        Component={Applications.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="ssl"
+                        Component={SSL.New}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="deploy"
+                        Component={Deploy.New}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+
+                      <PublicWrapper path="deployments">
+                        <NotFound default subject="deployments" />
+                        <ApplicationDeploymentsWrapper path="/">
+                          <RouteWrapper
+                            path="/"
+                            Component={Deployments.Summary}
+                            fallback={
+                              <LoadingTable
+                                cells={
+                                  loadingTableCells.application_deploymnets
+                                }
+                              />
+                            }
+                          />
+                        </ApplicationDeploymentsWrapper>
+                      </PublicWrapper>
+
+                      <ApplicationPipelinesWrapper path="pipeline">
+                        <NotFound default subject="pipeline" />
                         <RouteWrapper
-                          path="edit"
-                          Component={Variables.Edit}
+                          path="/"
+                          Component={Pipeline.Summary}
+                          fallback={
+                            <LoadingTable
+                              cells={loadingTableCells.application_pipelines}
+                            />
+                          }
+                        />
+                        <RouteWrapper
+                          path="add"
+                          Component={Pipeline.New}
                           fallback={
                             <Container>
                               <LoadingForm />
                             </Container>
                           }
                         />
-                      </OpenedVariableWrapper>
-                      <ApplicationVariablesWrapper path="/">
+                      </ApplicationPipelinesWrapper>
+
+                      <PublicWrapper path="variables">
+                        <NotFound default subject="variables" />
                         <RouteWrapper
-                          path="/"
-                          Component={Variables.Summary}
+                          path="add"
+                          Component={Variables.New}
                           fallback={
-                            <LoadingTable
-                              cells={loadingTableCells.application_variables}
-                            />
+                            <Container>
+                              <LoadingForm />
+                            </Container>
                           }
                         />
-                      </ApplicationVariablesWrapper>
-                    </PublicWrapper>
-                  </OpenedApplicationWrapper>
-                </PublicWrapper>
-              </OpenedEnvironmentWrapper>
-            </PublicWrapper>
-          </OpenedProjectWrapper>
-        </PrivateRouteWrapper>
+                        <OpenedVariableWrapper path=":variableId">
+                          <RouteWrapper
+                            path="edit"
+                            Component={Variables.Edit}
+                            fallback={
+                              <Container>
+                                <LoadingForm />
+                              </Container>
+                            }
+                          />
+                        </OpenedVariableWrapper>
+                        <ApplicationVariablesWrapper path="/">
+                          <RouteWrapper
+                            path="/"
+                            Component={Variables.Summary}
+                            fallback={
+                              <LoadingTable
+                                cells={loadingTableCells.application_variables}
+                              />
+                            }
+                          />
+                        </ApplicationVariablesWrapper>
+                      </PublicWrapper>
+                    </OpenedApplicationWrapper>
+                  </PublicWrapper>
+                </OpenedEnvironmentWrapper>
+              </PublicWrapper>
+            </OpenedProjectWrapper>
+          </PrivateRouteWrapper>
 
-        {/* This is temporary redirect for a removed route, until we have removed all references to it */}
-        <Redirect
-          noThrow
-          from="/projects/:projectId"
-          to="/projects/:projectId/environments"
-        />
+          {/* This is temporary redirect for a removed route, until we have removed all references to it */}
+          <Redirect
+            noThrow
+            from="/projects/:projectId"
+            to="/projects/:projectId/environments"
+          />
 
-        <Redirect noThrow from="*" to="/projects" />
+          <Redirect noThrow from="*" to="/projects" />
+        </App>
       </ReachRouter>
     </Suspense>
   )
