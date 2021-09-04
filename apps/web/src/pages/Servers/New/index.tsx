@@ -15,6 +15,7 @@ import useLocation from 'src/hooks/useLocation'
 import OriginStep from './OriginStep'
 import SpecificationsStep2 from './SpecificationsStep2'
 import SpecificationsStep3 from './SpecificationsStep3'
+import ReviewStep from './ReviewStep'
 import { awsStepDetails } from './Forms/AWSForm'
 import { digitalOceanStepDetails } from './Forms/DigitalOceanForm'
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
@@ -220,6 +221,11 @@ const AddServer = () => {
       label: 'Server OS',
       component: <SpecificationsStep3 provider={provider!} />,
       validateFields: ['os', 'servername', 'hostname'],
+    },
+    {
+      label: 'Review',
+      component: <ReviewStep provider={provider!} />,
+      validateFields: [],
     },
   ]
 

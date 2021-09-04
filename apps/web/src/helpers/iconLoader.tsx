@@ -8,6 +8,7 @@ import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
 import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDeploymentUnit'
 import { AiOutlineCloudServer } from '@react-icons/all-files/ai/AiOutlineCloudServer'
 import { AiOutlineCheck } from '@react-icons/all-files/ai/AiOutlineCheck'
+import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
 
 // BoxIcons
 import { BiGitBranch } from '@react-icons/all-files/bi/BiGitBranch'
@@ -47,6 +48,7 @@ import { MdAdd } from '@react-icons/all-files/md/MdAdd'
 
 // Remix Icon
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
+import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 
 // Bootstrap Icons
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
@@ -54,6 +56,7 @@ import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
 // Feather
 import { FiLogOut } from '@react-icons/all-files/fi/FiLogOut'
 import { FiGitBranch } from '@react-icons/all-files/fi/FiGitBranch'
+import { FiPlusCircle } from '@react-icons/all-files/fi/FiPlusCircle'
 
 // Devicons
 import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
@@ -67,6 +70,7 @@ import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
 import { GrStorage } from '@react-icons/all-files/gr/GrStorage'
 import { getImageAssetURLFor } from './assets'
 
+import ubuntuSVG from 'src/assets/images/icons_svgs/ubuntu.svg'
 const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')
 const bitbucketWhiteSVG = getImageAssetURLFor('icons_svgs/bitbucket_white.svg')
 const githubSVG = getImageAssetURLFor('icons_svgs/github.svg')
@@ -159,6 +163,9 @@ export const iconList: IconList[] = [
   },
   { type: 'icon', accessor: 'outlineServer', component: FiServer },
   { type: 'icon', accessor: 'storage', component: GrStorage },
+  { type: 'icon', accessor: 'mapPinLine', component: RiMapPinLine },
+  { type: 'icon', accessor: 'outlineSafety', component: AiOutlineSafety },
+  { type: 'icon', accessor: 'plusCircle', component: FiPlusCircle },
 
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
@@ -182,6 +189,11 @@ export const iconList: IconList[] = [
     type: 'image',
     accessor: 'digitalocean',
     component: digitaloceanSVG,
+  },
+  {
+    type: 'image',
+    accessor: 'ubuntu',
+    component: ubuntuSVG,
   },
 ]
 
