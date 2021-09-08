@@ -13,6 +13,7 @@ cache:
 lint:
   stage: quality_gate
   script: |
+    bash .gitlab-ci-deploy-with-devopness.sh ${GITLAB_USER_LOGIN} ${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME} ${DEVOPNESS_DEPLOYMENT_HOOKS}
     yarn
     yarn lint
   tags:
