@@ -12,20 +12,30 @@ import { Container, Steppers } from 'src/components/Forms'
 import ProviderStep from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import CredentialsStep from 'src/pages/Profile/CloudProviders/New/CredentialStep'
 
-export enum CloudProviderValues {
-  AWS = '2',
-  DIGITAL_OCEAN = '3',
+export interface ProviderOption {
+  label: string
+  value: 'aws' | 'digitalocean'
 }
 
-interface CloudProviderForm {
-  provider_id: {
-    label: string
-    value: number
-  }
+export interface CloudProviderForm {
+  provider_name: ProviderOption
   name: string
-  key: string
+  access_key: string
   secret: string
 }
+
+const steppersData = [
+  {
+    label: 'Cloud Provider',
+    component: <ProviderStep />,
+    validateFields: ['provider_name'],
+  },
+  {
+    label: 'Credentials',
+    component: <CredentialsStep />,
+    validateFields: ['name', 'key'],
+  },
+]
 
 const NewCloudProvider = () => {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
@@ -48,24 +58,11 @@ const NewCloudProvider = () => {
     resetOpenedCredentialError
   )
 
-  const steppersData = [
-    {
-      label: 'Cloud Provider',
-      component: <ProviderStep />,
-      validateFields: ['provider_id'],
-    },
-    {
-      label: 'Credentials',
-      component: <CredentialsStep />,
-      validateFields: ['name', 'key'],
-    },
-  ]
-
   const onSubmit = (data: CloudProviderForm): void => {
     const createCloudProvider: SdkModels.CredentialCreate = {
-      provider_id: data.provider_id.value,
+      provider_name: data.provider_name.value,
+      access_key: data.access_key,
       name: data.name,
-      key: data.key,
       secret: data.secret,
     }
 

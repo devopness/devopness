@@ -70,9 +70,14 @@ const OriginStep = ({ onChangeProvider }: OriginStepProps) => {
     return []
   }, [credentials.data])
 
-  const getCredentialsOptions = (providerAcronym: 'aws' | 'digitalocean') => {
+  const getCredentialsOptions = (providerSelected: 'aws' | 'digitalocean') => {
     const options: OptionProps[] = credentialsActive
-      .filter(({ provider }) => provider?.acronym === providerAcronym)
+      .filter(({ provider }) => {
+        if (provider) {
+          return provider.code === providerSelected
+        }
+        return false
+      })
       .map((credential) => ({
         value: credential.id,
         label: credential.name,

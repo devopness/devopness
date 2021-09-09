@@ -2,21 +2,21 @@ import React from 'react'
 import { Text, Label, Select } from 'src/components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { CloudProviderValues } from '.'
+import { CloudProviderForm, ProviderOption } from '.'
+
+const cloudProvidersDefault: ProviderOption[] = [
+  {
+    label: 'Amazon Web Services',
+    value: 'aws',
+  },
+  {
+    label: 'Digital Ocean',
+    value: 'digitalocean',
+  },
+]
 
 const ProviderStep = () => {
-  const { formState, control } = useFormContext()
-
-  const cloudProvidersDefault = [
-    {
-      label: 'Amazon Web Services',
-      value: CloudProviderValues.AWS,
-    },
-    {
-      label: 'Digital Ocean',
-      value: CloudProviderValues.DIGITAL_OCEAN,
-    },
-  ]
+  const { formState, control } = useFormContext<CloudProviderForm>()
 
   return (
     <>
@@ -34,13 +34,13 @@ const ProviderStep = () => {
           <Select
             inputref={ref}
             options={cloudProvidersDefault}
-            error={formState.errors?.provider_id}
+            error={formState.errors?.provider_name}
             placeholder="Select..."
             {...controllerProps}
           />
         )}
-        name="provider_id"
-        key="provider_id"
+        name="provider_name"
+        key="provider_name"
         rules={{ required: true }}
         defaultValue={null}
       />

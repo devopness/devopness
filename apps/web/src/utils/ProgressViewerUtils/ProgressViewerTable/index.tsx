@@ -66,14 +66,8 @@ interface ProgressViewerTableData {
   expanded?: boolean
 }
 
-interface Resource extends SdkModels.Resource {
-  data: {
-    name?: string
-  }
-}
-
 interface Action extends SdkModels.Action {
-  resource: Resource
+  resource: SdkModels.Resource
 }
 
 interface ActionLog {

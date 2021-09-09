@@ -10,14 +10,10 @@ import ProgressViewerHeaderComponent, {
   ProgressViewerHeaderData,
 } from 'src/components/ProgressViewerHeader'
 
-interface Resource extends SdkModels.Resource {
-  data: {
-    name?: string
-  }
-}
+import { ResourceProps } from '../ProgressViewerTable.types'
 
 interface Action extends SdkModels.Action {
-  resource: Resource
+  resource: ResourceProps
 }
 
 const MODULE_ICONS = {
@@ -66,22 +62,20 @@ const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) => {
   return MODULE_ICONS.application
 }
 
+const getFormattedDate = (date: string | null | undefined) => {
+  if (date) {
+    return moment(date).format('MMMM DD, YYYY, HH:mm:ss')
+  }
+  return ''
+}
+
 const ProgressViewerHeader = () => {
   const { openedAction } = useActions()
 
-  const openedActionData: Action = openedAction.data
+  const openedActionData: Action | null = openedAction.data
 
-  const startedAt: string = useMemo(() => {
-    if (openedActionData?.started_at) {
-      return moment(openedActionData.started_at).format(
-        'MMMM DD, YYYY, HH:mm:ss'
-      )
-    }
-    return ''
-  }, [openedActionData?.started_at])
-
-  const progressViewerHeader: ProgressViewerHeaderData = useMemo(() => {
-    return {
+  const progressViewerHeader: ProgressViewerHeaderData = useMemo(
+    () => ({
       actionName: openedActionData?.type_human_readable || '',
       moduleName: openedActionData?.resource?.type_human_readable || '',
       moduleIcon: getModuleIcon(openedActionData?.resource?.type),
@@ -89,13 +83,14 @@ const ProgressViewerHeader = () => {
       showModuleSubDescription: false,
       environmentName: openedActionData?.environment?.name || '',
       status: openedActionData?.status || SdkModels.ActionStatus.Pending,
-      startedAt,
+      startedAt: getFormattedDate(openedActionData?.started_at),
       triggeredBy: openedActionData?.triggered_by_user?.name || '',
       successCounter: openedActionData?.summary?.servers.completed || 0,
       failedCounter: openedActionData?.summary?.servers.failed || 0,
       isLoading: openedActionData === null,
-    }
-  }, [openedActionData])
+    }),
+    [openedActionData]
+  )
 
   return (
     <ProgressViewerHeaderComponent

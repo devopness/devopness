@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { DrawerContainerProps } from './ProgressViewerDrawer/ProgressViewerDrawer.types'
+import { DrawerContainerProps } from './ProgressViewerDrawer'
 
 interface IconContentProps {
   icon?: string

@@ -128,7 +128,7 @@ const AddServer = () => {
       )
 
       if (selectedCredential && selectedCredential.provider) {
-        return selectedCredential.provider.acronym as ProvidersAcronym
+        return selectedCredential.provider.code as ProvidersAcronym
       }
     }
   }

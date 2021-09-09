@@ -6,7 +6,7 @@ import { getColor } from 'src/helpers/theme'
 import { useActions } from 'src/app/redux/actions'
 
 import EmptyData from 'src/components/EmptyData'
-import Card from 'src/components/Card'
+import Card, { CardProps } from 'src/components/Card'
 
 import useLocation from 'src/hooks/useLocation'
 
@@ -18,12 +18,27 @@ import {
   DrawerBody,
   DrawerTitle,
 } from './styled'
-import {
-  DrawerContainerProps,
-  RecentActionsProps,
-  ListCardsProps,
-  ActionRelationProps,
-} from './ProgressViewerDrawer.types'
+
+export interface DrawerContainerProps {
+  active: boolean
+}
+
+export interface RecentActionsProps extends CardProps {
+  id: number
+}
+
+export interface ListCardsProps {
+  recentActions: RecentActionsProps[]
+}
+
+export interface ActionRelationProps extends SdkModels.ActionRelation {
+  resource: {
+    type_human_readable: string
+    data?: {
+      name?: string
+    }
+  }
+}
 
 const moduleColorsAndIcons = [
   {
@@ -98,11 +113,8 @@ const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
 }
 
 const mountListActions = (actions: ActionRelationProps[]) => {
-  const { Completed, Failed } = SdkModels.ActionStatus
-
-  const listActions: RecentActionsProps[] = actions
-    .filter(({ status }) => status === Completed || status === Failed)
-    .map(({ id, status, resource, type_human_readable }) => {
+  const listActions: RecentActionsProps[] = actions.map(
+    ({ id, status, resource, type_human_readable }) => {
       const { Deployment, Application } = SdkModels.ResourceType
       const currentResource = resource.type_human_readable.toLowerCase()
 
@@ -119,10 +131,11 @@ const mountListActions = (actions: ActionRelationProps[]) => {
         avatarWrapperBackgroundColor: resourceModule?.color,
         headerBackgroundColor: statusColor.background,
         headerBorderBottomColor: statusColor.borderLine,
-        title: `${resource.type_human_readable}: ${resource.data.name}`,
+        title: `${resource.type_human_readable}: ${resource.data?.name}`,
         subtitle: type_human_readable,
       }
-    })
+    }
+  )
 
   return listActions
 }
