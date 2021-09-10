@@ -20,6 +20,7 @@ import {
   TableWrapper,
   BaseTable,
   TableTr,
+  TableIndentation,
   TableCellWrapper,
   TableCellValue,
 } from './styled'
@@ -59,6 +60,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
     },
     useExpanded
   )
+  const isIndented = props.layout === 'indented'
 
   return (
     <TableWrapper smallContainer>
@@ -71,9 +73,13 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         <thead>
           {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => (
             <tr {...headerGroup.getHeaderGroupProps()}>
-              {headerGroup.headers.map((headerGroup: HeaderGroup<T>) => {
+              {headerGroup.headers.map((headerGroup: HeaderGroup<T>, i) => {
                 return (
-                  <th className="translate" {...headerGroup.getHeaderProps()}>
+                  <th
+                    className="translate"
+                    {...headerGroup.getHeaderProps()}
+                    {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
+                  >
                     {headerGroup.render('Header')}
                   </th>
                 )
@@ -86,6 +92,9 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
           {tableInstance.rows.map((row: Row<T>) => {
             tableInstance.prepareRow(row)
             const rowProps: TableRowProps = row.getRowProps()
+            const isIndentedSubrow =
+              isIndented &&
+              row.original.rowType?.toLocaleLowerCase() === 'subrow'
             return (
               <Fragment key={`fragment-${rowProps.key}`}>
                 <TableTr
@@ -97,12 +106,19 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
                   numberOfColumns={tableInstance.visibleColumns.length}
                   fixedLineEnabled={row.original?.fixedLine?.activated}
                   disabledRow={row.original?.disabled || props.disabledTable}
+                  className={isIndentedSubrow ? 'indented' : ''}
                   {...rowProps}
                 >
-                  {row.cells.map((cell: Cell<T, any>) => (
+                  {isIndentedSubrow ? <TableIndentation /> : null}
+                  {row.cells.map((cell: Cell<T, any>, i) => (
                     <td
                       className="translate normal-td"
                       {...cell.getCellProps()}
+                      {...(isIndented &&
+                      row.original.rowType === 'row' &&
+                      i === 0
+                        ? { colSpan: 2 }
+                        : {})}
                     >
                       <TableCellWrapper className="cell-wrapper">
                         <TableCellValue>{cell.render('Cell')}</TableCellValue>
@@ -117,6 +133,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
                       key={`expanded-tr-${row.index}`}
                       className="expanded-tr"
                     >
+                      {isIndented ? <TableIndentation /> : null}
                       <td
                         key={`expanded-td-${row.index}`}
                         colSpan={tableInstance.visibleColumns.length}

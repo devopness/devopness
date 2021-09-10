@@ -488,6 +488,11 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
             columns={columns}
             data={progressViewerTableData}
             hoverColor={currentRoute().background}
+            layout={
+              progressViewerTableData[0]?.subRows?.length === 0
+                ? 'default'
+                : 'indented'
+            }
             customSubRowInjection={customSubRowInjection}
           />
         </TableWrapper>

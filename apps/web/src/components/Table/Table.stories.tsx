@@ -1,7 +1,14 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 import { Cell, Column, RowOriginalProps } from 'react-table'
-import { withKnobs, text, boolean, select, color } from '@storybook/addon-knobs'
+import {
+  withKnobs,
+  text,
+  boolean,
+  select,
+  color,
+  radios,
+} from '@storybook/addon-knobs'
 import { storiesOf } from '@storybook/react'
 
 import LoadingTable, { RowVariation } from './Loading'
@@ -556,6 +563,11 @@ const WithSteps = () => (
   <Table<WithStepsTableData>
     columns={columnsWithSteps}
     data={dataWithSteps}
+    layout={radios(
+      'Layout',
+      { Default: 'default', Indented: 'indented' },
+      'indented'
+    )}
     hoverColor="#f8f9ff"
     customSubRowInjection={customSubRowInjectionTableData}
   />

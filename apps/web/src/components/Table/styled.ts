@@ -84,11 +84,6 @@ export const BaseTable = styled.table<BaseTableProps>`
 `
 
 export const TableTr = styled.tr<TableTrProps>`
-  background-color: ${function (props) {
-    return (
-      props.fixedLineEnabled && (props.lineBackgroundColor || props.hoverColor)
-    )
-  }};
   opacity: ${(props) => props.disabledRow && 0.3};
   pointer-events: ${(props) => props.disabledRow && 'none'};
 
@@ -109,6 +104,10 @@ export const TableTr = styled.tr<TableTrProps>`
     }
   }
 
+  &.indented td:nth-child(2) {
+    padding-left: 0;
+  }
+
   &:first-child {
     td {
       border-top: 1px solid ${getColor('stroke')};
@@ -123,20 +122,6 @@ export const TableTr = styled.tr<TableTrProps>`
         (props.lineBackgroundColor || props.hoverColor)
       )
     }};
-
-    &:first-child {
-      &:before {
-        ${function ({ fixedLineEnabled, lineBackgroundColor, hoverColor }) {
-          return (
-            fixedLineEnabled &&
-            pseudoBorderStyled(lineBackgroundColor || hoverColor)
-          )
-        }};
-        left: -26px;
-        border-radius: 25px 0 0 25px;
-        border-left: 1px solid ${getColor('stroke')};
-      }
-    }
 
     &:last-child {
       &:before {
@@ -157,31 +142,46 @@ export const TableTr = styled.tr<TableTrProps>`
     }
   }
 
-  &:hover {
-    .normal-td {
-      position: relative;
-      background-color: ${(props) => props.lineHoverColor || props.hoverColor};
+  .normal-td:first-child,
+  &.indented td:nth-child(2) {
+    &:before {
+      ${function ({ fixedLineEnabled, lineBackgroundColor, hoverColor }) {
+        return (
+          fixedLineEnabled &&
+          pseudoBorderStyled(lineBackgroundColor || hoverColor)
+        )
+      }};
+      left: -26px;
+      border-radius: 25px 0 0 25px;
+      border-left: 1px solid ${getColor('stroke')};
+    }
+  }
 
-      &:first-child {
-        &:before {
-          ${function ({ lineHoverColor, hoverColor }) {
-            return pseudoBorderStyled(lineHoverColor || hoverColor)
-          }};
-          left: -26px;
-          border-radius: 25px 0 0 25px;
-          border-left: 1px solid ${getColor('stroke')};
-        }
+  &:hover .normal-td {
+    position: relative;
+    background-color: ${(props) => props.lineHoverColor || props.hoverColor};
+
+    &:last-child {
+      &:before {
+        ${function ({ lineHoverColor, hoverColor }) {
+          return pseudoBorderStyled(lineHoverColor || hoverColor)
+        }};
+        right: -26px;
+        border-radius: 0 25px 25px 0;
+        border-right: 1px solid ${getColor('stroke')};
       }
-      &:last-child {
-        &:before {
-          ${function ({ lineHoverColor, hoverColor }) {
-            return pseudoBorderStyled(lineHoverColor || hoverColor)
-          }};
-          right: -26px;
-          border-radius: 0 25px 25px 0;
-          border-right: 1px solid ${getColor('stroke')};
-        }
-      }
+    }
+  }
+
+  &:hover .normal-td:first-child,
+  &.indented:hover td:nth-child(2) {
+    &:before {
+      ${function ({ lineHoverColor, hoverColor }) {
+        return pseudoBorderStyled(lineHoverColor || hoverColor)
+      }};
+      left: -26px;
+      border-radius: 25px 0 0 25px;
+      border-left: 1px solid ${getColor('stroke')};
     }
   }
 
@@ -189,6 +189,12 @@ export const TableTr = styled.tr<TableTrProps>`
     padding: 0px;
     padding-bottom: 15px;
   }
+`
+
+export const TableIndentation = styled.td`
+  width: 15px;
+  padding: 0px;
+  border-bottom: none !important;
 `
 
 export const ButtonWrapper = styled.div`
