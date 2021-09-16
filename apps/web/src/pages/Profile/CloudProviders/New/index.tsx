@@ -9,37 +9,24 @@ import useLocation from 'src/hooks/useLocation'
 
 import { Container, Steppers } from 'src/components/Forms'
 
-import ProviderStep from 'src/pages/Profile/CloudProviders/New/ProviderStep'
+import ProviderStep, { CloudProviderOptions } from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import CredentialsStep from 'src/pages/Profile/CloudProviders/New/CredentialStep'
+import { useStaticData } from 'src/app/redux/static-data'
 
-export interface ProviderOption {
-  label: string
-  value: 'aws' | 'digitalocean'
-}
-
-export interface CloudProviderForm {
-  provider_name: ProviderOption
-  name: string
+interface CloudProviderForm {
+  provider_name: {
+    label: string
+    value: string
+  }
   access_key: string
+  name: string
   secret: string
 }
-
-const steppersData = [
-  {
-    label: 'Cloud Provider',
-    component: <ProviderStep />,
-    validateFields: ['provider_name'],
-  },
-  {
-    label: 'Credentials',
-    component: <CredentialsStep />,
-    validateFields: ['name', 'key'],
-  },
-]
 
 const NewCloudProvider = () => {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
   const { location, navigate } = useLocation()
+  const { fetchServerOptions, staticData: { servers } } = useStaticData()
 
   const {
     addCredential,
@@ -58,14 +45,41 @@ const NewCloudProvider = () => {
     resetOpenedCredentialError
   )
 
+  useEffect(() => {
+    fetchServerOptions()
+  }, [])
+
+  const providerName = useFormMethods.getValues('provider_name')?.value
+  const validCloudProviders = servers.providers?.filter(({ cloud_services }) => !!cloud_services.length) || []
+  const settings = validCloudProviders.find(provider => provider.value === providerName)?.settings || []
+  const settingKeys: string[] = settings?.map(({ name }) => name) || []
+  const cloudProvidersOptions: CloudProviderOptions[] = validCloudProviders.map(({
+    value,
+    human_readable
+  }) => ({
+    value,
+    label: human_readable
+  }))
+  const steppersData = [
+    {
+      label: 'Cloud Provider',
+      component: <ProviderStep cloudProviders={cloudProvidersOptions} />,
+      validateFields: ['provider_name'],
+    },
+    {
+      label: 'Credentials',
+      component: <CredentialsStep settings={settings} />,
+      validateFields: ['name', ...settingKeys],
+    },
+  ]
+
   const onSubmit = (data: CloudProviderForm): void => {
     const createCloudProvider: SdkModels.CredentialCreate = {
       provider_name: data.provider_name.value,
-      access_key: data.access_key,
       name: data.name,
+      access_key: data.access_key,
       secret: data.secret,
     }
-
     addCredential(createCloudProvider)
   }
 

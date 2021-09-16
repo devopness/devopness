@@ -1,14 +1,35 @@
 import React from 'react'
-import { Text, Label, Input } from 'src/components/Forms'
+import { Text, Input } from 'src/components/Forms'
 import { useFormContext } from 'react-hook-form'
+import DynamicField from 'src/components/Forms/DynamicField'
+import { SdkModels } from '@devopness/sdk-js'
 
-import { CloudProviderForm } from '.'
+interface CredentialStepProps {
+  settings: SdkModels.CloudProviderProperty[]
+}
 
-const CredentialStep = () => {
-  const { errors, register, getValues } = useFormContext<CloudProviderForm>()
-  const { provider_name } = getValues()
-  const isAWS = provider_name && provider_name.value === 'aws'
+enum FieldType {
+  integer = 'number',
+  string = 'text',
+  boolean = 'boolean'
+}
 
+const CredentialStep = ({ settings }: CredentialStepProps) => {
+  const normalizedSettings = settings.map(({
+    name,
+    validation,
+    default_value,
+    name_human_readable,
+  }) => ({
+    name,
+    defaultValue: default_value,
+    name_human_readable,
+    validation: {
+      ...validation,
+      type: FieldType[validation.type]
+    }
+  }))
+  const form = useFormContext()
   return (
     <>
       <Text
@@ -18,38 +39,34 @@ const CredentialStep = () => {
           to create instances, otherwise Devopness will be unable to add new Servers.
         `}
       />
-      <Label
-        value="Name"
-        help
-        helpValue="A name to easily identify your credential"
-      />
       <Input
-        key="name"
-        name="name"
-        type="text"
-        inputref={register({ required: true })}
-        error={errors?.name}
+        label={{
+          value: 'Name',
+          help: true,
+          helpValue: 'A name to easily identify your credential'
+        }}
+        key='name'
+        name='name'
+        type='text'
+        inputref={form.register({ required: true })}
+        error={form.errors?.name}
       />
-      <Label value="Key" />
-      <Input
-        key="access_key"
-        name="access_key"
-        type="text"
-        inputref={register({ required: true })}
-        error={errors?.access_key}
-      />
-      {isAWS && (
-        <>
-          <Label value="Secret" />
-          <Input
-            key="secret"
-            name="secret"
-            type="text"
-            inputref={register({ required: true })}
-            error={errors?.secret}
-          />
-        </>
-      )}
+      {normalizedSettings?.map(({
+        name,
+        defaultValue,
+        validation,
+        name_human_readable
+      }) => {
+        return <DynamicField
+          defaultValue={defaultValue}
+          validation={validation}
+          key={name}
+          name={name}
+          form={form}
+          error={form.errors[name]}
+          label={{ value: name_human_readable }}
+        />
+      })}
     </>
   )
 }

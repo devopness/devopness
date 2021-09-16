@@ -1,4 +1,5 @@
 import React, { memo, InputHTMLAttributes } from 'react'
+import { Label, LabelProps } from '../'
 
 import ErrorMessageComponent from '../../ErrorMessage'
 import { Container, InputText } from './styled'
@@ -9,6 +10,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   removeArrows?: boolean
   error?: any
   inputref?: any
+  label?: LabelProps
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
@@ -18,6 +20,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 const Input = (props: InputProps) => {
   return (
     <Container>
+      {props.label && <Label {...props.label} />}
       <InputText
         className="translate"
         ref={props.inputref}

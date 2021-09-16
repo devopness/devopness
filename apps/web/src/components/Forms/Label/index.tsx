@@ -9,7 +9,7 @@ import {
   QuestionIcon
 } from './styled'
 
-interface LabelProps {
+export interface LabelProps {
   value: string;
   help?: boolean;
   helpValue?: string;

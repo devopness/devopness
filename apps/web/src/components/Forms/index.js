@@ -4,7 +4,7 @@ import Input from './Input'
 import Select, { OptionProps } from './Select'
 import Steppers from './Steppers'
 import Text from './Text'
-import Label from './Label'
+import Label, { LabelProps } from './Label'
 import Illustration from './Illustration'
 import Alert from './Alert'
 import TextArea from './TextArea'
@@ -23,4 +23,5 @@ export {
   TextArea,
   SelectCustom,
   OptionProps,
+  LabelProps
 }
