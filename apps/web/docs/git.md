@@ -22,34 +22,39 @@ We follow git-flow so we have the following definitions:
 
 ## 2  Our patterns
 
-### 2.1 Action Types
+### 2.1 Commits
 
-Action Types are used to clearly define what is your purpose with a `feature_branch` or `commit`. 
-We have the following `ACTION_TYPE`'s:
+When writing commit messages we adhere as much as possible to the patterns suggested by [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#summary).
+This convention has a set of rules to make the commit messages more meaningful and easier to read.
 
-- `fea` - New functionality
-- `enh` - Enhance for an existing feature
-- `fix` - Fixes a feature
-- `ref` - Refactors code
-- `oth` - Other (moving files, renaming, updating readme)
+The based pattern of commit message is:  `<type>: <description of commit>`
+**Example:** `feat: change the color of main theme to red`
 
-### 2.2 Commits
+We use mainly the types: `build`, `ci`, `chore`, `docs`, `feat`, `fix`. 
+To understand more deeply the meaning of each commit type, please refer to the documentation at
+[the Conventional Commits website](https://www.conventionalcommits.org/en/v1.0.0/#summary)
 
-Commits should follow the parrtern: `upper([ACTION_TYPE]): [Commit Action Message]`
+Please avoid the usage of `--amend` commit parameter.
+It's important to maintain the individual commits, based on our merging strategy, and therefore modifying previous commits is not considered a good practice.
 
-**Example:** `ENH: add new button colors`
+As pointed out on official [git commit documentation](https://git-scm.com/docs/git-commit):
+> You should understand the implications of rewriting history if you amend a commit that has already been published. (See the "RECOVERING FROM UPSTREAM REBASE" section in git-rebase[1].)
 
-### 2.3 Branches
+### 2.2 Branches
 
-Branches should follow the parrtern: `[ACTION_TYPE]/add-my-awesome-feature`
+Branches should follow the pattern: `<type>/add-my-awesome-feature`
 
-**Example:** `FEA: Card component`
+**Example:** `feat/insert-card-component`
 
 ---
 
 ## 3 Merge Request
 
 If you want to merge new code within the devel branch you need to open a new `Merge Request` at gitlab.
+
+We adopt the `squash and merge` merging strategy, that automatically rebase all branch commits into a single commit when merging a merge request.
+It's very important to keep each change in individual commits to its original branch/pull request, and add a clear and meaningful title to each merge request.
+When squashing a merge request the merge request title it's going to be the real commit message that will be added to the repository commit history.
 
 The `MR` should follow this model:
 
