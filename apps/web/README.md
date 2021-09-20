@@ -10,7 +10,10 @@ This project is the `Devopness` frontend web application.
 
 ## Setup
 
-- In a terminal window run `yarn -v` to make sure you have `Node.js®` and `yarn` installed
+- In a terminal window run `yarn -v`, and `node -v` to make sure you have the latest stable versions of yarn and Node.js® installed. Otherwise, follow the substeps.
+    - Install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) (it's recommended to install it via [`nvm`](https://github.com/nvm-sh/nvm#installing-and-updating)).
+    - Then, configure `nodejs` using `npm`, and checked the version installed using `node -v`.
+    - And last, install the package [`yarn`](https://yarnpkg.com/getting-started/install)
 - Clone this repo
 - In the project root folder run `yarn` or `npm install` in order to install all dependencies
 - In the project root folder copy the contents of `.env.example` file to a new `.env` file
