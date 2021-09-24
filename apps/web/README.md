@@ -21,10 +21,10 @@ This project is the `Devopness` frontend web application.
 
 **Example:**
 ```
-API_BASE_URL ='https://test-api.devopness.com'
+API_BASE_URL ='https://staging-api.devopness.com'
 ```
 
-> Note: The application needs to be rebuilt and restarted to recognize changes in the `.env` file
+> Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file
 
 ## Code style:
 in order to ensure the same code style for every contributor we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/)
