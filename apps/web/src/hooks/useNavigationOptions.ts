@@ -942,7 +942,7 @@ const useNavigationOptions = (): Route[] => {
                   onClick: () => {},
                 },
               ],
-              subcrumbs: [{ label: 'Summary', list: [] }],
+              subcrumbs: [{ label: 'Environment resources', list: [] }],
               submenuButtons: [
                 {
                   label: 'MEMBERS',

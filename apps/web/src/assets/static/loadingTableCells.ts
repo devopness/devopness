@@ -45,7 +45,7 @@ const loadingTableCells = {
   application_variables: [
     { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'VALUE', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'CREATE AT', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.TWO_BUTTONS_EFFECT,

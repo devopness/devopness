@@ -196,7 +196,7 @@ const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
         defaultValue={null}
       />
 
-      <Label value="Instance" />
+      <Label value="Instance type" />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (

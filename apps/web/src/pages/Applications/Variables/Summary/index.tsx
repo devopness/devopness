@@ -132,7 +132,7 @@ const Variables = ({
     },
     {
       accessor: 'created_at',
-      Header: 'Create At',
+      Header: 'Created at',
       Cell: (data: Cell<VariablesData>) => {
         const { created_at } = data.row.original
         if (created_at) {
