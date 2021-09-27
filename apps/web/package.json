@@ -46,6 +46,7 @@
     "@sentry/browser": "^5.15.4",
     "animate.css": "^3.7.2",
     "babel-polyfill": "^6.26.0",
+    "framer-motion": "^4.1.17",
     "highlight.js": "^9.15.10",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^1.7.0",

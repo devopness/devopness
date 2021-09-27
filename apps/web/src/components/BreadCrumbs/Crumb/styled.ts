@@ -1,11 +1,11 @@
 import styled from 'styled-components'
 
 import { getColor, getFont } from '../../../helpers/theme'
+import { ArrowShape } from 'src/components/Shared/Arrow/styled'
 
 interface StyledProps {
   zIndex: number
   last?: boolean
-  backgroundColorToArrow: string
 }
 
 interface NodeContentProps {
@@ -22,61 +22,49 @@ interface ContentBadgeProps {
 }
 
 export const Container = styled.article<StyledProps>`
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-areas: 'nodeContent iconArrow';
-  grid-column-gap: 30px;
-  justify-items: end;
-  align-items: center;
+  display: flex;
   height: 100%;
-  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
-  -moz-box-sizing: border-box; /* Firefox, other Gecko */
-  box-sizing: border-box; /* Opera/IE 8+ */
-
+  box-sizing: border-box;
+  z-index: ${(props) => props.zIndex};
   position: relative;
   cursor: pointer;
-  background-color: white;
-  transition: background-color 0.3s;
+  margin-left: -32px;
+
+  &:after {
+    content: ' ';
+    display: ${({ last }) => (last ? 'initial' : 'none')};
+    position: absolute;
+    bottom: -1px;
+    left: 1px;
+    width: calc(100% - 33px);
+    height: 1px;
+    background-color: white;
+    z-index: 10;
+  }
 
   &:hover {
-    background-color: ${getColor('background')};
-
     &:after {
       background-color: ${getColor('background')};
     }
-  }
 
-  &:before {
-    content: '';
-    width: 100%;
-    height: 1px;
-    position: absolute;
-    bottom: -1px;
-    background-color: ${(props) =>
-      props.last ? '#FFF' : props.backgroundColorToArrow};
-    z-index: ${(props) => props.zIndex + 2};
-
-    @media screen and (min--moz-device-pixel-ratio: 0) {
-      left: -2px;
-      padding: 0 1px;
+    & ${ArrowShape} {
+      fill: ${getColor('background')};
     }
   }
+`
 
-  &:after {
-    position: absolute;
-    right: -23px;
-    content: '';
-    width: 44px;
-    height: 44px;
-    background-color: white;
-    transition: background-color 0.5s;
-    border-radius: 0px 10px 0px 0px;
-    border: 1px solid ${getColor('stroke')};
-    border-bottom: 0px;
-    border-left: 0px;
-    transform-origin: 50% 50%;
-    transform: rotate(45deg);
-    z-index: ${(props) => props.zIndex + 1};
+export const NodeContentContainer = styled.div`
+  display: flex;
+  justify-items: end;
+  align-items: center;
+  background-color: white;
+  position: relative;
+  z-index: 2;
+  left: -1px;
+  padding-left: 20px;
+
+  ${Container}:hover & {
+    background-color: ${getColor('background')};
   }
 `
 
@@ -89,7 +77,7 @@ export const NodeContent = styled.div<NodeContentProps>`
   align-items: center;
   height: 63px;
   z-index: ${(props) => props.zIndex + 5};
-  padding-left: 50px;
+  padding-right: 30px;
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`

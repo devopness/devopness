@@ -3,20 +3,20 @@ import styled, { css } from 'styled-components'
 import { getColor } from '../../../helpers/theme'
 
 interface CrumbProps {
-  maxWidth?: number;
-  status: SdkModels.ActionStatus;
-  focusInCrumb?: boolean;
-  showModuleSubDescription?: boolean;
-  typeWrapperIcon: 'wrapperRoundIcon' | 'wrapperSquareIcon';
+  maxWidth?: number
+  status: SdkModels.ActionStatus
+  focusInCrumb?: boolean
+  showModuleSubDescription?: boolean
+  typeWrapperIcon: 'wrapperRoundIcon' | 'wrapperSquareIcon'
 }
 
 interface CrumbArrowProps {
-  status: SdkModels.ActionStatus;
-  focusInCrumb?: boolean;
+  status: SdkModels.ActionStatus
+  focusInCrumb?: boolean
 }
 
 interface IconProps {
-  color: string;
+  color: string
 }
 
 const ellipsisStyle = css`
@@ -25,21 +25,29 @@ const ellipsisStyle = css`
   overflow: hidden;
 `
 
-const getStageColor = (status: SdkModels.ActionStatus) => {
+export const getStageColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress: return getColor('progress30')
-    case SdkModels.ActionStatus.Completed: return getColor('success30')
-    case SdkModels.ActionStatus.Failed: return getColor('failed30')
-    case SdkModels.ActionStatus.Pending: return getColor('grayBackground')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('progress30')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('success30')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('failed30')
+    case SdkModels.ActionStatus.Pending:
+      return getColor('grayBackground')
   }
 }
 
-const getBorderColor = (status: SdkModels.ActionStatus) => {
+export const getBorderColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress: return getColor('progress40')
-    case SdkModels.ActionStatus.Completed: return getColor('success40')
-    case SdkModels.ActionStatus.Failed: return getColor('failed40')
-    case SdkModels.ActionStatus.Pending: return getColor('gray20')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('progress40')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('success40')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('failed40')
+    case SdkModels.ActionStatus.Pending:
+      return getColor('gray20')
   }
 }
 
@@ -63,12 +71,14 @@ export const Crumb = styled.span<CrumbProps>`
       ? gridTemplateWithTwoColumns
       : gridTemplateWithOneColumn
   }};
-  grid-column-gap: ${(props) => (props.typeWrapperIcon === 'wrapperRoundIcon') ? 10 : 15}px;
+  grid-column-gap: ${(props) =>
+    props.typeWrapperIcon === 'wrapperRoundIcon' ? 10 : 15}px;
   align-items: center;
-  max-width: ${(props) => props?.maxWidth ? `${props?.maxWidth}px` : '38%'};
+  max-width: ${(props) => (props?.maxWidth ? `${props?.maxWidth}px` : '38%')};
   height: 32px;
   width: 100%;
-  background-color: ${props => props?.focusInCrumb && getStageColor(props.status)};
+  background-color: ${(props) =>
+    props?.focusInCrumb && getStageColor(props.status)};
   font-size: 14px;
   color: ${getColor('gray40')};
   padding: 16px 0px 16px 30px;
@@ -81,21 +91,6 @@ export const Crumb = styled.span<CrumbProps>`
 export const ElipsisColor = styled.div`
   display: contents;
   ${ellipsisStyle}
-`
-
-export const CrumbArrow = styled.div<CrumbArrowProps>`
-  max-width: 44px;
-  width: 100%;
-  height: 44px;
-  border: 1px solid ${(props) => getBorderColor(props.status)};
-  border-bottom: 0px;
-  border-left: 0px;
-  transform: rotate(45deg);
-  border-radius: 0 10px 0 0;
-  margin-left: -22px;
-  background-color: ${(props) => props?.focusInCrumb ? getStageColor(props.status) : 'transparent'};
-  transition: all linear 0.3s;
-  z-index: 1;
 `
 
 export const WrapperRoundIcon = styled.div`
@@ -118,7 +113,7 @@ export const WrapperSquareIcon = styled.div<IconProps>`
   width: 24px;
   height: 24px;
   border-radius: 4px;
-  background-color: ${props => props.color};
+  background-color: ${(props) => props.color};
 `
 
 export const Link = styled.a`

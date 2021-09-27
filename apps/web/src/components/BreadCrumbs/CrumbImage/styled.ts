@@ -1,7 +1,8 @@
 import styled, { keyframes } from 'styled-components'
 
-import { getColor } from '../../../helpers/theme'
-import { getImageAssetURLFor } from '../../../helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { ArrowShape } from 'src/components/Shared/Arrow/styled'
 
 import { ImageThemes } from '.'
 
@@ -19,7 +20,6 @@ interface ThemeProps {
 
 interface StyledProps {
   last?: boolean
-  borderColor: string
 }
 
 interface ContentImageProps {
@@ -40,55 +40,13 @@ const themes: Record<string, ThemeProps> = {
 
 export const Container = styled.article<StyledProps>`
   display: flex;
-  justify-items: end;
-  align-items: center;
+  height: 100%;
+  z-index: 10;
   position: relative;
   cursor: pointer;
-  transition: background-color 0.5s;
-  background-color: white;
-  height: 100%;
-  -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
-  -moz-box-sizing: border-box; /* Firefox, other Gecko */
-  box-sizing: border-box; /* Opera/IE 8+ */
 
-  &:before {
-    content: '';
-    width: 100%;
-    height: 1px;
-    position: absolute;
-    bottom: -1px;
-    background-color: ${(props) => (props.last ? '#FFF' : props.borderColor)};
-    z-index: 5;
-
-    @media screen and (min--moz-device-pixel-ratio: 0) {
-      left: -2px;
-      padding: 0 1px;
-    }
-  }
-
-  &:after {
-    position: absolute;
-    right: -23px;
-    content: '';
-    width: 44px;
-    height: 44px;
-    border-radius: 0px 10px 0px 0px;
-    border: 1px solid ${getColor('stroke')};
-    border-bottom: 0px;
-    border-left: 0px;
-    transform-origin: 50% 50%;
-    transform: rotate(45deg);
-    background-color: white;
-    transition: background-color 0.5s;
-    z-index: 4;
-  }
-
-  &:hover {
-    background-color: ${getColor('background')};
-
-    &:after {
-      background-color: ${getColor('background')};
-    }
+  &:hover ${ArrowShape} {
+    fill: ${getColor('background')};
   }
 `
 
@@ -97,7 +55,11 @@ export const NodeContent = styled.div`
   align-items: center;
   width: max-content;
   height: 63px;
-  z-index: 5;
+  background-color: white;
+
+  ${Container}:hover & {
+    background-color: ${getColor('background')};
+  }
 `
 
 const handleAnimationFadeInLeft = (themeValue: string) => {

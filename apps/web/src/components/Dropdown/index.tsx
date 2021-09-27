@@ -195,7 +195,8 @@ const Dropdown = ({
                         active={option.active}
                         activeColor={option.activeColor}
                         brokenSequence={option?.brokenSequence}
-                        onClick={() => {
+                        onClick={(event) => {
+                          event.stopPropagation()
                           handleOptionClicked && handleOptionClicked(option)
                           option?.onClick && option.onClick()
                           popupState.close()

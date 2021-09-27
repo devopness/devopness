@@ -1,11 +1,12 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 
 import Crumb from './Crumb'
 import CrumbImage, { ImageThemes } from './CrumbImage'
 
 import { DropdownOption } from '../Dropdown'
 
-import { Container } from './styled'
+import { Container, Crumbs, Border, Background } from './styled'
 
 interface CrumbAvatar {
   /**
@@ -41,6 +42,17 @@ export interface CrumbProps {
   list: DropdownOption[]
 }
 
+export interface RenderedCrumbProps extends CrumbProps {
+  /**
+   * Cascading effect animation queueing used to calculate the delay to trigger the enter animation
+   */
+  queue: number
+  /**
+   * Programmatically defined CSS zIndex
+   */
+  zIndex: number
+}
+
 export interface BreadCrumbProps {
   /**
    * Listing of bread crumbs
@@ -71,16 +83,39 @@ export interface BreadCrumbProps {
   imageOnClick(): void
 }
 
-const handleCrumbList = (navigateCrumbs: CrumbProps[], borderColor: string) => {
+const handleCrumbList = (navigateCrumbs: RenderedCrumbProps[]) => {
   return navigateCrumbs.map((crumb, index) => (
     <Crumb
       key={`crumb${index + 1}`}
-      backgroundColorToArrow={borderColor}
       index={index + 1}
-      total={navigateCrumbs.length + 1}
+      totalCrumbs={navigateCrumbs.length + 1}
       crumbValue={crumb}
     />
   ))
+}
+
+const borderVariants = {
+  hidden: { x: '-100%' },
+  show: {
+    x: '0%',
+    transition: { type: 'spring', stiffness: 25, damping: 10 },
+  },
+  hide: {
+    x: '100%',
+    transition: { type: 'spring', stiffness: 90, damping: 20 },
+  },
+}
+
+const backgroundVariants = {
+  hidden: { x: '-100%' },
+  show: {
+    x: '0%',
+    transition: { type: 'spring', stiffness: 30, delay: 0.1 },
+  },
+  hide: {
+    opacity: 0,
+    transition: { duration: 0.3 },
+  },
 }
 
 const BreadCrumbs = ({
@@ -91,22 +126,89 @@ const BreadCrumbs = ({
   theme,
   imageOnClick,
 }: BreadCrumbProps) => {
+  const [renderedNavigateCrumbs, setRenderedNavigateCrumbs] = useState(
+    [] as RenderedCrumbProps[]
+  )
+
+  useEffect(() => {
+    if (navigateCrumbs.length === renderedNavigateCrumbs.length) {
+      const crumbs = navigateCrumbs.map((crumb, index) => ({
+        ...crumb,
+        queue: 0,
+        zIndex: renderedNavigateCrumbs[index].zIndex,
+      }))
+
+      setRenderedNavigateCrumbs(crumbs)
+    } else if (navigateCrumbs.length < renderedNavigateCrumbs.length) {
+      const crumbs = navigateCrumbs.map((crumb, index) => ({
+        ...crumb,
+        queue: 0,
+        zIndex: renderedNavigateCrumbs.length - index,
+      }))
+
+      setRenderedNavigateCrumbs(crumbs)
+    } else if (navigateCrumbs.length > renderedNavigateCrumbs.length) {
+      const diff = navigateCrumbs.length - renderedNavigateCrumbs.length
+      const crumbs = navigateCrumbs.map((crumb, index) => ({
+        ...crumb,
+        queue: Math.max(index + diff - navigateCrumbs.length, 0),
+        zIndex: navigateCrumbs.length - index,
+      }))
+
+      setRenderedNavigateCrumbs(crumbs)
+    }
+  }, [navigateCrumbs])
+
   return (
-    <Container
-      id="container-breadcrumb"
-      className="container-breadcrumb"
-      borderColor={borderColor}
-      backgroundColor={backgroundColor}
-    >
-      <CrumbImage
-        key="crumbDefault"
-        borderColor={borderColor}
-        imageOnClick={imageOnClick}
-        animationHideAndResizeImage={animationHideAndResizeImage}
-        theme={theme}
-      />
-      {handleCrumbList(navigateCrumbs, borderColor)}
-    </Container>
+    <>
+      <Container>
+        <AnimatePresence>
+          <Background
+            key={backgroundColor}
+            color={backgroundColor}
+            variants={backgroundVariants}
+            initial="hidden"
+            animate="show"
+            exit="hide"
+          />
+        </AnimatePresence>
+
+        <Crumbs
+          id="container-breadcrumb"
+          className="container-breadcrumb"
+          backgroundColor={backgroundColor}
+        >
+          <CrumbImage
+            key="crumbDefault"
+            imageOnClick={imageOnClick}
+            animationHideAndResizeImage={animationHideAndResizeImage}
+            theme={theme}
+          />
+          <AnimatePresence>
+            {handleCrumbList(renderedNavigateCrumbs)}
+          </AnimatePresence>
+        </Crumbs>
+
+        <AnimatePresence>
+          <Border
+            key={borderColor}
+            color={borderColor}
+            variants={borderVariants}
+            initial="hidden"
+            animate="show"
+            exit="hide"
+          />
+        </AnimatePresence>
+      </Container>
+
+      <svg width="0" height="0" style={{ display: 'inherit' }}>
+        <defs>
+          <clipPath id="crumb-image-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0 0 L 0 1 L 0.79 1 Q 0.82 1 0.84 0.94 L 0.96 0.6 Q 1 0.5 0.96 0.4 L 0.84 0.06 Q 0.82 0 0.79 0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+    </>
   )
 }
 

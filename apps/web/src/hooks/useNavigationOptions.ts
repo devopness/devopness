@@ -2861,7 +2861,8 @@ const useNavigationOptions = (): Route[] => {
 export const defaultNavigation: Route = {
   regex: '',
   meta: {
-    breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
+    // breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
+    breadcrumbs: [],
     subcrumbs: [],
     submenuButtons: [],
     breadcrumbsStyle: {
