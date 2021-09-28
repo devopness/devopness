@@ -6,7 +6,6 @@ import { Provider } from 'react-redux'
 import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 import ReactBreakpoints from 'react-breakpoints'
-import * as Sentry from '@sentry/browser'
 import 'normalize.css'
 
 import { generateStore } from './redux/store'
@@ -20,12 +19,6 @@ const store = generateStore()
 const breakpoints = {
   mobile: 320,
   medium: 960,
-}
-
-if (process.env.NODE_ENV === 'production') {
-  Sentry.init({
-    dsn: process.env.SENTRY_DSN
-  })
 }
 
 const app = (
