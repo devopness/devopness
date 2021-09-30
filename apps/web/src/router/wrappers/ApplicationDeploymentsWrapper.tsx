@@ -12,26 +12,15 @@ const ApplicationDeploymentsWrapper = ({
   children,
 }: PropsWithChildren<ApplicationDeploymentsWrapperProps>) => {
   const {
-    fetchDeploymentsByApplicationId,
     resetApplicationDeployments,
   } = useDeployments()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
     function loadApplicationDeployments() {
-      // TODO: check if applicationId it's not the current opened application deployments, so we don't fetch it again
       if (!applicationId || isNaN(Number(applicationId))) {
         hookLocation.navigate('/404')
-      } else {
-        const regexContext = 'applications/[0-9]+/deployments[/]?$'
-        const isDeploymentsContext = Boolean(
-          hookLocation.location.pathname.match(regexContext)
-        )
-        if (isDeploymentsContext) {
-          fetchDeploymentsByApplicationId(applicationId)
-        }
       }
-
       return function cleanupApplicationDeployments() {
         resetApplicationDeployments()
       }

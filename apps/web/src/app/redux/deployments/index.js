@@ -23,12 +23,9 @@ export const useDeployments = () => {
         params: { projectId, data }
       }))
     },
-    fetchDeployment: (deployId) => dispatch(actionCreators.fetchDeployment({
-      params: { deployId }
-    })),
-    fetchDeploymentsByApplicationId: (applicationId) => {
-      return dispatch(actionCreators.fetchDeploymentsByApplicationId({
-        params: { applicationId }
+    fetchDeployment: (deployId) => {
+      return dispatch(actionCreators.fetchDeployment({
+        params: { deployId }
       }))
     },
     fetchDeploymentStepLog: (deploymentId, deploymentStepOrder) => {

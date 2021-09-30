@@ -13,8 +13,6 @@ import {
   // Actions
   fetchDeploymentsByProjectIdDone,
   fetchDeploymentsByProjectIdError,
-  fetchDeploymentsByApplicationIdDone,
-  fetchDeploymentsByApplicationIdError,
   fetchDeploymentDone,
   fetchDeploymentError,
   addApplicationDeploymentDone,
@@ -24,7 +22,6 @@ import {
 
   // Types
   FETCH_DEPLOYMENTS_BY_PROJECT_ID,
-  FETCH_DEPLOYMENTS_BY_APP_ID,
   FETCH_DEPLOYMENT,
   ADD_DEPLOYMENTS,
   FETCH_DEPLOYMENT_STEP_LOG,
@@ -39,19 +36,6 @@ export const fetchDeploymentsByProjectId = action$ => action$.pipe(
         action.payload.params.projectId,
         fetchDeploymentsByProjectIdDone,
         fetchDeploymentsByProjectIdError,
-      )
-    }
-  })
-)
-
-export const fetchDeploymentsByApplicationId = action$ => action$.pipe(
-  ofType(FETCH_DEPLOYMENTS_BY_APP_ID),
-  mergeMap(action => {
-    if (action.payload.params.applicationId) {
-      return deployments.fetchDeploymentsByApplicationId(
-        action.payload.params.applicationId,
-        fetchDeploymentsByApplicationIdDone,
-        fetchDeploymentsByApplicationIdError,
       )
     }
   })
@@ -100,7 +84,6 @@ export const fetchDeploymentStepLog = action$ => action$.pipe(
 
 export default combineEpics(
   fetchDeploymentsByProjectId,
-  fetchDeploymentsByApplicationId,
   addApplicationDeployment,
   fetchDeployment,
   fetchDeploymentStepLog,

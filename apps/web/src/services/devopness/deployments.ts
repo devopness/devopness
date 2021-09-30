@@ -8,12 +8,6 @@ export default {
     callbackError,
     { handleResponse: (response) => response }
   ),
-  fetchDeploymentsByApplicationId: (applicationId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
-    () => devopnessApi.applications.listApplicationDeployments(applicationId),
-    callbackSuccess,
-    callbackError,
-    { handleResponse: (response) => response }
-  ),
   fetchDeployment: (deploymentId: number, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.deployments.getDeployment(deploymentId),
     callbackSuccess,

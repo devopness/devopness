@@ -6,6 +6,8 @@ import { Provider } from 'react-redux'
 import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 import ReactBreakpoints from 'react-breakpoints'
+import { SWRConfig } from 'swr'
+
 import 'normalize.css'
 
 import { generateStore } from './redux/store'
@@ -13,7 +15,6 @@ import { generateStore } from './redux/store'
 import theme from './helpers/theme'
 
 import Router from './app/components/Router'
-
 const store = generateStore()
 
 const breakpoints = {
@@ -22,15 +23,18 @@ const breakpoints = {
 }
 
 const app = (
-  <ThemeProvider theme={theme}>
-    <Provider store={store}>
-      <ReactBreakpoints breakpoints={breakpoints}>
-        <SnackbarProvider maxSnack={3}>
-          <Router />
-        </SnackbarProvider>
-      </ReactBreakpoints>
-    </Provider>
-  </ThemeProvider>
+  <SWRConfig>
+    <ThemeProvider theme={theme}>
+      <Provider store={store}>
+        <ReactBreakpoints breakpoints={breakpoints}>
+          <SnackbarProvider maxSnack={3}>
+            <Router />
+          </SnackbarProvider>
+        </ReactBreakpoints>
+      </Provider>
+    </ThemeProvider>
+  </SWRConfig>
+
 )
 
 // Bind component to DOM

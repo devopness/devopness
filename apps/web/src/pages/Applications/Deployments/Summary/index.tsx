@@ -11,7 +11,7 @@ import TimerCounter from 'src/components/TimerCounter'
 import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import { useDeployments } from 'src/app/redux/deployments'
+import useDeployments from 'src/services/hooks/deployments'
 import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -25,7 +25,6 @@ import {
   WrapperCommit,
   BranchAndHash,
 } from './styled'
-
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeploymentData extends SdkModels.Deployment {
@@ -33,11 +32,10 @@ interface DeploymentData extends SdkModels.Deployment {
   actions?: any
 }
 
-const Deployments = () => {
+const Deployments = ({ applicationId }: any) => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
-  const { applicationDeployments } = useDeployments()
-
+  const { applicationDeployments, isLoading }: any = useDeployments(applicationId)
   const getStatusColor = (statusName: string) => {
     const statusList = [
       {
@@ -209,16 +207,16 @@ const Deployments = () => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(applicationDeployments.data)) {
-      handleTableData(applicationDeployments.data)
+    if (Array.isArray(applicationDeployments?.data)) {
+      handleTableData(applicationDeployments?.data)
     }
-  }, [applicationDeployments.data])
+  }, [applicationDeployments?.data])
 
   return (
     <TableWrapper
-      isLoading={applicationDeployments.loading}
+      isLoading={!applicationDeployments?.data && isLoading}
       loadingTableCells={loadingTableCells.applications}
-      isEmpty={!tableData?.length}
+      isEmpty={!applicationDeployments?.data?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,
       }}

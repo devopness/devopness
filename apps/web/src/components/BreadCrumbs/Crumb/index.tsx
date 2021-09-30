@@ -92,12 +92,12 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
   const contentAnimation = isPresent
     ? 'show'
     : {
-        opacity: 0,
-        transition: {
-          duration: 0.3,
-          delay: 0.2 * (totalCrumbs - index - 1),
-        },
-      }
+      opacity: 0,
+      transition: {
+        duration: 0.3,
+        delay: 0.2 * (totalCrumbs - index - 1),
+      },
+    }
 
   const contentIconAnimationVariants = {
     hidden: { opacity: 0 },
