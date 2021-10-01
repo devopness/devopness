@@ -20,7 +20,7 @@ export default {
     callbackError,
     { handleResponse: (response) => response }
   ),
-  addDaemons: (projectId: number, daemonsCreate: SdkModels.Daemon, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
+  addDaemons: (projectId: number, daemonsCreate: SdkModels.DaemonCreate, callbackSuccess: Function, callbackError: Function) => handleApiResponse(
     () => devopnessApi.projects.daemons.addDaemonToProject(projectId, daemonsCreate),
     callbackSuccess,
     callbackError,

@@ -10,12 +10,6 @@ import ProgressViewerHeaderComponent, {
   ProgressViewerHeaderData,
 } from 'src/components/ProgressViewerHeader'
 
-import { ResourceProps } from '../ProgressViewerTable.types'
-
-interface Action extends SdkModels.Action {
-  resource: ResourceProps
-}
-
 const MODULE_ICONS = {
   [SdkModels.ResourceType.Application]: {
     iconName: 'devices',
@@ -72,14 +66,14 @@ const getFormattedDate = (date: string | null | undefined) => {
 const ProgressViewerHeader = () => {
   const { openedAction } = useActions()
 
-  const openedActionData: Action | null = openedAction.data
+  const openedActionData: SdkModels.Action | null = openedAction.data
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
       actionName: openedActionData?.type_human_readable || '',
       moduleName: openedActionData?.resource?.type_human_readable || '',
       moduleIcon: getModuleIcon(openedActionData?.resource?.type),
-      registeredModuleName: openedActionData?.resource?.data?.name || '',
+      registeredModuleName: openedActionData?.resource?.data?.name,
       showModuleSubDescription: false,
       environmentName: openedActionData?.environment?.name || '',
       status: openedActionData?.status || SdkModels.ActionStatus.Pending,

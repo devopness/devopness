@@ -64,18 +64,6 @@ export interface Route {
     }
   }
 }
-interface Resource extends SdkModels.Resource {
-  data: {
-    name?: string
-    domains?: string[]
-    application_id?: number
-  }
-}
-
-interface Action extends SdkModels.Action {
-  resource: Resource
-}
-
 interface CrumbConfigurationOptionProps {
   label: string
   resourceType?: SdkModels.ResourceType
@@ -296,7 +284,7 @@ const navigationModuleOptions = (
   return moduleOptions
 }
 
-const handleGetActionLabel = (action: Action) => {
+const handleGetActionLabel = (action: SdkModels.Action) => {
   const { InProgress, Pending } = SdkModels.ActionStatus
   const { Deployment, SslCertificate } = SdkModels.ResourceType
 
@@ -309,14 +297,7 @@ const handleGetActionLabel = (action: Action) => {
       return `${actionResource.type_human_readable} removed`
     }
   } else if (actionResource.data) {
-    if (Object.keys(actionResource.data).includes('domains')) {
-      const domains = actionResource.data.domains
-      if (Array.isArray(domains) && domains.length) {
-        return domains[0]
-      }
-    } else if (Object.keys(actionResource.data).includes('name')) {
-      return `${actionResource.data.name}`
-    }
+    return actionResource.data.name
   } else if (actionResource.data === null && actionResource.type) {
     if ([Deployment, SslCertificate].includes(actionResource.type)) {
       return 'Application removed'
@@ -446,8 +427,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Source Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Source Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [{ label: 'All source providers', list: [] }],
           submenuButtons: [
@@ -466,8 +447,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Source Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Source Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [
             {
@@ -492,7 +473,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => {} },
+              { label: 'Profile', list: [], onClick: () => { } },
               {
                 label: 'Source Providers',
                 list: [],
@@ -547,8 +528,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Cloud Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Cloud Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [
             {
@@ -585,8 +566,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
-            { label: 'Cloud Providers', list: [], onClick: () => {} },
+            { label: 'Profile', list: [], onClick: () => { } },
+            { label: 'Cloud Providers', list: [], onClick: () => { } },
           ],
           subcrumbs: [
             {
@@ -609,7 +590,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => {} },
+              { label: 'Profile', list: [], onClick: () => { } },
               {
                 label: 'Cloud Providers',
                 list: [],
@@ -658,7 +639,7 @@ const useNavigationOptions = (): Route[] => {
     let optionsActions: Route[] = []
 
     if (openedAction.data !== null) {
-      const action: Action = openedAction.data
+      const action: SdkModels.Action = openedAction.data
 
       if (action && action.project) {
         const navigateCrumbSettings = getCrumbConfigurationOption(
@@ -699,7 +680,13 @@ const useNavigationOptions = (): Route[] => {
                 Deployment,
                 SslCertificate,
               ].includes(action.resource.type)
-              const applicationId = action.resource.data.application_id
+
+              // TO DO: we currently workaround issues on SDK, that does not expose `<resource>_id` attributes on the `SdkModels.*Relation` types by
+              // converting the resource.data to a type that exposes `application_id`. In the current code we're converting to `CronJobCreate` type
+              // This is obviously a hack and should be refactored
+              const applicationId = ([SdkModels.ResourceType.Deployment, SdkModels.ResourceType.SslCertificate].includes(action.resource.type))
+                ? ((action.resource.data as unknown) as SdkModels.CronJobCreate).application_id
+                : null
 
               if (belongApplicationModule && applicationId) {
                 const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
@@ -791,7 +778,7 @@ const useNavigationOptions = (): Route[] => {
             {
               label: 'Projects',
               list: [],
-              onClick: () => {},
+              onClick: () => { },
             },
           ],
           subcrumbs: [
@@ -825,7 +812,7 @@ const useNavigationOptions = (): Route[] => {
         regex: '/projects/add[/]?$',
         meta: {
           breadcrumbsStyle,
-          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => {} }],
+          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => { } }],
           subcrumbs: [
             {
               label: 'All projects',
@@ -851,7 +838,7 @@ const useNavigationOptions = (): Route[] => {
             breadcrumbs: [
               {
                 label: 'Projects',
-                onClick: () => {},
+                onClick: () => { },
                 list: [],
               },
             ],
@@ -905,7 +892,7 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: 'Environments',
-          onClick: () => {},
+          onClick: () => { },
           list: [],
           icon: {
             name: 'cubes',
@@ -939,7 +926,7 @@ const useNavigationOptions = (): Route[] => {
                   },
                   label: `${environment.name}`,
                   list: [],
-                  onClick: () => {},
+                  onClick: () => { },
                 },
               ],
               subcrumbs: [{ label: 'Environment resources', list: [] }],
@@ -1016,7 +1003,7 @@ const useNavigationOptions = (): Route[] => {
                 },
                 {
                   label: 'Members',
-                  onClick: () => {},
+                  onClick: () => { },
                   list: [],
                 },
               ],
@@ -1068,7 +1055,7 @@ const useNavigationOptions = (): Route[] => {
                 },
                 {
                   label: 'Members',
-                  onClick: () => {},
+                  onClick: () => { },
                   list: [],
                 },
               ],
@@ -1591,7 +1578,7 @@ const useNavigationOptions = (): Route[] => {
                 {
                   title:
                     getApplicationSslState(openedApplication.data) ===
-                    'inaccessible'
+                      'inaccessible'
                       ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
                       : undefined,
                   icon: isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',

@@ -31,15 +31,6 @@ export interface ListCardsProps {
   recentActions: RecentActionsProps[]
 }
 
-export interface ActionRelationProps extends SdkModels.ActionRelation {
-  resource: {
-    type_human_readable: string
-    data?: {
-      name?: string
-    }
-  }
-}
-
 const moduleColorsAndIcons = [
   {
     resourceType: SdkModels.ResourceType.Server,
@@ -112,7 +103,7 @@ const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
   return resourceModule
 }
 
-const mountListActions = (actions: ActionRelationProps[]) => {
+const mountListActions = (actions: SdkModels.Action[]) => {
   const listActions: RecentActionsProps[] = actions.map(
     ({ id, status, resource, type_human_readable }) => {
       const { Deployment, Application } = SdkModels.ResourceType
@@ -171,7 +162,7 @@ const ProgressViewerDrawer = ({ active }: DrawerContainerProps) => {
 
   const recentActions: RecentActionsProps[] = useMemo(() => {
     if (actions.data?.length > 0) {
-      const actionData: ActionRelationProps[] = actions.data
+      const actionData: SdkModels.Action[] = actions.data
       return mountListActions(actionData)
     }
     return []
