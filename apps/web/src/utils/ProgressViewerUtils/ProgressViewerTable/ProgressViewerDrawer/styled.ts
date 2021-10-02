@@ -6,7 +6,7 @@ import { DrawerContainerProps } from './'
 
 export const DrawerContainer = styled.aside<DrawerContainerProps>`
   width: ${({ active }) => (active ? 320 : 0)}px;
-  min-height: calc(100vh - 254px);
+  height: calc(100vh - 254px);
   border-left: 1px solid #e3e8f9;
   transition: 0.5s all;
 `
@@ -26,9 +26,10 @@ export const DrawerBody = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   grid-row-gap: 42px;
-  padding: 0px 30px;
-  margin: 42px 0px;
+  padding: 42px 30px;
   box-sizing: border-box;
+  overflow: hidden auto;
+  height: calc(100% - 77px);
 `
 
 export const DrawerTitle = styled.h2`
