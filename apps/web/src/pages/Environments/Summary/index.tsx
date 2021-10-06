@@ -69,10 +69,10 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     fetchEnvironmentsByProjectId,
     resetEnvironmentsData,
   } = useEnvironments()
-  const [, setPersistedProjectOnboarding] = usePersistedLocalStorage(
-    '@project_on_boarding',
-    'false'
-  )
+  const [
+    persistedProjectOnboarding,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const mountEnvironmentCardData = useCallback(
     (environments: SdkModels.Environment[]) => {
@@ -94,6 +94,8 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     mountEnvironmentCardData(environments)
   }
 
+  const projectOnBoarding = persistedProjectOnboarding.includes('true')
+
   useEffect(() => {
     if (environments.data) {
       handleEnvironmentsData(environments.data)
@@ -101,13 +103,15 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   }, [environments.data])
 
   useEffect(() => {
-    setPersistedProjectOnboarding('false')
+    if (projectOnBoarding) {
+      setPersistedProjectOnboarding('false')
+    }
     fetchEnvironmentsByProjectId()
 
     return function cleanupEnvironments() {
       resetEnvironmentsData()
     }
-  }, [])
+  }, [projectOnBoarding])
 
   return (
     <>

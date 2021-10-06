@@ -6,24 +6,16 @@ import * as actionCreators from './constants'
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 // Setup redux hook
 export const useProfile = () => {
-  const state = useSelector(state => state.profile) // select duck from store
+  const state = useSelector((state) => state.profile) // select duck from store
 
   const dispatch = useDispatch()
   const actions = {
     // set actions with dispatch
     fetchProfile: () => dispatch(actionCreators.fetchProfile()),
-    setOnboardingFinished: (data) =>
-      dispatch(actionCreators.setOnboardingFinished(data)),
-    checkOnboardingFinished: (data) =>
-      dispatch(actionCreators.checkOnboardingFinished(data)),
   }
 
   return {

@@ -3,29 +3,12 @@
  * redux state.
  */
 import {
-  STEPS,
-  ONBOARDING_STORAGE_KEY,
-
   FETCH_PROFILE,
   FETCH_PROFILE_DONE,
   FETCH_PROFILE_ERROR,
-  SET_ONBOARDING_FINISHED,
-  CHECK_ONBOARDING_FINISHED,
 } from './constants'
 
-const getLSKey = id => `${id}:${ONBOARDING_STORAGE_KEY}`
-
-const getLocalStorage = id => {
-  return JSON.parse(localStorage.getItem(getLSKey(id)))
-}
-
-const setOnboardingFinished = id => {
-  return localStorage.setItem(getLSKey(id), true)
-}
-
 export const initialState = {
-  onboardingIsFinished: false,
-  onboardingSteps: STEPS,
   profile: {
     data: null,
     loading: true,
@@ -35,19 +18,6 @@ export const initialState = {
 
 export default (state = initialState, action) => {
   switch (action.type) {
-    case CHECK_ONBOARDING_FINISHED:
-      return {
-        ...state,
-        onboardingIsFinished: getLocalStorage(state.profile.data.id) || false,
-      }
-
-    case SET_ONBOARDING_FINISHED:
-      setOnboardingFinished(state.profile.data.id)
-      return {
-        ...state,
-        onboardingIsFinished: getLocalStorage(state.profile.data.id) || false,
-      }
-
     case FETCH_PROFILE:
       return {
         ...state,

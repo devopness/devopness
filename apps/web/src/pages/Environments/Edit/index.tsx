@@ -39,10 +39,10 @@ const environmentImage = getImageAssetURLFor('add-environment-image.png')
 const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
-  const [persistedProjectOnboarding] = usePersistedLocalStorage(
-    '@project_on_boarding',
-    'false'
-  )
+  const [
+    persistedProjectOnboarding,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
   const {
     setValue,
     setError,
@@ -79,8 +79,8 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     })
   }
 
-  const onCancel = () => {
-    navigate(-1)
+  const backToListOfEnvironments = () => {
+    navigate('./')
   }
 
   const handleSetFormData = (
@@ -111,13 +111,16 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     }
   }
 
+  const stopOnboarding = () => {
+    if (projectOnBoarding) {
+      setPersistedProjectOnboarding('false')
+    }
+  }
+
   useEffect(() => {
     if (openedEnvironment.success) {
-      if (projectOnBoarding) {
-        navigate('./servers/add/')
-      } else {
-        navigate('../')
-      }
+      stopOnboarding()
+      backToListOfEnvironments()
     }
   }, [openedEnvironment.success])
 
@@ -186,7 +189,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
               <Button
                 type="button"
                 buttonType="outlinedSecondary"
-                onClick={onCancel}
+                onClick={backToListOfEnvironments}
                 disabled={openedEnvironment.loading}
               >
                 CANCEL
