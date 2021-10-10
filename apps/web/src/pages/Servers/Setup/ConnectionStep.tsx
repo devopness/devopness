@@ -9,21 +9,15 @@ import {
   Illustration,
   Label,
   TextArea,
-  Input
+  Input,
 } from '../../../components/Forms'
 
-import {
-  Img,
-  ContentImage,
-  ContentFlex,
-  CopyClipboard,
-  Loader
-} from './styled'
+import { Img, ContentImage, ContentFlex, CopyClipboard, Loader } from './styled'
 
 interface ConnectionStepProps {
-  useFormContext: any;
-  connectCommand: string | null;
-  ip_address: string;
+  useFormContext: any
+  connectCommand: string | null
+  ip_address: string
 }
 
 const ConnectionStep = (props: ConnectionStepProps) => {
@@ -37,11 +31,12 @@ const ConnectionStep = (props: ConnectionStepProps) => {
   const copyToClipboard = async (text: string | null | undefined) => {
     /* Copy the text inside nodes range */
     if (text) {
-      await navigator.clipboard.writeText(text).then(
-        () => notifySuccess('Copied to clipboard!')
-      ).catch((error) => {
-        notifyError(`Oops, unable to copy: ${JSON.stringify(error)}`)
-      })
+      await navigator.clipboard
+        .writeText(text)
+        .then(() => notifySuccess('Copied to clipboard!'))
+        .catch((error) => {
+          notifyError(`Oops, unable to copy: ${JSON.stringify(error)}`)
+        })
     }
   }
 
@@ -54,7 +49,7 @@ const ConnectionStep = (props: ConnectionStepProps) => {
   return (
     <>
       <Text
-        title='To start you must run the command to generate root access to the server for Devopness'
+        title="To start you must run the command to generate root access to the server for Devopness"
         subTitle={`
           You must be an administrative user to allow an authorized user like Devopness
           to run programs as root without needing to know the root password.
@@ -66,43 +61,43 @@ const ConnectionStep = (props: ConnectionStepProps) => {
         </ContentImage>
       </Illustration>
       <ContentFlex>
-        <Label value='Server IP' />
+        <Label value="Server IP" />
         <CopyClipboard onClick={() => copyToClipboard(props.ip_address)}>
           Copy to clipboard
         </CopyClipboard>
       </ContentFlex>
       <Input
         ref={ipRef}
-        type='text'
-        id='ip_address'
-        key='ip_address'
-        name='ip_address'
+        type="text"
+        id="ip_address"
+        key="ip_address"
+        name="ip_address"
         defaultValue={props.ip_address}
-        disabled
         readOnly
       />
-      {
-        (props.connectCommand !== null)
-          ? <Fragment>
-            <ContentFlex>
-              <Label value='Command to connect' />
-              <CopyClipboard onClick={() => copyToClipboard(props.connectCommand)}>
-                Copy to clipboard
-              </CopyClipboard>
-            </ContentFlex>
-            <TextArea
-              type='text'
-              ref={commandRef}
-              id='connect_command'
-              key='connect_command'
-              name='connect_command'
-              readOnly
-              disabled
-              inputref={register()}
-            />
-          </Fragment>
-          : <Loader variant='circle' text='Loading...' />
-      }
+      {props.connectCommand !== null ? (
+        <Fragment>
+          <ContentFlex>
+            <Label value="Command to connect" />
+            <CopyClipboard
+              onClick={() => copyToClipboard(props.connectCommand)}
+            >
+              Copy to clipboard
+            </CopyClipboard>
+          </ContentFlex>
+          <TextArea
+            type="text"
+            ref={commandRef}
+            id="connect_command"
+            key="connect_command"
+            name="connect_command"
+            readOnly
+            inputref={register()}
+          />
+        </Fragment>
+      ) : (
+        <Loader variant="circle" text="Loading..." />
+      )}
     </>
   )
 }

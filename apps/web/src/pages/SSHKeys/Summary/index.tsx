@@ -5,7 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
-import Button from 'src/components/Button'
+import Button, { ButtonType } from 'src/components/Button'
 
 import TableWrapper from 'src/common/TableWrapper'
 
@@ -72,6 +72,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
           <Button
             type="button"
             typeSize="medium"
+            buttonType={ButtonType.OutlinedSecondary}
             onClick={() => {
               navigate(
                 `/projects/${projectId}/environments/${environmentId}/ssh-keys/${data.row.original.id}/`

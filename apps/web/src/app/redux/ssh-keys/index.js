@@ -7,14 +7,10 @@ import * as actionCreators from './constants'
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 export const useSSHKeys = () => {
-  const state = useSelector(state => state.sshKeys)
+  const state = useSelector((state) => state.sshKeys)
   const { sshKeys } = state
 
   const getParameter = (entryPoint) => {
@@ -33,32 +29,41 @@ export const useSSHKeys = () => {
       dispatch(
         actionCreators.addSSHKeys({
           params: { data, projectId },
-        }),
+        })
       ),
     fetchSSHKeysByProjectId: (data) =>
       dispatch(
         actionCreators.fetchSSHKeysByProjectId({
           params: { data, projectId },
-        }),
+        })
       ),
     fetchListEnvironmentSshKeys: (environmentId) =>
       dispatch(
         actionCreators.fetchListEnvironmentSshKeys({
           params: { environmentId },
-        }),
+        })
       ),
     fetchSSHKeysById: (sshKeyId) =>
       dispatch(
         actionCreators.fetchSSHKeysById({
           params: { sshKeyId },
-        }),
+        })
       ),
     deleteSSHKeys: (keyId) =>
       dispatch(
         actionCreators.deleteSSHKeys({
           params: { keyId },
-        }),
+        })
       ),
+    updateSSHKeys: (keyId, data) => {
+      if (keyId && data) {
+        return dispatch(
+          actionCreators.updateSSHKeys({
+            params: { keyId, data },
+          })
+        )
+      }
+    },
     resetSSHKeysData: () => dispatch(actionCreators.resetSSHKeysData()),
     resetSSHKeysDone: () => dispatch(actionCreators.resetSSHKeysDone()),
     resetSSHKeysError: () => dispatch(actionCreators.resetSSHKeysError()),
@@ -69,7 +74,11 @@ export const useSSHKeys = () => {
     resetOpenedSSHKeyError: () =>
       dispatch(actionCreators.resetOpenedSSHKeyError()),
   }
-  useNotificationWithEffect(() => actions.resetSSHKeysDone(), sshKeys.success, 'success')
+  useNotificationWithEffect(
+    () => actions.resetSSHKeysDone(),
+    sshKeys.success,
+    'success'
+  )
 
   return {
     ...state,

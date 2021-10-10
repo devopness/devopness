@@ -410,6 +410,15 @@ const Router = () => {
                         Component={SSHKeys.Details}
                         fallback={<ViewDetailsLoading />}
                       />
+                      <RouteWrapper
+                        path="/edit"
+                        Component={SSHKeys.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedSSHKeyWrapper>
                     <EnvironmentSSHKeysWrapper path="/">
                       <RouteWrapper

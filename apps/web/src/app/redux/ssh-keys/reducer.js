@@ -141,6 +141,36 @@ export default (state = initialState, action) => {
         },
       }
 
+    case actions.UPDATE_SSH_KEYS:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          loading: true,
+        },
+      }
+
+    case actions.UPDATE_SSH_KEYS_ERROR:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_SSH_KEYS_DONE:
+      return {
+        ...state,
+        sshKeys: {
+          ...state.sshKeys,
+          actionId: action.payload.actionId,
+          success: 'Updating SSH key, please wait.',
+          loading: false,
+        },
+      }
+
     case actions.RESET_SSH_KEYS_DONE:
       return {
         ...state,

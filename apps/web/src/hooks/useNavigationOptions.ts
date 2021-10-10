@@ -2225,6 +2225,14 @@ const useNavigationOptions = (): Route[] => {
               submenuButtons: [
                 {
                   color: getColor('gray30'),
+                  icon: 'edit',
+                  label: 'EDIT',
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(`${navigateBasePath}/${sshKey.id}/edit/`),
+                },
+                {
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -2235,6 +2243,31 @@ const useNavigationOptions = (): Route[] => {
               deleteDialog: {
                 module: 'sshkeys',
               },
+            },
+          },
+          {
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: breadcrumbSshKey,
+              subcrumbs: [
+                {
+                  label: `${sshKey.name}`,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+                { label: 'Edit', list: [] },
+              ],
+              submenuButtons: [],
             },
           },
         ]

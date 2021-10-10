@@ -86,7 +86,7 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
   ]
 
   const externalStepValidation = (stepNumber: number) => {
-    const { environment }: string | any = useFormMethods.getValues()
+    const { environment }: SSHKeyFormProps = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:

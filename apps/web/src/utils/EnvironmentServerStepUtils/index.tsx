@@ -67,6 +67,12 @@ const EnvironmentServerStepUtils = ({
         value: openedEnvironment.id,
         servers: newIndexListSelectedServers,
       })
+
+      if (
+        openedEnvironment?.servers.length === newIndexListSelectedServers.length
+      ) {
+        setAllChecked(true)
+      }
     }
   }
 
