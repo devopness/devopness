@@ -1,6 +1,4 @@
-import React, { Fragment, useEffect } from 'react'
-
-import { useActions } from 'src/app/redux/actions'
+import React, { Fragment } from 'react'
 
 import ProgressViewerHeader from './ProgressViewerHeader'
 import ProgressViewerTable from './ProgressViewerTable'
@@ -16,18 +14,9 @@ interface ProgressViewerUtilsProps {
 const ProgressViewerUtils = (props: ProgressViewerUtilsProps) => {
   const actionId: number = Number(props.actionId)
 
-  const { startPollingOpenedAction, stopPollingOpenedAction } = useActions()
-
-  useEffect(() => {
-    startPollingOpenedAction(actionId)
-    return () => {
-      stopPollingOpenedAction()
-    }
-  }, [actionId])
-
   return (
     <Fragment>
-      <ProgressViewerHeader />
+      <ProgressViewerHeader actionId={actionId} />
       <ProgressViewerTable actionId={actionId} />
     </Fragment>
   )

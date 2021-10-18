@@ -6,7 +6,7 @@ import currentRoute from 'src/helpers/currentRoute'
 import { getColor } from 'src/helpers/theme'
 import iconLoader from 'src/helpers/iconLoader'
 
-import { useActions } from 'src/app/redux/actions'
+import useActions from 'src/services/hooks/actions'
 import { useLog } from 'src/redux/log'
 
 import Button, { ButtonType } from 'src/components/Button'
@@ -187,7 +187,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
   const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
 
-  const { openedAction } = useActions()
+  const { openedAction } = useActions(actionId)
 
   const {
     openedActionStepLog,
@@ -195,8 +195,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     resetOpenedActionStepLog,
   } = useLog()
 
-  const openedActionData: Action | null = openedAction.data
-
+  const openedActionData = openedAction?.data
   const findActionLogStep = useCallback(
     (serverId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
@@ -251,12 +250,12 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     return false
   }, [openedActionData?.status, actionStatus])
 
-  const progressViewerTableData: ProgressViewerTableData[] = useMemo(() => {
-    if (openedActionData !== null && Array.isArray(openedActionData.servers)) {
-      const servers: SdkModels.ServerAction[] = openedActionData.servers
-      const hasOneServer = servers.length === 1
+  const progressViewerTableData: ProgressViewerTableData[] | undefined = useMemo(() => {
+    if (openedActionData !== null && Array.isArray(openedActionData?.servers)) {
+      const servers = openedActionData?.servers
+      const hasOneServer = servers?.length === 1
 
-      const tableData: ProgressViewerTableData[] = servers.map(
+      const tableData: ProgressViewerTableData[] | undefined = servers?.map(
         (server: SdkModels.ServerAction) => {
           const stepsServer: SdkModels.ActionStep[] = server.steps || []
           const { Pending, InProgress, Failed } = SdkModels.ActionStatus
@@ -472,13 +471,17 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     }
   }, [openedActionStepLog.data])
 
+  const layout = progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
+    ? 'default'
+    : 'indented'
+
   return (
     <FlexContainer>
       <DrawerContainer active={showRecentActions}>
         <TableWrapper
-          isLoading={openedActionData === null}
+          isLoading={!openedActionData}
           loadingTableCells={loadingTableCells.progress_viewer_table}
-          isEmpty={!progressViewerTableData.length}
+          isEmpty={!progressViewerTableData?.length}
           emptyData={{
             image: EMPTY_ACTIONS,
             message: 'You have no action at this time.',
@@ -486,13 +489,9 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
         >
           <Table<ProgressViewerTableData>
             columns={columns}
-            data={progressViewerTableData}
+            data={progressViewerTableData || []}
             hoverColor={currentRoute().background}
-            layout={
-              progressViewerTableData[0]?.subRows?.length === 0
-                ? 'default'
-                : 'indented'
-            }
+            layout={layout}
             customSubRowInjection={customSubRowInjection}
           />
         </TableWrapper>

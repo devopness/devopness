@@ -4,7 +4,7 @@ import moment from 'moment'
 
 import { getColor } from 'src/helpers/theme'
 
-import { useActions } from 'src/app/redux/actions'
+import useActions from 'src/services/hooks/actions'
 
 import ProgressViewerHeaderComponent, {
   ProgressViewerHeaderData,
@@ -63,10 +63,14 @@ const getFormattedDate = (date: string | null | undefined) => {
   return ''
 }
 
-const ProgressViewerHeader = () => {
-  const { openedAction } = useActions()
+interface ProgressViewerHeaderProps {
+  actionId: number;
+}
 
-  const openedActionData: SdkModels.Action | null = openedAction.data
+const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
+  const { openedAction } = useActions(actionId)
+
+  const openedActionData: SdkModels.Action | undefined = openedAction?.data
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
