@@ -28,6 +28,7 @@ import { useSourceProviders } from '../redux/source-providers'
 import { useUI } from '../app/redux/ui'
 import { useVariables } from '../redux/variables'
 import { useCloudProviders } from 'src/redux/cloud-providers'
+import useIsProjectOwner from './useIsProjectOwner'
 import useLocation from './useLocation'
 
 export interface Route {
@@ -345,6 +346,7 @@ const useNavigationOptions = (): Route[] => {
   const { openedDeployment } = useDeployments()
   const { location } = useLocation()
   const { openedAction } = useActions()
+  const isProjectOwner = useIsProjectOwner()
 
   const handleOpenDeleteDialog = useCallback(
     () => () => setDeleteDialog(true),
@@ -384,16 +386,6 @@ const useNavigationOptions = (): Route[] => {
     applicationSslState
   )
 
-  const isTheCreator = useMemo(() => {
-    const environmentData = openedEnvironment.data
-    const profileData = profile.data
-
-    if (environmentData !== null && profileData !== null) {
-      return Boolean(profileData.id === environmentData.created_by_user?.id)
-    }
-    return false
-  }, [openedEnvironment.data, profile.data])
-
   const buttonAddMember: SubMenuButtonProps | undefined = useMemo(() => {
     const projectData = openedProject.data
     const environmentData = openedEnvironment.data
@@ -407,13 +399,33 @@ const useNavigationOptions = (): Route[] => {
         borderColor: getColor('environment'),
         typeAction: SubMenuButtonType.Link,
         onClick: navigateTo(`${navigateBasePath}members/add/`),
-        disabled: !isTheCreator,
-        title: isTheCreator
+        disabled: !isProjectOwner,
+        title: isProjectOwner
           ? ''
           : 'Only the owner of the project can manage members',
       }
     }
-  }, [openedProject.data, openedEnvironment.data, isTheCreator])
+  }, [openedProject.data, openedEnvironment.data, isProjectOwner])
+
+  const buttonAddEnvironment: SubMenuButtonProps | undefined = useMemo(() => {
+    const projectData = openedProject.data
+
+    if (projectData !== null) {
+      const navigateBasePath = `/projects/${projectData.id}/environments/`
+
+      return {
+        label: 'ADD ENVIRONMENT',
+        backgroundColor: getColor('environment'),
+        borderColor: getColor('environment'),
+        typeAction: SubMenuButtonType.Link,
+        onClick: navigateTo(`${navigateBasePath}add/`),
+        disabled: !isProjectOwner,
+        title: isProjectOwner
+          ? ''
+          : 'Only the owner of the project can manage environments',
+      }
+    }
+  }, [openedProject.data, isProjectOwner])
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -427,8 +439,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => { } },
-            { label: 'Source Providers', list: [], onClick: () => { } },
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Source Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [{ label: 'All source providers', list: [] }],
           submenuButtons: [
@@ -447,8 +459,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => { } },
-            { label: 'Source Providers', list: [], onClick: () => { } },
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Source Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
             {
@@ -473,7 +485,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => { } },
+              { label: 'Profile', list: [], onClick: () => {} },
               {
                 label: 'Source Providers',
                 list: [],
@@ -528,8 +540,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => { } },
-            { label: 'Cloud Providers', list: [], onClick: () => { } },
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Cloud Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
             {
@@ -566,8 +578,8 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => { } },
-            { label: 'Cloud Providers', list: [], onClick: () => { } },
+            { label: 'Profile', list: [], onClick: () => {} },
+            { label: 'Cloud Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
             {
@@ -590,7 +602,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => { } },
+              { label: 'Profile', list: [], onClick: () => {} },
               {
                 label: 'Cloud Providers',
                 list: [],
@@ -684,8 +696,12 @@ const useNavigationOptions = (): Route[] => {
               // TO DO: we currently workaround issues on SDK, that does not expose `<resource>_id` attributes on the `SdkModels.*Relation` types by
               // converting the resource.data to a type that exposes `application_id`. In the current code we're converting to `CronJobCreate` type
               // This is obviously a hack and should be refactored
-              const applicationId = ([SdkModels.ResourceType.Deployment, SdkModels.ResourceType.SslCertificate].includes(action.resource.type))
-                ? ((action.resource.data as unknown) as SdkModels.CronJobCreate).application_id
+              const applicationId = [
+                SdkModels.ResourceType.Deployment,
+                SdkModels.ResourceType.SslCertificate,
+              ].includes(action.resource.type)
+                ? ((action.resource.data as unknown) as SdkModels.CronJobCreate)
+                    .application_id
                 : null
 
               if (belongApplicationModule && applicationId) {
@@ -778,7 +794,7 @@ const useNavigationOptions = (): Route[] => {
             {
               label: 'Projects',
               list: [],
-              onClick: () => { },
+              onClick: () => {},
             },
           ],
           subcrumbs: [
@@ -812,7 +828,7 @@ const useNavigationOptions = (): Route[] => {
         regex: '/projects/add[/]?$',
         meta: {
           breadcrumbsStyle,
-          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => { } }],
+          breadcrumbs: [{ label: 'Projects', list: [], onClick: () => {} }],
           subcrumbs: [
             {
               label: 'All projects',
@@ -838,7 +854,7 @@ const useNavigationOptions = (): Route[] => {
             breadcrumbs: [
               {
                 label: 'Projects',
-                onClick: () => { },
+                onClick: () => {},
                 list: [],
               },
             ],
@@ -892,7 +908,7 @@ const useNavigationOptions = (): Route[] => {
         },
         {
           label: 'Environments',
-          onClick: () => { },
+          onClick: () => {},
           list: [],
           icon: {
             name: 'cubes',
@@ -926,7 +942,7 @@ const useNavigationOptions = (): Route[] => {
                   },
                   label: `${environment.name}`,
                   list: [],
-                  onClick: () => { },
+                  onClick: () => {},
                 },
               ],
               subcrumbs: [{ label: 'Environment resources', list: [] }],
@@ -1003,7 +1019,7 @@ const useNavigationOptions = (): Route[] => {
                 },
                 {
                   label: 'Members',
-                  onClick: () => { },
+                  onClick: () => {},
                   list: [],
                 },
               ],
@@ -1055,7 +1071,7 @@ const useNavigationOptions = (): Route[] => {
                 },
                 {
                   label: 'Members',
-                  onClick: () => { },
+                  onClick: () => {},
                   list: [],
                 },
               ],
@@ -1097,29 +1113,23 @@ const useNavigationOptions = (): Route[] => {
             subcrumbs: [
               {
                 label: 'All environments',
-                list: [
-                  {
-                    label: 'All environments',
-                    onClick: navigateTo(`${navigateBasePath}/`),
-                    active: true,
-                    activeColor: getColor('navigationActivePage'),
-                  },
-                  {
-                    label: 'Add environment',
-                    onClick: navigateTo(`${navigateBasePath}/add/`),
-                  },
-                ],
+                list: isProjectOwner
+                  ? [
+                      {
+                        label: 'All environments',
+                        onClick: navigateTo(`${navigateBasePath}/`),
+                        active: true,
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add environment',
+                        onClick: navigateTo(`${navigateBasePath}/add/`),
+                      },
+                    ]
+                  : [],
               },
             ],
-            submenuButtons: [
-              {
-                label: 'ADD ENVIRONMENT',
-                backgroundColor: getColor('environment'),
-                borderColor: getColor('environment'),
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
+            submenuButtons: buttonAddEnvironment ? [buttonAddEnvironment] : [],
           },
         },
         {
@@ -1578,7 +1588,7 @@ const useNavigationOptions = (): Route[] => {
                 {
                   title:
                     getApplicationSslState(openedApplication.data) ===
-                      'inaccessible'
+                    'inaccessible'
                       ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
                       : undefined,
                   icon: isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',

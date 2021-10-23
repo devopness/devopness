@@ -3,6 +3,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -33,6 +34,7 @@ interface ListCardsProps {
 
 const ListCards = ({ environmentsCardData }: ListCardsProps) => {
   const { navigate }: NavigateHistoryProps = useLocation()
+  const isProjectOwner = useIsProjectOwner()
 
   const navigateTo = (modulePath: string) => () => {
     navigate(modulePath)
@@ -48,7 +50,7 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
           avatarWrapperBackgroundColor={getColor('environment')}
           headerBackgroundColor={getColor('lightEnvironment')}
           headerBorderBottomColor={getColor('environment')}
-          showActionButton
+          showActionButton={isProjectOwner}
           showViewButton
           actionButton="edit"
           onClickAction={navigateTo(environmentCardData.pathEdit)}
