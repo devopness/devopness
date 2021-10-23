@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-
+import { SdkModels } from '@devopness/sdk-js'
 import Card from 'src/components/Card'
 import CardContainer from 'src/components/Container/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -9,15 +9,8 @@ import { useProjects } from 'src/app/redux/projects'
 import useLocation from 'src/hooks/useLocation'
 import { getMiniCardBackground } from 'src/helpers/theme'
 
-interface ProjectInterface {
-  name: string
-  id: number
-  logo_url: string
-  updated_at: string
-}
-
 interface ListCardsProps {
-  projects: ProjectInterface[]
+  projects: SdkModels.ProjectRelation[]
 }
 
 const ListCards = ({ projects }: ListCardsProps) => {
@@ -32,15 +25,15 @@ const ListCards = ({ projects }: ListCardsProps) => {
 
   return (
     <React.Fragment>
-      {projects.map((project: ProjectInterface, key: number) => (
+      {projects.map((project: SdkModels.ProjectRelation, key: number) => (
         <Card
           key={project.name}
           title={project.name}
+          subtitle={`Owner: ${project.created_by_user?.name}`}
           avatarWrapperBackgroundColor={getMiniCardBackground(key)}
           onClickView={handleOpenProject(project.id)}
           onClickAction={handleEditProject(project.id)}
           actionButton="edit"
-          hideSubtitle
           showViewButton
           showActionButton
         />
