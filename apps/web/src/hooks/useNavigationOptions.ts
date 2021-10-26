@@ -701,7 +701,7 @@ const useNavigationOptions = (): Route[] => {
                 SdkModels.ResourceType.SslCertificate,
               ].includes(action.resource.type)
                 ? ((action.resource.data as unknown) as SdkModels.CronJobCreate)
-                    .application_id
+                  .application_id
                 : null
 
               if (belongApplicationModule && applicationId) {
@@ -1115,17 +1115,17 @@ const useNavigationOptions = (): Route[] => {
                 label: 'All environments',
                 list: isProjectOwner
                   ? [
-                      {
-                        label: 'All environments',
-                        onClick: navigateTo(`${navigateBasePath}/`),
-                        active: true,
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add environment',
-                        onClick: navigateTo(`${navigateBasePath}/add/`),
-                      },
-                    ]
+                    {
+                      label: 'All environments',
+                      onClick: navigateTo(`${navigateBasePath}/`),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add environment',
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ]
                   : [],
               },
             ],

@@ -3,6 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import Card from 'src/components/Card'
 import CardContainer from 'src/components/Container/Card'
 import CardLoading from 'src/components/Card/Loading'
+import { useProfile } from 'src/app/redux/profile'
 
 import { useProjects } from 'src/app/redux/projects'
 
@@ -15,6 +16,9 @@ interface ListCardsProps {
 
 const ListCards = ({ projects }: ListCardsProps) => {
   const { navigate } = useLocation()
+  const { profile } = useProfile()
+
+  const currentUser: SdkModels.User | null = profile.data
 
   const handleOpenProject = (projectId: number) => () => {
     navigate(`../projects/${projectId}/environments/`)
@@ -35,7 +39,7 @@ const ListCards = ({ projects }: ListCardsProps) => {
           onClickAction={handleEditProject(project.id)}
           actionButton="edit"
           showViewButton
-          showActionButton
+          showActionButton={project.created_by_user?.id === currentUser?.id}
         />
       ))}
     </React.Fragment>
