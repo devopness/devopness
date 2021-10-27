@@ -169,6 +169,36 @@ export default (
         },
       }
 
+    case actions.UPDATE_NETWORK_RULE:
+      return {
+        ...state,
+        network: {
+          ...state.network,
+          loading: true,
+        },
+      }
+
+    case actions.UPDATE_NETWORK_RULE_DONE:
+      return {
+        ...state,
+        network: {
+          ...state.network,
+          actionId: action.payload.actionId,
+          success: 'Updating network rule, please wait',
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_NETWORK_RULE_ERROR:
+      return {
+        ...state,
+        network: {
+          ...state.network,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
     case actions.RESET_NETWORK_RULES_ERROR:
       return {
         ...state,

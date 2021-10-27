@@ -294,6 +294,15 @@ const Router = () => {
                         Component={NetworkRules.Details}
                         fallback={<ViewDetailsLoading />}
                       />
+                      <RouteWrapper
+                        path="edit"
+                        Component={NetworkRules.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedNetworkRuleWrapper>
                     <EnvironmentNetworkRulesWrapper path="/">
                       <RouteWrapper

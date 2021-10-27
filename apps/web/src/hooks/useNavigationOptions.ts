@@ -2778,6 +2778,16 @@ const useNavigationOptions = (): Route[] => {
               submenuButtons: [
                 {
                   color: getColor('gray30'),
+                  icon: 'edit',
+                  label: 'EDIT',
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${networkRule.id}/edit/`
+                  ),
+                },
+                {
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -2788,6 +2798,33 @@ const useNavigationOptions = (): Route[] => {
               deleteDialog: {
                 module: 'network',
               },
+            },
+          },
+          {
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/network/[0-9]+/edit[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: breadcrumbNetworks,
+              subcrumbs: [
+                {
+                  label: `${networkRule.name}`,
+                  list: [
+                    {
+                      label: 'All network rules',
+                      onClick: navigateTo(`${navigateBasePath}/`),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add network rule',
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+                { label: 'Edit', list: [] },
+              ],
+              submenuButtons: [],
             },
           },
         ]
