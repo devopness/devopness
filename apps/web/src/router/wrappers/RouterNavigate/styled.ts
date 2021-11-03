@@ -15,17 +15,17 @@ export const ContentAvatar = styled.div`
   right: 30px;
   height: 23px;
   width: 23px;
-  border-radius:50%;
-  border: 1px solid ${getColor('avatarStroke')};
+  border-radius: 50%;
   cursor: pointer;
-  background-color: #fdba62;
+  background-color: ${getColor('gray35')};
+  color: #fff;
+  border: none;
   z-index: 999;
-  :hover {
-    background-color: black;
-    border: 1px solid black
-    span {
-      color: #FFF;
-    }
+  transition: filter 0.3s;
+
+  &:hover {
+    background-color: ${getColor('gray40')};
+    filter: brightness(70%);
   }
 `
 
@@ -34,10 +34,10 @@ export const InitialLetter = styled.span`
   line-height: 2;
   width: 100%;
   height: 100%;
-  font-family: ${getFont()};
+  font-family: ${getFont('robotoDefault')};
   font-size: 12px;
   text-transform: uppercase;
-  color: #323a51;
+  color: #fff;
 `
 
 export const PageContainer = styled.div`
