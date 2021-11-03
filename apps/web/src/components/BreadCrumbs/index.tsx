@@ -8,7 +8,7 @@ import { DropdownOption } from '../Dropdown'
 
 import { Container, Crumbs, Border, Background } from './styled'
 
-interface CrumbAvatar {
+export interface CrumbAvatar {
   /**
    * icon name
    */
@@ -17,6 +17,10 @@ interface CrumbAvatar {
    * Style background color
    */
   bgColor?: string
+  /**
+   * Style text color
+   */
+  textColor?: string
 }
 
 export interface CrumbProps {

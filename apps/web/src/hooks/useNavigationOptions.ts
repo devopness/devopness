@@ -2,10 +2,10 @@ import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { CrumbAvatar, DropdownOption } from '../components/Dropdown'
+import { DropdownOption } from '../components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from '../components/SubMenu'
 import { ButtonType } from '../components/Button'
-import { CrumbProps } from '../components/BreadCrumbs'
+import { CrumbProps, CrumbAvatar } from '../components/BreadCrumbs'
 import { NavigateOptionProps } from '../components/SubMenu/Navigate'
 
 import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
@@ -363,6 +363,18 @@ const useNavigationOptions = (): Route[] => {
     [providers.links]
   )
 
+  const getProfileBreadcrumb = (
+    project: SdkModels.ProjectRelation
+  ): CrumbProps => ({
+    badge: {
+      bgColor: isProjectOwner ? '#4a526a' : '#fdba62',
+      textColor: isProjectOwner ? '#FFF' : '#4a526a',
+    },
+    label: `${project.created_by_user?.name}`,
+    onClick: navigateTo('/projects'),
+    list: [],
+  })
+
   const providersAdd = [
     {
       label: 'Bitbucket',
@@ -696,12 +708,14 @@ const useNavigationOptions = (): Route[] => {
               // TO DO: we currently workaround issues on SDK, that does not expose `<resource>_id` attributes on the `SdkModels.*Relation` types by
               // converting the resource.data to a type that exposes `application_id`. In the current code we're converting to `CronJobCreate` type
               // This is obviously a hack and should be refactored
-              const applicationId = [
+              const resourceTypesApplication = [
                 SdkModels.ResourceType.Deployment,
                 SdkModels.ResourceType.SslCertificate,
               ].includes(action.resource.type)
-                ? ((action.resource.data as unknown) as SdkModels.CronJobCreate)
-                  .application_id
+              const resource = action.resource
+                .data as unknown as SdkModels.CronJobCreate
+              const applicationId = resourceTypesApplication
+                ? resource.application_id
                 : null
 
               if (belongApplicationModule && applicationId) {
@@ -718,12 +732,15 @@ const useNavigationOptions = (): Route[] => {
             }
           }
 
+          const profileBreadcrumb = getProfileBreadcrumb(action.project)
+
           optionsActions = [
             ...optionsActions,
             {
               regex: '/actions/[0-9]+[/]?$',
               meta: {
                 breadcrumbs: [
+                  profileBreadcrumb,
                   {
                     badge: {
                       bgColor: getMiniCardBackground(action.project.id),
@@ -897,7 +914,10 @@ const useNavigationOptions = (): Route[] => {
         backgroundColor: '#FFF6F0',
       }
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbEnvironments: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -927,6 +947,7 @@ const useNavigationOptions = (): Route[] => {
             meta: {
               breadcrumbsStyle,
               breadcrumbs: [
+                profileBreadcrumb,
                 {
                   badge: {
                     bgColor: getMiniCardBackground(project.id),
@@ -1103,6 +1124,19 @@ const useNavigationOptions = (): Route[] => {
         ]
       }
 
+      const ownerActions = [
+        {
+          label: 'All environments',
+          onClick: navigateTo(`${navigateBasePath}/`),
+          active: true,
+          activeColor: getColor('navigationActivePage'),
+        },
+        {
+          label: 'Add environment',
+          onClick: navigateTo(`${navigateBasePath}/add/`),
+        },
+      ]
+
       optionsEnvironments = [
         ...optionsEnvironments,
         {
@@ -1113,20 +1147,7 @@ const useNavigationOptions = (): Route[] => {
             subcrumbs: [
               {
                 label: 'All environments',
-                list: isProjectOwner
-                  ? [
-                    {
-                      label: 'All environments',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                      active: true,
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add environment',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ]
-                  : [],
+                list: isProjectOwner ? ownerActions : [],
               },
             ],
             submenuButtons: buttonAddEnvironment ? [buttonAddEnvironment] : [],
@@ -1167,7 +1188,10 @@ const useNavigationOptions = (): Route[] => {
         SdkModels.ResourceType.Server
       )
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbServers: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -1347,8 +1371,10 @@ const useNavigationOptions = (): Route[] => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption(
         SdkModels.ResourceType.Application
       )
+      const profileBreadcrumb = getProfileBreadcrumb(project)
 
       const breadcrumbApplications: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -1440,9 +1466,8 @@ const useNavigationOptions = (): Route[] => {
                       {
                         label: 'All applications',
                         onClick: navigateTo(`${navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          navigateBasePath
-                        ),
+                        active:
+                          window.location.pathname.includes(navigateBasePath),
                         activeColor: getColor('navigationActivePage'),
                       },
                       {
@@ -1993,7 +2018,10 @@ const useNavigationOptions = (): Route[] => {
         SdkModels.ResourceType.Service
       )
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbServices: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -2070,9 +2098,8 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Status',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(
-                          service
-                        )
+                        const serviceEnvironmentId =
+                          openedServiceEnvironmentId(service)
                         updateStatusServiceById(
                           service.id,
                           serviceEnvironmentId
@@ -2082,18 +2109,16 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Reload',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(
-                          service
-                        )
+                        const serviceEnvironmentId =
+                          openedServiceEnvironmentId(service)
                         reloadServiceById(service.id, serviceEnvironmentId)
                       },
                     },
                     {
                       label: 'Restart',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(
-                          service
-                        )
+                        const serviceEnvironmentId =
+                          openedServiceEnvironmentId(service)
                         restartServiceById(service.id, serviceEnvironmentId)
                       },
                     },
@@ -2177,7 +2202,10 @@ const useNavigationOptions = (): Route[] => {
         SdkModels.ResourceType.SshKey
       )
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbSshKey: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -2351,7 +2379,10 @@ const useNavigationOptions = (): Route[] => {
         SdkModels.ResourceType.Cronjob
       )
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbCronJob: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -2536,7 +2567,10 @@ const useNavigationOptions = (): Route[] => {
         SdkModels.ResourceType.Daemon
       )
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbDaemons: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),
@@ -2720,7 +2754,10 @@ const useNavigationOptions = (): Route[] => {
         SdkModels.ResourceType.NetworkRule
       )
 
+      const profileBreadcrumb = getProfileBreadcrumb(project)
+
       const breadcrumbNetworks: CrumbProps[] = [
+        profileBreadcrumb,
         {
           badge: {
             bgColor: getMiniCardBackground(project.id),

@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from '../../../helpers/theme'
 import { ArrowShape } from 'src/components/Shared/Arrow/styled'
@@ -19,6 +19,7 @@ interface ContentIconArrowProps {
 
 interface ContentBadgeProps {
   badgeBgColor?: string
+  badgeColor?: string
 }
 
 export const Container = styled.article<StyledProps>`
@@ -81,25 +82,27 @@ export const NodeContent = styled.div<NodeContentProps>`
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`
-  grid-area: badge;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 24px;
-  height: 24px;
-  background-color: ${(props) => props.badgeBgColor};
-  border-radius: 5px;
-  text-transform: uppercase;
-  font-family: ${getFont('robotoDefault')};
-  font-weight: bold;
-  font-size: 14px;
-  color: ${getColor('gray40')};
-  margin-left: 10px;
+  ${({ badgeBgColor, badgeColor }) => css`
+    grid-area: badge;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background-color: ${badgeBgColor};
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-family: ${getFont('robotoDefault')};
+    font-weight: bold;
+    font-size: 14px;
+    color: ${badgeColor || getColor('gray40')};
+    margin-left: 10px;
 
-  > svg {
-    color: #fff;
-    fill: #fff;
-  }
+    > svg {
+      color: #fff;
+      fill: #fff;
+    }
+  `}
 `
 
 export const Text = styled.span`

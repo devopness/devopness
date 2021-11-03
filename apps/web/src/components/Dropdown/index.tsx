@@ -11,6 +11,7 @@ import Tooltip from '../../components/Tooltip'
 import iconLoader from '../../helpers/iconLoader'
 
 import Button, { ButtonProps } from '../Button'
+import { CrumbAvatar } from '../BreadCrumbs'
 
 import {
   MenuContainer,
@@ -19,17 +20,6 @@ import {
   ClickableContainer,
   ContentBadge,
 } from './styled'
-
-export interface CrumbAvatar {
-  /**
-   * icon name
-   */
-  name?: string
-  /**
-   * Style background color
-   */
-  bgColor?: string
-}
 
 export interface DropdownOption {
   /**

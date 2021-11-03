@@ -89,15 +89,15 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
     },
   }
 
-  const contentAnimation = isPresent
-    ? 'show'
-    : {
-      opacity: 0,
-      transition: {
-        duration: 0.3,
-        delay: 0.2 * (totalCrumbs - index - 1),
-      },
-    }
+  const animationHide = {
+    opacity: 0,
+    transition: {
+      duration: 0.3,
+      delay: 0.2 * (totalCrumbs - index - 1),
+    },
+  }
+
+  const contentAnimation = isPresent ? 'show' : animationHide
 
   const contentIconAnimationVariants = {
     hidden: { opacity: 0 },
@@ -167,6 +167,7 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
                   id="content-badge"
                   className="content-badge"
                   badgeBgColor={crumb?.badge?.bgColor}
+                  badgeColor={crumb?.badge?.textColor}
                 >
                   {crumb.label[0]}
                 </ContentBadge>
