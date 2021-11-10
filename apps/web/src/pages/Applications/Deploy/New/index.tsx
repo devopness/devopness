@@ -39,7 +39,6 @@ const DeployForm = ({ applicationId }: DeployProps) => {
       const createData: SdkModels.DeploymentCreate = {
         type: SdkModels.DeploymentType.Deploy,
         branch: name,
-        hash: commit.hash,
       }
 
       addApplicationDeployment(applicationId, createData)
