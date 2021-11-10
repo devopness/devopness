@@ -445,13 +445,23 @@ const useNavigationOptions = (): Route[] => {
       backgroundColor: '#f2f2fa',
     }
 
+    const profileBreadcrumb = {
+      badge: {
+        bgColor: '#4a526a',
+        textColor: '#FFF',
+      },
+      label: `${profile.data?.name}`,
+      onClick: navigateTo('/projects'),
+      list: [],
+    }
+
     let optionsSourceProviders: Route[] = [
       {
         regex: '/profile/source-providers[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
+            profileBreadcrumb,
             { label: 'Source Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [{ label: 'All source providers', list: [] }],
@@ -471,7 +481,7 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
+            profileBreadcrumb,
             { label: 'Source Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
@@ -497,7 +507,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => {} },
+              profileBreadcrumb,
               {
                 label: 'Source Providers',
                 list: [],
@@ -536,12 +546,22 @@ const useNavigationOptions = (): Route[] => {
     }
 
     return optionsSourceProviders
-  }, [openedProvider.data, providers.links])
+  }, [openedProvider.data, providers.links, profile.data])
 
   const navigationOptionsCloudProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
       borderColor: '#786efd',
       backgroundColor: '#f2f2fa',
+    }
+
+    const profileBreadcrumb = {
+      badge: {
+        bgColor: '#4a526a',
+        textColor: '#FFF',
+      },
+      label: `${profile.data?.name}`,
+      onClick: navigateTo('/projects'),
+      list: [],
     }
 
     const navigateBasePath = '/profile'
@@ -552,7 +572,7 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
+            profileBreadcrumb,
             { label: 'Cloud Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
@@ -590,7 +610,7 @@ const useNavigationOptions = (): Route[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: [
-            { label: 'Profile', list: [], onClick: () => {} },
+            profileBreadcrumb,
             { label: 'Cloud Providers', list: [], onClick: () => {} },
           ],
           subcrumbs: [
@@ -614,7 +634,7 @@ const useNavigationOptions = (): Route[] => {
           meta: {
             breadcrumbsStyle,
             breadcrumbs: [
-              { label: 'Profile', list: [], onClick: () => {} },
+              profileBreadcrumb,
               {
                 label: 'Cloud Providers',
                 list: [],
@@ -657,7 +677,7 @@ const useNavigationOptions = (): Route[] => {
     }
 
     return optionsCloudProviders
-  }, [openedCredential.data])
+  }, [openedCredential.data, profile.data])
 
   const navigationOptionsActions: Route[] = useMemo((): Route[] => {
     let optionsActions: Route[] = []
@@ -712,8 +732,8 @@ const useNavigationOptions = (): Route[] => {
                 SdkModels.ResourceType.Deployment,
                 SdkModels.ResourceType.SslCertificate,
               ].includes(action.resource.type)
-              const resource = action.resource
-                .data as unknown as SdkModels.CronJobCreate
+              const resource = (action.resource
+                .data as unknown) as SdkModels.CronJobCreate
               const applicationId = resourceTypesApplication
                 ? resource.application_id
                 : null
@@ -1466,8 +1486,9 @@ const useNavigationOptions = (): Route[] => {
                       {
                         label: 'All applications',
                         onClick: navigateTo(`${navigateBasePath}/`),
-                        active:
-                          window.location.pathname.includes(navigateBasePath),
+                        active: window.location.pathname.includes(
+                          navigateBasePath
+                        ),
                         activeColor: getColor('navigationActivePage'),
                       },
                       {
@@ -2098,8 +2119,9 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Status',
                       onClick: () => {
-                        const serviceEnvironmentId =
-                          openedServiceEnvironmentId(service)
+                        const serviceEnvironmentId = openedServiceEnvironmentId(
+                          service
+                        )
                         updateStatusServiceById(
                           service.id,
                           serviceEnvironmentId
@@ -2109,16 +2131,18 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Reload',
                       onClick: () => {
-                        const serviceEnvironmentId =
-                          openedServiceEnvironmentId(service)
+                        const serviceEnvironmentId = openedServiceEnvironmentId(
+                          service
+                        )
                         reloadServiceById(service.id, serviceEnvironmentId)
                       },
                     },
                     {
                       label: 'Restart',
                       onClick: () => {
-                        const serviceEnvironmentId =
-                          openedServiceEnvironmentId(service)
+                        const serviceEnvironmentId = openedServiceEnvironmentId(
+                          service
+                        )
                         restartServiceById(service.id, serviceEnvironmentId)
                       },
                     },
