@@ -2100,6 +2100,16 @@ const useNavigationOptions = (): Route[] => {
               submenuButtons: [
                 {
                   color: getColor('gray30'),
+                  icon: 'edit',
+                  label: 'EDIT',
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${service.id}/edit/`
+                  ),
+                },
+                {
+                  color: getColor('gray30'),
                   icon: 'delete',
                   label: 'REMOVE',
                   buttonType: ButtonType.OutlinedAuxiliary,
@@ -2149,6 +2159,37 @@ const useNavigationOptions = (): Route[] => {
                   ],
                 },
               ],
+              deleteDialog: {
+                module: 'services',
+              },
+            },
+          },
+          {
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: breadcrumbServices,
+              subcrumbs: [
+                {
+                  label: `${service.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+                {
+                  label: 'Edit',
+                  list: [],
+                },
+              ],
+              submenuButtons: [],
               deleteDialog: {
                 module: 'services',
               },

@@ -6,14 +6,12 @@ import * as actionCreators from './constants'
 import reducer, { initialState, InitialStateServices } from './reducer'
 import epics from './epics'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 export const useServices = () => {
-  const state = useSelector<InitialStateRoot, InitialStateServices>(state => state.services)
+  const state = useSelector<InitialStateRoot, InitialStateServices>(
+    (state) => state.services
+  )
 
   const dispatch = useDispatch()
 
@@ -30,47 +28,83 @@ export const useServices = () => {
 
   const actions = {
     fetchServiceById: (serviceId: number) => {
-      return dispatch(actionCreators.fetchServiceById({
-        params: { serviceId }
-      }))
+      return dispatch(
+        actionCreators.fetchServiceById({
+          params: { serviceId },
+        })
+      )
     },
     fetchServicesByProjectId: () => {
-      return dispatch(actionCreators.fetchServicesByProjectId({
-        params: { projectId }
-      }))
+      return dispatch(
+        actionCreators.fetchServicesByProjectId({
+          params: { projectId },
+        })
+      )
     },
     addServiceToProject: (serviceCreate: SdkModels.ServiceCreate) => {
-      return dispatch(actionCreators.addServiceToProject({
-        params: { projectId, serviceCreate }
-      }))
+      return dispatch(
+        actionCreators.addServiceToProject({
+          params: { projectId, serviceCreate },
+        })
+      )
     },
     fetchListEnvironmentServices: (environmentId: number) => {
-      return dispatch(actionCreators.fetchListEnvironmentServices({
-        params: { environmentId }
-      }))
+      return dispatch(
+        actionCreators.fetchListEnvironmentServices({
+          params: { environmentId },
+        })
+      )
     },
     deleteServiceById: (serviceId: number) => {
-      return dispatch(actionCreators.deleteServiceById({
-        params: { serviceId }
-      }))
+      return dispatch(
+        actionCreators.deleteServiceById({
+          params: { serviceId },
+        })
+      )
     },
-    reloadServiceById: (serviceId: number, serviceReload: SdkModels.ServiceReload) => {
-      return dispatch(actionCreators.reloadServiceById({
-        params: { serviceId, serviceReload }
-      }))
+    reloadServiceById: (
+      serviceId: number,
+      serviceReload: SdkModels.ServiceReload
+    ) => {
+      return dispatch(
+        actionCreators.reloadServiceById({
+          params: { serviceId, serviceReload },
+        })
+      )
     },
-    restartServiceById: (serviceId: number, serviceRestart: SdkModels.ServiceRestart) => {
-      return dispatch(actionCreators.restartServiceById({
-        params: { serviceId, serviceRestart }
-      }))
+    restartServiceById: (
+      serviceId: number,
+      serviceRestart: SdkModels.ServiceRestart
+    ) => {
+      return dispatch(
+        actionCreators.restartServiceById({
+          params: { serviceId, serviceRestart },
+        })
+      )
     },
-    updateStatusServiceById: (serviceId: number, serviceStatusUpdate: SdkModels.ServiceStatusUpdate) => {
-      return dispatch(actionCreators.updateStatusServiceById({
-        params: { serviceId, serviceStatusUpdate }
-      }))
+    updateStatusServiceById: (
+      serviceId: number,
+      serviceStatusUpdate: SdkModels.ServiceStatusUpdate
+    ) => {
+      return dispatch(
+        actionCreators.updateStatusServiceById({
+          params: { serviceId, serviceStatusUpdate },
+        })
+      )
+    },
+    updateServiceById: (
+      serviceId: number,
+      serviceUpdate: SdkModels.ServiceUpdate
+    ) => {
+      return dispatch(
+        actionCreators.updateService({
+          params: { serviceId, serviceUpdate },
+        })
+      )
     },
     resetServicesData: () => dispatch(actionCreators.resetServicesData()),
-    resetOpenedServiceData: () => dispatch(actionCreators.resetOpenedServiceData()),
+    resetOpenedServiceData: () =>
+      dispatch(actionCreators.resetOpenedServiceData()),
     resetServiceActions: () => dispatch(actionCreators.resetServiceActions()),
   }
 

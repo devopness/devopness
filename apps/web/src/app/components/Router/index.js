@@ -457,6 +457,15 @@ const Router = () => {
                         Component={Services.Details}
                         fallback={<ViewDetailsLoading />}
                       />
+                      <RouteWrapper
+                        path="/edit"
+                        Component={Services.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedServiceWrapper>
                     <EnvironmentServicesWrapper path="/">
                       <RouteWrapper

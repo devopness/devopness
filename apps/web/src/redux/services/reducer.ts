@@ -197,6 +197,37 @@ export default (
         },
       }
 
+    case actions.UPDATE_SERVICE:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          success: null,
+          loading: true,
+        },
+      }
+
+    case actions.UPDATE_SERVICE_DONE:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          actionId: action.payload.actionId,
+          success: 'Updating service, please wait.',
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_SERVICE_ERROR:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
     case actions.RESET_SERVICE_ACTIONS:
       return {
         ...state,
