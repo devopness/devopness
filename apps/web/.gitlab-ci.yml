@@ -45,6 +45,8 @@ deploy_s3:
   dependencies:
     - build_with_artifact
   script:
+    # Using `deploy_devel_to_dogfood devel` user name to query the hook URL from DEVOPNESS_DEPLOYMENT_HOOKS CI/CD variable
+    - bash .gitlab-ci-deploy-with-devopness.sh deploy_devel_to_dogfood devel ${DEVOPNESS_DEPLOYMENT_HOOKS}
     - aws s3 sync ./public/ s3://${S3_BUCKET_NAME}/ --delete
   environment:
     name: staging_S3
