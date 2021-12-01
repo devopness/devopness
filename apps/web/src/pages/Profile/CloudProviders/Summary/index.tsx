@@ -7,6 +7,7 @@ import { getColor } from 'src/helpers/theme'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import Button, { ButtonType } from 'src/components/Button'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
 
 import TableWrapper from 'src/common/TableWrapper'
 
@@ -20,6 +21,12 @@ interface CloudProviderData extends SdkModels.Credential {
   actions?: any
 }
 
+const setTooltipOfText = (value: any) => (
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    {value}
+  </Tooltip>
+)
+
 const CloudProvidersSummary = () => {
   const [tableData, setTableData] = useState<CloudProviderData[]>([])
   const { navigate } = useLocation()
@@ -29,16 +36,22 @@ const CloudProvidersSummary = () => {
   const columns: Column<CloudProviderData>[] = useMemo(
     () => [
       {
+        accessor: 'name',
+        Header: 'Name',
+        Cell: (data: Cell<CloudProviderData>) => (
+          <CellWrapper
+            iconBackgroundColor={getColor('gray40')}
+            icon="cloudServer"
+            value={setTooltipOfText(data.row.original.name)}
+          />
+        ),
+      },
+      {
         accessor: 'provider',
         Header: 'Provider',
         Cell: (data: Cell<CloudProviderData>) => (
           <CellWrapper icon={data.value.acronym} value={data.value.name} />
         ),
-      },
-      {
-        accessor: 'name',
-        Header: 'Name',
-        Cell: (data: Cell<CloudProviderData>) => data.value || '-',
       },
       {
         accessor: 'actions',
