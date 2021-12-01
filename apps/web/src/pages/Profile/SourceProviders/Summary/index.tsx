@@ -18,6 +18,7 @@ import { getImageAssetURLFor } from '../../../../helpers/assets'
 import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
+import iconLoader from 'src/helpers/iconLoader'
 
 const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor(
   'source_providers_module.svg'
@@ -58,8 +59,31 @@ const SourceProviders = () => {
 
   const { providers, fetchProviders, fetchProviderLink } = useSourceProviders()
 
+  const handleGetProviderIcon = (providerName: string) => {
+    switch (providerName) {
+      case 'self-hosted':
+        return iconLoader('server', 12, getColor('secondary'))
+      case 'aws':
+        return iconLoader('aws', 14)
+      case 'digitalocean':
+        return iconLoader('digitalocean', 12)
+    }
+  }
   const columns: Column<SourceProviderData>[] = useMemo(
     () => [
+      {
+        accessor: 'provider_user_nickname',
+        Header: 'Account',
+        Cell: (data: Cell<SourceProviderData>) => {
+          return (
+            <CellWrapper
+              iconBackgroundColor={getColor('gray40')}
+              icon="gitBranch"
+              value={data.value}
+            />
+          )
+        },
+      },
       {
         accessor: 'provider_human_readable',
         Header: 'Provider',
@@ -73,11 +97,6 @@ const SourceProviders = () => {
             />
           )
         },
-      },
-      {
-        accessor: 'provider_user_nickname',
-        Header: 'Account',
-        Cell: (data: Cell<SourceProviderData>) => data.value || '—',
       },
       {
         accessor: 'actions',
