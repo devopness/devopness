@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components'
 import { getColor } from 'src/helpers/theme'
 
 interface StyledProps {
-  withEllipsis?: boolean;
+  withEllipsis?: boolean
 }
 
 const withEllipsis = css`
@@ -15,23 +15,23 @@ export const ActionsContainer = styled.div`
   display: flex;
   justify-content: flex-end;
 
-  > Button {
+  > devopness-button {
     margin: 0 5px;
   }
 `
 
 export const StatusContent = styled.div`
-         display: flex;
-         align-items: center;
-       `
+  display: flex;
+  align-items: center;
+`
 
 interface Props {
-  icon?: string;
-  revertOrientation?: boolean;
+  icon?: string
+  revertOrientation?: boolean
 }
 
 export const IconContent = styled.div<Props>`
-  color: ${({ color }) => color ? getColor(color) : '#000'};
+  color: ${({ color }) => (color ? getColor(color) : '#000')};
   width: 13px;
   height: 13px;
   ${({ icon, revertOrientation }) => {
@@ -54,6 +54,6 @@ export const WrapperCommit = styled.div`
 
 export const BranchAndHash = styled.span<StyledProps>`
   ${(props) => props?.withEllipsis && withEllipsis}
-  margin-right: ${(props) => props?.withEllipsis ? 5 : 0}px;
+  margin-right: ${(props) => (props?.withEllipsis ? 5 : 0)}px;
   user-select: none;
 `

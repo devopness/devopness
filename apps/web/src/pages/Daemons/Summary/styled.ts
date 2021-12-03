@@ -8,7 +8,7 @@ export const ActionsContainer = styled.div`
   display: flex;
   justify-content: flex-end;
 
-  > Button {
+  > devopness-button {
     margin: 0 5px;
   }
 `

@@ -5,7 +5,7 @@ import { getColor } from '../../helpers/theme'
 export const Container = styled.div`
   display: grid;
   grid-template-columns: auto auto;
-  grid-template-areas: "navigate buttons";
+  grid-template-areas: 'navigate buttons';
   align-items: center;
   width: 100%;
   height: 42px;
@@ -30,7 +30,7 @@ export const ButtonsWrapper = styled.div`
   justify-content: flex-end;
   align-items: center;
 
-  > button {
+  > devopness-button {
     &:last-child {
       margin: 0px;
       margin-left: 15px;

@@ -1,10 +1,11 @@
 import React, { ButtonHTMLAttributes } from 'react'
+import '@devopness/ui-components/dist/components/Button'
 
 import CircleBubble from '../../app/components/core/Loader/CircleBubble'
 import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 
-import { BaseButton, ContentLoading, ContentIcon } from './styled'
+import { ContentLoading, ContentIcon } from './styled'
 
 export enum ButtonType {
   Borderless = 'borderless',
@@ -104,12 +105,12 @@ const Button = ({
   }
 
   return (
-    <BaseButton
-      typeSize={typeSize}
-      buttonType={buttonType}
-      revertOrientation={revertOrientation}
-      noMargin={noMargin}
-      disabled={disabled}
+    <devopness-button
+      size={typeSize}
+      type={buttonType}
+      {...(revertOrientation ? { revertOrientation: 'revertorientation' } : {})}
+      {...(noMargin ? { noMargin: 'nomargin' } : {})}
+      {...(disabled ? { disabled: 'disabled' } : {})}
       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
         if (onClick) {
           onClick(event)
@@ -120,7 +121,7 @@ const Button = ({
     >
       {Boolean(loading || icon) && handleLoadingAndIcons(revertOrientation)}
       <span className="translate">{children}</span>
-    </BaseButton>
+    </devopness-button>
   )
 }
 
