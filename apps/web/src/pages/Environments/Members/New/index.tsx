@@ -48,12 +48,7 @@ const NewMember = ({ environmentId }: NewMemberProps) => {
   } = useForm<FormData>()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(
-    invitation.error,
-    setError,
-    fieldList,
-    resetEnvironmentInvitationError
-  )
+  useFormError(invitation.error, setError, fieldList)
 
   const onSubmit = (data: FormData): void => {
     sendEnvironmentInvitation(Number(environmentId), data.email)
@@ -67,11 +62,14 @@ const NewMember = ({ environmentId }: NewMemberProps) => {
     if (invitation.success) {
       backToInvitations()
     }
+    return () => {
+      resetEnvironmentInvitationError()
+    }
   }, [invitation.success])
 
   return (
     <Container>
-      {formState.errors !== null && handleDisplayAlertError(formState.errors)}
+      {invitation.error !== null && handleDisplayAlertError(invitation.error)}
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title="Add member to Environment"

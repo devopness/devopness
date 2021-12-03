@@ -58,7 +58,7 @@ export default (
         ...state,
         invitations: {
           ...state.invitations,
-          error: action.payload.error,
+          error: action.payload,
           loading: false,
         },
       }
@@ -88,7 +88,7 @@ export default (
         ...state,
         invitation: {
           ...state.invitation,
-          error: action.payload.error,
+          error: action.payload,
           loading: false,
         },
       }
