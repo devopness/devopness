@@ -66,10 +66,6 @@ interface ProgressViewerTableData {
   expanded?: boolean
 }
 
-interface Action extends SdkModels.Action {
-  resource: SdkModels.Resource
-}
-
 interface ActionLog {
   actionServerId: number
   actionStepOrder: number

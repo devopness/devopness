@@ -39,13 +39,14 @@ export interface InitialStateRoot {
   profile: any
   sshKeys: any
   deployments: any
-  daemons: any
   actions: any
+  daemons: any
   cronJobs: any
   applications: any
   network: InitialStateNetwork
   routes: any
   ui: any
+  breadcrumb: any
   variables: InitialStateVariables
   ssl: any
   pipelines: any

@@ -7,6 +7,8 @@ import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 import ReactBreakpoints from 'react-breakpoints'
 import { SWRConfig } from 'swr'
+import useGlobalConfig from 'src/services/useGlobalConfiguration'
+import devopnessApi from 'src/services/devopness/api'
 
 import 'normalize.css'
 
@@ -22,20 +24,25 @@ const breakpoints = {
   medium: 960,
 }
 
-const app = (
-  <SWRConfig>
+const App = () => {
+  const setNewApiAccessToken = (newApiAccessToken: string): void => {
+    devopnessApi.accessToken = newApiAccessToken
+  }
+
+  const values = useGlobalConfig(setNewApiAccessToken)
+  return (
     <ThemeProvider theme={theme}>
       <Provider store={store}>
         <ReactBreakpoints breakpoints={breakpoints}>
           <SnackbarProvider maxSnack={3}>
-            <Router />
+            <SWRConfig value={values}>
+              <Router />
+            </SWRConfig>
           </SnackbarProvider>
         </ReactBreakpoints>
       </Provider>
     </ThemeProvider>
-  </SWRConfig>
+  )
+}
 
-)
-
-// Bind component to DOM
-ReactDOM.render(app, document.getElementById('root'))
+ReactDOM.render(<App />, document.getElementById('root'))

@@ -1,4 +1,4 @@
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkModels, ApiResponse } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
@@ -13,7 +13,8 @@ import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
 import { getColor, getMiniCardBackground } from '../helpers/theme'
 
 import { useProfile } from '../app/redux/profile'
-import { useActions } from '../app/redux/actions'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+
 import { useApplications } from '../app/redux/applications'
 import { useCronJobs } from 'src/redux/cron-jobs'
 import { useDaemons } from '../app/redux/daemons'
@@ -30,6 +31,7 @@ import { useVariables } from '../redux/variables'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import useIsProjectOwner from './useIsProjectOwner'
 import useLocation from './useLocation'
+import { EnvironmentRelation, Project, Action } from '@devopness/sdk-js/dist/api/generated/models'
 
 export interface Route {
   /**
@@ -321,6 +323,253 @@ const getApplicationSslState = (application: SdkModels.Application): string => {
   return 'inaccessible'
 }
 
+const getProfileBreadcrumb = (
+  project: SdkModels.ProjectRelation,
+  isProjectOwner: boolean
+): CrumbProps => ({
+  badge: {
+    bgColor: isProjectOwner ? '#4a526a' : '#fdba62',
+    textColor: isProjectOwner ? '#FFF' : '#4a526a',
+  },
+  label: `${project.created_by_user?.name}`,
+  onClick: navigateTo('/projects'),
+  list: [],
+})
+
+export const getEnvironemntBreadcrumb = (
+  openedEnvironment: ApiResponse<EnvironmentRelation[]>,
+  openedProject: ApiResponse<Project> | undefined,
+  profileId?: number
+): Route[] => {
+  let optionsEnvironments: Route[] = []
+  if (openedProject?.data) {
+    const project: SdkModels.Project = openedProject?.data
+    const navigateBasePath = `/projects/${project.id}/environments`
+    const breadcrumbsStyle = {
+      borderColor: '#FF8700',
+      backgroundColor: '#FFF6F0',
+    }
+    const isProjectOwner = project.created_by_user?.id === profileId
+    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+    const breadcrumbEnvironments: CrumbProps[] = [
+      profileBreadcrumb,
+      {
+        badge: {
+          bgColor: getMiniCardBackground(project.id),
+        },
+        label: `${project.name}`,
+        onClick: navigateTo(`${navigateBasePath}/`),
+        list: [],
+      },
+      {
+        label: 'Environments',
+        onClick: () => { },
+        list: [],
+        icon: {
+          name: 'cubes',
+          bgColor: getColor('environment'),
+        },
+      },
+    ]
+
+    const buttonAddEnvironment = {
+      label: 'ADD ENVIRONMENT',
+      backgroundColor: getColor('environment'),
+      borderColor: getColor('environment'),
+      typeAction: SubMenuButtonType.Link,
+      onClick: navigateTo(`${navigateBasePath}add/`),
+      disabled: !isProjectOwner,
+      title: isProjectOwner
+        ? ''
+        : 'Only the owner of the project can manage environments',
+    }
+
+    const ownerActions = [
+      {
+        label: 'All environments',
+        onClick: navigateTo(`${navigateBasePath}/`),
+        active: true,
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Add environment',
+        onClick: navigateTo(`${navigateBasePath}/add/`),
+      },
+    ]
+
+    optionsEnvironments = [
+      {
+        regex: '/projects/[0-9]+/environments[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: breadcrumbEnvironments,
+          subcrumbs: [
+            {
+              label: 'All environments',
+              list: isProjectOwner ? ownerActions : [],
+            },
+          ],
+          submenuButtons: buttonAddEnvironment ? [buttonAddEnvironment] : [],
+        },
+      },
+      {
+        regex: '/projects/[0-9]+/environments/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: breadcrumbEnvironments,
+          subcrumbs: [
+            {
+              label: 'All environments',
+              list: [],
+              onClick: navigateTo(`${navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      },
+    ]
+  }
+
+  return optionsEnvironments
+}
+
+export const getActionBreadcrumb = (
+  openedAction: ApiResponse<Action>,
+  profileId: number,
+  project: ApiResponse<Project>
+): Route[] => {
+  const isProjectOwner = project?.data.created_by_user?.id === profileId
+  if (openedAction.data !== null) {
+    const action = openedAction.data
+
+    if (action && action.project) {
+      const navigateCrumbSettings = getCrumbConfigurationOption(
+        action.resource.type
+      )
+
+      if (action.environment) {
+        const navigateBasePathEnvironment = `/projects/${action.project.id}/environments/${action.environment.id}`
+
+        const actionTypeRemove = action.type === SdkModels.ActionType.Remove
+
+        const handleGetDropdownOptions = () => [
+          {
+            label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
+            onClick: navigateTo(
+              `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
+            ),
+          },
+          {
+            label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
+            onClick: navigateTo(
+              `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/add/`
+            ),
+          },
+        ]
+
+        const handleBreadCrumbNavigateTo = () => {
+          return navigateTo(
+            `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
+          )
+        }
+
+        const handleSubcrumbNavigateTo = () => {
+          if (!actionTypeRemove && action.resource.data !== null) {
+            const { Deployment, SslCertificate } = SdkModels.ResourceType
+
+            const belongApplicationModule = [
+              Deployment,
+              SslCertificate,
+            ].includes(action.resource.type)
+
+            // TO DO: we currently workaround issues on SDK, that does not expose `<resource>_id` attributes on the `SdkModels.*Relation` types by
+            // converting the resource.data to a type that exposes `application_id`. In the current code we're converting to `CronJobCreate` type
+            // This is obviously a hack and should be refactored
+            const resourceTypesApplication = [
+              SdkModels.ResourceType.Deployment,
+              SdkModels.ResourceType.SslCertificate,
+            ].includes(action.resource.type)
+            const resource = action.resource
+              .data as unknown as SdkModels.CronJobCreate
+            const applicationId = resourceTypesApplication
+              ? resource.application_id
+              : null
+
+            if (belongApplicationModule && applicationId) {
+              const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
+              return navigateTo(
+                `${navigateBasePathEnvironment}/${routePath}/`
+              )
+            } else {
+              const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
+              return navigateTo(
+                `${navigateBasePathEnvironment}/${routePath}/`
+              )
+            }
+          }
+        }
+        const profileBreadcrumb = getProfileBreadcrumb(project.data, isProjectOwner)
+
+        return [
+          {
+            regex: '/actions/[0-9]+[/]?$',
+            meta: {
+              breadcrumbs: [
+                profileBreadcrumb || [],
+                {
+                  badge: {
+                    bgColor: getMiniCardBackground(action.project.id),
+                  },
+                  label: `${action.project.name}`,
+                  list: [],
+                  onClick: navigateTo(
+                    `/projects/${action.project.id}/environments/`
+                  ),
+                },
+                {
+                  label: `${action.environment.name}`,
+                  list: [],
+                  onClick: navigateTo(
+                    `/projects/${action.project.id}/environments/${action.environment.id}/`
+                  ),
+                  icon: {
+                    name: 'cubes',
+                    bgColor: getColor('environment'),
+                  },
+                },
+                {
+                  label: navigateCrumbSettings.label,
+                  list: navigationModuleOptions(
+                    action.project.id,
+                    action.environment.id
+                  ),
+                  onClick: handleBreadCrumbNavigateTo(),
+                  icon: navigateCrumbSettings.icon,
+                },
+              ],
+              subcrumbs: [
+                {
+                  label: handleGetActionLabel(action),
+                  list: handleGetDropdownOptions(),
+                  onClick: actionTypeRemove
+                    ? undefined
+                    : handleSubcrumbNavigateTo(),
+                },
+                { label: `#${action.id}`, list: [] },
+              ],
+              submenuButtons: [],
+              breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
+            },
+          },
+        ] as Route[]
+      }
+    }
+  }
+  return []
+}
+
 const useNavigationOptions = (): Route[] => {
   const [navigationOptions, setNavigationOptions] = useState<Route[]>([])
 
@@ -345,13 +594,53 @@ const useNavigationOptions = (): Route[] => {
   const { openedVariable } = useVariables()
   const { openedDeployment } = useDeployments()
   const { location } = useLocation()
-  const { openedAction } = useActions()
+  const { currentBreadcrumb } = useBreadcrumb()
   const isProjectOwner = useIsProjectOwner()
 
   const handleOpenDeleteDialog = useCallback(
     () => () => setDeleteDialog(true),
     []
   )
+
+  const buttonAddMember: SubMenuButtonProps | undefined = useMemo(() => {
+    const projectData = openedProject.data
+    const environmentData = openedEnvironment.data
+
+    if (projectData !== null && environmentData !== null) {
+      const navigateBasePath = `/projects/${projectData.id}/environments/${environmentData.id}/`
+
+      return {
+        label: 'ADD MEMBER',
+        backgroundColor: getColor('environment'),
+        borderColor: getColor('environment'),
+        typeAction: SubMenuButtonType.Link,
+        onClick: navigateTo(`${navigateBasePath}members/add/`),
+        disabled: !isProjectOwner,
+        title: isProjectOwner
+          ? ''
+          : 'Only the owner of the project can manage members',
+      }
+    }
+  }, [openedProject.data, openedEnvironment.data, isProjectOwner])
+  const buttonAddEnvironment: SubMenuButtonProps | undefined = useMemo(() => {
+    const projectData = openedProject.data
+
+    if (projectData !== null) {
+      const navigateBasePath = `/projects/${projectData.id}/environments/`
+
+      return {
+        label: 'ADD ENVIRONMENT',
+        backgroundColor: getColor('environment'),
+        borderColor: getColor('environment'),
+        typeAction: SubMenuButtonType.Link,
+        onClick: navigateTo(`${navigateBasePath}add/`),
+        disabled: !isProjectOwner,
+        title: isProjectOwner
+          ? ''
+          : 'Only the owner of the project can manage environments',
+      }
+    }
+  }, [openedProject.data, isProjectOwner])
 
   const handleLinkProvider = useCallback(
     (providerName: SdkModels.SocialAccountProvider) => () => {
@@ -397,47 +686,6 @@ const useNavigationOptions = (): Route[] => {
   const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
     applicationSslState
   )
-
-  const buttonAddMember: SubMenuButtonProps | undefined = useMemo(() => {
-    const projectData = openedProject.data
-    const environmentData = openedEnvironment.data
-
-    if (projectData !== null && environmentData !== null) {
-      const navigateBasePath = `/projects/${projectData.id}/environments/${environmentData.id}/`
-
-      return {
-        label: 'ADD MEMBER',
-        backgroundColor: getColor('environment'),
-        borderColor: getColor('environment'),
-        typeAction: SubMenuButtonType.Link,
-        onClick: navigateTo(`${navigateBasePath}members/add/`),
-        disabled: !isProjectOwner,
-        title: isProjectOwner
-          ? ''
-          : 'Only the owner of the project can manage members',
-      }
-    }
-  }, [openedProject.data, openedEnvironment.data, isProjectOwner])
-
-  const buttonAddEnvironment: SubMenuButtonProps | undefined = useMemo(() => {
-    const projectData = openedProject.data
-
-    if (projectData !== null) {
-      const navigateBasePath = `/projects/${projectData.id}/environments/`
-
-      return {
-        label: 'ADD ENVIRONMENT',
-        backgroundColor: getColor('environment'),
-        borderColor: getColor('environment'),
-        typeAction: SubMenuButtonType.Link,
-        onClick: navigateTo(`${navigateBasePath}add/`),
-        disabled: !isProjectOwner,
-        title: isProjectOwner
-          ? ''
-          : 'Only the owner of the project can manage environments',
-      }
-    }
-  }, [openedProject.data, isProjectOwner])
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -679,141 +927,6 @@ const useNavigationOptions = (): Route[] => {
     return optionsCloudProviders
   }, [openedCredential.data, profile.data])
 
-  const navigationOptionsActions: Route[] = useMemo((): Route[] => {
-    let optionsActions: Route[] = []
-
-    if (openedAction.data !== null) {
-      const action: SdkModels.Action = openedAction.data
-
-      if (action && action.project) {
-        const navigateCrumbSettings = getCrumbConfigurationOption(
-          action.resource.type
-        )
-
-        if (action.environment) {
-          const navigateBasePathEnvironment = `/projects/${action.project.id}/environments/${action.environment.id}`
-
-          const actionTypeRemove = action.type === SdkModels.ActionType.Remove
-
-          const handleGetDropdownOptions = () => [
-            {
-              label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
-              onClick: navigateTo(
-                `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
-              ),
-            },
-            {
-              label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
-              onClick: navigateTo(
-                `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/add/`
-              ),
-            },
-          ]
-
-          const handleBreadCrumbNavigateTo = () => {
-            return navigateTo(
-              `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
-            )
-          }
-
-          const handleSubcrumbNavigateTo = () => {
-            if (!actionTypeRemove && action.resource.data !== null) {
-              const { Deployment, SslCertificate } = SdkModels.ResourceType
-
-              const belongApplicationModule = [
-                Deployment,
-                SslCertificate,
-              ].includes(action.resource.type)
-
-              // TO DO: we currently workaround issues on SDK, that does not expose `<resource>_id` attributes on the `SdkModels.*Relation` types by
-              // converting the resource.data to a type that exposes `application_id`. In the current code we're converting to `CronJobCreate` type
-              // This is obviously a hack and should be refactored
-              const resourceTypesApplication = [
-                SdkModels.ResourceType.Deployment,
-                SdkModels.ResourceType.SslCertificate,
-              ].includes(action.resource.type)
-              const resource = (action.resource
-                .data as unknown) as SdkModels.CronJobCreate
-              const applicationId = resourceTypesApplication
-                ? resource.application_id
-                : null
-
-              if (belongApplicationModule && applicationId) {
-                const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
-                return navigateTo(
-                  `${navigateBasePathEnvironment}/${routePath}/`
-                )
-              } else {
-                const routePath = `${navigateCrumbSettings.navigationPath}/${action.resource.id}`
-                return navigateTo(
-                  `${navigateBasePathEnvironment}/${routePath}/`
-                )
-              }
-            }
-          }
-
-          const profileBreadcrumb = getProfileBreadcrumb(action.project)
-
-          optionsActions = [
-            ...optionsActions,
-            {
-              regex: '/actions/[0-9]+[/]?$',
-              meta: {
-                breadcrumbs: [
-                  profileBreadcrumb,
-                  {
-                    badge: {
-                      bgColor: getMiniCardBackground(action.project.id),
-                    },
-                    label: `${action.project.name}`,
-                    list: [],
-                    onClick: navigateTo(
-                      `/projects/${action.project.id}/environments/`
-                    ),
-                  },
-                  {
-                    label: `${action.environment.name}`,
-                    list: [],
-                    onClick: navigateTo(
-                      `/projects/${action.project.id}/environments/${action.environment.id}/`
-                    ),
-                    icon: {
-                      name: 'cubes',
-                      bgColor: getColor('environment'),
-                    },
-                  },
-                  {
-                    label: navigateCrumbSettings.label,
-                    list: navigationModuleOptions(
-                      action.project.id,
-                      action.environment.id
-                    ),
-                    onClick: handleBreadCrumbNavigateTo(),
-                    icon: navigateCrumbSettings.icon,
-                  },
-                ],
-                subcrumbs: [
-                  {
-                    label: handleGetActionLabel(action),
-                    list: handleGetDropdownOptions(),
-                    onClick: actionTypeRemove
-                      ? undefined
-                      : handleSubcrumbNavigateTo(),
-                  },
-                  { label: `#${action.id}`, list: [] },
-                ],
-                submenuButtons: [],
-                breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
-              },
-            },
-          ]
-        }
-      }
-    }
-
-    return optionsActions
-  }, [openedAction.data])
-
   const navigationOptionsProjects: Route[] = useMemo((): Route[] => {
     const navigateBasePath = '/projects'
 
@@ -961,7 +1074,6 @@ const useNavigationOptions = (): Route[] => {
         const environment: SdkModels.Environment = openedEnvironment.data
 
         optionsEnvironments = [
-          ...optionsEnvironments,
           {
             regex: '/projects/[0-9]+/environments/[0-9]+[/]?$',
             meta: {
@@ -2990,11 +3102,10 @@ const useNavigationOptions = (): Route[] => {
 
   useEffect(() => {
     setNavigationOptions([
-      ...navigationOptionsActions,
+      ...navigationOptionsEnvironments,
       ...navigationOptionsSourceProviders,
       ...navigationOptionsCloudProviders,
       ...navigationOptionsProjects,
-      ...navigationOptionsEnvironments,
       ...navigationOptionsServers,
       ...navigationOptionsApplications,
       ...navigationOptionsServices,
@@ -3006,6 +3117,7 @@ const useNavigationOptions = (): Route[] => {
   }, [
     setNavigationOptions,
     location,
+    currentBreadcrumb,
     profile.data,
     providers.links,
     openedProvider.data,
@@ -3020,7 +3132,6 @@ const useNavigationOptions = (): Route[] => {
     openedNetworkRule.data,
     openedVariable.data,
     openedDeployment.data,
-    openedAction.data,
     openedCredential.data,
   ])
 
@@ -3030,7 +3141,6 @@ const useNavigationOptions = (): Route[] => {
 export const defaultNavigation: Route = {
   regex: '',
   meta: {
-    // breadcrumbs: [{ label: '...', list: [], onClick: () => {} }],
     breadcrumbs: [],
     subcrumbs: [],
     submenuButtons: [],

@@ -12,7 +12,7 @@ import EmptyData from 'src/components/EmptyData'
 
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
-import { useEnvironments } from 'src/redux/environments'
+import useEnvironments from 'src/services/hooks/environments'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
 const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
@@ -66,52 +66,43 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
-  const {
-    environments,
-    fetchEnvironmentsByProjectId,
-    resetEnvironmentsData,
-  } = useEnvironments()
+  const environments = useEnvironments(projectId)
   const [
     persistedProjectOnboarding,
     setPersistedProjectOnboarding,
   ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const mountEnvironmentCardData = useCallback(
-    (environments: SdkModels.Environment[]) => {
-      const newEnvironmentsCardData: EnvironmentCardData[] = environments.map(
+    (environments: SdkModels.EnvironmentRelation[] | undefined) => {
+      const newEnvironmentsCardData: EnvironmentCardData[] = environments?.map(
         (environment) => ({
           title: environment.name,
           subtitle: environment.type_human_readable || '',
           pathEdit: `/projects/${projectId}/environments/${environment.id}/edit/`,
           pathViewModules: `/projects/${projectId}/environments/${environment.id}/`,
         })
-      )
+      ) || []
 
       setEnvironmentCardData(newEnvironmentsCardData)
     },
     [setEnvironmentCardData]
   )
 
-  const handleEnvironmentsData = (environments: SdkModels.Environment[]) => {
-    mountEnvironmentCardData(environments)
+  const handleEnvironmentsData = (environments: SdkModels.EnvironmentRelation[] | undefined) => {
+    mountEnvironmentCardData(environments || [])
   }
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   useEffect(() => {
     if (environments.data) {
-      handleEnvironmentsData(environments.data)
+      handleEnvironmentsData(environments?.data)
     }
   }, [environments.data])
 
   useEffect(() => {
     if (projectOnBoarding) {
       setPersistedProjectOnboarding('false')
-    }
-    fetchEnvironmentsByProjectId()
-
-    return function cleanupEnvironments() {
-      resetEnvironmentsData()
     }
   }, [projectOnBoarding])
 

@@ -26,8 +26,6 @@ import {
   addEnvironmentError,
   updateEnvironmentDone,
   updateEnvironmentError,
-  fetchEnvironmentsByProjectIdDone,
-  fetchEnvironmentsByProjectIdError,
   fetchEnvironmentByIdDone,
   fetchEnvironmentByIdError,
   deleteEnvironmentByIdDone,
@@ -65,8 +63,6 @@ export const fetchEnvironmentsByProjectId = (action$: ActionsObservable<Actions>
   mergeMap<CreateActionProps, any>(action =>
     environments.fetchEnvironmentsByProjectId(
       action.payload.projectId,
-      fetchEnvironmentsByProjectIdDone,
-      fetchEnvironmentsByProjectIdError,
     )
   )
 )

@@ -158,8 +158,9 @@ const ListCards = ({ recentActions }: ListCardsProps) => {
 }
 
 const ProgressViewerDrawer = ({ active }: DrawerContainerProps) => {
-  const { actions } = useActions()
-
+  // TODO: esse componente deve ser melhorado:
+  // Esse componente deve receber mais dados por props, acrescentar id da Action apenas ou virar totalmente stateless
+  const actions = { data: [] }
   const recentActions: RecentActionsProps[] = useMemo(() => {
     if (actions.data?.length > 0) {
       const actionData: SdkModels.Action[] = actions.data

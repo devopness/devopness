@@ -20,6 +20,7 @@ import * as sshKeys from '../app/redux/ssh-keys'
 import * as ssl from '../app/redux/ssl'
 import * as staticData from '../app/redux/static-data'
 import * as ui from '../app/redux/ui'
+import * as breadcrumb from '../app/redux/breadcrumb'
 import * as variables from '../redux/variables'
 import * as invitations from '../redux/invitations'
 import * as teams from '../redux/teams'
@@ -41,13 +42,14 @@ export const initialState: InitialStateRoot = {
   profile: profile.initialState,
   sshKeys: sshKeys.initialState,
   deployments: deployments.initialState,
-  daemons: daemons.initialState,
   actions: actions.initialState,
+  daemons: daemons.initialState,
   cronJobs: cronJobs.initialState,
   applications: applications.initialState,
   network: network.initialState,
   routes: routes.initialState,
   ui: ui.initialState,
+  breadcrumb: breadcrumb.initialState,
   variables: variables.initialState,
   ssl: ssl.initialState,
   pipelines: pipelines.initialState,
@@ -70,13 +72,14 @@ const combinedReducer = combineReducers({
   profile: profile.reducer,
   sshKeys: sshKeys.reducer,
   deployments: deployments.reducer,
-  daemons: daemons.reducer,
   actions: actions.reducer,
+  daemons: daemons.reducer,
   cronJobs: cronJobs.reducer,
   applications: applications.reducer,
   network: network.reducer,
   routes: routes.reducer,
   ui: ui.reducer,
+  breadcrumb: breadcrumb.reducer,
   variables: variables.reducer,
   ssl: ssl.reducer,
   pipelines: pipelines.reducer,
@@ -106,8 +109,8 @@ export const rootEpic = combineEpics(
   profile.epics,
   sshKeys.epics,
   deployments.epics,
-  actions.epics,
   cronJobs.epics,
+  actions.epics,
   daemons.epics,
   applications.epics,
   network.epics,

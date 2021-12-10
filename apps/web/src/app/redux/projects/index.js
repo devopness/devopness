@@ -69,6 +69,7 @@ export const useProjects = () => {
     openedProject.error,
     getTypeError(openedProject.error)
   )
+
   return {
     ...state,
     ...actions.current,
