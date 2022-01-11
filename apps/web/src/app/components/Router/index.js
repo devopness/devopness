@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { Router as ReachRouter, Redirect } from '@reach/router'
 
 import { useAuth } from 'src/redux/auth'
+import { LogoutType } from 'src/redux/auth/reducer'
 
 // INFO Route Wrappers
 import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
@@ -70,10 +71,21 @@ const RouteWrapperProps = {
   fallback: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
 }
 
-function App({ children }) {
-  const { isLogged } = useAuth()
+const PUBLIC_ROUTES = [
+  { component: Account.Login, path: 'signin' },
+  { component: Account.SignUp, path: 'signup' },
+  { component: Account.ForgotPassword, path: 'forgot-password' },
+  { component: Account.AccountVerify, path: 'account/verify' },
+]
 
-  if (isLogged) {
+function App({ children, location }) {
+  const { isLogged } = useAuth()
+  const isPrivateRoute =
+    new RegExp(
+      `^/(${PUBLIC_ROUTES.map(({ path }) => path).join('|')})/?$`
+    ).test(location.pathname) === false
+
+  if (isLogged && isPrivateRoute) {
     return <PrivatePage>{children}</PrivatePage>
   }
 
@@ -87,9 +99,15 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
   if (isLogged) {
     const previousPathname = props.location.state?.previous_pathname
     const previousSearch = props.location.state?.previous_search
-    const redirectTo = previousPathname + (previousSearch || '')
-    const pathName = redirectTo || '/projects'
-    return <Redirect noThrow to={pathName} location={{ search: '' }} replace />
+    const redirectTo =
+      props.location.state?.redirect_to ||
+      (previousPathname || '') + (previousSearch || '')
+
+    if (redirectTo) {
+      return (
+        <Redirect noThrow to={redirectTo} location={{ search: '' }} replace />
+      )
+    }
   }
 
   return (
@@ -112,9 +130,19 @@ function RouteWrapper({ Component, fallback, ...props }) {
 
 function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
-  const { isLogged } = useAuth()
+  const { isLogged, previousLogoutType } = useAuth()
 
   if (!isLogged) {
+    /*
+      If the user initiated the previous logout, then PublicRouteWrapper will redirect him
+      to "/projects" upon new login instead of sending him back to the last accessed in-app URL,
+      that is what happens when the user is forcibly logged out
+     */
+    const redirectTo =
+      previousLogoutType === LogoutType.UserInitiated
+        ? { redirect_to: '/projects' }
+        : {}
+
     return (
       <Redirect
         noThrow
@@ -123,6 +151,7 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
           previous_href: props.location.href,
           previous_pathname: props.location.pathname,
           previous_search: props.location.search,
+          ...redirectTo,
         }}
         location={{ search: '' }}
         replace
@@ -145,16 +174,9 @@ const Router = () => {
     <Suspense fallback={<LoadStarship fullContainer />}>
       <ReachRouter>
         <App path="/">
-          <PublicRouteWrapper as={Account.Login} path="signin" />
-          <PublicRouteWrapper as={Account.SignUp} path="signup" />
-          <PublicRouteWrapper
-            as={Account.ForgotPassword}
-            path="/forgot-password"
-          />
-          <PublicRouteWrapper
-            as={Account.AccountVerify}
-            path="/account/verify"
-          />
+          {PUBLIC_ROUTES.map(({ component, path }) => (
+            <PublicRouteWrapper as={component} path={path} />
+          ))}
 
           <PrivateRouteWrapper as={PublicWrapper} path="profile">
             <PublicWrapper path="source-providers">

@@ -7,8 +7,14 @@ import { CreateActionProps } from '../../helpers/redux'
 import { hasRefreshCookie } from '../../helpers/cookie'
 import { GenericData } from '../type'
 
+export enum LogoutType {
+  UserInitiated = 'initiatedByUser',
+  TokenExpired = 'tokenExpired',
+}
+
 export interface InitialStateAuth {
   isLogged: boolean
+  previousLogoutType?: LogoutType
   signupDone: boolean
   loading: {
     authKey: boolean
@@ -21,6 +27,7 @@ export interface InitialStateAuth {
 
 export const initialState: InitialStateAuth = {
   isLogged: Boolean(hasRefreshCookie()),
+  previousLogoutType: undefined,
   signupDone: false,
   loading: {
     authKey: false,
@@ -64,7 +71,8 @@ export default (
     case actions.SET_IS_LOGGED:
       return {
         ...(action.payload ? state : initialState),
-        isLogged: action.payload,
+        isLogged: action.payload.isLogged,
+        previousLogoutType: action.payload.logoutType,
         loading: {
           authKey: false,
         },

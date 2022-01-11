@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { Grid } from '@material-ui/core'
-import { useLocation } from '@reach/router'
+import { navigate, useLocation } from '@reach/router'
 import queryString from 'query-string'
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -107,8 +107,9 @@ const AccessCredentials = () => {
       email: email as string,
       token: token as string,
     }
+    const callbackSuccess = () => navigate('/projects')
 
-    activateUserAccount(userAccountActivate)
+    activateUserAccount({ userAccountActivate, callbackSuccess })
     setCredentialsLogin({
       email: userAccountActivate.email,
       password: userAccountActivate.password,

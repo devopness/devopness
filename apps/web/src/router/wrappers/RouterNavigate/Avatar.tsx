@@ -3,6 +3,7 @@ import React, { memo } from 'react'
 import useLocation from 'src/hooks/useLocation'
 import { useProfile } from '../../../app/redux/profile'
 import { useAuth } from '../../../redux/auth'
+import { LogoutType } from '../../../redux/auth/reducer'
 
 import Dropdown, {
   Variation,
@@ -30,7 +31,7 @@ const Avatar = () => {
     {
       label: 'Signout',
       icon: { name: 'logout' },
-      onClick: () => logout(),
+      onClick: () => logout({ logoutType: LogoutType.UserInitiated }),
     },
   ]
 

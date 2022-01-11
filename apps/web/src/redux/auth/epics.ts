@@ -14,6 +14,8 @@ import { users } from 'src/services/devopness'
 import { CreateActionProps } from 'src/helpers/redux'
 import { cookieHandler, deleteCookies } from 'src/helpers/cookie'
 
+import type { LogoutType } from './reducer'
+
 import {
   Actions,
   // Actions
@@ -38,14 +40,18 @@ import {
 const loginHandler = (response: any) => {
   cookieHandler(response)
 
-  const result = setIsLogged(true)
+  const result = setIsLogged({ isLogged: true })
   return result
 }
 
-const logoutHandler = () => {
+export interface LogoutHandlerProps {
+  logoutType?: LogoutType
+}
+
+const logoutHandler = ({ logoutType }: LogoutHandlerProps = {}) => {
   deleteCookies()
 
-  const result = setIsLogged(false)
+  const result = setIsLogged({ isLogged: false, logoutType })
   // TODO: ideally this should be in a callback for logout action, when called from the logout click in Avatar component
   navigate('/signin', { replace: true })
 
@@ -67,8 +73,8 @@ export const login = (action$: ActionsObservable<Actions>) =>
 export const logout = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(LOGOUT),
-    mergeMap<CreateActionProps, any>(() =>
-      users.logout(logoutHandler, setRequestErrors)
+    mergeMap<CreateActionProps, any>((action) =>
+      users.logout(() => logoutHandler(action.payload), setRequestErrors)
     )
   )
 
@@ -114,7 +120,10 @@ export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
     mergeMap<CreateActionProps, any>((action) => {
       return users.activeUserAccount(
         action.payload.userAccountActivate,
-        activateUserAccountDone,
+        () => {
+          if (action.payload.callbackSuccess) action.payload.callbackSuccess()
+          return activateUserAccountDone()
+        },
         activateUserAccountError
       )
     })

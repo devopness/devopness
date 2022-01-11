@@ -1,4 +1,9 @@
-import { DevopnessApiClient, ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import {
+  DevopnessApiClient,
+  ApiResponse,
+  SdkExceptions,
+  SdkModels,
+} from '@devopness/sdk-js'
 import { of, from, EMPTY, Observable } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 import { navigate } from '@reach/router'
@@ -101,7 +106,7 @@ function errorControl<T>(
       if (!hasRefreshCookie()) {
         deleteCookies()
 
-        return of(callbackError(error), setIsLogged(false))
+        return of(callbackError(error), setIsLogged({ isLogged: false }))
       } else {
         if (getIsRefreshingToken()) {
           setTimeout(retryGetToken, timeoutRequest)
@@ -118,7 +123,7 @@ function errorControl<T>(
           catchError((error: SdkExceptions.ApiError<T>) => {
             setCookie('is_refreshing_token', '')
             deleteCookies()
-            return of(callbackError(error), setIsLogged(false))
+            return of(callbackError(error), setIsLogged({ isLogged: false }))
           })
         )
       }
@@ -132,8 +137,4 @@ function errorControl<T>(
   }
 }
 
-export {
-  setApiAccessToken,
-  handleApiResponse,
-  refreshHandler,
-}
+export { setApiAccessToken, handleApiResponse, refreshHandler }

@@ -4,7 +4,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import * as actionCreators from './constants'
 // Make easy to import all important ducks information
 import reducer, { initialState, InitialStateAuth } from './reducer'
-import epics from './epics'
+import epics, { LogoutHandlerProps } from './epics'
 
 import { InitialStateRoot } from '../type'
 import { resetState } from '../constants'
@@ -25,9 +25,9 @@ export const useAuth = () => {
     login: (data: SdkModels.LoginCredentials) => {
       return dispatch(actionCreators.login(data))
     },
-    logout: () => {
+    logout: (data?: LogoutHandlerProps) => {
       dispatch(stopPolling())
-      dispatch(actionCreators.logout())
+      dispatch(actionCreators.logout(data))
       // reset initial state
       dispatch(resetState())
     },
@@ -48,12 +48,11 @@ export const useAuth = () => {
         })
       )
     },
-    activateUserAccount: (
+    activateUserAccount: (data: {
       userAccountActivate: SdkModels.UserAccountActivate
-    ) => {
-      return dispatch(
-        actionCreators.activateUserAccount({ userAccountActivate })
-      )
+      callbackSuccess: () => any
+    }) => {
+      return dispatch(actionCreators.activateUserAccount(data))
     },
     resetPasswordResetLinkError: () => {
       return dispatch(actionCreators.resetPasswordResetLinkError())
