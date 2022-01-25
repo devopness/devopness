@@ -23,6 +23,7 @@ const OpenedProjectWrapper = ({
         const regexContext = '/projects/[0-9]+'
         const isProjectsContext = Boolean(location.pathname.match(regexContext))
         if (isProjectsContext) {
+          // TODO: Remove `fechProject` function once all services are converted to SWR
           fetchProject(projectId)
         }
       }

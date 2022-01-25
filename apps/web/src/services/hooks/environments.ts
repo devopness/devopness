@@ -1,4 +1,4 @@
-import useSWR from 'swr'
+import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 import useSwrUtils from 'src/hooks/useSwrUtils'
@@ -9,10 +9,10 @@ import useProfile from './profile'
 const fetcher = async (projectId: number) =>
   devopnessApi.projects.environments.listProjectEnvironments(projectId)
 
-const useEnvironments = (projectId: string) => {
+const useEnvironments = (projectId: string, options: SWRConfiguration = {}) => {
   const { onSuccess } = useSwrUtils()
-  const { project } = useProjects(projectId)
-  const { profile } = useProfile()
+  const { project } = useProjects(projectId, { revalidateIfStale: false, revalidateOnFocus: false })
+  const { profile } = useProfile({ revalidateIfStale: false, revalidateOnFocus: false })
   const profileId = profile?.id
 
   const { data, error, isValidating } = useSWR(
@@ -20,6 +20,7 @@ const useEnvironments = (projectId: string) => {
     fetcher,
     {
       onSuccess: (data) => onSuccess(getEnvironemntBreadcrumb(data, project, profileId)),
+      ...options
     }
   )
   return {

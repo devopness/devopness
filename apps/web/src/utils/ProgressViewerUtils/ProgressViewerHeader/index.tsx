@@ -4,7 +4,7 @@ import moment from 'moment'
 
 import { getColor } from 'src/helpers/theme'
 
-import useActions from 'src/services/hooks/actions'
+import useAction from 'src/services/hooks/action'
 
 import ProgressViewerHeaderComponent, {
   ProgressViewerHeaderData,
@@ -68,7 +68,7 @@ interface ProgressViewerHeaderProps {
 }
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
-  const { openedAction } = useActions(actionId)
+  const { openedAction } = useAction(actionId)
 
   const openedActionData: SdkModels.Action | undefined = openedAction?.data
 

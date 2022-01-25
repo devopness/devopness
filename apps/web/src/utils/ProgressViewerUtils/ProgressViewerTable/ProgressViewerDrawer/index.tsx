@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
 
 import { getColor } from 'src/helpers/theme'
 
-import { useActions } from 'src/app/redux/actions'
+import useActions from 'src/services/hooks/actions'
 
 import EmptyData from 'src/components/EmptyData'
 import Card, { CardProps } from 'src/components/Card'
@@ -103,7 +104,7 @@ const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
   return resourceModule
 }
 
-const mountListActions = (actions: SdkModels.Action[]) => {
+const mountListActions = (actions: SdkModels.ActionListItem[]) => {
   const listActions: RecentActionsProps[] = actions.map(
     ({ id, status, resource, type_human_readable }) => {
       const { Deployment, Application } = SdkModels.ResourceType
@@ -158,16 +159,21 @@ const ListCards = ({ recentActions }: ListCardsProps) => {
 }
 
 const ProgressViewerDrawer = ({ active }: DrawerContainerProps) => {
-  // TODO: esse componente deve ser melhorado:
-  // Esse componente deve receber mais dados por props, acrescentar id da Action apenas ou virar totalmente stateless
-  const actions = { data: [] }
+  const { actions } = useActions()
+
+  const sortActions = (actions: SdkModels.ActionListItem[]) => {
+    return actions.sort((a, b) => {
+      return moment(b.created_at).unix() - moment(a.created_at).unix()
+    })
+  }
+
   const recentActions: RecentActionsProps[] = useMemo(() => {
-    if (actions.data?.length > 0) {
-      const actionData: SdkModels.Action[] = actions.data
-      return mountListActions(actionData)
+    if (actions?.data.length) {
+      const actionData: SdkModels.ActionListItem[] = actions?.data
+      return mountListActions(sortActions(actionData))
     }
     return []
-  }, [actions.data])
+  }, [actions?.data])
 
   return (
     <DrawerContainer active={active}>

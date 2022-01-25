@@ -6,7 +6,7 @@ import currentRoute from 'src/helpers/currentRoute'
 import { getColor } from 'src/helpers/theme'
 import iconLoader from 'src/helpers/iconLoader'
 
-import useActions from 'src/services/hooks/actions'
+import useActions from 'src/services/hooks/action'
 import { useLog } from 'src/redux/log'
 
 import Button, { ButtonType } from 'src/components/Button'
@@ -453,10 +453,9 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
   useEffect(() => {
     if (openedActionData?.status && !actionStatus) {
-      setActionStatus(openedActionData.status)
+      setActionStatus(openedActionData?.status)
     }
   }, [openedActionData?.status])
-
   useEffect(() => {
     if (openedActionStepLog.data !== null) {
       handleActionLogStorage()

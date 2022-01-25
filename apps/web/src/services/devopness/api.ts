@@ -103,7 +103,7 @@ function errorControl<T>(
 
   switch (error.status) {
     case 401:
-      if (!hasRefreshCookie()) {
+      if (!hasRefreshCookie() && !getIsRefreshingToken()) {
         deleteCookies()
 
         return of(callbackError(error), setIsLogged({ isLogged: false }))

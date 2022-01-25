@@ -6,15 +6,18 @@ import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
+import useApplication from 'src/services/hooks/application'
 import Loading from 'src/components/ViewDetails/Loading'
 
-const ApplicationDetails = () => {
+interface ApplicationDetailsProps {
+  applicationId: string;
+}
+
+const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
   const [applicationDetails, setApplicationDetails] = useState<Details[]>([])
 
-  const { openedApplication } = useApplications()
-
-  const hasSslCertificate: boolean =
-    openedApplication.data?.ssl_certificates.length > 0
+  const { application, isLoading } = useApplication(applicationId)
+  const hasSslCertificate: boolean = Boolean(application?.ssl_certificates?.length)
 
   const formatDetailsToComponent = (application: SdkModels.Application) => {
     const [environmentData] = application.environments
@@ -182,13 +185,13 @@ const ApplicationDetails = () => {
   }
 
   useEffect(() => {
-    openedApplication.data && formatDetailsToComponent(openedApplication.data)
-  }, [openedApplication.data])
+    application && formatDetailsToComponent(application)
+  }, [application])
 
   return (
     <>
-      {openedApplication.loading && <Loading />}
-      {!openedApplication.loading && (
+      {isLoading && <Loading />}
+      {!isLoading && (
         <ViewDetails
           data={applicationDetails}
           hasSslCertificate={hasSslCertificate}

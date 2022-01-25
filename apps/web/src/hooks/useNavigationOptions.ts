@@ -437,7 +437,7 @@ export const getEnvironemntBreadcrumb = (
 
 export const getActionBreadcrumb = (
   openedAction: ApiResponse<Action>,
-  profileId: number,
+  profileId: number | undefined,
   project: ApiResponse<Project>
 ): Route[] => {
   const isProjectOwner = project?.data.created_by_user?.id === profileId

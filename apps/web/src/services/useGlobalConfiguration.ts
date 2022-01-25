@@ -27,6 +27,8 @@ export const useGlobalConfig: UseGlobalConfig = (setNewApiAccessToken) => {
   return {
     onErrorRetry: (error: any, key: any, config: any, revalidate: any, { retryCount }: any) => {
       if (error.status === 404) return
+      const isRefreshingToken = !!getCookie('is_refreshing_token')
+      if (error.status === 401 && isRefreshingToken) return
 
       if (retryCount >= 20) return
 
@@ -48,8 +50,8 @@ export const useGlobalConfig: UseGlobalConfig = (setNewApiAccessToken) => {
         if (!hasRefreshCookie()) deleteCookies()
         setCookie('is_refreshing_token', 'true')
         refreshHandler().then(({ data }) => {
-          setCookie('is_refreshing_token', '')
           cookieHandler(data)
+          setCookie('is_refreshing_token', '')
         })
       }
     }
