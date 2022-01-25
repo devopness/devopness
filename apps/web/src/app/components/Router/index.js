@@ -1,8 +1,9 @@
-import React, { Suspense } from 'react'
+import React, { Suspense, useEffect } from 'react'
 import PropTypes from 'prop-types'
-import { Router as ReachRouter, Redirect } from '@reach/router'
+import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
 
 import { useAuth } from 'src/redux/auth'
+import { useRoutes } from 'src/redux/routes'
 import { LogoutType } from 'src/redux/auth/reducer'
 
 // INFO Route Wrappers
@@ -120,6 +121,14 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
 PublicRouteWrapper.propTypes = RouteWrapperProps
 
 function RouteWrapper({ Component, fallback, ...props }) {
+  const params = useParams()
+  const { setPath } = useRoutes()
+  // TODO: this useEffect is a workaround for the issue with the @reachRouter
+  // It was suposed to use the useParams hook, but it doesn't work, its recomended to migrate to react router v6
+  useEffect(() => {
+    setPath(params)
+  }, [Component])
+
   const fallbackComponent = fallback || <LoadStarship />
   return (
     <Suspense fallback={fallbackComponent}>

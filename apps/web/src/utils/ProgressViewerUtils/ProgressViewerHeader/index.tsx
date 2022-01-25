@@ -64,30 +64,28 @@ const getFormattedDate = (date: string | null | undefined) => {
 }
 
 interface ProgressViewerHeaderProps {
-  actionId: number;
+  actionId: string;
 }
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
-  const { openedAction } = useAction(actionId)
-
-  const openedActionData: SdkModels.Action | undefined = openedAction?.data
+  const { openedAction, isLoading } = useAction(actionId, { refreshInterval: 10000 })
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
-      actionName: openedActionData?.type_human_readable || '',
-      moduleName: openedActionData?.resource?.type_human_readable || '',
-      moduleIcon: getModuleIcon(openedActionData?.resource?.type),
-      registeredModuleName: openedActionData?.resource?.data?.name,
+      actionName: openedAction?.type_human_readable || '',
+      moduleName: openedAction?.resource?.type_human_readable || '',
+      moduleIcon: getModuleIcon(openedAction?.resource?.type),
+      registeredModuleName: openedAction?.resource?.data?.name,
       showModuleSubDescription: false,
-      environmentName: openedActionData?.environment?.name || '',
-      status: openedActionData?.status || SdkModels.ActionStatus.Pending,
-      startedAt: getFormattedDate(openedActionData?.started_at),
-      triggeredBy: openedActionData?.triggered_by_user?.name || '',
-      successCounter: openedActionData?.summary?.servers.completed || 0,
-      failedCounter: openedActionData?.summary?.servers.failed || 0,
-      isLoading: openedActionData === null,
+      environmentName: openedAction?.environment?.name || '',
+      status: openedAction?.status || SdkModels.ActionStatus.Pending,
+      startedAt: getFormattedDate(openedAction?.started_at),
+      triggeredBy: openedAction?.triggered_by_user?.name || '',
+      successCounter: openedAction?.summary?.servers.completed || 0,
+      failedCounter: openedAction?.summary?.servers.failed || 0,
+      isLoading: isLoading,
     }),
-    [openedActionData]
+    [openedAction]
   )
 
   return (

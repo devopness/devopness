@@ -1,0 +1,34 @@
+import * as actions from './constants'
+import { CreateActionProps } from 'src/helpers/redux'
+
+export interface Params {
+  actionId?: string;
+  projectId?: string;
+
+}
+export interface InitialStateRoutes {
+  routes: {
+    params: Params | null
+  }
+}
+
+export const initialState:InitialStateRoutes = {
+  routes: {
+    params: null,
+  },
+}
+
+export default (state: InitialStateRoutes = initialState, action: CreateActionProps) => {
+  switch (action.type) {
+    case actions.SET_PATH:
+      return {
+        routes: {
+          ...state.routes,
+          params: action.payload,
+        },
+      }
+
+    default:
+      return state
+  }
+}

@@ -5,10 +5,12 @@ import useNavigationOptions, {
   defaultNavigation,
   Route,
 } from './useNavigationOptions'
+import useBreadcrumbGeneration from 'src/hooks/useBreadcrumbGeneration'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 
 const useNavigate = (): Route => {
   const [navigation, setNavigation] = useState<Route>(defaultNavigation)
+  useBreadcrumbGeneration()
 
   const { location }: NavigateHistoryProps = useLocation()
   const navigationOptions: Route[] = useNavigationOptions()
@@ -17,17 +19,19 @@ const useNavigate = (): Route => {
   function handleNavigation() {
     const pathName: string = location.pathname
 
-    const currentNavigation: Route | undefined = [
-      ...currentBreadcrumb,
-      ...navigationOptions
-    ].find((navigationOption: Route) => {
-      return pathName.match(navigationOption.regex)
+    // TODO: This is a temporary solution to generate breadcrumb
+    // when all the current breadcrumb become available in the redux state
+    // it gonna be no longer needed
+    const currentNavigation: Route | undefined = navigationOptions.find((navigationOption: Route) => {
+      return pathName.match(navigationOption?.regex)
     })
     if (currentNavigation) {
       setNavigation(currentNavigation)
+    } else if (currentBreadcrumb) {
+      const breadcrumbIsCurrentRoute = pathName.match(currentBreadcrumb.regex)
+      breadcrumbIsCurrentRoute && setNavigation(currentBreadcrumb)
     }
   }
-
   useEffect(function handleLocationChange() {
     handleNavigation()
   }, [location, navigationOptions])

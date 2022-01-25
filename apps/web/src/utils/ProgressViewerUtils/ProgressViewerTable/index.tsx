@@ -34,7 +34,7 @@ import {
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 
 interface ProgressViewerTableProps {
-  actionId: number
+  actionId: string
 }
 
 enum RowTypes {
@@ -190,8 +190,6 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     fetchActionStepLog,
     resetOpenedActionStepLog,
   } = useLog()
-
-  const openedActionData = openedAction?.data
   const findActionLogStep = useCallback(
     (serverId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
@@ -214,7 +212,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       actionStepOrder
     )
     if (actionLogStep === null && !openedActionStepLog.loading) {
-      fetchActionStepLog(actionId, serverId, actionStepOrder)
+      fetchActionStepLog(parseInt(actionId), serverId, actionStepOrder)
     }
   }
 
@@ -239,16 +237,16 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   }
 
   const showRecentActions = useMemo(() => {
-    if (openedActionData?.status && actionStatus) {
-      const inProcess = inProcessAction(actionStatus, openedActionData.status)
+    if (openedAction?.status && actionStatus) {
+      const inProcess = inProcessAction(actionStatus, openedAction.status)
       return inProcess
     }
     return false
-  }, [openedActionData?.status, actionStatus])
+  }, [openedAction?.status, actionStatus])
 
   const progressViewerTableData: ProgressViewerTableData[] | undefined = useMemo(() => {
-    if (openedActionData !== null && Array.isArray(openedActionData?.servers)) {
-      const servers = openedActionData?.servers
+    if (openedAction !== null && Array.isArray(openedAction?.servers)) {
+      const servers = openedAction?.servers
       const hasOneServer = servers?.length === 1
 
       const tableData: ProgressViewerTableData[] | undefined = servers?.map(
@@ -332,7 +330,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       return tableData
     }
     return []
-  }, [openedActionData])
+  }, [openedAction])
 
   const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
     const { server_id, order } = row.original
@@ -387,7 +385,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       id: 'expander', // Make sure it has an ID
       Header: '',
       Cell: (data: Cell<ProgressViewerTableData>) => {
-        if (openedActionData?.resource?.id) {
+        if (openedAction?.resource?.id) {
           const {
             rowType,
             subRows,
@@ -452,10 +450,10 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   ]
 
   useEffect(() => {
-    if (openedActionData?.status && !actionStatus) {
-      setActionStatus(openedActionData?.status)
+    if (openedAction?.status && !actionStatus) {
+      setActionStatus(openedAction?.status)
     }
-  }, [openedActionData?.status])
+  }, [openedAction?.status])
   useEffect(() => {
     if (openedActionStepLog.data !== null) {
       handleActionLogStorage()
@@ -474,7 +472,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     <FlexContainer>
       <DrawerContainer active={showRecentActions}>
         <TableWrapper
-          isLoading={!openedActionData}
+          isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
           isEmpty={!progressViewerTableData?.length}
           emptyData={{

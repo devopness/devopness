@@ -6,12 +6,12 @@ const fetcher = async (projectId: number) => {
   return devopnessApi.projects.getProject(projectId)
 }
 
-const useProjects = (projectId: string, options: SWRConfiguration = {}) => {
-  const { data, error, isValidating } = useSWR(
-    projectId.toString(),
-    fetcher,
-    options
-  )
+const useProjects = (projectId?: string | undefined, options: SWRConfiguration = {}) => {
+  const {
+    data,
+    error,
+    isValidating
+  } = useSWR(projectId, fetcher, options)
 
   return {
     project: data,

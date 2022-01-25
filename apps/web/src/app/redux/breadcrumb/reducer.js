@@ -1,6 +1,6 @@
 import * as constants from './constants'
 
-export const initialState = []
+export const initialState = null
 
 export default (state = initialState, action) => {
   switch (action.type) {

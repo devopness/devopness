@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useApplications } from 'src/app/redux/applications'
 import ViewDetails, {
   Details,
   DetailsItemTypes,
