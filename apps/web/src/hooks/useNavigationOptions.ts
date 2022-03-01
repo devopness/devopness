@@ -881,6 +881,7 @@ const useNavigationOptions = (): Route[] => {
             meta: {
               breadcrumbsStyle,
               breadcrumbs: [
+                profileBreadcrumb,
                 {
                   badge: {
                     bgColor: getMiniCardBackground(project.id),
