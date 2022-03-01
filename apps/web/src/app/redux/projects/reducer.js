@@ -123,7 +123,7 @@ export default (state = initialState, action) => {
         ...state,
         openedProject: {
           ...state.openedProject,
-          success: 'Project succefully updated',
+          success: 'Project successfully updated',
           loading: false,
         },
       }

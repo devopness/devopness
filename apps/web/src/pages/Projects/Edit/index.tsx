@@ -54,7 +54,6 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
 
   useEffect(() => {
     if (openedProject.success) {
-      notifySuccess('The project was successfully updated')
       backToProjects()
     }
   }, [projectId, openedProject.success])
