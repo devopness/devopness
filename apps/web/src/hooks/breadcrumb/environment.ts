@@ -56,7 +56,7 @@ export const getEnvironemntBreadcrumb = (
       backgroundColor: getColor('environment'),
       borderColor: getColor('environment'),
       typeAction: SubMenuButtonType.Link,
-      onClick: navigateTo(`${navigateBasePath}add/`),
+      onClick: navigateTo(`${navigateBasePath}/add/`),
       disabled: !isProjectOwner,
       title: isProjectOwner
         ? ''
