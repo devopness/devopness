@@ -23,7 +23,7 @@ const ProviderStep = ({ cloudProviders }: ProviderProps) => {
           Devopness via credentials of your Cloud provider account!
         `}
       />
-      <Label value="Source Provider" />
+      <Label value="Cloud Provider" />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
