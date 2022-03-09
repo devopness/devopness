@@ -15,7 +15,7 @@ interface CrumbsProps {
 export const Crumbs = styled.div<CrumbsProps>`
   display: flex;
   max-width: 100%;
-  height: 63px;
+  height: 65px;
   border: 1px solid ${getColor('stroke')};
   position: relative;
 `
@@ -29,6 +29,20 @@ export const Border = styled(motion.div)<BorderProps>`
   position: absolute;
   top: calc(100% - 1px);
   height: 1px;
+  width: ${({ isLoading }) => !isLoading && '100%'};
+  background-color: ${({ color }) => color};
+`
+interface LoadingLineProps {
+  color: string
+  isLoading: boolean
+}
+
+export const LoadingLine = styled(motion.div)<LoadingLineProps>`
+  position: absolute;
+  display: ${({ isLoading }) => !isLoading && 'none'};
+  top: calc(100% - 2px);
+  height: 2px;
+  z-index: 10;
   width: ${(props) => !props.isLoading && '100%'};
   background-color: ${(props) => props.color};
 `

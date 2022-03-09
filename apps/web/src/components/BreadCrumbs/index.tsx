@@ -6,7 +6,7 @@ import CrumbImage, { ImageThemes } from './CrumbImage'
 
 import { DropdownOption } from '../Dropdown'
 
-import { Container, Crumbs, Border, Background } from './styled'
+import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
 
 export interface CrumbAvatar {
   /**
@@ -217,20 +217,18 @@ export const BreadCrumbs = ({
           />
         </AnimatePresence>
         <AnimatePresence>
-          {isLoading && (
-            <Border
-              isLoading={isLoading}
-              key={borderColor}
-              color={borderColor}
-              initial={bottleLineVariants.loading.initial}
-              animate={bottleLineVariants.loading.animate}
-              transition={{
-                type: 'spring',
-                repeatType: 'reverse',
-                repeat: Infinity,
-              }}
-            />
-          )}
+          <LoadingLine
+            isLoading={isLoading}
+            key={borderColor}
+            color={borderColor}
+            initial={bottleLineVariants.loading.initial}
+            animate={bottleLineVariants.loading.animate}
+            transition={{
+              type: 'spring',
+              repeatType: 'reverse',
+              repeat: Infinity,
+            }}
+          />
         </AnimatePresence>
       </Container>
 
