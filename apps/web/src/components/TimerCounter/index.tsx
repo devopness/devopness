@@ -31,63 +31,56 @@ const Counter = ({
     clearInterval(intervalEventCounter)
   }
 
-  const handleTimerState = useCallback((): void => {
-    if (resetTimer || timerStartDate === null) {
-      setTimerState('00:00')
-      handleStopTimer()
-    } else {
-      const currentDate = moment()
-      const finalDate: any = (timerFinalDate !== null) ? moment(timerFinalDate) : currentDate
-      const startDate: any = moment(timerStartDate)
+  const handleTimerState = (): void => {
+    const currentDate = moment()
+    const finalDate: any =
+      timerFinalDate !== null ? moment(timerFinalDate) : currentDate
+    const startDate: any = moment(timerStartDate)
 
-      const currentTimer = moment(finalDate - startDate).format('mm:ss')
-      setTimerState(currentTimer)
+    const currentTimer = moment(finalDate - startDate).format('mm:ss')
+    setTimerState(currentTimer)
+  }
 
-      if (stopTimer) {
-        handleStopTimer()
-      }
-    }
-  }, [
-    stopTimer,
-    resetTimer,
-    timerStartDate,
-    timerFinalDate,
-  ])
-
-  const handleStartTimerCounter = useCallback((): void => {
-    const intervalIndex: any = setInterval(() => handleTimerState(), 1000)
-    setIntervalEventCounter(intervalIndex)
-  }, [])
-
-  const contentTimer = useCallback((): JSX.Element => (
-    <div>
-      <div>Started at: {formatDate(timerStartDate)}</div>
-      <div>Finished at: {formatDate(timerFinalDate)} </div>
-    </div>
-  ), [timerStartDate, timerFinalDate])
+  const contentTimer = useCallback(
+    (): JSX.Element => (
+      <div>
+        <div>Started at: {formatDate(timerStartDate)}</div>
+        <div>Finished at: {formatDate(timerFinalDate)} </div>
+      </div>
+    ),
+    [timerStartDate, timerFinalDate]
+  )
 
   useEffect(() => {
     handleTimerState()
-  }, [
-    intervalEventCounter,
-    timerFinalDate,
-    resetTimer,
-    stopTimer,
-  ])
+  }, [intervalEventCounter, timerFinalDate, resetTimer, stopTimer])
 
   useEffect(() => {
-    startTimer && handleStartTimerCounter()
+    if (!startTimer) setTimerState('00:00')
+    if (resetTimer || timerStartDate == null) {
+      setTimerState('00:00')
+      handleStopTimer()
+    } else {
+      if (stopTimer) {
+        handleStopTimer()
+        handleTimerState()
+      } else {
+        const intervalIndex: any = setInterval(() => {
+          handleTimerState()
+        }, 1000)
+
+        setIntervalEventCounter(intervalIndex)
+      }
+    }
 
     return () => {
-      clearInterval(intervalEventCounter)
+      handleStopTimer()
     }
   }, [startTimer])
 
   return (
     <Container>
-      <Tooltip title={contentTimer()}>
-        {timerState}
-      </Tooltip>
+      <Tooltip title={contentTimer()}>{timerState}</Tooltip>
     </Container>
   )
 }
