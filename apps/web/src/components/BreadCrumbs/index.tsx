@@ -85,6 +85,8 @@ export interface BreadCrumbProps {
    * Call method by clicking on the image crumb
    */
   imageOnClick(): void
+
+  isLoading?: boolean
 }
 
 const handleCrumbList = (navigateCrumbs: RenderedCrumbProps[]) => {
@@ -122,12 +124,22 @@ const backgroundVariants = {
   },
 }
 
-const BreadCrumbs = ({
+const bottleLineVariants = {
+  loading: {
+    initial: { left: 0, width: '15%', transform: '0%' },
+    animate: {
+      translateX: ['-80%', '650%'],
+    },
+  },
+}
+
+export const BreadCrumbs = ({
   navigateCrumbs,
   borderColor,
   backgroundColor,
   animationHideAndResizeImage,
   theme,
+  isLoading = false,
   imageOnClick,
 }: BreadCrumbProps) => {
   const [renderedNavigateCrumbs, setRenderedNavigateCrumbs] = useState(
@@ -195,6 +207,7 @@ const BreadCrumbs = ({
 
         <AnimatePresence>
           <Border
+            isLoading={isLoading}
             key={borderColor}
             color={borderColor}
             variants={borderVariants}
@@ -202,6 +215,22 @@ const BreadCrumbs = ({
             animate="show"
             exit="hide"
           />
+        </AnimatePresence>
+        <AnimatePresence>
+          {isLoading && (
+            <Border
+              isLoading={isLoading}
+              key={borderColor}
+              color={borderColor}
+              initial={bottleLineVariants.loading.initial}
+              animate={bottleLineVariants.loading.animate}
+              transition={{
+                type: 'spring',
+                repeatType: 'reverse',
+                repeat: Infinity,
+              }}
+            />
+          )}
         </AnimatePresence>
       </Container>
 

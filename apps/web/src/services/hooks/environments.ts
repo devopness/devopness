@@ -9,15 +9,12 @@ const fetcher = async (projectId: number) =>
 const useEnvironments = (projectId?: string, options: SWRConfiguration = {}) => {
   const { project } = useProjects(projectId, {
     revalidateIfStale: false,
-    revalidateOnFocus: false
+    revalidateOnFocus: false,
   })
   const { data, error, isValidating } = useSWR(
-    project?.data.id ? [
-      projectId,
-      project?.data.id,
-    ] : null,
+    project?.data.id ? [projectId, project?.data.id] : null,
     fetcher,
-    { ...options }
+    options
   )
   return {
     data: data?.data,

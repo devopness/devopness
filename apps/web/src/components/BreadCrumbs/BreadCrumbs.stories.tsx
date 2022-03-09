@@ -146,40 +146,41 @@ export const Default = () => {
 
   let projectOption = text('Projects dropdown Option', 'Project 1')
   let brokenSequence = boolean('Broken sequence', false)
+  let isLoading = boolean('loading', true)
 
   let avatarDefault = 'default'
   let optionsSize = {
-    'Default': 'default',
+    Default: 'default',
     'Avatar icon': 'icon',
-    'Avatar card': 'badge'
+    'Avatar card': 'badge',
   }
   let avatar = radios('Avatar', optionsSize, avatarDefault)
 
-  let isAvatar = (avatar !== 'default') && ((avatar === 'icon') || (avatar === 'badge'))
+  let isAvatar =
+    avatar !== 'default' && (avatar === 'icon' || avatar === 'badge')
 
   let iconList = {
     'Icon 01': 'key',
-    'Icon 02': 'server'
+    'Icon 02': 'server',
   }
-  let iconSelected = (avatar === 'icon') ? radios('Icons', iconList, 'key') : undefined
+  let iconSelected =
+    avatar === 'icon' ? radios('Icons', iconList, 'key') : undefined
 
   let bgColor = isAvatar ? text('Background', '#0496F5') : undefined
 
   const badge = avatar === 'badge' ? { bgColor } : {}
-  const icon = avatar === 'icon'
-    ? { name: iconSelected, bgColor }
-    : {}
+  const icon = avatar === 'icon' ? { name: iconSelected, bgColor } : {}
 
   const newProject = {
     label: projectOption,
     onClick: action('Dropdown option clicked!'),
     brokenSequence,
     icon,
-    badge
+    badge,
   }
 
   const addProject = (newProject: DropdownOption) => {
-    setProjectOptions(projects => ([newProject, ...projects]))
+    setProjectOptions((projects) => [newProject, ...projects])
   }
 
   const removeProject = () => {
@@ -214,6 +215,7 @@ export const Default = () => {
       backgroundColor={backgroundColor}
       animationHideAndResizeImage={crumbs.length > 1}
       theme={themeSelected}
+      isLoading={isLoading}
       imageOnClick={action('Image clicked')}
     />
   )

@@ -25,19 +25,12 @@ const breakpoints = {
 }
 
 const App = () => {
-  const setNewApiAccessToken = (newApiAccessToken: string): void => {
-    devopnessApi.accessToken = newApiAccessToken
-  }
-
-  const values = useGlobalConfig(setNewApiAccessToken)
   return (
     <ThemeProvider theme={theme}>
       <Provider store={store}>
         <ReactBreakpoints breakpoints={breakpoints}>
           <SnackbarProvider maxSnack={3}>
-            <SWRConfig value={values}>
-              <Router />
-            </SWRConfig>
+            <Router />
           </SnackbarProvider>
         </ReactBreakpoints>
       </Provider>

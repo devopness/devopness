@@ -22,13 +22,14 @@ export const Crumbs = styled.div<CrumbsProps>`
 
 interface BorderProps {
   color: string
+  isLoading: boolean
 }
 
 export const Border = styled(motion.div)<BorderProps>`
   position: absolute;
   top: calc(100% - 1px);
   height: 1px;
-  width: 100%;
+  width: ${(props) => !props.isLoading && '100%'};
   background-color: ${(props) => props.color};
 `
 

@@ -2,9 +2,10 @@ import * as actions from './constants'
 import { CreateActionProps } from 'src/helpers/redux'
 
 export interface Params {
-  actionId?: string;
-  projectId?: string;
-
+  actionId?: string
+  projectId?: string
+  applicationId?: string
+  environmentId?: string
 }
 export interface InitialStateRoutes {
   routes: {

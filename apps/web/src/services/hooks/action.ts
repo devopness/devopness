@@ -21,7 +21,7 @@ const useAction = (
   )
   return {
     openedAction: data?.data,
-    isLoading: !error && !data?.data,
+    loading: !error && !data?.data,
     isValidating: isValidating,
     isError: error,
   }

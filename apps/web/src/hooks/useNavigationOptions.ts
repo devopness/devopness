@@ -1694,41 +1694,6 @@ const useNavigationOptions = (): Route[] => {
           },
           {
             regex:
-              '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deployments[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbApplications,
-              subcrumbs: [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
-                },
-                { label: 'Deployments', list: applicationActionOptions },
-              ],
-              submenuButtons: [
-                {
-                  typeAction: SubMenuButtonType.Link,
-                  buttonType: ButtonType.OutlinedSecondary,
-                  label: 'DEPLOY',
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/deploy/`
-                  ),
-                },
-              ],
-            },
-          },
-          {
-            regex:
               '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
             meta: {
               breadcrumbsStyle,

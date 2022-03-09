@@ -21,6 +21,7 @@ import { useProfile } from 'src/app/redux/profile'
 
 import useNavigate from 'src/hooks/useNavigate'
 import { Route } from 'src/hooks/useNavigationOptions'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 
 import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
 
@@ -34,7 +35,9 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
   const navigateHook: Route = useNavigate()
-
+  const {
+    currentBreadcrumb: { isLoading, isValidating },
+  } = useBreadcrumb()
   useEffect(function initialize() {
     if (!profile.data) {
       fetchProfile()
@@ -62,6 +65,7 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
       <Nav>
         <Avatar />
         <BreadCrumbs
+          isLoading={isLoading || isValidating}
           backgroundColor={navigateHook.meta.breadcrumbsStyle.backgroundColor}
           borderColor={navigateHook.meta.breadcrumbsStyle.borderColor}
           navigateCrumbs={navigateHook.meta.breadcrumbs}

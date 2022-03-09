@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { getColor } from 'src/helpers/theme'
 
 import useAction from 'src/services/hooks/action'
@@ -64,11 +65,13 @@ const getFormattedDate = (date: string | null | undefined) => {
 }
 
 interface ProgressViewerHeaderProps {
-  actionId: string;
+  actionId: string
 }
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
-  const { openedAction, isLoading } = useAction(actionId, { refreshInterval: 10000 })
+  const { openedAction, loading } = useBreadcrumbState(
+    useAction(actionId, { refreshInterval: 10000 })
+  )
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
@@ -83,7 +86,7 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       triggeredBy: openedAction?.triggered_by_user?.name || '',
       successCounter: openedAction?.summary?.servers.completed || 0,
       failedCounter: openedAction?.summary?.servers.failed || 0,
-      isLoading: isLoading,
+      isLoading: loading,
     }),
     [openedAction]
   )

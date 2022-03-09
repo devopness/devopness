@@ -9,6 +9,8 @@ import {
 } from 'src/helpers/cookie'
 import { users } from 'src/services/devopness'
 import { SdkModels } from '@devopness/sdk-js'
+import devopnessApi from './devopness/api'
+import { useAuth } from 'src/redux/auth'
 
 const refreshHandler = async () => {
   const options: SdkModels.UserRefreshTokenCreate = {
@@ -19,43 +21,70 @@ const refreshHandler = async () => {
   return promise
 }
 
-type setNewApiAccessToken = (newApiAccessToken: string) => void
+const setNewApiAccessToken = (newApiAccessToken: string): void => {
+  devopnessApi.accessToken = newApiAccessToken
+}
 
-type UseGlobalConfig = (setNewApiAccessToken: setNewApiAccessToken) => SWRConfiguration
+const timeout = (cb: Function) => {
+  setTimeout(function () {
+    const isRefreshingToken = !!getCookie('is_refreshing_token')
+    isRefreshingToken ? timeout(cb) : cb()
+  }, 1000)
+}
 
-export const useGlobalConfig: UseGlobalConfig = (setNewApiAccessToken) => {
+type UseGlobalConfig = () => SWRConfiguration
+export const useGlobalConfig: UseGlobalConfig = () => {
+  const { setIsLogged } = useAuth()
   return {
-    onErrorRetry: (error: any, key: any, config: any, revalidate: any, { retryCount }: any) => {
+    onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
       if (error.status === 404) return
       const isRefreshingToken = !!getCookie('is_refreshing_token')
-      if (error.status === 401 && isRefreshingToken) return
+      if (error.status === 401 && isRefreshingToken) {
+        return timeout(() => revalidate({ retryCount }))
+      }
 
       if (retryCount >= 20) return
 
       setTimeout(() => revalidate({ retryCount }), 1000)
     },
-    use: [(useSWRNext) => {
-      return (key: any, fetcher: any, config: any) => {
-        const accessToken = getCookie('access_token')
-        setNewApiAccessToken(accessToken)
-
-        const swr = useSWRNext(key, fetcher, config)
-        return swr
-      }
-    }],
-    onError: ({ status }: any) => {
+    use: [
+      (useSWRNext) => {
+        return (key, fetcher, config) => {
+          const accessToken = getCookie('access_token')
+          setNewApiAccessToken(accessToken)
+          const swr = useSWRNext(key, fetcher, config)
+          return swr
+        }
+      },
+    ],
+    onError: ({ status }) => {
       const isUnauthenticated = status === 401
-
-      if (isUnauthenticated && !getCookie('is_refreshing_token')) {
-        if (!hasRefreshCookie()) deleteCookies()
-        setCookie('is_refreshing_token', 'true')
-        refreshHandler().then(({ data }) => {
-          cookieHandler(data)
-          setCookie('is_refreshing_token', '')
-        })
+      const setIsRefreshingToken = (isRefreshingToken: boolean) => {
+        setCookie(
+          'is_refreshing_token',
+          isRefreshingToken ? isRefreshingToken.toString() : ''
+        )
       }
-    }
 
+      if (!hasRefreshCookie()) {
+        deleteCookies()
+        setIsLogged(false)
+      }
+      if (isUnauthenticated && !getCookie('is_refreshing_token')) {
+        setIsRefreshingToken(true)
+        refreshHandler()
+          .then(({ data }) => {
+            cookieHandler(data)
+            setIsRefreshingToken(false)
+            setCookie('is_refreshing_token', '')
+          })
+          .catch(() => {
+            setIsRefreshingToken(false)
+            deleteCookies()
+            setIsLogged(false)
+          })
+      }
+    },
   }
 }
 

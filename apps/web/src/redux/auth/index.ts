@@ -66,6 +66,9 @@ export const useAuth = () => {
     resetActivateUserAccountData: () => {
       return dispatch(actionCreators.resetActivateUserAccountData())
     },
+    setIsLogged: (isLogged: boolean) => {
+      return dispatch(actionCreators.setIsLogged({ isLogged }))
+    },
   }
 
   return {

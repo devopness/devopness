@@ -113,17 +113,25 @@ export const getEnvironemntBreadcrumb = (
 }
 
 export const useEnvironmentBreadcrumb = ({ projectId }: Params) => {
-  const { project } = useProjects(projectId, breadcrumbFetchOptions)
-  const { data } = useEnvironments(projectId, breadcrumbFetchOptions)
-  const { profile } = useProfile(breadcrumbFetchOptions)
   const { location } = useLocation()
+  const currentRegex = '/projects/[0-9]+/environments[/]?$'
+  const isCurrentRoute = location.pathname.match(currentRegex)
+  const environmentOptions = isCurrentRoute ? {} : breadcrumbFetchOptions
+
+  const { project } = useProjects(projectId, breadcrumbFetchOptions)
+  const { data } = useEnvironments(projectId, environmentOptions)
+  const { profile } = useProfile(breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
     if (project) {
       const routeOptions = getEnvironemntBreadcrumb(data, project, profile?.id)
-      const currentOptions = routeOptions.find(({ regex }) => location.pathname.match(regex))
-      if (currentOptions) setBreadcrumb({ ...currentOptions, path: location.pathname })
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      )
+      if (currentOptions) {
+        setBreadcrumb({ ...currentOptions, path: location.pathname })
+      }
     }
   }, [data, project, profile?.id, projectId, location])
   return null

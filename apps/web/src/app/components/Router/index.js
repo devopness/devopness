@@ -1,10 +1,12 @@
 import React, { Suspense, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
+import { SWRConfig } from 'swr'
 
 import { useAuth } from 'src/redux/auth'
 import { useRoutes } from 'src/redux/routes'
 import { LogoutType } from 'src/redux/auth/reducer'
+import useGlobalConfig from 'src/services/useGlobalConfiguration'
 
 // INFO Route Wrappers
 import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
@@ -81,16 +83,21 @@ const PUBLIC_ROUTES = [
 
 function App({ children, location }) {
   const { isLogged } = useAuth()
+  const values = useGlobalConfig()
   const isPrivateRoute =
     new RegExp(
       `^/(${PUBLIC_ROUTES.map(({ path }) => path).join('|')})/?$`
     ).test(location.pathname) === false
 
-  if (isLogged && isPrivateRoute) {
-    return <PrivatePage>{children}</PrivatePage>
-  }
-
-  return children
+  return (
+    <SWRConfig value={values}>
+      {isLogged && isPrivateRoute ? (
+        <PrivatePage>{children}</PrivatePage>
+      ) : (
+        children
+      )}
+    </SWRConfig>
+  )
 }
 
 function PublicRouteWrapper({ as: Component, fallback, ...props }) {

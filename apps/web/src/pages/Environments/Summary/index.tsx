@@ -9,10 +9,12 @@ import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import EmptyData from 'src/components/EmptyData'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
 import useEnvironments from 'src/services/hooks/environments'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
 const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
@@ -66,7 +68,9 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
-  const environments = useEnvironments(projectId)
+
+  const environments = useBreadcrumbState(useEnvironments(projectId))
+
   const [
     persistedProjectOnboarding,
     setPersistedProjectOnboarding,
@@ -74,21 +78,22 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
 
   const mountEnvironmentCardData = useCallback(
     (environments: SdkModels.EnvironmentRelation[] | undefined) => {
-      const newEnvironmentsCardData: EnvironmentCardData[] = environments?.map(
-        (environment) => ({
+      const newEnvironmentsCardData: EnvironmentCardData[] =
+        environments?.map((environment) => ({
           title: environment.name,
           subtitle: environment.type_human_readable || '',
           pathEdit: `/projects/${projectId}/environments/${environment.id}/edit/`,
           pathViewModules: `/projects/${projectId}/environments/${environment.id}/`,
-        })
-      ) || []
+        })) || []
 
       setEnvironmentCardData(newEnvironmentsCardData)
     },
     [setEnvironmentCardData]
   )
 
-  const handleEnvironmentsData = (environments: SdkModels.EnvironmentRelation[] | undefined) => {
+  const handleEnvironmentsData = (
+    environments: SdkModels.EnvironmentRelation[] | undefined
+  ) => {
     mountEnvironmentCardData(environments || [])
   }
 
@@ -105,7 +110,6 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
       setPersistedProjectOnboarding('false')
     }
   }, [projectOnBoarding])
-
   return (
     <>
       <IF

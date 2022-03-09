@@ -16,6 +16,7 @@ import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import {
   ActionsContainer,
@@ -35,7 +36,9 @@ interface DeploymentData extends SdkModels.Deployment {
 const Deployments = ({ applicationId }: any) => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
-  const { applicationDeployments, isLoading }: any = useDeployments(applicationId)
+  const { applicationDeployments, loading } = useBreadcrumbState(
+    useDeployments(applicationId)
+  )
   const getStatusColor = (statusName: string) => {
     const statusList = [
       {
@@ -214,7 +217,7 @@ const Deployments = ({ applicationId }: any) => {
 
   return (
     <TableWrapper
-      isLoading={!applicationDeployments?.data && isLoading}
+      isLoading={!applicationDeployments?.data && loading}
       loadingTableCells={loadingTableCells.applications}
       isEmpty={!applicationDeployments?.data?.length}
       emptyData={{
