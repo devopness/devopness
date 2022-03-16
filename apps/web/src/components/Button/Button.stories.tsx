@@ -208,7 +208,7 @@ const Loading = () => {
   const isDisabled = boolean('Disabled', false)
 
   const typeOrientationDefault = 'left'
-  const optionsOrientation: Record<string, string> = {
+  const optionsOrientation: Record<string, 'left' | any> = {
     'Loading on the left': 'left',
     'Loading on the right': 'right'
   }
@@ -275,7 +275,7 @@ const Icon = () => {
   const buttonType = radios('Type Button', optionsTypeSize, undefined)
 
   const typeOrientationDefault = 'left'
-  const optionsOrientation: Record<string, string> = {
+  const optionsOrientation: Record<string, 'left' | any> = {
     'Icon on the left': 'left',
     'Icon on the right': 'right'
   }
