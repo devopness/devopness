@@ -77,10 +77,11 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
       type: data.type.value,
       name: data.name,
     })
+    backToListOfEnvironments()
   }
 
   const backToListOfEnvironments = () => {
-    navigate('./')
+    navigate('../../')
   }
 
   const handleSetFormData = (
