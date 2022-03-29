@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
@@ -69,9 +69,19 @@ interface ProgressViewerHeaderProps {
 }
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
+  const [pollData, setPollData] = useState(true)
   const { openedAction, loading } = useBreadcrumbState(
-    useAction(actionId, { refreshInterval: 10000 })
+    useAction(actionId, {
+      refreshInterval: pollData ? 10000 : 0,
+      refreshWhenHidden: pollData,
+    })
   )
+  const { Failed, Completed } = SdkModels.ActionStatus
+
+  useEffect(() => {
+    const isActionFinished = [Failed, Completed].includes(openedAction?.status)
+    setPollData(!isActionFinished)
+  }, [openedAction?.status])
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({

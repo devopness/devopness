@@ -242,7 +242,7 @@ export const getActionBreadcrumb = (
 export const useActionBreadcrumb = ({ actionId }: Params) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
   const { openedAction } = useAction(actionId, {
-    refreshInterval: 10000, ...breadcrumbFetchOptions
+    ...breadcrumbFetchOptions,
   })
   const { project } = useProjects(openedAction?.project?.id, breadcrumbFetchOptions)
 
