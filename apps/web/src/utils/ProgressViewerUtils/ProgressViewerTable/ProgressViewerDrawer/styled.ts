@@ -6,6 +6,7 @@ import { DrawerContainerProps } from './'
 
 export const DrawerContainer = styled.aside<DrawerContainerProps>`
   width: ${({ active }) => (active ? 320 : 0)}px;
+  display: ${({ active }) => !active && 'none'};
   height: calc(100vh - 254px);
   border-left: 1px solid #e3e8f9;
   transition: 0.5s all;
