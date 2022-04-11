@@ -1300,9 +1300,8 @@ const useNavigationOptions = (): Route[] => {
                       {
                         label: 'All applications',
                         onClick: navigateTo(`${navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          navigateBasePath
-                        ),
+                        active:
+                          window.location.pathname.includes(navigateBasePath),
                         activeColor: getColor('navigationActivePage'),
                       },
                       {
@@ -1799,6 +1798,7 @@ const useNavigationOptions = (): Route[] => {
     }
     return optionsApplications
   }, [
+    location.pathname,
     openedProject.data,
     openedEnvironment.data,
     openedApplication.data,

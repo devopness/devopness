@@ -246,7 +246,7 @@ export const useDeploymentBreadcrumb = ({
         setBreadcrumb({ ...currentOptions, path: location.pathname })
       }
     }
-  }, [project, profile, environment, application])
+  }, [project, profile, environment, application, location.pathname])
   return null
 }
 
