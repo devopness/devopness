@@ -1,10 +1,7 @@
 import styled from 'styled-components'
 
 import {
-  getPropsBackground,
-  getFont,
   getColor,
-  mediaQueryUpTo,
 } from '../../helpers/theme'
 
 interface CoverProps {
