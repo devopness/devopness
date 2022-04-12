@@ -1280,6 +1280,12 @@ const useNavigationOptions = (): Route[] => {
             active: window.location.pathname.includes('variables'),
             activeColor: getColor('navigationActivePage'),
           },
+          {
+            label: 'Configuration files',
+            onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
+            active: window.location.pathname.includes('files'),
+            activeColor: getColor('navigationActivePage'),
+          },
         ]
 
         if (openedVariable.data !== null) {
@@ -1332,6 +1338,61 @@ const useNavigationOptions = (): Route[] => {
                 deleteDialog: {
                   module: 'variables',
                   label: 'You are about to delete this Variable',
+                },
+              },
+            },
+          ]
+        }
+        if (openedVariable.data !== null) {
+          const configFile: SdkModels.Variable = openedVariable.data
+
+          optionsApplications = [
+            ...optionsApplications,
+            {
+              regex:
+                '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
+              meta: {
+                breadcrumbsStyle,
+                breadcrumbs: breadcrumbApplications,
+                subcrumbs: [
+                  {
+                    label: `${application.name}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${navigateBasePath}/`),
+                        active:
+                          window.location.pathname.includes(navigateBasePath),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${navigateBasePath}/${application.id}/`
+                    ),
+                  },
+                  {
+                    label: `${configFile.key}`,
+                    list: applicationActionOptions,
+                  },
+                  { label: 'Edit', list: [] },
+                ],
+                submenuButtons: [
+                  {
+                    color: getColor('gray30'),
+                    icon: 'delete',
+                    label: 'REMOVE',
+                    buttonType: ButtonType.OutlinedAuxiliary,
+                    typeAction: SubMenuButtonType.Dialog,
+                    onClick: handleOpenDeleteDialog(),
+                  },
+                ],
+                deleteDialog: {
+                  module: 'configuration files',
+                  label: 'You are about to delete this configuration file',
                 },
               },
             },
@@ -1439,6 +1500,12 @@ const useNavigationOptions = (): Route[] => {
                       label: 'Variables',
                       onClick: navigateTo(
                         `${navigateBasePath}/${application.id}/variables/`
+                      ),
+                    },
+                    {
+                      label: 'Configuration files',
+                      onClick: navigateTo(
+                        `${navigateBasePath}/${application.id}/files/`
                       ),
                     },
                     { label: 'Remove', onClick: handleOpenDeleteDialog() },
@@ -1658,6 +1725,84 @@ const useNavigationOptions = (): Route[] => {
                   list: applicationActionOptions,
                   onClick: navigateTo(
                     `${navigateBasePath}/${application.id}/variables/`
+                  ),
+                },
+                { label: 'Add', list: [] },
+              ],
+              submenuButtons: [],
+            },
+          },
+          {
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: breadcrumbApplications,
+              subcrumbs: [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
+                },
+                {
+                  label: 'Configuration files',
+                  list: applicationActionOptions,
+                },
+              ],
+              submenuButtons: [
+                {
+                  typeAction: SubMenuButtonType.Link,
+                  label: 'DEPLOY',
+                  buttonType: ButtonType.OutlinedSecondary,
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/deploy/`
+                  ),
+                },
+                {
+                  label: 'ADD CONFIGURATION FILE',
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/files/add/`
+                  ),
+                },
+              ],
+            },
+          },
+          {
+            regex:
+              '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
+            meta: {
+              breadcrumbsStyle,
+              breadcrumbs: breadcrumbApplications,
+              subcrumbs: [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
+                },
+                {
+                  label: 'Configuration files',
+                  list: applicationActionOptions,
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${application.id}/files/`
                   ),
                 },
                 { label: 'Add', list: [] },
@@ -1908,9 +2053,8 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Status',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(
-                          service
-                        )
+                        const serviceEnvironmentId =
+                          openedServiceEnvironmentId(service)
                         updateStatusServiceById(
                           service.id,
                           serviceEnvironmentId
@@ -1920,18 +2064,16 @@ const useNavigationOptions = (): Route[] => {
                     {
                       label: 'Reload',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(
-                          service
-                        )
+                        const serviceEnvironmentId =
+                          openedServiceEnvironmentId(service)
                         reloadServiceById(service.id, serviceEnvironmentId)
                       },
                     },
                     {
                       label: 'Restart',
                       onClick: () => {
-                        const serviceEnvironmentId = openedServiceEnvironmentId(
-                          service
-                        )
+                        const serviceEnvironmentId =
+                          openedServiceEnvironmentId(service)
                         restartServiceById(service.id, serviceEnvironmentId)
                       },
                     },

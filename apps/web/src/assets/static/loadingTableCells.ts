@@ -52,6 +52,15 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  application_config_files: [
+    { name: 'FILE', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
+      alignEnd: true,
+    },
+  ],
   cronjobs: [
     { name: 'NAME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },

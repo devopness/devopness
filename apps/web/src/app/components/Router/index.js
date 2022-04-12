@@ -30,8 +30,10 @@ import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
 import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
+import OpenedConfigFileWrapper from 'src/router/wrappers/OpenedConfigFileWrapper'
 import OpenedVariableWrapper from 'src/router/wrappers/OpenedVariableWrapper'
 import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
+import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
 
 // INFO Route pages
 import NotFound from 'src/pages/404'
@@ -47,6 +49,7 @@ import Daemons from 'src/pages/Daemons'
 import NetworkRules from 'src/pages/NetworkRules'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Applications from 'src/pages/Applications'
+import ConfigurationFiles from 'src/pages/Applications/ConfigurationFiles'
 import Deployments from 'src/pages/Applications/Deployments'
 import Deploy from 'src/pages/Applications/Deploy'
 import Variables from 'src/pages/Applications/Variables'
@@ -683,6 +686,42 @@ const Router = () => {
                             }
                           />
                         </ApplicationVariablesWrapper>
+                      </PublicWrapper>
+                      <PublicWrapper path="files">
+                        <NotFound default subject="configuration-files" />
+                        <RouteWrapper
+                          path="add"
+                          Component={ConfigurationFiles.New}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                        <OpenedConfigFileWrapper path=":fileId">
+                          <RouteWrapper
+                            path="edit"
+                            Component={ConfigurationFiles.Edit}
+                            fallback={
+                              <Container>
+                                <LoadingForm />
+                              </Container>
+                            }
+                          />
+                        </OpenedConfigFileWrapper>
+                        <ApplicationConfigurationFilesWrapper path="/">
+                          <RouteWrapper
+                            path="/"
+                            Component={ConfigurationFiles.Summary}
+                            fallback={
+                              <LoadingTable
+                                cells={
+                                  loadingTableCells.application_config_files
+                                }
+                              />
+                            }
+                          />
+                        </ApplicationConfigurationFilesWrapper>
                       </PublicWrapper>
                     </OpenedApplicationWrapper>
                   </PublicWrapper>

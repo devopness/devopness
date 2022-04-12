@@ -26,9 +26,8 @@ import {
 } from '@devopness/sdk-js/dist/api/generated/models'
 
 const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
-  const { label, icon, badge, breadcrumbsStyle } = getCrumbConfigurationOption(
-    resourceType
-  )
+  const { label, icon, badge, breadcrumbsStyle } =
+    getCrumbConfigurationOption(resourceType)
   return { label, icon, badge, breadcrumbsStyle }
 }
 
@@ -139,6 +138,12 @@ const getDeploymentBreadcrumb = (
       label: 'Variables',
       onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`),
       active: window.location.pathname.includes('variables'),
+      activeColor: getColor('navigationActivePage'),
+    },
+    {
+      label: 'Configuration files',
+      onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
+      active: window.location.pathname.includes('files'),
       activeColor: getColor('navigationActivePage'),
     },
   ]
