@@ -1,18 +1,20 @@
 import useSWR, { SWRConfiguration } from 'swr'
 import devopnessApi from '../devopness/api'
 
-const fetcher = async (key: string, id: string) => {
+const fetcher = async (key: string, id: string, pagination: number) => {
   const response = await devopnessApi.applications.listApplicationDeployments(
-    parseInt(id)
+    parseInt(id),
+    pagination
   )
   return response
 }
 function useDeployments(
   id: string | undefined,
+  pagination: number,
   options: SWRConfiguration = {}
 ) {
   const { data, error, isValidating } = useSWR(
-    id ? [`deployments/${id}`, id] : undefined,
+    id ? [`deployments/${id}`, id, pagination] : undefined,
     fetcher,
     options
   )

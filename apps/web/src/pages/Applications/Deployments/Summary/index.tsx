@@ -12,6 +12,7 @@ import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import useDeployments from 'src/services/hooks/deployments'
+import usePaging from 'src/hooks/usePaging'
 import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -36,9 +37,15 @@ interface DeploymentData extends SdkModels.Deployment {
 const Deployments = ({ applicationId }: any) => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
+  const { pagination, currentPage, setPageCount } = usePaging()
   const { applicationDeployments, loading } = useBreadcrumbState(
-    useDeployments(applicationId)
+    useDeployments(applicationId, currentPage)
   )
+
+  useEffect(() => {
+    setPageCount(applicationDeployments?.pageCount)
+  }, [applicationDeployments?.pageCount])
+
   const getStatusColor = (statusName: string) => {
     const statusList = [
       {
@@ -222,6 +229,10 @@ const Deployments = ({ applicationId }: any) => {
       isEmpty={!applicationDeployments?.data?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,
+      }}
+      paginationData={{
+        pageCount: applicationDeployments?.pageCount,
+        paginationProps: pagination,
       }}
     >
       <Table<DeploymentData>
