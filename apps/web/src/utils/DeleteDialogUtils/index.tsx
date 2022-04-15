@@ -15,6 +15,7 @@ import { useSourceProviders } from '../../redux/source-providers'
 import { useUI } from '../../app/redux/ui'
 import { useVariables } from '../../redux/variables'
 import { useCloudProviders } from 'src/redux/cloud-providers'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 import useLocation from 'src/hooks/useLocation'
 
@@ -49,30 +50,15 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     deleteApplication,
     resetApplicationsData,
   } = useApplications()
-  const {
-    environments,
-    openedEnvironment,
-    deleteEnvironmentById,
-  } = useEnvironments()
-  const {
-    cronJobs,
-    openedCronJob,
-    deleteCronJobs,
-    resetCronJobData,
-  } = useCronJobs()
-  const {
-    deleteSSHKeys,
-    sshKeys,
-    openedSSHKey,
-    resetSSHKeysData,
-  } = useSSHKeys()
+  const { environments, openedEnvironment, deleteEnvironmentById } =
+    useEnvironments()
+  const { cronJobs, openedCronJob, deleteCronJobs, resetCronJobData } =
+    useCronJobs()
+  const { deleteSSHKeys, sshKeys, openedSSHKey, resetSSHKeysData } =
+    useSSHKeys()
   const { daemons, openedDaemon, deleteDaemon, resetDaemonsData } = useDaemons()
-  const {
-    deleteNetworkRule,
-    network,
-    openedNetworkRule,
-    resetNetworkData,
-  } = useNetwork()
+  const { deleteNetworkRule, network, openedNetworkRule, resetNetworkData } =
+    useNetwork()
   const {
     fetchProviders,
     deleteProviderById,
@@ -80,14 +66,11 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedProvider,
     resetOpenedProviderData,
   } = useSourceProviders()
-  const {
-    openedService,
-    services,
-    deleteServiceById,
-    resetServicesData,
-  } = useServices()
+  const { openedService, services, deleteServiceById, resetServicesData } =
+    useServices()
   const { deleteSSL, ssl, resetSSLData } = useSSL()
   const { variables, openedVariable, deleteVariable } = useVariables()
+  const { configFiles, openedConfigFile, deleteConfigFile } = useConfigFiles()
 
   const handleDelete = () => {
     switch (deleteDialog.module) {
@@ -120,6 +103,9 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'ssl_certificates':
         deleteSSL(moduleData.ssl_certificates?.[0].id)
+        break
+      case 'configuration-files':
+        deleteConfigFile(moduleData.id)
         break
       case 'variables':
         deleteVariable(moduleData.id)
@@ -167,6 +153,14 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'services':
         setModuleData(openedService.data)
         break
+      case 'configuration-files':
+        if (openedConfigFile.data) {
+          setModuleData({
+            name: openedConfigFile.data.key,
+            ...openedConfigFile.data,
+          })
+        }
+        break
       case 'variables':
         if (openedVariable.data) {
           setModuleData({
@@ -186,6 +180,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedApplication.data,
     openedService.data,
     openedVariable.data,
+    openedConfigFile.data,
   ])
 
   useEffect(() => {
@@ -252,6 +247,13 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           )
         }
         break
+      case 'configuration-files':
+        if (configFiles.success && openedEnvironment.data) {
+          navigate(
+            `/projects/${openedProject.data.id}/environments/${openedEnvironment.data.id}/applications/${openedApplication.data.id}/files/`
+          )
+        }
+        break
       case 'variables':
         if (variables.success && openedEnvironment.data) {
           navigate(
@@ -270,6 +272,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     applications.success,
     services.success,
     ssl.success,
+    configFiles.success,
     variables.success,
     credentials.error,
     credentials.success,

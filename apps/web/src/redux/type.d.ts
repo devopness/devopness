@@ -9,6 +9,7 @@ import { InitialStateLog } from './log/reducer'
 import { InitialStateCloudProvider } from './cloud-providers/reducer'
 import { InitialStateInvitation } from './invitations/reducer'
 import { InitialStateTeam } from './teams/reducer'
+import { InitialStateConfigFiles } from './configuration-files/reducer'
 
 export interface GenericData<T> {
   actionId?: number
@@ -47,6 +48,7 @@ export interface InitialStateRoot {
   routes: any
   ui: any
   breadcrumb: any
+  configFiles: InitialStateConfigFiles
   variables: InitialStateVariables
   ssl: any
   pipelines: any

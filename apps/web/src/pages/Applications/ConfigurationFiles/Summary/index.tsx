@@ -16,7 +16,7 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
-import { useVariables } from 'src/redux/variables'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 import usePagination from 'src/hooks/usePagination'
 import useLocation from 'src/hooks/useLocation'
@@ -52,9 +52,9 @@ const ConfigurationFiles = ({
   const [deleteItemData, setDeleteItemData] =
     useState<DeleteConfigFile | null>(null)
   const { navigate } = useLocation()
-  const { variables, deleteVariable } = useVariables()
+  const { configFiles, deleteConfigFile } = useConfigFiles()
 
-  const paginationProps = usePagination(variables.pageCount)
+  const paginationProps = usePagination(configFiles.pageCount)
 
   const handleDeleteDialog = (configFilesData: Record<string, any>): void => {
     const deleteItem = {
@@ -70,7 +70,7 @@ const ConfigurationFiles = ({
 
   const handleDeleteConfigFile = (): void => {
     if (deleteItemData) {
-      deleteVariable(deleteItemData.id)
+      deleteConfigFile(deleteItemData.id)
       setDeleteDialogIsOpen(false)
       setDeleteItemData(null)
     }
@@ -89,10 +89,10 @@ const ConfigurationFiles = ({
   }
 
   useEffect(() => {
-    if (Array.isArray(variables.data)) {
-      mountConfigFilesData(variables.data)
+    if (Array.isArray(configFiles.data)) {
+      mountConfigFilesData(configFiles.data)
     }
-  }, [variables.data])
+  }, [configFiles.data])
 
   const columns: Column<ConfigFilesData>[] = [
     {
@@ -175,14 +175,14 @@ const ConfigurationFiles = ({
         item={deleteItemData}
       />
       <TableWrapper
-        isLoading={variables.loading}
+        isLoading={configFiles.loading}
         loadingTableCells={loadingTableCells.application_config_files}
         isEmpty={!tableData?.length}
         emptyData={{
           image: EMPTY_APPLICATIONS,
         }}
         paginationData={{
-          pageCount: variables.pageCount || 0,
+          pageCount: configFiles.pageCount || 0,
           paginationProps,
         }}
       >

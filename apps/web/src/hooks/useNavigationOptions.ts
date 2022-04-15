@@ -31,6 +31,7 @@ import { useVariables } from '../redux/variables'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import useIsProjectOwner from './useIsProjectOwner'
 import useLocation from './useLocation'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 export interface Route {
   /**
@@ -320,6 +321,7 @@ const useNavigationOptions = (): Route[] => {
   const { openedDaemon } = useDaemons()
   const { openedNetworkRule } = useNetwork()
   const { openedVariable } = useVariables()
+  const { openedConfigFile } = useConfigFiles()
   const { openedDeployment } = useDeployments()
   const { location } = useLocation()
   const { currentBreadcrumb } = useBreadcrumb()
@@ -1343,8 +1345,8 @@ const useNavigationOptions = (): Route[] => {
             },
           ]
         }
-        if (openedVariable.data !== null) {
-          const configFile: SdkModels.Variable = openedVariable.data
+        if (openedConfigFile.data !== null) {
+          const configFile: SdkModels.Variable = openedConfigFile.data
 
           optionsApplications = [
             ...optionsApplications,
@@ -1391,8 +1393,8 @@ const useNavigationOptions = (): Route[] => {
                   },
                 ],
                 deleteDialog: {
-                  module: 'configuration files',
-                  label: 'You are about to delete this configuration file',
+                  module: 'configuration-files',
+                  label: 'You are about to delete this Configuration file',
                 },
               },
             },

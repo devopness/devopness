@@ -1,39 +1,39 @@
 import { PropsWithChildren, useEffect } from 'react'
 
-import { useVariables } from 'src/redux/variables'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 export interface ConfigFileWrapperProps {
-  fileId: string
+  configFileId: string
 }
 
 const ConfigFileWrapper = ({
-  fileId,
+  configFileId,
   children,
 }: PropsWithChildren<ConfigFileWrapperProps>) => {
-  const { fetchVariable, resetOpenedVariableData } = useVariables()
+  const { fetchConfigFile, resetOpenedConfigFileData } = useConfigFiles()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
-    function loadVariable() {
-      if (!fileId) {
+    function loadConfigFile() {
+      if (!configFileId) {
         hookLocation.navigate('/404')
       } else {
         const regexContext = '/files/[0-9]+/edit[/]?$'
-        const isVariablesContext = Boolean(
+        const isConfigFilesContext = Boolean(
           hookLocation.location.pathname.match(regexContext)
         )
-        if (isVariablesContext) {
-          fetchVariable(Number(fileId))
+        if (isConfigFilesContext) {
+          fetchConfigFile(Number(configFileId))
         }
       }
 
       return function cleanupConfigFile() {
-        resetOpenedVariableData()
+        resetOpenedConfigFileData()
       }
     },
-    [hookLocation, fileId]
+    [hookLocation, configFileId]
   )
 
   return children

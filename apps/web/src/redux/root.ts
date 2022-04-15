@@ -22,6 +22,7 @@ import * as staticData from '../app/redux/static-data'
 import * as ui from '../app/redux/ui'
 import * as breadcrumb from '../app/redux/breadcrumb'
 import * as variables from '../redux/variables'
+import * as configFiles from '../redux/configuration-files'
 import * as invitations from '../redux/invitations'
 import * as teams from '../redux/teams'
 
@@ -50,6 +51,7 @@ export const initialState: InitialStateRoot = {
   routes: routes.initialState,
   ui: ui.initialState,
   breadcrumb: breadcrumb.initialState,
+  configFiles: configFiles.initialState,
   variables: variables.initialState,
   ssl: ssl.initialState,
   pipelines: pipelines.initialState,
@@ -80,6 +82,7 @@ const combinedReducer = combineReducers({
   routes: routes.reducer,
   ui: ui.reducer,
   breadcrumb: breadcrumb.reducer,
+  configFiles: configFiles.reducer,
   variables: variables.reducer,
   ssl: ssl.reducer,
   pipelines: pipelines.reducer,
@@ -115,6 +118,7 @@ export const rootEpic = combineEpics(
   applications.epics,
   network.epics,
   providers.epics,
+  configFiles.epics,
   variables.epics,
   ssl.epics,
   pipelines.epics,

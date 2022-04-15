@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useForm, Controller } from 'react-hook-form'
 
-import { useVariables } from 'src/redux/variables'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -33,10 +33,9 @@ interface EditConfigFileProps {
   applicationId: string
 }
 
-const EditVariable = ({ applicationId }: EditConfigFileProps) => {
+const EditConfigFile = ({ applicationId }: EditConfigFileProps) => {
   const { navigate, location } = useLocation()
-  const { openedVariable, updateApplicationVariable, resetVariableStateError } =
-    useVariables()
+  const { openedConfigFile, resetConfigFileStateError } = useConfigFiles()
 
   const {
     formState,
@@ -47,13 +46,14 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
     setValue,
     getValues,
   } = useForm()
+  console.error(openedConfigFile)
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(
-    openedVariable.error,
+    openedConfigFile.error,
     setError,
     fieldList,
-    resetVariableStateError
+    resetConfigFileStateError
   )
 
   const handleFormValues = (configFileData: SdkModels.Variable) => {
@@ -78,9 +78,9 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
   }
 
   const onSubmit = (newData: ConfigFileFormData) => {
-    if (openedVariable.data && openedVariable.data.id) {
-      const variableUpdateData: SdkModels.VariableUpdate = {
-        id: openedVariable.data.id,
+    if (openedConfigFile.data && openedConfigFile.data.id) {
+      const configFileUpdateData: SdkModels.VariableUpdate = {
+        id: openedConfigFile.data.id,
         target: SdkModels.VariableTarget.AppConfigFile,
         type: SdkModels.VariableType.Variable,
         application_id: Number(applicationId),
@@ -89,7 +89,7 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
         value: newData.value,
       }
 
-      updateApplicationVariable(openedVariable.data.id, variableUpdateData)
+      // updateApplicationVariable(openedConfigFile.data.id, configFileUpdateData)
     }
   }
 
@@ -98,15 +98,14 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
   }
 
   useEffect(() => {
-    if (openedVariable.success) {
+    if (openedConfigFile.success) {
       backToConfigFiles()
     }
-  }, [openedVariable.success])
+  }, [openedConfigFile.success])
 
   useEffect(() => {
-    openedVariable.data && handleFormValues(openedVariable.data)
-  }, [openedVariable.data])
-
+    openedConfigFile.data && handleFormValues(openedConfigFile.data)
+  }, [openedConfigFile.data])
   return (
     <Container noTopMargin>
       <Alert
@@ -126,7 +125,7 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
             `}
         />
 
-        <Label value="Key" />
+        <Label value="File" />
         <Input
           type="text"
           key="key"
@@ -143,7 +142,9 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
           placeholder=""
           error={formState.errors?.value}
           disabled={
-            openedVariable.data ? Boolean(openedVariable.data.hidden) : false
+            openedConfigFile.data
+              ? Boolean(openedConfigFile.data.hidden)
+              : false
           }
           inputref={register({ required: true })}
         />
@@ -151,7 +152,7 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
         <Label
           value="Value visibility"
           help
-          helpValue="This variable can be Hidden and for safety it cannot be modified. If you need to make it visible, you should choose the Display option."
+          helpValue="This file can be Hidden and for safety it cannot be modified. If you need to make it visible, you should choose the Display option."
         />
         <Controller
           control={control}
@@ -163,7 +164,7 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
                 { label: 'Hidden', value: true },
               ]}
               error={formState.errors?.hidden}
-              readOnly={openedVariable.data?.hidden || false}
+              readOnly={openedConfigFile.data?.hidden || false}
               {...controllerProps}
             />
           )}
@@ -176,7 +177,7 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
           <CancelButton>
             <Button
               type="button"
-              disabled={openedVariable.loading}
+              disabled={openedConfigFile.loading}
               buttonType="outlinedSecondary"
               onClick={onCancel}
             >
@@ -186,8 +187,10 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
           <ConfirmButton>
             <Button
               type="submit"
-              disabled={openedVariable.loading || openedVariable.data?.hidden}
-              loading={openedVariable.loading}
+              disabled={
+                openedConfigFile.loading || openedConfigFile.data?.hidden
+              }
+              loading={openedConfigFile.loading}
             >
               CONFIRM
             </Button>
@@ -198,4 +201,4 @@ const EditVariable = ({ applicationId }: EditConfigFileProps) => {
   )
 }
 
-export default EditVariable
+export default EditConfigFile

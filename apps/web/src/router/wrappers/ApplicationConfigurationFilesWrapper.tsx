@@ -1,6 +1,6 @@
 import { PropsWithChildren, useEffect } from 'react'
 
-import { useVariables } from 'src/redux/variables'
+import { useConfigFiles } from 'src/redux/configuration-files'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 // import useQuery from 'src/hooks/useQuery'
 import { getPagingQueryParameters } from 'src/helpers/pagination'
@@ -12,10 +12,10 @@ const ApplicationConfigurationFilesWrapper = ({
   applicationId,
   children,
 }: PropsWithChildren<ApplicationConfigFilesWrapperProps>) => {
-  const { fetchApplicationVariables, resetVariablesData } = useVariables()
+  const { fetchApplicationConfigFiles, resetConfigFilesData } = useConfigFiles()
   const hookLocation: NavigateHistoryProps = useLocation()
 
-  const handleFetchApplicationVariables = () => {
+  const handleFetchApplicationConfigFiles = () => {
     const urlSearchParams: URLSearchParams = new URLSearchParams(
       hookLocation.location.search
     )
@@ -23,25 +23,25 @@ const ApplicationConfigurationFilesWrapper = ({
     if (urlSearchParams) {
       pagination = getPagingQueryParameters(urlSearchParams)
     }
-    fetchApplicationVariables(Number(applicationId), pagination)
+    fetchApplicationConfigFiles(Number(applicationId), pagination)
   }
 
   useEffect(
-    function loadApplicationVariables() {
+    function loadApplicationConfigFiles() {
       if (!applicationId || isNaN(Number(applicationId))) {
         hookLocation.navigate('/404')
       } else {
         const regexContext = 'applications/[0-9]+/files[/]?$'
-        const isVariablesContext = Boolean(
+        const isConfigFilesContext = Boolean(
           hookLocation.location.pathname.match(regexContext)
         )
-        if (isVariablesContext) {
-          handleFetchApplicationVariables()
+        if (isConfigFilesContext) {
+          handleFetchApplicationConfigFiles()
         }
       }
 
-      return function cleanupApplicationVariables() {
-        resetVariablesData()
+      return function cleanupApplicationConfigFIles() {
+        resetConfigFilesData()
       }
     },
     [hookLocation, applicationId]

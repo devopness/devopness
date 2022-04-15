@@ -698,7 +698,7 @@ const Router = () => {
                             </Container>
                           }
                         />
-                        <OpenedConfigFileWrapper path=":fileId">
+                        <OpenedConfigFileWrapper path=":configFileId">
                           <RouteWrapper
                             path="edit"
                             Component={ConfigurationFiles.Edit}
