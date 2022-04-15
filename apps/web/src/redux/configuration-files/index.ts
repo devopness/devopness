@@ -6,9 +6,12 @@ import reducer, { initialState, InitialStateConfigFiles } from './reducer'
 import epics from './epics'
 import { InitialStateRoot } from '../type'
 import { useNotificationWithEffect } from 'src/hooks/notification'
+import { SdkModels } from '@devopness/sdk-js'
 
 export { epics, reducer, initialState }
-
+interface SDKModelsConfigFile extends Omit<SdkModels.VariableCreate, 'type'> {
+  type: 'file'
+}
 interface PaginateProps {
   page?: number
   perPage?: number
@@ -45,6 +48,15 @@ export const useConfigFiles = () => {
       dispatch(
         actionCreators.deleteApplicationConfigFile({
           params: { configFileId },
+        })
+      ),
+    addConfigFileToApplication: (
+      applicationId: number,
+      createConfigFileData: SDKModelsConfigFile
+    ) =>
+      dispatch(
+        actionCreators.addConfigFileToApplication({
+          params: { applicationId, createConfigFileData },
         })
       ),
     resetConfigFileStateSuccess: () =>

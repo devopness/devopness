@@ -12,11 +12,14 @@ import {
   deleteApplicationConfigFileError,
   fetchConfigFileDone,
   fetchConfigFileError,
+  addConfigFileToApplicationDone,
+  addConfigFileToApplicationError,
 
   // Types
   FETCH_APPLICATION_CONFIG_FILES,
   FETCH_CONFIG_FILE,
   DELETE_APPLICATION_CONFIG_FILE,
+  ADD_CONFIG_FILE_TO_APPLICATION,
 } from './constants'
 
 export const fetchApplicationConfigFiles = (
@@ -71,8 +74,27 @@ export const deleteConfigFile = (
     })
   )
 
+export const addConfigFile = (action$: ActionsObservable<CreateActionProps>) =>
+  action$.pipe(
+    ofType(ADD_CONFIG_FILE_TO_APPLICATION),
+    mergeMap<CreateActionProps, any>((action) => {
+      if (
+        action.payload.params.applicationId &&
+        action.payload.params.createConfigFileData
+      ) {
+        return variables.addVariableToApplication(
+          action.payload.params.applicationId,
+          action.payload.params.createConfigFileData,
+          addConfigFileToApplicationDone,
+          addConfigFileToApplicationError
+        )
+      }
+    })
+  )
+
 export default combineEpics(
   fetchApplicationConfigFiles,
   fetchConfigFile,
-  deleteConfigFile
+  deleteConfigFile,
+  addConfigFile
 )

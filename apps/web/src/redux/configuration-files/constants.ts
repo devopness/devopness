@@ -22,6 +22,10 @@ export const RESET_OPENED_CONFIG_FILE_ERROR = `${duckNamePrefix}/RESET_OPENED_CO
 export const RESET_OPENED_CONFIG_FILE_SUCCESS = `${duckNamePrefix}/RESET_OPENED_CONFIG_FILE_SUCCESS`
 export const RESET_OPENED_CONFIG_FILE_DATA = `${duckNamePrefix}/RESET_OPENED_CONFIG_FILE_DATA`
 
+export const ADD_CONFIG_FILE_TO_APPLICATION = `${duckNamePrefix}/ADD_CONFIG_FILE_TO_APPLICATION`
+export const ADD_CONFIG_FILE_TO_APPLICATION_DONE = `${duckNamePrefix}/ADD_CONFIG_FILE_TO_APPLICATION_DONE`
+export const ADD_CONFIG_FILE_TO_APPLICATION_ERROR = `${duckNamePrefix}/ADD_CONFIG_FILE_TO_APPLICATION_ERROR`
+
 export const fetchApplicationConfigFiles = createAction(
   FETCH_APPLICATION_CONFIG_FILES
 )
@@ -44,6 +48,16 @@ export const deleteApplicationConfigFileDone = createAction(
 )
 export const deleteApplicationConfigFileError = createAction(
   DELETE_APPLICATION_CONFIG_FILE_ERROR
+)
+
+export const addConfigFileToApplication = createAction(
+  ADD_CONFIG_FILE_TO_APPLICATION
+)
+export const addConfigFileToApplicationDone = createAction(
+  ADD_CONFIG_FILE_TO_APPLICATION_DONE
+)
+export const addConfigFileToApplicationError = createAction(
+  ADD_CONFIG_FILE_TO_APPLICATION_ERROR
 )
 
 export const resetConfigFileStateSuccess = createAction(

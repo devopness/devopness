@@ -3,11 +3,10 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import { useForm, Controller } from 'react-hook-form'
 
-import { useVariables } from 'src/redux/variables'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 import {
   Container,
-  Alert,
   Text,
   TextArea,
   Label,
@@ -20,31 +19,36 @@ import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 
-interface VariableFormProps {
+interface ConfigFileFormProps {
   projectId: string
   environmentId: string
   applicationId: string
 }
 
-const VariableForm = ({
+const ConfigFileForm = ({
   projectId,
   environmentId,
   applicationId,
-}: VariableFormProps) => {
+}: ConfigFileFormProps) => {
   const { navigate } = useLocation()
-  const { variables, addVariableToApplication, resetVariableStateError } =
-    useVariables()
+  const { configFiles, addConfigFileToApplication, resetConfigFileStateError } =
+    useConfigFiles()
 
   const { handleSubmit, register, formState, control, setError, getValues } =
     useForm()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(variables.error, setError, fieldList, resetVariableStateError)
+  useFormError(
+    configFiles.error,
+    setError,
+    fieldList,
+    resetConfigFileStateError
+  )
 
   const onSubmit = (newData: Record<string, any>) => {
-    addVariableToApplication(Number(applicationId), {
+    addConfigFileToApplication(Number(applicationId), {
       target: SdkModels.VariableTarget.AppConfigFile,
-      type: SdkModels.VariableType.Variable,
+      type: 'file',
       key: newData.key,
       value: newData.value,
       hidden: newData.hidden.value,
@@ -58,56 +62,67 @@ const VariableForm = ({
   }
 
   useEffect(() => {
-    if (variables.success) {
+    if (configFiles.success) {
       navigate(
         `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/files/`
       )
     }
-  }, [variables.success])
+  }, [configFiles.success])
 
   return (
     <Container noTopMargin>
-      <Alert
-        type="warning"
-        alertDescription={`
-          The configuration files created, edited or removed are only updated in the
-          application environment in the next deploy.
-        `}
-      />
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
-          title={`Easy control of your application's configuration files`}
+          title={`Copy and paste multiple environment variables from a configuration file`}
           subTitle={`
-            The environment variable is a dynamic name value that can affect the way your
-            application behaves. With devopness you can manage these variables and can even
-            hide these values for security.
+            Your file will be registered from the application root directory,
+            and a new deployment is required for your changes to take effect.
+            You can copy, for example, from a .YAML, .ENV, .TOML or any other type.
           `}
         />
 
-        <Label value="File" />
+        <Label
+          value="File"
+          help
+          helpValue={`
+            If the name of the file is with the directory structure, example:
+            "dir/subdir/name.file", Devopness will create its subdirectories
+            from the root directory of the application.
+          `}
+        />
         <Input
           type="text"
           key="key"
           name="key"
-          placeholder=""
+          placeholder="name.file"
           error={formState.errors?.key}
           inputref={register({ required: true })}
         />
 
-        <Label value="Value" />
+        <Label
+          value="Content"
+          help
+          helpValue={`
+            Before submitting, make sure the data you enter follows
+            the exact formatting of your file. If you need to edit them,
+            we recommend that you do so in your source file, and then paste
+            the updated content back into the field.
+          `}
+        />
         <TextArea
           type="text"
           key="value"
           name="value"
-          placeholder=""
           error={formState.errors?.value}
           inputref={register({ required: true })}
+          placeholder={`var_1: "example1"
+              sub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
         />
 
         <Label
-          value="Value visibility"
+          value="Content visibility"
           help
-          helpValue="This variable can be Hidden and for safety it cannot be modified. If you need to make it visible, you should choose the Display option."
+          helpValue="This file's content can be Hidden and for safety it cannot be modified. If you need to make it visible, you should choose the Display option."
         />
         <Controller
           control={control}
@@ -131,7 +146,7 @@ const VariableForm = ({
           <CancelButton>
             <Button
               type="button"
-              disabled={variables.loading}
+              disabled={configFiles.loading}
               buttonType="outlinedSecondary"
               onClick={onCancel}
             >
@@ -141,8 +156,8 @@ const VariableForm = ({
           <ConfirmButton>
             <Button
               type="submit"
-              disabled={variables.loading}
-              loading={variables.loading}
+              disabled={configFiles.loading}
+              loading={configFiles.loading}
             >
               CONFIRM
             </Button>
@@ -153,4 +168,4 @@ const VariableForm = ({
   )
 }
 
-export default VariableForm
+export default ConfigFileForm

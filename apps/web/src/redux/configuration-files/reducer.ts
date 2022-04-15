@@ -142,6 +142,36 @@ export default (
         },
       }
 
+    case actions.ADD_CONFIG_FILE_TO_APPLICATION:
+      return {
+        ...state,
+        configFiles: {
+          ...state.configFiles,
+          loading: true,
+        },
+      }
+
+    case actions.ADD_CONFIG_FILE_TO_APPLICATION_DONE:
+      return {
+        ...state,
+        configFiles: {
+          ...state.configFiles,
+          loading: false,
+          success:
+            'File added. A new deployment is required for your changes to take effect.',
+        },
+      }
+
+    case actions.ADD_CONFIG_FILE_TO_APPLICATION_ERROR:
+      return {
+        ...state,
+        configFiles: {
+          ...state.configFiles,
+          loading: false,
+          error: action.payload,
+        },
+      }
+
     case actions.RESET_CONFIG_FILES_ERROR:
       return {
         ...state,
