@@ -51,7 +51,7 @@ const ConfigFileForm = ({
       type: 'file',
       key: newData.key,
       value: newData.value,
-      hidden: newData.hidden.value,
+      hidden: false,
     })
   }
 
@@ -70,7 +70,7 @@ const ConfigFileForm = ({
   }, [configFiles.success])
 
   return (
-    <Container noTopMargin>
+    <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title={`Copy and paste multiple environment variables from a configuration file`}
@@ -119,29 +119,6 @@ const ConfigFileForm = ({
               sub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
         />
 
-        <Label
-          value="Content visibility"
-          help
-          helpValue="This file's content can be Hidden and for safety it cannot be modified. If you need to make it visible, you should choose the Display option."
-        />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={[
-                { label: 'Display', value: false },
-                { label: 'Hidden', value: true },
-              ]}
-              error={formState.errors?.hidden}
-              {...controllerProps}
-            />
-          )}
-          key="hidden"
-          name="hidden"
-          rules={{ required: true }}
-          defaultValue={{ label: 'Display', value: false }}
-        />
         <GridButtons>
           <CancelButton>
             <Button
