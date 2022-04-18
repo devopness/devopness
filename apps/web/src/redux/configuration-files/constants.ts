@@ -26,6 +26,10 @@ export const ADD_CONFIG_FILE_TO_APPLICATION = `${duckNamePrefix}/ADD_CONFIG_FILE
 export const ADD_CONFIG_FILE_TO_APPLICATION_DONE = `${duckNamePrefix}/ADD_CONFIG_FILE_TO_APPLICATION_DONE`
 export const ADD_CONFIG_FILE_TO_APPLICATION_ERROR = `${duckNamePrefix}/ADD_CONFIG_FILE_TO_APPLICATION_ERROR`
 
+export const UPDATE_APPLICATION_CONFIG_FILE = `${duckNamePrefix}/UPDATE_APPLICATION_CONFIG_FILE`
+export const UPDATE_APPLICATION_CONFIG_FILE_DONE = `${duckNamePrefix}/UPDATE_APPLICATION_CONFIG_FILE_DONE`
+export const UPDATE_APPLICATION_CONFIG_FILE_ERROR = `${duckNamePrefix}/UPDATE_APPLICATION_CONFIG_FILE_ERROR`
+
 export const fetchApplicationConfigFiles = createAction(
   FETCH_APPLICATION_CONFIG_FILES
 )
@@ -60,6 +64,15 @@ export const addConfigFileToApplicationError = createAction(
   ADD_CONFIG_FILE_TO_APPLICATION_ERROR
 )
 
+export const updateApplicationConfigFile = createAction(
+  UPDATE_APPLICATION_CONFIG_FILE
+)
+export const updateApplicationConfigFileDone = createAction(
+  UPDATE_APPLICATION_CONFIG_FILE_DONE
+)
+export const updateApplicationConfigFileError = createAction(
+  UPDATE_APPLICATION_CONFIG_FILE_ERROR
+)
 export const resetConfigFileStateSuccess = createAction(
   RESET_CONFIG_FILES_SUCCESS
 )

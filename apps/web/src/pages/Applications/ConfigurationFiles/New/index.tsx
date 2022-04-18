@@ -48,7 +48,7 @@ const ConfigFileForm = ({
   const onSubmit = (newData: Record<string, any>) => {
     addConfigFileToApplication(Number(applicationId), {
       target: SdkModels.VariableTarget.AppConfigFile,
-      type: 'file',
+      type: SdkModels.VariableType.File,
       key: newData.key,
       value: newData.value,
       hidden: false,
@@ -77,7 +77,9 @@ const ConfigFileForm = ({
           subTitle={`
             Your file will be registered from the application root directory,
             and a new deployment is required for your changes to take effect.
-            You can copy, for example, from a .YAML, .ENV, .TOML or any other type.
+            You can paste the contents of a configuration file (e.g.: ".cnf", ".env", ".toml", ".yaml")
+            or any other file that you want to be deployed to your application directory.
+            A new deployment is required for your changes to take effect.
           `}
         />
 
@@ -85,9 +87,9 @@ const ConfigFileForm = ({
           value="File"
           help
           helpValue={`
-            If the name of the file is with the directory structure, example:
-            "dir/subdir/name.file", Devopness will create its subdirectories
-            from the root directory of the application.
+            The file will be deployed to its relative path under the application root directory.
+            If an existing file with the exact same path and name already exists in your
+            application repository, its content will be replaced by the value defined here.
           `}
         />
         <Input

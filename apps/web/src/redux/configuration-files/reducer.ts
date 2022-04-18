@@ -147,6 +147,14 @@ export default (
         ...state,
         configFiles: {
           ...state.configFiles,
+        },
+      }
+
+    case actions.UPDATE_APPLICATION_CONFIG_FILE:
+      return {
+        ...state,
+        openedConfigFile: {
+          ...state.openedConfigFile,
           loading: true,
         },
       }
@@ -169,6 +177,27 @@ export default (
           ...state.configFiles,
           loading: false,
           error: action.payload,
+        },
+      }
+
+    case actions.UPDATE_APPLICATION_CONFIG_FILE_ERROR:
+      return {
+        ...state,
+        openedConfigFile: {
+          ...state.openedConfigFile,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_APPLICATION_CONFIG_FILE_DONE:
+      return {
+        ...state,
+        openedConfigFile: {
+          ...state.openedConfigFile,
+          success:
+            'File edited. A new deployment is required for your changes to take effect.',
+          loading: false,
         },
       }
 

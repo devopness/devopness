@@ -9,9 +9,6 @@ import { useNotificationWithEffect } from 'src/hooks/notification'
 import { SdkModels } from '@devopness/sdk-js'
 
 export { epics, reducer, initialState }
-interface SDKModelsConfigFile extends Omit<SdkModels.VariableCreate, 'type'> {
-  type: 'file'
-}
 interface PaginateProps {
   page?: number
   perPage?: number
@@ -52,13 +49,23 @@ export const useConfigFiles = () => {
       ),
     addConfigFileToApplication: (
       applicationId: number,
-      createConfigFileData: SDKModelsConfigFile
+      createConfigFileData: SdkModels.VariableCreate
     ) =>
       dispatch(
         actionCreators.addConfigFileToApplication({
           params: { applicationId, createConfigFileData },
         })
       ),
+    updateApplicationConfigFile: (
+      configFileId: number,
+      configFileData: SdkModels.VariableUpdate
+    ) => {
+      return dispatch(
+        actionCreators.updateApplicationConfigFile({
+          params: { configFileId, configFileData },
+        })
+      )
+    },
     resetConfigFileStateSuccess: () =>
       dispatch(actionCreators.resetConfigFileStateSuccess()),
     resetConfigFileStateError: () =>
