@@ -46,7 +46,7 @@
     "@react-icons/all-files": "^4.1.0",
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
-    "framer-motion": "^4.1.17",
+    "framer-motion": "^6.2.8",
     "highlight.js": "^9.15.10",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^1.7.0",
