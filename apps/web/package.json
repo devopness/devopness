@@ -47,7 +47,7 @@
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
     "framer-motion": "^6.2.9",
-    "highlight.js": "^9.15.10",
+    "highlight.js": "^11.5.1",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^1.7.0",
     "moment": "^2.24.0",
