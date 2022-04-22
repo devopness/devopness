@@ -112,8 +112,9 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
     const previousSearch = props.location.state?.previous_search
     const redirectTo =
       props.location.state?.redirect_to ||
-      (previousPathname || '') + (previousSearch || '')
-
+      previousPathname ||
+      previousSearch ||
+      '/'
     if (redirectTo) {
       return (
         <Redirect noThrow to={redirectTo} location={{ search: '' }} replace />
@@ -161,7 +162,6 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
       previousLogoutType === LogoutType.UserInitiated
         ? { redirect_to: '/projects' }
         : {}
-
     return (
       <Redirect
         noThrow
