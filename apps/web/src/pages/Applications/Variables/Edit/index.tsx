@@ -29,17 +29,10 @@ interface VariableFormData {
   }
 }
 
-interface EditVariableProps {
-  applicationId: string
-}
-
-const EditVariable = ({ applicationId }: EditVariableProps) => {
+const EditVariable = () => {
   const { navigate, location } = useLocation()
-  const {
-    openedVariable,
-    updateApplicationVariable,
-    resetVariableStateError,
-  } = useVariables()
+  const { openedVariable, updateApplicationVariable, resetVariableStateError } =
+    useVariables()
 
   const {
     formState,
@@ -84,9 +77,8 @@ const EditVariable = ({ applicationId }: EditVariableProps) => {
     if (openedVariable.data && openedVariable.data.id) {
       const variableUpdateData: SdkModels.VariableUpdate = {
         id: openedVariable.data.id,
-        target: SdkModels.VariableTarget.AppConfigFile,
-        type: SdkModels.VariableType.Variable,
-        application_id: Number(applicationId),
+        target: SdkModels.VariableTarget.ResourceConfigFile,
+        type: SdkModels.VariableType.File,
         hidden: newData.hidden.value,
         key: newData.key,
         value: newData.value,

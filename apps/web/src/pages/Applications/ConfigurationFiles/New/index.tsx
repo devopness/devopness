@@ -47,7 +47,7 @@ const ConfigFileForm = ({
 
   const onSubmit = (newData: Record<string, any>) => {
     addConfigFileToApplication(Number(applicationId), {
-      target: SdkModels.VariableTarget.AppConfigFile,
+      target: SdkModels.VariableTarget.ResourceConfigFile,
       type: SdkModels.VariableType.File,
       key: newData.key,
       value: newData.value,

@@ -27,18 +27,13 @@ interface ConfigFileFormData {
   }
 }
 
-interface EditConfigFileProps {
-  applicationId: string
-}
-
-const EditConfigFile = ({ applicationId }: EditConfigFileProps) => {
+const EditConfigFile = () => {
   const { navigate, location } = useLocation()
   const {
     openedConfigFile,
     resetConfigFileStateError,
     updateApplicationConfigFile,
   } = useConfigFiles()
-
   const { formState, handleSubmit, register, setError, setValue, getValues } =
     useForm()
 
@@ -49,11 +44,9 @@ const EditConfigFile = ({ applicationId }: EditConfigFileProps) => {
     fieldList,
     resetConfigFileStateError
   )
-
   const handleFormValues = (configFileData: SdkModels.Variable) => {
     setValue('key', configFileData.key)
     setValue('value', configFileData.value)
-
     if (configFileData.hidden) {
       setValue('hidden', { label: 'Hidden', value: true })
     } else {
@@ -75,9 +68,8 @@ const EditConfigFile = ({ applicationId }: EditConfigFileProps) => {
     if (openedConfigFile.data && openedConfigFile.data.id) {
       const configFileUpdateData: SdkModels.VariableUpdate = {
         id: openedConfigFile.data.id,
-        target: SdkModels.VariableTarget.AppConfigFile,
+        target: SdkModels.VariableTarget.ResourceConfigFile,
         type: SdkModels.VariableType.File,
-        application_id: Number(applicationId),
         hidden: false,
         key: newData.key,
         value: newData.value,

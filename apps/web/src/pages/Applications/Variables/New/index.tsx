@@ -32,28 +32,19 @@ const VariableForm = ({
   applicationId,
 }: VariableFormProps) => {
   const { navigate } = useLocation()
-  const {
-    variables,
-    addVariableToApplication,
-    resetVariableStateError,
-  } = useVariables()
+  const { variables, addVariableToApplication, resetVariableStateError } =
+    useVariables()
 
-  const {
-    handleSubmit,
-    register,
-    formState,
-    control,
-    setError,
-    getValues,
-  } = useForm()
+  const { handleSubmit, register, formState, control, setError, getValues } =
+    useForm()
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(variables.error, setError, fieldList, resetVariableStateError)
 
   const onSubmit = (newData: Record<string, any>) => {
     addVariableToApplication(Number(applicationId), {
-      target: SdkModels.VariableTarget.AppConfigFile,
-      type: SdkModels.VariableType.Variable,
+      target: SdkModels.VariableTarget.ResourceConfigFile,
+      type: SdkModels.VariableType.File,
       key: newData.key,
       value: newData.value,
       hidden: newData.hidden.value,
