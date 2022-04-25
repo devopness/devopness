@@ -46,14 +46,15 @@ const loginHandler = (response: any) => {
 
 export interface LogoutHandlerProps {
   logoutType?: LogoutType
+  redirect?: boolean
 }
 
-const logoutHandler = ({ logoutType }: LogoutHandlerProps = {}) => {
+const logoutHandler = ({ logoutType, redirect = true }: LogoutHandlerProps) => {
   deleteCookies()
 
   const result = setIsLogged({ isLogged: false, logoutType })
   // TODO: ideally this should be in a callback for logout action, when called from the logout click in Avatar component
-  navigate('/signin', { replace: true })
+  redirect && navigate('/signin', { replace: true })
 
   return result
 }
@@ -117,16 +118,24 @@ export const resetUserPassword = (action$: ActionsObservable<Actions>) =>
 export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(ACTIVATE_USER_ACCOUNT),
-    mergeMap<CreateActionProps, any>((action) => {
-      return users.activeUserAccount(
-        action.payload.userAccountActivate,
-        () => {
-          if (action.payload.callbackSuccess) action.payload.callbackSuccess()
-          return activateUserAccountDone()
-        },
-        activateUserAccountError
-      )
-    })
+    mergeMap<CreateActionProps, any>((action) =>
+      users
+        .activeUserAccount(
+          action.payload.userAccountActivate,
+          () => {
+            if (action.payload.callbackSuccess) {
+              action.payload.callbackSuccess()
+            }
+          },
+          activateUserAccountError
+        )
+        .pipe(() => {
+          return users.logout(() => {
+            logoutHandler({ redirect: false })
+            return activateUserAccountDone()
+          }, activateUserAccountDone)
+        })
+    )
   )
 
 export default combineEpics(

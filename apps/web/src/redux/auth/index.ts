@@ -50,7 +50,8 @@ export const useAuth = () => {
     },
     activateUserAccount: (data: {
       userAccountActivate: SdkModels.UserAccountActivate
-      callbackSuccess: () => any
+      isLogged: boolean
+      callbackSuccess?: () => any
     }) => {
       return dispatch(actionCreators.activateUserAccount(data))
     },

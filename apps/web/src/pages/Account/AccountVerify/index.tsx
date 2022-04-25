@@ -22,6 +22,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getCookie } from 'src/helpers/cookie'
 
 import {
   MainContainer,
@@ -55,40 +56,30 @@ const AccessCredentials = () => {
   const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
     defaultInitialAlertState
   )
-  const [
-    credentialsLogin,
-    setCredentialsLogin,
-  ] = useState<SdkModels.LoginCredentials>({
-    email: '',
-    password: '',
-  })
+  const [credentialsLogin, setCredentialsLogin] =
+    useState<SdkModels.LoginCredentials>({
+      email: '',
+      password: '',
+    })
 
   const {
     // LOGIN
     login,
     setRequestErrors,
     errorResponse,
-    loading,
-    isLogged,
-    // ACTIVATE ACCOUNT
     activeUserAccount,
     activateUserAccount,
     resetActivateUserAccountData,
   } = useAuth()
 
+  const isLogged = !!getCookie('access_token')
   const { notifySuccess } = useNotifications()
 
   const location = useLocation()
   const searchParams = queryString.parse(location.search)
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState,
-    getValues,
-    setError,
-  } = useForm<FormProps>()
+  const { register, handleSubmit, setValue, formState, getValues, setError } =
+    useForm<FormProps>()
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(activeUserAccount.error, setError, fieldList)
@@ -107,18 +98,13 @@ const AccessCredentials = () => {
       email: email as string,
       token: token as string,
     }
-    const callbackSuccess = () => navigate('/projects')
 
-    activateUserAccount({ userAccountActivate, callbackSuccess })
+    activateUserAccount({ userAccountActivate, isLogged })
     setCredentialsLogin({
       email: userAccountActivate.email,
       password: userAccountActivate.password,
     })
     handleDisableForm(true)
-  }
-
-  const handleDynamicLogin = (credentials: SdkModels.LoginCredentials) => {
-    login(credentials)
   }
 
   const handleFormDefaultValues = () => {
@@ -157,7 +143,7 @@ const AccessCredentials = () => {
     function checkActivationStatus() {
       if (activeUserAccount.success) {
         notifySuccess(activeUserAccount.success)
-        handleDynamicLogin(credentialsLogin)
+        login(credentialsLogin)
       }
     },
     [activeUserAccount.success]
@@ -178,15 +164,14 @@ const AccessCredentials = () => {
   }, [errorResponse])
 
   useEffect(() => {
-    if (isLogged && !loading) {
-      notifySuccess(activeUserAccount.success)
+    if (isLogged && activeUserAccount.success) {
       handleDisableForm(false)
+      navigate('/projects')
     }
-  }, [isLogged, loading])
+  }, [isLogged, activeUserAccount.success])
 
   useEffect(() => {
     handleFormDefaultValues()
-
     return () => {
       resetActivateUserAccountData()
       setDisplayAlert({

@@ -37,7 +37,7 @@ const getDeploymentBreadcrumb = (
   profile: User,
   application: Application
 ) => {
-  const isProjectOwner = project?.created_by_user?.id === profile.id
+  const isProjectOwner = project?.created_by_user?.id === profile?.id
 
   const navigationModuleOptions = (
     projectId: number,
