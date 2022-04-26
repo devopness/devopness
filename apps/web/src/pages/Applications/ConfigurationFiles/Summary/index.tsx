@@ -2,6 +2,7 @@ import React, { useEffect, useState, Fragment } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Cell, Column } from 'react-table'
 import moment from 'moment'
+import { applications } from '../../../../services/devopness'
 
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Table from 'src/components/Table'
@@ -78,11 +79,13 @@ const ConfigurationFiles = ({
 
   const mountConfigFilesData = (configFiles: SdkModels.Variable[]) => {
     if (projectId && applicationId) {
-      const ConfigFilesData: ConfigFilesData[] = configFiles.map((file) => ({
-        ...file,
-        projectId: Number(projectId),
-        applicationId: Number(applicationId),
-      }))
+      const ConfigFilesData: ConfigFilesData[] = configFiles
+        .filter((file) => file.type === SdkModels.VariableType.File)
+        .map((file) => ({
+          ...file,
+          projectId: Number(projectId),
+          applicationId: Number(applicationId),
+        }))
 
       setTableData(ConfigFilesData)
     }
