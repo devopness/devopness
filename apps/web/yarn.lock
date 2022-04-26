@@ -12881,10 +12881,10 @@ react-colorful@^5.1.2:
   resolved "https://registry.yarnpkg.com/react-colorful/-/react-colorful-5.5.1.tgz#29d9c4e496f2ca784dd2bb5053a3a4340cfaf784"
   integrity sha512-M1TJH2X3RXEt12sWkpa6hLc/bbYS0H6F4rIqjQZ+RxNBstpY67d9TrFXtqdZwhpmBXcCwEi7stKqFue3ZRkiOg==
 
-react-css-loaders@^0.0.5:
-  version "0.0.5"
-  resolved "https://registry.yarnpkg.com/react-css-loaders/-/react-css-loaders-0.0.5.tgz#be0395b10fb5ce12748973b44cd90d6a3c4404e3"
-  integrity sha1-vgOVsQ+1zhJ0iXO0TNkNajxEBOM=
+react-css-loaders@^0.0.6:
+  version "0.0.6"
+  resolved "https://registry.yarnpkg.com/react-css-loaders/-/react-css-loaders-0.0.6.tgz#d9fbadb2b4176b0866e0542756f8ed98eef4f719"
+  integrity sha512-okYgKfOIFIo1XSAF6tKVeAM9Ah0MQ8fe5q3ZcJW+ziIymQUjNkTnHCaUmgkMAkDquZORPd/2cdGsd5YDMjrVfQ==
   dependencies:
     prop-types "^15.5.8"
     react "^15.5.4"
