@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 
 import { useConfigFiles } from 'src/redux/configuration-files'
 
@@ -11,7 +11,6 @@ import {
   TextArea,
   Label,
   Input,
-  Select,
   Button,
 } from 'src/components/Forms'
 
@@ -79,7 +78,6 @@ const ConfigFileForm = ({
             and a new deployment is required for your changes to take effect.
             You can paste the contents of a configuration file (e.g.: ".cnf", ".env", ".toml", ".yaml")
             or any other file that you want to be deployed to your application directory.
-            A new deployment is required for your changes to take effect.
           `}
         />
 

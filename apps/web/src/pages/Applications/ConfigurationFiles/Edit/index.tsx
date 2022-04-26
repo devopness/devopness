@@ -105,7 +105,6 @@ const EditConfigFile = () => {
             and a new deployment is required for your changes to take effect.
             You can paste the contents of a configuration file (e.g.: ".cnf", ".env", ".toml", ".yaml")
             or any other file that you want to be deployed to your application directory.
-            A new deployment is required for your changes to take effect.
           `}
         />
 
