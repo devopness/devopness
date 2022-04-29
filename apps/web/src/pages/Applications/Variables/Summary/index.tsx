@@ -78,13 +78,11 @@ const Variables = ({
 
   const mountVariableData = (variables: SdkModels.Variable[]) => {
     if (projectId && applicationId) {
-      const variablesData: VariablesData[] = variables
-        .filter((file) => file.type !== SdkModels.VariableType.File)
-        .map((variable) => ({
-          ...variable,
-          projectId: Number(projectId),
-          applicationId: Number(applicationId),
-        }))
+      const variablesData: VariablesData[] = variables.map((variable) => ({
+        ...variable,
+        projectId: Number(projectId),
+        applicationId: Number(applicationId),
+      }))
 
       setTableData(variablesData)
     }

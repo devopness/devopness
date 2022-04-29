@@ -79,13 +79,11 @@ const ConfigurationFiles = ({
 
   const mountConfigFilesData = (configFiles: SdkModels.Variable[]) => {
     if (projectId && applicationId) {
-      const ConfigFilesData: ConfigFilesData[] = configFiles
-        .filter((file) => file.type === SdkModels.VariableType.File)
-        .map((file) => ({
-          ...file,
-          projectId: Number(projectId),
-          applicationId: Number(applicationId),
-        }))
+      const ConfigFilesData: ConfigFilesData[] = configFiles.map((file) => ({
+        ...file,
+        projectId: Number(projectId),
+        applicationId: Number(applicationId),
+      }))
 
       setTableData(ConfigFilesData)
     }
