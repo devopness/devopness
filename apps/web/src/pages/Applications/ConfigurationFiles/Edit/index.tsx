@@ -59,8 +59,8 @@ const EditConfigFile = () => {
     if (previous_pathname) {
       navigate(previous_pathname + previous_search)
     } else {
-      const backVariableList = '../../'
-      navigate(backVariableList)
+      const backConfigFilesList = '../../'
+      navigate(backConfigFilesList)
     }
   }
 

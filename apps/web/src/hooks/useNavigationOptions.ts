@@ -27,7 +27,6 @@ import { useServers } from '../redux/servers'
 import { useServices } from '../redux/services'
 import { useSourceProviders } from '../redux/source-providers'
 import { useUI } from '../app/redux/ui'
-import { useVariables } from '../redux/variables'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import useIsProjectOwner from './useIsProjectOwner'
 import useLocation from './useLocation'
@@ -320,7 +319,6 @@ const useNavigationOptions = (): Route[] => {
   const { openedCronJob } = useCronJobs()
   const { openedDaemon } = useDaemons()
   const { openedNetworkRule } = useNetwork()
-  const { openedVariable } = useVariables()
   const { openedConfigFile } = useConfigFiles()
   const { openedDeployment } = useDeployments()
   const { location } = useLocation()
@@ -1275,14 +1273,6 @@ const useNavigationOptions = (): Route[] => {
             activeColor: getColor('navigationActivePage'),
           },
           {
-            label: 'Variables',
-            onClick: navigateTo(
-              `${navigateBasePath}/${application.id}/variables/`
-            ),
-            active: window.location.pathname.includes('variables'),
-            activeColor: getColor('navigationActivePage'),
-          },
-          {
             label: 'Configuration files',
             onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
             active: window.location.pathname.includes('files'),
@@ -1290,61 +1280,6 @@ const useNavigationOptions = (): Route[] => {
           },
         ]
 
-        if (openedVariable.data !== null) {
-          const variable: SdkModels.Variable = openedVariable.data
-
-          optionsApplications = [
-            ...optionsApplications,
-            {
-              regex:
-                '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
-              meta: {
-                breadcrumbsStyle,
-                breadcrumbs: breadcrumbApplications,
-                subcrumbs: [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${navigateBasePath}/`),
-                        active:
-                          window.location.pathname.includes(navigateBasePath),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${navigateBasePath}/add/`),
-                      },
-                    ],
-                    onClick: navigateTo(
-                      `${navigateBasePath}/${application.id}/`
-                    ),
-                  },
-                  {
-                    label: `${variable.key}`,
-                    list: applicationActionOptions,
-                  },
-                  { label: 'Edit', list: [] },
-                ],
-                submenuButtons: [
-                  {
-                    color: getColor('gray30'),
-                    icon: 'delete',
-                    label: 'REMOVE',
-                    buttonType: ButtonType.OutlinedAuxiliary,
-                    typeAction: SubMenuButtonType.Dialog,
-                    onClick: handleOpenDeleteDialog(),
-                  },
-                ],
-                deleteDialog: {
-                  module: 'variables',
-                  label: 'You are about to delete this Variable',
-                },
-              },
-            },
-          ]
-        }
         if (openedConfigFile.data !== null) {
           const configFile: SdkModels.Variable = openedConfigFile.data
 
@@ -1499,12 +1434,6 @@ const useNavigationOptions = (): Route[] => {
                       ),
                     },
                     {
-                      label: 'Variables',
-                      onClick: navigateTo(
-                        `${navigateBasePath}/${application.id}/variables/`
-                      ),
-                    },
-                    {
                       label: 'Configuration files',
                       onClick: navigateTo(
                         `${navigateBasePath}/${application.id}/files/`
@@ -1652,81 +1581,6 @@ const useNavigationOptions = (): Route[] => {
                   list: applicationActionOptions,
                   onClick: navigateTo(
                     `${navigateBasePath}/${application.id}/pipeline/`
-                  ),
-                },
-                { label: 'Add', list: [] },
-              ],
-              submenuButtons: [],
-            },
-          },
-          {
-            regex:
-              '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbApplications,
-              subcrumbs: [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
-                },
-                { label: 'Variables', list: applicationActionOptions },
-              ],
-              submenuButtons: [
-                {
-                  typeAction: SubMenuButtonType.Link,
-                  label: 'DEPLOY',
-                  buttonType: ButtonType.OutlinedSecondary,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/deploy/`
-                  ),
-                },
-                {
-                  label: 'ADD VARIABLES',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/variables/add/`
-                  ),
-                },
-              ],
-            },
-          },
-          {
-            regex:
-              '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/add[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbApplications,
-              subcrumbs: [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
-                },
-                {
-                  label: 'Variables',
-                  list: applicationActionOptions,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/variables/`
                   ),
                 },
                 { label: 'Add', list: [] },
@@ -1949,7 +1803,6 @@ const useNavigationOptions = (): Route[] => {
     openedProject.data,
     openedEnvironment.data,
     openedApplication.data,
-    openedVariable.data,
     openedDeployment.data,
   ])
 
@@ -2941,7 +2794,6 @@ const useNavigationOptions = (): Route[] => {
     openedCronJob.data,
     openedDaemon.data,
     openedNetworkRule.data,
-    openedVariable.data,
     openedDeployment.data,
     openedCredential.data,
   ])

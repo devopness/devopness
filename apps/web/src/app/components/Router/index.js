@@ -29,9 +29,7 @@ import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsW
 import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
-import ApplicationVariablesWrapper from 'src/router/wrappers/ApplicationVariablesWrapper'
 import OpenedConfigFileWrapper from 'src/router/wrappers/OpenedConfigFileWrapper'
-import OpenedVariableWrapper from 'src/router/wrappers/OpenedVariableWrapper'
 import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
 import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
 
@@ -52,7 +50,6 @@ import Applications from 'src/pages/Applications'
 import ConfigurationFiles from 'src/pages/Applications/ConfigurationFiles'
 import Deployments from 'src/pages/Applications/Deployments'
 import Deploy from 'src/pages/Applications/Deploy'
-import Variables from 'src/pages/Applications/Variables'
 import SSL from 'src/pages/Applications/SSL'
 import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
@@ -652,41 +649,6 @@ const Router = () => {
                           }
                         />
                       </ApplicationPipelinesWrapper>
-
-                      <PublicWrapper path="variables">
-                        <NotFound default subject="variables" />
-                        <RouteWrapper
-                          path="add"
-                          Component={Variables.New}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                        <OpenedVariableWrapper path=":variableId">
-                          <RouteWrapper
-                            path="edit"
-                            Component={Variables.Edit}
-                            fallback={
-                              <Container>
-                                <LoadingForm />
-                              </Container>
-                            }
-                          />
-                        </OpenedVariableWrapper>
-                        <ApplicationVariablesWrapper path="/">
-                          <RouteWrapper
-                            path="/"
-                            Component={Variables.Summary}
-                            fallback={
-                              <LoadingTable
-                                cells={loadingTableCells.application_variables}
-                              />
-                            }
-                          />
-                        </ApplicationVariablesWrapper>
-                      </PublicWrapper>
                       <PublicWrapper path="files">
                         <NotFound default subject="configuration-files" />
                         <RouteWrapper

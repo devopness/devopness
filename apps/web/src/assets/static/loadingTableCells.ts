@@ -42,16 +42,6 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
-  application_variables: [
-    { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'VALUE', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
-    {
-      name: '',
-      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
-      alignEnd: true,
-    },
-  ],
   application_config_files: [
     { name: 'FILE', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },

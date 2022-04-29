@@ -13,7 +13,6 @@ import { useSSL } from '../../app/redux/ssl'
 import { useServices } from '../../redux/services'
 import { useSourceProviders } from '../../redux/source-providers'
 import { useUI } from '../../app/redux/ui'
-import { useVariables } from '../../redux/variables'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import { useConfigFiles } from 'src/redux/configuration-files'
 
@@ -69,7 +68,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { openedService, services, deleteServiceById, resetServicesData } =
     useServices()
   const { deleteSSL, ssl, resetSSLData } = useSSL()
-  const { variables, openedVariable, deleteVariable } = useVariables()
   const { configFiles, openedConfigFile, deleteConfigFile } = useConfigFiles()
 
   const handleDelete = () => {
@@ -106,9 +104,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'configuration-files':
         deleteConfigFile(moduleData.id)
-        break
-      case 'variables':
-        deleteVariable(moduleData.id)
         break
     }
 
@@ -161,14 +156,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           })
         }
         break
-      case 'variables':
-        if (openedVariable.data) {
-          setModuleData({
-            name: openedVariable.data.key,
-            ...openedVariable.data,
-          })
-        }
-        break
     }
   }, [
     openedEnvironment.data,
@@ -179,7 +166,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedProvider.data,
     openedApplication.data,
     openedService.data,
-    openedVariable.data,
     openedConfigFile.data,
   ])
 
@@ -254,13 +240,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           )
         }
         break
-      case 'variables':
-        if (variables.success && openedEnvironment.data) {
-          navigate(
-            `/projects/${openedProject.data.id}/environments/${openedEnvironment.data.id}/applications/${openedApplication.data.id}/variables/`
-          )
-        }
-        break
     }
   }, [
     environments.success,
@@ -273,7 +252,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     services.success,
     ssl.success,
     configFiles.success,
-    variables.success,
     credentials.error,
     credentials.success,
   ])

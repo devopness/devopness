@@ -4,7 +4,6 @@ import { InitialStateServers } from './servers/reducer'
 import { InitialStateServices } from './services/reducer'
 import { InitialStateNetwork } from './network/reducer'
 import { InitialStateProviders } from './source-providers/reducer'
-import { InitialStateVariables } from './variables/reducer'
 import { InitialStateLog } from './log/reducer'
 import { InitialStateCloudProvider } from './cloud-providers/reducer'
 import { InitialStateInvitation } from './invitations/reducer'
@@ -49,7 +48,6 @@ export interface InitialStateRoot {
   ui: any
   breadcrumb: any
   configFiles: InitialStateConfigFiles
-  variables: InitialStateVariables
   ssl: any
   pipelines: any
   services: InitialStateServices

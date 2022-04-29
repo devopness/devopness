@@ -135,12 +135,6 @@ const getDeploymentBreadcrumb = (
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'Variables',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/variables/`),
-      active: window.location.pathname.includes('variables'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
       label: 'Configuration files',
       onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
       active: window.location.pathname.includes('files'),
