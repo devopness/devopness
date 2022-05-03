@@ -8,78 +8,16 @@ import useProjects from 'src/services/hooks/projects'
 import { DropdownOption } from 'src/components/Dropdown'
 import { Params } from 'src/redux/routes/reducer'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
-import { breadcrumbFetchOptions, Route, getProfileBreadcrumb, navigateTo, getCrumbConfigurationOption } from './'
+import {
+  breadcrumbFetchOptions,
+  Route,
+  getProfileBreadcrumb,
+  navigateTo,
+  getCrumbConfigurationOption,
+  navigationModuleOptions,
+} from './'
 import useAction from 'src/services/hooks/action'
 
-const navigationModuleOptions = (
-  projectId: number,
-  environmentId?: number
-): DropdownOption[] => {
-  const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
-    const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
-    return { label, icon, badge }
-  }
-  let moduleOptions: DropdownOption[] = []
-
-  if (environmentId) {
-    const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
-
-    moduleOptions = [
-      ...moduleOptions,
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Application),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/applications/`),
-        active: window.location.pathname.includes('applications/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
-        active: window.location.pathname.includes('servers/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
-        active: window.location.pathname.includes('network/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
-        active: window.location.pathname.includes('cronjobs/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
-        active: window.location.pathname.includes('ssh-keys/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
-        active: window.location.pathname.includes('daemons/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Service),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/services/`),
-        active: window.location.pathname.includes('services/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-    ]
-  }
-
-  return moduleOptions
-}
 const handleGetActionLabel = (action: SdkModels.Action) => {
   const { InProgress, Pending } = SdkModels.ActionStatus
   const { Deployment, SslCertificate } = SdkModels.ResourceType

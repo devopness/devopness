@@ -3,7 +3,7 @@ import { Cell, Column } from 'react-table'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
-import { useApplications } from 'src/app/redux/applications'
+import useApplications from 'src/services/hooks/applications'
 
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
@@ -48,18 +48,15 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
 const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
   const { navigate } = useLocation()
-  const { applications } = useApplications()
+  const { applications, isLoading } = useApplications(projectId)
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 
   const handleTableData = (applications: SdkModels.Application[]) => {
-    const tableData: ApplicationTableData[] = applications.map(
+    const tableData: ApplicationTableData[] = applications?.map(
       (application) => {
-        const {
-          ssl_certificates,
-          programming_language,
-          framework,
-        } = application
+        const { ssl_certificates, programming_language, framework } =
+          application
 
         const hasSslCertificates = Array.isArray(ssl_certificates)
           ? ssl_certificates.length > 0
@@ -77,10 +74,10 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   }
 
   useEffect(() => {
-    if (Array.isArray(applications.data)) {
-      handleTableData(applications.data)
+    if (Array.isArray(applications)) {
+      handleTableData(applications)
     }
-  }, [applications.data])
+  }, [applications])
 
   const columns: Column<ApplicationTableData>[] = [
     {
@@ -242,7 +239,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
 
   return (
     <TableWrapper
-      isLoading={applications.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.applications}
       isEmpty={!tableData?.length}
       emptyData={{

@@ -35,7 +35,7 @@ const getDeploymentBreadcrumb = (
   project: Project,
   environment: Environment,
   profile: User,
-  application: Application
+  application?: Application
 ) => {
   const isProjectOwner = project?.created_by_user?.id === profile?.id
 
@@ -219,7 +219,7 @@ export const useDeploymentBreadcrumb = ({
   projectId,
 }: Params) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
-  const { application } = useApplication(applicationId, breadcrumbFetchOptions)
+  const { application } = useApplication(applicationId)
   const { data: environment } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

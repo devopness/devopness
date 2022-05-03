@@ -29,7 +29,7 @@ const useNavigate = (): Route => {
     )
     if (currentNavigation) {
       setNavigation(currentNavigation)
-    } else if (currentBreadcrumb.meta) {
+    } else if (currentBreadcrumb?.meta?.breadcrumbs) {
       const breadcrumbIsCurrentRoute = pathName.match(currentBreadcrumb.regex)
       breadcrumbIsCurrentRoute && setNavigation(currentBreadcrumb)
     }
@@ -37,6 +37,10 @@ const useNavigate = (): Route => {
   useEffect(() => {
     handleNavigation()
   }, [location, navigationOptions])
+
+  useEffect(() => {
+    currentBreadcrumb?.meta?.breadcrumbs && setNavigation(currentBreadcrumb)
+  }, [currentBreadcrumb])
 
   useEffect(() => {
     setBreadcrumbValidating(false)

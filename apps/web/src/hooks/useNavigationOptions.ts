@@ -1391,101 +1391,6 @@ const useNavigationOptions = (): Route[] => {
           ...optionsApplications,
           {
             regex:
-              '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbApplications,
-              subcrumbs: [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-              ],
-              submenuButtons: [
-                {
-                  color: getColor('gray30'),
-                  icon: 'edit',
-                  label: 'EDIT',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/edit/`
-                  ),
-                },
-                {
-                  color: getColor('gray30'),
-                  label: 'SETTINGS',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Dropdown,
-                  list: [
-                    {
-                      label: 'Pipeline',
-                      onClick: navigateTo(
-                        `${navigateBasePath}/${application.id}/pipeline/`
-                      ),
-                    },
-                    {
-                      label: 'Configuration files',
-                      onClick: navigateTo(
-                        `${navigateBasePath}/${application.id}/files/`
-                      ),
-                    },
-                    { label: 'Remove', onClick: handleOpenDeleteDialog() },
-                  ],
-                },
-                {
-                  title:
-                    getApplicationSslState(openedApplication.data) ===
-                    'inaccessible'
-                      ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
-                      : undefined,
-                  icon: isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',
-                  color: isSslInactiveOrInaccessible
-                    ? getColor('gray30')
-                    : getColor('success50'),
-                  label: 'SSL',
-                  disabled:
-                    getApplicationSslState(openedApplication.data) ===
-                    'inaccessible',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  notAppear: openedApplication.data?.type !== 'web',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/ssl/`
-                  ),
-                },
-                {
-                  label: 'DEPLOYMENTS',
-                  buttonType: ButtonType.OutlinedSecondary,
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/deployments/`
-                  ),
-                },
-                {
-                  typeAction: SubMenuButtonType.Link,
-                  label: 'DEPLOY',
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${application.id}/deploy/`
-                  ),
-                },
-              ],
-              deleteDialog: {
-                module: 'applications',
-              },
-            },
-          },
-          {
-            regex:
               '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
             meta: {
               breadcrumbsStyle,
@@ -1748,37 +1653,6 @@ const useNavigationOptions = (): Route[] => {
 
       optionsApplications = [
         ...optionsApplications,
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbApplications,
-            subcrumbs: [
-              {
-                label: 'All applications',
-                list: [
-                  {
-                    label: 'All applications',
-                    onClick: navigateTo(`${navigateBasePath}`),
-                    active: true,
-                    activeColor: getColor('navigationActivePage'),
-                  },
-                  {
-                    label: 'Add application',
-                    onClick: navigateTo(`${navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ],
-            submenuButtons: [
-              {
-                label: 'ADD APPLICATION',
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
-          },
-        },
         {
           regex: '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
           meta: {

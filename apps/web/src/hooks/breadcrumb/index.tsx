@@ -5,8 +5,12 @@ import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import { getColor } from 'src/helpers/theme'
+import { DropdownOption } from 'src/components/Dropdown'
 
-export const breadcrumbFetchOptions = { revalidateIfStale: false, revalidateOnFocus: false }
+export const breadcrumbFetchOptions = {
+  revalidateIfStale: false,
+  revalidateOnFocus: false,
+}
 
 export interface Route {
   /**
@@ -17,6 +21,10 @@ export interface Route {
    * Navigate settings
    */
   meta: {
+    /**
+     * Flag to indicate if the route is a fallback breadcrumb
+     */
+    placeholder?: boolean
     /**
      * Breadcrumbs settings
      */
@@ -74,7 +82,9 @@ interface CrumbConfigurationOptionProps {
   icon?: CrumbAvatar
   badge?: CrumbAvatar
 }
-export const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
+export const getCrumbConfigurationOption = (
+  resourceType?: SdkModels.ResourceType
+) => {
   const crumbDefault: CrumbConfigurationOptionProps = {
     label: 'Not Found',
     breadcrumbsStyle: {
@@ -186,4 +196,74 @@ export const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceTyp
       (crumb) => crumb.resourceType === resourceType
     ) || crumbDefault
   )
+}
+
+export const navigationModuleOptions = (
+  projectId: number,
+  environmentId?: number
+): DropdownOption[] => {
+  const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
+    const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
+    return { label, icon, badge }
+  }
+  let moduleOptions: DropdownOption[] = []
+
+  if (environmentId) {
+    const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
+
+    moduleOptions = [
+      ...moduleOptions,
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Application),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/applications/`),
+        active: window.location.pathname.includes('applications/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
+        active: window.location.pathname.includes('servers/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
+        active: window.location.pathname.includes('network/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
+        active: window.location.pathname.includes('cronjobs/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
+        active: window.location.pathname.includes('ssh-keys/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
+        active: window.location.pathname.includes('daemons/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Service),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/services/`),
+        active: window.location.pathname.includes('services/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+    ]
+  }
+
+  return moduleOptions
 }
