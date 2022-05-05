@@ -21,7 +21,10 @@
     "fix": "eslint --fix src",
     "storybook": "start-storybook -p 6006 -c .storybook",
     "storybook-static-build": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",
-    "storybook-static-serve": "serve -l 4000 ./storybook-static"
+    "storybook-static-serve": "serve -l 4000 ./storybook-static",
+    "docker:build-as-html":"docker build -f Dockerfile-prod . -t devopness-web",
+    "docker:build-as-node":"docker build -f Dockerfile-dev . -t devopness-web",
+    "docker:run": "docker run -p 80:80 devopness-web"
   },
   "husky": {
     "hooks": {
