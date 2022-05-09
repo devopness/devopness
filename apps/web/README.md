@@ -27,6 +27,22 @@ API_BASE_URL ='https://staging-api.devopness.com'
 
 > Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file.
 
+### Docker Setup
+
+- For build an image with static files (Production Environment)
+```shell
+yarn docker:build-as-html
+```
+- For build an image with Node.js (Production Environment)
+```shell
+yarn docker:build-as-node
+```
+- For initialize a local Docker container from devopness-web image
+```shell
+yarn docker:run
+```
+> Note: The commands docker:build-as-html or docker:build-as-node will create a local image called devopness-web
+
 ## Code style:
 
 In order to ensure the same code style for every contributor, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/),
@@ -72,7 +88,7 @@ The structure below showcases how our folders are distributed in the Devopness W
   .
   .
   .
-  - redux 
+  - redux
     - <new-module>
       - constants
       - epics
