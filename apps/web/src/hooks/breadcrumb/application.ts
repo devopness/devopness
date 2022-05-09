@@ -57,12 +57,6 @@ const SUBMENU_BUTTONS = {
             navigateTo(`${navigateBasePath}/${application.id}/pipeline/`),
         },
         {
-          label: 'Variables',
-          onClick:
-            application &&
-            navigateTo(`${navigateBasePath}/${application.id}/variables/`),
-        },
-        {
           label: 'Configuration files',
           onClick:
             application &&

@@ -49,36 +49,6 @@ export default (
   action: CreateActionProps
 ) => {
   switch (action.type) {
-    case actions.FETCH_APPLICATION_CONFIG_FILES:
-      return {
-        ...state,
-        configFiles: {
-          ...state.configFiles,
-          loading: true,
-        },
-      }
-
-    case actions.FETCH_APPLICATION_CONFIG_FILES_DONE:
-      return {
-        ...state,
-        configFiles: {
-          ...state.configFiles,
-          pageCount: action.payload.pageCount,
-          data: action.payload.data,
-          loading: false,
-        },
-      }
-
-    case actions.FETCH_APPLICATION_CONFIG_FILES_ERROR:
-      return {
-        ...state,
-        configFiles: {
-          ...state.configFiles,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_CONFIG_FILE:
       return {
         ...state,

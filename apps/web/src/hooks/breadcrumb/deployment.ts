@@ -111,6 +111,12 @@ const getDeploymentBreadcrumb = (
 
   const applicationActionOptions = [
     {
+      label: 'Configuration files',
+      onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
+      active: window.location.pathname.includes('files'),
+      activeColor: getColor('navigationActivePage'),
+    },
+    {
       label: 'Deploy',
       onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`),
       active: window.location.pathname.includes('/deploy/'),
@@ -123,21 +129,15 @@ const getDeploymentBreadcrumb = (
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'SSL',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
-      active: window.location.pathname.includes('ssl'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
       label: 'Pipeline',
       onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`),
       active: window.location.pathname.includes('pipeline'),
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'Configuration files',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
-      active: window.location.pathname.includes('files'),
+      label: 'SSL',
+      onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
+      active: window.location.pathname.includes('ssl'),
       activeColor: getColor('navigationActivePage'),
     },
   ]

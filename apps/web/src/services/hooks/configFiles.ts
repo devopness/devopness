@@ -1,0 +1,53 @@
+import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { useCallback } from 'react'
+import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
+import devopnessApi from '../devopness/api'
+
+export type UseConfigFilesReturn = SWRResponse<
+  ApiResponse<SdkModels.Variable[]>
+> & {
+  loading: boolean
+  isError: boolean
+  remove(configFileId: number): Promise<ApiResponse<void>>
+}
+
+const fetcher = async (
+  key: string,
+  applicationId: string,
+  currentPage: number
+) => {
+  const response = await devopnessApi.applications.listApplicationVariables(
+    parseInt(applicationId),
+    currentPage
+  )
+  return response
+}
+
+function useConfigFiles(
+  applicationId: string | undefined,
+  pagination: number,
+  options: SWRConfiguration = {}
+): UseConfigFilesReturn {
+  const { data, error, isValidating, mutate } = useSWR(
+    applicationId ? [`/variables`, applicationId, pagination] : undefined,
+    fetcher,
+    options
+  )
+  const remove = useCallback(
+    (configFileId: number): Promise<ApiResponse<void>> => {
+      return devopnessApi.variables.deleteVariable(configFileId)
+    },
+    [mutate]
+  )
+
+  return {
+    data,
+    loading: !error && !data,
+    isValidating,
+    isError: error,
+    remove,
+    mutate,
+  }
+}
+
+export default useConfigFiles

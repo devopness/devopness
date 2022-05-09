@@ -6,8 +6,6 @@ import { variables } from '../../services/devopness'
 
 import {
   // Actions
-  fetchApplicationConfigFilesDone,
-  fetchApplicationConfigFilesError,
   deleteApplicationConfigFileDone,
   deleteApplicationConfigFileError,
   fetchConfigFileDone,
@@ -18,29 +16,11 @@ import {
   updateApplicationConfigFileError,
 
   // Types
-  FETCH_APPLICATION_CONFIG_FILES,
   FETCH_CONFIG_FILE,
   DELETE_APPLICATION_CONFIG_FILE,
   ADD_CONFIG_FILE_TO_APPLICATION,
   UPDATE_APPLICATION_CONFIG_FILE,
 } from './constants'
-
-export const fetchApplicationConfigFiles = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(FETCH_APPLICATION_CONFIG_FILES),
-    mergeMap<CreateActionProps, any>((action) => {
-      if (action.payload.params.applicationId) {
-        return variables.listApplicationVariables(
-          action.payload.params.applicationId,
-          action.payload.params.pagination,
-          fetchApplicationConfigFilesDone,
-          fetchApplicationConfigFilesError
-        )
-      }
-    })
-  )
 
 export const fetchConfigFile = (
   action$: ActionsObservable<CreateActionProps>
@@ -115,7 +95,6 @@ export const addConfigFile = (action$: ActionsObservable<CreateActionProps>) =>
   )
 
 export default combineEpics(
-  fetchApplicationConfigFiles,
   fetchConfigFile,
   deleteConfigFile,
   addConfigFile,

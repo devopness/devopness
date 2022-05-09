@@ -22,19 +22,6 @@ export const useConfigFiles = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    fetchApplicationConfigFiles: (
-      applicationId: number,
-      pagination?: PaginateProps
-    ) => {
-      return dispatch(
-        actionCreators.fetchApplicationConfigFiles({
-          params: {
-            applicationId,
-            pagination: { ...(pagination || {}) },
-          },
-        })
-      )
-    },
     fetchConfigFile: (configFileId: number) =>
       dispatch(
         actionCreators.fetchConfigFile({

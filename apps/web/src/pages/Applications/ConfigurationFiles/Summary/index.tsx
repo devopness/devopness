@@ -2,7 +2,7 @@ import React, { useEffect, useState, Fragment } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Cell, Column } from 'react-table'
 import moment from 'moment'
-import { applications } from '../../../../services/devopness'
+import usePaging from 'src/hooks/usePaging'
 
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Table from 'src/components/Table'
@@ -16,16 +16,19 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
-import { useConfigFiles } from 'src/redux/configuration-files'
-
-import usePagination from 'src/hooks/usePagination'
+import useConfigFilesSWRHook, {
+  UseConfigFilesReturn,
+} from 'src/services/hooks/configFiles'
 import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
-
+const DELETE_CONFIG_FILE_SUCCESS =
+  'File removed. A new deployment is required for your changes to take effect.'
 interface DeleteConfigFile {
   id: number
   name: string
@@ -52,10 +55,22 @@ const ConfigurationFiles = ({
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
   const [deleteItemData, setDeleteItemData] =
     useState<DeleteConfigFile | null>(null)
+  const [notification, setNotification] = useState<string | null>(null)
+  useNotificationWithEffect(
+    () => setNotification(null),
+    notification,
+    'success'
+  )
   const { navigate } = useLocation()
-  const { configFiles, deleteConfigFile } = useConfigFiles()
-
-  const paginationProps = usePagination(configFiles.pageCount)
+  const { pagination, currentPage, setPageCount } = usePaging()
+  const {
+    data: applicationConfigFiles,
+    loading,
+    mutate,
+    remove,
+  } = useBreadcrumbState<UseConfigFilesReturn>(
+    useConfigFilesSWRHook(applicationId, currentPage)
+  )
 
   const handleDeleteDialog = (configFilesData: Record<string, any>): void => {
     const deleteItem = {
@@ -69,11 +84,16 @@ const ConfigurationFiles = ({
     setDeleteItemData(deleteItem)
   }
 
-  const handleDeleteConfigFile = (): void => {
+  const handleDeleteConfigFile = async (): Promise<void> => {
     if (deleteItemData) {
-      deleteConfigFile(deleteItemData.id)
       setDeleteDialogIsOpen(false)
       setDeleteItemData(null)
+
+      mutate(async (data) => {
+        await remove(deleteItemData.id)
+        setNotification(DELETE_CONFIG_FILE_SUCCESS)
+        return data
+      })
     }
   }
 
@@ -90,10 +110,14 @@ const ConfigurationFiles = ({
   }
 
   useEffect(() => {
-    if (Array.isArray(configFiles.data)) {
-      mountConfigFilesData(configFiles.data)
+    applicationConfigFiles && mountConfigFilesData(applicationConfigFiles?.data)
+  }, [applicationConfigFiles?.data])
+
+  useEffect(() => {
+    if (applicationConfigFiles?.pageCount) {
+      setPageCount(applicationConfigFiles?.pageCount)
     }
-  }, [configFiles.data])
+  }, [applicationConfigFiles?.pageCount])
 
   const columns: Column<ConfigFilesData>[] = [
     {
@@ -176,15 +200,15 @@ const ConfigurationFiles = ({
         item={deleteItemData}
       />
       <TableWrapper
-        isLoading={configFiles.loading}
+        isLoading={!applicationConfigFiles?.data && loading}
         loadingTableCells={loadingTableCells.application_config_files}
-        isEmpty={!tableData?.length}
+        isEmpty={!applicationConfigFiles?.data?.length}
         emptyData={{
           image: EMPTY_APPLICATIONS,
         }}
         paginationData={{
-          pageCount: configFiles.pageCount || 0,
-          paginationProps,
+          pageCount: applicationConfigFiles?.pageCount || 0,
+          paginationProps: pagination,
         }}
       >
         <Table
