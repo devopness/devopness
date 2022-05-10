@@ -49,7 +49,10 @@ export interface LogoutHandlerProps {
   redirect?: boolean
 }
 
-const logoutHandler = ({ logoutType, redirect = true }: LogoutHandlerProps) => {
+export const logoutHandler = ({
+  logoutType,
+  redirect = true,
+}: LogoutHandlerProps) => {
   deleteCookies()
 
   const result = setIsLogged({ isLogged: false, logoutType })
@@ -118,24 +121,21 @@ export const resetUserPassword = (action$: ActionsObservable<Actions>) =>
 export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(ACTIVATE_USER_ACCOUNT),
-    mergeMap<CreateActionProps, any>((action) =>
-      users
-        .activeUserAccount(
-          action.payload.userAccountActivate,
-          () => {
-            if (action.payload.callbackSuccess) {
-              action.payload.callbackSuccess()
-            }
-          },
-          activateUserAccountError
-        )
-        .pipe(() => {
-          return users.logout(() => {
-            logoutHandler({ redirect: false })
-            return activateUserAccountDone()
-          }, activateUserAccountDone)
-        })
-    )
+    mergeMap<CreateActionProps, any>((action) => {
+      return users.activeUserAccount(
+        action.payload.userAccountActivate,
+        () => {
+          if (action.payload.callbackSuccess) action.payload.callbackSuccess()
+          return activateUserAccountDone(
+            users.logout(() => {
+              logoutHandler({ redirect: false })
+              return activateUserAccountDone()
+            }, activateUserAccountDone)
+          )
+        },
+        activateUserAccountError
+      )
+    })
   )
 
 export default combineEpics(
