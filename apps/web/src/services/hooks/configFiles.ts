@@ -24,12 +24,12 @@ const fetcher = async (
 }
 
 function useConfigFiles(
-  applicationId: string | undefined,
-  pagination: number,
+  id: string | undefined,
+  pagination: number | null,
   options: SWRConfiguration = {}
 ): UseConfigFilesReturn {
   const { data, error, isValidating, mutate } = useSWR(
-    applicationId ? [`/variables`, applicationId, pagination] : undefined,
+    id && pagination ? [`variables-${pagination}`, id, pagination] : undefined,
     fetcher,
     options
   )

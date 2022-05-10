@@ -6,28 +6,45 @@ const getUrlParam = (param: string, urlParams: HLocation) => {
   const search = new URLSearchParams(urlParams.search)
   return search.get(param)
 }
+const getPathNameWithoutTheLastSlash = () =>
+  location.pathname.replace(/\/$/, '')
 
 export const usePaging = () => {
-  const [currentPage, setCurrentPage] = useState(0)
+  const [currentPage, setCurrentPage] = useState<number | null>(null)
   const [pageCount, setPageCount] = useState(0)
   const { navigate, location: search } = useLocation()
 
-  const getPageParams = (page: number) => `?page=${page}`
+  const getPageParams = (page: number | null) => `?page=${page}`
 
   useEffect(() => {
     const urlPageParam = getUrlParam('page', search)
-    setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 0)
+    if (urlPageParam) {
+      if (parseInt(urlPageParam) <= 0 || !parseInt(urlPageParam)) {
+        navigate(getPathNameWithoutTheLastSlash() + getPageParams(1))
+      }
+    }
+    setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 1)
   }, [search])
+
   const onPrevious = () => {
-    setCurrentPage((page) => page - 1)
-    navigate(getPageParams(currentPage - 1))
-  }
-  const onNext = () => {
-    setCurrentPage((page) => page + 1)
-    navigate(getPageParams(currentPage + 1))
+    if (typeof currentPage === 'number') {
+      setCurrentPage((page) => (typeof page === 'number' ? page - 1 : null))
+      navigate(
+        getPathNameWithoutTheLastSlash() + getPageParams(currentPage - 1)
+      )
+    }
   }
 
-  const setPage = (page: number) => {
+  const onNext = () => {
+    if (typeof currentPage === 'number') {
+      setCurrentPage((page) => (typeof page === 'number' ? page + 1 : null))
+      navigate(
+        getPathNameWithoutTheLastSlash() + getPageParams(currentPage + 1)
+      )
+    }
+  }
+
+  const setPage = (page: null | number) => {
     navigate(getPageParams(page))
     setCurrentPage(page)
   }
@@ -36,11 +53,11 @@ export const usePaging = () => {
     currentPage,
     setPageCount: (pageCount: number) => setPageCount(pageCount),
     pagination: {
-      firstPaginateAction: () => setPage(0),
+      firstPaginateAction: () => setPage(1),
       previousPaginateAction: onPrevious,
       nextPaginateAction: onNext,
       lastPaginateAction: () => setPage(pageCount),
-      disablePreviousActions: currentPage === 0,
+      disablePreviousActions: currentPage === 1,
       disableAllActions: pageCount === 1,
       disableNextActions: currentPage === pageCount,
     },

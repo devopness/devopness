@@ -10,11 +10,13 @@ const fetcher = async (key: string, id: string, pagination: number) => {
 }
 function useDeployments(
   id: string | undefined,
-  pagination: number,
+  pagination: number | null,
   options: SWRConfiguration = {}
 ) {
   const { data, error, isValidating } = useSWR(
-    id ? [`deployments/${id}`, id, pagination] : undefined,
+    id && pagination
+      ? [`deployments/${id}-page=${pagination}`, id, pagination]
+      : undefined,
     fetcher,
     options
   )

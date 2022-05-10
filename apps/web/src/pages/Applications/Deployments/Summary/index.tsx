@@ -225,7 +225,7 @@ const Deployments = ({ applicationId }: any) => {
   return (
     <TableWrapper
       isLoading={!applicationDeployments?.data && loading}
-      loadingTableCells={loadingTableCells.applications}
+      loadingTableCells={loadingTableCells.application_deploymnets}
       isEmpty={!applicationDeployments?.data?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,
