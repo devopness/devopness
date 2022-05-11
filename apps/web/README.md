@@ -27,6 +27,24 @@ API_BASE_URL ='https://staging-api.devopness.com'
 
 > Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file.
 
+## Useful commands
+
+### yarn start
+
+Start the project as a `Node.js®` app in development mode.
+
+### yarn build
+
+Just build the application assets in production mode, without starting it.
+
+### yarn serve
+
+Start a local server loading the pre-built assets and serve the app as a static HTML site.
+
+After the app has been started, open a web browser and navigate to `http://localhost:9000`.
+
+> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json`.
+
 ### Docker Setup
 
 - For build an image with static files (Production Environment)
@@ -47,24 +65,6 @@ yarn docker:run
 
 In order to ensure the same code style for every contributor, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/),
 and you need to add these extensions to your VS Code.
-
-## Useful commands
-
-### yarn start
-
-Start the project as a `Node.js®` app in development mode.
-
-### yarn build
-
-Just build the application assets in production mode, without starting it.
-
-### yarn serve
-
-Start a local server loading the pre-built assets and serve the app as a static HTML site.
-
-After the app has been started, open a web browser and navigate to `http://localhost:9000`.
-
-> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json`.
 
 ## How to create a new module using redux on the Devopness Web App
 
