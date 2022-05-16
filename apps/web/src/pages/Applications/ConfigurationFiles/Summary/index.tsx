@@ -1,4 +1,4 @@
-import React, { useEffect, useState, Fragment } from 'react'
+import React, { useEffect, useState, Fragment, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Cell, Column } from 'react-table'
 import moment from 'moment'
@@ -119,7 +119,7 @@ const ConfigurationFiles = ({
     }
   }, [applicationConfigFiles?.pageCount])
 
-  const columns: Column<ConfigFilesData>[] = [
+  const columns = useMemo<Column<ConfigFilesData>[]>(() => [
     {
       accessor: 'key',
       Header: 'File',
@@ -188,7 +188,7 @@ const ConfigurationFiles = ({
         )
       },
     },
-  ]
+  ], [applicationConfigFiles?.data])
 
   return (
     <Fragment>

@@ -152,4 +152,4 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
   )
 }
 
-export default Table
+export default React.memo(Table) as typeof Table

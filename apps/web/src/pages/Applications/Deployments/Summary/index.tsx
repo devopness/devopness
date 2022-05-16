@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Column, Cell } from 'react-table'
 import moment from 'moment'
 import { SdkModels } from '@devopness/sdk-js'
@@ -136,7 +136,7 @@ const Deployments = ({ applicationId }: any) => {
     )
   }
 
-  const columns: Column<DeploymentData>[] = [
+  const columns = useMemo<Column<DeploymentData>[]>(() => [
     {
       accessor: 'status',
       Header: 'Status',
@@ -214,7 +214,7 @@ const Deployments = ({ applicationId }: any) => {
         </ActionsContainer>
       ),
     },
-  ]
+  ], [applicationDeployments?.data])
 
   useEffect(() => {
     if (Array.isArray(applicationDeployments?.data)) {
