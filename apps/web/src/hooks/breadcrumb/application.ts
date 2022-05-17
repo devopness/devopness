@@ -192,7 +192,7 @@ const BREADCRUMBS = {
             list: [
               {
                 label: 'All applications',
-                onClick: navigateTo(`${navigateBasePath}/`),
+                onClick: navigateTo(`../`),
               },
               {
                 label: 'Add application',
@@ -257,7 +257,9 @@ const BREADCRUMBS = {
                 name: 'devices',
                 bgColor: getColor('applications'),
               },
-              onClick: navigateTo(`${navigateBasePath}/`),
+              onClick: navigateTo(
+                `${navigateBasePath}/${environment.id}/applications/`
+              ),
               list: navigationModuleOptions(project.id, environment.id),
             },
           ],
@@ -267,13 +269,15 @@ const BREADCRUMBS = {
               list: [
                 {
                   label: 'All applications',
-                  onClick: navigateTo(`${navigateBasePath}`),
+                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/applications/`),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
                   label: 'Add application',
-                  onClick: navigateTo(`${navigateBasePath}/add/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${environment.id}/applications/add/`
+                  ),
                 },
               ],
             },
@@ -282,7 +286,9 @@ const BREADCRUMBS = {
             {
               label: 'ADD APPLICATION',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${navigateBasePath}/add/`),
+              onClick: navigateTo(
+                `${navigateBasePath}/${environment.id}/applications/add/`
+              ),
             },
           ],
         },
