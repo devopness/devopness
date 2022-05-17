@@ -26,7 +26,7 @@ const ErrorMessageComponent = (props: ErrorMessageProps) => {
     return null
   }
   return (
-    <ErrorMessage className={`translate ${props.className}`}>
+    <ErrorMessage className={`translate ${props.className}`} data-testid="error-message">
       {getErrorMessage(props.error)}
     </ErrorMessage>
   )
