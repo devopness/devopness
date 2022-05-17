@@ -194,24 +194,22 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     }
   }, [openedEnvironment.data])
 
+  if (haveActiveServers || openedEnvironment.loading) {
+    return <CardContainer>
+      {openedEnvironment.loading && (
+        [
+          Array.from(Array(7)).map((_, index) => (
+            <CardLoading key={`cardloading_${index}`} />
+          )),
+        ]
+      )}
+      {openedEnvironment.data && <ListCards environmentModules={environmentModules} />}
+    </CardContainer>
+  }
   return (
-    <>
-      {!openedEnvironment.loading && !haveActiveServers && (
-        <Servers.NoActiveServers />
-      )}
-      {(openedEnvironment.loading || haveActiveServers) && (
-        <CardContainer>
-          {(openedEnvironment.loading || !openedEnvironment.data) && [
-            Array.from(Array(7)).map((_, index) => (
-              <CardLoading key={`cardloading_${index}`} />
-            )),
-          ]}
-          {!openedEnvironment.loading && openedEnvironment.data && (
-            <ListCards environmentModules={environmentModules} />
-          )}
-        </CardContainer>
-      )}
-    </>
+    <Servers.NoActiveServers
+      showServerList={!!openedEnvironment?.data?.servers?.length}
+    />
   )
 }
 

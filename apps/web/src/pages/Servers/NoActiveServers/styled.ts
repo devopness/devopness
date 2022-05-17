@@ -7,13 +7,10 @@ export const Img = styled.img`
   height: auto;
 `
 
-export const GridButtons = styled.div`
+export const ButtonGroup = styled.div<{ showServerList: boolean }>`
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
-  grid-column-gap: 30px;
-`
-
-export const ConfirmButton = styled.div`
-  grid-column: 6 / 7;
-  grid-row: 1 / 2;
+  grid-template-columns: ${({ showServerList }) =>
+    showServerList ? '125px 110px' : 'max-content'};
+  justify-content: end;
+  grid-column-gap: ${({ showServerList }) => showServerList && '15px'};
 `

@@ -11,13 +11,18 @@ import {
   Button,
 } from '../../../components/Forms'
 
-import { Img, GridButtons, ConfirmButton } from './styled'
-
-const NoActiveServers = () => {
+import { Img, ButtonGroup } from './styled'
+interface NoActiveServersProps {
+  showServerList?: boolean
+}
+const NoActiveServers = ({ showServerList = false }: NoActiveServersProps) => {
   const { navigate, location } = useLocation()
 
-  function navigateToAddServer() {
+  const navigateToAddServer = () => {
     navigate(`${location.pathname}servers/add/`)
+  }
+  const navigateToServerList = () => {
+    navigate(`${location.pathname}servers/`)
   }
 
   return (
@@ -33,13 +38,20 @@ const NoActiveServers = () => {
       <Illustration>
         <Img src={EMPTY_SERVER_IMAGE} />
       </Illustration>
-      <GridButtons>
-        <ConfirmButton>
-          <Button type="button" onClick={navigateToAddServer}>
-            ADD SERVER
+      <ButtonGroup showServerList={showServerList}>
+        {showServerList && (
+          <Button
+            type="button"
+            buttonType="outlinedSecondary"
+            onClick={navigateToServerList}
+          >
+            SERVERS LIST
           </Button>
-        </ConfirmButton>
-      </GridButtons>
+        )}
+        <Button type="button" onClick={navigateToAddServer}>
+          ADD SERVER
+        </Button>
+      </ButtonGroup>
     </Container>
   )
 }
