@@ -12,7 +12,6 @@ const EnvironmentApplicationsWrapper = ({
   environmentId,
 }: PropsWithChildren<EnvironmentApplicationsWrapperProps>) => {
   const {
-    fetchListEnvironmentApplications,
     resetApplicationsData,
   } = useApplications()
   const hookLocation: NavigateHistoryProps = useLocation()
@@ -21,14 +20,6 @@ const EnvironmentApplicationsWrapper = ({
     function loadApplication() {
       if (!environmentId || isNaN(Number(environmentId))) {
         hookLocation.navigate('/404')
-      } else {
-        const regexContext = 'environments/[0-9]+/applications[/]?$'
-        const isApplicationsContext = Boolean(
-          hookLocation.location.pathname.match(regexContext)
-        )
-        if (isApplicationsContext) {
-          fetchListEnvironmentApplications(Number(environmentId))
-        }
       }
       return function cleanupApplication() {
         resetApplicationsData()

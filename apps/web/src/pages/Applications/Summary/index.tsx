@@ -48,7 +48,7 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
 const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
   const { navigate } = useLocation()
-  const { applications, isLoading } = useApplications(projectId)
+  const { applications, isLoading } = useApplications(environmentId)
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 

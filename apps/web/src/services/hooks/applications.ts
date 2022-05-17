@@ -1,12 +1,12 @@
 import useSWR, { SWRConfiguration } from 'swr'
 import devopnessApi from '../devopness/api'
 
-const fetcher = async (projectId: number) =>
-  devopnessApi.projects.applications.listProjectApplications(projectId)
+const fetcher = async (environmentId: number) =>
+  devopnessApi.environments.applications.listEnvironmentApplications(environmentId)
 
-function useApplications(projectId: number, options: SWRConfiguration = {}) {
+function useApplications(environmentId: number, options: SWRConfiguration = {}) {
   const { data, error } = useSWR(
-    [projectId, `applications/${projectId}`],
+    [environmentId, `${environmentId}/applications`],
     fetcher,
     options
   )
