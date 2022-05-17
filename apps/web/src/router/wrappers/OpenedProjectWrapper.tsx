@@ -12,7 +12,7 @@ const OpenedProjectWrapper = ({
   children,
   projectId,
 }: PropsWithChildren<OpenedProjectWrapperProps>) => {
-  const { fetchProject, resetOpenedProject } = useProjects()
+  const { fetchProject } = useProjects()
   const { location, navigate }: NavigateHistoryProps = useLocation()
 
   useEffect(
@@ -26,10 +26,6 @@ const OpenedProjectWrapper = ({
           // TODO: Remove `fechProject` function once all services are converted to SWR
           fetchProject(projectId)
         }
-      }
-
-      return function cleanupProject() {
-        resetOpenedProject()
       }
     },
     [location, navigate, projectId]

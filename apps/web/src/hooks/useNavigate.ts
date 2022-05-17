@@ -40,7 +40,7 @@ const useNavigate = (): Route => {
 
   useEffect(() => {
     currentBreadcrumb?.meta?.breadcrumbs && setNavigation(currentBreadcrumb)
-  }, [currentBreadcrumb])
+  }, [currentBreadcrumb?.meta?.breadcrumbs])
 
   useEffect(() => {
     setBreadcrumbValidating(false)

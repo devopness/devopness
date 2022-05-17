@@ -797,13 +797,12 @@ const useNavigationOptions = (): Route[] => {
           },
         },
       ]
-
-      if (openedEnvironment.data !== null) {
-        const environment: SdkModels.Environment = openedEnvironment.data
-
+      const environment: SdkModels.Environment | null = openedEnvironment.data
+      const isCurrentEnvironment = environment && location.pathname.includes(environment.id.toString())
+      if (openedEnvironment.data !== null && isCurrentEnvironment) {
         optionsEnvironments = [
           {
-            regex: '/projects/[0-9]+/environments/[0-9]+[/]?$',
+            regex: `/projects/[0-9]+/environments/${environment.id}[/]?$`,
             meta: {
               breadcrumbsStyle,
               breadcrumbs: [

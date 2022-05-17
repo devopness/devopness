@@ -17,7 +17,6 @@ const OpenedEnvironmentWrapper = ({
   const {
     openedEnvironment,
     fetchEnvironmentById,
-    resetEnvironmentData,
   } = useEnvironments()
   const { profile } = useProfile()
 
@@ -56,10 +55,6 @@ const OpenedEnvironmentWrapper = ({
         if (isEnvironmentContext && environmentId) {
           fetchEnvironmentById(environmentId)
         }
-      }
-
-      return function cleanupEnvironment() {
-        resetEnvironmentData()
       }
     },
     [hookLocation, environmentId]
