@@ -45,7 +45,7 @@ const defaultInitialAlertState: AlertStateProps = {
   message: '',
 }
 
-const handleGetMessage = (message: string | string[]) => {
+const handleGetMessage = (message: string | (string | null)[]) => {
   if (Array.isArray(message)) {
     return message.length ? message[0] : ''
   }
@@ -88,11 +88,11 @@ const Login = () => {
     displayAlert.error,
   ])
 
-  const handleSetDisplayAlertWarning = (message: string) => {
+  const handleSetDisplayAlertWarning = (message: string | null) => {
     setDisplayAlert({
       ...defaultInitialAlertState,
       warning: true,
-      message: message,
+      message: message!,
     })
   }
 
