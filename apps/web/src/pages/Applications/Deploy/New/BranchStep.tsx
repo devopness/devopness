@@ -38,13 +38,20 @@ const BranchStep = () => {
   const [branchOptions, setBranchOptions] = useState<OptionProps[]>([])
 
   const { openedApplication } = useApplications()
-  const {
-    fetchRepository,
-    openedRepository,
-    resetOpenedRepository,
-  } = useRepositories()
-
-  const { control, setValue, formState } = useFormContext()
+  const { fetchRepository, openedRepository, resetOpenedRepository } =
+    useRepositories()
+  const { control, setValue, formState, setError, clearErrors } =
+    useFormContext()
+  useEffect(() => {
+    if (openedRepository?.error) {
+      setError('apiError', {
+        type: 'custom',
+        message: openedRepository.error.message,
+      })
+    } else if (openedRepository.error?.message?.apiError) {
+      clearErrors('apiError')
+    }
+  }, [openedRepository?.error])
 
   const handleFetchRepository = useCallback(
     (application: SdkModels.Application) => {
@@ -86,9 +93,8 @@ const BranchStep = () => {
   )
 
   const handleBranchSelectOptions = (repository: SdkModels.Repository) => {
-    const lastDeployment: SdkModels.RepositoryBranch | null = handleFindLastDeployment(
-      repository
-    )
+    const lastDeployment: SdkModels.RepositoryBranch | null =
+      handleFindLastDeployment(repository)
 
     if (lastDeployment) {
       const optionDefault = handleFormatSelectData(lastDeployment)
@@ -117,7 +123,6 @@ const BranchStep = () => {
       resetOpenedRepository()
     }
   }, [openedApplication.data])
-
   return (
     <Fragment>
       <Text
@@ -137,7 +142,11 @@ const BranchStep = () => {
           <SelectCustom
             inputref={ref}
             options={branchOptions}
-            error={formState.errors?.branch || formState.errors?.hash}
+            error={
+              formState.errors?.apiError ||
+              formState.errors?.branch ||
+              formState.errors?.hash
+            }
             isLoading={openedRepository.loading}
             {...controllerProps}
           />
