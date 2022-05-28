@@ -1,6 +1,6 @@
 import devopnessApi, { setApiAccessToken, handleApiResponse } from './api'
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import { hasAccessCookie, hasRefreshCookie } from '../../helpers/cookie'
+import { hasRefreshCookie, hasAccessCookie } from 'src/helpers/cookie'
 
 export default {
   signUp: (body: SdkModels.UserCreate, ...others: Function[]) =>
@@ -29,15 +29,14 @@ export default {
             }
           )
         }
-
         return devopnessApi.users.login({
           email: body.email,
           password: body.password,
         })
       },
-      (response: ApiResponse<SdkModels.UserTokens>) => {
-        if (response && response.data) {
-          setApiAccessToken(response.data.access_token)
+      (response: SdkModels.UserTokens) => {
+        if (response.access_token) {
+          setApiAccessToken(response.access_token)
         }
         return callbackSuccess(response)
       },

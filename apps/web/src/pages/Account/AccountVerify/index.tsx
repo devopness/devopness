@@ -22,7 +22,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { getCookie } from 'src/helpers/cookie'
+import { useActions } from 'src/app/redux/actions'
 
 import {
   MainContainer,
@@ -56,6 +56,7 @@ const AccessCredentials = () => {
   const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
     defaultInitialAlertState
   )
+
   const [credentialsLogin, setCredentialsLogin] =
     useState<SdkModels.LoginCredentials>({
       email: '',
@@ -70,9 +71,10 @@ const AccessCredentials = () => {
     activeUserAccount,
     activateUserAccount,
     resetActivateUserAccountData,
+    isLogged,
+    logout,
   } = useAuth()
 
-  const isLogged = !!getCookie('access_token')
   const { notifySuccess } = useNotifications()
 
   const location = useLocation()
@@ -99,7 +101,11 @@ const AccessCredentials = () => {
       token: token as string,
     }
 
-    activateUserAccount({ userAccountActivate, isLogged })
+    activateUserAccount({
+      userAccountActivate,
+      isLogged,
+      callbackSuccess: () => isLogged && logout({ redirect: false }),
+    })
     setCredentialsLogin({
       email: userAccountActivate.email,
       password: userAccountActivate.password,
@@ -139,16 +145,6 @@ const AccessCredentials = () => {
     }
   }, [activeUserAccount?.error])
 
-  useEffect(
-    function checkActivationStatus() {
-      if (activeUserAccount.success) {
-        notifySuccess(activeUserAccount.success)
-        login(credentialsLogin)
-      }
-    },
-    [activeUserAccount.success]
-  )
-
   useEffect(() => {
     if (errorResponse) {
       const message = errorResponse?.message
@@ -164,11 +160,21 @@ const AccessCredentials = () => {
   }, [errorResponse])
 
   useEffect(() => {
-    if (isLogged && activeUserAccount.success) {
+    if (activeUserAccount.success) {
       handleDisableForm(false)
+      notifySuccess(activeUserAccount.success)
+      !isLogged && login(credentialsLogin)
+    }
+  }, [activeUserAccount.success])
+
+  useEffect(() => {
+    if (!isLogged && activeUserAccount.success) {
+      login(credentialsLogin)
+    }
+    if (isLogged && activeUserAccount.success) {
       navigate('/projects')
     }
-  }, [isLogged, activeUserAccount.success])
+  }, [isLogged])
 
   useEffect(() => {
     handleFormDefaultValues()

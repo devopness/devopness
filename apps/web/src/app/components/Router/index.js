@@ -103,8 +103,8 @@ function App({ children, location }) {
 function PublicRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
   const { isLogged } = useAuth()
-
-  if (isLogged) {
+  const isVerifyAccount = location.pathname.includes('account/verify')
+  if (isLogged && !isVerifyAccount) {
     const previousPathname = props.location.state?.previous_pathname
     const previousSearch = props.location.state?.previous_search
     const redirectTo =

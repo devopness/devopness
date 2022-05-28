@@ -126,12 +126,7 @@ export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
         action.payload.userAccountActivate,
         () => {
           if (action.payload.callbackSuccess) action.payload.callbackSuccess()
-          return activateUserAccountDone(
-            users.logout(() => {
-              logoutHandler({ redirect: false })
-              return activateUserAccountDone()
-            }, activateUserAccountDone)
-          )
+          return activateUserAccountDone()
         },
         activateUserAccountError
       )
