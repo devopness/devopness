@@ -2,19 +2,18 @@ import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (projectId: number) => {
-  return devopnessApi.projects.getProject(projectId)
+const fetcher = async () => {
+  return devopnessApi.projects.listProjects()
 }
 
-const useProjects = (projectId?: string | undefined, options: SWRConfiguration = {}) => {
+const useProjects = (options: SWRConfiguration = {}) => {
   const {
     data,
     error,
     isValidating
-  } = useSWR(projectId, fetcher, options)
-
+  } = useSWR('/projects', fetcher, options)
   return {
-    project: data,
+    projects: data?.data,
     loading: !error && !data,
     isValidating: isValidating,
     isError: error,

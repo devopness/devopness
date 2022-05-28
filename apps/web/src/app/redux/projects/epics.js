@@ -13,16 +13,13 @@ import { projects } from '../../../services/devopness'
 import {
   // Actions
   addProjectDone,
-  updateProjectDone,
   fetchProjectsDone,
   fetchProjectsError,
   fetchProjectDone,
   fetchProjectError,
   addProjectError,
-  updateProjectError,
   // Types
   ADD_PROJECT,
-  UPDATE_PROJECT,
   FETCH_PROJECTS,
   FETCH_PROJECT,
 } from './constants'
@@ -42,20 +39,6 @@ export const addProject = (action$) =>
     )
   )
 
-export const updateProject = (action$) =>
-  action$.pipe(
-    ofType(UPDATE_PROJECT),
-    map((action) => pickBy(action.payload, (value) => Boolean(value))),
-    mergeMap((project) =>
-      projects.updateProject(
-        project.id,
-        project,
-        () => updateProjectDone({ payload: project }),
-        updateProjectError
-      )
-    )
-  )
-
 export const fetchProject = (action$) =>
   action$.pipe(
     ofType(FETCH_PROJECT),
@@ -72,5 +55,4 @@ export default combineEpics(
   fetchProjects,
   fetchProject,
   addProject,
-  updateProject
 )

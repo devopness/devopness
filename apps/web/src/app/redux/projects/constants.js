@@ -15,10 +15,6 @@ export const ADD_PROJECT = `${duckNamePrefix}/ADD_PROJECT`
 export const ADD_PROJECT_DONE = `${duckNamePrefix}/ADD_PROJECT_DONE`
 export const ADD_PROJECT_ERROR = `${duckNamePrefix}/ADD_PROJECT_ERROR`
 
-export const UPDATE_PROJECT = `${duckNamePrefix}/UPDATE_PROJECT`
-export const UPDATE_PROJECT_DONE = `${duckNamePrefix}/UPDATE_PROJECT_DONE`
-export const UPDATE_PROJECT_ERROR = `${duckNamePrefix}/UPDATE_PROJECT_ERROR`
-
 export const RESET_PROJECTS_DONE = `${duckNamePrefix}/RESET_PROJECTS_DONE`
 export const RESET_PROJECTS_ERROR = `${duckNamePrefix}/RESET_PROJECTS_ERROR`
 export const RESET_PROJECTS_DATA = `${duckNamePrefix}/RESET_PROJECTS_DATA`
@@ -33,10 +29,6 @@ export const RESET_OPENED_PROJECT_DATA = `${duckNamePrefix}/RESET_OPENED_PROJECT
 export const addProject = createAction(ADD_PROJECT)
 export const addProjectDone = createAction(ADD_PROJECT_DONE)
 export const addProjectError = createAction(ADD_PROJECT_ERROR)
-
-export const updateProject = createAction(UPDATE_PROJECT)
-export const updateProjectDone = createAction(UPDATE_PROJECT_DONE)
-export const updateProjectError = createAction(UPDATE_PROJECT_ERROR)
 
 export const fetchProjects = createAction(FETCH_PROJECTS)
 export const fetchProjectsDone = createAction(FETCH_PROJECTS_DONE)

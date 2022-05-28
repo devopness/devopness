@@ -1,13 +1,13 @@
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
-import useProjects from './projects'
+import useProject from './project'
 
 const fetcher = async (projectId: number) =>
   devopnessApi.projects.environments.listProjectEnvironments(projectId)
 
 const useEnvironments = (projectId?: string, options: SWRConfiguration = {}) => {
-  const { project } = useProjects(projectId, {
+  const { project } = useProject(projectId, {
     revalidateIfStale: false,
     revalidateOnFocus: false,
   })

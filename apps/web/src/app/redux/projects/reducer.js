@@ -109,35 +109,6 @@ export default (state = initialState, action) => {
         },
       }
 
-    case actions.UPDATE_PROJECT:
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          loading: true,
-        },
-      }
-
-    case actions.UPDATE_PROJECT_DONE:
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          success: 'Project successfully updated',
-          loading: false,
-        },
-      }
-
-    case actions.UPDATE_PROJECT_ERROR:
-      return {
-        ...state,
-        openedProject: {
-          ...state.openedProject,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.CHANGE_OPENED_PROJECT_DATA:
       return {
         ...state,

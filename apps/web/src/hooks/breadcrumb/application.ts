@@ -5,7 +5,7 @@ import useProfile from 'src/services/hooks/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
 import useEnvironment from 'src/services/hooks/environment'
-import useProjects from 'src/services/hooks/projects'
+import useProject from 'src/services/hooks/project'
 import { useUI } from 'src/app/redux/ui'
 
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -355,7 +355,7 @@ export const useApplicationBreadcrumb = ({
   const { setDeleteDialog } = useUI()
   const { location } = useLocation()
   const isCurrentRoute = getCurrentRegex(location)
-  const { project } = useProjects(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { application } = useApplication(applicationId)
   const { profile } = useProfile(breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(

@@ -3,7 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import useProfile from 'src/services/hooks/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProjects from 'src/services/hooks/projects'
+import useProject from 'src/services/hooks/project'
 import { DropdownOption } from 'src/components/Dropdown'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
@@ -225,8 +225,7 @@ export const useDeploymentBreadcrumb = ({
     breadcrumbFetchOptions
   )
 
-  const { project } = useProjects(projectId, breadcrumbFetchOptions)
-
+  const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

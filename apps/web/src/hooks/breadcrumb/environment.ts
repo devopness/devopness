@@ -6,7 +6,7 @@ import useProfile from 'src/services/hooks/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
 import useEnvironments from 'src/services/hooks/environments'
-import useProjects from 'src/services/hooks/projects'
+import useProject from 'src/services/hooks/project'
 
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -118,7 +118,7 @@ export const useEnvironmentBreadcrumb = ({ projectId }: Params) => {
   const isCurrentRoute = location.pathname.match(currentRegex)
   const environmentOptions = isCurrentRoute ? {} : breadcrumbFetchOptions
 
-  const { project } = useProjects(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { data } = useEnvironments(projectId, environmentOptions)
   const { profile } = useProfile(breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()

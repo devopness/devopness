@@ -5,7 +5,7 @@ import CardContainer from 'src/components/Container/Card'
 import CardLoading from 'src/components/Card/Loading'
 import { useProfile } from 'src/app/redux/profile'
 
-import { useProjects } from 'src/app/redux/projects'
+import useProjects from 'src/services/hooks/projects'
 
 import useLocation from 'src/hooks/useLocation'
 import { getMiniCardBackground } from 'src/helpers/theme'
@@ -47,22 +47,21 @@ const ListCards = ({ projects }: ListCardsProps) => {
 }
 
 const Summary = () => {
-  const { projects } = useProjects()
-
+  const { projects, loading } = useProjects()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
   return (
     <CardContainer>
-      {projects.loading || projects.data === null ? (
+      {loading || !projects ? (
         [
           Array.from(Array(3)).map((_, index) => (
             <CardLoading key={`cardloading_${index}`} />
           )),
         ]
       ) : (
-        <ListCards projects={projects.data} />
+        <ListCards projects={projects} />
       )}
     </CardContainer>
   )

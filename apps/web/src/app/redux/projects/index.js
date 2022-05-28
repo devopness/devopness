@@ -27,9 +27,6 @@ export const useProjects = () => {
       addProject: (data) => {
         dispatch(actionCreator.addProject(data))
       },
-      updateProject: (data) => {
-        dispatch(actionCreator.updateProject(data))
-      },
       changeCurrentProject: (data) => {
         return dispatch(actionCreator.changeCurrentProject(data))
       },

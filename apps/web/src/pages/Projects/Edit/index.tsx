@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { useProjects } from 'src/app/redux/projects'
+import useProject from 'src/services/hooks/project'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -19,51 +19,36 @@ export interface EditProjectsProps {
 const EditProjects = ({ projectId }: EditProjectsProps) => {
   const { navigate } = useLocation()
 
-  const {
-    openedProject,
-    updateProject,
-    resetOpenedProjectError,
-  } = useProjects()
-
+  const { project, isError, loading, modify, isUpdating, isValidating } =
+    useProject(projectId.toString(), { revalidateOnFocus: false })
   const { notifySuccess } = useNotifications()
 
-  const {
-    register,
-    handleSubmit,
-    formState,
-    setValue,
-    setError,
-    getValues,
-  } = useForm()
+  const { register, handleSubmit, formState, setValue, setError, getValues } =
+    useForm()
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(
-    openedProject.error,
-    setError,
-    fieldList,
-    resetOpenedProjectError
-  )
-
-  const onSubmit = (newData: Record<string, any>) => {
-    updateProject({ ...openedProject.data, ...newData })
-  }
-
+  useFormError(isError, setError, fieldList)
   const backToProjects = (): void => {
     navigate('/projects/')
   }
 
-  useEffect(() => {
-    if (openedProject.success) {
-      backToProjects()
-    }
-  }, [projectId, openedProject.success])
+  interface onSubmitProps {
+    name: string
+  }
+  const onSubmit = async ({ name }: onSubmitProps) => {
+    try {
+      await modify.update(projectId, name, () => {
+        notifySuccess('Project successfully updated')
+        backToProjects()
+      })
+    } catch (error) {}
+  }
 
   useEffect(() => {
-    if (openedProject.data) {
-      setValue('name', openedProject.data.name)
+    if (project?.data) {
+      setValue('name', project?.data.name)
     }
-  }, [openedProject.data])
-
+  }, [project?.data])
   return (
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -73,15 +58,18 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           name="name"
           type="text"
           placeholder="Your project"
+          disabled={isUpdating || isValidating}
           error={formState.errors?.name}
-          defaultValue={openedProject.data?.name}
-          inputref={register({ required: true })}
+          defaultValue={project?.data?.name}
+          inputref={register({
+            required: true,
+          })}
         />
         <GridButtons>
           <CancelButton>
             <Button
               type="button"
-              disabled={openedProject.loading}
+              disabled={loading}
               buttonType="outlinedSecondary"
               onClick={backToProjects}
             >
@@ -91,7 +79,8 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           <ConfirmButton>
             <Button
               type="submit"
-              loading={openedProject.data !== null && openedProject.loading}
+              disabled={isUpdating || isValidating}
+              loading={isUpdating}
             >
               CONFIRM
             </Button>

@@ -15,7 +15,7 @@ function useApplication(applicationId?: string) {
     location.pathname.match(regex)
   )
 
-  const { data, error } = useSWR(applicationId, fetcher, {
+  const { data, error, mutate } = useSWR(applicationId, fetcher, {
     revalidateIfStale: isCurrentRoute,
     revalidateOnFocus: isCurrentRoute,
   })
@@ -24,6 +24,7 @@ function useApplication(applicationId?: string) {
     application: data?.data,
     isLoading: !error && !data,
     isError: error,
+    mutate
   }
 }
 

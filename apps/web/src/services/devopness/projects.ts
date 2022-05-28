@@ -14,8 +14,4 @@ export default {
     () => devopnessApi.projects.addProject(project),
     ...others
   ),
-  updateProject: (projectId: number, project: SdkModels.ProjectUpdate, ...others: Function[]) => handleApiResponse(
-    () => devopnessApi.projects.updateProject(projectId, project),
-    ...others
-  )
 }

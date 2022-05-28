@@ -4,8 +4,7 @@ import { Action } from '@devopness/sdk-js/dist/api/generated/models'
 
 import useProfile from 'src/services/hooks/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProjects from 'src/services/hooks/projects'
-import { DropdownOption } from 'src/components/Dropdown'
+import useProject from 'src/services/hooks/project'
 import { Params } from 'src/redux/routes/reducer'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import {
@@ -182,7 +181,7 @@ export const useActionBreadcrumb = ({ actionId }: Params) => {
   const { openedAction } = useAction(actionId, {
     ...breadcrumbFetchOptions,
   })
-  const { project } = useProjects(openedAction?.project?.id, breadcrumbFetchOptions)
+  const { project } = useProject(openedAction?.project?.id, breadcrumbFetchOptions)
 
   const { setBreadcrumb } = useBreadcrumb()
 
