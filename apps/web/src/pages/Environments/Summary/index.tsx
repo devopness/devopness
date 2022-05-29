@@ -9,7 +9,6 @@ import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import EmptyData from 'src/components/EmptyData'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
@@ -71,10 +70,8 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
 
   const environments = useBreadcrumbState(useEnvironments(projectId))
 
-  const [
-    persistedProjectOnboarding,
-    setPersistedProjectOnboarding,
-  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
+    usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const mountEnvironmentCardData = useCallback(
     (environments: SdkModels.EnvironmentRelation[] | undefined) => {

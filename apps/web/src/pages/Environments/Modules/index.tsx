@@ -9,6 +9,7 @@ import CardContainer from 'src/components/Container/Card'
 import Servers from 'src/pages/Servers'
 
 import { getColor } from 'src/helpers/theme'
+import { IF } from 'src/helpers/conditions'
 
 import useLocation from 'src/hooks/useLocation'
 
@@ -88,9 +89,8 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
 }
 
 const Modules = ({ projectId, environmentId }: ModulesProps) => {
-  const [moduleData, setModuleData] = useState<ModuleCountProps>(
-    defaultModuleData
-  )
+  const [moduleData, setModuleData] =
+    useState<ModuleCountProps>(defaultModuleData)
   const { openedEnvironment } = useEnvironments()
   const navigationBase = {
     projectEnvironment: '/',
@@ -166,7 +166,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     },
   ]
 
-  const haveActiveServers = useMemo(() => {
+  const hasActiveServers = useMemo(() => {
     if (openedEnvironment.data !== null) {
       const servers = openedEnvironment.data.servers || []
       const serverActive = servers.find((server) => server.active)
@@ -194,17 +194,25 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     }
   }, [openedEnvironment.data])
 
-  if (haveActiveServers || openedEnvironment.loading) {
-    return <CardContainer>
-      {openedEnvironment.loading && (
-        [
-          Array.from(Array(7)).map((_, index) => (
-            <CardLoading key={`cardloading_${index}`} />
-          )),
-        ]
-      )}
-      {openedEnvironment.data && <ListCards environmentModules={environmentModules} />}
-    </CardContainer>
+  const showData = openedEnvironment?.data?.id === parseInt(environmentId)
+
+  if (hasActiveServers || openedEnvironment.loading) {
+    return (
+      <CardContainer>
+        <IF
+          condition={!showData || openedEnvironment.loading}
+          conponent={[
+            Array.from(Array(7)).map((_, index) => (
+              <CardLoading key={`cardloading_${index}`} />
+            )),
+          ]}
+        />
+        <IF
+          condition={showData && !openedEnvironment.loading}
+          conponent={<ListCards environmentModules={environmentModules} />}
+        />
+      </CardContainer>
+    )
   }
   return (
     <Servers.NoActiveServers
