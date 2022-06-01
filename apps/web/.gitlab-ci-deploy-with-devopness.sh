@@ -42,5 +42,5 @@ then
 else
     echo "Devopness Hook URL for user ${GITLAB_DEV_LOGIN} is ${DEVOPNESS_DEPLOYMENT_HOOK_URL}"
     echo "Triggering deployment hook for branch ${BRANCH_NAME} ..."
-    curl -i --silent --location --request POST "${DEVOPNESS_DEPLOYMENT_HOOK_URL}" --header 'Content-Type: application/json' --header 'Accept: application/json' --data-raw '{ "branch": "'"${BRANCH_NAME}"'" }' | head -n 1 | awk -F' ' '{print $2}'
+    curl -i --silent --show-error --location --request POST "${DEVOPNESS_DEPLOYMENT_HOOK_URL}" --header 'Content-Type: application/json' --header 'Accept: application/json' --data-raw '{ "branch": "'"${BRANCH_NAME}"'" }'
 fi
