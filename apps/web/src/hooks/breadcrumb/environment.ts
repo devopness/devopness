@@ -1,22 +1,24 @@
 import { useEffect } from 'react'
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import { EnvironmentRelation, Project } from '@devopness/sdk-js/dist/api/generated/models'
 
 import useProfile from 'src/services/hooks/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
-import useEnvironments from 'src/services/hooks/environments'
 import useProject from 'src/services/hooks/project'
 
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
-import { breadcrumbFetchOptions, Route, getProfileBreadcrumb, navigateTo } from './'
+import {
+  breadcrumbFetchOptions,
+  Route,
+  getProfileBreadcrumb,
+  navigateTo,
+} from './'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { Params } from 'src/redux/routes/reducer'
 
-export const getEnvironemntBreadcrumb = (
-  openedEnvironment: ApiResponse<EnvironmentRelation[]>,
-  openedProject: ApiResponse<Project> | undefined,
+export const getEnvironmentBreadcrumb = (
+  openedProject: ApiResponse<SdkModels.Project> | undefined,
   profileId?: number
 ): Route[] => {
   let optionsEnvironments: Route[] = []
@@ -42,7 +44,7 @@ export const getEnvironemntBreadcrumb = (
       },
       {
         label: 'Environments',
-        onClick: () => { },
+        onClick: () => {},
         list: [],
         icon: {
           name: 'cubes',
@@ -114,18 +116,13 @@ export const getEnvironemntBreadcrumb = (
 
 export const useEnvironmentBreadcrumb = ({ projectId }: Params) => {
   const { location } = useLocation()
-  const currentRegex = '/projects/[0-9]+/environments[/]?$'
-  const isCurrentRoute = location.pathname.match(currentRegex)
-  const environmentOptions = isCurrentRoute ? {} : breadcrumbFetchOptions
-
   const { project } = useProject(projectId, breadcrumbFetchOptions)
-  const { data } = useEnvironments(projectId, environmentOptions)
   const { profile } = useProfile(breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
     if (project) {
-      const routeOptions = getEnvironemntBreadcrumb(data, project, profile?.id)
+      const routeOptions = getEnvironmentBreadcrumb(project, profile?.id)
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       )
@@ -133,6 +130,6 @@ export const useEnvironmentBreadcrumb = ({ projectId }: Params) => {
         setBreadcrumb({ ...currentOptions, path: location.pathname })
       }
     }
-  }, [data, project, profile?.id, projectId, location])
+  }, [project, profile?.id, projectId, location])
   return null
 }

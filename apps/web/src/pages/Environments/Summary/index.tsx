@@ -9,9 +9,12 @@ import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import EmptyData from 'src/components/EmptyData'
+import Pagination from 'src/components/Pagination'
 
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
+
+import usePaging from 'src/hooks/usePaging'
 import useEnvironments from 'src/services/hooks/environments'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -67,8 +70,16 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
+  const { pagination, currentPage, setPageCount } = usePaging()
+  const environments = useBreadcrumbState(
+    useEnvironments(projectId, currentPage)
+  )
 
-  const environments = useBreadcrumbState(useEnvironments(projectId))
+  useEffect(() => {
+    if (environments.pageCount) {
+      setPageCount(environments.pageCount)
+    }
+  }, [environments.pageCount])
 
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
     usePersistedLocalStorage('@project_on_boarding', 'false')
@@ -115,16 +126,19 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
           (Array.isArray(environments.data) && environments.data.length > 0)
         }
         conponent={
-          <CardContainer>
-            {environments.loading && [
-              Array.from(Array(3)).map((_, index) => (
-                <CardLoading key={`cardloading_${index}`} />
-              )),
-            ]}
-            {!environments.loading && (
-              <ListCards environmentsCardData={environmentsCardData} />
-            )}
-          </CardContainer>
+          <>
+            <CardContainer>
+              {environments.loading && [
+                Array.from(Array(3)).map((_, index) => (
+                  <CardLoading key={`cardloading_${index}`} />
+                )),
+              ]}
+              {!environments.loading && (
+                <ListCards environmentsCardData={environmentsCardData} />
+              )}
+            </CardContainer>
+            {environments.pageCount > 1 && <Pagination {...pagination} />}
+          </>
         }
       />
 
