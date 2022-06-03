@@ -3,11 +3,15 @@ import { SdkModels } from '@devopness/sdk-js'
 import Card from 'src/components/Card'
 import CardContainer from 'src/components/Container/Card'
 import CardLoading from 'src/components/Card/Loading'
+import Pagination from 'src/components/Pagination'
+
 import { useProfile } from 'src/app/redux/profile'
 
+import usePaging from 'src/hooks/usePaging'
 import useProjects from 'src/services/hooks/projects'
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
-import useLocation from 'src/hooks/useLocation'
 import { getMiniCardBackground } from 'src/helpers/theme'
 
 interface ListCardsProps {
@@ -47,23 +51,53 @@ const ListCards = ({ projects }: ListCardsProps) => {
 }
 
 const Summary = () => {
-  const { projects, loading } = useProjects()
+  const { pagination, currentPage, setPageCount } = usePaging()
+  const { projects, loading, pageCount } = useProjects(currentPage)
+  const { navigate }: NavigateHistoryProps = useLocation()
+
+  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
+    usePersistedLocalStorage('@project_on_boarding', 'false')
+  useEffect(() => {
+    if (pageCount) {
+      setPageCount(pageCount)
+    }
+  }, [pageCount])
+  useEffect(() => {
+    const projectOnBoarding = persistedProjectOnboarding.includes('true')
+
+    if (!loading && projects) {
+      if (projects.length === 0) {
+        setPersistedProjectOnboarding('true')
+        navigate(`/projects/add/`)
+      } else if (projectOnBoarding) {
+        setPersistedProjectOnboarding('false')
+      }
+    }
+  }, [loading, projects])
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
   return (
-    <CardContainer>
+    <>
       {loading || !projects ? (
-        [
-          Array.from(Array(3)).map((_, index) => (
-            <CardLoading key={`cardloading_${index}`} />
-          )),
-        ]
+        <CardContainer>
+          {[
+            Array.from(Array(3)).map((_, index) => (
+              <CardLoading key={`cardloading_${index}`} />
+            )),
+          ]}
+        </CardContainer>
       ) : (
-        <ListCards projects={projects} />
+        <>
+          <CardContainer>
+            <ListCards projects={projects} />
+          </CardContainer>
+          {pageCount > 1 && <Pagination {...pagination} />}
+        </>
       )}
-    </CardContainer>
+    </>
   )
 }
 
