@@ -63,8 +63,7 @@ yarn docker:run
 
 ## Code style:
 
-In order to ensure the same code style for every contributor, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/),
-and you need to add these extensions to your VS Code.
+In order to ensure a uniform code style throughout the repository, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/). Both solutions can be promptly integrated into your favorite editor (this is the recommended way to use them). Check out [ESLint Editor Integration](https://eslint.org/docs/user-guide/integrations#editors) and [Prettier Editor Integration](https://prettier.io/docs/en/editors.html) for instructions.
 
 ## How to create a new module using redux on the Devopness Web App
 
