@@ -22,8 +22,8 @@
     "storybook": "start-storybook -p 6006 -c .storybook",
     "storybook-static-build": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",
     "storybook-static-serve": "serve -l 4000 ./storybook-static",
-    "docker:build-as-html":"docker build -f Dockerfile-prod . -t devopness-web",
-    "docker:build-as-node":"docker build -f Dockerfile-dev . -t devopness-web",
+    "docker:build-as-html": "docker build -f Dockerfile-prod . -t devopness-web",
+    "docker:build-as-node": "docker build -f Dockerfile-dev . -t devopness-web",
     "docker:stop": "docker stop devopness-web-app-current || true && docker rm devopness-web-app-current || true",
     "docker:run": "docker run -d -p 4321:80 --name devopness-web-app-current devopness-web"
   },
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@babel/register": "^7.17.7",
-    "@devopness/sdk-js": "^1.96.1",
+    "@devopness/sdk-js": "^1.97.0",
     "@devopness/ui-components": "^0.1.4",
     "@fortawesome/fontawesome-svg-core": "^6.1.1",
     "@fortawesome/free-brands-svg-icons": "^6.1.1",

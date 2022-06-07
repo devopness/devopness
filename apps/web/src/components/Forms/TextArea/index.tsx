@@ -1,6 +1,7 @@
 import React, { TextareaHTMLAttributes } from 'react'
 
 import ErrorMessageComponent from '../../ErrorMessage'
+import Label, { LabelProps } from '../Label'
 import { Container, StyledTextarea } from './styled'
 
 interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -16,11 +17,13 @@ interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   noResize?: boolean
   variant?: string
   ref?: any
+  label?: LabelProps
 }
 
 const TextArea = (props: TextAreaProps): JSX.Element => {
   return (
     <Container className={props.className}>
+      {!!props.label && <Label {...props.label} />}
       <StyledTextarea
         type="text"
         hasError={Boolean(props.error)}

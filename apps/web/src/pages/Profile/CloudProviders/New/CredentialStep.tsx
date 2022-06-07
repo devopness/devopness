@@ -5,30 +5,28 @@ import DynamicField from 'src/components/Forms/DynamicField'
 import { SdkModels } from '@devopness/sdk-js'
 
 interface CredentialStepProps {
-  settings: SdkModels.CloudProviderProperty[]
+  credentials: SdkModels.CloudProviderProperty[]
 }
 
 enum FieldType {
   integer = 'number',
-  string = 'text',
-  boolean = 'boolean'
+  string = 'string',
+  boolean = 'boolean',
+  text = 'text',
 }
 
-const CredentialStep = ({ settings }: CredentialStepProps) => {
-  const normalizedSettings = settings.map(({
-    name,
-    validation,
-    default_value,
-    name_human_readable,
-  }) => ({
-    name,
-    defaultValue: default_value,
-    name_human_readable,
-    validation: {
-      ...validation,
-      type: FieldType[validation.type]
-    }
-  }))
+const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
+  const normalizedSettings = settings.map(
+    ({ name, validation, default_value, name_human_readable }) => ({
+      name,
+      defaultValue: default_value,
+      name_human_readable,
+      validation: {
+        ...validation,
+        type: FieldType[validation.type],
+      },
+    })
+  )
   const form = useFormContext()
   return (
     <>
@@ -43,30 +41,29 @@ const CredentialStep = ({ settings }: CredentialStepProps) => {
         label={{
           value: 'Name',
           help: true,
-          helpValue: 'A name to easily identify your credential'
+          helpValue: 'A name to easily identify your credential',
         }}
-        key='name'
-        name='name'
-        type='text'
+        key="name"
+        name="name"
+        type="text"
         inputref={form.register({ required: true })}
         error={form.errors?.name}
       />
-      {normalizedSettings?.map(({
-        name,
-        defaultValue,
-        validation,
-        name_human_readable
-      }) => {
-        return <DynamicField
-          defaultValue={defaultValue}
-          validation={validation}
-          key={name}
-          name={name}
-          form={form}
-          error={form.errors[name]}
-          label={{ value: name_human_readable }}
-        />
-      })}
+      {normalizedSettings?.map(
+        ({ name, defaultValue, validation, name_human_readable }) => {
+          return (
+            <DynamicField
+              defaultValue={defaultValue}
+              validation={validation}
+              key={name}
+              name={name}
+              form={form}
+              error={form.errors[name]}
+              label={{ value: name_human_readable }}
+            />
+          )
+        }
+      )}
     </>
   )
 }

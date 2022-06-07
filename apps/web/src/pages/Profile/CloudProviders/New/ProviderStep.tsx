@@ -3,11 +3,11 @@ import { Text, Label, Select } from 'src/components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
 
 export interface CloudProviderOptions {
-  label: string;
-  value: string;
+  label: string
+  value: string
 }
 
- interface ProviderProps {
+interface ProviderProps {
   cloudProviders: CloudProviderOptions[]
 }
 
@@ -30,13 +30,13 @@ const ProviderStep = ({ cloudProviders }: ProviderProps) => {
           <Select
             inputref={ref}
             options={cloudProviders}
-            error={formState.errors?.provider_name}
+            error={formState.errors?.provider_code}
             placeholder="Select..."
             {...controllerProps}
           />
         )}
-        name="provider_name"
-        key="provider_name"
+        name="provider_code"
+        key="provider_code"
         rules={{ required: true }}
         defaultValue={null}
       />
