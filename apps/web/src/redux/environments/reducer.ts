@@ -180,36 +180,6 @@ export default (
         },
       }
 
-    case actions.UPDATE_ENVIRONMENT:
-      return {
-        ...state,
-        openedEnvironment: {
-          ...state.openedEnvironment,
-          success: null,
-          loading: true,
-        },
-      }
-
-    case actions.UPDATE_ENVIRONMENT_DONE:
-      return {
-        ...state,
-        openedEnvironment: {
-          ...state.openedEnvironment,
-          loading: false,
-          success: 'Updated environment',
-        },
-      }
-
-    case actions.UPDATE_ENVIRONMENT_ERROR:
-      return {
-        ...state,
-        openedEnvironment: {
-          ...state.openedEnvironment,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.RESET_ENVIRONMENTS_ERROR:
       return {
         ...state,

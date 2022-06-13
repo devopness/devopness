@@ -5,12 +5,11 @@ import { SdkModels } from '@devopness/sdk-js'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { useStaticData } from 'src/app/redux/static-data'
-import { useEnvironments } from 'src/redux/environments'
 
-import useFormError from 'src/hooks/useFormError'
+import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
-
+import useEnvironment from 'src/services/hooks/environment'
 import {
   Text,
   Illustration,
@@ -19,9 +18,13 @@ import {
   Container,
   Button,
 } from 'src/components/Forms'
+import Alert from 'src/components/Forms/Alert'
+
 import Select, { OptionProps } from 'src/components/Forms/Select'
 
 import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
+import { useNotifications } from 'src/hooks/notification'
+
 interface FormData {
   type: {
     label: string
@@ -39,10 +42,23 @@ const environmentImage = getImageAssetURLFor('add-environment-image.png')
 const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
-  const [
-    persistedProjectOnboarding,
-    setPersistedProjectOnboarding,
-  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
+  const { notifySuccess } = useNotifications()
+  const [formError, setFormError] =
+    useState<null | { field: string; apiMessage: string }>(null)
+
+  const {
+    mutate,
+    data: openedEnvironment,
+    isError,
+    loading,
+    modify,
+    isUpdating,
+    isValidating,
+  } = useEnvironment(environmentId, {
+    revalidateOnFocus: false,
+  })
+  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
+    usePersistedLocalStorage('@project_on_boarding', 'false')
   const {
     setValue,
     setError,
@@ -53,34 +69,38 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     getValues,
   } = useForm<FormData>()
 
-  const {
-    openedEnvironment,
-    updateEnvironment,
-    resetEnvironmentError,
-  } = useEnvironments()
-
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(
-    openedEnvironment.error,
-    setError,
-    fieldList,
-    resetEnvironmentError
-  )
+  useFormError(isError, setError, fieldList)
 
-  const onSubmit = (data: FormData) => {
-    updateEnvironment({
-      id: environmentId,
-      type: data.type.value,
-      name: data.name,
-    })
-    backToListOfEnvironments()
+  const onSubmit = async (data: FormData) => {
+    setFormError(null)
+    try {
+      await modify.update(
+        parseInt(environmentId),
+        {
+          id: environmentId,
+          type: data.type.value,
+          name: data.name,
+        },
+        () => {
+          notifySuccess('Updated environment')
+          mutate()
+          stopOnboarding()
+          backToEnvironmentsList()
+        }
+      )
+    } catch (error) {
+      const parsedError = parseApiError(error as Error)
+      setFormError(parsedError.formError)
+      setError(...parsedError.fieldError)
+    }
   }
 
-  const backToListOfEnvironments = () => {
+  const backToEnvironmentsList = () => {
     navigate('../../')
   }
 
@@ -119,17 +139,10 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   }
 
   useEffect(() => {
-    if (openedEnvironment.success) {
-      stopOnboarding()
-      backToListOfEnvironments()
+    if (openedEnvironment && staticData.environments.types) {
+      handleTypeOptions(openedEnvironment)
     }
-  }, [openedEnvironment.success])
-
-  useEffect(() => {
-    if (openedEnvironment.data !== null && staticData.environments.types) {
-      handleTypeOptions(openedEnvironment.data)
-    }
-  }, [openedEnvironment.data, staticData.environments.types])
+  }, [openedEnvironment, staticData.environments.types])
 
   useEffect(() => {
     fetchEnvironmentOptions()
@@ -140,6 +153,9 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
 
   return (
     <Container>
+      {formError && (
+        <Alert type="error" alertDescription={formError.apiMessage} />
+      )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title="Ease your project management by gathering its resources by environments"
@@ -190,15 +206,19 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
               <Button
                 type="button"
                 buttonType="outlinedSecondary"
-                onClick={backToListOfEnvironments}
-                disabled={openedEnvironment.loading}
+                onClick={backToEnvironmentsList}
+                disabled={loading}
               >
                 CANCEL
               </Button>
             )}
           </CancelButton>
           <ConfirmButton>
-            <Button type="submit" loading={openedEnvironment.loading}>
+            <Button
+              type="submit"
+              disabled={isUpdating || isValidating}
+              loading={isUpdating}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>

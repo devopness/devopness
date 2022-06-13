@@ -3,6 +3,27 @@ import { ErrorOption } from 'react-hook-form'
 
 import { SdkExceptions } from '@devopness/sdk-js'
 
+type ParseApiError = (error: Error) => {
+  formError: { field: string; apiMessage: string }
+  fieldError: [string, ErrorOption]
+}
+
+export const parseApiError: ParseApiError = (error) => {
+  const parsedError: SdkExceptions.ErrorResponseData = JSON.parse(
+    JSON.stringify(error)
+  ).errors
+  const apiMessage = error.message
+  const firstError = Object.entries(parsedError)[0]
+  const [name, message] = firstError
+  const splitedName = name.split('.')
+  const parsedName = splitedName[splitedName.length - 1]
+
+  return {
+    formError: { field: name, apiMessage },
+    fieldError: [parsedName, { type: 'api', message: message[0] }],
+  }
+}
+
 const useFormError = (
   /**
    * Error response data
@@ -25,10 +46,7 @@ const useFormError = (
     Object.entries(errors).map(([name, message]) => {
       const splitedName = name.split('.')
 
-      const parsedName =
-        splitedName.length > 1
-          ? splitedName[splitedName.length - 1]
-          : splitedName[0]
+      const parsedName = splitedName[splitedName.length - 1]
 
       if (validateFields.includes(parsedName)) {
         setError(parsedName, { type: 'api', message: message[0] })

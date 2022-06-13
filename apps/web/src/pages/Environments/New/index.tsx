@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 
 import useFormError from '../../../hooks/useFormError'
 
@@ -18,7 +18,9 @@ import {
   Input,
   Container,
   Button,
-} from '../../../components/Forms'
+  Alert,
+} from 'src/components/Forms'
+
 import Select, { OptionProps } from 'src/components/Forms/Select'
 
 import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
@@ -36,25 +38,16 @@ interface FormData {
 const NewEnvironment = () => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
-
   const { openedProject } = useProjects()
-
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
 
-  const {
-    register,
-    handleSubmit,
-    formState,
-    setError,
-    control,
-    getValues,
-  } = useForm<FormData>()
+  const { register, handleSubmit, formState, setError, control, getValues } =
+    useForm<FormData>()
 
-  const {
-    addEnvironment,
-    openedEnvironment,
-    resetEnvironmentError,
-  } = useEnvironments()
+  const { addEnvironment, openedEnvironment, resetEnvironmentError } =
+    useEnvironments()
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(
@@ -93,6 +86,14 @@ const NewEnvironment = () => {
   }
 
   useEffect(() => {
+    if (openedEnvironment.error !== null) {
+      setFormErrors(openedEnvironment.error)
+    } else if (openedEnvironment.error !== null) {
+      setFormErrors(null)
+    }
+  }, [openedEnvironment.error, openedEnvironment.success])
+
+  useEffect(() => {
     if (openedEnvironment.success && openedEnvironment.data) {
       navigate(-1)
     }
@@ -111,9 +112,16 @@ const NewEnvironment = () => {
       resetOptions()
     }
   }, [])
+  const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
+    if (errors.message) {
+      return <Alert type="error" alertDescription={errors.message} />
+    }
+  }
 
   return (
     <Container>
+      {formErrors !== null && handleDisplayAlertError(formErrors)}
+
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title="Ease your project management by gathering its resources by environments"

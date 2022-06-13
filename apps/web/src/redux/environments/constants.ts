@@ -7,10 +7,6 @@ export const ADD_ENVIRONMENTS = `${duckNamePrefix}/ADD_ENVIRONMENTS`
 export const ADD_ENVIRONMENTS_DONE = `${duckNamePrefix}/ADD_ENVIRONMENTS_DONE`
 export const ADD_ENVIRONMENTS_ERROR = `${duckNamePrefix}/ADD_ENVIRONMENTS_ERROR`
 
-export const UPDATE_ENVIRONMENT = `${duckNamePrefix}/UPDATE_ENVIRONMENT`
-export const UPDATE_ENVIRONMENT_DONE = `${duckNamePrefix}/UPDATE_ENVIRONMENT_DONE`
-export const UPDATE_ENVIRONMENT_ERROR = `${duckNamePrefix}/UPDATE_ENVIRONMENT_ERROR`
-
 export const DELETE_ENVIRONMENT_BY_ID = `${duckNamePrefix}/DELETE_ENVIRONMENT_BY_ID`
 export const DELETE_ENVIRONMENT_BY_ID_DONE = `${duckNamePrefix}/DELETE_ENVIRONMENT_BY_ID_DONE`
 export const DELETE_ENVIRONMENT_BY_ID_ERROR = `${duckNamePrefix}/DELETE_ENVIRONMENT_BY_ID_ERROR`
@@ -42,26 +38,36 @@ export const addEnvironment = createAction(ADD_ENVIRONMENTS)
 export const addEnvironmentDone = createAction(ADD_ENVIRONMENTS_DONE)
 export const addEnvironmentError = createAction(ADD_ENVIRONMENTS_ERROR)
 
-export const updateEnvironment = createAction(UPDATE_ENVIRONMENT)
-export const updateEnvironmentDone = createAction(UPDATE_ENVIRONMENT_DONE)
-export const updateEnvironmentError = createAction(UPDATE_ENVIRONMENT_ERROR)
-
 export const deleteEnvironmentById = createAction(DELETE_ENVIRONMENT_BY_ID)
-export const deleteEnvironmentByIdDone = createAction(DELETE_ENVIRONMENT_BY_ID_DONE)
-export const deleteEnvironmentByIdError = createAction(DELETE_ENVIRONMENT_BY_ID_ERROR)
+export const deleteEnvironmentByIdDone = createAction(
+  DELETE_ENVIRONMENT_BY_ID_DONE
+)
+export const deleteEnvironmentByIdError = createAction(
+  DELETE_ENVIRONMENT_BY_ID_ERROR
+)
 
 export const resetEnvironmentsError = createAction(RESET_ENVIRONMENTS_ERROR)
 export const resetEnvironmentsSuccess = createAction(RESET_ENVIRONMENTS_SUCCESS)
 
 export const resetEnvironmentsData = createAction(RESET_ENVIRONMENTS_DATA)
 
-export const fetchEnvironmentsByProjectId = createAction(FETCH_ENVIRONMENTS_BY_PROJECT_ID)
-export const fetchEnvironmentsByProjectIdDone = createAction(FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE)
-export const fetchEnvironmentsByProjectIdError = createAction(FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR)
+export const fetchEnvironmentsByProjectId = createAction(
+  FETCH_ENVIRONMENTS_BY_PROJECT_ID
+)
+export const fetchEnvironmentsByProjectIdDone = createAction(
+  FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE
+)
+export const fetchEnvironmentsByProjectIdError = createAction(
+  FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR
+)
 
 export const fetchEnvironmentById = createAction(FETCH_ENVIRONMENT_BY_ID)
-export const fetchEnvironmentByIdDone = createAction(FETCH_ENVIRONMENT_BY_ID_DONE)
-export const fetchEnvironmentByIdError = createAction(FETCH_ENVIRONMENT_BY_ID_ERROR)
+export const fetchEnvironmentByIdDone = createAction(
+  FETCH_ENVIRONMENT_BY_ID_DONE
+)
+export const fetchEnvironmentByIdError = createAction(
+  FETCH_ENVIRONMENT_BY_ID_ERROR
+)
 
 export const linkServers = createAction(LINK_SERVERS)
 export const linkServersDone = createAction(LINK_SERVERS_DONE)

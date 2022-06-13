@@ -15,7 +15,6 @@ import {
   Actions,
   // constants
   ADD_ENVIRONMENTS,
-  UPDATE_ENVIRONMENT,
   FETCH_ENVIRONMENTS_BY_PROJECT_ID,
   FETCH_ENVIRONMENT_BY_ID,
   DELETE_ENVIRONMENT_BY_ID,
@@ -24,8 +23,6 @@ import {
   // actionCreators
   addEnvironmentDone,
   addEnvironmentError,
-  updateEnvironmentDone,
-  updateEnvironmentError,
   fetchEnvironmentByIdDone,
   fetchEnvironmentByIdError,
   deleteEnvironmentByIdDone,
@@ -34,77 +31,70 @@ import {
   linkServersError,
 } from './constants'
 
-export const addEnvironment = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(ADD_ENVIRONMENTS),
-  mergeMap<CreateActionProps, any>(action =>
-    environments.addEnvironment(
-      action.payload.projectId,
-      action.payload.data,
-      addEnvironmentDone,
-      addEnvironmentError,
+export const addEnvironment = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(ADD_ENVIRONMENTS),
+    mergeMap<CreateActionProps, any>((action) =>
+      environments.addEnvironment(
+        action.payload.projectId,
+        action.payload.data,
+        addEnvironmentDone,
+        addEnvironmentError
+      )
     )
   )
-)
 
-export const updateEnvironment = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(UPDATE_ENVIRONMENT),
-  mergeMap<CreateActionProps, any>(action =>
-    environments.updateEnvironment(
-      action.payload.data.id,
-      action.payload.data,
-      updateEnvironmentDone,
-      updateEnvironmentError,
-    )
-  ),
-)
-
-export const fetchEnvironmentsByProjectId = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_ENVIRONMENTS_BY_PROJECT_ID),
-  mergeMap<CreateActionProps, any>(action =>
-    environments.fetchEnvironmentsByProjectId(
-      action.payload.projectId,
+export const fetchEnvironmentsByProjectId = (
+  action$: ActionsObservable<Actions>
+) =>
+  action$.pipe(
+    ofType(FETCH_ENVIRONMENTS_BY_PROJECT_ID),
+    mergeMap<CreateActionProps, any>((action) =>
+      environments.fetchEnvironmentsByProjectId(action.payload.projectId)
     )
   )
-)
 
-export const deleteEnvironmentById = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(DELETE_ENVIRONMENT_BY_ID),
-  mergeMap<CreateActionProps, any>(action =>
-    environments.deleteEnvironmentById(
-      action.payload,
-      () => deleteEnvironmentByIdDone(action.payload),
-      deleteEnvironmentByIdError,
+export const deleteEnvironmentById = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(DELETE_ENVIRONMENT_BY_ID),
+    mergeMap<CreateActionProps, any>((action) =>
+      environments.deleteEnvironmentById(
+        action.payload,
+        () => deleteEnvironmentByIdDone(action.payload),
+        deleteEnvironmentByIdError
+      )
     )
   )
-)
 
-export const fetchEnvironmentById = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_ENVIRONMENT_BY_ID),
-  mergeMap<CreateActionProps, any>(action =>
-    environments.fetchEnvironmentById(
-      action.payload,
-      fetchEnvironmentByIdDone,
-      fetchEnvironmentByIdError,
-    )),
-)
-
-export const linkServers = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(LINK_SERVERS),
-  mergeMap<CreateActionProps, any>(action =>
-    environments.setServerLinkedToTheEnvironment(
-      action.payload.environmentId,
-      action.payload.data,
-      linkServersDone,
-      linkServersError,
+export const fetchEnvironmentById = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(FETCH_ENVIRONMENT_BY_ID),
+    mergeMap<CreateActionProps, any>((action) =>
+      environments.fetchEnvironmentById(
+        action.payload,
+        fetchEnvironmentByIdDone,
+        fetchEnvironmentByIdError
+      )
     )
   )
-)
+
+export const linkServers = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(LINK_SERVERS),
+    mergeMap<CreateActionProps, any>((action) =>
+      environments.setServerLinkedToTheEnvironment(
+        action.payload.environmentId,
+        action.payload.data,
+        linkServersDone,
+        linkServersError
+      )
+    )
+  )
 
 export default combineEpics(
   addEnvironment,
-  updateEnvironment,
   fetchEnvironmentsByProjectId,
   fetchEnvironmentById,
   deleteEnvironmentById,
-  linkServers,
+  linkServers
 )

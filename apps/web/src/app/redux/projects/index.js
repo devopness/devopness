@@ -49,22 +49,10 @@ export const useProjects = () => {
     actions.current = getActions()
   }, [])
 
-  const getTypeError = (error) => {
-    if (error && error.status === 403) {
-      return 'Forbidden'
-    }
-    return null
-  }
-
   useNotificationWithEffect(
     actions.current.resetProjectsDone,
     openedProject.success,
     'success'
-  )
-  useNotificationWithEffect(
-    actions.current.resetProjectsError,
-    openedProject.error,
-    getTypeError(openedProject.error)
   )
 
   return {

@@ -1,14 +1,15 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import useProject from 'src/services/hooks/project'
 import { useNotifications } from 'src/hooks/notification'
-import useFormError from 'src/hooks/useFormError'
+import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 
 import ProjectHearder from '../New/ProjectHearder'
 
 import { Label, Input, Container, Button } from 'src/components/Forms'
+import Alert from 'src/components/Forms/Alert'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 
@@ -18,16 +19,14 @@ export interface EditProjectsProps {
 
 const EditProjects = ({ projectId }: EditProjectsProps) => {
   const { navigate } = useLocation()
+  const [formError, setFormError] =
+    useState<null | { field: string; apiMessage: string }>(null)
 
-  const { project, isError, loading, modify, isUpdating, isValidating } =
+  const { project, loading, modify, isUpdating, isValidating, mutate } =
     useProject(projectId.toString(), { revalidateOnFocus: false })
   const { notifySuccess } = useNotifications()
 
-  const { register, handleSubmit, formState, setValue, setError, getValues } =
-    useForm()
-
-  const fieldList: string[] = Object.keys(getValues())
-  useFormError(isError, setError, fieldList)
+  const { register, handleSubmit, formState, setValue, setError } = useForm()
   const backToProjects = (): void => {
     navigate('/projects/')
   }
@@ -36,12 +35,17 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     name: string
   }
   const onSubmit = async ({ name }: onSubmitProps) => {
+    setFormError(null)
     try {
       await modify.update(projectId, name, () => {
         notifySuccess('Project successfully updated')
         backToProjects()
       })
-    } catch (error) {}
+    } catch (error) {
+      const parsedError = parseApiError(error as Error)
+      setFormError(parsedError.formError)
+      setError(...parsedError.fieldError)
+    }
   }
 
   useEffect(() => {
@@ -49,8 +53,12 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
       setValue('name', project?.data.name)
     }
   }, [project?.data])
+
   return (
     <Container>
+      {formError && (
+        <Alert type="error" alertDescription={formError.apiMessage} />
+      )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <ProjectHearder />
         <Label value="Project Name" />

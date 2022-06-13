@@ -33,9 +33,11 @@ const useProject = (
           id: projectId,
         })
         setIsUpdating(false)
+        mutate()
         return callback(response)
       } catch (error) {
         setIsUpdating(false)
+        throw error
       }
     },
   }

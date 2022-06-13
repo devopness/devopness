@@ -7,15 +7,13 @@ import * as actionCreators from './constants'
 import reducer, { initialState, InitialStateEnvironment } from './reducer'
 import epics from './epics'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 // Setup redux hook
 export const useEnvironments = () => {
-  const state = useSelector<InitialStateRoot, InitialStateEnvironment>(state => state.environments)
+  const state = useSelector<InitialStateRoot, InitialStateEnvironment>(
+    (state) => state.environments
+  )
   const { environments, openedEnvironment } = state
 
   const getParameter = (entryPoint: string) => {
@@ -31,20 +29,31 @@ export const useEnvironments = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    addEnvironment: (data: any) => dispatch(actionCreators.addEnvironment({ data, projectId })),
-    updateEnvironment: (data: any) => dispatch(actionCreators.updateEnvironment({ data })),
-    deleteEnvironmentById: (environmentId: number) => dispatch(actionCreators.deleteEnvironmentById(environmentId)),
-    fetchEnvironmentsByProjectId: () => dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId })),
-    fetchEnvironmentById: (environmentId: number) => dispatch(actionCreators.fetchEnvironmentById(environmentId)),
-    linkServers: (environmentId: number, data: any) => dispatch(actionCreators.linkServers({
-      environmentId,
-      data,
-    })),
-    resetEnvironmentsError: () => dispatch(actionCreators.resetEnvironmentsError()),
-    resetEnvironmentsSuccess: () => dispatch(actionCreators.resetEnvironmentsSuccess()),
-    resetEnvironmentsData: () => dispatch(actionCreators.resetEnvironmentsData()),
-    resetEnvironmentError: () => dispatch(actionCreators.resetEnvironmentError()),
-    resetEnvironmentSuccess: () => dispatch(actionCreators.resetEnvironmentSuccess()),
+    addEnvironment: (data: any) =>
+      dispatch(actionCreators.addEnvironment({ data, projectId })),
+    deleteEnvironmentById: (environmentId: number) =>
+      dispatch(actionCreators.deleteEnvironmentById(environmentId)),
+    fetchEnvironmentsByProjectId: () =>
+      dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId })),
+    fetchEnvironmentById: (environmentId: number) =>
+      dispatch(actionCreators.fetchEnvironmentById(environmentId)),
+    linkServers: (environmentId: number, data: any) =>
+      dispatch(
+        actionCreators.linkServers({
+          environmentId,
+          data,
+        })
+      ),
+    resetEnvironmentsError: () =>
+      dispatch(actionCreators.resetEnvironmentsError()),
+    resetEnvironmentsSuccess: () =>
+      dispatch(actionCreators.resetEnvironmentsSuccess()),
+    resetEnvironmentsData: () =>
+      dispatch(actionCreators.resetEnvironmentsData()),
+    resetEnvironmentError: () =>
+      dispatch(actionCreators.resetEnvironmentError()),
+    resetEnvironmentSuccess: () =>
+      dispatch(actionCreators.resetEnvironmentSuccess()),
     resetEnvironmentData: () => dispatch(actionCreators.resetEnvironmentData()),
   }
 
@@ -55,10 +64,21 @@ export const useEnvironments = () => {
     return null
   }
 
-  useNotificationWithEffect(actions.resetEnvironmentSuccess, openedEnvironment.success, 'success')
-  useNotificationWithEffect(actions.resetEnvironmentError, openedEnvironment.error, getTypeError(openedEnvironment.error))
-  useNotificationWithEffect(actions.resetEnvironmentsSuccess, environments.success, 'success')
-  useNotificationWithEffect(actions.resetEnvironmentsError, environments.error, getTypeError(environments.error))
+  useNotificationWithEffect(
+    actions.resetEnvironmentSuccess,
+    openedEnvironment.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetEnvironmentsSuccess,
+    environments.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetEnvironmentsError,
+    environments.error,
+    getTypeError(environments.error)
+  )
 
   return {
     ...state,

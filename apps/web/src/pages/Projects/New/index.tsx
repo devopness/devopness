@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import { useProjects } from 'src/app/redux/projects'
 import useLocation from 'src/hooks/useLocation'
+import useFormError from 'src/hooks/useFormError'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
-import { Label, Input, Container, Button } from 'src/components/Forms'
+import { Label, Input, Container, Button, Alert } from 'src/components/Forms'
 
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
@@ -23,6 +24,9 @@ export interface ProjectFormProps {
 const ProjectForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false)
   const { navigate } = useLocation()
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+
   const [persistedProjectOnboarding] = usePersistedLocalStorage(
     '@project_on_boarding',
     'false'
@@ -31,6 +35,14 @@ const ProjectForm = () => {
   const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
 
   const { addProject, openedProject, resetOpenedProject } = useProjects()
+
+  const fieldList: string[] = Object.keys(useFormMethods.getValues())
+  useFormError(
+    openedProject.error,
+    useFormMethods.setError,
+    fieldList,
+    resetOpenedProject
+  )
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
@@ -54,6 +66,14 @@ const ProjectForm = () => {
   const unmountComponent = () => {
     resetOpenedProject()
   }
+
+  useEffect(() => {
+    if (openedProject.error !== null) {
+      setFormErrors(openedProject.error)
+    } else if (openedProject.error !== null) {
+      setFormErrors(null)
+    }
+  }, [openedProject.error, openedProject.success])
 
   useEffect(() => {
     if (openedProject.data && openedProject.success) {
@@ -80,8 +100,16 @@ const ProjectForm = () => {
     },
   ]
 
+  const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
+    if (errors.message) {
+      return <Alert type="error" alertDescription={errors.message} />
+    }
+  }
+
   return (
     <Container noTopMargin={projectOnBoarding}>
+      {formErrors !== null && handleDisplayAlertError(formErrors)}
+
       {projectOnBoarding && (
         <FormProvider {...useFormMethods}>
           <Steppers<ProjectFormProps>
