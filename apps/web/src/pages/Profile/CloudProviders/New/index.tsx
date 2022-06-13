@@ -29,7 +29,7 @@ const NewCloudProvider = () => {
   const { location, navigate } = useLocation()
   const {
     fetchServerOptions,
-    staticData: { servers },
+    staticData: { servers, loading },
   } = useStaticData()
 
   const {
@@ -71,7 +71,12 @@ const NewCloudProvider = () => {
   const steppersData: StepperDataProps<CloudProviderForm>[] = [
     {
       label: 'Cloud Provider',
-      component: <ProviderStep cloudProviders={cloudProvidersOptions} />,
+      component: (
+        <ProviderStep
+          cloudProviders={cloudProvidersOptions}
+          loadingProviders={loading}
+        />
+      ),
       validateFields: ['provider_code'],
     },
     {
@@ -83,7 +88,9 @@ const NewCloudProvider = () => {
 
   const onSubmit = (data: CloudProviderForm): void => {
     const { provider_code, name, ...credentialsData } = data
-    const credentials = { credential: credentialsData } as SdkModels.CredentialSetting
+    const credentials = {
+      credential: credentialsData,
+    } as SdkModels.CredentialSetting
     const createCloudProvider: SdkModels.CredentialCreate = {
       name: data.name,
       provider_code: data.provider_code.value,

@@ -9,9 +9,13 @@ export interface CloudProviderOptions {
 
 interface ProviderProps {
   cloudProviders: CloudProviderOptions[]
+  loadingProviders: boolean
 }
 
-const ProviderStep = ({ cloudProviders }: ProviderProps) => {
+const ProviderStep = ({
+  cloudProviders,
+  loadingProviders,
+}: ProviderProps) => {
   const { formState, control } = useFormContext()
 
   return (
@@ -31,6 +35,7 @@ const ProviderStep = ({ cloudProviders }: ProviderProps) => {
             inputref={ref}
             options={cloudProviders}
             error={formState.errors?.provider_code}
+            isLoading={loadingProviders}
             placeholder="Select..."
             {...controllerProps}
           />
