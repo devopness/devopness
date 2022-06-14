@@ -12,7 +12,7 @@ import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import useDeployments from 'src/services/hooks/deployments'
-import usePaging from 'src/hooks/usePaging'
+import usePagination from 'src/hooks/usePagination'
 import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -37,7 +37,7 @@ interface DeploymentData extends SdkModels.Deployment {
 const Deployments = ({ applicationId }: any) => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
-  const { pagination, currentPage, setPageCount } = usePaging()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const { applicationDeployments, loading } = useBreadcrumbState(
     useDeployments(applicationId, currentPage)
   )
@@ -136,85 +136,88 @@ const Deployments = ({ applicationId }: any) => {
     )
   }
 
-  const columns = useMemo<Column<DeploymentData>[]>(() => [
-    {
-      accessor: 'status',
-      Header: 'Status',
-      Cell: (data: Cell<DeploymentData>) => {
-        const deploy: SdkModels.Deployment = data.row.original
-        if (deploy.status) {
-          const { icon, label, color } = getStatusColor(deploy.status)
+  const columns = useMemo<Column<DeploymentData>[]>(
+    () => [
+      {
+        accessor: 'status',
+        Header: 'Status',
+        Cell: (data: Cell<DeploymentData>) => {
+          const deploy: SdkModels.Deployment = data.row.original
+          if (deploy.status) {
+            const { icon, label, color } = getStatusColor(deploy.status)
 
-          return (
-            <StatusContent key={deploy.id}>
-              <IconContent color={color}>{iconLoader(icon, 13)}</IconContent>
-              <span>{label}</span>
-            </StatusContent>
-          )
-        }
-        return '—'
+            return (
+              <StatusContent key={deploy.id}>
+                <IconContent color={color}>{iconLoader(icon, 13)}</IconContent>
+                <span>{label}</span>
+              </StatusContent>
+            )
+          }
+          return '—'
+        },
       },
-    },
-    {
-      accessor: 'created_at',
-      Header: 'Start Time',
-      Cell: (data: Cell<DeploymentData>) => {
-        const createAtTooltip = `${handleFormatData(data.value)} (by ${
-          data.row.original.triggered_by_user?.name
-        })`
-        return (
-          <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
-            {createAtTooltip}
-          </Tooltip>
-        )
-      },
-    },
-    {
-      accessor: 'duration',
-      Header: 'Duration',
-      Cell: (data: Cell<DeploymentData>) => counterComponent(data),
-    },
-    {
-      accessor: 'commit',
-      Header: 'Branch',
-      Cell: (data: Cell<DeploymentData>) => {
-        const { commit }: DeploymentData = data.row.original
-
-        if (commit.message && commit.branch && commit.hash) {
+      {
+        accessor: 'created_at',
+        Header: 'Start Time',
+        Cell: (data: Cell<DeploymentData>) => {
+          const createAtTooltip = `${handleFormatData(data.value)} (by ${
+            data.row.original.triggered_by_user?.name
+          })`
           return (
-            <Tooltip key={data.row.id} title={<>{commit.message}</>}>
-              <Link href={commit.url} target="_blank">
-                <WrapperCommit>
-                  <BranchAndHash withEllipsis>{commit.branch}</BranchAndHash>
-                  <BranchAndHash>({commit.hash})</BranchAndHash>
-                </WrapperCommit>
-              </Link>
+            <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
+              {createAtTooltip}
             </Tooltip>
           )
-        }
-        return '—'
+        },
       },
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data: Cell<DeploymentData>) => (
-        <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            onClick={() => {
-              if (data.row.original.last_action) {
-                navigate(`/actions/${data.row.original.last_action.id}/`)
-              }
-            }}
-          >
-            LOGS
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ], [applicationDeployments?.data])
+      {
+        accessor: 'duration',
+        Header: 'Duration',
+        Cell: (data: Cell<DeploymentData>) => counterComponent(data),
+      },
+      {
+        accessor: 'commit',
+        Header: 'Branch',
+        Cell: (data: Cell<DeploymentData>) => {
+          const { commit }: DeploymentData = data.row.original
+
+          if (commit.message && commit.branch && commit.hash) {
+            return (
+              <Tooltip key={data.row.id} title={<>{commit.message}</>}>
+                <Link href={commit.url} target="_blank">
+                  <WrapperCommit>
+                    <BranchAndHash withEllipsis>{commit.branch}</BranchAndHash>
+                    <BranchAndHash>({commit.hash})</BranchAndHash>
+                  </WrapperCommit>
+                </Link>
+              </Tooltip>
+            )
+          }
+          return '—'
+        },
+      },
+      {
+        accessor: 'actions',
+        Header: '',
+        Cell: (data: Cell<DeploymentData>) => (
+          <ActionsContainer key={data.row.id}>
+            <Button
+              type="button"
+              typeSize="medium"
+              onClick={() => {
+                if (data.row.original.last_action) {
+                  navigate(`/actions/${data.row.original.last_action.id}/`)
+                }
+              }}
+            >
+              LOGS
+            </Button>
+          </ActionsContainer>
+        ),
+      },
+    ],
+    [applicationDeployments?.data]
+  )
 
   useEffect(() => {
     if (Array.isArray(applicationDeployments?.data)) {

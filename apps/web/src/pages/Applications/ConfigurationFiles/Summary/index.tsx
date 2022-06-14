@@ -2,7 +2,7 @@ import React, { useEffect, useState, Fragment, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Cell, Column } from 'react-table'
 import moment from 'moment'
-import usePaging from 'src/hooks/usePaging'
+import usePagination from 'src/hooks/usePagination'
 
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import Table from 'src/components/Table'
@@ -62,7 +62,7 @@ const ConfigurationFiles = ({
     'success'
   )
   const { navigate } = useLocation()
-  const { pagination, currentPage, setPageCount } = usePaging()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const {
     data: applicationConfigFiles,
     loading,
@@ -119,76 +119,81 @@ const ConfigurationFiles = ({
     }
   }, [applicationConfigFiles?.pageCount])
 
-  const columns = useMemo<Column<ConfigFilesData>[]>(() => [
-    {
-      accessor: 'key',
-      Header: 'File',
-      Cell: (data: Cell<ConfigFilesData>) => {
-        return (
-          <CopyToClipboard index={`file${data.row.index}`}>
-            {data.row.original.key}
-          </CopyToClipboard>
-        )
-      },
-    },
-    {
-      accessor: 'created_at',
-      Header: 'Created at',
-      Cell: (data: Cell<ConfigFilesData>) => {
-        const { created_at } = data.row.original
-        if (created_at) {
-          const formatedDate = moment(created_at).format('DD MMM YYYY, HH:mm a')
+  const columns = useMemo<Column<ConfigFilesData>[]>(
+    () => [
+      {
+        accessor: 'key',
+        Header: 'File',
+        Cell: (data: Cell<ConfigFilesData>) => {
           return (
-            <Tooltip title={formatedDate} enableOnlyWithEllipsisPoints>
-              {formatedDate}
-            </Tooltip>
+            <CopyToClipboard index={`file${data.row.index}`}>
+              {data.row.original.key}
+            </CopyToClipboard>
           )
-        }
-        return '—'
+        },
       },
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data: Cell<ConfigFilesData>) => {
-        let titleEditButton = data.row.original.hidden
-          ? 'This file is hidden, to modify this file values you need to delete and recreate it'
-          : undefined
-        return (
-          <ActionsContainer key={data.row.id}>
-            <Button
-              type="button"
-              typeSize="medium"
-              color={getColor('gray50')}
-              icon="edit"
-              buttonType={ButtonType.OutlinedAuxiliary}
-              onClick={() => {
-                navigate(
-                  `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/files/${data.row.original.id}/edit/`
-                )
-              }}
-              title={titleEditButton}
-              disabled={data.row.original.hidden}
-            >
-              EDIT
-            </Button>
-            <Button
-              type="button"
-              typeSize="medium"
-              color={getColor('gray50')}
-              icon="delete"
-              buttonType={ButtonType.OutlinedAuxiliary}
-              onClick={() => {
-                handleDeleteDialog(data.row.original)
-              }}
-            >
-              REMOVE
-            </Button>
-          </ActionsContainer>
-        )
+      {
+        accessor: 'created_at',
+        Header: 'Created at',
+        Cell: (data: Cell<ConfigFilesData>) => {
+          const { created_at } = data.row.original
+          if (created_at) {
+            const formatedDate = moment(created_at).format(
+              'DD MMM YYYY, HH:mm a'
+            )
+            return (
+              <Tooltip title={formatedDate} enableOnlyWithEllipsisPoints>
+                {formatedDate}
+              </Tooltip>
+            )
+          }
+          return '—'
+        },
       },
-    },
-  ], [applicationConfigFiles?.data])
+      {
+        accessor: 'actions',
+        Header: '',
+        Cell: (data: Cell<ConfigFilesData>) => {
+          let titleEditButton = data.row.original.hidden
+            ? 'This file is hidden, to modify this file values you need to delete and recreate it'
+            : undefined
+          return (
+            <ActionsContainer key={data.row.id}>
+              <Button
+                type="button"
+                typeSize="medium"
+                color={getColor('gray50')}
+                icon="edit"
+                buttonType={ButtonType.OutlinedAuxiliary}
+                onClick={() => {
+                  navigate(
+                    `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/files/${data.row.original.id}/edit/`
+                  )
+                }}
+                title={titleEditButton}
+                disabled={data.row.original.hidden}
+              >
+                EDIT
+              </Button>
+              <Button
+                type="button"
+                typeSize="medium"
+                color={getColor('gray50')}
+                icon="delete"
+                buttonType={ButtonType.OutlinedAuxiliary}
+                onClick={() => {
+                  handleDeleteDialog(data.row.original)
+                }}
+              >
+                REMOVE
+              </Button>
+            </ActionsContainer>
+          )
+        },
+      },
+    ],
+    [applicationConfigFiles?.data]
+  )
 
   return (
     <Fragment>

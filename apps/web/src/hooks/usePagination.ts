@@ -9,7 +9,7 @@ const getUrlParam = (param: string, urlParams: HLocation) => {
 const getPathNameWithoutTheLastSlash = () =>
   location.pathname.replace(/\/$/, '')
 
-export const usePaging = () => {
+export const usePagination = () => {
   const [currentPage, setCurrentPage] = useState<number | null>(null)
   const [pageCount, setPageCount] = useState(0)
   const { navigate, location: search } = useLocation()
@@ -48,7 +48,14 @@ export const usePaging = () => {
     navigate(getPageParams(page))
     setCurrentPage(page)
   }
-
+  useEffect(() => {
+    if (currentPage) {
+      const isCurrentPageInvalid = currentPage > pageCount
+      if (isCurrentPageInvalid) {
+        navigate(getPathNameWithoutTheLastSlash())
+      }
+    }
+  }, [pageCount])
   return {
     currentPage,
     setPageCount: (pageCount: number) => setPageCount(pageCount),
@@ -64,4 +71,4 @@ export const usePaging = () => {
   }
 }
 
-export default usePaging
+export default usePagination

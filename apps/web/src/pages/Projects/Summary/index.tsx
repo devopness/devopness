@@ -7,7 +7,7 @@ import Pagination from 'src/components/Pagination'
 
 import { useProfile } from 'src/app/redux/profile'
 
-import usePaging from 'src/hooks/usePaging'
+import usePagination from 'src/hooks/usePagination'
 import useProjects from 'src/services/hooks/projects'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
@@ -51,7 +51,7 @@ const ListCards = ({ projects }: ListCardsProps) => {
 }
 
 const Summary = () => {
-  const { pagination, currentPage, setPageCount } = usePaging()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const { projects, loading, pageCount } = useProjects(currentPage)
   const { navigate }: NavigateHistoryProps = useLocation()
 
@@ -66,7 +66,8 @@ const Summary = () => {
     const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
     if (!loading && projects) {
-      if (projects.length === 0) {
+      const emptyProjects = pageCount === 1 && projects.length === 0
+      if (emptyProjects) {
         setPersistedProjectOnboarding('true')
         navigate(`/projects/add/`)
       } else if (projectOnBoarding) {

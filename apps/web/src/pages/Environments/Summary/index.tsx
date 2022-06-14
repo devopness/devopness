@@ -14,7 +14,7 @@ import Pagination from 'src/components/Pagination'
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
 
-import usePaging from 'src/hooks/usePaging'
+import usePagination from 'src/hooks/usePagination'
 import useEnvironments from 'src/services/hooks/environments'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -70,7 +70,7 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
-  const { pagination, currentPage, setPageCount } = usePaging()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const environments = useBreadcrumbState(
     useEnvironments(projectId, currentPage)
   )
