@@ -116,14 +116,16 @@ const mountListActions = (actions: SdkModels.ActionListItem[]) => {
           : findModuleColorsAndIcons(currentResource as SdkModels.ResourceType)
 
       const statusColor = statusColors[status as SdkModels.ActionStatus]
-
+      const title = resource.data?.name
+        ? `${resource.type_human_readable}: ${resource.data?.name}`
+        : resource.type_human_readable
       return {
         id,
         icon: resourceModule?.icon,
         avatarWrapperBackgroundColor: resourceModule?.color,
         headerBackgroundColor: statusColor.background,
         headerBorderBottomColor: statusColor.borderLine,
-        title: `${resource.type_human_readable}: ${resource.data?.name}`,
+        title: title,
         subtitle: type_human_readable,
       }
     }
