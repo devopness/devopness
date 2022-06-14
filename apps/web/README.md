@@ -25,7 +25,7 @@ This project is the `Devopness` frontend web application.
 API_BASE_URL ='https://staging-api.devopness.com'
 ```
 
-> Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file.
+> Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file. Please, check out the next section for commands for that.
 
 ## Useful commands
 
