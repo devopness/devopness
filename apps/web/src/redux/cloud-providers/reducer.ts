@@ -48,7 +48,6 @@ export default (
         ...state,
         openedCredential: {
           ...state.openedCredential,
-          data: action.payload,
           loading: false,
           success: 'Cloud provider credentials successfully added!',
         },
