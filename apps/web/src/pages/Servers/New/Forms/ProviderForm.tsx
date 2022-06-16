@@ -11,11 +11,29 @@ import { useStaticData } from 'src/app/redux/static-data'
 import { getRandomCharacters } from 'src/helpers/random'
 import { convertBytesToGB } from 'src/helpers/format'
 
-import { Text, Label, Select } from 'src/components/Forms'
+import { Text, Label, Select, Input } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
-interface DigitalOceanFormProps {
-  providerName: string
+import { StepDetails } from '../New.types'
+
+interface ProviderFormProps {
+  providerName: string;
+  showDiskSizeInput?: boolean | false;
+}
+
+export const digitalOceanStepDetails: StepDetails = {
+  label: 'DigitalOcean',
+  validateFields: ['region', 'instance'],
+}
+
+export const awsStepDetails: StepDetails = {
+  label: 'Amazon Web Services',
+  validateFields: ['region', 'instance', 'storage_size'],
+}
+
+export const gcpStepDetails: StepDetails = {
+  label: 'Google Cloud Platform',
+  validateFields: ['region', 'instance', 'storage_size'],
 }
 
 export const ProviderHandler = (provider?: SdkModels.Provider) => {
@@ -44,12 +62,12 @@ export const ProviderHandler = (provider?: SdkModels.Provider) => {
   return { findCloudService, findRegionByCloudServiceCode }
 }
 
-const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
+const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
   const { fetchServerOptions, staticData } = useStaticData()
 
-  const { formState, register, control, setValue, watch } = useFormContext()
+  const { formState, register, control, setValue, watch, errors } = useFormContext()
 
   const watchCloudService = watch('cloud_service')
   const watchRegion = watch('region')
@@ -212,6 +230,23 @@ const ProviderForm = ({ providerName }: DigitalOceanFormProps) => {
         rules={{ required: true }}
         defaultValue={null}
       />
+      {showDiskSizeInput &&
+        <>
+          <Label
+            value="Disk size EBS (GB)"
+            help
+            helpValue="Volume size must be at least 8 GB."
+          />
+          <Input
+            type="number"
+            name="storage_size"
+            defaultValue="8"
+            min="8"
+            error={errors?.storage_size}
+            inputref={register({ required: true })}
+          />
+        </>
+      }
     </>
   )
 }

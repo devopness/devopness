@@ -86,6 +86,7 @@ const phpSVG = getImageAssetURLFor('icons_svgs/php.svg')
 const pythonSVG = getImageAssetURLFor('icons_svgs/python.svg')
 const awsSVG = getImageAssetURLFor('icons_svgs/aws.svg')
 const digitaloceanSVG = getImageAssetURLFor('icons_svgs/digitalocean.svg')
+const gcpSVG = getImageAssetURLFor('icons_svgs/gcp.svg')
 
 interface IconList {
   type: string
@@ -194,6 +195,11 @@ export const iconList: IconList[] = [
     type: 'image',
     accessor: 'ubuntu',
     component: ubuntuSVG,
+  },
+  {
+    type: 'image',
+    accessor: 'gcp',
+    component: gcpSVG,
   },
 ]
 

@@ -186,7 +186,7 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
         <Grid key="gridHeader" header>
           <MaterialCheckbox
             id="header"
-            onClick={() => {}}
+            onClick={() => { }}
             isChecked
             disabled
             error={false}
@@ -199,7 +199,7 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
           <Grid key={data.row.index}>
             <MaterialCheckbox
               id={`server${data.row.original.id}`}
-              onClick={() => {}}
+              onClick={() => { }}
               isChecked
               disabled
               error={false}
@@ -259,42 +259,43 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
             <DetailContentValue>Server OS: {osName}</DetailContentValue>
           </DetailContentInformation>
           {(provider === ProvidersAcronym.DIGITAL_OCEAN ||
-            provider === ProvidersAcronym.AWS) && (
-            <>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('mapPinLine', 13)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Region: {providers.region}
-                </DetailContentValue>
-              </DetailContentInformation>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('server', 13)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Instance: {providers.instance}
-                </DetailContentValue>
-              </DetailContentInformation>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('storage', 13, '', 0.3)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Details: {providers.details}
-                </DetailContentValue>
-              </DetailContentInformation>
-            </>
+            provider === ProvidersAcronym.AWS ||
+            provider === ProvidersAcronym.GCP) && (
+              <>
+                <DetailContentInformation>
+                  <ContentIcon
+                    backgroundColor={getColor('transparent')}
+                    color={getColor('gray')}
+                  >
+                    {iconLoader('mapPinLine', 13)}
+                  </ContentIcon>
+                  <DetailContentValue>
+                    Region: {providers.region}
+                  </DetailContentValue>
+                </DetailContentInformation>
+                <DetailContentInformation>
+                  <ContentIcon
+                    backgroundColor={getColor('transparent')}
+                    color={getColor('gray')}
+                  >
+                    {iconLoader('server', 13)}
+                  </ContentIcon>
+                  <DetailContentValue>
+                    Instance: {providers.instance}
+                  </DetailContentValue>
+                </DetailContentInformation>
+                <DetailContentInformation>
+                  <ContentIcon
+                    backgroundColor={getColor('transparent')}
+                    color={getColor('gray')}
+                  >
+                    {iconLoader('storage', 13, '', 0.3)}
+                  </ContentIcon>
+                  <DetailContentValue>
+                    Details: {providers.details}
+                  </DetailContentValue>
+                </DetailContentInformation>
+              </>
           )}
           {provider === ProvidersAcronym.AWS && (
             <DetailContentInformation>

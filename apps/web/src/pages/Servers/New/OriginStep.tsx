@@ -38,6 +38,11 @@ const cloudProviderOptions: OptionProps[] = [
     value: ProvidersAcronym.DIGITAL_OCEAN,
   },
   {
+    label: 'Google Cloud Platform',
+    icon: ProvidersAcronym.GCP,
+    value: ProvidersAcronym.GCP,
+  },
+  {
     label: 'Custom (Connect an existing server)',
     icon: 'server',
     value: ProvidersAcronym.SELF_HOSTED,
@@ -70,7 +75,7 @@ const OriginStep = ({ onChangeProvider }: OriginStepProps) => {
     return []
   }, [credentials.data])
 
-  const getCredentialsOptions = (providerSelected: 'aws' | 'digitalocean') => {
+  const getCredentialsOptions = (providerSelected: 'aws' | 'digitalocean' | 'gcp') => {
     const options: OptionProps[] = credentialsActive
       .filter(({ provider }) => {
         if (provider) {

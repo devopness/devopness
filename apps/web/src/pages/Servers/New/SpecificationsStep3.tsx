@@ -6,9 +6,9 @@ import ProviderServerOS from './Forms/ProviderServerOS'
 import { SpecificationsStepProps, ProvidersAcronym } from './New.types'
 
 const SpecificationsStep3 = ({ provider }: SpecificationsStepProps) => {
-  const { DIGITAL_OCEAN, AWS } = ProvidersAcronym
+  const { DIGITAL_OCEAN, AWS, GCP } = ProvidersAcronym
 
-  if (provider === DIGITAL_OCEAN || provider === AWS) {
+  if (provider === DIGITAL_OCEAN || provider === AWS || provider === GCP) {
     return <ProviderServerOS providerName={provider} />
   }
 

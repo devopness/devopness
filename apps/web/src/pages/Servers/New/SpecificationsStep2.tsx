@@ -1,18 +1,17 @@
 import React from 'react'
 
-import AWSForm from './Forms/AWSForm'
 import SelfHostedForm from './Forms/SelfHostedForm'
-import DigitalOceanForm from './Forms/DigitalOceanForm'
 
 import { SpecificationsStepProps, ProvidersAcronym } from './New.types'
+import ProviderForm from './Forms/ProviderForm'
 
 const SpecificationsStep2 = ({ provider }: SpecificationsStepProps) => {
   if (provider === ProvidersAcronym.DIGITAL_OCEAN) {
-    return <DigitalOceanForm />
+    return <ProviderForm providerName="digitalocean" />
   }
 
-  if (provider === ProvidersAcronym.AWS) {
-    return <AWSForm />
+  if (provider === ProvidersAcronym.AWS || provider === ProvidersAcronym.GCP) {
+    return <ProviderForm providerName={provider} showDiskSizeInput />
   }
 
   if (provider === ProvidersAcronym.SELF_HOSTED) {

@@ -16,8 +16,7 @@ import OriginStep from './OriginStep'
 import SpecificationsStep2 from './SpecificationsStep2'
 import SpecificationsStep3 from './SpecificationsStep3'
 import ReviewStep from './ReviewStep'
-import { awsStepDetails } from './Forms/AWSForm'
-import { digitalOceanStepDetails } from './Forms/DigitalOceanForm'
+import { awsStepDetails, digitalOceanStepDetails, gcpStepDetails } from './Forms/ProviderForm'
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
 
 import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
@@ -187,6 +186,8 @@ const AddServer = () => {
       return selfHostedStepDetails
     } else if (provider === ProvidersAcronym.AWS) {
       return awsStepDetails
+    } else if (provider === ProvidersAcronym.GCP) {
+      return gcpStepDetails
     } else if (provider === ProvidersAcronym.DIGITAL_OCEAN) {
       return digitalOceanStepDetails
     }

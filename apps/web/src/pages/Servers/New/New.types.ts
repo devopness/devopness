@@ -2,6 +2,7 @@ export enum ProvidersAcronym {
   SELF_HOSTED = 'self-hosted',
   AWS = 'aws',
   DIGITAL_OCEAN = 'digitalocean',
+  GCP = 'gcp',
 }
 
 export interface StepDetails {
