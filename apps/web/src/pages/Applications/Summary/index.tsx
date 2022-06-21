@@ -18,6 +18,7 @@ import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import { ActionsContainer, Link, WrapperCommit, BranchAndHash } from './styled'
+import usePagination from 'src/hooks/usePagination'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -48,7 +49,9 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
 const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
   const { navigate } = useLocation()
-  const { applications, isLoading } = useApplications(environmentId)
+  const { pagination, currentPage, setPageCount } = usePagination()
+
+  const { applications, isLoading } = useApplications(environmentId, currentPage)
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 
@@ -74,10 +77,16 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   }
 
   useEffect(() => {
-    if (Array.isArray(applications)) {
-      handleTableData(applications)
+    if (applications?.pageCount) {
+      setPageCount(applications?.pageCount)
     }
-  }, [applications])
+  }, [applications?.pageCount])
+
+  useEffect(() => {
+    if (Array.isArray(applications?.data)) {
+      handleTableData(applications?.data)
+    }
+  }, [applications?.data])
 
   const columns: Column<ApplicationTableData>[] = [
     {
@@ -242,6 +251,10 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
       isLoading={isLoading}
       loadingTableCells={loadingTableCells.applications}
       isEmpty={!tableData?.length}
+      paginationData={{
+        pageCount: applications?.pageCount || 0,
+        paginationProps: pagination,
+      }}
       emptyData={{
         image: EMPTY_APPLICATIONS,
       }}
