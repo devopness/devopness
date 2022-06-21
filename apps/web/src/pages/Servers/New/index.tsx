@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
-import { Container } from 'src/components/Forms'
+import { Container, OptionProps } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 
 import { useServers } from 'src/redux/servers'
@@ -20,10 +20,11 @@ import { awsStepDetails, digitalOceanStepDetails, gcpStepDetails } from './Forms
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
 
 import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
+import { useStaticData } from 'src/app/redux/static-data'
 
 const makeServerCreateDataForSelfHosted = (
   formData: CreateServerProps,
-  environmentId: number
+  environmentId: number,
 ): SdkModels.ServerCreate => ({
   hostname: formData.hostname,
   ip_address: formData.ip_address,
@@ -38,7 +39,7 @@ const makeServerCreateDataForSelfHosted = (
   },
 })
 
-const makeServerCreateDataForDigitalOcean = (
+const makeServerCreateDataForCSP = (
   formData: CreateServerProps,
   environmentId: number
 ): SdkModels.ServerCreate => ({
@@ -53,34 +54,7 @@ const makeServerCreateDataForDigitalOcean = (
     cloud_service: {
       name: formData.cloud_service.value as SdkModels.ServerCloudServiceName,
       settings: {
-        storage_size: 0,
-        instance_type: formData.instance.value,
-        region: formData.region.value,
-        os: {
-          name: 'ubuntu',
-          version: '18',
-        },
-      },
-    },
-  },
-})
-
-const makeServerCreateDataForAWS = (
-  formData: CreateServerProps,
-  environmentId: number
-): SdkModels.ServerCreate => ({
-  hostname: formData.hostname,
-  blueprint: {
-    validate_web_public_access: false,
-  },
-  environments: [{ id: environmentId }],
-  provision_settings: {
-    self_hosted: false,
-    credential_id: formData.credential_id.value as number,
-    cloud_service: {
-      name: formData.cloud_service.value as SdkModels.ServerCloudServiceName,
-      settings: {
-        storage_size: formData.storage_size,
+        storage_size: formData.storage_size ?? 0,
         instance_type: formData.instance.value,
         region: formData.region.value,
         os: {
@@ -105,6 +79,10 @@ const AddServer = () => {
     resetOpenedServerError,
     resetOpenedServerData,
   } = useServers()
+  const {
+    fetchServerOptions,
+    staticData: { servers, loading: loadingProviders },
+  } = useStaticData()
 
   const useFormMethods = useForm<CreateServerProps>({ mode: 'onBlur' })
   const fieldList = Object.keys(useFormMethods.getValues())
@@ -142,14 +120,10 @@ const AddServer = () => {
 
     const selectedProvider = getSelectedProviderAcronym(
       formData.credential_id.value
-    )
+    )?.toString()
 
-    if (selectedProvider === ProvidersAcronym.DIGITAL_OCEAN) {
-      return makeServerCreateDataForDigitalOcean(formData, environmentId)
-    }
-
-    if (selectedProvider === ProvidersAcronym.AWS) {
-      return makeServerCreateDataForAWS(formData, environmentId)
+    if (selectedProvider) {
+      return makeServerCreateDataForCSP(formData, environmentId)
     }
   }
 
@@ -170,13 +144,12 @@ const AddServer = () => {
   }
 
   const handleRedirectAfterSuccess = () => {
-    const { SELF_HOSTED, AWS, DIGITAL_OCEAN } = ProvidersAcronym
+    const { SELF_HOSTED } = ProvidersAcronym
 
     const isSelfHosted = provider === SELF_HOSTED
-    const isProviders = provider === AWS || provider === DIGITAL_OCEAN
     if (openedServer.data && isSelfHosted) {
       navigate(`../${openedServer.data.id}/setup/`)
-    } else if (openedServer.actionId && isProviders) {
+    } else if (openedServer.actionId) {
       navigate(`/actions/${openedServer.actionId}/`)
     }
   }
@@ -199,17 +172,31 @@ const AddServer = () => {
   }, [provider])
 
   useEffect(() => {
+    fetchServerOptions()
+  }, [])
+
+  useEffect(() => {
     if (openedServer.success) {
       handleRedirectAfterSuccess()
       resetOpenedServerData()
     }
   }, [openedServer.success, openedServer.actionId, openedServer.data, provider])
 
+  const validCloudProviders = servers.providers || []
+
+  const cloudProvidersOptions: OptionProps[] = validCloudProviders.map(
+    ({ value, human_readable }) => ({
+      value,
+      label: human_readable,
+      icon: value,
+    })
+  )
+
   const steppers: StepperDataProps<CreateServerProps>[] = [
     {
       label: 'Origin',
       component: (
-        <OriginStep key="origin_step" onChangeProvider={handleChangeProvider} />
+        <OriginStep key="origin_step" onChangeProvider={handleChangeProvider} cloudProviderOptions={cloudProvidersOptions} loadingProviders={loadingProviders} />
       ),
       validateFields: ['provision_settings', 'credential_id'],
     },

@@ -97,6 +97,7 @@ interface IconList {
 export const iconList: IconList[] = [
   { type: 'icon', accessor: 'key', component: GoKey },
   { type: 'icon', accessor: 'server', component: FaServer },
+  { type: 'icon', accessor: 'self-hosted', component: FaServer },
   { type: 'icon', accessor: 'sortIcon', component: FaSort },
   { type: 'icon', accessor: 'add', component: MdAdd },
   {

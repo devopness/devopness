@@ -26,36 +26,12 @@ const connectCloudProvider: OptionProps = {
   isCreateLink: true,
 }
 
-const cloudProviderOptions: OptionProps[] = [
-  {
-    label: 'Amazon Web Services',
-    icon: ProvidersAcronym.AWS,
-    value: ProvidersAcronym.AWS,
-  },
-  {
-    label: 'DigitalOcean',
-    icon: ProvidersAcronym.DIGITAL_OCEAN,
-    value: ProvidersAcronym.DIGITAL_OCEAN,
-  },
-  {
-    label: 'Google Cloud Platform',
-    icon: ProvidersAcronym.GCP,
-    value: ProvidersAcronym.GCP,
-  },
-  {
-    label: 'Custom (Connect an existing server)',
-    icon: 'server',
-    value: ProvidersAcronym.SELF_HOSTED,
-    iconSize: 14,
-  },
-]
-
 const getCredentialsActive = (credentials: SdkModels.Credential[]) => {
   const actives = credentials.filter((credential) => credential.active)
   return actives
 }
 
-const OriginStep = ({ onChangeProvider }: OriginStepProps) => {
+const OriginStep = ({ onChangeProvider, cloudProviderOptions, loadingProviders }: OriginStepProps) => {
   const [credentialOptions, setCredentialOptions] = useState<OptionProps[]>([])
 
   const { formState, control, watch, setValue } = useFormContext()
@@ -75,11 +51,11 @@ const OriginStep = ({ onChangeProvider }: OriginStepProps) => {
     return []
   }, [credentials.data])
 
-  const getCredentialsOptions = (providerSelected: 'aws' | 'digitalocean' | 'gcp') => {
+  const getCredentialsOptions = (selectedProvider: string) => {
     const options: OptionProps[] = credentialsActive
       .filter(({ provider }) => {
         if (provider) {
-          return provider.code === providerSelected
+          return provider.code === selectedProvider
         }
         return false
       })
@@ -141,6 +117,7 @@ const OriginStep = ({ onChangeProvider }: OriginStepProps) => {
             inputref={ref}
             options={cloudProviderOptions}
             error={formState.errors?.provision_settings}
+            isLoading={loadingProviders}
             {...controllerProps}
           />
         )}

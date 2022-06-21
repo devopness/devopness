@@ -1,3 +1,5 @@
+import { OptionProps } from 'src/components/Forms'
+
 export enum ProvidersAcronym {
   SELF_HOSTED = 'self-hosted',
   AWS = 'aws',
@@ -16,6 +18,8 @@ export interface SpecificationsStepProps {
 
 export interface OriginStepProps {
   onChangeProvider: (credentialId: ProvidersAcronym) => void
+  cloudProviderOptions: OptionProps[]
+  loadingProviders: boolean
 }
 
 export interface CreateServerProps {
