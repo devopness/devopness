@@ -66,6 +66,7 @@ const NewCloudProvider = () => {
     ({ value, human_readable }) => ({
       value,
       label: human_readable,
+      icon: value
     })
   )
   const steppersData: StepperDataProps<CloudProviderForm>[] = [
