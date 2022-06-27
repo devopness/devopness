@@ -12,9 +12,10 @@ import TableWrapper from 'src/common/TableWrapper'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 
-import { useSSHKeys } from 'src/app/redux/ssh-keys'
+import useSSHKeys from 'src/services/hooks/sshKeys'
 
 import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
@@ -36,8 +37,9 @@ interface SshKeysProps {
 const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   const [tableData, setTableData] = useState<SshKeyData[]>([])
   const { navigate } = useLocation()
+  const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { sshKeys } = useSSHKeys()
+  const { sshKeys, isLoading } = useSSHKeys(parseInt(environmentId), currentPage)
 
   const columns: Column<SshKeyData>[] = [
     {
@@ -87,18 +89,28 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(sshKeys.data)) {
-      setTableData(sshKeys.data)
+    if (sshKeys?.pageCount) {
+      setPageCount(sshKeys?.pageCount)
     }
-  }, [sshKeys.data])
+  }, [sshKeys?.pageCount])
+
+  useEffect(() => {
+    if (Array.isArray(sshKeys?.data)) {
+      setTableData(sshKeys?.data)
+    }
+  }, [sshKeys?.data])
 
   return (
     <TableWrapper
-      isLoading={sshKeys.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.ssh_keys}
       isEmpty={!tableData?.length}
       emptyData={{
         image: EMPTY_SSH_KEYS,
+      }}
+      paginationData={{
+        pageCount: sshKeys?.pageCount || 0,
+        paginationProps: pagination,
       }}
     >
       <Table<SshKeyData>

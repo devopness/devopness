@@ -13,8 +13,6 @@ import {
   // Actions
   fetchSSHKeysByProjectIdDone,
   fetchSSHKeysByProjectIdError,
-  fetchListEnvironmentSshKeysDone,
-  fetchListEnvironmentSshKeysError,
   fetchSSHKeysByIdDone,
   fetchSSHKeysByIdError,
   addSSHKeysDone,
@@ -26,7 +24,6 @@ import {
 
   // Types
   FETCH_SSH_KEYS_BY_PROJECT_ID,
-  FETCH_LIST_ENVIRONMENT_SSH_KEYS,
   ADD_SSH_KEYS,
   DELETE_SSH_KEYS,
   UPDATE_SSH_KEYS,
@@ -41,18 +38,6 @@ export const fetchSSHKeysByProjectId = (action$) =>
         action.payload.params.projectId,
         fetchSSHKeysByProjectIdDone,
         fetchSSHKeysByProjectIdError
-      )
-    )
-  )
-
-export const fetchListEnvironmentSshKeys = (action$) =>
-  action$.pipe(
-    ofType(FETCH_LIST_ENVIRONMENT_SSH_KEYS),
-    mergeMap((action) =>
-      sshKeys.fetchListEnvironmentSshKeys(
-        action.payload.params.environmentId,
-        fetchListEnvironmentSshKeysDone,
-        fetchListEnvironmentSshKeysError
       )
     )
   )
@@ -109,7 +94,6 @@ export const updateSSHKeys = (action$) =>
 
 export default combineEpics(
   fetchSSHKeysByProjectId,
-  fetchListEnvironmentSshKeys,
   fetchSSHKeysById,
   addSSHKeys,
   deleteSSHKeys,

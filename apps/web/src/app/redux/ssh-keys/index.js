@@ -37,12 +37,6 @@ export const useSSHKeys = () => {
           params: { data, projectId },
         })
       ),
-    fetchListEnvironmentSshKeys: (environmentId) =>
-      dispatch(
-        actionCreators.fetchListEnvironmentSshKeys({
-          params: { environmentId },
-        })
-      ),
     fetchSSHKeysById: (sshKeyId) =>
       dispatch(
         actionCreators.fetchSSHKeysById({

@@ -13,18 +13,6 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  fetchListEnvironmentSshKeys: (
-    environmentId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.environments.sshKeys.listEnvironmentSshKeys(environmentId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchSSHKeysById: (
     sshKeyId: number,
     callbackSuccess: Function,

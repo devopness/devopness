@@ -22,37 +22,7 @@ export const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID:
-    case actions.FETCH_LIST_ENVIRONMENT_SSH_KEYS:
-      return {
-        ...state,
-        sshKeys: {
-          ...state.sshKeys,
-          loading: true,
-        },
-      }
-
-    case actions.FETCH_SSH_KEYS_BY_PROJECT_ID_ERROR:
-    case actions.FETCH_LIST_ENVIRONMENT_SSH_KEYS_ERROR:
-      return {
-        ...state,
-        sshKeys: {
-          ...state.sshKeys,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_SSH_KEYS_BY_PROJECT_ID_DONE:
-    case actions.FETCH_LIST_ENVIRONMENT_SSH_KEYS_DONE:
-      return {
-        ...state,
-        sshKeys: {
-          ...state.sshKeys,
-          data: action.payload.data,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_SSH_KEYS_BY_ID:
       return {
         ...state,
