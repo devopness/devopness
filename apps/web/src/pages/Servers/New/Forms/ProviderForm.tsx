@@ -71,6 +71,7 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
 
   const watchCloudService = watch('cloud_service')
   const watchRegion = watch('region')
+  const watchInstance = watch('instance')
 
   const providerSettings = useMemo(() => {
     const { providers } = staticData.servers
@@ -78,7 +79,7 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
     if (Array.isArray(providers)) {
       return providers.find((provider) => provider.value === providerName)
     }
-  }, [staticData.servers.providers])
+  }, [staticData.servers.providers, providerName])
 
   const providerHandler = ProviderHandler(providerSettings)
 
@@ -158,6 +159,21 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
     return []
   }, [watchCloudService, watchRegion])
 
+  const minStorageSize = useMemo<number>(() => {
+    if (watchCloudService?.value && watchRegion?.value) {
+      const region = providerHandler.findRegionByCloudServiceCode(
+        watchCloudService.value,
+        watchRegion.value
+      )
+
+      if (region && watchInstance?.value) {
+        return region.available_instances.find(instance => instance.name === watchInstance.value)?.default_disk_size ?? 0
+      }
+    }
+
+    return 0
+  }, [watchCloudService, watchRegion, watchInstance])
+
   useEffect(() => {
     if (watchServername !== null) {
       handleChangeHostName(watchServername)
@@ -230,22 +246,21 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
         rules={{ required: true }}
         defaultValue={null}
       />
-      {showDiskSizeInput &&
-        <>
+      {(showDiskSizeInput && minStorageSize)
+        ? (<>
           <Label
-            value="Disk size EBS (GB)"
+            value={`Disk size (GB)`}
             help
-            helpValue="Volume size must be at least 8 GB."
+            helpValue={`Volume size must be at least ${minStorageSize} GB.`}
           />
           <Input
             type="number"
             name="storage_size"
-            defaultValue="8"
-            min="8"
+            defaultValue={minStorageSize}
             error={errors?.storage_size}
-            inputref={register({ required: true })}
+            inputref={register({ required: true, min: { value: minStorageSize, message: `Volume size must be at least ${minStorageSize} GB` }, })}
           />
-        </>
+        </>) : <React.Fragment />
       }
     </>
   )
