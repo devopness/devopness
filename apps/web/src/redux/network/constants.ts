@@ -7,10 +7,6 @@ export const FETCH_NETWORK_RULES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_NETWOR
 export const FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE`
 export const FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR`
 
-export const FETCH_LIST_ENVIRONMENT_NETWORK_RULES = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_NETWORK_RULES`
-export const FETCH_LIST_ENVIRONMENT_NETWORK_RULES_DONE = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_NETWORK_RULES_DONE`
-export const FETCH_LIST_ENVIRONMENT_NETWORK_RULES_ERROR = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_NETWORK_RULES_ERROR`
-
 export const FETCH_NETWORK_RULE_BY_ID = `${duckNamePrefix}/FETCH_NETWORK_RULE_BY_ID`
 export const FETCH_NETWORK_RULE_BY_ID_DONE = `${duckNamePrefix}/FETCH_NETWORK_RULE_BY_ID_DONE`
 export const FETCH_NETWORK_RULE_BY_ID_ERROR = `${duckNamePrefix}/FETCH_NETWORK_RULE_BY_ID_ERROR`
@@ -44,16 +40,6 @@ export const fetchNetworkRulesByProjectIdDone = createAction(
 )
 export const fetchNetworkRulesByProjectIdError = createAction(
   FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR
-)
-
-export const fetchListEnvironmentNetworkRules = createAction(
-  FETCH_LIST_ENVIRONMENT_NETWORK_RULES
-)
-export const fetchListEnvironmentNetworkRulesDone = createAction(
-  FETCH_LIST_ENVIRONMENT_NETWORK_RULES_DONE
-)
-export const fetchListEnvironmentNetworkRulesError = createAction(
-  FETCH_LIST_ENVIRONMENT_NETWORK_RULES_ERROR
 )
 
 export const fetchNetworkRuleById = createAction(FETCH_NETWORK_RULE_BY_ID)

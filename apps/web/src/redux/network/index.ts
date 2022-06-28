@@ -29,13 +29,6 @@ export const useNetwork = () => {
         actionCreators.fetchNetworkRulesByProjectId({ params: { projectId } })
       )
     },
-    fetchListEnvironmentNetworkRules: (environmentId: number) => {
-      return dispatch(
-        actionCreators.fetchListEnvironmentNetworkRules({
-          params: { environmentId },
-        })
-      )
-    },
     fetchNetworkRuleById: (ruleId: number) => {
       return dispatch(
         actionCreators.fetchNetworkRuleById({ params: { ruleId } })

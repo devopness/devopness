@@ -11,7 +11,9 @@ import Button, { ButtonType } from '../../../components/Button'
 import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import { useNetwork } from '../../../redux/network'
+import useNetworkRules from 'src/services/hooks/networkRules'
+import usePagination from 'src/hooks/usePagination'
+
 import { getColor } from '../../../helpers/theme'
 import { getImageAssetURLFor } from '../../../helpers/assets'
 import useLocation from 'src/hooks/useLocation'
@@ -24,7 +26,9 @@ interface NetworkRuleData extends SdkModels.NetworkRule {
   actions?: any
 }
 
-interface NetworkRuleProps extends RouteComponentProps {}
+interface NetworkRuleProps extends RouteComponentProps {
+  environmentId: string
+}
 
 const setTooltipOfText = (value: string) => (
   <Tooltip title={value} enableOnlyWithEllipsisPoints>
@@ -32,11 +36,11 @@ const setTooltipOfText = (value: string) => (
   </Tooltip>
 )
 
-const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
+const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
   const [tableData, setTableData] = useState<NetworkRuleData[]>([])
   const { navigate } = useLocation()
-
-  const { network } = useNetwork()
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const { networkRules, isLoading } = useNetworkRules(parseInt(environmentId), currentPage)
 
   const columns: Column<NetworkRuleData>[] = [
     {
@@ -72,16 +76,26 @@ const NetworkRule = ({ uri, path }: NetworkRuleProps) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(network.data)) {
-      setTableData(network.data)
+    if (Array.isArray(networkRules?.data)) {
+      setTableData(networkRules?.data)
     }
-  }, [network.data])
+  }, [networkRules?.data])
+
+  useEffect(() => {
+    if (networkRules?.pageCount) {
+      setPageCount(networkRules?.pageCount)
+    }
+  }, [networkRules?.pageCount])
 
   return (
     <TableWrapper
-      isLoading={network.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.network_rules}
       isEmpty={!tableData?.length}
+      paginationData={{
+        pageCount: networkRules?.pageCount || 0,
+        paginationProps: pagination,
+      }}
       emptyData={{
         image: EMPTY_NETWORK_RULES,
       }}

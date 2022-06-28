@@ -17,8 +17,6 @@ import {
   addNetworkRuleError,
   fetchNetworkRulesByProjectIdDone,
   fetchNetworkRulesByProjectIdError,
-  fetchListEnvironmentNetworkRulesDone,
-  fetchListEnvironmentNetworkRulesError,
   fetchNetworkRuleByIdDone,
   fetchNetworkRuleByIdError,
   deleteNetworkRuleDone,
@@ -31,7 +29,6 @@ import {
   DELETE_NETWORK_RULE,
   UPDATE_NETWORK_RULE,
   FETCH_NETWORK_RULES_BY_PROJECT_ID,
-  FETCH_LIST_ENVIRONMENT_NETWORK_RULES,
   FETCH_NETWORK_RULE_BY_ID,
 } from './constants'
 
@@ -46,22 +43,6 @@ export const fetchNetworkRules = (
           action.payload.params.projectId,
           fetchNetworkRulesByProjectIdDone,
           fetchNetworkRulesByProjectIdError
-        )
-      }
-    })
-  )
-
-export const fetchListEnvironmentNetworkRules = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(FETCH_LIST_ENVIRONMENT_NETWORK_RULES),
-    mergeMap<CreateActionProps, any>((action) => {
-      if (action.payload.params.environmentId) {
-        return networkRules.fetchListEnvironmentNetworkRules(
-          action.payload.params.environmentId,
-          fetchListEnvironmentNetworkRulesDone,
-          fetchListEnvironmentNetworkRulesError
         )
       }
     })
@@ -132,7 +113,6 @@ export const updateNetworkRule = (
   )
 
 export default combineEpics(
-  fetchListEnvironmentNetworkRules,
   fetchNetworkRules,
   addNetworkRule,
   deleteNetworkRule,

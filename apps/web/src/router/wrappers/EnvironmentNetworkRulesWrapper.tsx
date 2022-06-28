@@ -11,21 +11,13 @@ const EnvironmentNetworkRulesWrapper = ({
   children,
   environmentId,
 }: PropsWithChildren<EnvironmentNetworkRulesWrapperProps>) => {
-  const { fetchListEnvironmentNetworkRules, resetNetworkData } = useNetwork()
+  const { resetNetworkData } = useNetwork()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
     function loadEnvironmentNetworkRules() {
       if (!environmentId || isNaN(Number(environmentId))) {
         hookLocation.navigate('/404')
-      } else {
-        const regexContext = 'environments/[0-9]+/network[/]?$'
-        const isNetworksContext = Boolean(
-          hookLocation.location.pathname.match(regexContext)
-        )
-        if (isNetworksContext) {
-          fetchListEnvironmentNetworkRules(Number(environmentId))
-        }
       }
       return function cleanupEnvironmentNetworkRules() {
         resetNetworkData()

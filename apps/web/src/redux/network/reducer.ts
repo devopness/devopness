@@ -34,7 +34,6 @@ export default (
   action: CreateActionProps
 ) => {
   switch (action.type) {
-    case actions.FETCH_LIST_ENVIRONMENT_NETWORK_RULES:
     case actions.FETCH_NETWORK_RULES_BY_PROJECT_ID:
       return {
         ...state,
@@ -44,7 +43,6 @@ export default (
         },
       }
 
-    case actions.FETCH_LIST_ENVIRONMENT_NETWORK_RULES_ERROR:
     case actions.FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR:
       return {
         ...state,
@@ -55,7 +53,6 @@ export default (
         },
       }
 
-    case actions.FETCH_LIST_ENVIRONMENT_NETWORK_RULES_DONE:
     case actions.FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE:
       return {
         ...state,

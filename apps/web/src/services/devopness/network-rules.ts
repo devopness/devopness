@@ -14,20 +14,6 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  fetchListEnvironmentNetworkRules: (
-    environmentId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.environments.networkRules.listEnvironmentNetworkRules(
-          environmentId
-        ),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchNetworRulesById: (
     ruleId: number,
     callbackSuccess: Function,
