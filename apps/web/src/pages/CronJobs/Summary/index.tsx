@@ -12,9 +12,10 @@ import TableWrapper from 'src/common/TableWrapper'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { useCronJobs } from 'src/redux/cron-jobs'
+import useCronJobs from 'src/services/hooks/cronJobs'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
 
 import { ActionsContainer, Link } from './styled'
 
@@ -32,7 +33,9 @@ interface CronJobProps {
 const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   const [tableData, setTableData] = useState<CronJobData[]>([])
   const { navigate } = useLocation()
-  const { cronJobs } = useCronJobs()
+  const { pagination, currentPage, setPageCount } = usePagination()
+
+  const { cronJobs, isLoading } = useCronJobs(environmentId, currentPage)
 
   const columns: Column<CronJobData>[] = [
     {
@@ -127,16 +130,26 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(cronJobs.data)) {
-      setTableData(cronJobs.data)
+    if (Array.isArray(cronJobs?.data)) {
+      setTableData(cronJobs?.data)
     }
-  }, [cronJobs.data])
+  }, [cronJobs?.data])
+
+  useEffect(() => {
+    if (cronJobs?.pageCount) {
+      setPageCount(cronJobs?.pageCount)
+    }
+  }, [cronJobs?.pageCount])
 
   return (
     <TableWrapper
-      isLoading={cronJobs.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.cronjobs}
       isEmpty={!tableData?.length}
+      paginationData={{
+        pageCount: cronJobs?.pageCount || 0,
+        paginationProps: pagination,
+      }}
       emptyData={{
         image: EMPTY_CRON_JOBS,
       }}

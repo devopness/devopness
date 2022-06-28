@@ -8,14 +8,12 @@ import { SdkModels } from '@devopness/sdk-js'
 import epics from './epics'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 export const useCronJobs = () => {
-  const state = useSelector<InitialStateRoot, InitialStateCronJob>(state => state.cronJobs)
+  const state = useSelector<InitialStateRoot, InitialStateCronJob>(
+    (state) => state.cronJobs
+  )
 
   const getParameter = (entryPoint: string) => {
     const href = window.location.href
@@ -29,22 +27,32 @@ export const useCronJobs = () => {
 
   const dispatch = useDispatch()
   const actions = {
-    addCronJobs: (data: SdkModels.CronJobCreate) => dispatch(actionCreators.addCronJobs({
-      params: { data, projectId }
-    })),
-    updateCronJob: (data: SdkModels.CronJobUpdate) => dispatch(actionCreators.updateCronJob({ params: { data } })),
-    fetchCronJobsByProjectId: () => dispatch(actionCreators.fetchCronJobsByProjectId({
-      params: { projectId }
-    })),
-    fetchListEnvironmentCronJobs: (environmentId: number) => dispatch(actionCreators.fetchListEnvironmentCronJobs({
-      params: { environmentId }
-    })),
-    fetchCronJobsById: (cronJobId: number) => dispatch(actionCreators.fetchCronJobsById({
-      params: { cronJobId }
-    })),
-    deleteCronJobs: (keyId: number) => dispatch(actionCreators.deleteCronJobs({
-      params: { keyId, projectId }
-    })),
+    addCronJobs: (data: SdkModels.CronJobCreate) =>
+      dispatch(
+        actionCreators.addCronJobs({
+          params: { data, projectId },
+        })
+      ),
+    updateCronJob: (data: SdkModels.CronJobUpdate) =>
+      dispatch(actionCreators.updateCronJob({ params: { data } })),
+    fetchCronJobsByProjectId: () =>
+      dispatch(
+        actionCreators.fetchCronJobsByProjectId({
+          params: { projectId },
+        })
+      ),
+    fetchCronJobsById: (cronJobId: number) =>
+      dispatch(
+        actionCreators.fetchCronJobsById({
+          params: { cronJobId },
+        })
+      ),
+    deleteCronJobs: (keyId: number) =>
+      dispatch(
+        actionCreators.deleteCronJobs({
+          params: { keyId, projectId },
+        })
+      ),
     resetCronJobData: () => dispatch(actionCreators.resetCronJobData()),
     resetCronJobsError: () => dispatch(actionCreators.resetCronJobsError()),
     resetCronJobsSuccess: () => dispatch(actionCreators.resetCronJobsSuccess()),
@@ -56,8 +64,16 @@ export const useCronJobs = () => {
       dispatch(actionCreators.resetOpenedCronJobsSuccess()),
   }
 
-  useNotificationWithEffect(actions.resetCronJobsSuccess, state.cronJobs.success, 'success')
-  useNotificationWithEffect(actions.resetOpenedCronJobsSuccess, state.openedCronJob.success, 'success')
+  useNotificationWithEffect(
+    actions.resetCronJobsSuccess,
+    state.cronJobs.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetOpenedCronJobsSuccess,
+    state.openedCronJob.success,
+    'success'
+  )
 
   return {
     ...state,

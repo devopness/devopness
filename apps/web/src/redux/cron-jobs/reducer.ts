@@ -31,37 +31,8 @@ export default (
 ) => {
   switch (action.type) {
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID:
-    case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS:
-      return {
-        ...state,
-        cronJobs: {
-          ...state.cronJobs,
-          loading: true,
-        },
-      }
-
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_DONE:
-    case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS_DONE:
-      return {
-        ...state,
-        cronJobs: {
-          ...state.cronJobs,
-          data: action.payload.data,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_CRON_JOBS_BY_PROJECT_ID_ERROR:
-    case actions.FETCH_LIST_ENVIRONMENT_CRON_JOBS_ERROR:
-      return {
-        ...state,
-        cronJobs: {
-          ...state.cronJobs,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_CRON_JOBS_BY_ID:
       return {
         ...state,
