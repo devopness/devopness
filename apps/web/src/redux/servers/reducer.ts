@@ -71,37 +71,8 @@ export default (
       }
 
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID:
-    case actionCreator.FETCH_LIST_ENVIRONMENT_SERVERS:
-      return {
-        ...state,
-        servers: {
-          ...state.servers,
-          loading: true,
-        },
-      }
-
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_DONE:
-    case actionCreator.FETCH_LIST_ENVIRONMENT_SERVERS_DONE:
-      return {
-        ...state,
-        servers: {
-          ...state.servers,
-          data: action.payload.data,
-          loading: false,
-        },
-      }
-
     case actionCreator.FETCH_SERVERS_BY_PROJECT_ID_ERROR:
-    case actionCreator.FETCH_LIST_ENVIRONMENT_SERVERS_ERROR:
-      return {
-        ...state,
-        servers: {
-          ...state.servers,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actionCreator.ADD_SERVER:
       return {
         ...state,

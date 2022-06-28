@@ -49,16 +49,20 @@ export const fetchServerByIdDone = createAction(FETCH_SERVER_BY_ID_DONE)
 export const fetchServerByIdError = createAction(FETCH_SERVER_BY_ID_ERROR)
 
 export const fetchServersByProjectId = createAction(FETCH_SERVERS_BY_PROJECT_ID)
-export const fetchServersByProjectIdDone = createAction(FETCH_SERVERS_BY_PROJECT_ID_DONE)
-export const fetchServersByProjectIdError = createAction(FETCH_SERVERS_BY_PROJECT_ID_ERROR)
-
-export const fetchListEnvironmentServers = createAction(FETCH_LIST_ENVIRONMENT_SERVERS)
-export const fetchListEnvironmentServersDone = createAction(FETCH_LIST_ENVIRONMENT_SERVERS_DONE)
-export const fetchListEnvironmentServersError = createAction(FETCH_LIST_ENVIRONMENT_SERVERS_ERROR)
+export const fetchServersByProjectIdDone = createAction(
+  FETCH_SERVERS_BY_PROJECT_ID_DONE
+)
+export const fetchServersByProjectIdError = createAction(
+  FETCH_SERVERS_BY_PROJECT_ID_ERROR
+)
 
 export const fetchConnectionCommand = createAction(FETCH_CONNECTION_COMMAND)
-export const fetchConnectionCommandDone = createAction(FETCH_CONNECTION_COMMAND_DONE)
-export const fetchConnectionCommandError = createAction(FETCH_CONNECTION_COMMAND_ERROR)
+export const fetchConnectionCommandDone = createAction(
+  FETCH_CONNECTION_COMMAND_DONE
+)
+export const fetchConnectionCommandError = createAction(
+  FETCH_CONNECTION_COMMAND_ERROR
+)
 
 export const updateServer = createAction(UPDATE_SERVER)
 export const updateServerDone = createAction(UPDATE_SERVER_DONE)

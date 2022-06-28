@@ -10,10 +10,11 @@ import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
-import { useServers } from 'src/redux/servers'
+import useServers from 'src/services/hooks/servers'
 
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import usePagination from 'src/hooks/usePagination'
 
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -37,11 +38,18 @@ const handleGetProviderIcon = (providerName) => {
 const ServerSummary = ({ projectId, environmentId }) => {
   const [tableData, setTableData] = useState([])
   const { navigate } = useLocation()
-  const { servers } = useServers()
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const { servers, isLoading } = useServers(environmentId, currentPage)
   const [, setPersistedLocalStorage] = usePersistedLocalStorage(
     '@project_on_boarding',
     'false'
   )
+
+  useEffect(() => {
+    if (servers?.pageCount) {
+      setPageCount(servers?.pageCount)
+    }
+  }, [servers?.pageCount])
 
   const detailNavigation = (serverId) => {
     const server = tableData.find((server) => server.id === serverId)
@@ -125,17 +133,21 @@ const ServerSummary = ({ projectId, environmentId }) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(servers.data)) {
-      handleMountTableData(servers.data)
+    if (Array.isArray(servers?.data)) {
+      handleMountTableData(servers?.data)
     }
     setPersistedLocalStorage('false')
-  }, [servers.data])
+  }, [servers?.data])
 
   return (
     <TableWrapper
-      isLoading={servers.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.servers}
       isEmpty={!tableData?.length}
+      paginationData={{
+        pageCount: servers?.pageCount || 0,
+        paginationProps: pagination,
+      }}
       emptyData={{
         image: EMPTY_SERVERS,
       }}

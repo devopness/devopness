@@ -29,18 +29,7 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  fetchListEnvironmentServers: (
-    environmentId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.environments.servers.listEnvironmentServers(environmentId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
+
   fetchServerPendingCommands: (
     serverId: number,
     callbackSuccess: Function,
