@@ -51,26 +51,7 @@ export default (state = initialState, action) => {
       }
 
     case actions.FETCH_DAEMONS_BY_PROJECT_ID:
-    case actions.FETCH_LIST_ENVIRONMENT_DAEMONS:
-      return {
-        ...state,
-        daemons: {
-          ...state.daemons,
-          loading: true,
-        },
-      }
-
     case actions.FETCH_DAEMONS_BY_PROJECT_ID_DONE:
-    case actions.FETCH_LIST_ENVIRONMENT_DAEMONS_DONE:
-      return {
-        ...state,
-        daemons: {
-          ...state.daemons,
-          data: action.payload.data,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_DAEMONS_BY_PROJECT_ID_ERROR:
     case actions.FETCH_LIST_ENVIRONMENT_DAEMONS_ERROR:
       return {

@@ -11,21 +11,13 @@ const EnvironmentDaemonsWrapper = ({
   children,
   environmentId,
 }: PropsWithChildren<EnvironmentDaemonsWrapperProps>) => {
-  const { fetchListEnvironmentDaemons, resetDaemonsData } = useDaemons()
+  const { resetDaemonsData } = useDaemons()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
     function loadEnvironmentDaemons() {
       if (!environmentId || isNaN(Number(environmentId))) {
         hookLocation.navigate('/404')
-      } else {
-        const regexContext = 'environments/[0-9]+/daemons[/]?$'
-        const isDaemonsContext = Boolean(
-          hookLocation.location.pathname.match(regexContext)
-        )
-        if (isDaemonsContext) {
-          fetchListEnvironmentDaemons(Number(environmentId))
-        }
       }
       return function cleanupEnvironmentDaemons() {
         resetDaemonsData()

@@ -7,16 +7,12 @@ import * as actionCreators from './constants'
 import reducer, { initialState } from './reducer'
 import epics from './epics'
 
-export {
-  epics,
-  reducer,
-  initialState,
-}
+export { epics, reducer, initialState }
 
 // Setup redux hook
 export const useDaemons = () => {
   // select duck from store
-  const state = useSelector(state => state.daemons)
+  const state = useSelector((state) => state.daemons)
 
   const dispatch = useDispatch()
 
@@ -27,16 +23,7 @@ export const useDaemons = () => {
         return dispatch(
           actionCreators.fetchDaemonsByProjectId({
             params: { projectId },
-          }),
-        )
-      }
-    },
-    fetchListEnvironmentDaemons: (environmentId) => {
-      if (environmentId) {
-        return dispatch(
-          actionCreators.fetchListEnvironmentDaemons({
-            params: { environmentId },
-          }),
+          })
         )
       }
     },
@@ -45,7 +32,7 @@ export const useDaemons = () => {
         return dispatch(
           actionCreators.fetchDaemonById({
             params: { daemonId },
-          }),
+          })
         )
       }
     },
@@ -54,7 +41,7 @@ export const useDaemons = () => {
         return dispatch(
           actionCreators.addDaemons({
             params: { projectId, data },
-          }),
+          })
         )
       }
     },
@@ -63,7 +50,7 @@ export const useDaemons = () => {
         return dispatch(
           actionCreators.updateDaemon({
             params: { data },
-          }),
+          })
         )
       }
     },
@@ -72,7 +59,7 @@ export const useDaemons = () => {
         return dispatch(
           actionCreators.deleteDaemon({
             params: { daemonsId },
-          }),
+          })
         )
       }
     },
@@ -87,8 +74,16 @@ export const useDaemons = () => {
       dispatch(actionCreators.resetOpenedDaemonData()),
   }
 
-  useNotificationWithEffect(actions.resetDaemonsSuccess, state.daemons.success, 'success')
-  useNotificationWithEffect(actions.resetOpenedDaemonSuccess, state.openedDaemon.success, 'success')
+  useNotificationWithEffect(
+    actions.resetDaemonsSuccess,
+    state.daemons.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetOpenedDaemonSuccess,
+    state.openedDaemon.success,
+    'success'
+  )
 
   return {
     ...state,

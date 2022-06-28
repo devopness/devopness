@@ -11,10 +11,11 @@ import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
-import { useDaemons } from 'src/app/redux/daemons'
+import useDaemons from 'src/services/hooks/daemons'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
 
 import { ActionsContainer, Link } from './styled'
 
@@ -38,7 +39,9 @@ const setTooltipOfText = (value: any) => (
 const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   const [tableData, setTableData] = useState<DaemonData[]>([])
   const { navigate } = useLocation()
-  const { daemons } = useDaemons()
+  const { pagination, currentPage, setPageCount } = usePagination()
+
+  const { daemons, isLoading } = useDaemons(environmentId, currentPage)
 
   const columns: Column<DaemonData>[] = [
     {
@@ -111,16 +114,26 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(daemons.data)) {
-      setTableData(daemons.data)
+    if (Array.isArray(daemons?.data)) {
+      setTableData(daemons?.data)
     }
-  }, [daemons.data])
+  }, [daemons?.data])
+
+  useEffect(() => {
+    if (daemons?.pageCount) {
+      setPageCount(daemons?.pageCount)
+    }
+  }, [daemons?.pageCount])
 
   return (
     <TableWrapper
-      isLoading={daemons.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.daemons}
       isEmpty={!tableData?.length}
+      paginationData={{
+        pageCount: daemons?.pageCount || 0,
+        paginationProps: pagination,
+      }}
       emptyData={{
         image: EMPTY_DAEMONS,
       }}
