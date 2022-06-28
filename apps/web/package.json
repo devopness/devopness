@@ -61,7 +61,7 @@
     "react": "^16.8.0",
     "react-animated-css": "^1.2.1",
     "react-breakpoints": "^3.0.3",
-    "react-circular-progressbar": "^2.0.2",
+    "react-circular-progressbar": "^2.1.0",
     "react-css-loaders": "^0.0.5",
     "react-dom": "^16.8.6",
     "react-highlight": "^0.14.0",
