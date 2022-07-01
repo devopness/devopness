@@ -15,18 +15,21 @@ const LoggerUtils = ({ text }: Props) => {
   const numberOfLinesDefault = 2
   const heightSearchbarDefault = 50
   const rowHeightDefault = 20
+  const defaultNumberOfVisibleLines = 17
 
   const numberOfLines = (text && text?.length > 0) ? text.split('\n').length : numberOfLinesDefault
-  const limitHeight = Math.min(numberOfLines, 17)
-  const containerHeight = calculateContainerHeight(limitHeight, rowHeightDefault, heightSearchbarDefault)
+  const numberOfVisibleLines = Math.min(numberOfLines, defaultNumberOfVisibleLines)
+  const containerHeight = calculateContainerHeight(numberOfVisibleLines, rowHeightDefault, heightSearchbarDefault)
 
-  const defaultText = text.length === 0 && 'Loading...'
+  const loadingMessage = 'Loading...'
+  const logText = text || loadingMessage
 
   return (
     <ContainerLazyLog heightSearchbar={heightSearchbarDefault}>
       <LazyLog
+        overscanRowCount={numberOfLines}
         height={containerHeight}
-        text={text || defaultText}
+        text={logText}
         enableSearch
         caseInsensitive
         rowHeight={20}
