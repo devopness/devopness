@@ -5,6 +5,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { useDeployments } from 'src/app/redux/deployments'
 import { Container, Steppers } from 'src/components/Forms'
 import useLocation from 'src/hooks/useLocation'
+import { useNotifications } from 'src/hooks/notification'
 
 import BranchStep from './BranchStep'
 import Deploytep from './DeployStep'
@@ -31,6 +32,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     applicationDeployments,
     resetApplicationDeployments,
   } = useDeployments()
+  const { notifySuccess } = useNotifications()
 
   const onSubmit = (formData: DeployFormProps): void => {
     const { name, commit } = formData.branch.value
@@ -44,6 +46,12 @@ const DeployForm = ({ applicationId }: DeployProps) => {
       addApplicationDeployment(applicationId, createData)
     }
   }
+
+  useEffect(() => {
+    if (applicationDeployments.success) {
+      notifySuccess('Deployment triggered, please wait.')
+    }
+  }, [applicationDeployments.success])
 
   const onCancel = () => {
     const { previous_pathname } = location.state
