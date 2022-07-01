@@ -70,7 +70,7 @@ interface ProgressViewerHeaderProps {
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
   const [pollData, setPollData] = useState(true)
-  const { openedAction, loading } = useBreadcrumbState(
+  const { openedAction, isLoading } = useBreadcrumbState(
     useAction(actionId, {
       refreshInterval: pollData ? 10000 : 0,
       refreshWhenHidden: pollData,
@@ -96,7 +96,7 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       triggeredBy: openedAction?.triggered_by_user?.name || '',
       successCounter: openedAction?.summary?.servers.completed || 0,
       failedCounter: openedAction?.summary?.servers.failed || 0,
-      isLoading: loading,
+      isLoading,
     }),
     [openedAction]
   )

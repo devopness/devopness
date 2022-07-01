@@ -38,7 +38,7 @@ const Deployments = ({ applicationId }: any) => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { applicationDeployments, loading } = useBreadcrumbState(
+  const { applicationDeployments, isLoading } = useBreadcrumbState(
     useDeployments(applicationId, currentPage)
   )
 
@@ -160,8 +160,7 @@ const Deployments = ({ applicationId }: any) => {
         accessor: 'created_at',
         Header: 'Start Time',
         Cell: (data: Cell<DeploymentData>) => {
-          const createAtTooltip = `${handleFormatData(data.value)} (by ${
-            data.row.original.triggered_by_user?.name
+          const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user?.name
           })`
           return (
             <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
@@ -227,7 +226,7 @@ const Deployments = ({ applicationId }: any) => {
 
   return (
     <TableWrapper
-      isLoading={!applicationDeployments?.data && loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.application_deploymnets}
       isEmpty={!applicationDeployments?.data?.length}
       emptyData={{

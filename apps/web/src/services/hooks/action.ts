@@ -14,14 +14,10 @@ const useAction = (
   const { profile } = useProfile()
   const profileId = profile?.data?.id
   const fetchId = actionId && [actionId.toString(), profileId]
-  const { data, error, isValidating } = useSWR(
-    fetchId,
-    fetcher,
-    options
-  )
+  const { data, error, isValidating } = useSWR(fetchId, fetcher, options)
   return {
     openedAction: data?.data,
-    loading: !error && !data?.data,
+    isLoading: !error && !data?.data,
     isValidating: isValidating,
     isError: error,
   }

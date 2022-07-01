@@ -11,12 +11,14 @@ import Button, { ButtonType } from '../../../components/Button'
 import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
+
 import useNetworkRules from 'src/services/hooks/networkRules'
 import usePagination from 'src/hooks/usePagination'
+import useLocation from 'src/hooks/useLocation'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import { getColor } from '../../../helpers/theme'
 import { getImageAssetURLFor } from '../../../helpers/assets'
-import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
 
@@ -40,7 +42,7 @@ const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
   const [tableData, setTableData] = useState<NetworkRuleData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { networkRules, isLoading } = useNetworkRules(parseInt(environmentId), currentPage)
+  const { networkRules, isLoading } = useBreadcrumbState(useNetworkRules(parseInt(environmentId), currentPage))
 
   const columns: Column<NetworkRuleData>[] = [
     {

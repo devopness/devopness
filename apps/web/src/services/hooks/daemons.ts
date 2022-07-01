@@ -9,7 +9,7 @@ function useDaemons(
   page: number | null,
   options: SWRConfiguration = {}
 ) {
-  const { data, error } = useSWR(
+  const { data, error, isValidating } = useSWR(
     page
       ? [environmentId, page, `${environmentId}/daemons/?page=${page}`]
       : undefined,
@@ -20,6 +20,7 @@ function useDaemons(
     daemons: data,
     isLoading: !error && !data,
     isError: error,
+    isValidating,
   }
 }
 

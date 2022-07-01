@@ -3,7 +3,7 @@ import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 
 type BreadcrumbStateProps = {
   isValidating: boolean
-  loading: boolean
+  isLoading: boolean
   isError: boolean
 }
 
@@ -18,8 +18,8 @@ export const useBreadcrumbState = <T extends BreadcrumbStateProps>(
   }, [data.isValidating])
 
   useEffect(() => {
-    setBreadcrumbLoading(data.loading)
-  }, [data.loading])
+    setBreadcrumbLoading(data.isLoading)
+  }, [data.isLoading])
 
   useEffect(() => {
     setBreadcrumbError(data.isError)

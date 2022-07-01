@@ -12,7 +12,7 @@ function useNetworkRules(
   page: number | null,
   options: SWRConfiguration = {}
 ) {
-  const { data, error } = useSWR(
+  const { data, error, isValidating } = useSWR(
     page
       ? [environmentId, page, `${environmentId}/networkRules/?page=${page}`]
       : undefined,
@@ -23,6 +23,7 @@ function useNetworkRules(
     networkRules: data,
     isLoading: !error && !data,
     isError: error,
+    isValidating,
   }
 }
 

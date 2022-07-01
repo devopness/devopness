@@ -65,7 +65,7 @@ const ConfigurationFiles = ({
   const { pagination, currentPage, setPageCount } = usePagination()
   const {
     data: applicationConfigFiles,
-    loading,
+    isLoading,
     mutate,
     remove,
   } = useBreadcrumbState<UseConfigFilesReturn>(
@@ -205,7 +205,7 @@ const ConfigurationFiles = ({
         item={deleteItemData}
       />
       <TableWrapper
-        isLoading={!applicationConfigFiles?.data && loading}
+        isLoading={isLoading}
         loadingTableCells={loadingTableCells.application_config_files}
         isEmpty={!applicationConfigFiles?.data?.length}
         emptyData={{

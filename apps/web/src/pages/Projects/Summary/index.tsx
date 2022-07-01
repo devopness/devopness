@@ -11,6 +11,7 @@ import usePagination from 'src/hooks/usePagination'
 import useProjects from 'src/services/hooks/projects'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import { getMiniCardBackground } from 'src/helpers/theme'
 
@@ -52,7 +53,7 @@ const ListCards = ({ projects }: ListCardsProps) => {
 
 const Summary = () => {
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { projects, loading, pageCount } = useProjects(currentPage)
+  const { projects, isLoading, pageCount } = useBreadcrumbState(useProjects(currentPage))
   const { navigate }: NavigateHistoryProps = useLocation()
 
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
@@ -65,7 +66,7 @@ const Summary = () => {
   useEffect(() => {
     const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
-    if (!loading && projects) {
+    if (!isLoading && projects) {
       const emptyProjects = pageCount === 1 && projects.length === 0
       if (emptyProjects) {
         setPersistedProjectOnboarding('true')
@@ -74,7 +75,7 @@ const Summary = () => {
         setPersistedProjectOnboarding('false')
       }
     }
-  }, [loading, projects])
+  }, [isLoading, projects])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -82,7 +83,7 @@ const Summary = () => {
 
   return (
     <>
-      {loading || !projects ? (
+      {isLoading || !projects ? (
         <CardContainer>
           {[
             Array.from(Array(3)).map((_, index) => (

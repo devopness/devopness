@@ -12,7 +12,7 @@ function useCronJobs(
   page: number | null,
   options: SWRConfiguration = {}
 ) {
-  const { data, error } = useSWR(
+  const { data, error, isValidating } = useSWR(
     page
       ? [environmentId, page, `${environmentId}/cronjobs/?page=${page}`]
       : undefined,
@@ -23,6 +23,7 @@ function useCronJobs(
     cronJobs: data,
     isLoading: !error && !data,
     isError: error,
+    isValidating,
   }
 }
 

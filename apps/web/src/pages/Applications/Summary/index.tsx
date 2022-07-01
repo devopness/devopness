@@ -16,6 +16,7 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 import useLocation from 'src/hooks/useLocation'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import { ActionsContainer, Link, WrapperCommit, BranchAndHash } from './styled'
 import usePagination from 'src/hooks/usePagination'
@@ -51,7 +52,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { applications, isLoading } = useApplications(environmentId, currentPage)
+  const { applications, isLoading } = useBreadcrumbState(useApplications(environmentId, currentPage))
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 

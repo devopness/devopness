@@ -22,7 +22,7 @@ function useDeployments(
   )
   return {
     applicationDeployments: data,
-    loading: !error && !data,
+    isLoading: !error && !data,
     isValidating,
     isError: error,
   }

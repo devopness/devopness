@@ -44,7 +44,7 @@ const useEnvironment = (
     isValidating,
     isUpdating,
     data: data?.data,
-    loading: !error && !data,
+    isLoading: !error && !data,
     isError: error,
     modify,
     mutate,

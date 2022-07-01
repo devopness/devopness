@@ -16,6 +16,7 @@ import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import { ActionsContainer, Link } from './styled'
 
@@ -41,7 +42,7 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { daemons, isLoading } = useDaemons(environmentId, currentPage)
+  const { daemons, isLoading } = useBreadcrumbState(useDaemons(environmentId, currentPage))
 
   const columns: Column<DaemonData>[] = [
     {

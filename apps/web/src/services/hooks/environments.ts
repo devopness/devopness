@@ -25,7 +25,7 @@ const useEnvironments = (
   return {
     data: data?.data,
     pageCount: data?.pageCount,
-    loading: !error && !data,
+    isLoading: !error && !data,
     isValidating: isValidating,
     isError: error,
   }

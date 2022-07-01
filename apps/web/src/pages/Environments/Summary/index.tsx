@@ -122,18 +122,18 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     <>
       <IF
         condition={
-          environments.loading ||
+          environments.isLoading ||
           (Array.isArray(environments.data) && environments.data.length > 0)
         }
         conponent={
           <>
             <CardContainer>
-              {environments.loading && [
+              {environments.isLoading && [
                 Array.from(Array(3)).map((_, index) => (
                   <CardLoading key={`cardloading_${index}`} />
                 )),
               ]}
-              {!environments.loading && (
+              {!environments.isLoading && (
                 <ListCards environmentsCardData={environmentsCardData} />
               )}
             </CardContainer>
@@ -144,7 +144,7 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
 
       <IF
         condition={
-          !environments.loading &&
+          !environments.isLoading &&
           Array.isArray(environments.data) &&
           environments.data.length === 0
         }

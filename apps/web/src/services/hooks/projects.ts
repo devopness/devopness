@@ -15,9 +15,9 @@ const useProjects = (page: number | null, options: SWRConfiguration = {}) => {
   return {
     projects: data?.data,
     pageCount: data?.pageCount,
-    loading: !error && !data,
-    isValidating: isValidating,
+    isLoading: !error && !data,
     isError: error,
+    isValidating,
   }
 }
 

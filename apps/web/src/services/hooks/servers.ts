@@ -9,7 +9,7 @@ function useServers(
   page: number | null,
   options: SWRConfiguration = {}
 ) {
-  const { data, error } = useSWR(
+  const { data, error, isValidating } = useSWR(
     page && environmentId
       ? [environmentId, page, `${environmentId}/servers/?page=${page}`]
       : undefined,
@@ -20,6 +20,7 @@ function useServers(
     servers: data,
     isLoading: !error && !data,
     isError: error,
+    isValidating,
   }
 }
 

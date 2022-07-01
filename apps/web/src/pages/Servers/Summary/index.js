@@ -15,6 +15,7 @@ import useServers from 'src/services/hooks/servers'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -39,7 +40,9 @@ const ServerSummary = ({ projectId, environmentId }) => {
   const [tableData, setTableData] = useState([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { servers, isLoading } = useServers(environmentId, currentPage)
+  const { servers, isLoading } = useBreadcrumbState(
+    useServers(environmentId, currentPage)
+  )
   const [, setPersistedLocalStorage] = usePersistedLocalStorage(
     '@project_on_boarding',
     'false'

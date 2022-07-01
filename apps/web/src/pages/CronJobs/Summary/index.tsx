@@ -16,6 +16,7 @@ import useCronJobs from 'src/services/hooks/cronJobs'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import { ActionsContainer, Link } from './styled'
 
@@ -35,7 +36,7 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { cronJobs, isLoading } = useCronJobs(environmentId, currentPage)
+  const { cronJobs, isLoading } = useBreadcrumbState(useCronJobs(environmentId, currentPage))
 
   const columns: Column<CronJobData>[] = [
     {

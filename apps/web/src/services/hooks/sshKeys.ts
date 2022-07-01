@@ -9,7 +9,7 @@ function useSshKeys(
   page: number | null,
   options: SWRConfiguration = {}
 ) {
-  const { data, error } = useSWR(
+  const { data, error, isValidating } = useSWR(
     page && environmentId
       ? [environmentId, page, `${environmentId}/sshKeys/?page=${page}`]
       : undefined,
@@ -21,6 +21,7 @@ function useSshKeys(
     sshKeys: data,
     isLoading: !error && !data,
     isError: error,
+    isValidating,
   }
 }
 

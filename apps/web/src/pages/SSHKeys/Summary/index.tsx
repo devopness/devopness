@@ -16,6 +16,7 @@ import useSSHKeys from 'src/services/hooks/sshKeys'
 
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
@@ -39,7 +40,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { sshKeys, isLoading } = useSSHKeys(parseInt(environmentId), currentPage)
+  const { sshKeys, isLoading } = useBreadcrumbState(useSSHKeys(parseInt(environmentId), currentPage))
 
   const columns: Column<SshKeyData>[] = [
     {

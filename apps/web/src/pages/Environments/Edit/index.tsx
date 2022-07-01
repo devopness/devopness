@@ -50,7 +50,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
     mutate,
     data: openedEnvironment,
     isError,
-    loading,
+    isLoading,
     modify,
     isUpdating,
     isValidating,
@@ -207,7 +207,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
                 type="button"
                 buttonType="outlinedSecondary"
                 onClick={backToEnvironmentsList}
-                disabled={loading}
+                disabled={isLoading}
               >
                 CANCEL
               </Button>

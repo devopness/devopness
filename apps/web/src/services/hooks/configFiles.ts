@@ -6,7 +6,7 @@ import devopnessApi from '../devopness/api'
 export type UseConfigFilesReturn = SWRResponse<
   ApiResponse<SdkModels.Variable[]>
 > & {
-  loading: boolean
+  isLoading: boolean
   isError: boolean
   remove(configFileId: number): Promise<ApiResponse<void>>
 }
@@ -42,7 +42,7 @@ function useConfigFiles(
 
   return {
     data,
-    loading: !error && !data,
+    isLoading: !error && !data,
     isValidating,
     isError: error,
     remove,
