@@ -14,8 +14,6 @@ import { services } from '../../services/devopness'
 import {
   fetchServicesByProjectIdDone,
   fetchServicesByProjectIdError,
-  fetchListEnvironmentServicesDone,
-  fetchListEnvironmentServicesError,
   fetchServiceByIdDone,
   fetchServiceByIdError,
   deleteServiceByIdDone,
@@ -33,7 +31,6 @@ import {
 
   // Types
   FETCH_SERVICES_BY_PROJECT_ID,
-  FETCH_LIST_ENVIRONMENT_SERVICES,
   FETCH_SERVICE_BY_ID,
   UPDATE_STATUS_SERVICE_BY_ID,
   DELETE_SERVICE_BY_ID,
@@ -53,20 +50,6 @@ export const fetchServicesByProjectId = (
         action.payload.params.projectId,
         fetchServicesByProjectIdDone,
         fetchServicesByProjectIdError
-      )
-    )
-  )
-
-export const fetchListEnvironmentServices = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(FETCH_LIST_ENVIRONMENT_SERVICES),
-    mergeMap<CreateActionProps, any>((action) =>
-      services.fetchListEnvironmentServices(
-        action.payload.params.environmentId,
-        fetchListEnvironmentServicesDone,
-        fetchListEnvironmentServicesError
       )
     )
   )
@@ -176,7 +159,6 @@ export const updateServiceById = (
 
 export default combineEpics(
   fetchServicesByProjectId,
-  fetchListEnvironmentServices,
   fetchServiceById,
   deleteServiceById,
   addServiceToProject,

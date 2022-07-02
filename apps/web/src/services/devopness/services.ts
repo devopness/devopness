@@ -13,20 +13,6 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  fetchListEnvironmentServices: (
-    environmentId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.environments.services.listEnvironmentServices(
-          environmentId
-        ),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchServiceById: (
     serviceId: number,
     callbackSuccess: Function,

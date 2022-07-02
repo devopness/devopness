@@ -12,11 +12,13 @@ import TableWrapper from 'src/common/TableWrapper'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 
-import { useServices } from 'src/redux/services'
+import useServices from 'src/services/hooks/services'
 
 import { ActionsContainer } from './styled'
 
@@ -34,8 +36,8 @@ interface ServiceProps {
 const Services = ({ projectId, environmentId }: ServiceProps) => {
   const [tableData, setTableData] = useState<ServiceData[]>([])
   const { navigate } = useLocation()
-
-  const { services } = useServices()
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const { services, isLoading } = useBreadcrumbState(useServices(environmentId, currentPage))
 
   const columns: Column<ServiceData>[] = [
     {
@@ -82,20 +84,29 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
       ),
     },
   ]
+  useEffect(() => {
+    if (Array.isArray(services?.data)) {
+      setTableData(services?.data)
+    }
+  }, [services?.data])
 
   useEffect(() => {
-    if (Array.isArray(services.data)) {
-      setTableData(services.data)
+    if (services?.pageCount) {
+      setPageCount(services?.pageCount)
     }
-  }, [services.data])
+  }, [services?.pageCount])
 
   return (
     <TableWrapper
-      isLoading={services.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.services}
       isEmpty={!tableData?.length}
       emptyData={{
         image: EMPTY_SERVICES,
+      }}
+      paginationData={{
+        pageCount: services?.pageCount || 0,
+        paginationProps: pagination,
       }}
     >
       <Table<ServiceData>

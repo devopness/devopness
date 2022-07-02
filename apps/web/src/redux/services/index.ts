@@ -48,13 +48,6 @@ export const useServices = () => {
         })
       )
     },
-    fetchListEnvironmentServices: (environmentId: number) => {
-      return dispatch(
-        actionCreators.fetchListEnvironmentServices({
-          params: { environmentId },
-        })
-      )
-    },
     deleteServiceById: (serviceId: number) => {
       return dispatch(
         actionCreators.deleteServiceById({

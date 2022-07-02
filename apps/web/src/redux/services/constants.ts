@@ -6,10 +6,6 @@ export const FETCH_SERVICES_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_SERVICES_BY
 export const FETCH_SERVICES_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID_ERROR`
 export const FETCH_SERVICES_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_SERVICES_BY_PROJECT_ID_DONE`
 
-export const FETCH_LIST_ENVIRONMENT_SERVICES = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SERVICES`
-export const FETCH_LIST_ENVIRONMENT_SERVICES_ERROR = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SERVICES_ERROR`
-export const FETCH_LIST_ENVIRONMENT_SERVICES_DONE = `${duckNamePrefix}/FETCH_LIST_ENVIRONMENT_SERVICES_DONE`
-
 export const FETCH_SERVICE_BY_ID = `${duckNamePrefix}/FETCH_SERVICE_BY_ID`
 export const FETCH_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/FETCH_SERVICE_BY_ID_ERROR`
 export const FETCH_SERVICE_BY_ID_DONE = `${duckNamePrefix}/FETCH_SERVICE_BY_ID_DONE`
@@ -45,16 +41,6 @@ export const ADD_SERVICES_TO_PROJECT_DONE = `${duckNamePrefix}/ADD_SERVICES_TO_P
 export const fetchServiceById = createAction(FETCH_SERVICE_BY_ID)
 export const fetchServiceByIdError = createAction(FETCH_SERVICE_BY_ID_ERROR)
 export const fetchServiceByIdDone = createAction(FETCH_SERVICE_BY_ID_DONE)
-
-export const fetchListEnvironmentServices = createAction(
-  FETCH_LIST_ENVIRONMENT_SERVICES
-)
-export const fetchListEnvironmentServicesError = createAction(
-  FETCH_LIST_ENVIRONMENT_SERVICES_ERROR
-)
-export const fetchListEnvironmentServicesDone = createAction(
-  FETCH_LIST_ENVIRONMENT_SERVICES_DONE
-)
 
 export const fetchServicesByProjectId = createAction(
   FETCH_SERVICES_BY_PROJECT_ID

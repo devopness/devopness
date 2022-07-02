@@ -71,37 +71,8 @@ export default (
       }
 
     case actions.FETCH_SERVICES_BY_PROJECT_ID:
-    case actions.FETCH_LIST_ENVIRONMENT_SERVICES:
-      return {
-        ...state,
-        services: {
-          ...state.services,
-          loading: true,
-        },
-      }
-
     case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
-    case actions.FETCH_LIST_ENVIRONMENT_SERVICES_DONE:
-      return {
-        ...state,
-        services: {
-          ...state.services,
-          data: action.payload.data,
-          loading: false,
-        },
-      }
-
     case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
-    case actions.FETCH_LIST_ENVIRONMENT_SERVICES_ERROR:
-      return {
-        ...state,
-        services: {
-          ...state.services,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.DELETE_SERVICE_BY_ID:
       return {
         ...state,
