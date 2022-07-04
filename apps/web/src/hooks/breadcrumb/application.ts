@@ -269,7 +269,9 @@ const BREADCRUMBS = {
               list: [
                 {
                   label: 'All applications',
-                  onClick: navigateTo(`${navigateBasePath}/${environment.id}/applications/`),
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${environment.id}/applications/`
+                  ),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
@@ -305,7 +307,7 @@ const getCurrentRegex = (location: HistoryLocation) =>
 const getEnvironemntBreadcrumb = (
   project: SdkModels.Project,
   profileId: number,
-  environment: SdkModels.Environment,
+  environment: SdkModels.Environment | undefined,
   application: SdkModels.Application | undefined,
   location: HistoryLocation,
   setDeleteDialog: Function

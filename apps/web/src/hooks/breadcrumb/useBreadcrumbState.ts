@@ -4,7 +4,7 @@ import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 type BreadcrumbStateProps = {
   isValidating: boolean
   isLoading: boolean
-  isError: boolean
+  isError: boolean | Error
 }
 
 export const useBreadcrumbState = <T extends BreadcrumbStateProps>(

@@ -33,7 +33,7 @@ const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
 
 const getDeploymentBreadcrumb = (
   project: Project,
-  environment: Environment,
+  environment: Environment | undefined,
   profile: User,
   application?: Application
 ) => {

@@ -1,8 +1,22 @@
 import { useState } from 'react'
-import useSWR, { SWRConfiguration } from 'swr'
-import { ApiResponse } from '@devopness/sdk-js'
+import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
+import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 
 import devopnessApi from 'src/services/devopness/api'
+
+type Modify = {
+  update: (
+    environmentId: number,
+    data: any,
+    callback: (response: ApiResponse<void>) => any
+  ) => any
+}
+export type UseConfigFilesReturn = SWRResponse<SdkModels.Environment> & {
+  isLoading: boolean
+  isError: Error
+  isUpdating: boolean
+  modify: Modify
+}
 
 const fetcher = async (environmentId: number) =>
   devopnessApi.environments.getEnvironment(environmentId)
@@ -10,7 +24,7 @@ const fetcher = async (environmentId: number) =>
 const useEnvironment = (
   environmentId?: string,
   options: SWRConfiguration = {}
-) => {
+): UseConfigFilesReturn => {
   const [isUpdating, setIsUpdating] = useState(false)
 
   const { data, error, isValidating, mutate } = useSWR(
@@ -19,12 +33,8 @@ const useEnvironment = (
     options
   )
 
-  const modify = {
-    update: async (
-      environmentId: number,
-      data: any,
-      callback: (response: ApiResponse<void>) => void
-    ) => {
+  const modify: Modify = {
+    update: async (environmentId, data, callback) => {
       try {
         setIsUpdating(true)
         const response = await devopnessApi.environments.updateEnvironment(

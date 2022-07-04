@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 
-import { useEnvironments } from 'src/redux/environments'
+import useEnvironment from 'src/services/hooks/environment'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -12,6 +12,7 @@ import { getColor } from 'src/helpers/theme'
 import { IF } from 'src/helpers/conditions'
 
 import useLocation from 'src/hooks/useLocation'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 interface ModuleCountProps {
   servers: number
@@ -91,7 +92,9 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
 const Modules = ({ projectId, environmentId }: ModulesProps) => {
   const [moduleData, setModuleData] =
     useState<ModuleCountProps>(defaultModuleData)
-  const { openedEnvironment } = useEnvironments()
+  const { data: environment, isLoading } = useBreadcrumbState(useEnvironment(
+    environmentId, { revalidateOnFocus: true, revalidateIfStale: true })
+  )
   const navigationBase = {
     projectEnvironment: '/',
   }
@@ -167,17 +170,17 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   ]
 
   const hasActiveServers = useMemo(() => {
-    if (openedEnvironment.data !== null) {
-      const servers = openedEnvironment.data.servers || []
+    if (environment) {
+      const servers = environment?.servers
       const serverActive = servers.find((server) => server.active)
       return Boolean(serverActive)
     }
     return false
-  }, [openedEnvironment.data])
+  }, [environment])
 
   useEffect(() => {
-    if (openedEnvironment.data !== null) {
-      const environmentData = openedEnvironment.data
+    if (environment) {
+      const environmentData = environment
       setModuleData({
         servers: handleCountModuleList(environmentData.servers),
         applications: handleCountModuleList(environmentData.applications),
@@ -192,15 +195,15 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     return () => {
       setModuleData(defaultModuleData)
     }
-  }, [openedEnvironment.data])
+  }, [environment])
 
-  const showData = openedEnvironment?.data?.id === parseInt(environmentId)
+  const showData = environment?.id === parseInt(environmentId)
 
-  if (hasActiveServers || openedEnvironment.loading) {
+  if (hasActiveServers || isLoading) {
     return (
       <CardContainer>
         <IF
-          condition={!showData || openedEnvironment.loading}
+          condition={!showData || isLoading}
           conponent={[
             Array.from(Array(7)).map((_, index) => (
               <CardLoading key={`cardloading_${index}`} />
@@ -208,7 +211,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
           ]}
         />
         <IF
-          condition={showData && !openedEnvironment.loading}
+          condition={showData && !isLoading}
           conponent={<ListCards environmentModules={environmentModules} />}
         />
       </CardContainer>
@@ -216,7 +219,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   }
   return (
     <Servers.NoActiveServers
-      showServerList={!!openedEnvironment?.data?.servers?.length}
+      showServerList={!!environment?.servers?.length}
     />
   )
 }
