@@ -3,6 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Column, Cell } from 'react-table'
 
 import { useSourceProviders } from '../../../../redux/source-providers'
+import useSourceProvidersSwr from 'src/services/hooks/sourceProviders'
 
 import Table from '../../../../components/Table'
 import CellWrapper from '../../../../components/Table/CellWrapper'
@@ -18,7 +19,8 @@ import { getImageAssetURLFor } from '../../../../helpers/assets'
 import useLocation from 'src/hooks/useLocation'
 
 import { ActionsContainer } from './styled'
-import iconLoader from 'src/helpers/iconLoader'
+import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor(
   'source_providers_module.svg'
@@ -57,18 +59,10 @@ const SourceProviders = () => {
   const [tableData, setTableData] = useState<SourceProviderData[]>([])
   const { navigate } = useLocation()
 
-  const { providers, fetchProviders, fetchProviderLink } = useSourceProviders()
+  const { fetchProviderLink } = useSourceProviders()
+  const { pagination, currentPage, setPageCount } = usePagination()
 
-  const handleGetProviderIcon = (providerName: string) => {
-    switch (providerName) {
-      case 'self-hosted':
-        return iconLoader('server', 12, getColor('secondary'))
-      case 'aws':
-        return iconLoader('aws', 14)
-      case 'digitalocean':
-        return iconLoader('digitalocean', 12)
-    }
-  }
+  const { sourceProviders, isLoading } = useBreadcrumbState(useSourceProvidersSwr(currentPage || 1))
   const columns: Column<SourceProviderData>[] = useMemo(
     () => [
       {
@@ -106,7 +100,7 @@ const SourceProviders = () => {
             <Button
               typeSize="medium"
               buttonType={ButtonType.OutlinedSecondary}
-              onClick={() => navigate(`${data.row.original.id}/`)}
+              onClick={() => navigate(data.row.original.id.toString())}
             >
               Details
             </Button>
@@ -118,23 +112,32 @@ const SourceProviders = () => {
   )
 
   useEffect(() => {
-    if (providers.data !== null) {
-      setTableData(providers.data)
+    if (sourceProviders?.data) {
+      setTableData(sourceProviders?.data)
     }
-  }, [providers.data])
+  }, [sourceProviders?.data])
 
   useEffect(() => {
-    fetchProviders()
+    if (sourceProviders?.pageCount) {
+      setPageCount(sourceProviders?.pageCount)
+    }
+  }, [sourceProviders?.pageCount])
+
+  useEffect(() => {
     fetchProviderLink()
   }, [])
 
   return (
     <TableWrapper
-      isLoading={providers.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.source_providers}
-      isEmpty={!tableData?.length}
+      isEmpty={!sourceProviders?.data.length}
       emptyData={{
         image: EMPTY_SOURCE_PROVIDERS,
+      }}
+      paginationData={{
+        pageCount: sourceProviders?.pageCount || 0,
+        paginationProps: pagination,
       }}
     >
       <Table<SourceProviderData>
