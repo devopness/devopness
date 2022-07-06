@@ -4,7 +4,7 @@ import { Cell, Column } from 'react-table'
 
 import Table from 'src/components/Table'
 import { getColor } from 'src/helpers/theme'
-import { useCloudProviders } from 'src/redux/cloud-providers'
+import useCredentials from 'src/services/hooks/credentials'
 import Button, { ButtonType } from 'src/components/Button'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
@@ -16,6 +16,8 @@ import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import { ActionsContainer } from './styled'
 import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
 interface CloudProviderData extends SdkModels.Credential {
   actions?: any
@@ -30,8 +32,8 @@ const setTooltipOfText = (value: any) => (
 const CloudProvidersSummary = () => {
   const [tableData, setTableData] = useState<CloudProviderData[]>([])
   const { navigate } = useLocation()
-
-  const { credentials, fetchCredentials } = useCloudProviders()
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const { credentials, isLoading } = useBreadcrumbState(useCredentials(currentPage || 1))
 
   const columns: Column<CloudProviderData>[] = useMemo(
     () => [
@@ -61,7 +63,7 @@ const CloudProvidersSummary = () => {
             <Button
               typeSize="medium"
               buttonType={ButtonType.OutlinedSecondary}
-              onClick={() => navigate(`${data.row.original.id}`)}
+              onClick={() => navigate(`/profile/cloud-providers/${data.row.original.id}`)}
             >
               Details
             </Button>
@@ -73,22 +75,28 @@ const CloudProvidersSummary = () => {
   )
 
   useEffect(() => {
-    if (credentials.data !== null) {
-      setTableData(credentials.data)
+    if (credentials?.data !== null) {
+      setTableData(credentials?.data)
     }
-  }, [credentials.data])
+  }, [credentials?.data])
 
   useEffect(() => {
-    fetchCredentials()
-  }, [])
+    if (credentials?.pageCount) {
+      setPageCount(credentials?.pageCount)
+    }
+  }, [credentials?.pageCount])
 
   return (
     <TableWrapper
-      isLoading={credentials.loading}
+      isLoading={isLoading}
       loadingTableCells={loadingTableCells.cloud_providers}
-      isEmpty={!tableData?.length}
+      isEmpty={!credentials?.data.length}
       emptyData={{
         image: EMPTY_CLOUD_PROVIDERS,
+      }}
+      paginationData={{
+        pageCount: credentials?.pageCount || 0,
+        paginationProps: pagination,
       }}
     >
       <Table<CloudProviderData>

@@ -10,10 +10,11 @@ const getPathNameWithoutTheLastSlash = () =>
   location.pathname.replace(/\/$/, '')
 
 export const usePagination = () => {
-  const [currentPage, setCurrentPage] = useState<number | null>(null)
   const [pageCount, setPageCount] = useState(0)
   const { navigate, location: search } = useLocation()
-
+  const [currentPage, setCurrentPage] = useState<number | null>(
+    parseInt(getUrlParam('page', search) || '') || null
+  )
   const getPageParams = (page: number | null) => `?page=${page}`
 
   useEffect(() => {
