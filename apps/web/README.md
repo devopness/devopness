@@ -48,17 +48,23 @@ After the app has been started, open a web browser and navigate to `http://local
 ### Docker Setup
 
 - For build an image with static files (Production Environment)
+
 ```shell
 yarn docker:build-as-html
 ```
+
 - For build an image with Node.js (Production Environment)
+
 ```shell
 yarn docker:build-as-node
 ```
+
 - For initialize a local Docker container from devopness-web image
+
 ```shell
 yarn docker:run
 ```
+
 > Note: The commands docker:build-as-html or docker:build-as-node will create a local image called devopness-web
 
 ## Code style:
@@ -84,9 +90,9 @@ The structure below showcases how our folders are distributed in the Devopness W
 - src
   - app
   - assets
-  .
-  .
-  .
+    .
+    .
+    .
   - redux
     - <new-module>
       - constants
