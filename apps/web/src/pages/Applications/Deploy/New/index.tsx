@@ -38,7 +38,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     const { name, commit } = formData.branch.value
 
     if (name && commit) {
-      const createData: SdkModels.DeploymentCreate = {
+      const createData: SdkModels.ApplicationDeployment = {
         type: SdkModels.DeploymentType.Deploy,
         branch: name,
       }

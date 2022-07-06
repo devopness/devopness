@@ -1336,7 +1336,7 @@ const useNavigationOptions = (): Route[] => {
         }
 
         if (openedDeployment.data !== null) {
-          const deploy: SdkModels.Deployment = openedDeployment.data
+          const deploy: SdkModels.Action = openedDeployment.data
           optionsApplications = [
             ...optionsApplications,
             {

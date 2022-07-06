@@ -9,8 +9,8 @@ export default {
     () => devopnessApi.logs.getActionStepLog(actionId, serverId, actionStepOrder),
     ...others
   ),
-  getDeploymentStepLog: (deploymentId: number, deploymentStepOrder: number, ...others: Function[]) => handleApiResponse(
-    () => devopnessApi.logs.getDeploymentStepLog(deploymentId, deploymentStepOrder),
+  getDeploymentStepLog: (deploymentId: number, serverId: number, deploymentStepOrder: number, ...others: Function[]) => handleApiResponse(
+    () => devopnessApi.logs.getActionStepLog(deploymentId, serverId, deploymentStepOrder),
     ...others
   ),
   getServiceReloadLog: (serviceId: number, ...others: Function[]) => handleApiResponse(

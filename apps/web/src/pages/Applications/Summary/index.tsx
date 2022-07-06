@@ -186,7 +186,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
         }
 
         const liveDeployment = lastDeployments.live
-        const commit = liveDeployment.commit
+        const commit = liveDeployment.action_data?.commit
         const completedAt = liveDeployment.completed_at
 
         if (

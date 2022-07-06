@@ -27,7 +27,7 @@ interface PipelineData {
   name: string
   trigger_event: string
   trigger_type?: string
-  source_code: string
+  command: string
   default?: boolean
   created_at?: string
   updated_at?: string
@@ -113,7 +113,7 @@ const PipelinesSummary = () => {
           name: staticStep.human_readable,
           trigger_event: staticStep.value,
           default: true,
-          source_code: '—',
+          command: '—',
           created_at: '',
           updated_at: '',
         })
@@ -134,15 +134,15 @@ const PipelinesSummary = () => {
       Cell: (data: Cell<PipelineData>) => data.row.original.name || '—',
     },
     {
-      accessor: 'source_code',
+      accessor: 'command',
       Header: 'Command',
       Cell: (data: Cell<PipelineData>) => {
         if (data.row.original.default) {
           return handleAddTooltipCell(data.value)
-        } else if (data.row.original.source_code) {
+        } else if (data.row.original.command) {
           return (
             <CopyToClipboard index={`command${data.row.index}`}>
-              {handleAddTooltipCell(data.row.original.source_code)}
+              {handleAddTooltipCell(data.row.original.command)}
             </CopyToClipboard>
           )
         }

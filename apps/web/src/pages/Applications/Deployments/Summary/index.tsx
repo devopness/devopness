@@ -11,7 +11,6 @@ import TimerCounter from 'src/components/TimerCounter'
 import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import useDeployments from 'src/services/hooks/deployments'
 import usePagination from 'src/hooks/usePagination'
 import useLocation from 'src/hooks/useLocation'
 import iconLoader from 'src/helpers/iconLoader'
@@ -27,11 +26,13 @@ import {
   WrapperCommit,
   BranchAndHash,
 } from './styled'
+import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface DeploymentData extends SdkModels.Deployment {
+interface DeploymentData extends SdkModels.Action {
   duration?: any
   actions?: any
+  commit?: SdkModels.Commit
 }
 
 const Deployments = ({ applicationId }: any) => {
@@ -39,7 +40,7 @@ const Deployments = ({ applicationId }: any) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { applicationDeployments, isLoading } = useBreadcrumbState(
-    useDeployments(applicationId, currentPage)
+    useResourcesByActionType('application', applicationId, SdkModels.ActionType.Deploy, currentPage)
   )
 
   useEffect(() => {
@@ -75,7 +76,7 @@ const Deployments = ({ applicationId }: any) => {
     moment(date).format('DD MMM YYYY, HH:mm a')
 
   const handleSortDeploymentList = (
-    unorderedDeploymentList: SdkModels.Deployment[],
+    unorderedDeploymentList: DeploymentData[],
     order?: 'asc' | 'desc'
   ) => {
     const sortDeploymentListAscending = unorderedDeploymentList.sort((a, b) => {
@@ -92,7 +93,7 @@ const Deployments = ({ applicationId }: any) => {
       : sortDeploymentListAscending
   }
 
-  const handleTableData = (deploymentList: SdkModels.Deployment[]) => {
+  const handleTableData = (deploymentList: DeploymentData[]) => {
     const orderedDeploymentList = handleSortDeploymentList(
       deploymentList,
       'desc'
@@ -142,7 +143,7 @@ const Deployments = ({ applicationId }: any) => {
         accessor: 'status',
         Header: 'Status',
         Cell: (data: Cell<DeploymentData>) => {
-          const deploy: SdkModels.Deployment = data.row.original
+          const deploy: SdkModels.Action = data.row.original
           if (deploy.status) {
             const { icon, label, color } = getStatusColor(deploy.status)
 
@@ -160,7 +161,7 @@ const Deployments = ({ applicationId }: any) => {
         accessor: 'created_at',
         Header: 'Start Time',
         Cell: (data: Cell<DeploymentData>) => {
-          const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_by_user?.name
+          const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_from?.name
           })`
           return (
             <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
@@ -178,9 +179,9 @@ const Deployments = ({ applicationId }: any) => {
         accessor: 'commit',
         Header: 'Branch',
         Cell: (data: Cell<DeploymentData>) => {
-          const { commit }: DeploymentData = data.row.original
+          const commit = data.row.original.action_data?.commit
 
-          if (commit.message && commit.branch && commit.hash) {
+          if (commit?.message && commit.branch && commit.hash) {
             return (
               <Tooltip key={data.row.id} title={<>{commit.message}</>}>
                 <Link href={commit.url} target="_blank">
@@ -204,8 +205,8 @@ const Deployments = ({ applicationId }: any) => {
               type="button"
               typeSize="medium"
               onClick={() => {
-                if (data.row.original.last_action) {
-                  navigate(`/actions/${data.row.original.last_action.id}/`)
+                if (data.row.original.id) {
+                  navigate(`/actions/${data.row.original.id}/`)
                 }
               }}
             >
