@@ -18,11 +18,6 @@ export const useDeployments = () => {
 
   const dispatch = useDispatch()
   const actions = { // set actions with dispatch
-    fetchDeploymentsByProjectId: (projectId, data) => {
-      return dispatch(actionCreators.fetchDeploymentsByProjectId({
-        params: { projectId, data }
-      }))
-    },
     fetchDeployment: (deployId) => {
       return dispatch(actionCreators.fetchDeployment({
         params: { deployId }

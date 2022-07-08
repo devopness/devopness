@@ -7,10 +7,6 @@ export const ERROR_STATUS = 'error'
 const duckNamePrefix = 'DEPLOYMENTS'
 
 // Redux Types
-export const FETCH_DEPLOYMENTS_BY_PROJECT_ID = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_PROJECT_ID`
-export const FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE`
-export const FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR`
-
 export const FETCH_DEPLOYMENTS_BY_APP_ID = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID`
 export const FETCH_DEPLOYMENTS_BY_APP_ID_DONE = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID_DONE`
 export const FETCH_DEPLOYMENTS_BY_APP_ID_ERROR = `${duckNamePrefix}/FETCH_DEPLOYMENTS_BY_APP_ID_ERROR`
@@ -39,16 +35,6 @@ export const RESET_OPENED_DEPLOYMENT_DONE = `${duckNamePrefix}/RESET_OPENED_DEPL
 export const RESET_DEPLOYMENT_STEP_LOG = `${duckNamePrefix}/RESET_DEPLOYMENT_STEP_LOG`
 
 // Redux Actions (format: { type, payload })
-export const fetchDeploymentsByProjectId = createAction(
-  FETCH_DEPLOYMENTS_BY_PROJECT_ID,
-)
-export const fetchDeploymentsByProjectIdDone = createAction(
-  FETCH_DEPLOYMENTS_BY_PROJECT_ID_DONE,
-)
-export const fetchDeploymentsByProjectIdError = createAction(
-  FETCH_DEPLOYMENTS_BY_PROJECT_ID_ERROR,
-)
-
 export const fetchDeployment = createAction(FETCH_DEPLOYMENT)
 export const fetchDeploymentDone = createAction(FETCH_DEPLOYMENT_DONE)
 export const fetchDeploymentError = createAction(FETCH_DEPLOYMENT_ERROR)

@@ -11,8 +11,6 @@ import { deployments, logs } from 'src/services/devopness'
 
 import {
   // Actions
-  fetchDeploymentsByProjectIdDone,
-  fetchDeploymentsByProjectIdError,
   fetchDeploymentDone,
   fetchDeploymentError,
   addApplicationDeploymentDone,
@@ -26,20 +24,6 @@ import {
   ADD_DEPLOYMENTS,
   FETCH_DEPLOYMENT_STEP_LOG,
 } from './constants'
-
-export const fetchDeploymentsByProjectId = action$ => action$.pipe(
-  ofType(FETCH_DEPLOYMENTS_BY_PROJECT_ID),
-  throttleTime(2000),
-  mergeMap(action => {
-    if (action.payload.params.projectId) {
-      return deployments.fetchDeploymentsByProjectId(
-        action.payload.params.projectId,
-        fetchDeploymentsByProjectIdDone,
-        fetchDeploymentsByProjectIdError,
-      )
-    }
-  })
-)
 
 export const fetchDeployment = action$ => action$.pipe(
   ofType(FETCH_DEPLOYMENT),
@@ -83,7 +67,6 @@ export const fetchDeploymentStepLog = action$ => action$.pipe(
 )
 
 export default combineEpics(
-  fetchDeploymentsByProjectId,
   addApplicationDeployment,
   fetchDeployment,
   fetchDeploymentStepLog,

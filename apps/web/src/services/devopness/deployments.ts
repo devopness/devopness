@@ -2,18 +2,6 @@ import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
 
 export default {
-  fetchDeploymentsByProjectId: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      // TODO: call the List project actions of a resource type and action type endpoint when available
-      () => devopnessApi.projects.listProjects(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchDeployment: (
     actionId: number,
     callbackSuccess: Function,
