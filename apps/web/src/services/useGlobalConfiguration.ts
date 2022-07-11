@@ -1,4 +1,4 @@
-import { SWRConfiguration } from 'swr'
+import { SWRConfiguration, useSWRConfig } from 'swr'
 import {
   hasRefreshCookie,
   deleteCookies,
@@ -11,6 +11,9 @@ import { users } from 'src/services/devopness'
 import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi from './devopness/api'
 import { useAuth } from 'src/redux/auth'
+import { useProfile } from 'src/app/redux/profile'
+import { useEffect } from 'react'
+import { resetState } from 'src/redux/constants'
 
 const refreshHandler = async () => {
   const options: SdkModels.UserRefreshTokenCreate = {
@@ -32,18 +35,36 @@ const timeout = (cb: Function) => {
   }, 1000)
 }
 
+type CacheHook = {
+  clear: () => void
+  delete: () => void
+  get: () => void
+  set: () => void
+}
+
 type UseGlobalConfig = () => SWRConfiguration
 export const useGlobalConfig: UseGlobalConfig = () => {
-  const { setIsLogged } = useAuth()
+  const { setIsLogged, logout } = useAuth()
+  const { profile } = useProfile()
+  const { cache } = useSWRConfig()
+  const callCache = cache as CacheHook
+
+  useEffect(() => {
+    if (!profile.data?.id) {
+      callCache.clear()
+    }
+  }, [!!profile.data?.id])
+
   return {
     onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
       if (error.status === 404) return
       const isRefreshingToken = !!getCookie('is_refreshing_token')
-      if (error.status === 401 && isRefreshingToken) {
+      if (error.status === 401 && isRefreshingToken && hasRefreshCookie()) {
         return timeout(() => revalidate({ retryCount }))
       }
 
       if (retryCount >= 20) return
+      if (!hasRefreshCookie()) return
 
       setTimeout(() => revalidate({ retryCount }), 1000)
     },
@@ -69,6 +90,8 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       if (!hasRefreshCookie()) {
         deleteCookies()
         setIsLogged(false)
+        logout()
+        resetState()
       }
       if (isUnauthenticated && !getCookie('is_refreshing_token')) {
         setIsRefreshingToken(true)
@@ -81,7 +104,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           .catch(() => {
             setIsRefreshingToken(false)
             deleteCookies()
-            setIsLogged(false)
+            resetState()
           })
       }
     },

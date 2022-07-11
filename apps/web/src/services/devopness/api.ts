@@ -19,7 +19,8 @@ import {
   COOKIE_REFRESH_KEY,
 } from '../../helpers/cookie'
 
-import { setIsLogged } from '../../redux/auth/constants'
+import { setIsLogged } from 'src/redux/auth/constants'
+import { resetState } from 'src/redux/constants'
 
 const BASE_URL = process.env.API_BASE_URL
 
@@ -105,8 +106,11 @@ function errorControl<T>(
     case 401:
       if (!hasRefreshCookie() && !getIsRefreshingToken()) {
         deleteCookies()
-
-        return of(callbackError(error), setIsLogged({ isLogged: false }))
+        return of(
+          callbackError(error),
+          resetState(),
+          setIsLogged({ isLogged: false })
+        )
       } else {
         if (getIsRefreshingToken()) {
           setTimeout(retryGetToken, timeoutRequest)
@@ -123,7 +127,11 @@ function errorControl<T>(
           catchError((error: SdkExceptions.ApiError<T>) => {
             setCookie('is_refreshing_token', '')
             deleteCookies()
-            return of(callbackError(error), setIsLogged({ isLogged: false }))
+            return of(
+              callbackError(error),
+              resetState(),
+              setIsLogged({ isLogged: false })
+            )
           })
         )
       }
