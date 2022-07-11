@@ -29,11 +29,8 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
   const { formState, control, watch, register, setValue } = useFormContext()
 
   const { fetchProviders, providers } = useSourceProviders()
-  const {
-    fetchRepositories,
-    repositories,
-    resetRepositories,
-  } = useRepositories()
+  const { fetchRepositories, repositories, resetRepositories } =
+    useRepositories()
 
   const watchSourceProvider = watch('source_provider')
   const watchApplicationType = watch('application_type')
@@ -134,10 +131,7 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
         value="Application Type"
         help
         helpValue={`
-        If you want your application to be accessible on the Web,
-        Devopness will provide the installation of a web server on
-        the selected servers that will be accessible from a domain
-        name of your choice.
+        If you want your application to be accessible on the Web, Devopness will provide the installation of a web server on the selected servers that will be accessible from a domain name of your choice.
       `}
       />
       <Controller
@@ -159,7 +153,18 @@ const RepositoryStep = ({ headerTitle, headerSubTitle }) => {
         rules={{ required: true }}
       />
 
-      <Label key="domain_name_label" value={isWeb ? 'Domain-name' : 'Name'} />
+      <Label
+        key="domain_name_label"
+        value={isWeb ? 'Domain name' : 'Name'}
+        help
+        helpValue={
+          isWeb
+            ? `
+        The DNS address to be used to access this application on the internet.
+      `
+            : ''
+        }
+      />
       {isWeb ? (
         <Input
           type="text"

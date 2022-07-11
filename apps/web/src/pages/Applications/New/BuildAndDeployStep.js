@@ -6,9 +6,8 @@ import { Input, Text, Label, Select } from 'src/components/Forms'
 
 const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
   const [isWebApp, setIsWebApp] = useState(false)
-  const [isRequiredListeningAddress, setIsRequiredListeningAddress] = useState(
-    false
-  )
+  const [isRequiredListeningAddress, setIsRequiredListeningAddress] =
+    useState(false)
 
   const { formState, control, register, watch, clearErrors } = useFormContext()
 
