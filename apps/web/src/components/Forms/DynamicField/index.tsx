@@ -1,6 +1,6 @@
 import React, { RefObject } from 'react'
 import { Input, Select } from 'src/components/Forms'
-import { Controller, UseFormMethods } from 'react-hook-form'
+import { Controller, useFormContext, UseFormMethods } from 'react-hook-form'
 import TextArea from '../TextArea'
 
 export interface LabelProps {
@@ -9,7 +9,7 @@ export interface LabelProps {
   helpValue?: string
 }
 
-type FieldTypes = 'text' | 'boolean' | 'number' | 'string'
+export type FieldTypes = 'text' | 'boolean' | 'number' | 'string'
 
 interface MapFieldProps {
   type: FieldTypes
@@ -31,11 +31,11 @@ export interface DynamicFieldProps {
     max: number
   }
   defaultValue:
-    | string
-    | number
-    | boolean
-    | null
-    | { label: string; value: boolean }
+  | string
+  | number
+  | boolean
+  | null
+  | { label: string; value: boolean }
   form: UseFormMethods
   error?: {
     message: string
@@ -45,7 +45,7 @@ export interface DynamicFieldProps {
 
 const MapField = ({ type, ...props }: MapFieldProps) =>
   ({
-    string: <Input {...props} type={type} />,
+    string: <Input {...props} type='text' />,
     text: <TextArea {...props} type={type} />,
     number: <Input {...props} type={type} />,
     boolean: (
@@ -120,6 +120,7 @@ export const DynamicField = ({
             type={type}
             inputref={ref}
             error={error}
+            data-testid="rendered-field"
             {...props}
           />
         )

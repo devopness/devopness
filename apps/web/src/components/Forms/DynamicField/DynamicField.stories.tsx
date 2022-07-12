@@ -1,49 +1,90 @@
-// import React from 'react'
-// import { storiesOf } from '@storybook/react'
-// import {
-//   text,
-//   withKnobs,
-//   boolean,
-//   select
-// } from '@storybook/addon-knobs'
-// import { useForm } from 'react-hook-form'
-// import Container from '../../Forms/Container'
-// import DynamicForm from './'
-// import Label from '../Label'
 
-// const InputNumber = () => {
-//   const formProps = useForm()
-//   const fieldType = select('Type', ['text', 'number', 'boolean'], 'text')
-//   const errorState = boolean('Error State', false)
-//   const requiredError = errorState && boolean('Required error', false)
-//   const label = text('label', 'Input label')
-//   const errorValue = errorState
-//     ? {
-//       type: requiredError && 'required',
-//       message: text('Error message', '*Please fill this field')
-//     }
-//     : null
-//   return (
-//     <Container>
-//       <Label value={label} />
-//       <DynamicForm
-//         form={formProps}
-//         error={errorValue}
-//         name="access_key"
-//         validation={{
-//           required: false,
-//           type: fieldType,
-//           min: 0,
-//           max: 20,
-//         }}
-//         defaultValue={null}
-//       />
-//     </Container>
-//   )
-// }
+import { ComponentMeta, ComponentStory } from '@storybook/react'
+import React from 'react'
+import { FormProvider, useForm, UseFormMethods } from 'react-hook-form'
+import DynamicField from '.'
 
-// storiesOf('Forms/DynamicField', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <InputNumber />)
+export default {
+  title: 'DynamicField',
+  component: DynamicField,
+  decorators: [
+    (Story) => {
+      const methods = useForm()
 
-export {}
+      return <FormProvider {...methods}><Story /></FormProvider>
+    }
+  ]
+} as ComponentMeta<typeof DynamicField>
+
+const Template: ComponentStory<typeof DynamicField> = (args) => <DynamicField {...args} />
+
+export const Default = Template.bind({})
+export const TextInput = Template.bind({})
+export const NumberInput = Template.bind({})
+export const TextArea = Template.bind({})
+export const Boolean = Template.bind({})
+
+Default.args = {
+  defaultValue: null,
+  form: {} as UseFormMethods,
+  name: 'Story',
+  label: { value: 'Default' },
+  validation: {
+    max: 30,
+    min: 0,
+    required: true,
+    type: 'string'
+  }
+}
+
+TextInput.args = {
+  defaultValue: null,
+  form: {} as UseFormMethods,
+  name: 'Story',
+  label: { value: 'Text Input' },
+  validation: {
+    max: 30,
+    min: 0,
+    required: true,
+    type: 'string'
+  }
+}
+
+NumberInput.args = {
+  defaultValue: null,
+  form: {} as UseFormMethods,
+  name: 'Story',
+  label: { value: 'Number Input' },
+  validation: {
+    max: 30,
+    min: 0,
+    required: true,
+    type: 'number'
+  }
+}
+
+TextArea.args = {
+  defaultValue: null,
+  form: {} as UseFormMethods,
+  name: 'Story',
+  label: { value: 'TextArea field' },
+  validation: {
+    max: 30,
+    min: 0,
+    required: true,
+    type: 'text'
+  }
+}
+
+Boolean.args = {
+  defaultValue: null,
+  form: {} as UseFormMethods,
+  name: 'Story',
+  label: { value: 'Boolean field' },
+  validation: {
+    max: 30,
+    min: 0,
+    required: true,
+    type: 'boolean'
+  }
+}
