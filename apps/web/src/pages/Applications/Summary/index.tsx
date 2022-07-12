@@ -18,7 +18,10 @@ import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
-import { ActionsContainer, Link, WrapperCommit, BranchAndHash } from './styled'
+import { ActionsContainer, Link, WrapperCommit } from './styled'
+
+import BranchAndHash from 'src/components/BranchAndHash'
+
 import usePagination from 'src/hooks/usePagination'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -196,20 +199,13 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
           return '—'
         }
 
-        const branch =
-          commit.branch.length >= 25
-            ? `${commit.branch.slice(0, 25)}...`
-            : commit.branch
-        const hash = commit.hash.slice(0, 8)
-
         const deployedAt = `Deployed at: ${formatDate(completedAt)}`
 
         return (
           <Tooltip key={data.row.id} title={deployedAt}>
             <Link href={commit.url} target="_blank">
               <WrapperCommit>
-                <BranchAndHash withEllipsis>{branch}</BranchAndHash>
-                <BranchAndHash>({hash})</BranchAndHash>
+                <BranchAndHash maxDisplayCharacters={8} commit={commit} />
               </WrapperCommit>
             </Link>
           </Tooltip>

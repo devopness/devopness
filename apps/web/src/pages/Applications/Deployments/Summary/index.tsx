@@ -18,13 +18,14 @@ import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
+import BranchAndHash from 'src/components/BranchAndHash'
+
 import {
   ActionsContainer,
   StatusContent,
   IconContent,
   Link,
   WrapperCommit,
-  BranchAndHash,
 } from './styled'
 import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -186,8 +187,7 @@ const Deployments = ({ applicationId }: any) => {
               <Tooltip key={data.row.id} title={<>{commit.message}</>}>
                 <Link href={commit.url} target="_blank">
                   <WrapperCommit>
-                    <BranchAndHash withEllipsis>{commit.branch}</BranchAndHash>
-                    <BranchAndHash>({commit.hash})</BranchAndHash>
+                    <BranchAndHash maxDisplayCharacters={8} commit={commit} />
                   </WrapperCommit>
                 </Link>
               </Tooltip>
