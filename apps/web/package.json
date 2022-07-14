@@ -55,7 +55,7 @@
     "highlight.js": "^11.5.1",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^4.0.1",
-    "moment": "^2.29.3",
+    "moment": "^2.29.4",
     "normalize.css": "^8.0.1",
     "query-string": "^7.1.1",
     "react": "^16.8.0",
