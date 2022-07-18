@@ -13,6 +13,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Table from 'src/components/Table'
 import TimerCounter from 'src/components/TimerCounter'
+import Status from 'src/components/Status'
 
 import TableWrapper from 'src/common/TableWrapper'
 
@@ -138,18 +139,7 @@ const LINE_COLOR_BY_STATUS = {
   },
 }
 
-const handleStatusContent = (status: SdkModels.ActionStatus) => {
-  const { icon, color, label } = ICON_STATUS_COLOR[status]
-
-  return (
-    <StatusContent>
-      <IconContent>{iconLoader(icon, 13, color)}</IconContent>
-      <span>{label}</span>
-    </StatusContent>
-  )
-}
-
-const counterComponent = (actionStep: SdkModels.ActionStep) => {
+export const counterComponent = (actionStep: SdkModels.ActionStep | SdkModels.ActionListItem) => {
   const { Failed, Pending, Completed, InProgress } = SdkModels.ActionStatus
   const resetTimer = [Pending].includes(actionStep.status)
   const stopTimer = [Failed, Completed].includes(actionStep.status)
@@ -376,7 +366,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       Header: 'Status',
       Cell: (data: Cell<ProgressViewerTableData>) => {
         return data.row.values?.status
-          ? handleStatusContent(data.row.values.status)
+          ? <Status status={data.row.values.status} />
           : '—'
       },
     },

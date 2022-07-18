@@ -286,18 +286,6 @@ const navigationModuleOptions = (
   return moduleOptions
 }
 
-const getApplicationSslState = (application: SdkModels.Application): string => {
-  if (application !== null) {
-    const wasDeployed = application.last_deployments?.live
-
-    if (Array.isArray(application.ssl_certificates) && wasDeployed) {
-      const hasSslCetificates = application.ssl_certificates.length > 0
-      return hasSslCetificates ? 'active' : 'inactive'
-    }
-  }
-  return 'inaccessible'
-}
-
 const useNavigationOptions = (): Route[] => {
   const [navigationOptions, setNavigationOptions] = useState<Route[]>([])
 
@@ -350,25 +338,6 @@ const useNavigationOptions = (): Route[] => {
       }
     }
   }, [openedProject.data, openedEnvironment.data, isProjectOwner])
-  const buttonAddEnvironment: SubMenuButtonProps | undefined = useMemo(() => {
-    const projectData = openedProject.data
-
-    if (projectData !== null) {
-      const navigateBasePath = `/projects/${projectData.id}/environments/`
-
-      return {
-        label: 'ADD ENVIRONMENT',
-        backgroundColor: getColor('environment'),
-        borderColor: getColor('environment'),
-        typeAction: SubMenuButtonType.Link,
-        onClick: navigateTo(`${navigateBasePath}add/`),
-        disabled: !isProjectOwner,
-        title: isProjectOwner
-          ? ''
-          : 'Only the owner of the project can manage environments',
-      }
-    }
-  }, [openedProject.data, isProjectOwner])
 
   const handleLinkProvider = useCallback(
     (providerName: SdkModels.SocialAccountProvider) => () => {
@@ -409,11 +378,6 @@ const useNavigationOptions = (): Route[] => {
       onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github),
     },
   ]
-
-  const applicationSslState = getApplicationSslState(openedApplication.data)
-  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
-    applicationSslState
-  )
 
   const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
     const breadcrumbsStyle = {
@@ -798,7 +762,8 @@ const useNavigationOptions = (): Route[] => {
         },
       ]
       const environment: SdkModels.Environment | null = openedEnvironment.data
-      const isCurrentEnvironment = environment && location.pathname.includes(environment.id.toString())
+      const isCurrentEnvironment =
+        environment && location.pathname.includes(environment.id.toString())
       if (openedEnvironment.data !== null && isCurrentEnvironment) {
         optionsEnvironments = [
           {
@@ -2027,39 +1992,6 @@ const useNavigationOptions = (): Route[] => {
 
       optionsSshKeys = [
         ...optionsSshKeys,
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbSshKey,
-            subcrumbs: [
-              {
-                label: 'All SSH Keys',
-                list: [
-                  {
-                    label: 'All SSH Keys',
-                    onClick: navigateTo(`${navigateBasePath}/`),
-                    active: true,
-                    activeColor: getColor('navigationActivePage'),
-                  },
-                  {
-                    label: 'Add SSH Key',
-                    onClick: navigateTo(`${navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ],
-            submenuButtons: [
-              {
-                label: 'ADD SSH Key',
-                backgroundColor: getColor('sshKey'),
-                borderColor: getColor('sshKey'),
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
-          },
-        },
         {
           regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
           meta: {

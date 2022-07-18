@@ -1,6 +1,19 @@
 import { HeaderVariation, RowVariation } from 'src/components/Table/Loading'
 
 const loadingTableCells = {
+  actions: [
+    { name: `NAME`, rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'ACTION TYPE', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'START TIME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'DURATION', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: '', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
   applications: [
     { name: 'NAME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'STACK', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },

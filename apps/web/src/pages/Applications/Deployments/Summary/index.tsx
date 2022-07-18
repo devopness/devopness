@@ -7,13 +7,13 @@ import Button from 'src/components/Button'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
 import TimerCounter from 'src/components/TimerCounter'
+import Status from 'src/components/Status'
 
 import TableWrapper from 'src/common/TableWrapper'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import usePagination from 'src/hooks/usePagination'
 import useLocation from 'src/hooks/useLocation'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -22,8 +22,6 @@ import BranchAndHash from 'src/components/BranchAndHash'
 
 import {
   ActionsContainer,
-  StatusContent,
-  IconContent,
   Link,
   WrapperCommit,
 } from './styled'
@@ -31,47 +29,26 @@ import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeploymentData extends SdkModels.Action {
-  duration?: any
-  actions?: any
+  duration?: Element
+  actions?: Element
   commit?: SdkModels.Commit
 }
 
-const Deployments = ({ applicationId }: any) => {
+interface DeploymentsProps {
+  applicationId: string
+}
+
+const Deployments = ({ applicationId }: DeploymentsProps) => {
   const [tableData, setTableData] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { applicationDeployments, isLoading } = useBreadcrumbState(
-    useResourcesByActionType('application', applicationId, SdkModels.ActionType.Deploy, currentPage)
+    useResourcesByActionType('application', parseInt(applicationId), SdkModels.ActionType.Deploy, currentPage)
   )
 
   useEffect(() => {
     setPageCount(applicationDeployments?.pageCount)
   }, [applicationDeployments?.pageCount])
-
-  const getStatusColor = (statusName: string) => {
-    const statusList = [
-      {
-        icon: 'checkCircle',
-        status: 'completed',
-        label: 'Success',
-        color: 'success50',
-      },
-      { icon: 'error', status: 'failed', label: 'Failed', color: 'failed50' },
-      { icon: 'snooze', status: 'pending', label: 'Waiting', color: 'gray50' },
-      {
-        icon: 'lens',
-        status: 'in-progress',
-        label: 'In progress',
-        color: 'progress50',
-      },
-    ]
-
-    const [statusObject] = statusList.filter(
-      ({ status }) => status === statusName
-    )
-
-    return statusObject
-  }
 
   const handleFormatData = (date: string) =>
     moment(date).format('DD MMM YYYY, HH:mm a')
@@ -145,25 +122,15 @@ const Deployments = ({ applicationId }: any) => {
         Header: 'Status',
         Cell: (data: Cell<DeploymentData>) => {
           const deploy: SdkModels.Action = data.row.original
-          if (deploy.status) {
-            const { icon, label, color } = getStatusColor(deploy.status)
-
-            return (
-              <StatusContent key={deploy.id}>
-                <IconContent color={color}>{iconLoader(icon, 13)}</IconContent>
-                <span>{label}</span>
-              </StatusContent>
-            )
-          }
-          return '—'
+          return deploy.status ? <Status status={deploy.status} /> : '—'
         },
       },
       {
         accessor: 'created_at',
         Header: 'Start Time',
         Cell: (data: Cell<DeploymentData>) => {
-          const createAtTooltip = `${handleFormatData(data.value)} (by ${data.row.original.triggered_from?.name
-          })`
+          const createAtTooltip =
+            `${handleFormatData(data.value)} (by ${data.row.original.triggered_from?.name})`
           return (
             <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
               {createAtTooltip}
@@ -199,8 +166,8 @@ const Deployments = ({ applicationId }: any) => {
       {
         accessor: 'actions',
         Header: '',
-        Cell: (data: Cell<DeploymentData>) => (
-          <ActionsContainer key={data.row.id}>
+        Cell: (data: Cell<DeploymentData>) => {
+          return <ActionsContainer key={data.row.id}>
             <Button
               type="button"
               typeSize="medium"
@@ -213,7 +180,7 @@ const Deployments = ({ applicationId }: any) => {
               LOGS
             </Button>
           </ActionsContainer>
-        ),
+        }
       },
     ],
     [applicationDeployments?.data]
