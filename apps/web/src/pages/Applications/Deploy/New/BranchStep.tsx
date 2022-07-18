@@ -26,8 +26,7 @@ const handleFormatSelectData = (branch: SdkModels.RepositoryBranch) => {
   }
 
   if (branch.commit && branch.commit.hash && branch.commit.message) {
-    option.labelDescription = `(${branch.commit.hash.slice(0, 8)}) ${
-      branch.commit.message
+    option.labelDescription = `(${branch.commit.hash.slice(0, 8)}) ${branch.commit.message
     }`
   }
 
@@ -77,9 +76,9 @@ const BranchStep = () => {
       ) {
         const lastDeploy = openedApplication.data.last_deployments.live
 
-        if (lastDeploy && lastDeploy.commit && lastDeploy.commit.branch) {
+        if (lastDeploy && lastDeploy.action_data && lastDeploy.action_data.commit && lastDeploy.action_data.commit.branch) {
           const branchFound = repository.branches.find((branch) => {
-            return branch.name === lastDeploy.commit.branch
+            return branch.name === lastDeploy.action_data.commit.branch
           })
 
           return branchFound || null

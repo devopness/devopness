@@ -222,10 +222,10 @@ const DeployStep = () => {
       if (openedApplication.data?.last_deployments?.live) {
         let liveApplication = openedApplication.data.last_deployments.live
 
-        if (liveApplication?.commit?.hash) {
+        if (liveApplication?.action_data?.commit?.hash) {
           if (watchBranchField?.hasOwnProperty('value')) {
             setCommitHash({
-              liveApplicationCommitHash: liveApplication.commit.hash,
+              liveApplicationCommitHash: liveApplication.action_data.commit.hash,
               requestedCommitHash: watchBranchField.value.commit.hash,
             })
           }
