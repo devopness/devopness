@@ -51,7 +51,7 @@
     "@storybook/addon-controls": "^6.5.9",
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
-    "framer-motion": "^6.4.3",
+    "framer-motion": "^6.5.1",
     "highlight.js": "^11.5.1",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^4.0.1",
