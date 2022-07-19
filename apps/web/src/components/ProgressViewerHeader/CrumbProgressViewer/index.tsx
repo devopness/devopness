@@ -11,12 +11,13 @@ import {
   ElipsisColor,
   WrapperRoundIcon,
   WrapperSquareIcon,
-  Link,
   ModuleText,
   SubModuleText,
   getStageColor,
   getBorderColor,
 } from './styled'
+
+import Link from '../../Link'
 
 interface IconData {
   iconName: string
@@ -160,7 +161,12 @@ const CrumbProgressViewer = ({
                 {registeredModuleNameLink ? (
                   <Fragment>
                     {`${moduleName}: `}{' '}
-                    <Link href={registeredModuleNameLink}>
+                    <Link
+                      target='_blank'
+                      fontSize='14px'
+                      fontWeight='bold'
+                      href={registeredModuleNameLink}
+                    >
                       {registeredModuleName}
                     </Link>
                   </Fragment>

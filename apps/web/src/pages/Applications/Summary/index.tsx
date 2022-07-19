@@ -18,7 +18,9 @@ import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
-import { ActionsContainer, Link, WrapperCommit } from './styled'
+import { ActionsContainer } from './styled'
+
+import Link from 'src/components/Link'
 
 import BranchAndHash from 'src/components/BranchAndHash'
 
@@ -110,11 +112,11 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
               >
                 {applicationData.type === SdkModels.ApplicationType.Web ? (
                   <Link
+                    target='_blank'
                     href={formatUrl(
                       applicationData.name,
                       applicationData.hasSslCertificates
                     )}
-                    target="_blank"
                   >
                     {applicationData.name}
                   </Link>
@@ -202,13 +204,11 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
         const deployedAt = `Deployed at: ${formatDate(completedAt)}`
 
         return (
-          <Tooltip key={data.row.id} title={deployedAt}>
-            <Link href={commit.url} target="_blank">
-              <WrapperCommit>
-                <BranchAndHash maxDisplayCharacters={8} commit={commit} />
-              </WrapperCommit>
-            </Link>
-          </Tooltip>
+          <BranchAndHash
+            toolTipKey={data.row.id}
+            toolTipTitle={deployedAt}
+            maxDisplayCharacters={8}
+            commit={commit} />
         )
       },
     },

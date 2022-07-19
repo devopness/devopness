@@ -18,7 +18,9 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 
-import { ActionsContainer, Link } from './styled'
+import { ActionsContainer } from './styled'
+
+import Link from 'src/components/Link'
 
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
 

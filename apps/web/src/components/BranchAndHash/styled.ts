@@ -15,3 +15,7 @@ export const BranchAndHashSpan = styled.span<StyledProps>`
   margin-right: ${(props) => (props?.withEllipsis ? 5 : 0)}px;
   user-select: none;
 `
+
+export const WrapperCommit = styled.div`
+  display: flex;
+`

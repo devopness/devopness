@@ -22,12 +22,13 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import {
   MainContainer,
   ContainerForm,
-  Link,
   ContentFlex,
   GridButtons,
   LeftButton,
   RightButton,
 } from './styled'
+
+import Link from 'src/components/Link'
 
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
@@ -151,6 +152,8 @@ const Login = () => {
                 <ContentFlex>
                   <Label value="Password" />
                   <Link
+                    style={{ paddingBottom: 10 }}
+                    fontWeight={'bold'}
                     className="translate"
                     to="/forgot-password/"
                     tabIndex={4}
@@ -178,7 +181,11 @@ const Login = () => {
                     </Button>
                   </RightButton>
                   <LeftButton>
-                    <Link className="translate" to="/signup/" tabIndex={5}>
+                    <Link fontWeight={'bold'}
+                      style={{ paddingBottom: 10 }}
+                      className="translate"
+                      to="/signup/"
+                      tabIndex={5}>
                       Create an account
                     </Link>
                   </LeftButton>

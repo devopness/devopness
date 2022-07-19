@@ -31,9 +31,10 @@ import {
   BranchDescription,
   CommitDescription,
   CommitedAtDescription,
-  Link,
   Grid,
 } from './styled'
+
+import Link from 'src/components/Link'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
@@ -253,8 +254,8 @@ const DeployStep = () => {
               Application{' '}
               {confirmInformation.applicationWeb ? (
                 <Link
+                  target='_blank'
                   href={`http://${confirmInformation.applicationDomainName}`}
-                  target="_blank"
                   rel="noreferrer noopener"
                 >
                   {confirmInformation.applicationName}
@@ -300,8 +301,8 @@ const DeployStep = () => {
             <CommitDescription>
               Commit:{' '}
               <Link
+                target='_blank'
                 href={`${confirmInformation.commitUrl}`}
-                target="_blank"
                 rel="noreferrer noopener"
               >
                 ({confirmInformation.commitHash})

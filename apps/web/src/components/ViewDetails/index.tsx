@@ -9,8 +9,9 @@ import {
   Paragraph,
   Label,
   Text,
-  Link,
 } from './styled'
+
+import Link from '../Link'
 
 export enum DetailsItemTypes {
   Boolean = 'bool',
@@ -86,7 +87,16 @@ const DetailsContent = ({
     return (
       <Paragraph>
         <Label className="translate">{label}:</Label>
-        <Link href={formatUrl(value)}>{value}</Link>
+        <Link
+          target='_blank'
+          style={{
+            marginLeft: '5px',
+            wordBreak: 'break-all',
+          }}
+          href={formatUrl(value)}
+        >
+          {value}
+        </Link>
       </Paragraph>
     )
   }

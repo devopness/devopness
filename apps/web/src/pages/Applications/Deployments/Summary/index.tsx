@@ -22,9 +22,10 @@ import BranchAndHash from 'src/components/BranchAndHash'
 
 import {
   ActionsContainer,
-  Link,
-  WrapperCommit,
+  StatusContent,
+  IconContent,
 } from './styled'
+
 import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -151,13 +152,10 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
 
           if (commit?.message && commit.branch && commit.hash) {
             return (
-              <Tooltip key={data.row.id} title={<>{commit.message}</>}>
-                <Link href={commit.url} target="_blank">
-                  <WrapperCommit>
-                    <BranchAndHash maxDisplayCharacters={8} commit={commit} />
-                  </WrapperCommit>
-                </Link>
-              </Tooltip>
+              <BranchAndHash
+                toolTipKey={data.row.id}
+                maxDisplayCharacters={8}
+                commit={commit} />
             )
           }
           return '—'

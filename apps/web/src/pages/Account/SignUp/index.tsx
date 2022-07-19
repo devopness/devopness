@@ -19,11 +19,12 @@ import {
   MainContainer,
   Switch,
   ContainerForm,
-  Link,
   GridButtons,
   RightButton,
   LeftButton,
 } from './styled'
+
+import Link from 'src/components/Link'
 
 import { useAuth } from 'src/redux/auth'
 import useFormError from 'src/hooks/useFormError'
@@ -157,7 +158,7 @@ const SignUp = () => {
                     </Button>
                   </RightButton>
                   <LeftButton>
-                    <Link className="translate" to="/signin/">
+                    <Link fontWeight={'bold'} className="translate" to="/signin/">
                       Sign in instead
                     </Link>
                   </LeftButton>
