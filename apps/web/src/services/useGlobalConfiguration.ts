@@ -1,4 +1,6 @@
 import { SWRConfiguration, useSWRConfig } from 'swr'
+import { navigate } from '@reach/router'
+
 import {
   hasRefreshCookie,
   deleteCookies,
@@ -80,6 +82,8 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     ],
     onError: ({ status }) => {
       const isUnauthenticated = status === 401
+      const isNotfound = status === 404
+      if (isNotfound) return navigate('/404')
       const setIsRefreshingToken = (isRefreshingToken: boolean) => {
         setCookie(
           'is_refreshing_token',

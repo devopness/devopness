@@ -18,12 +18,6 @@ import {
 } from './'
 import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
-import {
-  Application,
-  Environment,
-  Project,
-  User,
-} from '@devopness/sdk-js/dist/api/generated/models'
 
 const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
   const { label, icon, badge, breadcrumbsStyle } =
@@ -32,10 +26,10 @@ const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
 }
 
 const getDeploymentBreadcrumb = (
-  project: Project,
-  environment: Environment | undefined,
-  profile: User,
-  application?: Application
+  project: SdkModels.Project,
+  environment: SdkModels.Environment | undefined,
+  profile: SdkModels.User,
+  application?: SdkModels.Application
 ) => {
   const isProjectOwner = project?.created_by_user?.id === profile?.id
 
