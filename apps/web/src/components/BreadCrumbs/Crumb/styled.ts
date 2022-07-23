@@ -22,7 +22,7 @@ interface ContentBadgeProps {
   badgeColor?: string
 }
 
-export const Container = styled.article<StyledProps>`
+export const Container = styled.div<StyledProps>`
   display: flex;
   height: 100%;
   box-sizing: border-box;
@@ -38,7 +38,7 @@ export const Container = styled.article<StyledProps>`
     bottom: -1px;
     left: 1px;
     width: calc(100% - 33px);
-    height: 1px;
+    height: 2px;
     background-color: white;
     z-index: 10;
   }
@@ -52,6 +52,13 @@ export const Container = styled.article<StyledProps>`
       fill: ${getColor('background')};
     }
   }
+`
+
+export const Wrapper = styled.article`
+  display: flex;
+  height: 100%;
+  position: relative;
+  margin-left: -23px;
 `
 
 export const NodeContentContainer = styled.div`
@@ -78,7 +85,7 @@ export const NodeContent = styled.div<NodeContentProps>`
   align-items: center;
   height: 63px;
   z-index: ${(props) => props.zIndex + 5};
-  padding-right: 30px;
+  padding: 0 30px 0 15px;
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`

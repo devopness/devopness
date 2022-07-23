@@ -33,11 +33,27 @@ const CrumbImage = ({
   animationHideAndResizeImage = false,
 }: CrumbImageProps) => {
   return (
-    <Tooltip
-      title="Back to projects"
-      placement="bottom-end"
-      styles={{ backgroundColor: getColor('gray40') }}
-    >
+
+    animationHideAndResizeImage ? (
+      <Tooltip
+        title="All projects"
+        placement="bottom-end">
+        <Container
+          id="container-crumb"
+          className="container-crumb"
+          onClick={imageOnClick}
+        >
+          <NodeContent id="node-content" className="node-content">
+            <ContentImage
+              theme={theme}
+              animationHideAndResizeImage={animationHideAndResizeImage}
+            />
+          </NodeContent>
+
+          <ArrowHead fill="white" stroke={getColor('stroke')} />
+        </Container>
+      </Tooltip>
+    ) : (
       <Container
         id="container-crumb"
         className="container-crumb"
@@ -52,7 +68,8 @@ const CrumbImage = ({
 
         <ArrowHead fill="white" stroke={getColor('stroke')} />
       </Container>
-    </Tooltip>
+    )
+
   )
 }
 

@@ -17,7 +17,10 @@ import {
   ContentBadge,
   Text,
   ContentIconArrow,
+  Wrapper,
 } from './styled'
+
+import Tooltip from 'src/components/Tooltip'
 
 interface Crumb {
   /**
@@ -37,6 +40,7 @@ interface Crumb {
 const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
   const [crumb, setCrumb] = useState<DropdownOption | RenderedCrumbProps>()
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
   const isPresent = useIsPresent()
 
   const handleClick = () => {
@@ -127,118 +131,142 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
     },
   }
 
+  const tooltipLabel = [
+    (label: string) => `${label === 'Projects' ? 'All projects' : `Project owner: ${label}`}`,
+    (label: string) => `Project: ${label}`,
+    (label: string) => `${label === 'Environments' ? 'Project: All environments' : `Project environment: ${label}`}`,
+    (label: string) => `Environment resource: ${label || 'All environments'}`,
+  ]
+
+  const getTooltipTitle = tooltipLabel[index - 1]
+
   return (
     <Container
-      id="container-crumb"
-      className="container-crumb"
       last={totalCrumbs === index + 1 && isPresent}
       zIndex={crumbValue.zIndex}
+      id="container-crumb"
+      className="container-crumb"
       as={motion.article}
       variants={containerAnimationVariants}
       initial="hidden"
       animate="show"
       exit="hide"
     >
-      <ArrowFletching
-        onClick={handleClick}
-        fill="white"
-        stroke={getColor('stroke')}
-      />
-
-      <NodeContentContainer>
-        <NodeContent
-          id="node-content"
-          className="node-content"
-          order={index}
-          key={index + (crumb?.label || '')}
-          zIndex={totalCrumbs - index}
-          onClick={handleClick}
-        >
-          <AnimatePresence>
-            <motion.div
-              style={{ opacity: 0 }}
-              variants={contentIconAnimationVariants}
-              initial="hidden"
-              animate={contentAnimation}
-              exit="hide"
+      <Tooltip
+        open={isTooltipOpen}
+        disableHoverListener
+        title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
+        onMouseEnter={() => setIsTooltipOpen(true)}
+        onMouseLeave={() => setIsTooltipOpen(false)}
+        onMouseDown={() => setIsTooltipOpen(false)}
+      >
+        <Wrapper>
+          <ArrowFletching
+            onClick={handleClick}
+            fill="white"
+            stroke={getColor('stroke')}
+          />
+          <NodeContentContainer>
+            <NodeContent
+              id="node-content"
+              className="node-content"
+              order={index}
+              key={index + (crumb?.label || '')}
+              zIndex={totalCrumbs - index}
+              onClick={handleClick}
             >
-              {crumb?.badge?.bgColor && (
-                <ContentBadge
-                  id="content-badge"
-                  className="content-badge"
-                  badgeBgColor={crumb?.badge?.bgColor}
-                  badgeColor={crumb?.badge?.textColor}
+              <AnimatePresence>
+                <motion.div
+                  style={{ opacity: 0 }}
+                  variants={contentIconAnimationVariants}
+                  initial="hidden"
+                  animate={contentAnimation}
+                  exit="hide"
                 >
-                  {crumb.label[0]}
-                </ContentBadge>
-              )}
-              {crumb?.icon?.bgColor && crumb.icon?.name && (
-                <ContentBadge
-                  id="content-icon"
-                  className="content-icon"
-                  badgeBgColor={crumb.icon?.bgColor}
+                  {crumb?.badge?.bgColor && (
+                    <ContentBadge
+                      id="content-badge"
+                      className="content-badge"
+                      badgeBgColor={crumb?.badge?.bgColor}
+                      badgeColor={crumb?.badge?.textColor}
+                    >
+                      {crumb.label[0]}
+                    </ContentBadge>
+                  )}
+                  {crumb?.icon?.bgColor && crumb.icon?.name && (
+                    <ContentBadge
+                      id="content-icon"
+                      className="content-icon"
+                      badgeBgColor={crumb.icon?.bgColor}
+                    >
+                      {iconLoader(crumb.icon.name, 14)}
+                    </ContentBadge>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+              <AnimatePresence>
+                <motion.div
+                  style={{ opacity: 0 }}
+                  variants={contentLabelAnimationVariants}
+                  initial="hidden"
+                  animate={contentAnimation}
+                  exit="hide"
                 >
-                  {iconLoader(crumb.icon.name, 14)}
-                </ContentBadge>
-              )}
-            </motion.div>
-          </AnimatePresence>
-          <AnimatePresence>
-            <motion.div
-              style={{ opacity: 0 }}
-              variants={contentLabelAnimationVariants}
-              initial="hidden"
-              animate={contentAnimation}
-              exit="hide"
-            >
-              {crumb?.label && (
-                <Text id="content-text" className="content-text">
-                  {crumb.label}
-                </Text>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </NodeContent>
+                  {crumb?.label && (
+                    <Text
+                      id="content-text"
+                      className="content-text"
+                    >
+                      {crumb.label}
+                    </Text>
 
-        {crumbValue.list.length > 0 && (
-          <ContentIconArrow
-            id="content-icon-arrow"
-            className="content-icon-arrow"
-            zIndex={totalCrumbs - index}
-          >
-            <Dropdown
-              id="default-dropdown"
-              items={crumbValue.list}
-              variation={Variation.ClickableContainer}
-              buttonProps={{ revertOrientation: true }}
-              handleGetPopupState={handleGetPopupState}
-              handleOptionClicked={handleCrumbClicked}
-              content={
-                <span>
-                  {isOpenedDropdown
-                    ? iconLoader('upArrow', 15)
-                    : iconLoader('downArrow', 15)}
-                </span>
-              }
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-              }}
-            />
-          </ContentIconArrow>
-        )}
-      </NodeContentContainer>
+                  )}
+                </motion.div>
 
-      <ArrowHead
-        onClick={handleClick}
-        fill="white"
-        stroke={getColor('stroke')}
-      />
+              </AnimatePresence>
+
+            </NodeContent>
+            {crumbValue.list.length > 0 && (
+              <ContentIconArrow
+                id="content-icon-arrow"
+                className="content-icon-arrow"
+                zIndex={totalCrumbs - index}
+              >
+                <Dropdown
+                  id="default-dropdown"
+                  items={crumbValue.list}
+                  variation={Variation.ClickableContainer}
+                  buttonProps={{ revertOrientation: true }}
+                  handleGetPopupState={handleGetPopupState}
+                  handleOptionClicked={handleCrumbClicked}
+                  content={
+                    <span>
+                      {isOpenedDropdown
+                        ? iconLoader('upArrow', 15)
+                        : iconLoader('downArrow', 15)}
+                    </span>
+                  }
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'left',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'left',
+                  }}
+                />
+              </ContentIconArrow>
+            )}
+          </NodeContentContainer>
+          <ArrowHead
+            onClick={handleClick}
+            fill="white"
+            stroke={getColor('stroke')}
+          />
+        </Wrapper>
+      </Tooltip>
     </Container>
+
   )
 }
 

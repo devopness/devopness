@@ -25,7 +25,6 @@ const Label = ({ value, help, helpValue }: LabelProps) => {
             title={helpValue}
             placement='right-start'
             styles={{
-              backgroundColor: getColor('gray40'),
               color: getColor('white'),
             }}
           >

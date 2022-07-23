@@ -2,6 +2,8 @@ import React, { useRef, useState, useEffect, memo } from 'react'
 import TooltipCore, { TooltipProps } from '@material-ui/core/Tooltip'
 import { makeStyles } from '@material-ui/core/styles'
 
+import { getColor } from 'src/helpers/theme'
+
 import useWindowSize from '../../hooks/useWindowSize'
 
 import { ContentChildren } from './styled'
@@ -36,7 +38,9 @@ interface TooltipComponentProps extends TooltipProps {
 const useStylesBootstrap = (styles: any) => makeStyles(() => ({ tooltip: styles }))(TooltipCore)
 
 const Tooltip = ({
-  styles = {},
+  styles = {
+    backgroundColor: getColor('secondary'),
+  },
   disableHover = false,
   enableOnlyWithEllipsisPoints = false,
   title = '',

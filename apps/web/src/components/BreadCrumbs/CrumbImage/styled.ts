@@ -115,7 +115,7 @@ const handleAnimationFadeInLeft = (themeValue: string) => {
       background-size: contain;
       width: 130px;
     }
-  }`
+  `
 }
 
 const handleAnimationFadeInRigth = (themeValue: string) => {
