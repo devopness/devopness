@@ -9,9 +9,10 @@ import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
 import { useNotFoundBreadcrumb } from 'src/hooks/breadcrumb/notFound'
 import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
+import { useDaemonsBreadcrumb } from 'src/hooks/breadcrumb/daemon'
+import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
 
 import { breadcrumbFetchOptions } from './breadcrumb'
-import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
 
 const useBreadcrumbGeneration = () => {
   const {
@@ -27,6 +28,7 @@ const useBreadcrumbGeneration = () => {
   useApplicationBreadcrumb(params || {})
   useNotFoundBreadcrumb()
   useSshKeysBreadcrumb(params || {})
+  useDaemonsBreadcrumb(params || {}, profile, location)
   useServersBreadcrumb(params || {}, profile, location)
   return null
 }
