@@ -973,191 +973,6 @@ const useNavigationOptions = (): Route[] => {
     return optionsEnvironments
   }, [openedProject.data, openedEnvironment.data])
 
-  const navigationOptionsServers: Route[] = useMemo((): Route[] => {
-    let optionsServers: Route[] = []
-
-    if (openedProject.data !== null && openedEnvironment.data !== null) {
-      const project: SdkModels.Project = openedProject.data
-      const environment: SdkModels.Environment = openedEnvironment.data
-
-      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/servers`
-
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(
-        SdkModels.ResourceType.Server
-      )
-
-      const profileBreadcrumb = getProfileBreadcrumb(project)
-
-      const breadcrumbServers: CrumbProps[] = [
-        profileBreadcrumb,
-        {
-          badge: {
-            bgColor: getMiniCardBackground(project.id),
-          },
-          label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/`),
-          list: [],
-        },
-        {
-          label: `${environment.name}`,
-          onClick: navigateTo(
-            `/projects/${project.id}/environments/${environment.id}/`
-          ),
-          list: [],
-          icon: {
-            name: 'cubes',
-            bgColor: getColor('environment'),
-          },
-        },
-        {
-          label: 'Servers',
-          icon: {
-            name: 'server',
-            bgColor: getColor('server'),
-          },
-          onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id, environment.id),
-        },
-      ]
-
-      if (openedServer.data !== null) {
-        const server: SdkModels.Server = openedServer.data
-        optionsServers = [
-          ...optionsServers,
-          {
-            regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbServers,
-              subcrumbs: [
-                {
-                  label: `${server.hostname}`,
-                  list: [
-                    {
-                      label: 'All servers',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add server',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-              ],
-              submenuButtons: [
-                {
-                  label: 'Redefine connection',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${server.id}/redefine-connection/`
-                  ),
-                },
-              ],
-            },
-          },
-          {
-            regex:
-              '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbServers,
-              subcrumbs: [
-                {
-                  label: `${server.hostname}`,
-                  list: [],
-                  onClick: navigateTo(`${navigateBasePath}/${server.id}/`),
-                },
-                { label: 'Connect', list: [] },
-              ],
-              submenuButtons: [],
-            },
-          },
-          {
-            regex:
-              '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbServers,
-              subcrumbs: [
-                {
-                  label: `${server.hostname}`,
-                  list: [
-                    {
-                      label: 'All servers',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add server',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(`${navigateBasePath}/${server.id}/`),
-                },
-                { label: 'Redefine connection', list: [] },
-              ],
-              submenuButtons: [],
-            },
-          },
-        ]
-      }
-
-      optionsServers = [
-        ...optionsServers,
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbServers,
-            subcrumbs: [
-              {
-                label: 'All servers',
-                list: [
-                  {
-                    label: 'All servers',
-                    onClick: navigateTo(`${navigateBasePath}/`),
-                    active: true,
-                    activeColor: getColor('navigationActivePage'),
-                  },
-                  {
-                    label: 'Add server',
-                    onClick: navigateTo(`${navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ],
-            submenuButtons: [
-              {
-                label: 'ADD SERVER',
-                backgroundColor: getColor('server'),
-                borderColor: getColor('server'),
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
-          },
-        },
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/servers/add[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbServers,
-            subcrumbs: [
-              {
-                label: 'All servers',
-                list: [],
-                onClick: navigateTo(`${navigateBasePath}/`),
-              },
-              { label: 'Add', list: [] },
-            ],
-            submenuButtons: [],
-          },
-        },
-      ]
-    }
-
-    return optionsServers
-  }, [openedProject.data, openedServer.data, openedEnvironment.data])
-
   const navigationOptionsApplications: Route[] = useMemo((): Route[] => {
     let optionsApplications: Route[] = []
 
@@ -2575,7 +2390,6 @@ const useNavigationOptions = (): Route[] => {
       ...navigationOptionsSourceProviders,
       ...navigationOptionsCloudProviders,
       ...navigationOptionsProjects,
-      ...navigationOptionsServers,
       ...navigationOptionsApplications,
       ...navigationOptionsServices,
       ...navigationOptionsSshKeys,
@@ -2592,7 +2406,6 @@ const useNavigationOptions = (): Route[] => {
     openedProvider.data,
     openedProject.data,
     openedEnvironment.data,
-    openedServer.data,
     openedApplication.data,
     openedService.data,
     openedSSHKey.data,

@@ -6,6 +6,7 @@ export interface Params {
   projectId?: string
   applicationId?: string
   environmentId?: string
+  serverId?: string
 }
 export interface InitialStateRoutes {
   routes: {
