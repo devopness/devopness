@@ -25,6 +25,7 @@ import { HistoryLocation } from '@reach/router'
 enum ROUTES {
   '/projects/[0-9]+/environments/[0-9]+/applications[/]?$' = 'summary',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$' = 'detail',
+  '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$' = 'actions',
 }
 
 const SUBMENU_BUTTONS = {
@@ -286,6 +287,14 @@ const BREADCRUMBS = {
           ],
           submenuButtons: [
             {
+              label: 'Actions',
+              borderColor: getColor('applications'),
+              color: getColor('applications'),
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(`../applications/actions/`),
+            },
+            {
               label: 'ADD APPLICATION',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -293,6 +302,86 @@ const BREADCRUMBS = {
               ),
             },
           ],
+        },
+      }
+    }
+  },
+  actions: ({
+    project,
+    environment,
+    profileId,
+  }: BreadcrumbSummaryProps): Route | undefined => {
+    const navigateBasePath = `/projects/${project?.id}/environments`
+    const isProjectOwner = project?.created_by_user?.id === profileId
+    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+    if (project && environment) {
+      return {
+        regex: '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
+        meta: {
+          breadcrumbsStyle: {
+            borderColor: '#786efd',
+            backgroundColor: '#f2f2fa',
+          },
+          breadcrumbs: [
+            profileBreadcrumb,
+            {
+              badge: {
+                bgColor: getMiniCardBackground(project.id),
+              },
+              label: `${project.name}`,
+              onClick: navigateTo(`/projects/${project.id}/environments/`),
+              list: [],
+            },
+            {
+              label: `${environment.name}`,
+              onClick: navigateTo(
+                `/projects/${project.id}/environments/${environment.id}/`
+              ),
+              list: [],
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+            },
+            {
+              label: 'Applications',
+              icon: {
+                name: 'devices',
+                bgColor: getColor('applications'),
+              },
+              onClick: navigateTo(
+                `${navigateBasePath}/${environment.id}/applications/`
+              ),
+              list: navigationModuleOptions(project.id, environment.id),
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All applications',
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${environment.id}/applications/`
+                  ),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(
+                    `${navigateBasePath}/${environment.id}/applications/add/`
+                  ),
+                },
+              ],
+            },
+            {
+              label: 'Actions',
+              list: [],
+            }
+          ],
+          submenuButtons: [],
         },
       }
     }

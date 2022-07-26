@@ -289,7 +289,11 @@ const Router = () => {
 
                   <OpenedEnvironmentWrapper path=":environmentId">
                     <NotFound default subject="environment" />
-
+                    <RouteWrapper
+                      path=":resource/actions"
+                      Component={Actions.Summary}
+                      fallback={<ViewDetailsLoading />}
+                    />
                     <RouteWrapper
                       path="/"
                       Component={Environments.Modules}
