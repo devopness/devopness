@@ -24,7 +24,6 @@ import { useNetwork } from '../redux/network'
 import { useProjects } from '../app/redux/projects'
 import { useSSHKeys } from '../app/redux/ssh-keys'
 import { useServers } from '../redux/servers'
-import { useServices } from '../redux/services'
 import { useSourceProviders } from '../redux/source-providers'
 import { useUI } from '../app/redux/ui'
 import { useCloudProviders } from 'src/redux/cloud-providers'
@@ -89,18 +88,6 @@ const navigateTo = (to: string) => () =>
       previous_pathname: location.pathname,
     },
   })
-
-const openedServiceEnvironmentId = (
-  service: SdkModels.Service
-):
-  | SdkModels.ServiceReload
-  | SdkModels.ServiceStatusUpdate
-  | SdkModels.ServiceRestart => {
-  if (Array.isArray(service.environments) && service.environments.length) {
-    return { environment_id: service.environments[0].id }
-  }
-  return { environment_id: Number(undefined) }
-}
 
 const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
   const crumbDefault: CrumbConfigurationOptionProps = {
@@ -297,12 +284,6 @@ const useNavigationOptions = (): Route[] => {
   const { openedEnvironment } = useEnvironments()
   const { openedApplication } = useApplications()
   const { openedServer } = useServers()
-  const {
-    openedService,
-    updateStatusServiceById,
-    reloadServiceById,
-    restartServiceById,
-  } = useServices()
   const { openedSSHKey } = useSSHKeys()
   const { openedCronJob } = useCronJobs()
   const { openedDaemon } = useDaemons()
@@ -1459,230 +1440,6 @@ const useNavigationOptions = (): Route[] => {
     openedDeployment.data,
   ])
 
-  const navigationOptionsServices: Route[] = useMemo((): Route[] => {
-    let optionsServices: Route[] = []
-
-    if (openedProject.data !== null && openedEnvironment.data !== null) {
-      const project: SdkModels.Project = openedProject.data
-      const environment: SdkModels.Environment = openedEnvironment.data
-
-      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/services`
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(
-        SdkModels.ResourceType.Service
-      )
-
-      const profileBreadcrumb = getProfileBreadcrumb(project)
-
-      const breadcrumbServices: CrumbProps[] = [
-        profileBreadcrumb,
-        {
-          badge: {
-            bgColor: getMiniCardBackground(project.id),
-          },
-          label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/`),
-          list: [],
-        },
-        {
-          label: `${environment.name}`,
-          list: [],
-          onClick: navigateTo(
-            `/projects/${project.id}/environments/${environment.id}/`
-          ),
-          icon: {
-            name: 'cubes',
-            bgColor: getColor('environment'),
-          },
-        },
-        {
-          label: 'Services',
-          icon: {
-            name: 'fillGearFill',
-            bgColor: getColor('service'),
-          },
-          onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id, environment.id),
-        },
-      ]
-
-      if (openedService.data !== null) {
-        const service: SdkModels.Service = openedService.data
-        optionsServices = [
-          ...optionsServices,
-          {
-            regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbServices,
-              subcrumbs: [
-                {
-                  label: `${service.type_human_readable}`,
-                  list: [
-                    {
-                      label: 'All services',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add service',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-              ],
-              submenuButtons: [
-                {
-                  color: getColor('gray30'),
-                  icon: 'edit',
-                  label: 'EDIT',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${service.id}/edit/`
-                  ),
-                },
-                {
-                  color: getColor('gray30'),
-                  icon: 'delete',
-                  label: 'REMOVE',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Dialog,
-                  onClick: handleOpenDeleteDialog(),
-                  disabled: service.auto_generated,
-                  title: service.auto_generated
-                    ? 'Auto-generated services cannot be removed.'
-                    : undefined,
-                },
-                {
-                  color: getColor('white'),
-                  label: 'ACTIONS',
-                  backgroundColor: getColor('primary'),
-                  typeAction: SubMenuButtonType.Dropdown,
-                  list: [
-                    {
-                      label: 'Status',
-                      onClick: () => {
-                        const serviceEnvironmentId =
-                          openedServiceEnvironmentId(service)
-                        updateStatusServiceById(
-                          service.id,
-                          serviceEnvironmentId
-                        )
-                      },
-                    },
-                    {
-                      label: 'Reload',
-                      onClick: () => {
-                        const serviceEnvironmentId =
-                          openedServiceEnvironmentId(service)
-                        reloadServiceById(service.id, serviceEnvironmentId)
-                      },
-                    },
-                    {
-                      label: 'Restart',
-                      onClick: () => {
-                        const serviceEnvironmentId =
-                          openedServiceEnvironmentId(service)
-                        restartServiceById(service.id, serviceEnvironmentId)
-                      },
-                    },
-                  ],
-                },
-              ],
-              deleteDialog: {
-                module: 'services',
-              },
-            },
-          },
-          {
-            regex:
-              '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbServices,
-              subcrumbs: [
-                {
-                  label: `${service.type_human_readable}`,
-                  list: [
-                    {
-                      label: 'All services',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add service',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-                {
-                  label: 'Edit',
-                  list: [],
-                },
-              ],
-              submenuButtons: [],
-              deleteDialog: {
-                module: 'services',
-              },
-            },
-          },
-        ]
-      }
-
-      optionsServices = [
-        ...optionsServices,
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbServices,
-            subcrumbs: [
-              {
-                label: 'All services',
-                list: [
-                  {
-                    label: 'All services',
-                    onClick: navigateTo(`${navigateBasePath}/`),
-                    active: true,
-                    activeColor: getColor('navigationActivePage'),
-                  },
-                  {
-                    label: 'Add service',
-                    onClick: navigateTo(`${navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ],
-            submenuButtons: [
-              {
-                label: 'ADD SERVICE',
-                backgroundColor: getColor('service'),
-                borderColor: getColor('service'),
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
-          },
-        },
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbServices,
-            subcrumbs: [
-              {
-                label: 'All services',
-                list: [],
-                onClick: navigateTo(`${navigateBasePath}/`),
-              },
-              { label: 'Add', list: [] },
-            ],
-            submenuButtons: [],
-          },
-        },
-      ]
-    }
-    return optionsServices
-  }, [openedProject.data, openedEnvironment.data, openedService.data])
-
   const navigationOptionsSshKeys: Route[] = useMemo((): Route[] => {
     let optionsSshKeys: Route[] = []
 
@@ -2391,7 +2148,6 @@ const useNavigationOptions = (): Route[] => {
       ...navigationOptionsCloudProviders,
       ...navigationOptionsProjects,
       ...navigationOptionsApplications,
-      ...navigationOptionsServices,
       ...navigationOptionsSshKeys,
       ...navigationOptionsCronJobs,
       ...navigationOptionsDaemons,
@@ -2407,7 +2163,6 @@ const useNavigationOptions = (): Route[] => {
     openedProject.data,
     openedEnvironment.data,
     openedApplication.data,
-    openedService.data,
     openedSSHKey.data,
     openedCronJob.data,
     openedDaemon.data,

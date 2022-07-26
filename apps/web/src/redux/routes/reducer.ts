@@ -6,6 +6,7 @@ export interface Params {
   projectId?: string
   applicationId?: string
   environmentId?: string
+  serviceId?: string
   serverId?: string
 }
 export interface InitialStateRoutes {
@@ -14,13 +15,16 @@ export interface InitialStateRoutes {
   }
 }
 
-export const initialState:InitialStateRoutes = {
+export const initialState: InitialStateRoutes = {
   routes: {
     params: null,
   },
 }
 
-export default (state: InitialStateRoutes = initialState, action: CreateActionProps) => {
+export default (
+  state: InitialStateRoutes = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actions.SET_PATH:
       return {

@@ -1,0 +1,417 @@
+import { useEffect } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+
+import { useUI } from 'src/app/redux/ui'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+
+import { ButtonType } from 'src/components/Button'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+
+import useProject from 'src/services/hooks/project'
+import useService from 'src/services/hooks/service'
+import useEnvironment from 'src/services/hooks/environment'
+
+import { HistoryLocationProps } from '../useLocation'
+import { BreadcrumbsStyleType } from '../breadcrumb'
+
+import { Params } from 'src/redux/routes/reducer'
+import { useServices } from 'src/redux/services'
+
+import {
+  breadcrumbFetchOptions,
+  Route,
+  getProfileBreadcrumb,
+  navigateTo,
+  getCrumbConfigurationOption,
+  navigationModuleOptions,
+} from './'
+
+const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+]
+
+type OpenedServiceEnvironmentId =
+  | SdkModels.ServiceReload
+  | SdkModels.ServiceStatusUpdate
+  | SdkModels.ServiceRestart
+interface GetStaticData {
+  navigateBasePath: string
+  breadcrumbServices: CrumbProps[]
+  openedServiceEnvironmentId: (
+    service: SdkModels.Service
+  ) => OpenedServiceEnvironmentId
+  breadcrumbsStyle: BreadcrumbsStyleType
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(
+    serviceId: string | undefined,
+    data: GetStaticData,
+    service: SdkModels.Service,
+    setDeleteDialog: (open: boolean) => void,
+    restartServiceById: (
+      serviceId: number,
+      serviceRestart: SdkModels.ServiceRestart
+    ) => void,
+    reloadServiceById: (
+      serviceId: number,
+      serviceReload: SdkModels.ServiceReload
+    ) => void,
+    updateStatusServiceById: (
+      serviceId: number,
+      serviceStatusUpdate: SdkModels.ServiceStatusUpdate
+    ) => void
+  ): Route
+}
+
+const getStaticData = (
+  project: SdkModels.Project,
+  environment: SdkModels.Environment,
+  profileId: number
+): GetStaticData => {
+  const openedServiceEnvironmentId = (
+    service: SdkModels.Service
+  ): OpenedServiceEnvironmentId => {
+    if (Array.isArray(service?.environments) && service?.environments.length) {
+      return { environment_id: service?.environments[0].id }
+    }
+    return { environment_id: Number(undefined) }
+  }
+
+  const isProjectOwner = project.created_by_user?.id === profileId
+
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/services`
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(
+    SdkModels.ResourceType.Service
+  )
+
+  const breadcrumbServices: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(project.id),
+      },
+      label: `${project.name}`,
+      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      list: [],
+    },
+    {
+      label: `${environment.name}`,
+      list: [],
+      onClick: navigateTo(
+        `/projects/${project.id}/environments/${environment.id}/`
+      ),
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
+    },
+    {
+      label: 'Services',
+      icon: {
+        name: 'fillGearFill',
+        bgColor: getColor('service'),
+      },
+      onClick: navigateTo(`${navigateBasePath}/`),
+      list: navigationModuleOptions(project.id, environment.id),
+    },
+  ]
+
+  return {
+    navigateBasePath,
+    breadcrumbServices,
+    breadcrumbsStyle,
+    openedServiceEnvironmentId,
+  }
+}
+
+const getServersBreadcrumb = (): BreadcrumbList[] => {
+  return [
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
+      data: (
+        serviceId,
+        data,
+        service,
+        setDeleteDialog,
+        restartServiceById,
+        reloadServiceById,
+        updateStatusServiceById
+      ) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service ? [
+            {
+              label: `${service?.type_human_readable}`,
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'edit',
+              label: 'EDIT',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              disabled: !serviceId,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${serviceId}/edit/`
+              ),
+            },
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+              disabled: service?.auto_generated,
+              title: service?.auto_generated
+                ? 'Auto-generated services cannot be removed.'
+                : undefined,
+            },
+            {
+              color: getColor('white'),
+              label: 'ACTIONS',
+              backgroundColor: getColor('primary'),
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Status',
+                  active: !!serviceId,
+                  onClick: () => {
+                    const serviceEnvironmentId =
+                      data.openedServiceEnvironmentId(service)
+                    serviceId && updateStatusServiceById(parseInt(serviceId), serviceEnvironmentId)
+                  },
+                },
+                {
+                  label: 'Reload',
+                  active: !!serviceId,
+                  onClick: () => {
+                    const serviceEnvironmentId =
+                      data.openedServiceEnvironmentId(service)
+                    serviceId && reloadServiceById(parseInt(serviceId), serviceEnvironmentId)
+                  },
+                },
+                {
+                  label: 'Restart',
+                  active: !!serviceId,
+                  onClick: () => {
+                    const serviceEnvironmentId =
+                      data.openedServiceEnvironmentId(service)
+                    serviceId && restartServiceById(parseInt(serviceId), serviceEnvironmentId)
+                  },
+                },
+              ],
+            },
+          ],
+          deleteDialog: {
+            module: 'services',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+      data: (serviceId, data, service) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service ? [
+            {
+              label: `${service?.type_human_readable}`,
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            {
+              label: 'Edit',
+              list: [],
+            },
+          ] : [],
+          submenuButtons: [],
+          deleteDialog: {
+            module: 'services',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
+      data: (serviceId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
+            {
+              label: 'All services',
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'Actions',
+              borderColor: getColor('service'),
+              color: getColor('service'),
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(`${data.navigateBasePath}/actions/`),
+            },
+            {
+              label: 'ADD SERVICE',
+              backgroundColor: getColor('service'),
+              borderColor: getColor('service'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+      data: (serviceId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
+            {
+              label: 'All services',
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
+      data: (serviceId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
+            {
+              label: 'All services',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+  ]
+}
+
+export const useServiceBreadcrumb = (
+  { projectId, environmentId, serviceId }: Params,
+  profile: SdkModels.Server,
+  location: HistoryLocationProps
+) => {
+  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { data: environmentData } = useEnvironment(
+    environmentId,
+    breadcrumbFetchOptions
+  )
+  const { setDeleteDialog } = useUI()
+
+  const { service } = useService(
+    parseInt(serviceId || ''),
+    breadcrumbFetchOptions
+  )
+  const { setBreadcrumb } = useBreadcrumb()
+  const { updateStatusServiceById, reloadServiceById, restartServiceById } =
+    useServices()
+
+  useEffect(() => {
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+
+    if (project && isCurrentRoute && environmentData) {
+      const routeOptions = getServersBreadcrumb()
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+      const genericData = getStaticData(
+        project.data,
+        environmentData,
+        profile.id
+      )
+      setBreadcrumb({
+        ...currentOptions.data(
+          serviceId,
+          genericData,
+          service,
+          setDeleteDialog,
+          restartServiceById,
+          reloadServiceById,
+          updateStatusServiceById
+        ),
+        path: location.pathname,
+      })
+    }
+  }, [project, profile?.id, environmentData, projectId, location, service, serviceId])
+  return {}
+}

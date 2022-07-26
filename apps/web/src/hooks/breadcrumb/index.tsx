@@ -1,6 +1,6 @@
 import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
-import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import { SubMenuButtonProps } from 'src/components/SubMenu'
 import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
@@ -71,13 +71,15 @@ export const getProfileBreadcrumb = (
   list: [],
 })
 
+export interface BreadcrumbsStyleType {
+  borderColor: string
+  backgroundColor: string
+}
+
 interface CrumbConfigurationOptionProps {
   label: string
   resourceType?: SdkModels.ResourceType
-  breadcrumbsStyle: {
-    borderColor: string
-    backgroundColor: string
-  }
+  breadcrumbsStyle: BreadcrumbsStyleType
   navigationPath: string
   icon?: CrumbAvatar
   badge?: CrumbAvatar
