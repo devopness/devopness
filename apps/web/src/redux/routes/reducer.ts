@@ -6,6 +6,7 @@ export interface Params {
   projectId?: string
   applicationId?: string
   environmentId?: string
+  cronjobId?: string
   daemonId?: string
   serviceId?: string
   serverId?: string
