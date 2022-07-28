@@ -18,17 +18,17 @@ interface ProviderServerOSProps {
 const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { fetchServerOptions, staticData } = useStaticData()
+  const { fetchCloudProviders, staticData } = useStaticData()
 
   const { formState, register, control, setValue, watch } = useFormContext()
 
   const providerSettings = useMemo(() => {
-    const { providers } = staticData.servers
+    const { providers } = staticData.cloudProviders
 
     if (Array.isArray(providers)) {
-      return providers.find((provider) => provider.value === providerName)
+      return providers.find((provider) => provider.code === providerName)
     }
-  }, [staticData.servers.providers])
+  }, [staticData.cloudProviders.providers])
 
   const handleSetValue = (fieldName: string, value: string | number) => {
     setValue(fieldName, value, { shouldValidate: true })
@@ -62,7 +62,7 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   }, [openedProject.data, openedEnvironment.data])
 
   useEffect(() => {
-    if (providerSettings && providerSettings.cloud_services.length > 0) {
+    if (providerSettings && providerSettings.cloud_services && providerSettings.cloud_services.length > 0) {
       const availableCloudService = providerSettings.cloud_services[0]
       setValue('cloud_service', {
         label: availableCloudService.name,
@@ -74,7 +74,7 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   useEffect(() => {
     register('cloud_service')
 
-    fetchServerOptions()
+    fetchCloudProviders()
   }, [])
 
   return (

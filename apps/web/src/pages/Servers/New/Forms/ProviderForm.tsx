@@ -15,6 +15,7 @@ import { Text, Label, Select, Input } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
 import { StepDetails } from '../New.types'
+import { isNull } from 'lodash'
 
 interface ProviderFormProps {
   providerName: string;
@@ -110,7 +111,7 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
         watchCloudService.value
       )
 
-      if (cloudService) {
+      if (cloudService && cloudService.regions) {
         return cloudService.regions.map((region) => ({
           label: region.human_readable,
           value: region.value,
@@ -187,7 +188,7 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
   }, [openedProject.data, openedEnvironment.data])
 
   useEffect(() => {
-    if (providerSettings && providerSettings.cloud_services.length > 0) {
+    if (providerSettings && providerSettings.cloud_services && providerSettings.cloud_services.length > 0) {
       const availableCloudService = providerSettings.cloud_services[0]
       setValue('cloud_service', {
         label: availableCloudService.name,

@@ -28,8 +28,8 @@ const NewCloudProvider = () => {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
   const { location, navigate } = useLocation()
   const {
-    fetchServerOptions,
-    staticData: { servers, loading },
+    fetchCloudProviders,
+    staticData: { cloudProviders, loading },
   } = useStaticData()
 
   const {
@@ -50,23 +50,22 @@ const NewCloudProvider = () => {
   )
 
   useEffect(() => {
-    fetchServerOptions()
+    fetchCloudProviders()
   }, [])
 
   const providerCode = useFormMethods.getValues('provider_code')?.value
   const validCloudProviders =
-    servers.providers?.filter(
-      ({ cloud_services }) => !!cloud_services.length
+    cloudProviders.providers?.filter(
+      ({ cloud_services }) => !!cloud_services?.length
     ) || []
-  const credentials =
-    validCloudProviders.find((provider) => provider.value === providerCode)
-      ?.settings.credential || []
+  const credentials = validCloudProviders.find((provider) => provider?.code === providerCode)
+    ?.settings?.credential || []
   const credentialsKeys: string[] = credentials?.map(({ name }) => name) || []
   const cloudProvidersOptions: CloudProviderOptions[] = validCloudProviders.map(
-    ({ value, human_readable }) => ({
-      value,
-      label: human_readable,
-      icon: value
+    ({ code, name }) => ({
+      value: code,
+      label: name,
+      icon: code
     })
   )
   const steppersData: StepperDataProps<CloudProviderForm>[] = [

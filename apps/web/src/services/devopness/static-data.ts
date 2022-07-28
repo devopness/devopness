@@ -21,4 +21,8 @@ export default {
     () => devopnessApi.static.listServerOptions(),
     ...others
   ),
+  listCloudProviders: (...others: Function[]) => handleApiResponse(
+    () => devopnessApi.static.listCloudProviders(),
+    ...others
+  ),
 }

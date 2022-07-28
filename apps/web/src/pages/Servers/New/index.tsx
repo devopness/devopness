@@ -80,8 +80,8 @@ const AddServer = () => {
     resetOpenedServerData,
   } = useServers()
   const {
-    fetchServerOptions,
-    staticData: { servers, loading: loadingProviders },
+    fetchCloudProviders,
+    staticData: { cloudProviders, loading: loadingProviders },
   } = useStaticData()
 
   const useFormMethods = useForm<CreateServerProps>({ mode: 'onBlur' })
@@ -172,7 +172,7 @@ const AddServer = () => {
   }, [provider])
 
   useEffect(() => {
-    fetchServerOptions()
+    fetchCloudProviders()
   }, [])
 
   useEffect(() => {
@@ -182,13 +182,13 @@ const AddServer = () => {
     }
   }, [openedServer.success, openedServer.actionId, openedServer.data, provider])
 
-  const validCloudProviders = servers.providers || []
+  const validCloudProviders = cloudProviders.providers || []
 
   const cloudProvidersOptions: OptionProps[] = validCloudProviders.map(
-    ({ value, human_readable }) => ({
-      value,
-      label: human_readable,
-      icon: value,
+    ({ code, name }) => ({
+      value: code,
+      label: name,
+      icon: code,
     })
   )
 

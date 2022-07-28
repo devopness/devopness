@@ -23,6 +23,10 @@ export const FETCH_SERVER_OPTIONS = `${duckNamePrefix}/FETCH_SERVER_OPTIONS`
 export const FETCH_SERVER_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_SERVER_OPTIONS_SUCCESS`
 export const FETCH_SERVER_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_SERVER_OPTIONS_ERROR`
 
+export const FETCH_CLOUD_PROVIDERS = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS`
+export const FETCH_CLOUD_PROVIDERS_SUCCESS = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_SUCCESS`
+export const FETCH_CLOUD_PROVIDERS_ERROR = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_ERROR`
+
 export const RESET_OPTIONS = `${duckNamePrefix}/RESET_OPTIONS`
 
 export const fetchApplicationOptions = createAction(FETCH_APPLICATION_OPTIONS)
@@ -44,6 +48,10 @@ export const fetchServiceOptionsError = createAction(FETCH_SERVICE_OPTIONS_ERROR
 export const fetchServerOptions = createAction(FETCH_SERVER_OPTIONS)
 export const fetchServerOptionsSuccess = createAction(FETCH_SERVER_OPTIONS_SUCCESS)
 export const fetchServerOptionsError = createAction(FETCH_SERVER_OPTIONS_ERROR)
+
+export const fetchCloudProviders = createAction(FETCH_CLOUD_PROVIDERS)
+export const fetchCloudProvidersSuccess = createAction(FETCH_CLOUD_PROVIDERS_SUCCESS)
+export const fetchCloudProvidersError = createAction(FETCH_CLOUD_PROVIDERS_ERROR)
 
 export const resetOptions = createAction(RESET_OPTIONS)
 

@@ -8,24 +8,27 @@ import { SdkModels } from '@devopness/sdk-js'
 export interface InitialState {
   staticData: {
     applications: {
-      deployment_steps: Array<SdkModels.DeploymentDefaultStep> | null,
-      language_runtimes: Array<SdkModels.LanguageRuntime> | null,
-    },
+      deployment_steps: Array<SdkModels.DeploymentDefaultStep> | null
+      language_runtimes: Array<SdkModels.LanguageRuntime> | null
+    }
     cronjobs: {
-      frequencies: Array<SdkModels.CronJobFrequency> | null,
-    },
+      frequencies: Array<SdkModels.CronJobFrequency> | null
+    }
     environments: {
-      types: Array<SdkModels.EnvironmentOptionType> | null,
-    },
+      types: Array<SdkModels.EnvironmentOptionType> | null
+    }
     services: {
       types: Array<SdkModels.ServiceType> | null
-    },
+    }
     servers: {
       providers: Array<SdkModels.Provider> | null
-    },
-    error: Record<string, any> | null,
-    success: Record<string, any> | null,
-    loading: boolean,
+    }
+    cloudProviders: {
+      providers: Array<SdkModels.CloudProvider> | null
+    }
+    error: Record<string, any> | null
+    success: Record<string, any> | null
+    loading: boolean
   }
 }
 
@@ -47,15 +50,18 @@ export const initialState: InitialState = {
     servers: {
       providers: null,
     },
+    cloudProviders: {
+      providers: null,
+    },
     error: null,
     success: null,
     loading: false,
-  }
+  },
 }
 
 export interface ActionProps {
-  type: string;
-  payload: any;
+  type: string
+  payload: any
 }
 
 export default (state = initialState, action: ActionProps): InitialState => {
@@ -65,6 +71,7 @@ export default (state = initialState, action: ActionProps): InitialState => {
     case actions.FETCH_ENVIRONMENT_OPTIONS:
     case actions.FETCH_SERVICE_OPTIONS:
     case actions.FETCH_SERVER_OPTIONS:
+    case actions.FETCH_CLOUD_PROVIDERS:
       return {
         staticData: {
           ...state.staticData,
@@ -78,11 +85,11 @@ export default (state = initialState, action: ActionProps): InitialState => {
           ...state.staticData,
           applications: {
             deployment_steps: action.payload.deployment_steps,
-            language_runtimes: action.payload.language_runtimes
+            language_runtimes: action.payload.language_runtimes,
           },
           success: null,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_CRONJOB_OPTIONS_SUCCESS:
@@ -90,11 +97,11 @@ export default (state = initialState, action: ActionProps): InitialState => {
         staticData: {
           ...state.staticData,
           cronjobs: {
-            frequencies: action.payload.frequencies
+            frequencies: action.payload.frequencies,
           },
           success: null,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_ENVIRONMENT_OPTIONS_SUCCESS:
@@ -102,11 +109,11 @@ export default (state = initialState, action: ActionProps): InitialState => {
         staticData: {
           ...state.staticData,
           environments: {
-            types: action.payload.types
+            types: action.payload.types,
           },
           success: null,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SERVICE_OPTIONS_SUCCESS:
@@ -114,11 +121,11 @@ export default (state = initialState, action: ActionProps): InitialState => {
         staticData: {
           ...state.staticData,
           services: {
-            types: action.payload.types
+            types: action.payload.types,
           },
           success: null,
           loading: false,
-        }
+        },
       }
 
     case actions.FETCH_SERVER_OPTIONS_SUCCESS:
@@ -126,27 +133,40 @@ export default (state = initialState, action: ActionProps): InitialState => {
         staticData: {
           ...state.staticData,
           servers: {
-            providers: action.payload.providers
+            providers: action.payload.providers,
           },
           success: null,
           loading: false,
-        }
+        },
+      }
+
+    case actions.FETCH_CLOUD_PROVIDERS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          cloudProviders: {
+            providers: action.payload,
+          },
+          success: null,
+          loading: false,
+        },
       }
 
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
     case actions.FETCH_SERVER_OPTIONS_ERROR:
+    case actions.FETCH_CLOUD_PROVIDERS_ERROR:
       return {
         staticData: {
           ...state.staticData,
           error: action.payload,
           loading: false,
-        }
+        },
       }
 
     case actions.RESET_OPTIONS:
       return {
-        staticData: initialState.staticData
+        staticData: initialState.staticData,
       }
 
     default:

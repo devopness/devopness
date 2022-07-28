@@ -21,6 +21,7 @@ export const useStaticData = () => {
     fetchEnvironmentOptions: () => dispatch(actionCreators.fetchEnvironmentOptions()),
     fetchServiceOptions: () => dispatch(actionCreators.fetchServiceOptions()),
     fetchServerOptions: () => dispatch(actionCreators.fetchServerOptions()),
+    fetchCloudProviders: () => dispatch(actionCreators.fetchCloudProviders()),
     resetOptions: () => dispatch(actionCreators.resetOptions()),
   }
 
