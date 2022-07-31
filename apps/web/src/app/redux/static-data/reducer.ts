@@ -20,11 +20,10 @@ export interface InitialState {
     services: {
       types: Array<SdkModels.ServiceType> | null
     }
-    servers: {
-      providers: Array<SdkModels.Provider> | null
-    }
     cloudProviders: {
       providers: Array<SdkModels.CloudProvider> | null
+      service: SdkModels.CloudProviderService | null
+      regions: Array<SdkModels.CloudInstance> | null
     }
     error: Record<string, any> | null
     success: Record<string, any> | null
@@ -47,11 +46,10 @@ export const initialState: InitialState = {
     services: {
       types: null,
     },
-    servers: {
-      providers: null,
-    },
     cloudProviders: {
       providers: null,
+      service: null,
+      regions: null,
     },
     error: null,
     success: null,
@@ -70,8 +68,9 @@ export default (state = initialState, action: ActionProps): InitialState => {
     case actions.FETCH_CRONJOB_OPTIONS:
     case actions.FETCH_ENVIRONMENT_OPTIONS:
     case actions.FETCH_SERVICE_OPTIONS:
-    case actions.FETCH_SERVER_OPTIONS:
     case actions.FETCH_CLOUD_PROVIDERS:
+    case actions.FETCH_CLOUD_PROVIDERS_SERVICE:
+    case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS:
       return {
         staticData: {
           ...state.staticData,
@@ -128,24 +127,39 @@ export default (state = initialState, action: ActionProps): InitialState => {
         },
       }
 
-    case actions.FETCH_SERVER_OPTIONS_SUCCESS:
+    case actions.FETCH_CLOUD_PROVIDERS_SUCCESS:
       return {
         staticData: {
           ...state.staticData,
-          servers: {
-            providers: action.payload.providers,
+          cloudProviders: {
+            ...state.staticData.cloudProviders,
+            providers: action.payload,
           },
           success: null,
           loading: false,
         },
       }
 
-    case actions.FETCH_CLOUD_PROVIDERS_SUCCESS:
+    case actions.FETCH_CLOUD_PROVIDERS_SERVICE_SUCCESS:
       return {
         staticData: {
           ...state.staticData,
           cloudProviders: {
-            providers: action.payload,
+            ...state.staticData.cloudProviders,
+            service: action.payload,
+          },
+          success: null,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          cloudProviders: {
+            ...state.staticData.cloudProviders,
+            regions: action.payload,
           },
           success: null,
           loading: false,
@@ -154,8 +168,9 @@ export default (state = initialState, action: ActionProps): InitialState => {
 
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
-    case actions.FETCH_SERVER_OPTIONS_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_ERROR:
+    case actions.FETCH_CLOUD_PROVIDERS_SERVICE_ERROR:
+    case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_ERROR:
       return {
         staticData: {
           ...state.staticData,

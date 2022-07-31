@@ -18,7 +18,7 @@ interface ProviderServerOSProps {
 const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { fetchCloudProviders, staticData } = useStaticData()
+  const { staticData } = useStaticData()
 
   const { formState, register, control, setValue, watch } = useFormContext()
 
@@ -73,8 +73,6 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
 
   useEffect(() => {
     register('cloud_service')
-
-    fetchCloudProviders()
   }, [])
 
   return (

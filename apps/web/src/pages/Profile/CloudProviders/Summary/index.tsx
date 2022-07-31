@@ -52,7 +52,7 @@ const CloudProvidersSummary = () => {
         accessor: 'provider',
         Header: 'Provider',
         Cell: (data: Cell<CloudProviderData>) => (
-          <CellWrapper icon={data.value.acronym} value={data.value.name} />
+          <CellWrapper icon={data.row.original.provider?.code} value={data.value.name} />
         ),
       },
       {

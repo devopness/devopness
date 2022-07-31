@@ -15,7 +15,6 @@ import { Text, Label, Select, Input } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 
 import { StepDetails } from '../New.types'
-import { isNull } from 'lodash'
 
 interface ProviderFormProps {
   providerName: string;
@@ -37,36 +36,10 @@ export const gcpStepDetails: StepDetails = {
   validateFields: ['region', 'instance', 'storage_size'],
 }
 
-export const ProviderHandler = (provider?: SdkModels.Provider) => {
-  const findCloudService = (cloudServiceCode: string) => {
-    const cloudServices = provider?.cloud_services
-
-    if (cloudServices) {
-      return cloudServices.find(({ code }) => code === cloudServiceCode)
-    }
-  }
-
-  const findRegionByCloudServiceCode = (
-    cloudServiceCode: string,
-    cloudServiceRegion: string
-  ) => {
-    const cloudService = findCloudService(cloudServiceCode)
-    const cloudServiceRegions = cloudService?.regions
-
-    if (cloudServiceRegions) {
-      return cloudServiceRegions.find((region) => {
-        return region.value === cloudServiceRegion
-      })
-    }
-  }
-
-  return { findCloudService, findRegionByCloudServiceCode }
-}
-
 const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { fetchServerOptions, staticData } = useStaticData()
+  const { fetchCloudProviderService, fetchCloudProviderServiceRegions, staticData } = useStaticData()
 
   const { formState, register, control, setValue, watch, errors } = useFormContext()
 
@@ -75,14 +48,12 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
   const watchInstance = watch('instance')
 
   const providerSettings = useMemo(() => {
-    const { providers } = staticData.servers
+    const { providers } = staticData.cloudProviders
 
     if (Array.isArray(providers)) {
-      return providers.find((provider) => provider.value === providerName)
+      return providers.find((provider) => provider.code === providerName)
     }
-  }, [staticData.servers.providers, providerName])
-
-  const providerHandler = ProviderHandler(providerSettings)
+  }, [staticData.cloudProviders.providers, providerName])
 
   const handleSetValue = (fieldName: string, value: string | number) => {
     setValue(fieldName, value, { shouldValidate: true })
@@ -106,69 +77,61 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
   const regionOptions = useMemo(() => {
     setValue('region', '')
 
-    if (watchCloudService?.value) {
-      const cloudService = providerHandler.findCloudService(
-        watchCloudService.value
-      )
+    const { service } = staticData.cloudProviders
 
-      if (cloudService && cloudService.regions) {
-        return cloudService.regions.map((region) => ({
-          label: region.human_readable,
-          value: region.value,
-        }))
-      }
+    if (service && service.regions) {
+      return service.regions.map((region) => ({
+        label: region.name,
+        value: region.code,
+      }))
     }
+
     return []
-  }, [watchCloudService])
+  }, [staticData.cloudProviders.service])
 
   const instanceOptions = useMemo(() => {
     setValue('instance', '')
 
-    if (watchCloudService?.value && watchRegion?.value) {
-      const region = providerHandler.findRegionByCloudServiceCode(
-        watchCloudService.value,
-        watchRegion.value
-      )
+    const { regions } = staticData.cloudProviders
 
-      if (region) {
-        return region.available_instances.map(
-          (availableInstance: SdkModels.CloudInstance): OptionProps => {
-            const {
-              name,
-              family,
-              vcpus,
-              memory,
-              default_disk_size,
-            } = availableInstance
-            const vcpusStr = `vCPUs: ${vcpus}`
-            const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
-            const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
+    if (regions) {
+      return regions.map(
+        (availableInstance: SdkModels.CloudInstance): OptionProps => {
+          const {
+            name,
+            family,
+            vcpus,
+            memory,
+            default_disk_size,
+          } = availableInstance
+          const vcpusStr = `vCPUs: ${vcpus}`
+          const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
+          const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
 
-            const option: OptionProps = {
-              label: `${name} (${family})`,
-              iconNameLabel: 'server',
-              labelDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
-              iconNameLabelDescription: 'storage',
-              value: name,
-            }
-
-            return option
+          const option: OptionProps = {
+            label: `${name} (${family})`,
+            iconNameLabel: 'server',
+            labelDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
+            iconNameLabelDescription: 'storage',
+            value: name,
           }
-        )
-      }
+
+          return option
+        }
+      )
     }
+    // }
     return []
-  }, [watchCloudService, watchRegion])
+  }, [staticData.cloudProviders.regions, watchRegion])
 
   const minStorageSize = useMemo<number>(() => {
-    if (watchCloudService?.value && watchRegion?.value) {
-      const region = providerHandler.findRegionByCloudServiceCode(
-        watchCloudService.value,
-        watchRegion.value
-      )
+    const { regions } = staticData.cloudProviders
 
-      if (region && watchInstance?.value) {
-        return region.available_instances.find(instance => instance.name === watchInstance.value)?.default_disk_size ?? 0
+    if (regions && watchInstance?.value) {
+      const region = regions.find(region => region.name === watchInstance.value)
+
+      if (region) {
+        return region.default_disk_size
       }
     }
 
@@ -199,9 +162,19 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
 
   useEffect(() => {
     register('cloud_service')
-
-    fetchServerOptions()
   }, [])
+
+  useEffect(() => {
+    if (watchCloudService?.value) {
+      fetchCloudProviderService(watchCloudService.value)
+    }
+  }, [watchCloudService])
+
+  useEffect(() => {
+    if (watchCloudService?.value && watchRegion?.value) {
+      fetchCloudProviderServiceRegions(watchCloudService.value, watchRegion.value)
+    }
+  }, [watchRegion])
 
   return (
     <>

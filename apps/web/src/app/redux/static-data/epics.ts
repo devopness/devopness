@@ -15,7 +15,6 @@ import {
   FETCH_CRONJOB_OPTIONS,
   FETCH_ENVIRONMENT_OPTIONS,
   FETCH_SERVICE_OPTIONS,
-  FETCH_SERVER_OPTIONS,
   FETCH_CLOUD_PROVIDERS,
   fetchApplicationOptionsSuccess,
   fetchApplicationOptionsError,
@@ -25,10 +24,14 @@ import {
   fetchEnvironmentOptionsError,
   fetchServiceOptionsSuccess,
   fetchServiceOptionsError,
-  fetchServerOptionsSuccess,
-  fetchServerOptionsError,
   fetchCloudProvidersError,
-  fetchCloudProvidersSuccess
+  fetchCloudProvidersSuccess,
+  FETCH_CLOUD_PROVIDERS_SERVICE,
+  FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS,
+  fetchCloudProviderServiceSuccess,
+  fetchCloudProviderServiceError,
+  fetchCloudProviderServiceRegionsSuccess,
+  fetchCloudProviderServiceRegionsError
 } from './constants'
 
 export const fetchApplicationOptions = (action$: ActionsObservable<Actions>) => action$.pipe(
@@ -63,14 +66,6 @@ export const fetchServiceOptions = (action$: ActionsObservable<Actions>) => acti
   ))
 )
 
-export const fetchServerOptions = (action$: ActionsObservable<Actions>) => action$.pipe(
-  ofType(FETCH_SERVER_OPTIONS),
-  mergeMap<ActionProps, any>(() => staticData.listServerOptions(
-    fetchServerOptionsSuccess,
-    fetchServerOptionsError,
-  ))
-)
-
 export const fetchCloudProviders = (action$: ActionsObservable<Actions>) => action$.pipe(
   ofType(FETCH_CLOUD_PROVIDERS),
   mergeMap<ActionProps, any>(() => staticData.listCloudProviders(
@@ -79,11 +74,36 @@ export const fetchCloudProviders = (action$: ActionsObservable<Actions>) => acti
   ))
 )
 
+export const fetchCloudProviderService = (action$: ActionsObservable<Actions>) => action$.pipe(
+  ofType(FETCH_CLOUD_PROVIDERS_SERVICE),
+  mergeMap<ActionProps, any>((action) => staticData.getCloudProviderService(
+    action.payload.serviceCode,
+    fetchCloudProviderServiceSuccess,
+    fetchCloudProviderServiceError,
+  ))
+)
+
+export const fetchCloudProviderServiceRegions = (
+  action$: ActionsObservable<Actions>
+) =>
+  action$.pipe(
+    ofType(FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS),
+    mergeMap<ActionProps, any>((action) =>
+      staticData.listCloudProviderServiceRegions(
+        action.payload.serviceCode,
+        action.payload.regionCode,
+        fetchCloudProviderServiceRegionsSuccess,
+        fetchCloudProviderServiceRegionsError
+      )
+    )
+  )
+
 export default combineEpics(
   fetchApplicationOptions,
   fetchCronJobOptions,
   fetchEnvironmentOptions,
   fetchServiceOptions,
-  fetchServerOptions,
-  fetchCloudProviders
+  fetchCloudProviders,
+  fetchCloudProviderService,
+  fetchCloudProviderServiceRegions
 )

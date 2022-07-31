@@ -18,7 +18,7 @@ interface SelfHostedServerOSProps {
 const SelfHostedServerOS = ({ providerName }: SelfHostedServerOSProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { fetchCloudProviders, staticData } = useStaticData()
+  const { staticData } = useStaticData()
 
   const { formState, register, control, setValue, watch } = useFormContext()
 
@@ -73,8 +73,6 @@ const SelfHostedServerOS = ({ providerName }: SelfHostedServerOSProps) => {
 
   useEffect(() => {
     register('cloud_service')
-
-    fetchCloudProviders()
   }, [])
 
   return (
