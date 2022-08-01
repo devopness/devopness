@@ -1,15 +1,11 @@
 import React, { useEffect, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import { servers } from 'src/services/devopness'
-
-import { useEnvironments } from 'src/redux/environments'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
-
+import { Input, Label, Select, Text } from 'src/components/Forms'
 import { getRandomCharacters } from 'src/helpers/random'
-
-import { Text, Label, Input, Select } from 'src/components/Forms'
+import { useEnvironments } from 'src/redux/environments'
+import { servers } from 'src/services/devopness'
 
 interface ProviderServerOSProps {
   providerName: string
@@ -36,8 +32,8 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
 
   const handleServerNameGenerator = () => {
     if (openedProject.data?.name && openedEnvironment.data?.name) {
-      const randomCaracters = getRandomCharacters('charactersAndnumbers')
-      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCaracters}`
+      const randomCharacters = getRandomCharacters('charactersAndNumbers')
+      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCharacters}`
       handleSetValue('servername', newServerName)
     }
   }

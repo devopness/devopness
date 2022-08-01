@@ -2,23 +2,23 @@ const characters = 'abcdefghijklmnopqrstuvwxyz'
 const numbers = '0123456789'
 
 const shuffle = (text: string) => {
-  const textSplited = text.split('')
-  const textSplitedSize = textSplited.length
+  const textSplitted = text.split('')
+  const textSplittedSize = textSplitted.length
 
-  for (let count = textSplitedSize - 1; count > 0; count--) {
+  for (let count = textSplittedSize - 1; count > 0; count--) {
     const randomNumber = Math.floor(Math.random() * (count + 1))
-    const caracter = textSplited[count]
+    const character = textSplitted[count]
 
-    textSplited[count] = textSplited[randomNumber]
-    textSplited[randomNumber] = caracter
+    textSplitted[count] = textSplitted[randomNumber]
+    textSplitted[randomNumber] = character
   }
-  return textSplited.join('')
+  return textSplitted.join('')
 }
 
-const getRandomCharacter = (caracters: string = '') => {
-  const charactersLength = caracters.length
+const getRandomCharacter = (characters: string = '') => {
+  const charactersLength = characters.length
 
-  const randomCharacter = caracters.charAt(
+  const randomCharacter = characters.charAt(
     Math.floor(Math.random() * charactersLength)
   )
 
@@ -33,13 +33,13 @@ const randomCharacterBySize = (characters: string, size: number) => {
   return id
 }
 
-type RandomCaracterProps =
+type RandomCharacterProps =
   | 'characters'
   | 'numbers'
-  | 'charactersAndnumbers'
-  | 'numbersAndcharacters'
+  | 'charactersAndNumbers'
+  | 'numbersAndCharacters'
 
-const getRandomCharacters = (type: RandomCaracterProps, size: number = 1) => {
+const getRandomCharacters = (type: RandomCharacterProps, size: number = 1) => {
   if (type === 'characters') {
     return randomCharacterBySize(characters, size)
   }
@@ -48,14 +48,14 @@ const getRandomCharacters = (type: RandomCaracterProps, size: number = 1) => {
     return randomCharacterBySize(numbers, size)
   }
 
-  if (['charactersAndnumbers', 'numbersAndcharacters'].includes(type)) {
-    const strCaracter: string = getRandomCharacters('characters', size)
+  if (['charactersAndNumbers', 'numbersAndCharacters'].includes(type)) {
+    const strCharacter: string = getRandomCharacters('characters', size)
     const strNumber: string = getRandomCharacters('numbers', size)
 
-    if (type === 'charactersAndnumbers') {
-      return `${strCaracter}${strNumber}`
+    if (type === 'charactersAndNumbers') {
+      return `${strCharacter}${strNumber}`
     }
-    return `${strNumber}${strCaracter}`
+    return `${strNumber}${strCharacter}`
   }
 
   return ''

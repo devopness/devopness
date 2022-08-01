@@ -1,24 +1,21 @@
 import React, { useEffect, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { SdkModels } from '@devopness/sdk-js'
-
-import { servers } from 'src/services/devopness'
-
-import { useEnvironments } from 'src/redux/environments'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
-
-import { getRandomCharacters } from 'src/helpers/random'
-import { convertBytesToGB } from 'src/helpers/format'
-
-import { Text, Label, Select, Input } from 'src/components/Forms'
+import { Input, Label, Select, Text } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
+import { convertBytesToGB } from 'src/helpers/format'
+import { getRandomCharacters } from 'src/helpers/random'
+import { useEnvironments } from 'src/redux/environments'
+import { servers } from 'src/services/devopness'
+
+import { SdkModels } from '@devopness/sdk-js'
 
 import { StepDetails } from '../New.types'
 
 interface ProviderFormProps {
-  providerName: string;
-  showDiskSizeInput?: boolean | false;
+  providerName: string
+  showDiskSizeInput?: boolean | false
 }
 
 export const digitalOceanStepDetails: StepDetails = {
@@ -61,8 +58,8 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
 
   const handleServerNameGenerator = () => {
     if (openedProject.data?.name && openedEnvironment.data?.name) {
-      const randomCaracters = getRandomCharacters('charactersAndnumbers')
-      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCaracters}`
+      const randomCharacters = getRandomCharacters('charactersAndNumbers')
+      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCharacters}`
       handleSetValue('servername', newServerName)
     }
   }

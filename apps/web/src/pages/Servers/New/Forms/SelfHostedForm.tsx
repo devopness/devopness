@@ -1,14 +1,10 @@
 import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-
-import { Text, Label, Input } from 'src/components/Forms'
-
-import { servers } from 'src/services/devopness'
-
-import { getRandomCharacters } from 'src/helpers/random'
-
-import { useEnvironments } from 'src/redux/environments'
 import { useProjects } from 'src/app/redux/projects'
+import { Input, Label, Text } from 'src/components/Forms'
+import { getRandomCharacters } from 'src/helpers/random'
+import { useEnvironments } from 'src/redux/environments'
+import { servers } from 'src/services/devopness'
 
 import { StepDetails } from '../New.types'
 
@@ -31,8 +27,8 @@ const SelfHostedForm = () => {
 
   const handleServerNameGenerator = () => {
     if (openedProject.data?.name && openedEnvironment.data?.name) {
-      const randomCaracters = getRandomCharacters('charactersAndnumbers')
-      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCaracters}`
+      const randomCharacters = getRandomCharacters('charactersAndNumbers')
+      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCharacters}`
       handleSetValue('servername', newServerName)
     }
   }
