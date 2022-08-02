@@ -15,14 +15,15 @@ This project is the `Devopness` frontend web application.
   - Then, configure `nodejs` using `npm`, and check the version installed using `node -v`;
   - And last, install the package [`yarn`](https://yarnpkg.com/getting-started/install);
 - Clone this repo;
-- In the project root folder, run `yarn install` or `npm install` in order to install all dependencies;
-- In the project root folder, copy the contents of the `.env.example` file to a new `.env` file;
+- In the project root folder:
+  - Run `yarn install` in order to install all dependencies;
+  - Copy the contents of the `.env.example` file to a new `.env` file;
 - In the `.env` file, set the URL of the API server to be used by your instance of this web app.
 
 **Example:**
 
 ```
-API_BASE_URL ='https://staging-api.devopness.com'
+API_BASE_URL='https://staging-api.devopness.com'
 ```
 
 > Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file. Please, check out the next section for commands for that.
@@ -47,19 +48,19 @@ After the app has been started, open a web browser and navigate to `http://local
 
 ### Docker Setup
 
-- For build an image with static files (Production Environment)
+- To build an image with static files (Production Environment)
 
 ```shell
 yarn docker:build-as-html
 ```
 
-- For build an image with Node.js (Production Environment)
+- To build an image with Node.js (Production Environment)
 
 ```shell
 yarn docker:build-as-node
 ```
 
-- For initialize a local Docker container from devopness-web image
+- To initialize a local Docker container from devopness-web image
 
 ```shell
 yarn docker:run
