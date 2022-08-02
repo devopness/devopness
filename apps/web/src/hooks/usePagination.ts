@@ -6,8 +6,7 @@ const getUrlParam = (param: string, urlParams: HLocation) => {
   const search = new URLSearchParams(urlParams.search)
   return search.get(param)
 }
-const getPathNameWithoutTheLastSlash = () =>
-  location.pathname.replace(/\/$/, '')
+const getPathNameWithoutTheLastSlash = (path: string) => path.replace(/\/$/, '')
 
 export const usePagination = () => {
   const [pageCount, setPageCount] = useState<number | null>(null)
@@ -21,7 +20,7 @@ export const usePagination = () => {
     const urlPageParam = getUrlParam('page', search)
     if (urlPageParam) {
       if (parseInt(urlPageParam) <= 0 || !parseInt(urlPageParam)) {
-        navigate(getPathNameWithoutTheLastSlash() + getPageParams(1))
+        navigate(getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(1))
       }
     }
     setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 1)
@@ -31,7 +30,7 @@ export const usePagination = () => {
     if (typeof currentPage === 'number') {
       setCurrentPage((page) => (typeof page === 'number' ? page - 1 : null))
       navigate(
-        getPathNameWithoutTheLastSlash() + getPageParams(currentPage - 1)
+        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(currentPage - 1)
       )
     }
   }
@@ -40,20 +39,26 @@ export const usePagination = () => {
     if (typeof currentPage === 'number') {
       setCurrentPage((page) => (typeof page === 'number' ? page + 1 : null))
       navigate(
-        getPathNameWithoutTheLastSlash() + getPageParams(currentPage + 1)
+        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(currentPage + 1)
       )
     }
   }
+  const onLast = () => {
+    setPage(pageCount)
+  }
+  const onFirst = () => {
+    setPage(1)
+  }
 
   const setPage = (page: null | number) => {
-    navigate(getPageParams(page))
+    navigate(getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(page))
     setCurrentPage(page)
   }
   useEffect(() => {
     if (currentPage) {
       const isCurrentPageInvalid = pageCount && currentPage > pageCount
       if (isCurrentPageInvalid) {
-        navigate(getPathNameWithoutTheLastSlash())
+        navigate(getPathNameWithoutTheLastSlash(location.pathname))
       }
     }
   }, [pageCount])
@@ -61,10 +66,10 @@ export const usePagination = () => {
     currentPage,
     setPageCount: (pageCount: number) => setPageCount(pageCount),
     pagination: {
-      firstPaginateAction: () => setPage(1),
+      firstPaginateAction: onFirst,
       previousPaginateAction: onPrevious,
       nextPaginateAction: onNext,
-      lastPaginateAction: () => setPage(pageCount),
+      lastPaginateAction: onLast,
       disablePreviousActions: currentPage === 1,
       disableAllActions: pageCount === 1,
       disableNextActions: currentPage === pageCount,
