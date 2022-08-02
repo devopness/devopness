@@ -29,7 +29,7 @@ const currentRoute = () => {
       stroke: '#537E8C',
       background: '#EDF2F3'
     }
-  } else if (location.pathname.includes('network')) {
+  } else if (location.pathname.includes('network-rules')) {
     return {
       stroke: '#F8BF4D',
       background: '#FFF9F0'

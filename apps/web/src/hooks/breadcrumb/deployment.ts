@@ -61,8 +61,8 @@ const getDeploymentBreadcrumb = (
         {
           ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
           brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
-          active: window.location.pathname.includes('network/'),
+          onClick: navigateTo(`${navigateBasePathEnvironment}/network-rules/`),
+          active: window.location.pathname.includes('network-rules/'),
           activeColor: getColor('navigationActiveSection'),
         },
         {

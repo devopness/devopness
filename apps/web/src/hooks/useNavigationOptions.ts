@@ -18,7 +18,6 @@ import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import { useApplications } from '../app/redux/applications'
 import { useDeployments } from '../app/redux/deployments'
 import { useEnvironments } from '../redux/environments'
-import { useNetwork } from '../redux/network'
 import { useProjects } from '../app/redux/projects'
 import { useSSHKeys } from '../app/redux/ssh-keys'
 import { useSourceProviders } from '../redux/source-providers'
@@ -163,13 +162,13 @@ const getCrumbConfigurationOption = (resourceType?: SdkModels.ResourceType) => {
     },
     {
       label: 'Network rules',
-      icon: { name: 'security', bgColor: getColor('network') },
+      icon: { name: 'security', bgColor: getColor('networkRule') },
       resourceType: SdkModels.ResourceType.NetworkRule,
       breadcrumbsStyle: {
         borderColor: '#F8BF4D',
         backgroundColor: '#FFF9F0',
       },
-      navigationPath: 'network',
+      navigationPath: 'network-rules',
     },
     {
       label: 'Applications',
@@ -232,8 +231,8 @@ const navigationModuleOptions = (
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
         brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
-        active: window.location.pathname.includes('network/'),
+        onClick: navigateTo(`${navigateBasePathEnvironment}/network-rules/`),
+        active: window.location.pathname.includes('network-rules/'),
         activeColor: getColor('navigationActiveSection'),
       },
       {
@@ -281,7 +280,6 @@ const useNavigationOptions = (): Route[] => {
   const { openedEnvironment } = useEnvironments()
   const { openedApplication } = useApplications()
   const { openedSSHKey } = useSSHKeys()
-  const { openedNetworkRule } = useNetwork()
   const { openedConfigFile } = useConfigFiles()
   const { openedDeployment } = useDeployments()
   const { location } = useLocation()
@@ -1579,188 +1577,6 @@ const useNavigationOptions = (): Route[] => {
     return optionsSshKeys
   }, [openedProject.data, openedEnvironment.data, openedSSHKey.data])
 
-  const navigationOptionsNetworkRules: Route[] = useMemo((): Route[] => {
-    let optionsNetworkRules: Route[] = []
-
-    if (openedProject.data !== null && openedEnvironment.data !== null) {
-      const project: SdkModels.Project = openedProject.data
-      const environment: SdkModels.Environment = openedEnvironment.data
-
-      const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/network`
-
-      const { breadcrumbsStyle } = getCrumbConfigurationOption(
-        SdkModels.ResourceType.NetworkRule
-      )
-
-      const profileBreadcrumb = getProfileBreadcrumb(project)
-
-      const breadcrumbNetworks: CrumbProps[] = [
-        profileBreadcrumb,
-        {
-          badge: {
-            bgColor: getMiniCardBackground(project.id),
-          },
-          label: `${project.name}`,
-          onClick: navigateTo(`/projects/${project.id}/environments/`),
-          list: [],
-        },
-        {
-          label: `${environment.name}`,
-          onClick: navigateTo(
-            `/projects/${project.id}/environments/${environment.id}/`
-          ),
-          list: [],
-          icon: {
-            name: 'cubes',
-            bgColor: getColor('environment'),
-          },
-        },
-        {
-          label: 'Network rules',
-          icon: {
-            name: 'security',
-            bgColor: getColor('network'),
-          },
-          onClick: navigateTo(`${navigateBasePath}/`),
-          list: navigationModuleOptions(project.id, environment.id),
-        },
-      ]
-
-      if (openedNetworkRule.data !== null) {
-        const networkRule: SdkModels.NetworkRule = openedNetworkRule.data
-        optionsNetworkRules = [
-          ...optionsNetworkRules,
-          {
-            regex: '/projects/[0-9]+/environments/[0-9]+/network/[0-9]+[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbNetworks,
-              subcrumbs: [
-                {
-                  label: `${networkRule.name}`,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-              ],
-              submenuButtons: [
-                {
-                  color: getColor('gray30'),
-                  icon: 'edit',
-                  label: 'EDIT',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${networkRule.id}/edit/`
-                  ),
-                },
-                {
-                  color: getColor('gray30'),
-                  icon: 'delete',
-                  label: 'REMOVE',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Dialog,
-                  onClick: handleOpenDeleteDialog(),
-                },
-              ],
-              deleteDialog: {
-                module: 'network',
-              },
-            },
-          },
-          {
-            regex:
-              '/projects/[0-9]+/environments/[0-9]+/network/[0-9]+/edit[/]?$',
-            meta: {
-              breadcrumbsStyle,
-              breadcrumbs: breadcrumbNetworks,
-              subcrumbs: [
-                {
-                  label: `${networkRule.name}`,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${navigateBasePath}/`),
-                      active: true,
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-                { label: 'Edit', list: [] },
-              ],
-              submenuButtons: [],
-            },
-          },
-        ]
-      }
-
-      optionsNetworkRules = [
-        ...optionsNetworkRules,
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/network[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbNetworks,
-            subcrumbs: [
-              {
-                label: 'All network rules',
-                list: [
-                  {
-                    label: 'All network rules',
-                    onClick: navigateTo(`${navigateBasePath}/`),
-                    active: true,
-                    activeColor: getColor('navigationActivePage'),
-                  },
-                  {
-                    label: 'Add network rule',
-                    onClick: navigateTo(`${navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ],
-            submenuButtons: [
-              {
-                label: 'ADD NETWORK RULE',
-                backgroundColor: getColor('network'),
-                borderColor: getColor('network'),
-                typeAction: SubMenuButtonType.Link,
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
-          },
-        },
-        {
-          regex: '/projects/[0-9]+/environments/[0-9]+/network/add[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: breadcrumbNetworks,
-            subcrumbs: [
-              {
-                label: 'All network rules',
-                list: [],
-                onClick: navigateTo(`${navigateBasePath}/`),
-              },
-              { label: 'Add', list: [] },
-            ],
-            submenuButtons: [],
-          },
-        },
-      ]
-    }
-    return optionsNetworkRules
-  }, [openedProject.data, openedEnvironment.data, openedNetworkRule.data])
-
   useEffect(() => {
     setNavigationOptions([
       ...navigationOptionsEnvironments,
@@ -1769,7 +1585,6 @@ const useNavigationOptions = (): Route[] => {
       ...navigationOptionsProjects,
       ...navigationOptionsApplications,
       ...navigationOptionsSshKeys,
-      ...navigationOptionsNetworkRules,
     ])
   }, [
     setNavigationOptions,
@@ -1782,7 +1597,6 @@ const useNavigationOptions = (): Route[] => {
     openedEnvironment.data,
     openedApplication.data,
     openedSSHKey.data,
-    openedNetworkRule.data,
     openedDeployment.data,
     openedCredential.data,
   ])

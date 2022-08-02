@@ -22,7 +22,7 @@
 //   SSLCertificate: { iconName: 'devices', name: 'SSL Certificate', bgColorIcon: `${getColor('applications')}` },
 //   Cronjobs: { iconName: 'alarmOn', name: 'Cron job', bgColorIcon: `${getColor('cronJob')}` },
 //   'SSH Keys': { iconName: 'key', name: 'SSH Key', bgColorIcon: `${getColor('sshKey')}` },
-//   Network: { iconName: 'security', name: 'Network rule', bgColorIcon: `${getColor('network')}` },
+//   Network: { iconName: 'security', name: 'Network rule', bgColorIcon: `${getColor('networkRule')}` },
 //   Services: { iconName: 'fillGearFill', name: 'Service', bgColorIcon: `${getColor('service')}` },
 //   Applications: { iconName: 'devices', name: 'Application', bgColorIcon: `${getColor('applications')}` },
 //   Daemons: { iconName: 'eye2Line', name: 'Daemon', bgColorIcon: `${getColor('daemon')}` }
@@ -78,4 +78,4 @@
 //   .addDecorator(withKnobs)
 //   .add('Default', () => <Default />)
 
-export {}
+export { }

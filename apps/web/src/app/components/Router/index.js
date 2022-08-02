@@ -320,8 +320,8 @@ const Router = () => {
                       }
                     />
                   </PublicWrapper>
-                  <PublicWrapper path="network">
-                    <NotFound default subject="network" />
+                  <PublicWrapper path="network-rules">
+                    <NotFound default subject="network rules" />
                     <RouteWrapper
                       path="add"
                       Component={NetworkRules.New}
@@ -331,7 +331,7 @@ const Router = () => {
                         </Container>
                       }
                     />
-                    <OpenedNetworkRuleWrapper path=":networkId">
+                    <OpenedNetworkRuleWrapper path=":networkRuleId">
                       <RouteWrapper
                         path="/"
                         Component={NetworkRules.Details}

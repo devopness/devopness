@@ -163,13 +163,13 @@ export const getCrumbConfigurationOption = (
     },
     {
       label: 'Network rules',
-      icon: { name: 'security', bgColor: getColor('network') },
+      icon: { name: 'security', bgColor: getColor('networkRule') },
       resourceType: SdkModels.ResourceType.NetworkRule,
       breadcrumbsStyle: {
         borderColor: '#F8BF4D',
         backgroundColor: '#FFF9F0',
       },
-      navigationPath: 'network',
+      navigationPath: 'network-rules',
     },
     {
       label: 'Applications',
@@ -232,8 +232,8 @@ export const navigationModuleOptions = (
       {
         ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
         brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/network/`),
-        active: window.location.pathname.includes('network/'),
+        onClick: navigateTo(`${navigateBasePathEnvironment}/network-rules/`),
+        active: window.location.pathname.includes('network-rules/'),
         activeColor: getColor('navigationActiveSection'),
       },
       {

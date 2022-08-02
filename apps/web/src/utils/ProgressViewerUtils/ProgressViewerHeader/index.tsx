@@ -34,7 +34,7 @@ const MODULE_ICONS = {
   },
   [SdkModels.ResourceType.NetworkRule]: {
     iconName: 'security',
-    bgColorIcon: getColor('network'),
+    bgColorIcon: getColor('networkRule'),
   },
   [SdkModels.ResourceType.Server]: {
     iconName: 'server',

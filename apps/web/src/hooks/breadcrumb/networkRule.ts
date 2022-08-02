@@ -1,0 +1,348 @@
+import { useEffect } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import {
+  breadcrumbFetchOptions,
+  Route,
+  getProfileBreadcrumb,
+  navigateTo,
+  getCrumbConfigurationOption,
+  navigationModuleOptions,
+} from './'
+import { Params } from 'src/redux/routes/reducer'
+
+import { ButtonType } from 'src/components/Button'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import useProject from 'src/services/hooks/project'
+import useEnvironment from 'src/services/hooks/environment'
+import { HistoryLocationProps } from '../useLocation'
+import { useUI } from 'src/app/redux/ui'
+import useNetworkRule from 'src/services/hooks/networkRule'
+
+const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
+]
+
+interface GetStaticDataType {
+  navigateBasePath: string
+  breadcrumbNetworks: CrumbProps[]
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(
+    networkRuleId: string | undefined,
+    data: GetStaticDataType,
+    networkRule: SdkModels.NetworkRule,
+    setDeleteDialog: (open: boolean) => void
+  ): Route
+}
+
+const getStaticData = (
+  project: SdkModels.Project,
+  environment: SdkModels.Environment,
+  profileId: number
+): GetStaticDataType => {
+  const isProjectOwner = project?.created_by_user?.id === profileId
+  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/network-rules`
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const breadcrumbNetworks: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(project.id),
+      },
+      label: `${project.name}`,
+      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      list: [],
+    },
+    {
+      label: `${environment.name}`,
+      onClick: navigateTo(
+        `/projects/${project.id}/environments/${environment.id}/`
+      ),
+      list: [],
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
+    },
+    {
+      label: 'Network rules',
+      icon: {
+        name: 'security',
+        bgColor: getColor('networkRule'),
+      },
+      onClick: navigateTo(`${navigateBasePath}/`),
+      list: navigationModuleOptions(project.id, environment.id),
+    },
+  ]
+
+  return { navigateBasePath, breadcrumbNetworks }
+}
+
+const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(
+    SdkModels.ResourceType.NetworkRule
+  )
+
+  return [
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
+      data: (networkRuleId, data, networkRule, setDeleteDialog) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: networkRule ? [
+            {
+              label: networkRule?.name,
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'edit',
+              label: 'EDIT',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              disabled: !networkRuleId,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${networkRuleId}/edit/`
+              ),
+            },
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'network-rules',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
+      data: (networkRuleId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: 'All network rules',
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'Actions',
+              borderColor: getColor('networkRule'),
+              color: getColor('networkRule'),
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(`${data.navigateBasePath}/actions`),
+            },
+            {
+              label: 'ADD NETWORK RULE',
+              backgroundColor: getColor('networkRule'),
+              borderColor: getColor('networkRule'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
+      data: (networkRuleId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: 'All network rules',
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            { label: 'Actions', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
+      data: (networkRuleId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: 'All network rules',
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD NETWORK RULE',
+              backgroundColor: getColor('networkRule'),
+              borderColor: getColor('networkRule'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+      data: (networkRuleId, data, networkRule) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: networkRule ? [
+            {
+              label: networkRule?.name,
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            { label: 'Edit', list: [] },
+          ] : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
+      data: (networkRule, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: 'All network rules',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+  ]
+}
+
+export const useNetworkRuleBreadcrumb = (
+  { projectId, environmentId, networkRuleId }: Params,
+  profile: SdkModels.User,
+  location: HistoryLocationProps
+) => {
+  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { data: environmentData } = useEnvironment(
+    environmentId,
+    breadcrumbFetchOptions
+  )
+  const { networkRule } = useNetworkRule(
+    parseInt(networkRuleId || ''),
+    breadcrumbFetchOptions
+  )
+  const { setBreadcrumb } = useBreadcrumb()
+  const { setDeleteDialog } = useUI()
+
+  useEffect(() => {
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+
+    if (project && isCurrentRoute && environmentData) {
+      const routeOptions = getNetworkRuleBreadcrumb()
+
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+
+      const genericData = getStaticData(
+        project.data,
+        environmentData,
+        profile.id
+      )
+      setBreadcrumb({
+        ...currentOptions.data(networkRuleId, genericData, networkRule, setDeleteDialog),
+        path: location.pathname,
+      })
+    }
+  }, [project, profile?.id, environmentData, projectId, location, networkRule, networkRuleId])
+  return {}
+}

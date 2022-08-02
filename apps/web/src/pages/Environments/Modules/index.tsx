@@ -160,11 +160,11 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     },
     {
       icon: 'security',
-      color: getColor('network'),
-      backgroundColor: getColor('lightNetwork'),
+      color: getColor('networkRule'),
+      backgroundColor: getColor('lightNetworkRule'),
       label: 'Network Rules',
-      pathRight: `${navigationBase.projectEnvironment}network/`,
-      pathLeft: `${navigationBase.projectEnvironment}network/add/`,
+      pathRight: `${navigationBase.projectEnvironment}network-rules/`,
+      pathLeft: `${navigationBase.projectEnvironment}network-rules/add/`,
       indicator: moduleData.network_rules,
     },
   ]

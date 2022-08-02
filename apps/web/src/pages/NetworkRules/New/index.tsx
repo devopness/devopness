@@ -76,7 +76,7 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
   }
 
   const onCancel = () => {
-    navigate(-1)
+    navigate('../')
   }
 
   useEffect(() => {

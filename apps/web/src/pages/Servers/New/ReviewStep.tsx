@@ -48,21 +48,21 @@ const defaultSelfHostListActions: ProviderListActionProps[] = [
   {
     id: 3,
     icon: 'security',
-    iconColor: getColor('network'),
+    iconColor: getColor('networkRule'),
     provider: 'Network rules',
     type: 'Add SSH Port 22',
   },
   {
     id: 4,
     icon: 'security',
-    iconColor: getColor('network'),
+    iconColor: getColor('networkRule'),
     provider: 'Network rules',
     type: 'Add HTTP 80',
   },
   {
     id: 5,
     icon: 'security',
-    iconColor: getColor('network'),
+    iconColor: getColor('networkRule'),
     provider: 'Network rules',
     type: 'Add HTTPS 443',
   },
@@ -86,21 +86,21 @@ const defaultProviderListActions: ProviderListActionProps[] = [
   {
     id: 3,
     icon: 'security',
-    iconColor: getColor('network'),
+    iconColor: getColor('networkRule'),
     provider: 'Network rules',
     type: 'Add SSH Port 22',
   },
   {
     id: 4,
     icon: 'security',
-    iconColor: getColor('network'),
+    iconColor: getColor('networkRule'),
     provider: 'Network rules',
     type: 'Add HTTP 80',
   },
   {
     id: 5,
     icon: 'security',
-    iconColor: getColor('network'),
+    iconColor: getColor('networkRule'),
     provider: 'Network rules',
     type: 'Add HTTPS 443',
   },
@@ -295,8 +295,7 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
                     Details: {providers.details}
                   </DetailContentValue>
                 </DetailContentInformation>
-              </>
-          )}
+              </>)}
           {provider === ProvidersAcronym.AWS && (
             <DetailContentInformation>
               <ContentIcon backgroundColor={getColor('transparent')}>

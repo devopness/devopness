@@ -277,7 +277,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
 
 export const useCronJobBreadcrumb = (
   { projectId, environmentId, cronjobId }: Params,
-  profile: SdkModels.Server,
+  profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)

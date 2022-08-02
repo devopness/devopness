@@ -288,7 +288,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
 
 export const useServersBreadcrumb = (
   { projectId, environmentId, serverId }: Params,
-  profile: SdkModels.Server,
+  profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)

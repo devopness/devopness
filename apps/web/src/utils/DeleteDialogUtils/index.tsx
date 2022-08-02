@@ -84,7 +84,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'daemons':
         deleteDaemon(moduleData.id)
         break
-      case 'network':
+      case 'network-rules':
         deleteNetworkRule(moduleData.id)
         break
       case 'source-providers':
@@ -128,7 +128,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'daemons':
         setModuleData(openedDaemon.data)
         break
-      case 'network':
+      case 'network-rules':
         setModuleData(openedNetworkRule.data)
         break
       case 'source-providers':
@@ -194,7 +194,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           navigate(`/actions/${daemons.actionId}/`)
         }
         break
-      case 'network':
+      case 'network-rules':
         if (network.success && network.actionId) {
           resetNetworkData()
           navigate(`/actions/${network.actionId}/`)

@@ -51,7 +51,7 @@ const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
       Cell: (data: Cell<NetworkRuleData>) => (
         <CellWrapper
           icon="security"
-          iconBackgroundColor={getColor('network')}
+          iconBackgroundColor={getColor('networkRule')}
           value={setTooltipOfText(data.row.original.name)}
         />
       ),
@@ -105,7 +105,7 @@ const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
       <Table<NetworkRuleData>
         columns={columns}
         data={tableData}
-        hoverColor={getColor('lightNetwork')}
+        hoverColor={getColor('lightNetworkRule')}
       />
     </TableWrapper>
   )

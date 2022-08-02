@@ -79,7 +79,7 @@
 //     label: 'Network rules',
 //     icon: {
 //       name: 'security',
-//       bgColor: getColor('network'),
+//       bgColor: getColor('networkRule'),
 //     },
 //     onClick: action('Dropdown option clicked!')
 //   },
@@ -225,4 +225,4 @@
 //   .addDecorator(withKnobs)
 //   .add('Default', () => <Default />)
 
-export {}
+export { }

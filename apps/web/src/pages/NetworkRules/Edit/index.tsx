@@ -33,13 +33,13 @@ export interface NetworkRulesProps {
 interface NetworkRulesFormProps {
   projectId: string
   environmentId: string
-  networkId: string
+  networkRuleId: string
 }
 
 const NetworkRulesForm = ({
   projectId,
   environmentId,
-  networkId,
+  networkRuleId,
 }: NetworkRulesFormProps) => {
   const { navigate } = useLocation()
 
@@ -70,7 +70,7 @@ const NetworkRulesForm = ({
 
   const onSubmit = (data: NetworkRulesProps) => {
     const networkModelData: SdkModels.NetworkRuleUpdate = {
-      id: Number(networkId),
+      id: Number(networkRuleId),
       name: data.name,
       type: SdkModels.NetworkRuleType.Inbound,
       protocol: data.protocol.value,
@@ -84,13 +84,11 @@ const NetworkRulesForm = ({
       ],
     }
 
-    updateNetworkRule(Number(networkId), networkModelData)
+    updateNetworkRule(Number(networkRuleId), networkModelData)
   }
 
   const onCancel = () => {
-    navigate(
-      `/projects/${projectId}/environments/${environmentId}/network/${networkId}`
-    )
+    navigate('../')
   }
 
   const handleSelectedServers = (

@@ -279,7 +279,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
 
 export const useDaemonsBreadcrumb = (
   { projectId, environmentId, daemonId }: Params,
-  profile: SdkModels.Server,
+  profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)
