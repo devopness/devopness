@@ -11,6 +11,8 @@ export interface Params {
   daemonId?: string
   serviceId?: string
   serverId?: string
+  sshKeyId?: string
+  configFileId?: string
 }
 export interface InitialStateRoutes {
   routes: {

@@ -15,79 +15,106 @@ import { ButtonType } from 'src/components/Button'
 
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import useProfile from 'src/services/hooks/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useLocation from 'src/hooks/useLocation'
 import useProject from 'src/services/hooks/project'
 import useEnvironment from 'src/services/hooks/environment'
+import useSshkey from 'src/services/hooks/sshKey'
+import { useUI } from 'src/app/redux/ui'
 
-const getSshKeysBreadcrumb = (
-  project: SdkModels.Project | undefined,
-  environment: SdkModels.Environment | undefined,
+import { HistoryLocationProps } from '../useLocation'
+
+const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+]
+
+interface GetStaticData {
+  navigateBasePath: string
+  breadcrumbSshKey: CrumbProps[]
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(
+    sshKeyId: string | undefined,
+    data: GetStaticData,
+    server: SdkModels.SshKey,
+    setDeleteDialog: (open: boolean) => void
+  ): Route
+}
+
+const getStaticData = (
+  project: SdkModels.Project,
+  environment: SdkModels.Environment,
   profileId: number
-): Route[] => {
-  let optionsSshKeys: Route[] = []
-  if (environment && project) {
-    const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/ssh-keys`
+): GetStaticData => {
+  const isProjectOwner = project?.created_by_user?.id === profileId
+  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/ssh-keys`
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
-    const { breadcrumbsStyle } = getCrumbConfigurationOption(
-      SdkModels.ResourceType.SshKey
-    )
-    const isProjectOwner = project.created_by_user?.id === profileId
-    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const breadcrumbSshKey: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(project.id),
+      },
+      label: `${project.name}`,
+      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      list: [],
+    },
+    {
+      label: `${environment.name}`,
+      onClick: navigateTo(
+        `/projects/${project.id}/environments/${environment.id}/`
+      ),
+      list: [],
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
+    },
+    {
+      label: 'SSH Keys',
+      icon: {
+        name: 'key',
+        bgColor: getColor('sshKey'),
+      },
+      onClick: navigateTo(`${navigateBasePath}/`),
+      list: navigationModuleOptions(project.id, environment.id),
+    },
+  ]
 
-    const breadcrumbSshKey: CrumbProps[] = [
-      profileBreadcrumb,
-      {
-        badge: {
-          bgColor: getMiniCardBackground(project.id),
-        },
-        label: `${project.name}`,
-        onClick: navigateTo(`/projects/${project.id}/environments/`),
-        list: [],
-      },
-      {
-        label: `${environment.name}`,
-        onClick: navigateTo(
-          `/projects/${project.id}/environments/${environment.id}/`
-        ),
-        list: [],
-        icon: {
-          name: 'cubes',
-          bgColor: getColor('environment'),
-        },
-      },
-      {
-        label: 'SSH Keys',
-        icon: {
-          name: 'key',
-          bgColor: getColor('sshKey'),
-        },
-        onClick: navigateTo(`${navigateBasePath}/`),
-        list: navigationModuleOptions(project.id, environment.id),
-      },
-    ]
+  return { navigateBasePath, breadcrumbSshKey }
+}
 
-    optionsSshKeys = [
-      ...optionsSshKeys,
-      {
+const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(
+    SdkModels.ResourceType.SshKey
+  )
+
+  return [
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
+      data: (sshKeyId, data) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
         meta: {
           breadcrumbsStyle,
-          breadcrumbs: breadcrumbSshKey,
+          breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: [
             {
               label: 'All SSH Keys',
               list: [
                 {
                   label: 'All SSH Keys',
-                  onClick: navigateTo(`${navigateBasePath}/`),
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
                   label: 'Add SSH Key',
-                  onClick: navigateTo(`${navigateBasePath}/add/`),
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
             },
@@ -99,36 +126,39 @@ const getSshKeysBreadcrumb = (
               color: getColor('sshKey'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(`../ssh-keys/actions/`),
+              onClick: navigateTo(`${data.navigateBasePath}/actions/`),
             },
             {
               label: 'ADD SSH Key',
               backgroundColor: getColor('sshKey'),
               borderColor: getColor('sshKey'),
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${navigateBasePath}/add/`),
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
             },
           ],
         },
-      },
-      {
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
+      data: (sshKeyId, data) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
         meta: {
           breadcrumbsStyle,
-          breadcrumbs: breadcrumbSshKey,
+          breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: [
             {
               label: 'All SSH Keys',
               list: [
                 {
                   label: 'All SSH Keys',
-                  onClick: navigateTo(`${navigateBasePath}/`),
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
                   label: 'Add SSH Key',
-                  onClick: navigateTo(`${navigateBasePath}/add/`),
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
             },
@@ -139,36 +169,132 @@ const getSshKeysBreadcrumb = (
           ],
           submenuButtons: [],
         },
-      },
-    ]
-  }
-  return optionsSshKeys
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
+      data: (sshKeyId, data, sshKey, setDeleteDialog) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [
+              {
+                label: sshKey.name,
+                list: [
+                  {
+                    label: 'All SSH keys',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                  },
+                  {
+                    label: 'Add SSH key',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+              },
+            ]
+            : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'edit',
+              label: 'EDIT',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              disabled: !sshKeyId,
+              onClick: navigateTo(`${data.navigateBasePath}/${sshKeyId}/edit/`),
+            },
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'sshkeys',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+      data: (sshKeyId, data, sshKey) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [{
+              label: sshKey.name,
+              list: [
+                {
+                  label: 'All SSH keys',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add SSH key',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            { label: 'Edit', list: [] },
+            ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+  ]
 }
 
-export const useSshKeysBreadcrumb = ({ projectId, environmentId }: Params) => {
-  const { location } = useLocation()
+export const useSshKeysBreadcrumb = (
+  { projectId, environmentId, sshKeyId }: Params,
+  profile: SdkModels.Server,
+  location: HistoryLocationProps
+) => {
+  const { setDeleteDialog } = useUI()
+
   const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions
   )
-  const { profile } = useProfile(breadcrumbFetchOptions)
+  const { sshKey } = useSshkey(parseInt(sshKeyId || ''), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
-    if (project) {
-      const routeOptions = getSshKeysBreadcrumb(
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+
+    if (project && isCurrentRoute && environmentData) {
+      const routeOptions = getSshKeysBreadcrumb()
+
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+      const genericData = getStaticData(
         project.data,
         environmentData,
         profile?.id
       )
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      )
-      if (currentOptions) {
-        setBreadcrumb({ ...currentOptions, path: location.pathname })
-      }
+      setBreadcrumb({
+        ...currentOptions.data(sshKeyId, genericData, sshKey, setDeleteDialog),
+        path: location.pathname,
+      })
     }
-  }, [project, profile?.id, environmentData, projectId, location])
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location.pathname,
+    sshKeyId,
+    sshKey,
+  ])
   return {}
 }

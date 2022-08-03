@@ -24,17 +24,18 @@ const useBreadcrumbGeneration = () => {
   const { location } = useLocation()
   const { profile } = useProfile(breadcrumbFetchOptions)
 
-  useEnvironmentBreadcrumb(params || {})
-  useServiceBreadcrumb(params || {}, profile, location)
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
-  useApplicationBreadcrumb(params || {})
+  useEnvironmentBreadcrumb(params || {})
+  useApplicationBreadcrumb(params || {}, profile, location)
   useNetworkRuleBreadcrumb(params || {}, profile, location)
-  useNotFoundBreadcrumb()
-  useSshKeysBreadcrumb(params || {})
+  useSshKeysBreadcrumb(params || {}, profile, location)
+  useServiceBreadcrumb(params || {}, profile, location)
   useCronJobBreadcrumb(params || {}, profile, location)
   useDaemonsBreadcrumb(params || {}, profile, location)
   useServersBreadcrumb(params || {}, profile, location)
+  useNotFoundBreadcrumb()
+
   return null
 }
 

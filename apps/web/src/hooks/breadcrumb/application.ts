@@ -1,110 +1,26 @@
 import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
-import useProfile from 'src/services/hooks/profile'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useLocation from 'src/hooks/useLocation'
-import useEnvironment from 'src/services/hooks/environment'
-import useProject from 'src/services/hooks/project'
-import { useUI } from 'src/app/redux/ui'
-
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   Route,
   getProfileBreadcrumb,
   navigateTo,
+  getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { useUI } from 'src/app/redux/ui'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
-import { ButtonType } from 'src/components/Button'
-import { HistoryLocation } from '@reach/router'
-
-enum ROUTES {
-  '/projects/[0-9]+/environments/[0-9]+/applications[/]?$' = 'summary',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$' = 'detail',
-  '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$' = 'actions',
-}
-
-const SUBMENU_BUTTONS = {
-  detail: (
-    isSslInactiveOrInaccessible: boolean,
-    navigateBasePath: string,
-    application: SdkModels.Application | undefined,
-    setDeleteDialog: Function
-  ) => [
-    {
-      color: getColor('gray30'),
-      icon: 'edit',
-      label: 'EDIT',
-      buttonType: ButtonType.OutlinedAuxiliary,
-      typeAction: SubMenuButtonType.Link,
-      onClick:
-        application &&
-        navigateTo(`${navigateBasePath}/${application.id}/edit/`),
-    },
-    {
-      color: getColor('gray30'),
-      label: 'SETTINGS',
-      buttonType: ButtonType.OutlinedAuxiliary,
-      typeAction: SubMenuButtonType.Dropdown,
-      list: [
-        {
-          label: 'Pipeline',
-          onClick:
-            application &&
-            navigateTo(`${navigateBasePath}/${application.id}/pipeline/`),
-        },
-        {
-          label: 'Configuration files',
-          onClick:
-            application &&
-            navigateTo(`${navigateBasePath}/${application.id}/files/`),
-        },
-        {
-          label: 'Remove',
-          onClick: () => setDeleteDialog(true),
-        },
-      ],
-    },
-
-    {
-      title:
-        application && getApplicationSslState(application) === 'inaccessible'
-          ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
-          : undefined,
-      icon: isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',
-      color: isSslInactiveOrInaccessible
-        ? getColor('gray30')
-        : getColor('success50'),
-      label: 'SSL',
-      disabled:
-        !application || getApplicationSslState(application) === 'inaccessible',
-      buttonType: ButtonType.OutlinedAuxiliary,
-      notAppear: application && application?.type !== 'web',
-      typeAction: SubMenuButtonType.Link,
-      onClick:
-        application && navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
-    },
-    {
-      label: 'DEPLOYMENTS',
-      buttonType: ButtonType.OutlinedSecondary,
-      typeAction: SubMenuButtonType.Link,
-      onClick:
-        application &&
-        navigateTo(`${navigateBasePath}/${application.id}/deployments/`),
-    },
-    {
-      typeAction: SubMenuButtonType.Link,
-      label: 'DEPLOY',
-      onClick:
-        application &&
-        navigateTo(`${navigateBasePath}/${application.id}/deploy/`),
-    },
-  ],
-}
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
+import useVariable from 'src/services/hooks/variable'
 
 const getApplicationSslState = (application: SdkModels.Application): string => {
   if (application) {
@@ -118,152 +34,152 @@ const getApplicationSslState = (application: SdkModels.Application): string => {
   return 'inaccessible'
 }
 
-interface BreadcrumbDetailProps {
-  project: SdkModels.Project
-  application: SdkModels.Application | undefined
-  profileId: number
-  environment: SdkModels.Environment | undefined
-  setDeleteDialog: Function
-}
-interface BreadcrumbSummaryProps {
-  project: SdkModels.Project
-  environment: SdkModels.Environment | undefined
-  profileId: number
+const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
+
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
+
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
+
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
+
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
+]
+
+interface GetStaticData {
+  navigateBasePath: string
+  breadcrumbApplications: CrumbProps[]
+  applicationActionOptions: any
+  applicationSslState: string
+  isSslInactiveOrInaccessible: boolean
 }
 
-const BREADCRUMBS = {
-  detail: ({
-    project,
-    application,
-    profileId,
-    environment,
-    setDeleteDialog,
-  }: BreadcrumbDetailProps): Route | undefined => {
-    if (!application || !environment) return
-    const navigateBasePath = `/projects/${project?.id}/environments/${environment?.id}/applications`
-    const isProjectOwner = project.created_by_user?.id === profileId
-    const profileBreadcrumb =
-      project && getProfileBreadcrumb(project, isProjectOwner)
-    const applicationSslState =
-      application && getApplicationSslState(application)
-    const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
-      applicationSslState
-    )
-    return {
-      regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-      meta: {
-        breadcrumbsStyle: {
-          borderColor: '#786efd',
-          backgroundColor: '#f2f2fa',
-        },
-        breadcrumbs: [
-          profileBreadcrumb,
-          {
-            badge: {
-              bgColor: getMiniCardBackground(project.id),
-            },
-            label: `${project.name}`,
-            onClick: navigateTo(`/projects/${project.id}/environments/`),
-            list: [],
-          },
-          {
-            label: `${environment.name}`,
-            onClick: navigateTo(
-              `/projects/${project.id}/environments/${environment.id}/`
-            ),
-            list: [],
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('environment'),
-            },
-          },
-          {
-            label: 'Applications',
-            icon: {
-              name: 'devices',
-              bgColor: getColor('applications'),
-            },
-            onClick: navigateTo(`${navigateBasePath}/`),
-            list: navigationModuleOptions(project.id, environment.id),
-          },
-        ],
-        subcrumbs: [
-          {
-            label: `${application.name}`,
-            list: [
-              {
-                label: 'All applications',
-                onClick: navigateTo(`../`),
-              },
-              {
-                label: 'Add application',
-                onClick: navigateTo(`${navigateBasePath}/add/`),
-              },
-            ],
-          },
-        ],
-        submenuButtons: SUBMENU_BUTTONS['detail'](
-          isSslInactiveOrInaccessible,
-          navigateBasePath,
-          application,
-          setDeleteDialog
-        ),
-        deleteDialog: {
-          module: 'applications',
-        },
+interface BreadcrumbList {
+  regex: string
+  data(
+    params: Params,
+    data: GetStaticData,
+    application: SdkModels.Application,
+    configFile: SdkModels.Variable,
+    setDeleteDialog: (open: boolean) => void
+  ): Route
+}
+
+const getStaticData = (
+  project: SdkModels.Project,
+  environment: SdkModels.Environment,
+  application: SdkModels.Application,
+  profileId: number
+): GetStaticData => {
+  const isProjectOwner = project?.created_by_user?.id === profileId
+  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/applications`
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const applicationSslState = application && getApplicationSslState(application)
+  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
+    applicationSslState
+  )
+
+  const applicationActionOptions = application
+    ? [
+      {
+        label: 'Configuration files',
+        onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
+        active: window.location.pathname.includes('files'),
+        activeColor: getColor('navigationActivePage'),
       },
-    }
-  },
-  summary: ({
-    project,
-    environment,
-    profileId,
-  }: BreadcrumbSummaryProps): Route | undefined => {
-    const navigateBasePath = `/projects/${project?.id}/environments`
-    const isProjectOwner = project?.created_by_user?.id === profileId
-    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+      {
+        label: 'Deploy',
+        onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`),
+        active: window.location.pathname.includes('/deploy/'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Deployments',
+        onClick: navigateTo(
+          `${navigateBasePath}/${application.id}/deployments/`
+        ),
+        active: window.location.pathname.includes('deployments'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Pipeline',
+        onClick: navigateTo(
+          `${navigateBasePath}/${application.id}/pipeline/`
+        ),
+        active: window.location.pathname.includes('pipeline'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'SSL',
+        onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
+        active: window.location.pathname.includes('ssl'),
+        activeColor: getColor('navigationActivePage'),
+      },
+    ]
+    : []
 
-    if (project && environment) {
-      return {
-        regex: '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
+  const breadcrumbApplications: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(project.id),
+      },
+      label: `${project.name}`,
+      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      list: [],
+    },
+    {
+      label: `${environment.name}`,
+      onClick: navigateTo(
+        `/projects/${project.id}/environments/${environment.id}/`
+      ),
+      list: [],
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
+    },
+    {
+      label: 'Applications',
+      icon: {
+        name: 'devices',
+        bgColor: getColor('applications'),
+      },
+      onClick: navigateTo(navigateBasePath),
+      list: navigationModuleOptions(project.id, environment.id),
+    },
+  ]
+
+  return {
+    navigateBasePath,
+    breadcrumbApplications,
+    applicationSslState,
+    isSslInactiveOrInaccessible,
+    applicationActionOptions,
+  }
+}
+
+const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(
+    SdkModels.ResourceType.Application
+  )
+
+  return [
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
+      data: (params, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
         meta: {
-          breadcrumbsStyle: {
-            borderColor: '#786efd',
-            backgroundColor: '#f2f2fa',
-          },
-          breadcrumbs: [
-            profileBreadcrumb,
-            {
-              badge: {
-                bgColor: getMiniCardBackground(project.id),
-              },
-              label: `${project.name}`,
-              onClick: navigateTo(`/projects/${project.id}/environments/`),
-              list: [],
-            },
-            {
-              label: `${environment.name}`,
-              onClick: navigateTo(
-                `/projects/${project.id}/environments/${environment.id}/`
-              ),
-              list: [],
-              icon: {
-                name: 'cubes',
-                bgColor: getColor('environment'),
-              },
-            },
-            {
-              label: 'Applications',
-              icon: {
-                name: 'devices',
-                bgColor: getColor('applications'),
-              },
-              onClick: navigateTo(
-                `${navigateBasePath}/${environment.id}/applications/`
-              ),
-              list: navigationModuleOptions(project.id, environment.id),
-            },
-          ],
+          breadcrumbsStyle: breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
           subcrumbs: [
             {
               label: 'All applications',
@@ -271,16 +187,49 @@ const BREADCRUMBS = {
                 {
                   label: 'All applications',
                   onClick: navigateTo(
-                    `${navigateBasePath}/${environment.id}/applications/`
+                    `${data.navigateBasePath}/${params?.environmentId}/applications/`
                   ),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
                   label: 'Add application',
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${environment.id}/applications/add/`
-                  ),
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
+      data: (params, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
+        meta: {
+          breadcrumbsStyle: {
+            borderColor: '#786efd',
+            backgroundColor: '#f2f2fa',
+          },
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: 'All applications',
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
             },
@@ -292,190 +241,548 @@ const BREADCRUMBS = {
               color: getColor('applications'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(`../applications/actions/`),
+              onClick: navigateTo(`${data.navigateBasePath}/actions/`),
             },
             {
               label: 'ADD APPLICATION',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${navigateBasePath}/${environment.id}/applications/add/`
-              ),
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
             },
           ],
         },
-      }
-    }
-  },
-  actions: ({
-    project,
-    environment,
-    profileId,
-  }: BreadcrumbSummaryProps): Route | undefined => {
-    const navigateBasePath = `/projects/${project?.id}/environments`
-    const isProjectOwner = project?.created_by_user?.id === profileId
-    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
-
-    if (project && environment) {
-      return {
-        regex: '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
+      data: (params, data, application, configFile, setDeleteDialog) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
             borderColor: '#786efd',
             backgroundColor: '#f2f2fa',
           },
-          breadcrumbs: [
-            profileBreadcrumb,
-            {
-              badge: {
-                bgColor: getMiniCardBackground(project.id),
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
+                  },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
               },
-              label: `${project.name}`,
-              onClick: navigateTo(`/projects/${project.id}/environments/`),
-              list: [],
+            ]
+            : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'edit',
+              label: 'EDIT',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`./edit/`),
             },
             {
-              label: `${environment.name}`,
-              onClick: navigateTo(
-                `/projects/${project.id}/environments/${environment.id}/`
-              ),
-              list: [],
-              icon: {
-                name: 'cubes',
-                bgColor: getColor('environment'),
-              },
+              color: getColor('gray30'),
+              label: 'SETTINGS',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Pipeline',
+                  onClick: application && navigateTo(`./pipeline/`),
+                },
+                {
+                  label: 'Configuration files',
+                  onClick: application && navigateTo(`./files/`),
+                },
+                {
+                  label: 'Remove',
+                  onClick: () => setDeleteDialog(true),
+                },
+              ],
+            },
+
+            {
+              title:
+                data.applicationSslState === 'inaccessible'
+                  ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
+                  : undefined,
+              icon: data.isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',
+              color: data.isSslInactiveOrInaccessible
+                ? getColor('gray30')
+                : getColor('success50'),
+              label: 'SSL',
+              disabled:
+                !application || data.applicationSslState === 'inaccessible',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              notAppear: application && application?.type !== 'web',
+              typeAction: SubMenuButtonType.Link,
+              onClick: application && navigateTo(`./ssl/`),
             },
             {
-              label: 'Applications',
-              icon: {
-                name: 'devices',
-                bgColor: getColor('applications'),
-              },
-              onClick: navigateTo(
-                `${navigateBasePath}/${environment.id}/applications/`
-              ),
-              list: navigationModuleOptions(project.id, environment.id),
+              label: 'DEPLOYMENTS',
+              buttonType: ButtonType.OutlinedSecondary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: application && navigateTo(`./deployments/`),
+            },
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              onClick: application && navigateTo(`./deploy/`),
             },
           ],
+          deleteDialog: {
+            module: 'applications',
+          },
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
+                  },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId}/`
+                ),
+              },
+              { label: 'Edit', list: [] },
+            ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
+      data: (params, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
           subcrumbs: [
             {
               label: 'All applications',
+              list: [],
+              onClick: navigateTo(data.navigateBasePath),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
+                  },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId}/`
+                ),
+              },
+              {
+                label: 'Pipeline',
+                list: data.applicationActionOptions,
+              },
+            ]
+            : [],
+          submenuButtons: [
+            {
+              label: 'DEPLOY',
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/deploy/`
+              ),
+            },
+            {
+              label: 'ADD STEP',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/pipeline/add/`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
+                  },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId}/`
+                ),
+              },
+              {
+                label: 'Pipeline',
+                list: data.applicationActionOptions,
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId}/pipeline/`
+                ),
+              },
+              { label: 'Add', list: [] },
+            ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application ? [
+            {
+              label: `${application.name}`,
               list: [
                 {
                   label: 'All applications',
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${environment.id}/applications/`
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${application.id}/`
+              ),
+            },
+            {
+              label: 'Configuration files',
+              list: data.applicationActionOptions,
+            },
+          ] : [],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${application.id}/deploy/`
+              ),
+            },
+            {
+              label: 'ADD CONFIGURATION FILE',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${application.id}/files/add/`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application ? [
+            {
+              label: `${application.name}`,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/`
+              ),
+            },
+            {
+              label: 'Configuration files',
+              list: data.applicationActionOptions,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/files/`
+              ),
+            },
+            { label: 'Add', list: [] },
+          ] : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
+      data: (params, data, application, configFile, setDeleteDialog) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application && configFile ? [
+            {
+              label: `${application.name}`,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: window.location.pathname.includes(
+                    data.navigateBasePath
                   ),
-                  active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
                   label: 'Add application',
-                  onClick: navigateTo(
-                    `${navigateBasePath}/${environment.id}/applications/add/`
-                  ),
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${application.id}/`
+              ),
             },
             {
-              label: 'Actions',
-              list: [],
-            }
+              label: configFile.key,
+              list: data.applicationActionOptions,
+            },
+            { label: 'Edit', list: [] },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+            },
           ],
+          deleteDialog: {
+            module: 'configuration-files',
+            label: 'You are about to delete this Configuration file',
+          },
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
+                  },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId}/`
+                ),
+              },
+              { label: 'Deploy', list: data.applicationActionOptions },
+            ]
+            : [],
           submenuButtons: [],
         },
-      }
-    }
-  },
-}
-
-const getCurrentRegex = (location: HistoryLocation) =>
-  Object.keys(ROUTES).find((regex) => location.pathname.match(regex)) as
-    | keyof typeof ROUTES
-    | undefined
-
-const getEnvironemntBreadcrumb = (
-  project: SdkModels.Project,
-  profileId: number,
-  environment: SdkModels.Environment | undefined,
-  application: SdkModels.Application | undefined,
-  location: HistoryLocation,
-  setDeleteDialog: Function
-): Route => {
-  const currentRegex = getCurrentRegex(location)
-
-  const currentRoute = ROUTES[currentRegex as keyof typeof ROUTES]
-
-  const breadcrumbData = BREADCRUMBS[currentRoute]({
-    project,
-    environment,
-    profileId,
-    application,
-    setDeleteDialog,
-  })
-  if (breadcrumbData) return breadcrumbData
-
-  const placeholderValue = {
-    regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-    meta: {
-      placeholder: true,
-      breadcrumbsStyle: {
-        borderColor: '#786efd',
-        backgroundColor: '#f2f2fa',
-      },
-      breadcrumbs: [],
-      subcrumbs: [],
-      submenuButtons: SUBMENU_BUTTONS['detail'](
-        true,
-        '',
-        application,
-        setDeleteDialog
-      ),
-      deleteDialog: {
-        module: 'applications',
-      },
+      }),
     },
-  }
-  return placeholderValue
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
+      data: (params, data, application, configFile, setDeleteDialog) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application ? [
+            {
+              label: `${application.name}`,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/`
+              ),
+            },
+            { label: 'SSL', list: data.applicationActionOptions },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'Remove',
+              disabled: application.ssl_certificates?.length === 0,
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+              title:
+                application.ssl_certificates?.length === 0
+                  ? 'There’s  no SSL certificate to remove'
+                  : undefined,
+            },
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/deploy/`
+              ),
+            },
+          ],
+          deleteDialog: {
+            module: 'ssl_certificates',
+          },
+        },
+      }),
+    },
+  ]
 }
 
-export const useApplicationBreadcrumb = ({
-  projectId,
-  applicationId,
-  environmentId,
-}: Params) => {
+export const useApplicationBreadcrumb = (
+  { projectId, environmentId, applicationId, configFileId }: Params,
+  profile: SdkModels.Application,
+  location: HistoryLocationProps
+) => {
   const { setDeleteDialog } = useUI()
-  const { location } = useLocation()
-  const isCurrentRoute = getCurrentRegex(location)
+  const { variable: configFile } = useVariable(parseInt(configFileId || ''))
   const { project } = useProject(projectId, breadcrumbFetchOptions)
-  const { application } = useApplication(applicationId)
-  const { profile } = useProfile(breadcrumbFetchOptions)
-  const { data: environment } = useEnvironment(
+  const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions
   )
+  const { application } = useApplication(
+    parseInt(applicationId || ''),
+    breadcrumbFetchOptions
+  )
+  const { setBreadcrumb } = useBreadcrumb()
 
-  const { setBreadcrumb, currentBreadcrumb } = useBreadcrumb()
   useEffect(() => {
-    if (!isCurrentRoute || !project) return
-    const routeOptions = getEnvironemntBreadcrumb(
-      project?.data,
-      profile?.id,
-      environment,
-      application,
-      location,
-      setDeleteDialog
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
     )
-    if (routeOptions.meta?.placeholder) {
+
+    if (project && isCurrentRoute && environmentData) {
+      const routeOptions = getApplicationsBreadcrumb()
+
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+      const genericData = getStaticData(
+        project.data,
+        environmentData,
+        application,
+        profile?.id
+      )
       setBreadcrumb({
-        ...currentBreadcrumb,
-        meta: {
-          ...currentBreadcrumb.meta,
-          submenuButtons: routeOptions?.meta.submenuButtons,
-        },
+        ...currentOptions.data(
+          { projectId, environmentId, applicationId },
+          genericData,
+          application,
+          configFile,
+          setDeleteDialog
+        ),
+        path: location.pathname,
       })
-    } else {
-      setBreadcrumb({ ...routeOptions, path: location.pathname })
     }
-  }, [environment, project, profile?.id, projectId, location, application])
-  return null
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location.pathname,
+    applicationId,
+    application,
+    configFile?.key
+  ])
+  return {}
 }
