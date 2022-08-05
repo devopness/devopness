@@ -70,7 +70,7 @@ const moduleColorsAndIcons = [
     backgroundColor: getColor('lightDaemon'),
   },
   {
-    resourceType: SdkModels.ResourceType.Server,
+    resourceType: SdkModels.ResourceType.NetworkRule,
     icon: 'security',
     color: getColor('networkRule'),
     backgroundColor: getColor('lightNetworkRule'),
