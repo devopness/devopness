@@ -3,12 +3,13 @@ import styled, { css } from 'styled-components'
 import { getColor, getFont } from '../../../helpers/theme'
 
 interface NavigateContentStyledProps {
-  breakNavigate: boolean;
+  breakNavigate: boolean
+  cursorPointer?: boolean
 }
 
 interface StyledProps {
-  selected: boolean;
-  last: boolean;
+  selected: boolean
+  last: boolean
 }
 
 const breakNavigate = css`
@@ -24,11 +25,11 @@ const breakNavigate = css`
 export const NavigateContent = styled.div<NavigateContentStyledProps>`
   display: grid;
   align-items: center;
-  grid-template-areas: "text icon break";
+  grid-template-areas: 'text icon break';
   grid-template-columns: auto auto auto;
   grid-column-gap: 5px;
   margin-right: 10px;
-  cursor: pointer;
+  cursor: ${({ cursorPointer }) => (cursorPointer ? 'pointer' : 'default')};
 
   ${(props) => {
     if (props?.breakNavigate) {
@@ -40,9 +41,10 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
 export const NavigateText = styled.span<StyledProps>`
   grid-area: text;
   font-size: 14px;
-  font-weight: ${(props) => props.last ? 500 : 'normal'};
+  font-weight: ${(props) => (props.last ? 500 : 'normal')};
   font-family: ${getFont('robotoDefault')};
-  color: ${(props) => props.selected ? getColor('gray50') : getColor('gray40')};
+  color: ${(props) =>
+    props.selected ? getColor('gray50') : getColor('gray40')};
 
   overflow: hidden;
   text-overflow: ellipsis;
@@ -63,7 +65,7 @@ export const NavigateIcon = styled.div`
   grid-area: icon;
   color: ${getColor('secondary')};
   transition: all ease 0.3s;
-  &:hover{
-    background-color: ${getColor('gray20')}
+  &:hover {
+    background-color: ${getColor('gray20')};
   }
 `

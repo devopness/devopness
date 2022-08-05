@@ -3,10 +3,10 @@ import styled, { css } from 'styled-components'
 import { getColor, getFont } from '../../helpers/theme'
 
 interface StyledProps {
-  brokenSequence?: boolean;
-  bgColor?: string;
-  active?: boolean;
-  activeColor?: string;
+  brokenSequence?: boolean
+  bgColor?: string
+  active?: boolean
+  activeColor?: string
 }
 
 const borderBottom = css`
@@ -15,14 +15,14 @@ const borderBottom = css`
 
 const setBackgroundActive = (color: string | undefined) => {
   return css`
-  background-color: ${color};
+    background-color: ${color};
   `
 }
 
 const colorIcon = css`
   > svg {
-    color: #FFF;
-    fill: #FFF;
+    color: #fff;
+    fill: #fff;
   }
 `
 
@@ -35,7 +35,7 @@ export const MenuContainer = styled.div<StyledProps>`
 
 export const MenuOption = styled.div<StyledProps>`
   display: grid;
-  grid-template-areas: "badge text";
+  grid-template-areas: 'badge text';
   grid-template-columns: auto auto;
   grid-column-gap: 10px;
   justify-content: start;
@@ -44,17 +44,16 @@ export const MenuOption = styled.div<StyledProps>`
   cursor: pointer;
   height: 42px;
   padding: 0 15px;
-  ${props => props?.brokenSequence && borderBottom}
-  ${props => props?.active && setBackgroundActive(props.activeColor)}
+  ${(props) => props?.brokenSequence && borderBottom}
+  ${(props) => props?.active && setBackgroundActive(props.activeColor)}
 
-  &:last-child{
+  &:last-child {
     border-bottom: none;
-    border-radius: 0px 0px 8px 8px ;
+    border-radius: 0px 0px 8px 8px;
   }
-  &:hover{
-    background-color: ${getColor('navigationHover')}
+  &:hover {
+    background-color: ${getColor('navigationHover')};
   }
-
 `
 
 export const Text = styled.span<StyledProps>`
@@ -75,7 +74,7 @@ export const ContentBadge = styled.span<StyledProps>`
   align-items: center;
   width: 20px;
   height: 20px;
-  background-color: ${props => props?.bgColor};
+  background-color: ${(props) => props?.bgColor};
   border-radius: 5px;
   text-transform: uppercase;
   font-family: ${getFont('robotoDefault')};
@@ -88,6 +87,7 @@ export const ContentBadge = styled.span<StyledProps>`
 `
 
 export const ClickableContainer = styled.div<StyledProps>`
+  cursor: pointer;
   display: flex;
   height: 100%;
 `

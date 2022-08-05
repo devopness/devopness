@@ -14,20 +14,20 @@ import {
 } from './styled'
 
 export interface NavigateOptionProps {
-  label: string;
-  list: DropdownOption[];
-  onClick?: Function;
+  label: string
+  list: DropdownOption[]
+  onClick?: Function
 }
 
 interface NavigateProps {
   /**
    * Boolean indicates that it is the last navigation
    */
-  isLastNavigate: boolean;
+  isLastNavigate: boolean
   /**
    * Navigate option
    */
-  navigateOption: NavigateOptionProps;
+  navigateOption: NavigateOptionProps
 }
 
 const ANCHOR_ORIGIN: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
@@ -57,7 +57,7 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
   }, [navigateOption])
 
   return (
-    <NavigateContent breakNavigate={!isLastNavigate}>
+    <NavigateContent breakNavigate={!isLastNavigate} cursorPointer={!!navigateOption.onClick}>
       <Tooltip title={optionSelected} enableOnlyWithEllipsisPoints>
         <NavigateText
           selected={isOpenedDropdown || !isLastNavigate}
