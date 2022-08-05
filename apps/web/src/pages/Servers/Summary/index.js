@@ -28,11 +28,9 @@ const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 const handleGetProviderIcon = (providerName) => {
   switch (providerName) {
     case 'self-hosted':
-      return iconLoader('server', 12, getColor('secondary'))
-    case 'aws':
-      return iconLoader('aws', 14)
-    case 'digitalocean':
-      return iconLoader('digitalocean', 12)
+      return iconLoader(providerName, 12, getColor('secondary'))
+    default:
+      return iconLoader(providerName)
   }
 }
 
