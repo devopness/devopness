@@ -76,7 +76,8 @@ const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
   application: SdkModels.Application,
-  profileId: number
+  profileId: number,
+  params: Params
 ): GetStaticData => {
   const isProjectOwner = project?.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/applications`
@@ -91,20 +92,24 @@ const getStaticData = (
     ? [
       {
         label: 'Configuration files',
-        onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId}/files/`
+        ),
         active: window.location.pathname.includes('files'),
         activeColor: getColor('navigationActivePage'),
       },
       {
         label: 'Deploy',
-        onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`),
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId}/deploy/`
+        ),
         active: window.location.pathname.includes('/deploy/'),
         activeColor: getColor('navigationActivePage'),
       },
       {
         label: 'Deployments',
         onClick: navigateTo(
-          `${navigateBasePath}/${application.id}/deployments/`
+          `${navigateBasePath}/${params.applicationId}/deployments/`
         ),
         active: window.location.pathname.includes('deployments'),
         activeColor: getColor('navigationActivePage'),
@@ -112,14 +117,16 @@ const getStaticData = (
       {
         label: 'Pipeline',
         onClick: navigateTo(
-          `${navigateBasePath}/${application.id}/pipeline/`
+          `${navigateBasePath}/${params.applicationId}/pipeline/`
         ),
         active: window.location.pathname.includes('pipeline'),
         activeColor: getColor('navigationActivePage'),
       },
       {
         label: 'SSL',
-        onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId}/ssl/`
+        ),
         active: window.location.pathname.includes('ssl'),
         activeColor: getColor('navigationActivePage'),
       },
@@ -296,11 +303,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Pipeline',
-                  onClick: application && navigateTo(`./pipeline/`),
+                  onClick: navigateTo(`./pipeline/`),
                 },
                 {
                   label: 'Configuration files',
-                  onClick: application && navigateTo(`./files/`),
+                  onClick: navigateTo(`./files/`),
                 },
                 {
                   label: 'Remove',
@@ -324,18 +331,18 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedAuxiliary,
               notAppear: application && application?.type !== 'web',
               typeAction: SubMenuButtonType.Link,
-              onClick: application && navigateTo(`./ssl/`),
+              onClick: navigateTo(`./ssl/`),
             },
             {
               label: 'DEPLOYMENTS',
               buttonType: ButtonType.OutlinedSecondary,
               typeAction: SubMenuButtonType.Link,
-              onClick: application && navigateTo(`./deployments/`),
+              onClick: navigateTo(`./deployments/`),
             },
             {
               typeAction: SubMenuButtonType.Link,
               label: 'DEPLOY',
-              onClick: application && navigateTo(`./deploy/`),
+              onClick: navigateTo(`./deploy/`),
             },
           ],
           deleteDialog: {
@@ -514,7 +521,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               onClick: navigateTo(
-                `${data.navigateBasePath}/${application.id}/`
+                `${data.navigateBasePath}/${params.applicationId}/`
               ),
             },
             {
@@ -528,14 +535,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${application.id}/deploy/`
+                `${data.navigateBasePath}/${params.applicationId}/deploy/`
               ),
             },
             {
               label: 'ADD CONFIGURATION FILE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${application.id}/files/add/`
+                `${data.navigateBasePath}/${params.applicationId}/files/add/`
               ),
             },
           ],
@@ -761,7 +768,8 @@ export const useApplicationBreadcrumb = (
         project.data,
         environmentData,
         application,
-        profile?.id
+        profile?.id,
+        { projectId, environmentId, applicationId }
       )
       setBreadcrumb({
         ...currentOptions.data(

@@ -6,9 +6,6 @@ import { Provider } from 'react-redux'
 import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 import ReactBreakpoints from 'react-breakpoints'
-import { SWRConfig } from 'swr'
-import useGlobalConfig from 'src/services/useGlobalConfiguration'
-import devopnessApi from 'src/services/devopness/api'
 
 import 'normalize.css'
 

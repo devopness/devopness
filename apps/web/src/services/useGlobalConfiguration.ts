@@ -48,7 +48,7 @@ type UseGlobalConfig = () => SWRConfiguration
 export const useGlobalConfig: UseGlobalConfig = () => {
   const { setIsLogged, logout } = useAuth()
   const { profile } = useProfile()
-  const { cache } = useSWRConfig()
+  const { cache, mutate } = useSWRConfig()
   const callCache = cache as CacheHook
 
   useEffect(() => {
@@ -56,6 +56,12 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       callCache.clear()
     }
   }, [!!profile.data?.id])
+
+  const clearGlobalCache = () => mutate(
+    () => true,
+    undefined,
+    false
+  )
 
   return {
     onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
@@ -96,6 +102,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         setIsLogged(false)
         logout()
         resetState()
+        clearGlobalCache()
       }
       if (isUnauthenticated && !getCookie('is_refreshing_token')) {
         setIsRefreshingToken(true)
@@ -109,6 +116,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
             setIsRefreshingToken(false)
             deleteCookies()
             resetState()
+            clearGlobalCache()
           })
       }
     },
