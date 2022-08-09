@@ -21,6 +21,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import useCronJob from 'src/services/hooks/cronJob'
 import { HistoryLocationProps } from '../useLocation'
 import { useUI } from 'src/app/redux/ui'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
@@ -286,7 +287,7 @@ export const useCronJobBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { cronJob } = useCronJob(
-    parseInt(cronjobId || ''),
+    int(cronjobId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
