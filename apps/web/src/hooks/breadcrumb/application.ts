@@ -331,18 +331,24 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedAuxiliary,
               notAppear: application && application?.type !== 'web',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`./ssl/`),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/ssl/`
+              ),
             },
             {
               label: 'DEPLOYMENTS',
               buttonType: ButtonType.OutlinedSecondary,
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`./deployments/`),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/deployments/`
+              ),
             },
             {
               typeAction: SubMenuButtonType.Link,
               label: 'DEPLOY',
-              onClick: navigateTo(`./deploy/`),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.applicationId}/deploy/`
+              ),
             },
           ],
           deleteDialog: {

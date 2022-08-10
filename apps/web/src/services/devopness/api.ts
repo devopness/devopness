@@ -138,8 +138,7 @@ function errorControl<T>(
     case 403:
       return of(callbackError(error))
     case 404:
-      navigate('/404')
-      return EMPTY
+      return of(callbackError(error))
     default:
       return of(callbackError(error))
   }
