@@ -193,9 +193,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'All applications',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${params?.environmentId}/applications/`
-                  ),
+                  onClick: navigateTo(data.navigateBasePath),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
