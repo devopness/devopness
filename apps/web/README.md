@@ -69,7 +69,13 @@ yarn docker:run
 
 ## Code style:
 
-In order to ensure a uniform code style throughout the repository, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/). Both solutions can be promptly integrated into your favorite editor (this is the recommended way to use them). Check out [ESLint Editor Integration](https://eslint.org/docs/user-guide/integrations#editors) and [Prettier Editor Integration](https://prettier.io/docs/en/editors.html) for instructions.
+In order to ensure a uniform code style throughout the repository, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/). Both solutions can be promptly integrated into your favorite editor (this is the recommended way to use them).
+
+Integrate ESlint and Prettier in your IDE so that while you are coding you will be driven to style the code in accordance with our standard, it is not mandatory though, as your code will be formatted in the pre-commit stage these plugins are meant just to help you out
+
+If you are using an IDE which supports Prettier make sure to set prettier as your default formatter, on VS Code you can do it by clicking with the right button in a javascript file and selecting `Format Document With...` and then `Configure Default Formatter` selecting `Prettier - Code Formatter` to be your `default` code formatter
+
+Check out [ESLint Editor Integration](https://eslint.org/docs/user-guide/integrations#editors) and [Prettier Editor Integration](https://prettier.io/docs/en/editors.html) for further instructions.
 
 ## How to create a new module using redux on the Devopness Web App
 
