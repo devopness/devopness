@@ -218,12 +218,20 @@ const Router = () => {
                   <LoadingTable cells={loadingTableCells.cloud_providers} />
                 }
               />
-
-              <CloudProviders.New path="add" />
-
-              <OpenedCloudProviderWrapper path=":credentialId">
-                <CloudProviders.Details path="/" />
-              </OpenedCloudProviderWrapper>
+              <RouteWrapper
+                path="add"
+                Component={CloudProviders.New}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+              <RouteWrapper
+                path=":credentialId"
+                Component={CloudProviders.Details}
+                fallback={<ViewDetailsLoading />}
+              />
             </PublicWrapper>
           </PrivateRouteWrapper>
 

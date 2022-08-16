@@ -1,23 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { useCloudProviders } from 'src/redux/cloud-providers'
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 
 import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import useCredential from 'src/services/hooks/credential'
+import int from 'src/utils/int'
 
-import { useNotifications } from 'src/hooks/notification'
-
-const CloudProviderDetails = () => {
+interface CloudProviderDetailsParams {
+  credentialId: string
+}
+const CloudProviderDetails = ({ credentialId }: CloudProviderDetailsParams) => {
   const [credentialDetails, setCredentialDetails] = useState<Details[]>([])
 
-  const { credentials, openedCredential } = useCloudProviders()
-
-  const { notifySuccess, notifyError } = useNotifications()
-
+  const { credential, isLoading } = useCredential(int(credentialId))
   const formatDetailsToComponent = useCallback(
     (credential: SdkModels.Credential) => {
       const detailsToComponent: Details[] = [
@@ -52,33 +50,18 @@ const CloudProviderDetails = () => {
           ],
         },
       ]
-
       setCredentialDetails(detailsToComponent)
     },
     []
   )
 
   useEffect(() => {
-    if (credentials.success) {
-      notifySuccess(credentials.success)
-    } else if (credentials.error) {
-      notifyError(credentials.error)
-      navigate(`/profile/cloud-providers/`)
+    if (credential) {
+      formatDetailsToComponent(credential)
     }
-  }, [credentials.success, credentials.error])
+  }, [credential, formatDetailsToComponent])
 
-  useEffect(() => {
-    if (openedCredential.data) {
-      formatDetailsToComponent(openedCredential.data)
-    }
-  }, [openedCredential.data, formatDetailsToComponent])
-
-  return (
-    <>
-      {openedCredential.loading && <Loading />}
-      {!openedCredential.loading && <ViewDetails data={credentialDetails} />}
-    </>
-  )
+  return isLoading ? <Loading /> : <ViewDetails data={credentialDetails} />
 }
 
 export default CloudProviderDetails

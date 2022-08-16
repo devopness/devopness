@@ -14,9 +14,13 @@ import { useServices } from '../../redux/services'
 import { useSourceProviders } from '../../redux/source-providers'
 import { useUI } from '../../app/redux/ui'
 import { useCloudProviders } from 'src/redux/cloud-providers'
+import { useRoutes } from 'src/redux/routes'
+import useCredential from 'src/services/hooks/credential'
 import { useConfigFiles } from 'src/redux/configuration-files'
+import { useNotifications } from 'src/hooks/notification'
 
 import useLocation from 'src/hooks/useLocation'
+import int from '../int'
 
 export interface DeleteDialogProps {
   /** Module name */
@@ -35,14 +39,14 @@ interface DeleteDialogUtilsProps {
 const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const [moduleData, setModuleData] = useState<any>({})
   const { navigate } = useLocation()
+  const { notifySuccess } = useNotifications()
+
+  const {
+    routes: { params },
+  } = useRoutes()
   const { ui, setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
-  const {
-    credentials,
-    openedCredential,
-    deleteCredentialById,
-    resetCredentialData,
-  } = useCloudProviders()
+  const { credential, modify } = useCredential(int(params?.credentialId))
   const {
     applications,
     openedApplication,
@@ -91,7 +95,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         deleteProviderById(moduleData.id)
         break
       case 'cloud-providers':
-        deleteCredentialById(moduleData.id)
+        modify.delete(int(moduleData.id), () => {
+          notifySuccess(
+            'Your  cloud provider credential was successfully removed from devopness'
+          )
+          navigate(`/profile/cloud-providers/`)
+        })
         break
       case 'applications':
         deleteApplication(moduleData.id)
@@ -140,7 +149,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         }
         break
       case 'cloud-providers':
-        setModuleData(openedCredential.data)
+        setModuleData(credential)
         break
       case 'applications':
         setModuleData(openedApplication.data)
@@ -167,6 +176,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedApplication.data,
     openedService.data,
     openedConfigFile.data,
+    credential,
   ])
 
   useEffect(() => {
@@ -205,12 +215,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           resetOpenedProviderData()
           fetchProviders()
           navigate(`/profile/source-providers/`)
-        }
-        break
-      case 'cloud-providers':
-        if (credentials.success) {
-          resetCredentialData()
-          navigate(`/profile/cloud-providers/`)
         }
         break
       case 'applications':
@@ -252,8 +256,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     services.success,
     ssl.success,
     configFiles.success,
-    credentials.error,
-    credentials.success,
   ])
 
   return (

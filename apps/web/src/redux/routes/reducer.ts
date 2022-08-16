@@ -3,6 +3,7 @@ import { CreateActionProps } from 'src/helpers/redux'
 
 export interface Params {
   actionId?: string
+  credentialId?: string
   projectId?: string
   applicationId?: string
   environmentId?: string

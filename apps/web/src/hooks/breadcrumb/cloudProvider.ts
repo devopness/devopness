@@ -1,0 +1,208 @@
+import { useEffect } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { getColor } from 'src/helpers/theme'
+import { breadcrumbFetchOptions, Route, navigateTo } from './'
+import { Params } from 'src/redux/routes/reducer'
+
+import { ButtonType } from 'src/components/Button'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { HistoryLocationProps } from '../useLocation'
+import { useUI } from 'src/app/redux/ui'
+import int from 'src/utils/int'
+import useCredential from 'src/services/hooks/credential'
+
+const ROUTES = [
+  '/profile/cloud-providers[/]?$',
+  '/profile/cloud-providers/add[/]?$',
+  '/profile/cloud-providers/[0-9]+[/]?$',
+]
+
+interface GetStaticDataType {
+  navigateBasePath: string
+  breadcrumbCloudProvider: CrumbProps
+  breadcrumbsStyle: {
+    borderColor: string
+    backgroundColor: string
+  }
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(
+    data: GetStaticDataType,
+    credential: SdkModels.Credential,
+    setDeleteDialog: (open: boolean) => void
+  ): Route
+}
+
+const getStaticData = (profile: SdkModels.User): GetStaticDataType => {
+  const navigateBasePath = '/profile/cloud-providers'
+  const profileBreadcrumb = {
+    badge: {
+      bgColor: '#4a526a',
+      textColor: '#FFF',
+    },
+    label: profile ? profile.name : '',
+    onClick: navigateTo('/projects'),
+    list: [],
+  }
+
+  const breadcrumbsStyle = {
+    borderColor: '#786efd',
+    backgroundColor: '#f2f2fa',
+  }
+
+  return {
+    navigateBasePath,
+    breadcrumbsStyle,
+    breadcrumbCloudProvider: profileBreadcrumb,
+  }
+}
+
+const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
+  return [
+    {
+      regex: '/profile/cloud-providers[/]?$',
+      data: (data) => ({
+        regex: '/profile/cloud-providers[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbCloudProvider,
+            { label: 'Cloud Providers', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [
+            {
+              label: 'All cloud providers',
+              list: [
+                {
+                  label: 'All cloud providers',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add cloud provider',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD CLOUD PROVIDER',
+              backgroundColor: getColor('provider'),
+              borderColor: getColor('provider'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/profile/cloud-providers/add[/]?$',
+      data: (data) => ({
+        regex: '/profile/cloud-providers/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbCloudProvider,
+            { label: 'Cloud Providers', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [
+            {
+              label: 'All cloud providers',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/profile/cloud-providers/[0-9]+[/]?$',
+      data: (data, credential, setDeleteDialog) => ({
+        regex: '/profile/cloud-providers/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbCloudProvider,
+            {
+              label: 'Cloud Providers',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+          ],
+          subcrumbs: credential ? [
+            {
+              label: `${credential?.name}`,
+              list: [
+                {
+                  label: 'All cloud providers',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add cloud provider',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/add/`
+                  ),
+                },
+              ],
+            },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'cloud-providers',
+          },
+        },
+      }),
+    },
+  ]
+}
+
+export const useCloudProviderBreadcrumb = (
+  { credentialId }: Params,
+  profile: SdkModels.User,
+  location: HistoryLocationProps
+) => {
+  const { setBreadcrumb } = useBreadcrumb()
+  const { setDeleteDialog } = useUI()
+  const { credential } = useCredential(
+    int(credentialId),
+    breadcrumbFetchOptions
+  )
+  useEffect(() => {
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+    if (isCurrentRoute) {
+      const routeOptions = getCloudProviderBreadcrumb()
+
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+
+      const genericData = getStaticData(profile)
+      setBreadcrumb({
+        ...currentOptions.data(genericData, credential, setDeleteDialog),
+        path: location.pathname,
+      })
+    }
+  }, [profile?.id, location, credential, credentialId])
+  return {}
+}
