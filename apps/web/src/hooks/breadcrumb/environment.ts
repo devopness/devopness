@@ -1,135 +1,406 @@
 import { useEffect } from 'react'
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
-import useProfile from 'src/services/hooks/profile'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useLocation from 'src/hooks/useLocation'
-import useProject from 'src/services/hooks/project'
-
-import { CrumbProps } from 'src/components/BreadCrumbs'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+
+import { useUI } from 'src/app/redux/ui'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+
+import { ButtonType } from 'src/components/Button'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+
+import useProject from 'src/services/hooks/project'
+import useEnvironment from 'src/services/hooks/environment'
+
+import { HistoryLocationProps } from '../useLocation'
+import { BreadcrumbsStyleType } from '../breadcrumb'
+
+import { Params } from 'src/redux/routes/reducer'
+
 import {
   breadcrumbFetchOptions,
   Route,
   getProfileBreadcrumb,
   navigateTo,
 } from './'
-import { SubMenuButtonType } from 'src/components/SubMenu'
-import { Params } from 'src/redux/routes/reducer'
+import { DropdownOption } from 'src/components/Dropdown'
 
-export const getEnvironmentBreadcrumb = (
-  openedProject: ApiResponse<SdkModels.Project> | undefined,
-  profileId?: number
-): Route[] => {
-  let optionsEnvironments: Route[] = []
-  if (openedProject?.data) {
-    const project: SdkModels.Project = openedProject?.data
-    const navigateBasePath = `/projects/${project.id}/environments`
-    const breadcrumbsStyle = {
-      borderColor: '#FF8700',
-      backgroundColor: '#FFF6F0',
-    }
-    const isProjectOwner = project.created_by_user?.id === profileId
-    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+const ROUTES = [
+  '/projects/[0-9]+/environments[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
+]
 
-    const breadcrumbEnvironments: CrumbProps[] = [
-      profileBreadcrumb,
-      {
-        badge: {
-          bgColor: getMiniCardBackground(project.id),
-        },
-        label: `${project.name}`,
-        onClick: navigateTo(`${navigateBasePath}/`),
-        list: [],
-      },
-      {
-        label: 'Environments',
-        onClick: () => {},
-        list: [],
-        icon: {
-          name: 'cubes',
-          bgColor: getColor('environment'),
-        },
-      },
-    ]
+interface GetStaticData {
+  navigateBasePath: string
+  breadcrumbEnvironments: CrumbProps[]
+  breadcrumbsStyle: BreadcrumbsStyleType
+  isProjectOwner: boolean
+  ownerActions: DropdownOption[]
+  submenuButtons: SubMenuButtonProps
+}
 
-    const buttonAddEnvironment = {
-      label: 'ADD ENVIRONMENT',
-      backgroundColor: getColor('environment'),
-      borderColor: getColor('environment'),
-      typeAction: SubMenuButtonType.Link,
+interface BreadcrumbList {
+  regex: string
+  data(
+    data: GetStaticData,
+    environmentId: string | undefined,
+    projectId: string | undefined,
+    project: SdkModels.Project,
+    environment: SdkModels.Environment | undefined,
+    setDeleteDialog: (open: boolean) => void
+  ): Route
+}
+
+const isProjectOnBoarding = () => {
+  const storageValue = localStorage.getItem('@project_on_boarding')
+  return storageValue?.includes('true')
+}
+
+const getStaticData = (
+  project: SdkModels.Project,
+  profileId: number,
+  projectId?: string
+): GetStaticData => {
+  const isProjectOwner = project.created_by_user?.id === profileId
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const navigateBasePath = `/projects/${projectId}/environments`
+  const breadcrumbsStyle = {
+    borderColor: '#FF8700',
+    backgroundColor: '#FFF6F0',
+  }
+  const ownerActions = [
+    {
+      label: 'All environments',
+      onClick: navigateTo(`${navigateBasePath}/`),
+      active: true,
+      activeColor: getColor('navigationActivePage'),
+    },
+    {
+      label: 'Add environment',
       onClick: navigateTo(`${navigateBasePath}/add/`),
-      disabled: !isProjectOwner,
-      title: isProjectOwner
-        ? ''
-        : 'Only the owner of the project can manage environments',
-    }
+    },
+  ]
 
-    const ownerActions = [
-      {
-        label: 'All environments',
-        onClick: navigateTo(`${navigateBasePath}/`),
-        active: true,
-        activeColor: getColor('navigationActivePage'),
+  const submenuButtons = {
+    label: 'ADD ENVIRONMENT',
+    backgroundColor: getColor('environment'),
+    borderColor: getColor('environment'),
+    typeAction: SubMenuButtonType.Link,
+    onClick: navigateTo(`${navigateBasePath}/add/`),
+    disabled: !isProjectOwner,
+    title: isProjectOwner
+      ? ''
+      : 'Only the owner of the project can manage environments',
+  }
+  const breadcrumbEnvironments: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(project.id),
       },
-      {
-        label: 'Add environment',
-        onClick: navigateTo(`${navigateBasePath}/add/`),
-      },
-    ]
+      label: project.name,
+      onClick: navigateTo(`${navigateBasePath}/`),
+      list: [],
+    },
+  ]
 
-    optionsEnvironments = [
-      {
+  return {
+    navigateBasePath,
+    breadcrumbEnvironments,
+    breadcrumbsStyle,
+    isProjectOwner,
+    ownerActions,
+    submenuButtons,
+  }
+}
+
+const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
+  return [
+    {
+      regex: '/projects/[0-9]+/environments[/]?$',
+      data: (data) => ({
         regex: '/projects/[0-9]+/environments[/]?$',
         meta: {
-          breadcrumbsStyle,
-          breadcrumbs: breadcrumbEnvironments,
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              label: 'Environments',
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+            },
+          ],
           subcrumbs: [
             {
               label: 'All environments',
-              list: isProjectOwner ? ownerActions : [],
+              list: data.isProjectOwner ? data.ownerActions : [],
             },
           ],
-          submenuButtons: buttonAddEnvironment ? [buttonAddEnvironment] : [],
+          submenuButtons: [data.submenuButtons],
         },
-      },
-      {
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/add[/]?$',
+      data: (data) => ({
         regex: '/projects/[0-9]+/environments/add[/]?$',
         meta: {
-          breadcrumbsStyle,
-          breadcrumbs: breadcrumbEnvironments,
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbEnvironments,
           subcrumbs: [
             {
               label: 'All environments',
               list: [],
-              onClick: navigateTo(`${navigateBasePath}/`),
+              onClick: navigateTo(`${data.navigateBasePath}/`),
             },
             { label: 'Add', list: [] },
           ],
           submenuButtons: [],
         },
-      },
-    ]
-  }
-  return optionsEnvironments
+      }),
+    },
+    {
+      regex: `/projects/[0-9]+/environments/[0-9]+[/]?$`,
+      data: (data, environmentId, projectId, project, environment) => ({
+        regex: `/projects/[0-9]+/environments/[0-9]+[/]?$`,
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+              label: environment ? environment.name : '',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
+            },
+          ],
+          subcrumbs: [{ label: 'Environment resources', list: [] }],
+          submenuButtons: [
+            {
+              label: 'MEMBERS',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${environmentId}/members/`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
+      data: (
+        data,
+        environmentId,
+        projectId,
+        project,
+        environment,
+        setDeleteDialog
+      ) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbEnvironments,
+          subcrumbs: environment ? [
+            {
+              label: environment.name,
+              list: [
+                {
+                  label: 'All environments',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                },
+                {
+                  label: 'Add environment',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${environmentId}/`
+              ),
+            },
+            { label: 'Edit', list: [] },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              disabled: isProjectOnBoarding(),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'environments',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
+      data: (data, environmentId, projectId, project, environment) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+              label: environment ? environment.name : '',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
+            },
+            {
+              label: 'Members',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All members',
+              list: [
+                {
+                  label: 'All members',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${environmentId}/members/`
+                  ),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add member',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${environmentId}/members/add/`
+                  ),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD MEMBER',
+              backgroundColor: getColor('environment'),
+              borderColor: getColor('environment'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${environmentId}/members/add/`
+              ),
+              disabled: !data.isProjectOwner,
+              title: data.isProjectOwner
+                ? ''
+                : 'Only the owner of the project can manage members',
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
+      data: (data, environmentId) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              label: 'Members',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'Add member',
+              list: [
+                {
+                  label: 'All members',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${environmentId}/members/`
+                  ),
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add member',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${environmentId}/members/add/`
+                  ),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+  ]
 }
 
-export const useEnvironmentBreadcrumb = ({ projectId }: Params) => {
-  const { location } = useLocation()
+export const useEnvironmentBreadcrumb = (
+  { projectId, environmentId }: Params,
+  profile: SdkModels.User,
+  location: HistoryLocationProps
+) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)
-  const { profile } = useProfile(breadcrumbFetchOptions)
+  const { data: environmentData } = useEnvironment(
+    environmentId,
+    breadcrumbFetchOptions
+  )
+  const { setDeleteDialog } = useUI()
+
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
-    if (project) {
-      const routeOptions = getEnvironmentBreadcrumb(project, profile?.id)
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+
+    if (project && isCurrentRoute) {
+      const routeOptions = getEnvironmentBreadcrumb()
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
-      )
-      if (currentOptions) {
-        setBreadcrumb({ ...currentOptions, path: location.pathname })
-      }
+      ) as BreadcrumbList
+
+      const genericData = getStaticData(project.data, profile.id, projectId)
+
+      setBreadcrumb({
+        ...currentOptions.data(
+          genericData,
+          environmentId,
+          projectId,
+          project,
+          environmentData,
+          setDeleteDialog
+        ),
+        path: location.pathname,
+      })
     }
-  }, [project, profile?.id, projectId, location])
-  return null
+  }, [
+    project,
+    profile?.id,
+    environmentId,
+    environmentData,
+    projectId,
+    location,
+  ])
+  return {}
 }

@@ -26,7 +26,7 @@ const useBreadcrumbGeneration = () => {
 
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
-  useEnvironmentBreadcrumb(params || {})
+  useEnvironmentBreadcrumb(params || {}, profile, location)
   useApplicationBreadcrumb(params || {}, profile, location)
   useNetworkRuleBreadcrumb(params || {}, profile, location)
   useSshKeysBreadcrumb(params || {}, profile, location)
