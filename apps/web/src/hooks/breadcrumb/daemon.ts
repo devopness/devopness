@@ -40,7 +40,7 @@ interface BreadcrumbList {
   data(
     daemonId: string | undefined,
     data: GetStaticDataType,
-    server: SdkModels.Daemon,
+    daemon: SdkModels.Daemon,
     setDeleteDialog: (open: boolean) => void
   ): Route
 }
@@ -91,7 +91,7 @@ const getStaticData = (
 
 const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
   const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.Server
+    SdkModels.ResourceType.Daemon
   )
 
   return [
@@ -313,6 +313,14 @@ export const useDaemonsBreadcrumb = (
         path: location.pathname,
       })
     }
-  }, [project, profile?.id, environmentData, projectId, location, daemon, daemonId])
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location,
+    daemon,
+    daemonId,
+  ])
   return {}
 }

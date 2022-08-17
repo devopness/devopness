@@ -9,7 +9,7 @@ import { NavigateOptionProps } from '../components/SubMenu/Navigate'
 
 import { DeleteDialogProps } from '../utils/DeleteDialogUtils'
 
-import { getColor, getMiniCardBackground } from '../helpers/theme'
+import { getColor } from '../helpers/theme'
 
 import { useProfile } from '../app/redux/profile'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
@@ -69,7 +69,7 @@ const navigateTo = (to: string) => () =>
     },
   })
 
-const useNavigationOptions = (): Route[] => {
+const useNavigationOptions = (): [] => {
   const [navigationOptions, setNavigationOptions] = useState<Route[]>([])
 
   const { profile } = useProfile()
@@ -148,134 +148,8 @@ const useNavigationOptions = (): Route[] => {
       onClick: handleLinkProvider(SdkModels.SocialAccountProvider.Github),
     },
   ]
-
-  const navigationOptionsSourceProviders: Route[] = useMemo((): Route[] => {
-    const breadcrumbsStyle = {
-      borderColor: '#786efd',
-      backgroundColor: '#f2f2fa',
-    }
-
-    const profileBreadcrumb = {
-      badge: {
-        bgColor: '#4a526a',
-        textColor: '#FFF',
-      },
-      label: `${profile.data?.name}`,
-      onClick: navigateTo('/projects'),
-      list: [],
-    }
-
-    let optionsSourceProviders: Route[] = [
-      {
-        regex: '/profile/source-providers[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: [
-            profileBreadcrumb,
-            { label: 'Source Providers', list: [], onClick: () => {} },
-          ],
-          subcrumbs: [{ label: 'All source providers', list: [] }],
-          submenuButtons: [
-            {
-              label: 'ADD SOURCE PROVIDER',
-              backgroundColor: getColor('provider'),
-              borderColor: getColor('provider'),
-              typeAction: SubMenuButtonType.Dropdown,
-              list: providersAdd,
-            },
-          ],
-        },
-      },
-      {
-        regex: '/profile/source-providers/add[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: [
-            profileBreadcrumb,
-            { label: 'Source Providers', list: [], onClick: () => {} },
-          ],
-          subcrumbs: [
-            {
-              label: 'All source providers',
-              list: [],
-              onClick: navigateTo('/profile/source-providers/'),
-            },
-            { label: 'Add', list: [] },
-          ],
-          submenuButtons: [],
-        },
-      },
-    ]
-
-    const navigateBasePath = '/profile'
-
-    if (openedProvider.data !== null) {
-      optionsSourceProviders = [
-        ...optionsSourceProviders,
-        {
-          regex: '/profile/source-providers/[0-9]+[/]?$',
-          meta: {
-            breadcrumbsStyle,
-            breadcrumbs: [
-              profileBreadcrumb,
-              {
-                label: 'Source Providers',
-                list: [],
-                onClick: navigateTo(`${navigateBasePath}/source-providers/`),
-              },
-            ],
-            subcrumbs: [
-              {
-                label: `${openedProvider.data.provider_human_readable}`,
-                list: [
-                  {
-                    label: 'All source providers',
-                    onClick: navigateTo(
-                      `${navigateBasePath}/source-providers/`
-                    ),
-                  },
-                ],
-              },
-            ],
-            submenuButtons: [
-              {
-                color: getColor('gray30'),
-                icon: 'delete',
-                label: 'REMOVE',
-                buttonType: ButtonType.OutlinedAuxiliary,
-                typeAction: SubMenuButtonType.Dialog,
-                onClick: handleOpenDeleteDialog(),
-              },
-            ],
-            deleteDialog: {
-              module: 'source-providers',
-            },
-          },
-        },
-      ]
-    }
-
-    return optionsSourceProviders
-  }, [openedProvider.data, providers.links, profile.data])
-
-  useEffect(() => {
-    setNavigationOptions([...navigationOptionsSourceProviders])
-  }, [
-    setNavigationOptions,
-    location,
-    currentBreadcrumb,
-    profile.data,
-    providers.links,
-    openedProvider.data,
-    openedProject.data,
-    openedEnvironment.data,
-    openedDeployment.data,
-    openedCredential.data,
-  ])
-
-  return navigationOptions
+  return []
 }
-
 export const defaultNavigation: Route = {
   regex: '',
   meta: {

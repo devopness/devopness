@@ -13,6 +13,7 @@ import { useNetworkRuleBreadcrumb } from 'src/hooks/breadcrumb/networkRule'
 import { useCronJobBreadcrumb } from 'src/hooks/breadcrumb/cronJob'
 import { useDaemonsBreadcrumb } from 'src/hooks/breadcrumb/daemon'
 import { useProjectsBreadcrumb } from 'src/hooks/breadcrumb/projects'
+import { useSourceProviderBreadcrumb } from 'src/hooks/breadcrumb/sourceProvider'
 import { useCloudProviderBreadcrumb } from 'src/hooks/breadcrumb/cloudProvider'
 
 import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
@@ -30,6 +31,7 @@ const useBreadcrumbGeneration = () => {
   useDeploymentBreadcrumb(params || {})
   useProjectsBreadcrumb(params || {}, location)
   useEnvironmentBreadcrumb(params || {}, profile, location)
+  useSourceProviderBreadcrumb(params || {}, profile, location)
   useApplicationBreadcrumb(params || {}, profile, location)
   useNetworkRuleBreadcrumb(params || {}, profile, location)
   useSshKeysBreadcrumb(params || {}, profile, location)

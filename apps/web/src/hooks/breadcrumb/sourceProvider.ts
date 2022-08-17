@@ -1,0 +1,226 @@
+import { useEffect } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { getColor } from 'src/helpers/theme'
+import { breadcrumbFetchOptions, Route, navigateTo } from './'
+import { Params } from 'src/redux/routes/reducer'
+import { useSourceProviders } from 'src/redux/source-providers'
+
+import { ButtonType } from 'src/components/Button'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { HistoryLocationProps } from '../useLocation'
+import { useUI } from 'src/app/redux/ui'
+import useSourceProvider from 'src/services/hooks/sourceProvider'
+import { ProvidersData } from 'src/redux/source-providers/reducer'
+
+import int from 'src/utils/int'
+
+const ROUTES = [
+  '/profile/source-providers[/]?$',
+  '/profile/source-providers/add[/]?$',
+  '/profile/source-providers/[0-9]+[/]?$',
+]
+
+interface AddProviderList {
+  label: string
+  icon: { name: string }
+  onClick: () => void
+}
+
+interface GetStaticDataType {
+  navigateBasePath: string
+  breadcrumbSourceProvider: CrumbProps
+  addProviderList: AddProviderList[]
+  breadcrumbsStyle: {
+    borderColor: string
+    backgroundColor: string
+  }
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(
+    data: GetStaticDataType,
+    sourceProvider: SdkModels.SourceProvider,
+    setDeleteDialog: (open: boolean) => void
+  ): Route
+}
+
+const getStaticData = (
+  profile: SdkModels.User,
+  providers: ProvidersData
+): GetStaticDataType => {
+  const navigateBasePath = '/profile/source-providers/'
+  const profileBreadcrumb = {
+    badge: {
+      bgColor: '#4a526a',
+      textColor: '#FFF',
+    },
+    label: profile ? profile.name : '',
+    onClick: navigateTo('/projects/'),
+    list: [],
+  }
+  const handleLinkProvider = (
+    providerName: SdkModels.SocialAccountProvider
+  ) => {
+    if (providers.links) {
+      const selectedLinkProvider = providers.links[providerName]
+      window.location.replace(selectedLinkProvider)
+    }
+  }
+  const breadcrumbsStyle = {
+    borderColor: '#786efd',
+    backgroundColor: '#f2f2fa',
+  }
+  const addProviderList = [
+    {
+      label: 'Bitbucket',
+      icon: { name: 'bitbucket' },
+      onClick: () =>
+        handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket),
+    },
+    {
+      label: 'GitLab',
+      icon: { name: 'gitlab' },
+      onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab),
+    },
+    {
+      label: 'GitHub',
+      icon: { name: 'github' },
+      onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Github),
+    },
+  ]
+
+  return {
+    navigateBasePath,
+    breadcrumbsStyle,
+    addProviderList,
+    breadcrumbSourceProvider: profileBreadcrumb,
+  }
+}
+
+const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
+  return [
+    {
+      regex: '/profile/source-providers[/]?$',
+      data: (data) => ({
+        regex: '/profile/source-providers[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbSourceProvider,
+            { label: 'Source Providers', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [{ label: 'All source providers', list: [] }],
+          submenuButtons: [
+            {
+              label: 'ADD SOURCE PROVIDER',
+              backgroundColor: getColor('provider'),
+              borderColor: getColor('provider'),
+              typeAction: SubMenuButtonType.Dropdown,
+              list: data.addProviderList,
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/profile/source-providers/add[/]?$',
+      data: (data) => ({
+        regex: '/profile/source-providers/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbSourceProvider,
+            { label: 'Source Providers', list: [], onClick: () => {} },
+          ],
+          subcrumbs: [
+            {
+              label: 'All source providers',
+              list: [],
+              onClick: navigateTo('/profile/source-providers/'),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/profile/source-providers/[0-9]+[/]?$',
+      data: (data, sourceProvider, setDeleteDialog) => ({
+        regex: '/profile/source-providers/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbSourceProvider,
+            {
+              label: 'Source Providers',
+              list: [],
+              onClick: navigateTo(data.navigateBasePath),
+            },
+          ],
+          subcrumbs: sourceProvider ? [
+            {
+              label: `${sourceProvider.provider_human_readable}`,
+              list: [
+                {
+                  label: 'All source providers',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+              ],
+            },
+          ] : [],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dialog,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'source-providers',
+          },
+        },
+      }),
+    },
+  ]
+}
+
+export const useSourceProviderBreadcrumb = (
+  { sourceProviderId }: Params,
+  profile: SdkModels.User,
+  location: HistoryLocationProps
+) => {
+  const { setBreadcrumb } = useBreadcrumb()
+  const { setDeleteDialog } = useUI()
+  const { providers } = useSourceProviders()
+  const { sourceProvider } = useSourceProvider(
+    int(sourceProviderId),
+    breadcrumbFetchOptions
+  )
+  useEffect(() => {
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+    if (isCurrentRoute) {
+      const routeOptions = getSourceProviderBreadcrumb()
+
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+
+      const genericData = getStaticData(profile, providers)
+      setBreadcrumb({
+        ...currentOptions.data(genericData, sourceProvider, setDeleteDialog),
+        path: location.pathname,
+      })
+    }
+  }, [profile?.id, location, sourceProvider, sourceProviderId, providers])
+  return {}
+}

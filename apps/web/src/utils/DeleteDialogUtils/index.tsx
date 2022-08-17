@@ -11,9 +11,7 @@ import { useProjects } from '../../app/redux/projects'
 import { useSSHKeys } from '../../app/redux/ssh-keys'
 import { useSSL } from '../../app/redux/ssl'
 import { useServices } from '../../redux/services'
-import { useSourceProviders } from '../../redux/source-providers'
 import { useUI } from '../../app/redux/ui'
-import { useCloudProviders } from 'src/redux/cloud-providers'
 import { useRoutes } from 'src/redux/routes'
 import useCredential from 'src/services/hooks/credential'
 import { useConfigFiles } from 'src/redux/configuration-files'
@@ -21,6 +19,8 @@ import { useNotifications } from 'src/hooks/notification'
 
 import useLocation from 'src/hooks/useLocation'
 import int from '../int'
+import useSourceProvider from 'src/services/hooks/sourceProvider'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
 export interface DeleteDialogProps {
   /** Module name */
@@ -39,14 +39,19 @@ interface DeleteDialogUtilsProps {
 const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const [moduleData, setModuleData] = useState<any>({})
   const { navigate } = useLocation()
-  const { notifySuccess } = useNotifications()
+  const { notifySuccess, notifyError } = useNotifications()
 
   const {
     routes: { params },
   } = useRoutes()
   const { ui, setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
-  const { credential, modify } = useCredential(int(params?.credentialId))
+  const { credential, modify: modifyCredential } = useCredential(
+    int(params?.credentialId)
+  )
+  const { sourceProvider, modify: modifySourceProvider } = useSourceProvider(
+    int(params?.sourceProviderId)
+  )
   const {
     applications,
     openedApplication,
@@ -62,19 +67,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { daemons, openedDaemon, deleteDaemon, resetDaemonsData } = useDaemons()
   const { deleteNetworkRule, network, openedNetworkRule, resetNetworkData } =
     useNetwork()
-  const {
-    fetchProviders,
-    deleteProviderById,
-    providers,
-    openedProvider,
-    resetOpenedProviderData,
-  } = useSourceProviders()
   const { openedService, services, deleteServiceById, resetServicesData } =
     useServices()
   const { deleteSSL, ssl, resetSSLData } = useSSL()
   const { configFiles, openedConfigFile, deleteConfigFile } = useConfigFiles()
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     switch (deleteDialog.module) {
       case 'environments':
         deleteEnvironmentById(moduleData.id)
@@ -92,10 +90,19 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         deleteNetworkRule(moduleData.id)
         break
       case 'source-providers':
-        deleteProviderById(moduleData.id)
+        try {
+          await modifySourceProvider.delete(int(moduleData.id), () => {
+            notifySuccess('Source Provider successfully deleted')
+            navigate('/profile/source-providers/')
+          })
+        } catch (e) {
+          const error = e as SdkExceptions.ApiError<SdkModels.SourceProvider>
+          notifyError(error.message)
+        }
+
         break
       case 'cloud-providers':
-        modify.delete(int(moduleData.id), () => {
+        modifyCredential.delete(int(moduleData.id), () => {
           notifySuccess(
             'Your  cloud provider credential was successfully removed from devopness'
           )
@@ -141,10 +148,10 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         setModuleData(openedNetworkRule.data)
         break
       case 'source-providers':
-        if (openedProvider.data) {
+        if (sourceProvider) {
           setModuleData({
-            name: openedProvider.data.provider,
-            ...openedProvider.data,
+            name: sourceProvider.provider,
+            ...sourceProvider,
           })
         }
         break
@@ -172,11 +179,11 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedSSHKey.data,
     openedDaemon.data,
     openedNetworkRule.data,
-    openedProvider.data,
     openedApplication.data,
     openedService.data,
     openedConfigFile.data,
     credential,
+    sourceProvider,
   ])
 
   useEffect(() => {
@@ -208,13 +215,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         if (network.success && network.actionId) {
           resetNetworkData()
           navigate(`/actions/${network.actionId}/`)
-        }
-        break
-      case 'source-providers':
-        if (providers.success) {
-          resetOpenedProviderData()
-          fetchProviders()
-          navigate(`/profile/source-providers/`)
         }
         break
       case 'applications':
@@ -251,7 +251,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     sshKeys.success,
     daemons.success,
     network.success,
-    providers.success,
     applications.success,
     services.success,
     ssl.success,

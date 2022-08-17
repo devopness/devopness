@@ -2,25 +2,20 @@ import React, { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import { useSourceProviders } from 'src/redux/source-providers'
-
 import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import useCredential from 'src/services/hooks/sourceProvider'
+import int from 'src/utils/int'
 
 const SourceProviderDetails = () => {
   const [sourceProviderDetails, setSourceProviderDetails] = useState<Details[]>(
     []
   )
   const { sourceProviderId } = useParams()
-
-  const {
-    openedProvider,
-    fetchProviderById,
-    resetOpenedProviderData,
-  } = useSourceProviders()
+  const { sourceProvider, isLoading } = useCredential(int(sourceProviderId))
 
   const formatDetailsToComponent = (
     sourceProvider: SdkModels.SourceProvider
@@ -62,27 +57,12 @@ const SourceProviderDetails = () => {
   }
 
   useEffect(() => {
-    if (openedProvider.data) {
-      formatDetailsToComponent(openedProvider.data)
+    if (sourceProvider) {
+      formatDetailsToComponent(sourceProvider)
     }
-  }, [openedProvider.data])
+  }, [sourceProvider])
 
-  useEffect(() => {
-    if (sourceProviderId) {
-      fetchProviderById(sourceProviderId)
-    }
-
-    return () => {
-      resetOpenedProviderData()
-    }
-  }, [])
-
-  return (
-    <>
-      {openedProvider.loading && <Loading />}
-      {!openedProvider.loading && <ViewDetails data={sourceProviderDetails} />}
-    </>
-  )
+  return isLoading ? <Loading /> : <ViewDetails data={sourceProviderDetails} />
 }
 
 export default SourceProviderDetails

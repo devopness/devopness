@@ -9,7 +9,7 @@ import * as actions from './constants'
 import { SdkModels } from '@devopness/sdk-js'
 import { GenericData, GenericDataList } from '../type'
 
-interface ProvidersData extends GenericDataList<SdkModels.SourceProvider> {
+export interface ProvidersData extends GenericDataList<SdkModels.SourceProvider> {
   links: Record<SdkModels.SocialAccountProvider, string> | null
 }
 

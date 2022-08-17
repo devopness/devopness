@@ -139,27 +139,25 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbProjects,
-          subcrumbs: project
-            ? [
+          subcrumbs: project ? [
+            {
+              label: project.name,
+              list: [
                 {
-                  label: project.name,
-                  list: [
-                    {
-                      label: 'All projects',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add project',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${projectId}/environments/`
-                  ),
+                  label: 'All projects',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
                 },
-                { label: 'Edit', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add project',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${projectId}/environments/`
+              ),
+            },
+            { label: 'Edit', list: [] },
+          ] : [],
           submenuButtons: [],
         },
       }),

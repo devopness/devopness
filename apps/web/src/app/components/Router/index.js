@@ -30,7 +30,6 @@ import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
 import OpenedConfigFileWrapper from 'src/router/wrappers/OpenedConfigFileWrapper'
-import OpenedCloudProviderWrapper from 'src/router/wrappers/OpenedCloudProviderWrapper'
 import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
 
 // INFO Route pages
@@ -114,9 +113,7 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
       previousSearch ||
       '/'
     if (redirectTo) {
-      return (
-        <Redirect noThrow to={redirectTo} location={{ search: '' }} replace />
-      )
+      return <Redirect noThrow to={redirectTo} location={{ search: '' }} />
     }
   }
 
@@ -196,8 +193,7 @@ const Router = () => {
           ))}
 
           <PrivateRouteWrapper as={PublicWrapper} path="profile">
-            <PublicWrapper path="source-providers">
-              <NotFound default subject="source provider" />
+            <PrivateRouteWrapper as={PublicWrapper} path="source-providers">
               <RouteWrapper
                 path="/"
                 Component={SourceProviders.Summary}
@@ -205,10 +201,21 @@ const Router = () => {
                   <LoadingTable cells={loadingTableCells.source_providers} />
                 }
               />
-              <SourceProviders.New path="/add" />
-              <SourceProviders.Details path=":sourceProviderId" />
-            </PublicWrapper>
-
+              <RouteWrapper
+                path=":sourceProviderId"
+                Component={SourceProviders.Details}
+                fallback={<ViewDetailsLoading />}
+              />
+              <RouteWrapper
+                path="add"
+                Component={SourceProviders.New}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+            </PrivateRouteWrapper>
             <PublicWrapper path="cloud-providers">
               <NotFound default subject="cloud provider" />
               <RouteWrapper
@@ -218,6 +225,7 @@ const Router = () => {
                   <LoadingTable cells={loadingTableCells.cloud_providers} />
                 }
               />
+
               <RouteWrapper
                 path="add"
                 Component={CloudProviders.New}
