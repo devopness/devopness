@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Column, Cell } from 'react-table'
+import { Column } from 'react-table'
 import moment from 'moment'
 import { SdkModels } from '@devopness/sdk-js'
 

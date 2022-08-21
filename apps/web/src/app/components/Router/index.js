@@ -54,6 +54,7 @@ import Pipeline from 'src/pages/Applications/Pipeline'
 import Services from 'src/pages/Services'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
 import Actions from 'src/pages/Actions'
+import Pipelines from 'src/pages/Pipelines'
 
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
@@ -306,6 +307,11 @@ const Router = () => {
                   <RouteWrapper
                     path=":resource/actions"
                     Component={Actions.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/pipelines"
+                    Component={Pipelines.Summary}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper

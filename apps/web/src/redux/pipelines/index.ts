@@ -24,6 +24,13 @@ export const usePipelines = () => {
         })
       )
     },
+    fetchPipelines: (resourceType: string, resourceId: number) => {
+      return dispatch(
+        actionCreators.fetchPipelines({
+          params: { resourceType, resourceId },
+        })
+      )
+    },
     addPipelineToApplication: (
       applicationId: number,
       applicationScriptCreate: SdkModels.ScriptCreate

@@ -21,9 +21,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import BranchAndHash from 'src/components/BranchAndHash'
 
 import {
-  ActionsContainer,
-  StatusContent,
-  IconContent,
+  ActionsContainer
 } from './styled'
 
 import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'

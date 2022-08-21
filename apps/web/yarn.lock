@@ -1272,10 +1272,10 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@devopness/sdk-js@^2.3.0":
-  version "2.3.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.3.0.tgz#cd2d3227b0a913976d133a796a999a9cf4cfe778"
-  integrity sha512-boIWJ6vxw0SNqgDwQqCCk+fYRwbdpRtxCZQBqOV/hAprn8sUECCAaH87WG71UjzY4QCximnLpnAdBg7749Ontg==
+"@devopness/sdk-js@^2.4.0":
+  version "2.4.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.4.0.tgz#dea4ee9371816e2b2c9786b6d8f4354be7fa8716"
+  integrity sha512-3iib1rk7lUVSybNJz/cNxUlQARBk3gT6bJV7xnd3BiBXCiytNfeDZd8ez6s1CEobfFNRRlTM/8/7AybHUImszg==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.21.4"

@@ -44,6 +44,35 @@ export default (
   action: CreateActionProps
 ): InitialStatePipelines => {
   switch (action.type) {
+    case actions.FETCH_PIPELINES:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_PIPELINES_DONE:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          data: action.payload.data,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_PIPELINES_ERROR:
+      return {
+        ...state,
+        pipelines: {
+          ...state.pipelines,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
     case actions.FETCH_APPLICATION_PIPELINES:
       return {
         ...state,

@@ -15,6 +15,7 @@ export interface Params {
   sshKeyId?: string
   configFileId?: string
   sourceProviderId?: string
+  resourceId?: string
 }
 export interface InitialStateRoutes {
   routes: {

@@ -2,21 +2,24 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 import { CreateActionProps } from 'src/helpers/redux'
 
-import { applications } from 'src/services/devopness'
+import { applications, pipelines } from 'src/services/devopness'
 
 import {
   // Actions
-  fetchApplicationPipelinesDone,
-  fetchApplicationPipelinesError,
   addPipelineToApplicationDone,
   addPipelineToApplicationError,
   deletePipelineDone,
   deletePipelineError,
+  fetchApplicationPipelinesDone,
+  fetchApplicationPipelinesError,
+  fetchPipelinesDone,
+  fetchPipelinesError,
 
   // Types
-  FETCH_APPLICATION_PIPELINES,
   ADD_PIPELINE_APPLICATION,
   DELETE_PIPELINE,
+  FETCH_APPLICATION_PIPELINES,
+  FETCH_PIPELINES,
 } from './constants'
 
 export const fetchApplicationPipelines = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
@@ -27,6 +30,20 @@ export const fetchApplicationPipelines = (action$: ActionsObservable<CreateActio
         action.payload.params.applicationId,
         fetchApplicationPipelinesDone,
         fetchApplicationPipelinesError,
+      )
+    }
+  }),
+)
+
+export const fetchPipelines = (action$: ActionsObservable<CreateActionProps>) => action$.pipe(
+  ofType(FETCH_PIPELINES),
+  mergeMap<CreateActionProps, any>(action => {
+    if (action.payload.params.resourceType && action.payload.params.resourceId) {
+      return pipelines.getPipelines(
+        action.payload.params.resourceType,
+        action.payload.params.resourceId,
+        fetchPipelinesDone,
+        fetchPipelinesError,
       )
     }
   }),

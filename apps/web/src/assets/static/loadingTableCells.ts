@@ -55,6 +55,16 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  pipelines: [
+    { name: 'STEPS', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'UPDATED AT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
   application_config_files: [
     { name: 'FILE', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
