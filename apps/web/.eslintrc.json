@@ -30,86 +30,58 @@
     "eslint-plugin-import-helpers"
   ],
   "rules": {
-    "indent": "off",
+    "array-element-newline": [
+      "error",
+      "consistent"
+    ],
     "react/prop-types": "off",
     "space-before-function-paren": "off",
     "no-unused-vars": "off",
     "@typescript-eslint/no-unused-vars": [
       "warn",
-      { "args": "after-used" }],
+      {
+        "args": "after-used",
+        "ignoreRestSiblings": true
+      }
+    ],
     "ts-styled-plugin": "off",
     "jsx-quotes": "off",
     "comma-dangle": "off",
     "@typescript-eslint/comma-dangle": "off",
-    "camelcase": "off",
+    "camelcase": 0,
     "no-use-before-define": "off",
     "@typescript-eslint/no-use-before-define": "off",
-    // "eol-last": ["warn", "always"],
-    // "no-console": ["warn", { "allow": ["warn", "error"] }],
     "react/react-in-jsx-scope": "off",
-    // "max-len": [
-    //   "warn",
-    //   {
-    //     "code": 50,
-    //     "ignoreComments": true,
-    //     "ignoreUrls": true,
-    //     "ignoreStrings": true,
-    //     "ignoreTemplateLiterals": true
-    //   }
-    // ],
     "no-console": [
       "warn",
-      { "allow": [
+      {
+        "allow": [
           "warn",
           "error"
-        ] }]
-    // "@typescript-eslint/no-unused-vars": ["warn", {
-    //   "vars": "all",
-    //   "args": "after-used",
-    //   "ignoreRestSiblings": false
-    // }],
-    // "eol-last": ["warn", "always"],
-    // "max-len": ["warn", {
-    //   "code": 80,
-    //   "ignoreComments": true,
-    //   "ignoreUrls": true,
-    //   "ignoreStrings": true,
-    //   "ignoreTemplateLiterals": true
-    // }],
-    // "camelcase": 0,
-    // "space-infix-ops": 0,
-    // "space-before-function-paren": [
-    //   "off"
-    // ],
-    // "react-hooks/rules-of-hooks": "warn",
-    // "react-hooks/exhaustive-deps": "warn",
-    // "react/prop-types": [
-    //   2,
-    //   {
-    //     "ignore": [
-    //       "children"
-    //     ]
-    //   }
-    // ],
-    // "import-helpers/order-imports": [
-    //   "warn",
-    //   {
-    //     "newlinesBetween": "always",
-    //     "groups": [
-    //       "/^react/",
-    //       "module",
-    //       [
-    //         "/^src/",
-    //         "parent",
-    //         "sibling",
-    //         "index"
-    //       ]
-    //     ],
-    //     "alphabetize": {
-    //       "order": "asc",
-    //       "ignoreCase": true
-    //     }
-    //   }
-    // ]
+        ]
+      }
+    ],
+    "react-hooks/rules-of-hooks": "warn",
+    "react-hooks/exhaustive-deps": "warn",
+    "import-helpers/order-imports": [
+      "warn",
+      {
+        "newlinesBetween": "always",
+        "groups": [
+          "/^react/",
+          "module",
+          [
+            "/^src/",
+            "parent",
+            "sibling",
+            "index"
+          ]
+        ],
+        "alphabetize": {
+          "order": "asc",
+          "ignoreCase": true
+        }
+      }
+    ]
   }
 }
