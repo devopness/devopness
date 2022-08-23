@@ -15,7 +15,11 @@ lint:
   script: |
     bash .gitlab-ci-deploy-with-devopness.sh ${GITLAB_USER_LOGIN} ${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME} ${DEVOPNESS_DEPLOYMENT_HOOKS}
     yarn
-    yarn lint
+    git fetch origin ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}
+    FILES=$(git diff --name-only ${CI_COMMIT_SHA} origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} | grep -E '\.(js|jsx|ts|tsx)$')
+    yarn check:eslint $FILES
+    yarn check:prettier $FILES
+    yarn tsc-files $FILES
   tags:
     - ci
   only:

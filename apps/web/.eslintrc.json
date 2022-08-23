@@ -6,7 +6,8 @@
   },
   "extends": [
     "standard",
-    "standard-react"
+    "standard-react",
+    "prettier"
   ],
   "globals": {
     "Atomics": "readonly",
@@ -29,10 +30,13 @@
     "eslint-plugin-import-helpers"
   ],
   "rules": {
+    "indent": "off",
     "react/prop-types": "off",
     "space-before-function-paren": "off",
     "no-unused-vars": "off",
-    "@typescript-eslint/no-unused-vars": ["warn", { "args": "after-used" }],
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      { "args": "after-used" }],
     "ts-styled-plugin": "off",
     "jsx-quotes": "off",
     "comma-dangle": "off",
@@ -43,21 +47,29 @@
     // "eol-last": ["warn", "always"],
     // "no-console": ["warn", { "allow": ["warn", "error"] }],
     "react/react-in-jsx-scope": "off",
-    "max-len": ["warn", { 
-      "code": 160,
-      "ignoreComments": true,
-      "ignoreUrls": true,
-      "ignoreStrings": true,
-      "ignoreTemplateLiterals": true
-    }],
-    "no-console": ["warn", { "allow": ["warn", "error"] }]
+    // "max-len": [
+    //   "warn",
+    //   {
+    //     "code": 50,
+    //     "ignoreComments": true,
+    //     "ignoreUrls": true,
+    //     "ignoreStrings": true,
+    //     "ignoreTemplateLiterals": true
+    //   }
+    // ],
+    "no-console": [
+      "warn",
+      { "allow": [
+          "warn",
+          "error"
+        ] }]
     // "@typescript-eslint/no-unused-vars": ["warn", {
     //   "vars": "all",
     //   "args": "after-used",
     //   "ignoreRestSiblings": false
     // }],
     // "eol-last": ["warn", "always"],
-    // "max-len": ["warn", { 
+    // "max-len": ["warn", {
     //   "code": 80,
     //   "ignoreComments": true,
     //   "ignoreUrls": true,
