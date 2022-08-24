@@ -28,6 +28,21 @@ const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
 
 export default devopnessApi
 
+export const handleApiMutate = async (
+  fetcher: any,
+  callbackSuccess: any,
+  callbackError: any
+) => {
+  try {
+    const response = await fetcher()
+    return callbackSuccess(response)
+  } catch (err) {
+    if (err instanceof Error) {
+      callbackError(err)
+    }
+  }
+}
+
 const setApiAccessToken = (newToken: string) => {
   devopnessApi.accessToken = newToken
 }

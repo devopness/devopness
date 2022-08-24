@@ -44,13 +44,11 @@
       "yarn run fix:prettier",
       "yarn run fix:eslint",
       "yarn run test:staged"
-    ],
-    "*.{ts,tsx}": [
-      "yarn tsc-files"
     ]
   },
   "dependencies": {
-    "@devopness/sdk-js": "^2.3.0",
+    "@babel/register": "^7.18.9",
+    "@devopness/sdk-js": "^2.5.0",
     "@devopness/ui-components": "^0.1.4",
     "@fortawesome/fontawesome-svg-core": "^6.1.2",
     "@fortawesome/free-brands-svg-icons": "^6.1.2",

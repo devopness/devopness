@@ -17,10 +17,9 @@ lint:
     yarn
     git fetch origin ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}
     git fetch origin ${CI_COMMIT_REF_NAME}
-    FILES=$(git diff --name-only remotes/origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} remotes/origin/${CI_COMMIT_REF_NAME} "*.ts" "*.js" "*.tsx" "*.jsx")
+    FILES=$(git diff --diff-filter=AMC --name-only remotes/origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} remotes/origin/${CI_COMMIT_REF_NAME} "*.ts" "*.js" "*.tsx" "*.jsx")
     yarn check:eslint $FILES
     yarn check:prettier $FILES
-    yarn tsc-files $FILES
   tags:
     - ci
   only:
