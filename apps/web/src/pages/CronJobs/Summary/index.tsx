@@ -1,26 +1,22 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { Cell, Column, RowOriginalProps } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Table from 'src/components/Table'
-import Tooltip from 'src/components/Tooltip'
-import Button, { ButtonType } from 'src/components/Button'
-
-import TableWrapper from 'src/common/TableWrapper'
-
+import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-
+import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
+import Link from 'src/components/Link'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import useCronJobs from 'src/services/hooks/cronJobs'
 import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
-import { ActionsContainer } from './styled'
-
-import Link from 'src/components/Link'
+import useCronJobs from 'src/services/hooks/cronJobs'
 
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
 
@@ -38,13 +34,15 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { cronJobs, isLoading } = useBreadcrumbState(useCronJobs(environmentId, currentPage))
+  const { cronJobs, isLoading } = useBreadcrumbState(
+    useCronJobs(environmentId, currentPage)
+  )
 
   const columns: Column<CronJobData>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: Cell<CronJobData>) => (
+      Cell: (data) => (
         <CellWrapper
           iconBackgroundColor={getColor('cronJob')}
           icon="alarmOn"
@@ -59,7 +57,7 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: Cell<CronJobData>) => (
+      Cell: (data) => (
         <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
           {data.value}
         </Tooltip>
@@ -68,7 +66,7 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
     {
       accessor: 'pattern_human_readable',
       Header: 'Frequency',
-      Cell: (data: Cell<CronJobData>) => (
+      Cell: (data) => (
         <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
           {data.value}
         </Tooltip>
@@ -77,7 +75,7 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
     {
       accessor: 'run_as_user',
       Header: 'Run as',
-      Cell: (data: Cell<CronJobData>) => (
+      Cell: (data) => (
         <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
           {data.value}
         </Tooltip>
@@ -86,7 +84,7 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
     {
       accessor: 'application',
       Header: 'Required By',
-      Cell: (data: Cell<CronJobData>) => {
+      Cell: (data) => {
         const { application }: RowOriginalProps<CronJobData> = data.row.original
 
         if (application) {
@@ -107,13 +105,14 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
             />
           )
         }
-        return '—'
+
+        return <Fragment>-</Fragment>
       },
     },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<CronJobData>) => (
+      Cell: (data) => (
         <ActionsContainer key={data.row.id}>
           <Button
             type="button"

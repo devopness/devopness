@@ -1,26 +1,21 @@
 import React, { useEffect, useState, useMemo, Fragment } from 'react'
 import { Cell, Column } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
 
+import { ActionsContainer } from './styled'
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
-import Table from 'src/components/Table'
+import { useProfile } from 'src/app/redux/profile'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import { useNotifications } from 'src/hooks/notification'
-
-import { getColor } from 'src/helpers/theme'
+import Table from 'src/components/Table'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-
-import { useTeams } from 'src/redux/teams'
+import { getColor } from 'src/helpers/theme'
+import { useNotifications } from 'src/hooks/notification'
 import { useEnvironments } from 'src/redux/environments'
-import { useProfile } from 'src/app/redux/profile'
-
-import { ActionsContainer } from './styled'
+import { useTeams } from 'src/redux/teams'
 
 const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
 
@@ -113,7 +108,7 @@ const InvitationsSummary = () => {
     {
       accessor: 'user',
       Header: 'USER',
-      Cell: (data: Cell<MembersData>) => {
+      Cell: (data) => {
         const user_name: any = data.row.original.user?.name
         return user_name || '—'
       },
@@ -121,7 +116,7 @@ const InvitationsSummary = () => {
     {
       accessor: 'role',
       Header: 'Mail',
-      Cell: (data: Cell<MembersData>) => {
+      Cell: (data) => {
         return (
           <CopyToClipboard index={`key${data.row.index}`}>
             {data.row.original.user?.email}
@@ -132,7 +127,7 @@ const InvitationsSummary = () => {
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<MembersData>) => (
+      Cell: (data) => (
         <ActionsContainer key={data.row.id}>
           <Button
             type="button"

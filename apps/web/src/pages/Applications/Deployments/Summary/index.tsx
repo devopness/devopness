@@ -1,29 +1,23 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { Column, Cell } from 'react-table'
-import moment from 'moment'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import { Column, Cell, CellProps } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
 
-import Button from 'src/components/Button'
-import Table from 'src/components/Table'
-import Tooltip from 'src/components/Tooltip'
-import TimerCounter from 'src/components/TimerCounter'
-import Status from 'src/components/Status'
-
-import TableWrapper from 'src/common/TableWrapper'
-
+import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import usePagination from 'src/hooks/usePagination'
-import useLocation from 'src/hooks/useLocation'
-import { getColor } from 'src/helpers/theme'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
+import TableWrapper from 'src/common/TableWrapper'
 import BranchAndHash from 'src/components/BranchAndHash'
-
-import {
-  ActionsContainer
-} from './styled'
-
+import Button from 'src/components/Button'
+import Status from 'src/components/Status'
+import Table from 'src/components/Table'
+import TimerCounter from 'src/components/TimerCounter'
+import Tooltip from 'src/components/Tooltip'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
 import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -42,7 +36,12 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { applicationDeployments, isLoading } = useBreadcrumbState(
-    useResourcesByActionType('application', parseInt(applicationId), SdkModels.ActionType.Deploy, currentPage)
+    useResourcesByActionType(
+      'application',
+      parseInt(applicationId),
+      SdkModels.ActionType.Deploy,
+      currentPage
+    )
   )
 
   useEffect(() => {
@@ -96,7 +95,7 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
     setTableData(tableListData)
   }
 
-  const counterComponent = (data: Cell<DeploymentData>) => {
+  const counterComponent = (data: CellProps<DeploymentData>) => {
     const deploy = data.row.original
 
     const { Failed, Pending, Completed } = SdkModels.ActionStatus
@@ -119,17 +118,22 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
       {
         accessor: 'status',
         Header: 'Status',
-        Cell: (data: Cell<DeploymentData>) => {
+        Cell: (data) => {
           const deploy: SdkModels.Action = data.row.original
-          return deploy.status ? <Status status={deploy.status} /> : '—'
+          return deploy.status ? (
+            <Status status={deploy.status} />
+          ) : (
+            <Fragment>—</Fragment>
+          )
         },
       },
       {
         accessor: 'created_at',
         Header: 'Start Time',
-        Cell: (data: Cell<DeploymentData>) => {
-          const createAtTooltip =
-            `${handleFormatData(data.value)} (by ${data.row.original.triggered_from?.name})`
+        Cell: (data) => {
+          const createAtTooltip = `${
+            data.value && handleFormatData(data.value)
+          } (by ${data.row.original.triggered_from?.name})`
           return (
             <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
               {createAtTooltip}
@@ -140,12 +144,12 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
       {
         accessor: 'duration',
         Header: 'Duration',
-        Cell: (data: Cell<DeploymentData>) => counterComponent(data),
+        Cell: (data) => counterComponent(data),
       },
       {
         accessor: 'commit',
         Header: 'Branch',
-        Cell: (data: Cell<DeploymentData>) => {
+        Cell: (data) => {
           const commit = data.row.original.action_data?.commit
 
           if (commit?.message && commit.branch && commit.hash) {
@@ -153,30 +157,34 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
               <BranchAndHash
                 toolTipKey={data.row.id}
                 maxDisplayCharacters={8}
-                commit={commit} />
+                commit={commit}
+              />
             )
           }
-          return '—'
+
+          return <Fragment>—</Fragment>
         },
       },
       {
         accessor: 'actions',
         Header: '',
-        Cell: (data: Cell<DeploymentData>) => {
-          return <ActionsContainer key={data.row.id}>
-            <Button
-              type="button"
-              typeSize="medium"
-              onClick={() => {
-                if (data.row.original.id) {
-                  navigate(`/actions/${data.row.original.id}/`)
-                }
-              }}
-            >
-              LOGS
-            </Button>
-          </ActionsContainer>
-        }
+        Cell: (data) => {
+          return (
+            <ActionsContainer key={data.row.id}>
+              <Button
+                type="button"
+                typeSize="medium"
+                onClick={() => {
+                  if (data.row.original.id) {
+                    navigate(`/actions/${data.row.original.id}/`)
+                  }
+                }}
+              >
+                LOGS
+              </Button>
+            </ActionsContainer>
+          )
+        },
       },
     ],
     [applicationDeployments?.data]

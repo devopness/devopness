@@ -1,26 +1,21 @@
 import React, { useEffect, useState } from 'react'
 import { Column, Cell } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
 
+import { ActionsContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
-import Button, { ButtonType } from 'src/components/Button'
-
-import TableWrapper from 'src/common/TableWrapper'
-
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-
-import useSSHKeys from 'src/services/hooks/sshKeys'
-
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import { ActionsContainer } from './styled'
+import useSSHKeys from 'src/services/hooks/sshKeys'
 
 const EMPTY_SSH_KEYS = getImageAssetURLFor('servers_module.svg')
 
@@ -40,13 +35,15 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { sshKeys, isLoading } = useBreadcrumbState(useSSHKeys(parseInt(environmentId), currentPage))
+  const { sshKeys, isLoading } = useBreadcrumbState(
+    useSSHKeys(parseInt(environmentId), currentPage)
+  )
 
   const columns: Column<SshKeyData>[] = [
     {
       accessor: 'name',
       Header: 'Name key',
-      Cell: (data: Cell<SshKeyData>) => (
+      Cell: (data) => (
         <CellWrapper
           icon="key"
           iconBackgroundColor={getColor('sshKey')}
@@ -61,7 +58,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
     {
       accessor: 'fingerprint',
       Header: 'Fingerprint',
-      Cell: (data: Cell<SshKeyData>) => (
+      Cell: (data) => (
         <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
           {data.value}
         </Tooltip>
@@ -70,7 +67,7 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<SshKeyData>) => (
+      Cell: (data) => (
         <ActionsContainer key={data.row.id}>
           <Button
             type="button"

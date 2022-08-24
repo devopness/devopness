@@ -1,26 +1,21 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { Column, Cell } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
 
+import { ActionsContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
-import Button, { ButtonType } from 'src/components/Button'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import useLocation from 'src/hooks/useLocation'
-import usePagination from 'src/hooks/usePagination'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
 import useServices from 'src/services/hooks/services'
-
-import { ActionsContainer } from './styled'
 
 const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
@@ -37,13 +32,15 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
   const [tableData, setTableData] = useState<ServiceData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { services, isLoading } = useBreadcrumbState(useServices(environmentId, currentPage))
+  const { services, isLoading } = useBreadcrumbState(
+    useServices(environmentId, currentPage)
+  )
 
   const columns: Column<ServiceData>[] = [
     {
       accessor: 'type_human_readable',
       Header: 'Service',
-      Cell: (data: Cell<ServiceData>) => (
+      Cell: (data) => (
         <CellWrapper
           icon="fillGearFill"
           value={
@@ -61,12 +58,12 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
     {
       accessor: 'version',
       Header: 'Version',
-      Cell: (data: Cell<ServiceData>) => data.row.original.version || '—',
+      Cell: (data) => <Fragment>{data.row.original.version || '—'}</Fragment>,
     },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<ServiceData>) => (
+      Cell: (data) => (
         <ActionsContainer key={data.row.id}>
           <Button
             type="button"

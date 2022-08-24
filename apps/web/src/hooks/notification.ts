@@ -1,12 +1,13 @@
 /* eslint-disable no-undef */
 import { useEffect } from 'react'
-import { useSnackbar } from 'notistack'
+
 import { isArray, remove } from 'lodash'
+import { useSnackbar } from 'notistack'
 
 const notifiedList: any = []
 
 interface ErrorNotification {
-  message: ErrorNotification;
+  message: string
 }
 
 export const useNotifications = () => {
@@ -15,7 +16,7 @@ export const useNotifications = () => {
     anchorOrigin: {
       vertical: 'bottom',
       horizontal: 'left',
-    }
+    },
   }
 
   const notifyWarning = (message: string | React.ReactNode) => {
@@ -38,13 +39,13 @@ export const useNotifications = () => {
     })
 
   const notifyResponseErrors = (errorResponse: any) => {
-    const errorList = [
-      { ...errorResponse.errors },
-    ]
+    const errorList = [{ ...errorResponse.errors }]
 
-    errorList.map(values =>
+    errorList.map((values) =>
       Object.values(values)
-        .flatMap(errorMessages => isArray(errorMessages) ? errorMessages : [])
+        .flatMap((errorMessages) =>
+          isArray(errorMessages) ? errorMessages : []
+        )
         .map(notifyWarning)
     )
   }
@@ -60,17 +61,21 @@ export const useNotifications = () => {
     notifyError,
     notifySuccess,
     notifyResponseErrors,
-    notifyError403
+    notifyError403,
   }
 }
 
-export const useNotificationWithEffect = (callback: (...props: any) => void, notification: string | React.ReactNode, notificationType: string | null) => {
+export const useNotificationWithEffect = (
+  callback: (...props: any) => void,
+  notification: string | React.ReactNode,
+  notificationType: string | null
+) => {
   const {
     notifyResponseErrors,
     notifySuccess,
     notifyWarning,
     notifyError,
-    notifyError403
+    notifyError403,
   } = useNotifications()
 
   const timeout = 500 // tempo em ms
@@ -80,10 +85,12 @@ export const useNotificationWithEffect = (callback: (...props: any) => void, not
     success: notifySuccess,
     Warning: notifyWarning,
     Error: notifyError,
-    Forbidden: notifyError403
+    Forbidden: notifyError403,
   }
 
-  const method = notificationType ? notificationHandlers[notificationType] : notificationHandlers.responseError
+  const method = notificationType
+    ? notificationHandlers[notificationType]
+    : notificationHandlers.responseError
 
   useEffect(() => {
     if (notification) {
@@ -92,7 +99,7 @@ export const useNotificationWithEffect = (callback: (...props: any) => void, not
         callback()
         notifiedList.push(notification)
         setTimeout(() => {
-          remove(notifiedList, (value) => (value === notification))
+          remove(notifiedList, (value) => value === notification)
         }, timeout)
       }
     }

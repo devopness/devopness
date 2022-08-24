@@ -1,24 +1,21 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 import { Column, Cell } from 'react-table'
 
-import { usePipelines } from 'src/redux/pipelines'
-import { useStaticData } from 'src/app/redux/static-data'
-
-import Table from 'src/components/Table'
-import Tooltip from 'src/components/Tooltip'
-import DeleteDialog from 'src/app/components/core/DeleteDialog'
-import Button, { ButtonType } from 'src/components/Button'
-import CopyToClipboard from 'src/components/CopyToClipboard'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import { getColor } from 'src/helpers/theme'
+import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
 
 import { ActionsContainer } from './styled'
+import DeleteDialog from 'src/app/components/core/DeleteDialog'
+import { useStaticData } from 'src/app/redux/static-data'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
+import CopyToClipboard from 'src/components/CopyToClipboard'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import { usePipelines } from 'src/redux/pipelines'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -44,10 +41,8 @@ interface PipelineDeleteData {
 const PipelinesSummary = () => {
   const [tableData, setTableData] = useState<PipelineData[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
-  const [
-    deleteItemData,
-    setDeleteItemData,
-  ] = useState<PipelineDeleteData | null>(null)
+  const [deleteItemData, setDeleteItemData] =
+    useState<PipelineDeleteData | null>(null)
   const [staticSteps, setStaticSteps] = useState<PipelineData[]>([])
 
   const { pipelines, deletePipeline } = usePipelines()
@@ -131,12 +126,12 @@ const PipelinesSummary = () => {
     {
       accessor: 'name',
       Header: 'Steps',
-      Cell: (data: Cell<PipelineData>) => data.row.original.name || '—',
+      Cell: (data) => <Fragment>{data.row.original.name || '—'}</Fragment>,
     },
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: Cell<PipelineData>) => {
+      Cell: (data) => {
         if (data.row.original.default) {
           return handleAddTooltipCell(data.value)
         } else if (data.row.original.command) {
@@ -146,16 +141,16 @@ const PipelinesSummary = () => {
             </CopyToClipboard>
           )
         }
-        return '—'
+        return <Fragment>-</Fragment>
       },
     },
     {
       accessor: 'updated_at',
       Header: 'Updated At',
-      Cell: (data: Cell<PipelineData>) => {
+      Cell: (data) => {
         const { updated_at } = data.row.original
         if (!updated_at) {
-          return '—'
+          return <Fragment>-</Fragment>
         }
         const formatedValue = moment(updated_at).format('DD MMM YYYY, HH:mm a')
         return handleAddTooltipCell(formatedValue)
@@ -164,7 +159,7 @@ const PipelinesSummary = () => {
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<PipelineData>) => {
+      Cell: (data) => {
         if (data.row.original.default) {
           return <ActionsContainer key={data.row.id} />
         }

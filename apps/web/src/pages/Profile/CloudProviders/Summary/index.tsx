@@ -1,23 +1,21 @@
-import React, { useEffect, useState, useMemo } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
+import React, { useEffect, useState, useMemo, Fragment } from 'react'
 import { Cell, Column } from 'react-table'
 
-import Table from 'src/components/Table'
-import { getColor } from 'src/helpers/theme'
-import useCredentials from 'src/services/hooks/credentials'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { ActionsContainer } from './styled'
+import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import { ActionsContainer } from './styled'
+import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useCredentials from 'src/services/hooks/credentials'
 
 interface CloudProviderData extends SdkModels.Credential {
   actions?: any
@@ -33,46 +31,53 @@ const CloudProvidersSummary = () => {
   const [tableData, setTableData] = useState<CloudProviderData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { credentials, isLoading } = useBreadcrumbState(useCredentials(currentPage || 1))
-
-  const columns: Column<CloudProviderData>[] = useMemo(
-    () => [
-      {
-        accessor: 'name',
-        Header: 'Name',
-        Cell: (data: Cell<CloudProviderData>) => (
-          <CellWrapper
-            iconBackgroundColor={getColor('gray40')}
-            icon="cloudServer"
-            value={setTooltipOfText(data.row.original.name)}
-          />
-        ),
-      },
-      {
-        accessor: 'provider',
-        Header: 'Provider',
-        Cell: (data: Cell<CloudProviderData>) => (
-          <CellWrapper icon={data.row.original.provider?.code} value={data.value.name} />
-        ),
-      },
-      {
-        accessor: 'actions',
-        Header: '',
-        Cell: (data: Cell<CloudProviderData>) => (
-          <ActionsContainer>
-            <Button
-              typeSize="medium"
-              buttonType={ButtonType.OutlinedSecondary}
-              onClick={() => navigate(`/profile/cloud-providers/${data.row.original.id}`)}
-            >
-              Details
-            </Button>
-          </ActionsContainer>
-        ),
-      },
-    ],
-    [navigate]
+  const { credentials, isLoading } = useBreadcrumbState(
+    useCredentials(currentPage || 1)
   )
+
+  const columns: Column<CloudProviderData>[] = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: (data) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('gray40')}
+          icon="cloudServer"
+          value={setTooltipOfText(data.row.original.name)}
+        />
+      ),
+    },
+    {
+      accessor: 'provider',
+      Header: 'Provider',
+      Cell: (data) =>
+        data.value ? (
+          <CellWrapper
+            icon={data.row.original.provider?.code}
+            value={data.value.name}
+          />
+        ) : (
+          <Fragment>-</Fragment>
+        ),
+    },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data) => (
+        <ActionsContainer>
+          <Button
+            typeSize="medium"
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() =>
+              navigate(`/profile/cloud-providers/${data.row.original.id}`)
+            }
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      ),
+    },
+  ]
 
   useEffect(() => {
     if (credentials?.data !== null) {

@@ -1,30 +1,24 @@
 import React, { useEffect, useState } from 'react'
-import { Cell, Column } from 'react-table'
+import { Column } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
-import useApplications from 'src/services/hooks/applications'
-
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Table from 'src/components/Table'
-import Tooltip from 'src/components/Tooltip'
-import Button, { ButtonType } from 'src/components/Button'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import useLocation from 'src/hooks/useLocation'
-import { getColor } from 'src/helpers/theme'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
 import { ActionsContainer } from './styled'
-
-import Link from 'src/components/Link'
-
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
 import BranchAndHash from 'src/components/BranchAndHash'
-
+import Button, { ButtonType } from 'src/components/Button'
+import Link from 'src/components/Link'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
+import useApplications from 'src/services/hooks/applications'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -57,7 +51,9 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { applications, isLoading } = useBreadcrumbState(useApplications(environmentId, currentPage))
+  const { applications, isLoading } = useBreadcrumbState(
+    useApplications(environmentId, currentPage)
+  )
 
   const basePath = `/projects/${projectId}/environments/${environmentId}`
 
@@ -86,7 +82,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
     if (applications?.pageCount) {
       setPageCount(applications?.pageCount)
     }
-  }, [applications?.pageCount])
+  }, [setPageCount, applications?.pageCount])
 
   useEffect(() => {
     if (Array.isArray(applications?.data)) {
@@ -98,7 +94,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: Cell<ApplicationTableData>) => {
+      Cell: (data) => {
         const applicationData = data.row.original
 
         return (
@@ -112,7 +108,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
               >
                 {applicationData.type === SdkModels.ApplicationType.Web ? (
                   <Link
-                    target='_blank'
+                    target="_blank"
                     href={formatUrl(
                       applicationData.name,
                       applicationData.hasSslCertificates
@@ -132,7 +128,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
     {
       accessor: 'stack',
       Header: 'Stack',
-      Cell: (data: Cell<ApplicationTableData>) => {
+      Cell: (data) => {
         const applicationData: ApplicationTableData = data.row.original
         const icon = applicationData.programming_language.toLowerCase()
         const value = `${applicationData.programming_language}/${applicationData.framework}`
@@ -152,7 +148,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
     {
       accessor: 'repository',
       Header: 'Repository',
-      Cell: (data: Cell<ApplicationTableData>) => {
+      Cell: (data) => {
         const applicationData = data.row.original
         let icon: string | undefined
 
@@ -161,7 +157,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
         }
 
         if (!(applicationData.repository && icon)) {
-          return '—'
+          return <CellWrapper value={'-'} />
         }
 
         return (
@@ -182,12 +178,12 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
     {
       accessor: 'last_deployments',
       Header: 'Current Version',
-      Cell: (data: Cell<ApplicationTableData>) => {
+      Cell: (data) => {
         const applicationData = data.row.original
         const lastDeployments = applicationData.last_deployments
 
         if (!lastDeployments || !(lastDeployments && lastDeployments.live)) {
-          return '—'
+          return <CellWrapper value={'-'} />
         }
 
         const liveDeployment = lastDeployments.live
@@ -198,7 +194,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
           !(commit && completedAt) ||
           !(commit.url && commit.branch && commit.hash)
         ) {
-          return '—'
+          return <CellWrapper value={'-'} />
         }
 
         const deployedAt = `Deployed at: ${formatDate(completedAt)}`
@@ -208,14 +204,15 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
             toolTipKey={data.row.id}
             toolTipTitle={deployedAt}
             maxDisplayCharacters={8}
-            commit={commit} />
+            commit={commit}
+          />
         )
       },
     },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<ApplicationTableData>) => (
+      Cell: (data) => (
         <ActionsContainer key={data.row.id}>
           <Button
             type="button"

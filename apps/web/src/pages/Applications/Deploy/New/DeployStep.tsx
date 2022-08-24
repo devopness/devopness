@@ -1,23 +1,9 @@
 import React, { useEffect, useState, useCallback, memo, Fragment } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 import { useFormContext } from 'react-hook-form'
 import { Column, Cell, RowOriginalProps } from 'react-table'
 
-import iconLoader from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
-
-import { Text } from 'src/components/Forms'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Table from 'src/components/Table'
-import MaterialCheckbox from 'src/components/MaterialCheckbox'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { useApplications } from 'src/app/redux/applications'
+import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
 
 import {
   ContentInformation,
@@ -33,8 +19,17 @@ import {
   CommitedAtDescription,
   Grid,
 } from './styled'
-
+import { useApplications } from 'src/app/redux/applications'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import { Text } from 'src/components/Forms'
 import Link from 'src/components/Link'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
@@ -69,21 +64,19 @@ const formatCommitDate = (committedAt: string) => {
 }
 
 const DeployStep = () => {
-  const [
-    confirmInformation,
-    setConfirmInformations,
-  ] = useState<ConfirmInformations>({
-    applicationWeb: false,
-    applicationDomainName: '',
-    applicationName: '-',
-    environmentName: '-',
-    branch: '-',
-    commit: '-',
-    commitHash: '-',
-    commitUrl: '-',
-    commitedAt: '-',
-    responsibleByCommit: '-',
-  })
+  const [confirmInformation, setConfirmInformations] =
+    useState<ConfirmInformations>({
+      applicationWeb: false,
+      applicationDomainName: '',
+      applicationName: '-',
+      environmentName: '-',
+      branch: '-',
+      commit: '-',
+      commitHash: '-',
+      commitUrl: '-',
+      commitedAt: '-',
+      responsibleByCommit: '-',
+    })
   const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
   const [allChecked, setAllChecked] = useState<boolean>(false)
   const [loadingTable, setLoadingTable] = useState<boolean>(false)
@@ -167,7 +160,7 @@ const DeployStep = () => {
     {
       accessor: 'name',
       Header: 'Servers',
-      Cell: (data: Cell<ServerTableDataProps>) => (
+      Cell: (data) => (
         <CellWrapper
           iconBackgroundColor={getColor('server')}
           icon={data.row.original.name.icon}
@@ -189,7 +182,7 @@ const DeployStep = () => {
           />
         </Grid>
       ),
-      Cell: (data: Cell<ServerTableDataProps>) => {
+      Cell: (data) => {
         const server: RowOriginalProps<ServerTableDataProps> = data.row.original
 
         return (
@@ -226,7 +219,8 @@ const DeployStep = () => {
         if (liveApplication?.action_data?.commit?.hash) {
           if (watchBranchField?.hasOwnProperty('value')) {
             setCommitHash({
-              liveApplicationCommitHash: liveApplication.action_data.commit.hash,
+              liveApplicationCommitHash:
+                liveApplication.action_data.commit.hash,
               requestedCommitHash: watchBranchField.value.commit.hash,
             })
           }
@@ -254,7 +248,7 @@ const DeployStep = () => {
               Application{' '}
               {confirmInformation.applicationWeb ? (
                 <Link
-                  target='_blank'
+                  target="_blank"
                   href={`http://${confirmInformation.applicationDomainName}`}
                   rel="noreferrer noopener"
                 >
@@ -301,7 +295,7 @@ const DeployStep = () => {
             <CommitDescription>
               Commit:{' '}
               <Link
-                target='_blank'
+                target="_blank"
                 href={`${confirmInformation.commitUrl}`}
                 rel="noreferrer noopener"
               >

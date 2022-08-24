@@ -1,30 +1,26 @@
 import React, { useEffect, useState, Fragment, useMemo } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Cell, Column } from 'react-table'
-import moment from 'moment'
-import usePagination from 'src/hooks/usePagination'
 
+import { SdkModels } from '@devopness/sdk-js'
+import moment from 'moment'
+
+import { ActionsContainer } from './styled'
 import DeleteDialog from 'src/app/components/core/DeleteDialog'
-import Table from 'src/components/Table'
-import Tooltip from 'src/components/Tooltip'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import { getColor } from 'src/helpers/theme'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
+import { useNotificationWithEffect } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
 import useConfigFilesSWRHook, {
   UseConfigFilesReturn,
 } from 'src/services/hooks/configFiles'
-import useLocation from 'src/hooks/useLocation'
-
-import { ActionsContainer } from './styled'
-import { useNotificationWithEffect } from 'src/hooks/notification'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 const DELETE_CONFIG_FILE_SUCCESS =
@@ -53,8 +49,9 @@ const ConfigurationFiles = ({
 }: ConfigFilesProps) => {
   const [tableData, setTableData] = useState<ConfigFilesData[]>([])
   const [deleteDialogIsOpen, setDeleteDialogIsOpen] = useState<boolean>(false)
-  const [deleteItemData, setDeleteItemData] =
-    useState<DeleteConfigFile | null>(null)
+  const [deleteItemData, setDeleteItemData] = useState<DeleteConfigFile | null>(
+    null
+  )
   const [notification, setNotification] = useState<string | null>(null)
   useNotificationWithEffect(
     () => setNotification(null),
@@ -124,7 +121,7 @@ const ConfigurationFiles = ({
       {
         accessor: 'key',
         Header: 'File',
-        Cell: (data: Cell<ConfigFilesData>) => {
+        Cell: (data) => {
           return (
             <CopyToClipboard index={`file${data.row.index}`}>
               {data.row.original.key}
@@ -135,7 +132,7 @@ const ConfigurationFiles = ({
       {
         accessor: 'created_at',
         Header: 'Created at',
-        Cell: (data: Cell<ConfigFilesData>) => {
+        Cell: (data) => {
           const { created_at } = data.row.original
           if (created_at) {
             const formatedDate = moment(created_at).format(
@@ -147,13 +144,13 @@ const ConfigurationFiles = ({
               </Tooltip>
             )
           }
-          return '—'
+          return <Fragment>—</Fragment>
         },
       },
       {
         accessor: 'actions',
         Header: '',
-        Cell: (data: Cell<ConfigFilesData>) => {
+        Cell: (data) => {
           let titleEditButton = data.row.original.hidden
             ? 'This file is hidden, to modify this file values you need to delete and recreate it'
             : undefined

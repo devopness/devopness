@@ -1,19 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { Cell, Column } from 'react-table'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
+import { Cell, Column } from 'react-table'
 
-import { getColor } from 'src/helpers/theme'
-import iconLoader from 'src/helpers/iconLoader'
-
-import { useEnvironments } from 'src/redux/environments'
-
-import { Text } from 'src/components/Forms'
-
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Table from 'src/components/Table'
-import MaterialCheckbox from 'src/components/MaterialCheckbox'
-import TableWrapper from 'src/common/TableWrapper'
-
+import { ProvidersAcronym, SpecificationsStepProps } from './New.types'
 import {
   ContainerInformation,
   HeaderInformation,
@@ -25,8 +14,14 @@ import {
   DetailContentValue,
   Grid,
 } from './styled'
-
-import { ProvidersAcronym, SpecificationsStepProps } from './New.types'
+import TableWrapper from 'src/common/TableWrapper'
+import { Text } from 'src/components/Forms'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import { useEnvironments } from 'src/redux/environments'
 
 interface ProviderListActionProps {
   id: number
@@ -167,7 +162,7 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
     {
       accessor: 'provider',
       Header: 'Actions',
-      Cell: (data: Cell<ProviderListActionProps>) => (
+      Cell: (data) => (
         <CellWrapper
           icon={data.row.original.icon}
           iconBackgroundColor={data.row.original.iconColor}
@@ -178,7 +173,7 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
     {
       accessor: 'type',
       Header: 'Type',
-      Cell: (data: Cell<ProviderListActionProps>) => data.row.original.type,
+      Cell: (data) => <Fragment>{data.row.original.type}</Fragment>,
     },
     {
       accessor: 'actions',
@@ -186,7 +181,7 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
         <Grid key="gridHeader" header>
           <MaterialCheckbox
             id="header"
-            onClick={() => { }}
+            onClick={() => {}}
             isChecked
             disabled
             error={false}
@@ -194,12 +189,12 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
           />
         </Grid>
       ),
-      Cell: (data: Cell<ProviderListActionProps>) => {
+      Cell: (data) => {
         return (
           <Grid key={data.row.index}>
             <MaterialCheckbox
               id={`server${data.row.original.id}`}
-              onClick={() => { }}
+              onClick={() => {}}
               isChecked
               disabled
               error={false}
@@ -261,41 +256,42 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
           {(provider === ProvidersAcronym.DIGITAL_OCEAN ||
             provider === ProvidersAcronym.AWS ||
             provider === ProvidersAcronym.GCP) && (
-              <>
-                <DetailContentInformation>
-                  <ContentIcon
-                    backgroundColor={getColor('transparent')}
-                    color={getColor('gray')}
-                  >
-                    {iconLoader('mapPinLine', 13)}
-                  </ContentIcon>
-                  <DetailContentValue>
-                    Region: {providers.region}
-                  </DetailContentValue>
-                </DetailContentInformation>
-                <DetailContentInformation>
-                  <ContentIcon
-                    backgroundColor={getColor('transparent')}
-                    color={getColor('gray')}
-                  >
-                    {iconLoader('server', 13)}
-                  </ContentIcon>
-                  <DetailContentValue>
-                    Instance: {providers.instance}
-                  </DetailContentValue>
-                </DetailContentInformation>
-                <DetailContentInformation>
-                  <ContentIcon
-                    backgroundColor={getColor('transparent')}
-                    color={getColor('gray')}
-                  >
-                    {iconLoader('storage', 13, '', 0.3)}
-                  </ContentIcon>
-                  <DetailContentValue>
-                    Details: {providers.details}
-                  </DetailContentValue>
-                </DetailContentInformation>
-              </>)}
+            <>
+              <DetailContentInformation>
+                <ContentIcon
+                  backgroundColor={getColor('transparent')}
+                  color={getColor('gray')}
+                >
+                  {iconLoader('mapPinLine', 13)}
+                </ContentIcon>
+                <DetailContentValue>
+                  Region: {providers.region}
+                </DetailContentValue>
+              </DetailContentInformation>
+              <DetailContentInformation>
+                <ContentIcon
+                  backgroundColor={getColor('transparent')}
+                  color={getColor('gray')}
+                >
+                  {iconLoader('server', 13)}
+                </ContentIcon>
+                <DetailContentValue>
+                  Instance: {providers.instance}
+                </DetailContentValue>
+              </DetailContentInformation>
+              <DetailContentInformation>
+                <ContentIcon
+                  backgroundColor={getColor('transparent')}
+                  color={getColor('gray')}
+                >
+                  {iconLoader('storage', 13, '', 0.3)}
+                </ContentIcon>
+                <DetailContentValue>
+                  Details: {providers.details}
+                </DetailContentValue>
+              </DetailContentInformation>
+            </>
+          )}
           {provider === ProvidersAcronym.AWS && (
             <DetailContentInformation>
               <ContentIcon backgroundColor={getColor('transparent')}>

@@ -72,7 +72,7 @@ const PipelinesSummary = ({ resourceId, resource }: PipelinesSummaryProps) => {
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell) => {
+      Cell: (data) => {
         return (
           <ActionsContainer key={data.row.id}>
             <Button

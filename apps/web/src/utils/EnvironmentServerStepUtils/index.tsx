@@ -1,19 +1,18 @@
 import React, { useState, useEffect, useCallback, Fragment } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Cell, Column } from 'react-table'
 
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Table from 'src/components/Table'
-import MaterialCheckbox from 'src/components/MaterialCheckbox'
-import Tooltip from 'src/components/Tooltip'
-import { Label, Select, Text } from 'src/components/Forms'
-import TableWrapper from 'src/common/TableWrapper'
-
-import { getColor } from 'src/helpers/theme'
-import { getImageAssetURLFor } from 'src/helpers/assets'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { Grid, ErrorMessage } from './styled'
+import TableWrapper from 'src/common/TableWrapper'
+import { Label, Select, Text } from 'src/components/Forms'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 interface EnvironmentServerStepUtilsProps {
@@ -171,7 +170,7 @@ const EnvironmentServerStepUtils = ({
     {
       accessor: 'name',
       Header: 'Servers',
-      Cell: (data: Cell<ListEnvironmentServersProps>) => (
+      Cell: (data) => (
         <CellWrapper
           icon="server"
           iconBackgroundColor={getColor('server')}
@@ -193,11 +192,12 @@ const EnvironmentServerStepUtils = ({
           />
         </Grid>
       ),
-      Cell: (data: Cell<ListEnvironmentServersProps>) => {
+      Cell: (data) => {
         const isIncluded = indexListSelectedServers.includes(
           data.row.original.id
         )
         const isChecked: boolean = allChecked || isIncluded
+
         return (
           <Grid key={data.row.index}>
             <MaterialCheckbox

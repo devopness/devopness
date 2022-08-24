@@ -1,11 +1,13 @@
+import { useCallback } from 'react'
+
+import { ApiResponse } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
-import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
+
 import {
   PIPELINE_RESOURCE_TYPES,
   PipelineResourceTypes,
 } from 'src/constants/pipelinesResourceTypes'
-import { useCallback } from 'react'
-import { ApiResponse } from '@devopness/sdk-js'
+import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (
   _key: string,
@@ -43,11 +45,7 @@ const usePipelinesByResource = (
   )
 
   const remove = useCallback(
-    async (
-      resourceId: number,
-      callbackSuccess: any,
-      callbackError: any
-    ): any => {
+    async (resourceId: number, callbackSuccess: any, callbackError: any) => {
       handleApiMutate(
         () => devopnessApi.pipelines.deletePipeline(resourceId),
         callbackSuccess,

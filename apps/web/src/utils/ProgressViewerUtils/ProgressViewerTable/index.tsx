@@ -1,36 +1,29 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
+import { Row, Column, RowOriginalProps } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
-import { Cell, Row, Column, RowOriginalProps } from 'react-table'
-
-import currentRoute from 'src/helpers/currentRoute'
-import { getColor } from 'src/helpers/theme'
-import iconLoader from 'src/helpers/iconLoader'
-
-import useActions from 'src/services/hooks/action'
-import { useLog } from 'src/redux/log'
-
-import Button, { ButtonType } from 'src/components/Button'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Table from 'src/components/Table'
-import TimerCounter from 'src/components/TimerCounter'
-import Status from 'src/components/Status'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import LoggerUtils from 'src/utils/LoggerUtils'
-
-import { getImageAssetURLFor } from 'src/helpers/assets'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 import ProgressViewerDrawer from './ProgressViewerDrawer'
-
-import {
-  FlexContainer,
-  DrawerContainer,
-  StatusContent,
-  IconContent,
-} from './styled'
+import { FlexContainer, DrawerContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
+import Status from 'src/components/Status'
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import TimerCounter from 'src/components/TimerCounter'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import currentRoute from 'src/helpers/currentRoute'
+import { getColor } from 'src/helpers/theme'
+import { useLog } from 'src/redux/log'
+import useActions from 'src/services/hooks/action'
+import LoggerUtils from 'src/utils/LoggerUtils'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 
@@ -73,33 +66,6 @@ interface ActionLog {
   actionLogOutput: string
 }
 
-const ICON_STATUS_COLOR = {
-  [SdkModels.ActionStatus.Completed]: {
-    status: SdkModels.ActionStatus.Completed,
-    icon: 'checkCircle',
-    label: 'Success',
-    color: getColor('success50'),
-  },
-  [SdkModels.ActionStatus.Failed]: {
-    status: SdkModels.ActionStatus.Failed,
-    icon: 'error',
-    label: 'Failed',
-    color: getColor('failed50'),
-  },
-  [SdkModels.ActionStatus.Pending]: {
-    status: SdkModels.ActionStatus.Pending,
-    icon: 'snooze',
-    label: 'Waiting',
-    color: getColor('gray50'),
-  },
-  [SdkModels.ActionStatus.InProgress]: {
-    status: SdkModels.ActionStatus.InProgress,
-    icon: 'lens',
-    label: 'In progress',
-    color: getColor('progress50'),
-  },
-}
-
 const LINE_COLOR_BY_STATUS = {
   row: {
     [SdkModels.ActionStatus.Pending]: {
@@ -139,7 +105,9 @@ const LINE_COLOR_BY_STATUS = {
   },
 }
 
-export const counterComponent = (actionStep: SdkModels.ActionStep | SdkModels.ActionListItem) => {
+export const counterComponent = (
+  actionStep: SdkModels.ActionStep | SdkModels.ActionListItem
+) => {
   const { Failed, Pending, Completed, InProgress } = SdkModels.ActionStatus
   const resetTimer = [Pending].includes(actionStep.status)
   const stopTimer = [Failed, Completed].includes(actionStep.status)
@@ -175,11 +143,8 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
   const { openedAction } = useActions(actionId)
 
-  const {
-    openedActionStepLog,
-    fetchActionStepLog,
-    resetOpenedActionStepLog,
-  } = useLog()
+  const { openedActionStepLog, fetchActionStepLog, resetOpenedActionStepLog } =
+    useLog()
   const findActionLogStep = useCallback(
     (serverId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
@@ -234,93 +199,93 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     return false
   }, [openedAction?.status, actionStatus])
 
-  const progressViewerTableData: ProgressViewerTableData[] | undefined = useMemo(() => {
-    if (openedAction !== null && Array.isArray(openedAction?.servers)) {
-      const servers = openedAction?.servers
-      const hasOneServer = servers?.length === 1
+  const progressViewerTableData: ProgressViewerTableData[] | undefined =
+    useMemo(() => {
+      if (openedAction !== null && Array.isArray(openedAction?.servers)) {
+        const servers = openedAction?.servers
+        const hasOneServer = servers?.length === 1
 
-      const tableData: ProgressViewerTableData[] | undefined = servers?.map(
-        (server: SdkModels.ServerAction) => {
-          const stepsServer: SdkModels.ActionStep[] = server.steps || []
-          const { Pending, InProgress, Failed } = SdkModels.ActionStatus
+        const tableData: ProgressViewerTableData[] | undefined = servers?.map(
+          (server: SdkModels.ServerAction) => {
+            const stepsServer: SdkModels.ActionStep[] = server.steps || []
+            const { Pending, InProgress, Failed } = SdkModels.ActionStatus
 
-          const subRowsStepsServer: ProgressViewerTableData[] = stepsServer.map(
-            (step) => {
-              return {
-                name: step.name,
-                duration: {
-                  id: step.id,
+            const subRowsStepsServer: ProgressViewerTableData[] =
+              stepsServer.map((step) => {
+                return {
+                  name: step.name,
+                  duration: {
+                    id: step.id,
+                    status: step.status,
+                    started_at: step.started_at,
+                    completed_at: step.completed_at,
+                    created_at: step.created_at,
+                    updated_at: step.updated_at,
+                  },
                   status: step.status,
-                  started_at: step.started_at,
-                  completed_at: step.completed_at,
-                  created_at: step.created_at,
-                  updated_at: step.updated_at,
-                },
-                status: step.status,
+                  subRows: [],
+                  disabled: step.status === Pending,
+                  fixedLine: {
+                    activated: step.status === InProgress,
+                    lineBackgroundColor:
+                      LINE_COLOR_BY_STATUS.subRow[step.status].background,
+                    lineHoverColor:
+                      LINE_COLOR_BY_STATUS.subRow[step.status].hover,
+                  },
+                  rowType: RowTypes.SubRow,
+                  server_id: server.server_id || 0,
+                  order: step.order,
+                }
+              })
+
+            const hasManyStep = stepsServer.length > 1
+            const noPending = server.status !== Pending
+
+            const isExpandedDefault = hasOneServer && hasManyStep && noPending
+
+            const serverRow: ProgressViewerTableData = {
+              expanded: isExpandedDefault,
+              name: `${server?.server_name}`,
+              duration: {
+                id: server.server_id,
+                status: server.status,
+                started_at: server.started_at,
+                completed_at: server.completed_at,
+                created_at: server.created_at,
+                updated_at: server.updated_at,
+              },
+              status: server.status,
+              subRows: subRowsStepsServer,
+              disabled: server.status === Pending,
+              fixedLine: {
+                activated:
+                  server.status === Failed || server.status === InProgress,
+                lineBackgroundColor:
+                  LINE_COLOR_BY_STATUS.row[server.status || Pending].background,
+                lineHoverColor:
+                  LINE_COLOR_BY_STATUS.row[server.status || Pending].hover,
+              },
+              rowType: RowTypes.Row,
+              server_id: null,
+              order: null,
+            }
+
+            if (stepsServer.length === 1) {
+              return {
+                ...serverRow,
                 subRows: [],
-                disabled: step.status === Pending,
-                fixedLine: {
-                  activated: step.status === InProgress,
-                  lineBackgroundColor:
-                    LINE_COLOR_BY_STATUS.subRow[step.status].background,
-                  lineHoverColor:
-                    LINE_COLOR_BY_STATUS.subRow[step.status].hover,
-                },
-                rowType: RowTypes.SubRow,
-                server_id: server.server_id || 0,
-                order: step.order,
+                server_id: subRowsStepsServer[0].server_id,
+                order: subRowsStepsServer[0].order,
               }
             }
-          )
 
-          const hasManyStep = stepsServer.length > 1
-          const noPending = server.status !== Pending
-
-          const isExpandedDefault = hasOneServer && hasManyStep && noPending
-
-          const serverRow: ProgressViewerTableData = {
-            expanded: isExpandedDefault,
-            name: `${server?.server_name}`,
-            duration: {
-              id: server.server_id,
-              status: server.status,
-              started_at: server.started_at,
-              completed_at: server.completed_at,
-              created_at: server.created_at,
-              updated_at: server.updated_at,
-            },
-            status: server.status,
-            subRows: subRowsStepsServer,
-            disabled: server.status === Pending,
-            fixedLine: {
-              activated:
-                server.status === Failed || server.status === InProgress,
-              lineBackgroundColor:
-                LINE_COLOR_BY_STATUS.row[server.status || Pending].background,
-              lineHoverColor:
-                LINE_COLOR_BY_STATUS.row[server.status || Pending].hover,
-            },
-            rowType: RowTypes.Row,
-            server_id: null,
-            order: null,
+            return serverRow
           }
-
-          if (stepsServer.length === 1) {
-            return {
-              ...serverRow,
-              subRows: [],
-              server_id: subRowsStepsServer[0].server_id,
-              order: subRowsStepsServer[0].order,
-            }
-          }
-
-          return serverRow
-        }
-      )
-      return tableData
-    }
-    return []
-  }, [openedAction])
+        )
+        return tableData
+      }
+      return []
+    }, [openedAction])
 
   const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
     const { server_id, order } = row.original
@@ -336,7 +301,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     {
       accessor: 'name',
       Header: 'Servers',
-      Cell: (data: Cell<ProgressViewerTableData>) => {
+      Cell: (data) => {
         if (data.value) {
           if (data.row.original.rowType === RowTypes.Row) {
             return (
@@ -347,34 +312,40 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               />
             )
           }
-          return data.value
+
+          return <CellWrapper value={data.value} />
         }
-        return '—'
+        return <CellWrapper value={'-'} />
       },
     },
     {
       accessor: 'duration',
       Header: 'Duration',
-      Cell: (data: Cell<ProgressViewerTableData>) => {
-        return data.row.values?.duration
-          ? counterComponent(data.row.values.duration)
-          : '—'
+      Cell: (data) => {
+        return data.row.values?.duration ? (
+          counterComponent(data.row.values.duration)
+        ) : (
+          <CellWrapper value={'-'} />
+        )
       },
     },
     {
       accessor: 'status',
       Header: 'Status',
-      Cell: (data: Cell<ProgressViewerTableData>) => {
-        return data.row.values?.status
-          ? <Status status={data.row.values.status} />
-          : '—'
+      Cell: (data) => {
+        return data.row.values?.status ? (
+          <Status status={data.row.values.status} />
+        ) : (
+          <CellWrapper value={'-'} />
+        )
       },
     },
     {
       // Build our expander column
       id: 'expander', // Make sure it has an ID
+      accessor: 'expanded',
       Header: '',
-      Cell: (data: Cell<ProgressViewerTableData>) => {
+      Cell: (data) => {
         if (openedAction?.resource?.id) {
           const {
             rowType,
@@ -391,8 +362,6 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
           const showLogButton = serverWithoutSubRows || rowType === SubRow
           const rowIsExpanded = data.row.original.expanded
 
-          // Use the row.canExpand and row.getToggleRowExpandedProps prop getter
-          // to build the toggle for expanding a row
           if (serverIsWaiting || data.row.canExpand) {
             return (
               <Button
@@ -432,9 +401,9 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
             )
           }
 
-          return null
+          return <Fragment />
         }
-        return null
+        return <Fragment />
       },
     },
   ]
@@ -443,7 +412,8 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     if (openedAction?.status && !actionStatus) {
       setActionStatus(openedAction?.status)
     }
-  }, [openedAction?.status])
+  }, [setActionStatus, actionStatus, openedAction?.status])
+
   useEffect(() => {
     if (openedActionStepLog.data !== null) {
       handleActionLogStorage()
@@ -454,9 +424,10 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     }
   }, [openedActionStepLog.data])
 
-  const layout = progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
-    ? 'default'
-    : 'indented'
+  const layout =
+    progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
+      ? 'default'
+      : 'indented'
 
   return (
     <FlexContainer>

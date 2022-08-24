@@ -1,26 +1,22 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { Column, Cell } from 'react-table'
+
 import { SdkModels } from '@devopness/sdk-js'
 
+import { ActionsContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import Link from 'src/components/Link'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import useDaemons from 'src/services/hooks/daemons'
-import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
-import { ActionsContainer } from './styled'
-
-import Link from 'src/components/Link'
+import useDaemons from 'src/services/hooks/daemons'
 
 const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
 
@@ -44,13 +40,15 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { daemons, isLoading } = useBreadcrumbState(useDaemons(environmentId, currentPage))
+  const { daemons, isLoading } = useBreadcrumbState(
+    useDaemons(environmentId, currentPage)
+  )
 
   const columns: Column<DaemonData>[] = [
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: (data: Cell<DaemonData>) => (
+      Cell: (data) => (
         <CellWrapper
           iconBackgroundColor={getColor('daemon')}
           icon="eye2Line"
@@ -61,19 +59,17 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data: Cell<DaemonData>) =>
-        setTooltipOfText(data.row.original.command),
+      Cell: (data) => setTooltipOfText(data.row.original.command),
     },
     {
       accessor: 'run_as_user',
       Header: 'Run as',
-      Cell: (data: Cell<DaemonData>) =>
-        setTooltipOfText(data.row.original.run_as_user),
+      Cell: (data) => setTooltipOfText(data.row.original.run_as_user),
     },
     {
       accessor: 'application',
       Header: 'Required By',
-      Cell: (data: Cell<DaemonData>) => {
+      Cell: (data) => {
         const application = data.row.original.application
 
         if (application) {
@@ -91,13 +87,14 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
             />
           )
         }
-        return '—'
+
+        return <Fragment>-</Fragment>
       },
     },
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<DaemonData>) => (
+      Cell: (data) => (
         <ActionsContainer key={data.row.id}>
           <Button
             type="button"
