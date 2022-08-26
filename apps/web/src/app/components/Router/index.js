@@ -1,74 +1,69 @@
 import React, { Suspense, useEffect } from 'react'
-import PropTypes from 'prop-types'
+
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
+import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
-import { useAuth } from 'src/redux/auth'
-import { useRoutes } from 'src/redux/routes'
-import { LogoutType } from 'src/redux/auth/reducer'
-import useGlobalConfig from 'src/services/useGlobalConfiguration'
-
-// INFO Route Wrappers
-import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
-import OpenedProjectWrapper from 'src/router/wrappers/OpenedProjectWrapper'
-import PublicWrapper from 'src/router/wrappers/PublicWrapper'
-import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
-import ApplicationPipelinesWrapper from 'src/router/wrappers/ApplicationPipelinesWrapper'
-import OpenedEnvironmentWrapper from 'src/router/wrappers/OpenedEnvironmentWrapper'
-import EnvironmentNetworkRulesWrapper from 'src/router/wrappers/EnvironmentNetworkRulesWrapper'
-import OpenedNetworkRuleWrapper from 'src/router/wrappers/OpenedNetworkRuleWrapper'
-import EnvironmentServersWrapper from 'src/router/wrappers/EnvironmentServersWrapper'
-import OpenedServerWrapper from 'src/router/wrappers/OpenedServerWrapper'
-import EnvironmentDaemonsWrapper from 'src/router/wrappers/EnvironmentDaemonsWrapper'
-import OpenedDaemonWrapper from 'src/router/wrappers/OpenedDaemonWrapper'
-import OpenedSSHKeyWrapper from 'src/router/wrappers/OpenedSSHKeyWrapper'
-import EnvironmentSSHKeysWrapper from 'src/router/wrappers/EnvironmentSSHKeysWrapper'
-import EnvironmentServicesWrapper from 'src/router/wrappers/EnvironmentServicesWrapper'
-import OpenedServiceWrapper from 'src/router/wrappers/OpenedServiceWrapper'
-import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsWrapper'
-import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
-import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
-import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
-import OpenedConfigFileWrapper from 'src/router/wrappers/OpenedConfigFileWrapper'
-import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
-
-// INFO Route pages
-import NotFound from 'src/pages/404'
-
-import Account from 'src/pages/Account'
-import Servers from 'src/pages/Servers'
-import Environments from 'src/pages/Environments'
-import Members from 'src/pages/Environments/Members'
-import Projects from 'src/pages/Projects'
-import CronJobs from 'src/pages/CronJobs'
-import SSHKeys from 'src/pages/SSHKeys'
-import Daemons from 'src/pages/Daemons'
-import NetworkRules from 'src/pages/NetworkRules'
-import SourceProviders from 'src/pages/Profile/SourceProviders'
-import Applications from 'src/pages/Applications'
-import ConfigurationFiles from 'src/pages/Applications/ConfigurationFiles'
-import Deployments from 'src/pages/Applications/Deployments'
-import Deploy from 'src/pages/Applications/Deploy'
-import SSL from 'src/pages/Applications/SSL'
-import Pipeline from 'src/pages/Applications/Pipeline'
-import Services from 'src/pages/Services'
-import CloudProviders from 'src/pages/Profile/CloudProviders'
-import Actions from 'src/pages/Actions'
-import Pipelines from 'src/pages/Pipelines'
-
+import loadingTableCells from 'src/assets/static/loadingTableCells'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
+import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
-import LoadStarship from 'src/components/LoadStarship'
-
-import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
+import NotFound from 'src/pages/404'
+import Account from 'src/pages/Account'
+import Actions from 'src/pages/Actions'
+import Applications from 'src/pages/Applications'
+import ConfigurationFiles from 'src/pages/Applications/ConfigurationFiles'
+import Deploy from 'src/pages/Applications/Deploy'
+import Deployments from 'src/pages/Applications/Deployments'
+import Pipeline from 'src/pages/Applications/Pipeline'
+import SSL from 'src/pages/Applications/SSL'
+import CronJobs from 'src/pages/CronJobs'
+import Daemons from 'src/pages/Daemons'
+import Environments from 'src/pages/Environments'
+import Members from 'src/pages/Environments/Members'
+import NetworkRules from 'src/pages/NetworkRules'
+import Pipelines from 'src/pages/Pipelines'
+import CloudProviders from 'src/pages/Profile/CloudProviders'
+import SourceProviders from 'src/pages/Profile/SourceProviders'
+import Projects from 'src/pages/Projects'
+import Servers from 'src/pages/Servers'
+import Services from 'src/pages/Services'
+import SSHKeys from 'src/pages/SSHKeys'
+import { useAuth } from 'src/redux/auth'
+import { LogoutType } from 'src/redux/auth/reducer'
+import { useRoutes } from 'src/redux/routes'
+import PrivatePage from 'src/router/templates/PrivatePage'
+import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
+import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
+// INFO Route Wrappers
+import ApplicationPipelinesWrapper from 'src/router/wrappers/ApplicationPipelinesWrapper'
+import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
+import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsWrapper'
+import EnvironmentDaemonsWrapper from 'src/router/wrappers/EnvironmentDaemonsWrapper'
+import EnvironmentNetworkRulesWrapper from 'src/router/wrappers/EnvironmentNetworkRulesWrapper'
+import EnvironmentServersWrapper from 'src/router/wrappers/EnvironmentServersWrapper'
+import EnvironmentServicesWrapper from 'src/router/wrappers/EnvironmentServicesWrapper'
+import EnvironmentSSHKeysWrapper from 'src/router/wrappers/EnvironmentSSHKeysWrapper'
+import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
+import OpenedConfigFileWrapper from 'src/router/wrappers/OpenedConfigFileWrapper'
+import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
+import OpenedDaemonWrapper from 'src/router/wrappers/OpenedDaemonWrapper'
+import OpenedEnvironmentWrapper from 'src/router/wrappers/OpenedEnvironmentWrapper'
+import OpenedNetworkRuleWrapper from 'src/router/wrappers/OpenedNetworkRuleWrapper'
+import OpenedProjectWrapper from 'src/router/wrappers/OpenedProjectWrapper'
+import OpenedServerWrapper from 'src/router/wrappers/OpenedServerWrapper'
+import OpenedServiceWrapper from 'src/router/wrappers/OpenedServiceWrapper'
+import OpenedSSHKeyWrapper from 'src/router/wrappers/OpenedSSHKeyWrapper'
+import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
+import PublicWrapper from 'src/router/wrappers/PublicWrapper'
+import useGlobalConfig from 'src/services/useGlobalConfiguration'
+// INFO Route pages
+import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
 
 // INFO Template
-import PrivatePage from 'src/router/templates/PrivatePage'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
@@ -134,6 +129,7 @@ function RouteWrapper({ Component, fallback, ...props }) {
   // It was suposed to use the useParams hook, but it doesn't work, its recomended to migrate to react router v6
   useEffect(() => {
     setPath(params)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [Component])
 
   const fallbackComponent = fallback || <LoadStarship />
@@ -312,6 +308,11 @@ const Router = () => {
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines"
                     Component={Pipelines.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/pipelines/add"
+                    Component={Pipelines.New}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
