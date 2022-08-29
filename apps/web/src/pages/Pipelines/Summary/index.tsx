@@ -16,6 +16,7 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 
@@ -32,6 +33,8 @@ interface PipelineData {
 }
 
 interface PipelinesSummaryProps {
+  projectId: string
+  environmentId: string
   resourceId: string
   resource: keyof PipelineResourceTypes
 }
@@ -43,7 +46,12 @@ interface DeletePipeline {
   updated_at: string
 }
 
-const PipelinesSummary = ({ resourceId, resource }: PipelinesSummaryProps) => {
+const PipelinesSummary = ({
+  projectId,
+  environmentId,
+  resourceId,
+  resource,
+}: PipelinesSummaryProps) => {
   const [deleteItemData, setDeleteItemData] = useState<DeletePipeline | null>(
     null
   )
@@ -60,11 +68,15 @@ const PipelinesSummary = ({ resourceId, resource }: PipelinesSummaryProps) => {
   } = useBreadcrumbState(
     usePipelinesByResource(resource, parseInt(resourceId), currentPage)
   )
+
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
     'success'
   )
+
+  const { navigate } = useLocation()
+
   const columns = (): Column<PipelineData>[] => [
     { accessor: 'name', Header: 'NAME' },
     { accessor: 'resource_type', Header: 'RESOURCE TYPE' },
@@ -72,9 +84,23 @@ const PipelinesSummary = ({ resourceId, resource }: PipelinesSummaryProps) => {
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data) => {
+      Cell: (data: Cell<PipelineData>) => {
         return (
           <ActionsContainer key={data.row.id}>
+            <Button
+              type="button"
+              typeSize="medium"
+              color={getColor('gray50')}
+              icon="edit"
+              buttonType={ButtonType.OutlinedAuxiliary}
+              onClick={() => {
+                navigate(
+                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/edit/`
+                )
+              }}
+            >
+              EDIT
+            </Button>
             <Button
               type="button"
               typeSize="medium"
@@ -95,7 +121,7 @@ const PipelinesSummary = ({ resourceId, resource }: PipelinesSummaryProps) => {
 
   useEffect(() => {
     setPageCount(pipelines?.pageCount)
-  }, [pipelines?.pageCount])
+  }, [pipelines?.pageCount, setPageCount])
 
   const handleDeleteDialog = (pipelineData: Record<string, any>): void => {
     const deleteItem = {
@@ -113,7 +139,7 @@ const PipelinesSummary = ({ resourceId, resource }: PipelinesSummaryProps) => {
       setDeleteItemData(null)
       await remove(
         deleteItemData.id,
-        (response: any) => {
+        () => {
           mutate()
           setNotification(DELETE_CONFIG_FILE_SUCCESS)
         },

@@ -19,18 +19,11 @@ import useLocation from 'src/hooks/useLocation'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 
 interface NewPipelineFormProps {
-  projectId: string
-  environmentId: string
   resource: keyof PipelineResourceTypes
   resourceId: string
 }
 
-const NewPipelineForm = ({
-  projectId,
-  environmentId,
-  resource,
-  resourceId,
-}: NewPipelineFormProps) => {
+const NewPipelineForm = ({ resource, resourceId }: NewPipelineFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
@@ -41,10 +34,7 @@ const NewPipelineForm = ({
   )
   const [formError, setFormError] = useState<string | null>(null)
 
-  const backToPipelinesList = () =>
-    navigate(
-      `projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/`
-    )
+  const backToPipelinesList = () => navigate(`../`)
 
   const submitForm = async ({ name }: Record<string, any>) => {
     const newPipeline: SdkModels.PipelineCreate = {
