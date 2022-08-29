@@ -1,4 +1,5 @@
 import React from 'react'
+
 import { get, omit } from 'lodash'
 import { css } from 'styled-components'
 
@@ -84,6 +85,8 @@ const theme = {
 
     environment: '#FF8700',
     lightEnvironment: '#FFF6F0',
+    teams: '#D000FF',
+    lightTeams: '#FDF5FF',
     server: '#0496F5',
     lightServer: '#EBFAFB',
     daemon: '#537E8C',
@@ -146,9 +149,10 @@ export const getCounterColor = (index: number) => {
     : colors[(index + 1) % colors.length]
 }
 
-export const getPropsColor = (defaultColor = 'primary') => ({
-  color = defaultColor,
-}) => getColor(color)
+export const getPropsColor =
+  (defaultColor = 'primary') =>
+  ({ color = defaultColor }) =>
+    getColor(color)
 
 export const getMiniCardBackground = (index: number) => {
   const bgColors = theme.miniCardBg
@@ -157,9 +161,10 @@ export const getMiniCardBackground = (index: number) => {
     : bgColors[(index + 1) % bgColors.length]
 }
 
-export const getPropsBackground = (defaultColor = 'background') => ({
-  background = defaultColor,
-}) => getBgColor(background)
+export const getPropsBackground =
+  (defaultColor = 'background') =>
+  ({ background = defaultColor }) =>
+    getBgColor(background)
 
 export const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
@@ -169,9 +174,9 @@ export const getOpacity = (color: string, opacity: number) =>
   `${color}${(opacity * 255).toString(16)}`
 
 // Filter props used only on styles
-export const propsFilter = (
-  Component: typeof React.Component,
-  propsList = []
-) => (props: any) => <Component {...omit(props, propsList)} />
+export const propsFilter =
+  (Component: typeof React.Component, propsList = []) =>
+  (props: any) =>
+    <Component {...omit(props, propsList)} />
 
 export default theme

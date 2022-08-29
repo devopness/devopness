@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   Route,
@@ -10,17 +11,16 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { Params } from 'src/redux/routes/reducer'
-
-import { ButtonType } from 'src/components/Button'
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProject from 'src/services/hooks/project'
-import useEnvironment from 'src/services/hooks/environment'
-import { HistoryLocationProps } from '../useLocation'
 import { useUI } from 'src/app/redux/ui'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
+import useEnvironment from 'src/services/hooks/environment'
 import useNetworkRule from 'src/services/hooks/networkRule'
+import useProject from 'src/services/hooks/project'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
@@ -61,7 +61,9 @@ const getStaticData = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
-      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
       list: [],
     },
     {
@@ -102,21 +104,23 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule ? [
-            {
-              label: networkRule?.name,
-              list: [
+          subcrumbs: networkRule
+            ? [
                 {
-                  label: 'All network rules',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: networkRule?.name,
+                  list: [
+                    {
+                      label: 'All network rules',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add network rule',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
                 },
-                {
-                  label: 'Add network rule',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
-            },
-          ] : [],
+              ]
+            : [],
           submenuButtons: [
             {
               color: getColor('gray30'),
@@ -191,7 +195,8 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
       data: (networkRuleId, data) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
@@ -254,30 +259,34 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
-      regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
       data: (networkRuleId, data, networkRule) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule ? [
-            {
-              label: networkRule?.name,
-              list: [
+          subcrumbs: networkRule
+            ? [
                 {
-                  label: 'All network rules',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
+                  label: networkRule?.name,
+                  list: [
+                    {
+                      label: 'All network rules',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add network rule',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
                 },
-                {
-                  label: 'Add network rule',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
-            },
-            { label: 'Edit', list: [] },
-          ] : [],
+                { label: 'Edit', list: [] },
+              ]
+            : [],
           submenuButtons: [],
         },
       }),
@@ -339,10 +348,23 @@ export const useNetworkRuleBreadcrumb = (
         profile.id
       )
       setBreadcrumb({
-        ...currentOptions.data(networkRuleId, genericData, networkRule, setDeleteDialog),
+        ...currentOptions.data(
+          networkRuleId,
+          genericData,
+          networkRule,
+          setDeleteDialog
+        ),
         path: location.pathname,
       })
     }
-  }, [project, profile?.id, environmentData, projectId, location, networkRule, networkRuleId])
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location,
+    networkRule,
+    networkRuleId,
+  ])
   return {}
 }

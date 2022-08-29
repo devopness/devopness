@@ -1,25 +1,9 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
-
-import { useUI } from 'src/app/redux/ui'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-
-import { ButtonType } from 'src/components/Button'
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonType } from 'src/components/SubMenu'
-
-import useProject from 'src/services/hooks/project'
-import useService from 'src/services/hooks/service'
-import useEnvironment from 'src/services/hooks/environment'
-
-import { HistoryLocationProps } from '../useLocation'
 import { BreadcrumbsStyleType } from '../breadcrumb'
-
-import { Params } from 'src/redux/routes/reducer'
-import { useServices } from 'src/redux/services'
-
+import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   Route,
@@ -28,6 +12,17 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { useUI } from 'src/app/redux/ui'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
+import { useServices } from 'src/redux/services'
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
+import useService from 'src/services/hooks/service'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
@@ -102,7 +97,9 @@ const getStaticData = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
-      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
       list: [],
     },
     {
@@ -152,21 +149,23 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServices,
-          subcrumbs: service ? [
-            {
-              label: `${service?.type_human_readable}`,
-              list: [
+          subcrumbs: service
+            ? [
                 {
-                  label: 'All services',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: `${service?.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
                 },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
-            },
-          ] : [],
+              ]
+            : [],
           submenuButtons: [
             {
               color: getColor('gray30'),
@@ -203,7 +202,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: () => {
                     const serviceEnvironmentId =
                       data.openedServiceEnvironmentId(service)
-                    serviceId && updateStatusServiceById(parseInt(serviceId), serviceEnvironmentId)
+                    serviceId &&
+                      updateStatusServiceById(
+                        parseInt(serviceId),
+                        serviceEnvironmentId
+                      )
                   },
                 },
                 {
@@ -212,7 +215,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: () => {
                     const serviceEnvironmentId =
                       data.openedServiceEnvironmentId(service)
-                    serviceId && reloadServiceById(parseInt(serviceId), serviceEnvironmentId)
+                    serviceId &&
+                      reloadServiceById(
+                        parseInt(serviceId),
+                        serviceEnvironmentId
+                      )
                   },
                 },
                 {
@@ -221,7 +228,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: () => {
                     const serviceEnvironmentId =
                       data.openedServiceEnvironmentId(service)
-                    serviceId && restartServiceById(parseInt(serviceId), serviceEnvironmentId)
+                    serviceId &&
+                      restartServiceById(
+                        parseInt(serviceId),
+                        serviceEnvironmentId
+                      )
                   },
                 },
               ],
@@ -240,25 +251,27 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServices,
-          subcrumbs: service ? [
-            {
-              label: `${service?.type_human_readable}`,
-              list: [
+          subcrumbs: service
+            ? [
                 {
-                  label: 'All services',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: `${service?.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
                 },
                 {
-                  label: 'Add service',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  label: 'Edit',
+                  list: [],
                 },
-              ],
-            },
-            {
-              label: 'Edit',
-              list: [],
-            },
-          ] : [],
+              ]
+            : [],
           submenuButtons: [],
           deleteDialog: {
             module: 'services',
@@ -412,6 +425,14 @@ export const useServiceBreadcrumb = (
         path: location.pathname,
       })
     }
-  }, [project, profile?.id, environmentData, projectId, location, service, serviceId])
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location,
+    service,
+    serviceId,
+  ])
   return {}
 }

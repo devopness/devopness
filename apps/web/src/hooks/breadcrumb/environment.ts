@@ -1,30 +1,25 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
-
-import { useUI } from 'src/app/redux/ui'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-
-import { ButtonType } from 'src/components/Button'
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
-
-import useProject from 'src/services/hooks/project'
-import useEnvironment from 'src/services/hooks/environment'
-
-import { HistoryLocationProps } from '../useLocation'
 import { BreadcrumbsStyleType } from '../breadcrumb'
-
-import { Params } from 'src/redux/routes/reducer'
-
+import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   Route,
   getProfileBreadcrumb,
   navigateTo,
 } from './'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { useUI } from 'src/app/redux/ui'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
+import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
 
 const ROUTES = [
   '/projects/[0-9]+/environments[/]?$',
@@ -105,7 +100,9 @@ const getStaticData = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: project.name,
-      onClick: navigateTo(`${navigateBasePath}/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${projectId}/`)
+        : navigateTo(`${navigateBasePath}/`),
       list: [],
     },
   ]
@@ -214,25 +211,27 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbEnvironments,
-          subcrumbs: environment ? [
-            {
-              label: environment.name,
-              list: [
+          subcrumbs: environment
+            ? [
                 {
-                  label: 'All environments',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: environment.name,
+                  list: [
+                    {
+                      label: 'All environments',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add environment',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${environmentId}/`
+                  ),
                 },
-                {
-                  label: 'Add environment',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${environmentId}/`
-              ),
-            },
-            { label: 'Edit', list: [] },
-          ] : [],
+                { label: 'Edit', list: [] },
+              ]
+            : [],
           submenuButtons: [
             {
               color: getColor('gray30'),

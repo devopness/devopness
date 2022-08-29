@@ -38,7 +38,6 @@ import { useRoutes } from 'src/redux/routes'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
 import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
-// INFO Route Wrappers
 import ApplicationPipelinesWrapper from 'src/router/wrappers/ApplicationPipelinesWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsWrapper'
@@ -60,10 +59,7 @@ import OpenedSSHKeyWrapper from 'src/router/wrappers/OpenedSSHKeyWrapper'
 import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
-// INFO Route pages
 import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
-
-// INFO Template
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
@@ -126,7 +122,7 @@ function RouteWrapper({ Component, fallback, ...props }) {
   const params = useParams()
   const { setPath } = useRoutes()
   // TODO: this useEffect is a workaround for the issue with the @reachRouter
-  // It was suposed to use the useParams hook, but it doesn't work, its recomended to migrate to react router v6
+  // It was supposed to use the useParams hook, but it doesn't work, its recommended to migrate to react router v6
   useEffect(() => {
     setPath(params)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -279,6 +275,12 @@ const Router = () => {
                     <LoadingForm />
                   </Container>
                 }
+              />
+
+              <RouteWrapper
+                path="/"
+                Component={Projects.Dashboard}
+                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
               />
 
               <PublicWrapper path="environments">
@@ -719,13 +721,6 @@ const Router = () => {
               </PublicWrapper>
             </OpenedProjectWrapper>
           </PrivateRouteWrapper>
-
-          {/* This is temporary redirect for a removed route, until we have removed all references to it */}
-          <Redirect
-            noThrow
-            from="/projects/:projectId"
-            to="/projects/:projectId/environments"
-          />
 
           <Redirect noThrow from="*" to="/projects" />
         </App>

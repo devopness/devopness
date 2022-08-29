@@ -1,18 +1,11 @@
 import React from 'react'
 
-// Ant Design Icons
 import { AiOutlineCheck } from '@react-icons/all-files/ai/AiOutlineCheck'
 import { AiOutlineCloudServer } from '@react-icons/all-files/ai/AiOutlineCloudServer'
 import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDeploymentUnit'
 import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
-
-// Bootstrap Icons
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
-
-// DevIcons
 import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
-
-// Font Awesome
 import { FaCog } from '@react-icons/all-files/fa/FaCog'
 import { FaCopy } from '@react-icons/all-files/fa/FaCopy'
 import { FaCubes } from '@react-icons/all-files/fa/FaCubes'
@@ -25,22 +18,14 @@ import { FaUserCheck } from '@react-icons/all-files/fa/FaUserCheck'
 import { FaUserClock } from '@react-icons/all-files/fa/FaUserClock'
 import { FaUserTimes } from '@react-icons/all-files/fa/FaUserTimes'
 import { FiGitBranch } from '@react-icons/all-files/fi/FiGitBranch'
-
-// Feather
 import { FiLogOut } from '@react-icons/all-files/fi/FiLogOut'
 import { FiPlusCircle } from '@react-icons/all-files/fi/FiPlusCircle'
 import { FiServer } from '@react-icons/all-files/fi/FiServer'
-
-// Github Octicons icons
 import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
 import { GoKey } from '@react-icons/all-files/go/GoKey'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
-
-// Grommet-Icons
 import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
 import { GrStorage } from '@react-icons/all-files/gr/GrStorage'
-
-// Material Design icons
 import { MdAdd } from '@react-icons/all-files/md/MdAdd'
 import { MdAlarmOn } from '@react-icons/all-files/md/MdAlarmOn'
 import { MdCheckCircle } from '@react-icons/all-files/md/MdCheckCircle'
@@ -48,6 +33,7 @@ import { MdDelete } from '@react-icons/all-files/md/MdDelete'
 import { MdDevices } from '@react-icons/all-files/md/MdDevices'
 import { MdEdit } from '@react-icons/all-files/md/MdEdit'
 import { MdError } from '@react-icons/all-files/md/MdError'
+import { MdGroup } from '@react-icons/all-files/md/MdGroup'
 import { MdKeyboardArrowDown } from '@react-icons/all-files/md/MdKeyboardArrowDown'
 import { MdKeyboardArrowLeft } from '@react-icons/all-files/md/MdKeyboardArrowLeft'
 import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowRight'
@@ -59,8 +45,6 @@ import { MdSettings } from '@react-icons/all-files/md/MdSettings'
 import { MdSnooze } from '@react-icons/all-files/md/MdSnooze'
 import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
 import { MdWarning } from '@react-icons/all-files/md/MdWarning'
-
-// Remix Icon
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 
@@ -72,14 +56,11 @@ interface IconList {
   component: any
 }
 
-// const awsSVG = getImageAssetURLFor('icons_svgs/aws.svg')
 const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')
 const bitbucketWhiteSVG = getImageAssetURLFor('icons_svgs/bitbucket_white.svg')
 const c_sharpSVGsvg = getImageAssetURLFor('icons_svgs/c_sharp.svg')
-// const digitaloceanSVG = getImageAssetURLFor('icons_svgs/digitalocean.svg')
 const dockerSVG = getImageAssetURLFor('icons_svgs/docker.svg')
 const dotnetSVG = getImageAssetURLFor('icons_svgs/dotnet.svg')
-// const gcpSVG = getImageAssetURLFor('icons_svgs/gcp.svg')
 const githubSVG = getImageAssetURLFor('icons_svgs/github.svg')
 const githubWhiteSVG = getImageAssetURLFor('icons_svgs/github_white.svg')
 const gitlabSVG = getImageAssetURLFor('icons_svgs/gitlab.svg')
@@ -134,12 +115,13 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'launch', component: GrLaunch },
   { type: 'icon', accessor: 'connect', component: GrConnect },
   { type: 'icon', accessor: 'cloudServer', component: AiOutlineCloudServer },
-  { type: 'icon', accessor: 'gitBranch', component: FiGitBranch, },
+  { type: 'icon', accessor: 'gitBranch', component: FiGitBranch },
   { type: 'icon', accessor: 'outlineServer', component: FiServer },
   { type: 'icon', accessor: 'storage', component: GrStorage },
   { type: 'icon', accessor: 'mapPinLine', component: RiMapPinLine },
   { type: 'icon', accessor: 'outlineSafety', component: AiOutlineSafety },
   { type: 'icon', accessor: 'plusCircle', component: FiPlusCircle },
+  { type: 'icon', accessor: 'mdGroup', component: MdGroup },
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
   { type: 'image', accessor: 'gitlab', component: gitlabSVG },

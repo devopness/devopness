@@ -1,0 +1,80 @@
+import React, { useEffect } from 'react'
+
+import Card from 'src/components/Card'
+import CardLoading from 'src/components/Card/Loading'
+import CardContainer from 'src/components/Container/Card'
+import { getColor } from 'src/helpers/theme'
+import useLocation from 'src/hooks/useLocation'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
+
+export interface DashboardProjectsProps {
+  projectId: number
+}
+
+const Dashboard = ({ projectId }: DashboardProjectsProps) => {
+  const { navigate } = useLocation()
+  const { project, loading } = useProject(projectId.toString(), {
+    revalidateOnFocus: true,
+  })
+  const { profile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
+
+  return (
+    <>
+      {loading || !project ? (
+        <CardContainer>
+          {[
+            Array.from(Array(3)).map((_, index) => (
+              <CardLoading key={`cardloading_${index}`} />
+            )),
+          ]}
+        </CardContainer>
+      ) : (
+        <CardContainer>
+          <Card
+            key="environments"
+            title="Environments"
+            avatarWrapperBackgroundColor={getColor('environment')}
+            actionButton="add"
+            showViewButton
+            onClickAction={() =>
+              navigate(`/projects/${projectId}/environments/add/`)
+            }
+            onClickView={() => navigate(`/projects/${projectId}/environments/`)}
+            showActionButton
+            headerBackgroundColor={getColor('lightEnvironment')}
+            headerBorderBottomColor={getColor('environment')}
+            icon="cubes"
+            hideSubtitle
+          />
+          <Card
+            key="teams"
+            title="Teams"
+            icon="mdGroup"
+            headerBackgroundColor={getColor('lightTeams')}
+            headerBorderBottomColor={getColor('teams')}
+            avatarWrapperBackgroundColor={getColor('teams')}
+            actionButton="add"
+            showViewButton
+            onClickAction={() => navigate(`/projects/${projectId}/teams/add/`)}
+            onClickView={() => navigate(`/projects/${projectId}/teams/`)}
+            showActionButton
+            hideSubtitle
+          />
+        </CardContainer>
+      )}
+    </>
+  )
+}
+
+export default Dashboard

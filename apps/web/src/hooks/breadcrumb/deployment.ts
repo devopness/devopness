@@ -1,23 +1,23 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import useProfile from 'src/services/hooks/profile'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProject from 'src/services/hooks/project'
-import { DropdownOption } from 'src/components/Dropdown'
-import { ButtonType } from 'src/components/Button'
-import { SubMenuButtonType } from 'src/components/SubMenu'
-import { Params } from 'src/redux/routes/reducer'
-
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import {
   breadcrumbFetchOptions,
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
 } from './'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { ButtonType } from 'src/components/Button'
+import { DropdownOption } from 'src/components/Dropdown'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 
 const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
   const { label, icon, badge, breadcrumbsStyle } =
@@ -148,7 +148,9 @@ const getDeploymentBreadcrumb = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
-      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
       list: [],
     },
     {

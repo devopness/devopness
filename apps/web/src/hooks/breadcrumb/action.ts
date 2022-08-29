@@ -1,12 +1,8 @@
 import { useEffect } from 'react'
+
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import { Action } from '@devopness/sdk-js/dist/api/generated/models'
 
-import useProfile from 'src/services/hooks/profile'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProject from 'src/services/hooks/project'
-import { Params } from 'src/redux/routes/reducer'
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import {
   breadcrumbFetchOptions,
   Route,
@@ -15,7 +11,12 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
+import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
 import useAction from 'src/services/hooks/action'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 
 const handleGetActionLabel = (action: SdkModels.Action) => {
   const { InProgress, Pending } = SdkModels.ActionStatus
@@ -58,7 +59,8 @@ export const getActionBreadcrumb = (
       if (openedAction.environment) {
         const navigateBasePathEnvironment = `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}`
 
-        const actionTypeRemove = openedAction.type === SdkModels.ActionType.Remove
+        const actionTypeRemove =
+          openedAction.type === SdkModels.ActionType.Remove
 
         const handleGetDropdownOptions = () => [
           {
@@ -105,18 +107,17 @@ export const getActionBreadcrumb = (
 
             if (belongApplicationModule && applicationId) {
               const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
-              return navigateTo(
-                `${navigateBasePathEnvironment}/${routePath}/`
-              )
+              return navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
             } else {
               const routePath = `${navigateCrumbSettings.navigationPath}/${openedAction.resource.id}`
-              return navigateTo(
-                `${navigateBasePathEnvironment}/${routePath}/`
-              )
+              return navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
             }
           }
         }
-        const profileBreadcrumb = getProfileBreadcrumb(project.data, isProjectOwner)
+        const profileBreadcrumb = getProfileBreadcrumb(
+          project.data,
+          isProjectOwner
+        )
 
         return [
           {
@@ -130,9 +131,11 @@ export const getActionBreadcrumb = (
                   },
                   label: `${openedAction.project.name}`,
                   list: [],
-                  onClick: navigateTo(
-                    `/projects/${openedAction.project.id}/environments/`
-                  ),
+                  onClick: isProjectOwner
+                    ? navigateTo(`/projects/${openedAction.project.id}/`)
+                    : navigateTo(
+                        `/projects/${openedAction.project.id}/environments/`
+                      ),
                 },
                 {
                   label: `${openedAction.environment.name}`,
@@ -181,16 +184,26 @@ export const useActionBreadcrumb = ({ actionId }: Params) => {
   const { openedAction } = useAction(actionId, {
     ...breadcrumbFetchOptions,
   })
-  const { project } = useProject(openedAction?.project?.id, breadcrumbFetchOptions)
+  const { project } = useProject(
+    openedAction?.project?.id,
+    breadcrumbFetchOptions
+  )
 
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
     if (openedAction && project) {
-      const routeOptions = getActionBreadcrumb(openedAction, profile?.id, project)
+      const routeOptions = getActionBreadcrumb(
+        openedAction,
+        profile?.id,
+        project
+      )
 
-      const currentOptions = routeOptions.find(({ regex }) => location.pathname.match(regex))
-      if (currentOptions) setBreadcrumb({ ...currentOptions, path: location.pathname })
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      )
+      if (currentOptions)
+        setBreadcrumb({ ...currentOptions, path: location.pathname })
     }
   }, [openedAction, actionId, project, profile?.id])
   return null

@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   Route,
@@ -10,17 +11,16 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { Params } from 'src/redux/routes/reducer'
-
-import { ButtonType } from 'src/components/Button'
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProject from 'src/services/hooks/project'
-import useEnvironment from 'src/services/hooks/environment'
-import useCronJob from 'src/services/hooks/cronJob'
-import { HistoryLocationProps } from '../useLocation'
 import { useUI } from 'src/app/redux/ui'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
+import useCronJob from 'src/services/hooks/cronJob'
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
 const ROUTES = [
@@ -62,7 +62,9 @@ const getStaticData = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
-      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
       list: [],
     },
     {
@@ -103,19 +105,22 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob ? [{
-            label: cronJob?.name,
-            list: [
-              {
-                label: 'All cronjobs',
-                onClick: navigateTo(`${data.navigateBasePath}/`),
-              },
-              {
-                label: 'Add cronjob',
-                onClick: navigateTo(`${data.navigateBasePath}/add/`),
-              },
-            ],
-          }]
+          subcrumbs: cronJob
+            ? [
+                {
+                  label: cronJob?.name,
+                  list: [
+                    {
+                      label: 'All cronjobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cronjob',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+              ]
             : [],
           submenuButtons: [
             {
@@ -160,23 +165,27 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob ? [
-            {
-              label: cronJob?.name,
-              list: [
+          subcrumbs: cronJob
+            ? [
                 {
-                  label: 'All cron jobs',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: cronJob?.name,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${cronJob?.id}/`
+                  ),
                 },
-                {
-                  label: 'Add cron job',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
-              onClick: navigateTo(`${data.navigateBasePath}/${cronJob?.id}/`),
-            },
-            { label: 'Edit', list: [] },
-          ] : [],
+                { label: 'Edit', list: [] },
+              ]
+            : [],
           submenuButtons: [],
         },
       }),
@@ -286,10 +295,7 @@ export const useCronJobBreadcrumb = (
     environmentId,
     breadcrumbFetchOptions
   )
-  const { cronJob } = useCronJob(
-    int(cronjobId),
-    breadcrumbFetchOptions
-  )
+  const { cronJob } = useCronJob(int(cronjobId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
   const { setDeleteDialog } = useUI()
 
@@ -311,10 +317,23 @@ export const useCronJobBreadcrumb = (
         profile.id
       )
       setBreadcrumb({
-        ...currentOptions.data(cronjobId, genericData, cronJob, setDeleteDialog),
+        ...currentOptions.data(
+          cronjobId,
+          genericData,
+          cronJob,
+          setDeleteDialog
+        ),
         path: location.pathname,
       })
     }
-  }, [project, profile?.id, environmentData, projectId, location, cronJob, cronjobId])
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location,
+    cronJob,
+    cronjobId,
+  ])
   return {}
 }

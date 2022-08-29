@@ -164,7 +164,9 @@ const getStaticData = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
-      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
       list: [],
     },
     {

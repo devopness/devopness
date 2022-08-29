@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   Route,
@@ -10,18 +11,16 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { Params } from 'src/redux/routes/reducer'
-import { ButtonType } from 'src/components/Button'
-
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import useProject from 'src/services/hooks/project'
-import useEnvironment from 'src/services/hooks/environment'
-import useSshkey from 'src/services/hooks/sshKey'
 import { useUI } from 'src/app/redux/ui'
-
-import { HistoryLocationProps } from '../useLocation'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { Params } from 'src/redux/routes/reducer'
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
+import useSshkey from 'src/services/hooks/sshKey'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
@@ -61,7 +60,9 @@ const getStaticData = (
         bgColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
-      onClick: navigateTo(`/projects/${project.id}/environments/`),
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
       list: [],
     },
     {
@@ -180,20 +181,20 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: sshKey.name,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ]
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+              ]
             : [],
           submenuButtons: [
             {
@@ -228,21 +229,22 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
-            ? [{
-              label: sshKey.name,
-              list: [
+            ? [
                 {
-                  label: 'All SSH keys',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
                 },
-                {
-                  label: 'Add SSH key',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
-            },
-            { label: 'Edit', list: [] },
-            ]
+                { label: 'Edit', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
