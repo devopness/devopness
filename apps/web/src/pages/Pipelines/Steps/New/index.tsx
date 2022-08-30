@@ -21,17 +21,12 @@ interface NewPipelineFormProps {
   pipelineId: string
 }
 
-const NewPipelineStepForm = ({
-  pipelineId,
-}: NewPipelineFormProps) => {
+const NewPipelineStepForm = ({ pipelineId }: NewPipelineFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
   const { modify, mutate, isUpdating } = usePipeline(null)
-  const [
-    formError,
-    setFormError,
-  ] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
 
   const backToPipelineStepList = () => navigate(`../steps`)
 
@@ -40,7 +35,7 @@ const NewPipelineStepForm = ({
       name,
       command,
       runner: SdkModels.PipelineStepRunnerName.Custom,
-      run_as_user: 'devopness'
+      run_as_user: 'devopness',
     }
 
     try {
@@ -52,7 +47,6 @@ const NewPipelineStepForm = ({
     } catch (error: any) {
       if (error?.errors) {
         const parsedError = parseApiError(error)
-        console.log(parsedError)
         setFormError(parsedError.formError.apiMessage)
         setError(...parsedError.fieldError)
       } else {
@@ -75,7 +69,7 @@ const NewPipelineStepForm = ({
         <Input
           type="text"
           name="name"
-          placeholder='Step name'
+          placeholder="Step name"
           error={formState.errors?.name}
           inputref={register({ required: true })}
         />
