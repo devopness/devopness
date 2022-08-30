@@ -91,6 +91,19 @@ const PipelinesSummary = ({
               type="button"
               typeSize="medium"
               color={getColor('gray50')}
+              buttonType={ButtonType.OutlinedAuxiliary}
+              onClick={() => {
+                navigate(
+                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/steps/`
+                )
+              }}
+            >
+              STEPS
+            </Button>
+            <Button
+              type="button"
+              typeSize="medium"
+              color={getColor('gray50')}
               icon="edit"
               buttonType={ButtonType.OutlinedAuxiliary}
               onClick={() => {

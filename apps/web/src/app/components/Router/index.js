@@ -323,6 +323,11 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resource/:resourceId/pipelines/:pipelineId/steps"
+                    Component={Pipelines.Steps}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path="/"
                     Component={Environments.Modules}
                     fallback={<CardLoadEffectGenerator numberOfCards={7} />}
