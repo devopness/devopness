@@ -16,7 +16,6 @@ export interface Params {
   configFileId?: string
   sourceProviderId?: string
   resourceId?: string
-  pipelineId?: string
 }
 export interface InitialStateRoutes {
   routes: {

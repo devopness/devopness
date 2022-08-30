@@ -1323,10 +1323,10 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
-"@devopness/sdk-js@^2.6.1":
-  version "2.6.1"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.6.1.tgz#df3d396bd207e9b2ce8c52770f79ff837cc57e2a"
-  integrity sha512-Hqwf1xO+TU4rTTKo/VD2jo5fr8EyBUbyGfnFtHN1+BxV+qwm51Vj6BSjj75Xwq4ln0jB0/NGpNUT9aKMKvg3iQ==
+"@devopness/sdk-js@^2.5.0":
+  version "2.5.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.5.0.tgz#d95c52b8b5a4a7dcdb9710d8595b60715730b96c"
+  integrity sha512-zzU9QPOTI7M3O9FttUTBkvNOfJT2cgbV9xJWSdc1QUl/sdZOH73HalnWbvcVp0hhcUs40sgOUDwsXxmX0y+v+w==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.21.4"
