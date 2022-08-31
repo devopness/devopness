@@ -1,4 +1,4 @@
-import { createAction } from '../../../helpers/redux'
+import { createAction } from 'src/helpers/redux'
 
 const duckNamePrefix = 'BREADCRUMB'
 

@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
 
-import {
-  Route,
-} from './'
+import { Route } from './'
 
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
 
 const routeOptions: Route = {

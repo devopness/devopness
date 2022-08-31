@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "parcel src/assets/index.html -p 9000 --dist-dir public --open",
-    "build": "rm -rf public && NODE_ENV=production parcel build src/assets/index.html --no-scope-hoist --dist-dir public --no-source-maps && yarn ensure_bundled_file_within_limits",
+    "build": "rm -rf public && parcel build src/assets/index.html --no-scope-hoist --dist-dir public --no-source-maps && yarn ensure_bundled_file_within_limits",
     "ensure_bundled_file_within_limits": "bash check-js-build-size.sh",
     "serve": "serve -s ./public -l 9000",
     "analyzer": "yarn build && google-chrome-stable dist/report.html",

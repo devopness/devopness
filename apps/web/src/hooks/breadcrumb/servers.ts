@@ -5,17 +5,17 @@ import { SdkModels } from '@devopness/sdk-js'
 import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
-  Route,
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
+import { BreadcrumbStateType } from 'src/redux/breadcrumb/reducer'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
@@ -41,7 +41,7 @@ interface BreadcrumbList {
     serverId: string | undefined,
     data: GetStaticData,
     server: SdkModels.Server
-  ): Route
+  ): Pick<BreadcrumbStateType, 'regex' | 'meta'>
 }
 
 const getStaticData = (
@@ -314,7 +314,7 @@ export const useServersBreadcrumb = (
       const genericData = getStaticData(
         project.data,
         environmentData,
-        profile.id
+        profile?.id
       )
       setBreadcrumb({
         ...currentOptions.data(serverId, genericData, server?.data),

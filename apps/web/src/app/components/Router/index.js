@@ -11,6 +11,7 @@ import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
+import useBreadcrumbGeneration from 'src/hooks/useBreadcrumbGeneration'
 import NotFound from 'src/pages/404'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
@@ -75,6 +76,7 @@ const PUBLIC_ROUTES = [
 
 function App({ children, location }) {
   const { isLogged } = useAuth()
+  useBreadcrumbGeneration()
   const values = useGlobalConfig()
   const isPrivateRoute =
     new RegExp(

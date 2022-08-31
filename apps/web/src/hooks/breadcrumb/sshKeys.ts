@@ -11,12 +11,12 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'

@@ -5,25 +5,20 @@ import React, {
   useEffect,
   useMemo,
 } from 'react'
+
 import { navigate } from '@reach/router'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
-
-import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
-
-import BreadCrumbs from 'src/components/BreadCrumbs'
-import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
-import Submenu from 'src/components/SubMenu'
-import LoadStarship from 'src/components/LoadStarship'
-import { getImageAssetURLFor } from 'src/helpers/assets'
+import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
 import { useActions } from 'src/app/redux/actions'
 import { useProfile } from 'src/app/redux/profile'
-
-import useNavigate from 'src/hooks/useNavigate'
-import { Route } from 'src/hooks/useNavigationOptions'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-
-import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
+import BreadCrumbs from 'src/components/BreadCrumbs'
+import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
+import LoadStarship from 'src/components/LoadStarship'
+import Submenu from 'src/components/SubMenu'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
+import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
 
 interface PrivatePageProps {}
 
@@ -34,10 +29,8 @@ const navigateToProjects = () => {
 const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
-  const navigateHook: Route = useNavigate()
-  const {
-    currentBreadcrumb: { isLoading, isValidating },
-  } = useBreadcrumb()
+  const { currentBreadcrumb } = useBreadcrumb()
+
   useEffect(function initialize() {
     if (!profile.data) {
       fetchProfile()
@@ -52,30 +45,38 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   }, [])
 
   const deleteDialogUtils: JSX.Element = useMemo(() => {
-    if (navigateHook.meta?.deleteDialog) {
+    if (currentBreadcrumb.meta?.deleteDialog) {
       return (
-        <DeleteDialogUtils deleteDialog={navigateHook.meta?.deleteDialog} />
+        <DeleteDialogUtils
+          deleteDialog={currentBreadcrumb.meta?.deleteDialog}
+        />
       )
     }
     return <Fragment />
-  }, [navigateHook])
+  }, [currentBreadcrumb])
 
   return (
     <GridPrivatePages>
       <Nav>
         <Avatar />
         <BreadCrumbs
-          isLoading={isLoading || isValidating}
-          backgroundColor={navigateHook.meta.breadcrumbsStyle.backgroundColor}
-          borderColor={navigateHook.meta.breadcrumbsStyle.borderColor}
-          navigateCrumbs={navigateHook.meta.breadcrumbs}
-          animationHideAndResizeImage={navigateHook.meta.breadcrumbs.length > 1}
+          isLoading={
+            currentBreadcrumb.isLoading || currentBreadcrumb.isValidating
+          }
+          backgroundColor={
+            currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
+          }
+          borderColor={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
+          navigateCrumbs={currentBreadcrumb.meta.breadcrumbs}
+          animationHideAndResizeImage={
+            currentBreadcrumb.meta.breadcrumbs.length > 1
+          }
           theme={ImageThemes.Purple}
           imageOnClick={navigateToProjects}
         />
         <Submenu
-          navigateCrumbs={navigateHook.meta.subcrumbs}
-          navigateButtons={navigateHook.meta.submenuButtons}
+          navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
+          navigateButtons={currentBreadcrumb.meta.submenuButtons}
         />
       </Nav>
       <Suspense fallback={<LoadStarship />}>

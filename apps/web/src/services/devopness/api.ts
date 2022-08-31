@@ -4,11 +4,9 @@ import {
   SdkExceptions,
   SdkModels,
 } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
 import { of, from, EMPTY, Observable } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
-import { navigate } from '@reach/router'
-
-import { users } from '../../services/devopness'
 
 import {
   hasRefreshCookie,
@@ -18,7 +16,7 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from '../../helpers/cookie'
-
+import { users } from '../../services/devopness'
 import { setIsLogged } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 

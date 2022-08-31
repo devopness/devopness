@@ -11,8 +11,8 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useAction from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
@@ -202,8 +202,9 @@ export const useActionBreadcrumb = ({ actionId }: Params) => {
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       )
-      if (currentOptions)
+      if (currentOptions) {
         setBreadcrumb({ ...currentOptions, path: location.pathname })
+      }
     }
   }, [openedAction, actionId, project, profile?.id])
   return null

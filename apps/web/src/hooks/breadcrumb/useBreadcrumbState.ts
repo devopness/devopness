@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 
 type BreadcrumbStateProps = {
   isValidating: boolean

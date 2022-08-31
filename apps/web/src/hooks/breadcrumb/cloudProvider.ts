@@ -8,7 +8,7 @@ import { Params } from 'src/redux/routes/reducer'
 import { ButtonType } from 'src/components/Button'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { HistoryLocationProps } from '../useLocation'
 import { useUI } from 'src/app/redux/ui'
 import int from 'src/utils/int'
@@ -139,23 +139,23 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(`${data.navigateBasePath}/`),
             },
           ],
-          subcrumbs: credential ? [
-            {
-              label: `${credential?.name}`,
-              list: [
+          subcrumbs: credential
+            ? [
                 {
-                  label: 'All cloud providers',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  label: `${credential?.name}`,
+                  list: [
+                    {
+                      label: 'All cloud providers',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cloud provider',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
                 },
-                {
-                  label: 'Add cloud provider',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/add/`
-                  ),
-                },
-              ],
-            },
-          ] : [],
+              ]
+            : [],
           submenuButtons: [
             {
               color: getColor('gray30'),

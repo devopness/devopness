@@ -10,13 +10,13 @@ import {
   getProfileBreadcrumb,
   navigateTo,
 } from './'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
@@ -378,8 +378,7 @@ export const useEnvironmentBreadcrumb = (
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
-
-      const genericData = getStaticData(project.data, profile.id, projectId)
+      const genericData = getStaticData(project.data, profile?.id, projectId)
 
       setBreadcrumb({
         ...currentOptions.data(

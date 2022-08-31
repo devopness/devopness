@@ -1,20 +1,19 @@
 import { useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getColor } from 'src/helpers/theme'
+import { HistoryLocationProps } from '../useLocation'
 import { breadcrumbFetchOptions, Route, navigateTo } from './'
+import { useUI } from 'src/app/redux/ui'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import { useSourceProviders } from 'src/redux/source-providers'
-
-import { ButtonType } from 'src/components/Button'
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonType } from 'src/components/SubMenu'
-import { useBreadcrumb } from 'src/app/redux/breadcrumb'
-import { HistoryLocationProps } from '../useLocation'
-import { useUI } from 'src/app/redux/ui'
-import useSourceProvider from 'src/services/hooks/sourceProvider'
 import { ProvidersData } from 'src/redux/source-providers/reducer'
-
+import useSourceProvider from 'src/services/hooks/sourceProvider'
 import int from 'src/utils/int'
 
 const ROUTES = [
@@ -162,17 +161,19 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(data.navigateBasePath),
             },
           ],
-          subcrumbs: sourceProvider ? [
-            {
-              label: `${sourceProvider.provider_human_readable}`,
-              list: [
+          subcrumbs: sourceProvider
+            ? [
                 {
-                  label: 'All source providers',
-                  onClick: navigateTo(data.navigateBasePath),
+                  label: `${sourceProvider.provider_human_readable}`,
+                  list: [
+                    {
+                      label: 'All source providers',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                  ],
                 },
-              ],
-            },
-          ] : [],
+              ]
+            : [],
           submenuButtons: [
             {
               color: getColor('gray30'),
