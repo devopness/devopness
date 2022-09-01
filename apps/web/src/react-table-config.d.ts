@@ -145,6 +145,7 @@ declare module 'react-table' {
   export interface RowOriginalProps<D extends object = {}> extends D {
     disabled?: boolean
     rowType?: string
+    blockDrag?: { message?: string }
     fixedLine?: {
       activated: boolean
       lineBackgroundColor?: string

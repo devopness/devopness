@@ -63,7 +63,7 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
         if (!is_auto_generated) {
           return <Fragment />
         }
-        return 'Auto generated Step'
+        return <Fragment>Auto generated Step</Fragment>
       },
     },
   ]

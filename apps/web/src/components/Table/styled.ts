@@ -102,6 +102,17 @@ export const TableTr = styled.tr<TableTrProps>`
     &:last-child {
       padding-right: 0;
     }
+
+    &.drag-cell {
+      text-align: center;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    &.drag-cell-block {
+      text-align: center;
+      vertical-align: middle;
+      cursor: not-allowed;
+    }
   }
 
   &.indented td:nth-child(2) {

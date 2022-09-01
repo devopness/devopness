@@ -31,6 +31,7 @@ import { MdAlarmOn } from '@react-icons/all-files/md/MdAlarmOn'
 import { MdCheckCircle } from '@react-icons/all-files/md/MdCheckCircle'
 import { MdDelete } from '@react-icons/all-files/md/MdDelete'
 import { MdDevices } from '@react-icons/all-files/md/MdDevices'
+import { MdDragHandle } from '@react-icons/all-files/md/MdDragHandle'
 import { MdEdit } from '@react-icons/all-files/md/MdEdit'
 import { MdError } from '@react-icons/all-files/md/MdError'
 import { MdGroup } from '@react-icons/all-files/md/MdGroup'
@@ -89,6 +90,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'warning', component: MdWarning },
   { type: 'icon', accessor: 'checkCircle', component: MdCheckCircle },
   { type: 'icon', accessor: 'alarmOn', component: MdAlarmOn },
+  { type: 'icon', accessor: 'dragHandle', component: MdDragHandle },
   { type: 'icon', accessor: 'delete', component: MdDelete },
   { type: 'icon', accessor: 'edit', component: MdEdit },
   { type: 'icon', accessor: 'lockOpen', component: FaLockOpen },
@@ -142,17 +144,26 @@ const iconLoader = (
   accessorName: string = '',
   size: number = 13,
   color: string = '',
-  opacity: number = 1
+  opacity: number = 1,
+  label: string = ''
 ): JSX.Element => {
   const [Icon] = iconList.filter(({ accessor }) => accessor === accessorName)
 
   switch (Icon?.type) {
     case 'icon':
       const IconElement = Icon.component
-      return <IconElement opacity={opacity} size={size} color={color} />
+      return (
+        <IconElement
+          aria-label={label || ''}
+          opacity={opacity}
+          size={size}
+          color={color}
+        />
+      )
     case 'image':
       return (
         <img
+          aria-label={label || ''}
           width={`${size || 12}px`}
           height={`${size || 12}px`}
           src={Icon.component}
@@ -161,6 +172,7 @@ const iconLoader = (
     default:
       return (
         <img
+          aria-label={label || ''}
           width={`${size || 12}px`}
           height={`${size || 12}px`}
           src={getImageAssetURLFor(`icons_svgs/${accessorName}.svg`)}

@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 
 import { Route } from './'
-
-import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
 
 const routeOptions: Route = {
   regex: '/404[/]?$',

@@ -1,16 +1,15 @@
 import React from 'react'
-import styled from 'styled-components'
 
 import Button from 'app/components/core/Button'
 import Table, { Column } from 'app/components/core/Table'
 import TableLayout from 'app/components/core/TableLayout/index'
+import styled from 'styled-components'
 
 export default {
   title: 'Table - Old',
   component: Table,
   parameters: {
-    notes:
-      `
+    notes: `
       This is the core Table component, apparently it's imported into components to be further stylized.
       It consists of two components, a Table componenet alongside a Column component. It's all very confusing and I had
       a hard time understading how they work.
@@ -37,9 +36,9 @@ const columns = [
 ]
 
 const Grid = styled.div`
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  grid-gap:1em;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: 1em;
 `
 
 const Buttons = (
@@ -48,7 +47,7 @@ const Buttons = (
       small
       borderOpacity={0.8}
       variant={'outlined'}
-      color='error'
+      color="error"
       background={'white'}
     >
       Delete
@@ -58,14 +57,11 @@ const Buttons = (
       borderOpacity={0.8}
       background={'white'}
       variant={'outlined'}
-      color='primary'
+      color="primary"
     >
       Details
     </Button>
-    <Button
-      small
-      borderOpacity={0.8}
-    >
+    <Button small borderOpacity={0.8}>
       Deploy
     </Button>
   </Grid>
@@ -77,41 +73,39 @@ const rows = [
     framework: 'none',
     programming_language: 'nodejs',
     public_directory: '/public',
-    actions: Buttons
+    actions: Buttons,
   },
   {
     name: 'domain.com.br',
     framework: 'none',
     programming_language: 'golang',
     public_directory: '/public',
-    actions: Buttons
+    actions: Buttons,
   },
   {
     name: 'address.org',
     framework: 'none',
     programming_language: 'ruby',
     public_directory: '/public',
-    actions: Buttons
+    actions: Buttons,
   },
   {
     name: 'reference.gov.uk',
     framework: 'none',
     programming_language: 'python',
     public_directory: '/public',
-    actions: Buttons
+    actions: Buttons,
   },
 ]
 
 export const Common = () => (
   <TableLayout>
     <Table columns={columns} data={rows}>
-      {
-        columns.map((colum) => (
-          <Column size={2} columnId={colum.id}>
-            {value => value}
-          </Column>
-        ))
-      }
+      {columns.map((colum) => (
+        <Column size={2} columnId={colum.id}>
+          {(value) => value}
+        </Column>
+      ))}
     </Table>
   </TableLayout>
 )

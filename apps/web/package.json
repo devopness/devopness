@@ -72,6 +72,8 @@
     "react-breakpoints": "^3.0.3",
     "react-circular-progressbar": "^2.1.0",
     "react-css-loaders": "^0.0.5",
+    "react-dnd": "15.1.2",
+    "react-dnd-html5-backend": "15.1.2",
     "react-dom": "^16.8.6",
     "react-highlight": "^0.14.0",
     "react-hook-form": "^6.15.4",

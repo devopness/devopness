@@ -84,7 +84,7 @@ const PipelinesSummary = ({
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data: Cell<PipelineData>) => {
+      Cell: (data) => {
         return (
           <ActionsContainer key={data.row.id}>
             <Button

@@ -1,8 +1,8 @@
 import { useSelector, useDispatch } from 'react-redux'
-import * as breadcrumbCreators from './constants'
-import { InitialStateRoot } from 'src/redux/type'
 
+import * as breadcrumbCreators from './constants'
 import reducer, { BreadcrumbStateType, initialState } from './reducer'
+import { InitialStateRoot } from 'src/redux/type'
 
 export { reducer, initialState }
 

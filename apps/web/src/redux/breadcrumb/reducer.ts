@@ -1,9 +1,8 @@
 import * as constants from './constants'
 import { CrumbProps } from 'src/components/BreadCrumbs'
-import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import { SubMenuButtonProps } from 'src/components/SubMenu'
+import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import { CreateActionProps } from 'src/helpers/redux'
-
 import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 
 type BreadcrumbStyle = {
