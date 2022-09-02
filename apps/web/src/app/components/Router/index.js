@@ -294,8 +294,13 @@ const Router = () => {
                   Component={Teams.Summary}
                   fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
-              </PublicWrapper>
 
+                <RouteWrapper
+                  path="/add"
+                  Component={Teams.New}
+                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                />
+              </PublicWrapper>
               <PublicWrapper path="environments">
                 <NotFound default subject="environments" />
                 <RouteWrapper

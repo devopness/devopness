@@ -19,7 +19,10 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 
-const ROUTES = ['/projects/[0-9]+/teams[/]?$']
+const ROUTES = [
+  '/projects/[0-9]+/teams[/]?$',
+  '/projects/[0-9]+/teams/add[/]?$',
+]
 
 interface GetStaticData {
   navigateBasePath: string
@@ -127,6 +130,39 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [data.submenuButtons],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/teams/add[/]?$',
+      data: (data) => ({
+        regex: '/projects/[0-9]+/teams/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbTeams,
+            {
+              label: 'Teams',
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All teams',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+            {
+              label: 'Add',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
         },
       }),
     },
