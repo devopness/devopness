@@ -1,15 +1,9 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
-import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
 
-import iconLoader from 'src/helpers/iconLoader'
-import Dropdown, { Variation, DropdownOption } from 'src/components/Dropdown'
-import ArrowHead from 'src/components/Shared/Arrow/Head'
-import ArrowFletching from 'src/components/Shared/Arrow/Fletching'
-import { getColor } from 'src/helpers/theme'
+import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
+import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import { RenderedCrumbProps } from '../index'
-
 import {
   Container,
   NodeContent,
@@ -19,8 +13,12 @@ import {
   ContentIconArrow,
   Wrapper,
 } from './styled'
-
+import Dropdown, { Variation, DropdownOption } from 'src/components/Dropdown'
+import ArrowFletching from 'src/components/Shared/Arrow/Fletching'
+import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
 interface Crumb {
   /**
@@ -132,9 +130,19 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
   }
 
   const tooltipLabel = [
-    (label: string) => `${label === 'Projects' ? 'All projects' : `Project owner: ${label}`}`,
+    (label: string) =>
+      `${label === 'Projects' ? 'All projects' : `Project owner: ${label}`}`,
     (label: string) => `Project: ${label}`,
-    (label: string) => `${label === 'Environments' ? 'Project: All environments' : `Project environment: ${label}`}`,
+    (label: string) => {
+      switch (label) {
+        case 'Environments':
+          return 'Project: All environments'
+        case 'Teams':
+          return 'Project: All teams'
+        default:
+          return `Project environment: ${label}`
+      }
+    },
     (label: string) => `Environment resource: ${label || 'All environments'}`,
   ]
 
@@ -213,18 +221,12 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
                   exit="hide"
                 >
                   {crumb?.label && (
-                    <Text
-                      id="content-text"
-                      className="content-text"
-                    >
+                    <Text id="content-text" className="content-text">
                       {crumb.label}
                     </Text>
-
                   )}
                 </motion.div>
-
               </AnimatePresence>
-
             </NodeContent>
             {crumbValue.list.length > 0 && (
               <ContentIconArrow
@@ -266,7 +268,6 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
         </Wrapper>
       </Tooltip>
     </Container>
-
   )
 }
 

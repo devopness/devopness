@@ -1,24 +1,22 @@
-import { useRoutes } from 'src/redux/routes'
-
-import useProfile from 'src/services/hooks/profile'
-import useLocation from 'src/hooks/useLocation'
-import { useEnvironmentBreadcrumb } from 'src/hooks/breadcrumb/environment'
-import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
-import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
+import { breadcrumbFetchOptions } from './breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
-import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
-import { useNotFoundBreadcrumb } from 'src/hooks/breadcrumb/notFound'
-import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
-import { useNetworkRuleBreadcrumb } from 'src/hooks/breadcrumb/networkRule'
+import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
+import { useCloudProviderBreadcrumb } from 'src/hooks/breadcrumb/cloudProvider'
 import { useCronJobBreadcrumb } from 'src/hooks/breadcrumb/cronJob'
 import { useDaemonsBreadcrumb } from 'src/hooks/breadcrumb/daemon'
+import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
+import { useEnvironmentBreadcrumb } from 'src/hooks/breadcrumb/environment'
+import { useNetworkRuleBreadcrumb } from 'src/hooks/breadcrumb/networkRule'
+import { useNotFoundBreadcrumb } from 'src/hooks/breadcrumb/notFound'
 import { useProjectsBreadcrumb } from 'src/hooks/breadcrumb/projects'
-import { useSourceProviderBreadcrumb } from 'src/hooks/breadcrumb/sourceProvider'
-import { useCloudProviderBreadcrumb } from 'src/hooks/breadcrumb/cloudProvider'
-
 import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
-
-import { breadcrumbFetchOptions } from './breadcrumb'
+import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
+import { useSourceProviderBreadcrumb } from 'src/hooks/breadcrumb/sourceProvider'
+import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
+import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
+import useLocation from 'src/hooks/useLocation'
+import { useRoutes } from 'src/redux/routes'
+import useProfile from 'src/services/hooks/profile'
 
 const useBreadcrumbGeneration = () => {
   const {
@@ -40,6 +38,7 @@ const useBreadcrumbGeneration = () => {
   useCronJobBreadcrumb(params || {}, profile, location)
   useDaemonsBreadcrumb(params || {}, profile, location)
   useServersBreadcrumb(params || {}, profile, location)
+  useTeamBreadcrumb(params || {}, profile, location)
   useNotFoundBreadcrumb()
 
   return null

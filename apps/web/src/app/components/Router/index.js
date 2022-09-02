@@ -33,6 +33,7 @@ import Projects from 'src/pages/Projects'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
+import Teams from 'src/pages/Teams'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
@@ -284,6 +285,16 @@ const Router = () => {
                 Component={Projects.Dashboard}
                 fallback={<CardLoadEffectGenerator numberOfCards={3} />}
               />
+
+              <PublicWrapper path="teams">
+                <NotFound default subject="teams" />
+
+                <RouteWrapper
+                  path="/"
+                  Component={Teams.Summary}
+                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                />
+              </PublicWrapper>
 
               <PublicWrapper path="environments">
                 <NotFound default subject="environments" />
