@@ -11,6 +11,11 @@ type Modify = {
     pipelineData: SdkModels.Pipeline,
     callback: (response: ApiResponse<void>) => any
   ) => any
+  addStep: (
+    pipelineId: number,
+    pipelineStepCreate: SdkModels.PipelineStepCreate,
+    callback: (response: ApiResponse<SdkModels.PipelineStep>) => any
+  ) => any
 }
 
 const fetcher = async (key: string, pipelineId: number) => {
@@ -36,6 +41,20 @@ const usePipeline = (
         const response = await devopnessApi.pipelines.updatePipeline(
           pipelineId,
           pipeline
+        )
+        setIsUpdating(false)
+        return callback(response)
+      } catch (error) {
+        setIsUpdating(false)
+        throw error
+      }
+    },
+    addStep: async (pipelineId, pipelineStep, callback) => {
+      try {
+        setIsUpdating(true)
+        const response = await devopnessApi.pipelines.steps.createPipelineStep(
+          pipelineId,
+          pipelineStep
         )
         setIsUpdating(false)
         return callback(response)

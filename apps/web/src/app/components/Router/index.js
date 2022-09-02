@@ -27,6 +27,7 @@ import Environments from 'src/pages/Environments'
 import Members from 'src/pages/Environments/Members'
 import NetworkRules from 'src/pages/NetworkRules'
 import Pipelines from 'src/pages/Pipelines'
+import PipelineSteps from 'src/pages/Pipelines/Steps'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Projects from 'src/pages/Projects'
@@ -342,7 +343,12 @@ const Router = () => {
                   />
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId/steps"
-                    Component={Pipelines.Steps}
+                    Component={PipelineSteps.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/pipelines/:pipelineId/steps/add"
+                    Component={PipelineSteps.New}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
