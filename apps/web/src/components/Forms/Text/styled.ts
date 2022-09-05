@@ -10,7 +10,7 @@ export const Line = styled.div`
   box-sizing: border-box;
   width: 100%;
   height: 1px;
-  background-color: #DDE4FD;
+  background-color: #dde4fd;
 `
 
 export const Title = styled.h1`
@@ -27,4 +27,8 @@ export const Paragraph = styled.p`
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
   line-height: 1.5;
+
+  a {
+    color: ${getColor('primary')};
+  }
 `

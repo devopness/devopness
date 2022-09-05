@@ -1,28 +1,26 @@
 import React from 'react'
 
-import {
-  Wrapper,
-  Line,
-  Title,
-  Paragraph
-} from './styled'
+import { Wrapper, Line, Title, Paragraph } from './styled'
 
 interface TextProps {
-  title: string;
-  subTitle?: string;
+  title: string
+  subTitle?: string
 }
 
 const Text = ({ title, subTitle }: TextProps): JSX.Element => (
   <Wrapper>
-    <Title className='translate'>{title}</Title>
-    <Paragraph className='translate'>{subTitle}</Paragraph>
+    <Title className="translate">{title}</Title>
+    <Paragraph
+      className="translate"
+      dangerouslySetInnerHTML={{ __html: subTitle! }}
+    />
     <Line />
   </Wrapper>
 )
 
 Text.defaultProps = {
   title: '',
-  subTitle: ''
+  subTitle: '',
 }
 
 export default Text

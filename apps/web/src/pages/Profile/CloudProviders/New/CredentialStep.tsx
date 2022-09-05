@@ -1,8 +1,10 @@
 import React from 'react'
-import { Text, Input } from 'src/components/Forms'
 import { useFormContext } from 'react-hook-form'
-import DynamicField from 'src/components/Forms/DynamicField'
+
 import { SdkModels } from '@devopness/sdk-js'
+
+import { Text, Input } from 'src/components/Forms'
+import DynamicField from 'src/components/Forms/DynamicField'
 
 interface CredentialStepProps {
   credentials: SdkModels.CloudProviderProperty[]
@@ -28,13 +30,25 @@ const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
     })
   )
   const form = useFormContext()
+
+  const docLink = (csp: 'aws' | 'gcp' | 'default') => {
+    const text = {
+      aws: `For more information, go to "<a href="https://www.devopness.com/docs/cloud-provider-credentials/add-cloud-provider-credential-aws/" rel="noopener" target="__blank">Add AWS Credential</a>" documentation.`,
+      gcp: `For more information, go to "<a href="https://www.devopness.com/docs/cloud-provider-credentials/add-cloud-provider-credential-gcp/" rel="noopener" target="__blank">Add Google Cloud Platform Credential</a>" documentation.`,
+      default: '',
+    }
+    return text[csp] ?? text['default']
+  }
+
   return (
     <>
       <Text
         title="Enter your credentials"
         subTitle={`
           It’s critical that your credential key have the permissions
-          to create instances, otherwise Devopness will be unable to add new Servers.
+          to create instances, otherwise Devopness will be unable to add new Servers. ${docLink(
+            form.watch('provider_code')?.value
+          )}
         `}
       />
       <Input
