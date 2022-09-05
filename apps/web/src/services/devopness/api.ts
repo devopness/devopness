@@ -4,7 +4,6 @@ import {
   SdkExceptions,
   SdkModels,
 } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import { of, from, EMPTY, Observable } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 

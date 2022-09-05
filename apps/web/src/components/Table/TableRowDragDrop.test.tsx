@@ -14,17 +14,20 @@ interface TableProps {
   onDrop: onDrop
   columns: any
   data: any[]
+  onDrag(data: boolean): void
 }
 
 const renderTestsList = (
   TableProps: Partial<TableProps>
 ): RenderResult & { props: TableProps } => {
   const onDropFn = jest.fn()
+  const onDragFn = jest.fn()
 
   const tableDefaultProps: TableProps = {
     onDrop: onDropFn,
     columns: mockedTableColumns,
     data: mockedTableData,
+    onDrag: onDragFn,
   }
 
   const renderTableProps: any = Object.assign<TableProps, Partial<TableProps>>(
@@ -37,6 +40,7 @@ const renderTestsList = (
         columns={renderTableProps.columns}
         data={renderTableProps.data}
         onDrop={renderTableProps.onDrop}
+        onDrag={renderTableProps.onDrag}
       />
     ),
     props: renderTableProps,
@@ -58,10 +62,14 @@ describe('drag and drop table', () => {
     const rowsNodesCollection = component.container.getElementsByTagName('tr')
     dragAndDrop(draggableNodesCollection[0], rowsNodesCollection[2])
 
-    expect(component.props.onDrop).toHaveBeenNthCalledWith(1, {
-      fromIndex: 0,
-      toIndex: 1,
-    })
+    expect(component.props.onDrop).toHaveBeenNthCalledWith(
+      1,
+      {
+        fromIndex: 0,
+        toIndex: 1,
+      },
+      expect.anything()
+    )
   })
   it('Drag the last row and drop it in the first row', () => {
     const component = renderTestsList({})
@@ -71,10 +79,14 @@ describe('drag and drop table', () => {
       draggableNodesCollection[draggableNodesCollection.length - 1]
     dragAndDrop(lastDraggableNode, rowsNodesCollection[1])
 
-    expect(component.props.onDrop).toHaveBeenNthCalledWith(1, {
-      fromIndex: draggableNodesCollection.length - 1,
-      toIndex: 0,
-    })
+    expect(component.props.onDrop).toHaveBeenNthCalledWith(
+      1,
+      {
+        fromIndex: draggableNodesCollection.length - 1,
+        toIndex: 0,
+      },
+      expect.anything()
+    )
   })
   it('Should assert all the header cells', () => {
     const component = renderTestsList({})

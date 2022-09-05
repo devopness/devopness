@@ -1,8 +1,9 @@
 import { SdkModels } from '@devopness/sdk-js'
+
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  addTeamToEnvironment: (
+  addTeamProject: (
     environmentId: number,
     teamCreate: SdkModels.TeamCreate,
     callbackSuccess: Function,
@@ -10,10 +11,7 @@ export default {
   ) => {
     return handleApiResponse(
       () => {
-        return devopnessApi.environments.teams.addTeamToEnvironment(
-          environmentId,
-          teamCreate
-        )
+        return devopnessApi.projects.teams.addTeam(environmentId, teamCreate)
       },
       callbackSuccess,
       callbackError,

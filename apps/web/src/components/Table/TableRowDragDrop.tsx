@@ -15,11 +15,16 @@ import iconLoader from 'src/helpers/iconLoader'
 import { moveArrayItem } from 'src/helpers/moveArrayItem'
 import { getColor } from 'src/helpers/theme'
 import int from 'src/utils/int'
+export interface MovingDataParams {
+  fromIndex: number
+  toIndex: number
+}
 
 function TableRowDragDrop<T extends object = {}>({
   columns,
   data,
   onDrop,
+  onDrag,
 }: TableOptions<T>): ReactElement {
   const [sortedData, setSortedData] = useState<T[]>([])
 
@@ -29,10 +34,7 @@ function TableRowDragDrop<T extends object = {}>({
     }
   }, [data])
 
-  const [moving, setMoving] = useState<{
-    fromIndex: number
-    toIndex: number
-  } | null>(null)
+  const [moving, setMoving] = useState<MovingDataParams | null>(null)
   const getRowId = useCallback((row: any) => {
     return row.id
   }, [])
@@ -55,12 +57,7 @@ function TableRowDragDrop<T extends object = {}>({
   return (
     <DndProvider backend={HTML5Backend}>
       <TableWrapper smallContainer>
-        <BaseTable
-          empty={data.length === 0}
-          smallContainer={false}
-          disabledTable={false}
-          {...getTableProps()}
-        >
+        <BaseTable empty={sortedData.length === 0} {...getTableProps()}>
           <thead>
             {headerGroups.map((headerGroup) => (
               <tr {...headerGroup.getHeaderGroupProps()}>
@@ -80,8 +77,10 @@ function TableRowDragDrop<T extends object = {}>({
                 <TableRow<T>
                   index={index}
                   row={row}
+                  onDrag={onDrag}
                   onDrop={() => {
-                    onDrop(moving)
+                    if (!moving) return
+                    onDrop(moving, sortedData)
                     setMoving(null)
                   }}
                   moveRow={moveRow}
@@ -103,6 +102,7 @@ interface TableRowParams<T extends {}> {
   index: number
   moveRow(dragIndex: number, hoverIndex: number): void
   onDrop(): void
+  onDrag(isDragging: boolean): void
 }
 
 function TableRow<T extends {}>({
@@ -110,6 +110,7 @@ function TableRow<T extends {}>({
   index,
   moveRow,
   onDrop,
+  onDrag,
 }: TableRowParams<T>) {
   const dropRef = useRef<HTMLTableRowElement>(null)
   const dragRef = useRef<HTMLTableCellElement>(null)
@@ -168,6 +169,10 @@ function TableRow<T extends {}>({
     }),
     end: onDrop,
   })
+
+  useEffect(() => {
+    onDrag(isDragging)
+  }, [isDragging, onDrag])
 
   const opacity = isDragging ? 0 : 1
   preview(drop(dropRef))

@@ -6,7 +6,6 @@ import TableLayout from 'app/components/core/TableLayout/index'
 import styled from 'styled-components'
 
 export default {
-  title: 'Table - Old',
   component: Table,
   parameters: {
     notes: `
