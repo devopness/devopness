@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, memo, Fragment } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Column, Cell, RowOriginalProps } from 'react-table'
+import { Column, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
@@ -44,6 +44,7 @@ interface ConfirmInformations {
   commitUrl: string
   commitedAt: string
   responsibleByCommit: string
+  pipeline: string
 }
 
 interface ServerTableDataProps {
@@ -76,6 +77,7 @@ const DeployStep = () => {
       commitUrl: '-',
       commitedAt: '-',
       responsibleByCommit: '-',
+      pipeline: '-',
     })
   const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
   const [allChecked, setAllChecked] = useState<boolean>(false)
@@ -92,6 +94,7 @@ const DeployStep = () => {
   const { openedApplication } = useApplications()
 
   const watchBranchField = watch('branch')
+  const watchPipelineField = watch('pipeline')
 
   const handleTableRows = useCallback(
     (servers: SdkModels.Server[]): void => {
@@ -128,6 +131,14 @@ const DeployStep = () => {
         const commitedAt = formatCommitDate(
           repositoryBranch.commit.committed_at
         )
+        let pipeline = '-'
+
+        if (
+          watchPipelineField &&
+          Object.keys(watchPipelineField).includes('value')
+        ) {
+          pipeline = watchPipelineField.value?.name
+        }
 
         setConfirmInformations({
           applicationWeb,
@@ -140,10 +151,11 @@ const DeployStep = () => {
           commit: repositoryBranch.commit.message,
           commitHash: repositoryBranch.commit.hash.slice(0, 8),
           commitUrl: repositoryBranch.commit.url,
+          pipeline,
         })
       }
     },
-    [openedApplication.data, watchBranchField]
+    [watchBranchField, watchPipelineField]
   )
 
   const isCommitHashesEquals = (
@@ -207,6 +219,7 @@ const DeployStep = () => {
     if (openedApplication.data && openedApplication.data?.servers) {
       handleTableRows(openedApplication.data.servers)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedApplication.data])
 
   useEffect(() => {
@@ -227,15 +240,15 @@ const DeployStep = () => {
         }
       }
     }
-  }, [openedApplication.data, watchBranchField])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openedApplication.data, watchBranchField, watchPipelineField])
 
   return (
     <Fragment>
       <Text
         title="Ready to deploy?"
         subTitle={`
-          Confirm the branch, commit and servers you want to deploy your Application.
-          You can always click in the hyperlink of the commit for more information.
+        Confirm the branch, pipeline, commit and servers you want  to deploy your Application. You can always click in the hyperlink of the commit for more information.
         `}
       />
       <ContentInformation>
@@ -282,7 +295,8 @@ const DeployStep = () => {
               {iconLoader('branch', 13)}
             </ContentIcon>
             <BranchDescription>
-              Branch: {confirmInformation.branch}
+              Branch: {confirmInformation.branch} / Pipeline:{' '}
+              {confirmInformation.pipeline}
             </BranchDescription>
           </BranchInformation>
           <BranchInformation>

@@ -1,18 +1,21 @@
 import React, { useCallback, useEffect, useState, Fragment } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { SdkModels } from '@devopness/sdk-js'
 import branchStepImage from 'assets/images/deploy_application.png'
 
-import { useRepositories } from 'src/app/redux/repositories'
+import { Img } from './styled'
 import { useApplications } from 'src/app/redux/applications'
-
+import { useRepositories } from 'src/app/redux/repositories'
 import { Text, Label, Illustration } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
+import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 
-import { Img } from './styled'
+interface BranchStepProps {
+  applicationId: string
+}
 
-const handleFormatSelectData = (branch: SdkModels.RepositoryBranch) => {
+const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
   const option: OptionProps = {
     label: '',
     iconNameLabel: 'branch',
@@ -26,21 +29,42 @@ const handleFormatSelectData = (branch: SdkModels.RepositoryBranch) => {
   }
 
   if (branch.commit && branch.commit.hash && branch.commit.message) {
-    option.labelDescription = `(${branch.commit.hash.slice(0, 8)}) ${branch.commit.message
+    option.labelDescription = `(${branch.commit.hash.slice(0, 8)}) ${
+      branch.commit.message
     }`
   }
 
   return option
 }
 
-const BranchStep = () => {
+const handleFormatPipelineSelectData = (pipeline: SdkModels.Pipeline) => {
+  const option: OptionProps = {
+    label: '',
+    iconNameLabel: 'deploy',
+    labelDescription: '',
+    iconNameLabelDescription: '',
+    value: pipeline,
+  }
+
+  if (pipeline.name) {
+    option.label = pipeline.name
+  }
+
+  return option
+}
+
+const BranchStep = ({ applicationId }: BranchStepProps) => {
   const [branchOptions, setBranchOptions] = useState<OptionProps[]>([])
+  const [pipelineOptions, setPipelineOptions] = useState<OptionProps[]>([])
 
   const { openedApplication } = useApplications()
   const { fetchRepository, openedRepository, resetOpenedRepository } =
     useRepositories()
   const { control, setValue, formState, setError, clearErrors } =
     useFormContext()
+  const { data: pipelines, isLoading: loadingPipelines } =
+    usePipelinesByResource('applications', Number(applicationId), 1)
+
   useEffect(() => {
     if (openedRepository?.error) {
       setError('apiError', {
@@ -50,6 +74,7 @@ const BranchStep = () => {
     } else if (openedRepository.error?.message?.apiError) {
       clearErrors('apiError')
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedRepository?.error])
 
   const handleFetchRepository = useCallback(
@@ -64,6 +89,7 @@ const BranchStep = () => {
         })
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   )
 
@@ -76,7 +102,12 @@ const BranchStep = () => {
       ) {
         const lastDeploy = openedApplication.data.last_deployments.live
 
-        if (lastDeploy && lastDeploy.action_data && lastDeploy.action_data.commit && lastDeploy.action_data.commit.branch) {
+        if (
+          lastDeploy &&
+          lastDeploy.action_data &&
+          lastDeploy.action_data.commit &&
+          lastDeploy.action_data.commit.branch
+        ) {
           const branchFound = repository.branches.find((branch) => {
             return branch.name === lastDeploy.action_data.commit.branch
           })
@@ -96,21 +127,30 @@ const BranchStep = () => {
       handleFindLastDeployment(repository)
 
     if (lastDeployment) {
-      const optionDefault = handleFormatSelectData(lastDeployment)
+      const optionDefault = handleFormatBranchSelectData(lastDeployment)
       setValue('branch', optionDefault)
     }
 
     if (Array.isArray(repository.branches)) {
-      const branchOptions = repository.branches.map(handleFormatSelectData)
+      const branchOptions = repository.branches.map(
+        handleFormatBranchSelectData
+      )
 
       setBranchOptions(branchOptions)
     }
+  }
+
+  const handlePipelineSelectOptions = (pipelines: SdkModels.Pipeline[]) => {
+    const pipelineOptions = pipelines.map(handleFormatPipelineSelectData)
+
+    setPipelineOptions(pipelineOptions)
   }
 
   useEffect(() => {
     if (openedRepository.data) {
       handleBranchSelectOptions(openedRepository.data)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedRepository.data])
 
   useEffect(() => {
@@ -121,14 +161,21 @@ const BranchStep = () => {
     return () => {
       resetOpenedRepository()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedApplication.data])
+
+  useEffect(() => {
+    if (Array.isArray(pipelines?.data)) {
+      handlePipelineSelectOptions(pipelines.data)
+    }
+  }, [pipelines])
+
   return (
     <Fragment>
       <Text
-        title="Select a branch"
+        title="Select a branch and pipeline"
         subTitle={`
-          Choosing a branch we gonna use the head commit and in the next step you can
-          confirm the information to deploy it.
+          Choosing which pipeline will run the desired branch.
         `}
       />
       <Illustration>
@@ -152,6 +199,23 @@ const BranchStep = () => {
         )}
         key="branch"
         name="branch"
+        rules={{ required: true }}
+        defaultValue={null}
+      />
+      <Label value="Select a pipeline" />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <SelectCustom
+            inputref={ref}
+            options={pipelineOptions}
+            error={formState.errors?.apiError || formState.errors?.pipeline}
+            isLoading={loadingPipelines}
+            {...controllerProps}
+          />
+        )}
+        key="pipeline"
+        name="pipeline"
         rules={{ required: true }}
         defaultValue={null}
       />

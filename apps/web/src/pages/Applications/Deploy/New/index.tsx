@@ -1,20 +1,25 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useDeployments } from 'src/app/redux/deployments'
-import { Container, Steppers } from 'src/components/Forms'
-import useLocation from 'src/hooks/useLocation'
-import { useNotifications } from 'src/hooks/notification'
+import { SdkModels } from '@devopness/sdk-js'
 
 import BranchStep from './BranchStep'
 import Deploytep from './DeployStep'
+import { useDeployments } from 'src/app/redux/deployments'
+import { Container, Steppers } from 'src/components/Forms'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 
 export interface DeployFormProps {
   branch: {
     icon: string
     label: string
     value: SdkModels.RepositoryBranch
+  }
+  pipeline: {
+    icon: string
+    label: string
+    value: SdkModels.Pipeline
   }
 }
 
@@ -36,11 +41,13 @@ const DeployForm = ({ applicationId }: DeployProps) => {
 
   const onSubmit = (formData: DeployFormProps): void => {
     const { name, commit } = formData.branch.value
+    const { id: pipelineId } = formData.pipeline.value
 
     if (name && commit) {
       const createData: SdkModels.ApplicationDeployment = {
         type: SdkModels.DeploymentType.Deploy,
         branch: name,
+        pipeline_id: pipelineId,
       }
 
       addApplicationDeployment(applicationId, createData)
@@ -51,6 +58,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     if (applicationDeployments.success) {
       notifySuccess('Deployment triggered, please wait.')
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applicationDeployments.success])
 
   const onCancel = () => {
@@ -65,9 +73,9 @@ const DeployForm = ({ applicationId }: DeployProps) => {
 
   const steppers = [
     {
-      label: 'Branch',
-      component: <BranchStep key="branch_step" />,
-      validateFields: ['branch'],
+      label: 'Branch and pipeline',
+      component: <BranchStep key="branch_step" applicationId={applicationId} />,
+      validateFields: ['branch', 'pipeline'],
     },
     {
       label: 'Deploy',
@@ -85,6 +93,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     return function clearApplicationDeploymentData() {
       resetApplicationDeployments()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applicationDeployments.success])
 
   return (
