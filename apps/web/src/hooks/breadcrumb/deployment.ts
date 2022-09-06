@@ -123,12 +123,6 @@ const getDeploymentBreadcrumb = (
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'Pipeline',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/pipeline/`),
-      active: /pipeline[/]?$/.test(window.location.pathname),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
       label: 'Pipelines',
       onClick: navigateTo(`${navigateBasePath}/${application.id}/pipelines/`),
       active: /pipelines[/]?$/.test(window.location.pathname),

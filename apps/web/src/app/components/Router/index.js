@@ -19,7 +19,6 @@ import Applications from 'src/pages/Applications'
 import ConfigurationFiles from 'src/pages/Applications/ConfigurationFiles'
 import Deploy from 'src/pages/Applications/Deploy'
 import Deployments from 'src/pages/Applications/Deployments'
-import Pipeline from 'src/pages/Applications/Pipeline'
 import SSL from 'src/pages/Applications/SSL'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
@@ -41,7 +40,6 @@ import { useRoutes } from 'src/redux/routes'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
 import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
-import ApplicationPipelinesWrapper from 'src/router/wrappers/ApplicationPipelinesWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsWrapper'
 import EnvironmentDaemonsWrapper from 'src/router/wrappers/EnvironmentDaemonsWrapper'
@@ -697,28 +695,6 @@ const Router = () => {
                           />
                         </ApplicationDeploymentsWrapper>
                       </PublicWrapper>
-
-                      <ApplicationPipelinesWrapper path="pipeline">
-                        <NotFound default subject="pipeline" />
-                        <RouteWrapper
-                          path="/"
-                          Component={Pipeline.Summary}
-                          fallback={
-                            <LoadingTable
-                              cells={loadingTableCells.application_pipelines}
-                            />
-                          }
-                        />
-                        <RouteWrapper
-                          path="add"
-                          Component={Pipeline.New}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                      </ApplicationPipelinesWrapper>
                       <PublicWrapper path="files">
                         <NotFound default subject="configuration-files" />
                         <RouteWrapper

@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   fetchApplications: (
@@ -79,44 +80,6 @@ export default {
   ) =>
     handleApiResponse(
       () => devopnessApi.applications.deleteApplication(applicationId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
-  listApplicationScripts: (
-    applicationId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () => devopnessApi.applications.listApplicationScripts(applicationId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
-  addScriptToApplication: (
-    applicationId: number,
-    applicationScriptCreate: SdkModels.ScriptCreate,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.applications.addScriptToApplication(
-          applicationId,
-          applicationScriptCreate
-        ),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
-  deleteScript: (
-    scriptId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () => devopnessApi.scripts.deleteScript(scriptId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }

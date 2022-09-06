@@ -42,9 +42,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
 
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
-
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -125,16 +122,6 @@ const getStaticData = (
             }/deployments/`
           ),
           active: window.location.pathname.includes('deployments'),
-          activeColor: getColor('navigationActivePage'),
-        },
-        {
-          label: 'Pipeline',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId || params.resourceId
-            }/pipeline/`
-          ),
-          active: /pipeline[/]?$/.test(window.location.pathname),
           activeColor: getColor('navigationActivePage'),
         },
         {
@@ -341,14 +328,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
                 {
-                  label: 'Pipeline',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/pipeline/`
-                  ),
-                },
-                {
                   label: 'Pipelines',
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${
@@ -461,110 +440,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline[/]?$',
-      data: (params, data, application) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: application
-            ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/`
-                  ),
-                },
-                {
-                  label: 'Pipeline',
-                  list: data.applicationActionOptions,
-                },
-              ]
-            : [],
-          submenuButtons: [
-            {
-              label: 'DEPLOY',
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
-                }/deploy/`
-              ),
-            },
-            {
-              label: 'ADD STEP',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
-                }/pipeline/add/`
-              ),
-            },
-          ],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
-      data: (params, data, application) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipeline/add[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: application
-            ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/`
-                  ),
-                },
-                {
-                  label: 'Pipeline',
-                  list: data.applicationActionOptions,
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/pipeline/`
-                  ),
-                },
-                { label: 'Add', list: [] },
-              ]
-            : [],
           submenuButtons: [],
         },
       }),
