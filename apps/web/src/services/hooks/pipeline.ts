@@ -56,6 +56,25 @@ const usePipeline = (
     },
     []
   )
+  const deleteStep = useCallback(
+    async (
+      pipelineId: number,
+      stepId: number,
+      callbackSuccess: () => void,
+      callbackError: (error: Error) => void
+    ) => {
+      handleApiMutate(
+        () =>
+          devopnessApi.pipelines.steps.unlinkStepFromPipeline(
+            pipelineId,
+            stepId
+          ),
+        callbackSuccess,
+        callbackError
+      )
+    },
+    []
+  )
 
   const modify: Modify = {
     update: async (pipelineId, pipeline, callback) => {
@@ -97,6 +116,7 @@ const usePipeline = (
     mutate,
     modify,
     updateStep,
+    deleteStep,
   }
 }
 

@@ -1,8 +1,11 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { Column } from 'react-table'
 
+import { ActionsContainer } from './styled'
+import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import TableRowDragDrop, {
   MovingDataParams,
@@ -30,12 +33,12 @@ interface StepData {
 }
 
 const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
-  const { notifyError } = useNotifications()
-
+  const { notifyError, notifySuccess } = useNotifications()
   const [isDragging, setIsDragging] = useState(false)
+  const [deleteItem, setDeleteItem] = useState<any>(null)
   const [stepsData, setStepsData] = useState<StepData[]>([])
   const [pendingUpdate, setPendingUpdate] = useState<number>(0)
-  const { isLoading, pipeline, mutate, updateStep } = usePipeline(
+  const { isLoading, pipeline, mutate, updateStep, deleteStep } = usePipeline(
     Number(pipelineId),
     {
       revalidateIfStale: !isDragging,
@@ -133,23 +136,49 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
       )
   }, [pipeline?.data?.steps])
 
+  const handleDeletePipelineStep = () => {
+    const pipeline = int(pipelineId)
+    if (pipeline) {
+      deleteStep(
+        pipeline,
+        deleteItem.id,
+        () => {
+          mutate()
+          setDeleteItem(null)
+          notifySuccess('Pipeline step was successfully removed')
+        },
+        (error) => {
+          notifyError(error.message)
+        }
+      )
+    }
+  }
   return (
-    <TableWrapper
-      isLoading={isLoading}
-      loadingTableCells={loadingTableCells.application_pipelines}
-      isEmpty={!pipeline?.data?.steps?.length}
-      emptyData={{
-        image: EMPTY_APPLICATIONS,
-      }}
-    >
-      <TableRowDragDrop<StepData>
-        columns={columns}
-        data={stepsData}
-        onDrop={orderData}
-        onDrag={setIsDragging}
-        hoverColor={getColor('lightApplications')}
+    <>
+      <DeleteDialog
+        label="You are about to delete this pipeline step"
+        handleClose={() => setDeleteItem(null)}
+        isOpen={!!deleteItem}
+        onDelete={handleDeletePipelineStep}
+        item={deleteItem}
       />
-    </TableWrapper>
+      <TableWrapper
+        isLoading={isLoading}
+        loadingTableCells={loadingTableCells.application_pipelines}
+        isEmpty={!pipeline?.data?.steps?.length}
+        emptyData={{
+          image: EMPTY_APPLICATIONS,
+        }}
+      >
+        <TableRowDragDrop<StepData>
+          columns={columns}
+          data={stepsData}
+          onDrop={orderData}
+          onDrag={setIsDragging}
+          hoverColor={getColor('lightApplications')}
+        />
+      </TableWrapper>
+    </>
   )
 }
 
