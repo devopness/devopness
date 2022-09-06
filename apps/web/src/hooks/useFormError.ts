@@ -3,24 +3,35 @@ import { ErrorOption } from 'react-hook-form'
 
 import { SdkExceptions } from '@devopness/sdk-js'
 
-type ParseApiError = (error: Error) => {
+type ParseApiError = (
+  error: Error & {
+    status?: number
+  }
+) => {
   formError: { field: string; apiMessage: string }
   fieldError: [string, ErrorOption]
 }
 
 export const parseApiError: ParseApiError = (error) => {
-  const parsedError: SdkExceptions.ErrorResponseData = JSON.parse(
-    JSON.stringify(error)
-  ).errors
-  const apiMessage = error.message
-  const firstError = Object.entries(parsedError)[0]
-  const [name, message] = firstError
-  const splitedName = name.split('.')
-  const parsedName = splitedName[splitedName.length - 1]
+  if (error.status === 403) {
+    return {
+      formError: { field: '', apiMessage: error.message },
+      fieldError: [error.message, { type: 'api', message: error.message }],
+    }
+  } else {
+    const parsedError: SdkExceptions.ErrorResponseData = JSON.parse(
+      JSON.stringify(error)
+    ).errors
+    const apiMessage = error.message
+    const firstError = Object.entries(parsedError)[0]
+    const [name, message] = firstError
+    const splitedName = name.split('.')
+    const parsedName = splitedName[splitedName.length - 1]
 
-  return {
-    formError: { field: name, apiMessage },
-    fieldError: [parsedName, { type: 'api', message: message[0] }],
+    return {
+      formError: { field: name, apiMessage },
+      fieldError: [parsedName, { type: 'api', message: message[0] }],
+    }
   }
 }
 

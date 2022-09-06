@@ -18,10 +18,12 @@ import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
+import useTeam from 'src/services/hooks/team'
 
 const ROUTES = [
   '/projects/[0-9]+/teams[/]?$',
   '/projects/[0-9]+/teams/add[/]?$',
+  '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
 ]
 
 interface GetStaticData {
@@ -37,15 +39,16 @@ interface BreadcrumbList {
   regex: string
   data(
     data: GetStaticData,
-    projectId: string | undefined,
-    project: SdkModels.Project,
+    teamId: string | undefined,
+    team: SdkModels.Team,
     setDeleteDialog: (open: boolean) => void
   ): Route
 }
 
 const getStaticData = (
   project: SdkModels.Project,
-  profileId: number
+  profileId: number,
+  teamId: number
 ): GetStaticData => {
   const isProjectOwner = project.created_by_user?.id === profileId
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
@@ -57,14 +60,13 @@ const getStaticData = (
   }
   const ownerActions = [
     {
-      label: 'All teams',
-      onClick: navigateTo(`${navigateBasePath}/`),
-      active: true,
+      label: 'All members',
+      onClick: navigateTo(`${navigateBasePath}/${teamId}/members`),
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'Add team',
-      onClick: navigateTo(`${navigateBasePath}/add/`),
+      label: 'Add member',
+      onClick: navigateTo(`${navigateBasePath}/${teamId}/members/add`),
     },
   ]
 
@@ -103,7 +105,7 @@ const getStaticData = (
   }
 }
 
-const getTeamsBreadcrumb = (): BreadcrumbList[] => {
+const getTeamsBreadcrumb = (team: SdkModels.Team): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/teams[/]?$',
@@ -166,15 +168,49 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex: '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
+      data: (data) => ({
+        regex: '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbTeams,
+            {
+              label: team.name,
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: team.name,
+              list: data.isProjectOwner ? data.ownerActions : [],
+              onClick: navigateTo(`${data.navigateBasePath}/${team.id}`),
+            },
+            {
+              label: 'Edit',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
   ]
 }
 
 export const useTeamBreadcrumb = (
-  { projectId }: Params,
+  { projectId, teamId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { team } = useTeam(Number(teamId), breadcrumbFetchOptions)
   const { setDeleteDialog } = useUI()
   const { setBreadcrumb } = useBreadcrumb()
 
@@ -184,12 +220,16 @@ export const useTeamBreadcrumb = (
     )
 
     if (project && isCurrentRoute) {
-      const routeOptions = getTeamsBreadcrumb()
+      const routeOptions = getTeamsBreadcrumb(team?.data)
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(project.data, profile.id)
+      const genericData = getStaticData(
+        project.data,
+        profile.id,
+        Number(teamId)
+      )
 
       setBreadcrumb({
         ...currentOptions.data(

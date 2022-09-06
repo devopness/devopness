@@ -1,0 +1,119 @@
+import React, { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import { Text, Label, Input, Container, Button } from 'src/components/Forms'
+import Alert from 'src/components/Forms/Alert'
+import { useNotifications } from 'src/hooks/notification'
+import { parseApiError } from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useTeam from 'src/services/hooks/team'
+
+interface FormData {
+  type: {
+    label: string
+    value: any
+  }
+  name: string
+}
+
+interface EditTeamProps {
+  teamId: number
+  projectId: number
+}
+
+const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
+  const { navigate } = useLocation()
+  const { notifySuccess } = useNotifications()
+  const [formError, setFormError] = useState<null | {
+    field: string
+    apiMessage: string
+  }>(null)
+
+  const { team, loading, update, isUpdating, isValidating } = useTeam(teamId, {
+    revalidateOnFocus: false,
+  })
+  const [persistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
+  const { setValue, setError, register, handleSubmit, formState } =
+    useForm<FormData>()
+
+  const projectOnBoarding = persistedProjectOnboarding.includes('true')
+  const backToTeamsList = (): void => {
+    navigate(`/projects/${projectId}/teams/${teamId}`)
+  }
+
+  interface onSubmitProps {
+    name: string
+  }
+  const onSubmit = async ({ name }: onSubmitProps) => {
+    setFormError(null)
+    try {
+      await update(teamId, name, () => {
+        notifySuccess('Updated team')
+        backToTeamsList()
+      })
+    } catch (error: any) {
+      const parsedError = parseApiError(error as Error)
+      setFormError(parsedError.formError)
+      setError(...parsedError.fieldError)
+    }
+  }
+
+  useEffect(() => {
+    if (team?.data) {
+      setValue('name', team?.data.name)
+    }
+  }, [team?.data])
+
+  return (
+    <Container>
+      {formError && (
+        <Alert type="error" alertDescription={formError.apiMessage} />
+      )}
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Text
+          title="Edit team to project"
+          subTitle={`
+            Get all your project members to work in an organized way as a team.
+          `}
+        />
+        <Label value="Name" />
+        <Input
+          type="text"
+          name="name"
+          error={formState.errors?.name}
+          inputref={register({ required: true })}
+        />
+        <GridButtons>
+          <CancelButton>
+            {!projectOnBoarding && (
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={backToTeamsList}
+                disabled={loading}
+              >
+                CANCEL
+              </Button>
+            )}
+          </CancelButton>
+          <ConfirmButton>
+            <Button
+              type="submit"
+              disabled={isUpdating || isValidating}
+              loading={isUpdating}
+            >
+              CONFIRM
+            </Button>
+          </ConfirmButton>
+        </GridButtons>
+      </form>
+    </Container>
+  )
+}
+
+export default EditTeam
