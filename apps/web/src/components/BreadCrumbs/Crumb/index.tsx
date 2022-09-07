@@ -139,6 +139,8 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
           return 'Project: All environments'
         case 'Teams':
           return 'Project: All teams'
+        case 'Roles':
+          return 'Project: All roles'
         default:
           return `Project environment: ${label}`
       }

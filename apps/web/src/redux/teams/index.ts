@@ -2,9 +2,8 @@ import { useSelector, useDispatch } from 'react-redux'
 
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-import reducer, { initialState, InitialStateTeam } from './reducer'
 import epics from './epics'
-
+import reducer, { initialState, InitialStateTeam } from './reducer'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 export { epics, reducer, initialState }
 

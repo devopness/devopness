@@ -1,7 +1,7 @@
+import { SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
-import { SdkModels } from '@devopness/sdk-js'
 
 const fetcher = async (
   key: string,
@@ -30,12 +30,12 @@ const useResourcesByActionType = (
   const { data, error, isValidating } = useSWR(
     resourceType && resourceId
       ? [
-        `actions/${resourceType}/${resourceId}/${actionType}?page=${page}`,
-        resourceType,
-        resourceId,
-        actionType,
-        page,
-      ]
+          `actions/${resourceType}/${resourceId}/${actionType}?page=${page}`,
+          resourceType,
+          resourceId,
+          actionType,
+          page,
+        ]
       : undefined,
     fetcher,
     options

@@ -11,9 +11,7 @@ const ApplicationDeploymentsWrapper = ({
   applicationId,
   children,
 }: PropsWithChildren<ApplicationDeploymentsWrapperProps>) => {
-  const {
-    resetApplicationDeployments,
-  } = useDeployments()
+  const { resetApplicationDeployments } = useDeployments()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(

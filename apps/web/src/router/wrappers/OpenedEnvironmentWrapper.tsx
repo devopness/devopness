@@ -1,8 +1,7 @@
 import { PropsWithChildren, useEffect } from 'react'
 
-import { useEnvironments } from '../../redux/environments'
 import { useProfile } from '../../app/redux/profile'
-
+import { useEnvironments } from '../../redux/environments'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface OpenedEnvironmentWrapperProps {
@@ -14,10 +13,7 @@ const OpenedEnvironmentWrapper = ({
   children,
   environmentId,
 }: PropsWithChildren<OpenedEnvironmentWrapperProps>) => {
-  const {
-    openedEnvironment,
-    fetchEnvironmentById,
-  } = useEnvironments()
+  const { openedEnvironment, fetchEnvironmentById } = useEnvironments()
   const { profile } = useProfile()
 
   const hookLocation: NavigateHistoryProps = useLocation()

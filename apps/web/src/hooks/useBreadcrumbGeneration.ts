@@ -9,6 +9,7 @@ import { useEnvironmentBreadcrumb } from 'src/hooks/breadcrumb/environment'
 import { useNetworkRuleBreadcrumb } from 'src/hooks/breadcrumb/networkRule'
 import { useNotFoundBreadcrumb } from 'src/hooks/breadcrumb/notFound'
 import { useProjectsBreadcrumb } from 'src/hooks/breadcrumb/projects'
+import { useRoleBreadcrumb } from 'src/hooks/breadcrumb/roles'
 import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
 import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
 import { useSourceProviderBreadcrumb } from 'src/hooks/breadcrumb/sourceProvider'
@@ -39,6 +40,7 @@ const useBreadcrumbGeneration = () => {
   useDaemonsBreadcrumb(params || {}, profile, location)
   useServersBreadcrumb(params || {}, profile, location)
   useTeamBreadcrumb(params || {}, profile, location)
+  useRoleBreadcrumb(params || {}, profile, location)
   useNotFoundBreadcrumb()
 
   return null

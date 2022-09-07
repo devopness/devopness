@@ -30,6 +30,7 @@ import PipelineSteps from 'src/pages/Pipelines/Steps'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Projects from 'src/pages/Projects'
+import Roles from 'src/pages/Roles'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
@@ -306,6 +307,13 @@ const Router = () => {
                   fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
               </PublicWrapper>
+
+              <PublicWrapper path="roles">
+                <NotFound default subject="roles" />
+                <RouteWrapper path="/" Component={Roles.Summary} />
+                <RouteWrapper path="/add" Component={Roles.New} />
+              </PublicWrapper>
+
               <PublicWrapper path="environments">
                 <NotFound default subject="environments" />
                 <RouteWrapper

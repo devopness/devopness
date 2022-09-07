@@ -1,0 +1,116 @@
+import React, { useEffect, useState } from 'react'
+import { Column } from 'react-table'
+
+import { SdkModels } from '@devopness/sdk-js'
+import { RouteComponentProps } from '@reach/router'
+
+import Button, { ButtonType } from '../../../components/Button'
+import Table from '../../../components/Table'
+import CellWrapper from '../../../components/Table/CellWrapper'
+import Tooltip from '../../../components/Tooltip'
+import { getImageAssetURLFor } from '../../../helpers/assets'
+import { getColor } from '../../../helpers/theme'
+import { ActionsContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import useRoles from 'src/services/hooks/roles'
+
+const EMPTY_ROLES = getImageAssetURLFor('empty-teams.svg')
+
+interface RoleData extends SdkModels.Role {
+  actions?: any
+}
+
+interface RoleProps extends RouteComponentProps {
+  projectId: string
+}
+
+const setTooltipOfText = (value: string) => (
+  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    {value}
+  </Tooltip>
+)
+
+const Role = ({ uri, path, projectId }: RoleProps) => {
+  const [tableData, setTableData] = useState<RoleData[]>([])
+  const { navigate } = useLocation()
+  const { pagination, setPageCount } = usePagination()
+  const { roles, isLoading } = useBreadcrumbState(useRoles(parseInt(projectId)))
+
+  const columns: Column<RoleData>[] = [
+    {
+      accessor: 'name',
+      Header: 'Name',
+      Cell: (data) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('provider')}
+          value={setTooltipOfText(data.row.original.name)}
+        />
+      ),
+    },
+    {
+      accessor: 'description',
+      Header: 'Description',
+      Cell: (data) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('provider')}
+          value={setTooltipOfText(data.row.original.description as string)}
+        />
+      ),
+    },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data) => (
+        <ActionsContainer key={data.row.id}>
+          <Button
+            type="button"
+            typeSize="medium"
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => navigate(`${uri}${path}${data.row.original.id}/`)}
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      ),
+    },
+  ]
+
+  useEffect(() => {
+    if (Array.isArray(roles?.data) && roles?.data !== undefined) {
+      setTableData(roles?.data)
+    }
+  }, [roles?.data])
+
+  useEffect(() => {
+    if (roles?.pageCount) {
+      setPageCount(roles?.pageCount)
+    }
+  }, [roles?.pageCount, setPageCount])
+
+  return (
+    <TableWrapper
+      isLoading={isLoading}
+      loadingTableCells={loadingTableCells.roles}
+      isEmpty={!tableData?.length}
+      paginationData={{
+        pageCount: roles?.pageCount || 0,
+        paginationProps: pagination,
+      }}
+      emptyData={{
+        image: EMPTY_ROLES,
+      }}
+    >
+      <Table<RoleData>
+        columns={columns}
+        data={tableData}
+        hoverColor={'#FFFFFF'}
+      />
+    </TableWrapper>
+  )
+}
+
+export default Role

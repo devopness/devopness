@@ -11,9 +11,7 @@ const EnvironmentApplicationsWrapper = ({
   children,
   environmentId,
 }: PropsWithChildren<EnvironmentApplicationsWrapperProps>) => {
-  const {
-    resetApplicationsData,
-  } = useApplications()
+  const { resetApplicationsData } = useApplications()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(

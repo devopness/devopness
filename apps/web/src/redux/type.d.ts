@@ -5,6 +5,7 @@ import { InitialStateEnvironment } from './environments/reducer'
 import { InitialStateInvitation } from './invitations/reducer'
 import { InitialStateLog } from './log/reducer'
 import { InitialStateNetwork } from './network/reducer'
+import { InitialStateRole } from './roles/reducer'
 import { InitialStateServers } from './servers/reducer'
 import { InitialStateServices } from './services/reducer'
 import { InitialStateProviders } from './source-providers/reducer'
@@ -54,4 +55,5 @@ export interface InitialStateRoot {
   cloudProviders: InitialStateCloudProvider
   invitations: InitialStateInvitation
   teams: InitialStateTeam
+  role: InitialStateRole
 }

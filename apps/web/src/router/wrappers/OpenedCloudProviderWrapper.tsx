@@ -1,4 +1,5 @@
 import { PropsWithChildren, useEffect } from 'react'
+
 import { navigate } from '@reach/router'
 
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
@@ -12,11 +13,8 @@ const OpenedCloudProviderWrapper = ({
   children,
   credentialId,
 }: PropsWithChildren<OpenedCloudProviderWrapperProps>) => {
-  const {
-    openedCredential,
-    fetchCredentialById,
-    resetOpenedCredentialData,
-  } = useCloudProviders()
+  const { openedCredential, fetchCredentialById, resetOpenedCredentialData } =
+    useCloudProviders()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(

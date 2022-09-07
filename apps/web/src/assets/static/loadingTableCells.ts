@@ -3,7 +3,10 @@ import { HeaderVariation, RowVariation } from 'src/components/Table/Loading'
 const loadingTableCells = {
   actions: [
     { name: `NAME`, rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
-    { name: 'ACTION TYPE', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: 'ACTION TYPE',
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
     { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'START TIME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'DURATION', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
@@ -111,6 +114,15 @@ const loadingTableCells = {
       rowVariation: RowVariation.BAR_EFFECT,
     },
     { name: 'Protocol', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  roles: [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Description', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,
