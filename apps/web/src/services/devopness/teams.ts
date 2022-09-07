@@ -4,14 +4,14 @@ import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   addTeamProject: (
-    environmentId: number,
+    projectId: number,
     teamCreate: SdkModels.TeamCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) => {
     return handleApiResponse(
       () => {
-        return devopnessApi.projects.teams.addTeam(environmentId, teamCreate)
+        return devopnessApi.projects.teams.addTeam(projectId, teamCreate)
       },
       callbackSuccess,
       callbackError,
