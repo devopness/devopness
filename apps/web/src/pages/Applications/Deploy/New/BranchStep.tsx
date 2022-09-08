@@ -146,6 +146,27 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
     setPipelineOptions(pipelineOptions)
   }
 
+  const setDefaultPipeline = (defaultPipeline: {
+    id: number
+    name: string
+  }) => {
+    const { id, name } = defaultPipeline
+    const mockedPipeline: SdkModels.Pipeline = {
+      id,
+      name,
+      created_at: '',
+      created_by: 0,
+      project_id: 0,
+      resource_id: 0,
+      resource_type: '',
+      updated_at: '',
+    }
+
+    const pipelineOption = handleFormatPipelineSelectData(mockedPipeline)
+
+    setValue('pipeline', pipelineOption)
+  }
+
   useEffect(() => {
     if (openedRepository.data) {
       handleBranchSelectOptions(openedRepository.data)
@@ -156,6 +177,10 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
   useEffect(() => {
     if (openedApplication.data) {
       handleFetchRepository(openedApplication.data)
+
+      if (openedApplication.data.default_pipeline) {
+        setDefaultPipeline(openedApplication.data.default_pipeline)
+      }
     }
 
     return () => {
