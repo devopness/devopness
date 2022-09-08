@@ -1,19 +1,17 @@
 import React, { useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
-import PropTypes from 'prop-types'
 
 import { useApplications } from 'app/redux/applications'
-import { useEnvironments } from 'src/redux/environments'
+import PropTypes from 'prop-types'
 
-import { Container, Steppers } from 'src/components/Forms'
-
+import BuildAndDeployStep from './BuildAndDeployStep'
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
-import BuildAndDeployStep from './BuildAndDeployStep'
-
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import { Container, Steppers } from 'src/components/Forms'
 import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 const ApplicationForm = ({ projectId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
@@ -41,7 +39,6 @@ const ApplicationForm = ({ projectId }) => {
       public_directory: formData.public_directory,
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
-      build_command: formData.build_command,
       install_dependencies_dev:
         formData.install_dependencies.install_dependencies_dev,
       install_dependencies_prod:
@@ -75,6 +72,7 @@ const ApplicationForm = ({ projectId }) => {
     if (applications.success) {
       backToProjects()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applications.success])
 
   const steppers = [
@@ -146,12 +144,7 @@ const ApplicationForm = ({ projectId }) => {
           headerSubTitle="Inform how to gather and build the resources into your application to start it in the way you want it."
         />
       ),
-      validateFields: [
-        'build_command',
-        'run_type',
-        'entrypoint',
-        'listening_address',
-      ],
+      validateFields: ['run_type', 'entrypoint', 'listening_address'],
     },
   ]
 

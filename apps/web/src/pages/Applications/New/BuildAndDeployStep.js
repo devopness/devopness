@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+
 import PropTypes from 'prop-types'
 
 import { Input, Text, Label, Select } from 'src/components/Forms'
@@ -38,31 +39,12 @@ const BuildAndDeployStep = ({ headerTitle, headerSubTitle }) => {
         clearErrors('listening_address')
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watchFieldRunType])
 
   return (
     <>
       <Text title={headerTitle} subTitle={headerSubTitle} />
-      <Label
-        key="build_command_label"
-        value="Build command (Optional)"
-        help
-        helpValue={`
-        If you have dependencies, maybe from specific versions,
-        related to packages in your app the build command are critical
-        to the success of your deploy. If existis, it's usually documented on package.json
-      `}
-      />
-      <Input
-        type="text"
-        key="build_command"
-        name="build_command"
-        placeholder="npm run build"
-        variant="outlined"
-        error={formState.errors?.build_command}
-        inputref={register}
-      />
-
       <Label
         key="run_type_label"
         value="A Process is required to keep this application running?"
