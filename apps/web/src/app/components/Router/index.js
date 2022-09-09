@@ -286,7 +286,17 @@ const Router = () => {
                 fallback={<CardLoadEffectGenerator numberOfCards={3} />}
               />
 
-              <PublicWrapper path="teams">
+              <PrivateRouteWrapper as={PublicWrapper} path="teams/add">
+                <NotFound default subject="teams" />
+
+                <RouteWrapper
+                  path="/"
+                  Component={Teams.New}
+                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                />
+              </PrivateRouteWrapper>
+
+              <PrivateRouteWrapper as={ProjectsWrapper} path="teams">
                 <NotFound default subject="teams" />
 
                 <RouteWrapper
@@ -295,18 +305,22 @@ const Router = () => {
                   fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
 
-                <RouteWrapper
-                  path="/add"
-                  Component={Teams.New}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                />
+                <PublicWrapper path=":teamId">
+                  <NotFound default subject="teams" />
 
-                <RouteWrapper
-                  path="/:teamId/edit"
-                  Component={Teams.Edit}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                />
-              </PublicWrapper>
+                  <RouteWrapper
+                    path="/"
+                    Component={Teams.Details}
+                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                  />
+
+                  <RouteWrapper
+                    path="/edit"
+                    Component={Teams.Edit}
+                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                  />
+                </PublicWrapper>
+              </PrivateRouteWrapper>
 
               <PublicWrapper path="roles">
                 <NotFound default subject="roles" />

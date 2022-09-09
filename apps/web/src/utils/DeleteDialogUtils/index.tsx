@@ -1,26 +1,28 @@
 import React, { memo, useEffect, useState } from 'react'
 
-import { Container } from './styled'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+
 import DeleteDialog from '../../app/components/core/DeleteDialog'
 import { useApplications } from '../../app/redux/applications'
-import { useCronJobs } from '../../redux/cron-jobs'
 import { useDaemons } from '../../app/redux/daemons'
-import { useEnvironments } from '../../redux/environments'
-import { useNetwork } from '../../redux/network'
 import { useProjects } from '../../app/redux/projects'
 import { useSSHKeys } from '../../app/redux/ssh-keys'
 import { useSSL } from '../../app/redux/ssl'
-import { useServices } from '../../redux/services'
 import { useUI } from '../../app/redux/ui'
+import { useCronJobs } from '../../redux/cron-jobs'
+import { useEnvironments } from '../../redux/environments'
+import { useNetwork } from '../../redux/network'
+import { useServices } from '../../redux/services'
+import int from '../int'
+import { Container } from './styled'
+import { useNotifications } from 'src/hooks/notification'
+import { parseApiError } from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import { useConfigFiles } from 'src/redux/configuration-files'
 import { useRoutes } from 'src/redux/routes'
 import useCredential from 'src/services/hooks/credential'
-import { useConfigFiles } from 'src/redux/configuration-files'
-import { useNotifications } from 'src/hooks/notification'
-
-import useLocation from 'src/hooks/useLocation'
-import int from '../int'
 import useSourceProvider from 'src/services/hooks/sourceProvider'
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import useTeam from 'src/services/hooks/team'
 
 export interface DeleteDialogProps {
   /** Module name */
@@ -49,6 +51,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { credential, modify: modifyCredential } = useCredential(
     int(params?.credentialId)
   )
+  const { team, remove: removeTeam } = useTeam(Number(params?.teamId))
   const { sourceProvider, modify: modifySourceProvider } = useSourceProvider(
     int(params?.sourceProviderId)
   )
@@ -109,6 +112,12 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           navigate(`/profile/cloud-providers/`)
         })
         break
+      case 'teams':
+        removeTeam(Number(moduleData.id), () => {
+          notifySuccess('Team removed')
+          navigate(`/projects/${params?.projectId}/teams/`)
+        })
+        break
       case 'applications':
         deleteApplication(moduleData.id)
         break
@@ -158,6 +167,11 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'cloud-providers':
         setModuleData(credential)
         break
+      case 'teams':
+        if (team) {
+          setModuleData(team.data)
+        }
+        break
       case 'applications':
         setModuleData(openedApplication.data)
         break
@@ -183,6 +197,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     openedService.data,
     openedConfigFile.data,
     credential,
+    team,
     sourceProvider,
   ])
 

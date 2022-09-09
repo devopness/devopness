@@ -12,6 +12,7 @@ import {
 import { HistoryLocationProps } from '../useLocation'
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -23,6 +24,7 @@ import useTeam from 'src/services/hooks/team'
 const ROUTES = [
   '/projects/[0-9]+/teams[/]?$',
   '/projects/[0-9]+/teams/add[/]?$',
+  '/projects/[0-9]+/teams/[0-9]+[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
 ]
 
@@ -39,7 +41,6 @@ interface BreadcrumbList {
   regex: string
   data(
     data: GetStaticData,
-    teamId: string | undefined,
     team: SdkModels.Team,
     setDeleteDialog: (open: boolean) => void
   ): Route
@@ -105,7 +106,7 @@ const getStaticData = (
   }
 }
 
-const getTeamsBreadcrumb = (team: SdkModels.Team): BreadcrumbList[] => {
+const getTeamsBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/teams[/]?$',
@@ -170,14 +171,14 @@ const getTeamsBreadcrumb = (team: SdkModels.Team): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
-      data: (data) => ({
+      data: (data, team) => ({
         regex: '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
             ...data.breadcrumbTeams,
             {
-              label: team.name,
+              label: team?.name,
               onClick: () => {},
               list: [],
               icon: {
@@ -188,9 +189,9 @@ const getTeamsBreadcrumb = (team: SdkModels.Team): BreadcrumbList[] => {
           ],
           subcrumbs: [
             {
-              label: team.name,
+              label: team?.name,
               list: data.isProjectOwner ? data.ownerActions : [],
-              onClick: navigateTo(`${data.navigateBasePath}/${team.id}`),
+              onClick: navigateTo(`${data.navigateBasePath}/${team?.id}`),
             },
             {
               label: 'Edit',
@@ -198,6 +199,47 @@ const getTeamsBreadcrumb = (team: SdkModels.Team): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/teams/[0-9]+[/]?$',
+      data: (data, team, setDeleteDialog) => ({
+        regex: '/projects/[0-9]+/teams/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbTeams,
+            {
+              label: team?.name,
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All members',
+              list: data.isProjectOwner ? data.ownerActions : [],
+              onClick: navigateTo(`${data.navigateBasePath}/${team?.id}`),
+            },
+          ],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              label: 'REMOVE',
+              icon: 'delete',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'teams',
+          },
         },
       }),
     },
@@ -210,7 +252,10 @@ export const useTeamBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)
-  const { team } = useTeam(Number(teamId), breadcrumbFetchOptions)
+  const { team } = useTeam(
+    teamId ? Number(teamId) : undefined,
+    breadcrumbFetchOptions
+  )
   const { setDeleteDialog } = useUI()
   const { setBreadcrumb } = useBreadcrumb()
 
@@ -220,28 +265,23 @@ export const useTeamBreadcrumb = (
     )
 
     if (project && isCurrentRoute) {
-      const routeOptions = getTeamsBreadcrumb(team?.data)
+      const routeOptions = getTeamsBreadcrumb()
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
 
       const genericData = getStaticData(
         project.data,
-        profile.id,
+        profile?.id,
         Number(teamId)
       )
 
       setBreadcrumb({
-        ...currentOptions.data(
-          genericData,
-          projectId,
-          project,
-          setDeleteDialog
-        ),
+        ...currentOptions.data(genericData, team?.data, setDeleteDialog),
         path: location.pathname,
       })
     }
-  }, [project, profile?.id, projectId, location])
+  }, [project, profile?.id, projectId, location.pathname, team?.data, teamId])
 
   return {}
 }
