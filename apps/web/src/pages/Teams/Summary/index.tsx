@@ -76,7 +76,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
       const newTeamsCardData: TeamCardData[] =
         teams?.map((team) => ({
           title: team.name,
-          pathViewModules: `/projects/${projectId}/teams/${team.id}/`,
+          pathViewModules: `/projects/${projectId}/teams/${team.id}/members`,
         })) || []
 
       setTeamCardData(newTeamsCardData)

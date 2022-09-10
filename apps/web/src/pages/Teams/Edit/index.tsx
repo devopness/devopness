@@ -31,9 +31,12 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
     apiMessage: string
   }>(null)
 
-  const { team, loading, update, isUpdating, isValidating } = useTeam(teamId, {
-    revalidateOnFocus: false,
-  })
+  const { team, isLoading, update, isUpdating, isValidating } = useTeam(
+    teamId,
+    {
+      revalidateOnFocus: false,
+    }
+  )
   const [persistedProjectOnboarding] = usePersistedLocalStorage(
     '@project_on_boarding',
     'false'
@@ -43,7 +46,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
   const backToTeamsList = (): void => {
-    navigate(`/projects/${projectId}/teams/${teamId}`)
+    navigate(`/projects/${projectId}/teams/${teamId}/members`)
   }
 
   interface onSubmitProps {
@@ -95,7 +98,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
                 type="button"
                 buttonType="outlinedSecondary"
                 onClick={backToTeamsList}
-                disabled={loading}
+                disabled={isLoading}
               >
                 CANCEL
               </Button>

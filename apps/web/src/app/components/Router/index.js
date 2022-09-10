@@ -35,6 +35,7 @@ import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import Teams from 'src/pages/Teams'
+import TeamMembers from 'src/pages/Teams/Members'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
@@ -309,14 +310,14 @@ const Router = () => {
                   <NotFound default subject="teams" />
 
                   <RouteWrapper
-                    path="/"
-                    Component={Teams.Details}
+                    path="/edit"
+                    Component={Teams.Edit}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
                   <RouteWrapper
-                    path="/edit"
-                    Component={Teams.Edit}
+                    path="/members"
+                    Component={TeamMembers.Summary}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
                 </PublicWrapper>

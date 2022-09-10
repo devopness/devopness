@@ -24,7 +24,7 @@ import useTeam from 'src/services/hooks/team'
 const ROUTES = [
   '/projects/[0-9]+/teams[/]?$',
   '/projects/[0-9]+/teams/add[/]?$',
-  '/projects/[0-9]+/teams/[0-9]+[/]?$',
+  '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
 ]
 
@@ -48,8 +48,7 @@ interface BreadcrumbList {
 
 const getStaticData = (
   project: SdkModels.Project,
-  profileId: number,
-  teamId: number
+  profileId: number
 ): GetStaticData => {
   const isProjectOwner = project.created_by_user?.id === profileId
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
@@ -61,16 +60,15 @@ const getStaticData = (
   }
   const ownerActions = [
     {
-      label: 'All members',
-      onClick: navigateTo(`${navigateBasePath}/${teamId}/members`),
+      label: 'All teams',
+      onClick: navigateTo(`${navigateBasePath}/`),
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'Add member',
-      onClick: navigateTo(`${navigateBasePath}/${teamId}/members/add`),
+      label: 'Add team',
+      onClick: navigateTo(`${navigateBasePath}/add`),
     },
   ]
-
   const submenuButtons = {
     label: 'ADD TEAM',
     backgroundColor: getColor('teams'),
@@ -190,8 +188,26 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: team?.name,
-              list: data.isProjectOwner ? data.ownerActions : [],
-              onClick: navigateTo(`${data.navigateBasePath}/${team?.id}`),
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: 'All members',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${team?.id}/members`
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add member',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${team?.id}/members/add`
+                      ),
+                    },
+                  ]
+                : [],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members`
+              ),
             },
             {
               label: 'Edit',
@@ -203,9 +219,9 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
-      regex: '/projects/[0-9]+/teams/[0-9]+[/]?$',
+      regex: '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
       data: (data, team, setDeleteDialog) => ({
-        regex: '/projects/[0-9]+/teams/[0-9]+[/]?$',
+        regex: '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -223,11 +239,38 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All members',
-              list: data.isProjectOwner ? data.ownerActions : [],
-              onClick: navigateTo(`${data.navigateBasePath}/${team?.id}`),
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: 'All members',
+                      active: true,
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${team?.id}/members`
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add member',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${team?.id}/members/add`
+                      ),
+                    },
+                  ]
+                : [],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members`
+              ),
             },
           ],
           submenuButtons: [
+            {
+              color: getColor('gray30'),
+              label: 'EDIT',
+              icon: 'edit',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${data.navigateBasePath}/${team?.id}/edit`),
+            },
             {
               color: getColor('gray30'),
               label: 'REMOVE',
@@ -235,6 +278,17 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Link,
               onClick: () => setDeleteDialog(true),
+            },
+            {
+              color: getColor('white'),
+              label: 'ADD MEMBER',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              backgroundColor: getColor('primary'),
+              borderColor: getColor('primary'),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members/add`
+              ),
             },
           ],
           deleteDialog: {
@@ -270,11 +324,7 @@ export const useTeamBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(
-        project.data,
-        profile?.id,
-        Number(teamId)
-      )
+      const genericData = getStaticData(project.data, profile?.id)
 
       setBreadcrumb({
         ...currentOptions.data(genericData, team?.data, setDeleteDialog),

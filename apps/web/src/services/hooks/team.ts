@@ -6,18 +6,27 @@ import useSWR, { SWRConfiguration } from 'swr'
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (teamId: number) => {
-  return devopnessApi.teams.getTeam(teamId)
+const fetcher = async (teamId: number, membersPage: number) => {
+  return {
+    ...(await devopnessApi.teams.getTeam(teamId)),
+    members: {
+      ...(await devopnessApi.teams.members.listTeamMembers(
+        teamId,
+        membersPage
+      )),
+    },
+  }
 }
 
 const useTeam = (
   teamId?: number | undefined,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration = {},
+  membersPage: number | null = 1
 ) => {
   const [isUpdating, setIsUpdating] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
-    teamId?.toString(),
+    [teamId?.toString(), membersPage],
     fetcher,
     options
   )
@@ -68,7 +77,7 @@ const useTeam = (
 
   return {
     team: data,
-    loading: !error && !data,
+    isLoading: !error && !data,
     isValidating,
     isError: error,
     isRemoving,
