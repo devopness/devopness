@@ -16,7 +16,6 @@ import { useServices } from '../../redux/services'
 import int from '../int'
 import { Container } from './styled'
 import { useNotifications } from 'src/hooks/notification'
-import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import { useConfigFiles } from 'src/redux/configuration-files'
 import { useRoutes } from 'src/redux/routes'
@@ -51,7 +50,9 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { credential, modify: modifyCredential } = useCredential(
     int(params?.credentialId)
   )
-  const { team, remove: removeTeam } = useTeam(Number(params?.teamId))
+  const { team, remove: removeTeam } = useTeam(
+    params?.teamId ? Number(params?.teamId) : undefined
+  )
   const { sourceProvider, modify: modifySourceProvider } = useSourceProvider(
     int(params?.sourceProviderId)
   )
@@ -187,6 +188,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         }
         break
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     openedEnvironment.data,
     openedCronJob.data,
@@ -260,6 +262,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         }
         break
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     environments.success,
     cronJobs.success,
