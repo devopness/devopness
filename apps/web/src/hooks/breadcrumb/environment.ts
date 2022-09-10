@@ -26,8 +26,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
 ]
 
 interface GetStaticData {
@@ -187,10 +186,10 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [{ label: 'Environment resources', list: [] }],
           submenuButtons: [
             {
-              label: 'MEMBERS',
+              label: 'TEAM MEMBERSHIPS',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${environmentId}/members/`
+                `${data.navigateBasePath}/${environmentId}/team-memberships/`
               ),
             },
           ],
@@ -250,9 +249,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
-      regex: '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
+      regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
       data: (data, environmentId, projectId, project, environment) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/members[/]?$',
+        regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -266,87 +265,8 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               list: [],
               onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
             },
-            {
-              label: 'Members',
-              onClick: () => {},
-              list: [],
-            },
           ],
-          subcrumbs: [
-            {
-              label: 'All members',
-              list: [
-                {
-                  label: 'All members',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${environmentId}/members/`
-                  ),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add member',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${environmentId}/members/add/`
-                  ),
-                },
-              ],
-            },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD MEMBER',
-              backgroundColor: getColor('environment'),
-              borderColor: getColor('environment'),
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${environmentId}/members/add/`
-              ),
-              disabled: !data.isProjectOwner,
-              title: data.isProjectOwner
-                ? ''
-                : 'Only the owner of the project can manage members',
-            },
-          ],
-        },
-      }),
-    },
-    {
-      regex: '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
-      data: (data, environmentId) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/members/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.breadcrumbEnvironments,
-            {
-              label: 'Members',
-              onClick: () => {},
-              list: [],
-            },
-          ],
-          subcrumbs: [
-            {
-              label: 'Add member',
-              list: [
-                {
-                  label: 'All members',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${environmentId}/members/`
-                  ),
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add member',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${environmentId}/members/add/`
-                  ),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-              ],
-            },
-          ],
+          subcrumbs: [],
           submenuButtons: [],
         },
       }),

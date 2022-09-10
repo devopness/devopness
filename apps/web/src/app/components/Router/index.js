@@ -23,7 +23,7 @@ import SSL from 'src/pages/Applications/SSL'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
 import Environments from 'src/pages/Environments'
-import Members from 'src/pages/Environments/Members'
+import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
@@ -393,12 +393,10 @@ const Router = () => {
                     }
                   />
 
-                  <RouteWrapper path="/members/add/" Component={Members.New} />
-
-                  <PublicWrapper path="members">
+                  <PublicWrapper path="team-memberships">
                     <RouteWrapper
                       path="/"
-                      Component={Members.Summary}
+                      Component={EnvironmentTeams.Summary}
                       fallback={
                         <LoadingTable
                           cells={loadingTableCells.environment_members}
