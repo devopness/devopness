@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useApplications } from 'src/app/redux/applications'
+import { SdkModels } from '@devopness/sdk-js'
 
+import { useApplications } from 'src/app/redux/applications'
 import { Input, Text, Label, Select } from 'src/components/Forms'
 
 const BuildAndDeployStep = () => {
-  const [
-    isRequiredListeningAddress,
-    setIsRequiredListeningAddress,
-  ] = useState<boolean>(false)
+  const [isRequiredListeningAddress, setIsRequiredListeningAddress] =
+    useState<boolean>(false)
 
   const { openedApplication } = useApplications()
 
@@ -55,6 +53,7 @@ const BuildAndDeployStep = () => {
     if (openedApplication.data) {
       handleFillingInData(openedApplication.data)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedApplication.data])
 
   return (
@@ -65,27 +64,6 @@ const BuildAndDeployStep = () => {
         Inform how to gather and build the resources into your application to start
         it in the way you want it.
       `}
-      />
-
-      <Label
-        key="build_command_label"
-        value="Build command"
-        help
-        helpValue={`
-        If you have dependencies, maybe from specific versions,
-        related to packages in your app the build command are critical
-        to the success of your deploy. If existis, it's usually documented on package.json
-      `}
-      />
-      <Input
-        type="text"
-        key="build_command"
-        name="build_command"
-        defaultValue="Edit the build command in your Application pipeline"
-        error={formState.errors?.build_command}
-        publicStyle={{ fontStyleValue: 'italic' }}
-        readOnly
-        inputref={register()}
       />
 
       <Label

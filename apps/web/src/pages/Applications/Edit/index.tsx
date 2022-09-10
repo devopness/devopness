@@ -1,20 +1,18 @@
 import React, { useState, useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useApplications } from 'src/app/redux/applications'
-import { useEnvironments } from 'src/redux/environments'
+import { SdkModels } from '@devopness/sdk-js'
 
-import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-
+import BuildAndDeployStep from './BuildAndDeployStep'
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
-import BuildAndDeployStep from './BuildAndDeployStep'
-
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import { useApplications } from 'src/app/redux/applications'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditApplicationFormProps {
   root_directory: string
@@ -151,6 +149,7 @@ const EditApplication = ({
         `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
       )
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedApplication.success])
 
   useEffect(() => {
@@ -197,12 +196,7 @@ const EditApplication = ({
     {
       label: 'Build and deploy',
       component: <BuildAndDeployStep />,
-      validateFields: [
-        'build_command',
-        'run_type',
-        'entrypoint',
-        'listening_address',
-      ],
+      validateFields: ['run_type', 'entrypoint', 'listening_address'],
     },
   ]
 
