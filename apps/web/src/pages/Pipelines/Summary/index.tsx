@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Cell, Column } from 'react-table'
+import { Column } from 'react-table'
 
 import moment from 'moment'
 
@@ -79,7 +79,6 @@ const PipelinesSummary = ({
 
   const columns = (): Column<PipelineData>[] => [
     { accessor: 'name', Header: 'NAME' },
-    { accessor: 'resource_type', Header: 'RESOURCE TYPE' },
     { accessor: 'updated_at', Header: 'UPDATED AT' },
     {
       accessor: 'actions',

@@ -745,6 +745,16 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             : [],
           submenuButtons: [
             {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/deploy/`
+              ),
+            },
+            {
               label: 'ADD PIPELINE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -898,6 +908,16 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ]
             : [],
           submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/deploy/`
+              ),
+            },
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
