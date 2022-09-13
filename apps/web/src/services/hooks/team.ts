@@ -25,6 +25,7 @@ const useTeam = (
 ) => {
   const [isUpdating, setIsUpdating] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
+  const [isRemovingTeamMember, setIsRemovingTeamMember] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
     [teamId?.toString(), membersPage],
     fetcher,
@@ -75,6 +76,28 @@ const useTeam = (
     }
   }
 
+  const removeTeamMember = async (
+    teamId: number,
+    memberId: number,
+    callback: (response: ApiResponse<void>) => void
+  ) => {
+    try {
+      setIsRemovingTeamMember(true)
+      const response = await devopnessApi.teams.members.deleteTeamMember(
+        teamId,
+        memberId
+      )
+      setIsRemovingTeamMember(false)
+      mutate()
+      return callback(response)
+    } catch (err: any) {
+      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+
+      notifyError(error.message)
+      setIsRemovingTeamMember(false)
+    }
+  }
+
   return {
     team: data,
     isLoading: !error && !data,
@@ -82,10 +105,12 @@ const useTeam = (
     isError: error,
     isRemoving,
     isUpdating,
+    isRemovingTeamMember,
     fetcher,
     mutate,
     update,
     remove,
+    removeTeamMember,
   }
 }
 
