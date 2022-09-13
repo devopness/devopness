@@ -25,6 +25,7 @@ const ROUTES = [
   '/projects/[0-9]+/teams[/]?$',
   '/projects/[0-9]+/teams/add[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
+  '/projects/[0-9]+/teams/[0-9]+/members/add[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
 ]
 
@@ -291,6 +292,44 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
           ],
+          deleteDialog: {
+            module: 'teams',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/teams/[0-9]+/members/add[/]?$',
+      data: (data, team) => ({
+        regex: '/projects/[0-9]+/teams/[0-9]+/members/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbTeams,
+            {
+              label: team?.name,
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All members',
+              list: [],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members`
+              ),
+            },
+            {
+              label: 'Add',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
           deleteDialog: {
             module: 'teams',
           },

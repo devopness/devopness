@@ -24,6 +24,7 @@ const useTeam = (
   membersPage: number | null = 1
 ) => {
   const [isUpdating, setIsUpdating] = useState(false)
+  const [isSendInvitation, setIsSendInvitation] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
   const [isRemovingTeamMember, setIsRemovingTeamMember] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
@@ -98,6 +99,26 @@ const useTeam = (
     }
   }
 
+  const invitation = async (
+    teamId: number,
+    invitation: SdkModels.InvitationCreate,
+    callback: (response: ApiResponse<SdkModels.Invitation>) => void
+  ) => {
+    try {
+      setIsSendInvitation(true)
+      const response = await devopnessApi.teams.invitations.sendTeamInvitation(
+        teamId,
+        invitation
+      )
+      setIsSendInvitation(false)
+      mutate()
+      return callback(response)
+    } catch (error) {
+      setIsSendInvitation(false)
+      throw error
+    }
+  }
+
   return {
     team: data,
     isLoading: !error && !data,
@@ -106,6 +127,8 @@ const useTeam = (
     isRemoving,
     isUpdating,
     isRemovingTeamMember,
+    isSendInvitation,
+    invitation,
     fetcher,
     mutate,
     update,

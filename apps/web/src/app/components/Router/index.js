@@ -320,6 +320,16 @@ const Router = () => {
                     Component={TeamMembers.Summary}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
+
+                  <RouteWrapper
+                    path="/members/add/"
+                    Component={TeamMembers.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                 </PublicWrapper>
               </PrivateRouteWrapper>
 
