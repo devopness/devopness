@@ -20,6 +20,7 @@ import useLocation from 'src/hooks/useLocation'
 import { useConfigFiles } from 'src/redux/configuration-files'
 import { useRoutes } from 'src/redux/routes'
 import useCredential from 'src/services/hooks/credential'
+import useRole from 'src/services/hooks/role'
 import useSourceProvider from 'src/services/hooks/sourceProvider'
 import useTeam from 'src/services/hooks/team'
 
@@ -56,6 +57,11 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { sourceProvider, modify: modifySourceProvider } = useSourceProvider(
     int(params?.sourceProviderId)
   )
+  const {
+    role,
+    remove: removeRole,
+    mutate: mutateRole,
+  } = useRole(params?.roleId ? Number(params.roleId) : undefined)
   const {
     applications,
     openedApplication,
@@ -131,6 +137,18 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'configuration-files':
         deleteConfigFile(moduleData.id)
         break
+      case 'roles':
+        removeRole(
+          Number(moduleData.id),
+          () => {
+            mutateRole()
+            notifySuccess('Role removed')
+            navigate(`/projects/${params?.projectId}/roles/`)
+          },
+          (error: any) => {
+            notifyError(error.message)
+          }
+        )
     }
 
     setDeleteDialog(false)
@@ -187,6 +205,13 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
           })
         }
         break
+      case 'roles':
+        if (role) {
+          setModuleData({
+            name: role.data.name,
+            ...role.data,
+          })
+        }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -201,6 +226,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     credential,
     team,
     sourceProvider,
+    role,
   ])
 
   useEffect(() => {

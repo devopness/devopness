@@ -1,18 +1,13 @@
 import { useSelector, useDispatch } from 'react-redux'
 
 import * as actionCreators from './constants'
-
-import reducer, { initialState, InitialState } from './reducer'
 import epics from './epics'
-export {
-  epics,
-  reducer,
-  initialState,
-}
+import reducer, { initialState, InitialState } from './reducer'
+export { epics, reducer, initialState }
 
 // Setup redux hook
 export const useStaticData = () => {
-  const state = useSelector<any, InitialState>(state => state.staticData) // select duck from store
+  const state = useSelector<any, InitialState>((state) => state.staticData) // select duck from store
   const dispatch = useDispatch()
 
   const actions = {
@@ -26,9 +21,18 @@ export const useStaticData = () => {
     fetchCloudProviders: () => dispatch(actionCreators.fetchCloudProviders()),
     fetchCloudProviderService: (serviceCode: string) =>
       dispatch(actionCreators.fetchCloudProviderService({ serviceCode })),
-    fetchCloudProviderServiceRegions: (serviceCode: string, regionCode: string) =>
-      dispatch(actionCreators.fetchCloudProviderServiceRegions({ serviceCode, regionCode })),
+    fetchCloudProviderServiceRegions: (
+      serviceCode: string,
+      regionCode: string
+    ) =>
+      dispatch(
+        actionCreators.fetchCloudProviderServiceRegions({
+          serviceCode,
+          regionCode,
+        })
+      ),
     resetOptions: () => dispatch(actionCreators.resetOptions()),
+    fetchPermissions: () => dispatch(actionCreators.fetchPermissions()),
   }
 
   return {

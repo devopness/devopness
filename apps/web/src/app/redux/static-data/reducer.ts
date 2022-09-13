@@ -2,8 +2,9 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import * as actions from './constants'
 import { SdkModels } from '@devopness/sdk-js'
+
+import * as actions from './constants'
 
 export interface InitialState {
   staticData: {
@@ -25,6 +26,7 @@ export interface InitialState {
       service: SdkModels.CloudProviderService | null
       regions: Array<SdkModels.CloudInstance> | null
     }
+    permissions: Array<SdkModels.Permission> | null
     error: Record<string, any> | null
     success: Record<string, any> | null
     loading: boolean
@@ -51,6 +53,7 @@ export const initialState: InitialState = {
       service: null,
       regions: null,
     },
+    permissions: null,
     error: null,
     success: null,
     loading: false,
@@ -71,6 +74,7 @@ export default (state = initialState, action: ActionProps): InitialState => {
     case actions.FETCH_CLOUD_PROVIDERS:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS:
+    case actions.FETCH_PERMISSIONS:
       return {
         staticData: {
           ...state.staticData,
@@ -166,11 +170,22 @@ export default (state = initialState, action: ActionProps): InitialState => {
         },
       }
 
+    case actions.FETCH_PERMISSIONS_SUCCESS:
+      return {
+        staticData: {
+          ...state.staticData,
+          permissions: action.payload,
+          success: null,
+          loading: false,
+        },
+      }
+
     case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_ERROR:
+    case actions.FETCH_PERMISSIONS_ERROR:
       return {
         staticData: {
           ...state.staticData,

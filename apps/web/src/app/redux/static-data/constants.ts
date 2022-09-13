@@ -35,6 +35,10 @@ export const FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS = `${duckNamePrefix}/FETCH_CL
 export const FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_SUCCESS = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_SUCCESS`
 export const FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_ERROR = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_ERROR`
 
+export const FETCH_PERMISSIONS = `${duckNamePrefix}/FETCH_PERMISSIONS`
+export const FETCH_PERMISSIONS_SUCCESS = `${duckNamePrefix}/FETCH_PERMISSIONS_SUCCESS`
+export const FETCH_PERMISSIONS_ERROR = `${duckNamePrefix}/FETCH_PERMISSIONS_ERROR`
+
 export const RESET_OPTIONS = `${duckNamePrefix}/RESET_OPTIONS`
 
 export const fetchApplicationOptions = createAction(FETCH_APPLICATION_OPTIONS)
@@ -96,6 +100,10 @@ export const fetchCloudProviderServiceRegionsSuccess = createAction(
 export const fetchCloudProviderServiceRegionsError = createAction(
   FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_ERROR
 )
+
+export const fetchPermissions = createAction(FETCH_PERMISSIONS)
+export const fetchPermissionsSuccess = createAction(FETCH_PERMISSIONS_SUCCESS)
+export const fetchPermissionsError = createAction(FETCH_PERMISSIONS_ERROR)
 
 export const resetOptions = createAction(RESET_OPTIONS)
 

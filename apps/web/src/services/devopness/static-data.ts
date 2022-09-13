@@ -32,7 +32,11 @@ export default {
     ...others: Function[]
   ) =>
     handleApiResponse(
-      () => devopnessApi.static.listCloudProviderServiceRegions(serviceCode, regionCode),
+      () =>
+        devopnessApi.static.listCloudProviderServiceRegions(
+          serviceCode,
+          regionCode
+        ),
       ...others
     ),
   listCloudProviders: (...others: Function[]) =>
@@ -40,4 +44,6 @@ export default {
       () => devopnessApi.static.listCloudProviders(),
       ...others
     ),
+  listPermissions: (...others: Function[]) =>
+    handleApiResponse(() => devopnessApi.static.listPermissions(), ...others),
 }

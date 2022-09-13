@@ -336,6 +336,7 @@ const Router = () => {
               <PublicWrapper path="roles">
                 <NotFound default subject="roles" />
                 <RouteWrapper path="/" Component={Roles.Summary} />
+                <RouteWrapper path="/:roleId" Component={Roles.Details} />
                 <RouteWrapper path="/add" Component={Roles.New} />
               </PublicWrapper>
 

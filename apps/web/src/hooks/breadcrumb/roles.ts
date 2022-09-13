@@ -12,16 +12,19 @@ import {
 import { HistoryLocationProps } from '../useLocation'
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
+import useRole from 'src/services/hooks/role'
 
 const ROUTES = [
   '/projects/[0-9]+/roles[/]?$',
   '/projects/[0-9]+/roles/add[/]?$',
+  '/projects/[0-9]+/roles/[0-9]+[/]?$',
 ]
 
 interface GetStaticData {
@@ -31,12 +34,14 @@ interface GetStaticData {
   isProjectOwner: boolean
   ownerActions: DropdownOption[]
   submenuButtons: SubMenuButtonProps
+  roleName: string | undefined
 }
 
 interface BreadcrumbList {
   regex: string
   data(
     data: GetStaticData,
+    params: Params,
     projectId: string | undefined,
     project: SdkModels.Project,
     setDeleteDialog: (open: boolean) => void
@@ -45,10 +50,12 @@ interface BreadcrumbList {
 
 const getStaticData = (
   project: SdkModels.Project,
-  profileId: number
+  profileId: number,
+  role: SdkModels.Role | undefined
 ): GetStaticData => {
   const isProjectOwner = project.created_by_user?.id === profileId
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const roleName = role?.name
 
   const navigateBasePath = `/projects/${project.id}/roles`
   const breadcrumbsStyle = {
@@ -100,6 +107,7 @@ const getStaticData = (
     isProjectOwner,
     ownerActions,
     submenuButtons,
+    roleName,
   }
 }
 
@@ -158,17 +166,69 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
+      data: (data, params, projectId, project, setDeleteDialog) => ({
+        regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbRoles,
+            {
+              label: 'Roles',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label: data?.roleName ? data.roleName : 'Role',
+              list: data.isProjectOwner
+                ? data.ownerActions.map((action) => ({
+                    ...action,
+                    activeColor: '',
+                  }))
+                : [],
+            },
+          ],
+          submenuButtons: [
+            {
+              color: getColor('gray30'),
+              icon: 'edit',
+              label: 'EDIT',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.roleId}/edit/`
+              ),
+            },
+            {
+              color: getColor('gray30'),
+              icon: 'delete',
+              label: 'REMOVE',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: () => setDeleteDialog(true),
+            },
+          ],
+          deleteDialog: {
+            module: 'roles',
+          },
+        },
+      }),
+    },
   ]
 }
 
 export const useRoleBreadcrumb = (
-  { projectId }: Params,
+  { projectId, roleId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { setDeleteDialog } = useUI()
   const { setBreadcrumb } = useBreadcrumb()
+  const { role } = useRole(Number(roleId))
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -181,11 +241,12 @@ export const useRoleBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(project.data, profile.id)
+      const genericData = getStaticData(project.data, profile?.id, role?.data)
 
       setBreadcrumb({
         ...currentOptions.data(
           genericData,
+          { roleId },
           projectId,
           project,
           setDeleteDialog
@@ -193,7 +254,8 @@ export const useRoleBreadcrumb = (
         path: location.pathname,
       })
     }
-  }, [project, profile?.id, projectId, location])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project, profile?.id, projectId, location, role])
 
   return {}
 }
