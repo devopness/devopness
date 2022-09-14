@@ -28,46 +28,52 @@ const ROUTES = [
 ]
 
 interface GetStaticDataType {
-  navigateBasePath: string
-  breadcrumbProjects: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
+  profileBreadcrumb?: CrumbProps
+  navigateBasePath: string
+  isProjectOwner: boolean
 }
 
 interface BreadcrumbList {
   regex: string
   data(
     data: GetStaticDataType,
-    projectId: string | undefined,
-    project: SdkModels.Project,
-    setDeleteDialog: (open: boolean) => void
+    project?: SdkModels.Project,
+    setDeleteDialog?: (open: boolean) => void
   ): Route
 }
 
-const getStaticData = (): GetStaticDataType => {
+const getStaticData = (
+  project?: SdkModels.Project,
+  profileId?: number
+): GetStaticDataType => {
   const breadcrumbsStyle = {
     borderColor: '#dfe6ff',
     backgroundColor: '#FFF',
   }
   const navigateBasePath = '/projects'
+  const isProjectOwner = false
 
-  const breadcrumbProjects: CrumbProps[] = [
-    {
-      label: 'Projects',
-      list: [],
-      onClick: () => {},
-    },
-  ]
+  if (project && profileId) {
+    const isProjectOwner = project.created_by_user?.id === profileId
+    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
-  return { navigateBasePath, breadcrumbProjects, breadcrumbsStyle }
+    return {
+      navigateBasePath,
+      breadcrumbsStyle,
+      isProjectOwner,
+      profileBreadcrumb,
+    }
+  }
+
+  return {
+    navigateBasePath,
+    breadcrumbsStyle,
+    isProjectOwner,
+  }
 }
 
-const getProjectBreadcrumb = (
-  project: SdkModels.Project,
-  profileId: number
-): BreadcrumbList[] => {
-  const isProjectOwner = project.created_by_user?.id === profileId
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
-
+const getProjectBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects[/]?$',
@@ -75,7 +81,13 @@ const getProjectBreadcrumb = (
         regex: '/projects[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbProjects,
+          breadcrumbs: [
+            {
+              label: 'Projects',
+              list: [],
+              onClick: () => {},
+            },
+          ],
           subcrumbs: [
             {
               label: 'All projects',
@@ -110,7 +122,13 @@ const getProjectBreadcrumb = (
         regex: '/projects/add[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbProjects,
+          breadcrumbs: [
+            {
+              label: 'Projects',
+              list: [],
+              onClick: () => {},
+            },
+          ],
           subcrumbs: [
             {
               label: 'All projects',
@@ -125,11 +143,17 @@ const getProjectBreadcrumb = (
     },
     {
       regex: '/projects/[0-9]+/edit[/]?$',
-      data: (data, projectId, project) => ({
+      data: (data, project) => ({
         regex: '/projects/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbProjects,
+          breadcrumbs: [
+            {
+              label: 'Projects',
+              list: [],
+              onClick: () => {},
+            },
+          ],
           subcrumbs: project
             ? [
                 {
@@ -145,7 +169,7 @@ const getProjectBreadcrumb = (
                     },
                   ],
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${projectId}/environments/`
+                    `${data.navigateBasePath}/${project.id}/environments/`
                   ),
                 },
                 { label: 'Edit', list: [] },
@@ -157,41 +181,46 @@ const getProjectBreadcrumb = (
     },
     {
       regex: '/projects/[0-9]+[/]?$',
-      data: (data, projectId, project) => ({
+      data: (data, project) => ({
         regex: '/projects/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            profileBreadcrumb,
-            {
-              badge: {
-                bgColor: getMiniCardBackground(project.id),
-              },
-              label: project.name,
-              onClick: () => {},
-              list: [],
-            },
-          ],
+          breadcrumbs:
+            project && data.profileBreadcrumb
+              ? [
+                  data.profileBreadcrumb,
+                  {
+                    badge: {
+                      bgColor: getMiniCardBackground(project.id ?? 0),
+                    },
+                    label: project.name ?? '',
+                    onClick: () => {},
+                    list: [],
+                  },
+                ]
+              : [],
           subcrumbs: project ? [{ label: 'Project resources', list: [] }] : [],
-          submenuButtons: [
-            {
-              color: getColor('gray30'),
-              icon: 'edit',
-              label: 'EDIT',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${projectId}/edit/`
-              ),
-            },
-            {
-              label: 'Roles',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${projectId}/roles/`
-              ),
-            },
-          ],
+          submenuButtons: project
+            ? [
+                {
+                  color: getColor('gray30'),
+                  icon: 'edit',
+                  label: 'EDIT',
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${project.id}/edit/`
+                  ),
+                },
+                {
+                  label: 'Roles',
+                  typeAction: SubMenuButtonType.Link,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${project.id}/roles/`
+                  ),
+                },
+              ]
+            : [],
         },
       }),
     },
@@ -213,21 +242,16 @@ export const useProjectsBreadcrumb = (
       location.pathname.match(route)
     )
 
-    if (project && profile && isCurrentRoute) {
-      const routeOptions = getProjectBreadcrumb(project.data, profile.id)
+    if (isCurrentRoute) {
+      const routeOptions = getProjectBreadcrumb()
 
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData()
+      const genericData = getStaticData(project?.data, profile?.id)
       setBreadcrumb({
-        ...currentOptions.data(
-          genericData,
-          projectId,
-          project?.data,
-          setDeleteDialog
-        ),
+        ...currentOptions.data(genericData, project?.data, setDeleteDialog),
         path: location.pathname,
       })
     }
