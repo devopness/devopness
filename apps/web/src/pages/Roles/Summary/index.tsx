@@ -107,7 +107,7 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
       <Table<RoleData>
         columns={columns}
         data={tableData}
-        hoverColor={'#FFFFFF'}
+        hoverColor={getColor('grayBackground')}
       />
     </TableWrapper>
   )
