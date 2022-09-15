@@ -8,15 +8,37 @@ import ViewDetails, {
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import useNavigate from 'src/hooks/useLocation'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
 
 interface RoleDetailProps {
   roleId: string
+  projectId: string
 }
 
-const RoleDetails = ({ roleId }: RoleDetailProps) => {
+const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
+  const { navigate } = useNavigate()
   const { isLoading: loadingRoles, role } = useRole(Number(roleId))
   const [roleDetails, setRoleDetails] = useState<Details[]>([])
+  const { project, loading: isLoadingProject } = useProject(
+    projectId.toString(),
+    {
+      revalidateOnFocus: true,
+    }
+  )
+  const { profile, isLoading: isLoadingProfile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
 
   const {
     fetchPermissions,
@@ -88,7 +110,10 @@ const RoleDetails = ({ roleId }: RoleDetailProps) => {
     }
   }, [role, permissions])
 
-  return loadingRoles || loadingPermissions ? (
+  return loadingRoles ||
+    loadingPermissions ||
+    isLoadingProfile ||
+    isLoadingProject ? (
     <Loading />
   ) : (
     <ViewDetails data={roleDetails} />

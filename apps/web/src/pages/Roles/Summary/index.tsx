@@ -16,6 +16,8 @@ import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import useRoles from 'src/services/hooks/roles'
 
 const EMPTY_ROLES = getImageAssetURLFor('empty-teams.svg')
@@ -39,6 +41,23 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
   const { navigate } = useLocation()
   const { pagination, setPageCount } = usePagination()
   const { roles, isLoading } = useBreadcrumbState(useRoles(parseInt(projectId)))
+  const { project, loading: isLoadingProject } = useProject(
+    projectId.toString(),
+    {
+      revalidateOnFocus: true,
+    }
+  )
+  const { profile, isLoading: isLoadingProfile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
 
   const columns: Column<RoleData>[] = [
     {
@@ -93,7 +112,7 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
 
   return (
     <TableWrapper
-      isLoading={isLoading}
+      isLoading={isLoading || isLoadingProfile || isLoadingProject}
       loadingTableCells={loadingTableCells.roles}
       isEmpty={!tableData?.length}
       paginationData={{

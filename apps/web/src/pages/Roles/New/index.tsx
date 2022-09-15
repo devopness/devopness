@@ -1,15 +1,18 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
 import BuildingStep from './BuildingStep'
 import PermissionsStep from './PermissionsStep'
-import { Container } from 'src/components/Forms'
+import { Alert, Container } from 'src/components/Forms'
+import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import useRoles from 'src/services/hooks/roles'
 
 export interface RolesProps {
@@ -23,6 +26,29 @@ interface RolesFormProps {
 }
 
 const NewRoleForm = ({ projectId }: RolesFormProps) => {
+  const { navigate } = useLocation()
+  const { setError } = useForm()
+  const { notifySuccess } = useNotifications()
+  const { create, mutate } = useRoles(parseInt(projectId), {})
+  const [formError, setFormError] = useState<string | null>(null)
+  const { project, loading: isLoadingProject } = useProject(
+    projectId.toString(),
+    {
+      revalidateOnFocus: true,
+    }
+  )
+  const { profile, isLoading: isLoadingProfile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
+
   const useFormMethods = useForm<RolesProps>({
     defaultValues: {
       name: undefined,
@@ -32,17 +58,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
     mode: 'onBlur',
   })
 
-  const { setError } = useForm()
-  const { notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
-  const { create, mutate, isCreating } = useRoles(parseInt(projectId), {})
-  const [formError, setFormError] = useState<string | null>(null)
-
   const backToRolesList = () => navigate(`../`)
-
-  const onCancel = () => {
-    navigate('../')
-  }
 
   const submitForm = async ({ name }: Record<string, any>) => {
     const newRole: SdkModels.RoleCreate = {
@@ -81,16 +97,25 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
   ]
 
   return (
-    <Container noTopMargin>
-      <FormProvider {...useFormMethods}>
-        <Steppers<RolesProps>
-          useFormMethods={useFormMethods}
-          steppersData={steppers}
-          onSubmit={submitForm}
-          onCancel={onCancel}
-        />
-      </FormProvider>
-    </Container>
+    <>
+      {isLoadingProfile || isLoadingProject ? (
+        <Container>
+          <LoadingForm />
+        </Container>
+      ) : (
+        <Container noTopMargin>
+          {formError && <Alert type="error" alertDescription={formError} />}
+          <FormProvider {...useFormMethods}>
+            <Steppers<RolesProps>
+              useFormMethods={useFormMethods}
+              steppersData={steppers}
+              onSubmit={submitForm}
+              onCancel={backToRolesList}
+            />
+          </FormProvider>
+        </Container>
+      )}
+    </>
   )
 }
 
