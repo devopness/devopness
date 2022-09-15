@@ -50,40 +50,68 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
     </Tooltip>
   )
 
-  const columns: Column<StepData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Steps',
-      Cell: (data) => <Fragment>{data.row.original.name || '—'}</Fragment>,
-    },
-    {
-      accessor: 'command',
-      Header: 'Command',
-      Cell: (data) => {
-        if (data.row.original.command) {
-          return handleAddTooltipCell(data.value)
-        } else if (data.row.original.command) {
+  const columns: Column<StepData>[] = useMemo(
+    () => [
+      {
+        accessor: 'name',
+        Header: 'Steps',
+        Cell: (data) => <Fragment>{data.row.original.name || '—'}</Fragment>,
+      },
+      {
+        accessor: 'command',
+        Header: 'Command',
+        Cell: (data) => {
+          if (data.row.original.command) {
+            return handleAddTooltipCell(data.value)
+          } else if (data.row.original.command) {
+            return (
+              <CopyToClipboard index={`command${data.row.index}`}>
+                {handleAddTooltipCell(data.row.original.command)}
+              </CopyToClipboard>
+            )
+          }
+          return <Fragment>-</Fragment>
+        },
+      },
+      {
+        accessor: 'is_auto_generated',
+        Header: '',
+        Cell: (data) => {
+          const { is_auto_generated } = data.row.original
+          if (!is_auto_generated) {
+            return <Fragment />
+          }
+          return <Fragment>Auto generated Step</Fragment>
+        },
+      },
+
+      {
+        accessor: 'actions',
+        Header: '',
+        Cell: (data) => {
+          if (data.row.original.is_auto_generated || isDragging) {
+            return <ActionsContainer key={data.row.id} />
+          }
+
           return (
-            <CopyToClipboard index={`command${data.row.index}`}>
-              {handleAddTooltipCell(data.row.original.command)}
-            </CopyToClipboard>
+            <ActionsContainer key={data.row.original.id}>
+              <Button
+                type="button"
+                typeSize="medium"
+                color={getColor('gray50')}
+                icon="delete"
+                buttonType={ButtonType.OutlinedAuxiliary}
+                onClick={() => setDeleteItem(data.row.original)}
+              >
+                REMOVE
+              </Button>
+            </ActionsContainer>
           )
-        }
-        return <Fragment>-</Fragment>
+        },
       },
-    },
-    {
-      accessor: 'is_auto_generated',
-      Header: '',
-      Cell: (data) => {
-        const { is_auto_generated } = data.row.original
-        if (!is_auto_generated) {
-          return <Fragment />
-        }
-        return <Fragment>Auto generated Step</Fragment>
-      },
-    },
-  ]
+    ],
+    [isDragging]
+  )
 
   const orderData = (
     { fromIndex, toIndex }: MovingDataParams,
