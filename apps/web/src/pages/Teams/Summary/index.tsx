@@ -14,6 +14,8 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import useTeams from 'src/services/hooks/teams'
 
 const EMPTY_TEAMS = getImageAssetURLFor('empty-teams.svg')
@@ -58,9 +60,27 @@ const ListCards = ({ teamsCardData }: ListCardsProps) => {
 }
 
 const TeamSummary = ({ projectId }: TeamProps) => {
+  const { navigate } = useLocation()
   const [teamsCardData, setTeamCardData] = useState<TeamCardData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const teams = useBreadcrumbState(useTeams(projectId, currentPage))
+  const { project, loading: isLoadingProject } = useProject(
+    projectId.toString(),
+    {
+      revalidateOnFocus: true,
+    }
+  )
+  const { profile, isLoading: isLoadingProfile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
 
   useEffect(() => {
     if (teams.pageCount) {
@@ -101,22 +121,27 @@ const TeamSummary = ({ projectId }: TeamProps) => {
       setPersistedProjectOnboarding('false')
     }
   }, [projectOnBoarding])
+
   return (
     <>
       <IF
         condition={
           teams.isLoading ||
+          isLoadingProject ||
+          isLoadingProfile ||
           (Array.isArray(teams.data) && teams.data.length > 0)
         }
         conponent={
           <>
             <CardContainer>
-              {teams.isLoading && [
+              {(teams.isLoading || isLoadingProject || isLoadingProfile) && [
                 Array.from(Array(3)).map((_, index) => (
                   <CardLoading key={`cardloading_${index}`} />
                 )),
               ]}
-              {!teams.isLoading && <ListCards teamsCardData={teamsCardData} />}
+              {!teams.isLoading && !isLoadingProject && !isLoadingProfile && (
+                <ListCards teamsCardData={teamsCardData} />
+              )}
             </CardContainer>
             {teams.pageCount > 1 && <Pagination {...pagination} />}
           </>
@@ -126,6 +151,8 @@ const TeamSummary = ({ projectId }: TeamProps) => {
       <IF
         condition={
           !teams.isLoading &&
+          !isLoadingProject &&
+          !isLoadingProfile &&
           Array.isArray(teams.data) &&
           teams.data.length === 0
         }

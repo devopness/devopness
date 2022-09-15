@@ -16,10 +16,13 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
 
-const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
+const EMPTY_MEMBERS = getImageAssetURLFor('network_rules_module.svg')
 const DELETE_CONFIG_FILE_SUCCESS = 'Team member removed'
 
 interface TeamMemberData extends SdkModels.Member {
@@ -30,6 +33,7 @@ interface TeamMemberData extends SdkModels.Member {
 
 interface TeamMemberProps extends RouteComponentProps {
   teamId: string
+  projectId: string
 }
 
 interface DeleteTeamMember {
@@ -45,7 +49,8 @@ const setTooltipOfText = (value: string) => (
   </Tooltip>
 )
 
-const TeamMember = ({ teamId }: TeamMemberProps) => {
+const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
+  const { navigate } = useLocation()
   const [tableData, setTableData] = useState<TeamMemberData[]>([])
   const [deleteItemData, setDeleteItemData] = useState<DeleteTeamMember | null>(
     null
@@ -58,6 +63,23 @@ const TeamMember = ({ teamId }: TeamMemberProps) => {
     removeTeamMember,
     mutate,
   } = useBreadcrumbState(useTeam(Number(teamId), {}, currentPage))
+  const { project, loading: isLoadingProject } = useProject(
+    projectId.toString(),
+    {
+      revalidateOnFocus: true,
+    }
+  )
+  const { profile, isLoading: isLoadingProfile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
 
   const columns: Column<TeamMemberData>[] = [
     {
@@ -152,15 +174,15 @@ const TeamMember = ({ teamId }: TeamMemberProps) => {
       />
 
       <TableWrapper
-        isLoading={isLoading}
-        loadingTableCells={loadingTableCells.network_rules}
+        isLoading={isLoading || isLoadingProject || isLoadingProfile}
+        loadingTableCells={loadingTableCells.teams_members}
         isEmpty={!tableData?.length}
         paginationData={{
           pageCount: teamMembers?.members.pageCount || 0,
           paginationProps: pagination,
         }}
         emptyData={{
-          image: EMPTY_NETWORK_RULES,
+          image: EMPTY_MEMBERS,
         }}
       >
         <Table<TeamMemberData>

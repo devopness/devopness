@@ -120,6 +120,15 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  teams_members: [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Email', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
   roles: [
     { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'Description', rowVariation: RowVariation.BAR_EFFECT },

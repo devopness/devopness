@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
@@ -12,9 +12,12 @@ import {
   Label,
   Text,
 } from 'src/components/Forms'
+import LoadingForm from 'src/components/Forms/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import useTeams from 'src/services/hooks/teams'
 
 interface NewTeamFormProps {
@@ -27,6 +30,23 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const { navigate } = useLocation()
   const { create, mutate, isCreating } = useTeams(projectId, null, {})
   const [formError, setFormError] = useState<string | null>(null)
+  const { project, loading: isLoadingProject } = useProject(
+    projectId.toString(),
+    {
+      revalidateOnFocus: true,
+    }
+  )
+  const { profile, isLoading: isLoadingProfile } = useProfile({
+    revalidateOnFocus: true,
+  })
+
+  useEffect(() => {
+    if (profile && project) {
+      if (profile.id !== project.data.created_by_user?.id) {
+        navigate(`/projects/${projectId}/environments/`)
+      }
+    }
+  }, [navigate, profile, project, projectId])
 
   const backToTeamsList = () => navigate(`../`)
 
@@ -55,36 +75,43 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   return (
     <Container>
       {formError && <Alert type="error" alertDescription={formError} />}
-      <form onSubmit={handleSubmit(submitForm)}>
-        <Text
-          title="Add team to project"
-          subTitle="Get all your project members to work in an organized way as a team."
-        />
 
-        <Label value="Name" />
-        <Input
-          type="text"
-          name="name"
-          error={formState.errors?.name}
-          inputref={register({ required: true })}
-        />
-        <GridButtons>
-          <CancelButton>
-            <Button
-              type="button"
-              buttonType="outlinedSecondary"
-              onClick={backToTeamsList}
-            >
-              CANCEL
-            </Button>
-          </CancelButton>
-          <ConfirmButton>
-            <Button type="submit" loading={isCreating}>
-              CONFIRM
-            </Button>
-          </ConfirmButton>
-        </GridButtons>
-      </form>
+      {isLoadingProfile || isLoadingProject ? (
+        <Container>
+          <LoadingForm />
+        </Container>
+      ) : (
+        <form onSubmit={handleSubmit(submitForm)}>
+          <Text
+            title="Add team to project"
+            subTitle="Get all your project members to work in an organized way as a team."
+          />
+
+          <Label value="Name" />
+          <Input
+            type="text"
+            name="name"
+            error={formState.errors?.name}
+            inputref={register({ required: true })}
+          />
+          <GridButtons>
+            <CancelButton>
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={backToTeamsList}
+              >
+                CANCEL
+              </Button>
+            </CancelButton>
+            <ConfirmButton>
+              <Button type="submit" loading={isCreating}>
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      )}
     </Container>
   )
 }
