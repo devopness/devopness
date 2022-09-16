@@ -199,7 +199,7 @@ const loadingTableCells = {
     { name: 'MAIL', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'STATUS', rowVariation: RowVariation.BAR_EFFECT },
   ],
-  environment_members: [
+  environment_teams: [
     { name: 'USER', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'MAIL', rowVariation: RowVariation.BAR_EFFECT },
     {

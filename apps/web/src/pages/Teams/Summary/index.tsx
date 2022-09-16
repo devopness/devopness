@@ -17,6 +17,7 @@ import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeams from 'src/services/hooks/teams'
+import int from 'src/utils/int'
 
 const EMPTY_TEAMS = getImageAssetURLFor('empty-teams.svg')
 
@@ -63,7 +64,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
   const { navigate } = useLocation()
   const [teamsCardData, setTeamCardData] = useState<TeamCardData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const teams = useBreadcrumbState(useTeams(projectId, currentPage))
+  const teams = useBreadcrumbState(useTeams(int(projectId), currentPage))
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),
     {
@@ -83,10 +84,10 @@ const TeamSummary = ({ projectId }: TeamProps) => {
   }, [navigate, profile, project, projectId])
 
   useEffect(() => {
-    if (teams.pageCount) {
-      setPageCount(teams.pageCount)
+    if (teams.data.pageCount) {
+      setPageCount(teams.data.pageCount)
     }
-  }, [setPageCount, teams.pageCount])
+  }, [setPageCount, teams?.data?.pageCount])
 
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
     usePersistedLocalStorage('@project_on_boarding', 'false')
@@ -143,7 +144,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
                 <ListCards teamsCardData={teamsCardData} />
               )}
             </CardContainer>
-            {teams.pageCount > 1 && <Pagination {...pagination} />}
+            {teams?.data?.pageCount > 1 && <Pagination {...pagination} />}
           </>
         }
       />

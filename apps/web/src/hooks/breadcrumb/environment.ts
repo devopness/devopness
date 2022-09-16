@@ -236,6 +236,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               color: getColor('gray30'),
               icon: 'delete',
               label: 'REMOVE',
+              title: data.isProjectOwner
+                ? ''
+                : 'Only the owner of the project can manage team memberships',
               disabled: isProjectOnBoarding(),
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dialog,
@@ -248,10 +251,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+
     {
-      regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/team-team-membershipships[/]?$',
       data: (data, environmentId, projectId, project, environment) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/team-team-membershipships[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -265,9 +271,48 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               list: [],
               onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
             },
+            {
+              label: 'Team memberships',
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
           ],
-          subcrumbs: [],
-          submenuButtons: [],
+          subcrumbs: [
+            {
+              label: 'All team memberships',
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: 'Add team membership',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
+                      ),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                  ]
+                : [],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD MEMBERSHIP',
+              backgroundColor: getColor('environment'),
+              borderColor: getColor('environment'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
+              ),
+              disabled: !data.isProjectOwner,
+              title: data.isProjectOwner
+                ? ''
+                : 'Only the owner of the project can manage environments',
+            },
+          ],
         },
       }),
     },

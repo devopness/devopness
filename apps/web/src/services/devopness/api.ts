@@ -25,17 +25,17 @@ const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
 
 export default devopnessApi
 
-export const handleApiMutate = async (
-  fetcher: any,
-  callbackSuccess: any,
-  callbackError: any
+export const handleApiMutate = async <Success, Error>(
+  fetcher: () => Promise<Success> | Promise<Error>,
+  callbackSuccess: (response: Awaited<Success>) => void,
+  callbackError: (response: Error) => void
 ) => {
   try {
     const response = await fetcher()
-    return callbackSuccess(response)
+    return callbackSuccess(response as Awaited<Success>)
   } catch (err) {
     if (err instanceof Error) {
-      callbackError(err)
+      callbackError(err as Error)
     }
   }
 }

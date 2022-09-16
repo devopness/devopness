@@ -414,6 +414,15 @@ const Router = () => {
                         />
                       }
                     />
+                    <RouteWrapper
+                      path="add"
+                      Component={EnvironmentTeams.New}
+                      fallback={
+                        <LoadingTable
+                          cells={loadingTableCells.environment_members}
+                        />
+                      }
+                    />
                   </PublicWrapper>
                   <PublicWrapper path="network-rules">
                     <NotFound default subject="network rules" />

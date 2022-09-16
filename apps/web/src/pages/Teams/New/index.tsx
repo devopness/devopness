@@ -28,7 +28,7 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
-  const { create, mutate, isCreating } = useTeams(projectId, null, {})
+  const { create, mutate, isCreating } = useTeams()
   const [formError, setFormError] = useState<string | null>(null)
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),

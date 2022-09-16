@@ -1,14 +1,12 @@
 import React, { PropsWithChildren, memo } from 'react'
 
-import LoadingTable from 'src/components/Table/Loading'
+import { TableWrapperProps } from './TableWrapper.types'
 import EmptyData from 'src/components/EmptyData'
 import Pagination, {
   TableGridWithPaginationComponent,
 } from 'src/components/Pagination'
-
+import LoadingTable from 'src/components/Table/Loading'
 import useDebounce from 'src/hooks/useDebounce'
-
-import { TableWrapperProps } from './TableWrapper.types'
 
 function TableWrapper({
   isLoading = false,
@@ -19,7 +17,6 @@ function TableWrapper({
   children,
 }: PropsWithChildren<TableWrapperProps>) {
   const delay = useDebounce<boolean>(isLoading, 500)
-
   if (children) {
     if ((isLoading || delay) && loadingTableCells?.length) {
       return <LoadingTable cells={loadingTableCells} />

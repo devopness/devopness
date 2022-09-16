@@ -1,5 +1,4 @@
 import React from 'react'
-import Skeleton from 'src/components/Skeleton'
 
 import {
   TableWrapper,
@@ -8,6 +7,7 @@ import {
   ButtonWrapper,
   LoadingWrapper,
 } from './styled'
+import Skeleton from 'src/components/Skeleton'
 
 export enum RowVariation {
   TWO_BUTTONS_EFFECT = 'TWO_BUTTONS_EFFECT',
@@ -68,7 +68,7 @@ const Loading = ({ cells, lines = 5, smallContainer }: LoadingProps) => {
       <BaseTable smallContainer={Boolean(smallContainer)}>
         <thead>
           <tr>
-            {cells.map((header, index: number) => (
+            {cells?.map((header, index: number) => (
               <th key={index} className="translate">
                 <LoadingWrapper alignEnd={Boolean(header.alignEnd)}>
                   {!header.headerVariation && header.name}
@@ -82,8 +82,8 @@ const Loading = ({ cells, lines = 5, smallContainer }: LoadingProps) => {
 
         <tbody>
           {linesList.map((_, rowIndex) => (
-            <TableTr key={`row-${rowIndex}`} numberOfColumns={cells.length}>
-              {cells.map((header, columnIndex) => (
+            <TableTr key={`row-${rowIndex}`} numberOfColumns={cells?.length}>
+              {cells?.map((header, columnIndex) => (
                 <td key={`col-${columnIndex}`}>
                   <LoadingWrapper alignEnd={Boolean(header.alignEnd)}>
                     {LOADING_EFFECTS[header.rowVariation]}

@@ -5,17 +5,17 @@ import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (_key: string, projectId: number, page: number) =>
+const fetcher = async (projectId: number, page: number) =>
   devopnessApi.projects.teams.listProjectTeams(projectId, page)
 
 const useTeams = (
-  projectId: string,
+  projectId?: number,
   page: number | null = 1,
   options: SWRConfiguration = {}
 ) => {
   const [isCreating, setIsCreating] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
-    page && projectId ? [`/teams/?page=${page}`, projectId, page] : null,
+    page && projectId ? [projectId, page, `/teams/?page=${page}`] : null,
     fetcher,
     options
   )
@@ -40,8 +40,7 @@ const useTeams = (
   }
 
   return {
-    data: data?.data,
-    pageCount: data?.pageCount,
+    data: data,
     isLoading: !error && !data,
     isValidating,
     isError: error,
