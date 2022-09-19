@@ -40,7 +40,7 @@ const useTeams = (
   }
 
   return {
-    data: data,
+    teams: data,
     isLoading: !error && !data,
     isValidating,
     isError: error,

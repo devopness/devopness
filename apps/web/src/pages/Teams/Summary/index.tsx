@@ -64,7 +64,9 @@ const TeamSummary = ({ projectId }: TeamProps) => {
   const { navigate } = useLocation()
   const [teamsCardData, setTeamCardData] = useState<TeamCardData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const teams = useBreadcrumbState(useTeams(int(projectId), currentPage))
+  const { teams, isLoading: isTeamsLoading } = useBreadcrumbState(
+    useTeams(int(projectId), currentPage)
+  )
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),
     {
@@ -82,19 +84,18 @@ const TeamSummary = ({ projectId }: TeamProps) => {
       }
     }
   }, [navigate, profile, project, projectId])
-
   useEffect(() => {
-    if (teams.data.pageCount) {
-      setPageCount(teams.data.pageCount)
+    if (teams?.pageCount) {
+      setPageCount(teams.pageCount)
     }
-  }, [setPageCount, teams?.data?.pageCount])
+  }, [setPageCount, teams?.pageCount])
 
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
     usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const mountTeamCardData = useCallback(
     (teams: SdkModels.Team[] | undefined) => {
-      const newTeamsCardData: TeamCardData[] =
+      const newTeamsCardData =
         teams?.map((team) => ({
           title: team.name,
           pathViewModules: `/projects/${projectId}/teams/${team.id}/members`,
@@ -112,10 +113,10 @@ const TeamSummary = ({ projectId }: TeamProps) => {
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   useEffect(() => {
-    if (teams?.data) {
-      handleTeamsData(teams?.data)
+    if (teams) {
+      handleTeamsData(teams.data)
     }
-  }, [teams?.data])
+  }, [teams])
 
   useEffect(() => {
     if (projectOnBoarding) {
@@ -127,7 +128,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
     <>
       <IF
         condition={
-          teams.isLoading ||
+          isTeamsLoading ||
           isLoadingProject ||
           isLoadingProfile ||
           (Array.isArray(teams.data) && teams.data.length > 0)
@@ -135,23 +136,23 @@ const TeamSummary = ({ projectId }: TeamProps) => {
         conponent={
           <>
             <CardContainer>
-              {(teams.isLoading || isLoadingProject || isLoadingProfile) && [
+              {(isTeamsLoading || isLoadingProject || isLoadingProfile) && [
                 Array.from(Array(3)).map((_, index) => (
                   <CardLoading key={`cardloading_${index}`} />
                 )),
               ]}
-              {!teams.isLoading && !isLoadingProject && !isLoadingProfile && (
+              {!isTeamsLoading && !isLoadingProject && !isLoadingProfile && (
                 <ListCards teamsCardData={teamsCardData} />
               )}
             </CardContainer>
-            {teams?.data?.pageCount > 1 && <Pagination {...pagination} />}
+            {teams?.pageCount > 1 && <Pagination {...pagination} />}
           </>
         }
       />
 
       <IF
         condition={
-          !teams.isLoading &&
+          !isTeamsLoading &&
           !isLoadingProject &&
           !isLoadingProfile &&
           Array.isArray(teams.data) &&
