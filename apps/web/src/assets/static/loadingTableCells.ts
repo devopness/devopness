@@ -200,8 +200,8 @@ const loadingTableCells = {
     { name: 'STATUS', rowVariation: RowVariation.BAR_EFFECT },
   ],
   environment_teams: [
-    { name: 'USER', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'MAIL', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'TEAMS', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'ROLES', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,

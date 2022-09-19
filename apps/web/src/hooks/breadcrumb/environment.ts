@@ -253,11 +253,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     },
 
     {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/team-team-membershipships[/]?$',
+      regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
       data: (data, environmentId, projectId, project, environment) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/team-team-membershipships[/]?$',
+        regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -275,10 +273,6 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               label: 'Team memberships',
               onClick: () => {},
               list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
             },
           ],
           subcrumbs: [
@@ -287,11 +281,18 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               list: data.isProjectOwner
                 ? [
                     {
+                      label: 'All team memberships',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${environmentId}/team-memberships/`
+                      ),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
                       label: 'Add team membership',
                       onClick: navigateTo(
                         `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
                       ),
-                      active: true,
                       activeColor: getColor('navigationActivePage'),
                     },
                   ]
@@ -300,9 +301,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'ADD MEMBERSHIP',
-              backgroundColor: getColor('environment'),
-              borderColor: getColor('environment'),
+              label: 'ADD TEAM MEMBERSHIP',
+              backgroundColor: getColor('primary'),
+              borderColor: getColor('primary'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
                 `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
