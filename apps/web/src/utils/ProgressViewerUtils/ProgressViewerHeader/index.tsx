@@ -1,15 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
-
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import { getColor } from 'src/helpers/theme'
-
-import useAction from 'src/services/hooks/action'
 
 import ProgressViewerHeaderComponent, {
   ProgressViewerHeaderData,
 } from 'src/components/ProgressViewerHeader'
+import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import useAction from 'src/services/hooks/action'
 
 const MODULE_ICONS = {
   [SdkModels.ResourceType.Application]: {
@@ -70,10 +71,20 @@ interface ProgressViewerHeaderProps {
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
   const [pollData, setPollData] = useState(true)
+  const { navigate, location } = useLocation()
+  const { notifyError403 } = useNotifications()
   const { openedAction, isLoading } = useBreadcrumbState(
     useAction(actionId, {
       refreshInterval: pollData ? 10000 : 0,
       refreshWhenHidden: pollData,
+      onError(error) {
+        const isunauthorizedAction = error.status === 403
+        if (isunauthorizedAction) {
+          const hasValidHistory = location?.state?.previous_href
+          hasValidHistory ? navigate(-1) : navigate('/projects')
+          notifyError403(error)
+        }
+      },
     })
   )
   const { Failed, Completed } = SdkModels.ActionStatus
