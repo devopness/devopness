@@ -113,10 +113,10 @@ const TeamSummary = ({ projectId }: TeamProps) => {
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   useEffect(() => {
-    if (teams) {
-      handleTeamsData(teams.data)
+    if (teams?.data) {
+      handleTeamsData(teams?.data)
     }
-  }, [teams])
+  }, [teams?.data])
 
   useEffect(() => {
     if (projectOnBoarding) {

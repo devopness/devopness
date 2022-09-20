@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import queryString from 'query-string'
 
 import BuildingStep from './BuildingStep'
 import PermissionsStep from './PermissionsStep'
@@ -29,7 +30,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
   const { navigate } = useLocation()
   const { setError } = useForm()
   const { notifySuccess } = useNotifications()
-  const { create, mutate } = useRoles(parseInt(projectId), {})
+  const { create } = useRoles(parseInt(projectId))
   const [formError, setFormError] = useState<string | null>(null)
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),
@@ -58,6 +59,8 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
     mode: 'onBlur',
   })
 
+  const searchParams = queryString.parse(location.search)
+
   const backToRolesList = () => navigate(`../`)
 
   const submitForm = async ({ name }: Record<string, any>) => {
@@ -69,8 +72,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
     try {
       await create(Number(projectId), newRole, () => {
         notifySuccess('Role added')
-        mutate()
-        backToRolesList()
+        searchParams.returnPage ? window.history.back() : backToRolesList()
       })
     } catch (error: any) {
       if (error?.errors) {

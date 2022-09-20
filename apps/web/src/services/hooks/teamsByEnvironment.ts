@@ -1,7 +1,9 @@
+import { useCallback } from 'react'
+
 import { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi from 'src/services/devopness/api'
+import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (environmentId: number, page: number) =>
   devopnessApi.environments.teams.listEnvironmentTeams(environmentId, page)
@@ -22,11 +24,57 @@ const useTeamsByEnvironment = (
     options
   )
 
+  const unlinkTeam = useCallback(
+    async (
+      data: { environmentId: number; teamId: number },
+      callbackSuccess: (response: ApiResponse<void>) => void,
+      callbackError: (error: Error) => void
+    ) => {
+      handleApiMutate<
+        ApiResponse<void>,
+        SdkExceptions.ApiError<SdkModels.TeamRelation>
+      >(
+        () =>
+          devopnessApi.teams.unlinkTeamFromEnvironment(
+            data.environmentId,
+            data.teamId
+          ),
+        callbackSuccess,
+        callbackError
+      )
+    },
+    [mutate]
+  )
+  const linkTeam = useCallback(
+    async (
+      data: { environmentId: number; teamId: number; roleId: number },
+      callbackSuccess: (response: ApiResponse<void>) => void,
+      callbackError: (error: Error) => void
+    ) => {
+      handleApiMutate<
+        ApiResponse<void>,
+        SdkExceptions.ApiError<SdkModels.TeamRelation>
+      >(
+        () =>
+          devopnessApi.teams.linkTeamToEnvironment(
+            data.environmentId,
+            data.teamId,
+            { role_id: data.roleId }
+          ),
+        callbackSuccess,
+        callbackError
+      )
+    },
+    [mutate]
+  )
+
   return {
     data: data,
     isLoading: !error && !data,
     isValidating,
     isError: error,
+    unlinkTeam,
+    linkTeam,
     mutate,
   }
 }

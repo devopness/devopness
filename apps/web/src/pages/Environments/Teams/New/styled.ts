@@ -5,7 +5,6 @@ export const GridButtons = styled.div`
   grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
   grid-column-gap: 30px;
 `
-
 export const CancelButton = styled.div`
   grid-column: 5 / 6;
   grid-row: 1 / 2;

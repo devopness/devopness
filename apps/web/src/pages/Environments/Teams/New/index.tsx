@@ -1,94 +1,179 @@
-import React, { useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import React, { useEffect, useMemo, useState } from 'react'
+import { useForm, Controller } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import Table from 'src/components/Table'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { getColor } from 'src/helpers/theme'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import { Alert, Text, Label, Container, Button } from 'src/components/Forms'
+import Select from 'src/components/Forms/Select'
+import { useNotifications } from 'src/hooks/notification'
+import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-import usePagination from 'src/hooks/usePagination'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
+import useRoles from 'src/services/hooks/roles'
 import useTeams from 'src/services/hooks/teams'
+import useTeamsByEnvironment from 'src/services/hooks/teamsByEnvironment'
+import int from 'src/utils/int'
 
-const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
-
-interface ApplicationTableData extends SdkModels.Application {
-  stack: string
-  hasSslCertificates: boolean
-  actions?: any
+interface NewMemberProps {
+  environmentId: number
+  projectId: number
 }
 
-const TeamMembership = ({ environmentId, projectId }: any) => {
+interface FormData {
+  team_id: { value: number | string; label: string }
+  role_id: { value: number | string; label: string }
+}
+
+const ADD_NEW_ID = 'ADD_NEW'
+const getAddNewOption = (label: string) => ({
+  label: label,
+  value: ADD_NEW_ID,
+  isCreateLink: true,
+  icon: 'add',
+})
+
+const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
+  if (errors.message) {
+    return <Alert type="error" alertDescription={errors.message} />
+  }
+}
+
+const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
   const { navigate } = useLocation()
-  const { project } = useProject(projectId)
-  const { profile } = useProfile(projectId)
-  const [isProjectOwner, setIsProjectOwner] = useState(false)
+  const { notifySuccess, notifyError } = useNotifications()
+  const { teams, isLoading, isError } = useTeams(int(projectId))
+  const { linkTeam } = useTeamsByEnvironment()
+  const { roles } = useRoles(int(projectId))
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const { handleSubmit, formState, getValues, setError, control, watch } =
+    useForm<FormData>()
 
-  const { pagination, currentPage, setPageCount } = usePagination()
-  const { data: teams, isLoading } = useBreadcrumbState(
-    useTeams(environmentId, currentPage)
-  )
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(isError, setError, fieldList)
 
-  useEffect(() => {
-    if (!project?.data || !profile) return
-    const isProjectOwner = project?.data.created_by_user?.id === profile?.id
-    setIsProjectOwner(true)
-  }, [project?.data.created_by_user?.id, profile?.id])
+  const backToMembershipList = (): void => {
+    navigate('../')
+  }
 
-  const columns: Column<ApplicationTableData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (data) => {
-        const applicationData = data.row.original
-
-        return <>{applicationData.name}</>
+  const onSubmit = (data: FormData): void => {
+    linkTeam(
+      {
+        environmentId: int(environmentId) as number,
+        teamId: data.team_id.value as number,
+        roleId: data.role_id.value as number,
       },
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <Button
-          type="button"
-          typeSize="medium"
-          color={getColor('gray50')}
-          icon="delete"
-          buttonType={ButtonType.OutlinedAuxiliary}
-          onClick={() => {}}
-        >
-          REMOVE
-        </Button>
-      ),
-    },
-  ]
+      () => {
+        notifySuccess('Team membership added')
+        backToMembershipList()
+      },
+      (error) => {
+        if (error?.message) {
+          const parsedError = parseApiError(error)
+          setError(...parsedError.fieldError)
+        }
+        setFormErrors(error)
+        notifyError(error.message)
+      }
+    )
+  }
+
+  const formValues = watch(['team_id', 'role_id'])
+  useEffect(() => {
+    if (formValues.team_id?.value === ADD_NEW_ID) {
+      navigate(`/projects/${projectId}/teams/add/?returnPage=true`)
+    }
+    if (formValues.role_id?.value === ADD_NEW_ID) {
+      navigate(`/projects/${projectId}/roles/add/?returnPage=true`)
+    }
+  }, [formValues, projectId, navigate])
+
+  const teamOptions = useMemo(
+    () => [
+      ...(teams?.data?.map((team: SdkModels.Team) => ({
+        label: team.name,
+        value: team.id,
+      })) || []),
+      getAddNewOption('Add team'),
+    ],
+    [teams?.data]
+  )
+  const roleOptions = useMemo(
+    () => [
+      ...(roles?.data?.map((role: SdkModels.Role) => ({
+        label: role.name,
+        labelDescription: role?.description,
+        value: role.id,
+      })) || []),
+      getAddNewOption('Add role'),
+    ],
+    [roles?.data]
+  )
 
   return (
-    <TableWrapper
-      isLoading={isLoading}
-      loadingTableCells={loadingTableCells.environment_teams}
-      isEmpty={!teams?.data?.length}
-      paginationData={{
-        pageCount: teams?.data?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        image: EMPTY_APPLICATIONS,
-      }}
-    >
-      <Table<any>
-        columns={columns}
-        data={teams?.data}
-        hoverColor={getColor('lightEnvironment')}
-      />
-    </TableWrapper>
+    <Container>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Text
+          title="Add a team and manage its role in the environment"
+          subTitle={
+            'Make sure your project has teams added, invited team members and roles configured to link to the environment you want.'
+          }
+        />
+        {formErrors !== null && handleDisplayAlertError(formErrors)}
+        <Label value="Team" />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <Select
+              inputref={ref}
+              options={teamOptions}
+              error={formState.errors?.team_id}
+              isLoading={false}
+              {...controllerProps}
+            />
+          )}
+          key="team_id"
+          name="team_id"
+          rules={{ required: true }}
+          defaultValue={null}
+        />
+        <Label value="Role" />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <Select
+              inputref={ref}
+              options={roleOptions}
+              error={formState.errors?.role_id}
+              isLoading={false}
+              {...controllerProps}
+            />
+          )}
+          key="role_id"
+          name="role_id"
+          rules={{ required: true }}
+          defaultValue={null}
+        />
+        <GridButtons>
+          <CancelButton>
+            <Button
+              type="button"
+              buttonType="outlinedSecondary"
+              onClick={backToMembershipList}
+              disabled={isLoading}
+            >
+              CANCEL
+            </Button>
+          </CancelButton>
+          <ConfirmButton>
+            <Button type="submit" disabled={isLoading} loading={isLoading}>
+              CONFIRM
+            </Button>
+          </ConfirmButton>
+        </GridButtons>
+      </form>
+    </Container>
   )
 }
 
-export default TeamMembership
+export default NewMember

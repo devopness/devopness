@@ -47,12 +47,13 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
   }, [teams?.pageCount])
 
   useEffect(() => {
-    const value = teams?.data.map(({ name, role, id }: any) => ({
-      name: name,
-      id: id,
-      role: role.name,
+    // remover any quando o sdk for atualizado passando a existir o campo role
+    const value = teams?.data.map((data: any) => ({
+      name: data.name,
+      id: data.id,
+      role: data.role.name,
       actions: (
-        <ActionsContainer key={id}>
+        <ActionsContainer key={data.id}>
           <Button
             disabled={!isProjectOwner}
             type="button"

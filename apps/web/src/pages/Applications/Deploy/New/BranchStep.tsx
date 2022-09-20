@@ -142,7 +142,6 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
 
   const handlePipelineSelectOptions = (pipelines: SdkModels.Pipeline[]) => {
     const pipelineOptions = pipelines.map(handleFormatPipelineSelectData)
-
     setPipelineOptions(pipelineOptions)
   }
 

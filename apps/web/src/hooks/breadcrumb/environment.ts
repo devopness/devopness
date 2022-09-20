@@ -27,6 +27,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
 ]
 
 interface GetStaticData {
@@ -251,7 +252,6 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
-
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
       data: (data, environmentId, projectId, project, environment) => ({
@@ -314,6 +314,46 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 : 'Only the owner of the project can manage environments',
             },
           ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
+      data: (data, environmentId, projectId, project, environment) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+              label: environment ? environment.name : '',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
+            },
+            {
+              label: 'Team memberships',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All team memberships',
+              list: [],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${environmentId}/team-memberships/`
+              ),
+            },
+            {
+              label: 'Add',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
         },
       }),
     },

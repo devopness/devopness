@@ -8,7 +8,7 @@ import devopnessApi from '../devopness/api'
 const fetcher = async (projectId: number) =>
   devopnessApi.projects.roles.listProjectRoles(projectId)
 
-function useRoles(projectId: number, options: SWRConfiguration = {}) {
+function useRoles(projectId?: number, options: SWRConfiguration = {}) {
   const [isCreating, setIsCreating] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
     projectId ? [projectId, `projects/${projectId}/roles/`] : undefined,

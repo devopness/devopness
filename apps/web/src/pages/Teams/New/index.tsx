@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import queryString from 'query-string'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import {
@@ -27,7 +28,9 @@ interface NewTeamFormProps {
 const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
+  const { navigate, location } = useLocation()
+  const searchParams = queryString.parse(location.search)
+
   const { create, mutate, isCreating } = useTeams()
   const [formError, setFormError] = useState<string | null>(null)
   const { project, loading: isLoadingProject } = useProject(
@@ -58,8 +61,7 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
     try {
       await create(Number(projectId), newTeam, () => {
         notifySuccess('Team added')
-        mutate()
-        backToTeamsList()
+        searchParams.returnPage ? window.history.back() : backToTeamsList()
       })
     } catch (error: any) {
       if (error?.errors) {
