@@ -63,7 +63,9 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
         backToMembersList()
       })
     } catch (error: any) {
-      if (error?.errors) {
+      if (error.message) {
+        setFormError(String(error.message))
+      } else if (error?.errors) {
         const parsedError = parseApiError(error)
         setFormError(parsedError.formError.apiMessage)
         setError(...parsedError.fieldError)
