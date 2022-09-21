@@ -1,5 +1,16 @@
 import styled from 'styled-components'
 
+type GridProps = {
+  header?: boolean
+}
+
+export const Grid = styled.div<GridProps>`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: ${(props) => (props.header ? '10px' : '100%')};
+`
+
 export const ComponentContainer = styled.div`
   display: grid;
   grid-column: span 12;
@@ -24,4 +35,9 @@ export const CancelButton = styled.div`
 export const ConfirmButton = styled.div`
   grid-column: 6 / 7;
   grid-row: 1 / 2;
+`
+
+export const GenericText = styled.p`
+  padding: 0;
+  margin: 0;
 `

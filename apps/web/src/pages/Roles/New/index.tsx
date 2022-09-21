@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import queryString from 'query-string'
 
 import BuildingStep from './BuildingStep'
 import PermissionsStep from './PermissionsStep'
-import { Alert, Container } from 'src/components/Forms'
+import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
@@ -28,10 +28,10 @@ interface RolesFormProps {
 
 const NewRoleForm = ({ projectId }: RolesFormProps) => {
   const { navigate } = useLocation()
-  const { setError } = useForm()
   const { notifySuccess } = useNotifications()
-  const { create } = useRoles(parseInt(projectId))
-  const [formError, setFormError] = useState<string | null>(null)
+  const { create, mutate, isCreating } = useRoles(parseInt(projectId), {})
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),
     {
@@ -61,26 +61,48 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
 
   const searchParams = queryString.parse(location.search)
 
+  const [creating, setCreating] = useState<boolean>(false)
+
   const backToRolesList = () => navigate(`../`)
 
-  const submitForm = async ({ name }: Record<string, any>) => {
+  const submitForm = async ({
+    name,
+    description,
+    ...allPermissions
+  }: Record<string, any>) => {
+    setCreating(true)
+    const permissions: string[] = Object.values(allPermissions)
+      .flat()
+      .filter((permission) => !!permission)
+
     const newRole: SdkModels.RoleCreate = {
       name,
-      permissions: [],
+      permissions,
+    }
+
+    if (description) {
+      Object.assign(newRole, { description })
     }
 
     try {
       await create(Number(projectId), newRole, () => {
         notifySuccess('Role added')
+        mutate()
+        setCreating(false)
         searchParams.returnPage ? window.history.back() : backToRolesList()
       })
     } catch (error: any) {
       if (error?.errors) {
         const parsedError = parseApiError(error)
-        setFormError(parsedError.formError.apiMessage)
-        setError(...parsedError.fieldError)
+        setFormError({
+          message: parsedError.formError.apiMessage,
+          errors: error.errors,
+        })
+        useFormMethods.setError(...parsedError.fieldError)
+        setCreating(false)
       } else {
-        setFormError(String(error))
+        setFormError({ message: String(error) })
+        setCreating(false)
       }
     }
   }
@@ -94,7 +116,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
     {
       label: 'Permissions',
       component: <PermissionsStep />,
-      validateFields: ['name', 'description'],
+      validateFields: [],
     },
   ]
 
@@ -106,12 +128,13 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
         </Container>
       ) : (
         <Container noTopMargin>
-          {formError && <Alert type="error" alertDescription={formError} />}
           <FormProvider {...useFormMethods}>
             <Steppers<RolesProps>
               useFormMethods={useFormMethods}
               steppersData={steppers}
               onSubmit={submitForm}
+              error={formError}
+              submitting={creating || isCreating}
               onCancel={backToRolesList}
             />
           </FormProvider>
