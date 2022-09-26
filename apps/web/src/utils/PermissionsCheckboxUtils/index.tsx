@@ -12,6 +12,7 @@ import { listPermissionsProps } from 'src/pages/Roles/New/PermissionsStep'
 
 interface CheckboxTableProps {
   data: listPermissionsProps[]
+  checkDefaults?: boolean
 }
 
 const setTooltipInTextTable = (value: string) => (
@@ -20,8 +21,19 @@ const setTooltipInTextTable = (value: string) => (
   </Tooltip>
 )
 
-const PermissionsCheckboxUtils = ({ data }: CheckboxTableProps) => {
-  const [selectedPermissions, setSelected] = useState<string[]>([])
+const PermissionsCheckboxUtils = ({
+  data,
+  checkDefaults = false,
+}: CheckboxTableProps) => {
+  const [selectedPermissions, setSelected] = useState<string[]>(() => {
+    if (checkDefaults) {
+      return data
+        .filter((permission) => permission.isChecked)
+        .map((permission) => permission.value)
+    }
+
+    return []
+  })
   const [allChecked, setAllSelected] = useState<boolean>(false)
 
   const { formState, setValue, register, clearErrors } = useFormContext()

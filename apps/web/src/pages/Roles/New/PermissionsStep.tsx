@@ -15,6 +15,7 @@ export interface listPermissionsProps {
   name: string
   resource_type: string
   value: string
+  isChecked?: boolean
   actions?: any
 }
 

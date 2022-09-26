@@ -25,6 +25,7 @@ const ROUTES = [
   '/projects/[0-9]+/roles[/]?$',
   '/projects/[0-9]+/roles/add[/]?$',
   '/projects/[0-9]+/roles/[0-9]+[/]?$',
+  '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
 ]
 
 interface GetStaticData {
@@ -214,6 +215,40 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
           deleteDialog: {
             module: 'roles',
           },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
+      data: (data, params) => ({
+        regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbRoles,
+            {
+              label: 'Roles',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label: data?.roleName ? data.roleName : 'Role',
+              list: data.isProjectOwner
+                ? data.ownerActions.map((action) => ({
+                    ...action,
+                    activeColor: '',
+                  }))
+                : [],
+              onClick: navigateTo(`${data.navigateBasePath}/${params.roleId}/`),
+            },
+            {
+              label: 'Edit',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
         },
       }),
     },
