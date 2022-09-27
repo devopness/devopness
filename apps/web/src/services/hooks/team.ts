@@ -6,13 +6,23 @@ import useSWR, { SWRConfiguration } from 'swr'
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (teamId: number, membersPage: number) => {
+const fetcher = async (
+  teamId: number,
+  membersPage: number,
+  invitationsPage: number
+) => {
   return {
     ...(await devopnessApi.teams.getTeam(teamId)),
     members: {
       ...(await devopnessApi.teams.members.listTeamMembers(
         teamId,
         membersPage
+      )),
+    },
+    invitations: {
+      ...(await devopnessApi.teams.invitations.listTeamInvitations(
+        teamId,
+        invitationsPage
       )),
     },
   }

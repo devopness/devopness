@@ -129,6 +129,15 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  teams_invitations: [
+    { name: 'Email', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Status', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: 'Created At',
+      rowVariation: RowVariation.BAR_EFFECT,
+      alignEnd: true,
+    },
+  ],
   roles: [
     { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'Description', rowVariation: RowVariation.BAR_EFFECT },

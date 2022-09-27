@@ -35,6 +35,7 @@ import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import Teams from 'src/pages/Teams'
+import TeamInvitations from 'src/pages/Teams/Invitations'
 import TeamMembers from 'src/pages/Teams/Members'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
@@ -329,6 +330,12 @@ const Router = () => {
                         <LoadingForm />
                       </Container>
                     }
+                  />
+
+                  <RouteWrapper
+                    path="/members/invitations/"
+                    Component={TeamInvitations.Summary}
+                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
                 </PublicWrapper>
               </PrivateRouteWrapper>

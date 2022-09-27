@@ -26,6 +26,7 @@ const ROUTES = [
   '/projects/[0-9]+/teams/add[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/members/add[/]?$',
+  '/projects/[0-9]+/teams/[0-9]+/members/invitations[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
 ]
 
@@ -281,6 +282,16 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
               onClick: () => setDeleteDialog(true),
             },
             {
+              color: getColor('primary'),
+              label: 'INVITATIONS',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              borderColor: getColor('primary'),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members/invitations`
+              ),
+            },
+            {
               color: getColor('white'),
               label: 'ADD MEMBER',
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -330,6 +341,56 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [],
+          deleteDialog: {
+            module: 'teams',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/teams/[0-9]+/members/invitations[/]?$',
+      data: (data, team) => ({
+        regex: '/projects/[0-9]+/teams/[0-9]+/members/invitations[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbTeams,
+            {
+              label: team?.name,
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: 'All members',
+              list: [],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members`
+              ),
+            },
+            {
+              label: 'Invitations',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              color: getColor('white'),
+              label: 'ADD MEMBER',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              backgroundColor: getColor('primary'),
+              borderColor: getColor('primary'),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members/add`
+              ),
+            },
+          ],
           deleteDialog: {
             module: 'teams',
           },
