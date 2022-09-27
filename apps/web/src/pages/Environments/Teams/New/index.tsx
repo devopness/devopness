@@ -10,7 +10,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useRoles from 'src/services/hooks/roles'
-import useTeams from 'src/services/hooks/teams'
+import useTeamList from 'src/services/hooks/teamList'
 import useTeamsByEnvironment from 'src/services/hooks/teamsByEnvironment'
 import int from 'src/utils/int'
 
@@ -41,7 +41,7 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
 const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
   const { navigate } = useLocation()
   const { notifySuccess, notifyError } = useNotifications()
-  const { teams, isLoading, isError } = useTeams(int(projectId))
+  const { teams, isLoading, isError } = useTeamList(int(projectId))
   const { linkTeam } = useTeamsByEnvironment()
   const { roles } = useRoles(int(projectId))
   const [formErrors, setFormErrors] =

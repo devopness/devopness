@@ -43,7 +43,7 @@ Start a local server loading the pre-built assets and serve the app as a static 
 
 After the app has been started, open a web browser and navigate to `http://localhost:9000`.
 
-> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json`.
+> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `yarn start -p 9999`.
 
 ### Docker Setup
 
@@ -71,13 +71,15 @@ yarn docker:run
 
 In order to ensure a uniform code style throughout the repository, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/). Both solutions can be promptly integrated into your favorite editor (this is the recommended way to use them).
 
-Integrate ESlint and Prettier in your IDE so that while you are coding you will be driven to style the code in accordance with our standard, it is not mandatory though, as your code will be formatted in the pre-commit stage these plugins are meant just to help you out
+Integrate ESlint and Prettier in your IDE so that while you are coding you will be driven to style the code in accordance with our standard, it is not mandatory though, as your code will be formatted in the pre-commit stage these plugins are meant just to help you out.
 
-If you are using an IDE which supports Prettier make sure to set prettier as your default formatter, on VS Code you can do it by clicking with the right button in a javascript file and selecting `Format Document With...` and then `Configure Default Formatter` selecting `Prettier - Code Formatter` to be your `default` code formatter
+If you are using an IDE which supports Prettier make sure to set prettier as your default formatter, on VS Code you can do it by clicking with the right button in a javascript file and selecting `Format Document With...` and then `Configure Default Formatter` selecting `Prettier - Code Formatter` to be your `default` code formatter.
 
 Check out [ESLint Editor Integration](https://eslint.org/docs/user-guide/integrations#editors) and [Prettier Editor Integration](https://prettier.io/docs/en/editors.html) for further instructions.
 
 ## How to create a new module using redux on the Devopness Web App
+
+> Note: Deprecated, go to section: [How to create a new module using SWR](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#how-to-create-a-new-module-using-swr)
 
 Our application uses Redux as a single source of truth in terms of state management. That means one thing: every re-renderization of our application's pages must be triggered by actions registered in our Redux store. Speaking of store, our Redux Architecture was implemented following the "Duck Pattern". This is a famous pattern which helps applications escalate fast and while keeping the code maintainable. You can read more about this pattern on its [Creator's Github repository](https://github.com/erikras/ducks-modular-redux). With that said, let us get to work.
 Every single module of our application which relies on redux to re-render consists of four archives: `constants`, `reducers`, `epics` and `index`. A short abstract of each file's existence purpose is provided below:
@@ -100,7 +102,7 @@ The structure below showcases how our folders are distributed in the Devopness W
     .
     .
   - redux
-    - <new-module>
+    - <newModule>
       - constants
       - epics
       - reducer
@@ -109,27 +111,153 @@ The structure below showcases how our folders are distributed in the Devopness W
 
 With this in mind, the following step-by-step could help you implement a new redux module:
 
-1. Create the folder `src/redux/<new-module>`;
+1.  Create the folder `src/redux/<newModule>`;
 
-2. Create `src/redux/<new-module>/constants.ts` exporting the actions you want your module to have;
+2.  Create `src/redux/<newModule>/constants.ts` exporting the actions you want your module to have;
 
-   2.1. Note: the `constants` file should follow the previously mentioned Duck Pattern.
+    2.1. Note: the `constants` file should follow the previously mentioned Duck Pattern.
 
-3. Create `src/redux/<new-module>/reducer.ts` with the switch/case structure to determine what will happen according to the actions created;
+3.  Create `src/redux/<newModule>/reducer.ts` with the switch/case structure to determine what will happen according to the actions created;
 
-4. Create `src/services/devopness/<new-module>` and implement the functions that will communicate with the API.
+4.  Create `src/services/devopness/<newModule>` and implement the functions that will communicate with the API.
 
-5. Create `src/redux/<new-module>/epics.ts` so the actions can send requests to the API, using the file created on step 4.
+5.  Create `src/redux/<newModule>/epics.ts` so the actions can send requests to the API, using the file created on step 4.
 
-6. Create the file `src/redux/<new-module>/index.ts` and the functions that will dispatch the actions created in the constants file.
+6.  Create the file `src/redux/<newModule>/index.ts` and the functions that will dispatch the actions created in the constants file.
 
-7. Update `src/redux/root.ts` by including the <new-module> files into it.
+7.  Update `src/redux/root.ts` by including the <newModule> files into it.
 
-   7.1. Note: this is necessary to make all the new module's actions available throughout our application.
+    7.1. Note: this is necessary to make all the new module's actions available throughout our application.
 
-8. Update `src/redux/type.d.ts` including the new module types into the global type interface.
+8.  Update `src/redux/type.d.ts` including the new module types into the global type interface.
 
-   8.1 Note: this step is necessary since we are using TypeScript.
+    8.1 Note: this step is necessary since we are using TypeScript.
+
+           fetcher,
+
+## How to create a new module using SWR on the Devopness Web App
+
+### The step-by-step
+
+The structure below shows how our folders are distributed in the Devopness Web App. As you can see, each module can have two `hooks`, which carry the name of that module, one singular and suffixed with `List`. The singular `hook` is used for data manipulation, ie creating, editing and deleting. The suffixed `hook` is used to fetch lists of data.
+
+```md
+- src
+  - app
+  - assets
+    .
+    .
+    .
+  - services
+    - hooks
+      - Example.ts
+      - ExampleList.ts
+```
+
+1.  To fetch a list of data
+
+    1.1. Create a new file in `src/services/hooks/<newModules>List.ts`
+
+    1.2. Create a function to SWR use with `fetcher`, example:
+
+    ```ts
+    const fetcher = async (pageNumber: number) =>
+      devopnessApi.newModules.listNewModules(pageNumber)
+    ```
+
+    > Note: See the documentation for more details on fetching data: https://swr.vercel.app/docs/data-fetching
+
+    1.3. Create a function to return the states that you need, using `useSWR` to fetch data, example:
+
+    ```js
+    const useNewModuleList = () => {
+      const { data, error, mutate, isValidating } = useSWR(
+        [
+          pageNumber,
+          `/newModule?page=${pageNumber}`
+        ]
+        fetcher,
+      )
+
+      return {
+        data,
+        error,
+        mutate,
+        isValidating
+      }
+    }
+    ```
+
+    > Note: Note that the function name starts with `use`, for code standardization
+    > Note: The first parameter of the `SWR` is an `array` where the first items are the parameters used by the `fetcher` function, and the last one a string used just to make it clearer which key the `SWR` will use
+
+2.  To create a new item
+
+    2.1. Create a new file in `src/services/hooks/<newModule>.ts`
+
+    2.2. Create a function to `SWR` use with fetcher, example:
+
+    ```ts
+    const fetcher = async (moduleId: number) =>
+      devopnessApi.newModules.getNewModule(moduleId)
+    ```
+
+    > Note: I's recommended that this `fetcher` return a single data object
+    > Note: See the documentation for more details on fetching data: https://swr.vercel.app/docs/data-fetching
+
+    2.3. Create a function to return the states you need, using `useSWR` to fetch data and a `Function Scope` to perform item creation, example:
+
+    ```js
+    const useNewModules = (moduleId: number) => {
+      const { data, error, mutate, isValidating } = useSWR(
+        [
+          moduleId ,
+          `/newModule/${moduleId }`
+        ]
+        fetcher,
+      )
+      const [ isCreating, setIsCreating ] = useState(false)
+
+      const create = async (
+        data: any,
+        callbackSuccess?: (response: ApiResponse) => void
+        callbackError?: (error: Error) => void
+      ) => {
+        setIsUpdating(true)
+
+        handleApiMutate(
+          async () => devopnessApi.projects.teams.addTeam(projectId, team),
+          callbackSuccess,
+          callbackError
+        )
+
+        setIsUpdating(false)
+      }
+
+      return {
+        data,
+        error,
+        mutate,
+        isValidating,
+        isCreating,
+        create
+      }
+    }
+    ```
+
+    > Note: The last two parameters must be `callbacks`, the first on success and the second on error
+    > Note: The first parameter of the `SWR` is an `array` where the first items are the parameters used by the `fetcher` function, and the last one a string used just to make it clearer which key the `SWR` will use
+
+3.  To edit a item
+
+    3.1 Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section [To create a new item](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item)
+
+    3.2 Create a `Function Scope` to perform item edition, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
+
+4.  To delete a item
+    4.1. Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section [To create a new item](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item)
+
+    4.2. Create a `Function Scope` to perform item deletion, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
 
 ## Contributing
 

@@ -27,15 +27,15 @@ export default devopnessApi
 
 export const handleApiMutate = async <Success, Error>(
   fetcher: () => Promise<Success> | Promise<Error>,
-  callbackSuccess: (response: Awaited<Success>) => void,
-  callbackError: (response: Error) => void
+  callbackSuccess?: (response: Awaited<Success> | any) => void,
+  callbackError?: (response: Error) => void
 ) => {
   try {
     const response = await fetcher()
-    return callbackSuccess(response as Awaited<Success>)
+    return callbackSuccess && callbackSuccess(response as Awaited<Success>)
   } catch (err) {
     if (err instanceof Error) {
-      callbackError(err as Error)
+      return callbackError && callbackError(err as Error)
     }
   }
 }

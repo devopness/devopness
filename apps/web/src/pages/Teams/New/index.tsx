@@ -19,7 +19,7 @@ import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeams from 'src/services/hooks/teams'
+import useTeam from 'src/services/hooks/team'
 
 interface NewTeamFormProps {
   projectId: string
@@ -30,8 +30,7 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const { notifySuccess } = useNotifications()
   const { navigate, location } = useLocation()
   const searchParams = queryString.parse(location.search)
-
-  const { create, mutate, isCreating } = useTeams()
+  const { create, isCreating } = useTeam()
   const [formError, setFormError] = useState<string | null>(null)
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),
@@ -53,25 +52,28 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
 
   const backToTeamsList = () => navigate(`../`)
 
-  const submitForm = async ({ name }: Record<string, any>) => {
+  const onSubmit = async ({ name }: Record<string, any>) => {
     const newTeam: SdkModels.TeamCreate = {
       name,
     }
 
-    try {
-      await create(Number(projectId), newTeam, () => {
+    await create(
+      Number(projectId),
+      newTeam,
+      () => {
         notifySuccess('Team added')
         searchParams.returnPage ? window.history.back() : backToTeamsList()
-      })
-    } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError(parsedError.formError.apiMessage)
-        setError(...parsedError.fieldError)
-      } else {
-        setFormError(String(error))
+      },
+      (error: any) => {
+        if (error?.errors) {
+          const parsedError = parseApiError(error)
+          setFormError(parsedError.formError.apiMessage)
+          setError(...parsedError.fieldError)
+        } else {
+          setFormError(String(error))
+        }
       }
-    }
+    )
   }
 
   return (
@@ -83,7 +85,7 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
           <LoadingForm />
         </Container>
       ) : (
-        <form onSubmit={handleSubmit(submitForm)}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <Text
             title="Add team to project"
             subTitle="Get all your project members to work in an organized way as a team."

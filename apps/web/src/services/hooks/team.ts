@@ -4,7 +4,7 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useNotifications } from 'src/hooks/notification'
-import devopnessApi from 'src/services/devopness/api'
+import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (
   teamId: number,
@@ -37,6 +37,7 @@ const useTeam = (
   const [isSendInvitation, setIsSendInvitation] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
   const [isRemovingTeamMember, setIsRemovingTeamMember] = useState(false)
+  const [isCreating, setIsCreating] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
     [teamId?.toString(), membersPage],
     fetcher,
@@ -44,24 +45,45 @@ const useTeam = (
   )
   const { notifyError } = useNotifications()
 
+  const create = async (
+    projectId: number,
+    team: SdkModels.TeamCreate,
+    callbackSuccess?: (response: ApiResponse<SdkModels.Team>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    setIsCreating(true)
+
+    handleApiMutate(
+      async () => {
+        await devopnessApi.projects.teams.addTeam(projectId, team)
+      },
+      callbackSuccess!,
+      callbackError!
+    )
+
+    setIsCreating(false)
+  }
+
   const update = async (
     teamId: number,
     name: string,
-    callback: (response: ApiResponse<void>) => void
+    callbackSuccess?: (response: ApiResponse<void>) => void,
+    callbackError?: (error: Error) => void
   ) => {
-    try {
-      setIsUpdating(true)
-      const response = await devopnessApi.teams.updateTeam(teamId, {
-        name,
-        id: teamId,
-      })
-      setIsUpdating(false)
-      mutate()
-      return callback(response)
-    } catch (error) {
-      setIsUpdating(false)
-      throw error
-    }
+    setIsUpdating(true)
+
+    handleApiMutate(
+      async () => {
+        await devopnessApi.teams.updateTeam(teamId, {
+          name,
+          id: teamId,
+        })
+      },
+      callbackSuccess!,
+      callbackError!
+    )
+
+    setIsUpdating(false)
   }
 
   const remove = async (
@@ -138,6 +160,8 @@ const useTeam = (
     isUpdating,
     isRemovingTeamMember,
     isSendInvitation,
+    isCreating,
+    create,
     invitation,
     fetcher,
     mutate,

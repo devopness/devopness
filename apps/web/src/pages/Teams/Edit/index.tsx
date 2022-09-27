@@ -51,7 +51,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
     }
   }, [navigate, profile, project, projectId])
 
-  const { team, isLoading, update, isUpdating, isValidating } = useTeam(
+  const { team, isLoading, update, isUpdating, isValidating, mutate } = useTeam(
     teamId,
     {
       revalidateOnFocus: false,
@@ -73,17 +73,20 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
     name: string
   }
   const onSubmit = async ({ name }: onSubmitProps) => {
-    setFormError(null)
-    try {
-      await update(teamId, name, () => {
+    await update(
+      teamId,
+      name,
+      () => {
         notifySuccess('Updated team')
+        mutate()
         backToTeamsList()
-      })
-    } catch (error: any) {
-      const parsedError = parseApiError(error as Error)
-      setFormError(parsedError.formError)
-      setError(...parsedError.fieldError)
-    }
+      },
+      (error: any) => {
+        const parsedError = parseApiError(error as Error)
+        setFormError(parsedError.formError)
+        setError(...parsedError.fieldError)
+      }
+    )
   }
 
   useEffect(() => {
