@@ -50,6 +50,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   }, [navigate, profile, project, projectId])
 
   const backToMembersList = () => navigate(`../members`)
+  const backToInvitationsList = () => navigate(`./invitations`)
 
   const submitForm = async ({ email }: Record<string, any>) => {
     const newInvitation: SdkModels.InvitationCreate = {
@@ -57,18 +58,24 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
     }
 
     try {
-      await invitation(Number(teamId), newInvitation, () => {
-        notifySuccess(`Invitation sent to ${email} to confirm membership`)
+      await invitation(Number(teamId), newInvitation, ({ data }) => {
+        notifySuccess(
+          `Invitation sent to ${email} to confirm membership. ${
+            !data.user.active
+              ? 'Unverified accounts will accept only the most recent invite!'
+              : ''
+          }`
+        )
         mutate()
-        backToMembersList()
+        backToInvitationsList()
       })
     } catch (error: any) {
-      if (error.message) {
-        setFormError(String(error.message))
-      } else if (error?.errors) {
+      if (error?.errors) {
         const parsedError = parseApiError(error)
         setFormError(parsedError.formError.apiMessage)
         setError(...parsedError.fieldError)
+      } else if (error.message) {
+        setFormError(String(error.message))
       } else {
         setFormError(String(error))
       }
