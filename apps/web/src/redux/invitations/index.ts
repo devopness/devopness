@@ -1,11 +1,10 @@
 import { useSelector, useDispatch } from 'react-redux'
 
+import { useNotificationWithEffect } from '../../hooks/notification'
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-import reducer, { initialState, InitialStateInvitation } from './reducer'
 import epics from './epics'
-
-import { useNotificationWithEffect } from '../../hooks/notification'
+import reducer, { initialState, InitialStateInvitation } from './reducer'
 
 export { epics, reducer, initialState }
 
@@ -18,11 +17,6 @@ export const useInvitations = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    fetchEnvironmentInvitations: (environmentId: number) => {
-      return dispatch(
-        actionCreators.fetchEnvironmentInvitations({ environmentId })
-      )
-    },
     sendEnvironmentInvitation: (environmentId: number, email: string) => {
       return dispatch(
         actionCreators.sendEnvironmentInvitation({

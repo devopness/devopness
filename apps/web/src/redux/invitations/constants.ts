@@ -16,19 +16,8 @@ export const RESET_ENVIRONMENT_INVITATION_DATA = `${duckNamePrefix}/RESET_ENVIRO
 export const RESET_ENVIRONMENT_INVITATION_ERROR = `${duckNamePrefix}/RESET_ENVIRONMENT_INVITATION_ERROR`
 export const RESET_ENVIRONMENT_INVITATION_SUCCESS = `${duckNamePrefix}/RESET_ENVIRONMENT_INVITATION_SUCCESS`
 
-// Redux Actions (format: { type, payload })
-export const fetchEnvironmentInvitations = createAction(
-  FETCH_ENVIRONMENT_INVITATIONS
-)
-export const fetchEnvironmentInvitationsDone = createAction(
-  FETCH_ENVIRONMENT_INVITATIONS_DONE
-)
-export const fetchEnvironmentInvitationsError = createAction(
-  FETCH_ENVIRONMENT_INVITATIONS_ERROR
-)
-export const sendEnvironmentInvitation = createAction<SendEnvironmentInvitation>(
-  SEND_ENVIRONMENT_INVITATION
-)
+export const sendEnvironmentInvitation =
+  createAction<SendEnvironmentInvitation>(SEND_ENVIRONMENT_INVITATION)
 export const sendEnvironmentInvitationDone = createAction(
   SEND_ENVIRONMENT_INVITATION_DONE
 )

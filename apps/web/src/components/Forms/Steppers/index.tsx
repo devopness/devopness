@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from 'react'
-import { SdkExceptions } from '@devopness/sdk-js'
-import clsx from 'clsx'
-import Step from '@material-ui/core/Step'
-import Typography from '@material-ui/core/Typography'
 import {
   UseFormMethods,
   SubmitHandler,
   UnpackNestedValue,
   FieldName,
+  FieldValues,
 } from 'react-hook-form'
 
-import useFormError from 'src/hooks/useFormError'
+import { SdkExceptions } from '@devopness/sdk-js'
+import Step from '@material-ui/core/Step'
+import Typography from '@material-ui/core/Typography'
+import clsx from 'clsx'
 
-import Button from '../Button'
 import Alert from '../Alert'
-
+import Button from '../Button'
 import {
   GridButtons,
   Stepper,
@@ -27,13 +26,14 @@ import {
   useStyleStepIconStyles,
   useStylesStep,
 } from './styled'
+import useFormError from 'src/hooks/useFormError'
 
 interface StyleStepIconProps {
   active: boolean
   icon: any
 }
 
-export interface StepperDataProps<T> {
+export interface StepperDataProps<T extends FieldValues> {
   /**
    * This property receives a description below the stage number,
    * helping to identify the stage of the form.
@@ -51,7 +51,7 @@ export interface StepperDataProps<T> {
   validateFields: FieldName<T>[]
 }
 
-interface StepFormProps<T> {
+interface StepFormProps<T extends FieldValues> {
   /** [!] The features of this property belong to the `useForm` method
    *
    * This property is used to receive the methods and values that make up the
@@ -124,7 +124,7 @@ const StyleStepIcon = ({ active, icon }: StyleStepIconProps): JSX.Element => {
   )
 }
 
-function StepForm<T>({
+function StepForm<T extends FieldValues>({
   steppersData,
   onSubmit,
   onCancel,
@@ -143,10 +143,8 @@ function StepForm<T>({
   const classesStep = useStylesStep()
   /** Step controls */
   const [stepCurrent, setStepCurrent] = useState<number>(0)
-  const [
-    formErrors,
-    setFormErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const [fieldList, setFieldList] = useState<string[]>([])
   const [stepWithError, setStepWithError] = useState<boolean>(false)
 

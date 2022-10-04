@@ -7,6 +7,7 @@ import styled from 'styled-components'
 
 export default {
   component: Table,
+  title: 'common - old',
   parameters: {
     notes: `
       This is the core Table component, apparently it's imported into components to be further stylized.

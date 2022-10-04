@@ -103,5 +103,5 @@ export const useNotificationWithEffect = (
         }, timeout)
       }
     }
-  }, [notification && notification !== []])
+  }, [notification])
 }

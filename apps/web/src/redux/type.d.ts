@@ -55,5 +55,4 @@ export interface InitialStateRoot {
   cloudProviders: InitialStateCloudProvider
   invitations: InitialStateInvitation
   teams: InitialStateTeam
-  role: InitialStateRole
 }

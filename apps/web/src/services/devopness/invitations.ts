@@ -1,23 +1,8 @@
 import { SdkModels } from '@devopness/sdk-js'
+
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  fetchEnvironmentInvitations: (
-    environmentId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.environments.invitations.listEnvironmentInvitations(
-          environmentId
-        )
-      },
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    )
-  },
   sendInvitation: (
     environmentId: number,
     invitationCreate: SdkModels.InvitationCreate,
@@ -26,10 +11,7 @@ export default {
   ) => {
     return handleApiResponse(
       () => {
-        return devopnessApi.environments.invitations.sendInvitation(
-          environmentId,
-          invitationCreate
-        )
+        return devopnessApi.users.getCurrentUser()
       },
       callbackSuccess,
       callbackError,
