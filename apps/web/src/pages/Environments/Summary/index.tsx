@@ -1,23 +1,20 @@
-import { SdkModels } from '@devopness/sdk-js'
 import React, { useEffect, useState, useCallback } from 'react'
 
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
-import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
+import { SdkModels } from '@devopness/sdk-js'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import EmptyData from 'src/components/EmptyData'
 import Pagination from 'src/components/Pagination'
-
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
-
-import usePagination from 'src/hooks/usePagination'
-import useEnvironments from 'src/services/hooks/environments'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import { getImageAssetURLFor } from 'src/helpers/assets'
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useEnvironments from 'src/services/hooks/environments'
 
 const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
 
@@ -38,7 +35,6 @@ interface ListCardsProps {
 
 const ListCards = ({ environmentsCardData }: ListCardsProps) => {
   const { navigate }: NavigateHistoryProps = useLocation()
-  const isProjectOwner = useIsProjectOwner()
 
   const navigateTo = (modulePath: string) => () => {
     navigate(modulePath)
@@ -54,10 +50,7 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
           avatarWrapperBackgroundColor={getColor('environment')}
           headerBackgroundColor={getColor('lightEnvironment')}
           headerBorderBottomColor={getColor('environment')}
-          showActionButton={isProjectOwner}
           showViewButton
-          actionButton="edit"
-          onClickAction={navigateTo(environmentCardData.pathEdit)}
           onClickView={navigateTo(environmentCardData.pathViewModules)}
           icon="cubes"
         />
