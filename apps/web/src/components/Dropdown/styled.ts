@@ -7,6 +7,7 @@ interface StyledProps {
   bgColor?: string
   active?: boolean
   activeColor?: string
+  disabled?: boolean | undefined
 }
 
 const borderBottom = css`
@@ -41,18 +42,20 @@ export const MenuOption = styled.div<StyledProps>`
   justify-content: start;
   align-items: center;
   font-family: ${getFont('robotoDefault')};
-  cursor: pointer;
+  cursor: ${(props) => (props?.disabled ? 'default' : 'pointer')};
   height: 42px;
   padding: 0 15px;
   ${(props) => props?.brokenSequence && borderBottom}
-  ${(props) => props?.active && setBackgroundActive(props.activeColor)}
+  ${(props) =>
+    props?.active && !props?.disabled && setBackgroundActive(props.activeColor)}
 
   &:last-child {
     border-bottom: none;
     border-radius: 0px 0px 8px 8px;
   }
   &:hover {
-    background-color: ${getColor('navigationHover')};
+    background-color: ${(props) =>
+      !props?.disabled && getColor('navigationHover')};
   }
 `
 

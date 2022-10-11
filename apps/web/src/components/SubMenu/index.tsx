@@ -1,14 +1,9 @@
 import React, { Fragment } from 'react'
 
-import Dropdown, { DropdownOption, Variation } from '../Dropdown'
 import Button, { ButtonProps } from '../Button'
+import Dropdown, { DropdownOption, Variation } from '../Dropdown'
 import Navigate, { NavigateOptionProps } from './Navigate'
-
-import {
-  Container,
-  NavigateWrapper,
-  ButtonsWrapper
-} from './styled'
+import { Container, NavigateWrapper, ButtonsWrapper } from './styled'
 
 export enum SubMenuButtonType {
   Link = 'link',
@@ -20,31 +15,33 @@ export interface SubMenuButtonProps extends ButtonProps {
   /**
    * Supported action types
    * */
-  typeAction: SubMenuButtonType;
+  typeAction: SubMenuButtonType
   /**
    * Button description
    */
-  label: string;
+  label: string | JSX.Element
   /**
    * Action type: dropdown
    * Navigation options available from the drop-down menu
    */
-  list?: DropdownOption[];
+  list?: DropdownOption[]
   /**
    * Display control
    */
-  notAppear?: boolean;
+  notAppear?: boolean
+  hideDropdownIcon?: boolean
+  tooltip?: { value: string }
 }
 
 interface SubMenuProps {
   /**
    * Navigation crumbs
    */
-  navigateCrumbs?: NavigateOptionProps[];
+  navigateCrumbs?: NavigateOptionProps[]
   /**
    * Navigation buttons
    */
-  navigateButtons?: SubMenuButtonProps[];
+  navigateButtons?: SubMenuButtonProps[]
 }
 
 const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
@@ -57,9 +54,9 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
           typeAction,
           list,
           notAppear,
+          hideDropdownIcon,
           ...restProps
         } = button
-
         if (notAppear) {
           return <Fragment />
         }
@@ -68,18 +65,20 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
           case 'dropdown':
             return (
               <Dropdown
+                tooltip={restProps.tooltip}
                 id={`dropdown_submenu${index}`}
                 key={`dropdown_submenu${index}`}
                 variation={Variation.DefaultButton}
                 label={label}
                 items={list}
+                hideDropdownIcon={hideDropdownIcon}
                 anchorOrigin={{
                   vertical: 'bottom',
                   horizontal: 'left',
                 }}
                 buttonProps={{
                   revertOrientation: true,
-                  ...restProps
+                  ...restProps,
                 }}
               />
             )
@@ -90,7 +89,7 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
                 key={`button_submenu_${index}`}
                 noMargin
                 onClick={onClick}
-                typeSize='medium'
+                typeSize="medium"
                 {...restProps}
               >
                 {label}
@@ -108,19 +107,20 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
   return (
     <Container>
       <NavigateWrapper>
-        {navigateCrumbs && navigateCrumbs.map((navigateOption: NavigateOptionProps, index: number) => {
-          return (
-            <Navigate
-              key={navigateOption.label}
-              isLastNavigate={((index + 1) === navigateCrumbs.length)}
-              navigateOption={navigateOption}
-            />
-          )
-        })}
+        {navigateCrumbs &&
+          navigateCrumbs.map(
+            (navigateOption: NavigateOptionProps, index: number) => {
+              return (
+                <Navigate
+                  key={navigateOption.label}
+                  isLastNavigate={index + 1 === navigateCrumbs.length}
+                  navigateOption={navigateOption}
+                />
+              )
+            }
+          )}
       </NavigateWrapper>
-      <ButtonsWrapper>
-        {handleButtons(navigateButtons)}
-      </ButtonsWrapper>
+      <ButtonsWrapper>{handleButtons(navigateButtons)}</ButtonsWrapper>
     </Container>
   )
 }

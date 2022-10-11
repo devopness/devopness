@@ -15,6 +15,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -192,6 +193,30 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 `${data.navigateBasePath}/${environmentId}/team-memberships/`
               ),
+            },
+            {
+              label: iconLoader('more', 13),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${environmentId}/team-memberships/`
+              ),
+              list: [
+                {
+                  disabled: !data.isProjectOwner,
+                  label: 'Edit',
+                  onClick: data.isProjectOwner
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${environmentId}/edit`
+                      )
+                    : undefined,
+                  tooltip: data.isProjectOwner
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                },
+              ],
             },
           ],
         },

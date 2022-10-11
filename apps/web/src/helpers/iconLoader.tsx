@@ -40,6 +40,7 @@ import { MdKeyboardArrowLeft } from '@react-icons/all-files/md/MdKeyboardArrowLe
 import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowRight'
 import { MdKeyboardArrowUp } from '@react-icons/all-files/md/MdKeyboardArrowUp'
 import { MdLens } from '@react-icons/all-files/md/MdLens'
+import { MdMoreHoriz } from '@react-icons/all-files/md/MdMoreHoriz'
 import { MdPersonOutline } from '@react-icons/all-files/md/MdPersonOutline'
 import { MdSecurity } from '@react-icons/all-files/md/MdSecurity'
 import { MdSettings } from '@react-icons/all-files/md/MdSettings'
@@ -114,6 +115,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'copy', component: FaCopy },
   { type: 'icon', accessor: 'regCopy', component: FaRegCopy },
   { type: 'icon', accessor: 'lens', component: MdLens },
+  { type: 'icon', accessor: 'more', component: MdMoreHoriz },
   { type: 'icon', accessor: 'launch', component: GrLaunch },
   { type: 'icon', accessor: 'connect', component: GrConnect },
   { type: 'icon', accessor: 'cloudServer', component: AiOutlineCloudServer },
