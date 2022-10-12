@@ -31,9 +31,6 @@ const ListCards = ({ projects }: ListCardsProps) => {
       ? navigate(`/projects/${projectId}/`)
       : navigate(`/projects/${projectId}/environments/`)
   }
-  const handleEditProject = (projectId: number) => () => {
-    navigate(`/projects/${projectId}/edit/`)
-  }
 
   return (
     <React.Fragment>
@@ -44,10 +41,7 @@ const ListCards = ({ projects }: ListCardsProps) => {
           subtitle={`Owner: ${project.created_by_user?.name}`}
           avatarWrapperBackgroundColor={getMiniCardBackground(key)}
           onClickView={handleOpenProject(project.id)}
-          onClickAction={handleEditProject(project.id)}
-          actionButton="edit"
           showViewButton
-          showActionButton={project.created_by_user?.id === currentUser?.id}
         />
       ))}
     </React.Fragment>
