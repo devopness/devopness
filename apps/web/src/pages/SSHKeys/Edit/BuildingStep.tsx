@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useSSHKeys } from 'src/app/redux/ssh-keys'
-
+import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import {
   Input,
   Text,
@@ -11,9 +11,8 @@ import {
   TextArea,
   Illustration,
 } from '../../../components/Forms'
-
-import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import { Img } from './styled'
+import { useSSHKeys } from 'src/app/redux/ssh-keys'
 
 const BuildingStep = () => {
   const { register, errors, setValue } = useFormContext()
@@ -27,6 +26,7 @@ const BuildingStep = () => {
     if (openedSSHKey.data !== null) {
       handleSetFormValues(openedSSHKey.data)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedSSHKey.data])
 
   return (
@@ -41,7 +41,7 @@ const BuildingStep = () => {
       />
 
       <Illustration>
-        <Img src={connectStepImage} alt="SSH Keys connect" loading="lazy" />
+        <Img src={connectStepImage} alt="SSH keys connect" loading="lazy" />
       </Illustration>
 
       <Label value="Name" />

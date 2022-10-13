@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
@@ -16,7 +17,7 @@ const SSHKeys = () => {
   const formatDetailsToComponent = (sshKey: SdkModels.SshKey) => {
     const detailsToComponent: Details[] = [
       {
-        category: 'SSH Keys',
+        category: 'SSH keys',
         items: [
           { label: 'Name', value: sshKey.name, type: DetailsItemTypes.Text },
           {

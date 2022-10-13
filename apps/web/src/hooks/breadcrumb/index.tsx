@@ -1,11 +1,12 @@
-import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
-import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
-import { SubMenuButtonProps } from 'src/components/SubMenu'
-import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
-import { getColor } from 'src/helpers/theme'
+
+import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import { DropdownOption } from 'src/components/Dropdown'
+import { SubMenuButtonProps } from 'src/components/SubMenu'
+import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
+import { getColor } from 'src/helpers/theme'
+import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 
 export const breadcrumbFetchOptions = {
   revalidateIfStale: false,
@@ -132,7 +133,7 @@ export const getCrumbConfigurationOption = (
       navigationPath: 'services',
     },
     {
-      label: 'SSH Keys',
+      label: 'SSH keys',
       icon: { name: 'key', bgColor: getColor('sshKey') },
       resourceType: SdkModels.ResourceType.SshKey,
       breadcrumbsStyle: {

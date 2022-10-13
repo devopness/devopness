@@ -1,6 +1,7 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
+import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import {
   Input,
   Text,
@@ -8,8 +9,6 @@ import {
   TextArea,
   Illustration,
 } from '../../../components/Forms'
-
-import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import { Img } from './styled'
 
 const BuildingStep = () => {
@@ -27,7 +26,7 @@ const BuildingStep = () => {
       />
 
       <Illustration>
-        <Img src={connectStepImage} alt="SSH Keys connect" loading="lazy" />
+        <Img src={connectStepImage} alt="SSH keys connect" loading="lazy" />
       </Illustration>
 
       <Label value="Name" />

@@ -1,15 +1,14 @@
 import React, { useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
-import { SdkModels } from '@devopness/sdk-js'
 
-import useLocation from 'src/hooks/useLocation'
-import { useSSHKeys } from 'src/app/redux/ssh-keys'
-import { useEnvironments } from 'src/redux/environments'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
-
 import BuildingStep from './BuildingStep'
+import { useSSHKeys } from 'src/app/redux/ssh-keys'
+import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface SSHKeyFormProps {
@@ -77,7 +76,7 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
       label: 'Servers',
       component: (
         <EnvironmentServerStepUtils
-          moduleName="SSH Keys"
+          moduleName="SSH keys"
           openedEnvironment={openedEnvironment.data}
         />
       ),

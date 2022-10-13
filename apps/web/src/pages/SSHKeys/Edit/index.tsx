@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
-import { SdkModels } from '@devopness/sdk-js'
 
-import useLocation from 'src/hooks/useLocation'
-import { useSSHKeys } from 'src/app/redux/ssh-keys'
-import { useEnvironments } from 'src/redux/environments'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
-
 import BuildingStep from './BuildingStep'
+import { useSSHKeys } from 'src/app/redux/ssh-keys'
+import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface SSHKeyFormProps {
@@ -37,12 +36,8 @@ const SSHKeyForm = ({ projectId, environmentId, sshKeyId }: SSHKeyProps) => {
   const useFormMethods = useForm<SSHKeyFormProps>({ mode: 'onBlur' })
   const { navigate } = useLocation()
 
-  const {
-    sshKeys,
-    updateSSHKeys,
-    resetSSHKeysData,
-    openedSSHKey,
-  } = useSSHKeys()
+  const { sshKeys, updateSSHKeys, resetSSHKeysData, openedSSHKey } =
+    useSSHKeys()
   const { openedEnvironment } = useEnvironments()
 
   const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
@@ -85,9 +80,11 @@ const SSHKeyForm = ({ projectId, environmentId, sshKeyId }: SSHKeyProps) => {
     if (sshKeys.success) {
       navigate(`/actions/${sshKeys.actionId}/`)
     }
+
     return () => {
       resetSSHKeysData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sshKeys.success])
 
   const steppers: StepperDataProps<SSHKeyFormProps>[] = [
@@ -100,7 +97,7 @@ const SSHKeyForm = ({ projectId, environmentId, sshKeyId }: SSHKeyProps) => {
       label: 'Servers',
       component: (
         <EnvironmentServerStepUtils
-          moduleName="SSH Keys"
+          moduleName="SSH keys"
           openedEnvironment={openedEnvironment.data}
           listSelectedServers={listSelectedServers}
         />

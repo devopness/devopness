@@ -77,7 +77,7 @@ const getStaticData = (
       },
     },
     {
-      label: 'SSH Keys',
+      label: 'SSH keys',
       icon: {
         name: 'key',
         bgColor: getColor('sshKey'),
@@ -105,16 +105,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: [
             {
-              label: 'All SSH Keys',
+              label: 'All SSH keys',
               list: [
                 {
-                  label: 'All SSH Keys',
+                  label: 'All SSH keys',
                   onClick: navigateTo(`${data.navigateBasePath}/`),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
-                  label: 'Add SSH Key',
+                  label: 'Add SSH key',
                   onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
@@ -130,7 +130,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(`${data.navigateBasePath}/actions/`),
             },
             {
-              label: 'ADD SSH Key',
+              label: 'ADD SSH key',
               backgroundColor: getColor('sshKey'),
               borderColor: getColor('sshKey'),
               typeAction: SubMenuButtonType.Link,
@@ -149,16 +149,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: [
             {
-              label: 'All SSH Keys',
+              label: 'All SSH keys',
               list: [
                 {
-                  label: 'All SSH Keys',
+                  label: 'All SSH keys',
                   onClick: navigateTo(`${data.navigateBasePath}/`),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
-                  label: 'Add SSH Key',
+                  label: 'Add SSH key',
                   onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
@@ -289,6 +289,7 @@ export const useSshKeysBreadcrumb = (
         path: location.pathname,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,
