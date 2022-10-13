@@ -317,6 +317,12 @@ const Router = () => {
                   />
 
                   <RouteWrapper
+                    path="/remove"
+                    Component={Teams.Remove}
+                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                  />
+
+                  <RouteWrapper
                     path="/members"
                     Component={TeamMembers.Summary}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}

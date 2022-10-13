@@ -28,6 +28,7 @@ const ROUTES = [
   '/projects/[0-9]+/teams/[0-9]+/members/add[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/members/invitations[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/teams/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticData {
@@ -213,6 +214,57 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Edit',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/teams/[0-9]+/remove[/]?$',
+      data: (data, team) => ({
+        regex: '/projects/[0-9]+/teams/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbTeams,
+            {
+              label: team?.name,
+              onClick: () => {},
+              list: [],
+              icon: {
+                name: 'mdGroup',
+                bgColor: getColor('teams'),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: team?.name,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: 'All members',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${team?.id}/members`
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add member',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${team?.id}/members/add`
+                      ),
+                    },
+                  ]
+                : [],
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${team?.id}/members`
+              ),
+            },
+            {
+              label: 'Remove',
               list: [],
             },
           ],
@@ -431,6 +483,7 @@ export const useTeamBreadcrumb = (
         path: location.pathname,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [project, profile?.id, projectId, location.pathname, team?.data, teamId])
 
   return {}

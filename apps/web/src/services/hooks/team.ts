@@ -88,7 +88,10 @@ const useTeam = (
 
   const remove = async (
     teamId: number,
-    callback: (response: ApiResponse<void>) => void
+    callback: (response: ApiResponse<void>) => void,
+    errorCallback?: (
+      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
+    ) => void
   ) => {
     try {
       setIsRemoving(true)
@@ -106,6 +109,8 @@ const useTeam = (
           '.'
       )
       setIsRemoving(false)
+
+      errorCallback && errorCallback(error)
     }
   }
 
