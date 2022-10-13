@@ -224,14 +224,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
-      data: (
-        data,
-        environmentId,
-        projectId,
-        project,
-        environment,
-        setDeleteDialog
-      ) => ({
+      data: (data, environmentId, _projectId, _project, environment) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -257,23 +250,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 { label: 'Edit', list: [] },
               ]
             : [],
-          submenuButtons: [
-            {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
-              title: data.isProjectOwner
-                ? ''
-                : 'Only the owner of the project can manage team memberships',
-              disabled: isProjectOnBoarding(),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
-            },
-          ],
-          deleteDialog: {
-            module: 'environments',
-          },
+          submenuButtons: [],
         },
       }),
     },
