@@ -15,6 +15,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -274,7 +275,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
-      data: (data, team, setDeleteDialog) => ({
+      data: (data, team) => ({
         regex: '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -318,22 +319,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              label: 'EDIT',
-              icon: 'edit',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${data.navigateBasePath}/${team?.id}/edit`),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'REMOVE',
-              icon: 'delete',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: () => setDeleteDialog(true),
-            },
-            {
               color: getColor('primary'),
               label: 'INVITATIONS',
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -353,6 +338,35 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 `${data.navigateBasePath}/${team?.id}/members/add`
               ),
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              label: iconLoader('more'),
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: data.isProjectOwner
+                    ? navigateTo(`${data.navigateBasePath}/${team?.id}/edit`)
+                    : undefined,
+                  tooltip: data.isProjectOwner
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !data.isProjectOwner,
+                },
+                {
+                  label: 'Remove',
+                  onClick: data.isProjectOwner
+                    ? navigateTo(`${data.navigateBasePath}/${team?.id}/remove`)
+                    : undefined,
+                  tooltip: data.isProjectOwner
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !data.isProjectOwner,
+                },
+              ],
             },
           ],
           deleteDialog: {
