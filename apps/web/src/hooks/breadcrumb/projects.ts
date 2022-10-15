@@ -147,13 +147,23 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            {
-              label: 'Projects',
-              list: [],
-              onClick: () => {},
-            },
-          ],
+          breadcrumbs:
+            project && data.profileBreadcrumb
+              ? [
+                  data.profileBreadcrumb,
+                  {
+                    label: 'Projects',
+                    list: [],
+                    onClick: () => {},
+                  },
+                ]
+              : [
+                  {
+                    label: 'Projects',
+                    list: [],
+                    onClick: () => {},
+                  },
+                ],
           subcrumbs: project
             ? [
                 {
