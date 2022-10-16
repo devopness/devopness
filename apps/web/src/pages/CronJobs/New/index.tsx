@@ -1,15 +1,16 @@
-import { FormProvider, useForm } from 'react-hook-form'
 import React, { useEffect, useState } from 'react'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import BuildingStep from './BuildingStep'
-import { Container } from '../../../components/Forms'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import { SdkModels } from '@devopness/sdk-js'
-import { useCronJobs } from 'src/redux/cron-jobs'
-import { useEnvironments } from 'src/redux/environments'
+
+import { Container } from '../../../components/Forms'
+import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import BuildingStep from './BuildingStep'
 import { useProjects } from 'src/app/redux/projects'
 import useLocation from 'src/hooks/useLocation'
+import { useCronJobs } from 'src/redux/cron-jobs'
+import { useEnvironments } from 'src/redux/environments'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 export interface SelectOption {
   label: string
@@ -34,6 +35,9 @@ interface CronJobProps {
 
 const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
   const [userOptions, setUserOptions] = useState<SelectOption[]>([])
+  const [loadPageError, setLoadPageError] = useState<string | undefined>(
+    undefined
+  )
   const { navigate } = useLocation()
   const useFormMethods = useForm<CronJobsFormProps>({ mode: 'onBlur' })
 
@@ -68,6 +72,13 @@ const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
   const handleSetProjectUserOptions = () => {
     const openedProjectUsers = openedProject.data?.os_users
 
+    if (!openedProjectUsers) {
+      setLoadPageError(
+        `Error loading 'Run as' field data, please try again later.`
+      )
+      return
+    }
+
     const projectUserOptions = openedProjectUsers.map(
       (projectUser: Record<string, any>) => ({
         label: projectUser.name,
@@ -82,6 +93,7 @@ const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
     if (openedProject.data) {
       handleSetProjectUserOptions()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedProject.data])
 
   useEffect(() => {
@@ -91,12 +103,19 @@ const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
     return function clearErrors() {
       resetCronJobData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [success, cronJobs.actionId])
 
   const steppers: StepperDataProps<CronJobsFormProps>[] = [
     {
       label: 'Building',
-      component: <BuildingStep userOptions={userOptions} />,
+      component: (
+        <BuildingStep
+          userOptions={userOptions}
+          setLoadPageError={setLoadPageError}
+          loadPageError={loadPageError}
+        />
+      ),
       validateFields: ['name', 'command', 'pattern', 'run_as_user'],
     },
     {

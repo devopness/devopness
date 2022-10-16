@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from '../../../app/redux/static-data'
-
-import { Input, Text, Label } from '../../../components/Forms'
+import { Input, Text, Label, Alert } from '../../../components/Forms'
 import Select, { OptionProps } from 'src/components/Forms/Select'
 
 interface SelectOption {
@@ -14,9 +14,15 @@ interface SelectOption {
 
 interface BuildingStepProps {
   userOptions: SelectOption[]
+  setLoadPageError: (value: string | undefined) => void
+  loadPageError: string | undefined
 }
 
-const BuildingStep = ({ userOptions }: BuildingStepProps) => {
+const BuildingStep = ({
+  userOptions,
+  setLoadPageError,
+  loadPageError,
+}: BuildingStepProps) => {
   const [frequencyOptions, setFrequencyOptions] = useState<OptionProps[]>([])
 
   const { setValue, register, control, formState } = useFormContext()
@@ -34,6 +40,13 @@ const BuildingStep = ({ userOptions }: BuildingStepProps) => {
     if (staticData.cronjobs.frequencies !== null) {
       const { frequencies } = staticData.cronjobs
 
+      if (!frequencies) {
+        setLoadPageError(
+          `Error loading 'Frequency' field data, please try again later.`
+        )
+        return
+      }
+
       let frequencyOptionsData: OptionProps[] = frequencies.map(
         (frequency: SdkModels.CronJobFrequency) => ({
           label: frequency.human_readable,
@@ -50,10 +63,12 @@ const BuildingStep = ({ userOptions }: BuildingStepProps) => {
     if (firstOption) {
       handleSetOptionDefault('run_as_user', firstOption)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userOptions])
 
   useEffect(() => {
     handleSetFrequencyOptions()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [staticData.cronjobs.frequencies])
 
   useEffect(() => {
@@ -62,10 +77,12 @@ const BuildingStep = ({ userOptions }: BuildingStepProps) => {
     return () => {
       resetOptions()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
     <>
+      {loadPageError && <Alert type="error" alertDescription={loadPageError} />}
       <Text
         title="Schedule Tasks to automate your routine"
         subTitle="A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed."
