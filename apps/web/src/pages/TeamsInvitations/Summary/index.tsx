@@ -141,6 +141,7 @@ const TeamsInvitationsSummary = () => {
         }}
         emptyData={{
           image: EMPTY_INVITATIONS,
+          message: 'You have no pending team invites',
         }}
       >
         <Table

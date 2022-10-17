@@ -337,13 +337,13 @@ const Router = () => {
 
                   <RouteWrapper
                     path="/members"
-                    Component={Teams.SummaryMembers}
+                    Component={Teams.MembersSummary}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
                   <RouteWrapper
                     path="/members/add/"
-                    Component={Teams.NewMembers}
+                    Component={Teams.MembersNew}
                     fallback={
                       <Container>
                         <LoadingForm />
@@ -353,7 +353,7 @@ const Router = () => {
 
                   <RouteWrapper
                     path="/members/invitations/"
-                    Component={Teams.SummaryInvitations}
+                    Component={Teams.MembersInvitationSummary}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
                 </PublicWrapper>

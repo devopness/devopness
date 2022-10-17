@@ -46,7 +46,7 @@ const getStaticData = (profile: SdkModels.User): GetStaticData => {
   }
 }
 
-const getTeamsBreadcrumb = (): BreadcrumbList[] => {
+const getTeamInvitationBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/profile/teams/invitations[/]?$',
@@ -75,7 +75,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
   ]
 }
 
-export const useTeamsInvitationsBreadcrumb = (
+export const useTeamInvitationBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
@@ -87,7 +87,7 @@ export const useTeamsInvitationsBreadcrumb = (
     )
 
     if (profile && isCurrentRoute) {
-      const routeOptions = getTeamsBreadcrumb()
+      const routeOptions = getTeamInvitationBreadcrumb()
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
