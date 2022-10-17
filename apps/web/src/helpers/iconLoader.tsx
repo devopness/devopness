@@ -49,6 +49,7 @@ import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
 import { MdWarning } from '@react-icons/all-files/md/MdWarning'
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
+import { RiTeamLine } from '@react-icons/all-files/ri/RiTeamLine'
 
 import { getImageAssetURLFor } from './assets'
 
@@ -125,6 +126,7 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'mapPinLine', component: RiMapPinLine },
   { type: 'icon', accessor: 'outlineSafety', component: AiOutlineSafety },
   { type: 'icon', accessor: 'plusCircle', component: FiPlusCircle },
+  { type: 'icon', accessor: 'riTeamLine', component: RiTeamLine },
   { type: 'icon', accessor: 'mdGroup', component: MdGroup },
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },

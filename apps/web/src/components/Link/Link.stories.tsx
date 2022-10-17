@@ -1,10 +1,12 @@
 import React from 'react'
-import Link from '.'
+
 import { ComponentMeta, ComponentStory } from '@storybook/react'
 
+import LinkComponent from '.'
+
 export default {
-  title: 'Link',
-  component: Link,
+  title: 'Button',
+  component: LinkComponent,
 
   argTypes: {
     color: {
@@ -22,42 +24,42 @@ export default {
     rel: {
       table: {
         disable: true,
-      }
+      },
     },
     to: {
       table: {
         disable: true,
-      }
+      },
     },
     className: {
       table: {
         disable: true,
-      }
+      },
     },
     tabIndex: {
       table: {
         disable: true,
-      }
+      },
     },
     target: {
       table: {
         disable: true,
-      }
+      },
     },
   },
-} as ComponentMeta<typeof Link>
+} as ComponentMeta<typeof LinkComponent>
 
-const Template: ComponentStory<typeof Link> = (args) => <Link {...args} />
+const Template: ComponentStory<typeof LinkComponent> = (args) => (
+  <LinkComponent {...args} />
+)
 
-export const Default = Template.bind({})
+export const Link = Template.bind({})
 
-Default.args = {
+Link.args = {
   href: 'http://www.devopness.com',
   children: 'Link',
   color: 'primary',
   fontSize: '13px',
   fontWeight: 'normal',
-  style: {
-
-  },
+  style: {},
 }

@@ -26,7 +26,7 @@ export default {
   ) => {
     return handleApiResponse(
       () => {
-        return devopnessApi.invitations.acceptInvitation(invitationId, token)
+        return devopnessApi.invitations.acceptInvitation(invitationId)
       },
       callbackSuccess,
       callbackError,

@@ -1,13 +1,13 @@
 import { lazy } from 'react'
 
-const Summary = lazy(() => import('./Summary'))
-const New = lazy(() => import('./New'))
-const Edit = lazy(() => import('./Edit'))
+const NewMembers = lazy(() => import('./Members/New'))
+const SummaryMembers = lazy(() => import('./Members/Summary'))
+const SummaryInvitations = lazy(() => import('./Invitations/Summary'))
 const Remove = lazy(() => import('./Remove'))
 
 export default {
-  Summary,
-  New,
-  Edit,
+  NewMembers,
+  SummaryMembers,
+  SummaryInvitations,
   Remove,
 }

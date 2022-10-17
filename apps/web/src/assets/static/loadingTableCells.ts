@@ -165,6 +165,17 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  profile_teams_invitations: [
+    { name: 'PROJECT NAME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'TEAM NAME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'STATUS', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
   servers: [
     { name: 'Hostname', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'Provider', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },

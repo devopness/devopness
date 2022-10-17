@@ -4,7 +4,6 @@ import '@devopness/ui-components/dist/components/Button'
 import CircleBubble from '../../app/components/core/Loader/CircleBubble'
 import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
-
 import { ContentLoading, ContentIcon } from './styled'
 
 export enum ButtonType {
@@ -55,6 +54,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const getTextColor = (buttonType?: string) => {
+  console.log('buttonType', buttonType)
   switch (buttonType) {
     case 'borderless':
     case 'outlinedSecondary':

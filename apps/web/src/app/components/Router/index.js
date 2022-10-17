@@ -35,8 +35,7 @@ import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import Teams from 'src/pages/Teams'
-import TeamInvitations from 'src/pages/Teams/Invitations'
-import TeamMembers from 'src/pages/Teams/Members'
+import TeamsInvitations from 'src/pages/TeamsInvitations'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
@@ -214,6 +213,7 @@ const Router = () => {
                 }
               />
             </PrivateRouteWrapper>
+
             <PublicWrapper path="cloud-providers">
               <NotFound default subject="cloud provider" />
               <RouteWrapper
@@ -237,6 +237,19 @@ const Router = () => {
                 path=":credentialId"
                 Component={CloudProviders.Details}
                 fallback={<ViewDetailsLoading />}
+              />
+            </PublicWrapper>
+
+            <PublicWrapper path="teams">
+              <NotFound default subject="cloud provider" />
+              <RouteWrapper
+                path="/invitations"
+                Component={TeamsInvitations.Summary}
+                fallback={
+                  <LoadingTable
+                    cells={loadingTableCells.profile_teams_invitations}
+                  />
+                }
               />
             </PublicWrapper>
           </PrivateRouteWrapper>
@@ -324,13 +337,13 @@ const Router = () => {
 
                   <RouteWrapper
                     path="/members"
-                    Component={TeamMembers.Summary}
+                    Component={Teams.SummaryMembers}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
                   <RouteWrapper
                     path="/members/add/"
-                    Component={TeamMembers.New}
+                    Component={Teams.NewMembers}
                     fallback={
                       <Container>
                         <LoadingForm />
@@ -340,7 +353,7 @@ const Router = () => {
 
                   <RouteWrapper
                     path="/members/invitations/"
-                    Component={TeamInvitations.Summary}
+                    Component={Teams.SummaryInvitations}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
                 </PublicWrapper>

@@ -143,7 +143,7 @@ const useTeam = (
   ) => {
     try {
       setIsSendInvitation(true)
-      const response = await devopnessApi.teams.invitations.sendTeamInvitation(
+      const response = await devopnessApi.teams.invitations.addTeamInvitation(
         teamId,
         invitation
       )

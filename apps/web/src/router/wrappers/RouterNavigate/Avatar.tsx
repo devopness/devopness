@@ -1,16 +1,14 @@
 import React, { memo } from 'react'
 
-import useLocation from 'src/hooks/useLocation'
 import { useProfile } from '../../../app/redux/profile'
-import { useAuth } from '../../../redux/auth'
-import { LogoutType } from '../../../redux/auth/reducer'
-
 import Dropdown, {
   Variation,
   DropdownOption,
 } from '../../../components/Dropdown'
-
+import { useAuth } from '../../../redux/auth'
+import { LogoutType } from '../../../redux/auth/reducer'
 import { ContentAvatar, InitialLetter } from './styled'
+import useLocation from 'src/hooks/useLocation'
 
 const Avatar = () => {
   const { logout } = useAuth()
@@ -27,6 +25,11 @@ const Avatar = () => {
       label: 'Source Providers',
       icon: { name: 'gitBranch' },
       onClick: () => navigate('/profile/source-providers/'),
+    },
+    {
+      label: 'Teams Invitations',
+      icon: { name: 'riTeamLine' },
+      onClick: () => navigate('/profile/teams/invitations'),
     },
     {
       label: 'Signout',
