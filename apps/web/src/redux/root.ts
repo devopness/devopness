@@ -13,7 +13,6 @@ import * as ssl from '../app/redux/ssl'
 import * as staticData from '../app/redux/static-data'
 import * as ui from '../app/redux/ui'
 import * as configFiles from '../redux/configuration-files'
-import * as invitations from '../redux/invitations'
 import * as network from '../redux/network'
 import * as routes from '../redux/routes'
 import * as providers from '../redux/source-providers'
@@ -54,7 +53,6 @@ export const initialState: InitialStateRoot = {
   services: services.initialState,
   log: log.initialState,
   cloudProviders: cloudProviders.initialState,
-  invitations: invitations.initialState,
   teams: teams.initialState,
 }
 
@@ -83,7 +81,6 @@ const combinedReducer = combineReducers({
   services: services.reducer,
   log: log.reducer,
   cloudProviders: cloudProviders.reducer,
-  invitations: invitations.reducer,
   teams: teams.reducer,
 })
 
@@ -117,6 +114,5 @@ export const rootEpic = combineEpics(
   services.epics,
   log.epics,
   cloudProviders.epics,
-  invitations.epics,
   teams.epics
 )

@@ -5,7 +5,6 @@ import cronJobs from './cron-jobs'
 import daemons from './daemons'
 import deployments from './deployments'
 import environments from './environments'
-import invitations from './invitations'
 import logs from './logs'
 import networkRules from './network-rules'
 import pipelines from './pipelines'
@@ -29,7 +28,6 @@ export {
   daemons,
   deployments,
   environments,
-  invitations,
   logs,
   networkRules,
   pipelines,
