@@ -1,12 +1,18 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
+
+import { SdkModels } from '@devopness/sdk-js'
 import { Grid } from '@material-ui/core'
 import { navigate, useLocation } from '@reach/router'
 import queryString from 'query-string'
-import { SdkModels } from '@devopness/sdk-js'
 
-import { useAuth } from 'src/redux/auth'
-
+import {
+  MainContainer,
+  ContainerForm,
+  GridButtons,
+  RightButton,
+} from './styled'
+import { useActions } from 'src/app/redux/actions'
 import Cover from 'src/components/Cover'
 import {
   Input,
@@ -16,20 +22,10 @@ import {
   Container,
   Alert,
 } from 'src/components/Forms'
-
-import { useNotifications } from 'src/hooks/notification'
-
-import useFormError from 'src/hooks/useFormError'
-
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { useActions } from 'src/app/redux/actions'
-
-import {
-  MainContainer,
-  ContainerForm,
-  GridButtons,
-  RightButton,
-} from './styled'
+import { useNotifications } from 'src/hooks/notification'
+import useFormError from 'src/hooks/useFormError'
+import { useAuth } from 'src/redux/auth'
 
 interface FormProps {
   name: string
@@ -172,7 +168,11 @@ const AccessCredentials = () => {
       login(credentialsLogin)
     }
     if (isLogged && activeUserAccount.success) {
-      navigate('/projects')
+      const { from_invitation } = searchParams
+
+      navigate(
+        from_invitation === 'true' ? '/profile/teams/invitations' : '/projects'
+      )
     }
   }, [isLogged])
 
