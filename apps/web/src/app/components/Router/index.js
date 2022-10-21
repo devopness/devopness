@@ -335,27 +335,39 @@ const Router = () => {
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
-                  <RouteWrapper
-                    path="/members"
-                    Component={Teams.MembersSummary}
-                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                  />
+                  <PublicWrapper path="members">
+                    <RouteWrapper
+                      path="/"
+                      Component={Teams.MembersSummary}
+                      fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                    />
 
-                  <RouteWrapper
-                    path="/members/add/"
-                    Component={Teams.MembersNew}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
+                    <RouteWrapper
+                      path="/add/"
+                      Component={Teams.MembersNew}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
 
-                  <RouteWrapper
-                    path="/members/invitations/"
-                    Component={Teams.MembersInvitationSummary}
-                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                  />
+                    <RouteWrapper
+                      path="/:teamMemberId/remove"
+                      Component={Teams.MembersRemove}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+
+                    <RouteWrapper
+                      path="/invitations/"
+                      Component={Teams.MembersInvitationSummary}
+                      fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                    />
+                  </PublicWrapper>
                 </PublicWrapper>
               </PrivateRouteWrapper>
 

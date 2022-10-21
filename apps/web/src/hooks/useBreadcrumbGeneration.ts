@@ -15,6 +15,7 @@ import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
 import { useSourceProviderBreadcrumb } from 'src/hooks/breadcrumb/sourceProvider'
 import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
 import { useTeamInvitationBreadcrumb } from 'src/hooks/breadcrumb/teamInvitation'
+import { useTeamMemberBreadcrumb } from 'src/hooks/breadcrumb/teamMember'
 import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import useLocation from 'src/hooks/useLocation'
 import { useRoutes } from 'src/redux/routes'
@@ -43,6 +44,7 @@ const useBreadcrumbGeneration = () => {
   useTeamBreadcrumb(params || {}, profile, location)
   useRoleBreadcrumb(params || {}, profile, location)
   useTeamInvitationBreadcrumb(profile, location)
+  useTeamMemberBreadcrumb(params || {}, profile, location)
   useNotFoundBreadcrumb()
 
   return null

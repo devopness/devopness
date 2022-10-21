@@ -11,9 +11,9 @@ import Tooltip from '../../../../components/Tooltip'
 import { getImageAssetURLFor } from '../../../../helpers/assets'
 import { getColor } from '../../../../helpers/theme'
 import { ActionsContainer, TableIconContainer } from './styled'
-import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
+import { navigateTo } from 'src/hooks/breadcrumb'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -23,7 +23,6 @@ import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
 
 const EMPTY_MEMBERS = getImageAssetURLFor('network_rules_module.svg')
-const DELETE_CONFIG_FILE_SUCCESS = 'Team member removed'
 
 interface TeamMemberData extends SdkModels.Member {
   name: string
@@ -36,13 +35,6 @@ interface TeamMemberProps extends RouteComponentProps {
   projectId: string
 }
 
-interface DeleteTeamMember {
-  id: number
-  name: string
-  created_at: string
-  updated_at: string
-}
-
 const setTooltipOfText = (value: string) => (
   <Tooltip title={value} enableOnlyWithEllipsisPoints>
     {value}
@@ -52,17 +44,11 @@ const setTooltipOfText = (value: string) => (
 const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
   const { navigate } = useLocation()
   const [tableData, setTableData] = useState<TeamMemberData[]>([])
-  const [deleteItemData, setDeleteItemData] = useState<DeleteTeamMember | null>(
-    null
-  )
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
-  const {
-    team: teamMembers,
-    isLoading,
-    removeTeamMember,
-    mutate,
-  } = useBreadcrumbState(useTeam(Number(teamId), {}, currentPage))
+  const { team: teamMembers, isLoading } = useBreadcrumbState(
+    useTeam(Number(teamId), {}, currentPage)
+  )
   const { project, loading: isLoadingProject } = useProject(
     projectId.toString(),
     {
@@ -105,7 +91,7 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
       accessor: 'actions',
       Header: '',
       Cell: (data) => (
-        <ActionsContainer key={data.row.id}>
+        <ActionsContainer key={data.row.original.user.id}>
           <Button
             icon="delete"
             type="button"
@@ -113,9 +99,9 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
             buttonType={ButtonType.OutlinedSecondary}
             borderColor={getColor('gray30')}
             color={getColor('gray30')}
-            onClick={() => {
-              handleDeleteDialog(data.row.original)
-            }}
+            onClick={navigateTo(
+              `/projects/${projectId}/teams/${teamId}/members/${data.row.original.user.id}/remove`
+            )}
           >
             REMOVE
           </Button>
@@ -136,27 +122,6 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
     }
   }, [teamMembers?.members.pageCount])
 
-  const handleDeleteTeamMember = async (): Promise<void> => {
-    if (deleteItemData) {
-      setDeleteItemData(null)
-      await removeTeamMember(Number(teamId), Number(deleteItemData.id), () => {
-        mutate()
-        setNotification(DELETE_CONFIG_FILE_SUCCESS)
-      })
-    }
-  }
-
-  const handleDeleteDialog = (teamMemberData: Record<string, any>): void => {
-    const deleteItem = {
-      id: teamMemberData.user.id,
-      name: teamMemberData.user.name,
-      created_at: teamMemberData.created_at,
-      updated_at: teamMemberData.updated_at,
-    }
-
-    setDeleteItemData(deleteItem)
-  }
-
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
@@ -165,14 +130,6 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
 
   return (
     <Fragment>
-      <DeleteDialog
-        label="You are about to delete this team member"
-        handleClose={() => setDeleteItemData(null)}
-        isOpen={!!deleteItemData}
-        onDelete={handleDeleteTeamMember}
-        item={deleteItemData}
-      />
-
       <TableWrapper
         isLoading={isLoading || isLoadingProject || isLoadingProfile}
         loadingTableCells={loadingTableCells.teams_members}

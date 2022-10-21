@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   addServerToProject: (
@@ -64,5 +65,5 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  convertToHostname: devopnessApi.servers.convertToHostname,
+  convertToHostname: devopnessApi?.servers?.convertToHostname,
 }
