@@ -678,6 +678,15 @@ const Router = () => {
                           </Container>
                         }
                       />
+                      <RouteWrapper
+                        path="remove"
+                        Component={CronJobs.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedCronJobWrapper>
                     <EnvironmentCronJobsWrapper path="/">
                       <RouteWrapper

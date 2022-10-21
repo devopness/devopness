@@ -29,6 +29,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -144,7 +145,9 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${cronjobId}/remove/`
+              ),
               disabled: cronJob?.auto_generated,
               title:
                 cronJob?.auto_generated || ''
@@ -282,6 +285,39 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
+      data: (cronjobId, data, cronJob) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: cronJob
+            ? [
+                {
+                  label: cronJob?.name,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${cronJob?.id}/`
+                  ),
+                },
+                { label: 'Remove', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
   ]
 }
 
@@ -326,6 +362,7 @@ export const useCronJobBreadcrumb = (
         path: location.pathname,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,
