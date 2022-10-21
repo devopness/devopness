@@ -576,6 +576,15 @@ const Router = () => {
                           </Container>
                         }
                       />
+                      <RouteWrapper
+                        path="remove"
+                        Component={Daemons.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedDaemonWrapper>
                     <EnvironmentDaemonsWrapper path="/">
                       <RouteWrapper
