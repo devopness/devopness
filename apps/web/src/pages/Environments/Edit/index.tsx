@@ -1,15 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { getImageAssetURLFor } from 'src/helpers/assets'
-
+import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
 import { useStaticData } from 'src/app/redux/static-data'
-
-import useFormError, { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
-import useEnvironment from 'src/services/hooks/environment'
 import {
   Text,
   Illustration,
@@ -19,11 +14,13 @@ import {
   Button,
 } from 'src/components/Forms'
 import Alert from 'src/components/Forms/Alert'
-
 import Select, { OptionProps } from 'src/components/Forms/Select'
-
-import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
+import useFormError, { parseApiError } from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useEnvironment from 'src/services/hooks/environment'
 
 interface FormData {
   type: {
@@ -43,8 +40,10 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
-  const [formError, setFormError] =
-    useState<null | { field: string; apiMessage: string }>(null)
+  const [formError, setFormError] = useState<null | {
+    field: string
+    apiMessage: string
+  }>(null)
 
   const {
     mutate,
@@ -89,8 +88,10 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
         () => {
           notifySuccess('Updated environment')
           mutate()
+          projectOnBoarding
+            ? backToEnvironment(parseInt(environmentId))
+            : backToEnvironmentsList()
           stopOnboarding()
-          backToEnvironmentsList()
         }
       )
     } catch (error) {
@@ -102,6 +103,10 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
 
   const backToEnvironmentsList = () => {
     navigate('../../')
+  }
+
+  const backToEnvironment = (environmentId: number) => {
+    navigate(`../${environmentId}`)
   }
 
   const handleSetFormData = (

@@ -1,29 +1,28 @@
 import React from 'react'
 
-import useLocation from 'src/hooks/useLocation'
-
-import EMPTY_SERVER_IMAGE from 'src/assets/images/empty-server-image.png'
-
 import {
   Container,
   Illustration,
   Text,
   Button,
 } from '../../../components/Forms'
-
 import { Img, ButtonGroup } from './styled'
+import EMPTY_SERVER_IMAGE from 'src/assets/images/empty-server-image.png'
+import { navigateTo } from 'src/hooks/breadcrumb'
+import useLocation from 'src/hooks/useLocation'
 interface NoActiveServersProps {
   showServerList?: boolean
 }
 const NoActiveServers = ({ showServerList = false }: NoActiveServersProps) => {
-  const { navigate, location } = useLocation()
+  const { location } = useLocation()
 
-  const navigateToAddServer = () => {
-    navigate(`${location.pathname}servers/add/`)
-  }
-  const navigateToServerList = () => {
-    navigate(`${location.pathname}servers/`)
-  }
+  const navigateToAddServer = navigateTo(
+    `${location.pathname}${!/\/$/g.test(location.pathname) && '/'}servers/add/`
+  )
+
+  const navigateToServerList = navigateTo(
+    `${location.pathname}${!/\/$/g.test(location.pathname) && '/'}servers/`
+  )
 
   return (
     <Container>

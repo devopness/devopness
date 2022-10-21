@@ -52,11 +52,6 @@ interface BreadcrumbList {
   ): Route
 }
 
-const isProjectOnBoarding = () => {
-  const storageValue = localStorage.getItem('@project_on_boarding')
-  return storageValue?.includes('true')
-}
-
 const getStaticData = (
   project: SdkModels.Project,
   profileId: number,
