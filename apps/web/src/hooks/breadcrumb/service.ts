@@ -27,6 +27,7 @@ import useService from 'src/services/hooks/service'
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
@@ -184,7 +185,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${serviceId}/remove/`
+              ),
               disabled: service?.auto_generated,
               title: service?.auto_generated
                 ? 'Auto-generated services cannot be removed.'
@@ -268,6 +271,42 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
                 {
                   label: 'Edit',
+                  list: [],
+                },
+              ]
+            : [],
+          submenuButtons: [],
+          deleteDialog: {
+            module: 'services',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service
+            ? [
+                {
+                  label: `${service?.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+                {
+                  label: 'Remove',
                   list: [],
                 },
               ]
@@ -425,6 +464,7 @@ export const useServiceBreadcrumb = (
         path: location.pathname,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,

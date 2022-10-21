@@ -661,6 +661,15 @@ const Router = () => {
                           </Container>
                         }
                       />
+                      <RouteWrapper
+                        path="/remove"
+                        Component={Services.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedServiceWrapper>
                     <EnvironmentServicesWrapper path="/">
                       <RouteWrapper
