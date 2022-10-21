@@ -186,7 +186,7 @@ const Router = () => {
       <ReachRouter>
         <App path="/">
           {PUBLIC_ROUTES.map(({ component, path }) => (
-            <PublicRouteWrapper as={component} path={path} />
+            <PublicRouteWrapper as={component} path={path} key={path} />
           ))}
 
           <PrivateRouteWrapper as={PublicWrapper} path="profile">
@@ -240,7 +240,7 @@ const Router = () => {
               />
             </PublicWrapper>
 
-            <PublicWrapper path="teams">
+            <PrivateRouteWrapper as={PublicWrapper} path="teams">
               <NotFound default subject="cloud provider" />
               <RouteWrapper
                 path="/invitations"
@@ -251,7 +251,7 @@ const Router = () => {
                   />
                 }
               />
-            </PublicWrapper>
+            </PrivateRouteWrapper>
           </PrivateRouteWrapper>
 
           <PrivateRouteWrapper as={PublicWrapper} path="/actions">
@@ -320,7 +320,7 @@ const Router = () => {
                   fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
 
-                <PublicWrapper path=":teamId">
+                <PrivateRouteWrapper as={ProjectsWrapper} path=":teamId">
                   <NotFound default subject="teams" />
 
                   <RouteWrapper
@@ -335,7 +335,7 @@ const Router = () => {
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
-                  <PublicWrapper path="members">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="members">
                     <RouteWrapper
                       path="/"
                       Component={Teams.MembersSummary}
@@ -367,19 +367,19 @@ const Router = () => {
                       Component={Teams.MembersInvitationSummary}
                       fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                     />
-                  </PublicWrapper>
-                </PublicWrapper>
+                  </PrivateRouteWrapper>
+                </PrivateRouteWrapper>
               </PrivateRouteWrapper>
 
-              <PublicWrapper path="roles">
+              <PrivateRouteWrapper as={ProjectsWrapper} path="roles">
                 <NotFound default subject="roles" />
                 <RouteWrapper path="/" Component={Roles.Summary} />
                 <RouteWrapper path="/:roleId" Component={Roles.Details} />
                 <RouteWrapper path="/add" Component={Roles.New} />
                 <RouteWrapper path="/:roleId/edit" Component={Roles.Edit} />
-              </PublicWrapper>
+              </PrivateRouteWrapper>
 
-              <PublicWrapper path="environments">
+              <PrivateRouteWrapper as={ProjectsWrapper} path="environments">
                 <NotFound default subject="environments" />
                 <RouteWrapper
                   path="/"
@@ -443,7 +443,10 @@ const Router = () => {
                     }
                   />
 
-                  <PublicWrapper path="team-memberships">
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="team-memberships"
+                  >
                     <RouteWrapper
                       path="/"
                       Component={EnvironmentTeams.Summary}
@@ -462,8 +465,11 @@ const Router = () => {
                         />
                       }
                     />
-                  </PublicWrapper>
-                  <PublicWrapper path="network-rules">
+                  </PrivateRouteWrapper>
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="network-rules"
+                  >
                     <NotFound default subject="network rules" />
                     <RouteWrapper
                       path="add"
@@ -501,9 +507,9 @@ const Router = () => {
                         }
                       />
                     </EnvironmentNetworkRulesWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
 
-                  <PublicWrapper path="servers">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="servers">
                     <NotFound default subject="servers" />
                     <RouteWrapper
                       path="add"
@@ -548,9 +554,9 @@ const Router = () => {
                         }
                       />
                     </EnvironmentServersWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
 
-                  <PublicWrapper path="daemons">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="daemons">
                     <NotFound default subject="daemon" />
                     <RouteWrapper
                       path="add"
@@ -595,9 +601,9 @@ const Router = () => {
                         }
                       />
                     </EnvironmentDaemonsWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
 
-                  <PublicWrapper path="ssh-keys">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="ssh-keys">
                     <NotFound default subject="SSH key" />
                     <RouteWrapper
                       path="add"
@@ -633,9 +639,9 @@ const Router = () => {
                         }
                       />
                     </EnvironmentSSHKeysWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
 
-                  <PublicWrapper path="services">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="services">
                     <NotFound default subject="service" />
                     <RouteWrapper
                       path="add"
@@ -680,9 +686,9 @@ const Router = () => {
                         }
                       />
                     </EnvironmentServicesWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
 
-                  <PublicWrapper path="cronjobs">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="cronjobs">
                     <NotFound default subject="cronjob" />
                     <RouteWrapper
                       path="add"
@@ -727,9 +733,9 @@ const Router = () => {
                         }
                       />
                     </EnvironmentCronJobsWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
 
-                  <PublicWrapper path="applications">
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="applications">
                     <NotFound default subject="application" />
                     <RouteWrapper
                       path="add"
@@ -786,7 +792,10 @@ const Router = () => {
                         }
                       />
 
-                      <PublicWrapper path="deployments">
+                      <PrivateRouteWrapper
+                        as={ProjectsWrapper}
+                        path="deployments"
+                      >
                         <NotFound default subject="deployments" />
                         <ApplicationDeploymentsWrapper path="/">
                           <RouteWrapper
@@ -801,8 +810,8 @@ const Router = () => {
                             }
                           />
                         </ApplicationDeploymentsWrapper>
-                      </PublicWrapper>
-                      <PublicWrapper path="files">
+                      </PrivateRouteWrapper>
+                      <PrivateRouteWrapper as={ProjectsWrapper} path="files">
                         <NotFound default subject="configuration-files" />
                         <RouteWrapper
                           path="add"
@@ -837,11 +846,11 @@ const Router = () => {
                             }
                           />
                         </ApplicationConfigurationFilesWrapper>
-                      </PublicWrapper>
+                      </PrivateRouteWrapper>
                     </OpenedApplicationWrapper>
-                  </PublicWrapper>
+                  </PrivateRouteWrapper>
                 </OpenedEnvironmentWrapper>
-              </PublicWrapper>
+              </PrivateRouteWrapper>
             </OpenedProjectWrapper>
           </PrivateRouteWrapper>
 

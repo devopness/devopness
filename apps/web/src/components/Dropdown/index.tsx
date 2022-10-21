@@ -192,7 +192,7 @@ const Dropdown = ({
                 <MenuContainer>
                   {props.items?.map((option: DropdownOption, index: number) => {
                     return (
-                      <Tooltip title={option.tooltip || ''}>
+                      <Tooltip title={option.tooltip || ''} key={index}>
                         <MenuOption
                           disabled={option.disabled}
                           key={`option${index}`}

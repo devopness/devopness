@@ -1,13 +1,11 @@
-import { lazy } from 'react'
-
-const Login = lazy(() => import('./Login'))
-const SignUp = lazy(() => import('./SignUp'))
-const ForgotPassword = lazy(() => import('./ForgotPassword'))
-const AccountVerify = lazy(() => import('./AccountVerify'))
+import AccountVerify from './AccountVerify'
+import ForgotPassword from './ForgotPassword'
+import Login from './Login'
+import SignUp from './SignUp'
 
 export default {
+  AccountVerify,
+  ForgotPassword,
   Login,
   SignUp,
-  ForgotPassword,
-  AccountVerify,
 }
