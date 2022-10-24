@@ -774,6 +774,15 @@ const Router = () => {
                         }
                       />
                       <RouteWrapper
+                        path="remove"
+                        Component={Applications.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
                         path="ssl"
                         Component={SSL.New}
                         fallback={

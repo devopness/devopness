@@ -41,6 +41,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
 
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
@@ -275,7 +276,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-      data: (params, data, application, configFile, setDeleteDialog) => ({
+      data: (params, data, application) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -337,7 +338,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 },
                 {
                   label: 'Remove',
-                  onClick: () => setDeleteDialog(true),
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/remove/`
+                  ),
                 },
               ],
             },
@@ -419,6 +424,42 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
                 { label: 'Edit', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                { label: 'Remove', list: [] },
               ]
             : [],
           submenuButtons: [],
