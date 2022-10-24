@@ -9,7 +9,7 @@ jest.mock('swr')
 const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
 
 describe('Team', () => {
-  it('should be able return a team', () => {
+  it('should be able to return a team', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
@@ -31,7 +31,7 @@ describe('Team', () => {
     expect(team.team?.name).toBe('Team name')
   })
 
-  it('should be able return a error', () => {
+  it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
       isValidating: false,
@@ -51,7 +51,7 @@ describe('Team', () => {
     expect(team.team).toBeUndefined()
   })
 
-  it('should be able return is loading true', () => {
+  it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
       isValidating: false,

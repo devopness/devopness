@@ -1,5 +1,4 @@
 import React from 'react'
-import Skeleton from 'src/components/Skeleton'
 
 import {
   Container,
@@ -8,10 +7,15 @@ import {
   Line,
   WrapperButton,
 } from './styled'
+import Skeleton from 'src/components/Skeleton'
 
-const Loading: React.FC = () => {
+interface LoadingProps {
+  ariaLabel?: string
+}
+
+const Loading: React.FC<LoadingProps> = ({ ariaLabel }) => {
   return (
-    <Container>
+    <Container aria-label={ariaLabel}>
       <WrapperTitle>
         <Skeleton
           className="skeleton-title"

@@ -1,14 +1,15 @@
-import Container from './Container'
+import Alert from './Alert'
 import Button from './Button'
+import Container from './Container'
+import Illustration from './Illustration'
 import Input from './Input'
+import Label, { LabelProps } from './Label'
+import Loading from './Loading'
 import Select, { OptionProps } from './Select'
+import SelectCustom from './SelectCustom'
 import Steppers from './Steppers'
 import Text from './Text'
-import Label, { LabelProps } from './Label'
-import Illustration from './Illustration'
-import Alert from './Alert'
 import TextArea from './TextArea'
-import SelectCustom from './SelectCustom'
 
 export {
   Container,
@@ -23,5 +24,6 @@ export {
   TextArea,
   SelectCustom,
   OptionProps,
-  LabelProps
+  LabelProps,
+  Loading,
 }

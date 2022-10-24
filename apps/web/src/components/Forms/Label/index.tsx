@@ -2,36 +2,30 @@ import React, { memo } from 'react'
 
 import Tooltip from '../../../components/Tooltip'
 import { getColor } from '../../../helpers/theme'
-
-import {
-  LabelElement,
-  ContentFlex,
-  QuestionIcon
-} from './styled'
+import { LabelElement, ContentFlex, QuestionIcon } from './styled'
 
 export interface LabelProps {
-  value: string;
-  help?: boolean;
-  helpValue?: string;
+  value: string
+  help?: boolean
+  helpValue?: string
+  role?: string
 }
 
-const Label = ({ value, help, helpValue }: LabelProps) => {
+const Label = ({ value, help, helpValue, role }: LabelProps) => {
   return (
-    <ContentFlex>
-      <LabelElement className='translate'>{value}</LabelElement>
-      {
-        (help && helpValue) && (
-          <Tooltip
-            title={helpValue}
-            placement='right-start'
-            styles={{
-              color: getColor('white'),
-            }}
-          >
-            <QuestionIcon />
-          </Tooltip>
-        )
-      }
+    <ContentFlex role={role}>
+      <LabelElement className="translate">{value}</LabelElement>
+      {help && helpValue && (
+        <Tooltip
+          title={helpValue}
+          placement="right-start"
+          styles={{
+            color: getColor('white'),
+          }}
+        >
+          <QuestionIcon />
+        </Tooltip>
+      )}
     </ContentFlex>
   )
 }
