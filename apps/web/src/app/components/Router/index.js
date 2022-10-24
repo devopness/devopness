@@ -377,6 +377,7 @@ const Router = () => {
                 <RouteWrapper path="/:roleId" Component={Roles.Details} />
                 <RouteWrapper path="/add" Component={Roles.New} />
                 <RouteWrapper path="/:roleId/edit" Component={Roles.Edit} />
+                <RouteWrapper path="/:roleId/remove" Component={Roles.Remove} />
               </PrivateRouteWrapper>
 
               <PrivateRouteWrapper as={ProjectsWrapper} path="environments">

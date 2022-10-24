@@ -26,6 +26,7 @@ const ROUTES = [
   '/projects/[0-9]+/roles/add[/]?$',
   '/projects/[0-9]+/roles/[0-9]+[/]?$',
   '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticData {
@@ -169,7 +170,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
-      data: (data, params, projectId, project, setDeleteDialog) => ({
+      data: (data, params) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -209,7 +210,9 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Link,
-              onClick: () => setDeleteDialog(true),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${params.roleId}/remove/`
+              ),
             },
           ],
           deleteDialog: {
@@ -245,6 +248,40 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Edit',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
+      data: (data, params) => ({
+        regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbRoles,
+            {
+              label: 'Roles',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label: data?.roleName ? data.roleName : 'Role',
+              list: data.isProjectOwner
+                ? data.ownerActions.map((action) => ({
+                    ...action,
+                    activeColor: '',
+                  }))
+                : [],
+              onClick: navigateTo(`${data.navigateBasePath}/${params.roleId}/`),
+            },
+            {
+              label: 'Remove',
               list: [],
             },
           ],
