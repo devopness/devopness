@@ -20,6 +20,12 @@ import {
 import Tooltip from 'src/components/Tooltip'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 
+export enum Colors {
+  failed = '#FD595C',
+  gray40 = '#2E374E',
+  primary = '#786EFD',
+}
+
 export interface DropdownOption {
   /**
    * Used only to separate items
@@ -45,6 +51,7 @@ export interface DropdownOption {
   onClick?: Function
   disabled?: boolean
   tooltip?: string
+  color?: Colors
 }
 
 export enum Variation {
@@ -52,7 +59,7 @@ export enum Variation {
   ClickableContainer = 'clickableContainer',
 }
 
-interface DropdownProps {
+export interface DropdownProps {
   /**
    * This is the point on the anchor where the popover's
    * `anchorEl` will attach to. This is not used when the
@@ -156,9 +163,9 @@ const Dropdown = ({
     }
   }
 
-  const setTooltipOfText = (value: string) => (
+  const setTooltipOfText = (value: string, color: Colors) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>
-      <Text>{value}</Text>
+      <Text color={color}>{value}</Text>
     </Tooltip>
   )
 
@@ -218,7 +225,10 @@ const Dropdown = ({
                               {iconLoader(option.icon.name, 12)}
                             </ContentBadge>
                           )}
-                          {setTooltipOfText(option.label)}
+                          {setTooltipOfText(
+                            option.label,
+                            option.color || Colors.gray40
+                          )}
                         </MenuOption>
                       </Tooltip>
                     )

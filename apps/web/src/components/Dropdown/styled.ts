@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components'
-
+import { Colors } from './'
 import { getColor, getFont } from '../../helpers/theme'
 
 interface StyledProps {
@@ -8,6 +8,7 @@ interface StyledProps {
   active?: boolean
   activeColor?: string
   disabled?: boolean | undefined
+  color?: Colors
 }
 
 const borderBottom = css`
@@ -42,20 +43,20 @@ export const MenuOption = styled.div<StyledProps>`
   justify-content: start;
   align-items: center;
   font-family: ${getFont('robotoDefault')};
-  cursor: ${(props) => (props?.disabled ? 'default' : 'pointer')};
+  cursor: ${(props) => (props?.disabled ? 'not-allowed' : 'pointer')};
   height: 42px;
   padding: 0 15px;
+  opacity: ${({ disabled }) => (disabled ? 0.3 : 1)};
   ${(props) => props?.brokenSequence && borderBottom}
   ${(props) =>
     props?.active && !props?.disabled && setBackgroundActive(props.activeColor)}
-
   &:last-child {
     border-bottom: none;
     border-radius: 0px 0px 8px 8px;
   }
   &:hover {
-    background-color: ${(props) =>
-      !props?.disabled && getColor('navigationHover')};
+    border-radius: 0;
+    background-color: ${getColor('navigationHover')};
   }
 `
 
@@ -66,7 +67,7 @@ export const Text = styled.span<StyledProps>`
   text-overflow: ellipsis;
   font-weight: 500;
   font-size: 14px;
-  color: ${getColor('gray40')};
+  color: ${({ color }) => color};
 `
 
 export const ContentBadge = styled.span<StyledProps>`
