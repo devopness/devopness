@@ -190,7 +190,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
             {
-              label: iconLoader('more', 13),
+              label: iconLoader('more', 16),
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
               hideDropdownIcon: true,

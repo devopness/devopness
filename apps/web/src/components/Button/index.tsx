@@ -1,11 +1,9 @@
-import React, { ButtonHTMLAttributes } from 'react'
-import '@devopness/ui-components/dist/components/Button'
+import React, { ButtonHTMLAttributes, memo } from 'react'
 
-import CircleBubble from '../../app/components/core/Loader/CircleBubble'
-import iconLoader from '../../helpers/iconLoader'
-import { getColor } from '../../helpers/theme'
-import { ContentLoading, ContentIcon } from './styled'
-
+import { BaseButton, ContentLoading, ContentIcon, Label } from './styled'
+import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 export enum ButtonType {
   Borderless = 'borderless',
   OutlinedSecondary = 'outlinedSecondary',
@@ -54,7 +52,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const getTextColor = (buttonType?: string) => {
-  console.log('buttonType', buttonType)
   switch (buttonType) {
     case 'borderless':
     case 'outlinedSecondary':
@@ -66,26 +63,21 @@ const getTextColor = (buttonType?: string) => {
 }
 
 const Button = ({
+  type,
   typeSize,
   buttonType,
-  icon,
-  loading = false,
-  revertOrientation,
   color,
   backgroundColor,
   borderColor,
-  noMargin,
   disabled,
   onClick,
-  title,
+  tabIndex,
+  loading,
+  icon,
   children,
-}: ButtonProps): JSX.Element => {
-  const customizeStyle = {
-    color,
-    backgroundColor,
-    borderColor,
-  }
-
+  revertOrientation = false,
+  noMargin,
+}: ButtonProps) => {
   const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
     if (loading) {
       return (
@@ -98,31 +90,44 @@ const Button = ({
     if (icon) {
       return (
         <ContentIcon icon={icon} revertOrientation={revertOrientation}>
-          {iconLoader(icon, 13)}
+          {iconLoader(icon, 16)}
         </ContentIcon>
       )
     }
   }
 
   return (
-    <devopness-button
-      size={typeSize}
-      type={buttonType}
-      {...(revertOrientation ? { revertOrientation: 'revertorientation' } : {})}
-      {...(noMargin ? { noMargin: 'nomargin' } : {})}
-      {...(disabled ? { disabled: 'disabled' } : {})}
-      onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    <BaseButton
+      typeSize={typeSize}
+      buttonType={buttonType}
+      revertOrientation={revertOrientation}
+      custom={{
+        color: color,
+        backgroundColor: backgroundColor,
+        borderColor: borderColor,
+      }}
+      noMargin={noMargin}
+      disabled={disabled}
+      type={type}
+      onClick={(event) => {
         if (onClick) {
           onClick(event)
         }
       }}
-      title={title}
-      {...customizeStyle}
+      tabIndex={tabIndex}
     >
-      {Boolean(loading || icon) && handleLoadingAndIcons(revertOrientation)}
-      <span className="translate">{children}</span>
-    </devopness-button>
+      {(loading || icon) && handleLoadingAndIcons(revertOrientation)}
+      {children && (
+        <Label
+          revertOrientation={revertOrientation}
+          hasIcon={!!icon}
+          className="translate"
+        >
+          {children}
+        </Label>
+      )}
+    </BaseButton>
   )
 }
 
-export default Button
+export default memo(Button)

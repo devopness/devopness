@@ -2,7 +2,7 @@ import React from 'react'
 
 import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-import Button, { ButtonType, ButtonProps } from '.'
+import Button, { ButtonType } from '.'
 import { getColor } from '../../helpers/theme'
 import { iconList } from 'src/helpers/iconLoader'
 
@@ -42,7 +42,7 @@ export default {
       },
     },
     buttonType: {
-      options: [...Object.keys(ButtonType), undefined],
+      options: [...Object.values(ButtonType), undefined],
       control: {
         type: 'select',
         labels: {
@@ -67,8 +67,6 @@ Default.args = {
   onClick: () => {},
   icon: undefined,
   loading: false,
-  color: getColor('white'),
-  backgroundColor: getColor('primary'),
   children: 'Button text',
 }
 

@@ -30,7 +30,7 @@ export const ButtonsWrapper = styled.div`
   justify-content: flex-end;
   align-items: center;
 
-  devopness-button {
+  button {
     &:last-child {
       margin: 0px;
       margin-left: 15px;
