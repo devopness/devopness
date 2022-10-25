@@ -27,6 +27,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
 ]
 
@@ -40,8 +41,7 @@ interface BreadcrumbList {
   data(
     networkRuleId: string | undefined,
     data: GetStaticDataType,
-    networkRule: SdkModels.NetworkRule,
-    setDeleteDialog: (open: boolean) => void
+    networkRule: SdkModels.NetworkRule
   ): Route
 }
 
@@ -99,7 +99,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
-      data: (networkRuleId, data, networkRule, setDeleteDialog) => ({
+      data: (networkRuleId, data, networkRule) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -138,13 +138,12 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               icon: 'delete',
               label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${networkRuleId}/remove/`
+              ),
             },
           ],
-          deleteDialog: {
-            module: 'network-rules',
-          },
         },
       }),
     },
@@ -292,6 +291,39 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
+      data: (_networkRuleId, data, networkRule) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: networkRule
+            ? [
+                {
+                  label: networkRule?.name,
+                  list: [
+                    {
+                      label: 'All network rules',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add network rule',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+                { label: 'Remove', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
       data: (networkRule, data) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
@@ -328,7 +360,6 @@ export const useNetworkRuleBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
-  const { setDeleteDialog } = useUI()
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -348,12 +379,7 @@ export const useNetworkRuleBreadcrumb = (
         profile?.id
       )
       setBreadcrumb({
-        ...currentOptions.data(
-          networkRuleId,
-          genericData,
-          networkRule,
-          setDeleteDialog
-        ),
+        ...currentOptions.data(networkRuleId, genericData, networkRule),
         path: location.pathname,
       })
     }

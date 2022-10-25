@@ -496,6 +496,15 @@ const Router = () => {
                           </Container>
                         }
                       />
+                      <RouteWrapper
+                        path="remove"
+                        Component={NetworkRules.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedNetworkRuleWrapper>
                     <EnvironmentNetworkRulesWrapper path="/">
                       <RouteWrapper
