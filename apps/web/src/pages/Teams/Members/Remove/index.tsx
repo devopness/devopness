@@ -2,16 +2,20 @@ import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import RemoveStep from './RemoveStep'
+import ReviewStep from './ReviewStep'
 import {
   Container,
   Loading as LoadingForm,
   Steppers,
 } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { navigateTo } from 'src/hooks/breadcrumb'
+import { useNotifications } from 'src/hooks/notification'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 
 interface TeamMemberRemoveProps {
   teamMemberId: string
+  projectId: string
   teamId: string
 }
 
@@ -20,12 +24,18 @@ interface TeamMemberProps {
   teamMemberConfirmName: string
 }
 
-const TeamMemberRemove = ({ teamId, teamMemberId }: TeamMemberRemoveProps) => {
+const TeamMemberRemove = ({
+  teamId,
+  teamMemberId,
+  projectId,
+}: TeamMemberRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
-  const { isLoading: isLoadingTeamMember, teamMember } = useTeamMember(
-    Number(teamId),
-    Number(teamMemberId)
-  )
+  const {
+    isLoading: isLoadingTeamMember,
+    teamMember,
+    isRemoving,
+    remove,
+  } = useTeamMember(Number(teamId), Number(teamMemberId))
   const useFormMethods = useForm<TeamMemberProps>({
     defaultValues: {
       teamMemberName: undefined,
@@ -33,6 +43,7 @@ const TeamMemberRemove = ({ teamId, teamMemberId }: TeamMemberRemoveProps) => {
     },
     mode: 'onBlur',
   })
+  const { notifySuccess } = useNotifications()
   const watchTeamMemberName = useFormMethods.watch('teamMemberName')
   const watchTeamMemberConfirmName = useFormMethods.watch(
     'teamMemberConfirmName'
@@ -45,10 +56,24 @@ const TeamMemberRemove = ({ teamId, teamMemberId }: TeamMemberRemoveProps) => {
     },
     {
       label: 'Remove',
-      component: <h1>Next Step</h1>,
+      component: <ReviewStep />,
       validateFields: [],
     },
   ]
+  const backToTeamMembersList = navigateTo(
+    `/projects/${projectId}/teams/${teamId}/members`
+  )
+  const handleSubmit = async () => {
+    await remove(
+      Number(teamId),
+      Number(teamMemberId),
+      () => {
+        notifySuccess(`${teamMember?.user.name} removed`)
+        backToTeamMembersList()
+      },
+      () => true
+    )
+  }
 
   useEffect(() => {
     if (teamMember?.user.name) {
@@ -75,6 +100,9 @@ const TeamMemberRemove = ({ teamId, teamMemberId }: TeamMemberRemoveProps) => {
         <Steppers<TeamMemberProps>
           useFormMethods={useFormMethods}
           steppersData={steppers}
+          onSubmit={handleSubmit}
+          submitting={isRemoving}
+          onCancel={backToTeamMembersList}
           disabledNext={!allowNext}
         />
       </FormProvider>

@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom'
 import React from 'react'
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import notistack from 'notistack'
 import useSWR from 'swr'
 
 import TeamMemberRemove from '.'
@@ -9,9 +10,18 @@ import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')
 jest.mock('swr')
+jest.mock('notistack', () => ({
+  useSnackbar: jest.fn(),
+}))
 
+const enqueueSnackbar = jest.fn()
+const closeSnackbar = jest.fn()
 const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
 const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
+
+jest
+  .spyOn(notistack, 'useSnackbar')
+  .mockImplementation(() => ({ enqueueSnackbar, closeSnackbar }))
 
 describe('Team member remove', () => {
   it('should be able to correctly render "Loading" in "Team member" remove page', () => {
@@ -22,7 +32,7 @@ describe('Team member remove', () => {
       data: undefined,
     })
 
-    render(<TeamMemberRemove teamId="1" teamMemberId="1" />)
+    render(<TeamMemberRemove teamId="1" teamMemberId="1" projectId="1" />)
 
     const loading = screen.getByLabelText(/loading/i)
 
@@ -58,17 +68,13 @@ describe('Team member remove', () => {
         },
       },
     })
-    devopnessApiMock.teams.members.deleteTeamMember.mockReturnValue({
-      status: 204,
-      success: true,
-    })
 
-    render(<TeamMemberRemove teamId="1" teamMemberId="1" />)
+    render(<TeamMemberRemove teamId="1" teamMemberId="1" projectId="1" />)
 
-    const alert = screen.getByText(/this will permanently remove./i)
-    const header = screen.getByText(/are you absolutely sure?/i)
-    const subHeader = screen.getByText(
-      /Unexpected bad things will happen if you remove this item, all links it contains will be deleted./i
+    const alert = screen.getAllByText(/this will permanently remove./i)
+    const firstHeader = screen.getByText(/are you absolutely sure\?/i)
+    const firstSubHeader = screen.getByText(
+      /unexpected bad things will happen if you remove this item, all links it contains will be deleted./i
     )
     const firstInputLabel = screen.getByRole('label', {
       name: /remove this item/i,
@@ -89,9 +95,18 @@ describe('Team member remove', () => {
       name: /next/i,
     })
 
-    expect(alert).toBeInTheDocument()
-    expect(header).toBeInTheDocument()
-    expect(subHeader).toBeInTheDocument()
+    const secondHeader = screen.getByText(/this action cannot be undone/i)
+    const secondSubHeader = screen.getByText(
+      /are you sure you would like to permanently remove this item\? This process removes all resources linked to that record./i
+    )
+    const confirmationHeader = screen.getByText(
+      /you are about to remove this item:/i
+    )
+    const confirmationData = screen.getByText(/team member: john doe/i)
+
+    expect(alert.length).toBe(2)
+    expect(firstHeader).toBeInTheDocument()
+    expect(firstSubHeader).toBeInTheDocument()
     expect(firstInputLabel).toBeInTheDocument()
     expect(secondInputLabel).toBeInTheDocument()
     expect(firstInput).toBeInTheDocument()
@@ -102,6 +117,11 @@ describe('Team member remove', () => {
     expect(secondInput).toHaveValue('')
     expect(cancelButton.closest('button')).not.toBeDisabled()
     expect(nextButton.closest('button')).toBeDisabled()
+
+    expect(secondHeader).toBeInTheDocument()
+    expect(secondSubHeader).toBeInTheDocument()
+    expect(confirmationHeader).toBeInTheDocument()
+    expect(confirmationData).toBeInTheDocument()
   })
 
   it('should be able to correctly render "Team Member" remove form and enable "Next" button', async () => {
@@ -118,8 +138,12 @@ describe('Team member remove', () => {
         },
       },
     })
+    devopnessApiMock.teams.members.deleteTeamMember.mockReturnValue({
+      status: 204,
+      success: true,
+    })
 
-    render(<TeamMemberRemove teamId="1" teamMemberId="1" />)
+    render(<TeamMemberRemove teamId="1" teamMemberId="1" projectId="1" />)
 
     const firstInput = screen.getByRole('input', {
       name: /teamMemberName/i,
@@ -141,5 +165,28 @@ describe('Team member remove', () => {
     expect(secondInput).toHaveValue('John Doe')
     expect(cancelButton.closest('button')).not.toBeDisabled()
     expect((await nextButton).closest('button')).not.toBeDisabled()
+
+    const nextButtonLoaded = await nextButton
+
+    nextButtonLoaded.click()
+
+    await waitFor(() => {
+      const previousButton = screen.getByRole('button', {
+        name: /previous/i,
+      })
+      expect(previousButton).toBeInTheDocument()
+    })
+
+    await waitFor(() => {
+      const confirmButton = screen.getByRole('button', {
+        name: /confirm/i,
+      })
+
+      expect(confirmButton).toBeInTheDocument()
+
+      confirmButton.click()
+
+      expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledTimes(1)
+    })
   })
 })

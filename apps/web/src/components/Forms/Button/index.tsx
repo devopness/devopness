@@ -1,9 +1,8 @@
 import React from 'react'
 
+import { WrapperButtons, BaseButton, SmallWrapper } from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
 import iconLoader from 'src/helpers/iconLoader'
-
-import { WrapperButtons, BaseButton, SmallWrapper } from './styled'
 
 interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   typeSize?: string
@@ -67,6 +66,7 @@ const Button = ({
         }
       }}
       tabIndex={tabIndex}
+      aria-label={`${children}`}
     >
       {(loading || icon) && handleLoadingAndIcons(loading, icon, color)}
       <span className="translate">{children}</span>
