@@ -11,7 +11,6 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
@@ -27,6 +26,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticData {
@@ -39,8 +39,7 @@ interface BreadcrumbList {
   data(
     sshKeyId: string | undefined,
     data: GetStaticData,
-    server: SdkModels.SshKey,
-    setDeleteDialog: (open: boolean) => void
+    server: SdkModels.SshKey
   ): Route
 }
 
@@ -174,7 +173,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
-      data: (sshKeyId, data, sshKey, setDeleteDialog) => ({
+      data: (sshKeyId, data, sshKey) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -212,7 +211,9 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${sshKeyId}/remove/`
+              ),
             },
           ],
           deleteDialog: {
@@ -242,8 +243,44 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${sshKey?.id}/`
+                  ),
                 },
                 { label: 'Edit', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
+      data: (sshKeyId, data, sshKey) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${sshKey?.id}/`
+                  ),
+                },
+                { label: 'Remove', list: [] },
               ]
             : [],
           submenuButtons: [],
@@ -258,8 +295,6 @@ export const useSshKeysBreadcrumb = (
   profile: SdkModels.Server,
   location: HistoryLocationProps
 ) => {
-  const { setDeleteDialog } = useUI()
-
   const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
@@ -285,7 +320,7 @@ export const useSshKeysBreadcrumb = (
         profile?.id
       )
       setBreadcrumb({
-        ...currentOptions.data(sshKeyId, genericData, sshKey, setDeleteDialog),
+        ...currentOptions.data(sshKeyId, genericData, sshKey),
         path: location.pathname,
       })
     }

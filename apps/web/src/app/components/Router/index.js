@@ -639,6 +639,15 @@ const Router = () => {
                           </Container>
                         }
                       />
+                      <RouteWrapper
+                        path="/remove"
+                        Component={SSHKeys.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedSSHKeyWrapper>
                     <EnvironmentSSHKeysWrapper path="/">
                       <RouteWrapper
