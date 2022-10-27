@@ -1,23 +1,11 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Grid } from '@material-ui/core'
+import { useSegmentTrack } from 'react-segment-analytics'
+
 import { SdkModels } from '@devopness/sdk-js'
+import { Grid } from '@material-ui/core'
 import { useLocation } from '@reach/router'
 import queryString from 'query-string'
-
-import Cover from 'src/components/Cover'
-import {
-  Input,
-  Label,
-  Button,
-  Text,
-  Container,
-  Alert,
-} from 'src/components/Forms'
-
-import { useAuth } from 'src/redux/auth'
-
-import { getImageAssetURLFor } from 'src/helpers/assets'
 
 import {
   MainContainer,
@@ -27,8 +15,18 @@ import {
   LeftButton,
   RightButton,
 } from './styled'
-
+import Cover from 'src/components/Cover'
+import {
+  Input,
+  Label,
+  Button,
+  Text,
+  Container,
+  Alert,
+} from 'src/components/Forms'
 import Link from 'src/components/Link'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { useAuth } from 'src/redux/auth'
 
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
@@ -63,13 +61,15 @@ const Login = () => {
 
   const { login, setRequestErrors, errorResponse, loading } = useAuth()
 
-  const {
-    register,
-    handleSubmit,
-    errors,
-  } = useForm<SdkModels.LoginCredentials>()
+  const { register, handleSubmit, errors } =
+    useForm<SdkModels.LoginCredentials>()
 
-  const onSubmit = (data: SdkModels.LoginCredentials) => login(data)
+  const segmentTrack = useSegmentTrack()
+
+  const onSubmit = (data: SdkModels.LoginCredentials) => {
+    segmentTrack('Sign In Form Submitted')
+    login(data)
+  }
 
   const feedbackAlert = useMemo(() => {
     const { success, warning, error, message } = displayAlert
@@ -181,11 +181,13 @@ const Login = () => {
                     </Button>
                   </RightButton>
                   <LeftButton>
-                    <Link fontWeight={'bold'}
+                    <Link
+                      fontWeight={'bold'}
                       style={{ paddingBottom: 10 }}
                       className="translate"
                       to="/signup/"
-                      tabIndex={5}>
+                      tabIndex={5}
+                    >
                       Create an account
                     </Link>
                   </LeftButton>

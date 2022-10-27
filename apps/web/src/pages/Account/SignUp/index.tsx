@@ -1,19 +1,11 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { Grid } from '@material-ui/core'
 import { useForm } from 'react-hook-form'
-import { SdkModels } from '@devopness/sdk-js'
+import { useSegmentTrack } from 'react-segment-analytics'
+
 import 'animate.css/animate.min.css'
 
-import {
-  Input,
-  Label,
-  Button,
-  Text,
-  Container,
-  Alert,
-} from 'src/components/Forms'
-
-import Cover from 'src/components/Cover'
+import { SdkModels } from '@devopness/sdk-js'
+import { Grid } from '@material-ui/core'
 
 import {
   MainContainer,
@@ -23,13 +15,19 @@ import {
   RightButton,
   LeftButton,
 } from './styled'
-
+import Cover from 'src/components/Cover'
+import {
+  Input,
+  Label,
+  Button,
+  Text,
+  Container,
+  Alert,
+} from 'src/components/Forms'
 import Link from 'src/components/Link'
-
-import { useAuth } from 'src/redux/auth'
-import useFormError from 'src/hooks/useFormError'
-
 import { getAssetURLFor } from 'src/helpers/assets'
+import useFormError from 'src/hooks/useFormError'
+import { useAuth } from 'src/redux/auth'
 
 const VIDEO_SIGN_UP = getAssetURLFor('images/signup_devopness.mp4')
 
@@ -51,13 +49,8 @@ const SignUp = () => {
   )
   const [registeredEmail, setRegisteredEmail] = useState<string>('')
 
-  const {
-    register,
-    handleSubmit,
-    errors,
-    setError,
-    getValues,
-  } = useForm<SdkModels.UserCreate>()
+  const { register, handleSubmit, errors, setError, getValues } =
+    useForm<SdkModels.UserCreate>()
 
   const {
     loading,
@@ -68,7 +61,10 @@ const SignUp = () => {
     resetErrors,
   } = useAuth()
 
+  const segmentTrack = useSegmentTrack()
+
   const onSubmit = (data: SdkModels.UserCreate) => {
+    segmentTrack('Sign Up Form Submitted')
     signUp(data)
     setRegisteredEmail(data.email)
   }
@@ -158,7 +154,11 @@ const SignUp = () => {
                     </Button>
                   </RightButton>
                   <LeftButton>
-                    <Link fontWeight={'bold'} className="translate" to="/signin/">
+                    <Link
+                      fontWeight={'bold'}
+                      className="translate"
+                      to="/signin/"
+                    >
                       Sign in instead
                     </Link>
                   </LeftButton>
