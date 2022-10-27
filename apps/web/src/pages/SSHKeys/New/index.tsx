@@ -42,15 +42,10 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
     const sshkeyData: SdkModels.SshKeyCreate = {
       name: data.name,
       public_key: data.public_key,
-      environments: [
-        {
-          id: data.environment.value,
-          servers: data.environment.servers,
-        },
-      ],
+      servers: data.environment.servers,
     }
 
-    addSSHKeys(sshkeyData)
+    addSSHKeys(environmentId, sshkeyData)
   }
 
   const onCancel = () => {

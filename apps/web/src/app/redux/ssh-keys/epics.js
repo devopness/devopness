@@ -8,7 +8,6 @@ import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { sshKeys } from '../../../services/devopness'
-
 import {
   // Actions
   fetchSSHKeysByProjectIdDone,
@@ -59,7 +58,7 @@ export const addSSHKeys = (action$) =>
     ofType(ADD_SSH_KEYS),
     mergeMap((action) =>
       sshKeys.addSSHKeys(
-        action.payload.params.projectId,
+        action.payload.params.environmentId,
         action.payload.params.data,
         addSSHKeysDone,
         addSSHKeysError

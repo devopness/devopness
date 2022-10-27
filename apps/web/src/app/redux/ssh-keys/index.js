@@ -1,11 +1,11 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import { useNotificationWithEffect } from 'src/hooks/notification'
 import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
-import reducer, { initialState } from './reducer'
 import epics from './epics'
+import reducer, { initialState } from './reducer'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 
 export { epics, reducer, initialState }
 
@@ -25,10 +25,10 @@ export const useSSHKeys = () => {
 
   const dispatch = useDispatch()
   const actions = {
-    addSSHKeys: (data) =>
+    addSSHKeys: (environmentId, data) =>
       dispatch(
         actionCreators.addSSHKeys({
-          params: { data, projectId },
+          params: { data, environmentId },
         })
       ),
     fetchSSHKeysByProjectId: (data) =>

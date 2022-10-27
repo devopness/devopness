@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   fetchSSHKeysByProjectId: (
@@ -25,15 +26,15 @@ export default {
       { handleResponse: (response) => response }
     ),
   addSSHKeys: (
-    projectId: number,
+    environmentId: number,
     sshKeyCreate: SdkModels.SshKeyCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.sshKeys.addSshKeyToProject(
-          projectId,
+        devopnessApi.environments.sshKeys.addEnvironmentSshKey(
+          environmentId,
           sshKeyCreate
         ),
       callbackSuccess,
