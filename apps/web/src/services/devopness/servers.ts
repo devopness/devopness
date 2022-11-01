@@ -11,10 +11,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.servers.addServerToProject(
-          projectId,
-          serverCreate
-        ),
+        devopnessApi.projects.servers.addProjectServer(projectId, serverCreate),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }

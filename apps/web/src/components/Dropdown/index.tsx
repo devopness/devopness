@@ -42,7 +42,7 @@ export interface DropdownOption {
   /**
    * Description of the option.
    * */
-  label: string
+  label?: string
   /**
    * Callback is triggered when the option is clicked.
    * */
@@ -127,7 +127,6 @@ const Dropdown = ({
   handleGetPopupState,
   handleOptionClicked,
   buttonProps,
-
   ...props
 }: DropdownProps) => {
   const handleElementAnchor = (
@@ -150,7 +149,7 @@ const Dropdown = ({
             {...buttonProps}
             {...popupTrigger}
           >
-            {props?.label || 'Open Popover'}
+            {buttonProps?.icon ? null : props?.label || 'Open Popover'}
           </Button>
         </ConditionalWrapper>
       )
@@ -177,7 +176,6 @@ const Dropdown = ({
         if (popupState.anchorEl) {
           handleGetPopupState && handleGetPopupState(popupState)
         }
-
         return (
           <React.Fragment>
             {handleElementAnchor(popupTrigger, popupState)}
@@ -217,7 +215,7 @@ const Dropdown = ({
                         >
                           {option?.badge && (
                             <ContentBadge bgColor={option?.badge?.bgColor}>
-                              {option.label[0]}
+                              {option.label && option.label[0]}
                             </ContentBadge>
                           )}
                           {option?.icon?.name && (
@@ -225,10 +223,11 @@ const Dropdown = ({
                               {iconLoader(option.icon.name, 12)}
                             </ContentBadge>
                           )}
-                          {setTooltipOfText(
-                            option.label,
-                            option.color || Colors.gray40
-                          )}
+                          {option?.label &&
+                            setTooltipOfText(
+                              option?.label,
+                              option.color || Colors.gray40
+                            )}
                         </MenuOption>
                       </Tooltip>
                     )

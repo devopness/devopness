@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   fetchProjectServices: (
@@ -32,7 +33,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.services.addServiceToProject(
+        devopnessApi.projects.services.addProjectService(
           projectId,
           serviceCreate
         ),
@@ -66,13 +67,13 @@ export default {
     ),
   updateStatusServiceById: (
     serviceId: number,
-    serviceStatusUpdate: SdkModels.ServiceStatusUpdate,
+    serviceStatusUpdate: SdkModels.ServiceUpdateStatus,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.services.updateServiceStatus(
+        devopnessApi.services.updateStatusService(
           serviceId,
           serviceStatusUpdate
         ),

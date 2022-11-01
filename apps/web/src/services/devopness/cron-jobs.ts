@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   fetchCronJobsByProjectId: (
@@ -32,7 +33,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.cronjobs.addCronJobToProject(
+        devopnessApi.projects.cronjobs.addProjectCronJob(
           projectId,
           cronJobCreate
         ),

@@ -15,7 +15,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -190,7 +189,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
             {
-              label: iconLoader('more', 16),
+              icon: 'more',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
               hideDropdownIcon: true,

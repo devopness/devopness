@@ -19,7 +19,7 @@ export interface SubMenuButtonProps extends ButtonProps {
   /**
    * Button description
    */
-  label: string | JSX.Element
+  label?: string | JSX.Element
   /**
    * Action type: dropdown
    * Navigation options available from the drop-down menu

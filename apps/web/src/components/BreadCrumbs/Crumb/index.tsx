@@ -200,7 +200,7 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
                       badgeBgColor={crumb?.badge?.bgColor}
                       badgeColor={crumb?.badge?.textColor}
                     >
-                      {crumb.label[0]}
+                      {crumb?.label ? crumb?.label[0] : null}
                     </ContentBadge>
                   )}
                   {crumb?.icon?.bgColor && crumb.icon?.name && (

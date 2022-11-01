@@ -1,17 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
-import { PopoverOrigin } from '@material-ui/core'
 
-import iconLoader from '../../../helpers/iconLoader'
+import { PopoverOrigin } from '@material-ui/core'
+import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import Tooltip from '../../../components/Tooltip'
+import iconLoader from '../../../helpers/iconLoader'
 import Dropdown, { DropdownOption, Variation } from '../../Dropdown'
-
-import {
-  NavigateContent,
-  NavigateText,
-  NavigateIcon,
-} from './styled'
+import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 
 export interface NavigateOptionProps {
   label: string
@@ -44,12 +39,15 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
   }, [isOpenedDropdown])
 
   const handleOptionClicked = useCallback((itemClicked: DropdownOption) => {
-    setOptionSelected(itemClicked?.label)
+    setOptionSelected(itemClicked?.label || '')
   }, [])
 
-  const handleGetPopupState = useCallback((popupState: PopupStateProps): void => {
-    setIsOpenedDropdown(popupState.isOpen)
-  }, [])
+  const handleGetPopupState = useCallback(
+    (popupState: PopupStateProps): void => {
+      setIsOpenedDropdown(popupState.isOpen)
+    },
+    []
+  )
 
   useEffect((): void => {
     setOptionSelected(navigateOption.label)
@@ -57,7 +55,10 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
   }, [navigateOption])
 
   return (
-    <NavigateContent breakNavigate={!isLastNavigate} cursorPointer={!!navigateOption.onClick}>
+    <NavigateContent
+      breakNavigate={!isLastNavigate}
+      cursorPointer={!!navigateOption.onClick}
+    >
       <Tooltip title={optionSelected} enableOnlyWithEllipsisPoints>
         <NavigateText
           selected={isOpenedDropdown || !isLastNavigate}
@@ -67,8 +68,7 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
           {optionSelected}
         </NavigateText>
       </Tooltip>
-      {
-        hasOptions &&
+      {hasOptions && (
         <Dropdown
           id={`dropdown${navigateOption.label}`}
           key={`dropdown${navigateOption.label}`}
@@ -80,7 +80,7 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
           anchorOrigin={ANCHOR_ORIGIN}
           buttonProps={BUTTON_PROPS}
         />
-      }
+      )}
     </NavigateContent>
   )
 }

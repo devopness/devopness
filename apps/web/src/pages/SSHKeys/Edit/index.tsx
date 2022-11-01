@@ -46,12 +46,7 @@ const SSHKeyForm = ({ projectId, environmentId, sshKeyId }: SSHKeyProps) => {
     const sshkeyData: SdkModels.SshKeyUpdate = {
       id: openedSSHKey.data.id,
       name: data.name,
-      environments: [
-        {
-          id: data.environment.value,
-          servers: data.environment.servers,
-        },
-      ],
+      servers: data.environment.servers,
     }
 
     updateSSHKeys(openedSSHKey.data.id, sshkeyData)

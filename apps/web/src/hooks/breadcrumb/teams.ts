@@ -341,7 +341,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
-              label: iconLoader('more', 16),
+              icon: 'more',
               hideDropdownIcon: true,
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,

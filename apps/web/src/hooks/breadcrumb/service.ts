@@ -35,7 +35,7 @@ const ROUTES = [
 
 type OpenedServiceEnvironmentId =
   | SdkModels.ServiceReload
-  | SdkModels.ServiceStatusUpdate
+  | SdkModels.ServiceUpdateStatus
   | SdkModels.ServiceRestart
 interface GetStaticData {
   navigateBasePath: string
@@ -63,7 +63,7 @@ interface BreadcrumbList {
     ) => void,
     updateStatusServiceById: (
       serviceId: number,
-      serviceStatusUpdate: SdkModels.ServiceStatusUpdate
+      serviceStatusUpdate: SdkModels.ServiceUpdateStatus
     ) => void
   ): Route
 }

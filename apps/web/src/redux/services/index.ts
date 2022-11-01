@@ -1,10 +1,11 @@
 import { useSelector, useDispatch } from 'react-redux'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-import reducer, { initialState, InitialStateServices } from './reducer'
 import epics from './epics'
+import reducer, { initialState, InitialStateServices } from './reducer'
 
 export { epics, reducer, initialState }
 
@@ -77,7 +78,7 @@ export const useServices = () => {
     },
     updateStatusServiceById: (
       serviceId: number,
-      serviceStatusUpdate: SdkModels.ServiceStatusUpdate
+      serviceStatusUpdate: SdkModels.ServiceUpdateStatus
     ) => {
       return dispatch(
         actionCreators.updateStatusServiceById({
