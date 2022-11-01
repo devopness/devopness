@@ -32,7 +32,9 @@ describe('Network Rule remove', () => {
       data: undefined,
     })
 
-    render(<NetworkRuleRemove networkRuleId="1" />)
+    render(
+      <NetworkRuleRemove networkRuleId="1" projectId="1" environmentId="1" />
+    )
 
     const loading = screen.getByLabelText(/loading/i)
 
@@ -61,7 +63,9 @@ describe('Network Rule remove', () => {
       },
     })
 
-    render(<NetworkRuleRemove networkRuleId="1" />)
+    render(
+      <NetworkRuleRemove networkRuleId="1" projectId="1" environmentId="1" />
+    )
 
     const alert = screen.getAllByText(/this will permanently remove./i)
     const firstHeader = screen.getByText(/are you absolutely sure\?/i)
@@ -133,7 +137,9 @@ describe('Network Rule remove', () => {
       success: true,
     })
 
-    render(<NetworkRuleRemove networkRuleId="1" />)
+    render(
+      <NetworkRuleRemove networkRuleId="1" projectId="1" environmentId="1" />
+    )
 
     const firstInput = screen.getByRole('input', {
       name: /networkRuleName/i,

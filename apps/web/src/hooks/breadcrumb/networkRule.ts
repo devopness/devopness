@@ -293,7 +293,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
-      data: (_networkRuleId, data, networkRule) => ({
+      data: (networkRuleId, data, networkRule) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
         meta: {
@@ -315,6 +315,9 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${networkRuleId}`
+                  ),
                 },
                 { label: 'Remove', list: [] },
               ]

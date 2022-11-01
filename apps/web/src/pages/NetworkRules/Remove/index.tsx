@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { navigate } from '@reach/router'
-
 import RemoveStep from './RemoveStep'
 import ReviewStep from './ReviewStep'
 import {
@@ -11,11 +9,15 @@ import {
   Steppers,
 } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
-import { useNetworkRules } from 'src/services/hooks/networkRules/networkRules'
+import { useEnvironment } from 'src/services/hooks/environment/environment'
+import { useNetworkRule } from 'src/services/hooks/networkRule/networkRule'
 
 interface NetworkRuleRemoveProps {
   networkRuleId: string
+  environmentId: string
+  projectId: string
 }
 
 interface NetworkRuleProps {
@@ -23,14 +25,21 @@ interface NetworkRuleProps {
   networkRuleConfirmName: string
 }
 
-const NetworkRuleRemove = ({ networkRuleId }: NetworkRuleRemoveProps) => {
+const NetworkRuleRemove = ({
+  networkRuleId,
+  environmentId,
+  projectId,
+}: NetworkRuleRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const {
     isLoading: isLoadingNetworkRule,
-    networkRules,
+    networkRule,
     isRemoving,
     remove,
-  } = useNetworkRules(Number(networkRuleId))
+  } = useNetworkRule(Number(networkRuleId))
+  const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
+    Number(environmentId)
+  )
   const useFormMethods = useForm<NetworkRuleProps>({
     defaultValues: {
       networkRuleName: undefined,
@@ -55,12 +64,17 @@ const NetworkRuleRemove = ({ networkRuleId }: NetworkRuleRemoveProps) => {
       validateFields: [],
     },
   ]
-  const backToNetworkRulesList = () => navigate(`../../`)
+  const backToNetworkRulesList = navigateTo(
+    `/projects/${projectId}/environments/${environmentId}/network-rules/`
+  )
+  const backToNetworkRule = navigateTo(
+    `/projects/${projectId}/environments/${environmentId}/network-rules/${networkRuleId}/`
+  )
   const handleSubmit = async () => {
     await remove(
       Number(networkRuleId),
       () => {
-        notifySuccess(`${networkRules?.name} removed`)
+        notifySuccess(`${networkRule?.name} removed`)
         backToNetworkRulesList()
       },
       () => true
@@ -68,17 +82,27 @@ const NetworkRuleRemove = ({ networkRuleId }: NetworkRuleRemoveProps) => {
   }
 
   useEffect(() => {
-    if (networkRules?.name) {
-      useFormMethods.setValue('networkRuleName', networkRules.name)
+    if (networkRule?.name) {
+      useFormMethods.setValue('networkRuleName', networkRule.name)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [networkRules])
+  }, [networkRule])
 
   useEffect(() => {
     setAllowNext(watchNetworkRuleConfirmName === watchNetworkRuleName)
   }, [watchNetworkRuleConfirmName, watchNetworkRuleName])
 
-  if (isLoadingNetworkRule) {
+  useEffect(() => {
+    if (
+      !isLoadingEnvironment &&
+      !environment?.current_user_permissions?.includes('network-rule:delete')
+    ) {
+      backToNetworkRule()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [environment?.current_user_permissions, isLoadingEnvironment])
+
+  if (isLoadingNetworkRule || isLoadingEnvironment) {
     return (
       <Container>
         <LoadingForm ariaLabel="loading" />

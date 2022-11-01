@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import useSWR, { SWRHook } from 'swr'
 
-import { useNetworkRules } from './networkRules'
+import { useNetworkRule } from './networkRule'
 import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')
@@ -30,13 +30,13 @@ describe('Network rules', () => {
     })
     useStateMock.mockReturnValue([true, () => null])
 
-    const networkRules = useNetworkRules(1)
+    const networkRules = useNetworkRule(1)
 
     expect(networkRules.error).toBeUndefined()
     expect(networkRules.isError).toBeFalsy()
     expect(networkRules.isLoading).toBeFalsy()
-    expect(networkRules.networkRules?.id).toBe(1)
-    expect(networkRules.networkRules?.name).toBe('Network rule')
+    expect(networkRules.networkRule?.id).toBe(1)
+    expect(networkRules.networkRule?.name).toBe('Network rule')
   })
 
   it('should be able to return a error', () => {
@@ -51,13 +51,13 @@ describe('Network rules', () => {
     })
     useStateMock.mockReturnValue([true, () => null])
 
-    const networkRules = useNetworkRules(1)
+    const networkRules = useNetworkRule(1)
 
     expect(networkRules.error.message).toBe('Network rules not found')
     expect(networkRules.error.status).toBe(404)
     expect(networkRules.isError).toBeTruthy()
     expect(networkRules.isLoading).toBeFalsy()
-    expect(networkRules.networkRules).toBeUndefined()
+    expect(networkRules.networkRule).toBeUndefined()
   })
 
   it('should be able to return is loading true', () => {
@@ -69,12 +69,12 @@ describe('Network rules', () => {
     })
     useStateMock.mockReturnValue([true, () => null])
 
-    const networkRules = useNetworkRules(1)
+    const networkRules = useNetworkRule(1)
 
     expect(networkRules.error).toBeUndefined()
     expect(networkRules.isError).toBeFalsy()
     expect(networkRules.isLoading).toBeTruthy()
-    expect(networkRules.networkRules).toBeUndefined()
+    expect(networkRules.networkRule).toBeUndefined()
   })
 
   it('should be able to remove a network rules', async () => {
@@ -108,7 +108,7 @@ describe('Network rules', () => {
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
-    const networkRules = useNetworkRules(1)
+    const networkRules = useNetworkRule(1)
 
     await networkRules.remove(1, callbackSuccess, callbackError)
 
@@ -156,7 +156,7 @@ describe('Network rules', () => {
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
-    const networkRules = useNetworkRules(1)
+    const networkRules = useNetworkRule(1)
 
     await networkRules.remove(1, callbackSuccess, callbackError)
 

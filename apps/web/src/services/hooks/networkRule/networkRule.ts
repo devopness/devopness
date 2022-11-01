@@ -5,25 +5,25 @@ import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (networkRulesId: number) =>
-  devopnessApi.networkRules.getNetworkRule(networkRulesId)
+const fetcher = async (networkRuleId: number) =>
+  devopnessApi.networkRules.getNetworkRule(networkRuleId)
 
-export const useNetworkRules = (
-  networkRulesId: number,
+export const useNetworkRule = (
+  networkRuleId: number,
   options: SWRConfiguration = {}
 ) => {
   const [isRemoving, setIsRemoving] = useState(false)
 
   const { data, error } = useSWR<ApiResponse<SdkModels.NetworkRule>>(
-    networkRulesId
-      ? [networkRulesId, `network-rules/${networkRulesId}`]
+    networkRuleId
+      ? [networkRuleId, `network-rules/${networkRuleId}`]
       : undefined,
     fetcher,
     options
   )
 
   const remove = async (
-    networkRulesId: number,
+    networkRuleId: number,
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError: (error: Error) => void
   ) => {
@@ -31,7 +31,7 @@ export const useNetworkRules = (
 
     try {
       const response = await devopnessApi.networkRules.deleteNetworkRule(
-        networkRulesId
+        networkRuleId
       )
 
       setIsRemoving(true)
@@ -48,7 +48,7 @@ export const useNetworkRules = (
     error: error,
     isError: !!error,
     isLoading: !error && !data,
-    networkRules: data?.data,
+    networkRule: data?.data,
     isRemoving,
     remove,
   }
