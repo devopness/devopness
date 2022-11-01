@@ -1,68 +1,79 @@
-// import React, { Fragment, useState } from 'react'
-// import { useForm } from 'react-hook-form'
+import React, { Fragment, useState } from 'react'
+import { useForm } from 'react-hook-form'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text, button, boolean } from '@storybook/addon-knobs'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// import Container from '../Container'
-// import Steppers, { StepperDataProps } from '.'
+import Steppers from '.'
+import Container from '../Container'
+import { getColor } from 'src/helpers/theme'
 
-// export const Default = (): JSX.Element => {
-//   const [loadingSubmit, setLoadingSubmit] = useState(false)
-//   const [steppersData, setSteppers] = useState<StepperDataProps<any>[]>([
-//     { label: 'Step', component: <Fragment />, validateFields: [] },
-//     { label: 'Very large label', component: <Fragment />, validateFields: [] },
-//   ])
+export default {
+  title: 'Form/Stepper',
+  component: Steppers,
+  argTypes: {
+    disabledNext: { contro: 'boolean' },
+    disabledConfirm: { contro: 'boolean' },
+    submitting: { contro: 'boolean' },
+  },
+} as ComponentMeta<typeof Steppers>
 
-//   const useFormMethods = useForm()
+const Template: ComponentStory<typeof Steppers> = ({
+  forwardButton,
+  ...args
+}) => {
+  const [currentStep, setCurrentStep] = useState<number>(0)
+  const useFormMethods = useForm()
 
-//   const addStep = (label: string) => {
-//     if (steppersData.length < 6) {
-//       const defaultStep: StepperDataProps<any> = {
-//         label,
-//         component: <></>,
-//         validateFields: [],
-//       }
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
 
-//       setSteppers([...steppersData, defaultStep])
-//     } else {
-//       alert('This component has a limit of 6 steps')
-//     }
-//   }
+  const isLastStep = currentStep === args.steppersData.length - 1
 
-//   const removeStep = () => {
-//     const newSteppers = steppersData.filter(
-//       (_, index) => index < steppersData.length - 1
-//     )
+  return (
+    <Container>
+      <Steppers
+        {...args}
+        forwardButton={isLastStep ? forwardButton : undefined}
+        useFormMethods={useFormMethods}
+        updateCurrentStep={updateStep}
+      />
+    </Container>
+  )
+}
 
-//     setSteppers(newSteppers)
-//   }
+export const Default = Template.bind({})
 
-//   const onSubmit = () => {
-//     setLoadingSubmit(!loadingSubmit)
-//   }
+Default.args = {
+  steppersData: [
+    { label: 'Step', component: <Fragment />, validateFields: [] },
+    { label: 'Very large label', component: <Fragment />, validateFields: [] },
+  ],
+  onSubmit: () => {},
+  disabledNext: false,
+  disabledConfirm: false,
+  submitting: false,
 
-//   const label = text('New Step', 'Very large label')
+  error: { message: 'error message', errors: [{ validate: 'not possible' }] },
+}
+export const CustomConfirmationButton = Template.bind({})
 
-//   button('Remove Step', () => removeStep())
-//   button('Add Step', () => addStep(label))
-
-//   return (
-//     <Container>
-//       <Steppers
-//         steppersData={steppersData}
-//         onSubmit={onSubmit}
-//         disabledNext={boolean('Disabled Next', false)}
-//         disabledConfirm={boolean('Disabled Confirm', false)}
-//         submitting={loadingSubmit}
-//         useFormMethods={useFormMethods}
-//       />
-//     </Container>
-//   )
-// }
-
-// storiesOf('Components/Forms/Stepper', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
-
-export {}
+CustomConfirmationButton.args = {
+  steppersData: [
+    { label: 'Step', component: <Fragment />, validateFields: [] },
+    { label: 'Very large label', component: <Fragment />, validateFields: [] },
+  ],
+  onSubmit: () => {},
+  disabledNext: false,
+  disabledConfirm: false,
+  submitting: false,
+  forwardButton: {
+    backgroundColor: getColor('failed50'),
+    value: 'remove',
+    borderColor: getColor('transparent'),
+  },
+  error: {
+    message: 'it is a error message',
+    errors: [{ validate: 'not possible' }],
+  },
+}

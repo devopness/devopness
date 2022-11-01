@@ -112,6 +112,13 @@ interface StepFormProps<T extends FieldValues> {
    * disabled with a charging effect.
    */
   waitingMode?: boolean
+
+  forwardButton?: {
+    backgroundColor: string
+    value: string
+    borderColor: string
+  }
+  updateCurrentStep?(step: number): void
 }
 
 const StyleStepIcon = ({ active, icon }: StyleStepIconProps): JSX.Element => {
@@ -138,6 +145,8 @@ function StepForm<T extends FieldValues>({
   success,
   externalStepValidation,
   waitingMode,
+  forwardButton,
+  updateCurrentStep,
 }: StepFormProps<T>): JSX.Element {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
@@ -149,6 +158,10 @@ function StepForm<T extends FieldValues>({
   const [stepWithError, setStepWithError] = useState<boolean>(false)
 
   useFormError(error, useFormMethods.setError, fieldList)
+
+  useEffect(() => {
+    updateCurrentStep && updateCurrentStep(stepCurrent)
+  }, [stepCurrent, updateCurrentStep])
 
   const getStepFields = () => {
     const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
@@ -229,8 +242,10 @@ function StepForm<T extends FieldValues>({
         type="submit"
         disabled={stepWithError || disabledConfirm || submitting}
         loading={submitting}
+        backgroundColor={forwardButton?.backgroundColor}
+        borderColor={forwardButton?.borderColor}
       >
-        Confirm
+        {forwardButton?.value || 'Confirm'}
       </Button>
     )
     const waitingButton = (
@@ -240,7 +255,6 @@ function StepForm<T extends FieldValues>({
     )
 
     const waitingOrConfirmButton = waitingMode ? waitingButton : confirmButton
-
     const nextButton = (
       <Button
         key="next"
@@ -248,8 +262,11 @@ function StepForm<T extends FieldValues>({
         type="button"
         onClick={handleNext}
         disabled={stepWithError || disabledNext}
+        buttonType="primary"
+        backgroundColor={forwardButton?.backgroundColor}
+        borderColor={forwardButton?.borderColor}
       >
-        Next
+        {forwardButton?.value || 'Next'}
       </Button>
     )
 
