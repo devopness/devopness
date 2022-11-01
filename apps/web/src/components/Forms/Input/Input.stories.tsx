@@ -1,75 +1,90 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// import Container from '../Container'
-// import Label from '../Label'
-// import Input from '.'
+import Input from '.'
+import Container from '../Container'
+import Label from '../Label'
 
-// export const Default = () => (
-//   <Container>
-//     <Label value='Site' />
-//     <Input
-//       name='name'
-//       type='text'
-//       placeholder={text('Placeholder', 'www.devopness.com')}
-//       publicStyle={{
-//         fontStylePlaceholder: text('Placeholder font style', 'normal')
-//       }}
-//       disabled={boolean('Disabled', false)}
-//       readOnly={boolean('Read only', false)}
-//     />
-//   </Container>
-// )
+export default {
+  title: 'Form/Input',
+  component: Input,
+  argTypes: {},
+} as ComponentMeta<typeof Input>
 
-// export const InputError = () => {
-//   const withErrorState = boolean('Error State', true)
-//   const defaultError = withErrorState
-//     ? { type: 'required', message: text('Error message', '*You need to fill thes field') }
-//     : null
+const Template: ComponentStory<typeof Input> = ({ label, ...args }) => {
+  return (
+    <Container>
+      {label && (
+        <Label
+          value={label?.value}
+          help={label?.help}
+          helpValue={label?.helpValue}
+          role={label?.role}
+        />
+      )}
+      <Input {...args} />
+    </Container>
+  )
+}
+export const Default = Template.bind({})
 
-//   return (
-//     <Container>
-//       <Label value='Site' />
-//       <Input
-//         name='name'
-//         type='text'
-//         placeholder={text('Placeholder', 'www.devopness.com')}
-//         error={defaultError}
-//       />
-//     </Container>
-//   )
-// }
+Default.args = {
+  name: 'name',
+  type: 'text',
+  placeholder: 'Placeholder',
+  label: { value: 'it is a label', helpValue: 'it is a help', help: true },
+  publicStyle: {
+    fontStylePlaceholder: 'Placeholder font style',
+  },
+  disabled: false,
+  readOnly: false,
+}
 
-// export const InputNumber = () => (
-//   <Container>
-//     <Label value={text('Label', 'Number of process to keep')} />
-//     <Input
-//       name='name'
-//       type='number'
-//       defaultValue={1}
-//       removeArrows={boolean('Remove arrows', false)}
-//     />
-//   </Container>
-// )
+Default.parameters = {
+  controls: {
+    exclude: ['publicStyle', 'error'],
+  },
+}
+export const Error = Template.bind({})
 
-// export const InputHelp = () => (
-//   <Container>
-//     <Label value={text('Label', 'Providers')} help={boolean('Help ', true)} helpValue={text('Tooltip Text', 'Help here!')} />
-//     <Input
-//       name='name'
-//       type='text'
-//       placeholder={text('Placeholder', 'www.devopness.com')}
-//     />
-//   </Container>
-// )
+Error.args = {
+  name: 'name',
+  type: 'text',
+  placeholder: 'Placeholder',
+  label: { value: 'it is a label', helpValue: 'it is a help', help: true },
+  publicStyle: {
+    fontStylePlaceholder: 'Placeholder font style',
+  },
+  error: {
+    message: 'It is a error message',
+  },
+  disabled: false,
+  readOnly: false,
+}
 
-// storiesOf('Forms/Inputs', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
-//   .add('InputError', () => <InputError />)
-//   .add('InputNumber', () => <InputNumber />)
-//   .add('InputHelp', () => <InputHelp />)
+Error.parameters = {
+  controls: {
+    exclude: ['publicStyle'],
+  },
+}
+export const Number = Template.bind({})
 
-export {}
+Number.args = {
+  name: 'name',
+  type: 'number',
+  placeholder: 'Placeholder',
+  label: { value: 'it is a label', helpValue: 'it is a help', help: true },
+  publicStyle: {
+    fontStylePlaceholder: 'Placeholder font style',
+  },
+
+  disabled: false,
+  readOnly: false,
+}
+
+Error.parameters = {
+  controls: {
+    exclude: ['publicStyle', 'error'],
+  },
+}
