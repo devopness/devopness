@@ -1,33 +1,27 @@
-// import React from 'react'
+import React from 'react'
 
-// import { withKnobs, text } from '@storybook/addon-knobs'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// import Container from '../Container'
-// import Text from '.'
+import Text from '.'
+import Container from '../Container'
 
-// export default {
-//   title: 'Forms/Text',
-//   component: Text,
-//   decorators: [withKnobs],
-// }
+export default {
+  title: 'Form/Text',
+  component: Text,
+  argTypes: {},
+} as ComponentMeta<typeof Text>
 
-// export const Default = () => {
-//   const defaultTitle = 'Paragraph main Text'
-//   const defaultSubTitle = `
-//       Lorem Ipsum has been the industrys standard dummy text ever since the 1500s,
-//       when an unknown printer took a galley of type and scrambled it to make a type
-//       specimen book. It has survived not only five centuries, but also the leap into
-//       electronic typesetting, remaining essentially unchanged.
-//     `
+const Template: ComponentStory<typeof Text> = (args) => (
+  <Container>
+    <Text {...args} />
+  </Container>
+)
+export const Default = Template.bind({})
 
-//   return (
-//     <Container>
-//       <Text
-//         title={text('Title', defaultTitle)}
-//         subTitle={text('Sub Title', defaultSubTitle)}
-//       />
-//     </Container>
-//   )
-// }
-
-export {}
+Default.args = {
+  title: 'Paragraph main Text',
+  subTitle: `Lorem Ipsum has been the industrys standard dummy text ever since the 1500s,
+  when an unknown printer took a galley of type and scrambled it to make a type
+  specimen book. It has survived not only five centuries, but also the leap into
+  electronic typesetting, remaining essentially unchanged.`,
+}

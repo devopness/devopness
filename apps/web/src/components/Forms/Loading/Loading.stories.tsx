@@ -1,19 +1,25 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs } from '@storybook/addon-knobs'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// import LoadingStepper from '.'
-// import Container from '../Container'
+import LoadingStepper from '.'
+import Container from '../Container'
 
-// export const Default = (): JSX.Element => (
-//   <Container>
-//     <LoadingStepper />
-//   </Container>
-// )
+export default {
+  title: 'Form/Loading',
+  component: LoadingStepper,
+  argTypes: {},
+} as ComponentMeta<typeof LoadingStepper>
 
-// storiesOf('Components/Forms/Loading', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
+const Template: ComponentStory<typeof LoadingStepper> = (args) => (
+  <Container>
+    <LoadingStepper {...args} />
+  </Container>
+)
+export const Default = Template.bind({})
 
-export {}
+Default.parameters = {
+  controls: {
+    exclude: ['ariaLabel'],
+  },
+}

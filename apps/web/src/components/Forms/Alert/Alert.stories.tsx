@@ -1,48 +1,24 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text } from '@storybook/addon-knobs'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// import Container from '../Container'
-// import Alert from '.'
+import Alert from '.'
+import Container from '../Container'
 
-// export const Error = () => (
-//   <Container>
-//     <Alert
-//       type='error'
-//       alertDescription={
-//         text('Title', 'A simple danger alert-check it out!')
-//       }
-//     />
-//   </Container>
-// )
+export default {
+  title: 'Form/Alert',
+  component: Alert,
+  argTypes: {},
+} as ComponentMeta<typeof Alert>
 
-// export const Success = () => (
-//   <Container>
-//     <Alert
-//       type='success'
-//       alertDescription={
-//         text('Title', 'A simple success alert-check it out!')
-//       }
-//     />
-//   </Container>
-// )
+const Template: ComponentStory<typeof Alert> = (args) => (
+  <Container>
+    <Alert {...args} />
+  </Container>
+)
+export const Default = Template.bind({})
 
-// export const Warning = () => (
-//   <Container>
-//     <Alert
-//       type='warning'
-//       alertDescription={
-//         text('Title', 'A simple warning alert-check it out!')
-//       }
-//     />
-//   </Container>
-// )
-
-// storiesOf('Forms/Alert', module)
-//   .addDecorator(withKnobs)
-//   .add('Error', () => <Error />)
-//   .add('Success', () => <Success />)
-//   .add('Warning', () => <Warning />)
-
-export {}
+Default.args = {
+  type: 'error',
+  alertDescription: 'A simple danger alert-check it out!',
+}
