@@ -13,7 +13,9 @@ import {
 } from './'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -32,6 +34,7 @@ const ROUTES = [
 interface GetStaticData {
   navigateBasePath: string
   breadcrumbSshKey: CrumbProps[]
+  isProjectOwner: boolean
 }
 
 interface BreadcrumbList {
@@ -39,7 +42,8 @@ interface BreadcrumbList {
   data(
     sshKeyId: string | undefined,
     data: GetStaticData,
-    server: SdkModels.SshKey
+    server: SdkModels.SshKey,
+    userPermissions: string[] | undefined
   ): Route
 }
 
@@ -86,7 +90,7 @@ const getStaticData = (
     },
   ]
 
-  return { navigateBasePath, breadcrumbSshKey }
+  return { navigateBasePath, breadcrumbSshKey, isProjectOwner }
 }
 
 const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
@@ -173,7 +177,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
-      data: (sshKeyId, data, sshKey) => ({
+      data: (sshKeyId, data, sshKey, userPermissions) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -197,28 +201,36 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             : [],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              icon: 'edit',
-              label: 'EDIT',
               buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              disabled: !sshKeyId,
-              onClick: navigateTo(`${data.navigateBasePath}/${sshKeyId}/edit/`),
-            },
-            {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${sshKeyId}/remove/`
-              ),
+              label: iconLoader('more', 16),
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('ssh-key:update')
+                    ? navigateTo(`${data.navigateBasePath}/${sshKeyId}/edit/`)
+                    : undefined,
+                  tooltip: userPermissions?.includes('ssh-key:update')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('ssh-key:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions?.includes('ssh-key:delete')
+                    ? navigateTo(`${data.navigateBasePath}/${sshKeyId}/remove/`)
+                    : undefined,
+                  tooltip: userPermissions?.includes('ssh-key:delete')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('ssh-key:delete'),
+                  color: Colors.failed,
+                },
+              ],
             },
           ],
-          deleteDialog: {
-            module: 'sshkeys',
-          },
         },
       }),
     },
@@ -320,7 +332,12 @@ export const useSshKeysBreadcrumb = (
         profile?.id
       )
       setBreadcrumb({
-        ...currentOptions.data(sshKeyId, genericData, sshKey),
+        ...currentOptions.data(
+          sshKeyId,
+          genericData,
+          sshKey,
+          environmentData?.current_user_permissions
+        ),
         path: location.pathname,
       })
     }
