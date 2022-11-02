@@ -14,7 +14,9 @@ import {
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -73,7 +75,8 @@ interface BreadcrumbList {
     data: GetStaticData,
     application: SdkModels.Application,
     configFile: SdkModels.Variable,
-    setDeleteDialog: (open: boolean) => void
+    setDeleteDialog: (open: boolean) => void,
+    environment: SdkModels.Environment
   ): Route
 }
 
@@ -684,7 +687,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
-      data: (params, data, application, configFile, setDeleteDialog) => ({
+      data: (
+        params,
+        data,
+        application,
+        _configFiles,
+        _setDeleteDialog,
+        environment
+      ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
         meta: {
@@ -715,19 +725,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             : [],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'Remove',
-              disabled: application.ssl_certificates?.length === 0,
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
-              title:
-                application.ssl_certificates?.length === 0
-                  ? 'There’s  no SSL certificate to remove'
-                  : undefined,
-            },
-            {
               typeAction: SubMenuButtonType.Link,
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
@@ -737,10 +734,33 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 }/deploy/`
               ),
             },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              label: iconLoader('more', 16),
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Remove',
+                  disabled:
+                    !environment?.current_user_permissions?.includes(
+                      'application:delete'
+                    ),
+                  onClick:
+                    !application?.ssl_certificates[0]?.id &&
+                    environment?.current_user_permissions?.includes(
+                      'application:delete'
+                    )
+                      ? navigateTo(
+                          `${data.navigateBasePath}/${application?.id}/ssl/${application.ssl_certificates[0].id}/remove`
+                        )
+                      : undefined,
+                  color: Colors.failed,
+                },
+              ],
+            },
           ],
-          deleteDialog: {
-            module: 'ssl_certificates',
-          },
         },
       }),
     },
@@ -1077,7 +1097,8 @@ export const useApplicationBreadcrumb = (
           genericData,
           application,
           configFile,
-          setDeleteDialog
+          setDeleteDialog,
+          environmentData
         ),
         path: location.pathname,
       })
