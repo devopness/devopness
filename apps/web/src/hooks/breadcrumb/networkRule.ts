@@ -11,9 +11,9 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -41,7 +41,8 @@ interface BreadcrumbList {
   data(
     networkRuleId: string | undefined,
     data: GetStaticDataType,
-    networkRule: SdkModels.NetworkRule
+    networkRule: SdkModels.NetworkRule,
+    environmentData: SdkModels.Environment
   ): Route
 }
 
@@ -99,7 +100,12 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
-      data: (networkRuleId, data, networkRule) => ({
+      data: (
+        networkRuleId,
+        data,
+        networkRule,
+        { current_user_permissions }
+      ) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -123,25 +129,50 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             : [],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              icon: 'edit',
-              label: 'EDIT',
               buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              disabled: !networkRuleId,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${networkRuleId}/edit/`
-              ),
-            },
-            {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${networkRuleId}/remove/`
-              ),
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: current_user_permissions?.includes(
+                    'network-rule:update'
+                  )
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${networkRuleId}/edit/`
+                      )
+                    : undefined,
+                  tooltip: current_user_permissions?.includes(
+                    'network-rule:update'
+                  )
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !current_user_permissions?.includes(
+                    'network-rule:update'
+                  ),
+                },
+                {
+                  label: 'Remove',
+                  onClick: current_user_permissions?.includes(
+                    'network-rule:delete'
+                  )
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${networkRuleId}/remove`
+                      )
+                    : undefined,
+                  tooltip: current_user_permissions?.includes(
+                    'network-rule:delete'
+                  )
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !current_user_permissions?.includes(
+                    'network-rule:delete'
+                  ),
+                  color: Colors.failed,
+                },
+              ],
             },
           ],
         },
@@ -149,7 +180,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
-      data: (networkRuleId, data) => ({
+      data: (_networkRuleId, data) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -193,7 +224,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
-      data: (networkRuleId, data) => ({
+      data: (_networkRuleId, data) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
         meta: {
@@ -223,7 +254,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
-      data: (networkRuleId, data) => ({
+      data: (_networkRuleId, data) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -260,7 +291,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
-      data: (networkRuleId, data, networkRule) => ({
+      data: (_networkRuleId, data, networkRule) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
         meta: {
@@ -328,7 +359,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
-      data: (networkRule, data) => ({
+      data: (_networkRule, data) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -382,10 +413,16 @@ export const useNetworkRuleBreadcrumb = (
         profile?.id
       )
       setBreadcrumb({
-        ...currentOptions.data(networkRuleId, genericData, networkRule),
+        ...currentOptions.data(
+          networkRuleId,
+          genericData,
+          networkRule,
+          environmentData
+        ),
         path: location.pathname,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,
