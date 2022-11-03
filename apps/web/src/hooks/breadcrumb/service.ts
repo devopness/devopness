@@ -12,10 +12,11 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -44,6 +45,7 @@ interface GetStaticData {
     service: SdkModels.Service
   ) => OpenedServiceEnvironmentId
   breadcrumbsStyle: BreadcrumbsStyleType
+  isProjectOwner: boolean
 }
 
 interface BreadcrumbList {
@@ -52,7 +54,7 @@ interface BreadcrumbList {
     serviceId: string | undefined,
     data: GetStaticData,
     service: SdkModels.Service,
-    setDeleteDialog: (open: boolean) => void,
+    userPermissions: string[] | undefined,
     restartServiceById: (
       serviceId: number,
       serviceRestart: SdkModels.ServiceRestart
@@ -130,10 +132,26 @@ const getStaticData = (
     breadcrumbServices,
     breadcrumbsStyle,
     openedServiceEnvironmentId,
+    isProjectOwner,
   }
 }
 
 const getServersBreadcrumb = (): BreadcrumbList[] => {
+  const handleTooltipRemoveOption = (
+    service: SdkModels.Service,
+    userPermissions: string[] | undefined
+  ) => {
+    if (service?.auto_generated) {
+      return 'Auto-generated services cannot be removed.'
+    }
+
+    if (!userPermissions?.includes('service:delete')) {
+      return 'Only the owner of the project can manage'
+    }
+
+    return undefined
+  }
+
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
@@ -141,7 +159,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         serviceId,
         data,
         service,
-        setDeleteDialog,
+        userPermissions,
         restartServiceById,
         reloadServiceById,
         updateStatusServiceById
@@ -168,31 +186,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ]
             : [],
           submenuButtons: [
-            {
-              color: getColor('gray30'),
-              icon: 'edit',
-              label: 'EDIT',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              disabled: !serviceId,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${serviceId}/edit/`
-              ),
-            },
-            {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${serviceId}/remove/`
-              ),
-              disabled: service?.auto_generated,
-              title: service?.auto_generated
-                ? 'Auto-generated services cannot be removed.'
-                : undefined,
-            },
             {
               color: getColor('white'),
               label: 'ACTIONS',
@@ -240,10 +233,41 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
             },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('service:update')
+                    ? navigateTo(`${data.navigateBasePath}/${serviceId}/edit/`)
+                    : undefined,
+                  tooltip: userPermissions?.includes('service:update')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('service:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick:
+                    userPermissions?.includes('service:delete') &&
+                    !service?.auto_generated
+                      ? navigateTo(
+                          `${data.navigateBasePath}/${serviceId}/remove/`
+                        )
+                      : undefined,
+                  tooltip: handleTooltipRemoveOption(service, userPermissions),
+                  disabled:
+                    !userPermissions?.includes('service:delete') ||
+                    service?.auto_generated,
+                  color: Colors.failed,
+                },
+              ],
+            },
           ],
-          deleteDialog: {
-            module: 'services',
-          },
         },
       }),
     },
@@ -426,7 +450,6 @@ export const useServiceBreadcrumb = (
     environmentId,
     breadcrumbFetchOptions
   )
-  const { setDeleteDialog } = useUI()
 
   const { service } = useService(
     parseInt(serviceId || ''),
@@ -456,7 +479,7 @@ export const useServiceBreadcrumb = (
           serviceId,
           genericData,
           service,
-          setDeleteDialog,
+          environmentData.current_user_permissions,
           restartServiceById,
           reloadServiceById,
           updateStatusServiceById
