@@ -83,7 +83,6 @@
     "react-highlight": "^0.14.0",
     "react-hook-form": "^6.15.4",
     "react-lazylog": "^4.5.3",
-    "react-segment-analytics": "^2.0.0",
     "react-select": "^4.2.1",
     "react-table": "^7.8.0",
     "redux": "^4.0.4",

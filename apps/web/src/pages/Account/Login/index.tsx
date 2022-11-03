@@ -1,6 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useSegmentTrack } from 'react-segment-analytics'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { Grid } from '@material-ui/core'
@@ -25,6 +24,7 @@ import {
   Alert,
 } from 'src/components/Forms'
 import Link from 'src/components/Link'
+import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useAuth } from 'src/redux/auth'
 
@@ -64,10 +64,8 @@ const Login = () => {
   const { register, handleSubmit, errors } =
     useForm<SdkModels.LoginCredentials>()
 
-  const segmentTrack = useSegmentTrack()
-
   const onSubmit = (data: SdkModels.LoginCredentials) => {
-    segmentTrack('Sign In Form Submitted')
+    Analytics.trackActionEvent('Sign In Form Submitted')
     login(data)
   }
 

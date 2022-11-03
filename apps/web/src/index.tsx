@@ -14,8 +14,6 @@ import Router from './app/components/Router'
 import theme from './helpers/theme'
 import { generateStore } from './redux/store'
 
-import Segment from 'react-segment-analytics'
-
 const store = generateStore()
 
 const breakpoints = {
@@ -37,13 +35,4 @@ const App = () => {
   )
 }
 
-// Important: `ANALYTICS_SEGMENT_WRITE_KEY` should only be set in production
-// environment as we don't want to track dev/staging events. In the future
-// we might want to set up a separate writeKey for testing purposes
-const segmentWriteKey = process.env.ANALYTICS_SEGMENT_WRITE_KEY ?? ''
-ReactDOM.render(
-  <Segment writeKey={segmentWriteKey}>
-    <App />
-  </Segment>,
-  document.getElementById('root')
-)
+ReactDOM.render(<App />, document.getElementById('root'))

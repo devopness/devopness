@@ -1,14 +1,16 @@
 import { useSelector, useDispatch } from 'react-redux'
+
 import { SdkModels } from '@devopness/sdk-js'
 
+import { stopPolling } from '../../app/redux/actions/constants'
+import { useProfile } from '../../app/redux/profile'
+import { resetState } from '../constants'
+import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
 // Make easy to import all important ducks information
-import reducer, { initialState, InitialStateAuth } from './reducer'
 import epics, { LogoutHandlerProps } from './epics'
-
-import { InitialStateRoot } from '../type'
-import { resetState } from '../constants'
-import { stopPolling } from '../../app/redux/actions/constants'
+import reducer, { initialState, InitialStateAuth } from './reducer'
+import { Analytics } from 'src/helpers/Analytics'
 
 export { epics, reducer, initialState }
 
@@ -23,11 +25,12 @@ export const useAuth = () => {
   // set actions with dispatch
   const actions = {
     login: (data: SdkModels.LoginCredentials) => {
-      return dispatch(actionCreators.login(data))
+      dispatch(actionCreators.login(data))
     },
     logout: (data?: LogoutHandlerProps) => {
       dispatch(stopPolling())
       dispatch(actionCreators.logout(data))
+      Analytics.resetUserIdentity()
       // reset initial state
       dispatch(resetState())
     },

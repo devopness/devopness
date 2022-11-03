@@ -16258,11 +16258,6 @@ react-refresh@^0.9.0:
   resolved "https://registry.yarnpkg.com/react-refresh/-/react-refresh-0.9.0.tgz#71863337adc3e5c2f8a6bfddd12ae3bfe32aafbf"
   integrity sha512-Gvzk7OZpiqKSkxsQvO/mbTN1poglhmAV7gR/DdIrRrSMXraRQQlfikRJOr3Nb9GTMPC5kof948Zy6jJZIFtDvQ==
 
-react-segment-analytics@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/react-segment-analytics/-/react-segment-analytics-2.0.0.tgz#fa4d00be1108c82670e40194984f3aed36c81e0d"
-  integrity sha512-juc9wCU/TK4mNiAcuUq6YxeBUOZ8D18HdqJxtHAQzp4FiclMeejJV8CAUvdIhZnSqAOjROG8KN/zGhb2SoG2ew==
-
 react-select@^4.2.1:
   version "4.3.1"
   resolved "https://registry.yarnpkg.com/react-select/-/react-select-4.3.1.tgz#389fc07c9bc7cf7d3c377b7a05ea18cd7399cb81"

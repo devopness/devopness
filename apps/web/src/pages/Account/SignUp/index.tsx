@@ -1,6 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useSegmentTrack } from 'react-segment-analytics'
 
 import 'animate.css/animate.min.css'
 
@@ -25,6 +24,7 @@ import {
   Alert,
 } from 'src/components/Forms'
 import Link from 'src/components/Link'
+import { Analytics } from 'src/helpers/Analytics'
 import { getAssetURLFor } from 'src/helpers/assets'
 import useFormError from 'src/hooks/useFormError'
 import { useAuth } from 'src/redux/auth'
@@ -61,10 +61,8 @@ const SignUp = () => {
     resetErrors,
   } = useAuth()
 
-  const segmentTrack = useSegmentTrack()
-
   const onSubmit = (data: SdkModels.UserCreate) => {
-    segmentTrack('Sign Up Form Submitted')
+    Analytics.trackActionEvent('Sign Up Form Submitted')
     signUp(data)
     setRegisteredEmail(data.email)
   }
