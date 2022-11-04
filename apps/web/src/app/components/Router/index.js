@@ -352,15 +352,30 @@ const Router = () => {
                       }
                     />
 
-                    <RouteWrapper
-                      path="/:teamMemberId/remove"
-                      Component={Teams.MembersRemove}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
+                    <PrivateRouteWrapper
+                      as={ProjectsWrapper}
+                      path=":teamMemberId"
+                    >
+                      <RouteWrapper
+                        path="/"
+                        Component={Teams.MembersDetails}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+
+                      <RouteWrapper
+                        path="/remove"
+                        Component={Teams.MembersRemove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                    </PrivateRouteWrapper>
 
                     <RouteWrapper
                       path="/invitations/"

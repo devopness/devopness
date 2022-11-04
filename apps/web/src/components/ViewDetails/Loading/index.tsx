@@ -1,10 +1,10 @@
 import React from 'react'
-import Skeleton from 'src/components/Skeleton'
 
 import { Container, Section, Row } from './styled'
+import Skeleton from 'src/components/Skeleton'
 
 const Loading: React.FC = () => (
-  <Container>
+  <Container aria-label="loading">
     <Section>
       <Row>
         <Skeleton width={240} height={20} borderRadius={2} />

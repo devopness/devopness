@@ -93,17 +93,16 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
       Cell: (data) => (
         <ActionsContainer key={data.row.original.user.id}>
           <Button
-            icon="delete"
             type="button"
             typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
-            borderColor={getColor('gray30')}
-            color={getColor('gray30')}
+            borderColor={getColor('primary')}
+            color={getColor('primary')}
             onClick={navigateTo(
-              `/projects/${projectId}/teams/${teamId}/members/${data.row.original.user.id}/remove`
+              `/projects/${projectId}/teams/${teamId}/members/${data.row.original.user.id}/`
             )}
           >
-            REMOVE
+            Details
           </Button>
         </ActionsContainer>
       ),
