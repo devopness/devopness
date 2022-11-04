@@ -386,7 +386,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
-              label: 'more',
+              icon: 'more',
               hideDropdownIcon: true,
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,
@@ -669,7 +669,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               buttonType: ButtonType.OutlinedAuxiliary,
-              label: 'more',
+              icon: 'more',
               hideDropdownIcon: true,
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,
