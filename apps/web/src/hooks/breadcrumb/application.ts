@@ -66,6 +66,7 @@ interface GetStaticData {
   applicationActionOptions: any
   applicationSslState: string
   isSslInactiveOrInaccessible: boolean
+  isProjectOwner: boolean
 }
 
 interface BreadcrumbList {
@@ -76,7 +77,7 @@ interface BreadcrumbList {
     application: SdkModels.Application,
     configFile: SdkModels.Variable,
     setDeleteDialog: (open: boolean) => void,
-    environment: SdkModels.Environment
+    userPermissions: string[] | undefined
   ): Route
 }
 
@@ -191,6 +192,7 @@ const getStaticData = (
     applicationSslState,
     isSslInactiveOrInaccessible,
     applicationActionOptions,
+    isProjectOwner,
   }
 }
 
@@ -279,7 +281,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-      data: (params, data, application) => ({
+      data: (
+        params,
+        data,
+        application,
+        configFile,
+        deleteDialog,
+        userPermissions
+      ) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -307,18 +316,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               color: getColor('gray30'),
-              icon: 'edit',
-              label: 'EDIT',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
-                }/edit/`
-              ),
-            },
-            {
-              color: getColor('gray30'),
               label: 'SETTINGS',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
@@ -337,14 +334,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     `${data.navigateBasePath}/${
                       params.applicationId || params.resourceId
                     }/pipelines/`
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/remove/`
                   ),
                 },
               ],
@@ -390,10 +379,45 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 }/deploy/`
               ),
             },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              label: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('application:update')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${
+                          params.applicationId || params.resourceId
+                        }/edit/`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:update')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('application:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions?.includes('application:delete')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${
+                          params.applicationId || params.resourceId
+                        }/remove/`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:delete')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('application:delete'),
+                  color: Colors.failed,
+                },
+              ],
+            },
           ],
-          deleteDialog: {
-            module: 'applications',
-          },
         },
       }),
     },
@@ -693,7 +717,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
         application,
         _configFiles,
         _setDeleteDialog,
-        environment
+        userPermissions
       ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
@@ -743,15 +767,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Remove',
-                  disabled:
-                    !environment?.current_user_permissions?.includes(
-                      'application:delete'
-                    ),
+                  disabled: !userPermissions?.includes('application:delete'),
                   onClick:
                     !application?.ssl_certificates[0]?.id &&
-                    environment?.current_user_permissions?.includes(
-                      'application:delete'
-                    )
+                    userPermissions?.includes('application:delete')
                       ? navigateTo(
                           `${data.navigateBasePath}/${application?.id}/ssl/${application.ssl_certificates[0].id}/remove`
                         )
@@ -1098,7 +1117,7 @@ export const useApplicationBreadcrumb = (
           application,
           configFile,
           setDeleteDialog,
-          environmentData
+          environmentData?.current_user_permissions
         ),
         path: location.pathname,
       })
