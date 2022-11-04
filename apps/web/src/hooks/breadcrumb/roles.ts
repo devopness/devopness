@@ -10,11 +10,11 @@ import {
   Route,
 } from '.'
 import { HistoryLocationProps } from '../useLocation'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { DropdownOption } from 'src/components/Dropdown'
+import { Colors, DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -45,8 +45,7 @@ interface BreadcrumbList {
     data: GetStaticData,
     params: Params,
     projectId: string | undefined,
-    project: SdkModels.Project,
-    setDeleteDialog: (open: boolean) => void
+    project: SdkModels.Project
   ): Route
 }
 
@@ -195,29 +194,40 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              icon: 'edit',
-              label: 'EDIT',
               buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${params.roleId}/edit/`
-              ),
-            },
-            {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${params.roleId}/remove/`
-              ),
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: data.isProjectOwner
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${params.roleId}/edit/`
+                      )
+                    : undefined,
+                  tooltip: data.isProjectOwner
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !data.isProjectOwner,
+                },
+                {
+                  label: 'Remove',
+                  onClick: data.isProjectOwner
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${params.roleId}/remove/`
+                      )
+                    : undefined,
+                  tooltip: data.isProjectOwner
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !data.isProjectOwner,
+                  color: Colors.failed,
+                },
+              ],
             },
           ],
-          deleteDialog: {
-            module: 'roles',
-          },
         },
       }),
     },
@@ -298,7 +308,6 @@ export const useRoleBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(projectId, breadcrumbFetchOptions)
-  const { setDeleteDialog } = useUI()
   const { setBreadcrumb } = useBreadcrumb()
   const { role } = useRole(Number(roleId))
 
@@ -316,13 +325,7 @@ export const useRoleBreadcrumb = (
       const genericData = getStaticData(project.data, profile?.id, role?.data)
 
       setBreadcrumb({
-        ...currentOptions.data(
-          genericData,
-          { roleId },
-          projectId,
-          project,
-          setDeleteDialog
-        ),
+        ...currentOptions.data(genericData, { roleId }, projectId, project),
         path: location.pathname,
       })
     }
