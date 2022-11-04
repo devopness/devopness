@@ -1,0 +1,78 @@
+import React, { useEffect, useState } from 'react'
+
+import { SdkModels } from '@devopness/sdk-js'
+
+import ViewDetails, {
+  Details,
+  DetailsItemTypes,
+} from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
+import useConfigFile from 'src/services/hooks/configFile'
+
+interface ConfigurationFileDetailProps {
+  configFileId: string
+}
+
+const ConfigurationFileDetails = ({
+  configFileId,
+}: ConfigurationFileDetailProps) => {
+  const [ConfigurationFileDetails, setConfigurationFileDetails] = useState<
+    Details[]
+  >([])
+
+  const { data: configFile, isLoading } = useConfigFile(Number(configFileId))
+
+  const formatDetailsToComponent = (configFile: SdkModels.Variable) => {
+    const detailsToComponent: Details[] = [
+      {
+        category: 'Configuration File',
+        items: [
+          { label: 'Key', value: configFile.key, type: DetailsItemTypes.Text },
+          {
+            label: 'Value',
+            value: configFile.value,
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Type',
+            value: configFile.type,
+            type: DetailsItemTypes.Text,
+          },
+        ],
+      },
+      {
+        category: 'Details',
+        items: [
+          {
+            label: 'Last updated',
+            value: configFile.updated_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Created at',
+            value: configFile.created_at,
+            type: DetailsItemTypes.Date,
+          },
+        ],
+      },
+    ]
+
+    setConfigurationFileDetails(detailsToComponent)
+  }
+
+  useEffect(() => {
+    configFile?.data && formatDetailsToComponent(configFile.data)
+  }, [configFile?.data])
+
+  return (
+    <>
+      {isLoading ? (
+        <Loading />
+      ) : (
+        <ViewDetails data={ConfigurationFileDetails} />
+      )}
+    </>
+  )
+}
+
+export default ConfigurationFileDetails

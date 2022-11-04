@@ -108,12 +108,14 @@ const ConfigurationFiles = ({
 
   useEffect(() => {
     applicationConfigFiles && mountConfigFilesData(applicationConfigFiles?.data)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applicationConfigFiles?.data])
 
   useEffect(() => {
     if (applicationConfigFiles?.pageCount) {
       setPageCount(applicationConfigFiles?.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applicationConfigFiles?.pageCount])
 
   const columns = useMemo<Column<ConfigFilesData>[]>(
@@ -159,36 +161,21 @@ const ConfigurationFiles = ({
               <Button
                 type="button"
                 typeSize="medium"
-                color={getColor('gray50')}
-                icon="edit"
-                buttonType={ButtonType.OutlinedAuxiliary}
+                buttonType={ButtonType.OutlinedSecondary}
                 onClick={() => {
                   navigate(
-                    `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/files/${data.row.original.id}/edit/`
+                    `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/files/${data.row.original.id}/`
                   )
                 }}
-                title={titleEditButton}
-                disabled={data.row.original.hidden}
               >
-                EDIT
-              </Button>
-              <Button
-                type="button"
-                typeSize="medium"
-                color={getColor('gray50')}
-                icon="delete"
-                buttonType={ButtonType.OutlinedAuxiliary}
-                onClick={() => {
-                  handleDeleteDialog(data.row.original)
-                }}
-              >
-                REMOVE
+                DETAILS
               </Button>
             </ActionsContainer>
           )
         },
       },
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [applicationConfigFiles?.data]
   )
 

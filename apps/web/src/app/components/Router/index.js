@@ -852,8 +852,22 @@ const Router = () => {
                         />
                         <OpenedConfigFileWrapper path=":configFileId">
                           <RouteWrapper
+                            path="/"
+                            Component={ConfigurationFiles.Details}
+                            fallback={<ViewDetailsLoading />}
+                          />
+                          <RouteWrapper
                             path="edit"
                             Component={ConfigurationFiles.Edit}
+                            fallback={
+                              <Container>
+                                <LoadingForm />
+                              </Container>
+                            }
+                          />
+                          <RouteWrapper
+                            path="remove"
+                            Component={ConfigurationFiles.Remove}
                             fallback={
                               <Container>
                                 <LoadingForm />

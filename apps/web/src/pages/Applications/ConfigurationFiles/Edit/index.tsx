@@ -1,12 +1,9 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm } from 'react-hook-form'
 
-import { useConfigFiles } from 'src/redux/configuration-files'
+import { SdkModels } from '@devopness/sdk-js'
 
-import useFormError from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
-
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import {
   Container,
   Text,
@@ -15,8 +12,9 @@ import {
   TextArea,
   Button,
 } from 'src/components/Forms'
-
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 interface ConfigFileFormData {
   key: string
@@ -28,7 +26,7 @@ interface ConfigFileFormData {
 }
 
 const EditConfigFile = () => {
-  const { navigate, location } = useLocation()
+  const { navigate } = useLocation()
   const {
     openedConfigFile,
     resetConfigFileStateError,
@@ -54,14 +52,8 @@ const EditConfigFile = () => {
     }
   }
 
-  const backToConfigFiles = () => {
-    const { previous_search, previous_pathname } = location.state
-    if (previous_pathname) {
-      navigate(previous_pathname + previous_search)
-    } else {
-      const backConfigFilesList = '../../'
-      navigate(backConfigFilesList)
-    }
+  const backToConfigFileDetails = () => {
+    navigate(`../${openedConfigFile?.data?.id}`)
   }
 
   const onSubmit = (newData: ConfigFileFormData) => {
@@ -83,17 +75,19 @@ const EditConfigFile = () => {
   }
 
   const onCancel = (): void => {
-    backToConfigFiles()
+    backToConfigFileDetails()
   }
 
   useEffect(() => {
     if (openedConfigFile.success) {
-      backToConfigFiles()
+      backToConfigFileDetails()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedConfigFile.success])
 
   useEffect(() => {
     openedConfigFile.data && handleFormValues(openedConfigFile.data)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedConfigFile.data])
   return (
     <Container>

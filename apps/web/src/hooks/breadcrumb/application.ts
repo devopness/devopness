@@ -53,7 +53,9 @@ const ROUTES = [
 
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
   'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
 
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
 
@@ -618,8 +620,92 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
+      data: (
+        params,
+        data,
+        application,
+        configFile,
+        deleteDialog,
+        userPermissions
+      ) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs:
+            application && configFile
+              ? [
+                  {
+                    label: `${application.name}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/`
+                    ),
+                  },
+                  {
+                    label: configFile.key,
+                    list: data.applicationActionOptions,
+                  },
+                ]
+              : [],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              label: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('application:update')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${application?.id}/files/${configFile?.id}/edit`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:update')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('application:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions?.includes('application:delete')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${application?.id}/files/${configFile?.id}/remove`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:delete')
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !userPermissions?.includes('application:delete'),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
-      data: (params, data, application, configFile, setDeleteDialog) => ({
+      data: (params, data, application, configFile) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
         meta: {
@@ -651,24 +737,60 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   {
                     label: configFile.key,
                     list: data.applicationActionOptions,
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/files/${configFile.id}/`
+                    ),
                   },
                   { label: 'Edit', list: [] },
                 ]
               : [],
-          submenuButtons: [
-            {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
-            },
-          ],
-          deleteDialog: {
-            module: 'configuration-files',
-            label: 'You are about to delete this Configuration file',
-          },
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
+      data: (params, data, application, configFile) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs:
+            application && configFile
+              ? [
+                  {
+                    label: `${application.name}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/`
+                    ),
+                  },
+                  {
+                    label: configFile.key,
+                    list: data.applicationActionOptions,
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/files/${configFile.id}/`
+                    ),
+                  },
+                  { label: 'Remove', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
         },
       }),
     },
