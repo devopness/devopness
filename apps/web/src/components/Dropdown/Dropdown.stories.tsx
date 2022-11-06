@@ -43,7 +43,7 @@ const DEFAULT_ITEMS: DropdownOption[] = [
 ]
 
 export default {
-  title: 'Dropwdown',
+  title: 'Dropdown',
   component: Dropdown,
   argTypes: {
     hideDropdownIcon: { control: 'boolean' },
