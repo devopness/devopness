@@ -213,21 +213,32 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: project
             ? [
                 {
-                  color: getColor('gray30'),
-                  icon: 'edit',
-                  label: 'EDIT',
-                  buttonType: ButtonType.OutlinedAuxiliary,
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${project.id}/edit/`
-                  ),
-                },
-                {
                   label: 'Roles',
                   typeAction: SubMenuButtonType.Link,
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${project.id}/roles/`
                   ),
+                },
+                {
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  icon: 'more',
+                  hideDropdownIcon: true,
+                  tooltip: { value: 'More' },
+                  typeAction: SubMenuButtonType.Dropdown,
+                  list: [
+                    {
+                      label: 'Edit',
+                      onClick: data.isProjectOwner
+                        ? navigateTo(
+                            `${data.navigateBasePath}/${project.id}/edit/`
+                          )
+                        : undefined,
+                      tooltip: data.isProjectOwner
+                        ? undefined
+                        : 'Only the owner of the project can manage',
+                      disabled: !data.isProjectOwner,
+                    },
+                  ],
                 },
               ]
             : [],
