@@ -62,6 +62,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
 
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticData {
@@ -905,6 +906,51 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: 'SSL',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                { label: 'Remove', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
         },
       }),
     },

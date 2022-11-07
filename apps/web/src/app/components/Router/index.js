@@ -821,15 +821,29 @@ const Router = () => {
                           </Container>
                         }
                       />
-                      <RouteWrapper
-                        path="ssl"
-                        Component={SSL.New}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
+
+                      <OpenedApplicationWrapper path="ssl">
+                        <RouteWrapper
+                          path="/"
+                          Component={SSL.New}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+
+                        <RouteWrapper
+                          path=":sslCertificateId/remove"
+                          Component={SSL.Remove}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                      </OpenedApplicationWrapper>
+
                       <RouteWrapper
                         path="deploy"
                         Component={Deploy.New}
