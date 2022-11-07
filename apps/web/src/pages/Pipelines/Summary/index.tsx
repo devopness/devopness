@@ -4,11 +4,9 @@ import { Column } from 'react-table'
 import moment from 'moment'
 
 import { ActionsContainer } from './styled'
-import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
-import { Alert } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
 import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
@@ -21,7 +19,6 @@ import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
-const DELETE_CONFIG_FILE_SUCCESS = 'Pipeline removed.'
 
 interface PipelineData {
   actions?: any
@@ -39,36 +36,19 @@ interface PipelinesSummaryProps {
   resource: keyof PipelineResourceTypes
 }
 
-interface DeletePipeline {
-  id: number
-  name: string
-  created_at: string
-  updated_at: string
-}
-
 const PipelinesSummary = ({
   projectId,
   environmentId,
   resourceId,
   resource,
 }: PipelinesSummaryProps) => {
-  const [deleteItemData, setDeleteItemData] = useState<DeletePipeline | null>(
-    null
-  )
-  const [apiError, setApiError] = useState<null | { apiMessage: string }>(null)
   const [tableData, setTableData] = useState<PipelineData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
 
-  const {
-    data: pipelines,
-    isLoading,
-    mutate,
-    remove,
-  } = useBreadcrumbState(
+  const { data: pipelines, isLoading } = useBreadcrumbState(
     usePipelinesByResource(resource, parseInt(resourceId), currentPage)
   )
-
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
@@ -119,9 +99,11 @@ const PipelinesSummary = ({
               color={getColor('gray50')}
               icon="delete"
               buttonType={ButtonType.OutlinedAuxiliary}
-              onClick={() => {
-                handleDeleteDialog(data.row.original)
-              }}
+              onClick={() =>
+                navigate(
+                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/remove/`
+                )
+              }
             >
               REMOVE
             </Button>
@@ -134,31 +116,6 @@ const PipelinesSummary = ({
   useEffect(() => {
     setPageCount(pipelines?.pageCount)
   }, [pipelines?.pageCount, setPageCount])
-
-  const handleDeleteDialog = (pipelineData: Record<string, any>): void => {
-    const deleteItem = {
-      id: pipelineData.id,
-      name: pipelineData.name,
-      created_at: pipelineData.created_at,
-      updated_at: pipelineData.updated_at,
-    }
-
-    setDeleteItemData(deleteItem)
-  }
-
-  const handleDeletePipeline = async (): Promise<void> => {
-    if (deleteItemData) {
-      setDeleteItemData(null)
-      await remove(
-        deleteItemData.id,
-        () => {
-          mutate()
-          setNotification(DELETE_CONFIG_FILE_SUCCESS)
-        },
-        (error: any) => setApiError({ apiMessage: error.message })
-      )
-    }
-  }
 
   const handleTableData = (pipelines: PipelineData[]) => {
     const handleFormatData = (date: string) =>
@@ -195,17 +152,6 @@ const PipelinesSummary = ({
 
   return (
     <Fragment>
-      {apiError && (
-        <Alert type="error" alertDescription={apiError.apiMessage} />
-      )}
-
-      <DeleteDialog
-        label="You are about to delete this pipeline"
-        handleClose={() => setDeleteItemData(null)}
-        isOpen={!!deleteItemData}
-        onDelete={handleDeletePipeline}
-        item={deleteItemData}
-      />
       <TableWrapper
         isLoading={isLoading}
         loadingTableCells={loadingTableCells.pipelines}

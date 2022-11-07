@@ -22,6 +22,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
+import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
 import useProject from 'src/services/hooks/project'
 import useVariable from 'src/services/hooks/variable'
 
@@ -48,6 +49,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
 
@@ -79,7 +81,8 @@ interface BreadcrumbList {
     application: SdkModels.Application,
     configFile: SdkModels.Variable,
     setDeleteDialog: (open: boolean) => void,
-    userPermissions: string[] | undefined
+    userPermissions: string[] | undefined,
+    pipeline: SdkModels.Pipeline | undefined
   ): Route
 }
 
@@ -1020,9 +1023,121 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-      data: (params, data, application) => ({
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _setDeleteDialog,
+        _userPermissions,
+        pipeline
+      ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: pipeline?.name || 'Pipelines',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/pipelines/`
+                  ),
+                },
+                {
+                  label: 'Edit',
+                  list: [],
+                },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _setDeleteDialog,
+        _environmentData,
+        pipeline
+      ) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: pipeline?.name || 'Pipelines',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/pipelines/`
+                  ),
+                },
+                {
+                  label: 'Remove',
+                  list: [],
+                },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
@@ -1056,7 +1171,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
                 {
-                  label: 'Edit',
+                  label: 'Remove',
                   list: [],
                 },
               ]
@@ -1212,6 +1327,10 @@ export const useApplicationBreadcrumb = (
     parseInt(applicationId || resourceId || ''),
     breadcrumbFetchOptions
   )
+  const { pipeline } = usePipeline(
+    parseInt(pipelineId!),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
@@ -1239,7 +1358,8 @@ export const useApplicationBreadcrumb = (
           application,
           configFile,
           setDeleteDialog,
-          environmentData?.current_user_permissions
+          environmentData?.current_user_permissions,
+          pipeline!
         ),
         path: location.pathname,
       })
@@ -1255,6 +1375,7 @@ export const useApplicationBreadcrumb = (
     resourceId,
     application,
     configFile?.key,
+    pipeline,
   ])
   return {}
 }
