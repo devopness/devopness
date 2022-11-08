@@ -1,0 +1,74 @@
+import React, { useEffect, useMemo, useState } from 'react'
+
+import moment from 'moment'
+
+import ViewDetails, {
+  Details,
+  DetailsItemTypes,
+} from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
+import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
+
+interface PipelineDetailsProps {
+  pipelineId: string
+}
+
+const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
+  const { pipeline, isLoading } = usePipeline(parseInt(pipelineId))
+  const [pipelineDetails, setPipelineDetails] = useState<Details[]>([])
+
+  const formattedDetailsToComponent = useMemo(
+    () => [
+      {
+        category: 'Pipeline',
+        items: [
+          {
+            label: 'Name',
+            value: pipeline?.name,
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Resource',
+            value: pipeline?.resource_type,
+            type: DetailsItemTypes.Text,
+          },
+        ],
+      },
+      {
+        category: 'Details',
+        items: [
+          {
+            label: 'Last updated',
+            value: moment(pipeline?.updated_at).format(
+              'MMMM DD, YYYY, HH:mm:ss'
+            ),
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Created at',
+            value: moment(pipeline?.created_at).format(
+              'MMMM DD, YYYY, HH:mm:ss'
+            ),
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: 'Created by',
+            value: pipeline?.created_by_user.name,
+            type: DetailsItemTypes.Text,
+          },
+        ],
+      },
+    ],
+    [pipeline]
+  )
+
+  useEffect(() => {
+    setPipelineDetails(formattedDetailsToComponent)
+  }, [formattedDetailsToComponent, pipeline])
+
+  if (isLoading) return <Loading />
+
+  return <ViewDetails data={pipelineDetails} />
+}
+
+export default PipelineDetails

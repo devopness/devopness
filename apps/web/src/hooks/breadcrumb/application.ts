@@ -39,30 +39,27 @@ const getApplicationSslState = (application: SdkModels.Application): string => {
 }
 
 const ROUTES = [
-  '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
-
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
-
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
-
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
 ]
 
 interface GetStaticData {
@@ -1068,6 +1065,124 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+[/]?$',
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _setDeleteDialog,
+        userPermissions,
+        pipeline
+      ) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: pipeline?.name || 'Pipeline',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/pipelines/`
+                  ),
+                },
+              ]
+            : [],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              borderColor: getColor('primary'),
+              label: 'DEPLOY',
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/deploy/`
+              ),
+            },
+            {
+              disabled: !userPermissions?.includes(
+                'application:change-pipeline-step-user'
+              ),
+              typeAction: SubMenuButtonType.Link,
+              label: 'STEPS',
+              onClick: userPermissions?.includes(
+                'application:change-pipeline-step-user'
+              )
+                ? navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/pipelines/${pipeline?.id}/steps/`
+                  )
+                : undefined,
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              tooltip: { value: 'More' },
+              hideDropdownIcon: true,
+              icon: 'more',
+              list: [
+                {
+                  disabled: !userPermissions?.includes('application:update'),
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('application:update')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${
+                          params.applicationId || params.resourceId
+                        }/pipelines/${pipeline?.id}/edit/`
+                      )
+                    : undefined,
+                  tooltip: !userPermissions?.includes('application:update')
+                    ? 'Only the owner of the project can manage'
+                    : undefined,
+                },
+                {
+                  disabled: !userPermissions?.includes('application:delete'),
+                  label: 'Remove',
+                  color: Colors.failed,
+                  onClick: userPermissions?.includes('application:delete')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${
+                          params.applicationId || params.resourceId
+                        }/pipelines/${pipeline?.id}/remove/`
+                      )
+                    : undefined,
+                  tooltip: !userPermissions?.includes('application:delete')
+                    ? 'Only the owner of the project can manage'
+                    : undefined,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
       data: (
         params,
@@ -1405,7 +1520,7 @@ export const useApplicationBreadcrumb = (
           configFile,
           setDeleteDialog,
           environmentData?.current_user_permissions,
-          pipeline!
+          pipeline
         ),
         path: location.pathname,
       })

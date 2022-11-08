@@ -69,43 +69,15 @@ const PipelinesSummary = ({
             <Button
               type="button"
               typeSize="medium"
-              color={getColor('gray50')}
-              buttonType={ButtonType.OutlinedAuxiliary}
+              color={getColor('primary')}
+              buttonType={ButtonType.OutlinedSecondary}
               onClick={() => {
                 navigate(
-                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/steps/`
+                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/`
                 )
               }}
             >
-              STEPS
-            </Button>
-            <Button
-              type="button"
-              typeSize="medium"
-              color={getColor('gray50')}
-              icon="edit"
-              buttonType={ButtonType.OutlinedAuxiliary}
-              onClick={() => {
-                navigate(
-                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/edit/`
-                )
-              }}
-            >
-              EDIT
-            </Button>
-            <Button
-              type="button"
-              typeSize="medium"
-              color={getColor('gray50')}
-              icon="delete"
-              buttonType={ButtonType.OutlinedAuxiliary}
-              onClick={() =>
-                navigate(
-                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/remove/`
-                )
-              }
-            >
-              REMOVE
+              Details
             </Button>
           </ActionsContainer>
         )
@@ -135,7 +107,7 @@ const PipelinesSummary = ({
       const newData = {
         ...data,
         updated_at: getUpdateDate(),
-        name: data.name || `${data.name} removed`,
+        name: data.name,
       }
 
       return newData

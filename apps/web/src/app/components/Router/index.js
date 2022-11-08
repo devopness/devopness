@@ -440,6 +440,11 @@ const Router = () => {
                     fallback={<LoadingForm />}
                   />
                   <RouteWrapper
+                    path=":resource/:resourceId/pipelines/:pipelineId"
+                    Component={Pipelines.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId/steps"
                     Component={PipelineSteps.Summary}
                     fallback={<ViewDetailsLoading />}
