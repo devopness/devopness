@@ -1,9 +1,7 @@
-import styled from 'styled-components'
 import CoreButton from 'app/components/core/Button'
-import {
-  Input,
-  Label,
-} from '../../../../components/Forms'
+import styled from 'styled-components'
+
+import { Input, Label } from '../../../../components/Forms'
 import { getFont, getColor } from 'src/helpers/theme'
 
 export const FormBody = styled.div`

@@ -1,11 +1,11 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import moment from 'moment'
 
 import Dialog from 'app/components/core/Dialogs/BaseDialog'
 import Table, { Column } from 'app/components/core/Table'
-import Form from './Form'
+import moment from 'moment'
+import PropTypes from 'prop-types'
 
+import Form from './Form'
 import { Container, TableContainer, Header, SubText } from './styled'
 
 const DeleteDialog = ({
