@@ -1,30 +1,31 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { Container, OptionProps } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-
-import { useServers } from 'src/redux/servers'
-import { useEnvironments } from 'src/redux/environments'
-import { useCloudProviders } from 'src/redux/cloud-providers'
-
-import useFormError from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
-
+import {
+  awsStepDetails,
+  digitalOceanStepDetails,
+  gcpStepDetails,
+} from './Forms/ProviderForm'
+import { selfHostedStepDetails } from './Forms/SelfHostedForm'
+import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
 import OriginStep from './OriginStep'
+import ReviewStep from './ReviewStep'
 import SpecificationsStep2 from './SpecificationsStep2'
 import SpecificationsStep3 from './SpecificationsStep3'
-import ReviewStep from './ReviewStep'
-import { awsStepDetails, digitalOceanStepDetails, gcpStepDetails } from './Forms/ProviderForm'
-import { selfHostedStepDetails } from './Forms/SelfHostedForm'
-
-import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
 import { useStaticData } from 'src/app/redux/static-data'
+import { Container, OptionProps } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import { useCloudProviders } from 'src/redux/cloud-providers'
+import { useEnvironments } from 'src/redux/environments'
+import { useServers } from 'src/redux/servers'
 
 const makeServerCreateDataForSelfHosted = (
   formData: CreateServerProps,
-  environmentId: number,
+  environmentId: number
 ): SdkModels.ServerCreate => ({
   hostname: formData.hostname,
   ip_address: formData.ip_address,
@@ -134,7 +135,7 @@ const AddServer = () => {
       const serverCreateData = makeServerCreateData(formData, environmentId)
 
       if (serverCreateData) {
-        addServerToProject(serverCreateData)
+        addServerToProject(environmentId, serverCreateData)
       }
     }
   }
@@ -196,7 +197,12 @@ const AddServer = () => {
     {
       label: 'Origin',
       component: (
-        <OriginStep key="origin_step" onChangeProvider={handleChangeProvider} cloudProviderOptions={cloudProvidersOptions} loadingProviders={loadingProviders} />
+        <OriginStep
+          key="origin_step"
+          onChangeProvider={handleChangeProvider}
+          cloudProviderOptions={cloudProvidersOptions}
+          loadingProviders={loadingProviders}
+        />
       ),
       validateFields: ['provision_settings', 'credential_id'],
     },

@@ -1,10 +1,11 @@
 import { useSelector, useDispatch } from 'react-redux'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-import reducer, { initialState, InitialStateServers } from './reducer'
 import epics from './epics'
+import reducer, { initialState, InitialStateServers } from './reducer'
 
 export { epics, reducer, initialState }
 
@@ -54,11 +55,14 @@ export const useServers = () => {
         )
       }
     },
-    addServerToProject: (createServerData: SdkModels.ServerCreate) => {
-      if (createServerData && projectId) {
+    addServerToProject: (
+      environmentId: number,
+      createServerData: SdkModels.ServerCreate
+    ) => {
+      if (createServerData) {
         return dispatch(
           actionCreators.addServerToProject({
-            params: { createServerData, projectId },
+            params: { createServerData, environmentId },
           })
         )
       }

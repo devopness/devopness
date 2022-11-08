@@ -3,15 +3,18 @@ import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  addServerToProject: (
-    projectId: number,
+  addServerToEnvironment: (
+    environmentId: number,
     serverCreate: SdkModels.ServerCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.servers.addProjectServer(projectId, serverCreate),
+        devopnessApi.environments.servers.addEnvironmentServer(
+          environmentId,
+          serverCreate
+        ),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
@@ -62,5 +65,6 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  convertToHostname: devopnessApi?.servers?.convertToHostname,
+  convertToHostname: (serverName: string) =>
+    devopnessApi.servers.convertToHostname(serverName),
 }

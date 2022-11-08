@@ -9,7 +9,6 @@ import { debounceTime, mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
 import { servers } from '../../services/devopness'
-
 import {
   fetchServerByIdDone,
   fetchServerByIdError,
@@ -78,8 +77,8 @@ export const addServerToProject = (
   action$.pipe(
     ofType(ADD_SERVER),
     mergeMap((action) =>
-      servers.addServerToProject(
-        action.payload.params.projectId,
+      servers.addServerToEnvironment(
+        action.payload.params.environmentId,
         action.payload.params.createServerData,
         addServerToProjectDone,
         addServerToProjectError
