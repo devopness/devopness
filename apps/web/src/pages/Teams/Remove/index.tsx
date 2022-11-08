@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
+
 import RemoveStep from './RemoveStep'
 import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
@@ -10,7 +12,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team/team'
 
 interface RemoveTeamFormProps {
   projectId: string
@@ -25,6 +27,7 @@ interface TeamsProps {
 const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
   const {
     isLoading: isLoadingTeam,
     team,
@@ -56,8 +59,8 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
         notifySuccess(`${name} removed`)
         backToTeamList()
       },
-      () => {
-        backToTeamMembersList()
+      (err: ErrorResponseData) => {
+        setErrors(err)
       }
     )
   }
@@ -76,8 +79,8 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   ]
 
   useEffect(() => {
-    if (team?.data?.name) {
-      useFormMethods.setValue('name', team.data.name)
+    if (team?.name) {
+      useFormMethods.setValue('name', team.name)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [team])
@@ -111,6 +114,7 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
               submitting={isRemoving}
               onCancel={backToTeamMembersList}
               disabledNext={!allowNext}
+              error={errors}
             />
           </FormProvider>
         </Container>
