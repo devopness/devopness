@@ -111,6 +111,7 @@
     "@storybook/react": "^6.0.26",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "12.1.5",
+    "@testing-library/react-hooks": "^8.0.1",
     "@testing-library/user-event": "^14.2.0",
     "@types/jest": "^26.0.6",
     "@types/lodash": "^4.14.160",

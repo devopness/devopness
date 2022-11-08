@@ -13,7 +13,7 @@ import {
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { DropdownOption } from 'src/components/Dropdown'
+import { Colors, DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -26,6 +26,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
 ]
@@ -194,9 +195,6 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Dropdown,
               hideDropdownIcon: true,
               tooltip: { value: 'More' },
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${environmentId}/team-memberships/`
-              ),
               list: [
                 {
                   disabled: !data.isProjectOwner,
@@ -209,6 +207,19 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                   tooltip: data.isProjectOwner
                     ? undefined
                     : 'Only the owner of the project can manage',
+                },
+                {
+                  label: 'Remove',
+                  onClick: data.isProjectOwner
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${environmentId}/remove`
+                      )
+                    : undefined,
+                  tooltip: data.isProjectOwner
+                    ? undefined
+                    : 'Only the owner of the project can manage',
+                  disabled: !data.isProjectOwner,
+                  color: Colors.failed,
                 },
               ],
             },
@@ -242,6 +253,38 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
                 { label: 'Edit', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
+      data: (data, environmentId, _projectId, _project, environment) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbEnvironments,
+          subcrumbs: environment
+            ? [
+                {
+                  label: environment.name,
+                  list: [
+                    {
+                      label: 'All environments',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add environment',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${environmentId}/`
+                  ),
+                },
+                { label: 'Remove', list: [] },
               ]
             : [],
           submenuButtons: [],

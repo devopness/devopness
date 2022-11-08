@@ -468,6 +468,15 @@ const Router = () => {
                       </Container>
                     }
                   />
+                  <RouteWrapper
+                    path="remove"
+                    Component={Environments.Remove}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
 
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}

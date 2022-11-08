@@ -1,6 +1,9 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { useState } from 'react'
+
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (environmentId: number) =>
@@ -10,7 +13,8 @@ export const useEnvironment = (
   environmentId: number,
   options: SWRConfiguration = {}
 ) => {
-  const { data, error } = useSWR<ApiResponse<SdkModels.Environment>>(
+  const [isRemoving, setIsRemoving] = useState<boolean>(false)
+  const { data, error, mutate } = useSWR<ApiResponse<SdkModels.Environment>>(
     environmentId
       ? [environmentId, `environments/${environmentId}`]
       : undefined,
@@ -18,10 +22,35 @@ export const useEnvironment = (
     options
   )
 
+  const remove = async (
+    environmentId: number,
+    callback: (response: ApiResponse<void>) => void,
+    errorCallback?: (
+      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
+    ) => void
+  ) => {
+    try {
+      setIsRemoving(true)
+      const response = await devopnessApi.environments.deleteEnvironment(
+        environmentId
+      )
+      setIsRemoving(false)
+      mutate()
+      return callback(response)
+    } catch (err: any) {
+      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+      setIsRemoving(false)
+      errorCallback && errorCallback(error)
+    }
+  }
+
   return {
     error: error,
     isError: !!error,
     isLoading: !error && !data,
     environment: data?.data,
+    mutate,
+    remove,
+    isRemoving,
   }
 }

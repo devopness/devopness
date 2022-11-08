@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom'
-
+import { renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
 
 import { useEnvironment } from './environment'
@@ -22,13 +22,13 @@ describe('Environment', () => {
       },
     })
 
-    const environment = useEnvironment(1)
+    const { result: environment } = renderHook(() => useEnvironment(1))
 
-    expect(environment.error).toBeUndefined()
-    expect(environment.isError).toBeFalsy()
-    expect(environment.isLoading).toBeFalsy()
-    expect(environment.environment?.id).toBe(1)
-    expect(environment.environment?.name).toBe('Environment name')
+    expect(environment.current.error).toBeUndefined()
+    expect(environment.current.isError).toBeFalsy()
+    expect(environment.current.isLoading).toBeFalsy()
+    expect(environment.current.environment?.id).toBe(1)
+    expect(environment.current.environment?.name).toBe('Environment name')
   })
 
   it('should be able to return a error', () => {
@@ -42,13 +42,15 @@ describe('Environment', () => {
       data: undefined,
     })
 
-    const environment = useEnvironment(1)
+    const { result: environment } = renderHook(() => useEnvironment(1))
 
-    expect(environment.error.message).toBe('Environment member not found')
-    expect(environment.error.status).toBe(404)
-    expect(environment.isError).toBeTruthy()
-    expect(environment.isLoading).toBeFalsy()
-    expect(environment.environment).toBeUndefined()
+    expect(environment.current.error.message).toBe(
+      'Environment member not found'
+    )
+    expect(environment.current.error.status).toBe(404)
+    expect(environment.current.isError).toBeTruthy()
+    expect(environment.current.isLoading).toBeFalsy()
+    expect(environment.current.environment).toBeUndefined()
   })
 
   it('should be able to return is loading true', () => {
@@ -59,11 +61,11 @@ describe('Environment', () => {
       data: undefined,
     })
 
-    const environment = useEnvironment(1)
+    const { result: environment } = renderHook(() => useEnvironment(1))
 
-    expect(environment.error).toBeUndefined()
-    expect(environment.isError).toBeFalsy()
-    expect(environment.isLoading).toBeTruthy()
-    expect(environment.environment).toBeUndefined()
+    expect(environment.current.error).toBeUndefined()
+    expect(environment.current.isError).toBeFalsy()
+    expect(environment.current.isLoading).toBeTruthy()
+    expect(environment.current.environment).toBeUndefined()
   })
 })
