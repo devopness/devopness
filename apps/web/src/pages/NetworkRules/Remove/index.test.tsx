@@ -175,7 +175,7 @@ describe('Network Rule remove', () => {
 
     await waitFor(() => {
       const confirmButton = screen.getByRole('button', {
-        name: /confirm/i,
+        name: /remove/i,
       })
 
       expect(confirmButton).toBeInTheDocument()

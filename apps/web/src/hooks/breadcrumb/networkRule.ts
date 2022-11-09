@@ -148,7 +148,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                     'network-rule:update'
                   )
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !current_user_permissions?.includes(
                     'network-rule:update'
                   ),
@@ -166,7 +166,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                     'network-rule:delete'
                   )
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !current_user_permissions?.includes(
                     'network-rule:delete'
                   ),

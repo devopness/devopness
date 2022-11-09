@@ -9,6 +9,7 @@ import {
   Steppers,
 } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
@@ -25,12 +26,19 @@ interface NetworkRuleProps {
   networkRuleConfirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const NetworkRuleRemove = ({
   networkRuleId,
   environmentId,
   projectId,
 }: NetworkRuleRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingNetworkRule,
     networkRule,
@@ -52,6 +60,11 @@ const NetworkRuleRemove = ({
   const watchNetworkRuleConfirmName = useFormMethods.watch(
     'networkRuleConfirmName'
   )
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
+
   const steppers: StepperDataProps<NetworkRuleProps>[] = [
     {
       label: 'Remove',
@@ -64,6 +77,9 @@ const NetworkRuleRemove = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
+
   const backToNetworkRulesList = navigateTo(
     `/projects/${projectId}/environments/${environmentId}/network-rules/`
   )
@@ -74,7 +90,7 @@ const NetworkRuleRemove = ({
     await remove(
       Number(networkRuleId),
       () => {
-        notifySuccess(`${networkRule?.name} removed`)
+        notifySuccess(`${networkRule?.name} removed.`)
         backToNetworkRulesList()
       },
       () => true
@@ -120,6 +136,8 @@ const NetworkRuleRemove = ({
           submitting={isRemoving}
           onCancel={backToNetworkRulesList}
           disabledNext={!allowNext}
+          updateCurrentStep={updateStep}
+          forwardButton={isLastStep ? forwardButton : undefined}
         />
       </FormProvider>
     </Container>
