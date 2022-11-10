@@ -185,7 +185,7 @@ const getTeamMemberBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: data.isProjectOwner
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !data.isProjectOwner,
                   color: Colors.failed,
                 },

@@ -9,6 +9,7 @@ import {
   Steppers,
 } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
@@ -24,12 +25,19 @@ interface TeamMemberProps {
   teamMemberConfirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const TeamMemberRemove = ({
   teamId,
   teamMemberId,
   projectId,
 }: TeamMemberRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingTeamMember,
     teamMember,
@@ -48,6 +56,11 @@ const TeamMemberRemove = ({
   const watchTeamMemberConfirmName = useFormMethods.watch(
     'teamMemberConfirmName'
   )
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
+
   const steppers: StepperDataProps<TeamMemberProps>[] = [
     {
       label: 'Remove',
@@ -60,15 +73,19 @@ const TeamMemberRemove = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
+
   const backToTeamMembersList = navigateTo(
     `/projects/${projectId}/teams/${teamId}/members`
   )
+
   const handleSubmit = async () => {
     await remove(
       Number(teamId),
       Number(teamMemberId),
       () => {
-        notifySuccess(`${teamMember?.user.name} removed`)
+        notifySuccess(`${teamMember?.user.name} removed.`)
         backToTeamMembersList()
       },
       () => true
@@ -104,6 +121,8 @@ const TeamMemberRemove = ({
           submitting={isRemoving}
           onCancel={backToTeamMembersList}
           disabledNext={!allowNext}
+          updateCurrentStep={updateStep}
+          forwardButton={isLastStep ? forwardButton : undefined}
         />
       </FormProvider>
     </Container>
