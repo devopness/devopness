@@ -142,7 +142,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                         : undefined,
                       tooltip: userPermissions?.includes('daemon:update')
                         ? undefined
-                        : 'Only the owner of the project can manage',
+                        : 'Only users with required permissions can manage.',
                       disabled: !userPermissions?.includes('daemon:update'),
                     },
                     {
@@ -154,7 +154,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                         : undefined,
                       tooltip: userPermissions?.includes('daemon:delete')
                         ? undefined
-                        : 'Only the owner of the project can manage',
+                        : 'Only users with required permissions can manage.',
                       disabled: !userPermissions?.includes('daemon:delete'),
                       color: Colors.failed,
                     },
