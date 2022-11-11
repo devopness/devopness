@@ -8,6 +8,7 @@ import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
@@ -24,6 +25,12 @@ interface TeamsProps {
   confirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
@@ -37,6 +44,7 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   const { notifySuccess } = useNotifications()
   const { project, loading: isLoadingProject } = useProject(projectId)
   const { profile, isLoading: isLoadingProfile } = useProfile()
+  const [currentStep, setCurrentStep] = useState<number>(0)
 
   const useFormMethods = useForm<TeamsProps>({
     defaultValues: {
@@ -52,11 +60,15 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   const backToTeamList = () => navigate(`../`)
   const backToTeamMembersList = () => navigate(`../${teamId}/members`)
 
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
+
   const submitForm = async ({ name }: Record<string, any>) => {
     await remove(
       Number(teamId),
       () => {
-        notifySuccess(`${name} removed`)
+        notifySuccess(`${name} removed.`)
         backToTeamList()
       },
       (err: ErrorResponseData) => {
@@ -77,6 +89,8 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
 
   useEffect(() => {
     if (team?.name) {
@@ -115,6 +129,8 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
               onCancel={backToTeamMembersList}
               disabledNext={!allowNext}
               error={errors}
+              updateCurrentStep={updateStep}
+              forwardButton={isLastStep ? forwardButton : undefined}
             />
           </FormProvider>
         </Container>

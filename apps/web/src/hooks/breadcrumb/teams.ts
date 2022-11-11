@@ -10,12 +10,10 @@ import {
   Route,
 } from '.'
 import { HistoryLocationProps } from '../useLocation'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { DropdownOption } from 'src/components/Dropdown'
+import { Colors, DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -43,11 +41,7 @@ interface GetStaticData {
 
 interface BreadcrumbList {
   regex: string
-  data(
-    data: GetStaticData,
-    team: SdkModels.Team,
-    setDeleteDialog: (open: boolean) => void
-  ): Route
+  data(data: GetStaticData, team: SdkModels.Team): Route
 }
 
 const getStaticData = (
@@ -353,7 +347,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: data.isProjectOwner
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !data.isProjectOwner,
                 },
                 {
@@ -363,15 +357,13 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: data.isProjectOwner
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !data.isProjectOwner,
+                  color: Colors.failed,
                 },
               ],
             },
           ],
-          deleteDialog: {
-            module: 'teams',
-          },
         },
       }),
     },
@@ -407,9 +399,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [],
-          deleteDialog: {
-            module: 'teams',
-          },
         },
       }),
     },
@@ -457,9 +446,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
           ],
-          deleteDialog: {
-            module: 'teams',
-          },
         },
       }),
     },
@@ -476,7 +462,6 @@ export const useTeamBreadcrumb = (
     teamId ? Number(teamId) : undefined,
     breadcrumbFetchOptions
   )
-  const { setDeleteDialog } = useUI()
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
@@ -493,7 +478,7 @@ export const useTeamBreadcrumb = (
       const genericData = getStaticData(project.data, profile?.id)
 
       setBreadcrumb({
-        ...currentOptions.data(genericData, team?.data, setDeleteDialog),
+        ...currentOptions.data(genericData, team?.data),
         path: location.pathname,
       })
     }
