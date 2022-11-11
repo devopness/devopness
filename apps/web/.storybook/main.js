@@ -1,12 +1,16 @@
 const path = require('path')
 
 module.exports = {
-  core: {
-    builder: 'webpack5',
-  },
+  // Warning: when built with webpack5 Storybook web UI is pretty slow when
+  // loading, test carefully before enable webpack5
+  // core: {
+  //   builder: 'webpack5',
+  // },
   webpackFinal: async (config) => {
-    config.experiments.futureDefaults = false
-    config.output.hashFunction = 'xxhash64'
+    // Warning: when built with webpack5 Storybook web UI is pretty slow when
+    // loading, test carefully before enable webpack5
+    // config.experiments.futureDefaults = false
+    // config.output.hashFunction = 'xxhash64'
 
     config.resolve.alias = {
       src: path.resolve(__dirname, '../src/'),
