@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from '../../services/devopness/api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from '../../services/devopness/api'
 
 export default {
   fetchNetworRulesByProjectId: (
@@ -33,7 +34,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.networkRules.addNetworkRuleToProject(
+        devopnessApi.projects.networkRules.addProjectNetworkRule(
           projectId,
           networkRuleCreate
         ),

@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   listApplicationVariables: (
@@ -38,7 +39,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.applications.addVariableToApplication(
+        devopnessApi.applications.addApplicationVariable(
           applicationId,
           applicationVariableCreate
         ),

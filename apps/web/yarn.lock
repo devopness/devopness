@@ -1325,19 +1325,14 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
-"@devopness/sdk-js@^2.18.0":
-  version "2.18.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.18.0.tgz#645776eb4869baa71a932dfbe24d2cb1ffb2fab6"
-  integrity sha512-xztLxf2IE2rgpx/fs0m95SPtP+/2XXh1eZ2eZnXcWV4xearQGr1rAWQW/W+ZWY4EfWlJ6P1YYsT6Y0xpz1c1ag==
+"@devopness/sdk-js@^2.21.0":
+  version "2.21.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.21.0.tgz#410a94226561044355abd225f3f0a2b2abe501fd"
+  integrity sha512-MTbKc5WB3OepA52P5PEhNPFN7p0mD1Ux8E/nd03I7cx8MWpzHbDSnFbxu90fJ/cVhjZvU0OiESZnXJaAyzjoHA==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.27.2"
     parse-link-header "^2.0.0"
-
-"@devopness/ui-components@^0.1.4":
-  version "0.1.4"
-  resolved "https://registry.yarnpkg.com/@devopness/ui-components/-/ui-components-0.1.4.tgz#41492f5c96d504d7c7d1d12d639edefd4df75c26"
-  integrity sha512-xN65MD4hZKHVr4H8PUJYSfy3B2tKvR5cswilJtp2tqInZhDGrduNZrguR8AJRDpz1xumIj4X0fmNiWNWe2D5tw==
 
 "@discoveryjs/json-ext@^0.5.3":
   version "0.5.7"

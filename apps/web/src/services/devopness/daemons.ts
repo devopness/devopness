@@ -1,5 +1,6 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   fetchDaemonsByProjectId: (
@@ -26,15 +27,15 @@ export default {
     ),
   addDaemons: (
     projectId: number,
-    daemonsCreate: SdkModels.DaemonCreate,
+    daemonProjectCreate: SdkModels.DaemonProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.daemons.addDaemonToProject(
+        devopnessApi.projects.daemons.addProjectDaemon(
           projectId,
-          daemonsCreate
+          daemonProjectCreate
         ),
       callbackSuccess,
       callbackError,

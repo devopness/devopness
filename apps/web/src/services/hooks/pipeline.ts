@@ -45,7 +45,7 @@ const usePipeline = (
     ) => {
       handleApiMutate(
         () =>
-          devopnessApi.pipelines.steps.updatePipelineStep(
+          devopnessApi.pipelines.steps.updatePipelinePipelineStep(
             pipelineId,
             data.id,
             data
@@ -65,7 +65,7 @@ const usePipeline = (
     ) => {
       handleApiMutate(
         () =>
-          devopnessApi.pipelines.steps.unlinkStepFromPipeline(
+          devopnessApi.pipelines.steps.unlinkPipelineStepFromPipeline(
             pipelineId,
             stepId
           ),
@@ -94,10 +94,11 @@ const usePipeline = (
     addStep: async (pipelineId, pipelineStep, callback) => {
       try {
         setIsUpdating(true)
-        const response = await devopnessApi.pipelines.steps.createPipelineStep(
-          pipelineId,
-          pipelineStep
-        )
+        const response =
+          await devopnessApi.pipelines.steps.addPipelinePipelineStep(
+            pipelineId,
+            pipelineStep
+          )
         setIsUpdating(false)
         return callback(response)
       } catch (error) {

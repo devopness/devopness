@@ -48,8 +48,7 @@
   },
   "dependencies": {
     "@babel/register": "^7.18.9",
-    "@devopness/sdk-js": "^2.18.0",
-    "@devopness/ui-components": "^0.1.4",
+    "@devopness/sdk-js": "^2.21.0",
     "@fortawesome/fontawesome-svg-core": "^6.1.2",
     "@fortawesome/free-brands-svg-icons": "^6.1.2",
     "@fortawesome/free-solid-svg-icons": "^6.1.1",

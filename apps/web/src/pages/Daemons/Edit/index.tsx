@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useEnvironments } from 'src/redux/environments'
+import BuildingStep, { SelectOption } from './BuildingStep'
 import { useDaemons } from 'src/app/redux/daemons'
-
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
-
-import BuildingStep, { SelectOption } from './BuildingStep'
 import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditDaemonFormProps {
   name: string
@@ -58,13 +57,7 @@ const EditDaemon = ({
       working_directory: daemon.working_directory,
       process_count: daemon.process_count,
       run_as_user: daemon.run_as_user.value,
-      environments: [
-        {
-          id: daemon.environment.value,
-          name: daemon.environment.label,
-          servers: daemon.environment.servers,
-        },
-      ],
+      servers: daemon.environment.servers,
     }
 
     updateDaemon(updateDaemonData)

@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
-
 import { useForm } from 'react-hook-form'
 
-import { useConfigFiles } from 'src/redux/configuration-files'
+import { SdkModels } from '@devopness/sdk-js'
 
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import {
   Container,
   Text,
@@ -13,10 +12,9 @@ import {
   Input,
   Button,
 } from 'src/components/Forms'
-
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import { useConfigFiles } from 'src/redux/configuration-files'
 
 interface ConfigFileFormProps {
   projectId: string
@@ -51,6 +49,8 @@ const ConfigFileForm = ({
       key: newData.key,
       value: newData.value,
       hidden: false,
+      resource_id: Number(applicationId),
+      resource_type: 'application',
     })
   }
 

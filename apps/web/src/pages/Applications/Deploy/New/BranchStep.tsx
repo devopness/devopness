@@ -154,10 +154,12 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
       id,
       name,
       created_at: '',
-      created_by: 0,
+      created_by_user: { id: 0, name: '', email: '' },
+      environment_id: 0,
       project_id: 0,
       resource_id: 0,
       resource_type: '',
+      steps: [],
       updated_at: '',
     }
 

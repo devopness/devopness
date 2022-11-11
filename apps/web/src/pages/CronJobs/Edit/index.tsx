@@ -1,15 +1,16 @@
-import BuildingStep, { SelectOption } from './BuildingStep'
-import { Container, Steppers } from 'src/components/Forms'
-import { FormProvider, useForm } from 'react-hook-form'
 import React, { useEffect, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 import { SdkModels } from '@devopness/sdk-js'
+
+import BuildingStep, { SelectOption } from './BuildingStep'
+import { useProjects } from 'src/app/redux/projects'
+import { Container, Steppers } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import useLocation from 'src/hooks/useLocation'
 import { useCronJobs } from 'src/redux/cron-jobs'
 import { useEnvironments } from 'src/redux/environments'
-import { useProjects } from 'src/app/redux/projects'
-import useLocation from 'src/hooks/useLocation'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditCronJobFormProps {
   name: string
@@ -52,12 +53,7 @@ const EditCronJob = ({
       command: cronJob.command,
       pattern: cronJob.pattern.value,
       run_as_user: cronJob.run_as_user.value,
-      environments: [
-        {
-          id: cronJob.environment.value,
-          servers: cronJob.environment.servers,
-        },
-      ],
+      servers: cronJob.environment.servers,
     }
 
     updateCronJob(updateCronJobData)
