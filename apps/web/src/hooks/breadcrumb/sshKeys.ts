@@ -214,7 +214,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('ssh-key:update')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('ssh-key:update'),
                 },
                 {
@@ -224,7 +224,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('ssh-key:delete')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('ssh-key:delete'),
                   color: Colors.failed,
                 },
