@@ -11,7 +11,6 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
@@ -78,7 +77,6 @@ interface BreadcrumbList {
     data: GetStaticData,
     application: SdkModels.Application,
     configFile: SdkModels.Variable,
-    setDeleteDialog: (open: boolean) => void,
     userPermissions: string[] | undefined,
     pipeline: SdkModels.Pipeline | undefined
   ): Route
@@ -284,14 +282,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-      data: (
-        params,
-        data,
-        application,
-        configFile,
-        deleteDialog,
-        userPermissions
-      ) => ({
+      data: (params, data, application, configFile, userPermissions) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -400,7 +391,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('application:update'),
                 },
                 {
@@ -414,7 +405,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('application:delete'),
                   color: Colors.failed,
                 },
@@ -622,14 +613,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
-      data: (
-        params,
-        data,
-        application,
-        configFile,
-        deleteDialog,
-        userPermissions
-      ) => ({
+      data: (params, data, application, configFile, userPermissions) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
         meta: {
@@ -834,14 +818,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
-      data: (
-        params,
-        data,
-        application,
-        _configFiles,
-        _setDeleteDialog,
-        userPermissions
-      ) => ({
+      data: (params, data, application, _configFiles, userPermissions) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
         meta: {
@@ -1071,7 +1048,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
         data,
         application,
         _configFile,
-        _setDeleteDialog,
         userPermissions,
         pipeline
       ) => ({
@@ -1189,7 +1165,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
         data,
         application,
         _configFile,
-        _setDeleteDialog,
         _userPermissions,
         pipeline
       ) => ({
@@ -1245,7 +1220,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
         data,
         application,
         _configFile,
-        _setDeleteDialog,
         _environmentData,
         pipeline
       ) => ({
@@ -1477,7 +1451,6 @@ export const useApplicationBreadcrumb = (
   profile: SdkModels.Application,
   location: HistoryLocationProps
 ) => {
-  const { setDeleteDialog } = useUI()
   const { variable: configFile } = useVariable(parseInt(configFileId || ''))
   const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
@@ -1518,7 +1491,6 @@ export const useApplicationBreadcrumb = (
           genericData,
           application,
           configFile,
-          setDeleteDialog,
           environmentData?.current_user_permissions,
           pipeline
         ),

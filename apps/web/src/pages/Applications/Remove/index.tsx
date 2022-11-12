@@ -6,6 +6,7 @@ import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useApplication from 'src/services/hooks/application'
@@ -22,12 +23,19 @@ interface ApplicationProps {
   confirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const RemoveApplicationsForm = ({
   projectId,
   applicationId,
 }: RemoveApplicationFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingApplications,
     application,
@@ -45,6 +53,10 @@ const RemoveApplicationsForm = ({
     },
     mode: 'onBlur',
   })
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
 
   const watchName = useFormMethods.watch('name')
   const watchConfirmName = useFormMethods.watch('confirmName')
@@ -78,6 +90,8 @@ const RemoveApplicationsForm = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
 
   useEffect(() => {
     if (application?.name) {
@@ -115,6 +129,8 @@ const RemoveApplicationsForm = ({
               submitting={isRemoving}
               onCancel={backToApplicationDetail}
               disabledNext={!allowNext}
+              updateCurrentStep={updateStep}
+              forwardButton={isLastStep ? forwardButton : undefined}
             />
           </FormProvider>
         </Container>
