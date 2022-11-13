@@ -146,7 +146,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     }
 
     if (!userPermissions?.includes('service:delete')) {
-      return 'Only the owner of the project can manage'
+      return 'Only users with required permissions can manage.'
     }
 
     return undefined
@@ -247,7 +247,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('service:update')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('service:update'),
                 },
                 {
@@ -300,9 +300,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ]
             : [],
           submenuButtons: [],
-          deleteDialog: {
-            module: 'services',
-          },
         },
       }),
     },
@@ -336,9 +333,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ]
             : [],
           submenuButtons: [],
-          deleteDialog: {
-            module: 'services',
-          },
         },
       }),
     },

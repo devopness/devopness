@@ -6,6 +6,7 @@ import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
@@ -22,12 +23,19 @@ interface ServiceProps {
   confirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const RemoveServiceForm = ({
   projectId,
   serviceId,
 }: RemoveServicesFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingService,
     service,
@@ -45,6 +53,10 @@ const RemoveServiceForm = ({
     },
     mode: 'onBlur',
   })
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
 
   const watchName = useFormMethods.watch('name')
   const watchConfirmName = useFormMethods.watch('confirmName')
@@ -78,6 +90,8 @@ const RemoveServiceForm = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
 
   useEffect(() => {
     if (service?.name) {
@@ -115,6 +129,8 @@ const RemoveServiceForm = ({
               submitting={isRemoving}
               onCancel={backToServiceDetails}
               disabledNext={!allowNext}
+              updateCurrentStep={updateStep}
+              forwardButton={isLastStep ? forwardButton : undefined}
             />
           </FormProvider>
         </Container>
