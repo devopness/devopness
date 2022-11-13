@@ -6,6 +6,7 @@ import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useCronJob from 'src/services/hooks/cronJob'
@@ -22,12 +23,19 @@ interface CronJobProps {
   confirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const RemoveCronJobForm = ({
   projectId,
   cronjobId,
 }: RemoveCronJobFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingCronJob,
     cronJob,
@@ -45,6 +53,10 @@ const RemoveCronJobForm = ({
     },
     mode: 'onBlur',
   })
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
 
   const watchName = useFormMethods.watch('name')
   const watchConfirmName = useFormMethods.watch('confirmName')
@@ -78,6 +90,8 @@ const RemoveCronJobForm = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
 
   useEffect(() => {
     if (cronJob?.name) {
@@ -115,6 +129,8 @@ const RemoveCronJobForm = ({
               submitting={isRemoving}
               onCancel={backToCronJobDetail}
               disabledNext={!allowNext}
+              updateCurrentStep={updateStep}
+              forwardButton={isLastStep ? forwardButton : undefined}
             />
           </FormProvider>
         </Container>

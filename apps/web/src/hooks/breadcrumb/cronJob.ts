@@ -109,7 +109,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     }
 
     if (!userPermissions?.includes('cronjob:delete')) {
-      return 'Only the owner of the project can manage'
+      return 'Only users with required permissions can manage.'
     }
 
     return undefined
@@ -124,7 +124,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     }
 
     if (!userPermissions?.includes('cronjob:update')) {
-      return 'Only the owner of the project can manage'
+      return 'Only users with required permissions can manage.'
     }
 
     return undefined
@@ -158,7 +158,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               buttonType: ButtonType.OutlinedAuxiliary,
-              label: iconLoader('more', 16),
+              icon: 'more',
               hideDropdownIcon: true,
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,
