@@ -14,7 +14,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors, DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -209,7 +208,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: data.isProjectOwner
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only the owner of the project can manage.',
                   disabled: !data.isProjectOwner,
                 },
                 {
@@ -221,7 +220,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: data.isProjectOwner
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only the owner of the project can manage.',
                   disabled: !data.isProjectOwner,
                   color: Colors.failed,
                 },

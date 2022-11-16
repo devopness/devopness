@@ -22,6 +22,13 @@ export const parseApiError: ParseApiError = (error) => {
     const parsedError: SdkExceptions.ErrorResponseData = JSON.parse(
       JSON.stringify(error)
     ).errors
+
+    if (!parsedError)
+      return {
+        formError: { field: '', apiMessage: error.message },
+        fieldError: [error.message, { type: 'api', message: error.message }],
+      }
+
     const apiMessage = error.message
     const firstError = Object.entries(parsedError)[0]
     const [name, message] = firstError
