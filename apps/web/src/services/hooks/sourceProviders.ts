@@ -1,4 +1,5 @@
 import useSWR, { SWRConfiguration } from 'swr'
+
 import devopnessApi from '../devopness/api'
 
 const fetcher = async (page: number) =>

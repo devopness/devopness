@@ -53,7 +53,7 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const backToTeamsList = () => navigate(`../`)
 
   const onSubmit = async ({ name }: Record<string, any>) => {
-    const newTeam: SdkModels.TeamCreate = {
+    const newTeam: SdkModels.TeamProjectCreate = {
       name,
     }
 

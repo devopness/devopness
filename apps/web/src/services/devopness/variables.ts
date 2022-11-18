@@ -33,7 +33,7 @@ export default {
     ),
   addVariableToApplication: (
     applicationId: number,
-    applicationVariableCreate: SdkModels.VariableCreate,
+    applicationVariableCreate: SdkModels.VariableApplicationCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

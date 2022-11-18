@@ -75,7 +75,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
       .flat()
       .filter((permission) => !!permission)
 
-    const newRole: SdkModels.RoleCreate = {
+    const newRole: SdkModels.RoleProjectCreate = {
       name,
       permissions,
     }

@@ -47,7 +47,7 @@ const useTeam = (
 
   const create = async (
     projectId: number,
-    team: SdkModels.TeamCreate,
+    team: SdkModels.TeamProjectCreate,
     callbackSuccess?: (response: ApiResponse<SdkModels.Team>) => void,
     callbackError?: (error: Error) => void
   ) => {
@@ -55,7 +55,7 @@ const useTeam = (
 
     handleApiMutate(
       async () => {
-        await devopnessApi.projects.teams.addTeam(projectId, team)
+        await devopnessApi.projects.teams.addProjectTeam(projectId, team)
       },
       callbackSuccess!,
       callbackError!
@@ -76,7 +76,6 @@ const useTeam = (
       async () => {
         await devopnessApi.teams.updateTeam(teamId, {
           name,
-          id: teamId,
         })
       },
       callbackSuccess!,
@@ -138,7 +137,7 @@ const useTeam = (
 
   const invitation = async (
     teamId: number,
-    invitation: SdkModels.InvitationCreate,
+    invitation: SdkModels.InvitationTeamCreate,
     callback: (response: ApiResponse<SdkModels.Invitation>) => void
   ) => {
     try {

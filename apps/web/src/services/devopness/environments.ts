@@ -1,17 +1,18 @@
-import devopnessApi, { handleApiResponse } from './api'
 import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
 
 export default {
   fetchEnvironmentsByProjectId: (projectId: any) =>
     devopnessApi.projects.environments.listProjectEnvironments(projectId),
   addEnvironment: (
     projectId: number,
-    environmentCreate: SdkModels.EnvironmentCreate,
+    environmentCreate: SdkModels.EnvironmentProjectCreate,
     ...others: Function[]
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.environments.addEnvironmentToProject(
+        devopnessApi.projects.environments.addProjectEnvironment(
           projectId,
           environmentCreate
         ),

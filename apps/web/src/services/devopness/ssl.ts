@@ -5,7 +5,7 @@ import devopnessApi, { handleApiResponse } from './api'
 export default {
   addSSL: (
     applicationId: number,
-    sslCertificateCreate: SdkModels.SslCertificateCreate,
+    sslCertificateCreate: SdkModels.SslCertificateApplicationCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

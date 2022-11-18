@@ -1,16 +1,15 @@
 import React, { useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNetwork } from 'src/redux/network'
-import { useEnvironments } from 'src/redux/environments'
-
+import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
-import BuildingStep from './BuildingStep'
 import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import { useNetwork } from 'src/redux/network'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 export interface NetworkRulesProps {
   name: string
@@ -56,7 +55,7 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
   })
 
   const onSubmit = (data: NetworkRulesProps) => {
-    const networkModelData: SdkModels.NetworkRuleCreate = {
+    const networkModelData: SdkModels.NetworkRuleProjectCreate = {
       name: data.name,
       type: SdkModels.NetworkRuleType.Inbound,
       protocol: data.protocol.value,

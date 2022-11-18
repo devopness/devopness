@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (environmentId: number) =>

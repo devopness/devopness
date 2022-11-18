@@ -1,13 +1,12 @@
 import { useSelector, useDispatch } from 'react-redux'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useNotificationWithEffect } from '../../hooks/notification'
-
-import * as actionCreators from './constants'
-
-import reducer, { initialState, InitialStateNetwork } from './reducer'
-import epics from './epics'
 import { InitialStateRoot } from '../type'
+import * as actionCreators from './constants'
+import epics from './epics'
+import reducer, { initialState, InitialStateNetwork } from './reducer'
 
 export { epics, reducer, initialState }
 
@@ -19,7 +18,10 @@ export const useNetwork = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    addNetworkRule: (projectId: number, data: SdkModels.NetworkRuleCreate) => {
+    addNetworkRule: (
+      projectId: number,
+      data: SdkModels.NetworkRuleProjectCreate
+    ) => {
       return dispatch(
         actionCreators.addNetworkRule({ params: { data, projectId } })
       )

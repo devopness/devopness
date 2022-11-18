@@ -1,9 +1,9 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import { useState } from 'react'
+
 import { ApiResponse } from '@devopness/sdk-js'
+import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
-
-import { useState } from 'react'
 
 const fetcher = async (projectId: number) => {
   return devopnessApi.projects.getProject(projectId)

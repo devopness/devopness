@@ -1,17 +1,15 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useServices } from 'src/redux/services'
-import { useEnvironments } from 'src/redux/environments'
-
-import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
-
-import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { SdkModels } from '@devopness/sdk-js'
 
 import BuildingStep from './BuildingStep'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import { useServices } from 'src/redux/services'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface ServiceFormProps {
@@ -66,7 +64,7 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
   }
 
   const onSubmit = (formData: ServiceFormProps): void => {
-    const serviceCreate: SdkModels.ServiceCreate = {
+    const serviceCreate: SdkModels.ServiceProjectCreate = {
       type: formData.type.value,
       auto_start: true,
       initial_state: SdkModels.ServiceInitialState.Started,

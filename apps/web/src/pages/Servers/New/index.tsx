@@ -24,9 +24,8 @@ import { useEnvironments } from 'src/redux/environments'
 import { useServers } from 'src/redux/servers'
 
 const makeServerCreateDataForSelfHosted = (
-  formData: CreateServerProps,
-  environmentId: number
-): SdkModels.ServerCreate => ({
+  formData: CreateServerProps
+): SdkModels.ServerProjectCreate => ({
   hostname: formData.hostname,
   ip_address: formData.ip_address,
   ssh_port: formData.ssh_port,
@@ -34,21 +33,18 @@ const makeServerCreateDataForSelfHosted = (
     services: [{ name: SdkModels.ServiceName.Supervisor }],
     validate_web_public_access: false,
   },
-  environments: [{ id: environmentId }],
   provision_settings: {
     self_hosted: true,
   },
 })
 
 const makeServerCreateDataForCSP = (
-  formData: CreateServerProps,
-  environmentId: number
-): SdkModels.ServerCreate => ({
+  formData: CreateServerProps
+): SdkModels.ServerEnvironmentCreate => ({
   hostname: formData.hostname,
   blueprint: {
     validate_web_public_access: false,
   },
-  environments: [{ id: environmentId }],
   provision_settings: {
     self_hosted: false,
     credential_id: formData.credential_id.value as number,
@@ -112,11 +108,10 @@ const AddServer = () => {
   }
 
   const makeServerCreateData = (
-    formData: CreateServerProps,
-    environmentId: number
-  ): SdkModels.ServerCreate | undefined => {
+    formData: CreateServerProps
+  ): SdkModels.ServerEnvironmentCreate | undefined => {
     if (provider === ProvidersAcronym.SELF_HOSTED) {
-      return makeServerCreateDataForSelfHosted(formData, environmentId)
+      return makeServerCreateDataForSelfHosted(formData)
     }
 
     const selectedProvider = getSelectedProviderAcronym(
@@ -124,7 +119,7 @@ const AddServer = () => {
     )?.toString()
 
     if (selectedProvider) {
-      return makeServerCreateDataForCSP(formData, environmentId)
+      return makeServerCreateDataForCSP(formData)
     }
   }
 
@@ -132,7 +127,7 @@ const AddServer = () => {
     if (openedEnvironment.data !== null) {
       const environmentId = openedEnvironment.data.id
 
-      const serverCreateData = makeServerCreateData(formData, environmentId)
+      const serverCreateData = makeServerCreateData(formData)
 
       if (serverCreateData) {
         addServerToProject(environmentId, serverCreateData)

@@ -90,7 +90,7 @@ const AccessCredentials = () => {
   const onSubmit = (formData: FormProps) => {
     const { email, token } = searchParams
 
-    const userAccountActivate: SdkModels.UserAccountActivate = {
+    const userVerify: SdkModels.UserVerify = {
       name: formData.name,
       password: formData.password,
       email: email as string,
@@ -98,13 +98,13 @@ const AccessCredentials = () => {
     }
 
     activateUserAccount({
-      userAccountActivate,
+      userVerify,
       isLogged,
       callbackSuccess: () => isLogged && logout({ redirect: false }),
     })
     setCredentialsLogin({
-      email: userAccountActivate.email,
-      password: userAccountActivate.password,
+      email: userVerify.email,
+      password: userVerify.password,
     })
     handleDisableForm(true)
   }

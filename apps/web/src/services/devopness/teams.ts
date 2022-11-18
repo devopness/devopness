@@ -5,35 +5,35 @@ import devopnessApi, { handleApiResponse } from './api'
 export default {
   addTeamProject: (
     projectId: number,
-    teamCreate: SdkModels.TeamCreate,
+    teamCreate: SdkModels.TeamProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) => {
     return handleApiResponse(
       () => {
-        return devopnessApi.projects.teams.addTeam(projectId, teamCreate)
+        return devopnessApi.projects.teams.addProjectTeam(projectId, teamCreate)
       },
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
     )
   },
-  listEnvironmentTeams: (
-    environmentId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.environments.teams.listEnvironmentTeams(
-          environmentId
-        )
-      },
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    )
-  },
+  // listEnvironmentTeams: (
+  //   environmentId: number,
+  //   callbackSuccess: Function,
+  //   callbackError: Function
+  // ) => {
+  //   return handleApiResponse(
+  //     () => {
+  //       return devopnessApi.environments.teams.listEnvironmentTeams(
+  //         environmentId
+  //       )
+  //     },
+  //     callbackSuccess,
+  //     callbackError,
+  //     { handleResponse: (response) => response }
+  //   )
+  // },
   listTeamInvitations: (
     teamId: number,
     callbackSuccess: Function,

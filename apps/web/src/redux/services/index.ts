@@ -42,7 +42,7 @@ export const useServices = () => {
         })
       )
     },
-    addServiceToProject: (serviceCreate: SdkModels.ServiceCreate) => {
+    addServiceToProject: (serviceCreate: SdkModels.ServiceProjectCreate) => {
       return dispatch(
         actionCreators.addServiceToProject({
           params: { projectId, serviceCreate },

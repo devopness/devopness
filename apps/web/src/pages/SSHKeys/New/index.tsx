@@ -39,7 +39,7 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
   const { openedEnvironment } = useEnvironments()
 
   const onSubmit = (data: SSHKeyFormProps) => {
-    const sshkeyData: SdkModels.SshKeyCreate = {
+    const sshkeyData: SdkModels.SshKeyEnvironmentCreate = {
       name: data.name,
       public_key: data.public_key,
       servers: data.environment.servers,

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import { Action } from '@devopness/sdk-js/dist/api/generated/models'
 
 import {
   breadcrumbFetchOptions,
@@ -42,7 +41,7 @@ const handleGetActionLabel = (action: SdkModels.Action) => {
   return 'Undefined'
 }
 export const getActionBreadcrumb = (
-  openedAction: Action,
+  openedAction: SdkModels.Action,
   profileId: number | undefined,
   project: ApiResponse<SdkModels.Project>
 ): Route[] => {
@@ -100,7 +99,7 @@ export const getActionBreadcrumb = (
               SdkModels.ResourceType.SslCertificate,
             ].includes(openedAction.resource.type)
             const resource = openedAction.resource
-              .data as unknown as SdkModels.CronJobCreate
+              .data as unknown as SdkModels.CronJobEnvironmentCreate
             const applicationId = resourceTypesApplication
               ? resource.application_id
               : null

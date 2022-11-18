@@ -1,4 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
+
 import { Paginator } from '../types'
 import devopnessApi, { handleApiResponse } from './api'
 
@@ -27,7 +28,8 @@ export default {
 
   deleteCredentialById: (credentialId: number, ...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.cloudProviderCredentials.deleteCredential(credentialId),
+      () =>
+        devopnessApi.cloudProviderCredentials.deleteCredential(credentialId),
       ...others
     ),
 }

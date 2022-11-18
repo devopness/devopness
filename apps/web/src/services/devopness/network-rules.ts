@@ -28,7 +28,7 @@ export default {
     ),
   addNetworkRule: (
     projectId: number,
-    networkRuleCreate: SdkModels.NetworkRuleCreate,
+    networkRuleCreate: SdkModels.NetworkRuleProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

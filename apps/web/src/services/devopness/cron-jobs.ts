@@ -26,15 +26,15 @@ export default {
       { handleResponse: (response) => response }
     ),
   addCronJobs: (
-    projectId: number,
-    cronJobCreate: SdkModels.CronJobCreate,
+    environmentId: number,
+    cronJobCreate: SdkModels.CronJobEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.cronjobs.addProjectCronJob(
-          projectId,
+        devopnessApi.environments.cronjobs.addEnvironmentCronJob(
+          environmentId,
           cronJobCreate
         ),
       callbackSuccess,

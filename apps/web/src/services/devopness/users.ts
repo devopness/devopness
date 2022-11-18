@@ -31,7 +31,7 @@ export default {
             }
           )
         }
-        return devopnessApi.users.login({
+        return devopnessApi.users.loginUser({
           email: body.email,
           password: body.password,
         })
@@ -41,7 +41,7 @@ export default {
           setApiAccessToken(response.access_token)
         }
         // TODO: get currentUser without an extra/dedicated API call just for that
-        devopnessApi.users.getCurrentUser().then((user) => {
+        devopnessApi.users.getUserCurrent().then((user) => {
           const currentUser: SdkModels.User = user.data
           Analytics.trackUserIdentity(
             currentUser.id,
@@ -56,43 +56,42 @@ export default {
   logout: (...others: Function[]) =>
     handleApiResponse(() => devopnessApi.users.logout(), ...others),
   getMyProfile: (...others: Function[]) =>
-    handleApiResponse(() => devopnessApi.users.getCurrentUser(), ...others),
-  refreshToken: (
-    options: SdkModels.UserRefreshTokenCreate,
-    ...others: Function[]
-  ) =>
+    handleApiResponse(() => devopnessApi.users.getUserCurrent(), ...others),
+  refreshToken: (options: SdkModels.UserRefreshToken, ...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.users.refreshToken(options),
+      () => devopnessApi.users.refreshTokenUser(options),
       ...others
     ),
   newRefreshToken: (
-    options: SdkModels.UserRefreshTokenCreate,
+    options: SdkModels.UserRefreshToken,
     ...others: Function[]
-  ) => devopnessApi.users.refreshToken(options),
+  ) => devopnessApi.users.refreshTokenUser(options),
   sendPasswordResetLink: (
-    userPasswordSendResetLink: SdkModels.UserPasswordSendResetLink,
+    userPasswordSendResetLink: SdkModels.PasswordUserSendResetLink,
     ...others: Function[]
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.users.sendUserPasswordResetLink(userPasswordSendResetLink),
+        devopnessApi.users.passwords.sendResetLinkUserPassword(
+          userPasswordSendResetLink
+        ),
       ...others
     ),
   resetUserPassword: (
-    userPasswordReset: SdkModels.UserPasswordReset,
+    userPasswordReset: SdkModels.PasswordUserReset,
     ...others: Function[]
   ) =>
     handleApiResponse(
-      () => devopnessApi.users.resetUserPassword(userPasswordReset),
+      () => devopnessApi.users.passwords.resetUserPassword(userPasswordReset),
       ...others
     ),
   activeUserAccount: (
-    userAccountActivate: SdkModels.UserAccountActivate,
+    UserVerify: SdkModels.UserVerify,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
-      () => devopnessApi.users.activateUser(userAccountActivate),
+      () => devopnessApi.users.verifyUser(UserVerify),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }

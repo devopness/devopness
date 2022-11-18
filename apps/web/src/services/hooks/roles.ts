@@ -18,12 +18,12 @@ function useRoles(projectId?: number, options: SWRConfiguration = {}) {
 
   const create = async (
     projectId: number,
-    role: SdkModels.RoleCreate,
+    role: SdkModels.RoleProjectCreate,
     callback: (response: ApiResponse<SdkModels.Role>) => any
   ) => {
     try {
       setIsCreating(true)
-      const response = await devopnessApi.projects.roles.addRoleToProject(
+      const response = await devopnessApi.projects.roles.addProjectRole(
         projectId,
         role
       )

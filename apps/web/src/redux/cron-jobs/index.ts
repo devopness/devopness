@@ -1,11 +1,11 @@
-import * as actionCreators from './constants'
-
-import reducer, { InitialStateCronJob, initialState } from './reducer'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { InitialStateRoot } from '../type'
 import { SdkModels } from '@devopness/sdk-js'
+
+import { InitialStateRoot } from '../type'
+import * as actionCreators from './constants'
 import epics from './epics'
+import reducer, { InitialStateCronJob, initialState } from './reducer'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 
 export { epics, reducer, initialState }
@@ -27,7 +27,7 @@ export const useCronJobs = () => {
 
   const dispatch = useDispatch()
   const actions = {
-    addCronJobs: (data: SdkModels.CronJobCreate) =>
+    addCronJobs: (data: SdkModels.CronJobProjectCreate) =>
       dispatch(
         actionCreators.addCronJobs({
           params: { data, projectId },

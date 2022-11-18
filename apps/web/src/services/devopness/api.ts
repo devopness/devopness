@@ -45,7 +45,7 @@ const setApiAccessToken = (newToken: string) => {
 }
 
 const refreshHandler = () => {
-  const options: SdkModels.UserRefreshTokenCreate = {
+  const options: SdkModels.UserRefreshToken = {
     refresh_token: getCookie(COOKIE_REFRESH_KEY),
   }
   const promise = users.refreshToken(options)

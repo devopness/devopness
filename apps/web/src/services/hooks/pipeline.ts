@@ -13,11 +13,11 @@ type Modify = {
   ) => any
   addStep: (
     pipelineId: number,
-    pipelineStepCreate: SdkModels.PipelineStepCreate,
-    callback: (response: ApiResponse<SdkModels.PipelineStep>) => any
+    pipelineStepCreate: SdkModels.StepPipelineCreate,
+    callback: (response: ApiResponse<SdkModels.StepPipelineCreate>) => any
   ) => any
 }
-interface UpdateStepProps extends SdkModels.PipelineStepUpdate {
+interface UpdateStepProps extends SdkModels.StepPipelineUpdate {
   pipelineId: number
 }
 
@@ -45,7 +45,7 @@ const usePipeline = (
     ) => {
       handleApiMutate(
         () =>
-          devopnessApi.pipelines.steps.updatePipelinePipelineStep(
+          devopnessApi.pipelines.steps.updatePipelineStep(
             pipelineId,
             data.id,
             data
@@ -65,7 +65,7 @@ const usePipeline = (
     ) => {
       handleApiMutate(
         () =>
-          devopnessApi.pipelines.steps.unlinkPipelineStepFromPipeline(
+          devopnessApi.pipelines.steps.unlinkStepFromPipeline(
             pipelineId,
             stepId
           ),
@@ -94,11 +94,10 @@ const usePipeline = (
     addStep: async (pipelineId, pipelineStep, callback) => {
       try {
         setIsUpdating(true)
-        const response =
-          await devopnessApi.pipelines.steps.addPipelinePipelineStep(
-            pipelineId,
-            pipelineStep
-          )
+        const response = await devopnessApi.pipelines.steps.addPipelineStep(
+          pipelineId,
+          pipelineStep
+        )
         setIsUpdating(false)
         return callback(response)
       } catch (error) {

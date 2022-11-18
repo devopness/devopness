@@ -15,9 +15,9 @@ const fetcher = async (
   resourceId: number,
   page: number | undefined
 ) => {
-  const response = await devopnessApi.pipelines.resources.listPipelines(
-    resource,
+  const response = await devopnessApi.pipelines.listPipelinesByResourceType(
     resourceId,
+    resource,
     page
   )
 
@@ -65,9 +65,9 @@ const usePipelinesByResource = (
   ) => {
     try {
       setIsCreating(true)
-      const response = await devopnessApi.pipelines.resources.addPipeline(
-        PIPELINE_RESOURCE_TYPES[resource],
+      const response = await devopnessApi.pipelines.addPipeline(
         resourceId,
+        PIPELINE_RESOURCE_TYPES[resource],
         pipeline
       )
       setIsCreating(false)

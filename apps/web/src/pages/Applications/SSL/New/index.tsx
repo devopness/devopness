@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, Controller } from 'react-hook-form'
 
+import { SdkModels } from '@devopness/sdk-js'
+
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { useApplications } from 'src/app/redux/applications'
 import { useSSL } from 'src/app/redux/ssl'
-
-import useFormError from 'src/hooks/useFormError'
-
 import {
   Label,
   Input,
@@ -16,8 +15,7 @@ import {
   Button,
   Alert,
 } from 'src/components/Forms'
-
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 
 interface FormData {
@@ -53,7 +51,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   useFormError(ssl.error, setError, fieldList, resetSSLError)
 
   const onSubmit = (formData: FormData): void => {
-    const sslCertificateCreate: SdkModels.SslCertificateCreate = {
+    const sslCertificateCreate: SdkModels.SslCertificateApplicationCreate = {
       domains: [formData.domain],
       issuer: formData.issuer.value,
       type: SdkModels.SslCertificateType.SingleDomain,

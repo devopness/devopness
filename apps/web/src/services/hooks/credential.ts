@@ -1,7 +1,7 @@
+import { ApiResponse } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
-import { ApiResponse } from '@devopness/sdk-js'
 
 const fetcher = async (credentialId: number) => {
   return devopnessApi.cloudProviderCredentials.getCredential(credentialId)

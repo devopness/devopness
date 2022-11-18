@@ -1,6 +1,8 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import { useCallback } from 'react'
+
+import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
+
 import devopnessApi from '../devopness/api'
 
 export type UseConfigFilesReturn = SWRResponse<

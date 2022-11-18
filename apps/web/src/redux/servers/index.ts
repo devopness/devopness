@@ -57,7 +57,7 @@ export const useServers = () => {
     },
     addServerToProject: (
       environmentId: number,
-      createServerData: SdkModels.ServerCreate
+      createServerData: SdkModels.ServerEnvironmentCreate
     ) => {
       if (createServerData) {
         return dispatch(

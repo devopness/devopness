@@ -42,13 +42,13 @@ export default {
     ),
   addApplication: (
     projectId: number,
-    application: SdkModels.ApplicationCreate,
+    application: SdkModels.ApplicationProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) => {
     return handleApiResponse(
       () =>
-        devopnessApi.projects.applications.addApplicationToProject(
+        devopnessApi.projects.applications.addProjectApplication(
           projectId,
           application
         ),

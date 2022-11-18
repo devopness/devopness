@@ -1,10 +1,10 @@
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi from 'src/services/devopness/api'
 import {
   ACTION_RESOURCE_TYPES,
   ActionResourceTypes,
 } from 'src/constants/actionsResourceTypes'
+import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (
   key: string,
@@ -31,11 +31,11 @@ const useActionsByResource = (
   const { data, error, isValidating } = useSWR(
     resourceKey && environmentId && page
       ? [
-        `actions/${resourceKey}/?page=${page}`,
-        resourceKey,
-        environmentId,
-        page,
-      ]
+          `actions/${resourceKey}/?page=${page}`,
+          resourceKey,
+          environmentId,
+          page,
+        ]
       : undefined,
     fetcher,
     options

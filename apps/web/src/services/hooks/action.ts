@@ -1,7 +1,7 @@
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi from 'src/services/devopness/api'
 import { useProfile } from 'src/app/redux/profile'
+import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (actionId: string) => {
   return devopnessApi.actions.getAction(parseInt(actionId))

@@ -27,7 +27,7 @@ export default {
     ),
   addSSHKeys: (
     environmentId: number,
-    sshKeyCreate: SdkModels.SshKeyCreate,
+    sshKeyCreate: SdkModels.SshKeyEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

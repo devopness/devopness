@@ -39,7 +39,7 @@ const NewPipelineStepForm = ({ pipelineId }: NewPipelineFormProps) => {
   }
 
   const submitForm = async ({ name, command }: Record<string, any>) => {
-    const newStep: SdkModels.PipelineStepCreate = {
+    const newStep: SdkModels.StepPipelineCreate = {
       name,
       command,
       runner: SdkModels.PipelineStepRunnerName.Custom,

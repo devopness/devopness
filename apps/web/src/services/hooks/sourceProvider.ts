@@ -1,7 +1,7 @@
+import { ApiResponse } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
-import { ApiResponse } from '@devopness/sdk-js'
 
 const fetcher = async (sourceProviderId: number) => {
   return devopnessApi.sourceProviders.getSourceProvider(sourceProviderId)

@@ -6,7 +6,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (environmentId: number, page: number) =>
-  devopnessApi.environments.teams.listEnvironmentTeams(environmentId, page)
+  devopnessApi.projects.teams.listProjectTeams(environmentId, page)
 
 const useTeamsByEnvironment = (
   environmentId?: number,

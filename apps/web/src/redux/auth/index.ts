@@ -52,7 +52,7 @@ export const useAuth = () => {
       )
     },
     activateUserAccount: (data: {
-      userAccountActivate: SdkModels.UserAccountActivate
+      userVerify: SdkModels.UserVerify
       isLogged: boolean
       callbackSuccess?: () => any
     }) => {
@@ -64,7 +64,7 @@ export const useAuth = () => {
     resetPasswordResetLinkSuccess: () => {
       return dispatch(actionCreators.resetPasswordResetLinkSuccess())
     },
-    resetUserPassword: (userPasswordReset: SdkModels.UserPasswordReset) => {
+    resetUserPassword: (userPasswordReset: SdkModels.PasswordUserReset) => {
       return dispatch(actionCreators.resetUserPassword({ userPasswordReset }))
     },
     resetActivateUserAccountData: () => {

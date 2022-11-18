@@ -1,6 +1,11 @@
-import { SWRConfiguration, useSWRConfig } from 'swr'
-import { navigate } from '@reach/router'
+import { useEffect } from 'react'
 
+import { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
+import { SWRConfiguration, useSWRConfig } from 'swr'
+
+import devopnessApi from './devopness/api'
+import { useProfile } from 'src/app/redux/profile'
 import {
   hasRefreshCookie,
   deleteCookies,
@@ -9,16 +14,12 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from 'src/helpers/cookie'
-import { users } from 'src/services/devopness'
-import { SdkModels } from '@devopness/sdk-js'
-import devopnessApi from './devopness/api'
 import { useAuth } from 'src/redux/auth'
-import { useProfile } from 'src/app/redux/profile'
-import { useEffect } from 'react'
 import { resetState } from 'src/redux/constants'
+import { users } from 'src/services/devopness'
 
 const refreshHandler = async () => {
-  const options: SdkModels.UserRefreshTokenCreate = {
+  const options: SdkModels.UserRefreshToken = {
     refresh_token: getCookie(COOKIE_REFRESH_KEY),
   }
   const promise = await users.newRefreshToken(options)
@@ -57,11 +58,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     }
   }, [!!profile.data?.id])
 
-  const clearGlobalCache = () => mutate(
-    () => true,
-    undefined,
-    false
-  )
+  const clearGlobalCache = () => mutate(() => true, undefined, false)
 
   return {
     onErrorRetry: (error, key, config, revalidate, { retryCount }) => {

@@ -5,7 +5,7 @@ import devopnessApi, { handleApiResponse } from './api'
 export default {
   addServerToEnvironment: (
     environmentId: number,
-    serverCreate: SdkModels.ServerCreate,
+    serverCreate: SdkModels.ServerEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

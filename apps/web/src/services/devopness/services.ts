@@ -27,7 +27,7 @@ export default {
     ),
   addServiceToProject: (
     projectId: number,
-    serviceCreate: SdkModels.ServiceCreate,
+    serviceCreate: SdkModels.ServiceProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

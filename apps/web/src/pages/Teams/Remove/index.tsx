@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
+import { SdkExceptions } from '@devopness/sdk-js'
 
 import RemoveStep from './RemoveStep'
 import ReviewStep from './ReviewStep'
@@ -34,7 +34,9 @@ const forwardButton = {
 const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
-  const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
+  const [errors, setErrors] = useState<
+    SdkExceptions.ErrorResponseData | undefined
+  >(undefined)
   const {
     isLoading: isLoadingTeam,
     team,
@@ -71,7 +73,7 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
         notifySuccess(`${name} removed.`)
         backToTeamList()
       },
-      (err: ErrorResponseData) => {
+      (err: SdkExceptions.ErrorResponseData) => {
         setErrors(err)
       }
     )

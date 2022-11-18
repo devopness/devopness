@@ -1,12 +1,12 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import * as actionCreators from './constants'
-
-import reducer, { initialState, InitialStateConfigFiles } from './reducer'
-import epics from './epics'
-import { InitialStateRoot } from '../type'
-import { useNotificationWithEffect } from 'src/hooks/notification'
 import { SdkModels } from '@devopness/sdk-js'
+
+import { InitialStateRoot } from '../type'
+import * as actionCreators from './constants'
+import epics from './epics'
+import reducer, { initialState, InitialStateConfigFiles } from './reducer'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 
 export { epics, reducer, initialState }
 interface PaginateProps {
@@ -36,7 +36,7 @@ export const useConfigFiles = () => {
       ),
     addConfigFileToApplication: (
       applicationId: number,
-      createConfigFileData: SdkModels.VariableCreate
+      createConfigFileData: SdkModels.VariableApplicationCreate
     ) =>
       dispatch(
         actionCreators.addConfigFileToApplication({

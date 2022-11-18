@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
+
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 

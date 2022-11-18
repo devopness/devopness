@@ -83,9 +83,9 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
       .filter((permission) => !!permission)
 
     const updatedRole: SdkModels.RoleUpdate = {
-      id: Number(roleId),
       name,
       permissions,
+      description,
     }
 
     if (description) {
