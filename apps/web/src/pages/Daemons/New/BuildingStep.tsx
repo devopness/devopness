@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useProjects } from 'src/app/redux/projects'
-
-import { Input, Select, Text, Label } from 'src/components/Forms'
-
 import { Row, RowItem } from './styled'
+import { useProjects } from 'src/app/redux/projects'
+import { Input, Select, Text, Label } from 'src/components/Forms'
 
 export interface SelectOption {
   label: string

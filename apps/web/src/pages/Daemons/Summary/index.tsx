@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column, Cell } from 'react-table'
+import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -16,11 +16,11 @@ import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useDaemons from 'src/services/hooks/daemons'
+import { useDaemonList } from 'src/services/hooks/daemon/daemonList'
 
 const EMPTY_DAEMONS = getImageAssetURLFor('daemons_module.svg')
 
-interface DaemonData extends SdkModels.Daemon {
+interface DaemonData extends SdkModels.DaemonRelation {
   actions?: any
 }
 
@@ -38,10 +38,10 @@ const setTooltipOfText = (value: any) => (
 const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   const [tableData, setTableData] = useState<DaemonData[]>([])
   const { navigate } = useLocation()
-  const { pagination, currentPage, setPageCount } = usePagination()
+  const { pagination, currentPage } = usePagination()
 
-  const { daemons, isLoading } = useBreadcrumbState(
-    useDaemons(environmentId, currentPage)
+  const { daemonList, isLoading, pageCount } = useBreadcrumbState(
+    useDaemonList(environmentId, currentPage!)
   )
 
   const columns: Column<DaemonData>[] = [
@@ -114,16 +114,10 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(daemons?.data)) {
-      setTableData(daemons?.data)
+    if (Array.isArray(daemonList)) {
+      setTableData(daemonList)
     }
-  }, [daemons?.data])
-
-  useEffect(() => {
-    if (daemons?.pageCount) {
-      setPageCount(daemons?.pageCount)
-    }
-  }, [daemons?.pageCount])
+  }, [daemonList])
 
   return (
     <TableWrapper
@@ -131,8 +125,8 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
       loadingTableCells={loadingTableCells.daemons}
       isEmpty={!tableData?.length}
       paginationData={{
-        pageCount: daemons?.pageCount || 0,
         paginationProps: pagination,
+        pageCount: pageCount!,
       }}
       emptyData={{
         image: EMPTY_DAEMONS,

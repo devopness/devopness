@@ -1,15 +1,16 @@
-import React, { useEffect } from 'react'
+import React, { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useDaemons } from 'src/app/redux/daemons'
-import { useEnvironments } from 'src/redux/environments'
+import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
-
 import BuildingStep, { SelectOption } from './BuildingStep'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
+import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
+import { useDaemon } from 'src/services/hooks/daemon/daemon'
+import { useEnvironment } from 'src/services/hooks/environment/environment'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface DaemonFormProps {
   name: string
@@ -17,10 +18,7 @@ interface DaemonFormProps {
   working_directory: string
   process_count: number
   run_as_user: SelectOption
-  auto_generated?: boolean
   environment: {
-    label: string
-    value: number
     servers: number[]
   }
 }
@@ -32,40 +30,36 @@ interface DaemonProps {
 
 const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
   const { navigate } = useLocation()
-  const { openedEnvironment } = useEnvironments()
-  const { addDaemons, daemons, resetDaemonsData } = useDaemons()
-
+  const { create, isCreating } = useDaemon()
+  const { environment } = useEnvironment(environmentId)
+  const { notifySuccess } = useNotifications()
+  const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
   const useFormMethods = useForm<DaemonFormProps>({ mode: 'onBlur' })
 
   const onSubmit = (data: DaemonFormProps) => {
-    addDaemons(projectId, {
-      name: data.name,
-      command: data.command,
-      working_directory: data.working_directory,
-      process_count: data.process_count,
-      run_as_user: data.run_as_user.value,
-      auto_generated: data.auto_generated,
-      environments: [
-        {
-          id: data.environment.value,
-          servers: data.environment.servers,
-        },
-      ],
-    })
+    create(
+      environmentId,
+      {
+        name: data.name,
+        command: data.command,
+        working_directory: data.working_directory,
+        process_count: data.process_count,
+        run_as_user: data.run_as_user.value,
+        servers: data.environment.servers,
+      },
+      ({ actionId }) => {
+        notifySuccess(`${data.name} created.`)
+        navigate(`/actions/${actionId}/`)
+      },
+      (err: ErrorResponseData) => {
+        setErrors(err)
+      }
+    )
   }
 
   const onCancel = () => {
     navigate(`/projects/${projectId}/environments/${environmentId}/daemons/`)
   }
-
-  useEffect(() => {
-    if (daemons.success) {
-      navigate(`/actions/${daemons.actionId}/`)
-    }
-    return () => {
-      resetDaemonsData()
-    }
-  }, [daemons.success, daemons.actionId])
 
   const steppers: StepperDataProps<DaemonFormProps>[] = [
     {
@@ -84,7 +78,7 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
       component: (
         <EnvironmentServerStepUtils
           moduleName="Daemons"
-          openedEnvironment={openedEnvironment.data}
+          openedEnvironment={environment!}
         />
       ),
       validateFields: ['environment'],
@@ -121,9 +115,8 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={daemons.loading}
-          error={daemons.error}
-          success={daemons.success}
+          submitting={isCreating}
+          error={errors}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>

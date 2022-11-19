@@ -2,13 +2,17 @@ import React, { useState, useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
 import { useDaemons } from 'src/app/redux/daemons'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useEnvironments } from 'src/redux/environments'
+import { useDaemon } from 'src/services/hooks/daemon/daemon'
+import { useEnvironment } from 'src/services/hooks/environment/environment'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditDaemonFormProps {
@@ -17,10 +21,7 @@ interface EditDaemonFormProps {
   working_directory: string
   process_count: number
   run_as_user: SelectOption
-  auto_generated?: boolean
   environment: {
-    label: string
-    value: number
     servers: number[]
   }
 }
@@ -36,11 +37,11 @@ const EditDaemon = ({
   environmentId,
   daemonId,
 }: EditDaemonProps) => {
-  const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
   const { navigate } = useLocation()
-  const { openedEnvironment } = useEnvironments()
-  const { openedDaemon, updateDaemon } = useDaemons()
-
+  const { environment } = useEnvironment(environmentId)
+  const { update, isUpdating, daemon } = useDaemon(daemonId)
+  const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
+  const { notifySuccess } = useNotifications()
   const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
 
   const handleCancel = () => {
@@ -49,38 +50,27 @@ const EditDaemon = ({
     )
   }
 
-  const handleSubmit = (daemon: EditDaemonFormProps) => {
-    const updateDaemonData: SdkModels.DaemonUpdate = {
-      id: daemonId,
-      name: daemon.name,
-      command: daemon.command,
-      working_directory: daemon.working_directory,
-      process_count: daemon.process_count,
-      run_as_user: daemon.run_as_user.value,
-      servers: daemon.environment.servers,
-    }
-
-    updateDaemon(updateDaemonData)
+  const handleSubmit = (data: EditDaemonFormProps) => {
+    update(
+      daemonId,
+      {
+        id: daemonId,
+        name: data.name,
+        command: data.command,
+        working_directory: data.working_directory,
+        process_count: data.process_count,
+        run_as_user: data.run_as_user.value,
+        servers: data.environment.servers,
+      },
+      ({ actionId }) => {
+        notifySuccess(`${data.name} created.`)
+        navigate(`/actions/${actionId}/`)
+      },
+      (err: ErrorResponseData) => {
+        setErrors(err)
+      }
+    )
   }
-
-  const handleSelectedServers = (cronjob: SdkModels.CronJob) => {
-    const cronjobServers = cronjob.servers
-
-    if (Array.isArray(cronjobServers) && cronjobServers.length > 0) {
-      const listIndexServers = cronjobServers.map((server) => server.id)
-      setListSelectedServers(listIndexServers)
-    }
-  }
-
-  useEffect(() => {
-    if (openedDaemon.success) {
-      navigate(`/actions/${openedDaemon.actionId}/`)
-    }
-  }, [openedDaemon.success, openedDaemon.actionId])
-
-  useEffect(() => {
-    openedDaemon.data && handleSelectedServers(openedDaemon.data)
-  }, [openedDaemon.data])
 
   const steppers: StepperDataProps<EditDaemonFormProps>[] = [
     {
@@ -99,8 +89,8 @@ const EditDaemon = ({
       component: (
         <EnvironmentServerStepUtils
           moduleName="Daemons"
-          openedEnvironment={openedEnvironment.data}
-          listSelectedServers={listSelectedServers}
+          openedEnvironment={environment!}
+          listSelectedServers={daemon?.servers.map((server) => server.id)}
         />
       ),
       validateFields: ['environment'],
@@ -137,9 +127,8 @@ const EditDaemon = ({
           steppersData={steppers}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
-          submitting={openedDaemon.loading}
-          error={openedDaemon.error}
-          success={openedDaemon.success}
+          submitting={isUpdating}
+          error={errors}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>

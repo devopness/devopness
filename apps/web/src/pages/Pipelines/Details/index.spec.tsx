@@ -55,7 +55,10 @@ describe('Team member details', () => {
           id: 1,
           name: 'Pipeline Name',
           resource_type: 'Application',
-          created_by: 'John Doe',
+          created_by_user: {
+            id: 1,
+            name: 'John Doe',
+          },
           created_at: '08-05-2022 14:34:22',
           updated_at: '10-22-2022 20:16:15',
         },
