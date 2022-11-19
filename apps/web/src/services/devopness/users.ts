@@ -86,12 +86,12 @@ export default {
       ...others
     ),
   activeUserAccount: (
-    UserVerify: SdkModels.UserVerify,
+    userVerify: SdkModels.UserVerify,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
-      () => devopnessApi.users.verifyUser(UserVerify),
+      () => devopnessApi.users.verifyUser(userVerify),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }

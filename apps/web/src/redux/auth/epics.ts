@@ -6,15 +6,8 @@
  */
 import { navigate } from '@reach/router'
 import pick from 'lodash/pick'
-import { mergeMap } from 'rxjs/operators'
 import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
-
-import { users } from 'src/services/devopness'
-
-import { CreateActionProps } from 'src/helpers/redux'
-import { cookieHandler, deleteCookies } from 'src/helpers/cookie'
-
-import type { LogoutType } from './reducer'
+import { mergeMap } from 'rxjs/operators'
 
 import {
   Actions,
@@ -36,6 +29,10 @@ import {
   RESET_USER_PASSWORD,
   ACTIVATE_USER_ACCOUNT,
 } from './constants'
+import type { LogoutType } from './reducer'
+import { cookieHandler, deleteCookies } from 'src/helpers/cookie'
+import { CreateActionProps } from 'src/helpers/redux'
+import { users } from 'src/services/devopness'
 
 const loginHandler = (response: any) => {
   cookieHandler(response)
@@ -123,7 +120,7 @@ export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
     ofType(ACTIVATE_USER_ACCOUNT),
     mergeMap<CreateActionProps, any>((action) => {
       return users.activeUserAccount(
-        action.payload.userAccountActivate,
+        action.payload.userVerify,
         () => {
           if (action.payload.callbackSuccess) action.payload.callbackSuccess()
           return activateUserAccountDone()
