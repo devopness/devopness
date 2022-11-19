@@ -48,21 +48,15 @@ const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
   const { error, success } = cronJobs
 
   const onSubmit = (cronjob: CronJobsFormProps) => {
-    const cronJobCreate: SdkModels.CronJobProjectCreate = {
-      project_id: Number(projectId),
+    const cronJobCreate: SdkModels.CronJobEnvironmentCreate = {
       name: cronjob.name,
       command: cronjob.command,
       pattern: cronjob.pattern.value,
       run_as_user: cronjob.run_as_user.value,
-      environments: [
-        {
-          id: cronjob.environment.value,
-          servers: cronjob.environment.servers,
-        },
-      ],
+      servers: cronjob.environment.servers,
     }
 
-    addCronJobs(cronJobCreate)
+    addCronJobs(environmentId, cronJobCreate)
   }
 
   const onCancel = () => {

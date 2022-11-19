@@ -27,10 +27,13 @@ export const useCronJobs = () => {
 
   const dispatch = useDispatch()
   const actions = {
-    addCronJobs: (data: SdkModels.CronJobProjectCreate) =>
+    addCronJobs: (
+      environmentId: string,
+      data: SdkModels.CronJobEnvironmentCreate
+    ) =>
       dispatch(
         actionCreators.addCronJobs({
-          params: { data, projectId },
+          params: { data, environmentId },
         })
       ),
     updateCronJob: (data: SdkModels.CronJobUpdate) =>

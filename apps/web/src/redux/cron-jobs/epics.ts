@@ -1,3 +1,8 @@
+import { ActionsObservable, combineEpics, ofType } from 'redux-observable'
+import { mergeMap } from 'rxjs/operators'
+
+import { CreateActionProps } from '../../helpers/redux'
+import { cronJobs } from '../../services/devopness'
 import {
   ADD_CRON_JOBS,
   Actions,
@@ -16,11 +21,6 @@ import {
   updateCronJobDone,
   updateCronJobError,
 } from './constants'
-import { ActionsObservable, combineEpics, ofType } from 'redux-observable'
-
-import { CreateActionProps } from '../../helpers/redux'
-import { cronJobs } from '../../services/devopness'
-import { mergeMap } from 'rxjs/operators'
 
 export const fetchCronJobsByProjectId = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
@@ -51,7 +51,7 @@ export const addCronJobs = (action$: ActionsObservable<Actions>) =>
     ofType(ADD_CRON_JOBS),
     mergeMap<CreateActionProps, any>((action) =>
       cronJobs.addCronJobs(
-        action.payload.params.projectId,
+        action.payload.params.environmentId,
         action.payload.params.data,
         addCronJobsDone,
         addCronJobsError
