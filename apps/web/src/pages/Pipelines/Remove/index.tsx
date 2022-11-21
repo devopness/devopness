@@ -9,6 +9,7 @@ import {
   Steppers,
 } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
@@ -24,8 +25,15 @@ interface PipelineProps {
   pipelineConfirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingPipeline,
     pipeline,
@@ -42,6 +50,11 @@ const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
     },
     mode: 'onBlur',
   })
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
+
   const { notifySuccess } = useNotifications()
   const watchPipelineName = useFormMethods.watch('pipelineName')
   const watchPipelineConfirmName = useFormMethods.watch('pipelineConfirmName')
@@ -57,6 +70,9 @@ const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
+
   const backToPipelineList = navigateTo('../../')
   const handleSubmit = async () => {
     await remove(
@@ -110,6 +126,8 @@ const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
           submitting={isRemoving}
           onCancel={backToPipelineList}
           disabledNext={!allowNext}
+          updateCurrentStep={updateStep}
+          forwardButton={isLastStep ? forwardButton : undefined}
         />
       </FormProvider>
     </Container>
