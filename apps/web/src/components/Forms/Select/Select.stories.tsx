@@ -1,129 +1,111 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text, boolean, select } from '@storybook/addon-knobs'
+import Select from '.'
+import Container from '../Container'
+import Label from '../Label'
 
-// import Container from '../Container'
-// import Select from '.'
-// import Label from '../Label'
+export default {
+  title: 'Form/Selects',
+  component: Select,
+  argTypes: {
+    name: { control: 'string' },
+    placeholder: { control: 'string' },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+  },
+}
 
-// export const Default = () => (
-//   <Container>
-//     <Label value={text('Label', 'Providers')} />
-//     <Select
-//       name="select-name"
-//       publicStyle={{
-//         fontStyleValue: text('value font style', 'normal'),
-//         fontStylePlaceholder: text('Placeholder font style', 'normal'),
-//       }}
-//       options={[
-//         { value: 'GitHub', label: 'GitHub' },
-//         { value: 'Gitlab', label: 'Gitlab' },
-//         { value: 'Bitbucket', label: 'Bitbucket' },
-//       ]}
-//       placeholder={text('Placeholder', 'Select...')}
-//       disabled={boolean('Disabled', false)}
-//       readOnly={boolean('Read only', false)}
-//     />
-//   </Container>
-// )
+export const Default = (args: any) => {
+  return (
+    <Container>
+      <Label value="Providers" />
+      <Select
+        {...args}
+        name="select-name"
+        publicStyle={{
+          fontStyleValue: 'normal',
+          fontStylePlaceholder: 'normal',
+        }}
+        options={[
+          { value: 'GitHub', label: 'GitHub' },
+          { value: 'Gitlab', label: 'Gitlab' },
+          { value: 'Bitbucket', label: 'Bitbucket' },
+        ]}
+      />
+    </Container>
+  )
+}
 
-// export const SelectError = () => {
-//   const defaultError = {
-//     type: 'required',
-//     message: text('Error message', '*You need to fill this field'),
-//   }
+export const SelectError = (args: any) => {
+  const defaultError = {
+    type: 'required',
+    message: '*You need to fill this field',
+  }
 
-//   return (
-//     <Container>
-//       <Label value={text('Label', 'Providers')} />
-//       <Select
-//         name="select-name"
-//         options={[]}
-//         placeholder="Select..."
-//         error={defaultError}
-//       />
-//     </Container>
-//   )
-// }
+  return (
+    <Container>
+      <Label value="Providers" />
+      <Select
+        {...args}
+        name="select-name"
+        options={[]}
+        placeholder="Select..."
+        error={defaultError}
+      />
+    </Container>
+  )
+}
 
-// export const SelectIcon = () => (
-//   <Container>
-//     <Label value={text('Label', 'Providers')} />
-//     <Select
-//       name="select-name"
-//       options={[
-//         { icon: 'github', value: 'GitHub', label: 'GitHub' },
-//         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-//         { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
-//       ]}
-//       placeholder="Select..."
-//     />
-//   </Container>
-// )
+export const SelectIcon = (args: any) => (
+  <Container>
+    <Label value="Providers" />
+    <Select
+      {...args}
+      name="select-name"
+      options={[
+        { icon: 'github', value: 'GitHub', label: 'GitHub' },
+        { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
+        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+      ]}
+    />
+  </Container>
+)
 
-// export const SelectLoading = () => {
-//   const withLoadingState = boolean('Loading', true)
+export const SelectLoading = (args: any) => {
+  return (
+    <Container>
+      <Label value="Providers" />
+      <Select {...args} name="select-name" options={[]} isLoading />
+    </Container>
+  )
+}
 
-//   return (
-//     <Container>
-//       <Label value={text('Label', 'Providers')} />
-//       <Select
-//         name="select-name"
-//         options={[]}
-//         placeholder="Select..."
-//         isLoading={withLoadingState}
-//       />
-//     </Container>
-//   )
-// }
+export const SelectHelp = () => (
+  <Container>
+    <Label value="Providers" help helpValue="Help here!" />
+    <Select name="select-name" options={[]} placeholder="Select..." />
+  </Container>
+)
 
-// export const SelectHelp = () => (
-//   <Container>
-//     <Label
-//       value={text('Label', 'Providers')}
-//       help={boolean('Help ', true)}
-//       helpValue={text('Tooltip Text', 'Help here!')}
-//     />
-//     <Select name="select-name" options={[]} placeholder="Select..." />
-//   </Container>
-// )
+const createLinkIcons = ['add', 'connect', 'launch', 'edit', 'settings']
 
-// const createLinkIcons = ['add', 'connect', 'launch', 'edit', 'settings']
-
-// export const SelectCreateLink = () => (
-//   <Container>
-//     <Label value={text('Label', 'Providers')} />
-//     <Select
-//       name="select-name"
-//       options={[
-//         { icon: 'github', value: 'GitHub', label: 'GitHub' },
-//         { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-//         { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
-//         {
-//           icon: select('Create link Icon', createLinkIcons, 'add'),
-//           value: 'Connect a new source provider account',
-//           label: text(
-//             'Create Link Name',
-//             'Connect a new source provider account'
-//           ),
-//           isCreateLink: true,
-//         },
-//       ]}
-//       placeholder={text('Placeholder', 'Select...')}
-//       disabled={boolean('Disabled', false)}
-//       readOnly={boolean('Read only', true)}
-//     />
-//   </Container>
-// )
-
-// storiesOf('Forms/Selects', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
-//   .add('SelectError', () => <SelectError />)
-//   .add('SelectIcon', () => <SelectIcon />)
-//   .add('SelectLoading', () => <SelectLoading />)
-//   .add('SelectHelp', () => <SelectHelp />)
-//   .add('SelectCreateLink', () => <SelectCreateLink />)
-
-export {}
+export const SelectCreateLink = (args: any) => (
+  <Container>
+    <Label value="Providers" />
+    <Select
+      {...args}
+      name="select-name"
+      options={[
+        { icon: 'github', value: 'GitHub', label: 'GitHub' },
+        { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
+        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+        {
+          icon: createLinkIcons[0],
+          value: 'Connect a new source provider account',
+          label: 'Connect a new source provider account',
+          isCreateLink: true,
+        },
+      ]}
+    />
+  </Container>
+)
