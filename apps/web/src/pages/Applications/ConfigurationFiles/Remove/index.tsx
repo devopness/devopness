@@ -6,6 +6,7 @@ import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useConfigFile from 'src/services/hooks/configFile'
@@ -22,12 +23,19 @@ interface ConfigFileProps {
   confirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const RemoveTeamForm = ({
   projectId,
   configFileId,
 }: RemoveConfigFileFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingConfigFile,
     data: configFile,
@@ -46,6 +54,10 @@ const RemoveTeamForm = ({
     mode: 'onBlur',
   })
 
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
+
   const watchName = useFormMethods.watch('name')
   const watchConfirmName = useFormMethods.watch('confirmName')
 
@@ -56,7 +68,7 @@ const RemoveTeamForm = ({
     await remove(
       Number(configFileId),
       () => {
-        notifySuccess(`${name} removed`)
+        notifySuccess(`${name} removed.`)
         backToConfigFileList()
       },
       () => {
@@ -77,6 +89,8 @@ const RemoveTeamForm = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
 
   useEffect(() => {
     if (configFile?.data?.key) {
@@ -114,6 +128,8 @@ const RemoveTeamForm = ({
               submitting={isRemoving}
               onCancel={backToConfigFileDetails}
               disabledNext={!allowNext}
+              updateCurrentStep={updateStep}
+              forwardButton={isLastStep ? forwardButton : undefined}
             />
           </FormProvider>
         </Container>

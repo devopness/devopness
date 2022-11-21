@@ -665,7 +665,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('application:update'),
                 },
                 {
@@ -677,7 +677,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
-                    : 'Only the owner of the project can manage',
+                    : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('application:delete'),
                   color: Colors.failed,
                 },
