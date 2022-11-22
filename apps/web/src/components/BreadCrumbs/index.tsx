@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
 
-import Crumb from './Crumb'
-import CrumbImage, { ImageThemes } from './CrumbImage'
+// This importation path is a workaround on a problem addressed on this github issue:
+// https://github.com/framer/motion/issues/1525
+import { AnimatePresence } from 'framer-motion/dist/framer-motion'
 
 import { DropdownOption } from '../Dropdown'
-
+import Crumb from './Crumb'
+import CrumbImage, { ImageThemes } from './CrumbImage'
 import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
 
 export interface CrumbAvatar {

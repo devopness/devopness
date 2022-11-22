@@ -1,6 +1,12 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
 
-import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
+// This importation path is a workaround on a problem addressed on this github issue:
+// https://github.com/framer/motion/issues/1525
+import {
+  motion,
+  AnimatePresence,
+  useIsPresent,
+} from 'framer-motion/dist/framer-motion'
 import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import { RenderedCrumbProps } from '../index'
