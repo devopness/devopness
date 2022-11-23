@@ -151,7 +151,7 @@
     "jest": "^28.1.0",
     "jest-environment-jsdom": "^28.1.0",
     "lint-staged": "^10.3.0",
-    "notistack": "^0.8.9",
+    "notistack": "^3.0.0-alpha.11",
     "parcel": "^2.0.0-nightly.462",
     "parcel-plugin-bundle-visualiser": "^1.2.0",
     "parcel-plugin-compress": "^1.1.0",

@@ -1,23 +1,19 @@
 import React, { useCallback, useEffect } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useSourceProviders } from 'src/redux/source-providers'
+import Loader from 'src/app/components/core/Loader'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-
-import Loader from 'src/app/components/core/Loader'
+import { useSourceProviders } from 'src/redux/source-providers'
 
 const NewSourceProvider = () => {
   const { notifyWarning, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
   const query: URLSearchParams = new URLSearchParams(location.search)
 
-  const {
-    links,
-    addSourceProvider,
-    resetLinksError,
-    resetLinksSuccess,
-  } = useSourceProviders()
+  const { links, addSourceProvider, resetLinksError, resetLinksSuccess } =
+    useSourceProviders()
 
   const navigateToSourceProviders = useCallback(() => {
     navigate('/profile/source-providers/')
@@ -27,7 +23,7 @@ const NewSourceProvider = () => {
     if (query.has('error')) {
       const error = query.get('error')
 
-      notifyWarning(error)
+      error && notifyWarning(error)
       navigateToSourceProviders()
 
       return

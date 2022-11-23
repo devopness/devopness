@@ -1,41 +1,27 @@
-/* eslint-disable no-undef */
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 
-import { isArray, remove } from 'lodash'
+import { isArray } from 'lodash'
 import { useSnackbar } from 'notistack'
 
 const notifiedList: any = []
 
-interface ErrorNotification {
-  message: string
-}
-
 export const useNotifications = () => {
   const { enqueueSnackbar } = useSnackbar()
-  const notificationOptions: any = {
-    anchorOrigin: {
-      vertical: 'bottom',
-      horizontal: 'left',
-    },
-  }
 
-  const notifyWarning = (message: string | React.ReactNode) => {
-    enqueueSnackbar(message, {
+  const notifyWarning = (message: string) => {
+    enqueueSnackbar<'warning'>(message, {
       variant: 'warning',
-      ...notificationOptions,
     })
   }
 
-  const notifyError = (message: string | React.ReactNode) =>
-    enqueueSnackbar(message, {
+  const notifyError = (message: string) =>
+    enqueueSnackbar<'error'>(message, {
       variant: 'error',
-      ...notificationOptions,
     })
 
-  const notifySuccess = (message: string | React.ReactNode) =>
-    enqueueSnackbar(message, {
+  const notifySuccess = (message: string) =>
+    enqueueSnackbar<'success'>(message, {
       variant: 'success',
-      ...notificationOptions,
     })
 
   const notifyResponseErrors = (errorResponse: any) => {
@@ -50,10 +36,9 @@ export const useNotifications = () => {
     )
   }
 
-  const notifyError403 = ({ message }: ErrorNotification) =>
-    enqueueSnackbar(message, {
+  const notifyError403 = ({ message }: any) =>
+    enqueueSnackbar<'error'>(message, {
       variant: 'error',
-      ...notificationOptions,
     })
 
   return {
@@ -78,8 +63,6 @@ export const useNotificationWithEffect = (
     notifyError403,
   } = useNotifications()
 
-  const timeout = 500 // tempo em ms
-
   const notificationHandlers: any = {
     responseError: notifyResponseErrors,
     success: notifySuccess,
@@ -98,9 +81,6 @@ export const useNotificationWithEffect = (
         method(notification)
         callback()
         notifiedList.push(notification)
-        setTimeout(() => {
-          remove(notifiedList, (value) => value === notification)
-        }, timeout)
       }
     }
   }, [notification])
