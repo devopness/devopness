@@ -3,6 +3,7 @@ import React from 'react'
 import { AiOutlineCheck } from '@react-icons/all-files/ai/AiOutlineCheck'
 import { AiOutlineCloudServer } from '@react-icons/all-files/ai/AiOutlineCloudServer'
 import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDeploymentUnit'
+import { AiOutlineDollarCircle } from '@react-icons/all-files/ai/AiOutlineDollarCircle'
 import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
 import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
@@ -127,6 +128,11 @@ export const iconList: IconList[] = [
   { type: 'icon', accessor: 'outlineSafety', component: AiOutlineSafety },
   { type: 'icon', accessor: 'plusCircle', component: FiPlusCircle },
   { type: 'icon', accessor: 'riTeamLine', component: RiTeamLine },
+  {
+    type: 'icon',
+    accessor: 'aiOutlineDollarCircle',
+    component: AiOutlineDollarCircle,
+  },
   { type: 'icon', accessor: 'mdGroup', component: MdGroup },
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },

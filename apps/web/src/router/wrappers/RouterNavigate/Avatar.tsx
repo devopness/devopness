@@ -17,22 +17,27 @@ const Avatar = () => {
 
   const options: DropdownOption[] = [
     {
-      label: 'Cloud Providers',
+      label: 'Cloud providers',
       icon: { name: 'cloudServer' },
       onClick: () => navigate('/profile/cloud-providers/'),
     },
     {
-      label: 'Source Providers',
+      label: 'Source providers',
       icon: { name: 'gitBranch' },
       onClick: () => navigate('/profile/source-providers/'),
     },
     {
-      label: 'Teams Invitations',
+      label: 'Teams invitations',
       icon: { name: 'riTeamLine' },
       onClick: () => navigate('/profile/teams/invitations'),
     },
     {
-      label: 'Signout',
+      label: 'Billing & plans',
+      icon: { name: 'aiOutlineDollarCircle' },
+      onClick: () => navigate('/profile/billing'),
+    },
+    {
+      label: 'Sign out',
       icon: { name: 'logout' },
       onClick: () => logout({ logoutType: LogoutType.UserInitiated }),
     },
