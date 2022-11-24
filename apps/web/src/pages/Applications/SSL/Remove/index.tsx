@@ -9,6 +9,7 @@ import {
   Steppers,
 } from 'src/components/Forms'
 import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
@@ -22,10 +23,17 @@ interface SslCertificateProps {
   sslCertificateConfirmName: string
 }
 
+const forwardButton = {
+  backgroundColor: getColor('failed50'),
+  value: 'remove',
+  borderColor: getColor('transparent'),
+}
+
 const SslCertificateRemove = ({
   sslCertificateId,
 }: SslCertificateRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingSslCertificate,
     sslCertificate,
@@ -39,6 +47,11 @@ const SslCertificateRemove = ({
     },
     mode: 'onBlur',
   })
+
+  const updateStep = (step: number) => {
+    setCurrentStep(step)
+  }
+
   const { notifySuccess } = useNotifications()
   const watchSslCertificateName = useFormMethods.watch('sslCertificateName')
   const watchSslCertificateConfirmName = useFormMethods.watch(
@@ -56,6 +69,9 @@ const SslCertificateRemove = ({
       validateFields: [],
     },
   ]
+
+  const isLastStep = currentStep === steppers.length - 1
+
   const backToSslCertificateList = navigateTo(`../../`)
   const handleSubmit = async () => {
     await remove(
@@ -97,6 +113,8 @@ const SslCertificateRemove = ({
           submitting={isRemoving}
           onCancel={backToSslCertificateList}
           disabledNext={!allowNext}
+          updateCurrentStep={updateStep}
+          forwardButton={isLastStep ? forwardButton : undefined}
         />
       </FormProvider>
     </Container>

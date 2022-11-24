@@ -15,7 +15,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -202,7 +201,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               buttonType: ButtonType.OutlinedAuxiliary,
-              label: iconLoader('more', 16),
+              icon: 'more',
               hideDropdownIcon: true,
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,
