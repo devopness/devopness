@@ -52,6 +52,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
@@ -1376,6 +1377,63 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(`${location.pathname}add`),
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: 'Pipelines',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/pipelines/`
+                  ),
+                },
+                {
+                  label: 'Steps',
+                  list: [],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/pipelines/${params.pipelineId}/steps`
+                  ),
+                },
+                {
+                  label: 'Remove',
+                  list: [],
+                },
+              ]
+            : [],
+          submenuButtons: [],
         },
       }),
     },

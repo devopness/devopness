@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { Column } from 'react-table'
 
 import { ActionsContainer } from './styled'
-import DeleteDialog from 'src/app/components/core/DeleteDialog'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -14,6 +13,7 @@ import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import usePipeline from 'src/services/hooks/pipeline'
 import { int } from 'src/utils/int'
 
@@ -33,22 +33,28 @@ interface StepData {
 }
 
 const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
-  const { notifyError, notifySuccess } = useNotifications()
+  const { notifyError } = useNotifications()
   const [isDragging, setIsDragging] = useState(false)
-  const [deleteItem, setDeleteItem] = useState<any>(null)
   const [stepsData, setStepsData] = useState<StepData[]>([])
   const [pendingUpdate, setPendingUpdate] = useState<number>(0)
-  const { isLoading, pipeline, mutate, updateStep, deleteStep } = usePipeline(
+  const { navigate, location } = useLocation()
+  const { isLoading, pipeline, mutate, updateStep } = usePipeline(
     Number(pipelineId),
     {
       revalidateIfStale: !isDragging,
     }
   )
+
   const handleAddTooltipCell = (value: string) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>
       {value}
     </Tooltip>
   )
+
+  const handleRemoveButton = (stepId: number) => {
+    const { pathname } = location
+    navigate(`${pathname + stepId}/remove`)
+  }
 
   const columns: Column<StepData>[] = useMemo(
     () => [
@@ -101,7 +107,7 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
                 color={getColor('gray50')}
                 icon="delete"
                 buttonType={ButtonType.OutlinedAuxiliary}
-                onClick={() => setDeleteItem(data.row.original)}
+                onClick={() => handleRemoveButton(data.row.original.id)}
               >
                 REMOVE
               </Button>
@@ -110,6 +116,7 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
         },
       },
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [isDragging]
   )
 
@@ -162,34 +169,11 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
           },
         }))
       )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pipeline?.data?.steps])
 
-  const handleDeletePipelineStep = () => {
-    const pipeline = int(pipelineId)
-    if (pipeline) {
-      deleteStep(
-        pipeline,
-        deleteItem.id,
-        () => {
-          mutate()
-          setDeleteItem(null)
-          notifySuccess('Pipeline step was successfully removed')
-        },
-        (error) => {
-          notifyError(error.message)
-        }
-      )
-    }
-  }
   return (
     <>
-      <DeleteDialog
-        label="You are about to delete this pipeline step"
-        handleClose={() => setDeleteItem(null)}
-        isOpen={!!deleteItem}
-        onDelete={handleDeletePipelineStep}
-        item={deleteItem}
-      />
       <TableWrapper
         isLoading={isLoading}
         loadingTableCells={loadingTableCells.application_pipelines}

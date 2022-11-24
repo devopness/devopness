@@ -1,7 +1,6 @@
 import React, { Suspense, useEffect } from 'react'
 
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
-import { SnackbarProvider } from 'notistack'
 import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
@@ -11,9 +10,7 @@ import LoadingForm from 'src/components/Forms/Loading'
 import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
-import iconLoader from 'src/helpers/iconLoader'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
-import { IconContainer } from 'src/hooks/notification/styled'
 import useBreadcrumbGeneration from 'src/hooks/useBreadcrumbGeneration'
 import NotFound from 'src/pages/404'
 import Account from 'src/pages/Account'
@@ -455,6 +452,11 @@ const Router = () => {
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId/steps/add"
                     Component={PipelineSteps.New}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/pipelines/:pipelineId/steps/:stepId/remove"
+                    Component={PipelineSteps.Remove}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
