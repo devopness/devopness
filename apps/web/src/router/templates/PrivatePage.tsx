@@ -16,6 +16,7 @@ import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
+import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
@@ -32,6 +33,12 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
   const { currentBreadcrumb } = useBreadcrumb()
 
   useEffect(function initialize() {
+    // Here analytics is tracking direct access to a page by typing the browser
+    // URL or reloading the current browser window. Navigation to a page is
+    // tracked in other parts of the code that calls `Analytics.track`
+    const page = (children as any).props?.location.pathname
+    Analytics.trackPageView(page)
+
     if (!profile.data) {
       fetchProfile()
     }

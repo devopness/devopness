@@ -26,7 +26,34 @@ export class Analytics {
     segmentAnalytics.group(groupId)
   }
 
-  public static trackPageView(pageName: string) {
+  public static trackPageView(pageName?: string) {
+    if (!pageName) {
+      const titleSuffix = ' - Devopness'
+      pageName = document.title.split(titleSuffix)[0]
+    }
+
+    if (pageName === '/' || window.location.pathname === '/') {
+      // As we don't have a root/home page, the `/` location is only used to
+      // redirect users either to `/signin` or to `/projects`, thus we don't
+      // want to track the intermediate redirects that happen through `/`
+      return
+    }
+
+    if (pageName.startsWith('/') && pageName === window.location.pathname) {
+      // we don't want to track pages that do not have a title defined, hence
+      // pages like `/projects/1` are discarded
+      return
+    }
+
+    if (pageName === 'Devopness - Painless DevOps to everyone') {
+      // If title was not updated up to this point, and page title remains with
+      // default value, this is very likely a duplicated track request, so we
+      // discard it.
+      // TODO: make remove hardcoded default title making it dynamic
+      // instead of 'Devopness - Painless DevOps to everyone' here
+      return
+    }
+
     segmentAnalytics.page(pageName)
   }
 

@@ -5,7 +5,6 @@ import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonProps } from 'src/components/SubMenu'
 import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
-import { Analytics } from 'src/helpers/Analytics'
 import { getColor } from 'src/helpers/theme'
 import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 
@@ -54,7 +53,6 @@ export interface Route {
 }
 
 export const navigateTo = (to: string) => () => {
-  Analytics.trackPageView(to)
   navigate(to, {
     state: {
       previous_pathname: location.pathname,

@@ -8,8 +8,6 @@ import {
   NavigateOptions,
 } from '@reach/router'
 
-import { Analytics } from 'src/helpers/Analytics'
-
 export interface HistoryLocationProps extends HistoryLocation {
   state: {
     previous_href?: string
@@ -30,7 +28,6 @@ const useLocation = () => {
   const initialState: NavigateHistoryProps = {
     location: globalHistory.location,
     navigate: (to: any, options?: NavigateOptions<{}>) => {
-      Analytics.trackPageView(to)
       if (isNaN(Number(to))) {
         const newOptions = {
           ...options,

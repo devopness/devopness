@@ -10,7 +10,9 @@ import LoadingForm from 'src/components/Forms/Loading'
 import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
+import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
+import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import useBreadcrumbGeneration from 'src/hooks/useBreadcrumbGeneration'
 import NotFound from 'src/pages/404'
 import Account from 'src/pages/Account'
@@ -76,6 +78,16 @@ const PUBLIC_ROUTES = [
   { component: Account.AccountVerify, path: 'account/verify' },
 ]
 
+const trackPageView = (pageName) => {
+  const previousPageTitle = document.title
+  const newPageTitle = buildPageTitleFromUrl(pageName)
+
+  if (newPageTitle !== previousPageTitle) {
+    setPageTitle(newPageTitle)
+    Analytics.trackPageView()
+  }
+}
+
 function App({ children, location }) {
   const { isLogged } = useAuth()
   useBreadcrumbGeneration()
@@ -84,6 +96,10 @@ function App({ children, location }) {
     new RegExp(
       `^/(${PUBLIC_ROUTES.map(({ path }) => path).join('|')})/?$`
     ).test(location.pathname) === false
+
+  // This `App` method is called multiple times for each route, should be
+  // called only once(?)
+  trackPageView(location.pathname)
 
   return (
     <SWRConfig value={values}>
