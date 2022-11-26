@@ -17,11 +17,13 @@ const NoActiveServers = ({ showServerList = false }: NoActiveServersProps) => {
   const { location } = useLocation()
 
   const navigateToAddServer = navigateTo(
-    `${location.pathname}${!/\/$/g.test(location.pathname) && '/'}servers/add/`
+    `${location.pathname}${
+      !/\/$/g.test(location.pathname) ? '/' : ''
+    }servers/add/`
   )
 
   const navigateToServerList = navigateTo(
-    `${location.pathname}${!/\/$/g.test(location.pathname) && '/'}servers/`
+    `${location.pathname}${!/\/$/g.test(location.pathname) ? '/' : ''}servers/`
   )
 
   return (
