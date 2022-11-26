@@ -61,16 +61,20 @@ const TeamMemberDetails = ({
         items: [
           {
             label: 'Last updated',
-            value: moment(teamMember?.user.updated_at).format(
-              'MMMM DD, YYYY, HH:mm:ss'
-            ),
+            value: teamMember?.user.updated_at
+              ? moment(new Date(teamMember?.user.updated_at)).format(
+                  'MMMM DD, YYYY, HH:mm:ss'
+                )
+              : '-',
             type: DetailsItemTypes.Text,
           },
           {
             label: 'Created at',
-            value: moment(teamMember?.user.created_at).format(
-              'MMMM DD, YYYY, HH:mm:ss'
-            ),
+            value: teamMember?.user.created_at
+              ? moment(new Date(teamMember?.user.created_at)).format(
+                  'MMMM DD, YYYY, HH:mm:ss'
+                )
+              : '-',
             type: DetailsItemTypes.Text,
           },
         ],

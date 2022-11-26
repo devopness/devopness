@@ -39,16 +39,20 @@ const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
         items: [
           {
             label: 'Last updated',
-            value: moment(pipeline?.updated_at).format(
-              'MMMM DD, YYYY, HH:mm:ss'
-            ),
+            value: pipeline?.updated_at
+              ? moment(new Date(pipeline?.updated_at)).format(
+                  'MMMM DD, YYYY, HH:mm:ss'
+                )
+              : '-',
             type: DetailsItemTypes.Text,
           },
           {
             label: 'Created at',
-            value: moment(pipeline?.created_at).format(
-              'MMMM DD, YYYY, HH:mm:ss'
-            ),
+            value: pipeline?.created_at
+              ? moment(new Date(pipeline?.created_at)).format(
+                  'MMMM DD, YYYY, HH:mm:ss'
+                )
+              : '-',
             type: DetailsItemTypes.Text,
           },
           {
