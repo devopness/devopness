@@ -9,18 +9,18 @@ export const useNotifications = () => {
   const { enqueueSnackbar } = useSnackbar()
 
   const notifyWarning = (message: string) => {
-    enqueueSnackbar<'warning'>(message, {
+    enqueueSnackbar(message, {
       variant: 'warning',
     })
   }
 
   const notifyError = (message: string) =>
-    enqueueSnackbar<'error'>(message, {
+    enqueueSnackbar(message, {
       variant: 'error',
     })
 
   const notifySuccess = (message: string) =>
-    enqueueSnackbar<'success'>(message, {
+    enqueueSnackbar(message, {
       variant: 'success',
     })
 
@@ -37,7 +37,7 @@ export const useNotifications = () => {
   }
 
   const notifyError403 = ({ message }: any) =>
-    enqueueSnackbar<'error'>(message, {
+    enqueueSnackbar(message, {
       variant: 'error',
     })
 

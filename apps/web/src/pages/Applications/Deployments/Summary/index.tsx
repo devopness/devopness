@@ -39,7 +39,6 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
     useResourcesByActionType(
       'application',
       parseInt(applicationId),
-      SdkModels.ActionType.Deploy,
       currentPage
     )
   )

@@ -41,15 +41,15 @@ export default {
       { handleResponse: (response) => response }
     ),
   addApplication: (
-    projectId: number,
+    environmentId: number,
     application: SdkModels.ApplicationProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) => {
     return handleApiResponse(
       () =>
-        devopnessApi.projects.applications.addProjectApplication(
-          projectId,
+        devopnessApi.environments.applications.addEnvironmentApplication(
+          environmentId,
           application
         ),
       callbackSuccess,

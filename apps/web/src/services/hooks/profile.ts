@@ -2,7 +2,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
 
-const fetcher = async () => devopnessApi.users.getUserCurrent()
+const fetcher = async () => devopnessApi.users.getUserMe()
 function useProfile(options: SWRConfiguration = {}) {
   const { data, error } = useSWR(`profile`, fetcher, options)
 

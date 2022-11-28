@@ -87,7 +87,6 @@ const EditApplication = ({
   const onSubmit = (formData: EditApplicationFormProps) => {
     const updateApplicationData: SdkModels.ApplicationUpdate = {
       id: Number(applicationId),
-      project_id: Number(projectId),
       name: '',
       source_provider_id: formData.source_provider?.value?.id,
       type: formData.application_type?.value,
@@ -107,13 +106,7 @@ const EditApplication = ({
       install_dependencies_prod:
         formData.install_dependencies?.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
-      environments: [
-        {
-          id: formData.environment.value,
-          name: formData.environment.label,
-          servers: formData.environment.servers,
-        },
-      ],
+      servers: formData.environment.servers,
     }
 
     if (formData.application_type.value === SdkModels.ApplicationType.Web) {

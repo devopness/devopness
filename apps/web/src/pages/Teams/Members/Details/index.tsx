@@ -31,7 +31,7 @@ const TeamMemberDetails = ({
         items: [
           {
             label: 'Name',
-            value: teamMember?.team.name,
+            value: teamMember?.team?.name,
             type: DetailsItemTypes.Text,
           },
         ],

@@ -41,7 +41,7 @@ export default {
           setApiAccessToken(response.access_token)
         }
         // TODO: get currentUser without an extra/dedicated API call just for that
-        devopnessApi.users.getUserCurrent().then((user) => {
+        devopnessApi.users.getUserMe().then((user) => {
           const currentUser: SdkModels.User = user.data
           Analytics.trackUserIdentity(
             currentUser.id,
@@ -56,7 +56,7 @@ export default {
   logout: (...others: Function[]) =>
     handleApiResponse(() => devopnessApi.users.logout(), ...others),
   getMyProfile: (...others: Function[]) =>
-    handleApiResponse(() => devopnessApi.users.getUserCurrent(), ...others),
+    handleApiResponse(() => devopnessApi.users.getUserMe(), ...others),
   refreshToken: (options: SdkModels.UserRefreshToken, ...others: Function[]) =>
     handleApiResponse(
       () => devopnessApi.users.refreshTokenUser(options),

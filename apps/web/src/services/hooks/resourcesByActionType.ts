@@ -7,33 +7,28 @@ const fetcher = async (
   key: string,
   resourceType: string,
   resourceId: number,
-  actionType: SdkModels.ActionType,
   page: number | undefined
 ) => {
-  const response =
-    await devopnessApi.actions.resources.listResourceActionsOfResourceTypeActionType(
-      resourceType,
-      resourceId,
-      actionType,
-      page
-    )
+  const response = await devopnessApi.actions.resources.listResourceActions(
+    resourceType,
+    resourceId,
+    page
+  )
   return response
 }
 
 const useResourcesByActionType = (
   resourceType: string,
   resourceId: number,
-  actionType: SdkModels.ActionType,
   page: number | null,
   options: SWRConfiguration = {}
 ) => {
   const { data, error, isValidating } = useSWR(
     resourceType && resourceId
       ? [
-          `actions/${resourceType}/${resourceId}/${actionType}?page=${page}`,
+          `actions/${resourceType}/${resourceId}?page=${page}`,
           resourceType,
           resourceId,
-          actionType,
           page,
         ]
       : undefined,

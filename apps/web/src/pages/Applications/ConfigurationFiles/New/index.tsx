@@ -49,8 +49,6 @@ const ConfigFileForm = ({
       key: newData.key,
       value: newData.value,
       hidden: false,
-      resource_id: Number(applicationId),
-      resource_type: 'application',
     })
   }
 

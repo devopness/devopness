@@ -39,8 +39,8 @@ describe('Team member', () => {
     expect(teamMember.error).toBeUndefined()
     expect(teamMember.isError).toBeFalsy()
     expect(teamMember.isLoading).toBeFalsy()
-    expect(teamMember.teamMember?.team.id).toBe(1)
-    expect(teamMember.teamMember?.user.id).toBe(1)
+    expect(teamMember.teamMember?.team?.id).toBe(1)
+    expect(teamMember.teamMember?.user?.id).toBe(1)
   })
 
   it('should be able to return a error', () => {

@@ -13,7 +13,7 @@ import useLocation from 'src/hooks/useLocation'
 import { useEnvironments } from 'src/redux/environments'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
-const ApplicationForm = ({ projectId }) => {
+const ApplicationForm = ({ environmentId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
 
   const { navigate } = useLocation()
@@ -22,12 +22,11 @@ const ApplicationForm = ({ projectId }) => {
   const { openedEnvironment } = useEnvironments()
 
   const onSubmit = (formData) => {
-    const newApplicationformData = {
+    const newApplicationFormData = {
       name: '',
       default_branch: 'master',
       app_directory: '',
       deployments_keep: 1,
-      project_id: projectId,
       push_to_deploy: false,
       source_provider_id: formData.source_provider.value.id,
       type: formData.application_type.value,
@@ -44,24 +43,18 @@ const ApplicationForm = ({ projectId }) => {
       install_dependencies_prod:
         formData.install_dependencies.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
-      environments: [
-        {
-          id: formData.environment.value,
-          name: formData.environment.label,
-          servers: formData.environment.servers,
-        },
-      ],
+      servers: formData.environment.servers,
     }
 
     if (formData.application_type.value === 'web') {
       if (formData.domain_name) {
-        newApplicationformData.domain_name = formData.domain_name
-        newApplicationformData.name = formData.domain_name
+        newApplicationFormData.domain_name = formData.domain_name
+        newApplicationFormData.name = formData.domain_name
       }
     } else {
-      newApplicationformData.name = formData.name
+      newApplicationFormData.name = formData.name
     }
-    addApplication(projectId, newApplicationformData)
+    addApplication(environmentId, newApplicationFormData)
   }
 
   const backToProjects = () => {
