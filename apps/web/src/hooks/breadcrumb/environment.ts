@@ -10,7 +10,6 @@ import {
   getProfileBreadcrumb,
   navigateTo,
 } from './'
-import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors, DropdownOption } from 'src/components/Dropdown'
@@ -29,6 +28,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticData {
@@ -48,7 +48,7 @@ interface BreadcrumbList {
     projectId: string | undefined,
     project: SdkModels.Project,
     environment: SdkModels.Environment | undefined,
-    setDeleteDialog: (open: boolean) => void
+    teamId: string | undefined
   ): Route
 }
 
@@ -348,9 +348,11 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
               ),
               disabled: !data.isProjectOwner,
-              title: data.isProjectOwner
-                ? ''
-                : 'Only the owner of the project can manage environments',
+              tooltip: {
+                value: data.isProjectOwner
+                  ? ''
+                  : 'Only the owner of the project can manage environments',
+              },
             },
           ],
         },
@@ -396,11 +398,68 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
+      data: (data, environmentId, projectId, project, environment, teamId) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+              label: environment ? environment.name : '',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
+            },
+            {
+              label: 'Team memberships',
+              onClick: () => {},
+              list: [],
+            },
+          ],
+          subcrumbs: [
+            {
+              label:
+                environment?.teams.find((team) => team.id === Number(teamId))
+                  ?.name ?? 'All team membership',
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: 'All team memberships',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${environmentId}/team-memberships/`
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add team membership',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                  ]
+                : [],
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
   ]
 }
 
 export const useEnvironmentBreadcrumb = (
-  { projectId, environmentId }: Params,
+  { projectId, environmentId, teamId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
@@ -409,7 +468,6 @@ export const useEnvironmentBreadcrumb = (
     environmentId,
     breadcrumbFetchOptions
   )
-  const { setDeleteDialog } = useUI()
 
   const { setBreadcrumb } = useBreadcrumb()
 
@@ -432,11 +490,12 @@ export const useEnvironmentBreadcrumb = (
           projectId,
           project,
           environmentData,
-          setDeleteDialog
+          teamId
         ),
         path: location.pathname,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,

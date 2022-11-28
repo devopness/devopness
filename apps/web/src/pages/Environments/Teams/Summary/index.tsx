@@ -9,9 +9,11 @@ import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
@@ -33,6 +35,7 @@ interface TeamMembershipProps {
 const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
   const { project } = useProject(projectId)
   const { profile } = useProfile()
+  const { navigate } = useLocation()
   const [isProjectOwner, setIsProjectOwner] = useState(false)
   const [tableData, setTableData] = useState<ApplicationTableData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -44,6 +47,7 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
     if (teams?.pageCount) {
       setPageCount(teams?.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teams?.pageCount])
 
   useEffect(() => {
@@ -54,32 +58,37 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
       role: data.role.name,
       actions: (
         <ActionsContainer key={data.id}>
-          <Button
-            disabled={!isProjectOwner}
-            type="button"
-            typeSize="medium"
+          <Tooltip
             title={
               isProjectOwner
                 ? ''
                 : 'Only the owner of the project can manage teams'
             }
-            color={getColor('gray50')}
-            icon="delete"
-            buttonType={ButtonType.OutlinedAuxiliary}
-            onClick={() => {}}
           >
-            REMOVE
-          </Button>
+            <Button
+              disabled={!isProjectOwner}
+              type="button"
+              typeSize="medium"
+              color={getColor('gray50')}
+              icon="delete"
+              buttonType={ButtonType.OutlinedAuxiliary}
+              onClick={() => navigate(`${data.id}/remove`)}
+            >
+              REMOVE
+            </Button>
+          </Tooltip>
         </ActionsContainer>
       ),
     }))
     setTableData(value || [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teams])
 
   useEffect(() => {
     if (!project?.data || !profile) return
-    const isProjectOwner = project?.data.created_by_user?.id === profile?.id
-    setIsProjectOwner(isProjectOwner)
+    const isProjectOwnerVar = project?.data.created_by_user?.id === profile?.id
+    setIsProjectOwner(isProjectOwnerVar)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [project?.data.created_by_user?.id, profile?.id])
 
   const columns: Column<ApplicationTableData>[] = [

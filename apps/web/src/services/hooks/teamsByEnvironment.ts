@@ -46,6 +46,7 @@ const useTeamsByEnvironment = (
         callbackError
       )
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [mutate]
   )
   const linkTeam = useCallback(
@@ -68,6 +69,7 @@ const useTeamsByEnvironment = (
         callbackError
       )
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [mutate]
   )
 
