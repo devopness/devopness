@@ -29,6 +29,7 @@ import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
+import BillingAndPlans from 'src/pages/Profile/BillingAndPlans'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Projects from 'src/pages/Projects'
@@ -265,6 +266,20 @@ const Router = () => {
                   <LoadingTable
                     cells={loadingTableCells.profile_teams_invitations}
                   />
+                }
+              />
+            </PrivateRouteWrapper>
+
+            <PrivateRouteWrapper as={PublicWrapper} path="billing">
+              <NotFound default subject="billing" />
+
+              <RouteWrapper
+                path="/"
+                Component={BillingAndPlans.Edit}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
                 }
               />
             </PrivateRouteWrapper>

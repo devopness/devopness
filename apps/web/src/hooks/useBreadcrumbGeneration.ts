@@ -1,6 +1,7 @@
 import { breadcrumbFetchOptions } from './breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
+import { useBillingBreadcrumb } from 'src/hooks/breadcrumb/billing'
 import { useCloudProviderBreadcrumb } from 'src/hooks/breadcrumb/cloudProvider'
 import { useCronJobBreadcrumb } from 'src/hooks/breadcrumb/cronJob'
 import { useDaemonsBreadcrumb } from 'src/hooks/breadcrumb/daemon'
@@ -45,6 +46,7 @@ const useBreadcrumbGeneration = () => {
   useRoleBreadcrumb(params || {}, profile, location)
   useTeamInvitationBreadcrumb(profile, location)
   useTeamMemberBreadcrumb(params || {}, profile, location)
+  useBillingBreadcrumb(profile, location)
   useNotFoundBreadcrumb()
 
   return null
