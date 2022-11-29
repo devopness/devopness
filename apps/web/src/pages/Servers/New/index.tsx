@@ -17,6 +17,7 @@ import SpecificationsStep3 from './SpecificationsStep3'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Container, OptionProps } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { Analytics } from 'src/helpers/Analytics'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import { useCloudProviders } from 'src/redux/cloud-providers'
@@ -173,6 +174,7 @@ const AddServer = () => {
 
   useEffect(() => {
     if (openedServer.success) {
+      Analytics.trackActionEvent('Server Created')
       handleRedirectAfterSuccess()
       resetOpenedServerData()
     }

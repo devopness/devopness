@@ -1,21 +1,19 @@
 import React, { useState, useEffect } from 'react'
-import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useProjects } from 'src/app/redux/projects'
-import useLocation from 'src/hooks/useLocation'
-import useFormError from 'src/hooks/useFormError'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 
-import { Label, Input, Container, Button, Alert } from 'src/components/Forms'
-
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-
-import WelcomeProjectStep from './WelcomeProjectStep'
-import ProjectHearder from './ProjectHearder'
 import FormStep from './FormStep'
-
+import ProjectHearder from './ProjectHearder'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import WelcomeProjectStep from './WelcomeProjectStep'
+import { useProjects } from 'src/app/redux/projects'
+import { Label, Input, Container, Button, Alert } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { Analytics } from 'src/helpers/Analytics'
+import useFormError from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 
 export interface ProjectFormProps {
   name: string
@@ -79,6 +77,9 @@ const ProjectForm = () => {
     if (openedProject.data && openedProject.success) {
       const project = openedProject.data
       const [firstEnvironment] = project.environments
+
+      Analytics.trackActionEvent('Project Created')
+      Analytics.trackActionEvent('Environment Created')
 
       navigateToTheProjectEnvironments(project.id, firstEnvironment.id)
     }

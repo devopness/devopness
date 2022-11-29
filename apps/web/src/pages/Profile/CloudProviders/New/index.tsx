@@ -1,20 +1,20 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useCloudProviders } from 'src/redux/cloud-providers'
+import { SdkModels } from '@devopness/sdk-js'
+
+import { useStaticData } from 'src/app/redux/static-data'
+import { Container, Steppers } from 'src/components/Forms'
+import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-
-import { Container, Steppers } from 'src/components/Forms'
-
+import CredentialsStep from 'src/pages/Profile/CloudProviders/New/CredentialStep'
 import ProviderStep, {
   CloudProviderOptions,
 } from 'src/pages/Profile/CloudProviders/New/ProviderStep'
-import CredentialsStep from 'src/pages/Profile/CloudProviders/New/CredentialStep'
-import { useStaticData } from 'src/app/redux/static-data'
-import { StepperDataProps } from 'src/components/Forms/Steppers'
+import { useCloudProviders } from 'src/redux/cloud-providers'
 
 interface CloudProviderForm {
   provider_code: {
@@ -58,14 +58,15 @@ const NewCloudProvider = () => {
     cloudProviders.providers?.filter(
       ({ cloud_services }) => !!cloud_services?.length
     ) || []
-  const credentials = validCloudProviders.find((provider) => provider?.code === providerCode)
-    ?.settings?.credential || []
+  const credentials =
+    validCloudProviders.find((provider) => provider?.code === providerCode)
+      ?.settings?.credential || []
   const credentialsKeys: string[] = credentials?.map(({ name }) => name) || []
   const cloudProvidersOptions: CloudProviderOptions[] = validCloudProviders.map(
     ({ code, name }) => ({
       value: code,
       label: name,
-      icon: code
+      icon: code,
     })
   )
   const steppersData: StepperDataProps<CloudProviderForm>[] = [
@@ -111,6 +112,7 @@ const NewCloudProvider = () => {
 
   useEffect(() => {
     if (openedCredential.success !== null) {
+      Analytics.trackActionEvent('Cloud Provider Credential Created')
       notifySuccess(openedCredential.success)
       resetOpenedCredentialSuccess()
       if (location.state?.previous_pathname) {

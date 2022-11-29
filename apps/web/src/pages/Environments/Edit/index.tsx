@@ -15,6 +15,7 @@ import {
 } from 'src/components/Forms'
 import Alert from 'src/components/Forms/Alert'
 import Select, { OptionProps } from 'src/components/Forms/Select'
+import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError, { parseApiError } from 'src/hooks/useFormError'
@@ -86,6 +87,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
           name: data.name,
         },
         () => {
+          Analytics.trackActionEvent('Environment Updated')
           notifySuccess('Updated environment')
           mutate()
           projectOnBoarding
