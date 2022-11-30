@@ -1,105 +1,107 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// import Container from '../Container'
-// import SelectCustom, { OptionProps } from '.'
-// import Label from '../Label'
+import SelectCustom, { OptionProps } from '.'
+import Container from '../Container'
+import Label from '../Label'
 
-// export const Default = () => {
-//   const options: OptionProps[] = [
-//     {
-//       value: 'Fix/DFE_462-Change-application',
-//       iconNameLabel: 'branch',
-//       iconNameLabelDescription: 'commit',
-//       label:
-//         'Fix/DFE_462-Change-application-terms-lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
-//       labelDescription: 'bdf1ab7e enhc.: Changes:',
-//     },
-//     {
-//       value: 'enh/dgf-991_breadcrumb-home-crumb',
-//       iconNameLabel: 'branch',
-//       iconNameLabelDescription: 'commit',
-//       label: 'enh/dgf-991_breadcrumb-home-crumb',
-//       labelDescription:
-//         '(bdf1ab7e) enhc.: Changes: lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
-//     },
-//     {
-//       value: 'enh/DGF-662-storybook_dynamic-error-return',
-//       iconNameLabel: 'branch',
-//       iconNameLabelDescription: 'commit',
-//       label: 'enh/DGF-662-storybook_dynamic-error-return',
-//       labelDescription: '(bdf1ab7e) enhc.: Changes:',
-//     },
-//   ]
+const options: OptionProps[] = [
+  {
+    value: 'Fix/DFE_462-Change-application',
+    iconNameLabel: 'branch',
+    iconNameLabelDescription: 'commit',
+    label:
+      'Fix/DFE_462-Change-application-terms-lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
+    labelDescription: 'bdf1ab7e enhc.: Changes:',
+  },
+  {
+    value: 'enh/dgf-991_breadcrumb-home-crumb',
+    iconNameLabel: 'branch',
+    iconNameLabelDescription: 'commit',
+    label: 'enh/dgf-991_breadcrumb-home-crumb',
+    labelDescription:
+      '(bdf1ab7e) enhc.: Changes: lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun lorem-ipsun-lorem-ipsun-lorem-ipsun-lorem-ipsun',
+  },
+  {
+    value: 'enh/DGF-662-storybook_dynamic-error-return',
+    iconNameLabel: 'branch',
+    iconNameLabelDescription: 'commit',
+    label: 'enh/DGF-662-storybook_dynamic-error-return',
+    labelDescription: '(bdf1ab7e) enhc.: Changes:',
+  },
+]
 
-//   return (
-//     <Container>
-//       <Label value={text('Label', 'Select a Branch')} />
-//       <SelectCustom
-//         name="select-custom-name"
-//         options={options}
-//         hideFirstIcon={boolean('Hide Fisrt Icon', false)}
-//         hideSecondIcon={boolean('Hide Second Icon', false)}
-//         disabled={boolean('Disabled', false)}
-//         readOnly={boolean('Read only', false)}
-//       />
-//     </Container>
-//   )
-// }
+export default {
+  title: 'Form/Select-Custom',
+  component: SelectCustom,
+  argTypes: {
+    isLoading: { control: 'boolean' },
+    hideFirstIcon: { control: 'boolean' },
+    hideSecondIcon: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+  },
+}
 
-// export const SelectError = () => {
-//   const withErrorState = boolean('Error State', true)
-//   const defaultError = {
-//     type: 'required',
-//     message: text('Error message', '*You need to fill thes field'),
-//   }
+const Template: ComponentStory<typeof SelectCustom> = (args) => {
+  return (
+    <Container>
+      <Label value="Select a Branch" />
+      <SelectCustom {...args} />
+    </Container>
+  )
+}
 
-//   return (
-//     <Container>
-//       <Label value={text('Label', 'Select a Branch')} />
-//       <SelectCustom
-//         name="select-custom-name"
-//         options={[]}
-//         placeholder="Select..."
-//         error={withErrorState ? defaultError : undefined}
-//       />
-//     </Container>
-//   )
-// }
+export const Default = Template.bind({})
 
-// export const SelectLoading = () => {
-//   const withLoadingState = boolean('Loading', true)
+Default.args = {
+  hideFirstIcon: false,
+  hideSecondIcon: false,
+  disabled: false,
+  readOnly: false,
+  name: 'select-custom-name',
+  options,
+}
 
-//   return (
-//     <Container>
-//       <Label value={text('Label', 'Select a Branch')} />
-//       <SelectCustom
-//         name="select-custom-name"
-//         options={[]}
-//         isLoading={withLoadingState}
-//       />
-//     </Container>
-//   )
-// }
+Default.parameters = {
+  controls: {
+    include: ['hideFirstIcon', 'hideSecondIcon', 'disabled', 'readOnly'],
+  },
+}
 
-// export const SelectHelp = () => (
-//   <Container>
-//     <Label
-//       value={text('Label', 'Select a Branch')}
-//       help={boolean('Help ', true)}
-//       helpValue={text('Tooltip Text', 'Help here!')}
-//     />
-//     <SelectCustom name="select-custom-name" options={[]} />
-//   </Container>
-// )
+export const SelectError = () => {
+  const withErrorState = true
+  const defaultError = {
+    type: 'required',
+    message: '*You need to fill thes field',
+  }
 
-// storiesOf('Forms/Select-Custom', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
-//   .add('SelectError', () => <SelectError />)
-//   .add('SelectLoading', () => <SelectLoading />)
-//   .add('SelectHelp', () => <SelectHelp />)
+  return (
+    <Container>
+      <Label value="Select a Branch" />
+      <SelectCustom
+        name="select-custom-name"
+        options={[]}
+        placeholder="Select..."
+        error={withErrorState ? defaultError : undefined}
+      />
+    </Container>
+  )
+}
 
-export {}
+export const SelectLoading = () => {
+  return (
+    <Container>
+      <Label value="Select a Branch" />
+      <SelectCustom name="select-custom-name" options={[]} isLoading />
+    </Container>
+  )
+}
+
+export const SelectHelp = () => (
+  <Container>
+    <Label value="Select a Branch" help helpValue="Help here!" />
+    <SelectCustom name="select-custom-name" options={[]} />
+  </Container>
+)
