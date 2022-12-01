@@ -1,81 +1,104 @@
-// import React from 'react'
-// import { SdkModels } from '@devopness/sdk-js'
-// import moment from 'moment'
-// import { storiesOf } from '@storybook/react'
-// import { boolean, select, text, withKnobs, date, number } from '@storybook/addon-knobs'
+import React from 'react'
 
-// import { getColor } from '../../helpers/theme'
-// import ProgressViewerHeader from '.'
+import { SdkModels } from '@devopness/sdk-js'
+import { ComponentStory } from '@storybook/react'
+import moment from 'moment'
 
-// interface IconOption {
-//   iconName: string;
-//   name: string;
-//   bgColorIcon: string;
-// }
+import ProgressViewerHeader from '.'
+import { getColor } from '../../helpers/theme'
 
-// interface ModuleIconOptions {
-//   [key: string]: IconOption;
-// }
+interface IconOption {
+  iconName: string
+  name: string
+  bgColorIcon: string
+}
 
-// const moduleIconOptions: ModuleIconOptions = {
-//   Server: { iconName: 'server', name: 'Server', bgColorIcon: `${getColor('server')}` },
-//   SSLCertificate: { iconName: 'devices', name: 'SSL Certificate', bgColorIcon: `${getColor('applications')}` },
-//   Cronjobs: { iconName: 'alarmOn', name: 'Cron job', bgColorIcon: `${getColor('cronJob')}` },
-//   'SSH Keys': { iconName: 'key', name: 'SSH Key', bgColorIcon: `${getColor('sshKey')}` },
-//   Network: { iconName: 'security', name: 'Network rule', bgColorIcon: `${getColor('networkRule')}` },
-//   Services: { iconName: 'fillGearFill', name: 'Service', bgColorIcon: `${getColor('service')}` },
-//   Applications: { iconName: 'devices', name: 'Application', bgColorIcon: `${getColor('applications')}` },
-//   Daemons: { iconName: 'eye2Line', name: 'Daemon', bgColorIcon: `${getColor('daemon')}` }
-// }
+interface ModuleIconOptions {
+  [key: string]: IconOption
+}
 
-// const statusOption = {
-//   Pending: SdkModels.ActionStatus.Pending,
-//   Failed: SdkModels.ActionStatus.Failed,
-//   'In Progress': SdkModels.ActionStatus.InProgress,
-//   Complete: SdkModels.ActionStatus.Completed
-// }
+const moduleIconOptions: ModuleIconOptions = {
+  Server: {
+    iconName: 'server',
+    name: 'Server',
+    bgColorIcon: `${getColor('server')}`,
+  },
+  SSLCertificate: {
+    iconName: 'devices',
+    name: 'SSL Certificate',
+    bgColorIcon: `${getColor('applications')}`,
+  },
+  Cronjobs: {
+    iconName: 'alarmOn',
+    name: 'Cron job',
+    bgColorIcon: `${getColor('cronJob')}`,
+  },
+  'SSH Keys': {
+    iconName: 'key',
+    name: 'SSH Key',
+    bgColorIcon: `${getColor('sshKey')}`,
+  },
+  Network: {
+    iconName: 'security',
+    name: 'Network rule',
+    bgColorIcon: `${getColor('networkRule')}`,
+  },
+  Services: {
+    iconName: 'fillGearFill',
+    name: 'Service',
+    bgColorIcon: `${getColor('service')}`,
+  },
+  Applications: {
+    iconName: 'devices',
+    name: 'Application',
+    bgColorIcon: `${getColor('applications')}`,
+  },
+  Daemons: {
+    iconName: 'eye2Line',
+    name: 'Daemon',
+    bgColorIcon: `${getColor('daemon')}`,
+  },
+}
 
-// export const Default = () => {
-//   const icons = select('Module', Object.keys(moduleIconOptions), 'Applications')
-//   const actionName = text('Action Type', 'Deploy')
-//   const registeredModuleName = text('Module Name', 'Devopness')
-//   const registeredModuleNameLink = text('Module Name URL Link', 'https://www.devopness.com')
-//   const titleLink = boolean('Title Link', true)
-//   const status = select('Status', statusOption, SdkModels.ActionStatus.InProgress)
-//   const environment = text('Environment Name', 'Production')
-//   const triggeredBy = text('Triggered By', 'alexandre@devopness.com')
-//   const branch = text('Branch', 'Branch: fea/DFE-103_UI_Component_View_devopness')
-//   const showModuleSubDescription = boolean('Show Auxiliar info', true)
-//   const dates = date('Started At')
-//   const success = number('Success', 2)
-//   const failed = number('Failed', 0)
-//   const isLoading = boolean('Is loading', false)
+export default {
+  title: 'ProgressViewer',
+  component: ProgressViewerHeader,
+  argTypes: {
+    icon: {
+      options: [...Object.keys(moduleIconOptions)],
+      control: {
+        type: 'select',
+      },
+    },
+  },
+}
 
-//   return (
-//     <ProgressViewerHeader
-//       actionName={actionName}
-//       moduleName={moduleIconOptions[icons].name}
-//       moduleIcon={{
-//         iconName: moduleIconOptions[icons].iconName,
-//         bgColorIcon: moduleIconOptions[icons].bgColorIcon,
-//       }}
-//       registeredModuleName={registeredModuleName}
-//       environmentName={environment}
-//       status={status}
-//       showModuleSubDescription={showModuleSubDescription}
-//       moduleSubDescription={branch}
-//       registeredModuleNameLink={titleLink ? registeredModuleNameLink : ''}
-//       startedAt={moment(dates).format('MMMM DD, YYYY, HH:mm:ss')}
-//       triggeredBy={triggeredBy}
-//       successCounter={success}
-//       failedCounter={failed}
-//       isLoading={isLoading}
-//     />
-//   )
-// }
+const Template: ComponentStory<any> = (args) => {
+  return (
+    <ProgressViewerHeader
+      {...args}
+      moduleName={moduleIconOptions[args.icon].name}
+      moduleIcon={{
+        iconName: moduleIconOptions[args.icon].iconName,
+        bgColorIcon: moduleIconOptions[args.icon].bgColorIcon,
+      }}
+    />
+  )
+}
+export const Default = Template.bind({})
 
-// storiesOf('Progress Viewer Header', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
-
-export { }
+Default.args = {
+  actionName: 'Deploy',
+  registeredModuleName: 'Devopness',
+  environmentName: 'Production',
+  status: SdkModels.ActionStatus.InProgress,
+  showModuleSubDescription: false,
+  moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+  registeredModuleNameLink: 'sssss',
+  startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
+  triggeredBy: 'triggeredBy',
+  successCounter: 1,
+  failedCounter: 1,
+  isLoading: false,
+  icon: 'Server',
+}
