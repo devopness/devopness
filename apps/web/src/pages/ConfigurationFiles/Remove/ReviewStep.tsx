@@ -7,7 +7,7 @@ import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent
 
 const ReviewStep: React.FC = () => {
   const { watch } = useFormContext()
-  const watchName = watch('name')
+  const watchName = watch('configFileName')
 
   return (
     <>

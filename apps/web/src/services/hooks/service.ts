@@ -41,6 +41,7 @@ const useService = (serviceId: number, options: SWRConfiguration = {}) => {
       errorCallback && errorCallback(error)
     }
   }
+
   return {
     service: data?.data,
     pageCount: data?.pageCount,

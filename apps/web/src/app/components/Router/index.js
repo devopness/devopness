@@ -18,10 +18,10 @@ import NotFound from 'src/pages/404'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
-import ConfigurationFiles from 'src/pages/Applications/ConfigurationFiles'
 import Deploy from 'src/pages/Applications/Deploy'
 import Deployments from 'src/pages/Applications/Deployments'
 import SSL from 'src/pages/Applications/SSL'
+import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
 import Environments from 'src/pages/Environments'
@@ -43,7 +43,6 @@ import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
 import PrivatePage from 'src/router/templates/PrivatePage'
-import ApplicationConfigurationFilesWrapper from 'src/router/wrappers/ApplicationConfigurationFilesWrapper'
 import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
 import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
 import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsWrapper'
@@ -53,7 +52,6 @@ import EnvironmentServersWrapper from 'src/router/wrappers/EnvironmentServersWra
 import EnvironmentServicesWrapper from 'src/router/wrappers/EnvironmentServicesWrapper'
 import EnvironmentSSHKeysWrapper from 'src/router/wrappers/EnvironmentSSHKeysWrapper'
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
-import OpenedConfigFileWrapper from 'src/router/wrappers/OpenedConfigFileWrapper'
 import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
 import OpenedDaemonWrapper from 'src/router/wrappers/OpenedDaemonWrapper'
 import OpenedEnvironmentWrapper from 'src/router/wrappers/OpenedEnvironmentWrapper'
@@ -489,6 +487,47 @@ const Router = () => {
                     path=":resource/:resourceId/pipelines/:pipelineId/steps/:stepId/remove"
                     Component={PipelineSteps.Remove}
                     fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/files"
+                    Component={ConfigurationFiles.Summary}
+                    fallback={
+                      <LoadingTable
+                        cells={loadingTableCells.application_config_files}
+                      />
+                    }
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/files/add"
+                    Component={ConfigurationFiles.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/files/:configFileId"
+                    Component={ConfigurationFiles.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/files/:configFileId/edit"
+                    Component={ConfigurationFiles.Edit}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/files/:configFileId/remove"
+                    Component={ConfigurationFiles.Remove}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
                   />
                   <RouteWrapper
                     path="/"
@@ -931,56 +970,6 @@ const Router = () => {
                             }
                           />
                         </ApplicationDeploymentsWrapper>
-                      </PrivateRouteWrapper>
-                      <PrivateRouteWrapper as={ProjectsWrapper} path="files">
-                        <NotFound default subject="configuration-files" />
-                        <RouteWrapper
-                          path="add"
-                          Component={ConfigurationFiles.New}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                        <OpenedConfigFileWrapper path=":configFileId">
-                          <RouteWrapper
-                            path="/"
-                            Component={ConfigurationFiles.Details}
-                            fallback={<ViewDetailsLoading />}
-                          />
-                          <RouteWrapper
-                            path="edit"
-                            Component={ConfigurationFiles.Edit}
-                            fallback={
-                              <Container>
-                                <LoadingForm />
-                              </Container>
-                            }
-                          />
-                          <RouteWrapper
-                            path="remove"
-                            Component={ConfigurationFiles.Remove}
-                            fallback={
-                              <Container>
-                                <LoadingForm />
-                              </Container>
-                            }
-                          />
-                        </OpenedConfigFileWrapper>
-                        <ApplicationConfigurationFilesWrapper path="/">
-                          <RouteWrapper
-                            path="/"
-                            Component={ConfigurationFiles.Summary}
-                            fallback={
-                              <LoadingTable
-                                cells={
-                                  loadingTableCells.application_config_files
-                                }
-                              />
-                            }
-                          />
-                        </ApplicationConfigurationFilesWrapper>
                       </PrivateRouteWrapper>
                     </OpenedApplicationWrapper>
                   </PrivateRouteWrapper>

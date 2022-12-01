@@ -16,7 +16,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -24,6 +23,7 @@ import { useServices } from 'src/redux/services'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
+import useVariable from 'src/services/hooks/variable'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
@@ -32,6 +32,11 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
 ]
 
 type OpenedServiceEnvironmentId =
@@ -54,6 +59,7 @@ interface BreadcrumbList {
     serviceId: string | undefined,
     data: GetStaticData,
     service: SdkModels.Service,
+    configFile: SdkModels.Variable,
     userPermissions: string[] | undefined,
     restartServiceById: (
       serviceId: number,
@@ -159,6 +165,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         serviceId,
         data,
         service,
+        configFile,
         userPermissions,
         restartServiceById,
         reloadServiceById,
@@ -186,6 +193,20 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ]
             : [],
           submenuButtons: [
+            {
+              color: getColor('gray30'),
+              label: 'SETTINGS',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Configuration files',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${serviceId}/files/`
+                  ),
+                },
+              ],
+            },
             {
               color: getColor('white'),
               label: 'ACTIONS',
@@ -431,11 +452,258 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
+            {
+              label: `${service?.type_human_readable}`,
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            {
+              label: 'Configuration files',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD CONFIGURATION FILE',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${serviceId}/files/add/`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service
+            ? [
+                {
+                  label: `${service.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                  ],
+                  onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+                },
+                {
+                  label: 'Configuration files',
+                  list: [],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${serviceId}/files/`
+                  ),
+                },
+                { label: 'Add', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
+      data: (serviceId, data, service, configFile, userPermissions) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs:
+            service && configFile
+              ? [
+                  {
+                    label: `${service.type_human_readable}`,
+                    list: [
+                      {
+                        label: 'All services',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                      },
+                      {
+                        label: 'Add service',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/`
+                    ),
+                  },
+                  {
+                    label: configFile.key,
+                    list: [],
+                  },
+                ]
+              : [],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('application:update')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${serviceId}/files/${configFile?.id}/edit`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:update')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('application:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions?.includes('application:delete')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${serviceId}/files/${configFile?.id}/remove`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:delete')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('application:delete'),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
+      data: (serviceId, data, service, configFile) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs:
+            service && configFile
+              ? [
+                  {
+                    label: `${service?.type_human_readable}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/`
+                    ),
+                  },
+                  {
+                    label: configFile.key,
+                    list: [],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/files/${configFile.id}/`
+                    ),
+                  },
+                  { label: 'Edit', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
+      data: (serviceId, data, service, configFile) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs:
+            service && configFile
+              ? [
+                  {
+                    label: `${service?.type_human_readable}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/`
+                    ),
+                  },
+                  {
+                    label: configFile.key,
+                    list: [],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/files/${configFile.id}/`
+                    ),
+                  },
+                  { label: 'Remove', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
+        },
+      }),
+    },
   ]
 }
 
 export const useServiceBreadcrumb = (
-  { projectId, environmentId, serviceId }: Params,
+  { projectId, environmentId, serviceId, configFileId, resourceId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
@@ -444,9 +712,10 @@ export const useServiceBreadcrumb = (
     environmentId,
     breadcrumbFetchOptions
   )
+  const { variable: configFile } = useVariable(parseInt(configFileId || ''))
 
   const { service } = useService(
-    parseInt(serviceId || ''),
+    parseInt(serviceId || resourceId || ''),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
@@ -470,9 +739,10 @@ export const useServiceBreadcrumb = (
       )
       setBreadcrumb({
         ...currentOptions.data(
-          serviceId,
+          serviceId ?? resourceId,
           genericData,
           service,
+          configFile,
           environmentData.current_user_permissions,
           restartServiceById,
           reloadServiceById,
@@ -490,6 +760,7 @@ export const useServiceBreadcrumb = (
     location,
     service,
     serviceId,
+    configFile,
   ])
   return {}
 }
