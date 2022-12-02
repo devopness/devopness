@@ -1,24 +1,44 @@
-// import React from 'react'
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, boolean } from '@storybook/addon-knobs'
-// import { action } from '@storybook/addon-actions'
+import React from 'react'
 
-// import Pagination from './'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// const Default = () => {
-//   return (<Pagination
-//     disableAllActions={boolean('Disable all actions', false)}
-//     disablePreviousActions={boolean('First page', false)}
-//     disableNextActions={boolean('Last page', false)}
-//     hideFirstAndLastButton={boolean('Hide First and Last', false)}
-//     firstPaginateAction={action('Paginate to first page')}
-//     previousPaginateAction={action('Paginate to previous page')}
-//     nextPaginateAction={action('Paginate to next page')}
-//     lastPaginateAction={action('Paginate to last page')}
-//   />)
-// }
-// storiesOf('Components/Pagination/Default', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
+import Pagination from './'
 
-export {}
+export default {
+  title: 'Pagination',
+  component: Pagination,
+  argTypes: {
+    firstPaginateAction: { action: 'First page click' },
+    previousPaginateAction: { action: 'Previous page click' },
+    nextPaginateAction: { action: 'Next page click' },
+    lastPaginateAction: { action: 'Last page click' },
+    disableAllActions: { control: 'boolean' },
+    disablePreviousActions: { control: 'boolean' },
+    disableNextActions: { control: 'boolean' },
+    hideFirstAndLastButton: { control: 'boolean' },
+  },
+}
+
+const Template: ComponentStory<typeof Pagination> = (args) => {
+  return <Pagination {...args} />
+}
+
+export const Default = Template.bind({})
+
+Default.args = {
+  disableAllActions: false,
+  disablePreviousActions: false,
+  disableNextActions: false,
+  hideFirstAndLastButton: false,
+}
+
+Default.parameters = {
+  controls: {
+    exclude: [
+      'firstPaginateAction',
+      'previousPaginateAction',
+      'nextPaginateAction',
+      'lastPaginateAction',
+    ],
+  },
+}

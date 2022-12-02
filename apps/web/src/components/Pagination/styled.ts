@@ -13,17 +13,17 @@ export const ContainerPagination = styled.div`
 `
 
 const hideFirstAndLastButton = css`
-  & > devopness-button:nth-child(1),
-  > devopness-button:nth-child(4) {
+  & > button:nth-child(1),
+  > button:nth-child(4) {
     visibility: hidden;
   }
 `
 
 export const PaginationContent = styled.div<PaginationContentProps>`
   display: flex;
-  & > devopness-button:nth-child(1),
-  > devopness-button:nth-child(2),
-  > devopness-button:nth-child(3) {
+  & > button:nth-child(1),
+  > button:nth-child(2),
+  > button:nth-child(3) {
     margin-right: 15px;
   }
   ${(props) => props.hideFirstAndLastButton && hideFirstAndLastButton}
