@@ -6,7 +6,9 @@ export default {
   fetchRepositories: (providerId: number, ...others: Function[]) =>
     handleApiResponse(
       () =>
-        devopnessApi.sourceProviders.repositories.listRepositories(providerId),
+        devopnessApi.sourceProviders.repositories.listSourceProviderRepositories(
+          providerId
+        ),
       ...others
     ),
   fetchRepository: (
@@ -17,10 +19,10 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.sourceProviders.repositories.getRepository(
-          sourceProviderId,
+        devopnessApi.sourceProviders.repositories.getSourceProviderRepository(
+          repositoryName,
           repositoryOwner,
-          repositoryName
+          sourceProviderId
         ),
       ...others
     ),

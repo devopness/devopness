@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { Column, Cell, CellProps } from 'react-table'
+import { Column, CellProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
@@ -75,8 +75,8 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
     )
 
     const tableListData = orderedDeploymentList.map((deploy) => {
-      const branch = deploy.commit?.branch
-      const hash = deploy.commit?.hash
+      const branch = deploy.action_data?.commit?.branch
+      const hash = deploy.action_data?.commit?.hash
 
       return {
         ...deploy,
@@ -88,7 +88,7 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
               : branch,
           hash: hash?.slice(0, 8),
         },
-      }
+      } as DeploymentData
     })
 
     setTableData(tableListData)
