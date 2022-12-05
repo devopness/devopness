@@ -62,7 +62,7 @@ const SignUp = () => {
   } = useAuth()
 
   const onSubmit = (data: SdkModels.UserCreate) => {
-    Analytics.trackActionEvent('Sign Up Form Submitted')
+    Analytics.trackActionEvent('Sign Up Form Submitted', { email: data.email })
     signUp(data)
     setRegisteredEmail(data.email)
   }
@@ -97,16 +97,23 @@ const SignUp = () => {
         warning: true,
         message: `An email has been sent to ${registeredEmail} with further instructions.`,
       })
+      Analytics.trackActionEvent('Inactive User Created', {
+        email: registeredEmail,
+      })
       setRegisteredEmail('')
     }
   }, [signupDone])
 
   useEffect(() => {
     if (errorResponse?.message) {
+      const errorMessage = errorResponse?.message || 'An error occurred!'
       setDisplayAlert({
         ...defaultInitialAlertState,
         error: true,
-        message: errorResponse?.message || 'An error occurred!',
+        message: errorMessage,
+      })
+      Analytics.trackActionEvent('Sign Up Form Error', {
+        error_message: errorMessage,
       })
       resetErrors()
     }

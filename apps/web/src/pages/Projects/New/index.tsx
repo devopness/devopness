@@ -52,7 +52,10 @@ const ProjectForm = () => {
     setSubmitting(true)
   }
 
-  const navigateToProjects = () => navigate('../')
+  const navigateToProjects = () => {
+    Analytics.trackActionEvent('Add Project Cancel Button Clicked')
+    navigate('../')
+  }
 
   const navigateToTheProjectEnvironments = (
     projectId: number,
@@ -78,8 +81,12 @@ const ProjectForm = () => {
       const project = openedProject.data
       const [firstEnvironment] = project.environments
 
-      Analytics.trackActionEvent('Project Created')
-      Analytics.trackActionEvent('Environment Created')
+      Analytics.trackActionEvent('Project Created', {
+        project_id: openedProject.data.id,
+      })
+      Analytics.trackActionEvent('Environment Created', {
+        environment_type: firstEnvironment.type,
+      })
 
       navigateToTheProjectEnvironments(project.id, firstEnvironment.id)
     }

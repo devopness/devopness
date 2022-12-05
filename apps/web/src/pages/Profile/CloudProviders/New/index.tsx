@@ -112,9 +112,12 @@ const NewCloudProvider = () => {
 
   useEffect(() => {
     if (openedCredential.success !== null) {
-      Analytics.trackActionEvent('Cloud Provider Credential Created')
+      Analytics.trackActionEvent('Cloud Provider Credential Created', {
+        cloud_provider: openedCredential.data?.provider?.name,
+      })
       notifySuccess(openedCredential.success)
       resetOpenedCredentialSuccess()
+
       if (location.state?.previous_pathname) {
         navigate(location.state.previous_pathname)
       } else {

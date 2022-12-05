@@ -8,11 +8,13 @@ import {
 } from '../../../components/Forms'
 import { Img, ButtonGroup } from './styled'
 import EMPTY_SERVER_IMAGE from 'src/assets/images/empty-server-image.png'
+import { Analytics } from 'src/helpers/Analytics'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
 interface NoActiveServersProps {
   showServerList?: boolean
 }
+
 const NoActiveServers = ({ showServerList = false }: NoActiveServersProps) => {
   const { location } = useLocation()
 
@@ -49,7 +51,13 @@ const NoActiveServers = ({ showServerList = false }: NoActiveServersProps) => {
             SERVERS LIST
           </Button>
         )}
-        <Button type="button" onClick={navigateToAddServer}>
+        <Button
+          type="button"
+          onClick={() => {
+            Analytics.trackActionEvent('Server Add Button Clicked')
+            navigateToAddServer()
+          }}
+        >
           ADD SERVER
         </Button>
       </ButtonGroup>

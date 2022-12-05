@@ -1,18 +1,15 @@
 import React, { useState, useEffect, useMemo } from 'react'
 
-import useEnvironment from 'src/services/hooks/environment'
-
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
-
-import Servers from 'src/pages/Servers'
-
-import { getColor } from 'src/helpers/theme'
+import { Analytics } from 'src/helpers/Analytics'
 import { IF } from 'src/helpers/conditions'
-
-import useLocation from 'src/hooks/useLocation'
+import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
+import Servers from 'src/pages/Servers'
+import useEnvironment from 'src/services/hooks/environment'
 
 interface ModuleCountProps {
   servers: number
@@ -92,8 +89,11 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
 const Modules = ({ projectId, environmentId }: ModulesProps) => {
   const [moduleData, setModuleData] =
     useState<ModuleCountProps>(defaultModuleData)
-  const { data: environment, isLoading } = useBreadcrumbState(useEnvironment(
-    environmentId, { revalidateOnFocus: true, revalidateIfStale: true })
+  const { data: environment, isLoading } = useBreadcrumbState(
+    useEnvironment(environmentId, {
+      revalidateOnFocus: true,
+      revalidateIfStale: true,
+    })
   )
   const navigationBase = {
     projectEnvironment: '/',
@@ -199,6 +199,14 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
 
   const showData = environment?.id === parseInt(environmentId)
 
+  useEffect(() => {
+    if (!hasActiveServers) {
+      Analytics.trackActionEvent('Environment Kickoff', {
+        environment_type: environment?.type,
+      })
+    }
+  }, [hasActiveServers])
+
   if (hasActiveServers || isLoading) {
     return (
       <CardContainer>
@@ -218,9 +226,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     )
   }
   return (
-    <Servers.NoActiveServers
-      showServerList={!!environment?.servers?.length}
-    />
+    <Servers.NoActiveServers showServerList={!!environment?.servers?.length} />
   )
 }
 

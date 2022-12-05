@@ -2,8 +2,6 @@ import React, { Fragment, useEffect, useRef } from 'react'
 
 import connectionStepImage from 'assets/images/create_setupstep2.png'
 
-import { useNotifications } from '../../../hooks/notification'
-
 import {
   Text,
   Illustration,
@@ -11,8 +9,9 @@ import {
   TextArea,
   Input,
 } from '../../../components/Forms'
-
+import { useNotifications } from '../../../hooks/notification'
 import { Img, ContentImage, ContentFlex, CopyClipboard, Loader } from './styled'
+import { Analytics } from 'src/helpers/Analytics'
 
 interface ConnectionStepProps {
   useFormContext: any
@@ -62,7 +61,14 @@ const ConnectionStep = (props: ConnectionStepProps) => {
       </Illustration>
       <ContentFlex>
         <Label value="Server IP" />
-        <CopyClipboard onClick={() => copyToClipboard(props.ip_address)}>
+        <CopyClipboard
+          onClick={() => {
+            copyToClipboard(props.ip_address)
+            Analytics.trackActionEvent(
+              'Server Setup Connection Server IP Clipboard Button Clicked'
+            )
+          }}
+        >
           Copy to clipboard
         </CopyClipboard>
       </ContentFlex>
@@ -80,7 +86,12 @@ const ConnectionStep = (props: ConnectionStepProps) => {
           <ContentFlex>
             <Label value="Command to connect" />
             <CopyClipboard
-              onClick={() => copyToClipboard(props.connectCommand)}
+              onClick={() => {
+                copyToClipboard(props.connectCommand)
+                Analytics.trackActionEvent(
+                  'Server Setup Connection Command Clipboard Button Clicked'
+                )
+              }}
             >
               Copy to clipboard
             </CopyClipboard>

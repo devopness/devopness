@@ -110,6 +110,9 @@ const Login = () => {
   useEffect(() => {
     if (errorResponse) {
       const message = errorResponse?.message
+      Analytics.trackActionEvent('Sign In Form Error', {
+        error_message: message,
+      })
       handleSetDisplayAlertError(message)
       setRequestErrors(null)
     }

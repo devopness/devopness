@@ -26,6 +26,7 @@ import {
   useStyleStepIconStyles,
   useStylesStep,
 } from './styled'
+import { Analytics } from 'src/helpers/Analytics'
 import useFormError from 'src/hooks/useFormError'
 
 interface StyleStepIconProps {
@@ -119,6 +120,12 @@ interface StepFormProps<T extends FieldValues> {
     borderColor: string
   }
   updateCurrentStep?(step: number): void
+
+  /**
+   * This property enables a Analytics.trackActionEvent call
+   * for buttons and form events: prev, next, submit and error.
+   */
+  trackEvents?: boolean
 }
 
 const StyleStepIcon = ({ active, icon }: StyleStepIconProps): JSX.Element => {
@@ -147,6 +154,7 @@ function StepForm<T extends FieldValues>({
   waitingMode,
   forwardButton,
   updateCurrentStep,
+  trackEvents,
 }: StepFormProps<T>): JSX.Element {
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
@@ -160,6 +168,7 @@ function StepForm<T extends FieldValues>({
   useFormError(error, useFormMethods.setError, fieldList)
 
   useEffect(() => {
+    Analytics.trackActionEvent(`Step ${steppersData[stepCurrent].label} Showed`)
     updateCurrentStep && updateCurrentStep(stepCurrent)
   }, [stepCurrent, updateCurrentStep])
 
@@ -204,19 +213,43 @@ function StepForm<T extends FieldValues>({
   }
 
   const handleCancel = () => {
+    if (trackEvents) {
+      Analytics.trackActionEvent(
+        `${steppersData[stepCurrent].label} Cancel Button Clicked`
+      )
+    }
     onCancel()
   }
 
   const handlePrev = () => {
+    if (trackEvents) {
+      Analytics.trackActionEvent(
+        `${steppersData[stepCurrent].label} Prev Button Clicked`
+      )
+    }
     setStepCurrent((stepCurrent) => stepCurrent - 1)
   }
 
   const onSubmitValidate: SubmitHandler<T> = (data: UnpackNestedValue<T>) => {
-    const submit = () => onSubmit(data)
+    const submit = () => {
+      onSubmit(data)
+      if (trackEvents) {
+        Analytics.trackActionEvent(
+          `${steppersData[stepCurrent].label} Submitted`
+        )
+      }
+    }
     validateFormBeforeExecuteAction(submit)
   }
 
   const handleNext = () => {
+    if (trackEvents) {
+      Analytics.trackActionEvent(
+        `${steppersData[stepCurrent].label} ${
+          forwardButton?.value || 'Next'
+        } Button Clicked`
+      )
+    }
     const next = () => setStepCurrent((stepCurrent: number) => stepCurrent + 1)
     validateFormBeforeExecuteAction(next)
   }
@@ -277,6 +310,11 @@ function StepForm<T extends FieldValues>({
 
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors.message) {
+      if (trackEvents) {
+        Analytics.trackActionEvent(`${steppersData[stepCurrent].label} Error`, {
+          error_message: errors.message || 'An error occurred!',
+        })
+      }
       return <Alert type="error" alertDescription={errors.message} />
     }
   }
@@ -395,6 +433,7 @@ StepForm.defaultProps = {
   waitingMode: false,
   error: null,
   success: null,
+  trackEvents: true,
 }
 
 export default StepForm

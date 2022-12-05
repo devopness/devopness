@@ -22,6 +22,7 @@ import {
   Container,
   Alert,
 } from 'src/components/Forms'
+import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
@@ -97,6 +98,10 @@ const AccessCredentials = () => {
       token: token as string,
     }
 
+    Analytics.trackActionEvent('Verify Access Credentials Form Submited', {
+      email: userVerify.email,
+    })
+
     activateUserAccount({
       userVerify,
       isLogged,
@@ -131,10 +136,15 @@ const AccessCredentials = () => {
 
   useEffect(() => {
     if (activeUserAccount?.error) {
+      const errorMessage =
+        activeUserAccount?.error?.message || 'An error occurred!'
       setDisplayAlert({
         ...defaultInitialAlertState,
         error: true,
-        message: activeUserAccount?.error?.message || 'An error occurred!',
+        message: errorMessage,
+      })
+      Analytics.trackActionEvent('Verify Access Credentials Form Error', {
+        error_message: errorMessage,
       })
       handleDisableForm(false)
       resetActivateUserAccountData()
@@ -150,6 +160,9 @@ const AccessCredentials = () => {
         error: true,
         message: message,
       })
+      Analytics.trackActionEvent('Verify Access Credentials Form Error', {
+        error_message: message,
+      })
       setRequestErrors(null)
       handleDisableForm(false)
     }
@@ -159,6 +172,7 @@ const AccessCredentials = () => {
     if (activeUserAccount.success) {
       handleDisableForm(false)
       notifySuccess(activeUserAccount.success)
+
       !isLogged && login(credentialsLogin)
     }
   }, [activeUserAccount.success])
@@ -169,6 +183,14 @@ const AccessCredentials = () => {
     }
     if (isLogged && activeUserAccount.success) {
       const { from_invitation } = searchParams
+
+      const userSource =
+        from_invitation === 'true' ? 'from_invitation' : 'from_webapp'
+
+      Analytics.trackActionEvent('User Activated', {
+        source: userSource,
+        email: credentialsLogin.email,
+      })
 
       navigate(
         from_invitation === 'true' ? '/profile/teams/invitations' : '/projects'

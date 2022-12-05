@@ -174,7 +174,9 @@ const AddServer = () => {
 
   useEffect(() => {
     if (openedServer.success) {
-      Analytics.trackActionEvent('Server Created')
+      Analytics.trackActionEvent('Server Created', {
+        provider_name: openedServer.data?.provider_name_human_readable,
+      })
       handleRedirectAfterSuccess()
       resetOpenedServerData()
     }

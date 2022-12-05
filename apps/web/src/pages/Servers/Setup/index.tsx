@@ -1,16 +1,16 @@
 import React, { useEffect } from 'react'
-import { find } from 'lodash'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider, useFormContext } from 'react-hook-form'
 
-import { useServers } from '../../../redux/servers'
-import { useActions } from '../../../app/redux/actions'
+import { SdkModels } from '@devopness/sdk-js'
+import { find } from 'lodash'
 
+import { useActions } from '../../../app/redux/actions'
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
-
-import InstructionStep from './InstructionStep'
+import { useServers } from '../../../redux/servers'
 import ConnectionStep from './ConnectionStep'
+import InstructionStep from './InstructionStep'
+import { Analytics } from 'src/helpers/Analytics'
 import useLocation from 'src/hooks/useLocation'
 
 interface SetupFormProps {
@@ -68,6 +68,7 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
 
   useEffect(() => {
     if (openedServerAction) {
+      Analytics.trackActionEvent('Server Setup Connection Successful')
       handleRedirectToActionViewer(openedServerAction)
     }
   }, [openedServerAction])

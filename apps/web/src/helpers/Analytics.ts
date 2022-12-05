@@ -18,8 +18,11 @@ export class Analytics {
     segmentAnalytics.reset()
   }
 
-  public static trackActionEvent(eventName: string) {
-    segmentAnalytics.track(eventName)
+  public static trackActionEvent(
+    eventName: string,
+    eventProperties?: Record<string, any>
+  ) {
+    segmentAnalytics.track(eventName, eventProperties)
   }
 
   public static trackGroupCall(groupId: string) {

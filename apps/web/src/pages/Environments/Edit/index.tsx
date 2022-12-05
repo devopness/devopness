@@ -77,6 +77,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
   useFormError(isError, setError, fieldList)
 
   const onSubmit = async (data: FormData) => {
+    Analytics.trackActionEvent('Environment Edit Submitted')
     setFormError(null)
     try {
       await modify.update(
@@ -87,7 +88,10 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
           name: data.name,
         },
         () => {
-          Analytics.trackActionEvent('Environment Updated')
+          Analytics.trackActionEvent('Environment Updated', {
+            environment_type: data.type.value,
+            id: environmentId,
+          })
           notifySuccess('Updated environment')
           mutate()
           projectOnBoarding
@@ -98,12 +102,16 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
       )
     } catch (error) {
       const parsedError = parseApiError(error as Error)
+      Analytics.trackActionEvent('Environment Edit Error', {
+        error_message: parsedError.formError.apiMessage,
+      })
       setFormError(parsedError.formError)
       setError(...parsedError.fieldError)
     }
   }
 
   const backToEnvironmentsList = () => {
+    Analytics.trackActionEvent('Environment Edit Cancel Button Clicked')
     navigate('../../')
   }
 
