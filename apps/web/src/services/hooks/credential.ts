@@ -1,7 +1,9 @@
-import { ApiResponse } from '@devopness/sdk-js'
+import { useCallback } from 'react'
+
+import { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi from 'src/services/devopness/api'
+import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (credentialId: number) => {
   return devopnessApi.cloudProviderCredentials.getCredential(credentialId)
@@ -19,24 +21,25 @@ const useCredential = (
     options
   )
 
-  const modify = {
-    delete: async (
-      projectId?: number,
-      callback?: (response: ApiResponse<void>) => void
+  const deleteCredential = useCallback(
+    async (
+      credentialId: number,
+      callbackSuccess?: (response: ApiResponse<void>) => void,
+      callbackError?: (error: Error) => void
     ) => {
-      if (!projectId) return
-      try {
-        const response =
-          await devopnessApi.cloudProviderCredentials.deleteCredential(
-            projectId
-          )
-        mutate()
-        return callback && callback(response)
-      } catch (error) {
-        throw error
-      }
+      handleApiMutate<
+        ApiResponse<void>,
+        SdkExceptions.ApiError<SdkModels.TeamRelation>
+      >(
+        () =>
+          devopnessApi.cloudProviderCredentials.deleteCredential(credentialId),
+        callbackSuccess,
+        callbackError
+      )
     },
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mutate]
+  )
 
   return {
     credential: data?.data,
@@ -44,7 +47,7 @@ const useCredential = (
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    modify,
+    deleteCredential,
   }
 }
 

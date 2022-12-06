@@ -48,7 +48,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   } = useRoutes()
   const { ui, setDeleteDialog } = useUI()
   const { openedProject } = useProjects()
-  const { credential, modify: modifyCredential } = useCredential(
+  const { credential, deleteCredential } = useCredential(
     int(params?.credentialId)
   )
   const { team, remove: removeTeam } = useTeam(
@@ -61,7 +61,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     role,
     remove: removeRole,
     mutate: mutateRole,
-  } = useRole(params?.roleId ? Number(params.roleId) : undefined)
+  } = useRole(int(params?.roleId))
   const {
     applications,
     openedApplication,
@@ -112,7 +112,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
 
         break
       case 'cloud-providers':
-        modifyCredential.delete(int(moduleData.id), () => {
+        deleteCredential(Number(moduleData.id), () => {
           notifySuccess(
             'Your  cloud provider credential was successfully removed from devopness'
           )

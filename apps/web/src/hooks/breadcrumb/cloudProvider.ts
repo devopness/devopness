@@ -7,6 +7,7 @@ import { breadcrumbFetchOptions, Route, navigateTo } from './'
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -18,6 +19,7 @@ const ROUTES = [
   '/profile/cloud-providers[/]?$',
   '/profile/cloud-providers/add[/]?$',
   '/profile/cloud-providers/[0-9]+[/]?$',
+  '/profile/cloud-providers/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -127,7 +129,7 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/profile/cloud-providers/[0-9]+[/]?$',
-      data: (data, credential, setDeleteDialog) => ({
+      data: (data, credential) => ({
         regex: '/profile/cloud-providers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -158,14 +160,61 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
             : [],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${credential?.id}/remove`
+                  ),
+                  color: Colors.failed,
+                },
+              ],
             },
           ],
+          deleteDialog: {
+            module: 'cloud-providers',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
+      data: (data, credential) => ({
+        regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbCloudProvider,
+            {
+              label: 'Cloud Providers',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+          ],
+          subcrumbs: credential
+            ? [
+                {
+                  label: `${credential?.name}`,
+                  list: [
+                    {
+                      label: 'All cloud providers',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cloud provider',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+                { label: 'Remove', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
           deleteDialog: {
             module: 'cloud-providers',
           },
