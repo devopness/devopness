@@ -227,6 +227,15 @@ const Router = () => {
                   </Container>
                 }
               />
+              <RouteWrapper
+                path=":sourceProviderId/remove"
+                Component={SourceProviders.Remove}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
             </PrivateRouteWrapper>
 
             <PublicWrapper path="cloud-providers">
@@ -248,6 +257,16 @@ const Router = () => {
                   </Container>
                 }
               />
+              <RouteWrapper
+                path=":credentialId/remove"
+                Component={CloudProviders.Remove}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+
               <RouteWrapper
                 path=":credentialId"
                 Component={CloudProviders.Details}

@@ -72,7 +72,7 @@ const NetworkRuleRemove = ({
       validateFields: ['networkRuleName', 'networkRuleConfirmName'],
     },
     {
-      label: 'Remove',
+      label: 'Review',
       component: <ReviewStep />,
       validateFields: [],
     },

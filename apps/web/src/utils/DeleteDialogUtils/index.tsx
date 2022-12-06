@@ -54,7 +54,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { team, remove: removeTeam } = useTeam(
     params?.teamId ? Number(params?.teamId) : undefined
   )
-  const { sourceProvider, modify: modifySourceProvider } = useSourceProvider(
+  const { sourceProvider, removeSourceProvider } = useSourceProvider(
     int(params?.sourceProviderId)
   )
   const {
@@ -101,7 +101,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'source-providers':
         try {
-          await modifySourceProvider.delete(int(moduleData.id), () => {
+          await removeSourceProvider(Number(moduleData.id), () => {
             notifySuccess('Source Provider successfully deleted')
             navigate('/profile/source-providers/')
           })

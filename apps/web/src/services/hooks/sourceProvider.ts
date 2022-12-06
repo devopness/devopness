@@ -1,7 +1,8 @@
-import { ApiResponse } from '@devopness/sdk-js'
+import { useCallback } from 'react'
+
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi from 'src/services/devopness/api'
+import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (sourceProviderId: number) => {
   return devopnessApi.sourceProviders.getSourceProvider(sourceProviderId)
@@ -19,24 +20,21 @@ const useSourceProvider = (
     options
   )
 
-  const modify = {
-    delete: async (
-      sourceProviderId?: number,
-      callback?: (response: ApiResponse<void>) => void
+  const removeSourceProvider = useCallback(
+    async (
+      sourceProviderId: number,
+      callbackSuccess: () => void,
+      callbackError?: (error: Error) => void
     ) => {
-      if (!sourceProviderId) return
-      try {
-        const response =
-          await devopnessApi.sourceProviders.deleteSourceProvider(
-            sourceProviderId
-          )
-        mutate()
-        return callback && callback(response)
-      } catch (error) {
-        throw error
-      }
+      handleApiMutate(
+        () =>
+          devopnessApi.sourceProviders.deleteSourceProvider(sourceProviderId),
+        callbackSuccess,
+        callbackError
+      )
     },
-  }
+    []
+  )
 
   return {
     sourceProvider: data?.data,
@@ -44,7 +42,7 @@ const useSourceProvider = (
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    modify,
+    removeSourceProvider,
   }
 }
 

@@ -96,7 +96,9 @@ const SourceProviders = () => {
           <Button
             typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(data.row.original.id.toString())}
+            onClick={() =>
+              navigate(`/profile/source-providers/${data.row.original.id}`)
+            }
           >
             Details
           </Button>

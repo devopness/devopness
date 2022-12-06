@@ -7,6 +7,7 @@ import { breadcrumbFetchOptions, Route, navigateTo } from './'
 import { useUI } from 'src/app/redux/ui'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -20,6 +21,7 @@ const ROUTES = [
   '/profile/source-providers[/]?$',
   '/profile/source-providers/add[/]?$',
   '/profile/source-providers/[0-9]+[/]?$',
+  '/profile/source-providers/[0-9]+/remove[/]?$',
 ]
 
 interface AddProviderList {
@@ -51,7 +53,7 @@ const getStaticData = (
   profile: SdkModels.User,
   providers: ProvidersData
 ): GetStaticDataType => {
-  const navigateBasePath = '/profile/source-providers/'
+  const navigateBasePath = '/profile/source-providers'
   const profileBreadcrumb = {
     badge: {
       bgColor: '#4a526a',
@@ -149,7 +151,7 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/profile/source-providers/[0-9]+[/]?$',
-      data: (data, sourceProvider, setDeleteDialog) => ({
+      data: (data, sourceProvider) => ({
         regex: '/profile/source-providers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -158,7 +160,7 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Source Providers',
               list: [],
-              onClick: navigateTo(data.navigateBasePath),
+              onClick: navigateTo(`${data.navigateBasePath}/`),
             },
           ],
           subcrumbs: sourceProvider
@@ -168,7 +170,7 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
                   list: [
                     {
                       label: 'All source providers',
-                      onClick: navigateTo(data.navigateBasePath),
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
                     },
                   ],
                 },
@@ -176,14 +178,60 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
             : [],
           submenuButtons: [
             {
-              color: getColor('gray30'),
-              icon: 'delete',
-              label: 'REMOVE',
               buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dialog,
-              onClick: () => setDeleteDialog(true),
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${sourceProvider?.id}/remove/`
+                  ),
+                  color: Colors.failed,
+                },
+              ],
             },
           ],
+          deleteDialog: {
+            module: 'source-providers',
+          },
+        },
+      }),
+    },
+    {
+      regex: '/profile/source-providers/[0-9]+/remove[/]?$',
+      data: (data, sourceProvider) => ({
+        regex: '/profile/source-providers/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            data.breadcrumbSourceProvider,
+            {
+              label: 'Source Providers',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+          ],
+          subcrumbs: sourceProvider
+            ? [
+                {
+                  label: `${sourceProvider.provider_human_readable}`,
+                  list: [
+                    {
+                      label: 'All source providers',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                  ],
+                },
+                {
+                  label: 'Remove',
+                  list: [],
+                },
+              ]
+            : [],
+          submenuButtons: [],
           deleteDialog: {
             module: 'source-providers',
           },

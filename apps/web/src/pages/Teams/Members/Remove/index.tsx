@@ -68,7 +68,7 @@ const TeamMemberRemove = ({
       validateFields: ['teamMemberName', 'teamMemberConfirmName'],
     },
     {
-      label: 'Remove',
+      label: 'Review',
       component: <ReviewStep />,
       validateFields: [],
     },
