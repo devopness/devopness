@@ -92,14 +92,13 @@ const NewCloudProvider = () => {
     const credentials = {
       credential: credentialsData,
     } as SdkModels.CredentialSetting
-    const createCloudProvider: SdkModels.CredentialCreate = {
+    const createCloudProvider: SdkModels.CredentialCloudProviderCreate = {
       name: data.name,
-      provider_code: data.provider_code.value,
       settings: {
         credential: credentials.credential,
       },
     }
-    addCredential(createCloudProvider)
+    addCredential(data.provider_code.value, createCloudProvider)
   }
 
   const onCancel = () => {
@@ -113,7 +112,7 @@ const NewCloudProvider = () => {
   useEffect(() => {
     if (openedCredential.success !== null) {
       Analytics.trackActionEvent('Cloud Provider Credential Created', {
-        cloud_provider: openedCredential.data?.provider?.name,
+        cloud_provider: openedCredential.data?.cloud_provider?.name,
       })
       notifySuccess(openedCredential.success)
       resetOpenedCredentialSuccess()

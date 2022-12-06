@@ -12,7 +12,7 @@ const useSourceProvider = (
   sourceProviderId?: number,
   options: SWRConfiguration = {}
 ) => {
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating } = useSWR(
     sourceProviderId
       ? [sourceProviderId, `/source-provider/${sourceProviderId}`]
       : undefined,

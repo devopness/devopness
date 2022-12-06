@@ -102,8 +102,8 @@ const AddServer = () => {
         (credential) => credential.id === credentialId
       )
 
-      if (selectedCredential && selectedCredential.provider) {
-        return selectedCredential.provider.code as ProvidersAcronym
+      if (selectedCredential && selectedCredential.cloud_provider) {
+        return selectedCredential.cloud_provider.code as ProvidersAcronym
       }
     }
   }

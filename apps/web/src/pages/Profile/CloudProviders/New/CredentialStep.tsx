@@ -7,7 +7,7 @@ import { Text, Input } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
 
 interface CredentialStepProps {
-  credentials: SdkModels.CloudProviderProperty[]
+  credentials: SdkModels.CloudProviderCredentialSettings[]
 }
 
 enum FieldType {

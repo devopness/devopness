@@ -6,7 +6,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (credentialId: number) => {
-  return devopnessApi.cloudProviderCredentials.getCredential(credentialId)
+  return devopnessApi.credentials.getCredential(credentialId)
 }
 
 const useCredential = (
@@ -31,8 +31,7 @@ const useCredential = (
         ApiResponse<void>,
         SdkExceptions.ApiError<SdkModels.TeamRelation>
       >(
-        () =>
-          devopnessApi.cloudProviderCredentials.deleteCredential(credentialId),
+        () => devopnessApi.credentials.deleteCredential(credentialId),
         callbackSuccess,
         callbackError
       )

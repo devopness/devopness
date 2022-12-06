@@ -3,7 +3,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 import devopnessApi from '../devopness/api'
 
 const fetcher = async (page: number) =>
-  devopnessApi.cloudProviderCredentials.listCredentials(page)
+  devopnessApi.credentials.listCredentials(page)
 
 function useCredentials(page: number | null, options: SWRConfiguration = {}) {
   const { data, error, isValidating } = useSWR(
@@ -11,6 +11,7 @@ function useCredentials(page: number | null, options: SWRConfiguration = {}) {
     fetcher,
     options
   )
+
   return {
     credentials: data,
     isLoading: !error && !data,

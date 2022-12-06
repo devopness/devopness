@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { OriginStepProps, ProvidersAcronym } from './New.types'
-
-import { useCloudProviders } from 'src/redux/cloud-providers'
+import { Img } from './styled'
+import addServerImage from 'src/assets/images/add-server-image.png'
 import {
   Text,
   Label,
@@ -13,10 +14,7 @@ import {
   Illustration,
 } from 'src/components/Forms'
 import useLocation from 'src/hooks/useLocation'
-
-import addServerImage from 'src/assets/images/add-server-image.png'
-
-import { Img } from './styled'
+import { useCloudProviders } from 'src/redux/cloud-providers'
 
 const connectCloudProvider: OptionProps = {
   icon: 'cloudServer',
@@ -31,7 +29,11 @@ const getCredentialsActive = (credentials: SdkModels.Credential[]) => {
   return actives
 }
 
-const OriginStep = ({ onChangeProvider, cloudProviderOptions, loadingProviders }: OriginStepProps) => {
+const OriginStep = ({
+  onChangeProvider,
+  cloudProviderOptions,
+  loadingProviders,
+}: OriginStepProps) => {
   const [credentialOptions, setCredentialOptions] = useState<OptionProps[]>([])
 
   const { formState, control, watch, setValue } = useFormContext()
@@ -53,11 +55,8 @@ const OriginStep = ({ onChangeProvider, cloudProviderOptions, loadingProviders }
 
   const getCredentialsOptions = (selectedProvider: string) => {
     const options: OptionProps[] = credentialsActive
-      .filter(({ provider }) => {
-        if (provider) {
-          return provider.code === selectedProvider
-        }
-        return false
+      .filter(({ cloud_provider }) => {
+        return cloud_provider && cloud_provider.code === selectedProvider
       })
       .map((credential) => ({
         value: credential.id,

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import ViewDetails, {
@@ -24,7 +25,7 @@ const CloudProviderDetails = ({ credentialId }: CloudProviderDetailsParams) => {
           items: [
             {
               label: 'Provider',
-              value: credential.provider?.name,
+              value: credential.cloud_provider?.name,
               type: DetailsItemTypes.Text,
             },
             {

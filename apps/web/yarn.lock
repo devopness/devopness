@@ -1325,10 +1325,10 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
-"@devopness/sdk-js@^2.25.0":
-  version "2.25.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.25.0.tgz#9a92200e9b4916e3bb4be3107b36f2d447c3156a"
-  integrity sha512-UiBKAyjQK0DRoV4K1ZtJ7uy7M0fOqLuZZuKkVCTtzI28X0++WH83lC8QYCzvaQ/JgVgTfHr8/mNXX8DXYCh3Tw==
+"@devopness/sdk-js@^2.28.0":
+  version "2.28.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.28.0.tgz#59b2b2e6007d740da0e68c4c5bd072ffe1df6bd2"
+  integrity sha512-iAjKc0gN8O2KsAQEj/o2XJBFotIqFBDyshL3i1mMem12hwLjPczdjPi5NXWCqjoTVQ4/CJjO+h06o3JMx+pfDw==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.27.2"
@@ -4040,7 +4040,7 @@
     util-deprecate "^1.0.2"
     uuid-browser "^3.1.0"
 
-"@storybook/addon-controls@^6.5.10":
+"@storybook/addon-controls@6.5.10":
   version "6.5.10"
   resolved "https://registry.yarnpkg.com/@storybook/addon-controls/-/addon-controls-6.5.10.tgz#275ddcd0f4dc1a107777b425417a8f252f52a91e"
   integrity sha512-lC2y3XcolmQAJwFurIyGrynAHPWmfNtTCdu3rQBTVGwyxCoNwdOOeC2jV0BRqX2+CW6OHzJr9frNWXPSaZ8c4w==

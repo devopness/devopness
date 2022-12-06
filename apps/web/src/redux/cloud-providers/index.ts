@@ -1,9 +1,11 @@
-import { SdkModels } from '@devopness/sdk-js'
 import { useSelector, useDispatch } from 'react-redux'
-import { InitialStateRoot } from 'src/redux/type'
-import reducer, { InitialStateCloudProvider, initialState } from './reducer'
-import epics from './epics'
+
+import { SdkModels } from '@devopness/sdk-js'
+
 import * as actionCreators from './constants'
+import epics from './epics'
+import reducer, { InitialStateCloudProvider, initialState } from './reducer'
+import { InitialStateRoot } from 'src/redux/type'
 import { Paginator } from 'src/services/types'
 
 export { initialState, reducer, epics }
@@ -15,8 +17,13 @@ export const useCloudProviders = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    addCredential: (credentialCreate: SdkModels.CredentialCreate) =>
-      dispatch(actionCreators.addCredential({ credentialCreate })),
+    addCredential: (
+      cloudProviderCode: string,
+      credentialCreate: SdkModels.CredentialCloudProviderCreate
+    ) =>
+      dispatch(
+        actionCreators.addCredential({ cloudProviderCode, credentialCreate })
+      ),
 
     fetchCredentials: (paginator?: Paginator<void>) =>
       dispatch(

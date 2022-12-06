@@ -3,7 +3,8 @@ import devopnessApi, { handleApiResponse } from './api'
 export default {
   listApplicationOptions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.listApplicationOptions(),
+      () =>
+        devopnessApi.static.applicationOptions.getStaticApplicationOptions(),
       ...others
     ),
   listCronJobOptions: (...others: Function[]) =>
@@ -23,7 +24,10 @@ export default {
     ),
   getCloudProviderService: (serviceCode: string, ...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.getCloudProviderService(serviceCode),
+      () =>
+        devopnessApi.static.cloudProviderServices.getStaticCloudProviderService(
+          serviceCode
+        ),
       ...others
     ),
   listCloudProviderServiceRegions: (
@@ -33,7 +37,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.static.listCloudProviderServiceRegions(
+        devopnessApi.static.cloudProviderServiceInstances.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(
           serviceCode,
           regionCode
         ),
@@ -41,7 +45,8 @@ export default {
     ),
   listCloudProviders: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.listCloudProviders(),
+      () =>
+        devopnessApi.static.cloudProviderOptions.listStaticCloudProviderOptions(),
       ...others
     ),
   listPermissions: (...others: Function[]) =>

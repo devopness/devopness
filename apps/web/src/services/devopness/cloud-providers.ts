@@ -4,16 +4,24 @@ import { Paginator } from '../types'
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  addCredential: (body: SdkModels.CredentialCreate, ...others: Function[]) =>
+  addCredential: (
+    cloudProviderCode: string,
+    body: SdkModels.CredentialCloudProviderCreate,
+    ...others: Function[]
+  ) =>
     handleApiResponse(
-      () => devopnessApi.cloudProviderCredentials.addCredential(body),
+      () =>
+        devopnessApi.cloudProviderCredentials.addCloudProviderCredential(
+          cloudProviderCode,
+          body
+        ),
       ...others
     ),
 
   listCredentials: (paginator: Paginator<void>, ...others: Function[]) =>
     handleApiResponse(
       () =>
-        devopnessApi.cloudProviderCredentials.listCredentials(
+        devopnessApi.credentials.listCredentials(
           paginator.page,
           paginator.perPage
         ),
@@ -22,14 +30,13 @@ export default {
 
   fetchCredentialById: (credentialId: number, ...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.cloudProviderCredentials.getCredential(credentialId),
+      () => devopnessApi.credentials.getCredential(credentialId),
       ...others
     ),
 
   deleteCredentialById: (credentialId: number, ...others: Function[]) =>
     handleApiResponse(
-      () =>
-        devopnessApi.cloudProviderCredentials.deleteCredential(credentialId),
+      () => devopnessApi.credentials.deleteCredential(credentialId),
       ...others
     ),
 }

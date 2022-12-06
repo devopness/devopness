@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+
+import { SdkModels } from '@devopness/sdk-js'
+
+import { StepDetails } from '../New.types'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Select, Text } from 'src/components/Forms'
@@ -8,10 +12,6 @@ import { convertBytesToGB } from 'src/helpers/format'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useEnvironments } from 'src/redux/environments'
 import { servers } from 'src/services/devopness'
-
-import { SdkModels } from '@devopness/sdk-js'
-
-import { StepDetails } from '../New.types'
 
 interface ProviderFormProps {
   providerName: string
@@ -33,12 +33,20 @@ export const gcpStepDetails: StepDetails = {
   validateFields: ['region', 'instance', 'storage_size'],
 }
 
-const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) => {
+const ProviderForm = ({
+  providerName,
+  showDiskSizeInput,
+}: ProviderFormProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { fetchCloudProviderService, fetchCloudProviderServiceRegions, staticData } = useStaticData()
+  const {
+    fetchCloudProviderService,
+    fetchCloudProviderServiceRegions,
+    staticData,
+  } = useStaticData()
 
-  const { formState, register, control, setValue, watch, errors } = useFormContext()
+  const { formState, register, control, setValue, watch, errors } =
+    useFormContext()
 
   const watchCloudService = watch('cloud_service')
   const watchRegion = watch('region')
@@ -93,14 +101,9 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
 
     if (regions) {
       return regions.map(
-        (availableInstance: SdkModels.CloudInstance): OptionProps => {
-          const {
-            name,
-            family,
-            vcpus,
-            memory,
-            default_disk_size,
-          } = availableInstance
+        (availableInstance: SdkModels.CloudInstanceRelation): OptionProps => {
+          const { name, family, vcpus, memory, default_disk_size } =
+            availableInstance
           const vcpusStr = `vCPUs: ${vcpus}`
           const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
           const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
@@ -125,7 +128,9 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
     const { regions } = staticData.cloudProviders
 
     if (regions && watchInstance?.value) {
-      const region = regions.find(region => region.name === watchInstance.value)
+      const region = regions.find(
+        (region) => region.name === watchInstance.value
+      )
 
       if (region) {
         return region.default_disk_size
@@ -148,7 +153,11 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
   }, [openedProject.data, openedEnvironment.data])
 
   useEffect(() => {
-    if (providerSettings && providerSettings.cloud_services && providerSettings.cloud_services.length > 0) {
+    if (
+      providerSettings &&
+      providerSettings.cloud_services &&
+      providerSettings.cloud_services.length > 0
+    ) {
       const availableCloudService = providerSettings.cloud_services[0]
       setValue('cloud_service', {
         label: availableCloudService.name,
@@ -169,7 +178,10 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
 
   useEffect(() => {
     if (watchCloudService?.value && watchRegion?.value) {
-      fetchCloudProviderServiceRegions(watchCloudService.value, watchRegion.value)
+      fetchCloudProviderServiceRegions(
+        watchCloudService.value,
+        watchRegion.value
+      )
     }
   }, [watchRegion])
 
@@ -217,8 +229,8 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
         rules={{ required: true }}
         defaultValue={null}
       />
-      {(showDiskSizeInput && minStorageSize)
-        ? (<>
+      {showDiskSizeInput && minStorageSize ? (
+        <>
           <Label
             value={`Disk size (GB)`}
             help
@@ -229,10 +241,18 @@ const ProviderForm = ({ providerName, showDiskSizeInput }: ProviderFormProps) =>
             name="storage_size"
             defaultValue={minStorageSize}
             error={errors?.storage_size}
-            inputref={register({ required: true, min: { value: minStorageSize, message: `Volume size must be at least ${minStorageSize} GB` }, })}
+            inputref={register({
+              required: true,
+              min: {
+                value: minStorageSize,
+                message: `Volume size must be at least ${minStorageSize} GB`,
+              },
+            })}
           />
-        </>) : <React.Fragment />
-      }
+        </>
+      ) : (
+        <React.Fragment />
+      )}
     </>
   )
 }

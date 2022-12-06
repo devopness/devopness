@@ -24,7 +24,7 @@ export interface InitialState {
     cloudProviders: {
       providers: Array<SdkModels.CloudProvider> | null
       service: SdkModels.CloudProviderService | null
-      regions: Array<SdkModels.CloudInstance> | null
+      regions: Array<SdkModels.CloudInstanceRelation> | null
     }
     permissions: Array<SdkModels.Permission> | null
     error: Record<string, any> | null
