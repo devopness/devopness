@@ -3,3 +3,4 @@ package.json
 *styled.ts
 public/*
 coverage/*
+!.storybook
