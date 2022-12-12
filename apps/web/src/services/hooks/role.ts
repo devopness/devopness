@@ -1,15 +1,18 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi, { handleApiMutate } from '../devopness/api'
 import { useNotifications } from 'src/hooks/notification'
+
+interface editMutationData extends SdkModels.RoleUpdate {
+  id: number
+}
 
 const fetcher = async (roleId: number) => devopnessApi.roles.getRole(roleId)
 
 function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
-  const [isEditing, setIsEditing] = useState<boolean>(false)
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
   const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(
@@ -18,21 +21,20 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     options
   )
 
-  const edit = async (
-    roleId: number,
-    roleUpdate: SdkModels.RoleUpdate,
-    callback: (response: ApiResponse<void>) => any
-  ) => {
-    try {
-      setIsEditing(true)
-      const response = await devopnessApi.roles.updateRole(roleId, roleUpdate)
-      setIsEditing(false)
-      return callback(response)
-    } catch (error) {
-      setIsEditing(false)
-      throw error
-    }
-  }
+  const edit = useCallback(
+    async (
+      data: editMutationData,
+      callbackSuccess?: () => void,
+      callbackError?: (error: Error) => void
+    ) => {
+      handleApiMutate(
+        () => devopnessApi.roles.updateRole(data.id, data),
+        callbackSuccess,
+        callbackError
+      )
+    },
+    []
+  )
 
   const remove = async (
     roleId: number,
@@ -62,7 +64,6 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    isEditing,
     mutate,
     remove,
     edit,

@@ -33,7 +33,6 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
   const {
     edit,
     mutate,
-    isEditing,
     role,
     isLoading: isLoadingRole,
   } = useRole(parseInt(roleId), {})
@@ -82,37 +81,35 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
       .flat()
       .filter((permission) => !!permission)
 
-    const updatedRole: SdkModels.RoleUpdate = {
+    const updatedRole: SdkModels.RoleUpdate & { id: number } = {
       name,
       permissions,
-      description,
+      description: description.length ? description : undefined,
+      id: Number(roleId),
     }
 
-    if (description) {
-      Object.assign(updatedRole, { description })
-    }
-
-    try {
-      await edit(Number(roleId), updatedRole, () => {
-        notifySuccess('Updated role')
+    await edit(
+      updatedRole,
+      () => {
+        setEditing(true)
+        notifySuccess('Updated role.')
         mutate()
-        setEditing(false)
         searchParams.returnPage ? window.history.back() : backToRoleDetails()
-      })
-    } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError({
-          message: parsedError.formError.apiMessage,
-          errors: error.errors,
-        })
-        useFormMethods.setError(...parsedError.fieldError)
-        setEditing(false)
-      } else {
-        setFormError({ message: String(error) })
-        setEditing(false)
+      },
+      (error: any) => {
+        if (error?.errors) {
+          const parsedError = parseApiError(error)
+          setFormError({
+            message: parsedError.formError.apiMessage,
+            errors: error.errors,
+          })
+          useFormMethods.setError(...parsedError.fieldError)
+        } else {
+          setFormError({ message: String(error) })
+        }
+        setEditing(true)
       }
-    }
+    )
   }
 
   const steppers: StepperDataProps<RolesProps>[] = [
@@ -134,7 +131,6 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
       validateFields: [],
     },
   ]
-
   return (
     <>
       {isLoadingProfile || isLoadingProject || isLoadingRole ? (
@@ -149,7 +145,7 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
               steppersData={steppers}
               onSubmit={submitForm}
               error={formError}
-              submitting={editing || isEditing}
+              submitting={editing}
               onCancel={backToRoleDetails}
             />
           </FormProvider>
