@@ -3,7 +3,6 @@ import React from 'react'
 import { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import Button, { ButtonType } from '.'
-import { getColor } from '../../helpers/theme'
 import { iconList } from 'src/helpers/iconLoader'
 
 const availableIcons = iconList.map((icon) => icon.accessor)
