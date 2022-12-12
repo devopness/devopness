@@ -2,7 +2,6 @@ import React, { memo, useEffect, useState } from 'react'
 
 import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
-import DeleteDialog from '../../app/components/core/DeleteDialog'
 import { useApplications } from '../../app/redux/applications'
 import { useDaemons } from '../../app/redux/daemons'
 import { useProjects } from '../../app/redux/projects'
@@ -301,17 +300,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     configFiles.success,
   ])
 
-  return (
-    <Container>
-      <DeleteDialog
-        label={deleteDialog.label}
-        handleClose={closeDeleteDialog}
-        isOpen={ui.deleteDialogOpen}
-        onDelete={handleDelete}
-        item={moduleData}
-      />
-    </Container>
-  )
+  return <Container />
 }
 
 export default memo(DeleteDialogUtils)

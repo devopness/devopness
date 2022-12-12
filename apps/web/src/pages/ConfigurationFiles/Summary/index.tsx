@@ -52,7 +52,6 @@ const ConfigurationFiles = ({
   )
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-
   const handleApplicationId = () =>
     resource === 'applications' ? resourceId : undefined
   const handleServiceId = () =>
