@@ -20,15 +20,10 @@ export const useNetwork = () => {
   const actions = {
     addNetworkRule: (
       projectId: number,
-      data: SdkModels.NetworkRuleProjectCreate
+      data: SdkModels.NetworkRuleEnvironmentCreate
     ) => {
       return dispatch(
         actionCreators.addNetworkRule({ params: { data, projectId } })
-      )
-    },
-    fetchNetworkRulesByProjectId: (projectId: number) => {
-      return dispatch(
-        actionCreators.fetchNetworkRulesByProjectId({ params: { projectId } })
       )
     },
     fetchNetworkRuleById: (ruleId: number) => {

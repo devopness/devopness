@@ -8,12 +8,8 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
-
 import { services } from '../../services/devopness'
-
 import {
-  fetchServicesByProjectIdDone,
-  fetchServicesByProjectIdError,
   fetchServiceByIdDone,
   fetchServiceByIdError,
   deleteServiceByIdDone,
@@ -24,35 +20,20 @@ import {
   restartServiceByIdDone,
   updateStatusServiceByIdDone,
   updateStatusServiceByIdError,
-  addServiceToProjectDone,
-  addServiceToProjectError,
+  addServiceDone,
+  addServiceError,
   updateServiceDone,
   updateServiceError,
 
   // Types
-  FETCH_SERVICES_BY_PROJECT_ID,
   FETCH_SERVICE_BY_ID,
   UPDATE_STATUS_SERVICE_BY_ID,
   DELETE_SERVICE_BY_ID,
-  ADD_SERVICES_TO_PROJECT,
+  ADD_SERVICE,
   RELOAD_SERVICE_BY_ID,
   RESTART_SERVICE_BY_ID,
   UPDATE_SERVICE,
 } from './constants'
-
-export const fetchServicesByProjectId = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(FETCH_SERVICES_BY_PROJECT_ID),
-    mergeMap<CreateActionProps, any>((action) =>
-      services.fetchProjectServices(
-        action.payload.params.projectId,
-        fetchServicesByProjectIdDone,
-        fetchServicesByProjectIdError
-      )
-    )
-  )
 
 export const fetchServiceById = (
   action$: ActionsObservable<CreateActionProps>
@@ -82,17 +63,15 @@ export const deleteServiceById = (
     )
   )
 
-export const addServiceToProject = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
+export const addService = (action$: ActionsObservable<CreateActionProps>) =>
   action$.pipe(
-    ofType(ADD_SERVICES_TO_PROJECT),
+    ofType(ADD_SERVICE),
     mergeMap<CreateActionProps, any>((action) =>
-      services.addServiceToProject(
-        action.payload.params.projectId,
+      services.addService(
+        action.payload.params.environmentId,
         action.payload.params.serviceCreate,
-        addServiceToProjectDone,
-        addServiceToProjectError
+        addServiceDone,
+        addServiceError
       )
     )
   )
@@ -158,10 +137,9 @@ export const updateServiceById = (
   )
 
 export default combineEpics(
-  fetchServicesByProjectId,
   fetchServiceById,
   deleteServiceById,
-  addServiceToProject,
+  addService,
   reloadServiceById,
   restartServiceById,
   updateStatusServiceById,

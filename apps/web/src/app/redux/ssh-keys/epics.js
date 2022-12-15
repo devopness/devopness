@@ -10,8 +10,6 @@ import { mergeMap } from 'rxjs/operators'
 import { sshKeys } from '../../../services/devopness'
 import {
   // Actions
-  fetchSSHKeysByProjectIdDone,
-  fetchSSHKeysByProjectIdError,
   fetchSSHKeysByIdDone,
   fetchSSHKeysByIdError,
   addSSHKeysDone,
@@ -22,24 +20,11 @@ import {
   updateSSHKeysError,
 
   // Types
-  FETCH_SSH_KEYS_BY_PROJECT_ID,
   ADD_SSH_KEYS,
   DELETE_SSH_KEYS,
   UPDATE_SSH_KEYS,
   FETCH_SSH_KEYS_BY_ID,
 } from './constants'
-
-export const fetchSSHKeysByProjectId = (action$) =>
-  action$.pipe(
-    ofType(FETCH_SSH_KEYS_BY_PROJECT_ID),
-    mergeMap((action) =>
-      sshKeys.fetchSSHKeysByProjectId(
-        action.payload.params.projectId,
-        fetchSSHKeysByProjectIdDone,
-        fetchSSHKeysByProjectIdError
-      )
-    )
-  )
 
 export const fetchSSHKeysById = (action$) =>
   action$.pipe(
@@ -92,7 +77,6 @@ export const updateSSHKeys = (action$) =>
   )
 
 export default combineEpics(
-  fetchSSHKeysByProjectId,
   fetchSSHKeysById,
   addSSHKeys,
   deleteSSHKeys,

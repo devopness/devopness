@@ -19,18 +19,6 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  fetchServersByProjectId: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () => devopnessApi.projects.servers.listProjectServers(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
-
   fetchServerPendingCommands: (
     serverId: number,
     callbackSuccess: Function,

@@ -51,16 +51,6 @@ export const resetEnvironmentsSuccess = createAction(RESET_ENVIRONMENTS_SUCCESS)
 
 export const resetEnvironmentsData = createAction(RESET_ENVIRONMENTS_DATA)
 
-export const fetchEnvironmentsByProjectId = createAction(
-  FETCH_ENVIRONMENTS_BY_PROJECT_ID
-)
-export const fetchEnvironmentsByProjectIdDone = createAction(
-  FETCH_ENVIRONMENTS_BY_PROJECT_ID_DONE
-)
-export const fetchEnvironmentsByProjectIdError = createAction(
-  FETCH_ENVIRONMENTS_BY_PROJECT_ID_ERROR
-)
-
 export const fetchEnvironmentById = createAction(FETCH_ENVIRONMENT_BY_ID)
 export const fetchEnvironmentByIdDone = createAction(
   FETCH_ENVIRONMENT_BY_ID_DONE

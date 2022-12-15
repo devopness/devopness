@@ -3,17 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  fetchSSHKeysByProjectId: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () => devopnessApi.projects.sshKeys.listProjectSshKeys(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchSSHKeysById: (
     sshKeyId: number,
     callbackSuccess: Function,

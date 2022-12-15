@@ -40,17 +40,23 @@ export const RESET_OPENED_APPLICATION_ERROR = `${duckNamePrefix}/RESET_OPENED_AP
 export const RESET_OPENED_APPLICATION_SUCCESS = `${duckNamePrefix}/RESET_OPENED_APPLICATION_SUCCESS`
 
 // Redux Actions (format: { type, payload })
-export const fetchApplications = createAction(FETCH_APPLICATIONS)
-export const fetchApplicationsDone = createAction(FETCH_APPLICATIONS_DONE)
-export const fetchApplicationsError = createAction(FETCH_APPLICATIONS_ERROR)
-
-export const fetchListEnvironmentApplications = createAction(FETCH_LIST_ENVIRONMENT_APPLICATIONS)
-export const fetchListEnvironmentApplicationsDone = createAction(FETCH_LIST_ENVIRONMENT_APPLICATIONS_DONE)
-export const fetchListEnvironmentApplicationsError = createAction(FETCH_LIST_ENVIRONMENT_APPLICATIONS_ERROR)
+export const fetchListEnvironmentApplications = createAction(
+  FETCH_LIST_ENVIRONMENT_APPLICATIONS
+)
+export const fetchListEnvironmentApplicationsDone = createAction(
+  FETCH_LIST_ENVIRONMENT_APPLICATIONS_DONE
+)
+export const fetchListEnvironmentApplicationsError = createAction(
+  FETCH_LIST_ENVIRONMENT_APPLICATIONS_ERROR
+)
 
 export const fetchApplicationById = createAction(FETCH_APPLICATION_BY_ID)
-export const fetchApplicationByIdDone = createAction(FETCH_APPLICATION_BY_ID_DONE)
-export const fetchApplicationByIdError = createAction(FETCH_APPLICATION_BY_ID_ERROR)
+export const fetchApplicationByIdDone = createAction(
+  FETCH_APPLICATION_BY_ID_DONE
+)
+export const fetchApplicationByIdError = createAction(
+  FETCH_APPLICATION_BY_ID_ERROR
+)
 
 export const addApplication = createAction(ADD_APPLICATION)
 export const addApplicationDone = createAction(ADD_APPLICATION_DONE)
@@ -65,19 +71,25 @@ export const deleteApplicationDone = createAction(DELETE_APPLICATION_DONE)
 export const deleteApplicationError = createAction(DELETE_APPLICATION_ERROR)
 
 export const fetchApplicationFrameworks = createAction(
-  FETCH_APPLICATION_FRAMEWORKS,
+  FETCH_APPLICATION_FRAMEWORKS
 )
 export const fetchApplicationFrameworksDone = createAction(
-  FETCH_APPLICATION_FRAMEWORKS_DONE,
+  FETCH_APPLICATION_FRAMEWORKS_DONE
 )
 export const fetchApplicationFrameworksError = createAction(
-  FETCH_APPLICATION_FRAMEWORKS_ERROR,
+  FETCH_APPLICATION_FRAMEWORKS_ERROR
 )
 
 export const resetApplicationsData = createAction(RESET_APPLICATIONS_DATA)
 export const resetApplicationsSuccess = createAction(RESET_APPLICATIONS_SUCCESS)
 export const resetApplicationsError = createAction(RESET_APPLICATIONS_ERROR)
 
-export const resetOpenedApplicationData = createAction(RESET_OPENED_APPLICATION_DATA)
-export const resetOpenedApplicationSuccess = createAction(RESET_OPENED_APPLICATION_SUCCESS)
-export const resetOpenedApplicationError = createAction(RESET_OPENED_APPLICATION_ERROR)
+export const resetOpenedApplicationData = createAction(
+  RESET_OPENED_APPLICATION_DATA
+)
+export const resetOpenedApplicationSuccess = createAction(
+  RESET_OPENED_APPLICATION_SUCCESS
+)
+export const resetOpenedApplicationError = createAction(
+  RESET_OPENED_APPLICATION_ERROR
+)

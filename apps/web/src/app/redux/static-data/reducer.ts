@@ -13,20 +13,20 @@ export interface InitialState {
       language_runtimes: Array<SdkModels.LanguageRuntime> | null
     }
     cronjobs: {
-      frequencies: Array<SdkModels.CronJobFrequency> | null
+      frequencies: Array<SdkModels.StaticCronJobFrequency> | null
     }
     environments: {
       types: Array<SdkModels.EnvironmentOptionType> | null
     }
     services: {
-      types: Array<SdkModels.ServiceType> | null
+      types: Array<SdkModels.StaticServiceType> | null
     }
     cloudProviders: {
       providers: Array<SdkModels.CloudProvider> | null
       service: SdkModels.CloudProviderService | null
       regions: Array<SdkModels.CloudInstanceRelation> | null
     }
-    permissions: Array<SdkModels.Permission> | null
+    permissions: Array<SdkModels.PermissionRelation> | null
     error: Record<string, any> | null
     success: Record<string, any> | null
     loading: boolean

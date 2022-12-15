@@ -24,7 +24,7 @@ const PermissionsStep = ({ defaultPermissions }: PermissionsStepProps) => {
     fetchPermissions,
   } = useStaticData()
 
-  const mountTableData = (permissionsList: SdkModels.Permission[]) => {
+  const mountTableData = (permissionsList: SdkModels.PermissionRelation[]) => {
     const permissionOptions: Array<listPermissionsProps[]> =
       permissionsList.map((permission) => {
         return permission.permissions.map((permissionItem) => {

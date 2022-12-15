@@ -15,7 +15,7 @@ import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 interface ServiceFormProps {
   type: {
     label: string
-    value: SdkModels.ServiceName
+    value: SdkModels.ServiceType
   }
   version: Record<string, string>
   auto_start: boolean
@@ -34,7 +34,7 @@ interface ServiceProps {
 
 const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
   const { navigate } = useLocation()
-  const { services, addServiceToProject, resetServicesData } = useServices()
+  const { services, addService, resetServicesData } = useServices()
   const { openedEnvironment } = useEnvironments()
 
   const { notifySuccess } = useNotifications()
@@ -64,21 +64,15 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
   }
 
   const onSubmit = (formData: ServiceFormProps): void => {
-    const serviceCreate: SdkModels.ServiceProjectCreate = {
+    const serviceCreate: SdkModels.ServiceEnvironmentCreate = {
       type: formData.type.value,
       auto_start: true,
       initial_state: SdkModels.ServiceInitialState.Started,
-      environments: [
-        {
-          id: formData.environment.value,
-          name: formData.environment.label,
-          servers: formData.environment.servers,
-        },
-      ],
+      servers: formData.environment.servers,
       version: formData.version.value,
     }
 
-    addServiceToProject(serviceCreate)
+    addService(serviceCreate, environmentId)
   }
 
   const onCancel = () => {
@@ -114,6 +108,7 @@ const ServiceForm = ({ projectId, environmentId }: ServiceProps) => {
     return () => {
       resetServicesData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [services.success, services.actionId])
 
   return (

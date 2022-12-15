@@ -16,17 +16,6 @@ export const useServices = () => {
 
   const dispatch = useDispatch()
 
-  const getParameter = (entryPoint: string): number => {
-    const href = window.location.href
-    const matchId = href.match(`${entryPoint}`)
-    const splitedMatch = matchId ? matchId[0].split('/') : []
-
-    const parameter = Number(splitedMatch[splitedMatch.length - 1]) || 0
-    return parameter
-  }
-
-  const projectId = getParameter('/projects/[0-9]+')
-
   const actions = {
     fetchServiceById: (serviceId: number) => {
       return dispatch(
@@ -35,17 +24,13 @@ export const useServices = () => {
         })
       )
     },
-    fetchServicesByProjectId: () => {
+    addService: (
+      serviceCreate: SdkModels.ServiceEnvironmentCreate,
+      environmentId: number
+    ) => {
       return dispatch(
-        actionCreators.fetchServicesByProjectId({
-          params: { projectId },
-        })
-      )
-    },
-    addServiceToProject: (serviceCreate: SdkModels.ServiceProjectCreate) => {
-      return dispatch(
-        actionCreators.addServiceToProject({
-          params: { projectId, serviceCreate },
+        actionCreators.addService({
+          params: { environmentId, serviceCreate },
         })
       )
     },

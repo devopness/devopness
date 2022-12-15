@@ -1,23 +1,21 @@
 import React, { useEffect, useMemo } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { useServices } from 'src/redux/services'
-import { useEnvironments } from 'src/redux/environments'
-
-import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
-
-import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { SdkModels } from '@devopness/sdk-js'
 
 import BuildingStep from './BuildingStep'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import { useServices } from 'src/redux/services'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface ServiceEditFormProps {
   type: {
     label: string
-    value: SdkModels.ServiceName
+    value: SdkModels.ServiceType
   }
   version: Record<string, string>
   auto_start: boolean
@@ -36,11 +34,8 @@ interface ServiceProps {
 
 const ServiceEditForm = ({ projectId, environmentId }: ServiceProps) => {
   const { navigate } = useLocation()
-  const {
-    openedService,
-    updateServiceById,
-    resetOpenedServiceData,
-  } = useServices()
+  const { openedService, updateServiceById, resetOpenedServiceData } =
+    useServices()
   const { openedEnvironment } = useEnvironments()
 
   const { notifySuccess } = useNotifications()
@@ -78,13 +73,7 @@ const ServiceEditForm = ({ projectId, environmentId }: ServiceProps) => {
     if (service) {
       const serviceUpdate: SdkModels.ServiceUpdate = {
         id: service.id,
-        environments: [
-          {
-            id: formData.environment.value,
-            name: formData.environment.label,
-            servers: formData.environment.servers,
-          },
-        ],
+        servers: formData.environment.servers,
       }
 
       updateServiceById(service.id, serviceUpdate)
@@ -135,6 +124,7 @@ const ServiceEditForm = ({ projectId, environmentId }: ServiceProps) => {
     return () => {
       resetOpenedServiceData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedService.success, openedService.actionId])
 
   return (

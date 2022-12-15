@@ -3,18 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  fetchApplications: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.projects.applications.listProjectApplications(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchListEnvironmentApplications: (
     environmentId: number,
     callbackSuccess: Function,
@@ -42,7 +30,7 @@ export default {
     ),
   addApplication: (
     environmentId: number,
-    application: SdkModels.ApplicationProjectCreate,
+    application: SdkModels.ApplicationEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) => {

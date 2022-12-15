@@ -8,14 +8,11 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
-
 import { environments } from '../../services/devopness'
-
 import {
   Actions,
   // constants
   ADD_ENVIRONMENTS,
-  FETCH_ENVIRONMENTS_BY_PROJECT_ID,
   FETCH_ENVIRONMENT_BY_ID,
   DELETE_ENVIRONMENT_BY_ID,
   LINK_SERVERS,
@@ -41,16 +38,6 @@ export const addEnvironment = (action$: ActionsObservable<Actions>) =>
         addEnvironmentDone,
         addEnvironmentError
       )
-    )
-  )
-
-export const fetchEnvironmentsByProjectId = (
-  action$: ActionsObservable<Actions>
-) =>
-  action$.pipe(
-    ofType(FETCH_ENVIRONMENTS_BY_PROJECT_ID),
-    mergeMap<CreateActionProps, any>((action) =>
-      environments.fetchEnvironmentsByProjectId(action.payload.projectId)
     )
   )
 
@@ -93,7 +80,6 @@ export const linkServers = (action$: ActionsObservable<Actions>) =>
 
 export default combineEpics(
   addEnvironment,
-  fetchEnvironmentsByProjectId,
   fetchEnvironmentById,
   deleteEnvironmentById,
   linkServers

@@ -12,7 +12,6 @@ import {
   GridButtons,
   RightButton,
 } from './styled'
-import { useActions } from 'src/app/redux/actions'
 import Cover from 'src/components/Cover'
 import {
   Input,
@@ -132,6 +131,7 @@ const AccessCredentials = () => {
     }
 
     return <React.Fragment />
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [displayAlert.warning, displayAlert.error, displayAlert.message])
 
   useEffect(() => {
@@ -149,6 +149,7 @@ const AccessCredentials = () => {
       handleDisableForm(false)
       resetActivateUserAccountData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeUserAccount?.error])
 
   useEffect(() => {
@@ -166,6 +167,7 @@ const AccessCredentials = () => {
       setRequestErrors(null)
       handleDisableForm(false)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [errorResponse])
 
   useEffect(() => {
@@ -175,6 +177,7 @@ const AccessCredentials = () => {
 
       !isLogged && login(credentialsLogin)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeUserAccount.success])
 
   useEffect(() => {
@@ -196,6 +199,7 @@ const AccessCredentials = () => {
         from_invitation === 'true' ? '/profile/teams/invitations' : '/projects'
       )
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLogged])
 
   useEffect(() => {
@@ -208,6 +212,7 @@ const AccessCredentials = () => {
         message: '',
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (

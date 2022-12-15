@@ -24,8 +24,6 @@ export interface DeployFormProps {
 }
 
 interface DeployProps {
-  projectId: string
-  environmentId: string
   applicationId: string
 }
 

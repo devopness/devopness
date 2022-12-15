@@ -1,16 +1,13 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
 import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
 import BuildingStep, { SelectOption } from './BuildingStep'
-import { useDaemons } from 'src/app/redux/daemons'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import { useEnvironments } from 'src/redux/environments'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'

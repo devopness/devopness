@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Label, Select, Text } from 'src/components/Forms'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from 'src/app/redux/static-data'
+import { Label, Select, Text } from 'src/components/Forms'
 
 interface SelectOption {
   label: string
   value: any
 }
 
-interface ServiceType extends SdkModels.ServiceType {
+interface ServiceType extends SdkModels.StaticServiceType {
   label: string
 }
 
@@ -23,9 +23,11 @@ const BuildingStep = () => {
 
   const { fetchServiceOptions, staticData, resetOptions } = useStaticData()
 
-  const handleSetServiceOptions = (types: SdkModels.ServiceType[]): void => {
+  const handleSetServiceOptions = (
+    types: SdkModels.StaticServiceType[]
+  ): void => {
     const typeOptions: ServiceType[] = types.map(
-      (type: SdkModels.ServiceType) => ({
+      (type: SdkModels.StaticServiceType) => ({
         label: type.human_readable,
         ...type,
       })
@@ -38,7 +40,9 @@ const BuildingStep = () => {
     setValue('version', null)
 
     const supportedVersions: SelectOption[] = service.supported_versions.map(
-      (support: SdkModels.ServiceTypeSupportedVersions): SelectOption => ({
+      (
+        support: SdkModels.StaticServiceTypeSupportedVersions
+      ): SelectOption => ({
         label: support.version || '—',
         value: support.version || '—',
       })
@@ -53,6 +57,7 @@ const BuildingStep = () => {
     if (watchFieldType) {
       handleSupportedVersions(watchFieldType)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watchFieldType])
 
   useEffect(() => {
@@ -67,6 +72,7 @@ const BuildingStep = () => {
     return () => {
       resetOptions()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (

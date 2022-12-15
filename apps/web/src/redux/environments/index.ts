@@ -1,11 +1,10 @@
 import { useSelector, useDispatch } from 'react-redux'
 
 import { useNotificationWithEffect } from '../../hooks/notification'
-
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
-import reducer, { initialState, InitialStateEnvironment } from './reducer'
 import epics from './epics'
+import reducer, { initialState, InitialStateEnvironment } from './reducer'
 
 export { epics, reducer, initialState }
 
@@ -33,8 +32,6 @@ export const useEnvironments = () => {
       dispatch(actionCreators.addEnvironment({ data, projectId })),
     deleteEnvironmentById: (environmentId: number) =>
       dispatch(actionCreators.deleteEnvironmentById(environmentId)),
-    fetchEnvironmentsByProjectId: () =>
-      dispatch(actionCreators.fetchEnvironmentsByProjectId({ projectId })),
     fetchEnvironmentById: (environmentId: number) =>
       dispatch(actionCreators.fetchEnvironmentById(environmentId)),
     linkServers: (environmentId: number, data: any) =>

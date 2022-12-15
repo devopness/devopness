@@ -240,6 +240,7 @@ export const useDeploymentBreadcrumb = ({
         setBreadcrumb({ ...currentOptions, path: location.pathname })
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [project, profile, environment, application, location.pathname])
   return null
 }

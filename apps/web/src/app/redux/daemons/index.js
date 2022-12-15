@@ -1,11 +1,11 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import { useNotificationWithEffect } from 'src/hooks/notification'
 import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
-import reducer, { initialState } from './reducer'
 import epics from './epics'
+import reducer, { initialState } from './reducer'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 
 export { epics, reducer, initialState }
 
@@ -18,29 +18,11 @@ export const useDaemons = () => {
 
   const actions = {
     // set actions with dispatch
-    fetchDaemonsByProjectId: (projectId) => {
-      if (projectId) {
-        return dispatch(
-          actionCreators.fetchDaemonsByProjectId({
-            params: { projectId },
-          })
-        )
-      }
-    },
     fetchDaemonById: (daemonId) => {
       if (daemonId) {
         return dispatch(
           actionCreators.fetchDaemonById({
             params: { daemonId },
-          })
-        )
-      }
-    },
-    addDaemons: (projectId, data) => {
-      if (projectId && data) {
-        return dispatch(
-          actionCreators.addDaemons({
-            params: { projectId, data },
           })
         )
       }

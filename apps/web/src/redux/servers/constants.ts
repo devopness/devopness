@@ -48,14 +48,6 @@ export const fetchServerById = createAction(FETCH_SERVER_BY_ID)
 export const fetchServerByIdDone = createAction(FETCH_SERVER_BY_ID_DONE)
 export const fetchServerByIdError = createAction(FETCH_SERVER_BY_ID_ERROR)
 
-export const fetchServersByProjectId = createAction(FETCH_SERVERS_BY_PROJECT_ID)
-export const fetchServersByProjectIdDone = createAction(
-  FETCH_SERVERS_BY_PROJECT_ID_DONE
-)
-export const fetchServersByProjectIdError = createAction(
-  FETCH_SERVERS_BY_PROJECT_ID_ERROR
-)
-
 export const fetchConnectionCommand = createAction(FETCH_CONNECTION_COMMAND)
 export const fetchConnectionCommandDone = createAction(
   FETCH_CONNECTION_COMMAND_DONE

@@ -30,21 +30,9 @@ export const RESET_OPENED_DAEMON_ERROR = `${duckNamePrefix}/RESET_OPENED_DAEMON_
 export const RESET_OPENED_DAEMON_SUCCESS = `${duckNamePrefix}/RESET_OPENED_DAEMON_SUCCESS`
 export const RESET_OPENED_DAEMON_DATA = `${duckNamePrefix}/RESET_OPENED_DAEMON_DATA`
 
-export const fetchDaemonsByProjectId = createAction(FETCH_DAEMONS_BY_PROJECT_ID)
-export const fetchDaemonsByProjectIdDone = createAction(
-  FETCH_DAEMONS_BY_PROJECT_ID_DONE
-)
-export const fetchDaemonsByProjectIdError = createAction(
-  FETCH_DAEMONS_BY_PROJECT_ID_ERROR
-)
-
 export const fetchDaemonById = createAction(FETCH_DAEMON_BY_ID)
 export const fetchDaemonByIdDone = createAction(FETCH_DAEMON_BY_ID_DONE)
 export const fetchDaemonByIdError = createAction(FETCH_DAEMON_BY_ID_ERROR)
-
-export const addDaemons = createAction(ADD_DAEMONS)
-export const addDaemonsDone = createAction(ADD_DAEMONS_DONE)
-export const addDaemonsError = createAction(ADD_DAEMONS_ERROR)
 
 export const updateDaemon = createAction(UPDATE_DAEMON)
 export const updateDaemonDone = createAction(UPDATE_DAEMON_DONE)

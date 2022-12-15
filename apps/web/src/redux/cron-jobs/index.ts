@@ -38,12 +38,6 @@ export const useCronJobs = () => {
       ),
     updateCronJob: (data: SdkModels.CronJobUpdate) =>
       dispatch(actionCreators.updateCronJob({ params: { data } })),
-    fetchCronJobsByProjectId: () =>
-      dispatch(
-        actionCreators.fetchCronJobsByProjectId({
-          params: { projectId },
-        })
-      ),
     fetchCronJobsById: (cronJobId: number) =>
       dispatch(
         actionCreators.fetchCronJobsById({

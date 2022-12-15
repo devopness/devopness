@@ -32,16 +32,6 @@ export const RESET_OPENED_NETWORK_RULES_SUCCESS = `${duckNamePrefix}/RESET_OPENE
 export const RESET_OPENED_NETWORK_RULES_DATA = `${duckNamePrefix}/RESET_OPENED_NETWORK_RULES_DATA`
 
 // Redux Actions (format: { type, payload })
-export const fetchNetworkRulesByProjectId = createAction(
-  FETCH_NETWORK_RULES_BY_PROJECT_ID
-)
-export const fetchNetworkRulesByProjectIdDone = createAction(
-  FETCH_NETWORK_RULES_BY_PROJECT_ID_DONE
-)
-export const fetchNetworkRulesByProjectIdError = createAction(
-  FETCH_NETWORK_RULES_BY_PROJECT_ID_ERROR
-)
-
 export const fetchNetworkRuleById = createAction(FETCH_NETWORK_RULE_BY_ID)
 export const fetchNetworkRuleByIdDone = createAction(
   FETCH_NETWORK_RULE_BY_ID_DONE

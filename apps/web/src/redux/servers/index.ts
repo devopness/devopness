@@ -25,23 +25,12 @@ export const useServers = () => {
 
   const dispatch = useDispatch()
 
-  const projectId = getParameterWithRegex('/projects/[0-9]+')
-
   const actions = {
     fetchServerById: (serverId: number) => {
       if (serverId) {
         return dispatch(
           actionCreators.fetchServerById({
             params: { serverId },
-          })
-        )
-      }
-    },
-    fetchServersByProjectId: () => {
-      if (projectId) {
-        return dispatch(
-          actionCreators.fetchServersByProjectId({
-            params: { projectId },
           })
         )
       }

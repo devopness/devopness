@@ -8,39 +8,21 @@ import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { daemons } from '../../../services/devopness'
-
 import {
   // Actions
-  fetchDaemonsByProjectIdDone,
-  fetchDaemonsByProjectIdError,
   fetchDaemonByIdDone,
   fetchDaemonByIdError,
-  addDaemonsDone,
-  addDaemonsError,
   updateDaemonDone,
   updateDaemonError,
   deleteDaemonDone,
   deleteDaemonError,
 
   // Types
-  FETCH_DAEMONS_BY_PROJECT_ID,
   FETCH_DAEMON_BY_ID,
   ADD_DAEMONS,
   UPDATE_DAEMON,
   DELETE_DAEMON,
 } from './constants'
-
-export const fetchDaemonsByProjectId = (action$) =>
-  action$.pipe(
-    ofType(FETCH_DAEMONS_BY_PROJECT_ID),
-    mergeMap((action) =>
-      daemons.fetchDaemonsByProjectId(
-        action.payload.params.projectId,
-        fetchDaemonsByProjectIdDone,
-        fetchDaemonsByProjectIdError
-      )
-    )
-  )
 
 export const fetchDaemonById = (action$) =>
   action$.pipe(
@@ -50,19 +32,6 @@ export const fetchDaemonById = (action$) =>
         action.payload.params.daemonId,
         fetchDaemonByIdDone,
         fetchDaemonByIdError
-      )
-    )
-  )
-
-export const addDaemons = (action$) =>
-  action$.pipe(
-    ofType(ADD_DAEMONS),
-    mergeMap((action) =>
-      daemons.addDaemons(
-        action.payload.params.projectId,
-        action.payload.params.data,
-        addDaemonsDone,
-        addDaemonsError
       )
     )
   )
@@ -92,10 +61,4 @@ export const deleteDaemon = (action$) =>
     )
   )
 
-export default combineEpics(
-  fetchDaemonsByProjectId,
-  fetchDaemonById,
-  addDaemons,
-  updateDaemon,
-  deleteDaemon
-)
+export default combineEpics(fetchDaemonById, updateDaemon, deleteDaemon)

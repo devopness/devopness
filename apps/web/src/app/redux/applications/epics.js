@@ -10,8 +10,6 @@ import { mergeMap } from 'rxjs/operators'
 import { applications, staticData } from '../../../services/devopness'
 import {
   // Actions
-  fetchApplicationsDone,
-  fetchApplicationsError,
   fetchListEnvironmentApplicationsDone,
   fetchListEnvironmentApplicationsError,
   fetchApplicationByIdDone,
@@ -28,26 +26,11 @@ import {
   // Types
   FETCH_APPLICATION_BY_ID,
   FETCH_LIST_ENVIRONMENT_APPLICATIONS,
-  FETCH_APPLICATIONS,
   FETCH_APPLICATION_FRAMEWORKS,
   ADD_APPLICATION,
   UPDATE_APPLICATION,
   DELETE_APPLICATION,
 } from './constants'
-
-export const fetchApplications = (action$) =>
-  action$.pipe(
-    ofType(FETCH_APPLICATIONS),
-    mergeMap((action) => {
-      if (action.payload.params.projectId) {
-        return applications.fetchApplications(
-          action.payload.params.projectId,
-          fetchApplicationsDone,
-          fetchApplicationsError
-        )
-      }
-    })
-  )
 
 export const fetchListEnvironmentApplications = (action$) =>
   action$.pipe(
@@ -135,7 +118,6 @@ export const deleteApplication = (action$) =>
   )
 
 export default combineEpics(
-  fetchApplications,
   fetchListEnvironmentApplications,
   fetchApplicationById,
   fetchApplicationFrameworks,

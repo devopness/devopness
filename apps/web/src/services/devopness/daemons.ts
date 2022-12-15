@@ -3,17 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  fetchDaemonsByProjectId: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () => devopnessApi.projects.daemons.listProjectDaemons(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchDaemonById: (
     daemonId: number,
     callbackSuccess: Function,
@@ -27,15 +16,15 @@ export default {
     ),
   addDaemons: (
     projectId: number,
-    daemonProjectCreate: SdkModels.DaemonProjectCreate,
+    daemonEnvironmentCreate: SdkModels.DaemonEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.daemons.addProjectDaemon(
+        devopnessApi.environments.daemons.addEnvironmentDaemon(
           projectId,
-          daemonProjectCreate
+          daemonEnvironmentCreate
         ),
       callbackSuccess,
       callbackError,

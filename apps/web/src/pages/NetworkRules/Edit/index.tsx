@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNetwork } from 'src/redux/network'
-import { useEnvironments } from 'src/redux/environments'
-
+import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
-import BuildingStep from './BuildingStep'
 import useLocation from 'src/hooks/useLocation'
+import { useEnvironments } from 'src/redux/environments'
+import { useNetwork } from 'src/redux/network'
+import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 export interface NetworkRulesProps {
   name: string
@@ -36,22 +35,11 @@ interface NetworkRulesFormProps {
   networkRuleId: string
 }
 
-const NetworkRulesForm = ({
-  projectId,
-  environmentId,
-  networkRuleId,
-}: NetworkRulesFormProps) => {
+const NetworkRulesForm = ({ networkRuleId }: NetworkRulesFormProps) => {
   const { navigate } = useLocation()
-
   const { openedEnvironment } = useEnvironments()
-
-  const {
-    network,
-    updateNetworkRule,
-    resetNetworkData,
-    openedNetworkRule,
-  } = useNetwork()
-
+  const { network, updateNetworkRule, resetNetworkData, openedNetworkRule } =
+    useNetwork()
   const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
 
   const useFormMethods = useForm<NetworkRulesProps>({
@@ -76,12 +64,7 @@ const NetworkRulesForm = ({
       protocol: data.protocol.value,
       ip_address_from: data.ip_address_to,
       ip_address_to: data.ip_address_to,
-      environments: [
-        {
-          id: data.environment.value,
-          servers: data.environment.servers,
-        },
-      ],
+      servers: data.environment.servers,
     }
 
     updateNetworkRule(Number(networkRuleId), networkModelData)
@@ -118,6 +101,7 @@ const NetworkRulesForm = ({
     return function clearErrors() {
       resetNetworkData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [network.success, network.actionId])
 
   const steppers: StepperDataProps<NetworkRulesProps>[] = [

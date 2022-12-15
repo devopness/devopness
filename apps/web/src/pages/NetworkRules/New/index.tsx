@@ -30,10 +30,10 @@ export interface NetworkRulesProps {
 }
 
 interface NetworkRulesFormProps {
-  projectId: string
+  environmentId: string
 }
 
-const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
+const NetworkRulesForm = ({ environmentId }: NetworkRulesFormProps) => {
   const { navigate } = useLocation()
 
   const { openedEnvironment } = useEnvironments()
@@ -55,7 +55,7 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
   })
 
   const onSubmit = (data: NetworkRulesProps) => {
-    const networkModelData: SdkModels.NetworkRuleProjectCreate = {
+    const networkModelData: SdkModels.NetworkRuleEnvironmentCreate = {
       name: data.name,
       type: SdkModels.NetworkRuleType.Inbound,
       protocol: data.protocol.value,
@@ -63,15 +63,10 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
       ip_address_to: data.ip_address_to,
       port_from: data.port_from,
       port_to: data.port_from,
-      environments: [
-        {
-          id: data.environment.value,
-          servers: data.environment.servers,
-        },
-      ],
+      servers: data.environment.servers,
     }
 
-    addNetworkRule(Number(projectId), networkModelData)
+    addNetworkRule(Number(environmentId), networkModelData)
   }
 
   const onCancel = () => {
@@ -85,6 +80,7 @@ const NetworkRulesForm = ({ projectId }: NetworkRulesFormProps) => {
     return function clearErrors() {
       resetNetworkData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [network.success, network.actionId])
 
   const steppers: StepperDataProps<NetworkRulesProps>[] = [

@@ -9,17 +9,18 @@ export default {
     ),
   listCronJobOptions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.listCronJobOptions(),
+      () => devopnessApi.static.cronJobOptions.getStaticCronJobOptions(),
       ...others
     ),
   listEnvironmentOptions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.listEnvironmentOptions(),
+      () =>
+        devopnessApi.static.environmentOptions.getStaticEnvironmentOptions(),
       ...others
     ),
   listServiceOptions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.listServiceOptions(),
+      () => devopnessApi.static.serviceOptions.getStaticServiceOptions(),
       ...others
     ),
   getCloudProviderService: (serviceCode: string, ...others: Function[]) =>
@@ -50,5 +51,8 @@ export default {
       ...others
     ),
   listPermissions: (...others: Function[]) =>
-    handleApiResponse(() => devopnessApi.static.listPermissions(), ...others),
+    handleApiResponse(
+      () => devopnessApi.static.permissions.listStaticPermissions(),
+      ...others
+    ),
 }

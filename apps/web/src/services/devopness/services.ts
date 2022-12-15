@@ -9,7 +9,8 @@ export default {
     callbackError: Function
   ) =>
     handleApiResponse(
-      () => devopnessApi.projects.services.listProjectServices(projectId),
+      () =>
+        devopnessApi.environments.services.listEnvironmentServices(projectId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
@@ -25,16 +26,16 @@ export default {
       callbackError,
       { handleResponse: (response) => response }
     ),
-  addServiceToProject: (
-    projectId: number,
-    serviceCreate: SdkModels.ServiceProjectCreate,
+  addService: (
+    environmentId: number,
+    serviceCreate: SdkModels.ServiceEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.services.addProjectService(
-          projectId,
+        devopnessApi.environments.services.addEnvironmentService(
+          environmentId,
           serviceCreate
         ),
       callbackSuccess,

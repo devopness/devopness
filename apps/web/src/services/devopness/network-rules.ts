@@ -3,19 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi, { handleApiResponse } from '../../services/devopness/api'
 
 export default {
-  fetchNetworRulesByProjectId: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.projects.networkRules.listProjectNetworkRules(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
-  fetchNetworRulesById: (
+  fetchNetworkRulesById: (
     ruleId: number,
     callbackSuccess: Function,
     callbackError: Function
@@ -27,15 +15,15 @@ export default {
       { handleResponse: (response) => response }
     ),
   addNetworkRule: (
-    projectId: number,
-    networkRuleCreate: SdkModels.NetworkRuleProjectCreate,
+    environmentId: number,
+    networkRuleCreate: SdkModels.NetworkRuleEnvironmentCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.projects.networkRules.addProjectNetworkRule(
-          projectId,
+        devopnessApi.environments.networkRules.addEnvironmentNetworkRule(
+          environmentId,
           networkRuleCreate
         ),
       callbackSuccess,

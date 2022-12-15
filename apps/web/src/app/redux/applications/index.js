@@ -15,12 +15,6 @@ export const useApplications = () => {
 
   const dispatch = useDispatch()
   const actions = {
-    fetchApplications: (projectId) =>
-      dispatch(
-        actionCreators.fetchApplications({
-          params: { projectId },
-        })
-      ),
     fetchApplicationById: (applicationId) =>
       dispatch(
         actionCreators.fetchApplicationById({

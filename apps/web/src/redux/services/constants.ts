@@ -34,35 +34,21 @@ export const DELETE_SERVICE_BY_ID = `${duckNamePrefix}/DELETE_SERVICE_BY_ID`
 export const DELETE_SERVICE_BY_ID_ERROR = `${duckNamePrefix}/DELETE_SERVICE_BY_ID_ERROR`
 export const DELETE_SERVICE_BY_ID_DONE = `${duckNamePrefix}/DELETE_SERVICE_BY_ID_DONE`
 
-export const ADD_SERVICES_TO_PROJECT = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT`
-export const ADD_SERVICES_TO_PROJECT_ERROR = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_ERROR`
-export const ADD_SERVICES_TO_PROJECT_DONE = `${duckNamePrefix}/ADD_SERVICES_TO_PROJECT_DONE`
+export const ADD_SERVICE = `${duckNamePrefix}/ADD_SERVICE`
+export const ADD_SERVICE_ERROR = `${duckNamePrefix}/ADD_SERVICE_ERROR`
+export const ADD_SERVICE_DONE = `${duckNamePrefix}/ADD_SERVICE_DONE`
 
 export const fetchServiceById = createAction(FETCH_SERVICE_BY_ID)
 export const fetchServiceByIdError = createAction(FETCH_SERVICE_BY_ID_ERROR)
 export const fetchServiceByIdDone = createAction(FETCH_SERVICE_BY_ID_DONE)
 
-export const fetchServicesByProjectId = createAction(
-  FETCH_SERVICES_BY_PROJECT_ID
-)
-export const fetchServicesByProjectIdError = createAction(
-  FETCH_SERVICES_BY_PROJECT_ID_ERROR
-)
-export const fetchServicesByProjectIdDone = createAction(
-  FETCH_SERVICES_BY_PROJECT_ID_DONE
-)
-
 export const deleteServiceById = createAction(DELETE_SERVICE_BY_ID)
 export const deleteServiceByIdError = createAction(DELETE_SERVICE_BY_ID_ERROR)
 export const deleteServiceByIdDone = createAction(DELETE_SERVICE_BY_ID_DONE)
 
-export const addServiceToProject = createAction(ADD_SERVICES_TO_PROJECT)
-export const addServiceToProjectError = createAction(
-  ADD_SERVICES_TO_PROJECT_ERROR
-)
-export const addServiceToProjectDone = createAction(
-  ADD_SERVICES_TO_PROJECT_DONE
-)
+export const addService = createAction(ADD_SERVICE)
+export const addServiceError = createAction(ADD_SERVICE_ERROR)
+export const addServiceDone = createAction(ADD_SERVICE_DONE)
 
 export const reloadServiceById = createAction(RELOAD_SERVICE_BY_ID)
 export const reloadServiceByIdError = createAction(RELOAD_SERVICE_BY_ID_ERROR)

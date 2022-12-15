@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+
 import { SdkModels } from '@devopness/sdk-js'
 
+import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Text } from 'src/components/Forms'
 import Select, { OptionProps } from 'src/components/Forms/Select'
-
 import { useCronJobs } from 'src/redux/cron-jobs'
-import { useStaticData } from 'src/app/redux/static-data'
 
 export interface SelectOption {
   label: string
@@ -41,7 +41,7 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
       const { frequencies } = staticData.cronjobs
 
       let frequencyOptionsData: OptionProps[] = frequencies.map(
-        (frequency: SdkModels.CronJobFrequency) => ({
+        (frequency: SdkModels.StaticCronJobFrequency) => ({
           label: frequency.human_readable,
           value: frequency.value,
         })
@@ -55,10 +55,13 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
     if (openedCronJob?.data) {
       handleSetDefaultValues(openedCronJob.data)
     }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedCronJob.data])
 
   useEffect(() => {
     handleSetFrequencyOptions()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [staticData.cronjobs.frequencies])
 
   useEffect(() => {
@@ -66,6 +69,7 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
     return () => {
       resetOptions()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
@@ -133,7 +137,7 @@ const BuildingStep = (props: BuildingStepProps): JSX.Element => {
             help
             helpValue={`
               All daily basis tasks run at 00:00,
-              machines configurated by devopness use
+              machines configurated by devopness user
               the UTC+00 timezone by default.
             `}
           />

@@ -26,12 +26,12 @@ import { useServers } from 'src/redux/servers'
 
 const makeServerCreateDataForSelfHosted = (
   formData: CreateServerProps
-): SdkModels.ServerProjectCreate => ({
+): SdkModels.ServerEnvironmentCreate => ({
   hostname: formData.hostname,
   ip_address: formData.ip_address,
   ssh_port: formData.ssh_port,
   blueprint: {
-    services: [{ name: SdkModels.ServiceName.Supervisor }],
+    services: [{ name: SdkModels.ServiceType.Supervisor }],
     validate_web_public_access: false,
   },
   provision_settings: {
@@ -170,6 +170,7 @@ const AddServer = () => {
 
   useEffect(() => {
     fetchCloudProviders()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -180,6 +181,7 @@ const AddServer = () => {
       handleRedirectAfterSuccess()
       resetOpenedServerData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedServer.success, openedServer.actionId, openedServer.data, provider])
 
   const validCloudProviders = cloudProviders.providers || []

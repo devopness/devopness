@@ -8,15 +8,11 @@ import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
-
 import { networkRules } from '../../services/devopness'
-
 import {
   // Actions
   addNetworkRuleDone,
   addNetworkRuleError,
-  fetchNetworkRulesByProjectIdDone,
-  fetchNetworkRulesByProjectIdError,
   fetchNetworkRuleByIdDone,
   fetchNetworkRuleByIdError,
   deleteNetworkRuleDone,
@@ -28,25 +24,8 @@ import {
   ADD_NETWORK_RULE,
   DELETE_NETWORK_RULE,
   UPDATE_NETWORK_RULE,
-  FETCH_NETWORK_RULES_BY_PROJECT_ID,
   FETCH_NETWORK_RULE_BY_ID,
 } from './constants'
-
-export const fetchNetworkRules = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(FETCH_NETWORK_RULES_BY_PROJECT_ID),
-    mergeMap<CreateActionProps, any>((action) => {
-      if (action.payload.params.projectId) {
-        return networkRules.fetchNetworRulesByProjectId(
-          action.payload.params.projectId,
-          fetchNetworkRulesByProjectIdDone,
-          fetchNetworkRulesByProjectIdError
-        )
-      }
-    })
-  )
 
 export const fetchNetworkRuleById = (
   action$: ActionsObservable<CreateActionProps>
@@ -55,7 +34,7 @@ export const fetchNetworkRuleById = (
     ofType(FETCH_NETWORK_RULE_BY_ID),
     mergeMap<CreateActionProps, any>((action) => {
       if (action.payload.params.ruleId) {
-        return networkRules.fetchNetworRulesById(
+        return networkRules.fetchNetworkRulesById(
           action.payload.params.ruleId,
           fetchNetworkRuleByIdDone,
           fetchNetworkRuleByIdError
@@ -113,7 +92,6 @@ export const updateNetworkRule = (
   )
 
 export default combineEpics(
-  fetchNetworkRules,
   addNetworkRule,
   deleteNetworkRule,
   updateNetworkRule,

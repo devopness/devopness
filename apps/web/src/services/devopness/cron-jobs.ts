@@ -3,17 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import devopnessApi, { handleApiResponse } from './api'
 
 export default {
-  fetchCronJobsByProjectId: (
-    projectId: number,
-    callbackSuccess: Function,
-    callbackError: Function
-  ) =>
-    handleApiResponse(
-      () => devopnessApi.projects.cronjobs.listProjectCronJobs(projectId),
-      callbackSuccess,
-      callbackError,
-      { handleResponse: (response) => response }
-    ),
   fetchCronJobsById: (
     cronJobId: number,
     callbackSuccess: Function,

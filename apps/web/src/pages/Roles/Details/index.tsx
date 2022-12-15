@@ -47,7 +47,7 @@ const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
 
   const formatDetailsToComponents = (
     role: SdkModels.Role,
-    permissions: SdkModels.Permission[]
+    permissions: SdkModels.PermissionRelation[]
   ) => {
     const detailsToComponent: Details[] = permissions.map((permission) => {
       return {

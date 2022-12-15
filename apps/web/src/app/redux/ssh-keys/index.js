@@ -21,20 +21,12 @@ export const useSSHKeys = () => {
     return splitedMatch[splitedMatch.length - 1]
   }
 
-  const projectId = getParameter('/projects/[0-9]+')
-
   const dispatch = useDispatch()
   const actions = {
     addSSHKeys: (environmentId, data) =>
       dispatch(
         actionCreators.addSSHKeys({
           params: { data, environmentId },
-        })
-      ),
-    fetchSSHKeysByProjectId: (data) =>
-      dispatch(
-        actionCreators.fetchSSHKeysByProjectId({
-          params: { data, projectId },
         })
       ),
     fetchSSHKeysById: (sshKeyId) =>

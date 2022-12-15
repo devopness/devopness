@@ -3,9 +3,9 @@
  * redux state.
  */
 import { SdkModels } from '@devopness/sdk-js'
+
 import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
-
 import * as actions from './constants'
 
 export interface InitialStateServices {
@@ -102,7 +102,7 @@ export default (
         },
       }
 
-    case actions.ADD_SERVICES_TO_PROJECT:
+    case actions.ADD_SERVICE:
       return {
         ...state,
         services: {
@@ -111,7 +111,7 @@ export default (
         },
       }
 
-    case actions.ADD_SERVICES_TO_PROJECT_DONE:
+    case actions.ADD_SERVICE_DONE:
       return {
         ...state,
         services: {
@@ -122,7 +122,7 @@ export default (
         },
       }
 
-    case actions.ADD_SERVICES_TO_PROJECT_ERROR:
+    case actions.ADD_SERVICE_ERROR:
       return {
         ...state,
         services: {

@@ -1,21 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
+import React, { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { SdkModels } from '@devopness/sdk-js'
+
 import { Label, Select, Text } from 'src/components/Forms'
-
 import { useServices } from 'src/redux/services'
-interface SelectOption {
-  label: string
-  value: any
-}
-
-interface ServiceType extends SdkModels.ServiceType {
-  label: string
-}
 
 const BuildingStep = () => {
-  const { control, formState, watch, setValue } = useFormContext()
+  const { control, formState, setValue } = useFormContext()
   const { openedService } = useServices()
 
   const handleSetDefaultValues = (service: SdkModels.Service) => {
@@ -33,6 +25,7 @@ const BuildingStep = () => {
     if (openedService.data !== null) {
       handleSetDefaultValues(openedService.data)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedService.data])
 
   return (
