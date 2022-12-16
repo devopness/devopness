@@ -59,10 +59,6 @@ export const fetchEnvironmentByIdError = createAction(
   FETCH_ENVIRONMENT_BY_ID_ERROR
 )
 
-export const linkServers = createAction(LINK_SERVERS)
-export const linkServersDone = createAction(LINK_SERVERS_DONE)
-export const linkServersError = createAction(LINK_SERVERS_ERROR)
-
 export const resetEnvironmentError = createAction(RESET_ENVIRONMENT_ERROR)
 export const resetEnvironmentSuccess = createAction(RESET_ENVIRONMENT_SUCCESS)
 

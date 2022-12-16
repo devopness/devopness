@@ -1,26 +1,29 @@
 import React, { useEffect, useState } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
-import useApplication from 'src/services/hooks/application'
 import Loading from 'src/components/ViewDetails/Loading'
+import useApplication from 'src/services/hooks/application'
 
 interface ApplicationDetailsProps {
-  applicationId: string;
+  applicationId: string
 }
 
 const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
   const [applicationDetails, setApplicationDetails] = useState<Details[]>([])
 
-  const { application, isLoading } = useApplication(parseInt(applicationId || ''))
-  const hasSslCertificate: boolean = Boolean(application?.ssl_certificates?.length)
+  const { application, isLoading } = useApplication(
+    parseInt(applicationId || '')
+  )
+  const hasSslCertificate: boolean = Boolean(
+    application?.ssl_certificates?.length
+  )
 
   const formatDetailsToComponent = (application: SdkModels.Application) => {
-    const [environmentData] = application.environments
-
     let providerHumanReadable:
       | SdkModels.SourceProviderDisplayableName
       | undefined
@@ -78,12 +81,12 @@ const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
         items: [
           {
             label: 'Environment',
-            value: environmentData?.name,
+            value: application.environment?.name,
             type: DetailsItemTypes.Text,
           },
           {
             label: 'Type',
-            value: environmentData?.type,
+            value: application.environment?.type,
             type: DetailsItemTypes.Text,
           },
         ],

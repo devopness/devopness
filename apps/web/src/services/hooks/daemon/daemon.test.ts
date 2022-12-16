@@ -233,6 +233,7 @@ describe('Daemon', () => {
           process_count: 2,
           run_as_user: 'user',
           working_directory: '/directory/path',
+          servers: [1],
         },
         callbackSuccess,
         callbackError
@@ -247,6 +248,7 @@ describe('Daemon', () => {
       process_count: 2,
       run_as_user: 'user',
       working_directory: '/directory/path',
+      servers: [1],
     })
     expect(callbackSuccess).toBeCalledTimes(1)
     expect(callbackError).not.toBeCalled()
@@ -283,6 +285,7 @@ describe('Daemon', () => {
           process_count: 2,
           run_as_user: 'user',
           working_directory: '/directory/path',
+          servers: [1],
         },
         callbackSuccess,
         callbackError
@@ -297,6 +300,7 @@ describe('Daemon', () => {
       process_count: 2,
       run_as_user: 'user',
       working_directory: '/directory/path',
+      servers: [1],
     })
     expect(callbackSuccess).not.toBeCalled()
     expect(callbackError).toBeCalledTimes(1)

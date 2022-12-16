@@ -34,13 +34,6 @@ export const useEnvironments = () => {
       dispatch(actionCreators.deleteEnvironmentById(environmentId)),
     fetchEnvironmentById: (environmentId: number) =>
       dispatch(actionCreators.fetchEnvironmentById(environmentId)),
-    linkServers: (environmentId: number, data: any) =>
-      dispatch(
-        actionCreators.linkServers({
-          environmentId,
-          data,
-        })
-      ),
     resetEnvironmentsError: () =>
       dispatch(actionCreators.resetEnvironmentsError()),
     resetEnvironmentsSuccess: () =>

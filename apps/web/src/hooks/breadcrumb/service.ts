@@ -84,9 +84,10 @@ const getStaticData = (
   const openedServiceEnvironmentId = (
     service: SdkModels.Service
   ): OpenedServiceEnvironmentId => {
-    if (Array.isArray(service?.environments) && service?.environments.length) {
-      return { environment_id: service?.environments[0].id }
+    if (service?.environment?.id) {
+      return { environment_id: service.environment.id }
     }
+
     return { environment_id: Number(undefined) }
   }
 

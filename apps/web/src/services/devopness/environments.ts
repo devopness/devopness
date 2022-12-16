@@ -16,19 +16,6 @@ export default {
         ),
       ...others
     ),
-  setServerLinkedToTheEnvironment: (
-    environmentId: number,
-    environmentLinkItem: SdkModels.EnvironmentLinkItem,
-    ...others: Function[]
-  ) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.environments.servers.replaceLinkedServers(
-          environmentId,
-          environmentLinkItem
-        ),
-      ...others
-    ),
   deleteEnvironmentById: (environmentId: number, ...others: Function[]) =>
     handleApiResponse(
       () => devopnessApi.environments.deleteEnvironment(environmentId),
