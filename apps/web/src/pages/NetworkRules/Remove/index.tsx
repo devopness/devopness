@@ -12,6 +12,7 @@ import { StepperDataProps } from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import { useNetworkRule } from 'src/services/hooks/networkRule/networkRule'
 
@@ -56,6 +57,8 @@ const NetworkRuleRemove = ({
     mode: 'onBlur',
   })
   const { notifySuccess } = useNotifications()
+  const { navigate } = useLocation()
+
   const watchNetworkRuleName = useFormMethods.watch('networkRuleName')
   const watchNetworkRuleConfirmName = useFormMethods.watch(
     'networkRuleConfirmName'
@@ -86,12 +89,15 @@ const NetworkRuleRemove = ({
   const backToNetworkRule = navigateTo(
     `/projects/${projectId}/environments/${environmentId}/network-rules/${networkRuleId}/`
   )
+  const goToActions = (actionId: string | undefined) =>
+    navigate(`/actions/${actionId}`)
+
   const handleSubmit = async () => {
     await remove(
       Number(networkRuleId),
-      () => {
-        notifySuccess(`${networkRule?.name} removed.`)
-        backToNetworkRulesList()
+      (response) => {
+        notifySuccess(`Removal triggered, please wait.`)
+        goToActions(response.actionId?.toString())
       },
       () => true
     )
