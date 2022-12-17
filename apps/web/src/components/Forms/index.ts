@@ -23,7 +23,7 @@ export {
   Alert,
   TextArea,
   SelectCustom,
-  OptionProps,
-  LabelProps,
   Loading,
 }
+
+export type { LabelProps, OptionProps }

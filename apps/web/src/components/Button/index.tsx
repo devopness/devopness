@@ -81,7 +81,10 @@ const Button = ({
   const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
     if (loading) {
       return (
-        <ContentLoading revertOrientation={revertOrientation}>
+        <ContentLoading
+          data-testid="loading"
+          revertOrientation={revertOrientation}
+        >
           <CircleBubble color={getTextColor(buttonType)} size={2} />
         </ContentLoading>
       )
@@ -89,7 +92,11 @@ const Button = ({
 
     if (icon) {
       return (
-        <ContentIcon icon={icon} revertOrientation={revertOrientation}>
+        <ContentIcon
+          data-testid="icon"
+          icon={icon}
+          revertOrientation={revertOrientation}
+        >
           {iconLoader(icon, 16)}
         </ContentIcon>
       )
@@ -98,6 +105,7 @@ const Button = ({
 
   return (
     <BaseButton
+      data-testid="button"
       typeSize={typeSize}
       buttonType={buttonType}
       revertOrientation={revertOrientation}
