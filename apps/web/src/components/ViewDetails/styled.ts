@@ -47,6 +47,7 @@ export const Text = styled.span`
   font-size: 13px;
   margin-left: 5px;
   color: ${getColor('gray40')};
+  white-space: pre-wrap;
 `
 
 export const Link = styled.a.attrs({ target: '_blank' })`

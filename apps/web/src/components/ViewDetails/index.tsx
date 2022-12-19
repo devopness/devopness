@@ -1,6 +1,8 @@
 import React from 'react'
+
 import moment from 'moment'
 
+import Link from '../Link'
 import {
   Container,
   DetailViewSection,
@@ -10,8 +12,6 @@ import {
   Label,
   Text,
 } from './styled'
-
-import Link from '../Link'
 
 export enum DetailsItemTypes {
   Boolean = 'bool',
@@ -88,7 +88,7 @@ const DetailsContent = ({
       <Paragraph>
         <Label className="translate">{label}:</Label>
         <Link
-          target='_blank'
+          target="_blank"
           style={{
             marginLeft: '5px',
             wordBreak: 'break-all',
