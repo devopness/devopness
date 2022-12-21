@@ -41,6 +41,7 @@ describe('Configuration File details', () => {
           value: 'Configuration File value',
           resource_type: 'Application',
           created_at: '08-05-2022 14:34:22',
+          created_by_user: { name: 'john doe' },
           updated_at: '10-22-2022 20:16:15',
           target: 'resource-config-file',
           type: 'file',
@@ -58,6 +59,7 @@ describe('Configuration File details', () => {
           value: 'Configuration File value',
           resource_type: 'Application',
           created_at: '08-05-2022 14:34:22',
+          created_by_user: { name: 'john doe' },
           updated_at: '10-22-2022 20:16:15',
           target: 'resource-config-file',
           type: 'file',
@@ -87,6 +89,9 @@ describe('Configuration File details', () => {
       /^august 05, 2022, 14:34:22$/i
     )
 
+    const detailsCreatedByLabel = screen.getByText(/^created by:$/i)
+    const detailsCreatedByValue = screen.getByText(/^john doe$/i)
+
     expect(configFileHeader).toBeInTheDocument()
     expect(configFileKeyLabel).toBeInTheDocument()
     expect(configFileKeyValue).toBeInTheDocument()
@@ -98,5 +103,7 @@ describe('Configuration File details', () => {
     expect(detailsUpdatedAtValue).toBeInTheDocument()
     expect(detailsCreatedAtLabel).toBeInTheDocument()
     expect(detailsCreatedAtValue).toBeInTheDocument()
+    expect(detailsCreatedByLabel).toBeInTheDocument()
+    expect(detailsCreatedByValue).toBeInTheDocument()
   })
 })

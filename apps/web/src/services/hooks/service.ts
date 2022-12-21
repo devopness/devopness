@@ -10,7 +10,10 @@ const fetcher = async (environmentId: number) => {
   return devopnessApi.services.getService(environmentId)
 }
 
-const useService = (serviceId: number, options: SWRConfiguration = {}) => {
+const useService = (
+  serviceId: number | null,
+  options: SWRConfiguration = {}
+) => {
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
   const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(

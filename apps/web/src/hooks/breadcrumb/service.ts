@@ -37,6 +37,11 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
 ]
 
 type OpenedServiceEnvironmentId =
@@ -59,7 +64,7 @@ interface BreadcrumbList {
     serviceId: string | undefined,
     data: GetStaticData,
     service: SdkModels.Service,
-    configFile: SdkModels.Variable,
+    variable: SdkModels.Variable,
     userPermissions: string[] | undefined,
     restartServiceById: (
       serviceId: number,
@@ -159,6 +164,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     return undefined
   }
 
+  const handleVariableTooltipRemoveOption = (
+    variable: SdkModels.Variable,
+    userPermissions: string[] | undefined
+  ) => {
+    if (variable?.target !== SdkModels.VariableTarget.OsEnvVar) {
+      return 'Variable when set to a configuration file cannot be removed'
+    }
+
+    if (!userPermissions?.includes('service:update')) {
+      return 'Only users with required permissions can manage.'
+    }
+
+    return undefined
+  }
+
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
@@ -204,6 +224,12 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Configuration files',
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${serviceId}/files/`
+                  ),
+                },
+                {
+                  label: 'Variables',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${serviceId}/variables/`
                   ),
                 },
               ],
@@ -476,6 +502,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
+              onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
             },
             {
               label: 'Configuration files',
@@ -579,27 +606,27 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('application:update')
+                  onClick: userPermissions?.includes('service:update')
                     ? navigateTo(
                         `${data.navigateBasePath}/${serviceId}/files/${configFile?.id}/edit`
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:update')
+                  tooltip: userPermissions?.includes('service:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:update'),
+                  disabled: !userPermissions?.includes('service:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: userPermissions?.includes('application:delete')
+                  onClick: userPermissions?.includes('service:delete')
                     ? navigateTo(
                         `${data.navigateBasePath}/${serviceId}/files/${configFile?.id}/remove`
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:delete')
+                  tooltip: userPermissions?.includes('service:delete')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:delete'),
+                  disabled: !userPermissions?.includes('service:delete'),
                   color: Colors.failed,
                 },
               ],
@@ -700,11 +727,265 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
+            {
+              label: `${service?.type_human_readable}`,
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+              onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+            },
+            {
+              label: 'Variables',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD VARIABLE',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${serviceId}/variables/add/`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service
+            ? [
+                {
+                  label: `${service.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      active: true,
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                  ],
+                  onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+                },
+                {
+                  label: 'Variables',
+                  list: [],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${serviceId}/variables/`
+                  ),
+                },
+                { label: 'Add', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
+      data: (serviceId, data, service, variable, userPermissions) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs:
+            service && variable
+              ? [
+                  {
+                    label: `${service.type_human_readable}`,
+                    list: [
+                      {
+                        label: 'All services',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                      },
+                      {
+                        label: 'Add service',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/`
+                    ),
+                  },
+                  {
+                    label: variable.key,
+                    list: [],
+                  },
+                ]
+              : [],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('service:update')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${serviceId}/variables/${variable?.id}/edit`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('service:update')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('service:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick:
+                    userPermissions?.includes('service:update') &&
+                    variable?.target === SdkModels.VariableTarget.OsEnvVar
+                      ? navigateTo(
+                          `${data.navigateBasePath}/${serviceId}/variables/${variable?.id}/remove`
+                        )
+                      : undefined,
+                  tooltip: handleVariableTooltipRemoveOption(
+                    variable,
+                    userPermissions
+                  ),
+                  disabled:
+                    !userPermissions?.includes('service:update') ||
+                    variable?.target !== SdkModels.VariableTarget.OsEnvVar,
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
+      data: (serviceId, data, service, variable) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs:
+            service && variable
+              ? [
+                  {
+                    label: `${service?.type_human_readable}`,
+                    list: [
+                      {
+                        label: 'All services',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add service',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/`
+                    ),
+                  },
+                  {
+                    label: variable.key,
+                    list: [],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/variables/${variable.id}/`
+                    ),
+                  },
+                  { label: 'Edit', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
+      data: (serviceId, data, service, variable) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs:
+            service && variable
+              ? [
+                  {
+                    label: `${service?.type_human_readable}`,
+                    list: [
+                      {
+                        label: 'All services',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add service',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/`
+                    ),
+                  },
+                  {
+                    label: variable.key,
+                    list: [],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${serviceId}/variables/${variable.id}/`
+                    ),
+                  },
+                  { label: 'Remove', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
+        },
+      }),
+    },
   ]
 }
 
 export const useServiceBreadcrumb = (
-  { projectId, environmentId, serviceId, configFileId, resourceId }: Params,
+  { projectId, environmentId, serviceId, configFileId, variableId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
@@ -713,10 +994,15 @@ export const useServiceBreadcrumb = (
     environmentId,
     breadcrumbFetchOptions
   )
-  const { variable: configFile } = useVariable(parseInt(configFileId || ''))
+
+  const { variable } = useVariable(parseInt(configFileId || variableId || ''), {
+    revalidateOnFocus: false,
+  })
+
+  const isServiceRoute = location.pathname.includes('services')
 
   const { service } = useService(
-    parseInt(serviceId || resourceId || ''),
+    isServiceRoute ? parseInt(serviceId || '') : null,
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
@@ -740,10 +1026,10 @@ export const useServiceBreadcrumb = (
       )
       setBreadcrumb({
         ...currentOptions.data(
-          serviceId ?? resourceId,
+          serviceId,
           genericData,
           service,
-          configFile,
+          variable,
           environmentData.current_user_permissions,
           restartServiceById,
           reloadServiceById,
@@ -761,7 +1047,7 @@ export const useServiceBreadcrumb = (
     location,
     service,
     serviceId,
-    configFile,
+    variable,
   ])
   return {}
 }

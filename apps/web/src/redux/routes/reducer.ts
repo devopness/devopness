@@ -19,6 +19,8 @@ export interface Params {
   pipelineId?: string
   teamId?: string
   roleId?: string
+  variableId?: string
+  resource?: string
 }
 export interface InitialStateRoutes {
   routes: {

@@ -1,0 +1,26 @@
+import useSWR, { SWRConfiguration } from 'swr'
+
+import devopnessApi from '../devopness/api'
+
+const fetcher = async () =>
+  devopnessApi.static.applicationOptions.getStaticApplicationOptions()
+
+function useStaticApplications(
+  fetch: boolean = true,
+  options: SWRConfiguration = {}
+) {
+  const { data, error, isValidating } = useSWR(
+    fetch ? [`static/applications`] : undefined,
+    fetcher,
+    options
+  )
+
+  return {
+    staticApplications: data?.data,
+    isLoading: !error && !data,
+    isError: error,
+    isValidating,
+  }
+}
+
+export default useStaticApplications

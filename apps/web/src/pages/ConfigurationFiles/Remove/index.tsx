@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import RemoveStep from './RemoveStep'
@@ -15,7 +15,6 @@ import useEnvironment from 'src/services/hooks/environment'
 interface RemoveConfigFileFormProps {
   environmentId: string
   configFileId: string
-  resource: string
 }
 
 interface ConfigFileProps {
@@ -32,12 +31,12 @@ const forwardButton = {
 const RemoveTeamForm = ({
   environmentId,
   configFileId,
-  resource,
 }: RemoveConfigFileFormProps) => {
-  const { navigate } = useLocation()
+  const { navigate, location } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const [currentStep, setCurrentStep] = useState<number>(0)
   const [error, setError] = useState<string | null>(null)
+  const [resourceName, setResourceName] = useState<string>('')
   const {
     isLoading: isLoadingConfigFile,
     data: configFile,
@@ -47,6 +46,7 @@ const RemoveTeamForm = ({
   const { notifySuccess } = useNotifications()
   const { data: environment, isLoading: isLoadingEnvironment } =
     useEnvironment(environmentId)
+  const isFirstRender = useRef(true)
 
   const useFormMethods = useForm<ConfigFileProps>({
     defaultValues: {
@@ -63,14 +63,14 @@ const RemoveTeamForm = ({
   const watchName = useFormMethods.watch('configFileName')
   const watchConfirmName = useFormMethods.watch('configFileConfirmName')
 
-  const backToConfigFileDetails = () => navigate(`../`)
-  const backToConfigFileList = () => navigate(`../../`)
+  const backToConfigFileDetails = () => navigate(`../${configFileId}`)
+  const backToConfigFileList = () => navigate(`../`)
 
-  const submitForm = async ({ name }: Record<string, any>) => {
+  const submitForm = async ({ configFileName }: Record<string, any>) => {
     await remove(
       Number(configFileId),
       () => {
-        notifySuccess(`${name} removed.`)
+        notifySuccess(`${configFile?.data?.key ?? configFileName} removed.`)
         backToConfigFileList()
       },
       () => {
@@ -95,6 +95,15 @@ const RemoveTeamForm = ({
   const isLastStep = currentStep === steppers.length - 1
 
   useEffect(() => {
+    if (location.pathname.includes('applications')) {
+      setResourceName('application')
+    }
+    if (location.pathname.includes('services')) {
+      setResourceName('service')
+    }
+  }, [location])
+
+  useEffect(() => {
     if (configFile?.data?.key) {
       useFormMethods.setValue('configFileName', configFile.data.key)
     }
@@ -106,10 +115,10 @@ const RemoveTeamForm = ({
   }, [watchConfirmName, watchName])
 
   useEffect(() => {
-    if (!isLoadingEnvironment) {
+    if (!isLoadingEnvironment && resourceName) {
       if (
         !environment?.current_user_permissions?.includes(
-          `${resource.slice(0, resource.length - 1)}:update`
+          `${resourceName}:update`
         )
       ) {
         backToConfigFileDetails()
@@ -119,14 +128,19 @@ const RemoveTeamForm = ({
   }, [environment, isLoadingEnvironment])
 
   useEffect(() => {
-    if (resource !== 'services' && resource !== 'applications') {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+
+    if (resourceName !== 'service' && resourceName !== 'application') {
       setError(`Resource does not support configuration files.`)
     } else if (!configFile?.data) {
       setError('404 Not found.')
     } else {
       setError(null)
     }
-  }, [resource, configFile?.data, configFile])
+  }, [resourceName, configFile?.data, configFile])
 
   return (
     <>

@@ -46,6 +46,11 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -76,7 +81,7 @@ interface BreadcrumbList {
     params: Params,
     data: GetStaticData,
     application: SdkModels.Application,
-    configFile: SdkModels.Variable,
+    variable: SdkModels.Variable,
     userPermissions: string[] | undefined,
     pipeline: SdkModels.Pipeline | undefined
   ): Route
@@ -108,6 +113,16 @@ const getStaticData = (
             }/files/`
           ),
           active: window.location.pathname.includes('files'),
+          activeColor: getColor('navigationActivePage'),
+        },
+        {
+          label: 'Variables',
+          onClick: navigateTo(
+            `${navigateBasePath}/${
+              params.applicationId || params.resourceId
+            }/variables/`
+          ),
+          active: window.location.pathname.includes('variables'),
           activeColor: getColor('navigationActivePage'),
         },
         {
@@ -320,6 +335,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     `${data.navigateBasePath}/${
                       params.applicationId || params.resourceId
                     }/files/`
+                  ),
+                },
+                {
+                  label: 'Variables',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/variables/`
                   ),
                 },
                 {
@@ -615,14 +638,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
-      data: (params, data, application, configFile, userPermissions) => ({
+      data: (params, data, application, variable, userPermissions) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs:
-            application && configFile
+            application && variable
               ? [
                   {
                     label: `${application.name}`,
@@ -645,7 +668,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     ),
                   },
                   {
-                    label: configFile.key,
+                    label: variable.key,
                     list: data.applicationActionOptions,
                   },
                 ]
@@ -662,7 +685,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${application?.id}/files/${configFile?.id}/edit`
+                        `${data.navigateBasePath}/${application?.id}/files/${variable?.id}/edit`
                       )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
@@ -674,7 +697,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${application?.id}/files/${configFile?.id}/remove`
+                        `${data.navigateBasePath}/${application?.id}/files/${variable?.id}/remove`
                       )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
@@ -692,14 +715,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
-      data: (params, data, application, configFile) => ({
+      data: (params, data, application, variable) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs:
-            application && configFile
+            application && variable
               ? [
                   {
                     label: `${application.name}`,
@@ -722,10 +745,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     ),
                   },
                   {
-                    label: configFile.key,
+                    label: variable.key,
                     list: data.applicationActionOptions,
                     onClick: navigateTo(
-                      `${data.navigateBasePath}/${application.id}/files/${configFile.id}/`
+                      `${data.navigateBasePath}/${application.id}/files/${variable.id}/`
                     ),
                   },
                   { label: 'Edit', list: [] },
@@ -738,14 +761,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
-      data: (params, data, application, configFile) => ({
+      data: (params, data, application, variable) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs:
-            application && configFile
+            application && variable
               ? [
                   {
                     label: `${application.name}`,
@@ -768,10 +791,292 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     ),
                   },
                   {
-                    label: configFile.key,
+                    label: variable.key,
                     list: data.applicationActionOptions,
                     onClick: navigateTo(
-                      `${data.navigateBasePath}/${application.id}/files/${configFile.id}/`
+                      `${data.navigateBasePath}/${application.id}/files/${variable.id}/`
+                    ),
+                  },
+                  { label: 'Remove', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: 'Variables',
+                  list: data.applicationActionOptions,
+                },
+              ]
+            : [],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/deploy/`
+              ),
+            },
+            {
+              label: 'ADD VARIABLE',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/variables/add/`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/add[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: 'Variables',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/variables/`
+                  ),
+                },
+                { label: 'Add', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+[/]?$',
+      data: (params, data, application, variable, userPermissions) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs:
+            application && variable
+              ? [
+                  {
+                    label: `${application.name}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/`
+                    ),
+                  },
+                  {
+                    label: variable.key,
+                    list: data.applicationActionOptions,
+                  },
+                ]
+              : [],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/deploy/`
+              ),
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('application:update')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${application?.id}/variables/${variable?.id}/edit`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:update')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('application:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions?.includes('application:delete')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${application?.id}/variables/${variable?.id}/remove`
+                      )
+                    : undefined,
+                  tooltip: userPermissions?.includes('application:delete')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('application:delete'),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
+      data: (params, data, application, variable) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs:
+            application && variable
+              ? [
+                  {
+                    label: `${application.name}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/`
+                    ),
+                  },
+                  {
+                    label: variable.key,
+                    list: data.applicationActionOptions,
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/variables/${variable.id}/`
+                    ),
+                  },
+                  { label: 'Edit', list: [] },
+                ]
+              : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/remove[/]?$',
+      data: (params, data, application, variable) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs:
+            application && variable
+              ? [
+                  {
+                    label: `${application.name}`,
+                    list: [
+                      {
+                        label: 'All applications',
+                        onClick: navigateTo(`${data.navigateBasePath}/`),
+                        active: window.location.pathname.includes(
+                          data.navigateBasePath
+                        ),
+                        activeColor: getColor('navigationActivePage'),
+                      },
+                      {
+                        label: 'Add application',
+                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                      },
+                    ],
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/`
+                    ),
+                  },
+                  {
+                    label: variable.key,
+                    list: data.applicationActionOptions,
+                    onClick: navigateTo(
+                      `${data.navigateBasePath}/${application.id}/variables/${variable.id}/`
                     ),
                   },
                   { label: 'Remove', list: [] },
@@ -1504,20 +1809,24 @@ export const useApplicationBreadcrumb = (
     environmentId,
     applicationId,
     configFileId,
-    resourceId,
     pipelineId,
+    variableId,
   }: Params,
   profile: SdkModels.Application,
   location: HistoryLocationProps
 ) => {
-  const { variable: configFile } = useVariable(parseInt(configFileId || ''))
+  const { variable } = useVariable(parseInt(configFileId || variableId || ''), {
+    revalidateOnFocus: false,
+  })
   const { project } = useProject(projectId, breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions
   )
+  const isApplicationRoute = location.pathname.includes('applications')
+
   const { application } = useApplication(
-    parseInt(applicationId || resourceId || ''),
+    isApplicationRoute ? parseInt(applicationId || '') : undefined,
     breadcrumbFetchOptions
   )
   const { pipeline } = usePipeline(
@@ -1542,14 +1851,14 @@ export const useApplicationBreadcrumb = (
         environmentData,
         application,
         profile?.id,
-        { projectId, environmentId, applicationId, resourceId, pipelineId }
+        { projectId, environmentId, applicationId, pipelineId }
       )
       setBreadcrumb({
         ...currentOptions.data(
-          { projectId, environmentId, applicationId, resourceId, pipelineId },
+          { projectId, environmentId, applicationId, pipelineId },
           genericData,
           application,
-          configFile,
+          variable,
           environmentData?.current_user_permissions,
           pipeline
         ),
@@ -1564,9 +1873,8 @@ export const useApplicationBreadcrumb = (
     projectId,
     location.pathname,
     applicationId,
-    resourceId,
     application,
-    configFile?.key,
+    variable?.key,
     pipeline,
   ])
   return {}

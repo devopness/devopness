@@ -39,6 +39,7 @@ import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import Teams from 'src/pages/Teams'
 import TeamsInvitations from 'src/pages/TeamsInvitations'
+import Variables from 'src/pages/Variables'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
@@ -508,47 +509,6 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/:resourceId/files"
-                    Component={ConfigurationFiles.Summary}
-                    fallback={
-                      <LoadingTable
-                        cells={loadingTableCells.application_config_files}
-                      />
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resource/:resourceId/files/add"
-                    Component={ConfigurationFiles.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resource/:resourceId/files/:configFileId"
-                    Component={ConfigurationFiles.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resource/:resourceId/files/:configFileId/edit"
-                    Component={ConfigurationFiles.Edit}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resource/:resourceId/files/:configFileId/remove"
-                    Component={ConfigurationFiles.Remove}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
                     path="/"
                     Component={Environments.Modules}
                     fallback={<CardLoadEffectGenerator numberOfCards={7} />}
@@ -832,6 +792,88 @@ const Router = () => {
                           </Container>
                         }
                       />
+                      <RouteWrapper
+                        path="/files"
+                        Component={ConfigurationFiles.Summary}
+                        fallback={
+                          <LoadingTable
+                            cells={loadingTableCells.application_config_files}
+                          />
+                        }
+                      />
+                      <RouteWrapper
+                        path="/files/add"
+                        Component={ConfigurationFiles.New}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="/files/:configFileId"
+                        Component={ConfigurationFiles.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                      <RouteWrapper
+                        path="/files/:configFileId/edit"
+                        Component={ConfigurationFiles.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="/files/:configFileId/remove"
+                        Component={ConfigurationFiles.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="/variables"
+                        Component={Variables.Summary}
+                        fallback={
+                          <LoadingTable
+                            cells={loadingTableCells.application_config_files}
+                          />
+                        }
+                      />
+                      <RouteWrapper
+                        path="/variables/add"
+                        Component={Variables.New}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="/variables/:variableId"
+                        Component={Variables.Details}
+                        fallback={<ViewDetailsLoading />}
+                      />
+                      <RouteWrapper
+                        path="/variables/:variableId/edit"
+                        Component={Variables.Edit}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
+                      <RouteWrapper
+                        path="/variables/:variableId/remove"
+                        Component={Variables.Remove}
+                        fallback={
+                          <Container>
+                            <LoadingForm />
+                          </Container>
+                        }
+                      />
                     </OpenedServiceWrapper>
                     <EnvironmentServicesWrapper path="/">
                       <RouteWrapper
@@ -953,6 +995,94 @@ const Router = () => {
                         <RouteWrapper
                           path=":sslCertificateId/remove"
                           Component={SSL.Remove}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                      </OpenedApplicationWrapper>
+
+                      <OpenedApplicationWrapper path="files">
+                        <RouteWrapper
+                          path="/"
+                          Component={ConfigurationFiles.Summary}
+                          fallback={
+                            <LoadingTable
+                              cells={loadingTableCells.application_config_files}
+                            />
+                          }
+                        />
+                        <RouteWrapper
+                          path="add"
+                          Component={ConfigurationFiles.New}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                        <RouteWrapper
+                          path=":configFileId"
+                          Component={ConfigurationFiles.Details}
+                          fallback={<ViewDetailsLoading />}
+                        />
+                        <RouteWrapper
+                          path=":configFileId/edit"
+                          Component={ConfigurationFiles.Edit}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                        <RouteWrapper
+                          path=":configFileId/remove"
+                          Component={ConfigurationFiles.Remove}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                      </OpenedApplicationWrapper>
+
+                      <OpenedApplicationWrapper path="variables">
+                        <RouteWrapper
+                          path="/"
+                          Component={Variables.Summary}
+                          fallback={
+                            <LoadingTable
+                              cells={loadingTableCells.application_config_files}
+                            />
+                          }
+                        />
+                        <RouteWrapper
+                          path="add"
+                          Component={Variables.New}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                        <RouteWrapper
+                          path=":variableId"
+                          Component={Variables.Details}
+                          fallback={<ViewDetailsLoading />}
+                        />
+                        <RouteWrapper
+                          path=":variableId/edit"
+                          Component={Variables.Edit}
+                          fallback={
+                            <Container>
+                              <LoadingForm />
+                            </Container>
+                          }
+                        />
+                        <RouteWrapper
+                          path=":variableId/remove"
+                          Component={Variables.Remove}
                           fallback={
                             <Container>
                               <LoadingForm />

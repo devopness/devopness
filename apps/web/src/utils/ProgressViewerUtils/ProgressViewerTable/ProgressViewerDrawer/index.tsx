@@ -1,17 +1,7 @@
 import React, { useMemo } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
-
-import { getColor } from 'src/helpers/theme'
-
-import useActions from 'src/services/hooks/actions'
-
-import EmptyData from 'src/components/EmptyData'
-import Card, { CardProps } from 'src/components/Card'
-
-import useLocation from 'src/hooks/useLocation'
-
-import EMPTY_GIF from 'src/assets/images/effect_load_starship_devopness-done.gif'
 
 import {
   DrawerContainer,
@@ -19,6 +9,12 @@ import {
   DrawerBody,
   DrawerTitle,
 } from './styled'
+import EMPTY_GIF from 'src/assets/images/effect_load_starship_devopness-done.gif'
+import Card, { CardProps } from 'src/components/Card'
+import EmptyData from 'src/components/EmptyData'
+import { getColor } from 'src/helpers/theme'
+import useLocation from 'src/hooks/useLocation'
+import useActions from 'src/services/hooks/actions'
 
 export interface DrawerContainerProps {
   active: boolean
@@ -122,7 +118,7 @@ const mountListActions = (actions: SdkModels.ActionListItem[]) => {
       return {
         id,
         icon: resourceModule?.icon,
-        avatarWrapperBackgroundColor: resourceModule?.color,
+        avatarWrapperBackgroundColor: resourceModule?.color ?? '',
         headerBackgroundColor: statusColor.background,
         headerBorderBottomColor: statusColor.borderLine,
         title: title,

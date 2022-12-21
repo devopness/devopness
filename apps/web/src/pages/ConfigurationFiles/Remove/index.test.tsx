@@ -32,13 +32,7 @@ describe('Configuration File remove', () => {
       data: undefined,
     })
 
-    render(
-      <ConfigFileRemove
-        environmentId="1"
-        resource="applications"
-        configFileId="1"
-      />
-    )
+    render(<ConfigFileRemove environmentId="1" configFileId="1" />)
 
     const loading = screen.getByLabelText(/loading/i)
 
@@ -67,13 +61,7 @@ describe('Configuration File remove', () => {
       },
     })
 
-    render(
-      <ConfigFileRemove
-        environmentId="1"
-        resource="applications"
-        configFileId="1"
-      />
-    )
+    render(<ConfigFileRemove environmentId="1" configFileId="1" />)
 
     const alert = screen.getAllByText(/this will permanently remove./i)
     const firstHeader = screen.getByText(/are you absolutely sure\?/i)
@@ -147,13 +135,7 @@ describe('Configuration File remove', () => {
       success: true,
     })
 
-    render(
-      <ConfigFileRemove
-        environmentId="1"
-        configFileId="1"
-        resource="applications"
-      />
-    )
+    render(<ConfigFileRemove environmentId="1" configFileId="1" />)
 
     const firstInput = screen.getByRole('input', {
       name: /configFileName/i,

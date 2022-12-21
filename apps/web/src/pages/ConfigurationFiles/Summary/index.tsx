@@ -1,4 +1,4 @@
-import React, { useEffect, useState, Fragment, useMemo } from 'react'
+import React, { useEffect, useState, Fragment, useMemo, useRef } from 'react'
 import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
@@ -32,19 +32,21 @@ interface ConfigFilesData extends SdkModels.Variable {
 interface ConfigFilesProps {
   projectId: string
   environmentId: string
-  resourceId: string
-  resource: string
+  applicationId: string
+  serviceId: string
 }
 
 const ConfigurationFiles = ({
   projectId,
   environmentId,
-  resourceId,
-  resource,
+  applicationId,
+  serviceId,
 }: ConfigFilesProps) => {
   const [tableData, setTableData] = useState<ConfigFilesData[]>([])
   const [notification, setNotification] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [resourceId, setResourceId] = useState<string>('')
+  const [resource, setResource] = useState<string>('')
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
@@ -52,22 +54,19 @@ const ConfigurationFiles = ({
   )
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const handleApplicationId = () =>
-    resource === 'applications' ? resourceId : undefined
-  const handleServiceId = () =>
-    resource === 'services' ? resourceId : undefined
+  const isFirstRender = useRef(true)
 
   const {
     data: configFilesbyApplication,
     isLoading: isLoadingConfigFilesByApplication,
   } = useBreadcrumbState<UseConfigFilesReturn>(
-    useConfigFilesByApplication(handleApplicationId(), currentPage)
+    useConfigFilesByApplication(applicationId ?? undefined, currentPage)
   )
   const {
     data: configFilesbyService,
     isLoading: isLoadingConfigFilesByService,
   } = useBreadcrumbState<UseConfigFilesReturn>(
-    useConfigFilesByService(handleServiceId(), currentPage)
+    useConfigFilesByService(serviceId ?? undefined, currentPage)
   )
 
   const mountConfigFilesData = (configFiles: SdkModels.Variable[]) => {
@@ -109,6 +108,22 @@ const ConfigurationFiles = ({
   }, [configFilesbyApplication?.pageCount])
 
   useEffect(() => {
+    if (applicationId) {
+      setResourceId(applicationId)
+      setResource('applications')
+    }
+    if (serviceId) {
+      setResourceId(serviceId)
+      setResource('services')
+    }
+  }, [applicationId, serviceId])
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+
     if (resource !== 'services' && resource !== 'applications') {
       setError(`Resource does not support configuration files.`)
     } else {

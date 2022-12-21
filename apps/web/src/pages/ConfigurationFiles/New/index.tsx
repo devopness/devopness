@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
@@ -13,6 +13,7 @@ import {
   Button,
   Alert,
 } from 'src/components/Forms'
+import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useConfigFile from 'src/services/hooks/configFile'
@@ -20,23 +21,30 @@ import useConfigFile from 'src/services/hooks/configFile'
 interface ConfigFileFormProps {
   projectId: string
   environmentId: string
-  resourceId: string
-  resource: string
+  applicationId: string
+  serviceId: string
 }
 
 const ConfigFileForm = ({
   projectId,
   environmentId,
-  resourceId,
-  resource,
+  applicationId,
+  serviceId,
 }: ConfigFileFormProps) => {
-  const { navigate } = useLocation()
+  const { navigate, location } = useLocation()
   const { addConfigFileToApplication, addConfigFileToService, isCreating } =
     useConfigFile(undefined)
   const [alertError, setAlertError] = useState<string | null>(null)
   const [formError, setFormError] = useState<
     SdkExceptions.ErrorResponseData | null | undefined
   >(null)
+  const [resourceId, setResourceId] = useState<string>('')
+  const [resource, setResource] = useState<string>('')
+  const isFirstRender = useRef(true)
+  const { notifySuccess } = useNotifications()
+
+  const parsedResource = () =>
+    resource.slice(0, resource.length - 1) ?? 'resource'
 
   const { handleSubmit, register, formState, setError, getValues } = useForm()
 
@@ -57,6 +65,9 @@ const ConfigFileForm = ({
           hidden: false,
         },
         () => {
+          notifySuccess(
+            'Configuration file added. A new deployment is required for your changes to take effect.'
+          )
           navigate(backToConfigFilesList)
         },
         (error) => {
@@ -74,6 +85,9 @@ const ConfigFileForm = ({
           hidden: false,
         },
         () => {
+          notifySuccess(
+            'Configuration file added. You need to restart or reload the service for your changes to take effect.'
+          )
           navigate(backToConfigFilesList)
         },
         (error) => {
@@ -88,6 +102,22 @@ const ConfigFileForm = ({
   }
 
   useEffect(() => {
+    if (location.pathname.includes('applications')) {
+      setResource('applications')
+      setResourceId(applicationId)
+    }
+    if (location.pathname.includes('services')) {
+      setResource('services')
+      setResourceId(serviceId)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location])
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     if (resource !== 'services' && resource !== 'applications') {
       setAlertError(`Resource does not support configuration files.`)
     } else {
@@ -104,10 +134,10 @@ const ConfigFileForm = ({
           <Text
             title={`Copy and paste multiple environment variables from a configuration file`}
             subTitle={`
-            Your file will be registered from the application root directory,
+            Your file will be registered from the ${parsedResource()} root directory,
             and a new deployment is required for your changes to take effect.
             You can paste the contents of a configuration file (e.g.: ".cnf", ".env", ".toml", ".yaml")
-            or any other file that you want to be deployed to your application directory.
+            or any other file that you want to be deployed to your ${parsedResource()} directory.
           `}
           />
 
@@ -115,9 +145,9 @@ const ConfigFileForm = ({
             value="File"
             help
             helpValue={`
-            The file will be deployed to its relative path under the application root directory.
+            The file will be deployed to its relative path under the ${parsedResource()} root directory.
             If an existing file with the exact same path and name already exists in your
-            application repository, its content will be replaced by the value defined here.
+            ${parsedResource()} repository, its content will be replaced by the value defined here.
           `}
           />
           <Input

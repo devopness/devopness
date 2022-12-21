@@ -38,8 +38,7 @@ export type UseConfigFilesReturn = SWRResponse<
     ) => void
   ): Promise<void>
   update(
-    variableId: number,
-    variableUpdate: SdkModels.VariableUpdate,
+    data: { variableId: number; variableUpdate: SdkModels.VariableUpdate },
     callback: (response: ApiResponse<void>) => void,
     errorCallback?:
       | ((response: SdkExceptions.ApiError<SdkModels.SourceProvider>) => void)
@@ -91,14 +90,14 @@ function useConfigFile(
   }
 
   const update = async (
-    variableId: number,
-    variableUpdate: SdkModels.VariableUpdate,
+    data: { variableId: number; variableUpdate: SdkModels.VariableUpdate },
     callback: (response: ApiResponse<void>) => void,
     errorCallback?: (
       response: SdkExceptions.ApiError<SdkModels.SourceProvider>
     ) => void
   ) => {
     try {
+      const { variableId, variableUpdate } = data
       setIsUpdating(true)
       const response = await devopnessApi.variables.updateVariable(
         variableId,
