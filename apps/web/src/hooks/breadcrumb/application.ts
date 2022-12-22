@@ -1811,6 +1811,7 @@ export const useApplicationBreadcrumb = (
     configFileId,
     pipelineId,
     variableId,
+    resourceId,
   }: Params,
   profile: SdkModels.Application,
   location: HistoryLocationProps
@@ -1851,11 +1852,11 @@ export const useApplicationBreadcrumb = (
         environmentData,
         application,
         profile?.id,
-        { projectId, environmentId, applicationId, pipelineId }
+        { projectId, environmentId, applicationId, pipelineId, resourceId }
       )
       setBreadcrumb({
         ...currentOptions.data(
-          { projectId, environmentId, applicationId, pipelineId },
+          { projectId, environmentId, applicationId, pipelineId, resourceId },
           genericData,
           application,
           variable,
