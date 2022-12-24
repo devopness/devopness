@@ -13,7 +13,7 @@ const fetcher = async (
   page: number | undefined
 ) => {
   const response =
-    await devopnessApi.environments.actions.listEnvironmentActionsOfResourceType(
+    await devopnessApi.environments.actions.listEnvironmentActionsByResourceType(
       environmentId,
       resource,
       page

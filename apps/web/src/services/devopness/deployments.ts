@@ -22,7 +22,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.applications.deployApplication(
+        devopnessApi.applications.addApplicationDeployment(
           applicationId,
           applicationDeploymentCreate
         ),

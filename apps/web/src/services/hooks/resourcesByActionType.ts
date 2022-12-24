@@ -9,9 +9,9 @@ const fetcher = async (
   resourceId: number,
   page: number | undefined
 ) => {
-  const response = await devopnessApi.actions.resources.listResourceActions(
-    resourceType,
+  const response = await devopnessApi.actions.listActionsByResourceType(
     resourceId,
+    resourceType,
     page
   )
   return response
