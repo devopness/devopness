@@ -200,16 +200,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             ? [
                 {
                   label: `${service?.type_human_readable}`,
-                  list: [
-                    {
-                      label: 'All services',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add service',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
+                  list: [],
                 },
               ]
             : [],
@@ -394,18 +385,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All services',
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
             },
           ],
           submenuButtons: [

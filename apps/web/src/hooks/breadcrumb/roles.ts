@@ -130,7 +130,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All roles',
-              list: data.isProjectOwner ? data.ownerActions : [],
+              list: [],
             },
           ],
           submenuButtons: [data.submenuButtons],

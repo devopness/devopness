@@ -12,7 +12,7 @@ import {
 } from './'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { Colors, DropdownOption } from 'src/components/Dropdown'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -36,7 +36,6 @@ interface GetStaticData {
   breadcrumbEnvironments: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
   isProjectOwner: boolean
-  ownerActions: DropdownOption[]
   submenuButtons: SubMenuButtonProps
 }
 
@@ -65,18 +64,6 @@ const getStaticData = (
     borderColor: '#FF8700',
     backgroundColor: '#FFF6F0',
   }
-  const ownerActions = [
-    {
-      label: 'All environments',
-      onClick: navigateTo(`${navigateBasePath}/`),
-      active: true,
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'Add environment',
-      onClick: navigateTo(`${navigateBasePath}/add/`),
-    },
-  ]
 
   const submenuButtons = {
     label: 'ADD ENVIRONMENT',
@@ -108,7 +95,6 @@ const getStaticData = (
     breadcrumbEnvironments,
     breadcrumbsStyle,
     isProjectOwner,
-    ownerActions,
     submenuButtons,
   }
 }
@@ -136,7 +122,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All environments',
-              list: data.isProjectOwner ? data.ownerActions : [],
+              list: [],
             },
           ],
           submenuButtons: [data.submenuButtons],
@@ -317,25 +303,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All team memberships',
-              list: data.isProjectOwner
-                ? [
-                    {
-                      label: 'All team memberships',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${environmentId}/team-memberships/`
-                      ),
-                      active: true,
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add team membership',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
-                      ),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                  ]
-                : [],
+              list: [],
             },
           ],
           submenuButtons: [

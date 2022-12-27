@@ -26,7 +26,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
 ]
 
@@ -108,18 +108,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All SSH keys',
-              list: [
-                {
-                  label: 'All SSH keys',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add SSH key',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
             },
           ],
           submenuButtons: [
@@ -261,6 +250,25 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                 { label: 'Edit', list: [] },
               ]
             : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
+      data: (sshKeyId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: [
+            {
+              label: 'All SSH keys',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
+          ],
           submenuButtons: [],
         },
       }),

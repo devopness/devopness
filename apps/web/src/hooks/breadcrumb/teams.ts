@@ -12,7 +12,7 @@ import {
 import { HistoryLocationProps } from '../useLocation'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { Colors, DropdownOption } from 'src/components/Dropdown'
+import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -35,7 +35,6 @@ interface GetStaticData {
   breadcrumbTeams: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
   isProjectOwner: boolean
-  ownerActions: DropdownOption[]
   submenuButtons: SubMenuButtonProps
 }
 
@@ -56,17 +55,7 @@ const getStaticData = (
     borderColor: getColor('teams'),
     backgroundColor: getColor('lightTeams'),
   }
-  const ownerActions = [
-    {
-      label: 'All teams',
-      onClick: navigateTo(`${navigateBasePath}/`),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'Add team',
-      onClick: navigateTo(`${navigateBasePath}/add`),
-    },
-  ]
+
   const submenuButtons = {
     label: 'ADD TEAM',
     backgroundColor: getColor('teams'),
@@ -97,7 +86,6 @@ const getStaticData = (
     breadcrumbTeams,
     breadcrumbsStyle,
     isProjectOwner,
-    ownerActions,
     submenuButtons,
   }
 }
@@ -125,7 +113,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All teams',
-              list: data.isProjectOwner ? data.ownerActions : [],
+              list: [],
             },
           ],
           submenuButtons: [data.submenuButtons],

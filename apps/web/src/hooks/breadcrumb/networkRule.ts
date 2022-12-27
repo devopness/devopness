@@ -188,18 +188,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All network rules',
-              list: [
-                {
-                  label: 'All network rules',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add network rule',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
             },
           ],
           submenuButtons: [

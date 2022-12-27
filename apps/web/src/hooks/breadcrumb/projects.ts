@@ -91,18 +91,7 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All projects',
-              list: [
-                {
-                  label: 'All projects',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add project',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
             },
           ],
           submenuButtons: [

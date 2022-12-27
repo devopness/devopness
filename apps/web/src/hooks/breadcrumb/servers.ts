@@ -200,18 +200,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All servers',
-              list: [
-                {
-                  label: 'All servers',
-                  onClick: navigateTo(data.navigateBasePath),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add server',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
             },
           ],
           submenuButtons: [
