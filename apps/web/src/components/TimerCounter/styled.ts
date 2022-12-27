@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor } from '../../helpers/theme'
+import { getColor, getFont } from '../../helpers/theme'
 
 export const Container = styled.div`
   cursor: pointer;
@@ -13,4 +13,7 @@ export const Container = styled.div`
   border-radius: 20px;
   border: 1px solid ${getColor('gray30')};
   background: ${getColor('white')};
+  font-family: ${getFont('robotoDefault')};
+  color: ${getColor('secondary')};
+  font-size: 13px;
 `

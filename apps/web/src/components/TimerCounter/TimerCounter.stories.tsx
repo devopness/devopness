@@ -1,14 +1,27 @@
-// import React from 'react'
-// import { withKnobs } from '@storybook/addon-knobs'
+import React from 'react'
 
-// import TimerCounter from './'
+import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-// export default {
-//   title: 'TimerCounter',
-//   component: TimerCounter,
-//   decorators: [withKnobs],
-// }
+import TimerCounter from './'
 
-// export const Default = (): JSX.Element => <TimerCounter timerStartDate={`${new Date()}`} startTimer />
+export default {
+  title: 'TimerCounter',
+  component: TimerCounter,
+} as ComponentMeta<typeof TimerCounter>
 
-export {}
+const Template: ComponentStory<typeof TimerCounter> = (args) => (
+  <TimerCounter {...args} />
+)
+
+export const Default = Template.bind({})
+
+Default.args = {
+  timerStartDate: `${new Date()}`,
+  startTimer: true,
+}
+
+Default.parameters = {
+  controls: {
+    include: [],
+  },
+}
