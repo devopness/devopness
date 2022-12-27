@@ -26,6 +26,7 @@ interface TeamInvitationData extends SdkModels.Invitation {
   email: string
   status_human_readable: string
   createdAt?: any
+  actions?: React.ReactNode
 }
 
 interface TeamInvitationProps extends RouteComponentProps {
@@ -92,6 +93,11 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
 
         return <Fragment>—</Fragment>
       },
+    },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: <></>,
     },
   ]
 
