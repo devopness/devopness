@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
+
 import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 
-import useFormError from '../../../hooks/useFormError'
-
 import { useStaticData } from '../../../app/redux/static-data'
+import useFormError from '../../../hooks/useFormError'
 import { useEnvironments } from '../../../redux/environments'
-import { useProjects } from '../../../app/redux/projects'
-import useLocation from 'src/hooks/useLocation'
-
-import { getImageAssetURLFor } from 'src/helpers/assets'
-
+import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
 import {
   Text,
   Illustration,
@@ -20,10 +16,10 @@ import {
   Button,
   Alert,
 } from 'src/components/Forms'
-
 import Select, { OptionProps } from 'src/components/Forms/Select'
-
-import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 
 const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
@@ -35,13 +31,17 @@ interface FormData {
   name: string
 }
 
-const NewEnvironment = () => {
+interface NewEnvironmentProps {
+  projectId: string
+}
+
+const NewEnvironment = ({ projectId }: NewEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
-  const { openedProject } = useProjects()
   const [formErrors, setFormErrors] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
+  const { notifySuccess } = useNotifications()
 
   const { register, handleSubmit, formState, setError, control, getValues } =
     useForm<FormData>()
@@ -62,6 +62,8 @@ const NewEnvironment = () => {
       type: data.type.value,
       name: data.name,
     })
+    notifySuccess('Environment added')
+    navigate(`/projects/${projectId}/environments`)
   }
 
   const onCancel = (): void => {
@@ -94,15 +96,10 @@ const NewEnvironment = () => {
   }, [openedEnvironment.error, openedEnvironment.success])
 
   useEffect(() => {
-    if (openedEnvironment.success && openedEnvironment.data) {
-      navigate(-1)
-    }
-  }, [openedProject.data, openedEnvironment.success])
-
-  useEffect(() => {
     if (staticData.environments.types) {
       handleTypeOptions()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [staticData.environments.types])
 
   useEffect(() => {
@@ -111,6 +108,7 @@ const NewEnvironment = () => {
     return () => {
       resetOptions()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors.message) {

@@ -33,11 +33,15 @@ interface FormData {
 
 interface EditEnvironmentProps {
   environmentId: string
+  projectId: string
 }
 
 const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
-const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
+const EditEnvironment = ({
+  environmentId,
+  projectId,
+}: EditEnvironmentProps) => {
   const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
@@ -94,9 +98,7 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
           })
           notifySuccess('Updated environment')
           mutate()
-          projectOnBoarding
-            ? backToEnvironment(parseInt(environmentId))
-            : backToEnvironmentsList()
+          projectOnBoarding ? backToEnvironment() : backToEnvironmentsList()
           stopOnboarding()
         }
       )
@@ -112,11 +114,11 @@ const EditEnvironment = ({ environmentId }: EditEnvironmentProps) => {
 
   const backToEnvironmentsList = () => {
     Analytics.trackActionEvent('Environment Edit Cancel Button Clicked')
-    navigate('../../')
+    navigate(`/projects/${projectId}/environments`)
   }
 
-  const backToEnvironment = (environmentId: number) => {
-    navigate(`../${environmentId}`)
+  const backToEnvironment = () => {
+    navigate(`/projects/${projectId}/environments/${environmentId}`)
   }
 
   const handleSetFormData = (
