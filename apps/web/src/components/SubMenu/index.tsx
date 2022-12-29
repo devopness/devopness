@@ -2,6 +2,7 @@ import React, { Fragment } from 'react'
 
 import Button, { ButtonProps } from '../Button'
 import Dropdown, { DropdownOption, Variation } from '../Dropdown'
+import Tooltip from '../Tooltip'
 import Navigate, { NavigateOptionProps } from './Navigate'
 import { Container, NavigateWrapper, ButtonsWrapper } from './styled'
 
@@ -83,6 +84,20 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
               />
             )
           default:
+            if (restProps?.title)
+              return (
+                <Button
+                  id={`button_submenu_${index}`}
+                  key={`button_submenu_${index}`}
+                  noMargin
+                  onClick={onClick}
+                  typeSize="medium"
+                  {...restProps}
+                >
+                  <Tooltip title={restProps.title}>{label}</Tooltip>
+                </Button>
+              )
+
             return (
               <Button
                 id={`button_submenu_${index}`}

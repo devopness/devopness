@@ -29,10 +29,14 @@ const getApplicationSslState = (application: SdkModels.Application): string => {
     const wasDeployed = application.last_deployments?.live
 
     if (Array.isArray(application.ssl_certificates) && wasDeployed) {
-      const hasSslCetificates = application.ssl_certificates.length > 0
-      return hasSslCetificates ? 'active' : 'inactive'
+      const hasSslActiveCertificates =
+        application.ssl_certificates[0]?.active &&
+        application.ssl_certificates[0]?.active !== undefined
+
+      return hasSslActiveCertificates ? 'active' : 'inactive'
     }
   }
+
   return 'inaccessible'
 }
 
@@ -344,21 +348,23 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
             },
-
             {
               title:
                 data.applicationSslState === 'inaccessible'
-                  ? 'You need to make a at least one successful deploy to apply the SSL certificate in your Application.'
+                  ? 'In order to have an SSL Certificate this application needs to be successfully deployed at least once.'
                   : undefined,
-              icon: data.isSslInactiveOrInaccessible ? 'lockOpen' : 'lock',
-              color: data.isSslInactiveOrInaccessible
-                ? getColor('gray30')
-                : getColor('success50'),
+              icon:
+                data.applicationSslState === 'inaccessible' ||
+                data.applicationSslState === 'active'
+                  ? 'lock'
+                  : 'lockOpen',
+              color:
+                data.applicationSslState === 'active'
+                  ? getColor('success50')
+                  : getColor('gray30'),
               label: 'SSL',
               disabled:
-                !application ||
-                data.applicationSslState === 'inaccessible' ||
-                data.isSslInactiveOrInaccessible,
+                !application || data.applicationSslState === 'inaccessible',
               buttonType: ButtonType.OutlinedAuxiliary,
               notAppear: application && application?.type !== 'web',
               typeAction: SubMenuButtonType.Link,
@@ -1163,15 +1169,23 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Remove',
-                  disabled: !userPermissions?.includes('application:delete'),
+                  disabled:
+                    !application?.ssl_certificates[0] ||
+                    !userPermissions?.includes('application:update'),
                   onClick:
-                    application?.ssl_certificates[0]?.id &&
-                    userPermissions?.includes('application:delete')
+                    application?.ssl_certificates[0] &&
+                    userPermissions?.includes('application:update')
                       ? navigateTo(
-                          `${data.navigateBasePath}/${application?.id}/ssl/${application.ssl_certificates[0].id}/remove`
+                          `${data.navigateBasePath}/${application?.id}/ssl/${application?.ssl_certificates[0]?.id}/remove`
                         )
                       : undefined,
                   color: Colors.failed,
+                  tooltip:
+                    (!application?.ssl_certificates[0] &&
+                      "You don't have SSL Certificate yet") ||
+                    (!userPermissions?.includes('application:update') &&
+                      'Only users with required permissions can manage') ||
+                    undefined,
                 },
               ],
             },
@@ -1843,6 +1857,7 @@ export const useApplicationBreadcrumb = (
         profile?.id,
         { projectId, environmentId, applicationId, pipelineId, resourceId }
       )
+
       setBreadcrumb({
         ...currentOptions.data(
           { projectId, environmentId, applicationId, pipelineId, resourceId },

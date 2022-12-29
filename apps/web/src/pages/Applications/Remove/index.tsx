@@ -10,12 +10,16 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useApplication from 'src/services/hooks/application'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
+import useEnvironment from 'src/services/hooks/environment'
 
 interface RemoveApplicationFormProps {
   projectId: string
   applicationId: string
+  environmentId: string
+  location?: string
+  path?: string
+  uri?: string
+  navigate?: (to: string) => void
 }
 
 interface ApplicationProps {
@@ -30,8 +34,8 @@ const forwardButton = {
 }
 
 const RemoveApplicationsForm = ({
-  projectId,
   applicationId,
+  environmentId,
 }: RemoveApplicationFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
@@ -43,8 +47,8 @@ const RemoveApplicationsForm = ({
     isRemoving,
   } = useApplication(Number(applicationId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
-  const { profile, isLoading: isLoadingProfile } = useProfile()
+  const { data: environment, isLoading: isEnvironmentLoading } =
+    useEnvironment(environmentId)
 
   const useFormMethods = useForm<ApplicationProps>({
     defaultValues: {
@@ -105,13 +109,17 @@ const RemoveApplicationsForm = ({
   }, [watchConfirmName, watchName])
 
   useEffect(() => {
-    if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
-        backToApplicationDetail()
-      }
+    const userHasCorrectPermissionToRemove =
+      environment?.current_user_permissions?.includes('application:update')
+
+    if (!userHasCorrectPermissionToRemove && !isEnvironmentLoading) {
+      backToApplicationDetail()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, project, isLoadingProject, isLoadingProfile])
+  }, [
+    backToApplicationDetail,
+    environment?.current_user_permissions,
+    isEnvironmentLoading,
+  ])
 
   return (
     <>

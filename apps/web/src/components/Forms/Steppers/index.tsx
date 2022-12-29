@@ -267,7 +267,6 @@ function StepForm<T extends FieldValues>({
   const handleNextAndConfirmButton = () => {
     const numberSteps = steppersData.length
     const isLastStep = stepCurrent + 1 === numberSteps || numberSteps === 1
-
     const confirmButton = (
       <Button
         key="confirm"
