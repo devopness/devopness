@@ -23,6 +23,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
 import useProject from 'src/services/hooks/project'
 import useVariable from 'src/services/hooks/variable'
+import int from 'src/utils/int'
 
 const getApplicationSslState = (application: SdkModels.Application): string => {
   if (application) {
@@ -1815,6 +1816,7 @@ export const useApplicationBreadcrumb = (
     pipelineId,
     variableId,
     resourceId,
+    resource,
   }: Params,
   profile: SdkModels.Application,
   location: HistoryLocationProps
@@ -1827,10 +1829,10 @@ export const useApplicationBreadcrumb = (
     environmentId,
     breadcrumbFetchOptions
   )
-  const isApplicationRoute = location.pathname.includes('applications')
+  const isApplicationResource = resource === 'applications'
 
   const { application } = useApplication(
-    isApplicationRoute ? parseInt(applicationId || '') : undefined,
+    int(isApplicationResource ? resourceId : applicationId),
     breadcrumbFetchOptions
   )
   const { pipeline } = usePipeline(
@@ -1881,6 +1883,7 @@ export const useApplicationBreadcrumb = (
     application,
     variable?.key,
     pipeline,
+    resourceId,
   ])
   return {}
 }

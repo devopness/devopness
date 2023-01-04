@@ -486,7 +486,11 @@ const Router = () => {
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId/remove"
                     Component={Pipelines.Remove}
-                    fallback={<LoadingForm />}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
                   />
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId"
