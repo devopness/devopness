@@ -4,7 +4,6 @@ import { useForm, Controller } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
-import { useApplications } from 'src/app/redux/applications'
 import { useSSL } from 'src/app/redux/ssl'
 import {
   Label,
@@ -17,6 +16,9 @@ import {
 } from 'src/components/Forms'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import useApplication from 'src/services/hooks/application'
+import useEnvironment from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 
 interface FormData {
   domain: string
@@ -34,7 +36,10 @@ interface SSLFormProps {
 
 const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   const { navigate } = useLocation()
-  const { openedApplication } = useApplications()
+  const { application } = useApplication(int(applicationId))
+  const { data: environment } = useEnvironment(environmentId)
+  const userPermissions = environment?.current_user_permissions
+
   const { addSSL, ssl, resetSSLError, resetSSLData } = useSSL()
 
   const {
@@ -84,13 +89,19 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   }, [ssl.success, ssl.actionId])
 
   useEffect(() => {
-    if (openedApplication.data) {
-      const application: SdkModels.Application = openedApplication.data
+    if (application) {
       if (application.domain_name) {
         setValue('domain', application.domain_name)
       }
     }
-  }, [openedApplication.data])
+  }, [application])
+
+  useEffect(() => {
+    if (environment && !userPermissions?.includes('application:update'))
+      navigate(
+        `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
+      )
+  }, [environment])
 
   return (
     <Container noTopMargin>

@@ -65,8 +65,9 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
 ]
@@ -161,13 +162,13 @@ const getStaticData = (
           activeColor: getColor('navigationActivePage'),
         },
         {
-          label: 'SSL',
+          label: 'SSL Certificates',
           onClick: navigateTo(
             `${navigateBasePath}/${
               params.applicationId || params.resourceId
-            }/ssl/`
+            }/ssl-certificates/`
           ),
-          active: window.location.pathname.includes('ssl'),
+          active: window.location.pathname.includes('ssl-certificates'),
           activeColor: getColor('navigationActivePage'),
         },
       ]
@@ -351,9 +352,15 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               title:
-                data.applicationSslState === 'inaccessible'
-                  ? 'In order to have an SSL Certificate this application needs to be successfully deployed at least once.'
-                  : undefined,
+                (data.applicationSslState === 'inaccessible' &&
+                  'In order to have an SSL Certificate this application needs to be successfully deployed at least once') ||
+                (application?.ssl_certificates[0] &&
+                  !userPermissions?.includes('application:read') &&
+                  'To access SSL Details is necessary read permission') ||
+                (!application?.ssl_certificates[0] &&
+                  !userPermissions?.includes('application:update') &&
+                  'Only users with required permissions can manage') ||
+                undefined,
               icon:
                 data.applicationSslState === 'inaccessible' ||
                 data.applicationSslState === 'active'
@@ -365,15 +372,31 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   : getColor('gray30'),
               label: 'SSL',
               disabled:
-                !application || data.applicationSslState === 'inaccessible',
+                !application ||
+                data.applicationSslState === 'inaccessible' ||
+                (application?.ssl_certificates[0] &&
+                  !userPermissions?.includes('application:read')) ||
+                (!application?.ssl_certificates[0] &&
+                  !userPermissions?.includes('application:update')),
               buttonType: ButtonType.OutlinedAuxiliary,
               notAppear: application && application?.type !== 'web',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
-                }/ssl/`
-              ),
+              onClick:
+                (application?.ssl_certificates[0] &&
+                  userPermissions?.includes('application:read') &&
+                  navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/ssl-certificates/${application?.ssl_certificates[0]?.id}`
+                  )) ||
+                (!application?.ssl_certificates[0] &&
+                  userPermissions?.includes('application:update') &&
+                  navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/ssl-certificates/add`
+                  )) ||
+                undefined,
             },
             {
               label: 'DEPLOYMENTS',
@@ -1120,10 +1143,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
-      data: (params, data, application, _configFiles, userPermissions) => ({
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/add[/]?$',
+      data: (params, data, application) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/add[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
@@ -1147,7 +1170,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     }/`
                   ),
                 },
-                { label: 'SSL', list: data.applicationActionOptions },
+                {
+                  label: 'SSL Certificates',
+                  list: data.applicationActionOptions,
+                },
               ]
             : [],
           submenuButtons: [
@@ -1161,6 +1187,51 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 }/deploy/`
               ),
             },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
+      data: (params, data, application, _configFiles, userPermissions) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+                {
+                  label: 'SSL Certificates',
+                  list: data.applicationActionOptions,
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/`
+                  ),
+                },
+              ]
+            : [],
+          submenuButtons: [
             {
               buttonType: ButtonType.OutlinedAuxiliary,
               icon: 'more',
@@ -1177,16 +1248,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     application?.ssl_certificates[0] &&
                     userPermissions?.includes('application:update')
                       ? navigateTo(
-                          `${data.navigateBasePath}/${application?.id}/ssl/${application?.ssl_certificates[0]?.id}/remove`
+                          `${data.navigateBasePath}/${application?.id}/ssl-certificates/${application.ssl_certificates[0].id}/remove`
                         )
                       : undefined,
                   color: Colors.failed,
-                  tooltip:
-                    (!application?.ssl_certificates[0] &&
-                      "You don't have SSL Certificate yet") ||
-                    (!userPermissions?.includes('application:update') &&
-                      'Only users with required permissions can manage') ||
-                    undefined,
+                  tooltip: !userPermissions?.includes('application:update')
+                    ? 'Only users with required permissions can manage'
+                    : undefined,
                 },
               ],
             },
@@ -1196,10 +1264,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
       data: (params, data, application) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl/[0-9]+/remove[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
@@ -1224,7 +1292,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
                 {
-                  label: 'SSL',
+                  label: 'SSL Certificates',
                   list: data.applicationActionOptions,
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${
@@ -1852,6 +1920,7 @@ export const useApplicationBreadcrumb = (
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
+
       const genericData = getStaticData(
         project.data,
         environmentData,

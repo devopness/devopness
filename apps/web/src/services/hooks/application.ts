@@ -49,7 +49,7 @@ function useApplication(
   }
 
   return {
-    application: data?.data,
+    application: data?.data as SdkModels.Application,
     isLoading: !error && !data,
     isError: error,
     isValidating,

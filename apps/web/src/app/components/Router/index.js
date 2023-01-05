@@ -985,13 +985,23 @@ const Router = () => {
                         }
                       />
 
-                      <OpenedApplicationWrapper path="ssl">
+                      <OpenedApplicationWrapper path="ssl-certificates">
                         <RouteWrapper
-                          path="/"
+                          path="/add"
                           Component={SSL.New}
                           fallback={
                             <Container>
                               <LoadingForm />
+                            </Container>
+                          }
+                        />
+
+                        <RouteWrapper
+                          path=":sslCertificateId"
+                          Component={SSL.Details}
+                          fallback={
+                            <Container>
+                              <ViewDetailsLoading />
                             </Container>
                           }
                         />

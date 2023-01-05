@@ -54,7 +54,7 @@ const useEnvironment = (
   return {
     isValidating,
     isUpdating,
-    data: data?.data,
+    data: data?.data as SdkModels.Environment,
     isLoading: !error && !data,
     isError: error,
     modify,

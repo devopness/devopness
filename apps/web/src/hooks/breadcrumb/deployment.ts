@@ -129,7 +129,7 @@ const getDeploymentBreadcrumb = (
       activeColor: getColor('navigationActivePage'),
     },
     {
-      label: 'SSL',
+      label: 'SSL Certificates',
       onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
       active: window.location.pathname.includes('ssl'),
       activeColor: getColor('navigationActivePage'),

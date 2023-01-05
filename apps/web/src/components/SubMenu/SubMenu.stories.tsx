@@ -27,7 +27,7 @@ Default.args = {
     },
     {
       typeAction: SubMenuButtonType.Link,
-      label: 'SSL',
+      label: 'SSL Certificates',
       icon: 'lock',
       buttonType: ButtonType.OutlinedAuxiliary,
       disabled: false,
@@ -58,7 +58,7 @@ Default.args = {
       list: [
         { brokenSequence: false, label: 'Pipeline' },
         { brokenSequence: false, label: 'Configuration Files' },
-        { brokenSequence: false, label: 'SSL' },
+        { brokenSequence: false, label: 'SSL Certificates' },
         { brokenSequence: false, label: 'Deployments' },
         { brokenSequence: true, label: 'Deploy' },
         { brokenSequence: false, label: 'All Modules' },

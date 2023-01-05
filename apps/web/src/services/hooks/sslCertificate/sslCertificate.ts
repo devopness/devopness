@@ -4,26 +4,28 @@ import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import int from 'src/utils/int'
 
 const fetcher = async (sslCertificateId: number) =>
   devopnessApi.sslCertificates.getSslCertificate(sslCertificateId)
 
 export const useSslCertificate = (
-  sslCertificateId: number,
+  sslCertificateId: number | string,
   options: SWRConfiguration = {}
 ) => {
+  const sslCertificateIdParsed = int(sslCertificateId)
   const [isRemoving, setIsRemoving] = useState(false)
 
   const { data, error } = useSWR<ApiResponse<SdkModels.SslCertificate>>(
-    sslCertificateId
-      ? [sslCertificateId, `ssl-certificate/${sslCertificateId}`]
+    sslCertificateIdParsed
+      ? [sslCertificateIdParsed, `ssl-certificate/${sslCertificateIdParsed}`]
       : undefined,
     fetcher,
     options
   )
 
   const remove = async (
-    sslCertificateId: number,
+    sslCertificateIdParsed: number,
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError: (error: Error) => void
   ) => {
@@ -31,7 +33,7 @@ export const useSslCertificate = (
 
     try {
       const response = await devopnessApi.sslCertificates.deleteSslCertificate(
-        sslCertificateId
+        sslCertificateIdParsed
       )
 
       setIsRemoving(true)
