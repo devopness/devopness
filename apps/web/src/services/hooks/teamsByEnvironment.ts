@@ -38,7 +38,7 @@ const useTeamsByEnvironment = (
         SdkExceptions.ApiError<SdkModels.TeamRelation>
       >(
         () =>
-          devopnessApi.environments.teams.deleteEnvironmentTeam(
+          devopnessApi.environments.teams.unlinkTeamFromEnvironment(
             data.environmentId,
             data.teamId
           ),
@@ -60,7 +60,7 @@ const useTeamsByEnvironment = (
         SdkExceptions.ApiError<SdkModels.TeamRelation>
       >(
         () =>
-          devopnessApi.environments.teams.addEnvironmentTeam(
+          devopnessApi.environments.teams.linkTeamToEnvironment(
             data.environmentId,
             data.teamId,
             { role_id: data.roleId }

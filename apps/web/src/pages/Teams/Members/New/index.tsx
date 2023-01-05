@@ -53,7 +53,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   const backToInvitationsList = () => navigate(`./invitations`)
 
   const submitForm = async ({ email }: Record<string, any>) => {
-    const newInvitation: SdkModels.TeamInvitationCreate = {
+    const newInvitation: SdkModels.InvitationTeamCreate = {
       email,
     }
 

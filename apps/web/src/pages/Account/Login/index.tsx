@@ -61,10 +61,9 @@ const Login = () => {
 
   const { login, setRequestErrors, errorResponse, loading } = useAuth()
 
-  const { register, handleSubmit, errors } =
-    useForm<SdkModels.LoginCredentials>()
+  const { register, handleSubmit, errors } = useForm<SdkModels.UserLogin>()
 
-  const onSubmit = (data: SdkModels.LoginCredentials) => {
+  const onSubmit = (data: SdkModels.UserLogin) => {
     Analytics.trackActionEvent('Sign In Form Submitted')
     login(data)
   }

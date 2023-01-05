@@ -16,7 +16,7 @@ export default {
     ),
   addApplicationDeployment: (
     applicationId: number,
-    applicationDeploymentCreate: SdkModels.ApplicationDeployment,
+    applicationDeploymentCreate: SdkModels.DeploymentApplicationCreate,
     callbackSuccess: Function,
     callbackError: Function
   ) =>

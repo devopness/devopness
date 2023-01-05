@@ -57,7 +57,7 @@ export const deleteCookies = () => {
   })
 }
 
-export const cookieHandler = (response: SdkModels.UserTokens) => {
+export const cookieHandler = (response: SdkModels.UserRefreshTokenResponse) => {
   setCookie(COOKIE_KEY, response.access_token)
   setCookie(COOKIE_REFRESH_KEY, response.refresh_token)
 }

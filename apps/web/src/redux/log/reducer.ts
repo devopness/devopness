@@ -2,15 +2,15 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import * as actions from './constants'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { CreateActionProps } from '../../helpers/redux'
 import { GenericData } from '../type'
+import * as actions from './constants'
 
 export interface InitialStateLog {
-  openedActionLog: GenericData<SdkModels.Log>;
-  openedActionStepLog: GenericData<SdkModels.ActionStepLog>;
+  openedActionLog: GenericData<SdkModels.Log>
+  openedActionStepLog: GenericData<SdkModels.Log>
 }
 
 export const initialState: InitialStateLog = {
@@ -28,15 +28,18 @@ export const initialState: InitialStateLog = {
   },
 }
 
-export default (state: InitialStateLog = initialState, action: CreateActionProps) => {
+export default (
+  state: InitialStateLog = initialState,
+  action: CreateActionProps
+) => {
   switch (action.type) {
     case actions.FETCH_ACTION_LOG:
       return {
         ...state,
         openedActionLog: {
           ...state.openedActionLog,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_ACTION_LOG_DONE:
@@ -45,8 +48,8 @@ export default (state: InitialStateLog = initialState, action: CreateActionProps
         openedActionLog: {
           ...state.openedActionLog,
           data: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.FETCH_ACTION_LOG_ERROR:
@@ -55,14 +58,14 @@ export default (state: InitialStateLog = initialState, action: CreateActionProps
         openedActionLog: {
           ...state.openedActionLog,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.RESET_OPENED_ACTION_LOG:
       return {
         ...state,
-        openedActionLog: initialState.openedActionLog
+        openedActionLog: initialState.openedActionLog,
       }
 
     case actions.FETCH_ACTION_STEP_LOG:
@@ -70,8 +73,8 @@ export default (state: InitialStateLog = initialState, action: CreateActionProps
         ...state,
         openedActionStepLog: {
           ...state.openedActionStepLog,
-          loading: true
-        }
+          loading: true,
+        },
       }
 
     case actions.FETCH_ACTION_STEP_LOG_DONE:
@@ -80,8 +83,8 @@ export default (state: InitialStateLog = initialState, action: CreateActionProps
         openedActionStepLog: {
           ...state.openedActionStepLog,
           data: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.FETCH_ACTION_STEP_LOG_ERROR:
@@ -90,14 +93,14 @@ export default (state: InitialStateLog = initialState, action: CreateActionProps
         openedActionStepLog: {
           ...state.openedActionStepLog,
           error: action.payload,
-          loading: false
-        }
+          loading: false,
+        },
       }
 
     case actions.RESET_OPENED_ACTION_STEP_LOG:
       return {
         ...state,
-        openedActionStepLog: initialState.openedActionStepLog
+        openedActionStepLog: initialState.openedActionStepLog,
       }
 
     default:

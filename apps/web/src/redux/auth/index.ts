@@ -24,7 +24,7 @@ export const useAuth = () => {
 
   // set actions with dispatch
   const actions = {
-    login: (data: SdkModels.LoginCredentials) => {
+    login: (data: SdkModels.UserLogin) => {
       dispatch(actionCreators.login(data))
     },
     logout: (data?: LogoutHandlerProps) => {

@@ -84,6 +84,10 @@ const LINE_COLOR_BY_STATUS = {
       background: 'transparent',
       hover: getColor('success10'),
     },
+    [SdkModels.ActionStatus.Queued]: {
+      background: 'transparent',
+      hover: 'transparent',
+    },
   },
   subRow: {
     [SdkModels.ActionStatus.Pending]: {
@@ -102,11 +106,15 @@ const LINE_COLOR_BY_STATUS = {
       background: 'transparent',
       hover: getColor('success10'),
     },
+    [SdkModels.ActionStatus.Queued]: {
+      background: 'transparent',
+      hover: 'transparent',
+    },
   },
 }
 
 export const counterComponent = (
-  actionStep: SdkModels.ActionStep | SdkModels.ActionListItem
+  actionStep: SdkModels.ActionStep | SdkModels.Action
 ) => {
   const { Failed, Pending, Completed, InProgress } = SdkModels.ActionStatus
   const resetTimer = [Pending].includes(actionStep.status)
@@ -173,7 +181,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
   const handleActionLogStorage = () => {
     if (openedActionStepLog.data) {
-      const { server, step }: SdkModels.ActionStepLog = openedActionStepLog.data
+      const { server, step } = openedActionStepLog.data
 
       setActionLogStorage((actionLogStorage: ActionLog[]) => {
         if (server?.id && step?.order) {

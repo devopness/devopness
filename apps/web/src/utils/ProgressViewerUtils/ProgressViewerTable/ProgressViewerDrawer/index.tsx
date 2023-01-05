@@ -86,6 +86,10 @@ const statusColors = {
     background: '#FFF6EF',
     borderLine: '#FDB762',
   },
+  [SdkModels.ActionStatus.Queued]: {
+    background: '#F5F6FF',
+    borderLine: '#E3E8F9',
+  },
   [SdkModels.ActionStatus.Pending]: {
     background: '#F5F6FF',
     borderLine: '#E3E8F9',
@@ -100,7 +104,7 @@ const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
   return resourceModule
 }
 
-const mountListActions = (actions: SdkModels.ActionListItem[]) => {
+const mountListActions = (actions: SdkModels.ActionRelation[]) => {
   const listActions: RecentActionsProps[] = actions.map(
     ({ id, status, resource, type_human_readable }) => {
       const { Deployment, Application } = SdkModels.ResourceType
@@ -159,7 +163,7 @@ const ListCards = ({ recentActions }: ListCardsProps) => {
 const ProgressViewerDrawer = ({ active }: DrawerContainerProps) => {
   const { actions } = useActions()
 
-  const sortActions = (actions: SdkModels.ActionListItem[]) => {
+  const sortActions = (actions: SdkModels.ActionRelation[]) => {
     return actions.sort((a, b) => {
       return moment(b.created_at).unix() - moment(a.created_at).unix()
     })
@@ -167,7 +171,7 @@ const ProgressViewerDrawer = ({ active }: DrawerContainerProps) => {
 
   const recentActions: RecentActionsProps[] = useMemo(() => {
     if (actions?.data.length) {
-      const actionData: SdkModels.ActionListItem[] = actions?.data
+      const actionData: SdkModels.ActionRelation[] = actions?.data
       return mountListActions(sortActions(actionData))
     }
     return []

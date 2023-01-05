@@ -16,7 +16,7 @@ export interface InitialState {
       frequencies: Array<SdkModels.StaticCronJobFrequency> | null
     }
     environments: {
-      types: Array<SdkModels.EnvironmentOptionType> | null
+      types: Array<SdkModels.StaticEnvironmentType> | null
     }
     services: {
       types: Array<SdkModels.StaticServiceType> | null

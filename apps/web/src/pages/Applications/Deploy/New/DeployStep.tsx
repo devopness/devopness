@@ -126,7 +126,7 @@ const DeployStep = () => {
           application.type === SdkModels.ApplicationType.Web
         const applicationName = application.name
         const applicationDomainName = application.domain_name
-        const environmentName = application.environment.name
+        const environmentName = application?.environment?.name || ''
         const responsibleByCommit = repositoryBranch.commit.author_name
         const commitedAt = formatCommitDate(
           repositoryBranch.commit.committed_at

@@ -74,14 +74,12 @@ const NewEnvironment = ({ projectId }: NewEnvironmentProps) => {
     const { environments } = staticData
 
     if (environments.types) {
-      const typeOptionsData = environments.types.map(
-        (type: SdkModels.EnvironmentOptionType) => {
-          return {
-            label: type.human_readable,
-            ...type,
-          }
+      const typeOptionsData = environments.types.map((type) => {
+        return {
+          label: type.human_readable,
+          ...type,
         }
-      )
+      })
 
       setTypeOptions(typeOptionsData)
     }

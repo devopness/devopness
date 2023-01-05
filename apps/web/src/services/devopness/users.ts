@@ -8,7 +8,7 @@ export default {
   signUp: (body: SdkModels.UserCreate, ...others: Function[]) =>
     handleApiResponse(() => devopnessApi.users.addUser(body), ...others),
   login: (
-    body: SdkModels.LoginCredentials,
+    body: SdkModels.UserLogin,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
@@ -19,24 +19,31 @@ export default {
 
         if (accessToken && refreshToken) {
           // if we already have the tokens, we return them instead of fetching again
-          return new Promise<Partial<ApiResponse<SdkModels.UserTokens>>>(
-            (resolve) => {
-              resolve({
-                data: {
-                  access_token: accessToken,
-                  refresh_token: refreshToken,
-                },
-                status: 200,
-              })
-            }
-          )
+          return new Promise<
+            Partial<
+              ApiResponse<
+                Pick<
+                  SdkModels.UserLoginResponse,
+                  'access_token' | 'refresh_token'
+                >
+              >
+            >
+          >((resolve) => {
+            resolve({
+              data: {
+                access_token: accessToken,
+                refresh_token: refreshToken,
+              },
+              status: 200,
+            })
+          })
         }
         return devopnessApi.users.loginUser({
           email: body.email,
           password: body.password,
         })
       },
-      (response: SdkModels.UserTokens) => {
+      (response: SdkModels.UserRefreshTokenResponse) => {
         if (response.access_token) {
           setApiAccessToken(response.access_token)
         }

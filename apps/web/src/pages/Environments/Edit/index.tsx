@@ -137,12 +137,10 @@ const EditEnvironment = ({
     const { environments } = staticData
 
     if (environments.types) {
-      const typeOptionsData = environments.types.map(
-        (type: SdkModels.EnvironmentOptionType) => ({
-          label: type.human_readable,
-          ...type,
-        })
-      )
+      const typeOptionsData = environments.types.map((type) => ({
+        label: type.human_readable,
+        ...type,
+      }))
 
       setTypeOptions(typeOptionsData)
       handleSetFormData(typeOptionsData, environmentData)

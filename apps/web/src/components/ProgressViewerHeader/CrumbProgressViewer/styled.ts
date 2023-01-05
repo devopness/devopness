@@ -35,6 +35,8 @@ export const getStageColor = (status: SdkModels.ActionStatus) => {
       return getColor('failed30')
     case SdkModels.ActionStatus.Pending:
       return getColor('grayBackground')
+    case SdkModels.ActionStatus.Queued:
+      return getColor('grayBackground')
   }
 }
 
@@ -47,6 +49,8 @@ export const getBorderColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Failed:
       return getColor('failed40')
     case SdkModels.ActionStatus.Pending:
+      return getColor('gray20')
+    case SdkModels.ActionStatus.Queued:
       return getColor('gray20')
   }
 }

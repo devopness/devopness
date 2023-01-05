@@ -42,7 +42,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     const { id: pipelineId } = formData.pipeline.value
 
     if (name && commit) {
-      const createData: SdkModels.ApplicationDeployment = {
+      const createData: SdkModels.DeploymentApplicationCreate = {
         type: SdkModels.DeploymentType.Deploy,
         branch: name,
         pipeline_id: pipelineId,

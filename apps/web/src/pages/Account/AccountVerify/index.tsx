@@ -53,11 +53,12 @@ const AccessCredentials = () => {
     defaultInitialAlertState
   )
 
-  const [credentialsLogin, setCredentialsLogin] =
-    useState<SdkModels.LoginCredentials>({
+  const [credentialsLogin, setCredentialsLogin] = useState<SdkModels.UserLogin>(
+    {
       email: '',
       password: '',
-    })
+    }
+  )
 
   const {
     // LOGIN
