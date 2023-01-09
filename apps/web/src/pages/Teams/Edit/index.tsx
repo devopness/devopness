@@ -11,7 +11,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team/team'
 
 interface FormData {
   type: {
@@ -75,7 +75,10 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   const onSubmit = async ({ name }: onSubmitProps) => {
     await update(
       teamId,
-      name,
+      {
+        id: teamId,
+        name,
+      } as any,
       () => {
         notifySuccess('Updated team')
         mutate()
@@ -90,10 +93,10 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   }
 
   useEffect(() => {
-    if (team?.data) {
-      setValue('name', team?.data.name)
+    if (team) {
+      setValue('name', team.name)
     }
-  }, [team?.data])
+  }, [setValue, team])
 
   return (
     <Container>

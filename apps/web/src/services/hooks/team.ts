@@ -75,6 +75,7 @@ const useTeam = (
     handleApiMutate(
       async () => {
         await devopnessApi.teams.updateTeam(teamId, {
+          id: teamId,
           name,
         })
       },
