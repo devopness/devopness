@@ -251,7 +251,18 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbEnvironments,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+              label: environment ? environment.name : '',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/${environmentId}/`),
+            },
+          ],
           subcrumbs: environment
             ? [
                 {
