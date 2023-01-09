@@ -12,18 +12,27 @@ import {
   Label,
   Text,
 } from 'src/components/Forms'
+import LoadingForm from 'src/components/Forms/Loading'
 import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import { useApplication } from 'src/services/hooks/application/application'
+import { useEnvironment } from 'src/services/hooks/environment/environment'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 
 interface NewPipelineFormProps {
   resource: keyof PipelineResourceTypes
   resourceId: string
+  environmentId: string
 }
 
-const NewPipelineForm = ({ resource, resourceId }: NewPipelineFormProps) => {
+const NewPipelineForm = ({
+  resource,
+  resourceId,
+  environmentId,
+  ...props
+}: NewPipelineFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
@@ -33,6 +42,12 @@ const NewPipelineForm = ({ resource, resourceId }: NewPipelineFormProps) => {
     null
   )
   const [formError, setFormError] = useState<string | null>(null)
+  const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
+    Number(environmentId)
+  )
+  const { application, isLoading: isLoadingApplication } = useApplication(
+    Number(resourceId)
+  )
 
   const backToPipelinesList = () => navigate(`../`)
 
@@ -58,6 +73,14 @@ const NewPipelineForm = ({ resource, resourceId }: NewPipelineFormProps) => {
     }
   }
 
+  if (isLoadingEnvironment || isLoadingApplication) {
+    return (
+      <Container>
+        <LoadingForm />
+      </Container>
+    )
+  }
+
   return (
     <Container>
       {formError && <Alert type="error" alertDescription={formError} />}
@@ -74,6 +97,7 @@ const NewPipelineForm = ({ resource, resourceId }: NewPipelineFormProps) => {
           name="name"
           error={formState.errors?.name}
           inputref={register({ required: true })}
+          placeholder={`deploy ${environment?.name} ${application?.name}`}
         />
         <GridButtons>
           <CancelButton>

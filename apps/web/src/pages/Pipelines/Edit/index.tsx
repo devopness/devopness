@@ -12,6 +12,7 @@ import {
   Button,
   Text,
 } from 'src/components/Forms'
+import LoadingForm from 'src/components/Forms/Loading'
 import {
   PipelineResourceTypes,
   PIPELINE_RESOURCE_TYPES,
@@ -19,14 +20,23 @@ import {
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import { useApplication } from 'src/services/hooks/application/application'
+import { useEnvironment } from 'src/services/hooks/environment/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 
 interface EditPipelineFormProps {
   resource: keyof PipelineResourceTypes
   pipelineId: string
+  environmentId: string
+  resourceId: string
 }
 
-const EditPipelineForm = ({ pipelineId, resource }: EditPipelineFormProps) => {
+const EditPipelineForm = ({
+  pipelineId,
+  resource,
+  environmentId,
+  resourceId,
+}: EditPipelineFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
@@ -34,6 +44,12 @@ const EditPipelineForm = ({ pipelineId, resource }: EditPipelineFormProps) => {
     Number(pipelineId)
   )
   const [formError, setFormError] = useState<string | null>(null)
+  const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
+    Number(environmentId)
+  )
+  const { application, isLoading: isLoadingApplication } = useApplication(
+    Number(resourceId)
+  )
 
   const backToPipelinesList = () => navigate(`../../`)
 
@@ -61,6 +77,14 @@ const EditPipelineForm = ({ pipelineId, resource }: EditPipelineFormProps) => {
     }
   }
 
+  if (isLoadingEnvironment || isLoadingApplication) {
+    return (
+      <Container>
+        <LoadingForm />
+      </Container>
+    )
+  }
+
   return (
     <Container>
       {formError && <Alert type="error" alertDescription={formError} />}
@@ -77,6 +101,7 @@ const EditPipelineForm = ({ pipelineId, resource }: EditPipelineFormProps) => {
           error={formState.errors?.name}
           inputref={register({ required: true })}
           defaultValue={pipeline?.data.name}
+          placeholder={`deploy ${environment?.name} ${application?.name}`}
         />
         <GridButtons>
           <CancelButton>
