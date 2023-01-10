@@ -11,7 +11,8 @@ import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import { useTeam } from 'src/services/hooks/team/team'
+import useTeam from 'src/services/hooks/team'
+import int from 'src/utils/int'
 
 interface FormData {
   type: {
@@ -33,12 +34,9 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
     field: string
     apiMessage: string
   }>(null)
-  const { project, loading: isLoadingProject } = useProject(
-    projectId.toString(),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

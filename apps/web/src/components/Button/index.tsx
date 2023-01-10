@@ -2,7 +2,7 @@ import React, { ButtonHTMLAttributes, memo } from 'react'
 
 import { BaseButton, ContentLoading, ContentIcon, Label } from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 export enum ButtonType {
   Borderless = 'borderless',
@@ -18,7 +18,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   typeSize?: string
   /**
    * Icon name */
-  icon?: string
+  icon?: IconType
   /**
    * Enable button loading animation */
   loading?: boolean

@@ -133,23 +133,14 @@ export const counterComponent = (
   )
 }
 
-const inProcessAction = (
-  oldStatus: SdkModels.ActionStatus,
-  newStatus: SdkModels.ActionStatus
-) => {
-  const { Pending, InProgress, Completed, Failed } = SdkModels.ActionStatus
-
-  const inProcess = [Pending, InProgress].includes(oldStatus)
-  const isFinished = [Completed, Failed].includes(newStatus)
-
-  return inProcess && isFinished
-}
-
 const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
   const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
 
   const { openedAction } = useActions(actionId)
+
+  const hasRelatedActions =
+    !!openedAction?.parent || openedAction?.children.length > 0
 
   const { openedActionStepLog, fetchActionStepLog, resetOpenedActionStepLog } =
     useLog()
@@ -198,14 +189,6 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       })
     }
   }
-
-  const showRecentActions = useMemo(() => {
-    if (openedAction?.status && actionStatus) {
-      const inProcess = inProcessAction(actionStatus, openedAction.status)
-      return inProcess
-    }
-    return false
-  }, [openedAction?.status, actionStatus])
 
   const progressViewerTableData: ProgressViewerTableData[] | undefined =
     useMemo(() => {
@@ -439,7 +422,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
   return (
     <FlexContainer>
-      <DrawerContainer active={showRecentActions}>
+      <DrawerContainer active={hasRelatedActions}>
         <TableWrapper
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
@@ -458,7 +441,10 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
           />
         </TableWrapper>
       </DrawerContainer>
-      <ProgressViewerDrawer active={showRecentActions} />
+      <ProgressViewerDrawer
+        active={hasRelatedActions}
+        actionData={openedAction}
+      />
     </FlexContainer>
   )
 }

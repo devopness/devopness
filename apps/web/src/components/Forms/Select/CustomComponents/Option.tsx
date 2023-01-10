@@ -5,13 +5,13 @@ import {
   OptionProps as OptionReactSelectProps,
   GroupTypeBase,
 } from 'react-select'
-import iconLoader from 'src/helpers/iconLoader'
 
 import { OptionProps } from '../index'
 import { OptionWrapper, OptionLabel } from './styled'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 
 interface OptionConfigurationProps {
-  iconName: string
+  iconName: IconType
   option: string
   iconSize?: number
 }

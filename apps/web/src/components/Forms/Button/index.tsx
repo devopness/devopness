@@ -2,12 +2,12 @@ import React from 'react'
 
 import { WrapperButtons, BaseButton, SmallWrapper } from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 
 interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
   typeSize?: string
   buttonType?: string
-  icon?: string
+  icon?: IconType
   loading?: boolean
   alignEnd?: boolean
   color?: string
@@ -19,9 +19,9 @@ interface ButtonProps extends React.HTMLProps<HTMLButtonElement> {
 }
 
 const handleLoadingAndIcons = (
-  loading = false,
-  iconName = '',
-  color = 'white'
+  loading: boolean = false,
+  iconName: IconType = '',
+  color: string = 'white'
 ) => {
   if (loading) {
     return (

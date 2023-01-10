@@ -12,6 +12,7 @@ import useNavigate from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
+import int from 'src/utils/int'
 
 interface RoleDetailProps {
   roleId: string
@@ -22,12 +23,9 @@ const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
   const { navigate } = useNavigate()
   const { isLoading: loadingRoles, role } = useRole(Number(roleId))
   const [roleDetails, setRoleDetails] = useState<Details[]>([])
-  const { project, loading: isLoadingProject } = useProject(
-    projectId.toString(),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

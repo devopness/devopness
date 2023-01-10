@@ -12,6 +12,7 @@ import useLocation from 'src/hooks/useLocation'
 import useDaemon from 'src/services/hooks/daemon'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 interface RemoveDaemonsFormProps {
   projectId: string
@@ -40,7 +41,7 @@ const RemoveDaemonsForm = ({ projectId, daemonId }: RemoveDaemonsFormProps) => {
     isRemoving,
   } = useDaemon(Number(daemonId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
 
   const useFormMethods = useForm<DaemonProps>({

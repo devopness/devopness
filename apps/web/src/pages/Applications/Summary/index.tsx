@@ -14,6 +14,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
@@ -130,7 +131,8 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
       Header: 'Stack',
       Cell: (data) => {
         const applicationData: ApplicationTableData = data.row.original
-        const icon = applicationData.programming_language.toLowerCase()
+        const icon =
+          applicationData.programming_language.toLowerCase() as IconType
         const value = `${applicationData.programming_language}/${applicationData.framework}`
 
         return (
@@ -150,10 +152,11 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
       Header: 'Repository',
       Cell: (data) => {
         const applicationData = data.row.original
-        let icon: string | undefined
+        let icon: IconType | undefined
 
         if (applicationData.source_provider) {
-          icon = applicationData.source_provider.provider.toLowerCase()
+          icon =
+            applicationData.source_provider.provider.toLowerCase() as IconType
         }
 
         if (!(applicationData.repository && icon)) {

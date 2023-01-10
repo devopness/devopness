@@ -9,6 +9,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -26,7 +27,7 @@ const ROUTES = [
 
 interface AddProviderList {
   label: string
-  icon: { name: string }
+  icon: { name: IconType }
   onClick: () => void
 }
 
@@ -75,7 +76,7 @@ const getStaticData = (
     borderColor: '#786efd',
     backgroundColor: '#f2f2fa',
   }
-  const addProviderList = [
+  const addProviderList: AddProviderList[] = [
     {
       label: 'Bitbucket',
       icon: { name: 'bitbucket' },

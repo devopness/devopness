@@ -8,12 +8,13 @@ import { DropdownOption } from '../Dropdown'
 import Crumb from './Crumb'
 import CrumbImage, { ImageThemes } from './CrumbImage'
 import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
+import { IconType } from 'src/helpers/iconLoader'
 
 export interface CrumbAvatar {
   /**
    * icon name
    */
-  name?: string
+  name?: IconType
   /**
    * Style background color
    */

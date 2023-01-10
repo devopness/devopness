@@ -20,6 +20,7 @@ import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
@@ -282,7 +283,7 @@ export const useServersBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

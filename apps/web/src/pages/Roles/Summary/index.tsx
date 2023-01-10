@@ -19,6 +19,7 @@ import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useRoles from 'src/services/hooks/roles'
+import int from 'src/utils/int'
 
 const EMPTY_ROLES = getImageAssetURLFor('empty-teams.svg')
 
@@ -41,12 +42,9 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
   const { navigate } = useLocation()
   const { pagination, setPageCount } = usePagination()
   const { roles, isLoading } = useBreadcrumbState(useRoles(parseInt(projectId)))
-  const { project, loading: isLoadingProject } = useProject(
-    projectId.toString(),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

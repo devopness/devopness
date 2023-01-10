@@ -1,4 +1,9 @@
 import React from 'react'
+
+import iconLoader, { IconType } from '../../helpers/iconLoader'
+import { getColor } from '../../helpers/theme'
+import Button, { ButtonType } from '../Button'
+import Tooltip from '../Tooltip'
 import {
   Container,
   AvatarWrapper,
@@ -12,10 +17,6 @@ import {
   LetterAvatar,
   IconContent,
 } from './styled'
-import Tooltip from '../Tooltip'
-import Button, { ButtonType } from '../Button'
-import iconLoader from '../../helpers/iconLoader'
-import { getColor } from '../../helpers/theme'
 
 export interface CardProps {
   title: string
@@ -27,11 +28,12 @@ export interface CardProps {
   showIndicator?: boolean
   showActionButton?: boolean
   showViewButton?: boolean
-  icon?: string
+  icon?: IconType
   onClickView?: (event: React.MouseEvent<HTMLButtonElement>) => void
   onClickAction?: (event: React.MouseEvent<HTMLButtonElement>) => void
   hideSubtitle?: boolean
-  actionButton?: string
+  actionButton?: IconType
+  actionButtonTooltip?: string
 }
 
 const Card = (props: CardProps) => (
@@ -66,16 +68,17 @@ const Card = (props: CardProps) => (
       </Grid>
     </Header>
     <Footer>
-      <Tooltip title={props.actionButton === 'edit' ? 'Edit' : 'Add'}>
-        <IconContent
-          visible={props.showActionButton || false}
-          onClick={props.onClickAction}
-        >
-          {props.actionButton === 'edit'
-            ? iconLoader('edit', 13, getColor('gray50'))
-            : iconLoader('add', 20, getColor('gray50'))}
-        </IconContent>
-      </Tooltip>
+      {props.showActionButton && (
+        <Tooltip title={props.actionButtonTooltip || props.actionButton || ''}>
+          <IconContent
+            visible={!!props.showActionButton}
+            onClick={props.onClickAction}
+          >
+            {iconLoader(props.actionButton, 20, getColor('gray50'))}
+          </IconContent>
+        </Tooltip>
+      )}
+
       {props.showViewButton && (
         <Button
           noMargin

@@ -21,6 +21,7 @@ import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useNetworkRule from 'src/services/hooks/networkRule'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
@@ -373,7 +374,7 @@ export const useNetworkRuleBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

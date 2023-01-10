@@ -20,6 +20,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
+import int from 'src/utils/int'
 
 interface NewTeamFormProps {
   projectId: string
@@ -32,12 +33,9 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const searchParams = queryString.parse(location.search)
   const { create, isCreating } = useTeam()
   const [formError, setFormError] = useState<string | null>(null)
-  const { project, loading: isLoadingProject } = useProject(
-    projectId.toString(),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

@@ -88,11 +88,11 @@ const Template: ComponentStory<any> = (args) => {
 export const Default = Template.bind({})
 
 Default.args = {
-  actionName: 'Deploy',
+  actionTypeHumanReadable: 'Add',
   registeredModuleName: 'Devopness',
   environmentName: 'Production',
   status: SdkModels.ActionStatus.InProgress,
-  showModuleSubDescription: false,
+  showModuleSubDescription: true,
   moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
   registeredModuleNameLink: 'sssss',
   startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),

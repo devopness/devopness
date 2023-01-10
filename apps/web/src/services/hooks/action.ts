@@ -1,3 +1,4 @@
+import { SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useProfile } from 'src/app/redux/profile'
@@ -16,7 +17,7 @@ const useAction = (
   const fetchId = actionId && [actionId.toString(), profileId]
   const { data, error, isValidating } = useSWR(fetchId, fetcher, options)
   return {
-    openedAction: data?.data,
+    openedAction: data?.data as SdkModels.Action,
     isLoading: !error && !data?.data,
     isValidating: isValidating,
     isError: error,

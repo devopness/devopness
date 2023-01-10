@@ -19,6 +19,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/teams[/]?$',
@@ -445,7 +446,7 @@ export const useTeamBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { team } = useTeam(
     teamId ? Number(teamId) : undefined,
     breadcrumbFetchOptions

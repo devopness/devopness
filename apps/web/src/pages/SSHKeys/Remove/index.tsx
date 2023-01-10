@@ -12,6 +12,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useSshKey from 'src/services/hooks/sshKey'
+import int from 'src/utils/int'
 
 interface RemoveSSHKeysFormProps {
   projectId: string
@@ -40,7 +41,7 @@ const RemoveSSHKeysForm = ({ projectId, sshKeyId }: RemoveSSHKeysFormProps) => {
     isRemoving,
   } = useSshKey(Number(sshKeyId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
 
   const useFormMethods = useForm<SSHKeyProps>({

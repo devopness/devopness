@@ -12,6 +12,7 @@ import useLocation from 'src/hooks/useLocation'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 interface RemoveEnvironmentFormProps {
   projectId: string
@@ -42,7 +43,7 @@ const RemoveEnvironmentForm = ({
     isRemoving,
   } = useEnvironment(Number(environmentId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
   const [currentStep, setCurrentStep] = useState<number>(0)
   const [apiError, setApiError] = useState<string | undefined>(undefined)

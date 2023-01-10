@@ -10,11 +10,6 @@ interface CrumbProps {
   typeWrapperIcon: 'wrapperRoundIcon' | 'wrapperSquareIcon'
 }
 
-interface CrumbArrowProps {
-  status: SdkModels.ActionStatus
-  focusInCrumb?: boolean
-}
-
 interface IconProps {
   color: string
 }
@@ -36,7 +31,7 @@ export const getStageColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Pending:
       return getColor('grayBackground')
     case SdkModels.ActionStatus.Queued:
-      return getColor('grayBackground')
+      return getColor('queued40')
   }
 }
 
@@ -52,6 +47,21 @@ export const getBorderColor = (status: SdkModels.ActionStatus) => {
       return getColor('gray20')
     case SdkModels.ActionStatus.Queued:
       return getColor('gray20')
+  }
+}
+
+export const getIconColor = (status: SdkModels.ActionStatus) => {
+  switch (status) {
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('progress50')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('success50')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('failed50')
+    case SdkModels.ActionStatus.Pending:
+      return getColor('gray20')
+    case SdkModels.ActionStatus.Queued:
+      return getColor('queued50')
   }
 }
 

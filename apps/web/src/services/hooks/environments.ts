@@ -7,7 +7,7 @@ const fetcher = async (key: string, projectId: number, page: number) =>
   devopnessApi.projects.environments.listProjectEnvironments(projectId, page)
 
 const useEnvironments = (
-  projectId: string,
+  projectId?: number,
   page: number | null = 1,
   options: SWRConfiguration = {}
 ) => {

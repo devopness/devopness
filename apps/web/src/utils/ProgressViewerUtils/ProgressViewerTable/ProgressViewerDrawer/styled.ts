@@ -4,7 +4,9 @@ import { getFont } from 'src/helpers/theme'
 
 import { DrawerContainerProps } from './'
 
-export const DrawerContainer = styled.aside<DrawerContainerProps>`
+export const DrawerContainer = styled.aside<
+  Pick<DrawerContainerProps, 'active'>
+>`
   width: ${({ active }) => (active ? 320 : 0)}px;
   display: ${({ active }) => !active && 'none'};
   height: calc(100vh - 254px);

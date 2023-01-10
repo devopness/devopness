@@ -7,6 +7,7 @@ import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 export interface DashboardProjectsProps {
   projectId: number
@@ -14,7 +15,7 @@ export interface DashboardProjectsProps {
 
 const Dashboard = ({ projectId }: DashboardProjectsProps) => {
   const { navigate } = useLocation()
-  const { project, loading } = useProject(projectId.toString(), {
+  const { project, loading } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile } = useProfile({

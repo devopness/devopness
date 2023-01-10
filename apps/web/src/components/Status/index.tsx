@@ -1,10 +1,12 @@
 import React, { memo } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
+
 import { IconContent, StatusContent } from './styled'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 
 interface StatusItem {
-  icon: string
+  icon: IconType
   status: string
   label: string
   color: string
@@ -27,7 +29,9 @@ const STATUS_LIST: StatusItem[] = [
   },
 ]
 
-export const getStatusColor = (statusName: SdkModels.ActionStatus): StatusItem => {
+export const getStatusColor = (
+  statusName: SdkModels.ActionStatus
+): StatusItem => {
   const statusObject = STATUS_LIST.find(
     ({ status }) => status === statusName
   ) as StatusItem

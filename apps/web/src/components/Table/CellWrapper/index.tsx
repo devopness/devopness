@@ -1,10 +1,10 @@
 import React, { PropsWithChildren, memo } from 'react'
 
-import iconLoader from 'src/helpers/iconLoader'
 import { TableCellWrapper, TableCellIcon, TableCellValue } from './styled'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 
 interface CellWrapperProps {
-  icon?: string
+  icon?: IconType
   value: any
   iconColor?: string
   iconBackgroundColor?: string

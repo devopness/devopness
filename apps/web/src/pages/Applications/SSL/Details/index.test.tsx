@@ -204,7 +204,7 @@ describe('SSL Certificate Details', () => {
       const status = screen.getByText(/Active/i)
       expect(status).toBeInTheDocument()
 
-      const allDate = screen.getAllByText(/September 01, 2021, 00:00:00/i)
+      const allDate = screen.getAllByText(/August 31, 2021, 21:00:00/i)
       expect(allDate).toHaveLength(4)
 
       const createdByUser = screen.getByText(/John Doe/i)

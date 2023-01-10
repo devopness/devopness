@@ -19,6 +19,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/roles[/]?$',
@@ -306,7 +307,7 @@ export const useRoleBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
   const { role } = useRole(Number(roleId))
 

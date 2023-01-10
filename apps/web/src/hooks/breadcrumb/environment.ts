@@ -19,6 +19,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/environments[/]?$',
@@ -442,7 +443,7 @@ export const useEnvironmentBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

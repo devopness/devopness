@@ -14,6 +14,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team/team'
+import int from 'src/utils/int'
 
 interface RemoveTeamFormProps {
   projectId: string
@@ -44,7 +45,7 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
     isRemoving,
   } = useTeam(Number(teamId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
   const [currentStep, setCurrentStep] = useState<number>(0)
 

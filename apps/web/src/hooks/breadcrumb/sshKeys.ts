@@ -21,6 +21,7 @@ import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import useSshkey from 'src/services/hooks/sshKey'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
@@ -314,7 +315,7 @@ export const useSshKeysBreadcrumb = (
   profile: SdkModels.Server,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useMemo, Fragment } from 'react'
-import { Cell, Column } from 'react-table'
+import React, { useEffect, useState, Fragment } from 'react'
+import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -11,6 +11,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+import { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
@@ -53,7 +54,7 @@ const CloudProvidersSummary = () => {
       Cell: (data) =>
         data.value ? (
           <CellWrapper
-            icon={data.row.original.cloud_provider?.code}
+            icon={data.row.original.cloud_provider?.code as IconType}
             value={data.value.name}
           />
         ) : (

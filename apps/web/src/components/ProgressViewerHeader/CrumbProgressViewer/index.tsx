@@ -1,11 +1,12 @@
 import React, { Fragment, memo } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import Tooltip from '../../../components/Tooltip'
+import iconLoader, { IconType } from '../../../helpers/iconLoader'
 import { getColor } from '../../../helpers/theme'
-import iconLoader from '../../../helpers/iconLoader'
+import Link from '../../Link'
 import ArrowHead from '../../Shared/Arrow/Head'
-
 import {
   Crumb,
   ElipsisColor,
@@ -17,10 +18,8 @@ import {
   getBorderColor,
 } from './styled'
 
-import Link from '../../Link'
-
 interface IconData {
-  iconName: string
+  iconName: IconType
   bgColorIcon: string
 }
 
@@ -48,12 +47,36 @@ interface CrumbProgressViewerProps {
    */
   moduleName: string
   /**
+   *
+   * Human readable version of the action type
+   *
+   * @example
+   * 'Deploy'
+   * 'Provision'
+   * 'Provision-check'
+   * 'Add'
+   *  more...
+   */
+  actionTypeHumanReadable?: string
+  /**
    * If the module is a type of link, this property receives
    * its url, activating the navigation mode
    */
   registeredModuleNameLink?: string
   /**
    * states whether to insert a description line
+   * below the module name using the 'moduleName' and 'actionTypeHumanReadable' properties
+   *
+   * @example
+   * "Server 1"
+   * "{moduleName}: {actionTypeHumanReadable}"
+   *
+   * true
+   *  "Server 1"
+   *  "Server: Add"
+   *
+   * false
+   *  "Server 1"
    */
   showModuleSubDescription?: boolean
   /**
@@ -84,7 +107,7 @@ const mountModuleDescription = (
   registeredModuleName: string | undefined
 ) => {
   if (registeredModuleName !== undefined && registeredModuleName !== '') {
-    return `${moduleName}: ${registeredModuleName}`
+    return registeredModuleName
   }
   return moduleName
 }
@@ -97,8 +120,10 @@ const getIconColor = (status: SdkModels.ActionStatus) => {
       return getColor('success50')
     case SdkModels.ActionStatus.Failed:
       return getColor('failed50')
+    case SdkModels.ActionStatus.Queued:
+      return getColor('queued50')
     case SdkModels.ActionStatus.Pending:
-      return getColor('gray50')
+      return getColor('gray10')
   }
 }
 
@@ -110,8 +135,10 @@ const iconSwitcher = (status: SdkModels.ActionStatus) => {
       return iconLoader('checkCircle', 14, getIconColor(status))
     case SdkModels.ActionStatus.Failed:
       return iconLoader('error', 14, getIconColor(status))
-    case SdkModels.ActionStatus.Pending:
+    case SdkModels.ActionStatus.Queued:
       return iconLoader('snooze', 14, getIconColor(status))
+    case SdkModels.ActionStatus.Pending:
+      return iconLoader('loading', 2, getIconColor(status))
   }
 }
 
@@ -129,6 +156,7 @@ const CrumbProgressViewer = ({
   loading,
   moduleIcon,
   children,
+  actionTypeHumanReadable,
 }: CrumbProgressViewerProps) => {
   const wrapperIcon = () => {
     if (typeWrapperIcon === 'wrapperSquareIcon' && moduleIcon?.iconName) {
@@ -150,6 +178,7 @@ const CrumbProgressViewer = ({
         status={status}
         focusInCrumb={focusInCrumb}
         showModuleSubDescription={!loading && showModuleSubDescription}
+        data-testid="crumb-progress-viewer"
       >
         {loading ? (
           children
@@ -160,11 +189,10 @@ const CrumbProgressViewer = ({
               <ModuleText>
                 {registeredModuleNameLink ? (
                   <Fragment>
-                    {`${moduleName}: `}{' '}
                     <Link
-                      target='_blank'
-                      fontSize='14px'
-                      fontWeight='bold'
+                      target="_blank"
+                      fontSize="14px"
+                      fontWeight="bold"
                       href={registeredModuleNameLink}
                     >
                       {registeredModuleName}
@@ -182,7 +210,7 @@ const CrumbProgressViewer = ({
             title={`${moduleSubDescription}`}
             enableOnlyWithEllipsisPoints
           >
-            <SubModuleText>{moduleSubDescription}</SubModuleText>
+            <SubModuleText>{`${moduleName}: ${actionTypeHumanReadable}`}</SubModuleText>
           </Tooltip>
         )}
       </Crumb>

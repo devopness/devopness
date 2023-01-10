@@ -5,6 +5,7 @@ import CopyToClipboard from '.'
 import Table from '../../components/Table'
 import CellWrapper from '../../components/Table/CellWrapper'
 import Container from '../Forms/Container'
+import { IconType } from 'src/helpers/iconLoader'
 
 export default {
   title: 'CopyToClipboard',
@@ -32,7 +33,7 @@ export const Default = () => (
 interface RowsCopyToClipboardTableCell {
   name: {
     value: string
-    icon: string
+    icon: IconType
   }
   framework: string
   lang: string
@@ -47,7 +48,7 @@ const rows: RowsCopyToClipboardTableCell[] = [
     directory: '/public',
   },
   {
-    name: { value: 'domain.com.br', icon: 'digitalOcean' },
+    name: { value: 'domain.com.br', icon: 'digitalocean' },
     framework: 'none',
     lang: 'golang',
     directory: '/public',
@@ -59,7 +60,7 @@ const rows: RowsCopyToClipboardTableCell[] = [
     directory: '/public',
   },
   {
-    name: { value: 'reference.gov.uk', icon: 'digitalOcean' },
+    name: { value: 'reference.gov.uk', icon: 'digitalocean' },
     framework:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     lang: 'python',

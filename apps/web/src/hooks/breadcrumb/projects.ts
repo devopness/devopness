@@ -19,6 +19,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects[/]?$',
@@ -241,7 +242,7 @@ export const useProjectsBreadcrumb = (
   { projectId }: Params,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { profile } = useProfile(breadcrumbFetchOptions)
 
   const { setBreadcrumb } = useBreadcrumb()

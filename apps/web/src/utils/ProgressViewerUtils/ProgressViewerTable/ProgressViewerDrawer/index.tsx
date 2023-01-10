@@ -1,7 +1,6 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import {
   DrawerContainer,
@@ -9,23 +8,24 @@ import {
   DrawerBody,
   DrawerTitle,
 } from './styled'
-import EMPTY_GIF from 'src/assets/images/effect_load_starship_devopness-done.gif'
 import Card, { CardProps } from 'src/components/Card'
-import EmptyData from 'src/components/EmptyData'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
-import useActions from 'src/services/hooks/actions'
 
 export interface DrawerContainerProps {
   active: boolean
+  actionData: SdkModels.Action
 }
 
-export interface RecentActionsProps extends CardProps {
+export interface RelatedActionsProps extends CardProps {
   id: number
+  actionButtonTooltip: string
+  typeOfRelatedActions: 'parent' | 'children'
 }
 
 export interface ListCardsProps {
-  recentActions: RecentActionsProps[]
+  relatedActions: RelatedActionsProps[]
 }
 
 const moduleColorsAndIcons = [
@@ -87,54 +87,67 @@ const statusColors = {
     borderLine: '#FDB762',
   },
   [SdkModels.ActionStatus.Queued]: {
-    background: '#F5F6FF',
-    borderLine: '#E3E8F9',
+    background: '#EAECFC',
+    borderLine: '#C1C7F4',
   },
   [SdkModels.ActionStatus.Pending]: {
-    background: '#F5F6FF',
-    borderLine: '#E3E8F9',
+    background: '#ffffff',
+    borderLine: '#dfe4fd',
   },
 }
 
 const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
   const resourceModule = moduleColorsAndIcons.find(({ resourceType }) => {
-    return resourceType === currentResource
+    return resourceType === currentResource.toLowerCase()
   })
 
   return resourceModule
 }
 
-const mountListActions = (actions: SdkModels.ActionRelation[]) => {
-  const listActions: RecentActionsProps[] = actions.map(
-    ({ id, status, resource, type_human_readable }) => {
-      const { Deployment, Application } = SdkModels.ResourceType
-      const currentResource = resource.type_human_readable.toLowerCase()
+const mountListRelatedActions = (
+  relatedActions: SdkModels.Action['children'],
+  typeOfRelatedActions: 'parent' | 'children'
+): RelatedActionsProps[] => {
+  const listRelatedActions = relatedActions.map(
+    ({
+      id,
+      type_human_readable,
+      resource_name,
+      resource_type,
+      resource_type_human_readable,
+      status,
+    }) => {
+      const resourceModule = findModuleColorsAndIcons(resource_type)
+      const isParent = typeOfRelatedActions === 'parent'
 
-      const resourceModule =
-        currentResource === Deployment
-          ? findModuleColorsAndIcons(Application)
-          : findModuleColorsAndIcons(currentResource as SdkModels.ResourceType)
+      const icon = (resourceModule?.icon || '') as IconType
+      const avatarWrapperBackgroundColor = resourceModule?.color || ''
+      const headerBackgroundColor = statusColors[status].background
+      const headerBorderBottomColor = statusColors[status].borderLine
+      const title = resource_name || type_human_readable
+      const subtitle = `${resource_type_human_readable}: ${type_human_readable}`
+      const actionButtonTooltip = isParent
+        ? 'The current action was triggered by this action'
+        : 'This action was triggered by the current action'
 
-      const statusColor = statusColors[status as SdkModels.ActionStatus]
-      const title = resource.data?.name
-        ? `${resource.type_human_readable}: ${resource.data?.name}`
-        : resource.type_human_readable
       return {
         id,
-        icon: resourceModule?.icon,
-        avatarWrapperBackgroundColor: resourceModule?.color ?? '',
-        headerBackgroundColor: statusColor.background,
-        headerBorderBottomColor: statusColor.borderLine,
-        title: title,
-        subtitle: type_human_readable,
+        icon,
+        avatarWrapperBackgroundColor,
+        headerBackgroundColor,
+        headerBorderBottomColor,
+        title,
+        subtitle,
+        typeOfRelatedActions,
+        actionButtonTooltip,
       }
     }
   )
 
-  return listActions
+  return listRelatedActions
 }
 
-const ListCards = ({ recentActions }: ListCardsProps) => {
+const ListCards = ({ relatedActions }: ListCardsProps) => {
   const { navigate } = useLocation()
 
   const handleNavigateTo = (modulePath: string) => () => {
@@ -143,55 +156,41 @@ const ListCards = ({ recentActions }: ListCardsProps) => {
 
   return (
     <React.Fragment>
-      {recentActions.map((action) => (
+      {relatedActions.map((action) => (
         <Card
-          key={`${action.title}${action.id}`}
+          key={`${action.title}_${action.id}`}
           title={action.title}
           subtitle={action.subtitle}
           icon={action.icon}
           headerBackgroundColor={action.headerBackgroundColor}
           headerBorderBottomColor={action.headerBorderBottomColor}
           avatarWrapperBackgroundColor={action.avatarWrapperBackgroundColor}
-          showViewButton
           onClickView={handleNavigateTo(`/actions/${action.id}`)}
+          actionButton={action.typeOfRelatedActions}
+          actionButtonTooltip={action.actionButtonTooltip}
+          showViewButton
+          showActionButton
         />
       ))}
     </React.Fragment>
   )
 }
 
-const ProgressViewerDrawer = ({ active }: DrawerContainerProps) => {
-  const { actions } = useActions()
-
-  const sortActions = (actions: SdkModels.ActionRelation[]) => {
-    return actions.sort((a, b) => {
-      return moment(b.created_at).unix() - moment(a.created_at).unix()
-    })
-  }
-
-  const recentActions: RecentActionsProps[] = useMemo(() => {
-    if (actions?.data.length) {
-      const actionData: SdkModels.ActionRelation[] = actions?.data
-      return mountListActions(sortActions(actionData))
-    }
-    return []
-  }, [actions?.data])
+const ProgressViewerDrawer = ({ active, actionData }: DrawerContainerProps) => {
+  const childrenRelatedActions = actionData?.children || []
+  const parentRelatedActions = actionData?.parent ? [actionData.parent] : []
+  const relatedActions = [
+    ...mountListRelatedActions(parentRelatedActions, 'parent'),
+    ...mountListRelatedActions(childrenRelatedActions, 'children'),
+  ]
 
   return (
     <DrawerContainer active={active}>
       <DrawerHeader>
-        <DrawerTitle>Recent actions</DrawerTitle>
+        <DrawerTitle>Related Actions</DrawerTitle>
       </DrawerHeader>
       <DrawerBody>
-        {recentActions.length > 0 && (
-          <ListCards recentActions={recentActions} />
-        )}
-        {recentActions.length === 0 && (
-          <EmptyData
-            image={EMPTY_GIF}
-            message="You don't have any actions created recently."
-          />
-        )}
+        <ListCards relatedActions={relatedActions} />
       </DrawerBody>
     </DrawerContainer>
   )

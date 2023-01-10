@@ -12,6 +12,7 @@ import useLocation from 'src/hooks/useLocation'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 interface RemoveCronJobFormProps {
   projectId: string
@@ -43,7 +44,7 @@ const RemoveCronJobForm = ({
     isRemoving,
   } = useCronJob(Number(cronjobId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
 
   const useFormMethods = useForm<CronJobProps>({

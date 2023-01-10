@@ -7,7 +7,7 @@ import Button, { ButtonType } from '../../components/Button'
 import Container from '../../components/Forms/Container'
 import Tooltip from '../../components/Tooltip'
 import { getImageAssetURLFor } from '../../helpers/assets'
-import iconLoader from '../../helpers/iconLoader'
+import iconLoader, { IconType } from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 import LoggerUtils from '../../utils/LoggerUtils'
 import Table from './'
@@ -75,7 +75,7 @@ const CircleText = styled.div`
 `
 
 interface RowData {
-  icon: string
+  icon: IconType
   name: string
   framework: string
   lang: string
@@ -85,7 +85,7 @@ interface RowData {
 
 interface RowTooltipTable {
   name: string
-  icon: string
+  icon: IconType
   framework: string
   lang: string
   directory: string
@@ -96,14 +96,14 @@ interface RowTooltipTable {
 interface MediumSizeTableRowData {
   name: {
     value: string
-    icon: string
+    icon: IconType
   }
   actions?: React.ReactNode
 }
 
 interface WithActionStatesData extends RowOriginalProps {
   name: string
-  icon: string
+  icon: IconType
   language: string
   status: string
   directory: string
@@ -133,7 +133,7 @@ const rowsDefault: RowData[] = [
   },
   {
     name: 'domain.com.br',
-    icon: 'digitalOcean',
+    icon: 'digitalocean',
     framework: 'none',
     lang: 'golang',
     directory: '/public',
@@ -147,7 +147,7 @@ const rowsDefault: RowData[] = [
   },
   {
     name: 'reference.gov.uk',
-    icon: 'digitalOcean',
+    icon: 'digitalocean',
     framework:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     lang: 'python',
@@ -350,7 +350,7 @@ const rowsWithTooltip: RowTooltipTable[] = [
   },
   {
     name: 'domain.com.br',
-    icon: 'digitalOcean',
+    icon: 'digitalocean',
     framework: 'none',
     lang: 'golang',
     directory: '/public',
@@ -366,7 +366,7 @@ const rowsWithTooltip: RowTooltipTable[] = [
   },
   {
     name: 'reference.gov.uk',
-    icon: 'digitalOcean',
+    icon: 'digitalocean',
     framework:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     lang: 'python',
@@ -739,7 +739,7 @@ export const MediumSizeTableDefaultWithCheckbox = () => {
   const MediumSizeTableRowData: MediumSizeTableRowData[] = [
     { name: { value: 'Machine 1', icon: 'aws' } },
     { name: { value: 'Machine 2', icon: 'server' } },
-    { name: { value: 'Machine 3', icon: 'digitalOcean' } },
+    { name: { value: 'Machine 3', icon: 'digitalocean' } },
   ]
 
   return (

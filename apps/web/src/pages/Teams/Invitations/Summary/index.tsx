@@ -19,6 +19,7 @@ import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
+import int from 'src/utils/int'
 
 const EMPTY_INVITATIONS = getImageAssetURLFor('network_rules_module.svg')
 
@@ -47,12 +48,9 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
   const { team: teamInvitations, isLoading } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
   )
-  const { project, loading: isLoadingProject } = useProject(
-    projectId.toString(),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

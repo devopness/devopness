@@ -15,6 +15,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
+import int from 'src/utils/int'
 
 export interface RolesProps {
   name: string
@@ -38,12 +39,9 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
   } = useRole(parseInt(roleId), {})
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
-  const { project, loading: isLoadingProject } = useProject(
-    projectId.toString(),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

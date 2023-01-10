@@ -5,13 +5,13 @@ import {
   DetailContentInformation,
   DetailContentValue,
 } from './styled'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
 interface ReviewContentProps {
   content: string | JSX.Element
   fontWeightBold?: boolean
-  icon?: string
+  icon?: IconType
   iconBackgroundColor?: string
   iconColor?: string
   iconSize?: number

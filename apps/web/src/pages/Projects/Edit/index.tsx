@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import useProject from 'src/services/hooks/project'
+import ProjectHearder from '../New/ProjectHearder'
+import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import { Label, Input, Container, Button } from 'src/components/Forms'
+import Alert from 'src/components/Forms/Alert'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-
-import ProjectHearder from '../New/ProjectHearder'
-
-import { Label, Input, Container, Button } from 'src/components/Forms'
-import Alert from 'src/components/Forms/Alert'
-
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 export interface EditProjectsProps {
   projectId: number
@@ -19,11 +17,13 @@ export interface EditProjectsProps {
 
 const EditProjects = ({ projectId }: EditProjectsProps) => {
   const { navigate } = useLocation()
-  const [formError, setFormError] =
-    useState<null | { field: string; apiMessage: string }>(null)
+  const [formError, setFormError] = useState<null | {
+    field: string
+    apiMessage: string
+  }>(null)
 
   const { project, loading, modify, isUpdating, isValidating } = useProject(
-    projectId.toString(),
+    int(projectId),
     { revalidateOnFocus: false }
   )
   const { notifySuccess } = useNotifications()

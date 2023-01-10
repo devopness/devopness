@@ -1892,7 +1892,7 @@ export const useApplicationBreadcrumb = (
   const { variable } = useVariable(parseInt(configFileId || variableId || ''), {
     revalidateOnFocus: false,
   })
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

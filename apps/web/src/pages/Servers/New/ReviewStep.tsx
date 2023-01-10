@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Cell, Column } from 'react-table'
+import { Column } from 'react-table'
 
 import { ProvidersAcronym, SpecificationsStepProps } from './New.types'
 import {
@@ -19,13 +19,13 @@ import { Text } from 'src/components/Forms'
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useEnvironments } from 'src/redux/environments'
 
 interface ProviderListActionProps {
   id: number
-  icon: string
+  icon: IconType
   iconColor: string
   provider: string
   type: string

@@ -14,6 +14,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeamsByEnvironment from 'src/services/hooks/teamsByEnvironment'
+import int from 'src/utils/int'
 
 interface RemoveTeamMembershipFormProps {
   projectId: string
@@ -48,7 +49,7 @@ const RemoveTeamMembershipForm = ({
     unlinkTeam,
   } = useTeamsByEnvironment(Number(environmentId), 1)
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
   const [currentStep, setCurrentStep] = useState<number>(0)
 

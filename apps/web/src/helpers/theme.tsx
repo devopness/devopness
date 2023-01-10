@@ -67,6 +67,10 @@ const theme = {
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',
 
+    queued50: '#3f56d9',
+    queued40: '#cfd4f6',
+    queued30: '#e7e9fa',
+
     red40: '#F67771',
     red20: '#FFF3F3',
 

@@ -24,6 +24,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
 import useVariable from 'src/services/hooks/variable'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
@@ -969,7 +970,7 @@ export const useServiceBreadcrumb = (
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
     environmentId,
     breadcrumbFetchOptions

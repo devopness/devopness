@@ -3,33 +3,45 @@ import styled, { css } from 'styled-components'
 import { getColor } from '../../helpers/theme'
 
 interface StatusProps {
-  status: SdkModels.ActionStatus;
+  status: SdkModels.ActionStatus
 }
 
 interface TopicProps {
-  justifySelf: 'left' | 'center' | 'right';
-  isDisabled: boolean;
+  justifySelf: 'left' | 'center' | 'right'
+  isDisabled: boolean
 }
 
 interface StatusInformationProps {
-  isDisabled: boolean;
+  isDisabled: boolean
 }
 
 const getLightColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress: return getColor('progress10')
-    case SdkModels.ActionStatus.Completed: return getColor('success10')
-    case SdkModels.ActionStatus.Failed: return getColor('failed10')
-    case SdkModels.ActionStatus.Pending: return getColor('white')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('progress10')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('success10')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('failed10')
+    case SdkModels.ActionStatus.Queued:
+      return getColor('queued30')
+    case SdkModels.ActionStatus.Pending:
+      return getColor('white')
   }
 }
 
 const getBorderColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress: return getColor('progress40')
-    case SdkModels.ActionStatus.Completed: return getColor('success40')
-    case SdkModels.ActionStatus.Failed: return getColor('failed40')
-    case SdkModels.ActionStatus.Pending: return getColor('gray20')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('progress40')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('success40')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('failed40')
+    case SdkModels.ActionStatus.Queued:
+      return getColor('gray20')
+    case SdkModels.ActionStatus.Pending:
+      return getColor('gray20')
   }
 }
 
@@ -52,10 +64,10 @@ export const FirstLine = styled.div<StatusProps>`
   align-items: center;
   justify-content: flex-start;
   height: 63px;
-  border-bottom-color: ${props => getBorderColor(props.status)};
+  border-bottom-color: ${(props) => getBorderColor(props.status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
-  background-color: ${props => getLightColor(props.status)};
+  background-color: ${(props) => getLightColor(props.status)};
   transition: all ease 0.4s;
   font-family: 'Roboto', sans-serif;
 `
@@ -70,15 +82,15 @@ export const SecondLine = styled.div<StatusProps>`
   color: ${getColor('gray40')};
   font-size: 13px;
   padding: 0 30px;
-  background-color: ${props => getLightColor(props.status)};
-  border-bottom-color: ${props => getBorderColor(props.status)};
+  background-color: ${(props) => getLightColor(props.status)};
+  border-bottom-color: ${(props) => getBorderColor(props.status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
   transition: all ease 0.4s;
 `
 
 export const TopicContent = styled.div<TopicProps>`
-  opacity: ${(props) => props.isDisabled ? 0.6 : 1};
+  opacity: ${(props) => (props.isDisabled ? 0.6 : 1)};
   justify-self: ${(props) => props.justifySelf};
   max-width: 95%;
   ${ellipsisStyle};
@@ -113,5 +125,5 @@ export const RoundIconWrapper = styled.div`
 export const Status = styled.span<StatusInformationProps>`
   display: flex;
   align-items: center;
-  opacity: ${(props) => props.isDisabled ? 0.6 : 1};
+  opacity: ${(props) => (props.isDisabled ? 0.6 : 1)};
 `

@@ -1,8 +1,6 @@
 import React, { memo, useCallback } from 'react'
 import { createFilter, NamedProps } from 'react-select'
 
-import ErrorMessageComponent from 'src/components/ErrorMessage'
-
 import {
   Option,
   SingleValue,
@@ -11,8 +9,8 @@ import {
   NoOptionsMessage,
   Placeholder,
 } from './CustomComponents'
-
 import { Container, ReactSelect } from './styled'
+import ErrorMessageComponent from 'src/components/ErrorMessage'
 
 export interface OptionProps {
   label: string

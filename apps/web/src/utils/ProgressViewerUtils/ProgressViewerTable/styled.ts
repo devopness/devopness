@@ -28,7 +28,9 @@ export const FlexContainer = styled.div`
   display: flex;
 `
 
-export const DrawerContainer = styled.main<DrawerContainerProps>`
+export const DrawerContainer = styled.main<
+  Pick<DrawerContainerProps, 'active'>
+>`
   width: ${({ active }) => (active ? 'calc(100vw - 320px)' : '100vw')};
   box-sizing: border-box;
 `

@@ -34,7 +34,7 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
   const [hasOptions, setHasOptions] = useState<boolean>(false)
 
   const IconArrowPositionMemoized = useMemo(() => {
-    const icon: string = isOpenedDropdown ? 'upArrow' : 'downArrow'
+    const icon = isOpenedDropdown ? 'upArrow' : 'downArrow'
     return iconLoader(icon, 15)
   }, [isOpenedDropdown])
 

@@ -33,7 +33,7 @@ interface TeamMembershipProps {
 }
 
 const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
-  const { project } = useProject(projectId)
+  const { project } = useProject(int(projectId))
   const { profile } = useProfile()
   const { navigate } = useLocation()
   const [isProjectOwner, setIsProjectOwner] = useState(false)

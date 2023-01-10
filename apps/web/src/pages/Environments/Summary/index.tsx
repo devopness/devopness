@@ -15,6 +15,7 @@ import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useEnvironments from 'src/services/hooks/environments'
+import int from 'src/utils/int'
 
 const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
 
@@ -65,7 +66,7 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   >([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const environments = useBreadcrumbState(
-    useEnvironments(projectId, currentPage)
+    useEnvironments(int(projectId), currentPage)
   )
 
   useEffect(() => {

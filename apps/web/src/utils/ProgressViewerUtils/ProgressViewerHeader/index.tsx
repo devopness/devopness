@@ -96,11 +96,11 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
-      actionName: openedAction?.type_human_readable || '',
+      actionTypeHumanReadable: openedAction?.type_human_readable || '',
       moduleName: openedAction?.resource?.type_human_readable || '',
       moduleIcon: getModuleIcon(openedAction?.resource?.type),
       registeredModuleName: openedAction?.resource?.data?.name,
-      showModuleSubDescription: false,
+      showModuleSubDescription: true,
       environmentName: openedAction?.environment?.name || '',
       status: openedAction?.status || SdkModels.ActionStatus.Pending,
       startedAt: getFormattedDate(openedAction?.started_at),
@@ -114,11 +114,10 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
 
   return (
     <ProgressViewerHeaderComponent
-      actionName={progressViewerHeader.actionName}
+      actionTypeHumanReadable={progressViewerHeader.actionTypeHumanReadable}
       moduleName={progressViewerHeader.moduleName}
       moduleIcon={progressViewerHeader.moduleIcon}
       registeredModuleName={progressViewerHeader.registeredModuleName}
-      showModuleSubDescription={progressViewerHeader.showModuleSubDescription}
       environmentName={progressViewerHeader.environmentName}
       status={progressViewerHeader.status}
       startedAt={progressViewerHeader.startedAt}
@@ -126,6 +125,7 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       successCounter={progressViewerHeader.successCounter}
       failedCounter={progressViewerHeader.failedCounter}
       isLoading={progressViewerHeader.isLoading}
+      showModuleSubDescription={progressViewerHeader.showModuleSubDescription}
     />
   )
 }

@@ -8,6 +8,7 @@ import {
   navigateTo,
   getCrumbConfigurationOption,
 } from './'
+import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
@@ -18,6 +19,7 @@ import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
 const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
   const { label, icon, badge, breadcrumbsStyle } =
@@ -135,7 +137,7 @@ const getDeploymentBreadcrumb = (
       activeColor: getColor('navigationActivePage'),
     },
   ]
-  const breadcrumbApplications = [
+  const breadcrumbApplications: CrumbProps[] = [
     profileBreadcrumb,
     {
       badge: {
@@ -221,7 +223,7 @@ export const useDeploymentBreadcrumb = ({
     breadcrumbFetchOptions
   )
 
-  const { project } = useProject(projectId, breadcrumbFetchOptions)
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

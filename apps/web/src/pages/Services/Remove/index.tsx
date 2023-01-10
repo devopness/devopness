@@ -12,6 +12,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
+import int from 'src/utils/int'
 
 interface RemoveServicesFormProps {
   projectId: string
@@ -43,7 +44,7 @@ const RemoveServiceForm = ({
     isRemoving,
   } = useService(Number(serviceId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(projectId)
+  const { project, loading: isLoadingProject } = useProject(int(projectId))
   const { profile, isLoading: isLoadingProfile } = useProfile()
 
   const useFormMethods = useForm<ServiceProps>({

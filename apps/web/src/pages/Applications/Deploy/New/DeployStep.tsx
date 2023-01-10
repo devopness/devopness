@@ -28,7 +28,7 @@ import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
@@ -175,7 +175,7 @@ const DeployStep = () => {
       Cell: (data) => (
         <CellWrapper
           iconBackgroundColor={getColor('server')}
-          icon={data.row.original.name.icon}
+          icon={data.row.original.name.icon as IconType}
           value={data.row.original.name.value}
         />
       ),

@@ -53,12 +53,7 @@ import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 import { RiTeamLine } from '@react-icons/all-files/ri/RiTeamLine'
 
 import { getImageAssetURLFor } from './assets'
-
-interface IconList {
-  type: string
-  accessor: string
-  component: any
-}
+import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
 
 const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')
 const bitbucketWhiteSVG = getImageAssetURLFor('icons_svgs/bitbucket_white.svg')
@@ -74,9 +69,18 @@ const nodejsSVG = getImageAssetURLFor('icons_svgs/nodejs.svg')
 const phpSVG = getImageAssetURLFor('icons_svgs/php.svg')
 const pythonSVG = getImageAssetURLFor('icons_svgs/python.svg')
 const ubuntuSVG = getImageAssetURLFor('icons_svgs/ubuntu.svg')
+const awsSVG = getImageAssetURLFor('icons_svgs/aws.svg')
+const digitaloceanSVG = getImageAssetURLFor('icons_svgs/digitalocean.svg')
+const typeHierarchySubSVG = getImageAssetURLFor(
+  'icons_svgs/type-hierarchy-sub.svg'
+)
+const typeHierarchySuperSVG = getImageAssetURLFor(
+  'icons_svgs/type-hierarchy-super.svg'
+)
 
-export const iconList: IconList[] = [
+export const iconList = [
   { type: 'icon', accessor: 'key', component: GoKey },
+  { type: 'icon', accessor: 'loading', component: CircleBubble },
   { type: 'icon', accessor: 'server', component: FaServer },
   { type: 'icon', accessor: 'self-hosted', component: FaServer },
   { type: 'icon', accessor: 'sortIcon', component: FaSort },
@@ -148,10 +152,16 @@ export const iconList: IconList[] = [
   { type: 'image', accessor: 'aspnetcore', component: dotnetSVG },
   { type: 'image', accessor: 'laravel', component: laravelSVG },
   { type: 'image', accessor: 'ubuntu', component: ubuntuSVG },
-]
+  { type: 'image', accessor: 'aws', component: awsSVG },
+  { type: 'image', accessor: 'digitalocean', component: digitaloceanSVG },
+  { type: 'image', accessor: 'parent', component: typeHierarchySubSVG },
+  { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
+] as const
+
+export type IconType = typeof iconList[number]['accessor'] | ''
 
 const iconLoader = (
-  accessorName: string = '',
+  accessorName: IconType = '',
   size: number = 13,
   color: string = '',
   opacity: number = 1,

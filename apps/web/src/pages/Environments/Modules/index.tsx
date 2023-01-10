@@ -5,6 +5,7 @@ import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import { Analytics } from 'src/helpers/Analytics'
 import { IF } from 'src/helpers/conditions'
+import { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
@@ -28,7 +29,7 @@ interface ModulesProps {
 
 interface ListCardsProps {
   environmentModules: {
-    icon: string
+    icon: IconType
     color: any
     backgroundColor: any
     label: string
@@ -103,7 +104,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     navigationBase.projectEnvironment = `/projects/${projectId}/environments/${environmentId}/`
   }
 
-  const environmentModules = [
+  const environmentModules: ListCardsProps['environmentModules'] = [
     {
       icon: 'server',
       color: getColor('server'),

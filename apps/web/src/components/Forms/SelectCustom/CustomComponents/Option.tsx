@@ -6,10 +6,9 @@ import {
   GroupTypeBase,
 } from 'react-select'
 
-import iconLoader from 'src/helpers/iconLoader'
-
 import { OptionProps } from '../index'
 import { OptionValue, FirstOption, SecondOption } from './styled'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 
 export interface OptionConfigurationProps extends Omit<OptionProps, 'value'> {
   hideFirstIcon: any
@@ -35,13 +34,13 @@ export const OptionBody = ({ optionConfiguration }: OptionBodyProps) => {
       <OptionValue>
         {!hideFirstIcon &&
           iconNameLabel &&
-          iconLoader(iconNameLabel, 13, '', 0.5)}
+          iconLoader(iconNameLabel as IconType, 13, '', 0.5)}
         <FirstOption>{label}</FirstOption>
       </OptionValue>
       <OptionValue>
         {!hideSecondIcon &&
           iconNameLabelDescription &&
-          iconLoader(iconNameLabelDescription, 13, '', 0.5)}
+          iconLoader(iconNameLabelDescription as IconType, 13, '', 0.5)}
         <SecondOption>{labelDescription}</SecondOption>
       </OptionValue>
     </>
