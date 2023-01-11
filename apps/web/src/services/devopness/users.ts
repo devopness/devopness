@@ -61,7 +61,7 @@ export default {
       callbackError
     ),
   logout: (...others: Function[]) =>
-    handleApiResponse(() => devopnessApi.users.logout(), ...others),
+    handleApiResponse(() => devopnessApi.users.getUserLogout(), ...others),
   getMyProfile: (...others: Function[]) =>
     handleApiResponse(() => devopnessApi.users.getUserMe(), ...others),
   refreshToken: (options: SdkModels.UserRefreshToken, ...others: Function[]) =>
