@@ -138,7 +138,7 @@ const theme = {
     robotoMontserrat: 'Montserrat',
     fallback: 'Helvetica Neue, Arial, sans-serif',
   },
-}
+} as const
 
 export const getColor = (color: string) =>
   get(theme, `colors.${color}`, theme.colors.primary)
@@ -182,5 +182,7 @@ export const propsFilter =
   (Component: typeof React.Component, propsList = []) =>
   (props: any) =>
     <Component {...omit(props, propsList)} />
+
+export type Colors = keyof typeof theme.colors
 
 export default theme

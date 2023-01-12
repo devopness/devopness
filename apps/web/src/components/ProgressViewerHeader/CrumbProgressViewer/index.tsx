@@ -124,6 +124,8 @@ const getIconColor = (status: SdkModels.ActionStatus) => {
       return getColor('queued50')
     case SdkModels.ActionStatus.Pending:
       return getColor('gray10')
+    default:
+      return getColor('gray10')
   }
 }
 
@@ -139,6 +141,8 @@ const iconSwitcher = (status: SdkModels.ActionStatus) => {
       return iconLoader('snooze', 14, getIconColor(status))
     case SdkModels.ActionStatus.Pending:
       return iconLoader('loading', 2, getIconColor(status))
+    default:
+      return iconLoader('more', 14, getIconColor(status))
   }
 }
 

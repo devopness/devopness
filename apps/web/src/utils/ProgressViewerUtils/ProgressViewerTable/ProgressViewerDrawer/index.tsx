@@ -73,27 +73,39 @@ const moduleColorsAndIcons = [
   },
 ]
 
-const statusColors = {
-  [SdkModels.ActionStatus.Completed]: {
-    background: '#EDF9EE',
-    borderLine: '#0CD356',
-  },
-  [SdkModels.ActionStatus.Failed]: {
-    background: '#FFE8E8',
-    borderLine: '#FD595C',
-  },
-  [SdkModels.ActionStatus.InProgress]: {
-    background: '#FFF6EF',
-    borderLine: '#FDB762',
-  },
-  [SdkModels.ActionStatus.Queued]: {
-    background: '#EAECFC',
-    borderLine: '#C1C7F4',
-  },
-  [SdkModels.ActionStatus.Pending]: {
-    background: '#ffffff',
-    borderLine: '#dfe4fd',
-  },
+const getStatusColor = (status: SdkModels.ActionStatus) => {
+  switch (status) {
+    case SdkModels.ActionStatus.Completed:
+      return {
+        background: '#EDF9EE',
+        borderLine: '#0CD356',
+      }
+    case SdkModels.ActionStatus.Failed:
+      return {
+        background: '#FFE8E8',
+        borderLine: '#FD595C',
+      }
+    case SdkModels.ActionStatus.InProgress:
+      return {
+        background: '#FFF6EF',
+        borderLine: '#FDB762',
+      }
+    case SdkModels.ActionStatus.Queued:
+      return {
+        background: '#EAECFC',
+        borderLine: '#C1C7F4',
+      }
+    case SdkModels.ActionStatus.Pending:
+      return {
+        background: '#ffffff',
+        borderLine: '#dfe4fd',
+      }
+    default:
+      return {
+        background: '#ffffff',
+        borderLine: '#dfe4fd',
+      }
+  }
 }
 
 const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
@@ -119,11 +131,12 @@ const mountListRelatedActions = (
     }) => {
       const resourceModule = findModuleColorsAndIcons(resource_type)
       const isParent = typeOfRelatedActions === 'parent'
+      const statusColor = getStatusColor(status)
 
       const icon = (resourceModule?.icon || '') as IconType
       const avatarWrapperBackgroundColor = resourceModule?.color || ''
-      const headerBackgroundColor = statusColors[status].background
-      const headerBorderBottomColor = statusColors[status].borderLine
+      const headerBackgroundColor = statusColor.background
+      const headerBorderBottomColor = statusColor.borderLine
       const title = resource_name || type_human_readable
       const subtitle = `${resource_type_human_readable}: ${type_human_readable}`
       const actionButtonTooltip = isParent

@@ -1,27 +1,22 @@
 import React, { useEffect, useState } from 'react'
+
 import PropTypes from 'prop-types'
 
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
+import { ActionsContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-
-import TableWrapper from 'src/common/TableWrapper'
-
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-
-import useServers from 'src/services/hooks/servers'
-
-import useLocation from 'src/hooks/useLocation'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
-import usePagination from 'src/hooks/usePagination'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-
+import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-
-import { ActionsContainer } from './styled'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useServers from 'src/services/hooks/servers'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 

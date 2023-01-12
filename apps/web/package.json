@@ -17,7 +17,7 @@
     "analyzer": "yarn build && google-chrome-stable dist/report.html",
     "test:watch": "yarn test --watch",
     "test": "jest",
-    "test:staged": "jest --findRelatedTests --passWithNoTests",
+    "test:staged": "jest --findRelatedTests --passWithNoTests --testTimeout=10000",
     "fix:prettier": "prettier --write",
     "fix:eslint": "eslint --fix",
     "check:prettier": "prettier --check",

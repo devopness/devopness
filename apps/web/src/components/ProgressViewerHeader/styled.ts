@@ -27,6 +27,8 @@ const getLightColor = (status: SdkModels.ActionStatus) => {
       return getColor('queued30')
     case SdkModels.ActionStatus.Pending:
       return getColor('white')
+    default:
+      return getColor('white')
   }
 }
 
@@ -41,6 +43,8 @@ const getBorderColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Queued:
       return getColor('gray20')
     case SdkModels.ActionStatus.Pending:
+      return getColor('gray20')
+    default:
       return getColor('gray20')
   }
 }
