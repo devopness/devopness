@@ -285,7 +285,7 @@ export const useServersBreadcrumb = (
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    environmentId,
+    int(environmentId),
     breadcrumbFetchOptions
   )
   const { server } = useServer(parseInt(serverId || ''), breadcrumbFetchOptions)

@@ -18,6 +18,7 @@ import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 
 interface ConfigFileFormData {
   key: string
@@ -48,7 +49,7 @@ const EditConfigFile = ({
   const { formState, handleSubmit, register, setError, setValue, getValues } =
     useForm()
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
-    environmentId,
+    int(environmentId),
     { revalidateOnFocus: false }
   )
   const { notifySuccess } = useNotifications()

@@ -13,7 +13,6 @@ import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import { useEnvironment } from 'src/services/hooks/environment/environment'
 import { useNetworkRule } from 'src/services/hooks/networkRule/networkRule'
 
 interface NetworkRuleRemoveProps {
@@ -46,9 +45,6 @@ const NetworkRuleRemove = ({
     isRemoving,
     remove,
   } = useNetworkRule(Number(networkRuleId))
-  const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
-    Number(environmentId)
-  )
   const useFormMethods = useForm<NetworkRuleProps>({
     defaultValues: {
       networkRuleName: undefined,
@@ -86,21 +82,14 @@ const NetworkRuleRemove = ({
   const backToNetworkRulesList = navigateTo(
     `/projects/${projectId}/environments/${environmentId}/network-rules/`
   )
-  const backToNetworkRule = navigateTo(
-    `/projects/${projectId}/environments/${environmentId}/network-rules/${networkRuleId}/`
-  )
   const goToActions = (actionId: string | undefined) =>
     navigate(`/actions/${actionId}`)
 
   const handleSubmit = async () => {
-    await remove(
-      Number(networkRuleId),
-      (response) => {
-        notifySuccess(`Removal triggered, please wait.`)
-        goToActions(response.actionId?.toString())
-      },
-      () => true
-    )
+    await remove(Number(networkRuleId), (response) => {
+      notifySuccess(`Removal triggered, please wait.`)
+      goToActions(response.actionId?.toString())
+    })
   }
 
   useEffect(() => {
@@ -114,17 +103,7 @@ const NetworkRuleRemove = ({
     setAllowNext(watchNetworkRuleConfirmName === watchNetworkRuleName)
   }, [watchNetworkRuleConfirmName, watchNetworkRuleName])
 
-  useEffect(() => {
-    if (
-      !isLoadingEnvironment &&
-      !environment?.current_user_permissions?.includes('network-rule:delete')
-    ) {
-      backToNetworkRule()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment?.current_user_permissions, isLoadingEnvironment])
-
-  if (isLoadingNetworkRule || isLoadingEnvironment) {
+  if (isLoadingNetworkRule) {
     return (
       <Container>
         <LoadingForm ariaLabel="loading" />

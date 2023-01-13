@@ -999,11 +999,7 @@ const Router = () => {
                         <RouteWrapper
                           path=":sslCertificateId"
                           Component={SSL.Details}
-                          fallback={
-                            <Container>
-                              <ViewDetailsLoading />
-                            </Container>
-                          }
+                          fallback={<ViewDetailsLoading />}
                         />
 
                         <RouteWrapper

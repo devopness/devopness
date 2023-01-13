@@ -10,7 +10,6 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useApplication from 'src/services/hooks/application'
-import useEnvironment from 'src/services/hooks/environment'
 
 interface RemoveApplicationFormProps {
   projectId: string
@@ -35,7 +34,6 @@ const forwardButton = {
 
 const RemoveApplicationsForm = ({
   applicationId,
-  environmentId,
 }: RemoveApplicationFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
@@ -47,8 +45,6 @@ const RemoveApplicationsForm = ({
     isRemoving,
   } = useApplication(Number(applicationId))
   const { notifySuccess } = useNotifications()
-  const { data: environment, isLoading: isEnvironmentLoading } =
-    useEnvironment(environmentId)
 
   const useFormMethods = useForm<ApplicationProps>({
     defaultValues: {
@@ -70,16 +66,10 @@ const RemoveApplicationsForm = ({
     navigate(`/actions/${actionId}`)
 
   const submitForm = async () => {
-    await remove(
-      Number(applicationId),
-      (response) => {
-        notifySuccess(`Removal triggered, please wait.`)
-        goToActions(response.actionId?.toString())
-      },
-      () => {
-        backToApplicationDetail()
-      }
-    )
+    await remove(Number(applicationId), (response) => {
+      notifySuccess(`Removal triggered, please wait.`)
+      goToActions(response.actionId?.toString())
+    })
   }
 
   const steppers: StepperDataProps<ApplicationProps>[] = [
@@ -107,19 +97,6 @@ const RemoveApplicationsForm = ({
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    const userHasCorrectPermissionToRemove =
-      environment?.current_user_permissions?.includes('application:update')
-
-    if (!userHasCorrectPermissionToRemove && !isEnvironmentLoading) {
-      backToApplicationDetail()
-    }
-  }, [
-    backToApplicationDetail,
-    environment?.current_user_permissions,
-    isEnvironmentLoading,
-  ])
 
   return (
     <>

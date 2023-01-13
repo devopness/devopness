@@ -22,6 +22,7 @@ import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useEnvironment from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 
 interface FormData {
   type: {
@@ -58,7 +59,7 @@ const EditEnvironment = ({
     modify,
     isUpdating,
     isValidating,
-  } = useEnvironment(environmentId, {
+  } = useEnvironment(int(environmentId), {
     revalidateOnFocus: false,
   })
   const [persistedProjectOnboarding, setPersistedProjectOnboarding] =

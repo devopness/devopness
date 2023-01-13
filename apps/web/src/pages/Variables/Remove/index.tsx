@@ -11,6 +11,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 
 interface RemoveVariableFormProps {
   environmentId: string
@@ -44,8 +45,9 @@ const RemoveVariableForm = ({
     isRemoving,
   } = useConfigFile(Number(variableId))
   const { notifySuccess } = useNotifications()
-  const { data: environment, isLoading: isLoadingEnvironment } =
-    useEnvironment(environmentId)
+  const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
+    int(environmentId)
+  )
   const isFirstRender = useRef(true)
 
   const useFormMethods = useForm<VariableProps>({
@@ -67,16 +69,10 @@ const RemoveVariableForm = ({
   const backToVariableList = () => navigate(`../`)
 
   const submitForm = async ({ variableName }: Record<string, any>) => {
-    await remove(
-      Number(variable?.data.id ?? variableId),
-      () => {
-        notifySuccess(`${variable?.data.key ?? variableName} removed.`)
-        backToVariableList()
-      },
-      () => {
-        backToVariableDetails()
-      }
-    )
+    await remove(Number(variable?.data.id ?? variableId), () => {
+      notifySuccess(`${variable?.data.key ?? variableName} removed.`)
+      backToVariableList()
+    })
   }
 
   const steppers: StepperDataProps<VariableProps>[] = [

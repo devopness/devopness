@@ -10,18 +10,14 @@ import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')
 jest.mock('swr')
-jest.mock('notistack', () => ({
-  useSnackbar: jest.fn(),
+jest.mock('src/hooks/notification', () => ({
+  useNotifications: jest.fn(() => ({
+    notifyError: jest.fn(),
+  })),
 }))
 
-const enqueueSnackbar = jest.fn()
-const closeSnackbar = jest.fn()
 const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
 const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
-
-jest
-  .spyOn(notistack, 'useSnackbar')
-  .mockImplementation(() => ({ enqueueSnackbar, closeSnackbar }))
 
 describe('Configuration File remove', () => {
   it('should be able to correctly render "Loading" in "Configuration File" remove page', () => {

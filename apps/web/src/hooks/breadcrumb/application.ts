@@ -1894,7 +1894,7 @@ export const useApplicationBreadcrumb = (
   })
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    environmentId,
+    int(environmentId),
     breadcrumbFetchOptions
   )
   const isApplicationResource = resource === 'applications'

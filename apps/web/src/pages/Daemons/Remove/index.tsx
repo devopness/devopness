@@ -10,9 +10,6 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useDaemon from 'src/services/hooks/daemon'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
-import int from 'src/utils/int'
 
 interface RemoveDaemonsFormProps {
   projectId: string
@@ -30,7 +27,7 @@ const forwardButton = {
   borderColor: getColor('transparent'),
 }
 
-const RemoveDaemonsForm = ({ projectId, daemonId }: RemoveDaemonsFormProps) => {
+const RemoveDaemonsForm = ({ daemonId }: RemoveDaemonsFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const [currentStep, setCurrentStep] = useState<number>(0)
@@ -41,9 +38,6 @@ const RemoveDaemonsForm = ({ projectId, daemonId }: RemoveDaemonsFormProps) => {
     isRemoving,
   } = useDaemon(Number(daemonId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(int(projectId))
-  const { profile, isLoading: isLoadingProfile } = useProfile()
-
   const useFormMethods = useForm<DaemonProps>({
     defaultValues: {
       name: undefined,
@@ -64,16 +58,10 @@ const RemoveDaemonsForm = ({ projectId, daemonId }: RemoveDaemonsFormProps) => {
     navigate(`/actions/${actionId}`)
 
   const submitForm = async () => {
-    await remove(
-      Number(daemonId),
-      (response) => {
-        notifySuccess(`Removal triggered, please wait.`)
-        goToActions(response.actionId?.toString())
-      },
-      () => {
-        backToDaemonDetail()
-      }
-    )
+    await remove(Number(daemonId), (response) => {
+      notifySuccess(`Removal triggered, please wait.`)
+      goToActions(response.actionId?.toString())
+    })
   }
 
   const steppers: StepperDataProps<DaemonProps>[] = [
@@ -101,15 +89,6 @@ const RemoveDaemonsForm = ({ projectId, daemonId }: RemoveDaemonsFormProps) => {
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
-        backToDaemonDetail()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, project, isLoadingProject, isLoadingProfile])
 
   return (
     <>

@@ -321,7 +321,7 @@ export const useDaemonsBreadcrumb = (
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    environmentId,
+    int(environmentId),
     breadcrumbFetchOptions
   )
   const { daemon } = useDaemon(parseInt(daemonId || ''), breadcrumbFetchOptions)

@@ -9,8 +9,6 @@ import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
 import useSshKey from 'src/services/hooks/sshKey'
 import int from 'src/utils/int'
 
@@ -30,7 +28,7 @@ const forwardButton = {
   borderColor: getColor('transparent'),
 }
 
-const RemoveSSHKeysForm = ({ projectId, sshKeyId }: RemoveSSHKeysFormProps) => {
+const RemoveSSHKeysForm = ({ sshKeyId }: RemoveSSHKeysFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const [currentStep, setCurrentStep] = useState<number>(0)
@@ -41,9 +39,6 @@ const RemoveSSHKeysForm = ({ projectId, sshKeyId }: RemoveSSHKeysFormProps) => {
     isRemoving,
   } = useSshKey(Number(sshKeyId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(int(projectId))
-  const { profile, isLoading: isLoadingProfile } = useProfile()
-
   const useFormMethods = useForm<SSHKeyProps>({
     defaultValues: {
       name: undefined,
@@ -64,16 +59,10 @@ const RemoveSSHKeysForm = ({ projectId, sshKeyId }: RemoveSSHKeysFormProps) => {
     navigate(`/actions/${actionId}`)
 
   const submitForm = async () => {
-    await remove(
-      Number(sshKeyId),
-      (response) => {
-        notifySuccess(`Removal triggered, please wait.`)
-        goToActions(response.actionId?.toString())
-      },
-      () => {
-        backToSSHKeyDetail()
-      }
-    )
+    await remove(Number(sshKeyId), (response) => {
+      notifySuccess(`Removal triggered, please wait.`)
+      goToActions(response.actionId?.toString())
+    })
   }
 
   const steppers: StepperDataProps<SSHKeyProps>[] = [
@@ -101,15 +90,6 @@ const RemoveSSHKeysForm = ({ projectId, sshKeyId }: RemoveSSHKeysFormProps) => {
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
-        backToSSHKeyDetail()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, project, isLoadingProject, isLoadingProfile])
 
   return (
     <>

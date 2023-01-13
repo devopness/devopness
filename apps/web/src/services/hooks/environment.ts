@@ -23,13 +23,15 @@ const fetcher = async (environmentId: number) =>
   devopnessApi.environments.getEnvironment(environmentId)
 
 const useEnvironment = (
-  environmentId?: string,
+  environmentId?: number,
   options: SWRConfiguration = {}
 ): UseConfigFilesReturn => {
   const [isUpdating, setIsUpdating] = useState(false)
-
+  const useSWRKey = environmentId
+    ? [environmentId, `environment/${environmentId}`]
+    : undefined
   const { data, error, isValidating, mutate } = useSWR(
-    environmentId && [environmentId, `environment/${environmentId}`],
+    useSWRKey,
     fetcher,
     options
   )

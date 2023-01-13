@@ -10,7 +10,6 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useConfigFile from 'src/services/hooks/configFile'
-import useEnvironment from 'src/services/hooks/environment'
 
 interface RemoveConfigFileFormProps {
   environmentId: string
@@ -28,10 +27,7 @@ const forwardButton = {
   borderColor: getColor('transparent'),
 }
 
-const RemoveTeamForm = ({
-  environmentId,
-  configFileId,
-}: RemoveConfigFileFormProps) => {
+const RemoveTeamForm = ({ configFileId }: RemoveConfigFileFormProps) => {
   const { navigate, location } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const [currentStep, setCurrentStep] = useState<number>(0)
@@ -44,8 +40,6 @@ const RemoveTeamForm = ({
     isRemoving,
   } = useConfigFile(Number(configFileId))
   const { notifySuccess } = useNotifications()
-  const { data: environment, isLoading: isLoadingEnvironment } =
-    useEnvironment(environmentId)
   const isFirstRender = useRef(true)
 
   const useFormMethods = useForm<ConfigFileProps>({
@@ -67,16 +61,10 @@ const RemoveTeamForm = ({
   const backToConfigFileList = () => navigate(`../`)
 
   const submitForm = async ({ configFileName }: Record<string, any>) => {
-    await remove(
-      Number(configFileId),
-      () => {
-        notifySuccess(`${configFile?.data?.key ?? configFileName} removed.`)
-        backToConfigFileList()
-      },
-      () => {
-        backToConfigFileDetails()
-      }
-    )
+    await remove(Number(configFileId), () => {
+      notifySuccess(`${configFile?.data?.key ?? configFileName} removed.`)
+      backToConfigFileList()
+    })
   }
 
   const steppers: StepperDataProps<ConfigFileProps>[] = [
@@ -113,19 +101,6 @@ const RemoveTeamForm = ({
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    if (!isLoadingEnvironment && resourceName) {
-      if (
-        !environment?.current_user_permissions?.includes(
-          `${resourceName}:update`
-        )
-      ) {
-        backToConfigFileDetails()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment, isLoadingEnvironment])
 
   useEffect(() => {
     if (isFirstRender.current) {

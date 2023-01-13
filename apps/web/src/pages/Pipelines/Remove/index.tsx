@@ -12,7 +12,6 @@ import { StepperDataProps } from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
-import { useEnvironment } from 'src/services/hooks/environment/environment'
 import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
 
 interface PipelineRemoveProps {
@@ -31,7 +30,7 @@ const forwardButton = {
   borderColor: getColor('transparent'),
 }
 
-const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
+const PipelineRemove = ({ pipelineId }: PipelineRemoveProps) => {
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const [currentStep, setCurrentStep] = useState<number>(0)
   const {
@@ -40,9 +39,6 @@ const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
     isRemoving,
     remove,
   } = usePipeline(Number(pipelineId))
-  const { isLoading: isLoadingEnvironment, environment } = useEnvironment(
-    Number(environmentId)
-  )
   const useFormMethods = useForm<PipelineProps>({
     defaultValues: {
       pipelineName: undefined,
@@ -75,14 +71,10 @@ const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
 
   const backToPipelineList = navigateTo('../../')
   const handleSubmit = async () => {
-    await remove(
-      Number(pipelineId),
-      () => {
-        notifySuccess(`${pipeline?.name} removed.`)
-        backToPipelineList()
-      },
-      () => true
-    )
+    await remove(Number(pipelineId), () => {
+      notifySuccess(`${pipeline?.name} removed.`)
+      backToPipelineList()
+    })
   }
 
   useEffect(() => {
@@ -96,19 +88,7 @@ const PipelineRemove = ({ environmentId, pipelineId }: PipelineRemoveProps) => {
     setAllowNext(watchPipelineConfirmName === watchPipelineName)
   }, [watchPipelineConfirmName, watchPipelineName])
 
-  useEffect(() => {
-    if (
-      !isLoadingEnvironment &&
-      !environment?.current_user_permissions?.includes(
-        'application:change-pipeline-step-user'
-      )
-    ) {
-      backToPipelineList()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment?.current_user_permissions, isLoadingEnvironment])
-
-  if (isLoadingPipeline || isLoadingEnvironment) {
+  if (isLoadingPipeline) {
     return (
       <Container>
         <LoadingForm ariaLabel="loading" />

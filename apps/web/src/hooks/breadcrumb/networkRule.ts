@@ -376,7 +376,7 @@ export const useNetworkRuleBreadcrumb = (
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    environmentId,
+    int(environmentId),
     breadcrumbFetchOptions
   )
   const { networkRule } = useNetworkRule(

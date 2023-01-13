@@ -10,6 +10,7 @@ import ViewDetails, {
 import Loading from 'src/components/ViewDetails/Loading'
 import useEnvironment from 'src/services/hooks/environment'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
+import int from 'src/utils/int'
 
 type SslCertificateDetailsProps = {
   sslCertificateId: string
@@ -22,10 +23,12 @@ const SSLCertificateDetails = ({
   environmentId,
   navigate,
 }: SslCertificateDetailsProps): JSX.Element => {
-  const { sslCertificate, isLoading: certificateLoading } =
-    useSslCertificate(sslCertificateId)
-  const { data: environment, isLoading: environmentLoading } =
-    useEnvironment(environmentId)
+  const { sslCertificate, isLoading: certificateLoading } = useSslCertificate(
+    int(sslCertificateId)
+  )
+  const { data: environment, isLoading: environmentLoading } = useEnvironment(
+    int(environmentId)
+  )
 
   const loading = certificateLoading || environmentLoading
   const hasReadAccess =

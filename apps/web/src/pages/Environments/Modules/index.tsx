@@ -11,6 +11,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import Servers from 'src/pages/Servers'
 import useEnvironment from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 
 interface ModuleCountProps {
   servers: number
@@ -91,7 +92,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   const [moduleData, setModuleData] =
     useState<ModuleCountProps>(defaultModuleData)
   const { data: environment, isLoading } = useBreadcrumbState(
-    useEnvironment(environmentId, {
+    useEnvironment(int(environmentId), {
       revalidateOnFocus: true,
       revalidateIfStale: true,
     })

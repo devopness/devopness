@@ -5,17 +5,12 @@ import { Alert, Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 
-interface ReviewStepProps {
-  apiError?: string
-}
-
-const ReviewStep = ({ apiError }: ReviewStepProps) => {
+const ReviewStep = () => {
   const { watch } = useFormContext()
   const watchName = watch('name')
 
   return (
     <>
-      {apiError && <Alert alertDescription={apiError} type="error" />}
       <Alert alertDescription="This will permanently remove." type="warning" />
       <Text
         title="This action cannot be undone"

@@ -317,7 +317,7 @@ export const useSshKeysBreadcrumb = (
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    environmentId,
+    int(environmentId),
     breadcrumbFetchOptions
   )
   const { sshKey } = useSshkey(parseInt(sshKeyId || ''), breadcrumbFetchOptions)

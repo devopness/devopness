@@ -74,14 +74,10 @@ const SslCertificateRemove = ({
 
   const backToSslCertificateList = navigateTo(`../../`)
   const handleSubmit = async () => {
-    await remove(
-      Number(sslCertificateId),
-      () => {
-        notifySuccess(`${sslCertificate?.name} removed.`)
-        backToSslCertificateList()
-      },
-      () => true
-    )
+    await remove(Number(sslCertificateId), () => {
+      notifySuccess(`${sslCertificate?.name} removed.`)
+      backToSslCertificateList()
+    })
   }
 
   useEffect(() => {

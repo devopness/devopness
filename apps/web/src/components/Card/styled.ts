@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components'
 import { getColor, getFont } from '../../helpers/theme'
-import { transparentize } from 'polished'
+import { CardProps } from '.'
 
 interface HeaderProps {
   headerBackgroundColor: string | undefined
@@ -130,11 +130,12 @@ export const Header = styled.div<HeaderProps>`
   `}
 `
 
-export const Footer = styled.div`
+export const Footer = styled.div<Pick<CardProps, 'showActionButton'>>`
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
+  justify-content: ${({ showActionButton }) =>
+    showActionButton ? 'space-between' : 'end'};
   height: 42px;
   max-width: 100%;
   width: 100%;

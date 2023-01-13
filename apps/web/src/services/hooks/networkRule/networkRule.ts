@@ -1,8 +1,9 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (networkRuleId: number) =>
@@ -13,7 +14,7 @@ export const useNetworkRule = (
   options: SWRConfiguration = {}
 ) => {
   const [isRemoving, setIsRemoving] = useState(false)
-
+  const { notifyError } = useNotifications()
   const { data, error } = useSWR<ApiResponse<SdkModels.NetworkRule>>(
     networkRuleId
       ? [networkRuleId, `network-rules/${networkRuleId}`]
@@ -25,22 +26,26 @@ export const useNetworkRule = (
   const remove = async (
     networkRuleId: number,
     callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError: (error: Error) => void
+    errorCallback?: (
+      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
+    ) => void
   ) => {
-    setIsRemoving(true)
-
     try {
+      setIsRemoving(true)
       const response = await devopnessApi.networkRules.deleteNetworkRule(
         networkRuleId
       )
 
-      setIsRemoving(true)
+      setIsRemoving(false)
 
       return callbackSuccess(response as Awaited<any>)
     } catch (err) {
-      setIsRemoving(true)
+      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
 
-      return callbackError(err as Error)
+      notifyError(error.message)
+      setIsRemoving(false)
+
+      errorCallback && errorCallback(error)
     }
   }
 

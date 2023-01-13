@@ -1,8 +1,9 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (pipelineId: number) =>
@@ -13,7 +14,7 @@ export const usePipeline = (
   options: SWRConfiguration = {}
 ) => {
   const [isRemoving, setIsRemoving] = useState(false)
-
+  const { notifyError } = useNotifications()
   const { data, error } = useSWR<ApiResponse<SdkModels.Pipeline>>(
     pipelineId ? [pipelineId, `pipeline/${pipelineId}`] : undefined,
     fetcher,
@@ -23,20 +24,24 @@ export const usePipeline = (
   const remove = async (
     pipelineId: number,
     callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError: (error: Error) => void
+    callbackError?: (
+      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
+    ) => void
   ) => {
-    setIsRemoving(true)
-
     try {
+      setIsRemoving(true)
       const response = await devopnessApi.pipelines.deletePipeline(pipelineId)
 
-      setIsRemoving(true)
+      setIsRemoving(false)
 
       return callbackSuccess(response as Awaited<any>)
     } catch (err) {
-      setIsRemoving(true)
+      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
 
-      return callbackError(err as Error)
+      notifyError(error.message)
+      setIsRemoving(false)
+
+      callbackError && callbackError(error)
     }
   }
 

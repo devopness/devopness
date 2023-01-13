@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
-
 import RemoveStep from './RemoveStep'
 import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
@@ -11,8 +9,6 @@ import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team/team'
 import int from 'src/utils/int'
 
@@ -32,12 +28,9 @@ const forwardButton = {
   borderColor: getColor('transparent'),
 }
 
-const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
+const RemoveTeamForm = ({ teamId }: RemoveTeamFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
-  const [errors, setErrors] = useState<
-    SdkExceptions.ErrorResponseData | undefined
-  >(undefined)
   const {
     isLoading: isLoadingTeam,
     team,
@@ -45,8 +38,6 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
     isRemoving,
   } = useTeam(Number(teamId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(int(projectId))
-  const { profile, isLoading: isLoadingProfile } = useProfile()
   const [currentStep, setCurrentStep] = useState<number>(0)
 
   const useFormMethods = useForm<TeamsProps>({
@@ -68,16 +59,10 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
   }
 
   const submitForm = async ({ name }: Record<string, any>) => {
-    await remove(
-      Number(teamId),
-      () => {
-        notifySuccess(`${name} removed.`)
-        backToTeamList()
-      },
-      (err: SdkExceptions.ErrorResponseData) => {
-        setErrors(err)
-      }
-    )
+    await remove(Number(teamId), () => {
+      notifySuccess(`${name} removed.`)
+      backToTeamList()
+    })
   }
 
   const steppers: StepperDataProps<TeamsProps>[] = [
@@ -106,15 +91,6 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
 
-  useEffect(() => {
-    if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
-        backToTeamMembersList()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, project, isLoadingProject, isLoadingProfile])
-
   return (
     <>
       {isLoadingTeam ? (
@@ -131,7 +107,6 @@ const RemoveTeamForm = ({ projectId, teamId }: RemoveTeamFormProps) => {
               submitting={isRemoving}
               onCancel={backToTeamMembersList}
               disabledNext={!allowNext}
-              error={errors}
               updateCurrentStep={updateStep}
               forwardButton={isLastStep ? forwardButton : undefined}
             />

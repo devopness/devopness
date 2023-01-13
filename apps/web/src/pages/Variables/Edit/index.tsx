@@ -15,6 +15,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import useService from 'src/services/hooks/service'
 import useStaticApplications from 'src/services/hooks/staticApplications'
 import useStaticServices from 'src/services/hooks/staticServices'
+import int from 'src/utils/int'
 
 interface RemoveVariableFormProps {
   environmentId: string
@@ -55,7 +56,7 @@ const CreateVariableForm = ({
     data: variable,
   } = useConfigFile(Number(variableId), { revalidateOnFocus: false })
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
-    environmentId,
+    int(environmentId),
     { revalidateOnFocus: false }
   )
   const { staticApplications, isLoading: isLoadingStaticApplications } =

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (teamId: number) => devopnessApi.teams.getTeam(teamId)
@@ -10,7 +11,7 @@ const fetcher = async (teamId: number) => devopnessApi.teams.getTeam(teamId)
 export const useTeam = (teamId: number, options: SWRConfiguration = {}) => {
   const [isRemoving, setIsRemoving] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
-
+  const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR<
     ApiResponse<SdkModels.Team>
   >(teamId ? [teamId, `teams/${teamId}`] : undefined, fetcher, options)
@@ -18,20 +19,22 @@ export const useTeam = (teamId: number, options: SWRConfiguration = {}) => {
   const remove = async (
     teamId: number,
     callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError: (error: Error) => void
+    callbackError?: (error: Error) => void
   ) => {
-    setIsRemoving(true)
-
     try {
+      setIsRemoving(true)
       const response = await devopnessApi.teams.deleteTeam(teamId)
 
-      setIsRemoving(true)
+      setIsRemoving(false)
 
       return callbackSuccess(response as Awaited<any>)
     } catch (err) {
-      setIsRemoving(true)
+      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
 
-      return callbackError(err as Error)
+      notifyError(error.message)
+      setIsRemoving(false)
+
+      callbackError && callbackError(error)
     }
   }
 

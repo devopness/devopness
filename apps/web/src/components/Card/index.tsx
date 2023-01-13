@@ -67,7 +67,7 @@ const Card = (props: CardProps) => (
         </Tooltip>
       </Grid>
     </Header>
-    <Footer>
+    <Footer showActionButton={props.showActionButton}>
       {props.showActionButton && (
         <Tooltip title={props.actionButtonTooltip || props.actionButton || ''}>
           <IconContent

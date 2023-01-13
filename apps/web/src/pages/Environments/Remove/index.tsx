@@ -10,9 +10,6 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
-import int from 'src/utils/int'
 
 interface RemoveEnvironmentFormProps {
   projectId: string
@@ -31,7 +28,6 @@ const forwardButton = {
 }
 
 const RemoveEnvironmentForm = ({
-  projectId,
   environmentId,
 }: RemoveEnvironmentFormProps) => {
   const { navigate } = useLocation()
@@ -43,11 +39,7 @@ const RemoveEnvironmentForm = ({
     isRemoving,
   } = useEnvironment(Number(environmentId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(int(projectId))
-  const { profile, isLoading: isLoadingProfile } = useProfile()
   const [currentStep, setCurrentStep] = useState<number>(0)
-  const [apiError, setApiError] = useState<string | undefined>(undefined)
-
   const updateStep = (step: number) => {
     setCurrentStep(step)
   }
@@ -67,16 +59,10 @@ const RemoveEnvironmentForm = ({
   const backToEnvironmentsList = () => navigate(`../`)
 
   const submitForm = async ({ name }: Record<string, any>) => {
-    await remove(
-      Number(environmentId),
-      () => {
-        notifySuccess(`${name} removed.`)
-        backToEnvironmentsList()
-      },
-      (error) => {
-        setApiError(error.message)
-      }
-    )
+    await remove(Number(environmentId), () => {
+      notifySuccess(`${name} removed.`)
+      backToEnvironmentsList()
+    })
   }
 
   const steppers: StepperDataProps<EnvironmentProps>[] = [
@@ -87,7 +73,7 @@ const RemoveEnvironmentForm = ({
     },
     {
       label: 'Review',
-      component: <ReviewStep apiError={apiError} />,
+      component: <ReviewStep />,
       validateFields: [],
     },
   ]
@@ -104,15 +90,6 @@ const RemoveEnvironmentForm = ({
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
-        backToEnvironmentDetails()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, isLoadingProfile])
 
   return (
     <>

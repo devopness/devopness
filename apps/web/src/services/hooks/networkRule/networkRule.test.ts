@@ -10,6 +10,11 @@ import devopnessApi from 'src/services/devopness/api'
 jest.mock('src/services/devopness/api')
 jest.mock('swr')
 jest.mock('react')
+jest.mock('src/hooks/notification', () => ({
+  useNotifications: jest.fn(() => ({
+    notifyError: jest.fn(),
+  })),
+}))
 
 const useSWRMock = useSWR as jest.MockedFunction<SWRHook>
 const useStateMock = useState as jest.MockedFunction<typeof useState>

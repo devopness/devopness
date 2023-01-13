@@ -24,8 +24,8 @@ const useService = (
 
   const remove = async (
     serviceId: number,
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (
       response: SdkExceptions.ApiError<SdkModels.SourceProvider>
     ) => void
   ) => {
@@ -34,14 +34,14 @@ const useService = (
       const response = await devopnessApi.services.deleteService(serviceId)
       setIsRemoving(false)
       mutate()
-      return callback(response)
+      return callbackSuccess(response)
     } catch (err: any) {
       const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
 
       notifyError(error.message)
       setIsRemoving(false)
 
-      errorCallback && errorCallback(error)
+      callbackError && callbackError(error)
     }
   }
 

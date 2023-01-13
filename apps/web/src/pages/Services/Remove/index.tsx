@@ -9,8 +9,6 @@ import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
 import int from 'src/utils/int'
 
@@ -30,10 +28,7 @@ const forwardButton = {
   borderColor: getColor('transparent'),
 }
 
-const RemoveServiceForm = ({
-  projectId,
-  serviceId,
-}: RemoveServicesFormProps) => {
+const RemoveServiceForm = ({ serviceId }: RemoveServicesFormProps) => {
   const { navigate } = useLocation()
   const [allowNext, setAllowNext] = useState<boolean>(false)
   const [currentStep, setCurrentStep] = useState<number>(0)
@@ -44,8 +39,6 @@ const RemoveServiceForm = ({
     isRemoving,
   } = useService(Number(serviceId))
   const { notifySuccess } = useNotifications()
-  const { project, loading: isLoadingProject } = useProject(int(projectId))
-  const { profile, isLoading: isLoadingProfile } = useProfile()
 
   const useFormMethods = useForm<ServiceProps>({
     defaultValues: {
@@ -67,16 +60,10 @@ const RemoveServiceForm = ({
     navigate(`/actions/${actionId}`)
 
   const submitForm = async () => {
-    await remove(
-      Number(serviceId),
-      (response) => {
-        notifySuccess(`Removal triggered, please wait.`)
-        goToActions(response.actionId?.toString())
-      },
-      () => {
-        backToServiceDetails()
-      }
-    )
+    await remove(Number(serviceId), (response) => {
+      notifySuccess(`Removal triggered, please wait.`)
+      goToActions(response.actionId?.toString())
+    })
   }
 
   const steppers: StepperDataProps<ServiceProps>[] = [
@@ -104,15 +91,6 @@ const RemoveServiceForm = ({
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
-        backToServiceDetails()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, project, isLoadingProject, isLoadingProfile])
 
   return (
     <>
