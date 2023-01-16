@@ -1,6 +1,8 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { Column } from 'react-table'
 
+import path from 'path'
+
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -53,7 +55,7 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
 
   const handleRemoveButton = (stepId: number) => {
     const { pathname } = location
-    navigate(`${pathname + stepId}/remove`)
+    navigate(path.join(pathname, String(stepId), 'remove'))
   }
 
   const columns: Column<StepData>[] = useMemo(

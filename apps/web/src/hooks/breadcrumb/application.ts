@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import {
@@ -1479,20 +1480,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
             {
-              disabled: !userPermissions?.includes(
-                'application:change-pipeline-step-user'
-              ),
               typeAction: SubMenuButtonType.Link,
               label: 'STEPS',
-              onClick: userPermissions?.includes(
-                'application:change-pipeline-step-user'
-              )
-                ? navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/pipelines/${pipeline?.id}/steps/`
-                  )
-                : undefined,
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${
+                  params.applicationId || params.resourceId
+                }/pipelines/${pipeline?.id}/steps/`
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -1752,7 +1746,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${location.pathname}add`),
+              onClick: navigateTo(path.join(location.pathname, 'add')),
             },
           ],
         },
@@ -1802,7 +1796,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${
                       params.applicationId || params.resourceId
-                    }/pipelines/${params.pipelineId}/steps`
+                    }/pipelines/${params.pipelineId}/steps/`
                   ),
                 },
                 {
@@ -1859,7 +1853,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${
                       params.applicationId || params.resourceId
-                    }/pipelines/${params.pipelineId}/steps`
+                    }/pipelines/${params.pipelineId}/steps/`
                   ),
                 },
                 {

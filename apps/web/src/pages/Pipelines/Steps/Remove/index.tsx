@@ -47,7 +47,7 @@ const PipelineStepRemove = ({
     modify,
     isUpdating,
   } = usePipeline(Number(pipelineId))
-  const { isLoading: isLoadingEnvironment, environment } = useEnvironment(
+  const { isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )
 
@@ -83,7 +83,7 @@ const PipelineStepRemove = ({
 
   const isLastStep = currentStep === steppers.length - 1
 
-  const backToPipelineStepList = navigateTo('../../steps/')
+  const backToPipelineStepList = navigateTo('../')
 
   const handleSubmit = async () => {
     await modify.deleteStep(
@@ -98,31 +98,16 @@ const PipelineStepRemove = ({
   }
 
   useEffect(() => {
-    if (pipeline?.data?.steps) {
-      const pipelineStep: SdkModels.Step = pipeline.data.steps.find(
-        (step: SdkModels.Step) => step.id === Number(stepId)
-      )
+    const pipelineStep: SdkModels.Step = pipeline?.data?.steps.find(
+      (step: SdkModels.Step) => step.id === Number(stepId)
+    )
 
-      if (pipelineStep?.name) {
-        useFormMethods.setValue('name', pipelineStep.name)
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pipeline])
+    useFormMethods.setValue('name', pipelineStep?.name)
+  }, [pipeline, stepId, useFormMethods])
 
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
   }, [watchConfirmName, watchName])
-
-  useEffect(() => {
-    if (
-      !isLoadingEnvironment &&
-      !environment?.current_user_permissions?.includes('application:update')
-    ) {
-      backToPipelineStepList()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment?.current_user_permissions, isLoadingEnvironment])
 
   if (isLoadingPipeline || isLoadingEnvironment) {
     return (

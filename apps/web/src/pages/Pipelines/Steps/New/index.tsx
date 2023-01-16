@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import {
@@ -14,29 +15,23 @@ import {
 } from 'src/components/Forms'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import usePipeline from 'src/services/hooks/pipeline'
 
 interface NewPipelineFormProps {
   pipelineId: string
+  navigate: NavigateFn
 }
 
-const NewPipelineStepForm = ({ pipelineId }: NewPipelineFormProps) => {
+const NewPipelineStepForm = ({
+  pipelineId,
+  navigate,
+}: NewPipelineFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
-  const { navigate, location } = useLocation()
   const { modify, mutate, isUpdating } = usePipeline(null)
   const [formError, setFormError] = useState<string | null>(null)
 
-  const backToPipelineStepList = () => {
-    const { previous_pathname } = location.state
-    if (previous_pathname) {
-      navigate(previous_pathname)
-    } else {
-      const backToApplicationDetails = '../'
-      navigate(backToApplicationDetails)
-    }
-  }
+  const backToPipelineStepList = () => navigate(`../`)
 
   const submitForm = async ({ name, command }: Record<string, any>) => {
     const newStep: SdkModels.StepPipelineCreate = {
