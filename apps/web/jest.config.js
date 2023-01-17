@@ -2,6 +2,7 @@
 // https://jestjs.io/docs/en/configuration.html
 
 module.exports = {
+  setupFilesAfterEnv: ['<rootDir>/tests/setupTests.ts'],
   // All imported modules in your tests should be mocked automatically
   // automock: false,
 
@@ -76,6 +77,8 @@ module.exports = {
   // A map from regular expressions to module names that allow to stub out resources with a single module
   moduleNameMapper: {
     '^src(.*)$': '<rootDir>/src$1',
+    '^tests-utils/custom-render': '<rootDir>/tests/custom-render.tsx',
+    '^tests-utils/msw(.*)$': '<rootDir>/tests/msw/paths$1',
     '^app(.*)$': '<rootDir>/src/app$1',
     '^assets(.*)$': '<rootDir>/src/assets$1',
   },

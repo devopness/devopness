@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "rootDir": "src",
+    "rootDirs": ["src", "tests"],
     "outDir": "./dist",
     "target": "esnext",
     "lib": [
@@ -23,9 +23,11 @@
     "baseUrl": ".",
     "paths": {
       "app": ["src/app/*"],
-      "assets": ["src/assets/*"]
+      "assets": ["src/assets/*"],
+      "tests-utils/custom-render": ["tests/custom-render.tsx"],
+      "tests-utils/msw/*": ["tests/msw/paths/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src/**/*", "tests/**/*"],
   "exclude": ["node_modules"]
 }

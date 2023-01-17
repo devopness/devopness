@@ -50,7 +50,7 @@ const formatDate = (value: string) => {
   return '—'
 }
 
-const formatValueByType = (value: any, type: DetailsItemTypes) => {
+export const formatValueByType = (value: any, type: DetailsItemTypes) => {
   if (value) {
     if (type === 'bool') {
       return value ? 'Yes' : 'No'
