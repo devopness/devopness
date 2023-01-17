@@ -14,3 +14,7 @@ export const TableIconContainer = styled.div`
   justify-content: flex-start;
   align-items: center;
 `
+export const ActionButtonWrapper = styled.div`
+  border-radius: 15px;
+  cursor: not-allowed;
+`

@@ -3,7 +3,7 @@ import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { ActionsContainer } from './styled'
+import { ActionsContainer, ActionButtonWrapper } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -11,6 +11,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
@@ -58,12 +59,13 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
       role: data.role.name,
       actions: (
         <ActionsContainer key={data.id}>
-          <Tooltip
-            title={
-              isProjectOwner
-                ? ''
-                : 'Only the owner of the project can manage teams'
-            }
+          <ConditionalWrapper
+            condition={!isProjectOwner}
+            wrapper={(children) => (
+              <Tooltip title="Only the owner of the project can manage team memberships">
+                <ActionButtonWrapper>{children}</ActionButtonWrapper>
+              </Tooltip>
+            )}
           >
             <Button
               disabled={!isProjectOwner}
@@ -73,10 +75,11 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
               icon="delete"
               buttonType={ButtonType.OutlinedAuxiliary}
               onClick={() => navigate(`${data.id}/remove`)}
+              noPointerEvents
             >
               REMOVE
             </Button>
-          </Tooltip>
+          </ConditionalWrapper>
         </ActionsContainer>
       ),
     }))

@@ -49,6 +49,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * The button component has a 15px margin on its sides, to remove activate the "noMargin" property
    * */
   noMargin?: boolean
+  /**
+   * It should be true if the button is wrapped in a tooltip
+   * */
+  noPointerEvents?: boolean
 }
 
 const getTextColor = (buttonType?: string) => {
@@ -77,6 +81,7 @@ const Button = ({
   children,
   revertOrientation = false,
   noMargin,
+  noPointerEvents,
 }: ButtonProps) => {
   const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
     if (loading) {
@@ -109,6 +114,7 @@ const Button = ({
       typeSize={typeSize}
       buttonType={buttonType}
       revertOrientation={revertOrientation}
+      noPointerEvents={noPointerEvents}
       custom={{
         color: color,
         backgroundColor: backgroundColor,

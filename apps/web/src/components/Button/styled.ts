@@ -17,6 +17,7 @@ interface StyledProps {
   icon?: boolean
   alignEnd?: boolean
   revertOrientation: boolean
+  noPointerEvents?: boolean
 }
 
 const backgroundColor = (buttonType?: string, custom?: CustomButton) => {
@@ -118,7 +119,14 @@ export const WrapperButtons = styled.div<StyledProps>`
 `
 
 export const BaseButton = styled.button<StyledProps>`
-  ${({ typeSize, buttonType, custom, noMargin, revertOrientation }) => css`
+  ${({
+    typeSize,
+    buttonType,
+    custom,
+    noMargin,
+    revertOrientation,
+    noPointerEvents,
+  }) => css`
     display: flex;
     justify-content: center;
     align-items: center;
@@ -145,8 +153,8 @@ export const BaseButton = styled.button<StyledProps>`
     }
 
     &:disabled {
+      pointer-events: ${noPointerEvents ? 'none' : 'auto'};
       opacity: 0.5;
-      cursor: initial;
       cursor: not-allowed;
     }
 
