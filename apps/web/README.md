@@ -8,7 +8,37 @@ By streamlining essential DevOps practices we're making first-class software dep
 
 This project is the `Devopness` frontend web application.
 
-## Setup
+# Development & Testing - Docker, recommended
+## Pre-requisites
+- [Docker](https://www.docker.com/products/docker-desktop/)
+- [make](https://www.gnu.org/software/make/)
+  - `make` is pre-installed in most Linux systems. In `macOS` it is included as part of the `Xcode` command line utils
+
+## Setup local environment
+Build dev image with development tools similar to tech stack used in CI/CD:
+```bash
+# just build the dev image. Once this succeeds an image will be available
+# with dependencies already installed in `node_modules` folder
+# P.S.: if you host OS is different from container OS, the `node_modules`
+# in your host will be updated by `yarn` to use container OS versions of
+# all packages
+make build-dev
+```
+
+## Run tests in local environment
+```bash
+# run tests, using image built with `make build-dev`
+# if image is not built, this command will build it
+make test
+```
+
+## Run the application in dev mode
+```bash
+# start the application in dev mode with hot reload
+make dev
+```
+
+# Setup and run in local machine with Node.js, without Docker
 
 - In a terminal window, run `yarn -v` and `node -v` to make sure you have the latest stable versions of Yarn and Node.js® installed. If any of those commands are not available, execute the steps below to install them:
   - Then, configure `nodejs` using `npm`, and check the version installed using `node -v`;
@@ -45,27 +75,6 @@ After the app has been started, open a web browser and navigate to `http://local
 
 > If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `yarn start -p 9999`.
 
-### Docker Setup
-
-- To build an image with static files (Production Environment)
-
-```shell
-yarn docker:build-as-html
-```
-
-- To build an image with Node.js (Production Environment)
-
-```shell
-yarn docker:build-as-node
-```
-
-- To initialize a local Docker container from devopness-web image
-
-```shell
-yarn docker:run
-```
-
-> Note: The commands docker:build-as-html or docker:build-as-node will create a local image called devopness-web
 
 ## Code style:
 

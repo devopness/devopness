@@ -1,27 +1,4 @@
-FROM node:18 as deps
+FROM node:16-buster
 
 WORKDIR /app
-COPY package.json .
-COPY yarn.lock .
-RUN yarn install
-
-FROM node:18 as builder
-
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-ADD .env .env
-RUN yarn build 
-
-FROM node:18 as runner
-
 EXPOSE 9000
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=builder /app/public ./public
-COPY package.json .
-COPY src src
-COPY . .
-
-CMD [ "yarn", "start" ]
-
