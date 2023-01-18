@@ -75,7 +75,7 @@ const getStaticData = (
     disabled: !isProjectOwner,
     title: isProjectOwner
       ? ''
-      : 'Only the owner of the project can manage environments',
+      : 'Only the owner of the project can manage team memberships',
   }
   const breadcrumbEnvironments: CrumbProps[] = [
     profileBreadcrumb,
@@ -328,11 +328,12 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 `${data.navigateBasePath}/${environmentId}/team-memberships/add/`
               ),
               disabled: !data.isProjectOwner,
-              tooltip: {
-                value: data.isProjectOwner
-                  ? ''
-                  : 'Only the owner of the project can manage environments',
-              },
+              tooltip: data.isProjectOwner
+                ? undefined
+                : {
+                    value:
+                      'Only the owner of the project can manage team memberships',
+                  },
             },
           ],
         },

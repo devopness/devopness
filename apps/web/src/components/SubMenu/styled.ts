@@ -2,6 +2,11 @@ import styled from 'styled-components'
 
 import { getColor } from '../../helpers/theme'
 
+interface TooltipButtonWrapperProps {
+  cursor: 'not-allowed' | 'auto'
+  margin: string
+}
+
 export const Container = styled.div`
   display: grid;
   grid-template-columns: auto auto;
@@ -29,12 +34,9 @@ export const ButtonsWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
   align-items: center;
+`
 
-  button {
-    &:last-child {
-      margin: 0px;
-      margin-left: 15px;
-    }
-    margin-left: 15px;
-  }
+export const TooltipButtonWrapper = styled.div<TooltipButtonWrapperProps>`
+  cursor: ${({ cursor }) => cursor};
+  margin: ${({ margin }) => margin};
 `

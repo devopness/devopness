@@ -4,7 +4,13 @@ import Button, { ButtonProps } from '../Button'
 import Dropdown, { DropdownOption, Variation } from '../Dropdown'
 import Tooltip from '../Tooltip'
 import Navigate, { NavigateOptionProps } from './Navigate'
-import { Container, NavigateWrapper, ButtonsWrapper } from './styled'
+import {
+  Container,
+  NavigateWrapper,
+  ButtonsWrapper,
+  TooltipButtonWrapper,
+} from './styled'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 
 export enum SubMenuButtonType {
   Link = 'link',
@@ -65,23 +71,28 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
         switch (typeAction) {
           case 'dropdown':
             return (
-              <Dropdown
-                tooltip={restProps.tooltip}
-                id={`dropdown_submenu${index}`}
-                key={`dropdown_submenu${index}`}
-                variation={Variation.DefaultButton}
-                label={label}
-                items={list}
-                hideDropdownIcon={hideDropdownIcon}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'left',
-                }}
-                buttonProps={{
-                  revertOrientation: true,
-                  ...restProps,
-                }}
-              />
+              <TooltipButtonWrapper
+                cursor={restProps.disabled ? 'not-allowed' : 'auto'}
+                margin="0 0 0 15px"
+              >
+                <Dropdown
+                  tooltip={restProps.tooltip}
+                  id={`dropdown_submenu${index}`}
+                  key={`dropdown_submenu${index}`}
+                  variation={Variation.DefaultButton}
+                  label={label}
+                  items={list}
+                  hideDropdownIcon={hideDropdownIcon}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'left',
+                  }}
+                  buttonProps={{
+                    revertOrientation: true,
+                    ...restProps,
+                  }}
+                />
+              </TooltipButtonWrapper>
             )
           default:
             if (restProps?.title)
@@ -97,18 +108,35 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
                   <Tooltip title={restProps.title}>{label}</Tooltip>
                 </Button>
               )
-
             return (
-              <Button
-                id={`button_submenu_${index}`}
-                key={`button_submenu_${index}`}
-                noMargin
-                onClick={onClick}
-                typeSize="medium"
-                {...restProps}
+              <ConditionalWrapper
+                condition={restProps?.tooltip?.value}
+                wrapper={(children) => (
+                  <Tooltip
+                    title={restProps.tooltip?.value as string}
+                    style={{ marginLeft: '15px' }}
+                  >
+                    {children}
+                  </Tooltip>
+                )}
               >
-                {label}
-              </Button>
+                <TooltipButtonWrapper
+                  cursor={restProps.disabled ? 'not-allowed' : 'auto'}
+                  margin={restProps?.tooltip?.value ? 'auto' : '0 0 0 15px'}
+                >
+                  <Button
+                    id={`button_submenu_${index}`}
+                    key={`button_submenu_${index}`}
+                    noMargin
+                    onClick={onClick}
+                    typeSize="medium"
+                    noPointerEvents={!!restProps?.tooltip?.value}
+                    {...restProps}
+                  >
+                    {label}
+                  </Button>
+                </TooltipButtonWrapper>
+              </ConditionalWrapper>
             )
         }
       })

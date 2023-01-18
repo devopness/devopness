@@ -42,6 +42,7 @@ Default.args = {
       typeAction: SubMenuButtonType.Link,
       label: 'DEPLOYMENTS',
       disabled: false,
+      tooltip: { value: 'It is a tooltip message' },
     },
   ],
   navigateCrumbs: [
