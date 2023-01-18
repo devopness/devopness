@@ -1,0 +1,223 @@
+/**
+ * NOTE: this file is the reducer, function which effectively changes
+ * redux state.
+ */
+import { SdkModels } from '@devopness/sdk-js'
+
+import { CreateActionProps } from '../../helpers/redux'
+import { GenericData, GenericDataList } from '../type'
+import * as actions from './constants'
+
+export interface InitialStateServices {
+  services: GenericDataList<SdkModels.Service>
+  openedService: GenericData<SdkModels.Service>
+  actions: GenericData<SdkModels.Service>
+}
+
+export const initialState: InitialStateServices = {
+  services: {
+    data: null,
+    pageCount: null,
+    error: null,
+    success: null,
+    loading: false,
+  },
+  openedService: {
+    data: null,
+    error: null,
+    success: null,
+    loading: false,
+  },
+  actions: {
+    data: null,
+    error: null,
+    success: null,
+    loading: false,
+  },
+}
+
+export default (
+  state: InitialStateServices = initialState,
+  action: CreateActionProps
+) => {
+  switch (action.type) {
+    case actions.FETCH_SERVICE_BY_ID:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_SERVICE_BY_ID_DONE:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          data: action.payload.data,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_SERVICE_BY_ID_ERROR:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_SERVICES_BY_PROJECT_ID:
+    case actions.FETCH_SERVICES_BY_PROJECT_ID_DONE:
+    case actions.FETCH_SERVICES_BY_PROJECT_ID_ERROR:
+    case actions.DELETE_SERVICE_BY_ID:
+      return {
+        ...state,
+        services: {
+          ...state.services,
+          loading: true,
+        },
+      }
+
+    case actions.DELETE_SERVICE_BY_ID_DONE:
+      return {
+        ...state,
+        services: {
+          ...state.services,
+          actionId: action.payload.actionId,
+          success: 'Removing service, please wait.',
+          loading: false,
+        },
+      }
+
+    case actions.DELETE_SERVICE_BY_ID_ERROR:
+      return {
+        ...state,
+        services: {
+          ...state.services,
+          error: action.payload,
+        },
+      }
+
+    case actions.ADD_SERVICE:
+      return {
+        ...state,
+        services: {
+          ...state.services,
+          loading: true,
+        },
+      }
+
+    case actions.ADD_SERVICE_DONE:
+      return {
+        ...state,
+        services: {
+          ...state.services,
+          actionId: action.payload.actionId,
+          success: 'Adding service, please wait.',
+          loading: false,
+        },
+      }
+
+    case actions.ADD_SERVICE_ERROR:
+      return {
+        ...state,
+        services: {
+          ...state.services,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.RELOAD_SERVICE_BY_ID:
+    case actions.RESTART_SERVICE_BY_ID:
+    case actions.UPDATE_STATUS_SERVICE_BY_ID:
+      return {
+        ...state,
+        actions: {
+          ...state.actions,
+          loading: true,
+        },
+      }
+
+    case actions.RELOAD_SERVICE_BY_ID_DONE:
+    case actions.RESTART_SERVICE_BY_ID_DONE:
+    case actions.UPDATE_STATUS_SERVICE_BY_ID_DONE:
+      return {
+        ...state,
+        actions: {
+          ...state.actions,
+          actionId: action.payload.actionId,
+          success: 'Action running, please wait.',
+          loading: false,
+        },
+      }
+
+    case actions.RELOAD_SERVICE_BY_ID_ERROR:
+    case actions.RESTART_SERVICE_BY_ID_ERROR:
+    case actions.UPDATE_STATUS_SERVICE_BY_ID_ERROR:
+      return {
+        ...state,
+        actions: {
+          ...state.actions,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_SERVICE:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          success: null,
+          loading: true,
+        },
+      }
+
+    case actions.UPDATE_SERVICE_DONE:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          actionId: action.payload.actionId,
+          success: 'Updating service, please wait.',
+          loading: false,
+        },
+      }
+
+    case actions.UPDATE_SERVICE_ERROR:
+      return {
+        ...state,
+        openedService: {
+          ...state.openedService,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.RESET_SERVICE_ACTIONS:
+      return {
+        ...state,
+        actions: initialState.actions,
+      }
+
+    case actions.RESET_SERVICES_DATA:
+      return {
+        ...state,
+        services: initialState.services,
+      }
+
+    case actions.RESET_OPENED_SERVICE_DATA:
+      return {
+        ...state,
+        openedService: initialState.openedService,
+      }
+
+    default:
+      return state
+  }
+}

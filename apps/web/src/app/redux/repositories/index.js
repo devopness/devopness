@@ -1,0 +1,40 @@
+import { useSelector, useDispatch } from 'react-redux'
+
+import { useNotificationWithEffect } from 'src/hooks/notification'
+import * as actionCreators from './constants'
+
+// Make easy to import all important ducks information
+import reducer, { initialState } from './reducer'
+import epics from './epics'
+
+export {
+  epics,
+  reducer,
+  initialState,
+}
+
+// Setup redux hook
+export const useRepositories = () => {
+  const state = useSelector(state => state.repositories) // select duck from store
+  const { repositories } = state
+
+  const dispatch = useDispatch()
+  const actions = {
+    // set actions with dispatch
+    fetchRepository: (data) => dispatch(actionCreators.fetchRepository(data)),
+    fetchRepositories: (providerId) =>
+      dispatch(actionCreators.fetchRepositories(providerId)),
+    selectRepository: (data) => dispatch(actionCreators.selectRepository(data)),
+    resetOpenedRepository: (data) =>
+      dispatch(actionCreators.resetOpenedRepository(data)),
+    resetRepositories: (data) =>
+      dispatch(actionCreators.resetRepositories(data)),
+  }
+
+  useNotificationWithEffect(() => actions.resetRepositoriesSuccess(), repositories.success, 'success')
+
+  return {
+    ...state,
+    ...actions,
+  }
+}

@@ -1,0 +1,59 @@
+import styled from 'styled-components'
+import { Link as LinkReachRouter } from '@reach/router'
+
+import { getFont, getColor } from '../../../helpers/theme'
+
+export const MainContainer = styled.div`
+  overflow: hidden;
+
+  & h5 {
+    @media (max-height: 768px) {
+      padding: 20px 15%;
+    }
+  }
+`
+
+export const ContainerForm = styled.div`
+  display: grid;
+  align-items: center;
+  height: 100%;
+`
+
+export const ContentFlex = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+`
+
+export const Link = styled(LinkReachRouter)`
+  cursor: pointer;
+  color: ${getColor('primary')};
+  font-family: ${getFont('robotoDefault')};
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 0;
+  padding-bottom: 10px;
+
+  &:hover,
+  &:focus {
+    color: ${getColor('gray40')};
+  }
+`
+
+export const GridButtons = styled.div`
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-column-gap: 30px;
+  align-items: center;
+`
+
+export const LeftButton = styled.div`
+  grid-column: 1 / 4;
+  grid-row: 1 / 2;
+`
+
+export const RightButton = styled.div`
+  grid-column: 6 / 7;
+  grid-row: 1 / 2;
+`

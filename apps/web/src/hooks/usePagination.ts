@@ -1,0 +1,80 @@
+import { useEffect, useState } from 'react'
+import useLocation from 'src/hooks/useLocation'
+import { HLocation } from '@reach/router'
+
+const getUrlParam = (param: string, urlParams: HLocation) => {
+  const search = new URLSearchParams(urlParams.search)
+  return search.get(param)
+}
+const getPathNameWithoutTheLastSlash = (path: string) => path.replace(/\/$/, '')
+
+export const usePagination = () => {
+  const [pageCount, setPageCount] = useState<number | null>(null)
+  const { navigate, location: search } = useLocation()
+  const [currentPage, setCurrentPage] = useState<number | null>(
+    parseInt(getUrlParam('page', search) || '') || null
+  )
+  const getPageParams = (page: number | null) => `?page=${page}`
+
+  useEffect(() => {
+    const urlPageParam = getUrlParam('page', search)
+    if (urlPageParam) {
+      if (parseInt(urlPageParam) <= 0 || !parseInt(urlPageParam)) {
+        navigate(getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(1))
+      }
+    }
+    setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 1)
+  }, [search])
+
+  const onPrevious = () => {
+    if (typeof currentPage === 'number') {
+      setCurrentPage((page) => (typeof page === 'number' ? page - 1 : null))
+      navigate(
+        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(currentPage - 1)
+      )
+    }
+  }
+
+  const onNext = () => {
+    if (typeof currentPage === 'number') {
+      setCurrentPage((page) => (typeof page === 'number' ? page + 1 : null))
+      navigate(
+        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(currentPage + 1)
+      )
+    }
+  }
+  const onLast = () => {
+    setPage(pageCount)
+  }
+  const onFirst = () => {
+    setPage(1)
+  }
+
+  const setPage = (page: null | number) => {
+    navigate(getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(page))
+    setCurrentPage(page)
+  }
+  useEffect(() => {
+    if (currentPage) {
+      const isCurrentPageInvalid = pageCount && currentPage > pageCount
+      if (isCurrentPageInvalid) {
+        navigate(getPathNameWithoutTheLastSlash(location.pathname))
+      }
+    }
+  }, [pageCount])
+  return {
+    currentPage,
+    setPageCount: (pageCount: number) => setPageCount(pageCount),
+    pagination: {
+      firstPaginateAction: onFirst,
+      previousPaginateAction: onPrevious,
+      nextPaginateAction: onNext,
+      lastPaginateAction: onLast,
+      disablePreviousActions: currentPage === 1,
+      disableAllActions: pageCount === 1,
+      disableNextActions: currentPage === pageCount,
+    },
+  }
+}
+
+export default usePagination

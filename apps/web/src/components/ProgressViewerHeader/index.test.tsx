@@ -1,0 +1,143 @@
+import React from 'react'
+import '@testing-library/jest-dom'
+
+import { SdkModels } from '@devopness/sdk-js'
+import { render } from '@testing-library/react'
+import moment from 'moment'
+
+import ProgressViewerHeader, { ProgressViewerHeaderData } from '.'
+
+const progressViewerHeaderProps: ProgressViewerHeaderData = {
+  actionTypeHumanReadable: 'Add',
+  registeredModuleName: 'Devopness',
+  environmentName: 'Production',
+  status: SdkModels.ActionStatus.InProgress,
+  showModuleSubDescription: true,
+  moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+  registeredModuleNameLink: 'sssss',
+  startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
+  triggeredBy: 'triggeredBy',
+  successCounter: 1,
+  failedCounter: 1,
+  isLoading: false,
+  moduleName: 'Server',
+  moduleIcon: {
+    iconName: 'server',
+    bgColorIcon: '#F5F5F5',
+  },
+}
+
+describe('ProgressViewerHeader', () => {
+  it('should render the component', () => {
+    const { getByTestId } = render(
+      <ProgressViewerHeader {...progressViewerHeaderProps} />
+    )
+
+    const progressViewerHeaderContainer = getByTestId('progress-viewer-header')
+    const crumbsProgressViewers = progressViewerHeaderContainer.childNodes
+
+    expect(progressViewerHeaderContainer).toBeInTheDocument()
+    expect(crumbsProgressViewers[2]).toHaveTextContent('Devopness')
+    expect(crumbsProgressViewers[2]).toHaveTextContent('Server: Add')
+    expect(crumbsProgressViewers[4]).toHaveTextContent('Production')
+  })
+
+  describe('when the status is InProgress', () => {
+    it('should render the component with the correct status', () => {
+      const { getAllByTestId } = render(
+        <ProgressViewerHeader {...progressViewerHeaderProps} />
+      )
+
+      const crumbsProgressViewersContainers = getAllByTestId(
+        'crumb-progress-viewer'
+      )
+
+      expect(crumbsProgressViewersContainers[0]).toHaveStyle(
+        'background-color: #FEE9D0'
+      )
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent(
+        'In-progress'
+      )
+    })
+  })
+
+  describe('when the status is Completed', () => {
+    it('should render the component with the correct status', () => {
+      const { getAllByTestId } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Completed}
+        />
+      )
+
+      const crumbsProgressViewersContainers = getAllByTestId(
+        'crumb-progress-viewer'
+      )
+
+      expect(crumbsProgressViewersContainers[0]).toHaveStyle(
+        'background-color: #B6F2CC'
+      )
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Completed')
+    })
+  })
+
+  describe('when the status is Failed', () => {
+    it('should render the component with the correct status', () => {
+      const { getAllByTestId } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Failed}
+        />
+      )
+
+      const crumbsProgressViewersContainers = getAllByTestId(
+        'crumb-progress-viewer'
+      )
+
+      expect(crumbsProgressViewersContainers[0]).toHaveStyle(
+        'background-color: #FECDCE'
+      )
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Failed')
+    })
+  })
+
+  describe('when the status is Queued', () => {
+    it('should render the component with the correct status', () => {
+      const { getAllByTestId } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Queued}
+        />
+      )
+
+      const crumbsProgressViewersContainers = getAllByTestId(
+        'crumb-progress-viewer'
+      )
+
+      expect(crumbsProgressViewersContainers[0]).toHaveStyle(
+        'background-color: #CFD4F6'
+      )
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Queued')
+    })
+  })
+
+  describe('when the status is Pending', () => {
+    it('should render the component with the correct status', () => {
+      const { getAllByTestId } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Pending}
+        />
+      )
+
+      const crumbsProgressViewersContainers = getAllByTestId(
+        'crumb-progress-viewer'
+      )
+
+      expect(crumbsProgressViewersContainers[0]).toHaveStyle(
+        'background-color: #F5F6FF'
+      )
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Pending')
+    })
+  })
+})

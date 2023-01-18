@@ -1,0 +1,131 @@
+import styled from 'styled-components'
+import Select from 'react-select'
+
+import {
+  getColor,
+  getFont,
+  getPropsColor,
+} from 'src/helpers/theme'
+import { removeBlueMark } from 'src/helpers/styles'
+
+export const ReactSelect = styled(Select)`
+  font-family: ${getFont('robotoDefault')};
+
+  .devopness__control, > div {
+    min-height: 34px;
+    border-radius: 20px 20px;
+    overflow: hidden;
+    padding: 0 9px;
+    cursor: pointer;
+
+    /* Adapt the colors based on primary prop */
+    color: ${getPropsColor()};
+    background: ${({ hasError }) => getColor(!hasError ? 'grayBackground' : 'lightError')};
+    border: 1px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
+
+    &--is-focused,&:hover {
+      border-color: ${({ hasError }) => getColor(!hasError ? 'primary' : 'error')};
+      box-shadow: none;
+    }
+  }
+
+  .devopness__single-value {
+    color: ${getColor('secondary')};
+  }
+
+  .devopness__control {
+    box-shadow: none;
+
+    &--menu-is-open {
+      border-radius: 20px 20px 0 0;
+      box-shadow: none;
+    }
+  }
+
+  .devopness__option {
+    color: ${getColor('gray40')};
+    height: 34px;
+
+    &--is-selected, &--is-focused {
+      background-color: ${getPropsColor()};
+      color: ${getColor('white')};
+    }
+    &--is-focused {
+      opacity: 0.6;
+    }
+  }
+
+  .devopness__menu {
+    border-radius: 0 0 20px 20px;
+    padding: 0;
+    margin: 0;
+    margin-top: -2px;
+    border-color: ${({ hasError }) => getColor(!hasError ? 'primary' : 'error')};
+    border-top: none;
+    box-shadow: none;
+  }
+
+  &&& input {
+    ${removeBlueMark};
+  }
+`
+
+export const Label = styled.label`
+  color: ${getColor('gray40')};
+  padding: 10px 0;
+  font-size: 13px;
+  color: ${getColor('secondary')};
+  font-family: ${getFont('robotoDefault')};
+`
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  font-family: ${getFont('robotoDefault')};
+  text-align: left;
+`
+
+export const OptionSelected = styled.div`
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+
+  color: ${getColor('gray40')};
+`
+export const OptionSelectedLabel = styled.span`
+
+`
+
+export const OptionValue = styled.div`
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+
+  &:hover {
+    color: ${getColor('white')};
+  }
+`
+
+export const Icon = styled.span`
+  font-size: 20px;
+  line-height: 0;
+  margin-left: ${props => props.noSelected && '6px'};
+  margin-right: ${props => !props.noSelected && '6px'};
+`
+
+export const OptionLabel = styled.span`
+  padding-left: 6px;
+`
+
+export const Wrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 84px;
+`
+
+export const NoOption = styled.div`
+  color: ${getColor('gray40')};
+`

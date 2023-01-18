@@ -1,0 +1,143 @@
+import styled, { css } from 'styled-components'
+import Select from 'react-select'
+
+import { getColor, getFont } from 'src/helpers/theme'
+import { removeBlueMark } from 'src/helpers/styles'
+
+interface PropsStyled {
+  isDisabled?: boolean
+  hasError?: boolean
+  publicStyle?: {
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
+  readOnly?: boolean
+}
+
+const handleReactSelectBorderColorWithEvent = ({
+  readOnly,
+  isDisabled,
+  hasError,
+}: PropsStyled) => {
+  if (readOnly || isDisabled) {
+    return `border: 1px solid ${getColor('gray20')}`
+  }
+  const colorName = hasError ? 'error' : 'primary'
+  return `border: 1px solid ${getColor(colorName)}`
+}
+
+const handleReactSelectOpacity = ({ isDisabled, readOnly }: PropsStyled) => {
+  return isDisabled || readOnly ? '0.5' : '1'
+}
+
+const handleReactSelectBackground = ({ hasError }: PropsStyled) => {
+  return getColor(hasError ? 'lightError' : 'grayBackground')
+}
+
+const handleReactSelectFontStyle = ({ publicStyle }: PropsStyled) => {
+  return publicStyle?.fontStyleValue || 'normal'
+}
+
+const handleReactSelectBorderColorDefault = ({ hasError }: PropsStyled) => {
+  return `1px solid ${getColor(hasError ? 'error' : 'stroke')}`
+}
+
+const handleReactSelectCursor = ({ isDisabled, readOnly }: PropsStyled) => {
+  return isDisabled || readOnly ? 'normal' : 'pointer'
+}
+
+const handleReactSelectDropdownIndicatorColor = ({
+  readOnly,
+  isDisabled,
+}: PropsStyled) => {
+  return readOnly || isDisabled ? `color: ${getColor('gray20')}` : ''
+}
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  font-family: ${getFont('robotoDefault')};
+  text-align: left;
+  font-size: 16px;
+  position: relative;
+  ${removeBlueMark}
+`
+
+export const ReactSelect = styled(Select)`
+  font-family: ${getFont('robotoDefault')};
+  opacity: ${handleReactSelectOpacity};
+
+  .devopness__control,
+  > div {
+    min-height: 34px;
+    border-radius: 20px 20px;
+    overflow: hidden;
+    padding: 0 9px;
+    font-size: 13px;
+    color: ${getColor('primary')};
+    background: ${handleReactSelectBackground};
+    font-style: ${handleReactSelectFontStyle};
+    border: ${handleReactSelectBorderColorDefault};
+    cursor: ${handleReactSelectCursor};
+  }
+
+  .devopness__control {
+    &--is-focused,
+    &:hover {
+      ${handleReactSelectBorderColorWithEvent};
+    }
+  }
+
+  .devopness__single-value {
+    color: ${getColor('secondary')};
+  }
+
+  .devopness__control {
+    box-shadow: none;
+
+    &--menu-is-open {
+      border-radius: 20px 20px 0 0;
+      box-shadow: none;
+    }
+  }
+
+  .devopness__option {
+    color: ${getColor('gray40')};
+    height: 34px;
+    padding: 0;
+
+    &--is-selected,
+    &--is-focused {
+      background-color: ${getColor('primary')};
+      color: ${getColor('white')};
+    }
+    &--is-focused {
+      background-color: ${getColor('purple')};
+      color: ${getColor('white')};
+    }
+  }
+
+  .devopness__menu {
+    border-radius: 0 0 20px 20px;
+    padding: 0;
+    margin: 0;
+    margin-top: -2px;
+    border-color: ${(props: PropsStyled) =>
+      getColor(props.hasError ? 'error' : 'primary')};
+    border-top: none;
+    box-shadow: none;
+  }
+
+  .devopness__dropdown-indicator {
+    ${handleReactSelectDropdownIndicatorColor};
+
+    &--is-focused,
+    &:hover {
+      ${handleReactSelectDropdownIndicatorColor};
+    }
+  }
+
+  &&& input {
+    ${removeBlueMark};
+  }
+`

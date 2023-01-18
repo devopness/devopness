@@ -1,0 +1,159 @@
+import {
+  DevopnessApiClient,
+  ApiResponse,
+  SdkExceptions,
+  SdkModels,
+} from '@devopness/sdk-js'
+import { of, from, EMPTY, Observable } from 'rxjs'
+import { catchError, map, switchMap } from 'rxjs/operators'
+
+import {
+  hasRefreshCookie,
+  deleteCookies,
+  cookieHandler,
+  getCookie,
+  setCookie,
+  COOKIE_REFRESH_KEY,
+} from '../../helpers/cookie'
+import { users } from '../../services/devopness'
+import { setIsLogged } from 'src/redux/auth/constants'
+import { resetState } from 'src/redux/constants'
+
+const BASE_URL = process.env.API_BASE_URL
+
+const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
+
+export default devopnessApi
+
+export const handleApiMutate = async <Success, Error>(
+  fetcher: () => Promise<Success> | Promise<Error>,
+  callbackSuccess?: (response: Awaited<Success> | any) => void,
+  callbackError?: (response: Error) => void
+) => {
+  try {
+    const response = await fetcher()
+    return callbackSuccess && callbackSuccess(response as Awaited<Success>)
+  } catch (err) {
+    if (err instanceof Error) {
+      return callbackError && callbackError(err as Error)
+    }
+  }
+}
+
+const setApiAccessToken = (newToken: string) => {
+  devopnessApi.accessToken = newToken
+}
+
+const refreshHandler = () => {
+  const options: SdkModels.UserRefreshToken = {
+    refresh_token: getCookie(COOKIE_REFRESH_KEY),
+  }
+  const promise = users.refreshToken(options)
+
+  return from(promise).pipe(map((item) => cookieHandler(item.data)))
+}
+
+export interface HandleApiResponseOptions<T> {
+  handleResponse: (response: ApiResponse<T>) => ApiResponse<T> | T
+}
+
+function handleApiResponse<T>(
+  promise: () => Promise<ApiResponse<T>>,
+  callbackSuccess?: Function,
+  callbackError?: Function,
+  options = {
+    handleResponse: (response: ApiResponse<T>) => response?.data,
+  } as HandleApiResponseOptions<T>
+): Observable<ApiResponse<T>> {
+  const accessToken = getCookie('access_token')
+
+  setApiAccessToken(accessToken)
+
+  // returns the result of the promise if no process callback is informed
+  if (!(callbackSuccess && callbackError)) {
+    return from(promise())
+  } else {
+    return from(promise()).pipe(
+      map((response: ApiResponse<T>) => {
+        return callbackSuccess(options.handleResponse(response))
+      }),
+      catchError((error: SdkExceptions.ApiError<T>) => {
+        return errorControl(
+          error,
+          promise,
+          callbackSuccess,
+          callbackError,
+          options
+        )
+      })
+    )
+  }
+}
+
+function errorControl<T>(
+  error: SdkExceptions.ApiError<T>,
+  promise: () => Promise<ApiResponse<T>>,
+  callbackSuccess: Function,
+  callbackError: Function,
+  options: HandleApiResponseOptions<T> = {
+    handleResponse: (response: ApiResponse<T>) => response?.data,
+  }
+): Observable<any> {
+  const timeoutRequest = 300
+  const proceedRequest = () =>
+    handleApiResponse(promise, callbackSuccess, callbackError, options)
+  const getIsRefreshingToken = () => getCookie('is_refreshing_token')
+
+  const retryGetToken = (count: number = 1): void => {
+    const maxCallWait = 10
+    if (count >= maxCallWait) setCookie('is_refreshing_token', '')
+    if (getIsRefreshingToken()) {
+      setTimeout(() => retryGetToken(count + 1), timeoutRequest)
+    } else {
+      proceedRequest()
+    }
+  }
+
+  switch (error.status) {
+    case 401:
+      if (!hasRefreshCookie() && !getIsRefreshingToken()) {
+        deleteCookies()
+        return of(
+          callbackError(error),
+          resetState(),
+          setIsLogged({ isLogged: false })
+        )
+      } else {
+        if (getIsRefreshingToken()) {
+          setTimeout(retryGetToken, timeoutRequest)
+          return EMPTY
+        } else {
+          setCookie('is_refreshing_token', 'true')
+        }
+
+        return refreshHandler().pipe(
+          switchMap(() => {
+            setCookie('is_refreshing_token', '')
+            return proceedRequest()
+          }),
+          catchError((error: SdkExceptions.ApiError<T>) => {
+            setCookie('is_refreshing_token', '')
+            deleteCookies()
+            return of(
+              callbackError(error),
+              resetState(),
+              setIsLogged({ isLogged: false })
+            )
+          })
+        )
+      }
+    case 403:
+      return of(callbackError(error))
+    case 404:
+      return of(callbackError(error))
+    default:
+      return of(callbackError(error))
+  }
+}
+
+export { setApiAccessToken, handleApiResponse, refreshHandler }

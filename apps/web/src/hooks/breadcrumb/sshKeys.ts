@@ -1,0 +1,363 @@
+import { useEffect } from 'react'
+
+import { SdkModels } from '@devopness/sdk-js'
+
+import { HistoryLocationProps } from '../useLocation'
+import {
+  breadcrumbFetchOptions,
+  Route,
+  getProfileBreadcrumb,
+  navigateTo,
+  getCrumbConfigurationOption,
+  navigationModuleOptions,
+} from './'
+import { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
+import { Params } from 'src/redux/routes/reducer'
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
+import useSshkey from 'src/services/hooks/sshKey'
+import int from 'src/utils/int'
+
+const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
+]
+
+interface GetStaticData {
+  navigateBasePath: string
+  breadcrumbSshKey: CrumbProps[]
+  isProjectOwner: boolean
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(
+    sshKeyId: string | undefined,
+    data: GetStaticData,
+    server: SdkModels.SshKey,
+    userPermissions: string[] | undefined
+  ): Route
+}
+
+const getStaticData = (
+  project: SdkModels.Project,
+  environment: SdkModels.Environment,
+  profileId: number
+): GetStaticData => {
+  const isProjectOwner = project?.created_by_user?.id === profileId
+  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/ssh-keys`
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const breadcrumbSshKey: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(project.id),
+      },
+      label: `${project.name}`,
+      onClick: isProjectOwner
+        ? navigateTo(`/projects/${project.id}/`)
+        : navigateTo(`/projects/${project.id}/environments/`),
+      list: [],
+    },
+    {
+      label: `${environment.name}`,
+      onClick: navigateTo(
+        `/projects/${project.id}/environments/${environment.id}/`
+      ),
+      list: [],
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
+    },
+    {
+      label: 'SSH keys',
+      icon: {
+        name: 'key',
+        bgColor: getColor('sshKey'),
+      },
+      onClick: navigateTo(`${navigateBasePath}/`),
+      list: navigationModuleOptions(project.id, environment.id),
+    },
+  ]
+
+  return { navigateBasePath, breadcrumbSshKey, isProjectOwner }
+}
+
+const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(
+    SdkModels.ResourceType.SshKey
+  )
+
+  return [
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
+      data: (sshKeyId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: [
+            {
+              label: 'All SSH keys',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'Actions',
+              borderColor: getColor('sshKey'),
+              color: getColor('sshKey'),
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(`${data.navigateBasePath}/actions/`),
+            },
+            {
+              label: 'ADD SSH key',
+              backgroundColor: getColor('sshKey'),
+              borderColor: getColor('sshKey'),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
+      data: (sshKeyId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: [
+            {
+              label: 'All SSH keys',
+              list: [
+                {
+                  label: 'All SSH keys',
+                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  active: true,
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add SSH key',
+                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+              ],
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
+      data: (sshKeyId, data, sshKey, userPermissions) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+              ]
+            : [],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions?.includes('ssh-key:update')
+                    ? navigateTo(`${data.navigateBasePath}/${sshKeyId}/edit/`)
+                    : undefined,
+                  tooltip: userPermissions?.includes('ssh-key:update')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('ssh-key:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions?.includes('ssh-key:delete')
+                    ? navigateTo(`${data.navigateBasePath}/${sshKeyId}/remove/`)
+                    : undefined,
+                  tooltip: userPermissions?.includes('ssh-key:delete')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions?.includes('ssh-key:delete'),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+      data: (sshKeyId, data, sshKey) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${sshKey?.id}/`
+                  ),
+                },
+                { label: 'Edit', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
+      data: (sshKeyId, data) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: [
+            {
+              label: 'All SSH keys',
+              list: [],
+              onClick: navigateTo(`${data.navigateBasePath}/`),
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
+      data: (sshKeyId, data, sshKey) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${sshKey?.id}/`
+                  ),
+                },
+                { label: 'Remove', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+  ]
+}
+
+export const useSshKeysBreadcrumb = (
+  { projectId, environmentId, sshKeyId }: Params,
+  profile: SdkModels.Server,
+  location: HistoryLocationProps
+) => {
+  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: environmentData } = useEnvironment(
+    int(environmentId),
+    breadcrumbFetchOptions
+  )
+  const { sshKey } = useSshkey(parseInt(sshKeyId || ''), breadcrumbFetchOptions)
+  const { setBreadcrumb } = useBreadcrumb()
+
+  useEffect(() => {
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+
+    if (project && isCurrentRoute && environmentData) {
+      const routeOptions = getSshKeysBreadcrumb()
+
+      const currentOptions = routeOptions.find(({ regex }) =>
+        location.pathname.match(regex)
+      ) as BreadcrumbList
+      const genericData = getStaticData(
+        project.data,
+        environmentData,
+        profile?.id
+      )
+      setBreadcrumb({
+        ...currentOptions.data(
+          sshKeyId,
+          genericData,
+          sshKey,
+          environmentData?.current_user_permissions
+        ),
+        path: location.pathname,
+      })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    project,
+    profile?.id,
+    environmentData,
+    projectId,
+    location.pathname,
+    sshKeyId,
+    sshKey,
+  ])
+  return {}
+}

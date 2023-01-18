@@ -1,0 +1,188 @@
+import React from 'react'
+
+import { get, omit } from 'lodash'
+import { css } from 'styled-components'
+
+export const breakpoints = {
+  xxSmall: 380,
+  xSmall: 576,
+  small: 768,
+  medium: 1024,
+  large: 1365,
+  xLarge: 1500,
+  xxLarge: 1920,
+}
+
+export const isMobile = () => window.innerWidth < breakpoints.medium
+
+export const mediaQueryUpTo = (breakpoint: string, styles: string) =>
+  css`
+    @media (max-width: ${get(breakpoints, breakpoint, 'small')}px) {
+      ${styles}
+    }
+  `
+
+const theme = {
+  colors: {
+    primary: '#786efd',
+    secondary: '#2e364e',
+    secondaryVariant: '#bdc4d3',
+    inputFontColor: '#afb8c9',
+    lightPrimary: '#786efd75',
+    lightHighlight: '#d6d3fd',
+    running: '#f89532',
+    success: '#00d756',
+
+    navigationActivePage: '#cac7fc',
+    navigationActiveSection: '#f6f8ff',
+    navigationHover: '#e6ecff',
+
+    purple: '#786efd99',
+
+    success50: '#0CD356',
+    success40: '#9EEDBB',
+    success30: '#B6F2CC',
+    success20: '#CEF6DD',
+    success10: '#EDF9EE',
+
+    progress50: '#FDB762',
+    progress40: '#FEE2C0',
+    progress30: '#FEE9D0',
+    progress20: '#FFF1E0',
+    progress10: '#FFF6EF',
+
+    failed50: '#FD595C',
+    failed40: '#FEBDBE',
+    failed30: '#FECDCE',
+    failed20: '#FFDEDE',
+    failed10: '#FFE8E8',
+
+    gray50: '#9198A5',
+    gray40: '#2E374E',
+    gray35: '#4a526a',
+    gray30: '#828795',
+    gray20: '#E3E8F9',
+    gray10: '#72798f',
+    gray5: '#42495A',
+    gray: '#ABB4C5',
+    grayBackground: '#F5F6FF',
+
+    queued50: '#3f56d9',
+    queued40: '#cfd4f6',
+    queued30: '#e7e9fa',
+
+    red40: '#F67771',
+    red20: '#FFF3F3',
+
+    error: '#fd595c',
+    lightError: '#FFDEDE',
+    alert: '#fff793',
+    white: '#FFFFFF',
+    black: '#000000',
+    none: 'none',
+    stroke: '#E3E8F9',
+    modalHeader: '#F3F7FE',
+    background: '#f8faff',
+    avatarStroke: '#ff8700',
+    basic: '#9498a2',
+    transparent: 'transparent',
+
+    environment: '#FF8700',
+    lightEnvironment: '#FFF6F0',
+    teams: '#D000FF',
+    lightTeams: '#FDF5FF',
+    server: '#0496F5',
+    lightServer: '#EBFAFB',
+    daemon: '#537E8C',
+    lightDaemon: '#EDF2F3',
+    networkRule: '#F8BF4D',
+    lightNetworkRule: '#FFF9F0',
+    sshKey: '#F67771',
+    lightSshKey: '#FFF3F3',
+    cronJob: '#A39015',
+    lightCronJob: '#F6F4E7',
+    service: '#B5A7A2',
+    lightService: '#FAF8F1',
+    provider: '#786EFD',
+    lightProvider: '#F5F6FF',
+    applications: '#786efd',
+    lightApplications: '#f2f2fa',
+
+    loadingSkeleton: '#DFE4FD',
+
+    provider_gitHub: '#221E1B',
+    provider_gitLab: '#694DBF',
+    provider_bitbucket: '#0747A6',
+
+    counterColors: ['#786efd', '#fcc139', '#fd6ef3', '#8fbeff'],
+  },
+
+  miniCardBg: [
+    '#b388ff',
+    '#fcc139',
+    '#a0dab5',
+    '#fd786e',
+    '#62a9ff',
+    '#cecbdb',
+    '#ff9643',
+    '#f2fb6e',
+    '#bcaaa4',
+    '#ffd7ac',
+    '#fd6ef3',
+  ],
+
+  fonts: {
+    segoe: 'Segoe UI',
+    robotoDefault: 'Roboto',
+    robotoMono: 'Roboto+Mono',
+    robotoMontserrat: 'Montserrat',
+    fallback: 'Helvetica Neue, Arial, sans-serif',
+  },
+} as const
+
+export const getColor = (color: string) =>
+  get(theme, `colors.${color}`, theme.colors.primary)
+
+export const getBgColor = (color: string) =>
+  get(theme, `colors.${color}`, theme.colors.background)
+
+export const getCounterColor = (index: number) => {
+  const colors = theme.colors.counterColors
+  return index + 1 <= colors.length
+    ? colors[index]
+    : colors[(index + 1) % colors.length]
+}
+
+export const getPropsColor =
+  (defaultColor = 'primary') =>
+  ({ color = defaultColor }) =>
+    getColor(color)
+
+export const getMiniCardBackground = (index: number) => {
+  const bgColors = theme.miniCardBg
+  return index + 1 <= bgColors.length
+    ? bgColors[index]
+    : bgColors[(index + 1) % bgColors.length]
+}
+
+export const getPropsBackground =
+  (defaultColor = 'background') =>
+  ({ background = defaultColor }) =>
+    getBgColor(background)
+
+export const getFont = (font = 'robotoMontserrat') =>
+  get(theme, `fonts.${font}`, 'fallback')
+
+// Opacity: float (0-1)
+export const getOpacity = (color: string, opacity: number) =>
+  `${color}${(opacity * 255).toString(16)}`
+
+// Filter props used only on styles
+export const propsFilter =
+  (Component: typeof React.Component, propsList = []) =>
+  (props: any) =>
+    <Component {...omit(props, propsList)} />
+
+export type Colors = keyof typeof theme.colors
+
+export default theme

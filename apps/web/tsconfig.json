@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "rootDirs": ["src", "tests"],
+    "outDir": "./dist",
+    "target": "esnext",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react",
+    "baseUrl": ".",
+    "paths": {
+      "app": ["src/app/*"],
+      "assets": ["src/assets/*"],
+      "tests-utils/custom-render": ["tests/custom-render.tsx"],
+      "tests-utils/msw/*": ["tests/msw/paths/*"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*"],
+  "exclude": ["node_modules"]
+}

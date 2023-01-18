@@ -1,0 +1,77 @@
+import { useSelector, useDispatch } from 'react-redux'
+
+import { useNotificationWithEffect } from '../../hooks/notification'
+import { InitialStateRoot } from '../type'
+import * as actionCreators from './constants'
+import epics from './epics'
+import reducer, { initialState, InitialStateEnvironment } from './reducer'
+
+export { epics, reducer, initialState }
+
+// Setup redux hook
+export const useEnvironments = () => {
+  const state = useSelector<InitialStateRoot, InitialStateEnvironment>(
+    (state) => state.environments
+  )
+  const { environments, openedEnvironment } = state
+
+  const getParameter = (entryPoint: string) => {
+    const href = window.location.href
+    const matchId = href.match(`${entryPoint}`)
+    const splitedMatch = matchId ? matchId[0].split('/') : []
+
+    return splitedMatch[splitedMatch.length - 1]
+  }
+
+  const projectId = getParameter('/projects/[0-9]+')
+
+  const dispatch = useDispatch()
+
+  const actions = {
+    addEnvironment: (data: any) =>
+      dispatch(actionCreators.addEnvironment({ data, projectId })),
+    deleteEnvironmentById: (environmentId: number) =>
+      dispatch(actionCreators.deleteEnvironmentById(environmentId)),
+    fetchEnvironmentById: (environmentId: number) =>
+      dispatch(actionCreators.fetchEnvironmentById(environmentId)),
+    resetEnvironmentsError: () =>
+      dispatch(actionCreators.resetEnvironmentsError()),
+    resetEnvironmentsSuccess: () =>
+      dispatch(actionCreators.resetEnvironmentsSuccess()),
+    resetEnvironmentsData: () =>
+      dispatch(actionCreators.resetEnvironmentsData()),
+    resetEnvironmentError: () =>
+      dispatch(actionCreators.resetEnvironmentError()),
+    resetEnvironmentSuccess: () =>
+      dispatch(actionCreators.resetEnvironmentSuccess()),
+    resetEnvironmentData: () => dispatch(actionCreators.resetEnvironmentData()),
+  }
+
+  const getTypeError = (error: any) => {
+    if (error && error.status === 403) {
+      return 'Forbidden'
+    }
+    return null
+  }
+
+  useNotificationWithEffect(
+    actions.resetEnvironmentSuccess,
+    openedEnvironment.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetEnvironmentsSuccess,
+    environments.success,
+    'success'
+  )
+  useNotificationWithEffect(
+    actions.resetEnvironmentsError,
+    environments.error,
+    getTypeError(environments.error)
+  )
+
+  return {
+    ...state,
+    ...actions,
+  }
+}

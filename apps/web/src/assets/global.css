@@ -1,0 +1,28 @@
+*:focus {
+  outline: none;
+}
+*::-webkit-scrollbar
+{
+  width: auto;
+}
+*::-webkit-scrollbar-track
+{
+  width: 10px;
+}
+*::-webkit-scrollbar-thumb
+{
+  border-radius: 20px;
+  background-color: #9198A5;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-resizer {
+  background-image: url('./images/expand_area.svg');
+  background-size: cover;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-corner {
+  outline: none;
+  border: none;
+  background-color: transparent;
+}

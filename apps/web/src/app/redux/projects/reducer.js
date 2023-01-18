@@ -1,0 +1,179 @@
+/**
+ * NOTE: this file is the reducer, function which effectively changes
+ * redux state.
+ */
+import * as actions from './constants'
+
+export const initialState = {
+  projects: {
+    data: null,
+    success: null,
+    error: null,
+    loading: false,
+  },
+  openedProject: {
+    data: null,
+    success: null,
+    error: null,
+    loading: false,
+  },
+}
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case actions.FETCH_PROJECTS:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_PROJECTS_DONE:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          data: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_PROJECTS_ERROR:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: false,
+          error: action.payload,
+        },
+      }
+
+    case actions.FETCH_PROJECT:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: true,
+        },
+      }
+
+    case actions.FETCH_PROJECT_ERROR:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          error: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.FETCH_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          data: action.payload,
+          loading: false,
+        },
+      }
+
+    case actions.ADD_PROJECT:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: true,
+        },
+      }
+
+    case actions.ADD_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          data: action.payload,
+          loading: false,
+          success: 'Created project',
+        },
+      }
+
+    case actions.ADD_PROJECT_ERROR:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: false,
+          error: action.payload,
+        },
+      }
+
+    case actions.CHANGE_OPENED_PROJECT_DATA:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          data: {
+            ...state.openedProject.data,
+            ...action.payload,
+          },
+        },
+      }
+
+    case actions.RESET_PROJECTS_DONE:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: false,
+          success: null,
+        },
+      }
+
+    case actions.RESET_PROJECTS_ERROR:
+      return {
+        ...state,
+        projects: {
+          ...state.projects,
+          loading: false,
+          error: null,
+        },
+      }
+
+    case actions.RESET_PROJECTS_DATA:
+      return {
+        ...state,
+        projects: initialState.projects,
+      }
+
+    case actions.RESET_OPENED_PROJECT_DONE:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: false,
+          success: null,
+        },
+      }
+
+    case actions.RESET_OPENED_PROJECT_ERROR:
+      return {
+        ...state,
+        openedProject: {
+          ...state.openedProject,
+          loading: false,
+          error: null,
+        },
+      }
+
+    case actions.RESET_OPENED_PROJECT_DATA:
+      return {
+        ...state,
+        openedProject: initialState.openedProject,
+      }
+
+    default:
+      return state
+  }
+}

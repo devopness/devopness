@@ -1,0 +1,438 @@
+import React, { useState, useEffect } from 'react'
+import {
+  UseFormMethods,
+  SubmitHandler,
+  UnpackNestedValue,
+  FieldName,
+  FieldValues,
+} from 'react-hook-form'
+
+import { SdkExceptions } from '@devopness/sdk-js'
+import Step from '@material-ui/core/Step'
+import Typography from '@material-ui/core/Typography'
+import clsx from 'clsx'
+
+import Alert from '../Alert'
+import Button from '../Button'
+import {
+  GridButtons,
+  Stepper,
+  StepLabel,
+  PreviousButtons,
+  CancelButton,
+  NextAndConfirmButton,
+  DisplayStep,
+  useStylesMain,
+  useStyleStepIconStyles,
+  useStylesStep,
+} from './styled'
+import { Analytics } from 'src/helpers/Analytics'
+import useFormError from 'src/hooks/useFormError'
+
+interface StyleStepIconProps {
+  active: boolean
+  icon: any
+}
+
+export interface StepperDataProps<T extends FieldValues> {
+  /**
+   * This property receives a description below the stage number,
+   * helping to identify the stage of the form.
+   */
+  label: string
+  /**
+   * This property receives the component responsible for the step. The code
+   * snippet in which it forms part of the form.
+   */
+  component: JSX.Element
+  /**
+   * This property, which receives a list of field names that make up part of
+   * each step of the form, is used to validate the fields for each step.
+   */
+  validateFields: FieldName<T>[]
+}
+
+interface StepFormProps<T extends FieldValues> {
+  /** [!] The features of this property belong to the `useForm` method
+   *
+   * This property is used to receive the methods and values that make up the
+   * context of the form.
+   */
+  useFormMethods: UseFormMethods<T>
+  /**
+   * This property is used to receive the list of steps in the form.
+   */
+  steppersData: StepperDataProps<T>[]
+  /**
+   * This method is used for the submission of the form.
+   */
+  onSubmit: (formData: UnpackNestedValue<T>) => void
+  /**
+   * This method is used to cancel the form.
+   */
+  onCancel: () => void
+  /**
+   * This property is used to disable the `Next` button.
+   */
+  disabledNext?: boolean
+  /**
+   * This property is used to disable the `confirmation` button.
+   */
+  disabledConfirm?: boolean
+  /**
+   * This property is used to disable the `Cancel` button.
+   */
+  disabledCancel?: boolean
+  /**
+   * This property is used to hide the Cancel button
+   */
+  hiddenCancelButton?: boolean
+  /**
+   * This property informs the component that the form has been submitted,
+   * and blocks the buttons to prevent any user action during the process.
+   */
+  submitting: boolean
+  /**
+   * This property receives the error object returned by the Devopness SDK.
+   */
+  error: SdkExceptions.ErrorResponseData | null
+  /**
+   * This property receives the success object returned by the Devopness SDK.
+   */
+  success?: any
+  /**
+   * This property is an external validation method, which can be used together
+   * with the `validateFields` property that is informed within each step of the
+   * form, its purpose is to assist the validation of dynamic inputs for each step,
+   * which have some type of specific validation .
+   */
+  externalStepValidation?: (step: number) => boolean
+  /**
+   * This property informs the component that the form will not be issued,
+   * until something is resolved. Its behavior shows the user a button
+   * disabled with a charging effect.
+   */
+  waitingMode?: boolean
+
+  forwardButton?: {
+    backgroundColor: string
+    value: string
+    borderColor: string
+  }
+  updateCurrentStep?(step: number): void
+
+  /**
+   * This property enables a Analytics.trackActionEvent call
+   * for buttons and form events: prev, next, submit and error.
+   */
+  trackEvents?: boolean
+}
+
+const StyleStepIcon = ({ active, icon }: StyleStepIconProps): JSX.Element => {
+  const classes = useStyleStepIconStyles()
+
+  return (
+    <div className={clsx(classes.root, { [classes.active]: active })}>
+      {icon}
+    </div>
+  )
+}
+
+function StepForm<T extends FieldValues>({
+  steppersData,
+  onSubmit,
+  onCancel,
+  disabledNext,
+  disabledConfirm,
+  disabledCancel,
+  hiddenCancelButton,
+  submitting,
+  useFormMethods,
+  error,
+  success,
+  externalStepValidation,
+  waitingMode,
+  forwardButton,
+  updateCurrentStep,
+  trackEvents,
+}: StepFormProps<T>): JSX.Element {
+  const classesMain = useStylesMain()
+  const classesStep = useStylesStep()
+  /** Step controls */
+  const [stepCurrent, setStepCurrent] = useState<number>(0)
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [fieldList, setFieldList] = useState<string[]>([])
+  const [stepWithError, setStepWithError] = useState<boolean>(false)
+
+  useFormError(error, useFormMethods.setError, fieldList)
+
+  useEffect(() => {
+    Analytics.trackActionEvent(`Step ${steppersData[stepCurrent].label} Showed`)
+    updateCurrentStep && updateCurrentStep(stepCurrent)
+  }, [stepCurrent, updateCurrentStep])
+
+  const getStepFields = () => {
+    const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
+
+    const stepFields: any[] = validateFields.filter((fieldName) => {
+      return fieldList.includes(fieldName)
+    })
+
+    return stepFields
+  }
+
+  const getStepFieldsError = (stepFields: string[]) => {
+    const listKeysError = Object.keys(useFormMethods.formState.errors)
+
+    const verifyStepFieldsError = listKeysError.filter((fieldName) => {
+      return stepFields.includes(fieldName)
+    })
+
+    return verifyStepFieldsError
+  }
+
+  const handleActionButtonInErrorStep = () => {
+    const stepFields = getStepFields()
+    const stepFieldsError: string[] = getStepFieldsError(stepFields)
+
+    setStepWithError(stepFieldsError.length > 0)
+  }
+
+  const validateFormBeforeExecuteAction = async (action: Function) => {
+    const stepFields = getStepFields()
+    let isValid = await useFormMethods.trigger(stepFields)
+
+    if (isValid && externalStepValidation) {
+      isValid = externalStepValidation(stepCurrent)
+    }
+
+    if (isValid) {
+      action()
+    }
+  }
+
+  const handleCancel = () => {
+    if (trackEvents) {
+      Analytics.trackActionEvent(
+        `${steppersData[stepCurrent].label} Cancel Button Clicked`
+      )
+    }
+    onCancel()
+  }
+
+  const handlePrev = () => {
+    if (trackEvents) {
+      Analytics.trackActionEvent(
+        `${steppersData[stepCurrent].label} Prev Button Clicked`
+      )
+    }
+    setStepCurrent((stepCurrent) => stepCurrent - 1)
+  }
+
+  const onSubmitValidate: SubmitHandler<T> = (data: UnpackNestedValue<T>) => {
+    const submit = () => {
+      onSubmit(data)
+      if (trackEvents) {
+        Analytics.trackActionEvent(
+          `${steppersData[stepCurrent].label} Submitted`
+        )
+      }
+    }
+    validateFormBeforeExecuteAction(submit)
+  }
+
+  const handleNext = () => {
+    if (trackEvents) {
+      Analytics.trackActionEvent(
+        `${steppersData[stepCurrent].label} ${
+          forwardButton?.value || 'Next'
+        } Button Clicked`
+      )
+    }
+    const next = () => setStepCurrent((stepCurrent: number) => stepCurrent + 1)
+    validateFormBeforeExecuteAction(next)
+  }
+
+  const handleDisplaySteps = (stepCurrent: number) => {
+    if (steppersData[stepCurrent]) {
+      return steppersData.map((step, index) => (
+        <DisplayStep key={`step${index}`} disabled={index !== stepCurrent}>
+          {step.component}
+        </DisplayStep>
+      ))
+    }
+  }
+
+  const handleNextAndConfirmButton = () => {
+    const numberSteps = steppersData.length
+    const isLastStep = stepCurrent + 1 === numberSteps || numberSteps === 1
+    const confirmButton = (
+      <Button
+        key="confirm"
+        alignEnd
+        type="submit"
+        disabled={stepWithError || disabledConfirm || submitting}
+        loading={submitting}
+        backgroundColor={forwardButton?.backgroundColor}
+        borderColor={forwardButton?.borderColor}
+      >
+        {forwardButton?.value || 'Confirm'}
+      </Button>
+    )
+    const waitingButton = (
+      <Button key="waiting" alignEnd type="button" disabled loading>
+        Waiting
+      </Button>
+    )
+
+    const waitingOrConfirmButton = waitingMode ? waitingButton : confirmButton
+    const nextButton = (
+      <Button
+        key="next"
+        alignEnd
+        type="button"
+        onClick={handleNext}
+        disabled={stepWithError || disabledNext}
+        buttonType="primary"
+        backgroundColor={forwardButton?.backgroundColor}
+        borderColor={forwardButton?.borderColor}
+      >
+        {forwardButton?.value || 'Next'}
+      </Button>
+    )
+
+    const buttonElement = isLastStep ? waitingOrConfirmButton : nextButton
+
+    return buttonElement
+  }
+
+  const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
+    if (errors.message) {
+      if (trackEvents) {
+        Analytics.trackActionEvent(`${steppersData[stepCurrent].label} Error`, {
+          error_message: errors.message || 'An error occurred!',
+        })
+      }
+      return <Alert type="error" alertDescription={errors.message} />
+    }
+  }
+
+  const handleRedirectToStepWithError = (
+    error: SdkExceptions.ErrorResponseData
+  ) => {
+    if (error.errors) {
+      let index = 0
+      setStepCurrent(index)
+    }
+  }
+
+  useEffect(() => {
+    handleActionButtonInErrorStep()
+  }, [useFormMethods.formState, stepCurrent])
+
+  useEffect(() => {
+    if (error !== null) {
+      handleRedirectToStepWithError(error)
+      setFormErrors(error)
+    } else if (success !== null) {
+      setFormErrors(null)
+    }
+  }, [error, success])
+
+  useEffect(() => {
+    if (steppersData.length > 6) {
+      throw new Error('This component has a limit of 6 steps.')
+    } else {
+      const fieldList: string[] = Object.keys(useFormMethods.getValues())
+      setFieldList(fieldList)
+    }
+  }, [steppersData])
+
+  return (
+    <div className={classesMain.root}>
+      <form onSubmit={useFormMethods.handleSubmit(onSubmitValidate)}>
+        {
+          <Stepper activeStep={stepCurrent}>
+            {steppersData.map((item, index) => (
+              <Step
+                key={`step${index}`}
+                className={clsx(classesStep.root, {
+                  [classesStep.active]: index === stepCurrent,
+                })}
+              >
+                <StepLabel
+                  className="translate"
+                  alternativeLabel
+                  StepIconComponent={StyleStepIcon}
+                >
+                  <Typography
+                    className={clsx(classesMain.labelContainer, {
+                      [classesMain.active]: index === stepCurrent,
+                    })}
+                  >
+                    {item.label}
+                  </Typography>
+                </StepLabel>
+              </Step>
+            ))}
+          </Stepper>
+        }
+
+        {/* general error alert area */}
+        {formErrors !== null && handleDisplayAlertError(formErrors)}
+
+        {/* Steps body area */}
+        {handleDisplaySteps(stepCurrent)}
+
+        {/* Button area */}
+        <GridButtons>
+          <NextAndConfirmButton>
+            {handleNextAndConfirmButton()}
+          </NextAndConfirmButton>
+          <CancelButton hiddenButton={hiddenCancelButton}>
+            <Button
+              key="cancel"
+              type="button"
+              buttonType="outlinedSecondary"
+              onClick={handleCancel}
+              disabled={disabledCancel || submitting}
+            >
+              Cancel
+            </Button>
+          </CancelButton>
+          <PreviousButtons>
+            {stepCurrent > 0 && (
+              <Button
+                key="back"
+                type="button"
+                buttonType="outlinedAuxiliary"
+                icon="leftArrow"
+                onClick={handlePrev}
+                disabled={submitting}
+              >
+                Previous
+              </Button>
+            )}
+          </PreviousButtons>
+        </GridButtons>
+      </form>
+    </div>
+  )
+}
+
+StepForm.defaultProps = {
+  steppersData: [],
+  onSubmit: () => {},
+  onCancel: () => {},
+  disabledNext: false,
+  disabledConfirm: false,
+  disabledCancel: false,
+  submitting: false,
+  waitingMode: false,
+  error: null,
+  success: null,
+  trackEvents: true,
+}
+
+export default StepForm

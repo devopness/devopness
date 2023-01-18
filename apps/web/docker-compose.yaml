@@ -1,0 +1,34 @@
+version: '3.8'
+
+networks:
+  devopness-web:
+    name: devopness-web
+
+services:
+  # TO DO: setup nginx so we can test/run app in production mode served as HTML instead of Node.js
+  # nginx:
+  #   image: nginx:1.22.0
+  #   container_name: devopness-web-nginx
+  #   ports:
+  #     - "80:80"
+  #   volumes:
+  #     - .:/var/www/devopness-web
+  #     - ./docs/devopness-web.conf:/etc/nginx/conf.d/devopness-web.conf
+  #   depends_on:
+  #     - web
+  #   networks:
+  #     - devopness-web
+
+  web:
+    image: devopness-web:${DEVOPNESS_WEB_IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: Dockerfile-dev
+    container_name: devopness-web
+    ports:
+      - "9000:9000"
+    volumes:
+      - .:/app
+    networks:
+      - devopness-web
+    command: yarn && yarn start

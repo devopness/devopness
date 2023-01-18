@@ -1,0 +1,272 @@
+import { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
+
+import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
+import { DropdownOption } from 'src/components/Dropdown'
+import { SubMenuButtonProps } from 'src/components/SubMenu'
+import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
+import { getColor } from 'src/helpers/theme'
+import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
+
+export const breadcrumbFetchOptions = {
+  revalidateIfStale: false,
+  revalidateOnFocus: false,
+}
+
+export interface Route {
+  /**
+   * Route regex
+   */
+  regex: string
+  /**
+   * Navigate settings
+   */
+  meta: {
+    /**
+     * Flag to indicate if the route is a fallback breadcrumb
+     */
+    placeholder?: boolean
+    /**
+     * Breadcrumbs settings
+     */
+    breadcrumbs: CrumbProps[]
+    /**
+     * Subcrumbs settings
+     */
+    subcrumbs: NavigateOptionProps[]
+    /**
+     * Button settings in the submenu
+     */
+    submenuButtons: SubMenuButtonProps[]
+    /**
+     * Dialog box setting to remove records
+     */
+    deleteDialog?: DeleteDialogProps
+    /**
+     * Breadcrumb style manually
+     */
+    breadcrumbsStyle: {
+      borderColor: string
+      backgroundColor: string
+    }
+  }
+}
+
+export const navigateTo = (to: string) => () => {
+  navigate(to, {
+    state: {
+      previous_pathname: location.pathname,
+    },
+  })
+}
+export const getProfileBreadcrumb = (
+  project: SdkModels.ProjectRelation,
+  isProjectOwner: boolean
+): CrumbProps => ({
+  badge: {
+    bgColor: isProjectOwner ? '#4a526a' : '#fdba62',
+    textColor: isProjectOwner ? '#FFF' : '#4a526a',
+  },
+  label: `${project.created_by_user?.name}`,
+  onClick: navigateTo('/projects'),
+  list: [],
+})
+
+export interface BreadcrumbsStyleType {
+  borderColor: string
+  backgroundColor: string
+}
+
+interface CrumbConfigurationOptionProps {
+  label: string
+  resourceType?: SdkModels.ResourceType
+  breadcrumbsStyle: BreadcrumbsStyleType
+  navigationPath: string
+  icon?: CrumbAvatar
+  badge?: CrumbAvatar
+}
+export const getCrumbConfigurationOption = (
+  resourceType?: SdkModels.ResourceType
+) => {
+  const crumbDefault: CrumbConfigurationOptionProps = {
+    label: 'Not Found',
+    breadcrumbsStyle: {
+      borderColor: '#dfe6ff',
+      backgroundColor: '#FFF',
+    },
+    navigationPath: '',
+  }
+
+  if (!resourceType) {
+    return crumbDefault
+  }
+
+  const crumbsByModuleResource: CrumbConfigurationOptionProps[] = [
+    {
+      label: 'Servers',
+      icon: { name: 'server', bgColor: getColor('server') },
+      resourceType: SdkModels.ResourceType.Server,
+      breadcrumbsStyle: {
+        borderColor: '#0496F5',
+        backgroundColor: '#EBFAFB',
+      },
+      navigationPath: 'servers',
+    },
+    {
+      label: 'Applications',
+      icon: { name: 'devices', bgColor: getColor('applications') },
+      resourceType: SdkModels.ResourceType.Application,
+      breadcrumbsStyle: {
+        borderColor: '#786efd',
+        backgroundColor: '#f2f2fa',
+      },
+      navigationPath: 'applications',
+    },
+    {
+      label: 'Services',
+      icon: { name: 'fillGearFill', bgColor: getColor('service') },
+      resourceType: SdkModels.ResourceType.Service,
+      breadcrumbsStyle: {
+        borderColor: '#B5A7A2',
+        backgroundColor: '#FAF8F1',
+      },
+      navigationPath: 'services',
+    },
+    {
+      label: 'SSH keys',
+      icon: { name: 'key', bgColor: getColor('sshKey') },
+      resourceType: SdkModels.ResourceType.SshKey,
+      breadcrumbsStyle: {
+        borderColor: '#F67771',
+        backgroundColor: '#FFF3F3',
+      },
+      navigationPath: 'ssh-keys',
+    },
+    {
+      label: 'Cron jobs',
+      icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
+      resourceType: SdkModels.ResourceType.Cronjob,
+      breadcrumbsStyle: {
+        borderColor: '#A39015',
+        backgroundColor: '#F6F4E7',
+      },
+      navigationPath: 'cronjobs',
+    },
+    {
+      label: 'Daemons',
+      icon: { name: 'eye2Line', bgColor: getColor('daemon') },
+      resourceType: SdkModels.ResourceType.Daemon,
+      breadcrumbsStyle: {
+        borderColor: '#537E8C',
+        backgroundColor: '#EDF2F3',
+      },
+      navigationPath: 'daemons',
+    },
+    {
+      label: 'Network rules',
+      icon: { name: 'security', bgColor: getColor('networkRule') },
+      resourceType: SdkModels.ResourceType.NetworkRule,
+      breadcrumbsStyle: {
+        borderColor: '#F8BF4D',
+        backgroundColor: '#FFF9F0',
+      },
+      navigationPath: 'network-rules',
+    },
+    {
+      label: 'Applications',
+      icon: { name: 'devices', bgColor: getColor('applications') },
+      resourceType: SdkModels.ResourceType.Deployment,
+      breadcrumbsStyle: {
+        borderColor: '#786efd',
+        backgroundColor: '#f2f2fa',
+      },
+      navigationPath: 'applications',
+    },
+    {
+      label: 'Applications',
+      icon: { name: 'devices', bgColor: getColor('applications') },
+      resourceType: SdkModels.ResourceType.SslCertificate,
+      breadcrumbsStyle: {
+        borderColor: '#dfe6ff',
+        backgroundColor: '#FFF',
+      },
+      navigationPath: 'applications',
+    },
+  ]
+
+  return (
+    crumbsByModuleResource.find(
+      (crumb) => crumb.resourceType === resourceType
+    ) || crumbDefault
+  )
+}
+
+export const navigationModuleOptions = (
+  projectId: number,
+  environmentId?: number
+): DropdownOption[] => {
+  const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
+    const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
+    return { label, icon, badge }
+  }
+  let moduleOptions: DropdownOption[] = []
+
+  if (environmentId) {
+    const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
+
+    moduleOptions = [
+      ...moduleOptions,
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Application),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/applications/`),
+        active: window.location.pathname.includes('applications/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
+        active: window.location.pathname.includes('servers/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/network-rules/`),
+        active: window.location.pathname.includes('network-rules/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
+        active: window.location.pathname.includes('cronjobs/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
+        active: window.location.pathname.includes('ssh-keys/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
+        active: window.location.pathname.includes('daemons/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+      {
+        ...getDropdownModuleOption(SdkModels.ResourceType.Service),
+        brokenSequence: false,
+        onClick: navigateTo(`${navigateBasePathEnvironment}/services/`),
+        active: window.location.pathname.includes('services/'),
+        activeColor: getColor('navigationActiveSection'),
+      },
+    ]
+  }
+
+  return moduleOptions
+}

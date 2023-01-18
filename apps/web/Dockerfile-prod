@@ -1,0 +1,14 @@
+FROM node:18 as builder
+
+WORKDIR /app
+COPY . .
+
+RUN yarn install 
+RUN yarn build 
+
+FROM nginx:1.21.6-alpine
+
+EXPOSE 80
+WORKDIR /usr/share/nginx/
+COPY --from=builder /app/public/* html/
+

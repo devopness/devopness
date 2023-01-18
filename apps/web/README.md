@@ -1,77 +1,282 @@
-# Devopness
+# Devopness Web
 
-This project is a running react project production-ready.
+[![pipeline status](https://gitlab.com/devopness/devopness-web-app/badges/devel/pipeline.svg)](https://gitlab.com/devopness/devopness-web-app/commits/devel)
 
-## Running the app with docker-compose
+`Devopness` aims to drastically change the way software developers deploy applications and manage on-premise and cloud servers in a secure and performant fashion.
 
-The best way to run this application it's by using docker-compose. Use the following steps to run it in your machine.
+By streamlining essential DevOps practices we're making first-class software deployment and server management tools accessible and affordable to every developer in the world.
 
-### App requirements
+This project is the `Devopness` frontend web application.
 
-Install:
+# Development & Testing - Docker, recommended
+## Pre-requisites
+- [Docker](https://www.docker.com/products/docker-desktop/)
+- [make](https://www.gnu.org/software/make/)
+  - `make` is pre-installed in most Linux systems. In `macOS` it is included as part of the `Xcode` command line utils
 
-- `docker`
-- `docker-compose`
-
-Check the `docker` vs `docker-compose` [compatibility matrix](https://docs.docker.com/compose/compose-file/compose-versioning/#compatibility-matrix) to make sure your running version of docker supports the compose version specified in `./docker-compose.yml` at the root of this repo.
-
-### How to?
-
-After installing the packages mentioned above in your system you use the following commands: 
-
-```sh
-# Run in development mode
-docker-compose up
-
-# Run only the app
-docker-compose up app
-
-# To build a local image of the app
-docker build -t devopness .
-
-# Then run it
-docker run devopness
+## Setup local environment
+Build dev image with development tools similar to tech stack used in CI/CD:
+```bash
+# just build the dev image. Once this succeeds an image will be available
+# with dependencies already installed in `node_modules` folder
+# P.S.: if you host OS is different from container OS, the `node_modules`
+# in your host will be updated by `yarn` to use container OS versions of
+# all packages
+make build-dev
 ```
-Access the running app
-The app container will be listening to HTTP requests on port 9000.
-Open a web browser and navigate to `http://localhost:9000`
+
+## Run tests in local environment
+```bash
+# run tests, using image built with `make build-dev`
+# if image is not built, this command will build it
+make test
+```
+
+## Run the application in dev mode
+```bash
+# start the application in dev mode with hot reload
+make dev
+```
+
+# Setup and run in local machine with Node.js, without Docker
+
+- In a terminal window, run `yarn -v` and `node -v` to make sure you have the latest stable versions of Yarn and Node.js® installed. If any of those commands are not available, execute the steps below to install them:
+  - Then, configure `nodejs` using `npm`, and check the version installed using `node -v`;
+  - And last, install the package [`yarn`](https://yarnpkg.com/getting-started/install);
+- Clone this repo;
+- In the project root folder:
+  - Run `yarn install` in order to install all dependencies;
+  - Copy the contents of the `.env.example` file to a new `.env` file;
+- In the `.env` file, set the URL of the API server to be used by your instance of this web app.
+
+**Example:**
+
+```
+API_BASE_URL="https://staging-api.devopness.com"
+```
+
+> Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file. Please, check out the next section for commands for that.
+
+## Useful commands
+
+### yarn start
+
+Start the project as a `Node.js®` app in development mode.
+
+### yarn build
+
+Just build the application assets in production mode, without starting it.
+
+### yarn serve
+
+Start a local server loading the pre-built assets and serve the app as a static HTML site.
+
+After the app has been started, open a web browser and navigate to `http://localhost:9000`.
+
+> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `yarn start -p 9999`.
+
+
+## Code style:
+
+In order to ensure a uniform code style throughout the repository, we use [Eslint](https://eslint.org/) and [Prettier](https://prettier.io/). Both solutions can be promptly integrated into your favorite editor (this is the recommended way to use them).
+
+Integrate ESlint and Prettier in your IDE so that while you are coding you will be driven to style the code in accordance with our standard, it is not mandatory though, as your code will be formatted in the pre-commit stage these plugins are meant just to help you out.
+
+If you are using an IDE which supports Prettier make sure to set prettier as your default formatter, on VS Code you can do it by clicking with the right button in a javascript file and selecting `Format Document With...` and then `Configure Default Formatter` selecting `Prettier - Code Formatter` to be your `default` code formatter.
+
+Check out [ESLint Editor Integration](https://eslint.org/docs/user-guide/integrations#editors) and [Prettier Editor Integration](https://prettier.io/docs/en/editors.html) for further instructions.
+
+## How to create a new module using redux on the Devopness Web App
+
+> Note: Deprecated, go to section: [How to create a new module using SWR](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#how-to-create-a-new-module-using-swr)
+
+Our application uses Redux as a single source of truth in terms of state management. That means one thing: every re-renderization of our application's pages must be triggered by actions registered in our Redux store. Speaking of store, our Redux Architecture was implemented following the "Duck Pattern". This is a famous pattern which helps applications escalate fast and while keeping the code maintainable. You can read more about this pattern on its [Creator's Github repository](https://github.com/erikras/ducks-modular-redux). With that said, let us get to work.
+Every single module of our application which relies on redux to re-render consists of four archives: `constants`, `reducers`, `epics` and `index`. A short abstract of each file's existence purpose is provided below:
+
+1. Constants: as the name suggests, this is the file where we define our actions, which are constants that trigger functions and eventually pages re-renders.
+2. Reducers: reducers are similar to pipelines, which will lead the course of our application according to which action was triggered. This file contains functions such as CRUD.
+
+3. Epics: in our application, epics are the interface that establishes the communication between our Web App and the API (SDK). The module's actions will trigger a request to the API through an epic function.
+4. Index: the entrypoint of our redux architecture. Here, the payload of an action is mounted and sent to the files described above.
+
+### The step-by-step
+
+The structure below showcases how our folders are distributed in the Devopness Web App. As you can see, every module has its redux logic packaged in a folder, which carries the name of that module. All those folders are contained in the redux folder.
+
+```md
+- src
+  - app
+  - assets
+    .
+    .
+    .
+  - redux
+    - <newModule>
+      - constants
+      - epics
+      - reducer
+      - index
+```
+
+With this in mind, the following step-by-step could help you implement a new redux module:
+
+1.  Create the folder `src/redux/<newModule>`;
+
+2.  Create `src/redux/<newModule>/constants.ts` exporting the actions you want your module to have;
+
+    2.1. Note: the `constants` file should follow the previously mentioned Duck Pattern.
+
+3.  Create `src/redux/<newModule>/reducer.ts` with the switch/case structure to determine what will happen according to the actions created;
+
+4.  Create `src/services/devopness/<newModule>` and implement the functions that will communicate with the API.
+
+5.  Create `src/redux/<newModule>/epics.ts` so the actions can send requests to the API, using the file created on step 4.
+
+6.  Create the file `src/redux/<newModule>/index.ts` and the functions that will dispatch the actions created in the constants file.
+
+7.  Update `src/redux/root.ts` by including the <newModule> files into it.
+
+    7.1. Note: this is necessary to make all the new module's actions available throughout our application.
+
+8.  Update `src/redux/type.d.ts` including the new module types into the global type interface.
+
+    8.1 Note: this step is necessary since we are using TypeScript.
+
+           fetcher,
+
+## How to create a new module using SWR on the Devopness Web App
+
+### The step-by-step
+
+The structure below shows how our folders are distributed in the Devopness Web App. As you can see, each module can have two `hooks`, which carry the name of that module, one singular and suffixed with `List`. The singular `hook` is used for data manipulation, ie creating, editing and deleting. The suffixed `hook` is used to fetch lists of data.
+
+```md
+- src
+  - app
+  - assets
+    .
+    .
+    .
+  - services
+    - hooks
+      - Example.ts
+      - ExampleList.ts
+```
+
+1.  To fetch a list of data
+
+    1.1. Create a new file in `src/services/hooks/<newModules>List.ts`
+
+    1.2. Create a function to SWR use with `fetcher`, example:
+
+    ```ts
+    const fetcher = async (pageNumber: number) =>
+      devopnessApi.newModules.listNewModules(pageNumber)
+    ```
+
+    > Note: See the documentation for more details on fetching data: https://swr.vercel.app/docs/data-fetching
+
+    1.3. Create a function to return the states that you need, using `useSWR` to fetch data, example:
+
+    ```js
+    const useNewModuleList = () => {
+      const { data, error, mutate, isValidating } = useSWR(
+        [
+          pageNumber,
+          `/newModule?page=${pageNumber}`
+        ]
+        fetcher,
+      )
+
+      return {
+        data,
+        error,
+        mutate,
+        isValidating
+      }
+    }
+    ```
+
+    > Note: Note that the function name starts with `use`, for code standardization
+    > Note: The first parameter of the `SWR` is an `array` where the first items are the parameters used by the `fetcher` function, and the last one a string used just to make it clearer which key the `SWR` will use
+
+2.  To create a new item
+
+    2.1. Create a new file in `src/services/hooks/<newModule>.ts`
+
+    2.2. Create a function to `SWR` use with fetcher, example:
+
+    ```ts
+    const fetcher = async (moduleId: number) =>
+      devopnessApi.newModules.getNewModule(moduleId)
+    ```
+
+    > Note: I's recommended that this `fetcher` return a single data object
+    > Note: See the documentation for more details on fetching data: https://swr.vercel.app/docs/data-fetching
+
+    2.3. Create a function to return the states you need, using `useSWR` to fetch data and a `Function Scope` to perform item creation, example:
+
+    ```js
+    const useNewModules = (moduleId: number) => {
+      const { data, error, mutate, isValidating } = useSWR(
+        [
+          moduleId ,
+          `/newModule/${moduleId }`
+        ]
+        fetcher,
+      )
+      const [ isCreating, setIsCreating ] = useState(false)
+
+      const create = async (
+        data: any,
+        callbackSuccess?: (response: ApiResponse) => void
+        callbackError?: (error: Error) => void
+      ) => {
+        setIsUpdating(true)
+
+        handleApiMutate(
+          async () => devopnessApi.projects.teams.addTeam(projectId, team),
+          callbackSuccess,
+          callbackError
+        )
+
+        setIsUpdating(false)
+      }
+
+      return {
+        data,
+        error,
+        mutate,
+        isValidating,
+        isCreating,
+        create
+      }
+    }
+    ```
+
+    > Note: The last two parameters must be `callbacks`, the first on success and the second on error
+    > Note: The first parameter of the `SWR` is an `array` where the first items are the parameters used by the `fetcher` function, and the last one a string used just to make it clearer which key the `SWR` will use
+
+3.  To edit a item
+
+    3.1 Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section [To create a new item](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item)
+
+    3.2 Create a `Function Scope` to perform item edition, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
+
+4.  To delete a item
+    4.1. Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section [To create a new item](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item)
+
+    4.2. Create a `Function Scope` to perform item deletion, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
+
+## Contributing
+
+Contributions to this project are always welcome.
+Before you start reporting issues or committing new features and bug fixes, please read - and make sure you agree to - the contents of the following docs:
+
+- [Code of Conduct](docs/CODE_OF_CONDUCT.md)
+- [Coding Standards](TO BE DONE)
+- [Branching model and Git Best Practices](docs/git.md)
 
 ---
 
-## Running locally
-
-Set your env first. Go to your `.zshrc` or `.bashrc` and append the following variables:
-
-```sh
-# Devopness variables
-export NODE_ENV=development
-export SRC_PATH=src/app/index.js
-export BUILD_DIR=$HOME/devopness-web-app/public/
-export APP_RESOLVE=src/app
-export ASSETS_RESOLVE=src/assets
-export MODULES_RESOLVE=node_modules
-export APP_HTML=src/assets/index.pug
-export APP_LOGO=src/assets/images/logo.png
-export APP_TITLE="My awesome motherfucker pwa!"
-```
-
-Use `source` at your terminal config file or open a new terminal and try to run the app locally =D.
-
-To see the documentation using Docz, clone the repository, access its folder and run
-
-```sh
-yarn && yarn docz:dev
-```
-
-Basic commands
-
-```sh
-# Build the project under ./public/ directory
-yarn build
-
-# Start a local server for the app
-yarn start
-```
-
-Check the `/docs` folder above to see the Markdown files.
 Have a nice coding! 😎

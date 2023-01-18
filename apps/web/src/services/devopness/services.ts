@@ -1,0 +1,108 @@
+import { SdkModels } from '@devopness/sdk-js'
+
+import devopnessApi, { handleApiResponse } from './api'
+
+export default {
+  fetchProjectServices: (
+    projectId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () =>
+        devopnessApi.environments.services.listEnvironmentServices(projectId),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  fetchServiceById: (
+    serviceId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.services.getService(serviceId),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  addService: (
+    environmentId: number,
+    serviceCreate: SdkModels.ServiceEnvironmentCreate,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () =>
+        devopnessApi.environments.services.addEnvironmentService(
+          environmentId,
+          serviceCreate
+        ),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  reloadServiceById: (
+    serviceId: number,
+    serviceReload: SdkModels.ServiceReload,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.services.reloadService(serviceId, serviceReload),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  restartServiceById: (
+    serviceId: number,
+    serviceRestart: SdkModels.ServiceRestart,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.services.restartService(serviceId, serviceRestart),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  updateStatusServiceById: (
+    serviceId: number,
+    serviceStatusUpdate: SdkModels.ServiceUpdateStatus,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () =>
+        devopnessApi.services.updateStatusService(
+          serviceId,
+          serviceStatusUpdate
+        ),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  updateServiceById: (
+    serviceId: number,
+    serviceUpdate: SdkModels.ServiceUpdate,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.services.updateService(serviceId, serviceUpdate),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+  deleteServiceById: (
+    serviceId: number,
+    callbackSuccess: Function,
+    callbackError: Function
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.services.deleteService(serviceId),
+      callbackSuccess,
+      callbackError,
+      { handleResponse: (response) => response }
+    ),
+}

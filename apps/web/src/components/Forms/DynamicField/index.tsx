@@ -1,0 +1,132 @@
+import React, { RefObject } from 'react'
+import { Input, Select } from 'src/components/Forms'
+import { Controller, useFormContext, UseFormMethods } from 'react-hook-form'
+import TextArea from '../TextArea'
+
+export interface LabelProps {
+  value: string
+  help?: boolean
+  helpValue?: string
+}
+
+export type FieldTypes = 'text' | 'boolean' | 'number' | 'string'
+
+interface MapFieldProps {
+  type: FieldTypes
+  name: string
+  label?: {
+    value: string
+    help?: boolean
+    helpValue?: string
+  }
+  inputref: RefObject<HTMLSelectElement>
+  error?: { message: string } | null
+}
+export interface DynamicFieldProps {
+  name: string
+  validation: {
+    type: FieldTypes
+    required: boolean
+    min: number
+    max: number
+  }
+  defaultValue:
+  | string
+  | number
+  | boolean
+  | null
+  | { label: string; value: boolean }
+  form: UseFormMethods
+  error?: {
+    message: string
+  } | null
+  label?: LabelProps
+}
+
+const MapField = ({ type, ...props }: MapFieldProps) =>
+  ({
+    string: <Input {...props} type='text' />,
+    text: <TextArea {...props} type={type} />,
+    number: <Input {...props} type={type} />,
+    boolean: (
+      <Select
+        {...props}
+        options={[
+          { label: 'Yes', value: true },
+          { label: 'No', value: false },
+        ]}
+      />
+    ),
+  }[type])
+
+export const DynamicField = ({
+  defaultValue,
+  name,
+  validation: { min, max, type, required },
+  form,
+  error,
+  label,
+}: DynamicFieldProps) => {
+  const validationMessage = `The ${label?.value} value must be between ${min} and ${max}`
+  const validation = {
+    number: {
+      required,
+      min: {
+        value: min,
+        message: validationMessage,
+      },
+      max: {
+        value: max,
+        message: validationMessage,
+      },
+    },
+    string: {
+      required,
+      minLength: {
+        value: min,
+        message: validationMessage,
+      },
+      maxLength: {
+        value: max,
+        message: validationMessage,
+      },
+    },
+    text: {
+      required,
+      minLength: {
+        value: min,
+        message: validationMessage,
+      },
+      maxLength: {
+        value: max,
+        message: validationMessage,
+      },
+    },
+    boolean: {
+      required,
+    },
+  }
+
+  return (
+    <Controller
+      control={form.control}
+      name={name}
+      rules={validation[type]}
+      defaultValue={defaultValue ?? ''}
+      render={({ ref, ...props }) => {
+        return (
+          <MapField
+            label={label}
+            type={type}
+            inputref={ref}
+            error={error}
+            data-testid="rendered-field"
+            {...props}
+          />
+        )
+      }}
+    />
+  )
+}
+
+export default DynamicField

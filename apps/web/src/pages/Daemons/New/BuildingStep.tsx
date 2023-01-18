@@ -1,0 +1,165 @@
+import React, { useState, useEffect } from 'react'
+import { Controller, useFormContext } from 'react-hook-form'
+
+import { Row, RowItem } from './styled'
+import { useProjects } from 'src/app/redux/projects'
+import { Input, Select, Text, Label } from 'src/components/Forms'
+
+export interface SelectOption {
+  label: string
+  value: string
+}
+
+const BuildingStep = () => {
+  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
+
+  const { openedProject } = useProjects()
+  const { setValue, register, control, formState } = useFormContext()
+
+  const handleSetOptionDefault = (
+    field: string,
+    option: Record<string, any>
+  ) => {
+    setValue(field, option)
+  }
+
+  const handleSetProjectUserOptions = () => {
+    const project = openedProject.data
+
+    if (Array.isArray(project.os_users)) {
+      const projectUserOptions = project.os_users.map(
+        (projectUser: Record<string, any>) => ({
+          label: projectUser.name,
+          value: projectUser.name,
+        })
+      )
+
+      setUserOptions(projectUserOptions)
+    }
+  }
+
+  useEffect(() => {
+    if (openedProject.data !== null) {
+      handleSetProjectUserOptions()
+    }
+  }, [openedProject.data])
+
+  useEffect(() => {
+    const [firstOption] = userOptions
+
+    if (firstOption) {
+      handleSetOptionDefault('run_as_user', firstOption)
+    }
+  }, [userOptions])
+
+  return (
+    <>
+      <Text
+        title="Keep your product running by instantly resuming downed processes"
+        subTitle={`
+        A Daemon provides continuous support to product functioning,
+        keeping the number of indicated instances operating by executing
+        them according to the applied definitions and looking to reduce
+        downtime, in case a process goes down for some reason.
+      `}
+      />
+
+      <Label value="Name" />
+      <Input
+        type="text"
+        key="name"
+        name="name"
+        placeholder="Name your daemon"
+        error={formState.errors?.name}
+        inputref={register({ required: true })}
+      />
+
+      <Label
+        value="Command"
+        help
+        helpValue="The command-line usually used to run the process"
+      />
+      <Input
+        type="text"
+        key="command"
+        name="command"
+        placeholder="php artisan horizon"
+        error={formState.errors?.command}
+        inputref={register({ required: true })}
+      />
+
+      <Label
+        value="Working Directory"
+        help
+        helpValue="The directory where the user need to be to run the command"
+      />
+      <Input
+        type="text"
+        key="working_directory"
+        name="working_directory"
+        placeholder="/app"
+        error={formState.errors?.working_directory}
+        inputref={register({ required: true })}
+      />
+      <Row>
+        <RowItem>
+          {userOptions && (
+            <>
+              <Label
+                value="Run as"
+                help
+                helpValue={`
+                We recommend running your Daemons
+                under a system user account that has
+                only the required privileges.
+                Using root for a Daemon should be very
+                rare and avoided whenever possible.
+              `}
+              />
+              <Controller
+                control={control}
+                render={({ ref, ...controllerProps }) => (
+                  <Select
+                    inputref={ref}
+                    options={userOptions}
+                    error={formState.errors?.run_as_user}
+                    placeholder="Select a user"
+                    {...controllerProps}
+                  />
+                )}
+                key="run_as_user"
+                name="run_as_user"
+                rules={{ required: true }}
+                defaultValue={null}
+              />
+            </>
+          )}
+        </RowItem>
+        <RowItem>
+          <Label
+            value="Process to keep"
+            help
+            helpValue="The minimum number required process you need to maintain running"
+          />
+          <Input
+            type="number"
+            key="process_count"
+            name="process_count"
+            min={1}
+            max={99}
+            defaultValue="1"
+            error={formState.errors?.process_count}
+            inputref={register({
+              max: {
+                value: 99,
+                message: 'The maximum process number is 99!',
+              },
+            })}
+          />
+        </RowItem>
+      </Row>
+    </>
+  )
+}
+
+export default BuildingStep

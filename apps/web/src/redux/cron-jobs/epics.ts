@@ -1,0 +1,77 @@
+import { ActionsObservable, combineEpics, ofType } from 'redux-observable'
+import { mergeMap } from 'rxjs/operators'
+
+import { CreateActionProps } from '../../helpers/redux'
+import { cronJobs } from '../../services/devopness'
+import {
+  ADD_CRON_JOBS,
+  Actions,
+  DELETE_CRON_JOBS,
+  FETCH_CRON_JOBS_BY_ID,
+  UPDATE_CRON_JOB,
+  addCronJobsDone,
+  addCronJobsError,
+  deleteCronJobsDone,
+  deleteCronJobsError,
+  fetchCronJobsByIdDone,
+  fetchCronJobsByIdError,
+  updateCronJobDone,
+  updateCronJobError,
+} from './constants'
+
+export const fetchCronJobsById = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(FETCH_CRON_JOBS_BY_ID),
+    mergeMap<CreateActionProps, any>((action) =>
+      cronJobs.fetchCronJobsById(
+        action.payload.params.cronJobId,
+        fetchCronJobsByIdDone,
+        fetchCronJobsByIdError
+      )
+    )
+  )
+
+export const addCronJobs = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(ADD_CRON_JOBS),
+    mergeMap<CreateActionProps, any>((action) =>
+      cronJobs.addCronJobs(
+        action.payload.params.environmentId,
+        action.payload.params.data,
+        addCronJobsDone,
+        addCronJobsError
+      )
+    )
+  )
+
+export const updateCronJob = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(UPDATE_CRON_JOB),
+    mergeMap<CreateActionProps, any>((action) =>
+      cronJobs.updateCronJob(
+        action.payload.params.data.id,
+        action.payload.params.data,
+        updateCronJobDone,
+        updateCronJobError
+      )
+    )
+  )
+
+export const deleteCronJobs = (action$: ActionsObservable<Actions>) =>
+  action$.pipe(
+    ofType(DELETE_CRON_JOBS),
+    mergeMap<CreateActionProps, any>((action) =>
+      cronJobs.deleteCronJobs(
+        action.payload.params.keyId,
+        deleteCronJobsDone,
+        deleteCronJobsError
+      )
+    )
+  )
+
+export default combineEpics(
+  fetchCronJobsById,
+  addCronJobs,
+  updateCronJob,
+  deleteCronJobs
+)

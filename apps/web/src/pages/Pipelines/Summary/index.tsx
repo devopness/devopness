@@ -1,0 +1,149 @@
+import React, { Fragment, useEffect, useState } from 'react'
+import { Column } from 'react-table'
+
+import moment from 'moment'
+
+import { ActionsContainer } from './styled'
+import loadingTableCells from 'src/assets/static/loadingTableCells'
+import TableWrapper from 'src/common/TableWrapper'
+import Button, { ButtonType } from 'src/components/Button'
+import Table from 'src/components/Table'
+import Tooltip from 'src/components/Tooltip'
+import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
+import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import { useNotificationWithEffect } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+
+const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
+
+interface PipelineData {
+  actions?: any
+  id: string
+  name: string
+  resource_type: string
+  created_at?: string
+  updated_at?: string | JSX.Element
+}
+
+interface PipelinesSummaryProps {
+  projectId: string
+  environmentId: string
+  resourceId: string
+  resource: keyof PipelineResourceTypes
+}
+
+const PipelinesSummary = ({
+  projectId,
+  environmentId,
+  resourceId,
+  resource,
+}: PipelinesSummaryProps) => {
+  const [tableData, setTableData] = useState<PipelineData[]>([])
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const [notification, setNotification] = useState<string | null>(null)
+
+  const { data: pipelines, isLoading } = useBreadcrumbState(
+    usePipelinesByResource(resource, parseInt(resourceId), currentPage)
+  )
+  useNotificationWithEffect(
+    () => setNotification(null),
+    notification,
+    'success'
+  )
+
+  const { navigate } = useLocation()
+
+  const columns = (): Column<PipelineData>[] => [
+    { accessor: 'name', Header: 'NAME' },
+    { accessor: 'updated_at', Header: 'UPDATED AT' },
+    {
+      accessor: 'actions',
+      Header: '',
+      Cell: (data) => {
+        return (
+          <ActionsContainer key={data.row.id}>
+            <Button
+              type="button"
+              typeSize="medium"
+              color={getColor('primary')}
+              buttonType={ButtonType.OutlinedSecondary}
+              onClick={() => {
+                navigate(
+                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/`
+                )
+              }}
+            >
+              Details
+            </Button>
+          </ActionsContainer>
+        )
+      },
+    },
+  ]
+
+  useEffect(() => {
+    setPageCount(pipelines?.pageCount)
+  }, [pipelines?.pageCount, setPageCount])
+
+  const handleTableData = (pipelines: PipelineData[]) => {
+    const handleFormatData = (date: string) =>
+      moment(date).format('DD MMM YYYY, HH:mm a')
+
+    const tableListData = pipelines.map((data) => {
+      const getUpdateDate = () => {
+        const updatedAtTooltip = data.updated_at
+          ? handleFormatData(String(data.updated_at))
+          : '—'
+        return (
+          <Tooltip title={updatedAtTooltip} enableOnlyWithEllipsisPoints>
+            {updatedAtTooltip}
+          </Tooltip>
+        )
+      }
+      const newData = {
+        ...data,
+        updated_at: getUpdateDate(),
+        name: data.name,
+      }
+
+      return newData
+    })
+
+    setTableData(tableListData)
+  }
+
+  useEffect(() => {
+    if (Array.isArray(pipelines?.data)) {
+      handleTableData(pipelines?.data)
+    }
+  }, [pipelines])
+
+  return (
+    <Fragment>
+      <TableWrapper
+        isLoading={isLoading}
+        loadingTableCells={loadingTableCells.pipelines}
+        isEmpty={!pipelines?.data?.length}
+        emptyData={{
+          image: EMPTY_APPLICATIONS,
+        }}
+        paginationData={{
+          pageCount: pipelines?.pageCount,
+          paginationProps: pagination,
+        }}
+      >
+        <Table<PipelineData>
+          data={tableData}
+          columns={columns()}
+          hoverColor={getColor('lightApplications')}
+        />
+      </TableWrapper>
+    </Fragment>
+  )
+}
+
+export default PipelinesSummary

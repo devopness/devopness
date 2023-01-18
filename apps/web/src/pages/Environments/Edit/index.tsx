@@ -1,0 +1,247 @@
+import React, { useEffect, useState } from 'react'
+import { useForm, Controller } from 'react-hook-form'
+
+import { SdkModels } from '@devopness/sdk-js'
+
+import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
+import { useStaticData } from 'src/app/redux/static-data'
+import {
+  Text,
+  Illustration,
+  Label,
+  Input,
+  Container,
+  Button,
+} from 'src/components/Forms'
+import Alert from 'src/components/Forms/Alert'
+import Select, { OptionProps } from 'src/components/Forms/Select'
+import { Analytics } from 'src/helpers/Analytics'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { useNotifications } from 'src/hooks/notification'
+import useFormError, { parseApiError } from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useEnvironment from 'src/services/hooks/environment'
+import int from 'src/utils/int'
+
+interface FormData {
+  type: {
+    label: string
+    value: any
+  }
+  name: string
+}
+
+interface EditEnvironmentProps {
+  environmentId: string
+  projectId: string
+}
+
+const environmentImage = getImageAssetURLFor('add-environment-image.png')
+
+const EditEnvironment = ({
+  environmentId,
+  projectId,
+}: EditEnvironmentProps) => {
+  const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
+  const { navigate } = useLocation()
+  const { notifySuccess } = useNotifications()
+  const [formError, setFormError] = useState<null | {
+    field: string
+    apiMessage: string
+  }>(null)
+
+  const {
+    mutate,
+    data: openedEnvironment,
+    isError,
+    isLoading,
+    modify,
+    isUpdating,
+    isValidating,
+  } = useEnvironment(int(environmentId), {
+    revalidateOnFocus: false,
+  })
+  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
+    usePersistedLocalStorage('@project_on_boarding', 'false')
+  const {
+    setValue,
+    setError,
+    register,
+    handleSubmit,
+    control,
+    formState,
+    getValues,
+  } = useForm<FormData>()
+
+  const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
+
+  const projectOnBoarding = persistedProjectOnboarding.includes('true')
+
+  const fieldList: string[] = Object.keys(getValues())
+  useFormError(isError, setError, fieldList)
+
+  const onSubmit = async (data: FormData) => {
+    Analytics.trackActionEvent('Environment Edit Submitted')
+    setFormError(null)
+    try {
+      await modify.update(
+        parseInt(environmentId),
+        {
+          id: environmentId,
+          type: data.type.value,
+          name: data.name,
+        },
+        () => {
+          Analytics.trackActionEvent('Environment Updated', {
+            environment_type: data.type.value,
+            id: environmentId,
+          })
+          notifySuccess('Updated environment')
+          mutate()
+          projectOnBoarding ? backToEnvironment() : backToEnvironmentsList()
+          stopOnboarding()
+        }
+      )
+    } catch (error) {
+      const parsedError = parseApiError(error as Error)
+      Analytics.trackActionEvent('Environment Edit Error', {
+        error_message: parsedError.formError.apiMessage,
+      })
+      setFormError(parsedError.formError)
+      setError(...parsedError.fieldError)
+    }
+  }
+
+  const backToEnvironmentsList = () => {
+    Analytics.trackActionEvent('Environment Edit Cancel Button Clicked')
+    navigate(`/projects/${projectId}/environments`)
+  }
+
+  const backToEnvironment = () => {
+    navigate(`/projects/${projectId}/environments/${environmentId}`)
+  }
+
+  const handleSetFormData = (
+    typeOptionsData: OptionProps[],
+    environment: SdkModels.Environment
+  ) => {
+    const typeOption: any = typeOptionsData.find((typeOption) => {
+      return typeOption.value === environment.type
+    })
+
+    typeOption && setValue('type', typeOption)
+    setValue('name', environment.name)
+  }
+
+  const handleTypeOptions = (environmentData: SdkModels.Environment) => {
+    const { environments } = staticData
+
+    if (environments.types) {
+      const typeOptionsData = environments.types.map((type) => ({
+        label: type.human_readable,
+        ...type,
+      }))
+
+      setTypeOptions(typeOptionsData)
+      handleSetFormData(typeOptionsData, environmentData)
+    }
+  }
+
+  const stopOnboarding = () => {
+    if (projectOnBoarding) {
+      setPersistedProjectOnboarding('false')
+    }
+  }
+
+  useEffect(() => {
+    if (openedEnvironment && staticData.environments.types) {
+      handleTypeOptions(openedEnvironment)
+    }
+  }, [openedEnvironment, staticData.environments.types])
+
+  useEffect(() => {
+    fetchEnvironmentOptions()
+    return () => {
+      resetOptions()
+    }
+  }, [])
+
+  return (
+    <Container>
+      {formError && (
+        <Alert type="error" alertDescription={formError.apiMessage} />
+      )}
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Text
+          title="Ease your project management by gathering its resources by environments"
+          subTitle={`
+            With Devopness, you can organize project resources
+            by as many environments as you wish, possibiliting a
+            reduction of mean time to repair and better organizational
+            control and migration.
+          `}
+        />
+        <Illustration>
+          <Img src={environmentImage} />
+        </Illustration>
+        <Label value="Name" />
+        <Input
+          type="text"
+          name="name"
+          placeholder="Environment name"
+          error={formState.errors?.name}
+          inputref={register({ required: true })}
+        />
+        <Label
+          value="Type"
+          help
+          helpValue={`
+            The environment type doesn't apply any changes in your configuration,
+            it's just a tag that will help in organizing
+          `}
+        />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <Select
+              inputref={ref}
+              options={typeOptions}
+              error={formState.errors?.type}
+              {...controllerProps}
+            />
+          )}
+          key="type"
+          name="type"
+          rules={{ required: true }}
+          defaultValue={null}
+        />
+        <GridButtons>
+          <CancelButton>
+            {!projectOnBoarding && (
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={backToEnvironmentsList}
+                disabled={isLoading}
+              >
+                CANCEL
+              </Button>
+            )}
+          </CancelButton>
+          <ConfirmButton>
+            <Button
+              type="submit"
+              disabled={isUpdating || isValidating}
+              loading={isUpdating}
+            >
+              CONFIRM
+            </Button>
+          </ConfirmButton>
+        </GridButtons>
+      </form>
+    </Container>
+  )
+}
+
+export default EditEnvironment
