@@ -1,18 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import { OptionTypeBase } from 'react-select'
 
-import { ConfirmButton, GridButtons } from './styles'
-import {
-  Text,
-  Label,
-  Select,
-  Container,
-  Button,
-  Alert,
-} from 'src/components/Forms'
-import { useNotifications } from 'src/hooks/notification'
-import { parseApiError } from 'src/hooks/useFormError'
+import { ConfirmButton, GridButtons, LinkButton } from './styled'
+import { Text, Label, Container, Alert, Input } from 'src/components/Forms'
 import { useUser } from 'src/services/hooks/user/user'
 
 export interface CloudProviderOptions {
@@ -20,54 +10,18 @@ export interface CloudProviderOptions {
   value: string
 }
 
-interface FormProps {
-  subscription_plan: OptionTypeBase
-}
-
 const Edit = () => {
-  const { formState, handleSubmit, control, setError, setValue } = useForm()
-  const { user, update, isUpdating, isValidating, isLoading } = useUser()
-  const [formError, setFormError] = useState<string | null>(null)
-  const { notifySuccess } = useNotifications()
-
-  const plans = user
-    ? user.subscription_plans.map((subscriptionPlan) => ({
-        label: subscriptionPlan.plan_human_readable,
-        value: subscriptionPlan.plan,
-      }))
-    : []
-
-  const onSubmit = async ({ subscription_plan }: FormProps) => {
-    if (user) {
-      await update(
-        user.id,
-        {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          current_billing_plan: subscription_plan.value,
-        },
-        () => {
-          notifySuccess('User plan changed')
-        },
-        (error: any) => {
-          if (error?.errors) {
-            const parsedError = parseApiError(error)
-            setFormError(parsedError.formError.apiMessage)
-            setError(...parsedError.fieldError)
-          } else {
-            setFormError(String(error))
-          }
-        }
-      )
-    }
-  }
+  const { formState, control, setValue } = useForm()
+  const { user } = useUser()
+  const [formError] = useState<string | null>(null)
 
   useEffect(() => {
     if (user) {
       setValue(
         'subscription_plan',
-        plans.find((plan) => plan.value === user?.current_billing_plan)
+        user.subscription_plans.find(
+          (plan) => plan.provider_plan_id === user?.current_billing_plan
+        )?.human_readable
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,22 +31,22 @@ const Edit = () => {
     <Container noTopMargin>
       {formError && <Alert type="error" alertDescription={formError} />}
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form>
         <Text
-          title="Change your subscription plan"
-          subTitle={`For more about plans, see our <a href="https://devopness.com/pricing" target="_blank">pricing page</a>`}
+          title="Subscription plan"
+          subTitle={`Find the perfect plan by reviewing the features and options available on our pricing page`}
         />
         <Label value="Select a plan" />
+
         <Controller
           control={control}
           render={({ ref, ...controllerProps }) => (
-            <Select
+            <Input
+              type="text"
               inputref={ref}
-              options={plans}
               placeholder="Select..."
               error={formState.errors?.subscription_plan}
-              isLoading={isLoading}
-              defaultValue={null}
+              readOnly
               {...controllerProps}
             />
           )}
@@ -103,13 +57,7 @@ const Edit = () => {
 
         <GridButtons>
           <ConfirmButton>
-            <Button
-              type="submit"
-              disabled={isUpdating || isValidating}
-              loading={isUpdating}
-            >
-              CONFIRM
-            </Button>
+            <LinkButton>MANAGE YOUR PLAN</LinkButton>
           </ConfirmButton>
         </GridButtons>
       </form>

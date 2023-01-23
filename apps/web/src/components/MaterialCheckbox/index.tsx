@@ -1,7 +1,8 @@
 import React, { memo, createRef } from 'react'
-import PropTypes from 'prop-types'
-import { makeStyles } from '@material-ui/core/styles'
+
 import CheckboxBase, { CheckboxProps } from '@material-ui/core/Checkbox'
+import { makeStyles } from '@material-ui/core/styles'
+import PropTypes from 'prop-types'
 
 import { getColor } from 'src/helpers/theme'
 

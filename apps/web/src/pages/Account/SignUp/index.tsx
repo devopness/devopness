@@ -13,6 +13,8 @@ import {
   GridButtons,
   RightButton,
   LeftButton,
+  Paragraph,
+  CheckboxContainer,
 } from './styled'
 import Cover from 'src/components/Cover'
 import {
@@ -24,6 +26,7 @@ import {
   Alert,
 } from 'src/components/Forms'
 import Link from 'src/components/Link'
+import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import { Analytics } from 'src/helpers/Analytics'
 import { getAssetURLFor } from 'src/helpers/assets'
 import useFormError from 'src/hooks/useFormError'
@@ -48,9 +51,13 @@ const SignUp = () => {
     defaultInitialAlertState
   )
   const [registeredEmail, setRegisteredEmail] = useState<string>('')
+  const [checkboxState, setCheckboxState] = useState(false)
 
-  const { register, handleSubmit, errors, setError, getValues } =
-    useForm<SdkModels.UserCreate>()
+  const { register, handleSubmit, errors, setError, getValues } = useForm<
+    SdkModels.UserCreate & {
+      checkbox: Boolean
+    }
+  >()
 
   const {
     loading,
@@ -63,8 +70,27 @@ const SignUp = () => {
 
   const onSubmit = (data: SdkModels.UserCreate) => {
     Analytics.trackActionEvent('Sign Up Form Submitted', { email: data.email })
-    signUp(data)
-    setRegisteredEmail(data.email)
+
+    // TODO: terms acceptance should be handle by API/web app 
+    // when verifying a user account. Here we temporarily handle
+    // this as part of the signup process, but this is not recommended
+    // as the creation of a user can be done by a third-party, 
+    // automation, IaC tools, etc, and the only moment where the
+    // actual user will be able to opt in to our terms is when 
+    // verifying his e-mail address. `POST /users/account/verify`
+    // https://staging-api-docs.devopness.com/#tag/Users/operation/verifyUser
+    // must be refactored to validate a `has_accepted_terms`
+    // and be the one responsible to handle the validation
+    // message to be displayed here.
+    if (!checkboxState) {
+      setError('checkbox', {
+        type: 'manual',
+        message: 'You need to accept our terms',
+      })
+    } else {
+      signUp(data)
+      setRegisteredEmail(data.email)
+    }
   }
 
   const feedbackAlert = useMemo(() => {
@@ -140,7 +166,6 @@ const SignUp = () => {
 
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Text title="Sign up to Devopness" />
-
                 <Label value="Email Address" />
                 <Input
                   name="email"
@@ -148,6 +173,30 @@ const SignUp = () => {
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />
+                <CheckboxContainer>
+                  <MaterialCheckbox
+                    onClick={() => setCheckboxState(!checkboxState)}
+                    isChecked={checkboxState}
+                    error={!!errors.checkbox}
+                    key="checkbox"
+                    id="checkbox"
+                    size="medium"
+                    required
+                  />
+                  <Paragraph>
+                    I agree to the
+                    <Link
+                      href={process.env.TERMS_OF_SERVICE_URL}
+                      target="_blank"
+                    >
+                      Terms of service
+                    </Link>
+                    and
+                    <Link href={process.env.PRIVACY_POLICY_URL} target="_blank">
+                      Privacy policy
+                    </Link>
+                  </Paragraph>
+                </CheckboxContainer>
                 <GridButtons>
                   <RightButton>
                     <Button

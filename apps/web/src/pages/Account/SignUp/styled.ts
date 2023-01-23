@@ -1,5 +1,5 @@
-import styled from 'styled-components'
 import { Link as LinkReachRouter } from '@reach/router'
+import styled from 'styled-components'
 
 import { getFont, getColor, getPropsBackground } from '../../../helpers/theme'
 
@@ -60,4 +60,28 @@ export const LeftButton = styled.div`
 export const RightButton = styled.div`
   grid-column: 6 / 7;
   grid-row: 1 / 2;
+`
+
+export const CheckboxContainer = styled.div`
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 5px;
+  display: flex;
+
+  & span {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+`
+
+export const Paragraph = styled.p`
+  font-family: ${getFont('robotoDefault')};
+  padding-left: 5px;
+  font-size: 13px;
+  display: flex;
+  margin: 0;
+
+  & a {
+    margin: 0px 5px;
+  }
 `
