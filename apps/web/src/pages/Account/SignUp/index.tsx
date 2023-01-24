@@ -71,12 +71,12 @@ const SignUp = () => {
   const onSubmit = (data: SdkModels.UserCreate) => {
     Analytics.trackActionEvent('Sign Up Form Submitted', { email: data.email })
 
-    // TODO: terms acceptance should be handle by API/web app 
+    // TODO: terms acceptance should be handle by API/web app
     // when verifying a user account. Here we temporarily handle
     // this as part of the signup process, but this is not recommended
-    // as the creation of a user can be done by a third-party, 
+    // as the creation of a user can be done by a third-party,
     // automation, IaC tools, etc, and the only moment where the
-    // actual user will be able to opt in to our terms is when 
+    // actual user will be able to opt in to our terms is when
     // verifying his e-mail address. `POST /users/account/verify`
     // https://staging-api-docs.devopness.com/#tag/Users/operation/verifyUser
     // must be refactored to validate a `has_accepted_terms`
