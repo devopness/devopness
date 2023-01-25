@@ -4,7 +4,8 @@ import ErrorMessageComponent from '../../ErrorMessage'
 import Label, { LabelProps } from '../Label'
 import { Container, StyledTextarea } from './styled'
 
-interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextAreaProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   id?: string
   type?: string
   name?: string

@@ -1,53 +1,47 @@
-// import React from 'react'
+import React from 'react'
 
-// import { withKnobs, boolean, text } from '@storybook/addon-knobs'
+import { Meta, Story } from '@storybook/react'
 
-// import Container from '../Container'
-// import Label from '../Label'
-// import TextArea from '.'
+import TextArea, { TextAreaProps } from '.'
+import Container from '../Container'
+import Label from '../Label'
 
-// export default {
-//   title: 'Forms/TextArea',
-//   component: TextArea,
-//   decorators: [withKnobs],
-// }
+export default {
+  title: 'Form/TextArea',
+  component: TextArea,
+  argTypes: {
+    readOnly: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    placeholder: { control: 'text' },
+    noResize: { control: 'boolean' },
+    hasError: { control: 'boolean' },
+  },
+} as Meta
 
-// export const Default = (): JSX.Element => (
-//   <Container>
-//     <Label
-//       value='Example'
-//       help={boolean('Help', true)}
-//       helpValue={text('Tooltip Text', 'Help here!')}
-//     />
-//     <TextArea
-//       placeholder='Example'
-//       noResize={boolean('No resize', false)}
-//       readOnly={boolean('Disabled', false)}
-//     />
-//   </Container>
-// )
+interface TemplateArgs extends TextAreaProps {
+  hasError: boolean
+}
 
-// export const TextAreaError = (): JSX.Element => {
-//   const withErrorState = boolean('Error State', true)
-//   const defaultError = {
-//     type: 'required',
-//     message: text('Error message', 'Please enter a message in the textarea.')
-//   }
+const Template: Story<TemplateArgs> = ({ hasError, error, ...props }) => (
+  <Container>
+    <Label value="Example" help helpValue="Help here!" />
+    <TextArea {...props} error={hasError ? error : null} />
+  </Container>
+)
 
-//   return (
-//     <Container>
-//       <Label
-//         value={text('Label', 'Example')}
-//         help={boolean('Help', true)}
-//         helpValue={text('Tooltip Text', 'Help here!')}
-//       />
-//       <TextArea
-//         placeholder='Example'
-//         error={withErrorState && defaultError}
-//         noResize={boolean('No resize', false)}
-//       />
-//     </Container>
-//   )
-// }
+export const Default = Template.bind({})
 
-export {}
+Default.args = {
+  readOnly: false,
+  disabled: false,
+  error: { message: 'Please enter a message in the textarea.' },
+  placeholder: 'Example',
+  noResize: false,
+  hasError: false,
+}
+
+Default.parameters = {
+  controls: {
+    include: ['hasError', 'error', 'readOnly', 'placeholder', 'noResize'],
+  },
+}
