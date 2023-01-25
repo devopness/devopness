@@ -105,7 +105,7 @@ interface WithActionStatesData extends RowOriginalProps {
   name: string
   icon: IconType
   language: string
-  status: string
+  status: 'completed' | 'inProgress' | 'failed' | 'pending'
   directory: string
   actions?: React.ReactNode
 }
@@ -585,7 +585,7 @@ const STATUS_CONTENTS: Record<string, any> = {
   ),
   pending: (
     <StatusContent>
-      <IconContent>{iconLoader('snooze', 13, getColor('gray50'))}</IconContent>
+      <IconContent>{iconLoader('loading', 2, getColor('gray50'))}</IconContent>
       <span>Waiting</span>
     </StatusContent>
   ),
@@ -601,6 +601,17 @@ const STATUS_CONTENTS: Record<string, any> = {
 
 const rowsWithActionStates: WithActionStatesData[] = [
   {
+    name: 'www.application03.com',
+    icon: 'devices',
+    language: 'php',
+    status: 'completed',
+    directory: '/public',
+    fixedLine: {
+      activated: false,
+      lineHoverColor: getColor('success10'),
+    },
+  },
+  {
     name: 'www.application01.com',
     icon: 'devices',
     language: 'nodejs',
@@ -613,6 +624,14 @@ const rowsWithActionStates: WithActionStatesData[] = [
     },
   },
   {
+    name: 'www.application04.com',
+    icon: 'devices',
+    language: 'java',
+    status: 'pending',
+    directory: '/public',
+    disabled: true,
+  },
+  {
     name: 'www.application02.com',
     icon: 'devices',
     language: 'golang',
@@ -623,25 +642,6 @@ const rowsWithActionStates: WithActionStatesData[] = [
       lineBackgroundColor: getColor('failed10'),
       lineHoverColor: getColor('failed40'),
     },
-  },
-  {
-    name: 'www.application03.com',
-    icon: 'devices',
-    language: 'php',
-    status: 'completed',
-    directory: '/public',
-    fixedLine: {
-      activated: false,
-      lineHoverColor: getColor('success10'),
-    },
-  },
-  {
-    name: 'www.application04.com',
-    icon: 'devices',
-    language: 'java',
-    status: 'pending',
-    directory: '/public',
-    disabled: true,
   },
 ]
 

@@ -67,10 +67,14 @@ interface StatusProps {
 }
 export const Status = ({ status }: StatusProps) => {
   const { icon, label, color } = getStatusColor(status)
+  // Check if status is waiting to fix icon size
+  const isStatusWaiting = status === SdkModels.ActionStatus.Pending
 
   return (
     <StatusContent>
-      <IconContent color={color}>{iconLoader(icon, 13)}</IconContent>
+      <IconContent color={color}>
+        {iconLoader(icon, isStatusWaiting ? 2 : 13)}
+      </IconContent>
       <span>{label}</span>
     </StatusContent>
   )

@@ -324,6 +324,16 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       accessor: 'status',
       Header: 'Status',
       Cell: (data) => {
+        const hasFailedStatus = data.rows.some(
+          ({ values }) => values.status === SdkModels.ActionStatus.Failed
+        )
+
+        if (
+          hasFailedStatus &&
+          data.row.values.status === SdkModels.ActionStatus.Pending
+        )
+          return <Status status={SdkModels.ActionStatus.Failed} />
+
         return data.row.values?.status ? (
           <Status status={data.row.values.status} />
         ) : (
