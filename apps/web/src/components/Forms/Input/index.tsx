@@ -1,10 +1,10 @@
 import React, { memo, InputHTMLAttributes } from 'react'
-import { Label, LabelProps } from '../'
 
+import { Label, LabelProps } from '../'
 import ErrorMessageComponent from '../../ErrorMessage'
 import { Container, InputText } from './styled'
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   ref?: any
   type: string
   removeArrows?: boolean

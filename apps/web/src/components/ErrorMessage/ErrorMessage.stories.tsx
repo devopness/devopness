@@ -1,49 +1,48 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { Meta, Story } from '@storybook/react'
 
-// import Container from '../Forms/Container'
-// import Label from '../Forms/Label'
-// import Input from '../Forms/Input'
+import Container from '../Forms/Container'
+import Input, { InputProps } from '../Forms/Input'
+import Label from '../Forms/Label'
 
-// export const Default = () => {
-//   const withErrorState = boolean('Error State', true)
-//   const defaultError = withErrorState ? { type: 'required' } : null
+export default {
+  title: 'ErrorMessage',
+  component: Input,
+  argTypes: {
+    hasError: { control: 'boolean' },
+  },
+} as Meta
 
-//   return (
-//     <Container>
-//       <Label value='Input' />
-//       <Input
-//         name='name'
-//         type='text'
-//         placeholder={text('Placeholder', 'Description input')}
-//         error={defaultError}
-//       />
-//     </Container>
-//   )
-// }
+interface TemplateArgs extends InputProps {
+  hasError: boolean
+}
 
-// export const MessageError = () => {
-//   const withErrorState = boolean('Error State', true)
-//   const defaultError = withErrorState ? { message: text('Error message', '*Please enter a value for this field') } : null
+const Template: Story<TemplateArgs> = ({ hasError, ...props }) => {
+  return (
+    <Container>
+      <Label value="Input" />
+      <Input
+        name="name"
+        type="text"
+        placeholder="Description input"
+        error={hasError ? props.error : null}
+      />
+    </Container>
+  )
+}
 
-//   return (
-//     <Container>
-//       <Label value='Input' />
-//       <Input
-//         name='name'
-//         type='text'
-//         placeholder={text('Placeholder', 'Description input')}
-//         error={defaultError}
-//       />
-//     </Container>
-//   )
-// }
+export const Default = Template.bind({})
 
-// storiesOf('Components/ErrorMessage', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
-//   .add('MessageError', () => <MessageError />)
+Default.args = {
+  error: {
+    message: 'It is a error message',
+  },
+  hasError: true,
+}
 
-export {}
+Default.parameters = {
+  controls: {
+    include: ['hasError', 'error'],
+  },
+}
