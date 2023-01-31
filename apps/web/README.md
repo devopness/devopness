@@ -1,8 +1,8 @@
 # Devopness Web
 
-[![pipeline status](https://gitlab.com/devopness/devopness-web-app/badges/devel/pipeline.svg)](https://gitlab.com/devopness/devopness-web-app/commits/devel)
+[![CI pipeline status](https://github.com/devopness/devopness-web-app/actions/workflows/lint-pr-title.yml/badge.svg)]([https://github.com/devopness/devopness/actions/workflows/sdk-javascript-ci.yml](https://github.com/devopness/devopness-web-app/actions/workflows/lint-pr-title.yml))
 
-`Devopness` aims to drastically change the way software developers deploy applications and manage on-premise and cloud servers in a secure and performant fashion.
+`Devopness` aim to drastically change the way software developers deploy applications and manage on-premise and cloud servers in a secure and performant fashion.
 
 By streamlining essential DevOps practices we're making first-class software deployment and server management tools accessible and affordable to every developer in the world.
 
