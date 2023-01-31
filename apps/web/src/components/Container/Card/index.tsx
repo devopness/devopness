@@ -2,7 +2,7 @@ import React, { PropsWithChildren } from 'react'
 
 import { Container, Grid } from './styled'
 
-interface CardContainerProps {
+export interface CardContainerProps {
   className?: string
 }
 
