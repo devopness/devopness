@@ -1,8 +1,10 @@
-
-import { ComponentMeta, ComponentStory } from '@storybook/react'
 import React from 'react'
 import { FormProvider, useForm, UseFormMethods } from 'react-hook-form'
+
+import { ComponentMeta, ComponentStory } from '@storybook/react'
+
 import DynamicField from '.'
+import Container from '../Container'
 
 export default {
   title: 'DynamicField',
@@ -11,12 +13,20 @@ export default {
     (Story) => {
       const methods = useForm()
 
-      return <FormProvider {...methods}><Story /></FormProvider>
-    }
-  ]
+      return (
+        <FormProvider {...methods}>
+          <Story />
+        </FormProvider>
+      )
+    },
+  ],
 } as ComponentMeta<typeof DynamicField>
 
-const Template: ComponentStory<typeof DynamicField> = (args) => <DynamicField {...args} />
+const Template: ComponentStory<typeof DynamicField> = (args) => (
+  <Container>
+    <DynamicField {...args} />
+  </Container>
+)
 
 export const Default = Template.bind({})
 export const TextInput = Template.bind({})
@@ -33,8 +43,8 @@ Default.args = {
     max: 30,
     min: 0,
     required: true,
-    type: 'string'
-  }
+    type: 'string',
+  },
 }
 
 TextInput.args = {
@@ -46,8 +56,8 @@ TextInput.args = {
     max: 30,
     min: 0,
     required: true,
-    type: 'string'
-  }
+    type: 'string',
+  },
 }
 
 NumberInput.args = {
@@ -59,8 +69,8 @@ NumberInput.args = {
     max: 30,
     min: 0,
     required: true,
-    type: 'number'
-  }
+    type: 'number',
+  },
 }
 
 TextArea.args = {
@@ -72,8 +82,8 @@ TextArea.args = {
     max: 30,
     min: 0,
     required: true,
-    type: 'text'
-  }
+    type: 'text',
+  },
 }
 
 Boolean.args = {
@@ -85,6 +95,6 @@ Boolean.args = {
     max: 30,
     min: 0,
     required: true,
-    type: 'boolean'
-  }
+    type: 'boolean',
+  },
 }

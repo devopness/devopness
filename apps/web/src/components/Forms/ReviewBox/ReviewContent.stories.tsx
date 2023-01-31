@@ -3,6 +3,7 @@ import React from 'react'
 import { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import ReviewBoxComponent from '.'
+import Container from '../Container'
 import ReviewContentComponent from './ReviewContent'
 
 export default {
@@ -20,9 +21,11 @@ const JSXComponentTest = () => (
 )
 
 const Template: ComponentStory<typeof ReviewContentComponent> = (args) => (
-  <ReviewBoxComponent type="default">
-    <ReviewContentComponent {...args} />
-  </ReviewBoxComponent>
+  <Container>
+    <ReviewBoxComponent type="default">
+      <ReviewContentComponent {...args} />
+    </ReviewBoxComponent>
+  </Container>
 )
 
 export const Default = Template.bind({})

@@ -1,24 +1,47 @@
-// import React from 'react'
+import React from 'react'
 
-// import { storiesOf } from '@storybook/react'
-// import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { Story } from '@storybook/react'
 
-// import { getColor } from '../../../helpers/theme'
+import Container, { ContainerProps } from '.'
+import theme, { getColor } from '../../../helpers/theme'
 
-// import Container from '.'
+const availableColors = Object.keys(theme.colors)
 
-// export const Default = () => (
-//   <Container
-//     noTopMargin={boolean('borderless at the top', false)}
-//     styles={{
-//       bgWrapperContent: text('Background Color', getColor('server')),
-//       height: text('Background Height', '200'),
-//     }}
-//   />
-// )
+export default {
+  title: 'Form/Container',
+  component: Container,
+  argTypes: {
+    backgroundColor: {
+      options: availableColors,
+      control: {
+        type: 'select',
+      },
+    },
+    height: 'text',
+  },
+}
 
-// storiesOf('Forms/Container', module)
-//   .addDecorator(withKnobs)
-//   .add('Default', () => <Default />)
+interface TemplateArgs extends ContainerProps {
+  backgroundColor: string
+  height: string
+}
 
-export {}
+const Template: Story<TemplateArgs> = (args) => {
+  return (
+    <Container
+      {...args}
+      styles={{
+        bgWrapperContent: getColor(args.backgroundColor),
+        height: args.height,
+      }}
+    />
+  )
+}
+
+export const Default = Template.bind({})
+
+Default.args = {
+  noTopMargin: false,
+  backgroundColor: 'server',
+  height: '200',
+}

@@ -3,6 +3,7 @@ import React from 'react'
 import { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import ReviewBoxComponent from '.'
+import Container from '../Container'
 import ReviewContentComponent from './ReviewContent'
 
 export default {
@@ -25,10 +26,18 @@ export const Warning = Template.bind({})
 
 Default.args = {
   type: 'default',
-  children: <ReviewContentComponent content="This is a test" icon="error" />,
+  children: (
+    <Container>
+      <ReviewContentComponent content="This is a test" icon="error" />
+    </Container>
+  ),
 }
 
 Warning.args = {
   type: 'warning',
-  children: <ReviewContentComponent content="This is a test" icon="error" />,
+  children: (
+    <Container>
+      <ReviewContentComponent content="This is a test" icon="error" />
+    </Container>
+  ),
 }
