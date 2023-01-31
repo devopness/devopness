@@ -5,14 +5,10 @@ import { ComponentMeta, ComponentStory } from '@storybook/react'
 import LinkComponent from '.'
 
 export default {
-  title: 'Button',
+  title: 'Link',
   component: LinkComponent,
 
   argTypes: {
-    color: {
-      options: ['primary', 'secondary'],
-      control: { type: 'radio' },
-    },
     fontSize: {
       options: ['13px', '14px'],
       control: { type: 'radio' },
@@ -53,12 +49,12 @@ const Template: ComponentStory<typeof LinkComponent> = (args) => (
   <LinkComponent {...args} />
 )
 
-export const Link = Template.bind({})
+export const Default = Template.bind({})
 
-Link.args = {
+Default.args = {
   href: 'http://www.devopness.com',
   children: 'Link',
-  color: 'primary',
+  color: 'gray50',
   fontSize: '13px',
   fontWeight: 'normal',
   style: {},

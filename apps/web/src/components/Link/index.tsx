@@ -1,15 +1,16 @@
 import React from 'react'
 
 import { StyledLink, ReachLink } from './styled'
+import { Colors } from 'src/helpers/theme'
 
 export interface LinkProps {
   href?: string | undefined
   children?: React.ReactNode
-  color?: 'primary' | 'secondary'
+  color?: Colors
   fontSize?: '13px' | '14px'
   fontWeight?: 'normal' | 'bold'
   style?: React.CSSProperties
-  rel? : string | undefined
+  rel?: string | undefined
   to?: string
   className?: string
   tabIndex?: number | undefined
@@ -67,7 +68,7 @@ export default function Link(props: LinkProps) {
       fontWeight={fontWeight}
       color={color}
     >
-      {!children ? href : children }
+      {!children ? href : children}
     </StyledLink>
   )
 }
