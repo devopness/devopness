@@ -7,6 +7,7 @@ import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import CopyToClipboard from 'src/components/CopyToClipboard'
 import Link from 'src/components/Link'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
@@ -59,7 +60,11 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
     {
       accessor: 'command',
       Header: 'Command',
-      Cell: (data) => setTooltipOfText(data.row.original.command),
+      Cell: (data) => (
+        <CopyToClipboard index={`command${data.row.index}`}>
+          {setTooltipOfText(data.row.original.command)}
+        </CopyToClipboard>
+      ),
     },
     {
       accessor: 'run_as_user',

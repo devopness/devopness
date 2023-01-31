@@ -7,6 +7,7 @@ import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import CopyToClipboard from 'src/components/CopyToClipboard'
 import Link from 'src/components/Link'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
@@ -58,9 +59,11 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
       accessor: 'command',
       Header: 'Command',
       Cell: (data) => (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
-          {data.value}
-        </Tooltip>
+        <CopyToClipboard index={`command${data.row.index}`}>
+          <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            {data.value}
+          </Tooltip>
+        </CopyToClipboard>
       ),
     },
     {

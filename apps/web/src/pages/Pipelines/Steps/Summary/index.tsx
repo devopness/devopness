@@ -70,15 +70,14 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
         Header: 'Command',
         Cell: (data) => {
           if (data.row.original.command) {
-            return handleAddTooltipCell(data.value)
-          } else if (data.row.original.command) {
             return (
               <CopyToClipboard index={`command${data.row.index}`}>
                 {handleAddTooltipCell(data.row.original.command)}
               </CopyToClipboard>
             )
+          } else {
+            return <>-</>
           }
-          return <Fragment>-</Fragment>
         },
       },
       {

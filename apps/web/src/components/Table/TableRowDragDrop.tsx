@@ -8,7 +8,14 @@ import React, {
 } from 'react'
 import { DndProvider, useDrag, useDrop } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
-import { useTable, TableOptions, Cell, TableRowProps, Row } from 'react-table'
+import {
+  useTable,
+  TableOptions,
+  Cell,
+  TableRowProps,
+  Row,
+  ColumnInstance,
+} from 'react-table'
 
 import { TableWrapper, BaseTable, TableTr } from './styled'
 import iconLoader from 'src/helpers/iconLoader'
@@ -39,12 +46,18 @@ function TableRowDragDrop<T extends object = {}>({
     return row.id
   }, [])
 
-  const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
-    useTable({
-      data: sortedData,
-      columns,
-      getRowId,
-    })
+  const {
+    getTableProps,
+    getTableBodyProps,
+    headerGroups,
+    rows,
+    prepareRow,
+    visibleColumns,
+  } = useTable({
+    data: sortedData,
+    columns,
+    getRowId,
+  })
   const moveRow = (dragIndex: number, hoverIndex: number) => {
     setMoving((moving) => ({
       fromIndex: moving?.fromIndex ?? dragIndex,
@@ -75,6 +88,7 @@ function TableRowDragDrop<T extends object = {}>({
               prepareRow(row)
               return (
                 <TableRow<T>
+                  visibleColumns={visibleColumns}
                   index={index}
                   row={row}
                   onDrag={onDrag}
@@ -100,6 +114,7 @@ const DND_ITEM_TYPE = 'row'
 interface TableRowParams<T extends {}> {
   row: Row<T>
   index: number
+  visibleColumns: ColumnInstance<T>[]
   moveRow(dragIndex: number, hoverIndex: number): void
   onDrop(): void
   onDrag(isDragging: boolean): void
@@ -111,6 +126,7 @@ function TableRow<T extends {}>({
   moveRow,
   onDrop,
   onDrag,
+  visibleColumns,
 }: TableRowParams<T>) {
   const dropRef = useRef<HTMLTableRowElement>(null)
   const dragRef = useRef<HTMLTableCellElement>(null)
@@ -188,6 +204,7 @@ function TableRow<T extends {}>({
         lineHoverColor={row.original?.fixedLine?.lineHoverColor}
         fixedLineEnabled={row.original?.fixedLine?.activated}
         disabledRow={row.original?.disabled || false}
+        numberOfColumns={visibleColumns.length}
         {...rowProps}
       >
         <td
