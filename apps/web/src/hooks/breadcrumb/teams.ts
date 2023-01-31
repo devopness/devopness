@@ -458,7 +458,7 @@ export const useTeamBreadcrumb = (
       location.pathname.match(route)
     )
 
-    if (project && isCurrentRoute) {
+    if (project && isCurrentRoute && team?.data) {
       const routeOptions = getTeamsBreadcrumb()
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)

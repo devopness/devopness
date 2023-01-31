@@ -108,7 +108,10 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
   }, [navigate, profile, project, projectId])
 
   useEffect(() => {
-    if (Array.isArray(teamInvitations?.invitations.data)) {
+    if (
+      Array.isArray(teamInvitations?.invitations.data) &&
+      teamInvitations?.invitations.data
+    ) {
       setTableData(teamInvitations?.invitations.data)
     }
   }, [teamInvitations?.invitations.data])

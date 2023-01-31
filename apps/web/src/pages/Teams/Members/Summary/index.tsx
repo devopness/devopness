@@ -25,7 +25,7 @@ import int from 'src/utils/int'
 
 const EMPTY_MEMBERS = getImageAssetURLFor('network_rules_module.svg')
 
-interface TeamMemberData extends SdkModels.Member {
+export interface TeamMemberData extends SdkModels.Member {
   name: string
   email: string
   actions?: any
@@ -108,7 +108,7 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
   ]
 
   useEffect(() => {
-    if (Array.isArray(teamMembers?.members.data)) {
+    if (Array.isArray(teamMembers?.members.data) && teamMembers?.members.data) {
       setTableData(teamMembers?.members.data)
     }
   }, [teamMembers?.members.data])

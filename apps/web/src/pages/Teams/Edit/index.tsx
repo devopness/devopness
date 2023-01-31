@@ -23,8 +23,8 @@ interface FormData {
 }
 
 interface EditTeamProps {
-  teamId: number
-  projectId: number
+  teamId: string
+  projectId: string
 }
 
 const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
@@ -50,7 +50,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   }, [navigate, profile, project, projectId])
 
   const { team, isLoading, update, isUpdating, isValidating, mutate } = useTeam(
-    teamId,
+    int(teamId),
     {
       revalidateOnFocus: false,
     }
@@ -72,11 +72,8 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   }
   const onSubmit = async ({ name }: onSubmitProps) => {
     await update(
-      teamId,
-      {
-        id: teamId,
-        name,
-      } as any,
+      int(teamId) as number,
+      name,
       () => {
         notifySuccess('Updated team')
         mutate()
@@ -91,9 +88,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   }
 
   useEffect(() => {
-    if (team) {
-      setValue('name', team.name)
-    }
+    setValue('name', team?.data.name)
   }, [setValue, team])
 
   return (

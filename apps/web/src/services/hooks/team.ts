@@ -4,7 +4,24 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useNotifications } from 'src/hooks/notification'
+import { TeamMemberData } from 'src/pages/Teams/Members/Summary'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
+
+type DataResponse = {
+  data: SdkModels.Team
+  status: number
+  pageCount: number
+  invitations: {
+    status: number
+    data: SdkModels.Invitation[]
+    pageCount: number
+  }
+  members: {
+    status: number
+    data: TeamMemberData[]
+    pageCount: number
+  }
+}
 
 const fetcher = async (
   teamId: number,
@@ -157,7 +174,7 @@ const useTeam = (
   }
 
   return {
-    team: data,
+    team: data as DataResponse | undefined,
     isLoading: !error && !data,
     isValidating,
     isError: error,
