@@ -56,7 +56,7 @@ describe('ProgressViewerHeader', () => {
         'background-color: #FEE9D0'
       )
       expect(crumbsProgressViewersContainers[0]).toHaveTextContent(
-        'In-progress'
+        'In progress'
       )
     })
   })
@@ -77,7 +77,7 @@ describe('ProgressViewerHeader', () => {
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
         'background-color: #B6F2CC'
       )
-      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Completed')
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Success')
     })
   })
 
@@ -115,7 +115,7 @@ describe('ProgressViewerHeader', () => {
       )
 
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
-        'background-color: #CFD4F6'
+        'background-color: #C1C7F4'
       )
       expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Queued')
     })
@@ -137,7 +137,7 @@ describe('ProgressViewerHeader', () => {
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
         'background-color: #F5F6FF'
       )
-      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Pending')
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Waiting')
     })
   })
 })

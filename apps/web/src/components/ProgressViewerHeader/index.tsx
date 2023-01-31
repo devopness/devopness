@@ -1,7 +1,6 @@
 import React, { Fragment, memo } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { capitalize } from 'lodash'
 
 import Tooltip from '../../components/Tooltip'
 import iconLoader, { IconType } from '../../helpers/iconLoader'
@@ -105,6 +104,23 @@ export interface ProgressViewerHeaderData {
   isLoading: boolean
 }
 
+const StatusAdapter = (status: SdkModels.ActionStatus) => {
+  switch (status) {
+    case SdkModels.ActionStatus.Completed:
+      return 'Success'
+    case SdkModels.ActionStatus.Failed:
+      return 'Failed'
+    case SdkModels.ActionStatus.InProgress:
+      return 'In progress'
+    case SdkModels.ActionStatus.Pending:
+      return 'Waiting'
+    case SdkModels.ActionStatus.Queued:
+      return 'Queued'
+    default:
+      return 'Waiting'
+  }
+}
+
 const ProgressViewerHeader = ({
   actionTypeHumanReadable,
   moduleName,
@@ -126,9 +142,9 @@ const ProgressViewerHeader = ({
       <FirstLine status={status} data-testid="progress-viewer-header">
         <CrumbProgressViewer
           key="1"
-          maxWidth={85}
+          maxWidth={'max-content'}
           status={status}
-          moduleName={capitalize(status)}
+          moduleName={StatusAdapter(status)}
           loading={isLoading}
           typeWrapperIcon="wrapperRoundIcon"
           focusInCrumb

@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components'
 import { getColor } from '../../../helpers/theme'
 
 interface CrumbProps {
-  maxWidth?: number
+  maxWidth?: string
   status: SdkModels.ActionStatus
   focusInCrumb?: boolean
   showModuleSubDescription?: boolean
@@ -48,7 +48,7 @@ export const getBorderColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Pending:
       return getColor('gray20')
     case SdkModels.ActionStatus.Queued:
-      return getColor('gray20')
+      return getColor('queued40')
     default:
       return getColor('gray20')
   }
@@ -94,14 +94,14 @@ export const Crumb = styled.span<CrumbProps>`
   grid-column-gap: ${(props) =>
     props.typeWrapperIcon === 'wrapperRoundIcon' ? 10 : 15}px;
   align-items: center;
-  max-width: ${(props) => (props?.maxWidth ? `${props?.maxWidth}px` : '38%')};
   height: 32px;
+  max-width: ${(props) => (props?.maxWidth ? `${props?.maxWidth}` : '38%')};
   width: 100%;
   background-color: ${(props) =>
     props?.focusInCrumb && getStageColor(props.status)};
   font-size: 14px;
   color: ${getColor('gray40')};
-  padding: 16px 0px 16px 30px;
+  padding: 16px 30px 16px 30px;
   position: relative;
   transition: background-color 0.3s;
   z-index: 2;

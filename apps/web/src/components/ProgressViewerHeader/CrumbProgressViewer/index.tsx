@@ -27,7 +27,7 @@ interface CrumbProgressViewerProps {
   /**
    * Maximum crumb width
    */
-  maxWidth?: number
+  maxWidth?: string
   /**
    * Informs the data of the icon that refers to the module.
    * The name that is entered in the 'iconName' property, can be found in file src/helper/iconLoader.
