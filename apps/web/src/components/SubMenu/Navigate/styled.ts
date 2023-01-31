@@ -36,6 +36,14 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
       return breakNavigate
     }
   }}
+
+  & span {
+    display: flex;
+
+    a {
+      margin: 0;
+    }
+  }
 `
 
 export const NavigateText = styled.span<StyledProps>`

@@ -44,7 +44,6 @@ interface Crumb {
 const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
   const [crumb, setCrumb] = useState<DropdownOption | RenderedCrumbProps>()
   const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
-  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
   const isPresent = useIsPresent()
 
   const handleClick = () => {
@@ -169,12 +168,7 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
       exit="hide"
     >
       <Tooltip
-        open={isTooltipOpen}
-        disableHoverListener
         title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
-        onMouseEnter={() => setIsTooltipOpen(true)}
-        onMouseLeave={() => setIsTooltipOpen(false)}
-        onMouseDown={() => setIsTooltipOpen(false)}
       >
         <Wrapper>
           <ArrowFletching

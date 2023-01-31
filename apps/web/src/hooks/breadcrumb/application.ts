@@ -543,7 +543,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All applications',
               list: [],
-              onClick: navigateTo(data.navigateBasePath),
+              link: { url: data.navigateBasePath },
             },
             { label: 'Add', list: [] },
           ],

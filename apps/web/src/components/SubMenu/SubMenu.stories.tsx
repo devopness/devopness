@@ -42,7 +42,6 @@ Default.args = {
       typeAction: SubMenuButtonType.Link,
       label: 'DEPLOYMENTS',
       disabled: false,
-      tooltip: { value: 'It is a tooltip message' },
     },
   ],
   navigateCrumbs: [
@@ -55,6 +54,7 @@ Default.args = {
       ],
     },
     {
+      link: { url: 'http://www.devopness.com' },
       label: 'Configuration Files',
       list: [
         { brokenSequence: false, label: 'Pipeline' },
@@ -65,6 +65,10 @@ Default.args = {
         { brokenSequence: false, label: 'All Modules' },
       ],
     },
-    { label: 'USER_DATABASE', list: [] },
+    {
+      link: { url: 'http://www.devopness.com' },
+      label: 'USER_DATABASE',
+      list: [],
+    },
   ],
 }

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import {
@@ -123,7 +124,7 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All projects',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             { label: 'Add', list: [] },
           ],
@@ -168,9 +169,13 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${project.id}/environments/`
-                  ),
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      project.id.toString(),
+                      'environments'
+                    ),
+                  },
                 },
                 { label: 'Edit', list: [] },
               ]

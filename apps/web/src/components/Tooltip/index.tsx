@@ -1,12 +1,11 @@
 import React, { useRef, useState, useEffect, memo } from 'react'
-import TooltipCore, { TooltipProps } from '@material-ui/core/Tooltip'
-import { makeStyles } from '@material-ui/core/styles'
 
-import { getColor } from 'src/helpers/theme'
+import { makeStyles } from '@material-ui/core/styles'
+import TooltipCore, { TooltipProps } from '@material-ui/core/Tooltip'
 
 import useWindowSize from '../../hooks/useWindowSize'
-
 import { ContentChildren } from './styled'
+import { getColor } from 'src/helpers/theme'
 
 interface TooltipComponentProps extends TooltipProps {
   /**
@@ -16,26 +15,33 @@ interface TooltipComponentProps extends TooltipProps {
     /**
      * Tooltip background color.
      */
-    backgroundColor?: string;
+    backgroundColor?: string
     /**
      * Tooltip background color;
      * - Does not work with JSX children
      */
-    color?: string;
-  };
+    color?: string
+  }
   /**
    * If `true`, hover in the tooltip is disabled.
    */
-  disableHover?: boolean;
+  disableHover?: boolean
   /**
    * If `true`, hover in the tooltip is disabled and enabled only when the
    * element reaches the limit of the width of the contained element.
    */
-  enableOnlyWithEllipsisPoints?: boolean;
-  children: any;
+  enableOnlyWithEllipsisPoints?: boolean
+  children: any
+
+  /**
+   * It should be defined when the componente is going to be used
+   * in the controlled way
+   */
+  open?: boolean
 }
 
-const useStylesBootstrap = (styles: any) => makeStyles(() => ({ tooltip: styles }))(TooltipCore)
+const useStylesBootstrap = (styles: any) =>
+  makeStyles(() => ({ tooltip: styles }))(TooltipCore)
 
 const Tooltip = ({
   styles = {
@@ -45,23 +51,28 @@ const Tooltip = ({
   enableOnlyWithEllipsisPoints = false,
   title = '',
   children,
+  open,
   ...restProps
 }: TooltipComponentProps) => {
   const [isOverflowed, setIsOverflow] = useState(false)
   const [width, height] = useWindowSize()
-
+  const isControlled = open !== undefined
   const contentChildrenRef = useRef<HTMLSpanElement>(null)
 
   const classes = useStylesBootstrap({
     fontSize: '11px',
     fontFamily: 'Roboto',
     backgroundColor: styles?.backgroundColor,
-    color: styles?.color
+    color: styles?.color,
   })
 
   const disableHoverListener = enableOnlyWithEllipsisPoints && !isOverflowed
 
-  const elementChildren = <ContentChildren ref={contentChildrenRef} className='translate'>{children}</ContentChildren>
+  const elementChildren = (
+    <ContentChildren ref={contentChildrenRef} className="translate">
+      {children}
+    </ContentChildren>
+  )
 
   useEffect(() => {
     if (contentChildrenRef?.current) {
@@ -72,15 +83,17 @@ const Tooltip = ({
       setIsOverflow(containedElementWidth > elementWidth)
     }
   }, [width, height])
-
   return (
     <TooltipCore
-      placement='bottom-start'
+      placement="bottom-start"
       classes={classes}
-      disableHoverListener={disableHover || disableHoverListener}
+      disableHoverListener={
+        disableHover || disableHoverListener || isControlled
+      }
       disableFocusListener
       disableTouchListener
       title={title}
+      open={open}
       {...restProps}
     >
       {elementChildren}
