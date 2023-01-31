@@ -1,28 +1,36 @@
-// import React from 'react'
+import React from 'react'
 
-// import { withKnobs, text, boolean } from '@storybook/addon-knobs'
+import { ComponentStory } from '@storybook/react'
 
-// import Container from '../Container'
-// import Label from '.'
-// import Input from '../Input'
+import Label from '.'
+import Container from '../Container'
+import Input from '../Input'
 
-// export default {
-//   title: 'Forms/Label',
-//   component: Label,
-//   decorators: [withKnobs],
-// }
+export default {
+  title: 'Form/Label',
+  component: Label,
+  argTypes: {
+    help: { control: 'boolean' },
+  },
+}
 
-// export const Default = (): JSX.Element => {
-//   return (
-//     <Container>
-//       <Label
-//         value={text('Label', 'Site')}
-//         help={boolean('Help', true)}
-//         helpValue={text('Tooltip Text', 'Help here!')}
-//       />
-//       <Input name='name' type='text' placeholder='Ex:' disabled />
-//     </Container>
-//   )
-// }
+const Template: ComponentStory<typeof Label> = (args) => (
+  <Container>
+    <Label {...args} />
+    <Input name="name" type="text" placeholder="Ex:" disabled />
+  </Container>
+)
 
-export {}
+export const Default = Template.bind({})
+
+Default.args = {
+  value: 'Site',
+  help: true,
+  helpValue: 'Help here!',
+}
+
+Default.parameters = {
+  controls: {
+    exclude: ['role'],
+  },
+}
