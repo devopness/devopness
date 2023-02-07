@@ -1,10 +1,9 @@
 import React, { memo } from 'react'
 
-import Tooltip from 'src/components/Tooltip'
-import ArrowHead from 'src/components/Shared/Arrow/Head'
-import { getColor } from 'src/helpers/theme'
-
 import { Container, NodeContent, ContentImage } from './styled'
+import ArrowHead from 'src/components/Shared/Arrow/Head'
+import Tooltip from 'src/components/Tooltip'
+import { getColor } from 'src/helpers/theme'
 
 export enum ImageThemes {
   Purple = 'purple',
@@ -32,28 +31,8 @@ const CrumbImage = ({
   theme,
   animationHideAndResizeImage = false,
 }: CrumbImageProps) => {
-  return (
-
-    animationHideAndResizeImage ? (
-      <Tooltip
-        title="All projects"
-        placement="bottom-end">
-        <Container
-          id="container-crumb"
-          className="container-crumb"
-          onClick={imageOnClick}
-        >
-          <NodeContent id="node-content" className="node-content">
-            <ContentImage
-              theme={theme}
-              animationHideAndResizeImage={animationHideAndResizeImage}
-            />
-          </NodeContent>
-
-          <ArrowHead fill="white" stroke={getColor('stroke')} />
-        </Container>
-      </Tooltip>
-    ) : (
+  return animationHideAndResizeImage ? (
+    <Tooltip title="All projects" placement="bottom-end">
       <Container
         id="container-crumb"
         className="container-crumb"
@@ -68,8 +47,22 @@ const CrumbImage = ({
 
         <ArrowHead fill="white" stroke={getColor('stroke')} />
       </Container>
-    )
+    </Tooltip>
+  ) : (
+    <Container
+      id="container-crumb"
+      className="container-crumb"
+      onClick={imageOnClick}
+    >
+      <NodeContent id="node-content" className="node-content">
+        <ContentImage
+          theme={theme}
+          animationHideAndResizeImage={animationHideAndResizeImage}
+        />
+      </NodeContent>
 
+      <ArrowHead fill="white" stroke={getColor('stroke')} />
+    </Container>
   )
 }
 

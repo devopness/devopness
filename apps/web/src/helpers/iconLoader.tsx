@@ -50,6 +50,7 @@ import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
 import { MdWarning } from '@react-icons/all-files/md/MdWarning'
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
+import { RiShieldCheckFill } from '@react-icons/all-files/ri/RiShieldCheckFill'
 import { RiTeamLine } from '@react-icons/all-files/ri/RiTeamLine'
 
 import { getImageAssetURLFor } from './assets'
@@ -114,6 +115,7 @@ export const iconList = [
   { type: 'icon', accessor: 'timeroff', component: MdTimerOff },
   { type: 'icon', accessor: 'deploy', component: AiOutlineDeploymentUnit },
   { type: 'icon', accessor: 'outlineCheck', component: AiOutlineCheck },
+  { type: 'icon', accessor: 'filledCheck', component: RiShieldCheckFill },
   { type: 'icon', accessor: 'settings', component: MdSettings },
   { type: 'icon', accessor: 'branch', component: FiGitBranch },
   { type: 'icon', accessor: 'commit', component: GoGitCommit },

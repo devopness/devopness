@@ -208,13 +208,6 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: project
             ? [
                 {
-                  label: 'Roles',
-                  typeAction: SubMenuButtonType.Link,
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${project.id}/roles/`
-                  ),
-                },
-                {
                   buttonType: ButtonType.OutlinedAuxiliary,
                   icon: 'more',
                   hideDropdownIcon: true,

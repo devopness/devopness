@@ -119,12 +119,19 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
       data: (data) => ({
         regex: '/projects/[0-9]+/roles[/]?$',
         meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbsStyle: {
+            borderColor: getColor('roles'),
+            backgroundColor: getColor('lightRoles'),
+          },
           breadcrumbs: [
             ...data.breadcrumbRoles,
             {
               label: 'Roles',
-              onClick: () => {},
+              icon: {
+                name: 'filledCheck',
+                bgColor: getColor('roles'),
+              },
+              onClick: navigateTo(`${data.navigateBasePath}/`),
               list: [],
             },
           ],
@@ -143,12 +150,19 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
       data: (data) => ({
         regex: '/projects/[0-9]+/roles/add[/]?$',
         meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbsStyle: {
+            borderColor: getColor('roles'),
+            backgroundColor: getColor('lightRoles'),
+          },
           breadcrumbs: [
             ...data.breadcrumbRoles,
             {
               label: 'Roles',
-              onClick: () => {},
+              icon: {
+                name: 'filledCheck',
+                bgColor: getColor('roles'),
+              },
+              onClick: navigateTo(`${data.navigateBasePath}/`),
               list: [],
             },
           ],
@@ -172,12 +186,19 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
       data: (data, params) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
         meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbsStyle: {
+            borderColor: getColor('roles'),
+            backgroundColor: getColor('lightRoles'),
+          },
           breadcrumbs: [
             ...data.breadcrumbRoles,
             {
               label: 'Roles',
-              onClick: () => {},
+              icon: {
+                name: 'filledCheck',
+                bgColor: getColor('roles'),
+              },
+              onClick: navigateTo(`${data.navigateBasePath}/`),
               list: [],
             },
           ],
@@ -236,12 +257,19 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
       data: (data, params) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
         meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbsStyle: {
+            borderColor: getColor('roles'),
+            backgroundColor: getColor('lightRoles'),
+          },
           breadcrumbs: [
             ...data.breadcrumbRoles,
             {
               label: 'Roles',
-              onClick: () => {},
+              icon: {
+                name: 'filledCheck',
+                bgColor: getColor('roles'),
+              },
+              onClick: navigateTo(`${data.navigateBasePath}/`),
               list: [],
             },
           ],
@@ -270,12 +298,19 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
       data: (data, params) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
         meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbsStyle: {
+            borderColor: getColor('roles'),
+            backgroundColor: getColor('lightRoles'),
+          },
           breadcrumbs: [
             ...data.breadcrumbRoles,
             {
               label: 'Roles',
-              onClick: () => {},
+              icon: {
+                name: 'filledCheck',
+                bgColor: getColor('roles'),
+              },
+              onClick: navigateTo(`${data.navigateBasePath}/`),
               list: [],
             },
           ],

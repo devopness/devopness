@@ -72,6 +72,20 @@ const Dashboard = ({ projectId }: DashboardProjectsProps) => {
             showActionButton
             hideSubtitle
           />
+          <Card
+            key="roles"
+            title="Roles"
+            icon="filledCheck"
+            headerBackgroundColor={getColor('lightRoles')}
+            headerBorderBottomColor={getColor('roles')}
+            avatarWrapperBackgroundColor={getColor('roles')}
+            actionButton="add"
+            showViewButton
+            onClickAction={() => navigate(`/projects/${projectId}/roles/add/`)}
+            onClickView={() => navigate(`/projects/${projectId}/roles/`)}
+            showActionButton
+            hideSubtitle
+          />
         </CardContainer>
       )}
     </>

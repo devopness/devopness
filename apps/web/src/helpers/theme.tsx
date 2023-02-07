@@ -108,6 +108,8 @@ const theme = {
     lightProvider: '#F5F6FF',
     applications: '#786efd',
     lightApplications: '#f2f2fa',
+    lightRoles: '#e0f7fa',
+    roles: '#00d7d7',
 
     loadingSkeleton: '#DFE4FD',
 

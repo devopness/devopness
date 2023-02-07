@@ -63,7 +63,8 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
       Header: 'Name',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('provider')}
+          icon="filledCheck"
+          iconBackgroundColor={getColor('roles')}
           value={setTooltipOfText(data.row.original.name)}
         />
       ),
@@ -124,7 +125,7 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
       <Table<RoleData>
         columns={columns}
         data={tableData}
-        hoverColor={getColor('grayBackground')}
+        hoverColor={getColor('lightRoles')}
       />
     </TableWrapper>
   )
