@@ -75,14 +75,17 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
     >
       <Tooltip title={optionSelected} enableOnlyWithEllipsisPoints>
         {navigateOption?.link ? (
-          <Link
-            href={navigateOption?.link.url}
-            color="secondary"
-            fontSize="14px"
-            fontWeight={isLastNavigate ? 'bold' : 'normal'}
-          >
-            {optionSelected}
-          </Link>
+          <>
+            <Link
+              to={navigateOption?.link.url}
+              color="secondary"
+              fontSize="14px"
+              fontWeight={isLastNavigate ? 'bold' : 'normal'}
+              isExternalUrl={false}
+            >
+              {optionSelected}
+            </Link>
+          </>
         ) : (
           <NavigateText
             selected={isOpenedDropdown || !isLastNavigate}

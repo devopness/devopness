@@ -14,11 +14,11 @@ interface TooltipComponentProps extends TooltipProps {
   styles?: {
     /**
      * Tooltip background color.
+     * (Does not work with JSX children)
      */
     backgroundColor?: string
     /**
-     * Tooltip background color;
-     * - Does not work with JSX children
+     * font color
      */
     color?: string
   }

@@ -152,6 +152,7 @@ const Login = () => {
                 <ContentFlex>
                   <Label value="Password" />
                   <Link
+                    isExternalUrl={false}
                     style={{ paddingBottom: 10 }}
                     fontWeight={'bold'}
                     className="translate"
@@ -182,6 +183,7 @@ const Login = () => {
                   </RightButton>
                   <LeftButton>
                     <Link
+                      isExternalUrl={false}
                       fontWeight={'bold'}
                       style={{ paddingBottom: 10 }}
                       className="translate"

@@ -2,11 +2,11 @@ import React from 'react'
 
 import { ComponentMeta, ComponentStory } from '@storybook/react'
 
-import LinkComponent from '.'
+import Link from '.'
 
 export default {
   title: 'Link',
-  component: LinkComponent,
+  component: Link,
 
   argTypes: {
     fontSize: {
@@ -43,16 +43,15 @@ export default {
       },
     },
   },
-} as ComponentMeta<typeof LinkComponent>
+} as ComponentMeta<typeof Link>
 
-const Template: ComponentStory<typeof LinkComponent> = (args) => (
-  <LinkComponent {...args} />
-)
+const Template: ComponentStory<typeof Link> = (args) => <Link {...args} />
 
 export const Default = Template.bind({})
 
 Default.args = {
-  href: 'http://www.devopness.com',
+  to: 'http://www.devopness.com',
+  isExternalUrl: true,
   children: 'Link',
   color: 'gray50',
   fontSize: '13px',

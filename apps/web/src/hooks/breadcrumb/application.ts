@@ -235,18 +235,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All applications',
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
+              link: { url: data.navigateBasePath },
             },
             {
               label: 'Actions',

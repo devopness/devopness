@@ -170,7 +170,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All roles',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             {
               label: 'Add',
@@ -282,7 +282,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                     activeColor: '',
                   }))
                 : [],
-              onClick: navigateTo(`${data.navigateBasePath}/${params.roleId}/`),
+              link: { url: `${data.navigateBasePath}/${params.roleId}` },
             },
             {
               label: 'Edit',
@@ -323,7 +323,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                     activeColor: '',
                   }))
                 : [],
-              onClick: navigateTo(`${data.navigateBasePath}/${params.roleId}/`),
+              link: { url: `${data.navigateBasePath}/${params.roleId}` },
             },
             {
               label: 'Remove',

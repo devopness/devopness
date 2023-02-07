@@ -270,18 +270,8 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All daemons',
-              list: [
-                {
-                  label: 'All daemons',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add daemon',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
+              link: { url: data.navigateBasePath },
             },
             {
               label: 'Actions',

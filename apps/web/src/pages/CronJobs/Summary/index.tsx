@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Cell, Column, RowOriginalProps } from 'react-table'
+import { Column, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -100,7 +100,10 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
                   title={`${application.name}`}
                   enableOnlyWithEllipsisPoints
                 >
-                  <Link to={`../applications/${application.id}/`}>
+                  <Link
+                    isExternalUrl={false}
+                    to={`../applications/${application.id}/`}
+                  >
                     {application.name}
                   </Link>
                 </Tooltip>

@@ -110,7 +110,8 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
                 {applicationData.type === SdkModels.ApplicationType.Web ? (
                   <Link
                     target="_blank"
-                    href={formatUrl(
+                    isExternalUrl
+                    to={formatUrl(
                       applicationData.name,
                       applicationData.hasSslCertificates
                     )}

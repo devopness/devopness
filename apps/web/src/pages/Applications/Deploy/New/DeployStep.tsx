@@ -261,8 +261,9 @@ const DeployStep = () => {
               Application{' '}
               {confirmInformation.applicationWeb ? (
                 <Link
+                  isExternalUrl
                   target="_blank"
-                  href={`http://${confirmInformation.applicationDomainName}`}
+                  to={`http://${confirmInformation.applicationDomainName}`}
                   rel="noreferrer noopener"
                 >
                   {confirmInformation.applicationName}
@@ -309,8 +310,9 @@ const DeployStep = () => {
             <CommitDescription>
               Commit:{' '}
               <Link
+                isExternalUrl
                 target="_blank"
-                href={`${confirmInformation.commitUrl}`}
+                to={`${confirmInformation.commitUrl}`}
                 rel="noreferrer noopener"
               >
                 ({confirmInformation.commitHash})

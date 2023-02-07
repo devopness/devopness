@@ -84,7 +84,10 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
               iconBackgroundColor={getColor('applications')}
               value={
                 <Tooltip title={application.name} enableOnlyWithEllipsisPoints>
-                  <Link to={`../applications/${application.id}/`}>
+                  <Link
+                    isExternalUrl={false}
+                    to={`../applications/${application.id}/`}
+                  >
                     {application.name}
                   </Link>
                 </Tooltip>

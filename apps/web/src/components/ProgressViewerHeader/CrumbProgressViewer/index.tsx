@@ -197,7 +197,8 @@ const CrumbProgressViewer = ({
                       target="_blank"
                       fontSize="14px"
                       fontWeight="bold"
-                      href={registeredModuleNameLink}
+                      isExternalUrl
+                      to={registeredModuleNameLink}
                     >
                       {registeredModuleName}
                     </Link>

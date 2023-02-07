@@ -1,6 +1,7 @@
 import styled, { css } from 'styled-components'
 import { Colors, getColor, getFont } from 'src/helpers/theme'
 import { Link as LinkReachRouter } from '@reach/router'
+import React from 'react'
 
 export interface ILink {
   href?: string
@@ -10,23 +11,11 @@ export interface ILink {
   fontWeight: 'normal' | 'bold'
 }
 
-export const StyledLink = styled.a<ILink>`
+const LinkBaseStyle = css`
   cursor: pointer;
   font-family: ${getFont('robotoDefault')};
   text-decoration: underline;
   margin-right: 5px;
-
-  ${({ color }) => css`
-    color: ${getColor(color)};
-  `}
-
-  ${({ fontSize }) => css`
-    font-size: ${fontSize};
-  `}
-
-  ${({ fontWeight }) => css`
-    font-weight: ${fontWeight};
-  `}
 
   :hover {
     text-decoration: none;
@@ -34,11 +23,8 @@ export const StyledLink = styled.a<ILink>`
   }
 `
 
-export const ReachLink = styled(LinkReachRouter)<ILink>`
-  cursor: pointer;
-  font-family: ${getFont('robotoDefault')};
-  text-decoration: underline;
-  margin-right: 5px;
+export const StyledLink = styled.a<ILink>`
+  ${LinkBaseStyle};
 
   ${({ color }) => css`
     color: ${getColor(color)};
@@ -51,9 +37,19 @@ export const ReachLink = styled(LinkReachRouter)<ILink>`
   ${({ fontWeight }) => css`
     font-weight: ${fontWeight};
   `}
+`
 
-  :hover {
-    text-decoration: none;
-    color: ${getColor('secondary')};
-  }
+export const ReachLink = styled(LinkReachRouter)<ILink>`
+  ${LinkBaseStyle};
+  ${({ color }) => css`
+    color: ${getColor(color)};
+  `}
+
+  ${({ fontSize }) => css`
+    font-size: ${fontSize};
+  `}
+
+  ${({ fontWeight }) => css`
+    font-weight: ${fontWeight};
+  `}
 `

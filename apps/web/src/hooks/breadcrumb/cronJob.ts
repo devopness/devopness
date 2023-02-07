@@ -272,18 +272,8 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All cron jobs',
-              list: [
-                {
-                  label: 'All cron jobs',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add cron job',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
+              link: { url: data.navigateBasePath },
             },
             { label: 'Actions', list: [] },
           ],

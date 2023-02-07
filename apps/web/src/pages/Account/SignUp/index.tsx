@@ -186,13 +186,18 @@ const SignUp = () => {
                   <Paragraph>
                     I agree to the
                     <Link
-                      href={process.env.TERMS_OF_SERVICE_URL}
+                      isExternalUrl={false}
+                      to={process.env.TERMS_OF_SERVICE_URL}
                       target="_blank"
                     >
                       Terms of service
                     </Link>
                     and
-                    <Link href={process.env.PRIVACY_POLICY_URL} target="_blank">
+                    <Link
+                      isExternalUrl={false}
+                      to={process.env.PRIVACY_POLICY_URL}
+                      target="_blank"
+                    >
                       Privacy policy
                     </Link>
                   </Paragraph>
@@ -209,7 +214,8 @@ const SignUp = () => {
                   </RightButton>
                   <LeftButton>
                     <Link
-                      fontWeight={'bold'}
+                      isExternalUrl={false}
+                      fontWeight="bold"
                       className="translate"
                       to="/signin/"
                     >

@@ -93,7 +93,8 @@ const DetailsContent = ({
             marginLeft: '5px',
             wordBreak: 'break-all',
           }}
-          href={formatUrl(value)}
+          isExternalUrl
+          to={formatUrl(value)}
         >
           {value}
         </Link>

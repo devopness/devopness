@@ -142,18 +142,8 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All SSH keys',
-              list: [
-                {
-                  label: 'All SSH keys',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add SSH key',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
+              link: { url: data.navigateBasePath },
             },
             {
               label: 'Actions',

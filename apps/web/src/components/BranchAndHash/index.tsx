@@ -1,9 +1,8 @@
 import React from 'react'
 
-import { BranchAndHashSpan } from './styled'
-
 import Link from '../Link'
 import Tooltip from '../Tooltip'
+import { BranchAndHashSpan } from './styled'
 
 interface BranchAndHashProps {
   commit: {
@@ -36,14 +35,11 @@ export function BranchAndHash(props: BranchAndHashProps) {
 
   return (
     <Tooltip key={toolTipKey} title={<>{toolTipTitle}</>}>
-      <Link
-        target='_blank'
-        href={commit.url}>
+      <Link target="_blank" isExternalUrl to={commit.url}>
         <BranchAndHashSpan withEllipsis>{branch}</BranchAndHashSpan>
         <BranchAndHashSpan>({hash})</BranchAndHashSpan>
       </Link>
     </Tooltip>
-
   )
 }
 

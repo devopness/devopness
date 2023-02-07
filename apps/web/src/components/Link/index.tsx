@@ -4,7 +4,6 @@ import { StyledLink, ReachLink } from './styled'
 import { Colors } from 'src/helpers/theme'
 
 export interface LinkProps {
-  href?: string | undefined
   children?: React.ReactNode
   color?: Colors
   fontSize?: '13px' | '14px'
@@ -14,61 +13,52 @@ export interface LinkProps {
   to?: string
   className?: string
   tabIndex?: number | undefined
-  target?: string
+  target?: '_blank' | '_self'
+  isExternalUrl: boolean
 }
 
-export default function Link(props: LinkProps) {
-  const {
-    target = '_self',
-    href = undefined,
-    children,
-    fontSize = '13px',
-    fontWeight = 'normal',
-    color = 'primary',
-    style = {},
-    rel = undefined,
-    to,
-    className,
-    tabIndex = undefined,
-  } = props
-
-  /**
-   * In addition to the `StyledLink` inside `styled.ts`,
-   * I had to create the `ReachLink` component.
-   * It is exactly the same as `StyledLink`, but uses `@reach/router`.
-   * I didn't know how to implement `@reach/router` in `StyledLink` component
-   * without breaking links that don't need `@reach/router`,
-   * which is why I can return one or another component in `Link.tsx`.
-   * I didn't like this solution (as much as it works)
-   */
-
-  if (to) {
+export default function Link({
+  target,
+  children,
+  fontSize = '13px',
+  fontWeight = 'normal',
+  color = 'primary',
+  style = {},
+  rel = undefined,
+  to,
+  className,
+  tabIndex = undefined,
+  isExternalUrl,
+}: LinkProps) {
+  if (isExternalUrl) {
     return (
-      <ReachLink
-        to={to}
-        className={className}
-        tabIndex={tabIndex}
+      <StyledLink
+        target={target || '_blank'}
         style={style}
+        href={to || undefined}
         fontSize={fontSize}
         fontWeight={fontWeight}
         color={color}
+        rel={rel || 'noopener noreferrer'}
       >
-        {children}
-      </ReachLink>
+        {children || to}
+      </StyledLink>
     )
   }
 
   return (
-    <StyledLink
-      target={target}
-      rel={rel || undefined}
+    <ReachLink
+      to={to || ''}
+      className={className}
+      tabIndex={tabIndex}
       style={style}
-      href={href || undefined}
       fontSize={fontSize}
       fontWeight={fontWeight}
       color={color}
+      target={target}
+      rel={rel}
     >
-      {!children ? href : children}
-    </StyledLink>
+      {children || to}
+    </ReachLink>
   )
 }
