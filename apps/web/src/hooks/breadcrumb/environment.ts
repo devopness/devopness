@@ -142,7 +142,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All environments',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             { label: 'Add', list: [] },
           ],
@@ -236,9 +236,12 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${environmentId}/`
-                  ),
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(environmentId)
+                    ),
+                  },
                 },
                 { label: 'Edit', list: [] },
               ]
@@ -279,9 +282,12 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${environmentId}/`
-                  ),
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(environmentId)
+                    ),
+                  },
                 },
                 { label: 'Remove', list: [] },
               ]

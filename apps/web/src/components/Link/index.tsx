@@ -41,7 +41,7 @@ export default function Link({
         color={color}
         rel={rel || 'noopener noreferrer'}
       >
-        {children || to}
+        {children ?? to}
       </StyledLink>
     )
   }
@@ -58,7 +58,7 @@ export default function Link({
       target={target}
       rel={rel}
     >
-      {children || to}
+      {children}
     </ReachLink>
   )
 }
