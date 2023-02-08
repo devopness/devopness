@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { RouteComponentProps } from '@reach/router'
 
 import { ActionsContainer, ActionButtonWrapper } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -28,12 +29,17 @@ interface ApplicationTableData extends Pick<SdkModels.Application, 'name'> {
   role: Element
 }
 
-interface TeamMembershipProps {
+interface TeamMembershipProps extends RouteComponentProps {
   environmentId: string
   projectId: string
 }
 
-const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
+const TeamMembership = ({
+  environmentId,
+  projectId,
+  uri,
+  path,
+}: TeamMembershipProps) => {
   const { project } = useProject(int(projectId))
   const { profile } = useProfile()
   const { navigate } = useLocation()
@@ -74,7 +80,7 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
               color={getColor('gray50')}
               icon="delete"
               buttonType={ButtonType.OutlinedAuxiliary}
-              onClick={() => navigate(`${data.id}/remove`)}
+              onClick={() => navigate(`${uri}${path}${data.id}/remove`)}
               noPointerEvents
             >
               REMOVE
@@ -84,16 +90,13 @@ const TeamMembership = ({ environmentId, projectId }: TeamMembershipProps) => {
       ),
     }))
     setTableData(value || [])
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [teams])
+  }, [teams, isProjectOwner, navigate, path, uri])
 
   useEffect(() => {
-    if (!project?.data || !profile) return
+    if (!project?.data || !profile) setIsProjectOwner(false)
     const isProjectOwnerVar = project?.data.created_by_user?.id === profile?.id
     setIsProjectOwner(isProjectOwnerVar)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project?.data.created_by_user?.id, profile?.id])
-
+  }, [project?.data, profile, setIsProjectOwner])
   const columns: Column<ApplicationTableData>[] = [
     {
       accessor: 'name',

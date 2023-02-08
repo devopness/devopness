@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import {
   breadcrumbFetchOptions,
@@ -41,7 +42,7 @@ interface GetStaticData {
 
 interface BreadcrumbList {
   regex: string
-  data(data: GetStaticData, team: SdkModels.Team): Route
+  data(data: GetStaticData, team?: SdkModels.Team): Route
 }
 
 const getStaticData = (
@@ -143,7 +144,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All teams',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             {
               label: 'Add',
@@ -163,7 +164,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: [
             ...data.breadcrumbTeams,
             {
-              label: team?.name,
+              label: team?.name || '',
               onClick: () => {},
               list: [],
               icon: {
@@ -172,35 +173,41 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
               },
             },
           ],
-          subcrumbs: [
-            {
-              label: team?.name,
-              list: data.isProjectOwner
-                ? [
-                    {
-                      label: 'All members',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${team?.id}/members`
-                      ),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add member',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${team?.id}/members/add`
-                      ),
-                    },
-                  ]
-                : [],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${team?.id}/members`
-              ),
-            },
-            {
-              label: 'Edit',
-              list: [],
-            },
-          ],
+          subcrumbs: team
+            ? [
+                {
+                  label: team.name,
+                  list: data.isProjectOwner
+                    ? [
+                        {
+                          label: 'All members',
+                          onClick: navigateTo(
+                            `${data.navigateBasePath}/${team?.id}/members`
+                          ),
+                          activeColor: getColor('navigationActivePage'),
+                        },
+                        {
+                          label: 'Add member',
+                          onClick: navigateTo(
+                            `${data.navigateBasePath}/${team?.id}/members/add`
+                          ),
+                        },
+                      ]
+                    : [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(team.id),
+                      'members'
+                    ),
+                  },
+                },
+                {
+                  label: 'Edit',
+                  list: [],
+                },
+              ]
+            : [],
           submenuButtons: [],
         },
       }),
@@ -211,47 +218,55 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/teams/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.breadcrumbTeams,
-            {
-              label: team?.name,
-              onClick: () => {},
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
-            },
-          ],
-          subcrumbs: [
-            {
-              label: team?.name,
-              list: data.isProjectOwner
-                ? [
-                    {
-                      label: 'All members',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${team?.id}/members`
-                      ),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add member',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${team?.id}/members/add`
-                      ),
-                    },
-                  ]
-                : [],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${team?.id}/members`
-              ),
-            },
-            {
-              label: 'Remove',
-              list: [],
-            },
-          ],
+          breadcrumbs: team
+            ? [
+                ...data.breadcrumbTeams,
+                {
+                  label: team.name,
+                  onClick: () => {},
+                  list: [],
+                  icon: {
+                    name: 'mdGroup',
+                    bgColor: getColor('teams'),
+                  },
+                },
+              ]
+            : [],
+          subcrumbs: team
+            ? [
+                {
+                  label: team.name,
+                  list: data.isProjectOwner
+                    ? [
+                        {
+                          label: 'All members',
+                          onClick: navigateTo(
+                            `${data.navigateBasePath}/${team?.id}/members`
+                          ),
+                          activeColor: getColor('navigationActivePage'),
+                        },
+                        {
+                          label: 'Add member',
+                          onClick: navigateTo(
+                            `${data.navigateBasePath}/${team?.id}/members/add`
+                          ),
+                        },
+                      ]
+                    : [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(team?.id),
+                      'members'
+                    ),
+                  },
+                },
+                {
+                  label: 'Remove',
+                  list: [],
+                },
+              ]
+            : [],
           submenuButtons: [],
         },
       }),
@@ -262,42 +277,24 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/teams/[0-9]+/members[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.breadcrumbTeams,
-            {
-              label: team?.name,
-              onClick: () => {},
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
-            },
-          ],
+          breadcrumbs: team
+            ? [
+                ...data.breadcrumbTeams,
+                {
+                  label: team.name,
+                  onClick: () => {},
+                  list: [],
+                  icon: {
+                    name: 'mdGroup',
+                    bgColor: getColor('teams'),
+                  },
+                },
+              ]
+            : [],
           subcrumbs: [
             {
               label: 'All members',
-              list: data.isProjectOwner
-                ? [
-                    {
-                      label: 'All members',
-                      active: true,
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${team?.id}/members`
-                      ),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add member',
-                      onClick: navigateTo(
-                        `${data.navigateBasePath}/${team?.id}/members/add`
-                      ),
-                    },
-                  ]
-                : [],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${team?.id}/members`
-              ),
+              list: [],
             },
           ],
           submenuButtons: [
@@ -362,25 +359,31 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/teams/[0-9]+/members/add[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.breadcrumbTeams,
-            {
-              label: team?.name,
-              onClick: () => {},
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
-            },
-          ],
+          breadcrumbs: team
+            ? [
+                ...data.breadcrumbTeams,
+                {
+                  label: team.name,
+                  onClick: () => {},
+                  list: [],
+                  icon: {
+                    name: 'mdGroup',
+                    bgColor: getColor('teams'),
+                  },
+                },
+              ]
+            : [],
           subcrumbs: [
             {
               label: 'All members',
               list: [],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${team?.id}/members`
-              ),
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  String(team?.id),
+                  'members'
+                ),
+              },
             },
             {
               label: 'Add',
@@ -397,25 +400,25 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/teams/[0-9]+/members/invitations[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.breadcrumbTeams,
-            {
-              label: team?.name,
-              onClick: () => {},
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
-            },
-          ],
+          breadcrumbs: team
+            ? [
+                ...data.breadcrumbTeams,
+                {
+                  label: team.name,
+                  onClick: () => {},
+                  list: [],
+                  icon: {
+                    name: 'mdGroup',
+                    bgColor: getColor('teams'),
+                  },
+                },
+              ]
+            : [],
           subcrumbs: [
             {
               label: 'All members',
               list: [],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${team?.id}/members`
-              ),
+              link: { url: `${data.navigateBasePath}/${team?.id}/members` },
             },
             {
               label: 'Invitations',
@@ -447,18 +450,14 @@ export const useTeamBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
-  const { team } = useTeam(
-    teamId ? Number(teamId) : undefined,
-    breadcrumbFetchOptions
-  )
+  const { team } = useTeam(int(teamId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
-
-    if (project && isCurrentRoute && team?.data) {
+    if (project && isCurrentRoute) {
       const routeOptions = getTeamsBreadcrumb()
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)

@@ -113,7 +113,7 @@ const getTeamMemberBreadcrumb = (): BreadcrumbList[] => {
                     },
                   ]
                 : [],
-              onClick: navigateTo(`${data.navigateBasePath}`),
+              link: { url: data.navigateBasePath },
             },
             {
               label: 'Remove',

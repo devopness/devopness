@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { BreadcrumbsStyleType } from '../breadcrumb'
 import { HistoryLocationProps } from '../useLocation'
@@ -366,9 +367,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All team memberships',
               list: [],
-              onClick: navigateTo(
-                `${data.navigateBasePath}/${environmentId}/team-memberships/`
-              ),
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  String(environmentId),
+                  'team-memberships'
+                ),
+              },
             },
             {
               label: 'Add',
@@ -383,7 +388,8 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
       data: (data, environmentId, projectId, project, environment, teamId) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -426,6 +432,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                     },
                   ]
                 : [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  String(environmentId),
+                  'team-memberships'
+                ),
+              },
             },
             {
               label: 'Remove',
