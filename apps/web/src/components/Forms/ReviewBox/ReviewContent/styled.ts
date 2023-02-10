@@ -45,6 +45,7 @@ export const ContentIcon = styled.div<StyledProps>`
   max-width: 20px;
   width: 100%;
   max-height: 20px;
+  padding: 1px;
   height: 100%;
   border-radius: 5px;
   display: flex;
@@ -53,9 +54,4 @@ export const ContentIcon = styled.div<StyledProps>`
   background-color: ${(props) =>
     props?.backgroundColor && props.backgroundColor};
   color: white;
-
-  > svg {
-    color: ${(props) => props?.color && props?.color};
-    fill: ${(props) => props?.color && props?.color};
-  }
 `

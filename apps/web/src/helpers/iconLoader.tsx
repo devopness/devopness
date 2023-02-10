@@ -10,6 +10,7 @@ import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
 import { FaCog } from '@react-icons/all-files/fa/FaCog'
 import { FaCopy } from '@react-icons/all-files/fa/FaCopy'
 import { FaCubes } from '@react-icons/all-files/fa/FaCubes'
+import { FaDatabase } from '@react-icons/all-files/fa/FaDatabase'
 import { FaLock } from '@react-icons/all-files/fa/FaLock'
 import { FaLockOpen } from '@react-icons/all-files/fa/FaLockOpen'
 import { FaRegCopy } from '@react-icons/all-files/fa/FaRegCopy'
@@ -26,7 +27,6 @@ import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
 import { GoKey } from '@react-icons/all-files/go/GoKey'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
 import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
-import { GrStorage } from '@react-icons/all-files/gr/GrStorage'
 import { MdAdd } from '@react-icons/all-files/md/MdAdd'
 import { MdAlarmOn } from '@react-icons/all-files/md/MdAlarmOn'
 import { MdCheckCircle } from '@react-icons/all-files/md/MdCheckCircle'
@@ -129,7 +129,7 @@ export const iconList = [
   { type: 'icon', accessor: 'cloudServer', component: AiOutlineCloudServer },
   { type: 'icon', accessor: 'gitBranch', component: FiGitBranch },
   { type: 'icon', accessor: 'outlineServer', component: FiServer },
-  { type: 'icon', accessor: 'storage', component: GrStorage },
+  { type: 'icon', accessor: 'storage', component: FaDatabase },
   { type: 'icon', accessor: 'mapPinLine', component: RiMapPinLine },
   { type: 'icon', accessor: 'outlineSafety', component: AiOutlineSafety },
   { type: 'icon', accessor: 'plusCircle', component: FiPlusCircle },

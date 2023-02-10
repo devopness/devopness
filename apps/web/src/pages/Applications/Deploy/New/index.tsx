@@ -4,7 +4,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 
 import BranchStep from './BranchStep'
-import Deploytep from './DeployStep'
+import DeployStep from './DeployStep'
 import { useDeployments } from 'src/app/redux/deployments'
 import { Container, Steppers } from 'src/components/Forms'
 import { useNotifications } from 'src/hooks/notification'
@@ -77,7 +77,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     },
     {
       label: 'Deploy',
-      component: <Deploytep key="deploy_step" />,
+      component: <DeployStep key="deploy_step" />,
       validateFields: [],
     },
   ]

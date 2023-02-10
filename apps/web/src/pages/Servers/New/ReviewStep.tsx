@@ -1,24 +1,22 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, memo, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { Column } from 'react-table'
 
 import { ProvidersAcronym, SpecificationsStepProps } from './New.types'
 import {
-  ContainerInformation,
-  HeaderInformation,
-  ContentInformation,
   ContentIcon,
-  ContentValue,
-  ContentDetail,
   DetailContentInformation,
   DetailContentValue,
   Grid,
 } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
+import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
+import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useEnvironments } from 'src/redux/environments'
@@ -138,25 +136,11 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
     }
   }, [instance, region])
 
-  const ProviderInformation = useMemo(() => {
-    return (
-      <DetailContentInformation>
-        <ContentIcon
-          backgroundColor={getColor('transparent')}
-          color={getColor('gray')}
-        >
-          {provider === ProvidersAcronym.SELF_HOSTED &&
-            iconLoader('server', 13)}
-          {provider === ProvidersAcronym.AWS && iconLoader('aws', 16)}
-          {provider === ProvidersAcronym.DIGITAL_OCEAN &&
-            iconLoader('digitalocean', 16)}
-        </ContentIcon>
-        <DetailContentValue>
-          Cloud provider: {provisionSettings?.label || '-'}
-        </DetailContentValue>
-      </DetailContentInformation>
-    )
-  }, [provider, provisionSettings])
+  const nameIconProvider = useMemo(() => {
+    if (provider === ProvidersAcronym.SELF_HOSTED) return 'server'
+    if (provider === ProvidersAcronym.AWS) return 'aws'
+    if (provider === ProvidersAcronym.DIGITAL_OCEAN) return 'digitalocean'
+  }, [provider])
 
   const columns: Column<ProviderListActionProps>[] = [
     {
@@ -224,110 +208,84 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
           on your server.
         `}
       />
-      <ContainerInformation>
-        <HeaderInformation>
-          <ContentInformation>
-            <ContentIcon backgroundColor={getColor('server')}>
-              {iconLoader('server', 12)}
-            </ContentIcon>
-            <ContentValue>Hostname: {headerInformation.hostname}</ContentValue>
-          </ContentInformation>
-          <ContentInformation>
-            <ContentIcon backgroundColor={getColor('environment')}>
-              {iconLoader('cubes', 12)}
-            </ContentIcon>
-            <ContentValue>
-              Environment: {headerInformation.environment}
-            </ContentValue>
-          </ContentInformation>
-        </HeaderInformation>
-
-        <ContentDetail hasWarning={false}>
-          {ProviderInformation}
-          <DetailContentInformation>
-            <ContentIcon
-              backgroundColor={getColor('transparent')}
-              color={getColor('gray')}
-            >
-              {iconLoader('ubuntu', 16)}
-            </ContentIcon>
-            <DetailContentValue>Server OS: {osName}</DetailContentValue>
-          </DetailContentInformation>
-          {(provider === ProvidersAcronym.DIGITAL_OCEAN ||
+      <ReviewBoxComponent>
+        <ReviewContentComponent
+          content={`Hostname: ${headerInformation.hostname}`}
+          icon="server"
+          iconBackgroundColor="server"
+          iconColor="white"
+          fontWeightBold
+        />
+        <ReviewContentComponent
+          content={`Environment: ${headerInformation.environment}`}
+          icon="cubes"
+          iconBackgroundColor="environment"
+          iconColor="white"
+          fontWeightBold
+        />
+      </ReviewBoxComponent>
+      <ReviewBoxComponent type="default">
+        <ReviewContentComponent
+          content={`Cloud provider: ${provisionSettings?.label || '-'}`}
+          icon={nameIconProvider}
+          iconColor="gray"
+        />
+        <ReviewContentComponent
+          content={`Server OS: ${osName}`}
+          icon="ubuntu"
+        />
+        <ConditionalComponent
+          condition={
+            provider === ProvidersAcronym.DIGITAL_OCEAN ||
             provider === ProvidersAcronym.AWS ||
-            provider === ProvidersAcronym.GCP) && (
-            <>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('mapPinLine', 13)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Region: {providers.region}
-                </DetailContentValue>
-              </DetailContentInformation>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('server', 13)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Instance: {providers.instance}
-                </DetailContentValue>
-              </DetailContentInformation>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('storage', 13, '', 0.3)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Details: {providers.details}
-                </DetailContentValue>
-              </DetailContentInformation>
-            </>
-          )}
-          {provider === ProvidersAcronym.AWS && (
-            <DetailContentInformation>
-              <ContentIcon backgroundColor={getColor('transparent')}>
-                {iconLoader('plusCircle', 13, getColor('gray'))}
-              </ContentIcon>
-              <DetailContentValue>
-                Disk size EBS: {storageSize}GB
-              </DetailContentValue>
-            </DetailContentInformation>
-          )}
-          {provider === ProvidersAcronym.SELF_HOSTED && (
-            <>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('mapPinLine', 13)}
-                </ContentIcon>
-                <DetailContentValue>
-                  Public IP Address: {ipAddress}
-                </DetailContentValue>
-              </DetailContentInformation>
-              <DetailContentInformation>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('gray')}
-                >
-                  {iconLoader('outlineSafety', 13)}
-                </ContentIcon>
-                <DetailContentValue>SSH port: {sshPort}</DetailContentValue>
-              </DetailContentInformation>
-            </>
-          )}
-        </ContentDetail>
-      </ContainerInformation>
+            provider === ProvidersAcronym.GCP
+          }
+        >
+          <>
+            <ReviewContentComponent
+              content={`Region: ${providers.region}`}
+              icon="mapPinLine"
+              iconColor="gray"
+            />
+            <ReviewContentComponent
+              content={`Instance: ${providers.instance}`}
+              icon="server"
+              iconColor="gray"
+            />
+            <ReviewContentComponent
+              content={`Details: ${providers.details}`}
+              icon="storage"
+              iconColor="gray"
+            />
+          </>
+        </ConditionalComponent>
+        <ConditionalComponent condition={provider === ProvidersAcronym.AWS}>
+          <>
+            <ReviewContentComponent
+              content={`Disk size EBS: ${storageSize}GB`}
+              icon="plusCircle"
+              iconColor="gray"
+            />
+          </>
+        </ConditionalComponent>
+        <ConditionalComponent
+          condition={provider === ProvidersAcronym.SELF_HOSTED}
+        >
+          <>
+            <ReviewContentComponent
+              content={`Public IP Address: ${ipAddress}`}
+              icon="mapPinLine"
+              iconColor="gray"
+            />
+            <ReviewContentComponent
+              content={`SSH Port: ${sshPort}`}
+              icon="outlineSafety"
+              iconColor="gray"
+            />
+          </>
+        </ConditionalComponent>
+      </ReviewBoxComponent>
+
       <TableWrapper>
         <Table<ProviderListActionProps>
           columns={columns}

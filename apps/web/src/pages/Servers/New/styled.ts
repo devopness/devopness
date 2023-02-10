@@ -31,7 +31,6 @@ const gridInformations = css`
   grid-template-columns: 20px auto;
   grid-column-gap: 8px;
   align-items: center;
-  padding-left: 5px;
   padding-right: 15px;
 `
 

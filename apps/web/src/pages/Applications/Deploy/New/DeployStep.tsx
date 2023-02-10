@@ -6,15 +6,9 @@ import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
 import {
-  ContentInformation,
-  ContentApplicationInformation,
-  ApplicationInformation,
   ContentIcon,
   ContentValue,
-  ContentBranchInformation,
-  BranchInformation,
   BranchInformationAlert,
-  BranchDescription,
   CommitDescription,
   CommitedAtDescription,
   Grid,
@@ -23,6 +17,8 @@ import { useApplications } from 'src/app/redux/applications'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
+import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
+import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Link from 'src/components/Link'
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
@@ -251,14 +247,11 @@ const DeployStep = () => {
         Confirm the branch, pipeline, commit and servers you want  to deploy your Application. You can always click in the hyperlink of the commit for more information.
         `}
       />
-      <ContentInformation>
-        <ContentApplicationInformation>
-          <ApplicationInformation>
-            <ContentIcon backgroundColor={getColor('applications')}>
-              {iconLoader('devices', 12)}
-            </ContentIcon>
+      <ReviewBoxComponent>
+        <ReviewContentComponent
+          content={
             <ContentValue>
-              Application{' '}
+              {`Application: `}
               {confirmInformation.applicationWeb ? (
                 <Link
                   isExternalUrl
@@ -272,43 +265,32 @@ const DeployStep = () => {
                 confirmInformation.applicationName
               )}
             </ContentValue>
-          </ApplicationInformation>
-          <ApplicationInformation>
-            <ContentIcon backgroundColor={getColor('environment')}>
-              {iconLoader('cubes', 12)}
-            </ContentIcon>
-            <ContentValue>
-              Environment: {confirmInformation.environmentName}
-            </ContentValue>
-          </ApplicationInformation>
-        </ContentApplicationInformation>
-        <ContentBranchInformation
-          hasWarning={isCommitHashesEquals(
-            commitHash.liveApplicationCommitHash,
-            commitHash.requestedCommitHash
-          )}
-        >
-          <BranchInformation>
-            <ContentIcon
-              backgroundColor={getColor('transparent')}
-              color={getColor('gray')}
-            >
-              {iconLoader('branch', 13)}
-            </ContentIcon>
-            <BranchDescription>
-              Branch: {confirmInformation.branch} / Pipeline:{' '}
-              {confirmInformation.pipeline}
-            </BranchDescription>
-          </BranchInformation>
-          <BranchInformation>
-            <ContentIcon
-              backgroundColor={getColor('transparent')}
-              color={getColor('gray')}
-            >
-              {iconLoader('commit', 13)}
-            </ContentIcon>
+          }
+          icon="devices"
+          iconBackgroundColor="applications"
+          iconColor="white"
+          fontWeightBold
+        />
+        <ReviewContentComponent
+          content={`Environment: ${confirmInformation.environmentName}`}
+          icon="cubes"
+          iconBackgroundColor="environment"
+          iconColor="white"
+          fontWeightBold
+        />
+      </ReviewBoxComponent>
+      <ReviewBoxComponent type="default">
+        <ReviewContentComponent
+          content={`Branch: ${confirmInformation.branch}`}
+          icon="branch"
+          iconBackgroundColor="transparent"
+          iconColor="gray"
+          fontWeightBold
+        />
+        <ReviewContentComponent
+          content={
             <CommitDescription>
-              Commit:{' '}
+              {`Commit: `}
               <Link
                 isExternalUrl
                 target="_blank"
@@ -316,41 +298,47 @@ const DeployStep = () => {
                 rel="noreferrer noopener"
               >
                 ({confirmInformation.commitHash})
-              </Link>{' '}
-              {confirmInformation.commit}
+              </Link>
+              {` ${confirmInformation.commit}`}
             </CommitDescription>
-          </BranchInformation>
-          <BranchInformation>
-            <ContentIcon
-              backgroundColor={getColor('transparent')}
-              color={getColor('gray')}
-            >
-              {iconLoader('user', 16)}
-            </ContentIcon>
+          }
+          icon="commit"
+          iconBackgroundColor="transparent"
+          iconColor="gray"
+        />
+        <ReviewContentComponent
+          content={`Pipeline: ${confirmInformation.pipeline}`}
+          icon="deploy"
+          iconBackgroundColor="transparent"
+          iconColor="gray"
+        />
+        <ReviewContentComponent
+          content={
             <CommitedAtDescription>
-              Commited at: {confirmInformation.commitedAt}
-              {' . '}
-              By: {confirmInformation.responsibleByCommit}
+              {`Commited at: ${confirmInformation.commitedAt}, By: ${confirmInformation.responsibleByCommit}`}
             </CommitedAtDescription>
-          </BranchInformation>
-          {isCommitHashesEquals(
-            commitHash.liveApplicationCommitHash,
-            commitHash.requestedCommitHash
-          ) && (
-            <BranchInformationAlert>
-              <ContentIcon
-                backgroundColor={getColor('transparent')}
-                color={getColor('progress50')}
-              >
-                {iconLoader('warning', 13)}
-              </ContentIcon>
-              <CommitDescription>
-                This commit is already included in your last successful deploy.
-              </CommitDescription>
-            </BranchInformationAlert>
-          )}
-        </ContentBranchInformation>
-      </ContentInformation>
+          }
+          icon="user"
+          iconBackgroundColor="transparent"
+          iconColor="gray"
+        />
+      </ReviewBoxComponent>
+      {isCommitHashesEquals(
+        commitHash.liveApplicationCommitHash,
+        commitHash.requestedCommitHash
+      ) && (
+        <BranchInformationAlert>
+          <ContentIcon
+            backgroundColor={getColor('transparent')}
+            color={getColor('progress50')}
+          >
+            {iconLoader('warning', 13)}
+          </ContentIcon>
+          <CommitDescription>
+            This commit is already included in your last successful deploy.
+          </CommitDescription>
+        </BranchInformationAlert>
+      )}
       <TableWrapper
         isLoading={loadingTable}
         loadingTableCells={loadingTableCells.application_deploy}

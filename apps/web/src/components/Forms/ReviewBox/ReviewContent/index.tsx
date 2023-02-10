@@ -28,11 +28,8 @@ const ReviewContentComponent = ({
   return (
     <DetailContentInformation noIcon={!icon}>
       {icon && (
-        <ContentIcon
-          backgroundColor={getColor(iconBackgroundColor)}
-          color={getColor(iconColor)}
-        >
-          {iconLoader(icon, iconSize)}
+        <ContentIcon backgroundColor={getColor(iconBackgroundColor)}>
+          {iconLoader(icon, iconSize, getColor(iconColor))}
         </ContentIcon>
       )}
       <DetailContentValue fontWeightBold={fontWeightBold}>
