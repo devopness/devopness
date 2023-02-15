@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import {
@@ -180,9 +181,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${server?.id}/`
-                  ),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(server?.id)),
+                  },
                 },
                 { label: 'Redefine connection', list: [] },
               ]
@@ -257,6 +258,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All servers',
               list: [],
+              link: {
+                url: path.join(data.navigateBasePath),
+              },
               onClick: navigateTo(`${data.navigateBasePath}/`),
             },
             { label: 'Add', list: [] },
