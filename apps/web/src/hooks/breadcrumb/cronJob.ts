@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import {
@@ -218,9 +219,9 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${cronJob?.id}/`
-                  ),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob?.id)),
+                  },
                 },
                 { label: 'Edit', list: [] },
               ]
@@ -292,7 +293,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All cron jobs',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             { label: 'Add', list: [] },
           ],
@@ -322,9 +323,9 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${cronJob?.id}/`
-                  ),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob?.id)),
+                  },
                 },
                 { label: 'Remove', list: [] },
               ]
