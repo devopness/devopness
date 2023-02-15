@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import {
@@ -29,6 +30,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
 ]
 
 interface GetStaticData {
@@ -234,9 +236,9 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${sshKey?.id}/`
-                  ),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKeyId)),
+                  },
                 },
                 { label: 'Edit', list: [] },
               ]
@@ -256,7 +258,9 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All SSH keys',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: {
+                url: data.navigateBasePath,
+              },
             },
             { label: 'Add', list: [] },
           ],
@@ -286,9 +290,9 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${sshKey?.id}/`
-                  ),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKeyId)),
+                  },
                 },
                 { label: 'Remove', list: [] },
               ]
