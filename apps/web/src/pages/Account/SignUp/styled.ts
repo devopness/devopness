@@ -1,5 +1,5 @@
 import { Link as LinkReachRouter } from '@reach/router'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import { getFont, getColor, getPropsBackground } from '../../../helpers/theme'
 
@@ -74,7 +74,17 @@ export const CheckboxContainer = styled.div`
   }
 `
 
-export const Paragraph = styled.p`
+type ParagraphProps = {
+  disabled?: boolean
+}
+const disabledParagraph = css`
+  color: ${getColor('gray30')};
+
+  a {
+    color: ${getColor('lightPrimary')};
+  }
+`
+export const Paragraph = styled.p<ParagraphProps>`
   font-family: ${getFont('robotoDefault')};
   padding-left: 5px;
   font-size: 13px;
@@ -84,4 +94,6 @@ export const Paragraph = styled.p`
   & a {
     margin: 0px 5px;
   }
+
+  ${({ disabled }) => (disabled ? disabledParagraph : '')}
 `

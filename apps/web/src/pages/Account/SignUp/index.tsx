@@ -166,7 +166,7 @@ const SignUp = () => {
 
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Text title="Sign up to Devopness" />
-                <Label value="Email Address" />
+                <Label value="Email address" />
                 <Input
                   name="email"
                   type="email"
@@ -178,12 +178,13 @@ const SignUp = () => {
                     onClick={() => setCheckboxState(!checkboxState)}
                     isChecked={checkboxState}
                     error={!!errors.checkbox}
+                    disabled={loading.authKey}
                     key="checkbox"
                     id="checkbox"
                     size="medium"
                     required
                   />
-                  <Paragraph>
+                  <Paragraph disabled={loading.authKey}>
                     I agree to the
                     <Link
                       isExternalUrl={false}
@@ -204,11 +205,7 @@ const SignUp = () => {
                 </CheckboxContainer>
                 <GridButtons>
                   <RightButton>
-                    <Button
-                      type="submit"
-                      loading={loading.authKey}
-                      disabled={loading.authKey}
-                    >
+                    <Button type="submit" disabled={loading.authKey}>
                       Sign Up
                     </Button>
                   </RightButton>
