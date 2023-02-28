@@ -100,7 +100,6 @@ describe('User', () => {
           id: 1,
           name: 'User name updated',
           email: 'user@email.com',
-          current_billing_plan: 'FREE',
         },
         callbackSuccess,
         callbackError
@@ -112,7 +111,6 @@ describe('User', () => {
       id: 1,
       name: 'User name updated',
       email: 'user@email.com',
-      current_billing_plan: 'FREE',
     })
     expect(callbackSuccess).toBeCalledTimes(1)
     expect(callbackError).not.toBeCalled()
@@ -150,7 +148,6 @@ describe('User', () => {
           id: 1,
           name: 'User name updated',
           email: 'user@email.com',
-          current_billing_plan: 'FREE',
         },
         callbackSuccess,
         callbackError
@@ -162,7 +159,6 @@ describe('User', () => {
       id: 1,
       name: 'User name updated',
       email: 'user@email.com',
-      current_billing_plan: 'FREE',
     })
     expect(callbackSuccess).not.toBeCalled()
     expect(callbackError).toBeCalledTimes(1)

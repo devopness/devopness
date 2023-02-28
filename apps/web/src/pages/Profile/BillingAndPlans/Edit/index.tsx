@@ -25,13 +25,12 @@ const Edit = () => {
   useEffect(() => {
     if (!isLoadingUser && user) {
       setSubscriptionPlan(
-        user.subscription_plans.find(
-          (plan) => plan.provider_plan_id === user?.current_billing_plan
-        )?.human_readable
+        user.active_subscription?.plan_name ??
+          'Devopness Free - 50 monthly action credits'
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.current_billing_plan])
+  }, [user?.active_subscription])
 
   useEffect(() => {
     if (urlSearchParams.get('subscription_action') === 'confirm') {
@@ -47,7 +46,6 @@ const Edit = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userUrls])
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   if (isLoadingUserUrls || isLoadingUser) {
     return (
       <Container>
@@ -63,7 +61,7 @@ const Edit = () => {
           title="Subscription plan"
           subTitle={`Find the perfect plan by reviewing the features and options available on our <a href="${process.env.SITE_URL}/pricing" target="_blank">pricing page</a>`}
         />
-        <Label value="Select a plan" />
+        <Label value="Your current plan" />
 
         <Input
           value={subscriptionPlan as string}
