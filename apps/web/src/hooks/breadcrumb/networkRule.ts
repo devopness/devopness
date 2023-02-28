@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import {
@@ -293,6 +294,9 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
+                  link: {
+                    url: path.join(data.navigateBasePath),
+                  },
                 },
                 { label: 'Edit', list: [] },
               ]
@@ -326,9 +330,12 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${networkRuleId}`
-                  ),
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(networkRuleId)
+                    ),
+                  },
                 },
                 { label: 'Remove', list: [] },
               ]
@@ -348,7 +355,9 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All network rules',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: {
+                url: path.join(data.navigateBasePath),
+              },
             },
             { label: 'Add', list: [] },
           ],
