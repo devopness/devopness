@@ -19,6 +19,8 @@ dev: TAG=dev
 dev: build ## Start development environment
 	$(info Starting development environment...)
 	@docker compose up -d
+	$(info Dev environment is ready! Yaaay! Web app is initializing. This may take a few minutes...)
+	docker compose logs web
 
 # TO DO: run production mode from a container
 # prod: build-prod ## Start application in production mode, serving HTML content through a web server

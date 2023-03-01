@@ -31,4 +31,4 @@ services:
       - .:/app
     networks:
       - devopness-web
-    command: yarn && yarn start
+    command: yarn start
