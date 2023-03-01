@@ -27,6 +27,14 @@ Build dev image with development tools similar to tech stack used in CI/CD:
 make build
 ```
 
+### Setup environment variables
+
+Make sure you have a valid `.env` file and adjust its variable values, if needed.
+If a `.env` file is not present in your local environment, just copy `.env.example` to create a `.env`:
+```bash
+cp .env.example .env
+```
+
 ## Run tests in local environment
 ```bash
 # run tests, using image built with `make build-dev`
