@@ -139,9 +139,9 @@ export const getActionBreadcrumb = (
                 {
                   label: `${openedAction.environment.name}`,
                   list: [],
-                  onClick: navigateTo(
-                    `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`
-                  ),
+                  link: {
+                    url: `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`,
+                  },
                   icon: {
                     name: 'cubes',
                     bgColor: getColor('environment'),

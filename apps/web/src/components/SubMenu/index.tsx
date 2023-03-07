@@ -64,6 +64,7 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
           hideDropdownIcon,
           ...restProps
         } = button
+        const tooltipValue = restProps?.tooltip?.value ?? restProps?.title
         if (notAppear) {
           return <Fragment />
         }
@@ -95,25 +96,12 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
               </TooltipButtonWrapper>
             )
           default:
-            if (restProps?.title)
-              return (
-                <Button
-                  id={`button_submenu_${index}`}
-                  key={`button_submenu_${index}`}
-                  noMargin
-                  onClick={onClick}
-                  typeSize="medium"
-                  {...restProps}
-                >
-                  <Tooltip title={restProps.title}>{label}</Tooltip>
-                </Button>
-              )
             return (
               <ConditionalWrapper
-                condition={restProps?.tooltip?.value}
+                condition={!!tooltipValue}
                 wrapper={(children) => (
                   <Tooltip
-                    title={restProps.tooltip?.value as string}
+                    title={tooltipValue as string}
                     style={{ marginLeft: '15px' }}
                   >
                     {children}
@@ -122,7 +110,7 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
               >
                 <TooltipButtonWrapper
                   cursor={restProps.disabled ? 'not-allowed' : 'auto'}
-                  margin={restProps?.tooltip?.value ? 'auto' : '0 0 0 15px'}
+                  margin={tooltipValue ? 'auto' : '0 0 0 15px'}
                 >
                   <Button
                     id={`button_submenu_${index}`}
@@ -130,7 +118,7 @@ const SubMenu = ({ navigateCrumbs, navigateButtons }: SubMenuProps) => {
                     noMargin
                     onClick={onClick}
                     typeSize="medium"
-                    noPointerEvents={!!restProps?.tooltip?.value}
+                    noPointerEvents={!!tooltipValue}
                     {...restProps}
                   >
                     {label}

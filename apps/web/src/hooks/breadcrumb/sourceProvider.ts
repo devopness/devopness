@@ -218,13 +218,14 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: sourceProvider
             ? [
                 {
-                  label: `${sourceProvider.provider_human_readable}`,
+                  label: `${sourceProvider.provider_user_nickname}`,
                   list: [
                     {
                       label: 'All source providers',
                       onClick: navigateTo(`${data.navigateBasePath}/`),
                     },
                   ],
+                  link: { url: data.navigateBasePath },
                 },
                 {
                   label: 'Remove',

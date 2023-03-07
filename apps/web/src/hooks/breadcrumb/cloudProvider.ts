@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { HistoryLocationProps } from '../useLocation'
 import { breadcrumbFetchOptions, Route, navigateTo } from './'
@@ -79,18 +80,7 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: [
             {
               label: 'All cloud providers',
-              list: [
-                {
-                  label: 'All cloud providers',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add cloud provider',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                },
-              ],
+              list: [],
             },
           ],
           submenuButtons: [
@@ -119,7 +109,7 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All cloud providers',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             { label: 'Add', list: [] },
           ],
@@ -210,6 +200,12 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(credential.id)
+                    ),
+                  },
                 },
                 { label: 'Remove', list: [] },
               ]

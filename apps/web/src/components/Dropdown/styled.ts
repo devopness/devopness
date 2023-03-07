@@ -50,10 +50,6 @@ export const MenuOption = styled.div<StyledProps>`
   ${(props) => props?.brokenSequence && borderBottom}
   ${(props) =>
     props?.active && !props?.disabled && setBackgroundActive(props.activeColor)}
-  &:last-child {
-    border-bottom: none;
-    border-radius: 0px 0px 8px 8px;
-  }
   &:hover {
     border-radius: 0;
     background-color: ${getColor('navigationHover')};

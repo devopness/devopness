@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { BreadcrumbsStyleType } from '../breadcrumb'
 import { HistoryLocationProps } from '../useLocation'
@@ -201,7 +202,18 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             ? [
                 {
                   label: `${service?.type_human_readable}`,
-                  list: [],
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(
+                        path.join(data.navigateBasePath, 'add')
+                      ),
+                    },
+                  ],
                 },
               ]
             : [],
@@ -321,7 +333,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: service
             ? [
                 {
-                  label: `${service?.type_human_readable}`,
+                  label: `${service.type_human_readable}`,
                   list: [
                     {
                       label: 'All services',
@@ -332,6 +344,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(serviceId)),
+                  },
                 },
                 {
                   label: 'Edit',
@@ -354,7 +369,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs: service
             ? [
                 {
-                  label: `${service?.type_human_readable}`,
+                  label: service.type_human_readable,
                   list: [
                     {
                       label: 'All services',
@@ -365,6 +380,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(serviceId)),
+                  },
                 },
                 {
                   label: 'Remove',
@@ -442,7 +460,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'All services',
               list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              link: { url: data.navigateBasePath },
             },
             { label: 'Add', list: [] },
           ],
@@ -465,7 +483,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All services',
                   onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
@@ -473,7 +490,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
-              onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+              link: {
+                url: path.join(data.navigateBasePath, String(serviceId)),
+              },
             },
             {
               label: 'Configuration files',
@@ -517,14 +536,20 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                       activeColor: getColor('navigationActivePage'),
                     },
                   ],
-                  onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(serviceId)),
+                  },
                 },
                 {
                   label: 'Configuration files',
                   list: [],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${serviceId}/files/`
-                  ),
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(serviceId),
+                      'files'
+                    ),
+                  },
                 },
                 { label: 'Add', list: [] },
               ]
@@ -634,16 +659,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         onClick: navigateTo(`${data.navigateBasePath}/add/`),
                       },
                     ],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/`
-                    ),
+                    link: {
+                      url: path.join(data.navigateBasePath, String(serviceId)),
+                    },
                   },
                   {
                     label: configFile.key,
                     list: [],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/files/${configFile.id}/`
-                    ),
+                    link: {
+                      url: path.join(
+                        data.navigateBasePath,
+                        String(serviceId),
+                        'files',
+                        String(configFile.id)
+                      ),
+                    },
                   },
                   { label: 'Edit', list: [] },
                 ]
@@ -680,16 +710,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         onClick: navigateTo(`${data.navigateBasePath}/add/`),
                       },
                     ],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/`
-                    ),
+                    link: {
+                      url: path.join(data.navigateBasePath, String(serviceId)),
+                    },
                   },
                   {
                     label: configFile.key,
                     list: [],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/files/${configFile.id}/`
-                    ),
+                    link: {
+                      url: path.join(
+                        data.navigateBasePath,
+                        String(serviceId),
+                        'files',
+                        String(configFile.id)
+                      ),
+                    },
                   },
                   { label: 'Remove', list: [] },
                 ]
@@ -714,7 +749,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All services',
                   onClick: navigateTo(`${data.navigateBasePath}/`),
-                  active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
@@ -722,7 +756,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(`${data.navigateBasePath}/add/`),
                 },
               ],
-              onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+              link: {
+                url: path.join(data.navigateBasePath, String(serviceId)),
+              },
             },
             {
               label: 'Variables',
@@ -766,14 +802,20 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                       activeColor: getColor('navigationActivePage'),
                     },
                   ],
-                  onClick: navigateTo(`${data.navigateBasePath}/${serviceId}/`),
+                  link: {
+                    url: path.join(data.navigateBasePath, String(serviceId)),
+                  },
                 },
                 {
                   label: 'Variables',
                   list: [],
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${serviceId}/variables/`
-                  ),
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(serviceId),
+                      'variables'
+                    ),
+                  },
                 },
                 { label: 'Add', list: [] },
               ]
@@ -888,16 +930,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         onClick: navigateTo(`${data.navigateBasePath}/add/`),
                       },
                     ],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/`
-                    ),
+                    link: {
+                      url: path.join(data.navigateBasePath, String(serviceId)),
+                    },
                   },
                   {
                     label: variable.key,
                     list: [],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/variables/${variable.id}/`
-                    ),
+                    link: {
+                      url: path.join(
+                        data.navigateBasePath,
+                        String(serviceId),
+                        'variables',
+                        String(variable.id)
+                      ),
+                    },
                   },
                   { label: 'Edit', list: [] },
                 ]
@@ -934,16 +981,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         onClick: navigateTo(`${data.navigateBasePath}/add/`),
                       },
                     ],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/`
-                    ),
+                    link: {
+                      url: path.join(data.navigateBasePath, String(serviceId)),
+                    },
                   },
                   {
                     label: variable.key,
                     list: [],
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${serviceId}/variables/${variable.id}/`
-                    ),
+                    link: {
+                      url: path.join(
+                        data.navigateBasePath,
+                        String(serviceId),
+                        'variables',
+                        String(variable.id)
+                      ),
+                    },
                   },
                   { label: 'Remove', list: [] },
                 ]

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import {
   breadcrumbFetchOptions,
@@ -108,33 +109,41 @@ const getDeploymentBreadcrumb = (
   const applicationActionOptions = [
     {
       label: 'Configuration files',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/files/`),
-      active: window.location.pathname.includes('files'),
-      activeColor: getColor('navigationActivePage'),
+      onClick: navigateTo(
+        path.join(navigateBasePath, String(application.id), 'files')
+      ),
+    },
+    {
+      label: 'Variables',
+      onClick: navigateTo(
+        path.join(navigateBasePath, String(application.id), 'variables')
+      ),
     },
     {
       label: 'Deploy',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/deploy/`),
-      active: window.location.pathname.includes('/deploy/'),
-      activeColor: getColor('navigationActivePage'),
+      onClick: navigateTo(
+        path.join(navigateBasePath, String(application.id), 'deploy')
+      ),
     },
     {
       label: 'Deployments',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/deployments/`),
+      onClick: navigateTo(
+        path.join(navigateBasePath, String(application.id), 'deployments')
+      ),
       active: window.location.pathname.includes('deployments'),
       activeColor: getColor('navigationActivePage'),
     },
     {
       label: 'Pipelines',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/pipelines/`),
-      active: /pipelines[/]?$/.test(window.location.pathname),
-      activeColor: getColor('navigationActivePage'),
+      onClick: navigateTo(
+        path.join(navigateBasePath, String(application.id), 'pipelines')
+      ),
     },
     {
       label: 'SSL Certificates',
-      onClick: navigateTo(`${navigateBasePath}/${application.id}/ssl/`),
-      active: window.location.pathname.includes('ssl'),
-      activeColor: getColor('navigationActivePage'),
+      onClick: navigateTo(
+        path.join(navigateBasePath, String(application.id), 'ssl')
+      ),
     },
   ]
   const breadcrumbApplications: CrumbProps[] = [

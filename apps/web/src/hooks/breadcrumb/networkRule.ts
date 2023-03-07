@@ -286,7 +286,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                     {
                       label: 'All network rules',
                       onClick: navigateTo(`${data.navigateBasePath}/`),
-                      active: true,
                       activeColor: getColor('navigationActivePage'),
                     },
                     {
@@ -322,7 +321,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                     {
                       label: 'All network rules',
                       onClick: navigateTo(`${data.navigateBasePath}/`),
-                      active: true,
                       activeColor: getColor('navigationActivePage'),
                     },
                     {
