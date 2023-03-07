@@ -67,10 +67,17 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
 
   useEffect(() => {
     if (openedRepository?.error) {
-      setError('apiError', {
-        type: 'custom',
-        message: openedRepository.error.message,
-      })
+      if (openedRepository?.error?.errors?.branch) {
+        setError('branch', {
+          type: 'custom',
+          message: openedRepository?.error?.errors?.branch[0],
+        })
+      } else {
+        setError('apiError', {
+          type: 'custom',
+          message: openedRepository.error.message,
+        })
+      }
     } else if (openedRepository.error?.message?.apiError) {
       clearErrors('apiError')
     }
