@@ -32,7 +32,7 @@ import { getAssetURLFor } from 'src/helpers/assets'
 import useFormError from 'src/hooks/useFormError'
 import { useAuth } from 'src/redux/auth'
 
-const VIDEO_SIGN_UP = getAssetURLFor('images/signup_devopness.mp4')
+const GIF_SIGN_UP = getAssetURLFor('images/signup_devopness_original-min.gif')
 
 interface AlertStateProps {
   warning: boolean
@@ -152,11 +152,7 @@ const SignUp = () => {
       <Grid container spacing={0}>
         <Grid item lg={4} md={4} xs={12} sm={12}>
           <Cover logo="colored">
-            <Switch>
-              <video autoPlay loop muted>
-                <source src={VIDEO_SIGN_UP} type="video/mp4" />
-              </video>
-            </Switch>
+            <img src={GIF_SIGN_UP} type="gif" />
           </Cover>
         </Grid>
         <Grid item lg={8} md={8} xs={12} sm={12}>
