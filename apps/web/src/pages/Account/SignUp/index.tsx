@@ -13,10 +13,9 @@ import {
   GridButtons,
   RightButton,
   LeftButton,
-  Paragraph,
-  CheckboxContainer,
 } from './styled'
 import Cover from 'src/components/Cover'
+import { FormCheckbox } from 'src/components/FormCheckbox'
 import {
   Input,
   Label,
@@ -26,7 +25,6 @@ import {
   Alert,
 } from 'src/components/Forms'
 import Link from 'src/components/Link'
-import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import { Analytics } from 'src/helpers/Analytics'
 import { getAssetURLFor } from 'src/helpers/assets'
 import useFormError from 'src/hooks/useFormError'
@@ -51,13 +49,14 @@ const SignUp = () => {
     defaultInitialAlertState
   )
   const [registeredEmail, setRegisteredEmail] = useState<string>('')
-  const [checkboxState, setCheckboxState] = useState(false)
+  const checkboxRef = React.useRef({ checked: false })
 
-  const { register, handleSubmit, errors, setError, getValues } = useForm<
-    SdkModels.UserCreate & {
-      checkbox: Boolean
-    }
-  >()
+  const { register, handleSubmit, errors, setError, getValues, clearErrors } =
+    useForm<
+      SdkModels.UserCreate & {
+        checkbox: string
+      }
+    >()
 
   const {
     loading,
@@ -68,7 +67,7 @@ const SignUp = () => {
     resetErrors,
   } = useAuth()
 
-  const onSubmit = (data: SdkModels.UserCreate) => {
+  const onSubmitValid = (data: SdkModels.UserCreate) => {
     Analytics.trackActionEvent('Sign Up Form Submitted', { email: data.email })
 
     // TODO: terms acceptance should be handle by API/web app
@@ -82,7 +81,7 @@ const SignUp = () => {
     // must be refactored to validate a `has_accepted_terms`
     // and be the one responsible to handle the validation
     // message to be displayed here.
-    if (!checkboxState) {
+    if (!checkboxRef.current.checked) {
       setError('checkbox', {
         type: 'manual',
         message: 'You need to accept our terms',
@@ -90,6 +89,14 @@ const SignUp = () => {
     } else {
       signUp(data)
       setRegisteredEmail(data.email)
+    }
+  }
+
+  const onSubmitInvalid = () => {
+    if (checkboxRef.current.checked) {
+      clearErrors('checkbox')
+      signUp(getValues())
+      setRegisteredEmail(getValues().email)
     }
   }
 
@@ -160,7 +167,7 @@ const SignUp = () => {
             <Container>
               {feedbackAlert}
 
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form onSubmit={handleSubmit(onSubmitValid, onSubmitInvalid)}>
                 <Text title="Sign up to Devopness" />
                 <Label value="Email address" />
                 <Input
@@ -169,36 +176,22 @@ const SignUp = () => {
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />
-                <CheckboxContainer>
-                  <MaterialCheckbox
-                    onClick={() => setCheckboxState(!checkboxState)}
-                    isChecked={checkboxState}
-                    error={!!errors.checkbox}
-                    disabled={loading.authKey}
-                    key="checkbox"
-                    id="checkbox"
-                    size="medium"
-                    required
-                  />
-                  <Paragraph disabled={loading.authKey}>
-                    I agree to the
-                    <Link
-                      isExternalUrl={false}
-                      to={process.env.TERMS_OF_SERVICE_URL}
-                      target="_blank"
-                    >
-                      Terms of service
-                    </Link>
-                    and
-                    <Link
-                      isExternalUrl={false}
-                      to={process.env.PRIVACY_POLICY_URL}
-                      target="_blank"
-                    >
-                      Privacy policy
-                    </Link>
-                  </Paragraph>
-                </CheckboxContainer>
+                <FormCheckbox
+                  content={[
+                    { text: 'I agree to the ' },
+                    {
+                      text: 'Terms of Service',
+                      link: process.env.TERMS_OF_SERVICE_URL,
+                    },
+                    { text: ' and ' },
+                    {
+                      text: 'Privacy Policy',
+                      link: process.env.PRIVACY_POLICY_URL,
+                    },
+                  ]}
+                  ref={checkboxRef}
+                  error={errors?.checkbox?.message}
+                />
                 <GridButtons>
                   <RightButton>
                     <Button type="submit" disabled={loading.authKey}>

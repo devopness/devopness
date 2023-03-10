@@ -1,4 +1,4 @@
-import React, { memo, createRef } from 'react'
+import React, { memo } from 'react'
 
 import CheckboxBase, { CheckboxProps } from '@material-ui/core/Checkbox'
 import { makeStyles } from '@material-ui/core/styles'
@@ -14,6 +14,7 @@ interface CheckboxComponentProps extends CheckboxProps {
 
 interface CheckboxComponentStyles {
   color: string
+  background: string
 }
 
 const useStyles = (styles: CheckboxComponentStyles) =>
@@ -22,6 +23,14 @@ const useStyles = (styles: CheckboxComponentStyles) =>
       color: styles.color,
       '&$checked': {
         color: styles.color,
+      },
+      '&:not($checked) .MuiIconButton-label:after': {
+        content: '""',
+        height: 15,
+        width: 15,
+        position: 'absolute',
+        backgroundColor: styles.background,
+        zIndex: -1,
       },
     },
     checked: {
@@ -42,15 +51,13 @@ const MaterialCheckbox = ({
     color: disabled
       ? getColor('lightPrimary')
       : getColor(!error ? 'primary' : 'failed50'),
+    background: error ? getColor('lightError') : 'transparent',
   }
 
   const classes = useStyles(styles)
 
-  const checkboxRef = createRef()
-
   return (
     <CheckboxBase
-      ref={checkboxRef as any}
       size={size}
       classes={{
         root: classes.root,

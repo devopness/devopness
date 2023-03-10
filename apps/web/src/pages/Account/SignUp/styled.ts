@@ -61,39 +61,3 @@ export const RightButton = styled.div`
   grid-column: 6 / 7;
   grid-row: 1 / 2;
 `
-
-export const CheckboxContainer = styled.div`
-  justify-content: flex-start;
-  align-items: center;
-  padding-top: 5px;
-  display: flex;
-
-  & span {
-    padding-left: 0px;
-    padding-right: 0px;
-  }
-`
-
-type ParagraphProps = {
-  disabled?: boolean
-}
-const disabledParagraph = css`
-  color: ${getColor('gray30')};
-
-  a {
-    color: ${getColor('lightPrimary')};
-  }
-`
-export const Paragraph = styled.p<ParagraphProps>`
-  font-family: ${getFont('robotoDefault')};
-  padding-left: 5px;
-  font-size: 13px;
-  display: flex;
-  margin: 0;
-
-  & a {
-    margin: 0px 5px;
-  }
-
-  ${({ disabled }) => (disabled ? disabledParagraph : '')}
-`
