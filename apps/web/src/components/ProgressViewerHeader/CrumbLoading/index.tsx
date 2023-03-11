@@ -1,29 +1,30 @@
 import React, { Fragment, memo } from 'react'
 
-import {
-  LoadingRoundIcon,
-  LoadingSquareIcon,
-  LoadingBar
-} from './styled'
+import { LoadingRoundIcon, LoadingSquareIcon, LoadingBar } from './styled'
 
 interface CrumbLoadingProps {
   /**
    * Loading bar width
    */
-  widthLoadingBar: number;
+  widthLoadingBar: number
   /**
    * Badge loading variations
    */
-  typeWrapperIcon?: 'wrapperRoundIcon' | 'wrapperSquareIcon';
+  typeWrapperIcon?: 'wrapperRoundIcon' | 'wrapperSquareIcon'
 }
 
-const CrumbLoading = ({ widthLoadingBar, typeWrapperIcon }: CrumbLoadingProps) => (
+const CrumbLoading = ({
+  widthLoadingBar,
+  typeWrapperIcon,
+}: CrumbLoadingProps) => (
   <Fragment>
-    {
-      typeWrapperIcon
-        ? (typeWrapperIcon === 'wrapperRoundIcon') ? <LoadingRoundIcon /> : <LoadingSquareIcon />
-        : null
-    }
+    {typeWrapperIcon ? (
+      typeWrapperIcon === 'wrapperRoundIcon' ? (
+        <LoadingRoundIcon />
+      ) : (
+        <LoadingSquareIcon />
+      )
+    ) : null}
     <LoadingBar widthLoadingBar={widthLoadingBar} />
   </Fragment>
 )

@@ -1,14 +1,16 @@
-import { render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import React, { ReactNode } from 'react'
+import { FormProvider, useForm, UseFormMethods } from 'react-hook-form'
+
+import { render, screen } from '@testing-library/react'
+
 import DynamicField, { FieldTypes } from '.'
-import { FormProvider, useForm, useFormContext, UseFormMethods } from 'react-hook-form'
 
 const validation = {
   type: 'string' as FieldTypes,
   required: true,
   min: 0,
-  max: 30
+  max: 30,
 }
 
 const ReactHookFormWrapper = ({ children }: { children: ReactNode }) => {
@@ -21,7 +23,15 @@ const form = jest.fn() as unknown as UseFormMethods
 
 describe('DynamicField', () => {
   it('renders a Input text field when passed type as string', () => {
-    render(<DynamicField defaultValue={null} name="test" form={form} validation={{ ...validation }} />, { wrapper: ReactHookFormWrapper })
+    render(
+      <DynamicField
+        defaultValue={null}
+        name="test"
+        form={form}
+        validation={{ ...validation }}
+      />,
+      { wrapper: ReactHookFormWrapper }
+    )
 
     const element = screen.getByTestId('rendered-field')
 
@@ -30,7 +40,15 @@ describe('DynamicField', () => {
   })
 
   it('renders a Input number field when passed type as number', () => {
-    render(<DynamicField defaultValue={null} name="test" form={form} validation={{ ...validation, type: 'number' }} />, { wrapper: ReactHookFormWrapper })
+    render(
+      <DynamicField
+        defaultValue={null}
+        name="test"
+        form={form}
+        validation={{ ...validation, type: 'number' }}
+      />,
+      { wrapper: ReactHookFormWrapper }
+    )
 
     const element = screen.getByTestId('rendered-field')
 
@@ -39,7 +57,15 @@ describe('DynamicField', () => {
   })
 
   it('renders a textarea field when passed type as text', () => {
-    render(<DynamicField defaultValue={null} name="test" form={form} validation={{ ...validation, type: 'text' }} />, { wrapper: ReactHookFormWrapper })
+    render(
+      <DynamicField
+        defaultValue={null}
+        name="test"
+        form={form}
+        validation={{ ...validation, type: 'text' }}
+      />,
+      { wrapper: ReactHookFormWrapper }
+    )
 
     const element = screen.getByTestId('rendered-field')
 
@@ -48,7 +74,15 @@ describe('DynamicField', () => {
   })
 
   it('renders a textarea field when passed type as text', () => {
-    render(<DynamicField defaultValue={null} name="test" form={form} validation={{ ...validation, type: 'boolean' }} />, { wrapper: ReactHookFormWrapper })
+    render(
+      <DynamicField
+        defaultValue={null}
+        name="test"
+        form={form}
+        validation={{ ...validation, type: 'boolean' }}
+      />,
+      { wrapper: ReactHookFormWrapper }
+    )
 
     const element = screen.getByText('Select...')
 
@@ -56,7 +90,16 @@ describe('DynamicField', () => {
   })
 
   it('renders the label when passed', () => {
-    render(<DynamicField defaultValue={null} name="test" form={form} validation={{ ...validation }} label={{ value: 'testing' }} />, { wrapper: ReactHookFormWrapper })
+    render(
+      <DynamicField
+        defaultValue={null}
+        name="test"
+        form={form}
+        validation={{ ...validation }}
+        label={{ value: 'testing' }}
+      />,
+      { wrapper: ReactHookFormWrapper }
+    )
 
     const label = screen.getByText('testing')
 

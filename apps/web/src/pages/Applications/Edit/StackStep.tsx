@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useStaticData } from 'src/app/redux/static-data'
-import { useApplications } from 'src/app/redux/applications'
+import { SdkModels } from '@devopness/sdk-js'
 
+import { useApplications } from 'src/app/redux/applications'
+import { useStaticData } from 'src/app/redux/static-data'
 import { Text, Label } from 'src/components/Forms'
 import Select, { OptionProps } from 'src/components/Forms/Select'
 
@@ -18,10 +18,8 @@ const StackStep = () => {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<
     OptionProps[]
   >([])
-  const [
-    programmingLanguageSelected,
-    setProgrammingLanguageSelected,
-  ] = useState<Record<string, any>>({})
+  const [programmingLanguageSelected, setProgrammingLanguageSelected] =
+    useState<Record<string, any>>({})
 
   const { openedApplication } = useApplications()
 
@@ -101,9 +99,8 @@ const StackStep = () => {
         const frameworksList: SdkModels.LanguageRuntimeFramework[] =
           languageData.frameworks
 
-        const engineVersions: InstallDependenceOptions[] = handleFormatSelectOptionsEngine(
-          languageData.engine_versions
-        )
+        const engineVersions: InstallDependenceOptions[] =
+          handleFormatSelectOptionsEngine(languageData.engine_versions)
 
         const frameworks = frameworksList
           .filter(
@@ -192,11 +189,12 @@ const StackStep = () => {
       setValue('programming_language', languageOrFrameworkCurrent)
 
       if (engine_version) {
-        const versionCurrent = languageOrFrameworkCurrent.value.engine_versions.find(
-          (version: InstallDependenceOptions) => {
-            return version.value === engine_version
-          }
-        )
+        const versionCurrent =
+          languageOrFrameworkCurrent.value.engine_versions.find(
+            (version: InstallDependenceOptions) => {
+              return version.value === engine_version
+            }
+          )
         versionCurrent && setValue('engine_version', versionCurrent)
       }
     }
@@ -220,18 +218,15 @@ const StackStep = () => {
       applications.language_runtimes
 
     if (languagesAndFrameworks && languagesAndFrameworks.length) {
-      const resultFormatLanguageRuntimes: Record<
-        string,
-        any
-      >[] = handleFormatLanguageRuntimes(languagesAndFrameworks)
+      const resultFormatLanguageRuntimes: Record<string, any>[] =
+        handleFormatLanguageRuntimes(languagesAndFrameworks)
 
-      const languagesAndFrameworksSelectOptions = resultFormatLanguageRuntimes.map(
-        (item) => ({
+      const languagesAndFrameworksSelectOptions =
+        resultFormatLanguageRuntimes.map((item) => ({
           icon: item.name,
           label: item.displayable_name,
           value: item,
-        })
-      )
+        }))
 
       setLanguagesAndFrameworks(languagesAndFrameworksSelectOptions)
       handleSetDefaultValues(languagesAndFrameworksSelectOptions)

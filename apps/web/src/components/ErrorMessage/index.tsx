@@ -1,8 +1,9 @@
 import React from 'react'
+
 import { ErrorMessage } from './styled'
 
-interface ErrorMessageProps{
-  error: object,
+interface ErrorMessageProps {
+  error: object
   className?: string
 }
 
@@ -26,7 +27,10 @@ const ErrorMessageComponent = (props: ErrorMessageProps) => {
     return null
   }
   return (
-    <ErrorMessage className={`translate ${props.className}`} data-testid="error-message">
+    <ErrorMessage
+      className={`translate ${props.className}`}
+      data-testid="error-message"
+    >
       {getErrorMessage(props.error)}
     </ErrorMessage>
   )

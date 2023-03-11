@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
+
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Select, Text } from 'src/components/Forms'
@@ -58,7 +59,11 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   }, [openedProject.data, openedEnvironment.data])
 
   useEffect(() => {
-    if (providerSettings && providerSettings.cloud_services && providerSettings.cloud_services.length > 0) {
+    if (
+      providerSettings &&
+      providerSettings.cloud_services &&
+      providerSettings.cloud_services.length > 0
+    ) {
       const availableCloudService = providerSettings.cloud_services[0]
       setValue('cloud_service', {
         label: availableCloudService.name,

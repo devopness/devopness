@@ -5,16 +5,16 @@ import ErrorMessageComponent from '../../components/ErrorMessage'
 import { getFont } from '../../helpers/theme'
 
 type GridProps = {
-  header?: boolean;
+  header?: boolean
 }
 
 export const Grid = styled.div<GridProps>`
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: ${(props) => props.header ? '10px' : '100%'};
+  height: ${(props) => (props.header ? '10px' : '100%')};
 `
 
 export const ErrorMessage = styled(ErrorMessageComponent)`
-  font-family: ${getFont('robotoDefault')}
+  font-family: ${getFont('robotoDefault')};
 `

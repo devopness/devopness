@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
+
 import { useLocation } from '@reach/router'
+
+import { useDaemons } from '../app/redux/daemons'
 import { useProfile } from '../app/redux/profile'
 import { useProjects } from '../app/redux/projects'
-import { useServers } from '../redux/servers'
-import { useDaemons } from '../app/redux/daemons'
 import { useEnvironments } from '../redux/environments'
+import { useServers } from '../redux/servers'
 
 export const useLoading = () => {
   const [loading, setLoading] = useState(true)
@@ -16,17 +18,17 @@ export const useLoading = () => {
   const environments = useEnvironments()
 
   useEffect(() => {
-    const isLoading = Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/)) &&
-      (
-        profile.profile.loading ||
+    const isLoading =
+      Boolean(location.pathname.match(/\/projects\/[1-9]*\/$/)) &&
+      (profile.profile.loading ||
         projects.loading.project ||
         projects.loading.projectsList ||
         projects.loading.projectApplication ||
-        (projects.openedProject.data?.id && projects.loading.projectApplication) ||
+        (projects.openedProject.data?.id &&
+          projects.loading.projectApplication) ||
         servers.servers.loading ||
         daemons.loading ||
-        environments.environments.loading
-      )
+        environments.environments.loading)
 
     if (loading) {
       const startLoading = setTimeout(() => {
@@ -38,19 +40,11 @@ export const useLoading = () => {
     } else {
       setLoading(!!isLoading)
     }
-  }, [
-    projects,
-    profile,
-    servers,
-    daemons,
-    environments
-  ])
+  }, [projects, profile, servers, daemons, environments])
 
-  return (
-    {
-      loading
-    }
-  )
+  return {
+    loading,
+  }
 }
 
 export default useLoading

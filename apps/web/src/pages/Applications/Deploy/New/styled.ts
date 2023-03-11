@@ -4,23 +4,23 @@ import { getColor, getFont } from 'src/helpers/theme'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
 
 interface StyledProps {
-  backgroundColor?: string;
-  color?: string;
+  backgroundColor?: string
+  color?: string
 }
 
 type GridProps = {
-  header?: boolean;
+  header?: boolean
 }
 
 export const Grid = styled.div<GridProps>`
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: ${(props) => props?.header ? '10px' : '100%'};
+  height: ${(props) => (props?.header ? '10px' : '100%')};
 `
 
 export const ErrorMessage = styled(ErrorMessageComponent)`
-  font-family: ${getFont('robotoDefault')}
+  font-family: ${getFont('robotoDefault')};
 `
 
 const gridInformations = css`
@@ -35,8 +35,8 @@ const gridInformations = css`
 export const ContentInformation = styled.section`
   display: grid;
   grid-template-areas:
-      "application_information"
-      "branch_information";
+    'application_information'
+    'branch_information';
   grid-template-columns: 1fr;
   grid-template-rows: 84px 1fr;
   font-family: ${getFont('robotoDefault')};
@@ -66,27 +66,26 @@ export const ContentIcon = styled.div<StyledProps>`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: ${props => props?.backgroundColor && props?.backgroundColor};
+  background-color: ${(props) =>
+    props?.backgroundColor && props?.backgroundColor};
   color: white;
 
   > svg {
-    color: ${props => props?.color && props?.color};
-    fill: ${props => props?.color && props?.color};
+    color: ${(props) => props?.color && props?.color};
+    fill: ${(props) => props?.color && props?.color};
   }
 `
 
 export const ContentValue = styled.div``
 
 type ContentBranchInformationProps = {
-  hasWarning?: boolean;
+  hasWarning?: boolean
 }
 
 export const ContentBranchInformation = styled.header`
   grid-area: branch_information;
   background-color: ${(props: ContentBranchInformationProps) =>
-    props.hasWarning
-      ? getColor('progress20')
-      : getColor('grayBackground')};
+    props.hasWarning ? getColor('progress20') : getColor('grayBackground')};
 `
 
 export const BranchInformation = styled.article`
@@ -100,21 +99,21 @@ export const BranchInformationAlert = styled(BranchInformation)`
 `
 
 export const BranchDescription = styled.span`
-  color: #2E374E;
+  color: #2e374e;
   font-family: Roboto;
   font-size: 13px;
   font-weight: bold;
 `
 
 export const CommitDescription = styled.span`
-  color: #2E364E;
+  color: #2e364e;
   font-family: Roboto;
   font-size: 13px;
   line-height: 18px;
 `
 
 export const CommitedAtDescription = styled.span`
-  color: #9198A5;
+  color: #9198a5;
   font-family: Roboto;
   font-size: 13px;
 `

@@ -7,7 +7,7 @@ const epicMiddleware = createEpicMiddleware()
 
 declare global {
   interface Window {
-    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
+    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose
   }
 }
 
@@ -17,9 +17,7 @@ export const generateStore = () => {
   const store = createStore(
     rootReducer,
     initialState,
-    composeEnhancers(
-      applyMiddleware(epicMiddleware),
-    ),
+    composeEnhancers(applyMiddleware(epicMiddleware))
   )
   epicMiddleware.run(rootEpic)
   return store

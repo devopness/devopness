@@ -13,6 +13,7 @@ export const ErrorMessage = styled.span<PropsStyled>`
   margin-top: 5px;
   color: ${getColor('error')};
   width: 100%;
-  display: ${({ children }) => children && children.length ? 'inline-block' : 'none'};
+  display: ${({ children }) =>
+    children && children.length ? 'inline-block' : 'none'};
   text-align: right;
 `

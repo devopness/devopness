@@ -1,8 +1,6 @@
 import styled from 'styled-components'
 
-import {
-  getColor,
-} from '../../helpers/theme'
+import { getColor } from '../../helpers/theme'
 
 interface CoverProps {
   backgroundColor: string

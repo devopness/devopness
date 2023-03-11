@@ -4,14 +4,8 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { Input, Select, Text, Label } from '../../../components/Forms'
 
 const BuildingStep = () => {
-  const {
-    setValue,
-    register,
-    control,
-    formState,
-    clearErrors,
-    watch,
-  } = useFormContext()
+  const { setValue, register, control, formState, clearErrors, watch } =
+    useFormContext()
 
   const watchFieldPortFrom = watch(['port_from'])
 

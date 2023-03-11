@@ -6,17 +6,14 @@ export const PASSWORD = 'Password should have at least 6 characters!'
 export const AT_LEAST_100 = 'SSH keys must be at least 100 chars longer!'
 
 interface ErrorData {
-  errors: [];
-  message: string;
-  status: string;
+  errors: []
+  message: string
+  status: string
 }
 
 export const propsToValues = {
   fromInitialState: (initialState: any) => (props: any) =>
-    pick(
-      Object.assign({}, initialState, props),
-      Object.keys(initialState)
-    ),
+    pick(Object.assign({}, initialState, props), Object.keys(initialState)),
 }
 
 export const isSubmitDisabled = (form: any) =>

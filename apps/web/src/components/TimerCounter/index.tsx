@@ -6,15 +6,17 @@ import Tooltip from '../../components/Tooltip'
 import { Container } from './styled'
 
 interface CounterProps {
-  timerStartDate?: string | null;
-  timerFinalDate?: string | null;
-  resetTimer?: boolean;
-  stopTimer?: boolean;
-  startTimer?: boolean;
+  timerStartDate?: string | null
+  timerFinalDate?: string | null
+  resetTimer?: boolean
+  stopTimer?: boolean
+  startTimer?: boolean
 }
 
 const formatDate = (valueDate?: string | null) => {
-  return (valueDate ? moment.utc(valueDate).local().format('MMMM, DD, YYYY, HH:mm:ss') : '-')
+  return valueDate
+    ? moment.utc(valueDate).local().format('MMMM, DD, YYYY, HH:mm:ss')
+    : '-'
 }
 
 const Counter = ({

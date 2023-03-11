@@ -45,50 +45,50 @@ export const fetchProvidersError = createAction(FETCH_SOURCE_PROVIDERS_ERROR)
 
 export const fetchProviderById = createAction(FETCH_SOURCE_PROVIDER_BY_ID)
 export const fetchProviderByIdDone = createAction(
-  FETCH_SOURCE_PROVIDER_BY_ID_DONE,
+  FETCH_SOURCE_PROVIDER_BY_ID_DONE
 )
 export const fetchProviderByIdError = createAction(
-  FETCH_SOURCE_PROVIDER_BY_ID_ERROR,
+  FETCH_SOURCE_PROVIDER_BY_ID_ERROR
 )
 
 export const deleteProviderById = createAction(DELETE_SOURCE_PROVIDER_BY_ID)
 export const deleteProviderByIdDone = createAction(
-  DELETE_SOURCE_PROVIDER_BY_ID_DONE,
+  DELETE_SOURCE_PROVIDER_BY_ID_DONE
 )
 export const deleteProviderByIdError = createAction(
-  DELETE_SOURCE_PROVIDER_BY_ID_ERROR,
+  DELETE_SOURCE_PROVIDER_BY_ID_ERROR
 )
 
 export const fetchProviderLink = createAction(FETCH_SOURCE_PROVIDERS_LINKS)
 export const fetchProviderLinkDone = createAction(
-  FETCH_SOURCE_PROVIDERS_LINKS_DONE,
+  FETCH_SOURCE_PROVIDERS_LINKS_DONE
 )
 export const fetchProviderLinkError = createAction(
-  FETCH_SOURCE_PROVIDERS_LINKS_ERROR,
+  FETCH_SOURCE_PROVIDERS_LINKS_ERROR
 )
 
 export const addSourceProvider = createAction(ADD_SOCIAL_SOURCE_PROVIDER)
 export const addSourceProviderDone = createAction(
-  ADD_SOCIAL_SOURCE_PROVIDER_DONE,
+  ADD_SOCIAL_SOURCE_PROVIDER_DONE
 )
 export const addSourceProviderError = createAction(
-  ADD_SOCIAL_SOURCE_PROVIDER_ERROR,
+  ADD_SOCIAL_SOURCE_PROVIDER_ERROR
 )
 
 export const resetProvidersData = createAction(RESET_SOURCE_PROVIDERS_DATA)
 export const resetProvidersError = createAction(RESET_SOURCE_PROVIDERS_ERROR)
 export const resetProvidersSuccess = createAction(
-  RESET_SOURCE_PROVIDERS_SUCCESS,
+  RESET_SOURCE_PROVIDERS_SUCCESS
 )
 
 export const resetOpenedProviderData = createAction(
-  RESET_OPENED_SOURCE_PROVIDER_DATA,
+  RESET_OPENED_SOURCE_PROVIDER_DATA
 )
 export const resetOpenedProviderError = createAction(
-  RESET_OPENED_SOURCE_PROVIDER_ERROR,
+  RESET_OPENED_SOURCE_PROVIDER_ERROR
 )
 export const resetOpenedProviderSuccess = createAction(
-  RESET_OPENED_SOURCE_PROVIDER_SUCCESS,
+  RESET_OPENED_SOURCE_PROVIDER_SUCCESS
 )
 
 export const resetLinksData = createAction(RESET_LINKS_DATA)

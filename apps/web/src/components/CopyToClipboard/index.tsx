@@ -1,26 +1,23 @@
 import React, { ReactNode, useState } from 'react'
 
-import iconLoader from '../../helpers/iconLoader'
 import Tooltip from '../../components/Tooltip'
-
-import { getColor } from '../../helpers/theme'
-
+import iconLoader from '../../helpers/iconLoader'
 import {
   ContentMain,
   ContentChildren,
   ContentCopyAction,
-  CopyAction
+  CopyAction,
 } from './styled'
 
 interface CopyToClipboardProps {
   /**
    * Index unique
    */
-  index: string;
+  index: string
   /**
    * Element to be copied
    */
-  children: ReactNode;
+  children: ReactNode
 }
 
 const CopyToClipboard = (props: CopyToClipboardProps) => {
@@ -65,21 +62,17 @@ const CopyToClipboard = (props: CopyToClipboardProps) => {
 
   return (
     <ContentMain>
-      <ContentChildren id={`copy_${props.index}`}>{props.children}</ContentChildren>
+      <ContentChildren id={`copy_${props.index}`}>
+        {props.children}
+      </ContentChildren>
       <ContentCopyAction>
-        <Tooltip
-          title={copyMessage}
-          placement='top-start'>
+        <Tooltip title={copyMessage} placement="top-start">
           <CopyAction
-            className='copyaction'
+            className="copyaction"
             onClick={() => handleCopyToClipboard(props.index)}
             onMouseOut={() => handleClearActions()}
           >
-            {
-              isCopied
-                ? iconLoader('copy', 12)
-                : iconLoader('regCopy', 12)
-            }
+            {isCopied ? iconLoader('copy', 12) : iconLoader('regCopy', 12)}
           </CopyAction>
         </Tooltip>
       </ContentCopyAction>

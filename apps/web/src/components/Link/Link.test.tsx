@@ -1,7 +1,8 @@
+import React from 'react'
+import '@testing-library/jest-dom'
+
 import { render, screen } from '@testing-library/react'
 
-import '@testing-library/jest-dom'
-import React from 'react'
 
 import LinkComponent from '.'
 import { getColor, getFont } from 'src/helpers/theme'

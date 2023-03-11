@@ -1,18 +1,17 @@
 import { useSelector, useDispatch } from 'react-redux'
+
+import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
+import reducer, { initialState, InitialStateRoutes } from './reducer'
 import { resetState } from 'src/redux/constants'
 
-import reducer, { initialState, InitialStateRoutes } from './reducer'
-import { InitialStateRoot } from '../type'
-
-export {
-  reducer,
-  initialState,
-}
+export { reducer, initialState }
 
 // Setup redux hook
 export const useRoutes = () => {
-  const state = useSelector<InitialStateRoot, InitialStateRoutes>(state => state.routes)
+  const state = useSelector<InitialStateRoot, InitialStateRoutes>(
+    (state) => state.routes
+  )
 
   const dispatch = useDispatch()
   const actions = {

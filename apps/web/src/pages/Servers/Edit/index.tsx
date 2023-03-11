@@ -1,11 +1,7 @@
 import React, { useEffect } from 'react'
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useForm } from 'react-hook-form'
 
-import { useServers } from '../../../redux/servers'
-import useFormError from '../../../hooks/useFormError'
-import { useNotifications } from '../../../hooks/notification'
-import useLocation from 'src/hooks/useLocation'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
 import {
   Input,
@@ -15,8 +11,11 @@ import {
   Button,
   Alert,
 } from '../../../components/Forms'
-
+import { useNotifications } from '../../../hooks/notification'
+import useFormError from '../../../hooks/useFormError'
+import { useServers } from '../../../redux/servers'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
+import useLocation from 'src/hooks/useLocation'
 
 interface FormProps {
   hostname: string
@@ -28,14 +27,8 @@ const Edit = () => {
   const { navigate } = useLocation()
   const { openedServer, updateServer } = useServers()
 
-  const {
-    register,
-    handleSubmit,
-    errors,
-    setValue,
-    setError,
-    getValues,
-  } = useForm()
+  const { register, handleSubmit, errors, setValue, setError, getValues } =
+    useForm()
 
   const { notifySuccess } = useNotifications()
 

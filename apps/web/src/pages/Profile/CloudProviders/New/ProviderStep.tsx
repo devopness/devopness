@@ -1,6 +1,7 @@
 import React from 'react'
-import { Text, Label, Select } from 'src/components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
+
+import { Text, Label, Select } from 'src/components/Forms'
 
 export interface CloudProviderOptions {
   label: string
@@ -12,10 +13,7 @@ interface ProviderProps {
   loadingProviders: boolean
 }
 
-const ProviderStep = ({
-  cloudProviders,
-  loadingProviders,
-}: ProviderProps) => {
+const ProviderStep = ({ cloudProviders, loadingProviders }: ProviderProps) => {
   const { formState, control } = useFormContext()
 
   return (

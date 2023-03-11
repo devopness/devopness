@@ -4,18 +4,22 @@ import { getColor, getFont } from '../../../helpers/theme'
 import { removeBlueMark } from '../../../helpers/styles'
 
 interface PropsStyled {
-  disabled?: boolean;
-  hasError?: boolean;
-  type: string;
+  disabled?: boolean
+  hasError?: boolean
+  type: string
   removeArrows?: boolean
   publicStyle?: {
-    fontStyleValue?: string;
-    fontStylePlaceholder?: string;
-  };
-  readOnly?: boolean;
+    fontStyleValue?: string
+    fontStylePlaceholder?: string
+  }
+  readOnly?: boolean
 }
 
-const handleInputTextBorderColor = (readOnly?: boolean, disabled?: boolean, hasError?: boolean) => {
+const handleInputTextBorderColor = (
+  readOnly?: boolean,
+  disabled?: boolean,
+  hasError?: boolean
+) => {
   if (!(readOnly || disabled)) {
     const colorName = hasError ? 'error' : 'primary'
     return `border: 1px solid ${getColor(colorName)}`
@@ -60,19 +64,27 @@ export const InputText = styled.input<PropsStyled>`
   padding: 12px 15px;
   box-sizing: border-box;
   border: 1px solid ${({ hasError }) => getColor(hasError ? 'error' : 'stroke')};
-  background: ${({ hasError }) => getColor(hasError ? 'lightError' : 'grayBackground')};
+  background: ${({ hasError }) =>
+    getColor(hasError ? 'lightError' : 'grayBackground')};
   color: ${getColor('secondary')};
   font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
-  opacity: ${props => (props.disabled || props.readOnly) ? '0.5' : '1'};
+  opacity: ${(props) => (props.disabled || props.readOnly ? '0.5' : '1')};
 
-  &:hover, &:focus {
-    ${(props) => handleInputTextBorderColor(props.readOnly, props.disabled, props.hasError)};
+  &:hover,
+  &:focus {
+    ${(props) =>
+      handleInputTextBorderColor(
+        props.readOnly,
+        props.disabled,
+        props.hasError
+      )};
   }
 
   &::placeholder {
     font-size: 13px;
     color: ${({ hasError }) => getColor(hasError ? 'gray50' : 'gray')};
-    font-style: ${(props) => props.publicStyle?.fontStylePlaceholder || 'normal'};
+    font-style: ${(props) =>
+      props.publicStyle?.fontStylePlaceholder || 'normal'};
   }
 
   ${(props) => {

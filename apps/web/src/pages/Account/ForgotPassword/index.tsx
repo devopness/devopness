@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
+
 import { Grid } from '@material-ui/core'
 import { navigate } from '@reach/router'
 
-import { useAuth } from '../../../redux/auth'
-import useFormError from '../../../hooks/useFormError'
-
 import Cover from '../../../components/Cover'
-
 import {
   Input,
   Label,
@@ -15,7 +12,9 @@ import {
   Text,
   Container,
 } from '../../../components/Forms'
-
+import { getImageAssetURLFor } from '../../../helpers/assets'
+import useFormError from '../../../hooks/useFormError'
+import { useAuth } from '../../../redux/auth'
 import {
   MainContainer,
   ContainerForm,
@@ -24,8 +23,6 @@ import {
   RightButton,
 } from './styled'
 
-import { getImageAssetURLFor } from '../../../helpers/assets'
-
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
 interface FormInputs {
@@ -33,14 +30,8 @@ interface FormInputs {
 }
 
 const ForgotPassword = (): JSX.Element => {
-  const {
-    register,
-    errors,
-    handleSubmit,
-    setError,
-    clearErrors,
-    getValues,
-  } = useForm<FormInputs>()
+  const { register, errors, handleSubmit, setError, clearErrors, getValues } =
+    useForm<FormInputs>()
 
   const {
     sendPasswordResetLink,

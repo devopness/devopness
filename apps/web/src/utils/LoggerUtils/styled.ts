@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import { getFont, getColor } from '../../helpers/theme'
 
 interface ContainerLazyLogProps {
-  heightSearchbar: number;
+  heightSearchbar: number
 }
 
 export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
@@ -18,16 +18,13 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     border-bottom-left-radius: 18px;
     border-bottom-right-radius: 18px;
 
-    &::-webkit-scrollbar
-    {
+    &::-webkit-scrollbar {
       width: auto;
     }
-    &::-webkit-scrollbar-track
-    {
+    &::-webkit-scrollbar-track {
       width: 10px;
     }
-    &::-webkit-scrollbar-thumb
-    {
+    &::-webkit-scrollbar-thumb {
       border-radius: 20px;
       background-color: ${getColor('gray50')};
       border: 3px solid transparent;
@@ -73,7 +70,8 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     }
   }
 
-  .react-lazylog-searchbar-filter {}
+  .react-lazylog-searchbar-filter {
+  }
 
   .react-lazylog-searchbar-matches {
     position: relative;

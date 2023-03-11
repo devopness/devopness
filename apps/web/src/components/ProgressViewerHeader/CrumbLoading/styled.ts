@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components'
 import { getColor } from '../../../helpers/theme'
 
 interface LoadingBarData {
-  widthLoadingBar: number;
+  widthLoadingBar: number
 }
 
 const skeleton = css`
@@ -12,7 +12,8 @@ const skeleton = css`
   animation-iteration-count: infinite;
 
   @keyframes loadingSkeleton {
-    0%, 100% {
+    0%,
+    100% {
       background-color: ${getColor('loadingSkeleton')};
     }
     50% {
@@ -22,7 +23,7 @@ const skeleton = css`
 `
 
 export const LoadingBar = styled.div<LoadingBarData>`
-  width: ${props => props.widthLoadingBar}px;
+  width: ${(props) => props.widthLoadingBar}px;
   height: 12px;
   border-radius: 2px;
   ${skeleton}

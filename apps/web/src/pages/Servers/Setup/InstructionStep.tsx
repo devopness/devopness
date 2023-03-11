@@ -2,19 +2,14 @@ import React from 'react'
 
 import instructionStepImage from 'assets/images/create_setupstep1.png'
 
-import {
-  Alert,
-  Text,
-  Illustration
-} from '../../../components/Forms'
-
+import { Alert, Text, Illustration } from '../../../components/Forms'
 import { Img, ContentImage } from './styled'
 
 const InstructionStep = () => {
   return (
     <>
       <Alert
-        type='warning'
+        type="warning"
         alertDescription={`
           Devopness does not install any type of service that runs in the background,
           and will only access your server when you request it. When connecting the
@@ -22,7 +17,7 @@ const InstructionStep = () => {
         `}
       />
       <Text
-        title='We leave your server ready for your project to start'
+        title="We leave your server ready for your project to start"
         subTitle={`
           We help you spend less time on complex configurations that require
           a lot of research and understanding to run on your machine.

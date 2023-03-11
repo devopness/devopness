@@ -4,11 +4,15 @@ import { LazyLog } from 'react-lazylog'
 import { ContainerLazyLog } from './styled'
 
 interface Props {
-  text: string;
+  text: string
 }
 
-const calculateContainerHeight = (numberOfLines: number, rowHeight: number, heightSearchbar: number) => {
-  return (numberOfLines * (rowHeight)) + heightSearchbar
+const calculateContainerHeight = (
+  numberOfLines: number,
+  rowHeight: number,
+  heightSearchbar: number
+) => {
+  return numberOfLines * rowHeight + heightSearchbar
 }
 
 const LoggerUtils = ({ text }: Props) => {
@@ -17,9 +21,17 @@ const LoggerUtils = ({ text }: Props) => {
   const rowHeightDefault = 20
   const defaultNumberOfVisibleLines = 17
 
-  const numberOfLines = (text && text?.length > 0) ? text.split('\n').length : numberOfLinesDefault
-  const numberOfVisibleLines = Math.min(numberOfLines, defaultNumberOfVisibleLines)
-  const containerHeight = calculateContainerHeight(numberOfVisibleLines, rowHeightDefault, heightSearchbarDefault)
+  const numberOfLines =
+    text && text?.length > 0 ? text.split('\n').length : numberOfLinesDefault
+  const numberOfVisibleLines = Math.min(
+    numberOfLines,
+    defaultNumberOfVisibleLines
+  )
+  const containerHeight = calculateContainerHeight(
+    numberOfVisibleLines,
+    rowHeightDefault,
+    heightSearchbarDefault
+  )
 
   const loadingMessage = 'Loading...'
   const logText = text || loadingMessage
@@ -34,7 +46,7 @@ const LoggerUtils = ({ text }: Props) => {
         caseInsensitive
         rowHeight={20}
         selectableLines
-        lineClassName='react-lazylog-line'
+        lineClassName="react-lazylog-line"
       />
     </ContainerLazyLog>
   )

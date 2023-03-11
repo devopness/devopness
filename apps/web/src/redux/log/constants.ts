@@ -24,6 +24,8 @@ export const fetchActionStepLog = createAction(FETCH_ACTION_STEP_LOG)
 export const fetchActionStepLogDone = createAction(FETCH_ACTION_STEP_LOG_DONE)
 export const fetchActionStepLogError = createAction(FETCH_ACTION_STEP_LOG_ERROR)
 
-export const resetOpenedActionStepLog = createAction(RESET_OPENED_ACTION_STEP_LOG)
+export const resetOpenedActionStepLog = createAction(
+  RESET_OPENED_ACTION_STEP_LOG
+)
 
 export type Actions = CreateActionProps

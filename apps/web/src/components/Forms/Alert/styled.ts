@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { getColor, getFont } from '../../../helpers/theme'
 
 type StyledProps = {
-  type: string;
+  type: string
 }
 
 const handleIconColor = (typeAlert: string) => {

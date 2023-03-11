@@ -1,17 +1,14 @@
 import styled, { css } from 'styled-components'
 
-import {
-  getColor,
-  getFont,
-} from '../../../helpers/theme'
+import { getColor, getFont } from '../../../helpers/theme'
 import { removeBlueMark } from '../../../helpers/styles'
 
 import expandArea from '../../../assets/images/expand_area.svg'
 
 interface PropsStyled {
-  hasError?: boolean;
-  noResize?: boolean;
-  disabled?: boolean;
+  hasError?: boolean
+  noResize?: boolean
+  disabled?: boolean
 }
 
 export const Container = styled.div`
@@ -29,39 +26,41 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
 
   font-size: 13px;
   padding: 12px 15px;
-  background: ${(props: PropsStyled) => getColor(props?.hasError ? 'lightError' : 'grayBackground')};
-  border: 1px solid ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
+  background: ${(props: PropsStyled) =>
+    getColor(props?.hasError ? 'lightError' : 'grayBackground')};
+  border: 1px solid
+    ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
   border-radius: 10px;
   box-sizing: border-box;
   overflow-y: auto;
-  opacity: ${props => props.readOnly ? '0.5' : '1'};
+  opacity: ${(props) => (props.readOnly ? '0.5' : '1')};
   color: ${getColor('secondary')};
-  resize: ${(props: PropsStyled) => props?.noResize ? 'none' : 'vertical'};
+  resize: ${(props: PropsStyled) => (props?.noResize ? 'none' : 'vertical')};
 
-  &:hover, &:focus {
-    border-color: ${props => props?.hasError ? getColor('error') : getColor('primary')};
-    ${props => props.readOnly && `border: 1px solid ${getColor('stroke')}`}
+  &:hover,
+  &:focus {
+    border-color: ${(props) =>
+      props?.hasError ? getColor('error') : getColor('primary')};
+    ${(props) => props.readOnly && `border: 1px solid ${getColor('stroke')}`}
   }
 
   &::placeholder {
     font-family: ${getFont('robotoDefault')};
-    color: ${props => props?.hasError ? getColor('gray50') : getColor('gray')};
+    color: ${(props) =>
+      props?.hasError ? getColor('gray50') : getColor('gray')};
     height: 13px;
     font-size: 13px;
     font-size: 13px;
-    ${props => props.readOnly && `color: #6F737C`}
+    ${(props) => props.readOnly && `color: #6F737C`}
   }
- 
-  &::-webkit-scrollbar
-  {
+
+  &::-webkit-scrollbar {
     width: auto;
   }
-  &::-webkit-scrollbar-track
-  {
+  &::-webkit-scrollbar-track {
     width: 10px;
   }
-  &::-webkit-scrollbar-thumb
-  {
+  &::-webkit-scrollbar-thumb {
     border-radius: 20px;
     background-color: ${getColor('gray50')};
     border: 3px solid transparent;

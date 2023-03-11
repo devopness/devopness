@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import useLocation from 'src/hooks/useLocation'
+
 import { HLocation } from '@reach/router'
+
+import useLocation from 'src/hooks/useLocation'
 
 const getUrlParam = (param: string, urlParams: HLocation) => {
   const search = new URLSearchParams(urlParams.search)
@@ -20,7 +22,9 @@ export const usePagination = () => {
     const urlPageParam = getUrlParam('page', search)
     if (urlPageParam) {
       if (parseInt(urlPageParam) <= 0 || !parseInt(urlPageParam)) {
-        navigate(getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(1))
+        navigate(
+          getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(1)
+        )
       }
     }
     setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 1)
@@ -30,7 +34,8 @@ export const usePagination = () => {
     if (typeof currentPage === 'number') {
       setCurrentPage((page) => (typeof page === 'number' ? page - 1 : null))
       navigate(
-        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(currentPage - 1)
+        getPathNameWithoutTheLastSlash(location.pathname) +
+          getPageParams(currentPage - 1)
       )
     }
   }
@@ -39,7 +44,8 @@ export const usePagination = () => {
     if (typeof currentPage === 'number') {
       setCurrentPage((page) => (typeof page === 'number' ? page + 1 : null))
       navigate(
-        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(currentPage + 1)
+        getPathNameWithoutTheLastSlash(location.pathname) +
+          getPageParams(currentPage + 1)
       )
     }
   }
@@ -51,7 +57,9 @@ export const usePagination = () => {
   }
 
   const setPage = (page: null | number) => {
-    navigate(getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(page))
+    navigate(
+      getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(page)
+    )
     setCurrentPage(page)
   }
   useEffect(() => {

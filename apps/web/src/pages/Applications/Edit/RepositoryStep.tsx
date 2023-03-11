@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { useApplications } from 'src/app/redux/applications'
+import { SdkModels } from '@devopness/sdk-js'
 
+import { useApplications } from 'src/app/redux/applications'
 import { Text, Input, Label, Select } from 'src/components/Forms'
 
 interface ApplicationTypeOptionsProps {
@@ -20,11 +20,8 @@ const RepositoryStep = () => {
 
   const handleSetDefaultValues = (application: SdkModels.Application) => {
     if (application.source_provider) {
-      const {
-        provider,
-        provider_human_readable,
-        provider_user_nickname,
-      } = application.source_provider
+      const { provider, provider_human_readable, provider_user_nickname } =
+        application.source_provider
 
       setValue('source_provider', {
         icon: provider,

@@ -4,11 +4,13 @@
  */
 
 import React from 'react'
+
 import PropTypes from 'prop-types'
 
-import { Grid } from '../MaterialCheckbox/styled'
 import MaterialCheckbox from '../MaterialCheckbox/index'
+import { Grid } from '../MaterialCheckbox/styled'
 
+// eslint-disable-next-line storybook/default-exports
 interface TableComponentRowDataProps {
   id: string
 }

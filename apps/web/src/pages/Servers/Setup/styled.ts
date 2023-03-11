@@ -41,7 +41,8 @@ export const CopyClipboard = styled.span`
   letter-spacing: 0;
   padding-bottom: 10px;
 
-  &:hover, &:focus {
+  &:hover,
+  &:focus {
     color: ${getColor('gray40')};
   }
 `

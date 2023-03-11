@@ -183,4 +183,5 @@
 //   .add('Next', () => <Next />)
 //   .add('Confirm', () => <Confirm />)
 
+// eslint-disable-next-line storybook/default-exports
 export {}
