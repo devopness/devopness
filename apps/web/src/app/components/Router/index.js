@@ -125,7 +125,13 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
       previousSearch ||
       '/'
     if (redirectTo) {
-      return <Redirect noThrow to={redirectTo} location={{ search: '' }} />
+      return (
+        <Redirect
+          noThrow
+          to={redirectTo}
+          location={{ search: previousSearch }}
+        />
+      )
     }
   }
 
