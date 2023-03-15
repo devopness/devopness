@@ -7,18 +7,13 @@ export const FormCheckboxContainer = styled.div`
   flex-direction: column;
   padding-top: 5px;
 
-  & > p {
-    align-self: flex-end;
-    color: ${getColor('error')};
-  }
-
   & div {
     display: flex;
     justify-content: flex-start;
     align-items: center;
   }
 `
-export const Paragraph = styled.p`
+export const Paragraph = styled.div`
   font-family: ${getFont('robotoDefault')};
   padding-left: 5px;
   font-size: 13px;
@@ -30,4 +25,10 @@ export const Paragraph = styled.p`
   & a {
     margin: 0px 5px;
   }
+`
+export const ErrorMsg = styled.p`
+  font-family: ${getFont('robotoDefault')};
+  font-size: 13px;
+  align-self: flex-end;
+  color: ${getColor('error')};
 `

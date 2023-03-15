@@ -1,7 +1,12 @@
-import React, { forwardRef, useImperativeHandle, useState } from 'react'
+import React, {
+  forwardRef,
+  useImperativeHandle,
+  useMemo,
+  useState,
+} from 'react'
 
 import MaterialCheckbox from '../MaterialCheckbox'
-import { FormCheckboxContainer, Paragraph } from './style'
+import { FormCheckboxContainer, Paragraph, ErrorMsg } from './style'
 import Link from 'src/components/Link'
 
 export type ContentProps = {
@@ -17,6 +22,11 @@ export type FormCheckboxProps = {
 export const FormCheckbox = forwardRef(
   ({ content, error = '' }: FormCheckboxProps, ref) => {
     const [checkboxState, setCheckboxState] = useState(false)
+    const handleCheckboxError = useMemo(() => {
+      if (checkboxState && error) return false
+      else if (!checkboxState && error) return true
+      return false
+    }, [checkboxState, error])
 
     useImperativeHandle(ref, () => ({
       checked: checkboxState,
@@ -30,28 +40,28 @@ export const FormCheckbox = forwardRef(
               setCheckboxState(!checkboxState)
             }}
             isChecked={checkboxState}
-            error={!!error}
-            key="checkbox"
-            id="checkbox"
+            error={handleCheckboxError}
             size="medium"
+            data-testid="formcheckbox-checkbox"
           />
-          <Paragraph>
-            {content.map(({ text, link, isExternalUrl }) => {
+          <Paragraph data-testid="formcheckbox-content">
+            {content.map(({ text, link, isExternalUrl }, i) => {
               if (link)
                 return (
                   <Link
                     isExternalUrl={!!isExternalUrl}
                     to={link}
                     target="_blank"
+                    key={`text_${i}`}
                   >
                     {text}
                   </Link>
                 )
-              return text
+              return <p key={`text_${i}`}>{text}</p>
             })}
           </Paragraph>
         </div>
-        {!!error && <Paragraph>{error}</Paragraph>}
+        {handleCheckboxError && <ErrorMsg>{error}</ErrorMsg>}
       </FormCheckboxContainer>
     )
   }

@@ -55,6 +55,7 @@ Default.args = {
     {
       text: 'Terms of Service',
       link: 'https://devopness.com/terms-of-service',
+      isExternalUrl: true,
     },
     {
       text: ' and ',
@@ -62,6 +63,7 @@ Default.args = {
     {
       text: 'Privacy Policy',
       link: 'https://devopness.com/privacy-policy',
+      isExternalUrl: true,
     },
   ],
   error: '',

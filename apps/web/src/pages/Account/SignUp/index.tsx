@@ -159,7 +159,7 @@ const SignUp = () => {
       <Grid container spacing={0}>
         <Grid item lg={4} md={4} xs={12} sm={12}>
           <Cover logo="colored">
-            <img src={GIF_SIGN_UP} type="gif" />
+            <img src={GIF_SIGN_UP} />
           </Cover>
         </Grid>
         <Grid item lg={8} md={8} xs={12} sm={12}>
@@ -182,11 +182,13 @@ const SignUp = () => {
                     {
                       text: 'Terms of Service',
                       link: process.env.TERMS_OF_SERVICE_URL,
+                      isExternalUrl: true,
                     },
                     { text: ' and ' },
                     {
                       text: 'Privacy Policy',
                       link: process.env.PRIVACY_POLICY_URL,
+                      isExternalUrl: true,
                     },
                   ]}
                   ref={checkboxRef}

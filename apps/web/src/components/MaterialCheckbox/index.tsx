@@ -15,6 +15,7 @@ interface CheckboxComponentProps extends CheckboxProps {
 interface CheckboxComponentStyles {
   color: string
   background: string
+  hover: string
 }
 
 const useStyles = (styles: CheckboxComponentStyles) =>
@@ -23,6 +24,12 @@ const useStyles = (styles: CheckboxComponentStyles) =>
       color: styles.color,
       '&$checked': {
         color: styles.color,
+        '&:hover': {
+          backgroundColor: styles.hover,
+        },
+      },
+      '&:hover': {
+        backgroundColor: styles.hover,
       },
       '&:not($checked) .MuiIconButton-label:after': {
         content: '""',
@@ -33,6 +40,7 @@ const useStyles = (styles: CheckboxComponentStyles) =>
         zIndex: -1,
       },
     },
+
     checked: {
       color: styles.color,
     },
@@ -52,6 +60,7 @@ const MaterialCheckbox = ({
       ? getColor('lightPrimary')
       : getColor(!error ? 'primary' : 'failed50'),
     background: error ? getColor('lightError') : 'transparent',
+    hover: error ? '' : getColor('grayBackground'),
   }
 
   const classes = useStyles(styles)
