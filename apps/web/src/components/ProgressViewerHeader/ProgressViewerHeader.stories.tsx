@@ -92,6 +92,7 @@ Default.args = {
   registeredModuleName: 'Devopness',
   environmentName: 'Production',
   status: SdkModels.ActionStatus.InProgress,
+  statusHumanReadable: 'In progress',
   showModuleSubDescription: true,
   moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
   registeredModuleNameLink: 'sssss',

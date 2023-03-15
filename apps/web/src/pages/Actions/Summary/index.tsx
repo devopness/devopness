@@ -81,7 +81,14 @@ const ApplicationSummary = ({
 
       const newData = {
         ...data,
-        status: data.status ? <Status status={data.status} /> : '—',
+        status: data.status ? (
+          <Status
+            status={data.status}
+            statusHumanReadable={data.status_human_readable}
+          />
+        ) : (
+          '—'
+        ),
         started_at: getStartDate(),
         name: name || `${data.resource.type_human_readable} removed`,
         duration: counterComponent(data),

@@ -34,7 +34,10 @@ Inside the folder created in the step 1, create a new file with the name `handle
 Inside the file created in the step 2, create a new handler, the handler must be a function a `rest.<request-type>` function, for example:
 
 ```ts
+import { makeUrl } from 'src/helpers/makeUrl'
+
 export const getUserById = rest.get(
+  // The `makeUrl` function is used to safely concatenate urls
   `${process.env.API_BASE_URL}/users/:userId`,
   (req, res, ctx) => {
     switch (req.params.userId) {

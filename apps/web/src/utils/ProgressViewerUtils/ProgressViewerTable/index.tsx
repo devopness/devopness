@@ -40,13 +40,19 @@ interface ProgressViewerTableData {
   name: string
   duration: {
     id: number | undefined
-    status: SdkModels.ActionStatus | undefined
+    status: {
+      key: SdkModels.ActionStatus | undefined
+      statusHumanReadable: string
+    }
     started_at: string | null | undefined
     completed_at: string | null | undefined
     created_at: string | undefined
     updated_at: string | undefined
   }
-  status: SdkModels.ActionStatus | undefined
+  status: {
+    key: SdkModels.ActionStatus | undefined
+    statusHumanReadable: string
+  }
   server_id: number | null
   order: number | null
   disabled: boolean
@@ -207,13 +213,19 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                   name: step.name,
                   duration: {
                     id: step.id,
-                    status: step.status,
+                    status: {
+                      key: step.status,
+                      statusHumanReadable: step.status_human_readable,
+                    },
                     started_at: step.started_at,
                     completed_at: step.completed_at,
                     created_at: step.created_at,
                     updated_at: step.updated_at,
                   },
-                  status: step.status,
+                  status: {
+                    key: step.status,
+                    statusHumanReadable: step.status_human_readable,
+                  },
                   subRows: [],
                   disabled: step.status === Pending,
                   fixedLine: {
@@ -239,13 +251,19 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               name: `${server?.server_name}`,
               duration: {
                 id: server.server_id,
-                status: server.status,
+                status: {
+                  key: server.status,
+                  statusHumanReadable: server.status_human_readable,
+                },
                 started_at: server.started_at,
                 completed_at: server.completed_at,
                 created_at: server.created_at,
                 updated_at: server.updated_at,
               },
-              status: server.status,
+              status: {
+                key: server.status,
+                statusHumanReadable: server.status_human_readable,
+              },
               subRows: subRowsStepsServer,
               disabled: server.status === Pending,
               fixedLine: {
@@ -324,18 +342,28 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       accessor: 'status',
       Header: 'Status',
       Cell: (data) => {
-        const hasFailedStatus = data.rows.some(
-          ({ values }) => values.status === SdkModels.ActionStatus.Failed
+        const failedStatus = data.rows.find(
+          ({ values }) => values.status.key === SdkModels.ActionStatus.Failed
         )
 
         if (
-          hasFailedStatus &&
-          data.row.values.status === SdkModels.ActionStatus.Pending
+          failedStatus &&
+          data.row.values.status.key === SdkModels.ActionStatus.Pending
         )
-          return <Status status={SdkModels.ActionStatus.Failed} />
+          return (
+            <Status
+              status={SdkModels.ActionStatus.Failed}
+              statusHumanReadable={
+                failedStatus.values.status.statusHumanReadable
+              }
+            />
+          )
 
         return data.row.values?.status ? (
-          <Status status={data.row.values.status} />
+          <Status
+            status={data.row.values.status.key}
+            statusHumanReadable={data.row.values.status.statusHumanReadable}
+          />
         ) : (
           <CellWrapper value={'-'} />
         )

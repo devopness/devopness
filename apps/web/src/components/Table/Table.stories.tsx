@@ -105,7 +105,7 @@ interface WithActionStatesData extends RowOriginalProps {
   name: string
   icon: IconType
   language: string
-  status: 'completed' | 'inProgress' | 'failed' | 'pending'
+  status: 'queued' | 'pending' | 'inProgress' | 'completed' | 'failed'
   directory: string
   actions?: React.ReactNode
 }
@@ -569,10 +569,18 @@ const IconContent = styled.div<IconContentProps>`
 `
 
 const STATUS_CONTENTS: Record<string, any> = {
-  failed: (
+  queued: (
     <StatusContent>
-      <IconContent>{iconLoader('error', 13, getColor('failed50'))}</IconContent>
-      <span>Failed</span>
+      <IconContent>
+        {iconLoader('snooze', 13, getColor('queued50'))}
+      </IconContent>
+      <span>Queued</span>
+    </StatusContent>
+  ),
+  pending: (
+    <StatusContent>
+      <IconContent>{iconLoader('loading', 2, getColor('gray50'))}</IconContent>
+      <span>Pending</span>
     </StatusContent>
   ),
   inProgress: (
@@ -583,25 +591,36 @@ const STATUS_CONTENTS: Record<string, any> = {
       <span>In progress</span>
     </StatusContent>
   ),
-  pending: (
-    <StatusContent>
-      <IconContent>{iconLoader('loading', 2, getColor('gray50'))}</IconContent>
-      <span>Waiting</span>
-    </StatusContent>
-  ),
   completed: (
     <StatusContent>
       <IconContent>
         {iconLoader('checkCircle', 13, getColor('success50'))}
       </IconContent>
-      <span>Success</span>
+      <span>Completed</span>
+    </StatusContent>
+  ),
+  failed: (
+    <StatusContent>
+      <IconContent>{iconLoader('error', 13, getColor('failed50'))}</IconContent>
+      <span>Failed</span>
     </StatusContent>
   ),
 }
 
 const rowsWithActionStates: WithActionStatesData[] = [
   {
-    name: 'www.application03.com',
+    name: 'www.application01.com',
+    icon: 'devices',
+    language: 'ruby',
+    status: 'queued',
+    directory: '/public',
+    fixedLine: {
+      activated: false,
+      lineHoverColor: getColor('success10'),
+    },
+  },
+  {
+    name: 'www.application02.com',
     icon: 'devices',
     language: 'php',
     status: 'completed',
@@ -612,7 +631,7 @@ const rowsWithActionStates: WithActionStatesData[] = [
     },
   },
   {
-    name: 'www.application01.com',
+    name: 'www.application03.com',
     icon: 'devices',
     language: 'nodejs',
     status: 'inProgress',
@@ -632,7 +651,7 @@ const rowsWithActionStates: WithActionStatesData[] = [
     disabled: true,
   },
   {
-    name: 'www.application02.com',
+    name: 'www.application05.com',
     icon: 'devices',
     language: 'golang',
     status: 'failed',

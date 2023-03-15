@@ -120,7 +120,10 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
         Cell: (data) => {
           const deploy: SdkModels.Action = data.row.original
           return deploy.status ? (
-            <Status status={deploy.status} />
+            <Status
+              status={deploy.status}
+              statusHumanReadable={deploy.status_human_readable}
+            />
           ) : (
             <Fragment>—</Fragment>
           )

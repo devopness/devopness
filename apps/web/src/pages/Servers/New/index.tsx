@@ -30,9 +30,7 @@ const makeServerCreateDataForSelfHosted = (
   hostname: formData.hostname,
   ip_address: formData.ip_address,
   ssh_port: formData.ssh_port,
-  blueprint: {
-    services: [{ name: SdkModels.ServiceType.Supervisor }],
-  },
+  blueprint: [],
   provision_settings: {
     self_hosted: true,
   },
@@ -42,7 +40,7 @@ const makeServerCreateDataForCSP = (
   formData: CreateServerProps
 ): SdkModels.ServerEnvironmentCreate => ({
   hostname: formData.hostname,
-  blueprint: {},
+  blueprint: [],
   provision_settings: {
     self_hosted: false,
     credential_id: formData.credential_id.value as number,

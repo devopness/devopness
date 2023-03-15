@@ -54,6 +54,10 @@ export interface ProgressViewerHeaderData {
    */
   status: SdkModels.ActionStatus
   /**
+   * Current action status human readable
+   */
+  statusHumanReadable: string
+  /**
    * Name of the module in which action is being performed.
    */
   registeredModuleName?: string
@@ -104,29 +108,13 @@ export interface ProgressViewerHeaderData {
   isLoading: boolean
 }
 
-const StatusAdapter = (status: SdkModels.ActionStatus) => {
-  switch (status) {
-    case SdkModels.ActionStatus.Completed:
-      return 'Success'
-    case SdkModels.ActionStatus.Failed:
-      return 'Failed'
-    case SdkModels.ActionStatus.InProgress:
-      return 'In progress'
-    case SdkModels.ActionStatus.Pending:
-      return 'Waiting'
-    case SdkModels.ActionStatus.Queued:
-      return 'Queued'
-    default:
-      return 'Waiting'
-  }
-}
-
 const ProgressViewerHeader = ({
   actionTypeHumanReadable,
   moduleName,
   environmentName,
   moduleIcon,
   status,
+  statusHumanReadable,
   registeredModuleName,
   registeredModuleNameLink,
   startedAt,
@@ -144,7 +132,7 @@ const ProgressViewerHeader = ({
           key="1"
           maxWidth={'max-content'}
           status={status}
-          moduleName={StatusAdapter(status)}
+          moduleName={statusHumanReadable}
           loading={isLoading}
           typeWrapperIcon="wrapperRoundIcon"
           focusInCrumb

@@ -12,6 +12,7 @@ const progressViewerHeaderProps: ProgressViewerHeaderData = {
   registeredModuleName: 'Devopness',
   environmentName: 'Production',
   status: SdkModels.ActionStatus.InProgress,
+  statusHumanReadable: 'In progress',
   showModuleSubDescription: true,
   moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
   registeredModuleNameLink: 'sssss',
@@ -45,7 +46,11 @@ describe('ProgressViewerHeader', () => {
   describe('when the status is InProgress', () => {
     it('should render the component with the correct status', () => {
       const { getAllByTestId } = render(
-        <ProgressViewerHeader {...progressViewerHeaderProps} />
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.InProgress}
+          statusHumanReadable="In progress"
+        />
       )
 
       const crumbsProgressViewersContainers = getAllByTestId(
@@ -67,6 +72,7 @@ describe('ProgressViewerHeader', () => {
         <ProgressViewerHeader
           {...progressViewerHeaderProps}
           status={SdkModels.ActionStatus.Completed}
+          statusHumanReadable="Completed"
         />
       )
 
@@ -77,7 +83,7 @@ describe('ProgressViewerHeader', () => {
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
         'background-color: #B6F2CC'
       )
-      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Success')
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Completed')
     })
   })
 
@@ -87,6 +93,7 @@ describe('ProgressViewerHeader', () => {
         <ProgressViewerHeader
           {...progressViewerHeaderProps}
           status={SdkModels.ActionStatus.Failed}
+          statusHumanReadable="Failed"
         />
       )
 
@@ -107,6 +114,7 @@ describe('ProgressViewerHeader', () => {
         <ProgressViewerHeader
           {...progressViewerHeaderProps}
           status={SdkModels.ActionStatus.Queued}
+          statusHumanReadable="Queued"
         />
       )
 
@@ -127,6 +135,7 @@ describe('ProgressViewerHeader', () => {
         <ProgressViewerHeader
           {...progressViewerHeaderProps}
           status={SdkModels.ActionStatus.Pending}
+          statusHumanReadable="Pending"
         />
       )
 
@@ -137,7 +146,7 @@ describe('ProgressViewerHeader', () => {
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
         'background-color: #F5F6FF'
       )
-      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Waiting')
+      expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Pending')
     })
   })
 })

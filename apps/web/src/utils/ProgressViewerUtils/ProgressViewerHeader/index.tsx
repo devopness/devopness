@@ -103,6 +103,7 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       showModuleSubDescription: true,
       environmentName: openedAction?.environment?.name || '',
       status: openedAction?.status || SdkModels.ActionStatus.Pending,
+      statusHumanReadable: openedAction?.status_human_readable || 'Pending',
       startedAt: getFormattedDate(openedAction?.started_at),
       triggeredBy: openedAction?.triggered_by_user?.name || '',
       successCounter: openedAction?.summary?.servers.completed || 0,
@@ -120,6 +121,7 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       registeredModuleName={progressViewerHeader.registeredModuleName}
       environmentName={progressViewerHeader.environmentName}
       status={progressViewerHeader.status}
+      statusHumanReadable={progressViewerHeader.statusHumanReadable}
       startedAt={progressViewerHeader.startedAt}
       triggeredBy={progressViewerHeader.triggeredBy}
       successCounter={progressViewerHeader.successCounter}
