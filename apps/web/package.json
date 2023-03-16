@@ -16,7 +16,7 @@
     "serve": "serve -s ./public -l 9000",
     "analyzer": "yarn build && google-chrome-stable dist/report.html",
     "test:watch": "yarn test --watch",
-    "test": "dotenv -e .env jest",
+    "test": "dotenv -e .env -- jest",
     "test:staged": "dotenv -e .env -- jest --findRelatedTests --passWithNoTests --testTimeout=10000",
     "fix:prettier": "prettier --write",
     "fix:eslint": "eslint --fix",
