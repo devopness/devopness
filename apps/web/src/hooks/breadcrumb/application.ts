@@ -159,7 +159,7 @@ const getStaticData = (
               params.applicationId || params.resourceId
             }/pipelines/`
           ),
-          active: /pipelines[/]?$/.test(window.location.pathname),
+          active: window.location.pathname.includes('/pipelines/'),
           activeColor: getColor('navigationActivePage'),
         },
         {
@@ -283,7 +283,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-      data: (params, data, application, configFile, userPermissions) => ({
+      data: (params, data, application, _configFile, userPermissions) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -1506,7 +1506,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 {
-                  label: pipeline?.name || 'Pipeline',
+                  label: pipeline?.name ?? 'Pipeline',
                   list: data.applicationActionOptions,
                   onClick: navigateTo(
                     `${data.navigateBasePath}/${
@@ -1617,13 +1617,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 {
-                  label: pipeline?.name || 'Pipelines',
+                  label: pipeline?.name ?? 'Pipelines',
                   list: data.applicationActionOptions,
                   link: {
                     url: path.join(
                       data.navigateBasePath,
                       String(params.applicationId ?? params.resourceId),
-                      'pipelines'
+                      'pipelines',
+                      `${pipeline?.id}`
                     ),
                   },
                 },
@@ -1640,7 +1641,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
-      data: (params, data, application) => ({
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _userPermissions,
+        pipeline
+      ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
         meta: {
@@ -1668,13 +1676,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 {
-                  label: 'Pipelines',
+                  label: pipeline?.name ?? 'Pipelines',
                   list: data.applicationActionOptions,
                   link: {
                     url: path.join(
                       data.navigateBasePath,
                       String(params.applicationId ?? params.resourceId),
-                      'pipelines'
+                      'pipelines',
+                      `${pipeline?.id}`
                     ),
                   },
                 },
@@ -1691,7 +1700,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps[/]?$',
-      data: (params, data, application) => ({
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _userPermissions,
+        pipeline
+      ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps[/]?$',
         meta: {
@@ -1714,18 +1730,21 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   link: {
                     url: path.join(
                       data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
+                      String(params.applicationId ?? params.resourceId),
+                      'pipelines',
+                      `${pipeline?.id}`
                     ),
                   },
                 },
                 {
-                  label: 'Pipelines',
+                  label: pipeline?.name ?? 'Pipelines',
                   list: data.applicationActionOptions,
                   link: {
                     url: path.join(
                       data.navigateBasePath,
                       String(params.applicationId ?? params.resourceId),
-                      'pipelines'
+                      'pipelines',
+                      `${pipeline?.id}`
                     ),
                   },
                 },
@@ -1758,7 +1777,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
-      data: (params, data, application) => ({
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _userPermissions,
+        pipeline
+      ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
         meta: {
@@ -1786,13 +1812,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 {
-                  label: 'Pipelines',
+                  label: pipeline?.name ?? 'Pipelines',
                   list: data.applicationActionOptions,
                   link: {
                     url: path.join(
                       data.navigateBasePath,
                       String(params.applicationId ?? params.resourceId),
-                      'pipelines'
+                      'pipelines',
+                      `${pipeline?.id}`
                     ),
                   },
                 },
@@ -1822,7 +1849,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-      data: (params, data, application) => ({
+      data: (
+        params,
+        data,
+        application,
+        _configFile,
+        _userPermissions,
+        pipeline
+      ) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
         meta: {
@@ -1850,7 +1884,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 {
-                  label: 'Pipelines',
+                  label: pipeline?.name ?? 'Pipelines',
                   list: data.applicationActionOptions,
                   link: {
                     url: path.join(
