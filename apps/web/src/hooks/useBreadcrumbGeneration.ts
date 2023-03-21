@@ -1,4 +1,3 @@
-import { breadcrumbFetchOptions } from './breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
 import { useBillingBreadcrumb } from 'src/hooks/breadcrumb/billing'
@@ -27,7 +26,7 @@ const useBreadcrumbGeneration = () => {
     routes: { params },
   } = useRoutes()
   const { location } = useLocation()
-  const { profile } = useProfile(breadcrumbFetchOptions)
+  const { profile } = useProfile({ revalidateOnFocus: false })
 
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
