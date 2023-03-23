@@ -215,7 +215,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                     id: step.id,
                     status: {
                       key: step.status,
-                      statusHumanReadable: step.status_human_readable,
+                      statusHumanReadable: step.status_human_readable || '',
                     },
                     started_at: step.started_at,
                     completed_at: step.completed_at,
@@ -224,7 +224,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                   },
                   status: {
                     key: step.status,
-                    statusHumanReadable: step.status_human_readable,
+                    statusHumanReadable: step.status_human_readable || '',
                   },
                   subRows: [],
                   disabled: step.status === Pending,
@@ -253,7 +253,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                 id: server.server_id,
                 status: {
                   key: server.status,
-                  statusHumanReadable: server.status_human_readable,
+                  statusHumanReadable: server.status_human_readable || '',
                 },
                 started_at: server.started_at,
                 completed_at: server.completed_at,
@@ -262,7 +262,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               },
               status: {
                 key: server.status,
-                statusHumanReadable: server.status_human_readable,
+                statusHumanReadable: server.status_human_readable || '',
               },
               subRows: subRowsStepsServer,
               disabled: server.status === Pending,
@@ -386,7 +386,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
           const { Pending, InProgress } = SdkModels.ActionStatus
           const { Row, SubRow } = RowTypes
 
-          const serverIsWaiting = rowType === Row && status === Pending
+          const serverIsWaiting = rowType === Row && status.key === Pending
           const serverWithoutSubRows = rowType === Row && subRows.length === 0
           const showLogButton = serverWithoutSubRows || rowType === SubRow
           const rowIsExpanded = data.row.original.expanded
@@ -409,7 +409,8 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               </Button>
             )
           } else if (showLogButton) {
-            const disabledButton = status === Pending || status === InProgress
+            const disabledButton =
+              status.key === Pending || status.key === InProgress
 
             return (
               <Button
