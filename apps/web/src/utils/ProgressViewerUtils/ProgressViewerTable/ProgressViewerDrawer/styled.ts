@@ -1,15 +1,14 @@
 import styled from 'styled-components'
 
-import { getFont } from 'src/helpers/theme'
-
 import { DrawerContainerProps } from './'
+import { getFont } from 'src/helpers/theme'
 
 export const DrawerContainer = styled.aside<
   Pick<DrawerContainerProps, 'active'>
 >`
   width: ${({ active }) => (active ? 320 : 0)}px;
   display: ${({ active }) => !active && 'none'};
-  height: calc(100vh - 254px);
+  min-height: calc(100vh - 254px);
   border-left: 1px solid #e3e8f9;
   transition: 0.5s all;
 `
@@ -26,13 +25,12 @@ export const DrawerHeader = styled.div`
 `
 
 export const DrawerBody = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  min-height: calc(100% - 77px);
+  box-sizing: border-box;
+  flex-direction: column;
   grid-row-gap: 42px;
   padding: 42px 30px;
-  box-sizing: border-box;
-  overflow: hidden auto;
-  height: calc(100% - 77px);
+  display: flex;
 `
 
 export const DrawerTitle = styled.h2`

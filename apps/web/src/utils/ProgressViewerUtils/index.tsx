@@ -1,9 +1,7 @@
-import React, { Fragment, useEffect } from 'react'
+import React, { Fragment } from 'react'
 
 import ProgressViewerHeader from './ProgressViewerHeader'
 import ProgressViewerTable from './ProgressViewerTable'
-import { useParams } from '@reach/router'
-import { useRoutes } from 'src/redux/routes'
 
 interface ProgressViewerUtilsProps {
   /**
@@ -14,12 +12,6 @@ interface ProgressViewerUtilsProps {
 }
 
 const ProgressViewerUtils = ({ actionId }: ProgressViewerUtilsProps) => {
-  const { setPath } = useRoutes()
-
-  const params = useParams()
-  useEffect(() => {
-    setPath(params)
-  }, [actionId])
   return (
     <Fragment>
       <ProgressViewerHeader actionId={actionId} />

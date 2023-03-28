@@ -311,7 +311,16 @@ const Router = () => {
 
           <PrivateRouteWrapper as={PublicWrapper} path="/actions">
             <NotFound default subject="action" />
-            <ProgressViewerUtils path=":actionId" />
+
+            <RouteWrapper
+              path=":actionId"
+              Component={Actions.Details}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
           </PrivateRouteWrapper>
 
           {/* [!] The projects/add is outside the /projects route wrapper because

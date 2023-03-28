@@ -42,7 +42,7 @@ interface ProgressViewerTableData {
     id: number | undefined
     status: {
       key: SdkModels.ActionStatus | undefined
-      statusHumanReadable: string
+      statusHumanReadable: string | undefined
     }
     started_at: string | null | undefined
     completed_at: string | null | undefined
@@ -51,7 +51,7 @@ interface ProgressViewerTableData {
   }
   status: {
     key: SdkModels.ActionStatus | undefined
-    statusHumanReadable: string
+    statusHumanReadable: string | undefined
   }
   server_id: number | null
   order: number | null
@@ -67,6 +67,7 @@ interface ProgressViewerTableData {
 }
 
 interface ActionLog {
+  actionLogActionId: number
   actionServerId: number
   actionStepOrder: number
   actionLogOutput: string
@@ -153,14 +154,18 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   const findActionLogStep = useCallback(
     (serverId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
-        ({ actionServerId, actionStepOrder }) => {
-          return actionServerId === serverId && actionStepOrder === stepOrder
+        ({ actionServerId, actionStepOrder, actionLogActionId }) => {
+          return (
+            actionServerId === serverId &&
+            actionStepOrder === stepOrder &&
+            actionLogActionId === Number(actionId)
+          )
         }
       )
 
       return actionLog || null
     },
-    [actionLogStorage]
+    [actionLogStorage, actionId]
   )
 
   const handleFetchActionStepLog = (
@@ -185,6 +190,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
           return [
             ...actionLogStorage,
             {
+              actionLogActionId: Number(actionId),
               actionServerId: server.id,
               actionStepOrder: step.order,
               actionLogOutput: step?.output || '',
@@ -453,6 +459,11 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       resetOpenedActionStepLog()
     }
   }, [openedActionStepLog.data])
+
+  useEffect(() => {
+    progressViewerTableData[0]?.server_id &&
+      handleFetchActionStepLog(progressViewerTableData[0].server_id, 1)
+  }, [handleFetchActionStepLog, progressViewerTableData])
 
   const layout =
     progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
