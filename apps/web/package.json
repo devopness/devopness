@@ -157,7 +157,7 @@
     "parcel-plugin-compress": "^1.1.0",
     "prettier": "^2.7.1",
     "prettier-plugin-multiline-arrays": "^1.1.0",
-    "pug": "^2.0.4",
+    "pug": "^3.0.1",
     "punycode": "^1.4.1",
     "react-docgen-typescript": "^1.20.3",
     "react-docgen-typescript-loader": "^3.7.2",
