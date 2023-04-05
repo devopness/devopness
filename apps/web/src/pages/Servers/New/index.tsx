@@ -50,10 +50,7 @@ const makeServerCreateDataForCSP = (
         storage_size: formData.storage_size ?? 0,
         instance_type: formData.instance.value,
         region: formData.region.value,
-        os: {
-          name: 'ubuntu',
-          version: '18',
-        },
+        os_version_code: SdkModels.CloudOsVersionCode.Ubuntu1804,
       },
     },
   },
