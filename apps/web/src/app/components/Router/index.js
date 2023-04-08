@@ -956,6 +956,18 @@ const Router = () => {
                     </EnvironmentCronJobsWrapper>
                   </PrivateRouteWrapper>
 
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="ssl-certificates"
+                  >
+                    <NotFound default subject="ssl-certificates" />
+                    <RouteWrapper
+                      path=":sslCertificateId"
+                      Component={SSL.RedirectToDetails}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  </PrivateRouteWrapper>
+
                   <PrivateRouteWrapper as={ProjectsWrapper} path="applications">
                     <NotFound default subject="application" />
                     <RouteWrapper
