@@ -25,23 +25,22 @@ export const useSslCertificate = (
   )
 
   const remove = async (
-    sslCertificateIdParsed: number,
+    data: { resourceId: number },
     callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     try {
+      const { resourceId: sslCertificateId } = data
       setIsRemoving(true)
       const response = await devopnessApi.sslCertificates.deleteSslCertificate(
-        sslCertificateIdParsed
+        sslCertificateId
       )
 
       setIsRemoving(false)
 
-      return callbackSuccess(response as Awaited<any>)
+      return callbackSuccess(response)
     } catch (err) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+      const error = err as SdkExceptions.ApiError<any>
 
       notifyError(error.message)
       setIsRemoving(false)
@@ -51,6 +50,7 @@ export const useSslCertificate = (
   }
 
   return {
+    data: data?.data as SdkModels.SslCertificate,
     error: error,
     isError: !!error,
     isLoading: !error && !data,

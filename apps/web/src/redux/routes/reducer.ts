@@ -21,6 +21,11 @@ export interface Params {
   roleId?: string
   variableId?: string
   resource?: string
+  resourceType?: string
+  collectionId?: string
+  collection?: string
+  subResourceType?: string
+  subResourceId?: string
 }
 export interface InitialStateRoutes {
   routes: {

@@ -9,10 +9,9 @@ import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
-import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
+import { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
@@ -46,8 +45,10 @@ const PipelinesSummary = ({
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
 
-  const { data: pipelines, isLoading } = useBreadcrumbState(
-    usePipelinesByResource(resource, parseInt(resourceId), currentPage)
+  const { data: pipelines, isLoading } = usePipelinesByResource(
+    resource,
+    parseInt(resourceId),
+    currentPage
   )
   useNotificationWithEffect(
     () => setNotification(null),

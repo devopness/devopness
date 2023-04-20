@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
@@ -9,8 +9,8 @@ const fetcher = async (teamId: number, teamMemberId: number) =>
   devopnessApi.teams.members.getTeamMember(teamId, teamMemberId)
 
 export const useTeamMember = (
-  teamId: number,
-  teamMemberId: number,
+  teamId?: number,
+  teamMemberId?: number,
   options: SWRConfiguration = {}
 ) => {
   const [isRemoving, setIsRemoving] = useState(false)
@@ -24,11 +24,11 @@ export const useTeamMember = (
   )
 
   const remove = async (
-    teamId: number,
-    teamMemberId: number,
+    data: { resourceId: number; subResourceId: number },
     callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError: (error: Error) => void
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
+    const { resourceId: teamMemberId, subResourceId: teamId } = data
     setIsRemoving(true)
 
     try {
@@ -40,14 +40,16 @@ export const useTeamMember = (
       setIsRemoving(true)
 
       return callbackSuccess(response as Awaited<any>)
-    } catch (err) {
-      setIsRemoving(true)
+    } catch (err: any) {
+      const error = err as SdkExceptions.ApiError<any>
 
-      return callbackError(err as Error)
+      setIsRemoving(false)
+      errorCallback && errorCallback(error)
     }
   }
 
   return {
+    data: data?.data.user,
     error: error,
     isError: !!error,
     isLoading: !error && !data,

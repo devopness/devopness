@@ -68,11 +68,11 @@ const CreateVariableForm = ({
       revalidateOnFocus: false,
     })
   const { notifySuccess } = useNotifications()
-  const { application } = useApplication(
+  const { data: application } = useApplication(
     applicationId ? Number(applicationId) : 0,
     { revalidateOnFocus: false }
   )
-  const { service } = useService(serviceId ? Number(serviceId) : 0, {
+  const { data: service } = useService(serviceId ? Number(serviceId) : 0, {
     revalidateOnFocus: false,
   })
   const isFirstRender = useRef(true)
@@ -99,14 +99,14 @@ const CreateVariableForm = ({
   const submitForm = async (newData: Record<string, any>) => {
     update(
       {
-        variableId: Number(variable?.data.id ?? variableId),
+        variableId: Number(variable?.id ?? variableId),
         variableUpdate: {
-          id: variable?.data.id!,
+          id: variable?.id!,
           target: handleTargetValue(
             newData?.target?.value,
             newData?.configurationFile?.value
           ),
-          type: variable?.data?.type ?? SdkModels.VariableType.Variable,
+          type: variable?.type ?? SdkModels.VariableType.Variable,
           key: newData?.key,
           value: newData?.value,
           hidden: false,
@@ -239,8 +239,8 @@ const CreateVariableForm = ({
   }, [staticApplications, staticServices, service, application])
 
   useEffect(() => {
-    if (variable?.data) {
-      const { target, key, value } = variable.data
+    if (variable) {
+      const { target, key, value } = variable
       useFormMethods.setValue('key', key)
       useFormMethods.setValue('value', value)
       if (targetOptions.length) {
@@ -260,11 +260,11 @@ const CreateVariableForm = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variable?.data, targetOptions])
+  }, [variable, targetOptions])
 
   useEffect(() => {
-    if (variable?.data) {
-      const { target } = variable.data
+    if (variable) {
+      const { target } = variable
       if (target !== SdkModels.VariableTarget.OsEnvVar) {
         const defaultConfigurationFile: OptionProps = {
           label: target,
@@ -275,7 +275,7 @@ const CreateVariableForm = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variable?.data?.target, configFileOptions])
+  }, [variable?.target, configFileOptions])
 
   if (isLoadingVariable) {
     return (

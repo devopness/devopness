@@ -16,7 +16,7 @@ interface ApplicationDetailsProps {
 const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
   const [applicationDetails, setApplicationDetails] = useState<Details[]>([])
 
-  const { application, isLoading } = useApplication(
+  const { data: application, isLoading } = useApplication(
     parseInt(applicationId || '')
   )
   const hasSslCertificate: boolean = Boolean(

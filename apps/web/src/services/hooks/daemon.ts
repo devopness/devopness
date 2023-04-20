@@ -4,14 +4,12 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
-import { useNotifications } from 'src/hooks/notification'
 
 const fetcher = async (daemonId: number) =>
   devopnessApi.daemons.getDaemon(daemonId)
 
-function useDaemon(daemonId: number, options: SWRConfiguration = {}) {
+function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
-  const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(
     daemonId ? [daemonId, `/daemons/${daemonId}`] : undefined,
     fetcher,
@@ -19,29 +17,25 @@ function useDaemon(daemonId: number, options: SWRConfiguration = {}) {
   )
 
   const remove = async (
-    daemonsId: number,
+    data: { resourceId: number },
     callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     try {
+      const { resourceId: daemonId } = data
       setIsRemoving(true)
-      const response = await devopnessApi.daemons.deleteDaemon(daemonsId)
+      const response = await devopnessApi.daemons.deleteDaemon(daemonId)
       setIsRemoving(false)
       mutate()
       return callback(response)
     } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
-
-      notifyError(error.message)
+      const error = err as SdkExceptions.ApiError<any>
       setIsRemoving(false)
-
       errorCallback && errorCallback(error)
     }
   }
   return {
-    daemon: data?.data,
+    data: data?.data as SdkModels.Daemon,
     isLoading: !error && !data,
     isError: error,
     isValidating,

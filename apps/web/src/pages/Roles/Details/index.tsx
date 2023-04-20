@@ -21,7 +21,7 @@ interface RoleDetailProps {
 
 const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
   const { navigate } = useNavigate()
-  const { isLoading: loadingRoles, role } = useRole(Number(roleId))
+  const { isLoading: loadingRoles, data: role } = useRole(Number(roleId))
   const [roleDetails, setRoleDetails] = useState<Details[]>([])
   const { project, loading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
@@ -104,7 +104,7 @@ const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
 
   useEffect(() => {
     if (role && permissions) {
-      formatDetailsToComponents(role.data, permissions)
+      formatDetailsToComponents(role, permissions)
     }
   }, [role, permissions])
 

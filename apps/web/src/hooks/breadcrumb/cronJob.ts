@@ -338,16 +338,19 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useCronJobBreadcrumb = (
-  { projectId, environmentId, cronjobId }: Params,
+  { projectId, environmentId, cronjobId, resourceId, collectionId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
-  const { cronJob } = useCronJob(int(cronjobId), breadcrumbFetchOptions)
+  const { data: cronJob } = useCronJob(
+    int(cronjobId || resourceId),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

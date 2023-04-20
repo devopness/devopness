@@ -14,7 +14,6 @@ const fetcher = async (roleId: number) => devopnessApi.roles.getRole(roleId)
 
 function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
-  const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(
     roleId ? [roleId, `roles/${roleId}/`] : undefined,
     fetcher,
@@ -37,30 +36,27 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
   )
 
   const remove = async (
-    roleId: number,
+    data: { resourceId: number },
     callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     try {
+      const { resourceId: roleId } = data
       setIsRemoving(true)
       const response = await devopnessApi.roles.deleteRole(roleId)
       setIsRemoving(false)
       mutate()
       return callback(response)
     } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+      const error = err as SdkExceptions.ApiError<any>
 
-      notifyError(error.message)
       setIsRemoving(false)
-
       errorCallback && errorCallback(error)
     }
   }
 
   return {
-    role: data,
+    data: data?.data as SdkModels.Role,
     isLoading: !error && !data,
     isError: error,
     isValidating,

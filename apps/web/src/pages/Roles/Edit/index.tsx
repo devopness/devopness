@@ -34,7 +34,7 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
   const {
     edit,
     mutate,
-    role,
+    data: role,
     isLoading: isLoadingRole,
   } = useRole(parseInt(roleId), {})
   const [formError, setFormError] =
@@ -114,18 +114,13 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
     {
       label: 'Role',
       component: (
-        <BuildingStep
-          name={role?.data?.name}
-          description={role?.data?.description}
-        />
+        <BuildingStep name={role?.name} description={role?.description} />
       ),
       validateFields: ['name', 'description'],
     },
     {
       label: 'Permissions',
-      component: (
-        <PermissionsStep defaultPermissions={role?.data?.permissions} />
-      ),
+      component: <PermissionsStep defaultPermissions={role?.permissions} />,
       validateFields: [],
     },
   ]

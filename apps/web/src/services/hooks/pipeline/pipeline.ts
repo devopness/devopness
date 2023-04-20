@@ -10,7 +10,7 @@ const fetcher = async (pipelineId: number) =>
   devopnessApi.pipelines.getPipeline(pipelineId)
 
 export const usePipeline = (
-  pipelineId: number,
+  pipelineId?: number,
   options: SWRConfiguration = {}
 ) => {
   const [isRemoving, setIsRemoving] = useState(false)

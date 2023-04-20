@@ -52,10 +52,10 @@ const CreateVariableForm = ({
     useStaticApplications(parsedResource === 'application')
   const { staticServices, isLoading: isLoadingStaticServices } =
     useStaticServices(parsedResource === 'service')
-  const { application } = useApplication(
+  const { data: application } = useApplication(
     applicationId ? Number(applicationId) : 0
   )
-  const { service } = useService(serviceId ? Number(serviceId) : 0)
+  const { data: service } = useService(serviceId ? Number(serviceId) : 0)
   const { notifySuccess } = useNotifications()
 
   const isFirstRender = useRef(true)

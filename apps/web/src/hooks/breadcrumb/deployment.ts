@@ -226,7 +226,7 @@ export const useDeploymentBreadcrumb = ({
   projectId,
 }: Params) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
-  const { application } = useApplication(parseInt(applicationId || ''))
+  const { data: application } = useApplication(int(applicationId))
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

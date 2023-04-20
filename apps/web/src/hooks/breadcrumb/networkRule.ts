@@ -367,17 +367,17 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useNetworkRuleBreadcrumb = (
-  { projectId, environmentId, networkRuleId }: Params,
+  { projectId, environmentId, networkRuleId, collectionId, resourceId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
-  const { networkRule } = useNetworkRule(
-    parseInt(networkRuleId || ''),
+  const { data: networkRule } = useNetworkRule(
+    int(networkRuleId || resourceId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()

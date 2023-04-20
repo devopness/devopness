@@ -8,7 +8,7 @@ import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (teamId: number) => devopnessApi.teams.getTeam(teamId)
 
-export const useTeam = (teamId: number, options: SWRConfiguration = {}) => {
+export const useTeam = (teamId?: number, options: SWRConfiguration = {}) => {
   const [isRemoving, setIsRemoving] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
   const { notifyError } = useNotifications()

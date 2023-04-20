@@ -47,7 +47,7 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
   const [tableData, setTableData] = useState<TeamMemberData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
-  const { team: teamMembers, isLoading } = useBreadcrumbState(
+  const { data: teamMembers, isLoading } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
   )
   const { project, loading: isLoadingProject } = useProject(int(projectId), {

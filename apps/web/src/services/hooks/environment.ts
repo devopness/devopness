@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
@@ -12,11 +12,20 @@ type Modify = {
     callback: (response: ApiResponse<void>) => any
   ) => any
 }
+
+type Remove = (
+  data: { resourceId: number },
+  callback: (response: ApiResponse<void>) => void,
+  errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+) => Promise<void>
+
 export type UseConfigFilesReturn = SWRResponse<SdkModels.Environment> & {
   isLoading: boolean
   isError: Error
   isUpdating: boolean
   modify: Modify
+  remove: Remove
+  isRemoving: boolean
 }
 
 const fetcher = async (environmentId: number) =>
@@ -27,6 +36,7 @@ const useEnvironment = (
   options: SWRConfiguration = {}
 ): UseConfigFilesReturn => {
   const [isUpdating, setIsUpdating] = useState(false)
+  const [isRemoving, setIsRemoving] = useState(false)
   const useSWRKey = environmentId
     ? [environmentId, `environment/${environmentId}`]
     : undefined
@@ -35,6 +45,28 @@ const useEnvironment = (
     fetcher,
     options
   )
+
+  const remove: Remove = async (
+    data: { resourceId: number },
+    callback: (response: ApiResponse<void>) => void,
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+  ) => {
+    try {
+      const { resourceId: environmentId } = data
+      setIsRemoving(true)
+      const response = await devopnessApi.environments.deleteEnvironment(
+        environmentId
+      )
+      setIsRemoving(false)
+      mutate()
+      return callback(response)
+    } catch (err: any) {
+      const error = err as SdkExceptions.ApiError<any>
+
+      setIsRemoving(false)
+      errorCallback && errorCallback(error)
+    }
+  }
 
   const modify: Modify = {
     update: async (environmentId, data, callback) => {
@@ -61,6 +93,8 @@ const useEnvironment = (
     isError: error,
     modify,
     mutate,
+    remove,
+    isRemoving,
   }
 }
 

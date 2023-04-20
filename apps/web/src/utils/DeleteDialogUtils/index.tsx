@@ -50,14 +50,14 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { credential, deleteCredential } = useCredential(
     int(params?.credentialId)
   )
-  const { team, remove: removeTeam } = useTeam(
+  const { data: team, remove: removeTeam } = useTeam(
     params?.teamId ? Number(params?.teamId) : undefined
   )
   const { sourceProvider, removeSourceProvider } = useSourceProvider(
     int(params?.sourceProviderId)
   )
   const {
-    role,
+    data: role,
     remove: removeRole,
     mutate: mutateRole,
   } = useRole(int(params?.roleId))
@@ -119,7 +119,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         })
         break
       case 'teams':
-        removeTeam(Number(moduleData.id), () => {
+        removeTeam({ resourceId: Number(moduleData.id) }, () => {
           notifySuccess('Team removed')
           navigate(`/projects/${params?.projectId}/teams/`)
         })
@@ -138,7 +138,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'roles':
         removeRole(
-          Number(moduleData.id),
+          { resourceId: Number(moduleData.id) },
           () => {
             mutateRole()
             notifySuccess('Role removed')
@@ -187,7 +187,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'teams':
         if (team) {
-          setModuleData(team.data)
+          setModuleData(team)
         }
         break
       case 'applications':
@@ -207,8 +207,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
       case 'roles':
         if (role) {
           setModuleData({
-            name: role.data.name,
-            ...role.data,
+            ...role,
           })
         }
     }

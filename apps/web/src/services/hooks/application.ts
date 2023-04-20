@@ -4,7 +4,6 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
-import { useNotifications } from 'src/hooks/notification'
 
 const fetcher = async (applicationId: number) =>
   devopnessApi.applications.getApplication(applicationId)
@@ -14,7 +13,6 @@ function useApplication(
   options: SWRConfiguration = {}
 ) {
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
-  const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(
     applicationId
       ? [applicationId, `/application/${applicationId}`]
@@ -24,13 +22,12 @@ function useApplication(
   )
 
   const remove = async (
-    applicationId: number,
+    data: { resourceId: number },
     callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     try {
+      const { resourceId: applicationId } = data
       setIsRemoving(true)
       const response = await devopnessApi.applications.deleteApplication(
         applicationId
@@ -39,17 +36,14 @@ function useApplication(
       mutate()
       return callbackSuccess(response)
     } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
-
-      notifyError(error.message)
+      const error = err as SdkExceptions.ApiError<any>
       setIsRemoving(false)
-
       callbackError && callbackError(error)
     }
   }
 
   return {
-    application: data?.data as SdkModels.Application,
+    data: data?.data as SdkModels.Application,
     isLoading: !error && !data,
     isError: error,
     isValidating,

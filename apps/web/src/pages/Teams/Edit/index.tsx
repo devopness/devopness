@@ -49,12 +49,16 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
     }
   }, [navigate, profile, project, projectId])
 
-  const { team, isLoading, update, isUpdating, isValidating, mutate } = useTeam(
-    int(teamId),
-    {
-      revalidateOnFocus: false,
-    }
-  )
+  const {
+    data: team,
+    isLoading,
+    update,
+    isUpdating,
+    isValidating,
+    mutate,
+  } = useTeam(int(teamId), {
+    revalidateOnFocus: false,
+  })
   const [persistedProjectOnboarding] = usePersistedLocalStorage(
     '@project_on_boarding',
     'false'

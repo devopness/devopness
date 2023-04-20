@@ -66,8 +66,8 @@ const ConfigurationFileDetails = ({
   }
 
   useEffect(() => {
-    configFile?.data && formatDetailsToComponent(configFile.data)
-  }, [configFile?.data])
+    configFile && formatDetailsToComponent(configFile)
+  }, [configFile])
 
   return (
     <>

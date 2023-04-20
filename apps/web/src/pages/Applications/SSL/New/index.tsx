@@ -36,7 +36,7 @@ interface SSLFormProps {
 
 const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   const { navigate } = useLocation()
-  const { application } = useApplication(int(applicationId))
+  const { data: application } = useApplication(int(applicationId))
   const { data: environment } = useEnvironment(int(environmentId))
   const userPermissions = environment?.current_user_permissions
 

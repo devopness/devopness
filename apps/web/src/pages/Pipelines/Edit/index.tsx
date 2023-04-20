@@ -16,7 +16,7 @@ import LoadingForm from 'src/components/Forms/Loading'
 import {
   PipelineResourceTypes,
   PIPELINE_RESOURCE_TYPES,
-} from 'src/constants/pipelinesResourceTypes'
+} from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -40,9 +40,13 @@ const EditPipelineForm = ({
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
-  const { pipeline, modify, mutate, isLoading, isUpdating } = usePipeline(
-    Number(pipelineId)
-  )
+  const {
+    data: pipeline,
+    modify,
+    mutate,
+    isLoading,
+    isUpdating,
+  } = usePipeline(Number(pipelineId))
   const [formError, setFormError] = useState<string | null>(null)
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
@@ -100,7 +104,7 @@ const EditPipelineForm = ({
           name="name"
           error={formState.errors?.name}
           inputref={register({ required: true })}
-          defaultValue={pipeline?.data.name}
+          defaultValue={pipeline?.name}
           placeholder={`deploy ${environment?.name} ${application?.name}`}
         />
         <GridButtons>

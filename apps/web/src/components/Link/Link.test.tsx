@@ -3,9 +3,8 @@ import '@testing-library/jest-dom'
 
 import { render, screen } from '@testing-library/react'
 
-
 import LinkComponent from '.'
-import { getColor, getFont } from 'src/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 const MockLink = {
   href: 'https://www.devopness.com',

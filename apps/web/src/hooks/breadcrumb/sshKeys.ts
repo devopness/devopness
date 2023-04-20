@@ -305,16 +305,19 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useSshKeysBreadcrumb = (
-  { projectId, environmentId, sshKeyId }: Params,
+  { projectId, environmentId, sshKeyId, collectionId, resourceId }: Params,
   profile: SdkModels.Server,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
-  const { sshKey } = useSshkey(parseInt(sshKeyId || ''), breadcrumbFetchOptions)
+  const { data: sshKey } = useSshkey(
+    int(sshKeyId || resourceId),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

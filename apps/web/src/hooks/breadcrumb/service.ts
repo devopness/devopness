@@ -1008,24 +1008,35 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useServiceBreadcrumb = (
-  { projectId, environmentId, serviceId, configFileId, variableId }: Params,
+  {
+    projectId,
+    environmentId,
+    serviceId,
+    configFileId,
+    variableId,
+    collectionId,
+    resourceId,
+  }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
 
-  const { variable } = useVariable(parseInt(configFileId || variableId || ''), {
-    revalidateOnFocus: false,
-  })
+  const { data: variable } = useVariable(
+    int(configFileId || variableId || resourceId),
+    {
+      revalidateOnFocus: false,
+    }
+  )
 
   const isServiceRoute = location.pathname.includes('services')
 
-  const { service } = useService(
-    isServiceRoute ? parseInt(serviceId || '') : null,
+  const { data: service } = useService(
+    isServiceRoute ? int(serviceId || resourceId) : undefined,
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()

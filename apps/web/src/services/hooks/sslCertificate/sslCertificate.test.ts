@@ -113,7 +113,11 @@ describe('Team member', () => {
 
     const sslCertificate = useSslCertificate(1)
 
-    await sslCertificate.remove(1, callbackSuccess, callbackError)
+    await sslCertificate.remove(
+      { resourceId: 1 },
+      callbackSuccess,
+      callbackError
+    )
 
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
@@ -157,7 +161,11 @@ describe('Team member', () => {
 
     const sslCertificate = useSslCertificate(1)
 
-    await sslCertificate.remove(1, callbackSuccess, callbackError)
+    await sslCertificate.remove(
+      { resourceId: 1 },
+      callbackSuccess,
+      callbackError
+    )
 
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate

@@ -1,3 +1,4 @@
+import { ResourceTypes } from 'src/constants/resourceTypes'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
 import { useBillingBreadcrumb } from 'src/hooks/breadcrumb/billing'
@@ -19,6 +20,7 @@ import { useTeamMemberBreadcrumb } from 'src/hooks/breadcrumb/teamMember'
 import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import useLocation from 'src/hooks/useLocation'
 import { useRoutes } from 'src/redux/routes'
+import { Params } from 'src/redux/routes/reducer'
 import useProfile from 'src/services/hooks/profile'
 
 const useBreadcrumbGeneration = () => {
@@ -27,24 +29,123 @@ const useBreadcrumbGeneration = () => {
   } = useRoutes()
   const { location } = useLocation()
   const { profile } = useProfile({ revalidateOnFocus: false })
+  const filterParams = (
+    params: Params | null,
+    expectedResources: {
+      collection?: string
+      resourceType?: string
+      subResourceType?: string
+    }
+  ): Params => {
+    if (
+      params?.collection !== expectedResources?.collection &&
+      params?.collection
+    ) {
+      return { ...params, collectionId: undefined }
+    }
+    if (
+      (params?.resourceType || params?.resource) !==
+        expectedResources?.resourceType &&
+      (params?.resourceType || params?.resource)
+    ) {
+      return { ...params, resourceId: undefined }
+    }
+    if (
+      params?.subResourceType !== expectedResources?.subResourceType &&
+      params?.subResourceType
+    ) {
+      return { ...params, subResourceId: undefined }
+    }
 
+    return params || {}
+  }
+
+  useTeamBreadcrumb(
+    filterParams(params, { collection: ResourceTypes.teams }),
+    profile,
+    location
+  )
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
   useProjectsBreadcrumb(params || {}, location)
-  useEnvironmentBreadcrumb(params || {}, profile, location)
+  useEnvironmentBreadcrumb(
+    filterParams(params, { collection: ResourceTypes.environments }),
+    profile,
+    location
+  )
   useSourceProviderBreadcrumb(params || {}, profile, location)
-  useApplicationBreadcrumb(params || {}, profile, location)
-  useNetworkRuleBreadcrumb(params || {}, profile, location)
-  useSshKeysBreadcrumb(params || {}, profile, location)
+  useApplicationBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.applications,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useNetworkRuleBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes['network-rules'],
+    }),
+    profile,
+    location
+  )
+  useSshKeysBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes['ssh-keys'],
+    }),
+    profile,
+    location
+  )
   useCloudProviderBreadcrumb(params || {}, profile, location)
-  useServiceBreadcrumb(params || {}, profile, location)
-  useCronJobBreadcrumb(params || {}, profile, location)
-  useDaemonsBreadcrumb(params || {}, profile, location)
+  useServiceBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.services,
+    }),
+    profile,
+    location
+  )
+  useCronJobBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.cronjobs,
+    }),
+    profile,
+    location
+  )
+  useDaemonsBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.daemons,
+    }),
+    profile,
+    location
+  )
   useServersBreadcrumb(params || {}, profile, location)
-  useTeamBreadcrumb(params || {}, profile, location)
-  useRoleBreadcrumb(params || {}, profile, location)
+  useTeamBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.teams,
+    }),
+    profile,
+    location
+  )
+  useRoleBreadcrumb(
+    filterParams(params, { collection: ResourceTypes.roles }),
+    profile,
+    location
+  )
   useTeamInvitationBreadcrumb(profile, location)
-  useTeamMemberBreadcrumb(params || {}, profile, location)
+  useTeamMemberBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.teams,
+      resourceType: ResourceTypes.members,
+    }),
+    profile,
+    location
+  )
   useBillingBreadcrumb(profile, location)
   useNotFoundBreadcrumb()
 

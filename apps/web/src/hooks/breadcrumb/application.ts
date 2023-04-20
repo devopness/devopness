@@ -20,6 +20,7 @@ import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
+import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
 import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
 import useProject from 'src/services/hooks/project'
@@ -1929,29 +1930,41 @@ export const useApplicationBreadcrumb = (
     pipelineId,
     variableId,
     resourceId,
+    collectionId,
+    resourceType,
     resource,
+    subResourceType,
+    subResourceId,
   }: Params,
   profile: SdkModels.Application,
   location: HistoryLocationProps
 ) => {
-  const { variable } = useVariable(parseInt(configFileId || variableId || ''), {
-    revalidateOnFocus: false,
-  })
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
-  const isApplicationResource = resource === 'applications'
+  const isApplicationResource = (resourceType || resource) === 'applications'
 
-  const { application } = useApplication(
+  const { data: application } = useApplication(
     int(isApplicationResource ? resourceId : applicationId),
     breadcrumbFetchOptions
   )
+
+  const isPipelineResource = subResourceType === 'pipelines'
   const { pipeline } = usePipeline(
-    parseInt(pipelineId!),
+    int(isPipelineResource ? subResourceId : pipelineId),
     breadcrumbFetchOptions
   )
+  const isVariableResource = subResourceType === 'variables'
+  const { data: variable } = useVariable(
+    int(isVariableResource ? subResourceId : variableId)
+  )
+  const isConfigFileResource = subResourceType === 'files'
+  const { data: configFile } = useConfigFile(
+    int(isConfigFileResource ? subResourceId : configFileId)
+  )
+
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
@@ -1976,10 +1989,17 @@ export const useApplicationBreadcrumb = (
 
       setBreadcrumb({
         ...currentOptions.data(
-          { projectId, environmentId, applicationId, pipelineId, resourceId },
+          {
+            projectId,
+            environmentId,
+            applicationId,
+            pipelineId,
+            resourceId,
+            subResourceId,
+          },
           genericData,
           application,
-          variable,
+          variable || configFile,
           environmentData?.current_user_permissions,
           pipeline
         ),
@@ -1996,6 +2016,7 @@ export const useApplicationBreadcrumb = (
     applicationId,
     application,
     variable?.key,
+    configFile?.key,
     pipeline,
     resourceId,
   ])

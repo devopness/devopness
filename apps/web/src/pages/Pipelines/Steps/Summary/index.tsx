@@ -40,12 +40,14 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
   const [stepsData, setStepsData] = useState<StepData[]>([])
   const [pendingUpdate, setPendingUpdate] = useState<number>(0)
   const { navigate, location } = useLocation()
-  const { isLoading, pipeline, mutate, updateStep } = usePipeline(
-    Number(pipelineId),
-    {
-      revalidateIfStale: !isDragging,
-    }
-  )
+  const {
+    isLoading,
+    data: pipeline,
+    mutate,
+    updateStep,
+  } = usePipeline(Number(pipelineId), {
+    revalidateIfStale: !isDragging,
+  })
 
   const handleAddTooltipCell = (value: string) => (
     <Tooltip title={value} enableOnlyWithEllipsisPoints>
@@ -125,7 +127,7 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
     { fromIndex, toIndex }: MovingDataParams,
     sortedData: StepData[]
   ) => {
-    const itemToUpdate = pipeline?.data?.steps[fromIndex] || {}
+    const itemToUpdate = pipeline?.steps[fromIndex] || {}
     const addAfter = sortedData[toIndex - 1]?.trigger_order || 0
     const { id, name, command, runner } = itemToUpdate
 
@@ -161,9 +163,9 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
 
   useEffect(() => {
     !isDragging &&
-      pipeline?.data?.steps &&
+      pipeline?.steps &&
       setStepsData(
-        pipeline?.data?.steps?.map((data: any) => ({
+        pipeline?.steps?.map((data: any) => ({
           ...data,
           blockDrag: !!data.is_default_step && {
             message: 'The order of default steps cannot be changed',
@@ -171,14 +173,14 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
         }))
       )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pipeline?.data?.steps])
+  }, [pipeline?.steps])
 
   return (
     <>
       <TableWrapper
         isLoading={isLoading}
         loadingTableCells={loadingTableCells.application_pipelines}
-        isEmpty={!pipeline?.data?.steps?.length}
+        isEmpty={!pipeline?.steps?.length}
         emptyData={{
           image: EMPTY_APPLICATIONS,
         }}

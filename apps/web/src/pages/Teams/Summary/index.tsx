@@ -128,7 +128,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
           isTeamsLoading ||
           isLoadingProject ||
           isLoadingProfile ||
-          (Array.isArray(teams.data) && teams.data.length > 0)
+          (Array.isArray(teams?.data) && teams?.data.length > 0)
         }
         conponent={
           <>
@@ -152,7 +152,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
           !isTeamsLoading &&
           !isLoadingProject &&
           !isLoadingProfile &&
-          Array.isArray(teams.data) &&
+          Array.isArray(teams?.data) &&
           teams.data.length === 0
         }
         conponent={<EmptyData image={EMPTY_TEAMS} />}

@@ -82,9 +82,9 @@ const EditConfigFile = ({
   }
 
   const onSubmit = (newData: ConfigFileFormData) => {
-    if (configFile?.data?.id) {
+    if (configFile?.id) {
       const configFileUpdateData: SdkModels.VariableUpdate = {
-        id: configFile.data.id,
+        id: configFile.id,
         target: SdkModels.VariableTarget.ResourceConfigFile,
         type: SdkModels.VariableType.File,
         hidden: false,
@@ -94,7 +94,7 @@ const EditConfigFile = ({
 
       update(
         {
-          variableId: configFile.data.id,
+          variableId: configFile.id,
           variableUpdate: configFileUpdateData,
         },
         () => {
@@ -127,9 +127,9 @@ const EditConfigFile = ({
   }, [location])
 
   useEffect(() => {
-    configFile?.data && handleFormValues(configFile.data)
+    configFile && handleFormValues(configFile)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [configFile?.data])
+  }, [useConfigFile])
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -139,12 +139,12 @@ const EditConfigFile = ({
 
     if (resource !== 'services' && resource !== 'applications') {
       setAlertError(`Resource does not support configuration files.`)
-    } else if (!configFile?.data) {
+    } else if (!configFile) {
       setAlertError('404 Not found.')
     } else {
       setAlertError(null)
     }
-  }, [resource, configFile?.data, configFile])
+  }, [resource, configFile, configFile])
 
   useEffect(() => {
     if (!isLoadingEnvironment && resource) {
@@ -209,9 +209,7 @@ const EditConfigFile = ({
             placeholder={`var_1: "example1"
               sub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
             error={formState.errors?.value}
-            disabled={
-              configFile?.data ? Boolean(configFile?.data?.hidden) : false
-            }
+            disabled={configFile ? Boolean(configFile?.hidden) : false}
             inputref={register({ required: true })}
           />
 
@@ -229,7 +227,7 @@ const EditConfigFile = ({
             <ConfirmButton>
               <Button
                 type="submit"
-                disabled={isUpdating || configFile?.data?.hidden}
+                disabled={isUpdating || configFile?.hidden}
                 loading={isUpdating}
               >
                 CONFIRM

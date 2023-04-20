@@ -40,6 +40,7 @@ const usePipeline = (
   options: SWRConfiguration = {}
 ) => {
   const [isUpdating, setIsUpdating] = useState(false)
+  const [isRemoving, setIsRemoving] = useState(false)
   const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(
     pipelineId ? [`pipelines/${pipelineId}/`, pipelineId] : null,
@@ -66,6 +67,25 @@ const usePipeline = (
     },
     []
   )
+
+  const remove = async (
+    data: { resourceId: number },
+    callback: (response: ApiResponse<void>) => void,
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+  ) => {
+    try {
+      const { resourceId: pipelineId } = data
+      setIsRemoving(true)
+      const response = await devopnessApi.pipelines.deletePipeline(pipelineId)
+      setIsRemoving(false)
+      mutate()
+      return callback(response)
+    } catch (err: any) {
+      const error = err as SdkExceptions.ApiError<any>
+      setIsRemoving(false)
+      errorCallback && errorCallback(error)
+    }
+  }
 
   const modify: Modify = {
     update: async (pipelineId, pipeline, callback) => {
@@ -119,7 +139,7 @@ const usePipeline = (
   }
 
   return {
-    pipeline: data,
+    data: data?.data as SdkModels.Pipeline,
     isLoading: !error && !data,
     isValidating,
     isError: error,
@@ -127,6 +147,8 @@ const usePipeline = (
     mutate,
     modify,
     updateStep,
+    remove,
+    isRemoving,
   }
 }
 

@@ -45,7 +45,7 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
   const { navigate } = useLocation()
   const [tableData, setTableData] = useState<TeamInvitationData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { team: teamInvitations, isLoading } = useBreadcrumbState(
+  const { data: teamInvitations, isLoading } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
   )
   const { project, loading: isLoadingProject } = useProject(int(projectId), {

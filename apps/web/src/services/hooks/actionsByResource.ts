@@ -3,7 +3,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 import {
   ACTION_RESOURCE_TYPES,
   ActionResourceTypes,
-} from 'src/constants/actionsResourceTypes'
+} from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (

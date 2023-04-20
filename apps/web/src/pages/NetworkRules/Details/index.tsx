@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useNetwork } from 'src/redux/network'
 import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useNetwork } from 'src/redux/network'
 
 const NetworkDetails = () => {
   const [networkRuleDetails, setNetworkRuleDetails] = useState<Details[]>([])

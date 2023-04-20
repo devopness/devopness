@@ -120,7 +120,11 @@ describe('Team member', () => {
 
     const teamMember = useTeamMember(1, 1)
 
-    await teamMember.remove(1, 1, callbackSuccess, callbackError)
+    await teamMember.remove(
+      { resourceId: 1, subResourceId: 1 },
+      callbackSuccess,
+      callbackError
+    )
 
     expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledTimes(1)
     expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledWith(1, 1)
@@ -168,7 +172,11 @@ describe('Team member', () => {
 
     const teamMember = useTeamMember(1, 1)
 
-    await teamMember.remove(1, 1, callbackSuccess, callbackError)
+    await teamMember.remove(
+      { resourceId: 1, subResourceId: 1 },
+      callbackSuccess,
+      callbackError
+    )
 
     expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledTimes(1)
     expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledWith(1, 1)

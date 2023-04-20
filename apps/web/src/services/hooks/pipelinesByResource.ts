@@ -6,7 +6,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 import {
   PIPELINE_RESOURCE_TYPES,
   PipelineResourceTypes,
-} from 'src/constants/pipelinesResourceTypes'
+} from 'src/constants/resourceTypes'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
 const fetcher = async (

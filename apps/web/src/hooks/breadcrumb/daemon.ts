@@ -310,16 +310,19 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useDaemonsBreadcrumb = (
-  { projectId, environmentId, daemonId }: Params,
+  { projectId, environmentId, daemonId, resourceId, collectionId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
-  const { daemon } = useDaemon(parseInt(daemonId || ''), breadcrumbFetchOptions)
+  const { data: daemon } = useDaemon(
+    int(daemonId || resourceId),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

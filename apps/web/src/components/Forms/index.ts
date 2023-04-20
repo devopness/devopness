@@ -5,6 +5,7 @@ import Illustration from './Illustration'
 import Input from './Input'
 import Label, { LabelProps } from './Label'
 import Loading from './Loading'
+import Remove from './Remove'
 import Select, { OptionProps } from './Select'
 import SelectCustom from './SelectCustom'
 import Steppers from './Steppers'
@@ -24,6 +25,7 @@ export {
   TextArea,
   SelectCustom,
   Loading,
+  Remove,
 }
 
 export type { LabelProps, OptionProps }

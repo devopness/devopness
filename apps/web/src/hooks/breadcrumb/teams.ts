@@ -445,12 +445,15 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useTeamBreadcrumb = (
-  { projectId, teamId }: Params,
+  { projectId, teamId, collectionId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
-  const { team } = useTeam(int(teamId), breadcrumbFetchOptions)
+  const { data: team } = useTeam(
+    int(teamId || collectionId),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
@@ -471,7 +474,7 @@ export const useTeamBreadcrumb = (
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project, profile?.id, projectId, location.pathname, team?.data, teamId])
+  }, [project, profile?.id, projectId, location.pathname, team, teamId])
 
   return {}
 }

@@ -16,16 +16,18 @@ import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
+import { Params as ReducerParams } from 'src/redux/routes/reducer'
 import { useProject } from 'src/services/hooks/project/project'
 import { useTeam } from 'src/services/hooks/team/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
+import int from 'src/utils/int'
 
 const ROUTES = [
   '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+[/]?$',
 ]
 
-export interface Params {
+export interface Params extends ReducerParams {
   projectId?: string
   teamId?: string
   teamMemberId?: string
@@ -199,16 +201,16 @@ const getTeamMemberBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useTeamMemberBreadcrumb = (
-  { projectId, teamId, teamMemberId }: Params,
+  { projectId, teamId, teamMemberId, resourceId, collectionId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()
   const { project } = useProject(Number(projectId), breadcrumbFetchOptions)
-  const { team } = useTeam(Number(teamId), breadcrumbFetchOptions)
+  const { team } = useTeam(int(teamId || collectionId), breadcrumbFetchOptions)
   const { teamMember } = useTeamMember(
-    Number(teamId),
-    Number(teamMemberId),
+    int(teamId || collectionId),
+    int(teamMemberId || resourceId),
     breadcrumbFetchOptions
   )
 

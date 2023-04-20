@@ -338,13 +338,16 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useRoleBreadcrumb = (
-  { projectId, roleId }: Params,
+  { projectId, roleId, collectionId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
-  const { role } = useRole(Number(roleId))
+  const { data: role } = useRole(
+    int(roleId || collectionId),
+    breadcrumbFetchOptions
+  )
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -357,7 +360,7 @@ export const useRoleBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(project.data, profile?.id, role?.data)
+      const genericData = getStaticData(project.data, profile?.id, role)
 
       setBreadcrumb({
         ...currentOptions.data(genericData, { roleId }, projectId, project),

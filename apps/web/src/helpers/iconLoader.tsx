@@ -160,7 +160,7 @@ export const iconList = [
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
 ] as const
 
-export type IconType = typeof iconList[number]['accessor'] | ''
+export type IconType = (typeof iconList)[number]['accessor'] | ''
 
 const iconLoader = (
   accessorName: IconType = '',

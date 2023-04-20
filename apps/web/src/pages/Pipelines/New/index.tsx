@@ -13,7 +13,7 @@ import {
   Text,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
+import { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'

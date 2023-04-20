@@ -459,13 +459,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useEnvironmentBreadcrumb = (
-  { projectId, environmentId, teamId }: Params,
+  { projectId, environmentId, teamId, collectionId }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environmentData } = useEnvironment(
-    int(environmentId),
+    int(environmentId || collectionId),
     breadcrumbFetchOptions
   )
 

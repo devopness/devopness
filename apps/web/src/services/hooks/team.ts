@@ -6,6 +6,7 @@ import useSWR, { SWRConfiguration } from 'swr'
 import { useNotifications } from 'src/hooks/notification'
 import { TeamMemberData } from 'src/pages/Teams/Members/Summary'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
+import int from 'src/utils/int'
 
 type DataResponse = {
   data: SdkModels.Team
@@ -56,7 +57,7 @@ const useTeam = (
   const [isRemovingTeamMember, setIsRemovingTeamMember] = useState(false)
   const [isCreating, setIsCreating] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
-    [teamId?.toString(), membersPage],
+    int(teamId) ? [int(teamId), membersPage] : undefined,
     fetcher,
     options
   )
@@ -104,27 +105,20 @@ const useTeam = (
   }
 
   const remove = async (
-    teamId: number,
+    data: { resourceId: number },
     callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     try {
+      const { resourceId: teamId } = data
       setIsRemoving(true)
       const response = await devopnessApi.teams.deleteTeam(teamId)
       setIsRemoving(false)
       mutate()
       return callback(response)
     } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+      const error = err as SdkExceptions.ApiError<any>
 
-      notifyError(
-        error.message +
-          ' Members:' +
-          data.data.project.os_users.map((user: any) => ` ${user.name}`) +
-          '.'
-      )
       setIsRemoving(false)
 
       errorCallback && errorCallback(error)
@@ -174,7 +168,7 @@ const useTeam = (
   }
 
   return {
-    team: data as DataResponse | undefined,
+    data: data as DataResponse,
     isLoading: !error && !data,
     isValidating,
     isError: error,

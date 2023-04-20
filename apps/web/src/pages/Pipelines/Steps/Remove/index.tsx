@@ -43,7 +43,7 @@ const PipelineStepRemove = ({
   const [currentStep, setCurrentStep] = useState<number>(0)
   const {
     isLoading: isLoadingPipeline,
-    pipeline,
+    data: pipeline,
     modify,
     isUpdating,
   } = usePipeline(Number(pipelineId))
@@ -103,12 +103,12 @@ const PipelineStepRemove = ({
     const nameIsEmpty = useFormMethods.getValues('name') === ''
 
     if (defaultValuesIsNotEmpty && nameIsEmpty) {
-      const pipelineStep: SdkModels.Step = pipeline?.data?.steps.find(
+      const pipelineStep = pipeline?.steps.find(
         (step: SdkModels.Step) => step.id === Number(stepId)
       )
       useFormMethods.setValue('name', pipelineStep?.name)
     }
-  }, [pipeline?.data?.steps, stepId, useFormMethods])
+  }, [pipeline?.steps, stepId, useFormMethods])
 
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)

@@ -127,6 +127,7 @@ const Dropdown = ({
   handleGetPopupState,
   handleOptionClicked,
   buttonProps,
+  content,
   ...props
 }: DropdownProps) => {
   const handleElementAnchor = (
@@ -155,9 +156,7 @@ const Dropdown = ({
       )
     } else if (props.variation === Variation.ClickableContainer) {
       return (
-        <ClickableContainer {...popupTrigger}>
-          {props?.content}
-        </ClickableContainer>
+        <ClickableContainer {...popupTrigger}>{content}</ClickableContainer>
       )
     }
   }

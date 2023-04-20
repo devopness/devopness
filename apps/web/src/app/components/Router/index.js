@@ -5,6 +5,7 @@ import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
+import * as Forms from 'src/components/Forms'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import LoadStarship from 'src/components/LoadStarship'
@@ -358,6 +359,19 @@ const Router = () => {
                   </Container>
                 }
               />
+              <RouteWrapper
+                path="/:collection/:collectionId/remove"
+                Component={Forms.Remove}
+              />
+              <RouteWrapper
+                path="/:collection/:collectionId/:resourceType/:resourceId/remove"
+                Component={Forms.Remove}
+              />
+
+              <RouteWrapper
+                path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/remove"
+                Component={Forms.Remove}
+              />
 
               <RouteWrapper
                 path="/"
@@ -393,12 +407,6 @@ const Router = () => {
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
-                  <RouteWrapper
-                    path="/remove"
-                    Component={Teams.Remove}
-                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                  />
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="members">
                     <RouteWrapper
                       path="/"
@@ -429,16 +437,6 @@ const Router = () => {
                           </Container>
                         }
                       />
-
-                      <RouteWrapper
-                        path="/remove"
-                        Component={Teams.MembersRemove}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
                     </PrivateRouteWrapper>
 
                     <RouteWrapper
@@ -456,7 +454,6 @@ const Router = () => {
                 <RouteWrapper path="/:roleId" Component={Roles.Details} />
                 <RouteWrapper path="/add" Component={Roles.New} />
                 <RouteWrapper path="/:roleId/edit" Component={Roles.Edit} />
-                <RouteWrapper path="/:roleId/remove" Component={Roles.Remove} />
               </PrivateRouteWrapper>
 
               <PrivateRouteWrapper as={ProjectsWrapper} path="environments">
@@ -478,6 +475,7 @@ const Router = () => {
 
                 <OpenedEnvironmentWrapper path=":environmentId">
                   <NotFound default subject="environment" />
+
                   <RouteWrapper
                     path=":resource/actions"
                     Component={Actions.Summary}
@@ -497,15 +495,6 @@ const Router = () => {
                     path=":resource/:resourceId/pipelines/:pipelineId/edit"
                     Component={Pipelines.Edit}
                     fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId/remove"
-                    Component={Pipelines.Remove}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
                   />
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId"
@@ -539,15 +528,6 @@ const Router = () => {
                   <RouteWrapper
                     path="edit"
                     Component={Environments.Edit}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path="remove"
-                    Component={Environments.Remove}
                     fallback={
                       <Container>
                         <LoadingForm />
@@ -610,15 +590,6 @@ const Router = () => {
                       <RouteWrapper
                         path="edit"
                         Component={NetworkRules.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="remove"
-                        Component={NetworkRules.Remove}
                         fallback={
                           <Container>
                             <LoadingForm />
@@ -712,15 +683,6 @@ const Router = () => {
                           </Container>
                         }
                       />
-                      <RouteWrapper
-                        path="remove"
-                        Component={Daemons.Remove}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
                     </OpenedDaemonWrapper>
                     <EnvironmentDaemonsWrapper path="/">
                       <RouteWrapper
@@ -753,15 +715,6 @@ const Router = () => {
                       <RouteWrapper
                         path="/edit"
                         Component={SSHKeys.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="/remove"
-                        Component={SSHKeys.Remove}
                         fallback={
                           <Container>
                             <LoadingForm />
@@ -807,15 +760,6 @@ const Router = () => {
                         }
                       />
                       <RouteWrapper
-                        path="/remove"
-                        Component={Services.Remove}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
                         path="/files"
                         Component={ConfigurationFiles.Summary}
                         fallback={
@@ -841,15 +785,6 @@ const Router = () => {
                       <RouteWrapper
                         path="/files/:configFileId/edit"
                         Component={ConfigurationFiles.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="/files/:configFileId/remove"
-                        Component={ConfigurationFiles.Remove}
                         fallback={
                           <Container>
                             <LoadingForm />
@@ -888,15 +823,6 @@ const Router = () => {
                           </Container>
                         }
                       />
-                      <RouteWrapper
-                        path="/variables/:variableId/remove"
-                        Component={Variables.Remove}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
                     </OpenedServiceWrapper>
                     <EnvironmentServicesWrapper path="/">
                       <RouteWrapper
@@ -929,15 +855,6 @@ const Router = () => {
                       <RouteWrapper
                         path="edit"
                         Component={CronJobs.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="remove"
-                        Component={CronJobs.Remove}
                         fallback={
                           <Container>
                             <LoadingForm />
@@ -1006,16 +923,6 @@ const Router = () => {
                           </Container>
                         }
                       />
-                      <RouteWrapper
-                        path="remove"
-                        Component={Applications.Remove}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-
                       <OpenedApplicationWrapper path="ssl-certificates">
                         <RouteWrapper
                           path="/add"
@@ -1031,16 +938,6 @@ const Router = () => {
                           path=":sslCertificateId"
                           Component={SSL.Details}
                           fallback={<ViewDetailsLoading />}
-                        />
-
-                        <RouteWrapper
-                          path=":sslCertificateId/remove"
-                          Component={SSL.Remove}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
                         />
                       </OpenedApplicationWrapper>
 
@@ -1077,15 +974,6 @@ const Router = () => {
                             </Container>
                           }
                         />
-                        <RouteWrapper
-                          path=":configFileId/remove"
-                          Component={ConfigurationFiles.Remove}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
                       </OpenedApplicationWrapper>
 
                       <OpenedApplicationWrapper path="variables">
@@ -1115,15 +1003,6 @@ const Router = () => {
                         <RouteWrapper
                           path=":variableId/edit"
                           Component={Variables.Edit}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                        <RouteWrapper
-                          path=":variableId/remove"
-                          Component={Variables.Remove}
                           fallback={
                             <Container>
                               <LoadingForm />
