@@ -26,6 +26,7 @@ export const EmptyDataContainer = styled.div`
   row-gap: 40px;
   width: 100%;
   margin-top: 63px;
+  margin-bottom: 32px;
   font-family: 'Roboto', sans-serif;
   font-size: 14px;
 `

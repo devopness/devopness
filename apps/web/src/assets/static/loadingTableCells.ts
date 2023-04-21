@@ -228,6 +228,24 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  parent_resource_links: [
+    { name: 'DEPENDS ON', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  children_resource_links: [
+    { name: 'DEPENDENCIES', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
 }
 
 export default loadingTableCells

@@ -16,6 +16,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -31,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -192,6 +194,12 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                     cronJob?.auto_generated,
                   color: Colors.failed,
                 },
+                {
+                  label: 'Linked resources',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${cronJob?.id}/linked-resources`
+                  ),
+                },
               ],
             },
           ],
@@ -224,6 +232,40 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 { label: 'Edit', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
+      data: (cronjobId, data, cronJob) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/resouce-links[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: cronJob
+            ? [
+                {
+                  label: `${cronJob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob.id)),
+                  },
+                },
+                { label: 'Linked resources', list: [] },
               ]
             : [],
           submenuButtons: [],

@@ -16,6 +16,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -70,6 +71,8 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
 ]
@@ -444,6 +447,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only users with required permissions can manage.',
                   disabled: !userPermissions?.includes('application:delete'),
                   color: Colors.failed,
+                },
+                {
+                  label: 'Linked resources',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${
+                      params.applicationId || params.resourceId
+                    }/linked-resources/`
+                  ),
                 },
               ],
             },
@@ -1300,6 +1311,12 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     ? 'Only users with required permissions can manage'
                     : undefined,
                 },
+                {
+                  label: 'Linked resources',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${application?.id}/ssl-certificates/${application?.ssl_certificates[0].id}/linked-resources`
+                  ),
+                },
               ],
             },
           ],
@@ -1347,6 +1364,53 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 { label: 'Remove', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(params.applicationId ?? params.resourceId)
+                    ),
+                  },
+                },
+                {
+                  label: 'SSL Certificates',
+                  list: data.applicationActionOptions,
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(params.applicationId ?? params.resourceId)
+                    ),
+                  },
+                },
+                { label: 'Linked resources', list: [] },
               ]
             : [],
           submenuButtons: [],
@@ -1912,6 +1976,43 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Add',
                   list: [],
                 },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
+                  },
+                },
+                { label: 'Linked resources', list: [] },
               ]
             : [],
           submenuButtons: [],

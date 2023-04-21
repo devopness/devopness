@@ -15,6 +15,7 @@ function TableWrapper({
   emptyData,
   paginationData,
   children,
+  height,
 }: PropsWithChildren<TableWrapperProps>) {
   const delay = useDebounce<boolean>(isLoading, 500)
   if (children) {
@@ -36,7 +37,7 @@ function TableWrapper({
       <React.Fragment>
         {!paginationData && children}
         {paginationData && (
-          <TableGridWithPaginationComponent>
+          <TableGridWithPaginationComponent height={height}>
             {children}
             {paginationData.pageCount > 1 && (
               <Pagination {...paginationData.paginationProps} />

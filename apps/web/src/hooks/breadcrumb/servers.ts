@@ -14,6 +14,7 @@ import {
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { BreadcrumbStateType } from 'src/redux/breadcrumb/reducer'
@@ -24,6 +25,7 @@ import useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
 
 const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
@@ -133,6 +135,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 `${data.navigateBasePath}/${serverId}/redefine-connection/`
               ),
             },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Linked resources',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${serverId}/linked-resources/`
+                  ),
+                },
+              ],
+            },
           ],
         },
       }),
@@ -152,6 +169,40 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(`${data.navigateBasePath}/${serverId}/`),
                 },
                 { label: 'Connect', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
+      data: (serverId, data, server) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: server
+            ? [
+                {
+                  label: `${server.hostname}`,
+                  list: [
+                    {
+                      label: 'All servers',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add server',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(server.id)),
+                  },
+                },
+                { label: 'Linked resources', list: [] },
               ]
             : [],
           submenuButtons: [],
@@ -273,7 +324,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useServersBreadcrumb = (
-  { projectId, environmentId, serverId }: Params,
+  { projectId, environmentId, serverId, resourceId, resourceType }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
 ) => {
@@ -282,7 +333,11 @@ export const useServersBreadcrumb = (
     int(environmentId),
     breadcrumbFetchOptions
   )
-  const { server } = useServer(parseInt(serverId || ''), breadcrumbFetchOptions)
+  const isServerResource = resourceType && resourceType === 'servers'
+  const { server } = useServer(
+    int(isServerResource ? resourceId : serverId),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

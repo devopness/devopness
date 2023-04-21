@@ -4,6 +4,10 @@ interface PaginationContentProps {
   hideFirstAndLastButton: boolean
 }
 
+interface TableGridWithPaginationProps {
+  height?: string
+}
+
 export const ContainerPagination = styled.div`
   display: flex;
   justify-content: center;
@@ -29,8 +33,8 @@ export const PaginationContent = styled.div<PaginationContentProps>`
   ${(props) => props.hideFirstAndLastButton && hideFirstAndLastButton}
 `
 
-export const TableGridWithPagination = styled.div`
+export const TableGridWithPagination = styled.div<TableGridWithPaginationProps>`
   display: grid;
   grid-template-rows: auto 1fr;
-  height: calc(100vh - 149px);
+  height: ${(props) => props.height || 'calc(100vh - 149px)'};
 `

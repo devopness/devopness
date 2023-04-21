@@ -72,6 +72,14 @@ declare module 'react-table' {
      */
     disabledTable?: boolean
     /**
+     * Maximum th fixed columns width
+     */
+    headerMaxWidth?: string
+    /**
+     * Maximum td fixed columns width
+     */
+    cellMaxWidth?: string
+    /**
      * Enables style settings for small containers
      */
     smallContainer?: boolean

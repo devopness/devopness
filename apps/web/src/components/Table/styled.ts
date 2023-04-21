@@ -24,6 +24,7 @@ interface BaseTableProps {
   empty: boolean
   smallContainer?: boolean
   disabledTable?: boolean
+  thMaxWidth?: string
 }
 
 interface TableTrProps {
@@ -32,6 +33,7 @@ interface TableTrProps {
   hoverColor?: string
   numberOfColumns?: number
   fixedLineEnabled?: boolean
+  tdMaxWidth?: string
   disabledRow?: boolean
 }
 
@@ -67,6 +69,8 @@ export const BaseTable = styled.table<BaseTableProps>`
     opacity: ${(props) => props.empty && 0.1};
     padding: ${(props) => (props.smallContainer ? '0px 15px' : '10px 15px')};
     height: ${(props) => (props.smallContainer ? '42px' : 'auto')};
+    max-width: ${(props) => props.thMaxWidth || 'none'};
+
     text-align: left;
     text-transform: uppercase;
     font-weight: normal;
@@ -92,7 +96,10 @@ export const TableTr = styled.tr<TableTrProps>`
     height: 42px;
     border-bottom: 1px solid ${getColor('stroke')};
     max-width: ${function (props) {
-      return `${props.numberOfColumns ? 100 / props.numberOfColumns : 100}vmax`
+      return (
+        props.tdMaxWidth ||
+        `${props.numberOfColumns ? 100 / props.numberOfColumns : 100}vmax`
+      )
     }};
 
     &:first-child {

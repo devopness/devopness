@@ -10,7 +10,12 @@ const getUrlParam = (param: string, urlParams: HLocation) => {
 }
 const getPathNameWithoutTheLastSlash = (path: string) => path.replace(/\/$/, '')
 
-export const usePagination = () => {
+export interface UsePaginationProps {
+  ignoreUrlParams?: boolean
+}
+
+export const usePagination = (props?: UsePaginationProps) => {
+  const shouldUpdatePageUrlParam = !props?.ignoreUrlParams
   const [pageCount, setPageCount] = useState<number | null>(null)
   const { navigate, location: search } = useLocation()
   const [currentPage, setCurrentPage] = useState<number | null>(
@@ -22,9 +27,10 @@ export const usePagination = () => {
     const urlPageParam = getUrlParam('page', search)
     if (urlPageParam) {
       if (parseInt(urlPageParam) <= 0 || !parseInt(urlPageParam)) {
-        navigate(
-          getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(1)
-        )
+        shouldUpdatePageUrlParam &&
+          navigate(
+            getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(1)
+          )
       }
     }
     setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 1)
@@ -33,20 +39,22 @@ export const usePagination = () => {
   const onPrevious = () => {
     if (typeof currentPage === 'number') {
       setCurrentPage((page) => (typeof page === 'number' ? page - 1 : null))
-      navigate(
-        getPathNameWithoutTheLastSlash(location.pathname) +
-          getPageParams(currentPage - 1)
-      )
+      shouldUpdatePageUrlParam &&
+        navigate(
+          getPathNameWithoutTheLastSlash(location.pathname) +
+            getPageParams(currentPage - 1)
+        )
     }
   }
 
   const onNext = () => {
     if (typeof currentPage === 'number') {
       setCurrentPage((page) => (typeof page === 'number' ? page + 1 : null))
-      navigate(
-        getPathNameWithoutTheLastSlash(location.pathname) +
-          getPageParams(currentPage + 1)
-      )
+      shouldUpdatePageUrlParam &&
+        navigate(
+          getPathNameWithoutTheLastSlash(location.pathname) +
+            getPageParams(currentPage + 1)
+        )
     }
   }
   const onLast = () => {
@@ -57,16 +65,18 @@ export const usePagination = () => {
   }
 
   const setPage = (page: null | number) => {
-    navigate(
-      getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(page)
-    )
+    shouldUpdatePageUrlParam &&
+      navigate(
+        getPathNameWithoutTheLastSlash(location.pathname) + getPageParams(page)
+      )
     setCurrentPage(page)
   }
   useEffect(() => {
     if (currentPage) {
       const isCurrentPageInvalid = pageCount && currentPage > pageCount
       if (isCurrentPageInvalid) {
-        navigate(getPathNameWithoutTheLastSlash(location.pathname))
+        shouldUpdatePageUrlParam &&
+          navigate(getPathNameWithoutTheLastSlash(location.pathname))
       }
     }
   }, [pageCount])

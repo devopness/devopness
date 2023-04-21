@@ -1,6 +1,6 @@
-import { CellProps } from 'src/components/Table/Loading'
 import { EmptyDataProps } from 'src/components/EmptyData'
 import { PaginationActionsProps } from 'src/components/Pagination'
+import { CellProps } from 'src/components/Table/Loading'
 
 export interface TableWrapperProps {
   isLoading?: boolean
@@ -11,4 +11,5 @@ export interface TableWrapperProps {
     pageCount: number
     paginationProps: PaginationActionsProps
   }
+  height?: string
 }

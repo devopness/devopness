@@ -1,7 +1,6 @@
 import React, { memo, MouseEventHandler, PropsWithChildren } from 'react'
 
 import Button, { ButtonType } from '../Button'
-
 import {
   ContainerPagination,
   PaginationContent,
@@ -22,10 +21,19 @@ export interface PaginationActionsProps extends ConfigurationActionsProps {
   lastPaginateAction: MouseEventHandler<HTMLButtonElement>
 }
 
+interface TableGridWithPaginationProps {
+  height?: string
+}
+
 export const TableGridWithPaginationComponent = function ({
+  height,
   children,
-}: PropsWithChildren<unknown>) {
-  return <TableGridWithPagination>{children}</TableGridWithPagination>
+}: PropsWithChildren<TableGridWithPaginationProps>) {
+  return (
+    <TableGridWithPagination height={height}>
+      {children}
+    </TableGridWithPagination>
+  )
 }
 
 const Pagination = ({

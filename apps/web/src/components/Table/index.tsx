@@ -68,6 +68,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         empty={dataTable.length === 0}
         smallContainer={props.smallContainer}
         disabledTable={props?.disabledTable}
+        thMaxWidth={props?.headerMaxWidth}
         {...tableInstance.getTableProps()}
       >
         <thead>
@@ -105,6 +106,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
                   hoverColor={props.hoverColor}
                   numberOfColumns={tableInstance.visibleColumns.length}
                   fixedLineEnabled={row.original?.fixedLine?.activated}
+                  tdMaxWidth={props?.cellMaxWidth}
                   disabledRow={row.original?.disabled || props.disabledTable}
                   className={isIndentedSubrow ? 'indented' : ''}
                   {...rowProps}

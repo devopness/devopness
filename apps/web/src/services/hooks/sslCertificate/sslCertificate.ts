@@ -18,11 +18,9 @@ export const useSslCertificate = (
   const useSWRKey = sslCertificateId
     ? [sslCertificateId, `ssl-certificate/${sslCertificateId}`]
     : undefined
-  const { data, error } = useSWR<ApiResponse<SdkModels.SslCertificate>>(
-    useSWRKey,
-    fetcher,
-    options
-  )
+  const { data, error, isValidating } = useSWR<
+    ApiResponse<SdkModels.SslCertificate>
+  >(useSWRKey, fetcher, options)
 
   const remove = async (
     data: { resourceId: number },
@@ -55,6 +53,7 @@ export const useSslCertificate = (
     isError: !!error,
     isLoading: !error && !data,
     sslCertificate: data?.data,
+    isValidating,
     isRemoving,
     remove,
   }

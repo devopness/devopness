@@ -34,6 +34,7 @@ import BillingAndPlans from 'src/pages/Profile/BillingAndPlans'
 import CloudProviders from 'src/pages/Profile/CloudProviders'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Projects from 'src/pages/Projects'
+import Resources from 'src/pages/Resources'
 import Roles from 'src/pages/Roles'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
@@ -487,6 +488,16 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/linked-resources"
+                    Component={Resources.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path="applications/:applicationId/:resourceType/:resourceId/linked-resources"
+                    Component={Resources.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path=":resource/:resourceId/pipelines/add"
                     Component={Pipelines.New}
                     fallback={<ViewDetailsLoading />}
@@ -534,7 +545,6 @@ const Router = () => {
                       </Container>
                     }
                   />
-
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
                     path="team-memberships"
@@ -609,7 +619,6 @@ const Router = () => {
                       />
                     </EnvironmentNetworkRulesWrapper>
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="servers">
                     <NotFound default subject="servers" />
                     <RouteWrapper
@@ -656,7 +665,6 @@ const Router = () => {
                       />
                     </EnvironmentServersWrapper>
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="daemons">
                     <NotFound default subject="daemon" />
                     <RouteWrapper
@@ -694,7 +702,6 @@ const Router = () => {
                       />
                     </EnvironmentDaemonsWrapper>
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="ssh-keys">
                     <NotFound default subject="SSH key" />
                     <RouteWrapper
@@ -732,7 +739,6 @@ const Router = () => {
                       />
                     </EnvironmentSSHKeysWrapper>
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="services">
                     <NotFound default subject="service" />
                     <RouteWrapper
@@ -834,7 +840,6 @@ const Router = () => {
                       />
                     </EnvironmentServicesWrapper>
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="cronjobs">
                     <NotFound default subject="cronjob" />
                     <RouteWrapper
@@ -872,7 +877,6 @@ const Router = () => {
                       />
                     </EnvironmentCronJobsWrapper>
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
                     path="ssl-certificates"
@@ -884,7 +888,6 @@ const Router = () => {
                       fallback={<ViewDetailsLoading />}
                     />
                   </PrivateRouteWrapper>
-
                   <PrivateRouteWrapper as={ProjectsWrapper} path="applications">
                     <NotFound default subject="application" />
                     <RouteWrapper

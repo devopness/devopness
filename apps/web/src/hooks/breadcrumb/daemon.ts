@@ -16,6 +16,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -29,6 +30,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/add[/]?$',
@@ -160,6 +162,12 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                       disabled: !userPermissions?.includes('daemon:delete'),
                       color: Colors.failed,
                     },
+                    {
+                      label: 'Linked resources',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${daemonId}/linked-resources/`
+                      ),
+                    },
                   ],
                 },
               ]
@@ -193,6 +201,40 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 { label: 'Edit', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
+      data: (daemonId, data, daemon) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbDaemons,
+          subcrumbs: daemon
+            ? [
+                {
+                  label: `${daemon.name}`,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(daemon.id)),
+                  },
+                },
+                { label: 'Linked resources', list: [] },
               ]
             : [],
           submenuButtons: [],

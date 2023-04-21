@@ -1,3 +1,4 @@
+import { SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
@@ -15,6 +16,7 @@ const useServer = (serverId?: number, options: SWRConfiguration = {}) => {
   )
   return {
     server: data,
+    data: data?.data as SdkModels.Server,
     isLoading: !error && !data,
     isValidating,
     isError: error,

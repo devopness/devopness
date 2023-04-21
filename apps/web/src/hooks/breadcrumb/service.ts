@@ -17,6 +17,7 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -31,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
@@ -317,6 +319,12 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                     service?.auto_generated,
                   color: Colors.failed,
                 },
+                {
+                  label: 'Linked resources',
+                  onClick: navigateTo(
+                    `${data.navigateBasePath}/${serviceId}/linked-resources/`
+                  ),
+                },
               ],
             },
           ],
@@ -352,6 +360,40 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   list: [],
                 },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service
+            ? [
+                {
+                  label: `${service.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(service.id)),
+                  },
+                },
+                { label: 'Linked resources', list: [] },
               ]
             : [],
           submenuButtons: [],

@@ -15,7 +15,7 @@ export interface EmptyDataProps {
   /**
    * Image to be displayed
    */
-  image: string
+  image?: string
   /**
    * message to be displayed
    */
@@ -24,9 +24,11 @@ export interface EmptyDataProps {
 
 const EmptyData = ({ smallContainer, image, message }: EmptyDataProps) => (
   <EmptyDataContainer>
-    <ImgContainer smallContainer={Boolean(smallContainer)}>
-      <Img src={image} alt="Empty data logo" loading="lazy" />
-    </ImgContainer>
+    {image && (
+      <ImgContainer smallContainer={Boolean(smallContainer)}>
+        <Img src={image} alt="Empty data logo" loading="lazy" />
+      </ImgContainer>
+    )}
     <EmptyDataText>{message || defaultMessageEmptyTable}</EmptyDataText>
   </EmptyDataContainer>
 )
