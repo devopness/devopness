@@ -1,23 +1,26 @@
 import React, { useEffect, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Select, Text } from 'src/components/Forms'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useEnvironments } from 'src/redux/environments'
 import { servers } from 'src/services/devopness'
+import useServerOptions from 'src/services/hooks/serverOptions'
 
 interface ProviderServerOSProps {
   providerName: string
 }
 
 const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
+  const { formState, register, control, setValue, watch, getValues } =
+    useFormContext()
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
   const { staticData } = useStaticData()
-
-  const { formState, register, control, setValue, watch } = useFormContext()
+  const { serverOptions } = useServerOptions(getValues('cloud_service')?.value)
 
   const providerSettings = useMemo(() => {
     const { providers } = staticData.cloudProviders
@@ -45,6 +48,14 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   }
 
   const watchServername = watch('servername', '')
+  const watchServerOs = watch('serverOs')
+  const supportedVersions = serverOptions?.data?.os?.find((item) => {
+    return watchServerOs.value === item.code
+  })?.supported_versions
+
+  useEffect(() => {
+    setValue('osVersion', '')
+  }, [watchServerOs])
 
   useEffect(() => {
     if (watchServername !== null) {
@@ -79,33 +90,66 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   return (
     <>
       <Text
-        title="Choose an OS and your server name"
+        title="Name your server and choose an operating system (OS)"
         subTitle={`
           Devopness does not install any services in the background and will
           only access your server when you request it.
         `}
       />
-      <Label
-        help
-        helpValue="Devopness currently only supports the Operating Systems listed in the selection field."
-        value="Server OS"
-      />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={[{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }]}
-            error={formState.errors?.os}
-            readOnly
-            {...controllerProps}
+      <MultipleFieldWrapper>
+        <FieldWrapper size={35}>
+          <Label
+            help
+            helpValue="Devopness currently only supports the Operating Systems listed in the selection field."
+            value="Server OS"
           />
-        )}
-        key="os"
-        name="os"
-        rules={{ required: true }}
-        defaultValue={{ label: 'Ubuntu 18.04 LTS', value: 'Ubuntu 18.04 LTS' }}
-      />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={
+                  serverOptions?.data?.os?.map(({ code, name }) => ({
+                    label: name,
+                    value: code,
+                    icon: code,
+                  })) || []
+                }
+                error={formState.errors?.serverOs}
+                {...controllerProps}
+              />
+            )}
+            key="serverOs"
+            name="serverOs"
+            rules={{ required: true }}
+            defaultValue=""
+          />
+        </FieldWrapper>
+        <FieldWrapper size={60}>
+          <Label help helpValue="TODO" value="OS version" />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={
+                  supportedVersions?.map(({ os_version_code, name }) => ({
+                    label: name,
+                    value: os_version_code,
+                  })) || []
+                }
+                error={formState.errors?.osVersion}
+                {...controllerProps}
+              />
+            )}
+            key="osVersion"
+            name="osVersion"
+            rules={{ required: true }}
+            defaultVa=""
+          />
+        </FieldWrapper>
+      </MultipleFieldWrapper>
+
       <Label value="Server name" />
       <Input
         type="text"

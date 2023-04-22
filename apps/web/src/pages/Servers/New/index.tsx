@@ -10,7 +10,7 @@ import {
 } from './Forms/ProviderForm'
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
 import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
-import OriginStep from './OriginStep'
+import ProviderStep from './ProviderStep'
 import ReviewStep from './ReviewStep'
 import SpecificationsStep2 from './SpecificationsStep2'
 import SpecificationsStep3 from './SpecificationsStep3'
@@ -35,7 +35,6 @@ const makeServerCreateDataForSelfHosted = (
     self_hosted: true,
   },
 })
-
 const makeServerCreateDataForCSP = (
   formData: CreateServerProps
 ): SdkModels.ServerEnvironmentCreate => ({
@@ -50,7 +49,7 @@ const makeServerCreateDataForCSP = (
         storage_size: formData.storage_size ?? 0,
         instance_type: formData.instance.value,
         region: formData.region.value,
-        os_version_code: SdkModels.CloudOsVersionCode.Ubuntu1804,
+        os_version_code: formData.osVersion.value,
       },
     },
   },
@@ -76,7 +75,6 @@ const AddServer = () => {
 
   const useFormMethods = useForm<CreateServerProps>({ mode: 'onBlur' })
   const fieldList = Object.keys(useFormMethods.getValues())
-
   useFormError(
     openedServer.error,
     useFormMethods.setError,
@@ -188,10 +186,10 @@ const AddServer = () => {
 
   const steppers: StepperDataProps<CreateServerProps>[] = [
     {
-      label: 'Origin',
+      label: 'Provider',
       component: (
-        <OriginStep
-          key="origin_step"
+        <ProviderStep
+          key="provider_step"
           onChangeProvider={handleChangeProvider}
           cloudProviderOptions={cloudProvidersOptions}
           loadingProviders={loadingProviders}
@@ -207,7 +205,7 @@ const AddServer = () => {
     {
       label: 'Server OS',
       component: <SpecificationsStep3 provider={provider!} />,
-      validateFields: ['os', 'servername', 'hostname'],
+      validateFields: ['serverOs', 'servername', 'hostname'],
     },
     {
       label: 'Review',

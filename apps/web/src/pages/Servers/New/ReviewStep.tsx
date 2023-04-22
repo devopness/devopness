@@ -74,24 +74,31 @@ const defaultProviderListActions: ProviderListActionProps[] = [
     icon: 'server',
     iconColor: getColor('server'),
     provider: 'Servers',
-    type: 'Setup',
+    type: 'Provision-check',
   },
   {
     id: 3,
-    icon: 'security',
-    iconColor: getColor('networkRule'),
-    provider: 'Network rules',
-    type: 'Add SSH Port 22',
+    icon: 'server',
+    iconColor: getColor('server'),
+    provider: 'Servers',
+    type: 'Setup',
   },
   {
     id: 4,
     icon: 'security',
     iconColor: getColor('networkRule'),
     provider: 'Network rules',
-    type: 'Add HTTP 80',
+    type: 'Add SSH Port 22',
   },
   {
     id: 5,
+    icon: 'security',
+    iconColor: getColor('networkRule'),
+    provider: 'Network rules',
+    type: 'Add HTTP 80',
+  },
+  {
+    id: 6,
     icon: 'security',
     iconColor: getColor('networkRule'),
     provider: 'Network rules',
@@ -111,12 +118,12 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
   const provisionSettings = watch('provision_settings')
   const ipAddress = watch('ip_address')
   const sshPort = watch('ssh_port')
-  const watchOS = watch('os')
+  const watchServerOs = watch('serverOs')
+  const watchOsVersion = watch('osVersion')
   const instance = watch('instance')
   const region = watch('region')
   const hostname = watch('hostname')
   const storageSize = watch('storage_size')
-
   const headerInformation = useMemo(() => {
     return {
       hostname: hostname || '-',
@@ -124,9 +131,9 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
     }
   }, [hostname, openedEnvironment.data])
 
-  const osName = useMemo(() => {
-    return watchOS?.value || '-'
-  }, [watchOS])
+  const serverOs = useMemo(() => {
+    return watchServerOs?.value || '-'
+  }, [watchServerOs])
 
   const providers = useMemo(() => {
     return {
@@ -231,8 +238,8 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
           iconColor="gray"
         />
         <ReviewContentComponent
-          content={`Server OS: ${osName}`}
-          icon="ubuntu"
+          content={`Server OS: ${watchServerOs?.label} ${watchOsVersion?.label}`}
+          icon={watchServerOs?.icon}
         />
         <ConditionalComponent
           condition={

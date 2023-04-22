@@ -1,8 +1,7 @@
 import React from 'react'
 
-import SelfHostedServerOS from './Forms/SelfHostedServerOS'
 import ProviderServerOS from './Forms/ProviderServerOS'
-
+import SelfHostedServerOS from './Forms/SelfHostedServerOS'
 import { SpecificationsStepProps, ProvidersAcronym } from './New.types'
 
 const SpecificationsStep3 = ({ provider }: SpecificationsStepProps) => {

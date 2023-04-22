@@ -18,7 +18,7 @@ import { useCloudProviders } from 'src/redux/cloud-providers'
 
 const connectCloudProvider: OptionProps = {
   icon: 'cloudServer',
-  label: 'Add cloud provider',
+  label: 'Add cloud provider credential',
   value: 'add-cloud-provider',
   iconSize: 14,
   isCreateLink: true,
@@ -75,7 +75,6 @@ const OriginStep = ({
 
   useEffect(() => {
     const provisionSettings = watchProvisionSettings?.value as ProvidersAcronym
-
     if (provisionSettings) {
       onChangeProvider(provisionSettings)
 
@@ -99,10 +98,7 @@ const OriginStep = ({
     <>
       <Text
         title="Create or connect a server"
-        subTitle={`
-          With Devopness you can automatically provisioning a server from your cloud provider
-          credentials or connect your existing server manually via SSH.
-        `}
+        subTitle="Devopness can automatically provision a server on your cloud provider or connect to an existing server."
       />
       <Illustration>
         <Img src={addServerImage} />

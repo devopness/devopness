@@ -1,3 +1,5 @@
+import { SdkModels, SdkServices } from '@devopness/sdk-js'
+
 import { OptionProps } from 'src/components/Forms'
 
 export enum ProvidersAcronym {
@@ -35,6 +37,7 @@ export interface CreateServerProps {
   region: SelectOption<string>
   self_hosted: boolean
   storage_size: number
+  osVersion: SelectOption<SdkModels.CloudOsVersionCode>
 }
 
 export interface SelectOption<T> {
