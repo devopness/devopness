@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react'
 import { ConfirmButton, GridButtons, LinkButton } from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
 import { ContentLoading } from 'src/components/Button/styled'
-import { Text, Label, Container, Input } from 'src/components/Forms'
+import { Text, Label, Container, Input, Alert } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
@@ -21,6 +21,7 @@ const Edit = () => {
   const { userUrls, isLoading: isLoadingUserUrls } = useUserUrls()
   const { notifySuccess } = useNotifications()
   const [subscriptionPlan, setSubscriptionPlan] = useState<String>()
+  const failedOperation = urlSearchParams.get('failed_operation')
 
   useEffect(() => {
     if (!isLoadingUser && user) {
@@ -57,6 +58,12 @@ const Edit = () => {
   return (
     <Container noTopMargin>
       <form>
+        {failedOperation !== null && (
+          <Alert
+            type="error"
+            alertDescription={`It wasn't possible to ${failedOperation} due to insufficient credits. Upgrade your plan or wait until the next cycle to get more credits!`}
+          />
+        )}
         <Text
           title="Subscription plan"
           subTitle={`Find the perfect plan by reviewing the features and options available on our <a href="${process.env.SITE_URL}/pricing" target="_blank">pricing page</a>`}
