@@ -35,6 +35,7 @@ export enum ResourceTypes {
   teams = 'teams',
   roles = 'roles',
   members = 'members',
+  pipelineSteps = 'steps',
 }
 
 export interface PipelineResourceTypes {

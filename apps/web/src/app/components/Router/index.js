@@ -66,7 +66,6 @@ import OpenedSSHKeyWrapper from 'src/router/wrappers/OpenedSSHKeyWrapper'
 import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
-import ProgressViewerUtils from 'src/utils/ProgressViewerUtils'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
@@ -375,6 +374,16 @@ const Router = () => {
               />
 
               <RouteWrapper
+                path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove"
+                Component={Forms.Remove}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+
+              <RouteWrapper
                 path="/"
                 Component={Projects.Dashboard}
                 fallback={<CardLoadEffectGenerator numberOfCards={3} />}
@@ -521,15 +530,6 @@ const Router = () => {
                     path=":resource/:resourceId/pipelines/:pipelineId/steps/add"
                     Component={PipelineSteps.New}
                     fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId/steps/:stepId/remove"
-                    Component={PipelineSteps.Remove}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
                   />
                   <RouteWrapper
                     path="/"

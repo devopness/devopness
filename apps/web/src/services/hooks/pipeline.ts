@@ -6,6 +6,11 @@ import useSWR, { SWRConfiguration } from 'swr'
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
+type DeleteStepParams = {
+  resourceId: number
+  subResourceId: number
+}
+
 type Modify = {
   update: (
     pipelineId: number,
@@ -18,12 +23,9 @@ type Modify = {
     callback: (response: ApiResponse<SdkModels.StepPipelineCreate>) => any
   ) => any
   deleteStep: (
-    pipelineId: number,
-    stepId: number,
+    deleteParams: DeleteStepParams,
     callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
   ) => any
 }
 interface UpdateStepProps extends SdkModels.StepPipelineUpdate {
@@ -116,7 +118,11 @@ const usePipeline = (
         throw error
       }
     },
-    deleteStep: async (pipelineId, stepId, callback, errorCallback) => {
+    deleteStep: async (
+      { resourceId: pipelineId, subResourceId: stepId },
+      callback: (response: ApiResponse<void>) => void,
+      errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    ) => {
       try {
         setIsUpdating(true)
         const response =
@@ -149,6 +155,7 @@ const usePipeline = (
     updateStep,
     remove,
     isRemoving,
+    deleteStep: modify.deleteStep,
   }
 }
 

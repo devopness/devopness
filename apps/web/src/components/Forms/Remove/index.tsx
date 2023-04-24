@@ -1,6 +1,7 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
 
+import { SdkModels } from '@devopness/sdk-js'
 import { NavigateFn } from '@reach/router'
 
 import { ButtonsGrid } from './styled'
@@ -23,6 +24,7 @@ import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertific
 import useTeam from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import useVariable from 'src/services/hooks/variable'
+import int from 'src/utils/int'
 
 type RemoveFormProps = {
   collection: 'environments' | 'teams' | 'roles'
@@ -38,6 +40,8 @@ type RemoveFormProps = {
   resourceId?: number
   subResourceType?: 'variables' | 'ssl-certificates' | 'pipelines' | 'files'
   subResourceId?: number
+  childSubResourceType?: 'steps'
+  childSubResourceId: number
   navigate: NavigateFn
 }
 
@@ -48,6 +52,8 @@ const RemoveForm = ({
   resourceId,
   subResourceType,
   subResourceId,
+  childSubResourceType,
+  childSubResourceId,
   navigate,
 }: RemoveFormProps) => {
   const currentResourceType = subResourceType || resourceType || collection
@@ -58,12 +64,17 @@ const RemoveForm = ({
     currentResourceId,
     collectionId
   )
-  const { data, remove, isError, isLoading } = resources[currentResourceType]
+  const { data, remove, isError, isLoading } =
+    resources[childSubResourceType || currentResourceType]
 
   const { notifySuccess, notifyError } = useNotifications()
   const { handleSubmit } = useForm()
 
-  const resourceName = data?.name || data?.key || data?.data.name
+  const pipelineStep: SdkModels.Step = data?.steps?.find(
+    (step: SdkModels.Step) => step.id === int(childSubResourceId)
+  )
+  const resourceName =
+    pipelineStep?.name || data?.name || data?.key || data?.data.name
   // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
   // API responses. See https://devopness.atlassian.net/browse/DVN-10013
   const resourceTypeHumanReadable = {
@@ -81,8 +92,10 @@ const RemoveForm = ({
     teams: 'Team',
     roles: 'Role',
     members: 'Member',
+    steps: 'Pipeline Step',
   } as const
-  const resourceHumanReadable = resourceTypeHumanReadable[currentResourceType]
+  const resourceHumanReadable =
+    resourceTypeHumanReadable[childSubResourceType || currentResourceType]
 
   const onSubmit = () => {
     type OnSuccess = NonNullable<Parameters<typeof remove>['1']>
@@ -100,7 +113,10 @@ const RemoveForm = ({
     }
 
     remove(
-      { resourceId: currentResourceId, subResourceId: collectionId },
+      {
+        resourceId: currentResourceId,
+        subResourceId: childSubResourceId || collectionId,
+      },
       onSuccess,
       onError
     )
@@ -152,10 +168,12 @@ type UseResourceType = {
     | RemoveFormProps['resourceType']
     | RemoveFormProps['subResourceType']
     | RemoveFormProps['collection']
+    | RemoveFormProps['childSubResourceType']
   >
   resourceId: RemoveFormProps['resourceId'] &
     RemoveFormProps['subResourceId'] &
-    RemoveFormProps['collectionId']
+    RemoveFormProps['collectionId'] &
+    RemoveFormProps['childSubResourceId']
   teamId: number
 }
 const useResource = (
@@ -230,6 +248,10 @@ const useResource = (
     [ResourceTypes.teams]: teamsHook,
     [ResourceTypes.roles]: rolesHook,
     [ResourceTypes.members]: membersHook,
+    [ResourceTypes.pipelineSteps]: {
+      ...pipelinesHook,
+      remove: pipelinesHook.deleteStep,
+    },
   }
 }
 
