@@ -146,6 +146,9 @@ export const getActionBreadcrumb = (
                     name: 'cubes',
                     bgColor: getColor('environment'),
                   },
+                  onClick: navigateTo(
+                    `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`
+                  ),
                 },
                 {
                   label: navigateCrumbSettings.label,
