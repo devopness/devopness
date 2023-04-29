@@ -380,7 +380,7 @@ export const useSshKeysBreadcrumb = (
       )
       setBreadcrumb({
         ...currentOptions.data(
-          sshKeyId,
+          sshKeyId || resourceId,
           genericData,
           sshKey,
           environmentData?.current_user_permissions
@@ -397,6 +397,7 @@ export const useSshKeysBreadcrumb = (
     location.pathname,
     sshKeyId,
     sshKey,
+    resourceId,
   ])
   return {}
 }

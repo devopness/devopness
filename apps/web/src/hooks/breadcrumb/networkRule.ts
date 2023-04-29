@@ -447,7 +447,7 @@ export const useNetworkRuleBreadcrumb = (
       )
       setBreadcrumb({
         ...currentOptions.data(
-          networkRuleId,
+          networkRuleId || resourceId,
           genericData,
           networkRule,
           environmentData

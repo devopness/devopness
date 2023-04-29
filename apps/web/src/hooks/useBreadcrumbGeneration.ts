@@ -104,6 +104,7 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes.services,
+      subResourceType: params?.subResourceType,
     }),
     profile,
     location

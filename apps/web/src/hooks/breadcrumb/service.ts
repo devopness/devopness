@@ -1058,6 +1058,7 @@ export const useServiceBreadcrumb = (
     variableId,
     collectionId,
     resourceId,
+    subResourceId,
   }: Params,
   profile: SdkModels.User,
   location: HistoryLocationProps
@@ -1069,7 +1070,7 @@ export const useServiceBreadcrumb = (
   )
 
   const { data: variable } = useVariable(
-    int(configFileId || variableId || resourceId),
+    int(configFileId || variableId || subResourceId),
     {
       revalidateOnFocus: false,
     }

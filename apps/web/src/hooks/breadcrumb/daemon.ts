@@ -386,7 +386,7 @@ export const useDaemonsBreadcrumb = (
       )
       setBreadcrumb({
         ...currentOptions.data(
-          daemonId,
+          daemonId || resourceId,
           genericData,
           daemon,
           environmentData.current_user_permissions
@@ -403,6 +403,7 @@ export const useDaemonsBreadcrumb = (
     location,
     daemon,
     daemonId,
+    resourceId,
   ])
   return {}
 }
