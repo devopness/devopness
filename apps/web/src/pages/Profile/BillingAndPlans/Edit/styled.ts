@@ -1,5 +1,9 @@
 import styled from 'styled-components'
 
+interface FieldWrapperProps {
+  size: number
+}
+
 export const GridButtons = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
@@ -33,4 +37,12 @@ export const LinkButton = styled.a`
   transition: filter 0.3s;
   user-select: none;
   text-decoration: none;
+`
+
+export const MultipleFieldWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+`
+export const FieldWrapper = styled.div<FieldWrapperProps>`
+  width: ${({ size }) => `${size}%`};
 `

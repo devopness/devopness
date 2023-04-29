@@ -1,13 +1,21 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 
-import { ConfirmButton, GridButtons, LinkButton } from './styled'
+import moment from 'moment'
+
+import {
+  ConfirmButton,
+  FieldWrapper,
+  GridButtons,
+  LinkButton,
+  MultipleFieldWrapper,
+} from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
 import { ContentLoading } from 'src/components/Button/styled'
-import { Text, Label, Container, Input, Alert } from 'src/components/Forms'
+import { Text, Container, Input, Alert } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
-import { useUser } from 'src/services/hooks/user/user'
+import { useUserBilling } from 'src/services/hooks/user/userBilling'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 
 export interface CloudProviderOptions {
@@ -17,21 +25,14 @@ export interface CloudProviderOptions {
 
 const Edit = () => {
   const urlSearchParams = new URLSearchParams(location.search)
-  const { user, isLoading: isLoadingUser } = useUser()
+  const { data: userBilling, isLoading: isLoadingSubscription } =
+    useUserBilling()
+  const activeSubscription = userBilling?.active_subscription
   const { userUrls, isLoading: isLoadingUserUrls } = useUserUrls()
   const { notifySuccess } = useNotifications()
-  const [subscriptionPlan, setSubscriptionPlan] = useState<String>()
+  const dateFormatter = (date: string) =>
+    moment(date).format('MMMM DD, YYYY, HH:mm:ss')
   const failedOperation = urlSearchParams.get('failed_operation')
-
-  useEffect(() => {
-    if (!isLoadingUser && user) {
-      setSubscriptionPlan(
-        user.active_subscription?.plan_name ??
-          'Devopness Free - 50 monthly action credits'
-      )
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.active_subscription])
 
   useEffect(() => {
     if (urlSearchParams.get('subscription_action') === 'confirm') {
@@ -47,7 +48,7 @@ const Edit = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userUrls])
 
-  if (isLoadingUserUrls || isLoadingUser) {
+  if (isLoadingUserUrls || isLoadingSubscription) {
     return (
       <Container>
         <LoadingForm />
@@ -68,17 +69,62 @@ const Edit = () => {
           title="Subscription plan"
           subTitle={`Find the perfect plan by reviewing the features and options available on our <a href="${process.env.SITE_URL}/pricing" target="_blank">pricing page</a>`}
         />
-        <Label value="Your current plan" />
-
-        <Input
-          value={subscriptionPlan as string}
-          name="subscription_plan"
-          placeholder="Select..."
-          key="subscription_plan"
-          type="text"
-          readOnly
-        />
-
+        <MultipleFieldWrapper>
+          <FieldWrapper size={48}>
+            <Input
+              label={{ value: 'Your plan name' }}
+              value={activeSubscription?.plan_name}
+              name="plan_name"
+              placeholder="Select..."
+              key="plan_name"
+              type="text"
+              readOnly
+            />
+          </FieldWrapper>
+          <FieldWrapper size={48}>
+            <Input
+              label={{ value: 'Plan credit limit' }}
+              value={activeSubscription?.balances?.at(0)?.credits?.limit}
+              name="subscription_plan"
+              placeholder="Select..."
+              key="subscription_plan"
+              type="text"
+              readOnly
+            />
+          </FieldWrapper>
+        </MultipleFieldWrapper>
+        <MultipleFieldWrapper>
+          <FieldWrapper size={48}>
+            <Input
+              label={{ value: 'Your remaining credits' }}
+              value={activeSubscription?.balances?.at(0)?.credits?.remaining}
+              name="subscription_plan"
+              placeholder="Select..."
+              key="subscription_plan"
+              type="text"
+              readOnly
+            />
+          </FieldWrapper>
+          <FieldWrapper size={48}>
+            <Input
+              label={{
+                value: 'Expiration date',
+                help: true,
+                helpValue:
+                  'The date when your subscription cycle ends and your credits will be renewed according to your active subscription plan limits.',
+              }}
+              value={dateFormatter(
+                activeSubscription?.balances?.at(0)?.billing_period_ends_at ??
+                  ''
+              )}
+              name="subscription_plan"
+              placeholder="Select..."
+              key="subscription_plan"
+              type="text"
+              readOnly
+            />
+          </FieldWrapper>
+        </MultipleFieldWrapper>
         <GridButtons>
           <ConfirmButton>
             <LinkButton href={`${userUrls?.billing_management_url}`}>
