@@ -10,6 +10,10 @@ export const LabelElement = styled.label`
   font-size: 13px;
   padding-bottom: 10px;
   padding-right: 10px;
+
+  & > strong {
+    font-weight: bold;
+  }
 `
 
 export const ContentFlex = styled.div`

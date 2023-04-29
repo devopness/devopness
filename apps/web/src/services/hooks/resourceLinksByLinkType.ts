@@ -27,7 +27,7 @@ const fetcher = async (
   return response
 }
 interface UseResourceLinksByLinkTypeDataProps {
-  resourceType: keyof PipelineResourceTypes
+  resourceType: keyof PipelineResourceTypes | null
   resourceId: number | null
   linkType: 'child' | 'parent' | null
   page: number | null
@@ -42,7 +42,7 @@ const useResourceLinksByLinkType = (
   }: UseResourceLinksByLinkTypeDataProps,
   options: SWRConfiguration = {}
 ) => {
-  const resourceKey = PIPELINE_RESOURCE_TYPES[resourceType]
+  const resourceKey = resourceType && PIPELINE_RESOURCE_TYPES[resourceType]
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.ResourceLinkRelation[]>
   >(
@@ -61,8 +61,8 @@ const useResourceLinksByLinkType = (
 
   return {
     pageCount: data?.pageCount,
-    data: data?.data,
-    isLoading: !error && !data,
+    data: data?.data || [],
+    isLoading: !error && !data && isValidating,
     isValidating,
     isError: error,
   }

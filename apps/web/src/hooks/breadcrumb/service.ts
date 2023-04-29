@@ -1102,7 +1102,7 @@ export const useServiceBreadcrumb = (
       )
       setBreadcrumb({
         ...currentOptions.data(
-          serviceId,
+          serviceId || resourceId,
           genericData,
           service,
           variable,
@@ -1123,6 +1123,7 @@ export const useServiceBreadcrumb = (
     location,
     service,
     serviceId,
+    resourceId,
     variable,
   ])
   return {}

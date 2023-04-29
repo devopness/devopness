@@ -9,6 +9,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import { Container, Text } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { CellProps } from 'src/components/Table/Loading'
 import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import {
   resourceTypeHumanReadable,
@@ -34,7 +35,7 @@ import int from 'src/utils/int'
 interface ResourcesSummaryProps {
   projectId: string
   environmentId: string
-  resourceId: string
+  resourceId: number
   resourceType: keyof PipelineResourceTypes
 }
 
@@ -136,18 +137,21 @@ function formatResourceUrl({
   return redirectToUrl
 }
 
-type ResourceLinksTableProps = Pick<
-  ResourcesSummaryProps,
-  'resourceType' | 'resourceId'
-> & {
+type ResourceLinksTableProps = {
   linkType: 'parent' | 'child'
   formatResourceUrl: (
     args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>
   ) => string
+  label?: string
+  loadingLabel?: CellProps[]
+  resourceType?: keyof PipelineResourceTypes | null
+  resourceId?: number | null
 }
 
-function ResourceLinksTable({
+export function ResourceLinksTable({
   linkType,
+  label: columnLabel,
+  loadingLabel,
   resourceType,
   resourceId,
   formatResourceUrl,
@@ -169,7 +173,7 @@ function ResourceLinksTable({
     ignoreUrlParams: true,
   })
   const { pageCount, data, isLoading } = useResourceLinksByLinkType({
-    resourceType,
+    resourceType: resourceType ?? null,
     resourceId: int(resourceId) ?? null,
     linkType,
     page: currentPage,
@@ -192,7 +196,7 @@ function ResourceLinksTable({
   const tableColumns: Column<RowData>[] = [
     {
       accessor: 'name',
-      Header: headerTitle[linkType],
+      Header: columnLabel || headerTitle[linkType],
       Cell: ({ row }) => {
         return (
           <CellWrapper
@@ -233,11 +237,12 @@ function ResourceLinksTable({
       ),
     },
   ]
+
   return (
     <TableWrapper
       isLoading={isLoading}
       isEmpty={!isLoading && !tableData.length}
-      loadingTableCells={loadingSkeleton[linkType]}
+      loadingTableCells={loadingLabel || loadingSkeleton[linkType]}
       paginationData={{
         pageCount: pageCount || 0,
         paginationProps: pagination,

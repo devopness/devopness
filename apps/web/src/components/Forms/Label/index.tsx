@@ -5,7 +5,7 @@ import { getColor } from '../../../helpers/theme'
 import { LabelElement, ContentFlex, QuestionIcon } from './styled'
 
 export interface LabelProps {
-  value: string
+  value: React.ReactNode
   help?: boolean
   helpValue?: string
   role?: string
