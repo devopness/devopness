@@ -1,8 +1,6 @@
 import React, { Fragment, useState } from 'react'
 import { Column } from 'react-table'
 
-import moment from 'moment'
-
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -19,6 +17,7 @@ import usePagination from 'src/hooks/usePagination'
 import { TableIconContainer } from 'src/pages/Teams/Invitations/Summary/styled'
 import useTeamInvitation from 'src/services/hooks/teamInvitation'
 import useTeamInvitationList from 'src/services/hooks/teamInvitationList'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 
 const EMPTY_INVITATIONS = getImageAssetURLFor('network_rules_module.svg')
 
@@ -83,15 +82,11 @@ const TeamsInvitationsSummary = () => {
       Cell: (data) => {
         const { created_at } = data.row.original
 
-        if (created_at) {
-          return (
-            <Fragment>
-              {moment(created_at).format('DD MMM YYYY, HH:mm a')}
-            </Fragment>
-          )
-        }
-
-        return <Fragment>—</Fragment>
+        return (
+          <Fragment>
+            {dateTimeFormat(String(created_at))}
+          </Fragment>
+        )
       },
     },
     {

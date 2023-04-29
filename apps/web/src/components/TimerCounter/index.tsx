@@ -4,6 +4,7 @@ import moment from 'moment'
 
 import Tooltip from '../../components/Tooltip'
 import { Container } from './styled'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 
 interface CounterProps {
   timerStartDate?: string | null
@@ -11,12 +12,6 @@ interface CounterProps {
   resetTimer?: boolean
   stopTimer?: boolean
   startTimer?: boolean
-}
-
-const formatDate = (valueDate?: string | null) => {
-  return valueDate
-    ? moment.utc(valueDate).local().format('MMMM, DD, YYYY, HH:mm:ss')
-    : '-'
 }
 
 const Counter = ({
@@ -46,8 +41,8 @@ const Counter = ({
   const contentTimer = useCallback(
     (): JSX.Element => (
       <div>
-        <div>Started at: {formatDate(timerStartDate)}</div>
-        <div>Finished at: {formatDate(timerFinalDate)} </div>
+        <div>Started at: {dateTimeFormat(timerStartDate)}</div>
+        <div>Finished at: {dateTimeFormat(timerFinalDate)} </div>
       </div>
     ),
     [timerStartDate, timerFinalDate]

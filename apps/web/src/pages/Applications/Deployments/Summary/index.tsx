@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { Column, CellProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -19,6 +18,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeploymentData extends SdkModels.Action {
@@ -46,9 +46,6 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
   useEffect(() => {
     setPageCount(applicationDeployments?.pageCount)
   }, [applicationDeployments?.pageCount])
-
-  const handleFormatData = (date: string) =>
-    moment(date).format('DD MMM YYYY, HH:mm a')
 
   const handleSortDeploymentList = (
     unorderedDeploymentList: DeploymentData[],
@@ -134,7 +131,7 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
         Header: 'Start Time',
         Cell: (data) => {
           const createAtTooltip = `${
-            data.value && handleFormatData(data.value)
+            dateTimeFormat(data.value)
           } (by ${data.row.original.triggered_from?.name})`
           return (
             <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -18,6 +17,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useActionsByResource from 'src/services/hooks/actionsByResource'
 import { counterComponent } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 type Modify<T, R> = Omit<T, keyof R> & R
@@ -63,14 +63,9 @@ const ApplicationSummary = ({
   )
 
   const handleTableData = (actions: SdkModels.Action[]) => {
-    const handleFormatData = (date: string) =>
-      moment(date).format('DD MMM YYYY, HH:mm a')
-
     const tableListData = actions.map((data) => {
       const getStartDate = () => {
-        const createAtTooltip = data.started_at
-          ? handleFormatData(data.started_at)
-          : '—'
+        const createAtTooltip = dateTimeFormat(data.started_at) 
         return (
           <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
             {createAtTooltip}

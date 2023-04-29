@@ -3,7 +3,6 @@ import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { RouteComponentProps } from '@reach/router'
-import moment from 'moment'
 
 import Table from '../../../../components/Table'
 import CellWrapper from '../../../../components/Table/CellWrapper'
@@ -20,6 +19,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
 import int from 'src/utils/int'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 
 const EMPTY_INVITATIONS = getImageAssetURLFor('network_rules_module.svg')
 
@@ -81,15 +81,11 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
       Cell: (data) => {
         const { created_at } = data.row.original
 
-        if (created_at) {
-          return (
-            <Fragment>
-              {moment(created_at).format('DD MMM YYYY, HH:mm a')}
-            </Fragment>
-          )
-        }
-
-        return <Fragment>—</Fragment>
+        return (
+          <Fragment>
+            {dateTimeFormat(created_at)}
+          </Fragment>
+        )
       },
     },
     {

@@ -1,8 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react'
 import { Column } from 'react-table'
 
-import moment from 'moment'
-
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -16,6 +14,7 @@ import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -91,14 +90,9 @@ const PipelinesSummary = ({
   }, [pipelines?.pageCount, setPageCount])
 
   const handleTableData = (pipelines: PipelineData[]) => {
-    const handleFormatData = (date: string) =>
-      moment(date).format('DD MMM YYYY, HH:mm a')
-
     const tableListData = pipelines.map((data) => {
       const getUpdateDate = () => {
-        const updatedAtTooltip = data.updated_at
-          ? handleFormatData(String(data.updated_at))
-          : '—'
+        const updatedAtTooltip = dateTimeFormat(String(data.updated_at))
         return (
           <Tooltip title={updatedAtTooltip} enableOnlyWithEllipsisPoints>
             {updatedAtTooltip}

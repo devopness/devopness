@@ -3,7 +3,6 @@ import { useFormContext } from 'react-hook-form'
 import { Column, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import {
   ContentIcon,
@@ -26,6 +25,7 @@ import CellWrapper from 'src/components/Table/CellWrapper'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
@@ -50,14 +50,6 @@ interface ServerTableDataProps {
     icon: string
   }
   actions?: any
-}
-
-const formatCommitDate = (committedAt: string) => {
-  if (!committedAt) {
-    return '-'
-  }
-
-  return moment.utc(committedAt).local().format('MMMM, DD, YYYY, HH:mm:ss')
 }
 
 const DeployStep = () => {
@@ -124,7 +116,7 @@ const DeployStep = () => {
         const applicationDomainName = application.domain_name
         const environmentName = application?.environment?.name || ''
         const responsibleByCommit = repositoryBranch.commit.author_name
-        const commitedAt = formatCommitDate(
+        const commitedAt = dateTimeFormat(
           repositoryBranch.commit.committed_at
         )
         let pipeline = '-'

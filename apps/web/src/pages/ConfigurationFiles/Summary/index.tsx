@@ -2,7 +2,6 @@ import React, { useEffect, useState, Fragment, useMemo, useRef } from 'react'
 import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -22,6 +21,7 @@ import useConfigFilesByApplication, {
   UseConfigFilesReturn,
 } from 'src/services/hooks/configFilesByApplication'
 import useConfigFilesByService from 'src/services/hooks/configFilesByService'
+import { dateTimeFormat } from 'src/utils/timeFormat'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -150,9 +150,7 @@ const ConfigurationFiles = ({
         Cell: (data) => {
           const { created_at } = data.row.original
           if (created_at) {
-            const formatedDate = moment(created_at).format(
-              'DD MMM YYYY, HH:mm a'
-            )
+            const formatedDate = dateTimeFormat(created_at)
             return (
               <Tooltip title={formatedDate} enableOnlyWithEllipsisPoints>
                 {formatedDate}
