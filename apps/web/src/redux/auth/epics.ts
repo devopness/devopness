@@ -30,6 +30,7 @@ import {
   ACTIVATE_USER_ACCOUNT,
 } from './constants'
 import type { LogoutType } from './reducer'
+import { Analytics } from 'src/helpers/Analytics'
 import { cookieHandler, deleteCookies } from 'src/helpers/cookie'
 import { CreateActionProps } from 'src/helpers/redux'
 import { users } from 'src/services/devopness'
@@ -38,6 +39,7 @@ const loginHandler = (response: any) => {
   cookieHandler(response)
 
   const result = setIsLogged({ isLogged: true })
+  Analytics.trackActionEvent('Sign In Form Submitted')
   return result
 }
 
