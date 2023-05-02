@@ -19,7 +19,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
 import int from 'src/utils/int'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_INVITATIONS = getImageAssetURLFor('network_rules_module.svg')
 
@@ -81,11 +81,7 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
       Cell: (data) => {
         const { created_at } = data.row.original
 
-        return (
-          <Fragment>
-            {dateTimeFormat(created_at)}
-          </Fragment>
-        )
+        return <Fragment>{formatDateTime(created_at)}</Fragment>
       },
     },
     {

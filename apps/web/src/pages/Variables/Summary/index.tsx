@@ -21,7 +21,7 @@ import useConfigFilesByApplication, {
   UseConfigFilesReturn,
 } from 'src/services/hooks/configFilesByApplication'
 import useConfigFilesByService from 'src/services/hooks/configFilesByService'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -173,7 +173,7 @@ const ConfigurationFiles = ({
         Cell: (data) => {
           const { created_at } = data.row.original
           if (created_at) {
-            const formatedDate = dateTimeFormat(created_at)
+            const formatedDate = formatDateTime(created_at)
             return (
               <Tooltip title={formatedDate} enableOnlyWithEllipsisPoints>
                 {formatedDate}

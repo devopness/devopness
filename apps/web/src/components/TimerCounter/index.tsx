@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useCallback, memo } from 'react'
 
-import moment from 'moment'
-
 import Tooltip from '../../components/Tooltip'
 import { Container } from './styled'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 
 interface CounterProps {
   timerStartDate?: string | null
@@ -29,20 +27,14 @@ const Counter = ({
   }
 
   const handleTimerState = (): void => {
-    const currentDate = moment()
-    const finalDate: any =
-      timerFinalDate !== null ? moment(timerFinalDate) : currentDate
-    const startDate: any = moment(timerStartDate)
-
-    const currentTimer = moment(finalDate - startDate).format('mm:ss')
-    setTimerState(currentTimer)
+    setTimerState(formatDurationTime(timerStartDate, timerFinalDate))
   }
 
   const contentTimer = useCallback(
     (): JSX.Element => (
       <div>
-        <div>Started at: {dateTimeFormat(timerStartDate)}</div>
-        <div>Finished at: {dateTimeFormat(timerFinalDate)} </div>
+        <div>Started at: {formatDateTime(timerStartDate)}</div>
+        <div>Finished at: {formatDateTime(timerFinalDate)} </div>
       </div>
     ),
     [timerStartDate, timerFinalDate]

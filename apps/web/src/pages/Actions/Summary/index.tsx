@@ -17,7 +17,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useActionsByResource from 'src/services/hooks/actionsByResource'
 import { counterComponent } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 type Modify<T, R> = Omit<T, keyof R> & R
@@ -65,7 +65,7 @@ const ApplicationSummary = ({
   const handleTableData = (actions: SdkModels.Action[]) => {
     const tableListData = actions.map((data) => {
       const getStartDate = () => {
-        const createAtTooltip = dateTimeFormat(data.started_at) 
+        const createAtTooltip = formatDateTime(data.started_at)
         return (
           <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
             {createAtTooltip}

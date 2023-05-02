@@ -18,7 +18,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface DeploymentData extends SdkModels.Action {
@@ -130,9 +130,9 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
         accessor: 'created_at',
         Header: 'Start Time',
         Cell: (data) => {
-          const createAtTooltip = `${
-            dateTimeFormat(data.value)
-          } (by ${data.row.original.triggered_from?.name})`
+          const createAtTooltip = `${formatDateTime(data.value)} (by ${
+            data.row.original.triggered_from?.name
+          })`
           return (
             <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
               {createAtTooltip}

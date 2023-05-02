@@ -17,7 +17,7 @@ import usePagination from 'src/hooks/usePagination'
 import { TableIconContainer } from 'src/pages/Teams/Invitations/Summary/styled'
 import useTeamInvitation from 'src/services/hooks/teamInvitation'
 import useTeamInvitationList from 'src/services/hooks/teamInvitationList'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_INVITATIONS = getImageAssetURLFor('network_rules_module.svg')
 
@@ -82,11 +82,7 @@ const TeamsInvitationsSummary = () => {
       Cell: (data) => {
         const { created_at } = data.row.original
 
-        return (
-          <Fragment>
-            {dateTimeFormat(String(created_at))}
-          </Fragment>
-        )
+        return <Fragment>{formatDateTime(String(created_at))}</Fragment>
       },
     },
     {

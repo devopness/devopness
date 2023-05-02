@@ -25,7 +25,7 @@ import CellWrapper from 'src/components/Table/CellWrapper'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import iconLoader, { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
@@ -116,9 +116,7 @@ const DeployStep = () => {
         const applicationDomainName = application.domain_name
         const environmentName = application?.environment?.name || ''
         const responsibleByCommit = repositoryBranch.commit.author_name
-        const commitedAt = dateTimeFormat(
-          repositoryBranch.commit.committed_at
-        )
+        const commitedAt = formatDateTime(repositoryBranch.commit.committed_at)
         let pipeline = '-'
 
         if (

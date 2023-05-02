@@ -14,7 +14,7 @@ import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
-import { dateTimeFormat } from 'src/utils/timeFormat'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -92,7 +92,7 @@ const PipelinesSummary = ({
   const handleTableData = (pipelines: PipelineData[]) => {
     const tableListData = pipelines.map((data) => {
       const getUpdateDate = () => {
-        const updatedAtTooltip = dateTimeFormat(String(data.updated_at))
+        const updatedAtTooltip = formatDateTime(String(data.updated_at))
         return (
           <Tooltip title={updatedAtTooltip} enableOnlyWithEllipsisPoints>
             {updatedAtTooltip}
