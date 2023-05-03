@@ -2,10 +2,10 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import * as actions from './constants'
-import { CreateActionProps } from '../../helpers/redux'
 import { hasRefreshCookie } from '../../helpers/cookie'
+import { CreateActionProps } from '../../helpers/redux'
 import { GenericData } from '../type'
+import * as actions from './constants'
 
 export enum LogoutType {
   UserInitiated = 'initiatedByUser',
@@ -14,10 +14,14 @@ export enum LogoutType {
 
 export interface InitialStateAuth {
   isLogged: boolean
+
   previousLogoutType?: LogoutType
   signupDone: boolean
   loading: {
     authKey: boolean
+  }
+  paymentRequired: {
+    isPaymentRequired: boolean
   }
   errorResponse?: any
   passwordResetLink: GenericData<any>
@@ -29,6 +33,9 @@ export const initialState: InitialStateAuth = {
   isLogged: Boolean(hasRefreshCookie()),
   previousLogoutType: undefined,
   signupDone: false,
+  paymentRequired: {
+    isPaymentRequired: false,
+  },
   loading: {
     authKey: false,
   },
@@ -212,6 +219,13 @@ export default (
       return {
         ...state,
         activeUserAccount: state.activeUserAccount,
+      }
+    case actions.PAYMENT_REQUIRED:
+      return {
+        ...state,
+        paymentRequired: {
+          isPaymentRequired: action.payload.isPaymentRequired,
+        },
       }
 
     default:

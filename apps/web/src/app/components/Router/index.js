@@ -14,7 +14,10 @@ import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
+import { useNotifications } from 'src/hooks/notification'
 import useBreadcrumbGeneration from 'src/hooks/useBreadcrumbGeneration'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
+import useLocation from 'src/hooks/useLocation'
 import NotFound from 'src/pages/404'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
@@ -93,6 +96,11 @@ function App({ children, location }) {
   const { isLogged } = useAuth()
   useBreadcrumbGeneration()
   const values = useGlobalConfig()
+  const isProjectOwner = useIsProjectOwner()
+  const { requireUserPayment, paymentRequired } = useAuth()
+  const { navigate } = useLocation()
+  const { notifyError } = useNotifications()
+
   const isPrivateRoute =
     new RegExp(
       `^/(${PUBLIC_ROUTES.map(({ path }) => path).join('|')})/?$`
@@ -101,6 +109,18 @@ function App({ children, location }) {
   // This `App` method is called multiple times for each route, should be
   // called only once(?)
   trackPageView(location.pathname)
+  useEffect(() => {
+    if (paymentRequired.isPaymentRequired) {
+      if (isProjectOwner) {
+        navigate('/profile/billing')
+      } else {
+        notifyError(
+          "Operation could not be completed. Not enough credits on project's owner account. Project owner must update the active subscription plan."
+        )
+      }
+    }
+    return () => requireUserPayment({ isPaymentRequired: false })
+  }, [paymentRequired.isPaymentRequired])
 
   return (
     <SWRConfig value={values}>

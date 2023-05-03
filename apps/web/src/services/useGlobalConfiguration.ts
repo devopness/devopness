@@ -14,6 +14,8 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from 'src/helpers/cookie'
+import { useNotifications } from 'src/hooks/notification'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import { useAuth } from 'src/redux/auth'
 import { resetState } from 'src/redux/constants'
 import { users } from 'src/services/devopness'
@@ -47,7 +49,9 @@ type CacheHook = {
 
 type UseGlobalConfig = () => SWRConfiguration
 export const useGlobalConfig: UseGlobalConfig = () => {
+  const { notifyError } = useNotifications()
   const { setIsLogged, logout } = useAuth()
+  const isProjectOwner = useIsProjectOwner()
   const { profile } = useProfile()
   const { cache, mutate } = useSWRConfig()
   const callCache = cache as CacheHook
@@ -59,7 +63,15 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   }, [!!profile.data?.id])
 
   const clearGlobalCache = () => mutate(() => true, undefined, false)
-
+  const paymentRequiredAction = () => {
+    if (isProjectOwner) {
+      navigate('/profile/billing')
+    } else {
+      notifyError(
+        'Insufficient credits assigned to this project to continue with the operation'
+      )
+    }
+  }
   return {
     onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
       if (error.status === 404) return
@@ -86,7 +98,10 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     onError: ({ status }) => {
       const isUnauthenticated = status === 401
       const isNotfound = status === 404
+      const isPaymentRequired = status === 402
       if (isNotfound) return navigate('/404')
+      if (isPaymentRequired) return paymentRequiredAction()
+
       const setIsRefreshingToken = (isRefreshingToken: boolean) => {
         setCookie(
           'is_refreshing_token',

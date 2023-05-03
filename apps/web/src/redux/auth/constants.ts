@@ -35,6 +35,11 @@ export const ACTIVATE_USER_ACCOUNT_DONE = `${duckNamePrefix}/ACTIVATE_USER_ACCOU
 export const ACTIVATE_USER_ACCOUNT_ERROR = `${duckNamePrefix}/ACTIVATE_USER_ACCOUNT_ERROR`
 export const RESET_ACTIVATE_USER_ACCOUNT_DATA = `${duckNamePrefix}/RESET_ACTIVATE_USER_ACCOUNT_DATA`
 
+export const PAYMENT_REQUIRED = `${duckNamePrefix}/PAYMENT_REQUIRED`
+export const PAYMENT_REQUIRED_DONE = `${duckNamePrefix}/PAYMENT_REQUIRED_DONE`
+export const PAYMENT_REQUIRED_ERROR = `${duckNamePrefix}/PAYMENT_REQUIRED_ERROR`
+export const RESET_PAYMENT_REQUIRED_DATA = `${duckNamePrefix}/RESET_PAYMENT_REQUIRED_DATA`
+
 // Redux Actions (format: { type, payload })
 export const login = createAction(LOGIN)
 
@@ -43,6 +48,8 @@ export const logout = createAction(LOGOUT)
 export const signUp = createAction(SIGN_UP)
 
 export const setIsLogged = createAction(SET_IS_LOGGED)
+
+export const setPaymentRequired = createAction(PAYMENT_REQUIRED)
 
 export const setRequestErrors = createAction(SET_ERRORS)
 
@@ -77,5 +84,9 @@ export const activateUserAccountError = createAction(
 export const resetActivateUserAccountData = createAction(
   RESET_ACTIVATE_USER_ACCOUNT_DATA
 )
+export const requireUserPayment = createAction(PAYMENT_REQUIRED)
+export const requireUserPaymentDone = createAction(PAYMENT_REQUIRED_DONE)
+export const requireUserPaymentError = createAction(PAYMENT_REQUIRED_ERROR)
+export const resetrequireUserPayment = createAction(RESET_PAYMENT_REQUIRED_DATA)
 
 export type Actions = CreateActionProps

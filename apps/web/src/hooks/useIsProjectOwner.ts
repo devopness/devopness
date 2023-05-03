@@ -1,21 +1,14 @@
-import { useMemo } from 'react'
+import { useRoutes } from 'src/redux/routes'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 
-import { useProfile } from 'src/app/redux/profile'
-import { useProjects } from 'src/app/redux/projects'
-
-const useIsProjectOwner = () => {
+const useIsProjectOwner = (): boolean => {
   const { profile } = useProfile()
-  const { openedProject } = useProjects()
+  const { routes } = useRoutes()
 
-  return useMemo(() => {
-    const projectData = openedProject.data
-    const profileData = profile.data
-
-    if (projectData !== null && profileData !== null) {
-      return Boolean(profileData.id === projectData.created_by_user?.id)
-    }
-    return false
-  }, [openedProject.data, profile.data])
+  const { project } = useProject(int(routes.params?.projectId))
+  return profile?.id === project?.data.created_by_user?.id
 }
 
 export default useIsProjectOwner

@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 
-import useLocation from 'src/hooks/useLocation'
-import { useNotifications } from 'src/hooks/notification'
-import { useServices } from 'src/redux/services'
+import { SdkModels } from '@devopness/sdk-js'
 
 import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import { useServices } from 'src/redux/services'
 
 const ServiceDetails = () => {
   const [serviceDetails, setServiceDetails] = useState<Details[]>([])
@@ -83,8 +83,6 @@ const ServiceDetails = () => {
       if (actions.actionId) {
         navigate(`/actions/${actions.actionId}`)
       }
-    } else if (actions.error) {
-      notifyWarning(actions.error)
     }
     return () => {
       resetServiceActions()

@@ -87,12 +87,14 @@ const DeployForm = ({ applicationId }: DeployProps) => {
       applicationDeployments.actionId &&
         navigate(`/actions/${applicationDeployments.actionId}/`)
     }
+    if (applicationDeployments.error) {
+    }
 
     return function clearApplicationDeploymentData() {
       resetApplicationDeployments()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [applicationDeployments.success])
+  }, [applicationDeployments.success, applicationDeployments.error])
 
   return (
     <Container noTopMargin>

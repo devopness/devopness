@@ -16,7 +16,7 @@ import {
   COOKIE_REFRESH_KEY,
 } from '../../helpers/cookie'
 import { users } from '../../services/devopness'
-import { setIsLogged } from 'src/redux/auth/constants'
+import { setIsLogged, setPaymentRequired } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 
 const BASE_URL = process.env.API_BASE_URL
@@ -151,6 +151,11 @@ function errorControl<T>(
       return of(callbackError(error))
     case 404:
       return of(callbackError(error))
+    case 402:
+      return of(
+        callbackError(error),
+        setPaymentRequired({ isPaymentRequired: true })
+      )
     default:
       return of(callbackError(error))
   }
