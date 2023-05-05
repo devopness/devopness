@@ -211,7 +211,8 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
         const tableData: ProgressViewerTableData[] | undefined = servers?.map(
           (server: SdkModels.ServerAction) => {
             const stepsServer: SdkModels.ActionStep[] = server.steps || []
-            const { Pending, InProgress, Failed } = SdkModels.ActionStatus
+            const { Pending, InProgress, Failed, Queued } =
+              SdkModels.ActionStatus
 
             const subRowsStepsServer: ProgressViewerTableData[] =
               stepsServer.map((step) => {
@@ -233,7 +234,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                     statusHumanReadable: step.status_human_readable || '',
                   },
                   subRows: [],
-                  disabled: step.status === Pending,
+                  disabled: step.status === Pending || step.status === Queued,
                   fixedLine: {
                     activated: step.status === InProgress,
                     lineBackgroundColor:
@@ -271,7 +272,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                 statusHumanReadable: server.status_human_readable || '',
               },
               subRows: subRowsStepsServer,
-              disabled: server.status === Pending,
+              disabled: server.status === Pending || server.status === Queued,
               fixedLine: {
                 activated:
                   server.status === Failed || server.status === InProgress,
