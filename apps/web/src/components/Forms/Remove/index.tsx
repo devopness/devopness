@@ -8,26 +8,12 @@ import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import { RowVariation } from 'src/components/Table/Loading'
-import { ResourceTypes } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
+import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import { ResourceLinksTable } from 'src/pages/Resources/Summary'
-import useApplication from 'src/services/hooks/application'
-import useConfigFile from 'src/services/hooks/configFile'
-import useCronJob from 'src/services/hooks/cronJob'
-import useDaemon from 'src/services/hooks/daemon'
-import useEnvironment from 'src/services/hooks/environment'
-import useNetworkRule from 'src/services/hooks/networkRule'
-import usePipeline from 'src/services/hooks/pipeline'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
-import useRole from 'src/services/hooks/role'
-import useService from 'src/services/hooks/service'
-import useSshKey from 'src/services/hooks/sshKey'
-import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
-import useTeam from 'src/services/hooks/team'
-import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
-import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
 
 type RemoveFormProps = {
@@ -80,11 +66,11 @@ const RemoveForm = ({
   const currentResourceLinks = subResourceLinks || resourceLinks
   const currentResourceLinkId = int(subResourceId || resourceId) ?? null
 
-  const resources = useResource(
-    currentResourceType,
-    currentResourceId,
-    collectionId
-  )
+  const resources = useResource({
+    resourceType: currentResourceType,
+    resourceId: currentResourceId,
+    teamId: collectionId,
+  })
   const { data: resourceLinkData } = useResourceLinksByLinkType({
     resourceType: currentResourceLinks,
     resourceId: currentResourceLinkId,
@@ -191,7 +177,7 @@ const RemoveForm = ({
           resourceType={currentResourceLinks}
           resourceId={currentResourceLinkId}
           label="THESE LINKED RESOURCES WILL ALSO BE REMOVED"
-          loadingLabel={[
+          loadingTableSkeleton={[
             {
               name: 'THESE LINKED RESOURCES WILL ALSO BE REMOVED',
               rowVariation: RowVariation.BAR_EFFECT,
@@ -249,98 +235,6 @@ const RemoveForm = ({
       </form>
     </Container>
   )
-}
-
-type UseResourceType = {
-  resourceType: NonNullable<
-    | RemoveFormProps['resourceType']
-    | RemoveFormProps['subResourceType']
-    | RemoveFormProps['collection']
-    | RemoveFormProps['childSubResourceType']
-  >
-  resourceId: RemoveFormProps['resourceId'] &
-    RemoveFormProps['subResourceId'] &
-    RemoveFormProps['collectionId'] &
-    RemoveFormProps['childSubResourceId']
-  teamId: number
-}
-const useResource = (
-  resourceType: UseResourceType['resourceType'],
-  resourceId: UseResourceType['resourceId'],
-  teamId: UseResourceType['teamId']
-) => {
-  const checkResourceId = (
-    resourceName: string,
-    expectedResource: string,
-    resourceId: number
-  ) => {
-    return resourceName === expectedResource ? resourceId : undefined
-  }
-
-  const applicationHook = useApplication(
-    checkResourceId(resourceType, ResourceTypes.applications, resourceId)
-  )
-  const cronjobHook = useCronJob(
-    checkResourceId(resourceType, ResourceTypes.cronjobs, resourceId)
-  )
-  const daemonsHook = useDaemon(
-    checkResourceId(resourceType, ResourceTypes.daemons, resourceId)
-  )
-  const networkRulesHook = useNetworkRule(
-    checkResourceId(resourceType, ResourceTypes['network-rules'], resourceId)
-  )
-  const servicesHook = useService(
-    checkResourceId(resourceType, ResourceTypes.services, resourceId)
-  )
-  const sshKeysHook = useSshKey(
-    checkResourceId(resourceType, ResourceTypes['ssh-keys'], resourceId)
-  )
-  const variablesHook = useVariable(
-    checkResourceId(resourceType, ResourceTypes.variables, resourceId)
-  )
-  const sslCertificatesHook = useSslCertificate(
-    checkResourceId(resourceType, ResourceTypes['ssl-certificates'], resourceId)
-  )
-  const filesHook = useConfigFile(
-    checkResourceId(resourceType, ResourceTypes.files, resourceId)
-  )
-  const pipelinesHook = usePipeline(
-    checkResourceId(resourceType, ResourceTypes.pipelines, resourceId)
-  )
-  const environmentsHook = useEnvironment(
-    checkResourceId(resourceType, ResourceTypes.environments, resourceId)
-  )
-  const teamsHook = useTeam(
-    checkResourceId(resourceType, ResourceTypes.teams, resourceId)
-  )
-  const rolesHook = useRole(
-    checkResourceId(resourceType, ResourceTypes.roles, resourceId)
-  )
-  const membersHook = useTeamMember(
-    teamId,
-    checkResourceId(resourceType, ResourceTypes.members, resourceId)
-  )
-
-  return {
-    [ResourceTypes.applications]: applicationHook,
-    [ResourceTypes.cronjobs]: cronjobHook,
-    [ResourceTypes.daemons]: daemonsHook,
-    [ResourceTypes['network-rules']]: networkRulesHook,
-    [ResourceTypes.services]: servicesHook,
-    [ResourceTypes['ssh-keys']]: sshKeysHook,
-    [ResourceTypes.variables]: variablesHook,
-    [ResourceTypes['ssl-certificates']]: sslCertificatesHook,
-    [ResourceTypes.files]: filesHook,
-    [ResourceTypes.pipelines]: pipelinesHook,
-    [ResourceTypes.environments]: environmentsHook,
-    [ResourceTypes.teams]: teamsHook,
-    [ResourceTypes.roles]: rolesHook,
-    [ResourceTypes.members]: membersHook,
-    [ResourceTypes.pipelineSteps]: {
-      ...pipelinesHook,
-      remove: pipelinesHook.deleteStep,
-    },
-  }
 }
 
 export default RemoveForm

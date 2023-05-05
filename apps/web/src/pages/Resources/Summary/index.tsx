@@ -21,21 +21,14 @@ import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useApplication from 'src/services/hooks/application'
-import useCronJob from 'src/services/hooks/cronJob'
-import useDaemon from 'src/services/hooks/daemon'
-import useNetworkRule from 'src/services/hooks/networkRule'
+import { useResource } from 'src/hooks/useResource'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
-import useServer from 'src/services/hooks/server'
-import useService from 'src/services/hooks/service'
-import useSshKey from 'src/services/hooks/sshKey'
-import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
 import int from 'src/utils/int'
 
 interface ResourcesSummaryProps {
   projectId: string
   environmentId: string
-  resourceId: number
+  resourceId: string
   resourceType: keyof PipelineResourceTypes
 }
 
@@ -56,66 +49,6 @@ interface RowData {
   type: ResourceTypeFromAPI
   typeHumanReadable: string
   actions?: React.ReactNode
-}
-
-enum ResourceTypes {
-  applications = 'applications',
-  cronjobs = 'cronjobs',
-  daemons = 'daemons',
-  'network-rules' = 'network-rules',
-  services = 'services',
-  'ssh-keys' = 'ssh-keys',
-  servers = 'servers',
-  'ssl-certificates' = 'ssl-certificates',
-}
-
-const useResource = (
-  resourceType: keyof typeof ResourceTypes,
-  resourceId?: number
-) => {
-  const checkResourceId = (
-    resourceName: string,
-    expectedResource: string,
-    resourceId?: number
-  ) => {
-    return resourceName === expectedResource ? resourceId : undefined
-  }
-
-  const applicationHook = useApplication(
-    checkResourceId(resourceType, ResourceTypes.applications, resourceId)
-  )
-  const cronjobHook = useCronJob(
-    checkResourceId(resourceType, ResourceTypes.cronjobs, resourceId)
-  )
-  const daemonsHook = useDaemon(
-    checkResourceId(resourceType, ResourceTypes.daemons, resourceId)
-  )
-  const networkRulesHook = useNetworkRule(
-    checkResourceId(resourceType, ResourceTypes['network-rules'], resourceId)
-  )
-  const servicesHook = useService(
-    checkResourceId(resourceType, ResourceTypes.services, resourceId)
-  )
-  const sshKeysHook = useSshKey(
-    checkResourceId(resourceType, ResourceTypes['ssh-keys'], resourceId)
-  )
-  const serversHook = useServer(
-    checkResourceId(resourceType, ResourceTypes['servers'], resourceId)
-  )
-  const sslCertificatesHook = useSslCertificate(
-    checkResourceId(resourceType, ResourceTypes['ssl-certificates'], resourceId)
-  )
-
-  return {
-    [ResourceTypes.applications]: applicationHook,
-    [ResourceTypes.cronjobs]: cronjobHook,
-    [ResourceTypes.daemons]: daemonsHook,
-    [ResourceTypes['network-rules']]: networkRulesHook,
-    [ResourceTypes.services]: servicesHook,
-    [ResourceTypes['ssh-keys']]: sshKeysHook,
-    [ResourceTypes['servers']]: serversHook,
-    [ResourceTypes['ssl-certificates']]: sslCertificatesHook,
-  }
 }
 
 interface formatResourceUrlProps {
@@ -143,7 +76,7 @@ type ResourceLinksTableProps = {
     args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>
   ) => string
   label?: string
-  loadingLabel?: CellProps[]
+  loadingTableSkeleton?: CellProps[]
   resourceType?: keyof PipelineResourceTypes | null
   resourceId?: number | null
 }
@@ -151,7 +84,7 @@ type ResourceLinksTableProps = {
 export function ResourceLinksTable({
   linkType,
   label: columnLabel,
-  loadingLabel,
+  loadingTableSkeleton,
   resourceType,
   resourceId,
   formatResourceUrl,
@@ -174,7 +107,7 @@ export function ResourceLinksTable({
   })
   const { pageCount, data, isLoading } = useResourceLinksByLinkType({
     resourceType: resourceType ?? null,
-    resourceId: int(resourceId) ?? null,
+    resourceId: resourceId ?? null,
     linkType,
     page: currentPage,
   })
@@ -242,7 +175,7 @@ export function ResourceLinksTable({
     <TableWrapper
       isLoading={isLoading}
       isEmpty={!isLoading && !tableData.length}
-      loadingTableCells={loadingLabel || loadingSkeleton[linkType]}
+      loadingTableCells={loadingTableSkeleton || loadingSkeleton[linkType]}
       paginationData={{
         pageCount: pageCount || 0,
         paginationProps: pagination,
@@ -269,7 +202,7 @@ const ResourcesSummary = ({
   resourceType,
   resourceId,
 }: ResourcesSummaryProps) => {
-  const resources = useResource(resourceType, int(resourceId))
+  const resources = useResource({ resourceType, resourceId: int(resourceId) })
   const { data: resourceData } = useBreadcrumbState(resources[resourceType])
   const formatResourceUrlCallback = useCallback(
     (args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>) =>
@@ -285,13 +218,13 @@ const ResourcesSummary = ({
       />
       <ResourceLinksTable
         linkType="parent"
-        resourceId={resourceId}
+        resourceId={int(resourceId)}
         resourceType={resourceType}
         formatResourceUrl={formatResourceUrlCallback}
       />
       <ResourceLinksTable
         linkType="child"
-        resourceId={resourceId}
+        resourceId={int(resourceId)}
         resourceType={resourceType}
         formatResourceUrl={formatResourceUrlCallback}
       />
