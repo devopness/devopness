@@ -168,6 +168,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     [actionLogStorage, actionId]
   )
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleFetchActionStepLog = (
     serverId: number,
     actionStepOrder: number
@@ -339,7 +340,10 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       Header: 'Duration',
       Cell: (data) => {
         return data.row.values?.duration ? (
-          counterComponent(data.row.values.duration)
+          counterComponent({
+            ...data.row.values.duration,
+            status: data.row.values.duration.status.key,
+          })
         ) : (
           <CellWrapper value={'-'} />
         )
