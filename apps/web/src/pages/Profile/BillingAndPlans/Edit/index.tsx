@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react'
 
-import moment from 'moment'
+import type { RouteComponentProps, WindowLocation } from '@reach/router'
 
 import {
   ConfirmButton,
   FieldWrapper,
   GridButtons,
+  Italic,
   LinkButton,
   MultipleFieldWrapper,
 } from './styled'
@@ -15,24 +16,36 @@ import { Text, Container, Input, Alert } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
+import type { HistoryLocationProps } from 'src/hooks/useLocation'
 import { useUserBilling } from 'src/services/hooks/user/userBilling'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 export interface CloudProviderOptions {
   label: string
   value: string
 }
 
-const Edit = () => {
+export type BillingAndPlansEditProps = Omit<RouteComponentProps, 'location'> & {
+  location?:
+    | WindowLocation<
+        HistoryLocationProps['state'] & { failed_operation: boolean }
+      >
+    | undefined
+}
+
+function parsePreviousTitle(title: string) {
+  return title.replaceAll('- Devopness', '').trim()
+}
+
+const Edit = (props: BillingAndPlansEditProps) => {
   const urlSearchParams = new URLSearchParams(location.search)
   const { data: userBilling, isLoading: isLoadingSubscription } =
     useUserBilling()
   const activeSubscription = userBilling?.active_subscription
   const { userUrls, isLoading: isLoadingUserUrls } = useUserUrls()
   const { notifySuccess } = useNotifications()
-  const dateFormatter = (date: string) =>
-    moment(date).format('MMMM DD, YYYY, HH:mm:ss')
-  const failedOperation = urlSearchParams.get('failed_operation')
+  const failedOperation = !!props.location?.state.failed_operation
 
   useEffect(() => {
     if (urlSearchParams.get('subscription_action') === 'confirm') {
@@ -59,10 +72,20 @@ const Edit = () => {
   return (
     <Container noTopMargin>
       <form>
-        {failedOperation !== null && (
+        {failedOperation && (
           <Alert
             type="error"
-            alertDescription={`It wasn't possible to ${failedOperation} due to insufficient credits. Upgrade your plan or wait until the next cycle to get more credits!`}
+            alertDescription={
+              <>
+                <Italic>
+                  {parsePreviousTitle(
+                    props.location?.state?.previous_title ?? 'Operation'
+                  )}
+                </Italic>
+                failed due to insufficient credits. Please upgrade your plan or
+                wait until the next cycle to get more credits!
+              </>
+            }
           />
         )}
         <Text
@@ -113,7 +136,7 @@ const Edit = () => {
                 helpValue:
                   'The date when your subscription cycle ends and your credits will be renewed according to your active subscription plan limits.',
               }}
-              value={dateFormatter(
+              value={formatDateTime(
                 activeSubscription?.balances?.at(0)?.billing_period_ends_at ??
                   ''
               )}

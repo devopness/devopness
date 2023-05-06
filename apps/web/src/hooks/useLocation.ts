@@ -13,6 +13,7 @@ export interface HistoryLocationProps extends HistoryLocation {
     previous_href?: string
     previous_pathname?: string
     previous_search?: string
+    previous_title?: string
   }
 }
 
@@ -36,6 +37,7 @@ const useLocation = () => {
             previous_href: globalHistory.location.href,
             previous_pathname: globalHistory.location.pathname,
             previous_search: globalHistory.location.search,
+            previous_title: document.title,
           },
         }
         return navigate(to, newOptions)

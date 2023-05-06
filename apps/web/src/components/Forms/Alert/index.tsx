@@ -5,7 +5,7 @@ import { Wrapper, WrapperContent, Icon, Label } from './styled'
 
 type AlertProps = {
   type: 'error' | 'success' | 'warning'
-  alertDescription: string
+  alertDescription: React.ReactNode
 }
 
 const iconByTypes = (type: 'error' | 'success' | 'warning') => {

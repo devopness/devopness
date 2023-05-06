@@ -112,7 +112,7 @@ function App({ children, location }) {
   useEffect(() => {
     if (paymentRequired.isPaymentRequired) {
       if (isProjectOwner) {
-        navigate('/profile/billing')
+        navigate('/profile/billing', { state: { failed_operation: true } })
       } else {
         notifyError(
           "Operation could not be completed. Not enough credits on project's owner account. Project owner must update the active subscription plan."
