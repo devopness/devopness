@@ -109,7 +109,7 @@ export const getActionBreadcrumb = (
               return navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
             } else {
               const routePath = `${navigateCrumbSettings.navigationPath}/${openedAction.resource.id}`
-              return navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
+              return navigateTo(`${navigateBasePathEnvironment}/${routePath}`)
             }
           }
         }

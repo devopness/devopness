@@ -190,7 +190,7 @@ export const getCrumbConfigurationOption = (
         borderColor: '#dfe6ff',
         backgroundColor: '#FFF',
       },
-      navigationPath: 'applications',
+      navigationPath: 'ssl-certificates',
     },
   ]
 
