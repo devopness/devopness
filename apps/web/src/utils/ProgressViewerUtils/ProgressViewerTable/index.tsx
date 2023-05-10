@@ -64,6 +64,7 @@ interface ProgressViewerTableData {
   rowType: RowTypes
   subRows: ProgressViewerTableData[]
   expanded?: boolean
+  tableId?: string
 }
 
 interface ActionLog {
@@ -285,6 +286,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               rowType: RowTypes.Row,
               server_id: null,
               order: null,
+              tableId: actionId,
             }
 
             if (stepsServer.length === 1) {
@@ -464,11 +466,6 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
       resetOpenedActionStepLog()
     }
   }, [openedActionStepLog.data])
-
-  useEffect(() => {
-    progressViewerTableData[0]?.server_id &&
-      handleFetchActionStepLog(progressViewerTableData[0].server_id, 1)
-  }, [handleFetchActionStepLog, progressViewerTableData])
 
   const layout =
     progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0

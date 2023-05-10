@@ -62,6 +62,10 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
   )
   const isIndented = props.layout === 'indented'
 
+  useEffect(() => {
+    tableInstance.toggleAllRowsExpanded(false)
+  }, [tableInstance?.data[0]?.tableId])
+
   return (
     <TableWrapper smallContainer>
       <BaseTable
