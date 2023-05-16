@@ -10,6 +10,7 @@ import { useRepositories } from 'src/app/redux/repositories'
 import { Text, Label, Illustration } from 'src/components/Forms'
 import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import int from 'src/utils/int'
 
 interface BranchStepProps {
   applicationId: string
@@ -62,8 +63,11 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
     useRepositories()
   const { control, setValue, formState, setError, clearErrors } =
     useFormContext()
-  const { data: pipelines, isLoading: loadingPipelines } =
-    usePipelinesByResource('applications', Number(applicationId), 1)
+  const {
+    data: pipelines,
+    isLoading: loadingPipelines,
+    isError,
+  } = usePipelinesByResource('applications', int(applicationId), 1)
 
   useEffect(() => {
     if (openedRepository?.error) {
@@ -73,7 +77,7 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
           message: openedRepository?.error?.errors?.branch[0],
         })
       } else {
-        setError('apiError', {
+        setError('branchApiError', {
           type: 'custom',
           message: openedRepository.error.message,
         })
@@ -81,8 +85,15 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
     } else if (openedRepository.error?.message?.apiError) {
       clearErrors('apiError')
     }
+
+    if (isError) {
+      setError('pipelineApiError', {
+        type: 'custom',
+        message: pipelines,
+      })
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedRepository?.error])
+  }, [openedRepository?.error, isError])
 
   const handleFetchRepository = useCallback(
     (application: SdkModels.Application) => {
@@ -222,11 +233,14 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
             inputref={ref}
             options={branchOptions}
             error={
-              formState.errors?.apiError ||
+              formState.errors?.branchApiError ||
               formState.errors?.branch ||
               formState.errors?.hash
             }
             isLoading={openedRepository.loading}
+            onMenuOpen={() => {
+              clearErrors()
+            }}
             {...controllerProps}
           />
         )}
@@ -242,7 +256,9 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
           <SelectCustom
             inputref={ref}
             options={pipelineOptions}
-            error={formState.errors?.apiError || formState.errors?.pipeline}
+            error={
+              formState.errors?.pipelineApiError || formState.errors?.pipeline
+            }
             isLoading={loadingPipelines}
             {...controllerProps}
           />

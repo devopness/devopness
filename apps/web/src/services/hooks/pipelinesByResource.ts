@@ -26,7 +26,7 @@ const fetcher = async (
 
 const usePipelinesByResource = (
   resource: keyof PipelineResourceTypes,
-  resourceId: number | null,
+  resourceId: number | null | undefined,
   page: number | null,
   options: SWRConfiguration = {}
 ) => {
