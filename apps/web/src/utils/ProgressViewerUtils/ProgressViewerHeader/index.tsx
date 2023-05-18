@@ -105,7 +105,7 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       status: openedAction?.status || SdkModels.ActionStatus.Pending,
       statusHumanReadable: openedAction?.status_human_readable || 'Pending',
       startedAt: getFormattedDate(openedAction?.started_at),
-      triggeredBy: openedAction?.triggered_by_user?.name || '',
+      triggeredBy: openedAction?.triggered_from?.name || '',
       successCounter: openedAction?.summary?.servers.completed || 0,
       failedCounter: openedAction?.summary?.servers.failed || 0,
       isLoading,
