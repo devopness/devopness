@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react'
+
 import PropTypes from 'prop-types'
 
-import useServer from 'src/services/hooks/server'
-
-import useLocation from 'src/hooks/useLocation'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
-
+import CopyToClipboard from 'src/components/CopyToClipboard'
 import ViewDetails from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import useLocation from 'src/hooks/useLocation'
+import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
+import useServer from 'src/services/hooks/server'
 
 const Server = ({ projectId, environmentId, serverId }) => {
   const [serverDetails, setServerDetails] = useState([])
@@ -30,7 +30,11 @@ const Server = ({ projectId, environmentId, serverId }) => {
             value: server.provider_name_human_readable,
             type: 'text',
           },
-          { label: 'IP', value: server.ip_address, type: 'text' },
+          {
+            label: 'IP',
+            value: <CopyToClipboard>{server.ip_address}</CopyToClipboard>,
+            type: 'text',
+          },
           { label: 'Port', value: server.ssh_port, type: 'text' },
           { label: 'Configuration status', value: server.status, type: 'text' },
         ],
@@ -55,11 +59,11 @@ const Server = ({ projectId, environmentId, serverId }) => {
   const detailNavigation = (server) => {
     if (server) {
       const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
-      const serverFinishedProccess = ['completed', 'failed'].includes(
+      const serverFinishedProcess = ['completed', 'failed'].includes(
         server.status
       )
 
-      if (!serverFinishedProccess) {
+      if (!serverFinishedProcess) {
         navigate(`${pathToServerDetails}/setup/`)
       }
     }
@@ -73,9 +77,7 @@ const Server = ({ projectId, environmentId, serverId }) => {
     setPersistedProjectOnboarding('false')
   }, [server?.data])
 
-  return (
-    isLoading ? <Loading /> : <ViewDetails data={serverDetails} />
-  )
+  return isLoading ? <Loading /> : <ViewDetails data={serverDetails} />
 }
 
 Server.propTypes = {

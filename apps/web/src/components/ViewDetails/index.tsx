@@ -22,7 +22,7 @@ export enum DetailsItemTypes {
 
 export interface DetailsItem {
   label: string
-  value: any
+  value: React.ReactNode
   type: DetailsItemTypes
 }
 
@@ -38,7 +38,7 @@ export interface ViewDetailsProps {
 
 export interface DetailsContentProps {
   label: string
-  value: any
+  value: React.ReactNode
   type: string
   hasSslCertificate?: boolean
 }
@@ -70,7 +70,7 @@ const DetailsContent = ({
   hasSslCertificate,
 }: DetailsContentProps) => {
   if (type === 'url') {
-    const formatUrl = (value: string) => {
+    const formatUrl = (value: string | undefined) => {
       if (value) {
         if (
           value.indexOf('https://') === -1 &&
@@ -94,7 +94,7 @@ const DetailsContent = ({
             wordBreak: 'break-all',
           }}
           isExternalUrl
-          to={formatUrl(value)}
+          to={formatUrl(value?.toString())}
         >
           {value}
         </Link>
