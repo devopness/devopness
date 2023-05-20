@@ -167,16 +167,16 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
       animate="show"
       exit="hide"
     >
-      <Tooltip
-        title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
-      >
-        <Wrapper>
-          <ArrowFletching
-            onClick={handleClick}
-            fill="white"
-            stroke={getColor('stroke')}
-          />
-          <NodeContentContainer>
+      <Wrapper>
+        <ArrowFletching
+          onClick={handleClick}
+          fill="white"
+          stroke={getColor('stroke')}
+        />
+        <NodeContentContainer>
+          <Tooltip
+            title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
+          >
             <NodeContent
               id="node-content"
               className="node-content"
@@ -230,45 +230,45 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
                 </motion.div>
               </AnimatePresence>
             </NodeContent>
-            {crumbValue.list.length > 0 && (
-              <ContentIconArrow
-                id="content-icon-arrow"
-                className="content-icon-arrow"
-                zIndex={totalCrumbs - index}
-              >
-                <Dropdown
-                  id="default-dropdown"
-                  items={crumbValue.list}
-                  variation={Variation.ClickableContainer}
-                  buttonProps={{ revertOrientation: true }}
-                  handleGetPopupState={handleGetPopupState}
-                  handleOptionClicked={handleCrumbClicked}
-                  content={
-                    <span>
-                      {isOpenedDropdown
-                        ? iconLoader('upArrow', 15)
-                        : iconLoader('downArrow', 15)}
-                    </span>
-                  }
-                  anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'left',
-                  }}
-                  transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'left',
-                  }}
-                />
-              </ContentIconArrow>
-            )}
-          </NodeContentContainer>
-          <ArrowHead
-            onClick={handleClick}
-            fill="white"
-            stroke={getColor('stroke')}
-          />
-        </Wrapper>
-      </Tooltip>
+          </Tooltip>
+          {crumbValue.list.length > 0 && (
+            <ContentIconArrow
+              id="content-icon-arrow"
+              className="content-icon-arrow"
+              zIndex={totalCrumbs - index}
+            >
+              <Dropdown
+                id="default-dropdown"
+                items={crumbValue.list}
+                variation={Variation.ClickableContainer}
+                buttonProps={{ revertOrientation: true }}
+                handleGetPopupState={handleGetPopupState}
+                handleOptionClicked={handleCrumbClicked}
+                content={
+                  <span>
+                    {isOpenedDropdown
+                      ? iconLoader('upArrow', 15)
+                      : iconLoader('downArrow', 15)}
+                  </span>
+                }
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'left',
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'left',
+                }}
+              />
+            </ContentIconArrow>
+          )}
+        </NodeContentContainer>
+        <ArrowHead
+          onClick={handleClick}
+          fill="white"
+          stroke={getColor('stroke')}
+        />
+      </Wrapper>
     </Container>
   )
 }
