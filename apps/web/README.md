@@ -53,6 +53,10 @@ make dev
 - In a terminal window, run `yarn -v` and `node -v` to make sure you have the latest stable versions of Yarn and Node.js® installed. If any of those commands are not available, execute the steps below to install them:
   - Then, configure `nodejs` using `npm`, and check the version installed using `node -v`;
   - And last, install the package [`yarn`](https://yarnpkg.com/getting-started/install);
+  - In macOS system homebrew can be used:
+  ```
+  brew install yarn
+  ```
 - Clone this repo;
 - In the project root folder:
   - Run `yarn install` in order to install all dependencies;
