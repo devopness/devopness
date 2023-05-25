@@ -24,6 +24,8 @@ export interface DetailsItem {
   label: string
   value: React.ReactNode
   type: DetailsItemTypes
+  link?: string
+  isExternalLink?: boolean
 }
 
 export interface Details {
@@ -41,6 +43,8 @@ export interface DetailsContentProps {
   value: React.ReactNode
   type: string
   hasSslCertificate?: boolean
+  link?: string
+  isExternalLink?: boolean
 }
 
 const formatDate = (value: string) => {
@@ -68,6 +72,8 @@ const DetailsContent = ({
   value,
   type,
   hasSslCertificate,
+  link,
+  isExternalLink,
 }: DetailsContentProps) => {
   if (type === 'url') {
     const formatUrl = (value: string | undefined) => {
@@ -93,8 +99,8 @@ const DetailsContent = ({
             marginLeft: '5px',
             wordBreak: 'break-all',
           }}
-          isExternalUrl
-          to={formatUrl(value?.toString())}
+          isExternalUrl={isExternalLink ?? false}
+          to={link || formatUrl(value?.toString())}
         >
           {value}
         </Link>
@@ -114,13 +120,21 @@ const DetailsContent = ({
 }
 
 const ViewDetails = ({ data, hasSslCertificate }: ViewDetailsProps) => {
-  const handleDetailsContent = ({ type, label, value }: DetailsItem) => {
+  const handleDetailsContent = ({
+    type,
+    label,
+    value,
+    link,
+    isExternalLink,
+  }: DetailsItem) => {
     if (type === 'url') {
       return (
         <DetailsContent
           type="url"
           label={label}
           value={value}
+          link={link}
+          isExternalLink={isExternalLink}
           hasSslCertificate={hasSslCertificate}
         />
       )

@@ -53,6 +53,7 @@ const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
             label: 'Domain-name',
             value: application.domain_name,
             type: DetailsItemTypes.Url,
+            isExternalLink: true,
           },
         ],
       },

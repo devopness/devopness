@@ -59,6 +59,7 @@ const detailsToComponentFactory = (
           label: 'Domain',
           value: sslCertificate?.name,
           type: DetailsItemTypes.Url,
+          isExternalLink: true,
         },
         {
           label: 'Issuer',

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
+
+import { SdkModels } from '@devopness/sdk-js'
+
 import ViewDetails, {
   Details,
   DetailsItemTypes,
 } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-
-import { SdkModels } from '@devopness/sdk-js'
 import { useCronJobs } from 'src/redux/cron-jobs'
 
 const CronJobDetails = () => {
@@ -41,8 +42,11 @@ const CronJobDetails = () => {
           },
           {
             label: 'Required By',
-            value: cronJob.application?.name || '',
-            type: DetailsItemTypes.Text,
+            value: cronJob.application?.name || '—',
+            type: cronJob.application?.name
+              ? DetailsItemTypes.Url
+              : DetailsItemTypes.Text,
+            link: `/projects/${cronJob.project?.id}/environments/${cronJob.environment?.id}/applications/${cronJob.application?.id}`,
           },
           {
             label: 'Auto Generated',

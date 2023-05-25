@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+
 import { SdkModels } from '@devopness/sdk-js'
 
 import { useDaemons } from 'src/app/redux/daemons'
@@ -48,8 +49,11 @@ const DaemonDetails = () => {
           },
           {
             label: 'Required By',
-            value: daemon.application?.name || '',
-            type: DetailsItemTypes.Text,
+            value: daemon.application?.name || '—',
+            type: daemon.application?.name
+              ? DetailsItemTypes.Url
+              : DetailsItemTypes.Text,
+            link: `/projects/${daemon.project?.id}/environments/${daemon.environment?.id}/applications/${daemon.application?.id}`,
           },
           {
             label: 'Auto Generated',
