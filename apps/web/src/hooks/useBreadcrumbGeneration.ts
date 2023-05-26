@@ -41,15 +41,22 @@ const useBreadcrumbGeneration = () => {
       params?.collection !== expectedResources?.collection &&
       params?.collection
     ) {
-      return { ...params, collectionId: undefined }
+      return {
+        ...params,
+        collectionId: undefined,
+        resourceId: undefined,
+        subResourceId: undefined,
+      }
     }
+
     if (
       (params?.resourceType || params?.resource) !==
         expectedResources?.resourceType &&
       (params?.resourceType || params?.resource)
     ) {
-      return { ...params, resourceId: undefined }
+      return { ...params, resourceId: undefined, subResourceId: undefined }
     }
+
     if (
       params?.subResourceType !== expectedResources?.subResourceType &&
       params?.subResourceType
