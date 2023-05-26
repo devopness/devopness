@@ -6,7 +6,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label, OptionProps, Select, Text } from 'src/components/Forms'
 
 interface TargetStepProps {
-  resource: string | undefined
+  resource: string | null
   configFileOptions: OptionProps[]
 }
 

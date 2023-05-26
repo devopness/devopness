@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
+import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
 import { useNotifications } from 'src/hooks/notification'
 
 const fetcher = async (variableId: number) => {
@@ -14,8 +15,9 @@ const fetcher = async (variableId: number) => {
 
 function useConfigFile(variableId?: number, options: SWRConfiguration = {}) {
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
-  const [isCreating, setIsCreating] = useState<boolean>(false)
   const [isUpdating, setIsUpdating] = useState<boolean>(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
+
   const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR(
     variableId ? [variableId, `/variables/${variableId}`] : undefined,
@@ -72,58 +74,46 @@ function useConfigFile(variableId?: number, options: SWRConfiguration = {}) {
     }
   }
 
-  const addConfigFileToApplication = async (
-    applicationId: number,
-    createConfigFileData: SdkModels.VariableApplicationCreate,
-    callback: (response: ApiResponse<SdkModels.Variable>) => void,
-    errorCallback?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
-  ) => {
-    try {
-      setIsCreating(true)
-      const response = await devopnessApi.applications.addApplicationVariable(
-        applicationId,
-        createConfigFileData
-      )
-      setIsCreating(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
-
-      notifyError(error.message)
-      setIsCreating(false)
-
-      errorCallback && errorCallback(error)
-    }
+  interface AddConfigFileProps extends SdkModels.VariableApplicationCreate {
+    resourceId: number
+    resource: 'applications' | 'services' | 'application' | 'service'
   }
 
-  const addConfigFileToService = async (
-    serviceId: number,
-    createConfigFileData: SdkModels.VariableServiceCreate,
-    callback: (response: ApiResponse<SdkModels.Variable>) => void,
-    errorCallback?: (
+  const addConfigFile = async (
+    createConfigFileData: AddConfigFileProps,
+    callbackSuccess: (response: ApiResponse<SdkModels.Variable>) => void,
+    callbackError?: (
       response: SdkExceptions.ApiError<SdkModels.SourceProvider>
     ) => void
   ) => {
-    try {
-      setIsCreating(true)
-      const response = await devopnessApi.services.variables.addServiceVariable(
-        serviceId,
-        createConfigFileData
-      )
-      setIsCreating(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
-
-      notifyError(error.message)
-      setIsCreating(false)
-
-      errorCallback && errorCallback(error)
+    const getFetcher = {
+      applications: () =>
+        devopnessApi.applications.addApplicationVariable(
+          createConfigFileData.resourceId,
+          createConfigFileData
+        ),
+      services: () =>
+        devopnessApi.services.variables.addServiceVariable(
+          createConfigFileData.resourceId,
+          createConfigFileData
+        ),
+      application: () =>
+        devopnessApi.applications.addApplicationVariable(
+          createConfigFileData.resourceId,
+          createConfigFileData
+        ),
+      service: () =>
+        devopnessApi.services.variables.addServiceVariable(
+          createConfigFileData.resourceId,
+          createConfigFileData
+        ),
     }
+
+    apiMutate(
+      getFetcher[createConfigFileData.resource],
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -134,9 +124,9 @@ function useConfigFile(variableId?: number, options: SWRConfiguration = {}) {
     isRemoving,
     remove,
     mutate,
-    addConfigFileToApplication,
-    addConfigFileToService,
-    isCreating,
+    addConfigFile,
+    // addConfigFileToService,
+    isCreating: isMutating,
     update,
     isUpdating,
   }

@@ -1,12 +1,13 @@
 import '@testing-library/jest-dom'
 import React from 'react'
+import { Provider } from 'react-redux'
 
 import { render, screen } from '@testing-library/react'
 import useSWR from 'swr'
 
 import ConfigFileDetails from '.'
+import { generateStore } from 'src/redux/store'
 import devopnessApi from 'src/services/devopness/api'
-
 jest.mock('src/services/devopness/api')
 jest.mock('swr')
 
@@ -15,6 +16,7 @@ const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
 
 describe('Configuration File details', () => {
   it('should be able to correctly render "Loading" in "Configuration File" details page', () => {
+    const store = generateStore()
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
@@ -22,7 +24,11 @@ describe('Configuration File details', () => {
       data: undefined,
     })
 
-    render(<ConfigFileDetails configFileId="1" />)
+    render(
+      <Provider store={store}>
+        <ConfigFileDetails configFileId="1" />
+      </Provider>
+    )
 
     const loading = screen.getByLabelText(/loading/i)
 
@@ -30,6 +36,8 @@ describe('Configuration File details', () => {
   })
 
   it('should be able to correctly render "Details" in "Configuration File" details page', () => {
+    const store = generateStore()
+
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
@@ -69,7 +77,11 @@ describe('Configuration File details', () => {
       },
     })
 
-    render(<ConfigFileDetails configFileId="1" />)
+    render(
+      <Provider store={store}>
+        <ConfigFileDetails configFileId="1" />
+      </Provider>
+    )
 
     const configFileHeader = screen.getByText(/^configuration file$/i)
     const configFileKeyLabel = screen.getByText(/^key:$/i)

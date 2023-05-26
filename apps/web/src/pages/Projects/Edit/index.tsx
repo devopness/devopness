@@ -38,16 +38,18 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   }
   const onSubmit = async ({ name }: onSubmitProps) => {
     setFormError(null)
-    try {
-      await modify.update(projectId, name, () => {
+    await modify.update(
+      { projectId: 1, name },
+      () => {
         notifySuccess('Project successfully updated')
         backToProjects()
-      })
-    } catch (error) {
-      const parsedError = parseApiError(error as Error)
-      setFormError(parsedError.formError)
-      setError(...parsedError.fieldError)
-    }
+      },
+      (error) => {
+        const parsedError = parseApiError(error as Error)
+        setFormError(parsedError.formError)
+        setError(...parsedError.fieldError)
+      }
+    )
   }
 
   useEffect(() => {

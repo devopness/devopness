@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import { useNotifications } from 'src/hooks/notification'
 import { TeamMemberData } from 'src/pages/Teams/Members/Summary'
-import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import int from 'src/utils/int'
 
 type DataResponse = {
@@ -51,46 +51,42 @@ const useTeam = (
   options: SWRConfiguration = {},
   membersPage: number | null = 1
 ) => {
-  const [isUpdating, setIsUpdating] = useState(false)
-  const [isSendInvitation, setIsSendInvitation] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
-  const [isRemovingTeamMember, setIsRemovingTeamMember] = useState(false)
-  const [isCreating, setIsCreating] = useState(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
+
   const { data, error, isValidating, mutate } = useSWR(
     int(teamId) ? [int(teamId), membersPage] : undefined,
     fetcher,
     options
   )
-  const { notifyError } = useNotifications()
 
+  interface CreateDataProps {
+    projectId: number
+    team: SdkModels.TeamProjectCreate
+  }
   const create = async (
-    projectId: number,
-    team: SdkModels.TeamProjectCreate,
+    { projectId, team }: CreateDataProps,
     callbackSuccess?: (response: ApiResponse<SdkModels.Team>) => void,
     callbackError?: (error: Error) => void
   ) => {
-    setIsCreating(true)
-
-    handleApiMutate(
+    apiMutate(
       async () => {
         await devopnessApi.projects.teams.addProjectTeam(projectId, team)
       },
       callbackSuccess!,
       callbackError!
     )
-
-    setIsCreating(false)
   }
-
+  interface TeamUpdate {
+    teamId: number
+    name: string
+  }
   const update = async (
-    teamId: number,
-    name: string,
+    { teamId, name }: TeamUpdate,
     callbackSuccess?: (response: ApiResponse<void>) => void,
     callbackError?: (error: Error) => void
   ) => {
-    setIsUpdating(true)
-
-    handleApiMutate(
+    apiMutate(
       async () => {
         await devopnessApi.teams.updateTeam(teamId, {
           id: teamId,
@@ -100,8 +96,6 @@ const useTeam = (
       callbackSuccess!,
       callbackError!
     )
-
-    setIsUpdating(false)
   }
 
   const remove = async (
@@ -125,46 +119,18 @@ const useTeam = (
     }
   }
 
-  const removeTeamMember = async (
-    teamId: number,
-    memberId: number,
-    callback: (response: ApiResponse<void>) => void
-  ) => {
-    try {
-      setIsRemovingTeamMember(true)
-      const response = await devopnessApi.teams.members.deleteTeamMember(
-        teamId,
-        memberId
-      )
-      setIsRemovingTeamMember(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
-
-      notifyError(error.message)
-      setIsRemovingTeamMember(false)
-    }
-  }
-
   const invitation = async (
     teamId: number,
     invitation: SdkModels.InvitationTeamCreate,
-    callback: (response: ApiResponse<SdkModels.Invitation>) => void
+    callbackSuccess: (response: ApiResponse<SdkModels.Invitation>) => void,
+    callbackError?: (error: Error) => void
   ) => {
-    try {
-      setIsSendInvitation(true)
-      const response = await devopnessApi.teams.invitations.addTeamInvitation(
-        teamId,
-        invitation
-      )
-      setIsSendInvitation(false)
-      mutate()
-      return callback(response)
-    } catch (error) {
-      setIsSendInvitation(false)
-      throw error
-    }
+    apiMutate(
+      () =>
+        devopnessApi.teams.invitations.addTeamInvitation(teamId, invitation),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -173,17 +139,15 @@ const useTeam = (
     isValidating,
     isError: error,
     isRemoving,
-    isUpdating,
-    isRemovingTeamMember,
-    isSendInvitation,
-    isCreating,
+    isUpdating: isMutating,
+    isRemovingTeamMember: isMutating,
+    isSendingInvitation: isMutating,
+    isCreating: isMutating,
     create,
     invitation,
-    fetcher,
     mutate,
     update,
     remove,
-    removeTeamMember,
   }
 }
 

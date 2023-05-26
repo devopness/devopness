@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom'
 import React from 'react'
 
-import { render, screen } from '@testing-library/react'
 import useSWR from 'swr'
 
 import VariableDetails from '.'
+import { render, screen } from '../../../../tests/custom-render'
 import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')

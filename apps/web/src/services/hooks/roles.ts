@@ -1,38 +1,35 @@
-import { useState } from 'react'
-
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
 
 const fetcher = async (projectId: number) =>
   devopnessApi.projects.roles.listProjectRoles(projectId)
 
 function useRoles(projectId?: number, options: SWRConfiguration = {}) {
-  const [isCreating, setIsCreating] = useState(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
     projectId ? [projectId, `projects/${projectId}/roles/`] : undefined,
     fetcher,
     options
   )
 
+  interface CreateProps {
+    projectId: number
+    role: SdkModels.RoleProjectCreate
+  }
+
   const create = async (
-    projectId: number,
-    role: SdkModels.RoleProjectCreate,
-    callback: (response: ApiResponse<SdkModels.Role>) => any
+    { projectId, role }: CreateProps,
+    callbackSuccess: (response: ApiResponse<SdkModels.Role>) => void,
+    callbackError?: (error: Error) => void
   ) => {
-    try {
-      setIsCreating(true)
-      const response = await devopnessApi.projects.roles.addProjectRole(
-        projectId,
-        role
-      )
-      setIsCreating(false)
-      return callback(response)
-    } catch (error) {
-      setIsCreating(false)
-      throw error
-    }
+    apiMutate(
+      () => devopnessApi.projects.roles.addProjectRole(projectId, role),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -40,7 +37,7 @@ function useRoles(projectId?: number, options: SWRConfiguration = {}) {
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    isCreating,
+    isCreating: isMutating,
     create,
     mutate,
   }

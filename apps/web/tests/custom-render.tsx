@@ -11,7 +11,6 @@ import iconLoader from 'src/helpers/iconLoader'
 import theme from 'src/helpers/theme'
 import { IconContainer } from 'src/hooks/notification/styled'
 import { generateStore } from 'src/redux/store'
-
 const store = generateStore()
 
 const breakpoints = {
@@ -49,6 +48,13 @@ const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
     </ThemeProvider>
   )
 }
+
+interface WrapperProps {
+  children: React.ReactNode
+}
+export const ReduxProviderWrapper = ({ children }: WrapperProps) => (
+  <Provider store={store}>{children}</Provider>
+)
 
 const customRender = (
   ui: React.ReactElement,

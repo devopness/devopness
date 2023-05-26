@@ -4,6 +4,7 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
 
 const fetcher = async (applicationId: number) =>
   devopnessApi.applications.getApplication(applicationId)
@@ -12,7 +13,7 @@ function useApplication(
   applicationId?: number,
   options: SWRConfiguration = {}
 ) {
-  const [isRemoving, setIsRemoving] = useState<boolean>(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
     applicationId
       ? [applicationId, `/application/${applicationId}`]
@@ -26,20 +27,12 @@ function useApplication(
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
-    try {
-      const { resourceId: applicationId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.applications.deleteApplication(
-        applicationId
-      )
-      setIsRemoving(false)
-      mutate()
-      return callbackSuccess(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-      setIsRemoving(false)
-      callbackError && callbackError(error)
-    }
+    const { resourceId: applicationId } = data
+    apiMutate(
+      () => devopnessApi.applications.deleteApplication(applicationId),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -47,7 +40,7 @@ function useApplication(
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    isRemoving,
+    isRemoving: isMutating,
     remove,
     mutate,
   }

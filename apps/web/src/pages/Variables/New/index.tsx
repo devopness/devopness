@@ -37,14 +37,15 @@ const CreateVariableForm = ({
 }: RemoveVariableFormProps) => {
   const { navigate, location } = useLocation()
   const [error, setError] = useState<string | null>(null)
-  const [parsedResource, setParsedResource] = useState<string>('')
+  const [parsedResource, setParsedResource] = useState<
+    'application' | 'service' | null
+  >(null)
   const [formError, setFormError] = useState<
     SdkExceptions.ErrorResponseData | null | undefined
   >(null)
   const [targetOptions, setTargetOptions] = useState<OptionProps[]>([])
   const [configFileOptions, setConfigFileOptions] = useState<OptionProps[]>([])
-  const { isCreating, addConfigFileToApplication, addConfigFileToService } =
-    useConfigFile()
+  const { isCreating, addConfigFile } = useConfigFile()
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(environmentId)
   )
@@ -80,10 +81,21 @@ const CreateVariableForm = ({
       : (configFile as SdkModels.VariableTarget)
 
   const submitForm = async (newData: Record<string, any>) => {
-    if (parsedResource === 'application') {
-      addConfigFileToApplication(
-        Number(applicationId),
+    const successMessage = {
+      application:
+        'Variable added. A new deployment is required for your changes to take effect.',
+      service:
+        'Variable added. You need to restart or reload the service for your changes to take effect.',
+    }
+    const resourceId = {
+      application: applicationId,
+      service: serviceId,
+    }
+    if (parsedResource)
+      addConfigFile(
         {
+          resourceId: int(resourceId[parsedResource]) as number,
+          resource: parsedResource,
           target: handleTargetValue(
             newData.target?.value,
             newData.configuration_file?.value
@@ -94,39 +106,13 @@ const CreateVariableForm = ({
           hidden: false,
         },
         () => {
-          notifySuccess(
-            'Variable added. A new deployment is required for your changes to take effect.'
-          )
+          notifySuccess(successMessage[parsedResource])
           backToVariableList()
         },
         (error) => {
           setFormError(error)
         }
       )
-    } else if (parsedResource === 'service') {
-      addConfigFileToService(
-        Number(serviceId),
-        {
-          target: handleTargetValue(
-            newData?.target?.value,
-            newData?.configuration_file?.value
-          ),
-          type: SdkModels.VariableType.Variable,
-          key: newData?.key,
-          value: newData?.value,
-          hidden: false,
-        },
-        () => {
-          notifySuccess(
-            'Variable added. You need to restart or reload the service for your changes to take effect.'
-          )
-          backToVariableList()
-        },
-        (error) => {
-          setFormError(error)
-        }
-      )
-    }
   }
 
   const steppers: StepperDataProps<VariableProps>[] = [

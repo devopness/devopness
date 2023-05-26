@@ -1,8 +1,7 @@
-import { useState } from 'react'
-
-import { ApiResponse } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (projectId: number) => {
@@ -13,32 +12,33 @@ const useProject = (
   projectId: number | undefined,
   options: SWRConfiguration = {}
 ) => {
-  const [isUpdating, setIsUpdating] = useState(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
     projectId ? [projectId] : undefined,
     fetcher,
     options
   )
 
+  interface UpdateDataProps {
+    projectId: number
+    name: string
+  }
+
   const modify = {
     update: async (
-      projectId: number,
-      name: string,
-      callback: (response: ApiResponse<void>) => void
+      { projectId, name }: UpdateDataProps,
+      callbackSuccess: (response: ApiResponse<void>) => void,
+      callbackError?: (response: SdkExceptions.ApiError<any>) => void
     ) => {
-      try {
-        setIsUpdating(true)
-        const response = await devopnessApi.projects.updateProject(projectId, {
-          name,
-          id: projectId,
-        })
-        setIsUpdating(false)
-        mutate()
-        return callback(response)
-      } catch (error) {
-        setIsUpdating(false)
-        throw error
-      }
+      apiMutate(
+        () =>
+          devopnessApi.projects.updateProject(projectId, {
+            name,
+            id: projectId,
+          }),
+        callbackSuccess,
+        callbackError
+      )
     },
   }
 
@@ -49,7 +49,7 @@ const useProject = (
     isError: error,
     mutate,
     modify,
-    isUpdating,
+    isUpdating: isMutating,
   }
 }
 

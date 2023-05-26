@@ -1,10 +1,15 @@
-import { useState, useCallback } from 'react'
+import { useCallback } from 'react'
 
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+
+interface AddStepDataProps extends SdkModels.StepPipelineCreate {
+  pipelineId: number
+}
 
 type DeleteStepParams = {
   resourceId: number
@@ -13,14 +18,16 @@ type DeleteStepParams = {
 
 type Modify = {
   update: (
-    pipelineId: number,
-    pipelineData: SdkModels.Pipeline,
-    callback: (response: ApiResponse<void>) => void
+    pipeline: SdkModels.Pipeline,
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: Error) => void
   ) => any
   addStep: (
-    pipelineId: number,
-    pipelineStepCreate: SdkModels.StepPipelineCreate,
-    callback: (response: ApiResponse<SdkModels.StepPipelineCreate>) => any
+    pipelineStepCreate: AddStepDataProps,
+    callbackSuccess: (
+      response: ApiResponse<SdkModels.StepPipelineCreate>
+    ) => void,
+    callbackError?: (error: Error) => void
   ) => any
   deleteStep: (
     deleteParams: DeleteStepParams,
@@ -41,9 +48,8 @@ const usePipeline = (
   pipelineId?: number | null,
   options: SWRConfiguration = {}
 ) => {
-  const [isUpdating, setIsUpdating] = useState(false)
-  const [isRemoving, setIsRemoving] = useState(false)
   const { notifyError } = useNotifications()
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
     pipelineId ? [`pipelines/${pipelineId}/`, pipelineId] : null,
     fetcher,
@@ -72,51 +78,45 @@ const usePipeline = (
 
   const remove = async (
     data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
-    try {
-      const { resourceId: pipelineId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.pipelines.deletePipeline(pipelineId)
-      setIsRemoving(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-      setIsRemoving(false)
-      errorCallback && errorCallback(error)
-    }
+    const { resourceId: pipelineId } = data
+    apiMutate(
+      () => devopnessApi.pipelines.deletePipeline(pipelineId),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   const modify: Modify = {
-    update: async (pipelineId, pipeline, callback) => {
-      try {
-        setIsUpdating(true)
-        const response = await devopnessApi.pipelines.updatePipeline(
-          pipelineId,
-          pipeline
-        )
-        setIsUpdating(false)
-        return callback(response)
-      } catch (error) {
-        setIsUpdating(false)
-        throw error
-      }
+    update: async (
+      pipeline: SdkModels.Pipeline,
+      callbackSuccess: (response: ApiResponse<void>) => void,
+      callbackError?: (error: Error) => void
+    ) => {
+      apiMutate(
+        () => devopnessApi.pipelines.updatePipeline(pipeline.id, pipeline),
+        callbackSuccess,
+        callbackError
+      )
     },
-    addStep: async (pipelineId, pipelineStep, callback) => {
-      try {
-        setIsUpdating(true)
-        const response = await devopnessApi.pipelines.steps.addPipelineStep(
-          pipelineId,
-          pipelineStep
-        )
-        setIsUpdating(false)
-        return callback(response)
-      } catch (error) {
-        setIsUpdating(false)
-        throw error
-      }
+    addStep: async (
+      { pipelineId, ...pipelineStepCreate }: AddStepDataProps,
+      callbackSuccess: (
+        response: ApiResponse<SdkModels.StepPipelineCreate>
+      ) => void,
+      callbackError?: (error: Error) => void
+    ) => {
+      apiMutate(
+        () =>
+          devopnessApi.pipelines.steps.addPipelineStep(
+            pipelineId,
+            pipelineStepCreate
+          ),
+        callbackSuccess,
+        callbackError
+      )
     },
     deleteStep: async (
       { resourceId: pipelineId, subResourceId: stepId },
@@ -124,21 +124,16 @@ const usePipeline = (
       errorCallback?: (response: SdkExceptions.ApiError<any>) => void
     ) => {
       try {
-        setIsUpdating(true)
         const response =
           await devopnessApi.pipelines.steps.unlinkStepFromPipeline(
             pipelineId,
             stepId
           )
-        setIsUpdating(false)
         mutate()
         return callback(response)
       } catch (err: any) {
         const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
-
         notifyError(error.message)
-        setIsUpdating(false)
-
         errorCallback && errorCallback(error)
       }
     },
@@ -149,12 +144,12 @@ const usePipeline = (
     isLoading: !error && !data,
     isValidating,
     isError: error,
-    isUpdating,
+    isUpdating: isMutating,
     mutate,
     modify,
     updateStep,
     remove,
-    isRemoving,
+    isRemoving: isMutating,
     deleteStep: modify.deleteStep,
   }
 }

@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { Label, Select, Text, OptionProps } from 'src/components/Forms'
 
 interface TargetStepProps {
-  resource: string | undefined
+  resource: string | null
   targetOptions: OptionProps[]
   loadingOptions: boolean
 }

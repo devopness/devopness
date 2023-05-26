@@ -30,7 +30,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   const { register, handleSubmit, formState, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
-  const { invitation, isSendInvitation, mutate } = useTeam(Number(teamId))
+  const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
   const [formError, setFormError] = useState<string | null>(null)
   const { project, loading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
@@ -108,7 +108,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
                 type="button"
                 buttonType="outlinedSecondary"
                 onClick={backToMembersList}
-                disabled={isSendInvitation}
+                disabled={isSendingInvitation}
               >
                 CANCEL
               </Button>
@@ -116,8 +116,8 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
             <ConfirmButton>
               <Button
                 type="submit"
-                disabled={isSendInvitation}
-                loading={isSendInvitation}
+                disabled={isSendingInvitation}
+                loading={isSendingInvitation}
               >
                 CONFIRM
               </Button>

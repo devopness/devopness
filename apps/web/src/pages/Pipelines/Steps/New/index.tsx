@@ -16,6 +16,7 @@ import {
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePipeline from 'src/services/hooks/pipeline'
+import int from 'src/utils/int'
 
 interface NewPipelineFormProps {
   pipelineId: string
@@ -40,22 +41,26 @@ const NewPipelineStepForm = ({
       runner: SdkModels.PipelineStepRunnerName.Custom,
       run_as_user: 'devopness',
     }
-
-    try {
-      await modify.addStep(Number(pipelineId), newStep, () => {
+    await modify.addStep(
+      {
+        pipelineId: int(pipelineId) as number,
+        ...newStep,
+      },
+      () => {
         notifySuccess('New pipeline step added')
         mutate()
         backToPipelineStepList()
-      })
-    } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError(parsedError.formError.apiMessage)
-        setError(...parsedError.fieldError)
-      } else {
-        setFormError(String(error))
+      },
+      (error: any) => {
+        if (error?.errors) {
+          const parsedError = parseApiError(error)
+          setFormError(parsedError.formError.apiMessage)
+          setError(...parsedError.fieldError)
+        } else {
+          setFormError(String(error))
+        }
       }
-    }
+    )
   }
 
   return (

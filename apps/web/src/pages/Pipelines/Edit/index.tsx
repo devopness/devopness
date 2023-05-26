@@ -58,27 +58,28 @@ const EditPipelineForm = ({
   const backToPipelinesList = () => navigate(`../../`)
 
   const submitForm = async ({ name }: Record<string, any>) => {
-    const newPipeline: SdkModels.Pipeline = {
+    const newPipelineData: SdkModels.Pipeline = {
       ...pipeline,
       id: Number(pipelineId),
       name,
     }
-
-    try {
-      await modify.update(Number(pipelineId), newPipeline, () => {
+    await modify.update(
+      newPipelineData,
+      () => {
         notifySuccess('Updated pipeline')
         mutate()
         backToPipelinesList()
-      })
-    } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError(parsedError.formError.apiMessage)
-        setError(...parsedError.fieldError)
-      } else {
-        setFormError(String(error))
+      },
+      (error) => {
+        if (error) {
+          const parsedError = parseApiError(error)
+          setFormError(parsedError.formError.apiMessage)
+          setError(...parsedError.fieldError)
+        } else {
+          setFormError(String(error))
+        }
       }
-    }
+    )
   }
 
   if (isLoadingEnvironment || isLoadingApplication) {

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (environmentId: number) => {
@@ -10,7 +11,7 @@ const fetcher = async (environmentId: number) => {
 }
 
 const useService = (serviceId?: number, options: SWRConfiguration = {}) => {
-  const [isRemoving, setIsRemoving] = useState<boolean>(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
     serviceId ? [serviceId, `/service/${serviceId}`] : undefined,
     fetcher,
@@ -22,18 +23,12 @@ const useService = (serviceId?: number, options: SWRConfiguration = {}) => {
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
-    try {
-      const { resourceId: serviceId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.services.deleteService(serviceId)
-      setIsRemoving(false)
-      mutate()
-      return callbackSuccess(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-      setIsRemoving(false)
-      callbackError && callbackError(error)
-    }
+    const { resourceId: serviceId } = data
+    apiMutate(
+      () => devopnessApi.services.deleteService(serviceId),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -42,7 +37,7 @@ const useService = (serviceId?: number, options: SWRConfiguration = {}) => {
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    isRemoving,
+    isRemoving: isMutating,
     remove,
     mutate,
   }

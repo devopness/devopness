@@ -3,15 +3,8 @@ import { useState } from 'react'
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
 
+import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
-
-type Modify = {
-  update: (
-    environmentId: number,
-    data: any,
-    callback: (response: ApiResponse<void>) => any
-  ) => any
-}
 
 type Remove = (
   data: { resourceId: number },
@@ -23,7 +16,11 @@ export type UseConfigFilesReturn = SWRResponse<SdkModels.Environment> & {
   isLoading: boolean
   isError: Error
   isUpdating: boolean
-  modify: Modify
+  update: (
+    data: SdkModels.EnvironmentUpdate,
+    callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
+    callbackError?: (error: Error) => void
+  ) => any
   remove: Remove
   isRemoving: boolean
 }
@@ -35,8 +32,8 @@ const useEnvironment = (
   environmentId?: number,
   options: SWRConfiguration = {}
 ): UseConfigFilesReturn => {
-  const [isUpdating, setIsUpdating] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const useSWRKey = environmentId
     ? [environmentId, `environment/${environmentId}`]
     : undefined
@@ -68,30 +65,25 @@ const useEnvironment = (
     }
   }
 
-  const modify: Modify = {
-    update: async (environmentId, data, callback) => {
-      try {
-        setIsUpdating(true)
-        const response = await devopnessApi.environments.updateEnvironment(
-          environmentId,
-          data
-        )
-        setIsUpdating(false)
-        return callback(response)
-      } catch (error) {
-        setIsUpdating(false)
-        throw error
-      }
-    },
+  const update = async (
+    data: SdkModels.EnvironmentUpdate,
+    callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    apiMutate(
+      () => devopnessApi.environments.updateEnvironment(data.id, data),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
     isValidating,
-    isUpdating,
+    isUpdating: isMutating,
     data: data?.data as SdkModels.Environment,
     isLoading: !error && !data,
     isError: error,
-    modify,
+    update,
     mutate,
     remove,
     isRemoving,

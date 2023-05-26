@@ -1,8 +1,7 @@
-import { useState } from 'react'
-
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
+import { useHandleApiMutate } from '../handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (daemonId: number) =>
@@ -12,9 +11,7 @@ export const useDaemon = (
   daemonId?: number,
   options: SWRConfiguration = {}
 ) => {
-  const [isCreating, setIsCreating] = useState(false)
-  const [isUpdating, setIsUpdating] = useState(false)
-
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error } = useSWR<ApiResponse<SdkModels.Daemon>>(
     daemonId ? [daemonId, `daemons/${daemonId}`] : undefined,
     fetcher,
@@ -27,23 +24,15 @@ export const useDaemon = (
     callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
     callbackError?: (error: Error) => void
   ) => {
-    setIsCreating(true)
-
-    try {
-      const response =
-        await devopnessApi.environments.daemons.addEnvironmentDaemon(
+    apiMutate(
+      () =>
+        devopnessApi.environments.daemons.addEnvironmentDaemon(
           environmentId,
           daemonData
-        )
-
-      setIsCreating(false)
-
-      return callbackSuccess(response as Awaited<any>)
-    } catch (err) {
-      setIsCreating(false)
-
-      return callbackError && callbackError(err as Error)
-    }
+        ),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   const update = async (
@@ -52,22 +41,11 @@ export const useDaemon = (
     callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
     callbackError?: (error: Error) => void
   ) => {
-    setIsUpdating(true)
-
-    try {
-      const response = await devopnessApi.daemons.updateDaemon(
-        daemonId,
-        daemonData
-      )
-
-      setIsUpdating(false)
-
-      return callbackSuccess(response as Awaited<any>)
-    } catch (err) {
-      setIsUpdating(false)
-
-      return callbackError && callbackError(err as Error)
-    }
+    apiMutate(
+      () => devopnessApi.daemons.updateDaemon(daemonId, daemonData),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -76,8 +54,8 @@ export const useDaemon = (
     isLoading: daemonId && !error && !data,
     daemon: data?.data,
     actionId: data?.actionId,
-    isCreating,
-    isUpdating,
+    isCreating: isMutating,
+    isUpdating: isMutating,
     create,
     update,
   }

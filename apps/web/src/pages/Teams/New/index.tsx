@@ -56,8 +56,10 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
     }
 
     await create(
-      Number(projectId),
-      newTeam,
+      {
+        projectId: int(projectId) as number,
+        team: newTeam,
+      },
       () => {
         notifySuccess('Team added')
         searchParams.returnPage ? window.history.back() : backToTeamsList()

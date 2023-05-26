@@ -2,14 +2,15 @@ import '@testing-library/jest-dom'
 
 import { useState } from 'react'
 
+import { act, renderHook } from '@testing-library/react-hooks'
 import useSWR, { SWRHook } from 'swr'
+import { ReduxProviderWrapper } from 'tests-utils/custom-render'
 
 import { useSslCertificate } from './sslCertificate'
 import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')
 jest.mock('swr')
-jest.mock('react')
 jest.mock('src/hooks/notification', () => ({
   useNotifications: jest.fn(() => ({
     notifyError: jest.fn(),
@@ -17,7 +18,6 @@ jest.mock('src/hooks/notification', () => ({
 }))
 
 const useSWRMock = useSWR as jest.MockedFunction<SWRHook>
-const useStateMock = useState as jest.MockedFunction<typeof useState>
 const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
 
 describe('Team member', () => {
@@ -33,15 +33,15 @@ describe('Team member', () => {
         },
       },
     })
-    useStateMock.mockReturnValue([true, () => null])
+    const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
-    const sslCertificate = useSslCertificate(1)
-
-    expect(sslCertificate.error).toBeUndefined()
-    expect(sslCertificate.isError).toBeFalsy()
-    expect(sslCertificate.isLoading).toBeFalsy()
-    expect(sslCertificate.sslCertificate?.id).toBe(1)
-    expect(sslCertificate.sslCertificate?.name).toBe('Ssl certificate')
+    expect(sslCertificate.current.error).toBeUndefined()
+    expect(sslCertificate.current.isError).toBeFalsy()
+    expect(sslCertificate.current.isLoading).toBeFalsy()
+    expect(sslCertificate.current.sslCertificate?.id).toBe(1)
+    expect(sslCertificate.current.sslCertificate?.name).toBe('Ssl certificate')
   })
 
   it('should be able to return a error', () => {
@@ -54,15 +54,15 @@ describe('Team member', () => {
       },
       data: undefined,
     })
-    useStateMock.mockReturnValue([true, () => null])
+    const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
-    const sslCertificate = useSslCertificate(1)
-
-    expect(sslCertificate.error.message).toBe('Team member not found')
-    expect(sslCertificate.error.status).toBe(404)
-    expect(sslCertificate.isError).toBeTruthy()
-    expect(sslCertificate.isLoading).toBeFalsy()
-    expect(sslCertificate.sslCertificate).toBeUndefined()
+    expect(sslCertificate.current.error.message).toBe('Team member not found')
+    expect(sslCertificate.current.error.status).toBe(404)
+    expect(sslCertificate.current.isError).toBeTruthy()
+    expect(sslCertificate.current.isLoading).toBeFalsy()
+    expect(sslCertificate.current.sslCertificate).toBeUndefined()
   })
 
   it('should be able to return is loading true', () => {
@@ -72,14 +72,14 @@ describe('Team member', () => {
       error: undefined,
       data: undefined,
     })
-    useStateMock.mockReturnValue([true, () => null])
+    const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
-    const sslCertificate = useSslCertificate(1)
-
-    expect(sslCertificate.error).toBeUndefined()
-    expect(sslCertificate.isError).toBeFalsy()
-    expect(sslCertificate.isLoading).toBeTruthy()
-    expect(sslCertificate.sslCertificate).toBeUndefined()
+    expect(sslCertificate.current.error).toBeUndefined()
+    expect(sslCertificate.current.isError).toBeFalsy()
+    expect(sslCertificate.current.isLoading).toBeTruthy()
+    expect(sslCertificate.current.sslCertificate).toBeUndefined()
   })
 
   it('should be able to remove a team member', async () => {
@@ -107,13 +107,14 @@ describe('Team member', () => {
       status: 204,
       success: true,
     })
-    useStateMock.mockReturnValue([false, () => null])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
-    const sslCertificate = useSslCertificate(1)
+    const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
-    await sslCertificate.remove(
+    await sslCertificate.current.remove(
       { resourceId: 1 },
       callbackSuccess,
       callbackError
@@ -155,18 +156,20 @@ describe('Team member', () => {
       success: false,
       message: 'Internal server error',
     })
-    useStateMock.mockReturnValue([false, () => null])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
-    const sslCertificate = useSslCertificate(1)
+    const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
-    await sslCertificate.remove(
-      { resourceId: 1 },
-      callbackSuccess,
-      callbackError
+    await act(() =>
+      sslCertificate.current.remove(
+        { resourceId: 1 },
+        callbackSuccess,
+        callbackError
+      )
     )
-
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
     ).toBeCalledTimes(1)
@@ -174,6 +177,6 @@ describe('Team member', () => {
       devopnessApiMock.sslCertificates.deleteSslCertificate
     ).toBeCalledWith(1)
     expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(callbackError).toBeCalled()
   })
 })

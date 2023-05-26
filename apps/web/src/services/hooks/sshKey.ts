@@ -4,12 +4,13 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
 
 const fetcher = async (sshKeyId: number) =>
   devopnessApi.sshKeys.getSshKey(sshKeyId)
 
 function useSshKey(sshKeyId?: number, options: SWRConfiguration = {}) {
-  const [isRemoving, setIsRemoving] = useState<boolean>(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
     sshKeyId ? [sshKeyId, `/sshKey/${sshKeyId}`] : undefined,
     fetcher,
@@ -18,21 +19,15 @@ function useSshKey(sshKeyId?: number, options: SWRConfiguration = {}) {
 
   const remove = async (
     data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
-    try {
-      const { resourceId: sshKeyId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.sshKeys.deleteSshKey(sshKeyId)
-      setIsRemoving(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-      setIsRemoving(false)
-      errorCallback && errorCallback(error)
-    }
+    const { resourceId: sshKeyId } = data
+    apiMutate(
+      () => devopnessApi.sshKeys.deleteSshKey(sshKeyId),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -40,7 +35,7 @@ function useSshKey(sshKeyId?: number, options: SWRConfiguration = {}) {
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    isRemoving,
+    isRemoving: isMutating,
     remove,
     mutate,
   }

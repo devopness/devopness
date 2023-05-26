@@ -4,7 +4,6 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi, { handleApiMutate } from '../devopness/api'
-import { useNotifications } from 'src/hooks/notification'
 
 interface editMutationData extends SdkModels.RoleUpdate {
   id: number

@@ -7,6 +7,7 @@ import {
 import { of, from, EMPTY, Observable } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 
+import { users } from '.'
 import {
   hasRefreshCookie,
   deleteCookies,
@@ -15,7 +16,6 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from '../../helpers/cookie'
-import { users } from '../../services/devopness'
 import { setIsLogged, setPaymentRequired } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 
@@ -113,7 +113,6 @@ function errorControl<T>(
       proceedRequest()
     }
   }
-
   switch (error.status) {
     case 401:
       if (!hasRefreshCookie() && !getIsRefreshingToken()) {

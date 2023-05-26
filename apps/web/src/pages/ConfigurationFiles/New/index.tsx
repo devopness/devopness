@@ -16,7 +16,9 @@ import {
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import { services } from 'src/services/devopness'
 import useConfigFile from 'src/services/hooks/configFile'
+import int from 'src/utils/int'
 
 interface ConfigFileFormProps {
   projectId: string
@@ -32,19 +34,20 @@ const ConfigFileForm = ({
   serviceId,
 }: ConfigFileFormProps) => {
   const { navigate, location } = useLocation()
-  const { addConfigFileToApplication, addConfigFileToService, isCreating } =
-    useConfigFile(undefined)
+  const { addConfigFile, isCreating } = useConfigFile(undefined)
   const [alertError, setAlertError] = useState<string | null>(null)
   const [formError, setFormError] = useState<
     SdkExceptions.ErrorResponseData | null | undefined
   >(null)
   const [resourceId, setResourceId] = useState<string>('')
-  const [resource, setResource] = useState<string>('')
+  const [resource, setResource] = useState<'applications' | 'services' | null>(
+    null
+  )
   const isFirstRender = useRef(true)
-  const { notifySuccess } = useNotifications()
+  const { notifySuccess, notifyError } = useNotifications()
 
   const parsedResource = () =>
-    resource.slice(0, resource.length - 1) ?? 'resource'
+    resource?.slice(0, resource.length - 1) ?? 'resource'
 
   const { handleSubmit, register, formState, setError, getValues } = useForm()
 
@@ -54,47 +57,32 @@ const ConfigFileForm = ({
   const backToConfigFilesList = `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/files/`
 
   const onSubmit = (newData: Record<string, any>) => {
-    if (resource === 'applications') {
-      addConfigFileToApplication(
-        Number(resourceId),
-        {
-          target: SdkModels.VariableTarget.ResourceConfigFile,
-          type: SdkModels.VariableType.File,
-          key: newData.key,
-          value: newData.value,
-          hidden: false,
-        },
-        () => {
-          notifySuccess(
-            'Configuration file added. A new deployment is required for your changes to take effect.'
-          )
-          navigate(backToConfigFilesList)
-        },
-        (error) => {
-          setFormError(error)
-        }
-      )
-    } else if (resource === 'services') {
-      addConfigFileToService(
-        Number(resourceId),
-        {
-          target: SdkModels.VariableTarget.ResourceConfigFile,
-          type: SdkModels.VariableType.File,
-          key: newData.key,
-          value: newData.value,
-          hidden: false,
-        },
-        () => {
-          notifySuccess(
-            'Configuration file added. You need to restart or reload the service for your changes to take effect.'
-          )
-          navigate(backToConfigFilesList)
-        },
-        (error) => {
-          setFormError(error)
-        }
-      )
+    const successMessage = {
+      applications:
+        'Configuration file added. A new deployment is required for your changes to take effect.',
+      services:
+        'Configuration file added. You need to restart or reload the service for your changes to take effect.',
     }
+    if (resource)
+      addConfigFile(
+        {
+          resource,
+          resourceId: int(resourceId) as number,
+          target: SdkModels.VariableTarget.ResourceConfigFile,
+          type: SdkModels.VariableType.File,
+          key: newData.key,
+          value: newData.value,
+          hidden: false,
+        },
+        () => {
+          notifySuccess(successMessage[resource])
+          navigate(backToConfigFilesList)
+        },
+        (error) => {
+          notifyError(error.message)
+          setFormError(error)
+        }
+      )
   }
 
   const onCancel = (): void => {

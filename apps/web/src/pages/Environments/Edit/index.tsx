@@ -56,7 +56,7 @@ const EditEnvironment = ({
     data: openedEnvironment,
     isError,
     isLoading,
-    modify,
+    update,
     isUpdating,
     isValidating,
   } = useEnvironment(int(environmentId), {
@@ -84,33 +84,31 @@ const EditEnvironment = ({
   const onSubmit = async (data: FormData) => {
     Analytics.trackActionEvent('Environment Edit Submitted')
     setFormError(null)
-    try {
-      await modify.update(
-        parseInt(environmentId),
-        {
+    await update(
+      {
+        id: int(environmentId) as number,
+        type: data.type.value,
+        name: data.name,
+      },
+      () => {
+        Analytics.trackActionEvent('Environment Updated', {
+          environment_type: data.type.value,
           id: environmentId,
-          type: data.type.value,
-          name: data.name,
-        },
-        () => {
-          Analytics.trackActionEvent('Environment Updated', {
-            environment_type: data.type.value,
-            id: environmentId,
-          })
-          notifySuccess('Updated environment')
-          mutate()
-          projectOnBoarding ? backToEnvironment() : backToEnvironmentsList()
-          stopOnboarding()
-        }
-      )
-    } catch (error) {
-      const parsedError = parseApiError(error as Error)
-      Analytics.trackActionEvent('Environment Edit Error', {
-        error_message: parsedError.formError.apiMessage,
-      })
-      setFormError(parsedError.formError)
-      setError(...parsedError.fieldError)
-    }
+        })
+        notifySuccess('Updated environment')
+        mutate()
+        projectOnBoarding ? backToEnvironment() : backToEnvironmentsList()
+        stopOnboarding()
+      },
+      (error) => {
+        const parsedError = parseApiError(error as Error)
+        Analytics.trackActionEvent('Environment Edit Error', {
+          error_message: parsedError.formError.apiMessage,
+        })
+        setFormError(parsedError.formError)
+        setError(...parsedError.fieldError)
+      }
+    )
   }
 
   const backToEnvironmentsList = () => {

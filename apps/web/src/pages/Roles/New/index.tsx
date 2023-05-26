@@ -30,7 +30,7 @@ interface RolesFormProps {
 const NewRoleForm = ({ projectId }: RolesFormProps) => {
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
-  const { create, mutate, isCreating } = useRoles(parseInt(projectId), {})
+  const { create, mutate, isCreating } = useRoles(int(projectId), {})
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
   const { project, loading: isLoadingProject } = useProject(int(projectId), {
@@ -59,8 +59,6 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
 
   const searchParams = queryString.parse(location.search)
 
-  const [creating, setCreating] = useState<boolean>(false)
-
   const backToRolesList = () => navigate(`../`)
 
   const submitForm = async ({
@@ -68,7 +66,6 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
     description,
     ...allPermissions
   }: Record<string, any>) => {
-    setCreating(true)
     const permissions: string[] = Object.values(allPermissions)
       .flat()
       .filter((permission) => !!permission)
@@ -82,27 +79,26 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
       Object.assign(newRole, { description })
     }
 
-    try {
-      await create(Number(projectId), newRole, () => {
+    await create(
+      { projectId: int(projectId) as number, role: newRole },
+      () => {
         notifySuccess('Role added')
         mutate()
-        setCreating(false)
         searchParams.returnPage ? window.history.back() : backToRolesList()
-      })
-    } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError({
-          message: parsedError.formError.apiMessage,
-          errors: error.errors,
-        })
-        useFormMethods.setError(...parsedError.fieldError)
-        setCreating(false)
-      } else {
-        setFormError({ message: String(error) })
-        setCreating(false)
+      },
+      (error: any) => {
+        if (error?.errors) {
+          const parsedError = parseApiError(error)
+          setFormError({
+            message: parsedError.formError.apiMessage,
+            errors: error.errors,
+          })
+          useFormMethods.setError(...parsedError.fieldError)
+        } else {
+          setFormError({ message: String(error) })
+        }
       }
-    }
+    )
   }
 
   const steppers: StepperDataProps<RolesProps>[] = [
@@ -132,7 +128,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
               steppersData={steppers}
               onSubmit={submitForm}
               error={formError}
-              submitting={creating || isCreating}
+              submitting={isCreating}
               onCancel={backToRolesList}
             />
           </FormProvider>

@@ -20,6 +20,7 @@ import useLocation from 'src/hooks/useLocation'
 import { useApplication } from 'src/services/hooks/application/application'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import int from 'src/utils/int'
 
 interface NewPipelineFormProps {
   resource: keyof PipelineResourceTypes
@@ -31,7 +32,6 @@ const NewPipelineForm = ({
   resource,
   resourceId,
   environmentId,
-  ...props
 }: NewPipelineFormProps) => {
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
@@ -57,11 +57,18 @@ const NewPipelineForm = ({
     }
 
     try {
-      await create(resource, Number(resourceId), newPipeline, () => {
-        notifySuccess('Pipeline created successfully')
-        mutate()
-        backToPipelinesList()
-      })
+      await create(
+        {
+          resource,
+          resourceId: int(resourceId) as number,
+          pipeline: newPipeline,
+        },
+        () => {
+          notifySuccess('Pipeline created successfully')
+          mutate()
+          backToPipelinesList()
+        }
+      )
     } catch (error: any) {
       if (error?.errors) {
         const parsedError = parseApiError(error)

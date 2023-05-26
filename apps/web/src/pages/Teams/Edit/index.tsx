@@ -76,8 +76,10 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   }
   const onSubmit = async ({ name }: onSubmitProps) => {
     await update(
-      int(teamId) as number,
-      name,
+      {
+        teamId: int(teamId) as number,
+        name,
+      },
       () => {
         notifySuccess('Updated team')
         mutate()

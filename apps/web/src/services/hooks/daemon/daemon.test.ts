@@ -3,7 +3,8 @@ import '@testing-library/jest-dom'
 import { act, renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
 
-import devopnessApi from '../../../services/devopness/api'
+import { ReduxProviderWrapper } from '../../../../tests/custom-render'
+import devopnessApi from '../../devopness/api'
 import { useDaemon } from './daemon'
 
 jest.mock('src/services/devopness/api')
@@ -27,7 +28,9 @@ describe('Daemon', () => {
       },
     })
 
-    const { result: daemon } = renderHook(() => useDaemon(1))
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     expect(daemon.current.error).toBeUndefined()
     expect(daemon.current.isError).toBeFalsy()
@@ -48,7 +51,9 @@ describe('Daemon', () => {
       data: undefined,
     })
 
-    const { result: daemon } = renderHook(() => useDaemon(1))
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     expect(daemon.current.error.message).toBe('Daemon not found')
     expect(daemon.current.error.status).toBe(404)
@@ -66,7 +71,9 @@ describe('Daemon', () => {
       data: undefined,
     })
 
-    const { result: daemon } = renderHook(() => useDaemon(1))
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     expect(daemon.current.error).toBeUndefined()
     expect(daemon.current.isError).toBeFalsy()
@@ -84,7 +91,9 @@ describe('Daemon', () => {
     })
     devopnessApiMock.daemons.getDaemon.mockReturnValue()
 
-    const { result: daemon } = renderHook(() => useDaemon())
+    const { result: daemon } = renderHook(() => useDaemon(), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     expect(devopnessApiMock.daemons.getDaemon).not.toBeCalled()
     expect(daemon.current.error).toBeUndefined()
@@ -112,7 +121,9 @@ describe('Daemon', () => {
     })
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
-    const { result: daemon } = renderHook(() => useDaemon(1))
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     await act(() =>
       daemon.current.create(
@@ -168,8 +179,9 @@ describe('Daemon', () => {
     )
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
-    const { result: daemon } = renderHook(() => useDaemon(1))
-
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
     await act(() =>
       daemon.current.create(
         1,
@@ -221,7 +233,9 @@ describe('Daemon', () => {
     })
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
-    const { result: daemon } = renderHook(() => useDaemon(1))
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     await act(() =>
       daemon.current.update(
@@ -273,7 +287,9 @@ describe('Daemon', () => {
     })
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
-    const { result: daemon } = renderHook(() => useDaemon(1))
+    const { result: daemon } = renderHook(() => useDaemon(1), {
+      wrapper: ReduxProviderWrapper,
+    })
 
     await act(() =>
       daemon.current.update(

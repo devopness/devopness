@@ -4,12 +4,14 @@ import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
 
 const fetcher = async (cronJobId: number) =>
   devopnessApi.cronjobs.getCronJob(cronJobId)
 
 function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
-  const [isRemoving, setIsRemoving] = useState<boolean>(false)
+  const { apiMutate, isMutating } = useHandleApiMutate()
+
   const { data, error, isValidating, mutate } = useSWR(
     cronJobId ? [cronJobId, `/cronjob/${cronJobId}`] : undefined,
     fetcher,
@@ -18,21 +20,15 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
 
   const remove = async (
     data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
-    try {
-      const { resourceId: cronJobId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.cronjobs.deleteCronJob(cronJobId)
-      setIsRemoving(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-      setIsRemoving(false)
-      errorCallback && errorCallback(error)
-    }
+    const { resourceId: cronJobId } = data
+    apiMutate(
+      () => devopnessApi.cronjobs.deleteCronJob(cronJobId),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
@@ -40,7 +36,7 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
     isLoading: !error && !data,
     isError: error,
     isValidating,
-    isRemoving,
+    isRemoving: isMutating,
     remove,
     mutate,
   }
