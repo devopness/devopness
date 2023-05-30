@@ -39,6 +39,29 @@ export enum ResourceTypes {
   variables = 'variables',
 }
 
+export const ResourceTypeInAppToResourceTypeInApiMapper = {
+  applications: 'application',
+  cronjobs: 'cronjob',
+  daemons: 'daemon',
+  environments: 'environment',
+  files: 'file',
+  members: 'member',
+  'network-rules': 'network-rule',
+  pipelines: 'pipeline',
+  roles: 'role',
+  servers: 'server',
+  services: 'service',
+  'ssh-keys': 'ssh-key',
+  'ssl-certificates': 'ssl-certificate',
+  teams: 'team',
+  variables: 'variable',
+} as const
+
+export type ResourceTypesInApp =
+  keyof typeof ResourceTypeInAppToResourceTypeInApiMapper
+export type ResourceTypesInApi =
+  (typeof ResourceTypeInAppToResourceTypeInApiMapper)[ResourceTypesInApp]
+
 export interface PipelineResourceTypes {
   applications: string
   cronjobs: string

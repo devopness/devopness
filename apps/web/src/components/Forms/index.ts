@@ -4,6 +4,7 @@ import Container from './Container'
 import Illustration from './Illustration'
 import Input from './Input'
 import Label, { LabelProps } from './Label'
+import LinkResource from './LinkResource'
 import Loading from './Loading'
 import Remove from './Remove'
 import Select, { OptionProps } from './Select'
@@ -26,6 +27,7 @@ export {
   SelectCustom,
   Loading,
   Remove,
+  LinkResource,
 }
 
 export type { LabelProps, OptionProps }

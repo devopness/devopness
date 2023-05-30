@@ -17,7 +17,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -33,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
@@ -368,6 +368,51 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link[/]?$',
+      data: (serviceId, data, service) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: service
+            ? [
+                {
+                  label: `${service.type_human_readable}`,
+                  list: [
+                    {
+                      label: 'All services',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add service',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(service.id)),
+                  },
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(service.id),
+                      'linked-resources'
+                    ),
+                  },
+                },
+                { label: 'Link to a server', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
       data: (serviceId, data, service) => ({
         regex:
@@ -396,7 +441,15 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 { label: 'Linked resources', list: [] },
               ]
             : [],
-          submenuButtons: [],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'LINK TO A SERVER',
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${service.id}/linked-resources/link`
+              ),
+            },
+          ],
         },
       }),
     },

@@ -16,7 +16,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
@@ -33,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -243,7 +243,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
       data: (cronjobId, data, cronJob) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/resouce-links[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
@@ -266,6 +266,59 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 { label: 'Linked resources', list: [] },
+              ]
+            : [],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'LINK TO A SERVER',
+              onClick: navigateTo(
+                `${data.navigateBasePath}/${cronJob.id}/linked-resources/link`
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
+      data: (cronjobId, data, cronJob) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: cronJob
+            ? [
+                {
+                  label: `${cronJob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob.id)),
+                  },
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(cronJob.id),
+                      'linked-resources'
+                    ),
+                  },
+                },
+                { label: 'Link to a server', list: [] },
               ]
             : [],
           submenuButtons: [],

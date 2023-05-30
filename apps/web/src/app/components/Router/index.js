@@ -522,6 +522,11 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/linked-resources/link"
+                    Component={Forms.LinkResource}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path="applications/:applicationId/:resourceType/:resourceId/linked-resources"
                     Component={Resources.Summary}
                     fallback={<ViewDetailsLoading />}

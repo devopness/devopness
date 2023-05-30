@@ -245,7 +245,7 @@ The structure below shows how our folders are distributed in the Devopness Web A
         callbackSuccess?: (response: ApiResponse) => void
         callbackError?: (error: Error) => void
       ) => {
-        setIsUpdating(true)
+        setIsCreating(true)
 
         handleApiMutate(
           async () => devopnessApi.projects.teams.addTeam(projectId, team),
@@ -253,7 +253,7 @@ The structure below shows how our folders are distributed in the Devopness Web A
           callbackError
         )
 
-        setIsUpdating(false)
+        setIsCreating(false)
       }
 
       return {
