@@ -33,6 +33,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -319,6 +320,51 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 { label: 'Link to a server', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+      data: (cronjobId, data, cronJob) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: cronJob
+            ? [
+                {
+                  label: `${cronJob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob.id)),
+                  },
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(cronJob.id),
+                      'linked-resources'
+                    ),
+                  },
+                },
+                { label: 'Unlink', list: [] },
               ]
             : [],
           submenuButtons: [],

@@ -32,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
 ]
 
@@ -404,6 +405,55 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+      data: (_networkRuleId, data, networkRule) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: networkRule
+            ? [
+                {
+                  label: `${networkRule.name}`,
+                  list: [
+                    {
+                      label: 'All network rules',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add network rule',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(networkRule.id)
+                    ),
+                  },
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(networkRule.id),
+                      'linked-resources'
+                    ),
+                  },
+                },
+                { label: 'Unlink', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
         },
       }),
     },

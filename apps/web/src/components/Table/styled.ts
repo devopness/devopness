@@ -226,9 +226,9 @@ export const TableCellWrapper = styled.div`
   align-items: center;
 `
 
-export const TableCellValue = styled.div`
+export const TableCellValue = styled.div<{ overflowVisible?: boolean }>`
   user-select: all;
-  overflow: hidden;
+  overflow: ${(props) => (props.overflowVisible ? 'visible' : 'hidden')};
   text-overflow: ellipsis;
   white-space: nowrap;
 `

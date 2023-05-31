@@ -73,6 +73,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
 ]
@@ -2024,6 +2025,54 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   },
                 },
                 { label: 'Link to a server', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+      data: (params, data, application) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: application
+            ? [
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(data.navigateBasePath),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
+                  },
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id),
+                      'linked-resources'
+                    ),
+                  },
+                },
+                { label: 'Unlink', list: [] },
               ]
             : [],
           submenuButtons: [],

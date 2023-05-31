@@ -92,6 +92,10 @@ declare module 'react-table' {
      */
     skeletonImage?: any
     /**
+     * Control cell overflow
+     */
+    cellOverflowVisible?: boolean
+    /**
      * Custom component injection to render a subline
      */
     customSubRowInjection?: (row: Row<D>) => JSX.Element

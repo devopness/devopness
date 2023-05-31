@@ -12,6 +12,7 @@ import {
   ResourceTypesInApp,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import { useEnvironments } from 'src/redux/environments'
@@ -50,6 +51,8 @@ const LinkResourceForm = ({
   >(undefined)
   const { openedEnvironment } = useEnvironments()
   const { create: createLinkBetweenResources, isCreating } = useLinkResource()
+  const { location } = useLocation()
+  const previous_pathname = location.state?.previous_pathname ?? '../'
 
   useEffect(() => {
     if (openedEnvironment.data && openedEnvironment.data?.servers) {
@@ -97,7 +100,7 @@ const LinkResourceForm = ({
       },
       () => {
         notifySuccess(`Resource successfully linked`)
-        navigate('../')
+        navigate(previous_pathname)
       },
       (response) => {
         notifyError(response.message)
@@ -144,7 +147,7 @@ const LinkResourceForm = ({
           <Button
             key="cancel"
             type="button"
-            onClick={() => navigate('../')}
+            onClick={() => navigate(previous_pathname)}
             buttonType={ButtonType.OutlinedSecondary}
           >
             Cancel

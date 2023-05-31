@@ -12,6 +12,7 @@ import SelectCustom from './SelectCustom'
 import Steppers from './Steppers'
 import Text from './Text'
 import TextArea from './TextArea'
+import UnlinkResource from './UnlinkResource'
 
 export {
   Container,
@@ -27,6 +28,7 @@ export {
   SelectCustom,
   Loading,
   Remove,
+  UnlinkResource,
   LinkResource,
 }
 

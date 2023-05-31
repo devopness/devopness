@@ -33,6 +33,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/servers/[0-9]/unlink[/]?$',
 ]
 
 interface GetStaticData {
@@ -339,6 +340,51 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+      data: (sshKeyId, data, sshKey) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: sshKey
+            ? [
+                {
+                  label: `${sshKey.name}`,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKey.id)),
+                  },
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(sshKey.id),
+                      'linked-resources'
+                    ),
+                  },
+                },
+                { label: 'Unlink', list: [] },
+              ]
+            : [],
+          submenuButtons: [],
         },
       }),
     },

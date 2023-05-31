@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect } from 'react'
 import { Column } from 'react-table'
 
-import { Grid } from '@material-ui/core'
+import path from 'path'
 
+import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -75,6 +76,7 @@ type ResourceLinksTableProps = {
   formatResourceUrl: (
     args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>
   ) => string
+  pathname?: string
   label?: string
   loadingTableSkeleton?: CellProps[]
   resourceType?: keyof PipelineResourceTypes | null
@@ -88,6 +90,7 @@ export function ResourceLinksTable({
   resourceType,
   resourceId,
   formatResourceUrl,
+  pathname,
 }: ResourceLinksTableProps) {
   const headerTitle = {
     parent: 'DEPENDS ON',
@@ -101,7 +104,7 @@ export function ResourceLinksTable({
     parent: 'This resource does not have any linked resource it depends on',
     child: 'This resource does not have any linked resource dependencies',
   } as const
-  const { navigate } = useLocation()
+  const { navigate, location } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
@@ -151,7 +154,7 @@ export function ResourceLinksTable({
       accessor: 'actions',
       Header: '',
       Cell: ({ row }) => (
-        <Grid>
+        <ActionsContainer key={`${row.original.id}/details`}>
           <Button
             buttonType={ButtonType.OutlinedSecondary}
             onClick={() =>
@@ -166,7 +169,21 @@ export function ResourceLinksTable({
           >
             Details
           </Button>
-        </Grid>
+          <Button
+            onClick={() =>
+              navigate(
+                path.join(
+                  pathname ?? location.pathname,
+                  `servers/${row.original.id}/unlink`
+                )
+              )
+            }
+            typeSize="medium"
+            disabled={row.original.type !== 'server'}
+          >
+            Unlink
+          </Button>
+        </ActionsContainer>
       ),
     },
   ]
@@ -191,6 +208,7 @@ export function ResourceLinksTable({
         hoverColor={getColor('background')}
         headerMaxWidth="75px"
         cellMaxWidth="30px"
+        cellOverflowVisible
       />
     </TableWrapper>
   )

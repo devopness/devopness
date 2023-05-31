@@ -233,7 +233,7 @@ const loadingTableCells = {
     { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
-      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
       alignEnd: true,
     },
   ],
@@ -242,7 +242,7 @@ const loadingTableCells = {
     { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
-      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
       alignEnd: true,
     },
   ],

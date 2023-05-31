@@ -192,6 +192,7 @@ const RemoveForm = ({
           formatResourceUrl={({ resourceId, resourceType }) =>
             `/projects/${projectId}/${collection}/${collectionId}/${resourceType}s/${resourceId}`
           }
+          pathname={`/projects/${projectId}/${collection}/${collectionId}/${resourceType}/${resourceId}/linked-resources`}
         />
       </ConditionalComponent>
 
