@@ -4,7 +4,9 @@ import { HLocation } from '@reach/router'
 
 import useLocation from 'src/hooks/useLocation'
 
-const getUrlParam = (param: string, urlParams: HLocation) => {
+type UrlParamProps = HLocation<{ search: string } | null | undefined>
+
+const getUrlParam = (param: string, urlParams: UrlParamProps) => {
   const search = new URLSearchParams(urlParams.search)
   return search.get(param)
 }
@@ -19,12 +21,12 @@ export const usePagination = (props?: UsePaginationProps) => {
   const [pageCount, setPageCount] = useState<number | null>(null)
   const { navigate, location: search } = useLocation()
   const [currentPage, setCurrentPage] = useState<number | null>(
-    parseInt(getUrlParam('page', search) || '') || null
+    parseInt(getUrlParam('page', search as UrlParamProps) || '') || null
   )
   const getPageParams = (page: number | null) => `?page=${page}`
 
   useEffect(() => {
-    const urlPageParam = getUrlParam('page', search)
+    const urlPageParam = getUrlParam('page', search as UrlParamProps)
     if (urlPageParam) {
       if (parseInt(urlPageParam) <= 0 || !parseInt(urlPageParam)) {
         shouldUpdatePageUrlParam &&

@@ -8,8 +8,8 @@ import {
   NavigateOptions,
 } from '@reach/router'
 
-export interface HistoryLocationProps extends HistoryLocation {
-  state: {
+export type HistoryLocationProps = Omit<HistoryLocation, 'state'> & {
+  state?: {
     previous_href?: string
     previous_pathname?: string
     previous_search?: string

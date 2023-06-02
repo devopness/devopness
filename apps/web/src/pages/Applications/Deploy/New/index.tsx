@@ -60,7 +60,7 @@ const DeployForm = ({ applicationId }: DeployProps) => {
   }, [applicationDeployments.success])
 
   const onCancel = () => {
-    const { previous_pathname } = location.state
+    const previous_pathname = location.state?.previous_pathname
     if (previous_pathname) {
       navigate(previous_pathname)
     } else {

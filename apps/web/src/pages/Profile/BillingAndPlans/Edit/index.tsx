@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 
-import type { RouteComponentProps, WindowLocation } from '@reach/router'
+import type { RouteComponentProps } from '@reach/router'
 
 import {
   ConfirmButton,
@@ -27,11 +27,7 @@ export interface CloudProviderOptions {
 }
 
 export type BillingAndPlansEditProps = Omit<RouteComponentProps, 'location'> & {
-  location?:
-    | WindowLocation<
-        HistoryLocationProps['state'] & { failed_operation: boolean }
-      >
-    | undefined
+  location?: HistoryLocationProps & { state?: { failed_operation?: boolean } }
 }
 
 function parsePreviousTitle(title: string) {
@@ -45,7 +41,7 @@ const Edit = (props: BillingAndPlansEditProps) => {
   const activeSubscription = userBilling?.active_subscription
   const { userUrls, isLoading: isLoadingUserUrls } = useUserUrls()
   const { notifySuccess } = useNotifications()
-  const failedOperation = !!props.location?.state.failed_operation
+  const failedOperation = !!props.location?.state?.failed_operation
 
   useEffect(() => {
     if (urlSearchParams.get('subscription_action') === 'confirm') {
