@@ -123,7 +123,7 @@ const useTeam = (
     teamId: number,
     invitation: SdkModels.InvitationTeamCreate,
     callbackSuccess: (response: ApiResponse<SdkModels.Invitation>) => void,
-    callbackError?: (error: Error) => void
+    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
   ) => {
     apiMutate(
       () =>

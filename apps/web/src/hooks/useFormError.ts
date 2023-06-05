@@ -1,7 +1,12 @@
 import { useEffect } from 'react'
-import { ErrorOption } from 'react-hook-form'
 
 import { SdkExceptions } from '@devopness/sdk-js'
+
+type ErrorOption = {
+  type: 'api'
+  message: string
+  shouldFocus?: boolean
+}
 
 type ParseApiError = (
   error: Error & {
@@ -19,11 +24,11 @@ export const parseApiError: ParseApiError = (error) => {
       fieldError: [error.message, { type: 'api', message: error.message }],
     }
   } else {
-    const parsedError: SdkExceptions.ErrorResponseData = JSON.parse(
+    const parsedError: SdkExceptions.ErrorResponseData['errors'] = JSON.parse(
       JSON.stringify(error)
     ).errors
 
-    if (!parsedError)
+    if (!parsedError || !parsedError.length)
       return {
         formError: { field: '', apiMessage: error.message },
         fieldError: [error.message, { type: 'api', message: error.message }],

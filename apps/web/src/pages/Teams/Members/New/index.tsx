@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { SubmitHandler, useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -27,7 +27,8 @@ interface NewMemberProps {
 }
 
 const NewMember = ({ teamId, projectId }: NewMemberProps) => {
-  const { register, handleSubmit, formState, setError } = useForm()
+  const { register, handleSubmit, formState, setError } =
+    useForm<SdkModels.InvitationTeamCreate>()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
   const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
@@ -50,15 +51,15 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   const backToMembersList = () => navigate(`../members`)
   const backToInvitationsList = () => navigate(`./invitations`)
 
-  const submitForm = async ({ email }: Record<string, any>) => {
-    const newInvitation: SdkModels.InvitationTeamCreate = {
-      email,
-    }
-
-    try {
-      await invitation(Number(teamId), newInvitation, ({ data }) => {
+  const submitForm: SubmitHandler<SdkModels.InvitationTeamCreate> = async (
+    newInvitation
+  ) => {
+    await invitation(
+      Number(teamId),
+      newInvitation,
+      ({ data }) => {
         notifySuccess(
-          `Invitation sent to ${email} to confirm membership. ${
+          `Invitation sent to ${newInvitation.email} to confirm membership. ${
             !data.user.active
               ? 'Unverified accounts will accept only the most recent invite!'
               : ''
@@ -66,18 +67,22 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
         )
         mutate()
         backToInvitationsList()
-      })
-    } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError(parsedError.formError.apiMessage)
-        setError(...parsedError.fieldError)
-      } else if (error.message) {
-        setFormError(String(error.message))
-      } else {
-        setFormError(String(error))
+      },
+      (error) => {
+        if (error?.errors) {
+          const parsedError = parseApiError(error as Error)
+          setFormError(parsedError.formError.apiMessage)
+          const [field, options] = parsedError.fieldError
+          if (field === 'email') {
+            setError('email', options)
+          }
+        } else if (error.message) {
+          setFormError(String(error.message))
+        } else {
+          setFormError(String(error))
+        }
       }
-    }
+    )
   }
 
   return (
