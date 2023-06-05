@@ -158,10 +158,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     service: SdkModels.Service,
     userPermissions: string[] | undefined
   ) => {
-    if (service?.auto_generated) {
-      return 'Auto-generated services cannot be removed.'
-    }
-
     if (!userPermissions?.includes('service:delete')) {
       return 'Only users with required permissions can manage.'
     }
@@ -307,17 +303,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
                 {
                   label: 'Remove',
-                  onClick:
-                    userPermissions?.includes('service:delete') &&
-                    !service?.auto_generated
-                      ? navigateTo(
-                          `${data.navigateBasePath}/${serviceId}/remove/`
-                        )
-                      : undefined,
+                  onClick: userPermissions?.includes('service:delete')
+                    ? navigateTo(
+                        `${data.navigateBasePath}/${serviceId}/remove/`
+                      )
+                    : undefined,
                   tooltip: handleTooltipRemoveOption(service, userPermissions),
-                  disabled:
-                    !userPermissions?.includes('service:delete') ||
-                    service?.auto_generated,
+                  disabled: !userPermissions?.includes('service:delete'),
                   color: Colors.failed,
                 },
                 {
