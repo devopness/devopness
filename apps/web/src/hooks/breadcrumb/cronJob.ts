@@ -143,11 +143,11 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   label: cronJob?.name,
                   list: [
                     {
-                      label: 'All cronjobs',
+                      label: 'All cron jobs',
                       onClick: navigateTo(`${data.navigateBasePath}/`),
                     },
                     {
-                      label: 'Add cronjob',
+                      label: 'Add cron job',
                       onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
                   ],
