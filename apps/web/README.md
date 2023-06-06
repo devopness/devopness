@@ -12,7 +12,11 @@ This project is the `Devopness` frontend web application.
 ## Prerequisites
 - [Docker](https://www.docker.com/products/docker-desktop/)
 - [make](https://www.gnu.org/software/make/)
-  - `make` is pre-installed in most Linux systems. In `macOS` it is included as part of the `Xcode` command line utils
+  - `make` is pre-installed in most Linux systems.
+  - In `macOS` it is included as part of the `Xcode` command line utils. It can be installed with the following command:
+  ```
+  xcode-select --install
+  ```
 - [Node.js](https://nodejs.org) - Required as `husky` needs `npx` available on git pre-commit hooks
   - [nvm](https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating) is recommended, as it makes it easier to switch between `Node.js` versions
 
