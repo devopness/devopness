@@ -55,6 +55,7 @@ import { RiTeamLine } from '@react-icons/all-files/ri/RiTeamLine'
 
 import { getImageAssetURLFor } from './assets'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
+import FlexContainer from 'src/components/Container/Flex'
 
 const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')
 const bitbucketWhiteSVG = getImageAssetURLFor('icons_svgs/bitbucket_white.svg')
@@ -201,6 +202,30 @@ const iconLoader = (
         />
       )
   }
+}
+
+type IconLoaderProps = {
+  accessorName?: IconType
+  size?: number
+  color?: string
+  opacity?: number
+  label?: string
+  text?: string
+}
+export const IconLoader = ({
+  accessorName = '',
+  size = 13,
+  color = '',
+  opacity = 1,
+  label = '',
+  text = '',
+}: IconLoaderProps) => {
+  return (
+    <FlexContainer direction="row" gap="5px">
+      <>{iconLoader(accessorName, size, color, opacity, label)}</>
+      {text && <span>{text}</span>}
+    </FlexContainer>
+  )
 }
 
 export default iconLoader

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
 
+import { capitalize } from 'lodash'
 import PropTypes from 'prop-types'
 
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import ViewDetails from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { IconLoader } from 'src/helpers/iconLoader'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
@@ -20,6 +22,11 @@ const Server = ({ projectId, environmentId, serverId }) => {
   )
 
   const formatDetailsToComponent = (server) => {
+    const osInfos = server?.os_version_code?.split('_')
+    const osName = osInfos && osInfos[0]
+    const osVersionMajor = osInfos && osInfos[1]
+    const osVersionMinor = osInfos && osInfos[2]
+
     const detailsToComponent = [
       {
         category: 'Server',
@@ -28,6 +35,18 @@ const Server = ({ projectId, environmentId, serverId }) => {
           {
             label: 'Provider',
             value: server.provider_name_human_readable,
+            type: 'text',
+          },
+          {
+            label: 'OS',
+            value: osInfos && (
+              <IconLoader accessorName={osName} text={capitalize(osName)} />
+            ),
+            type: 'text',
+          },
+          {
+            label: 'OS version',
+            value: osInfos && `${osVersionMajor}.${osVersionMinor}`,
             type: 'text',
           },
           {
