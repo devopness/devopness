@@ -15,6 +15,7 @@ export type FieldTypes = 'text' | 'boolean' | 'number' | 'string'
 interface MapFieldProps {
   type: FieldTypes
   name: string
+  sensitive?: boolean
   label?: {
     value: string
     help?: boolean
@@ -25,6 +26,7 @@ interface MapFieldProps {
 }
 export interface DynamicFieldProps {
   name: string
+  sensitive?: boolean
   validation: {
     type: FieldTypes
     required: boolean
@@ -46,7 +48,7 @@ export interface DynamicFieldProps {
 
 const MapField = ({ type, ...props }: MapFieldProps) =>
   ({
-    string: <Input {...props} type="text" />,
+    string: <Input {...props} type={props.sensitive ? 'password' : 'text'} />,
     text: <TextArea {...props} type={type} />,
     number: <Input {...props} type={type} />,
     boolean: (
@@ -63,6 +65,7 @@ const MapField = ({ type, ...props }: MapFieldProps) =>
 export const DynamicField = ({
   defaultValue,
   name,
+  sensitive,
   validation: { min, max, type, required },
   form,
   error,
@@ -121,6 +124,7 @@ export const DynamicField = ({
             type={type}
             inputref={ref}
             error={error}
+            sensitive={sensitive}
             data-testid="rendered-field"
             {...props}
           />

@@ -19,8 +19,9 @@ enum FieldType {
 
 const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
   const normalizedSettings = settings.map(
-    ({ name, validation, default_value, name_human_readable }) => ({
+    ({ name, validation, default_value, name_human_readable, sensitive }) => ({
       name,
+      sensitive,
       defaultValue: default_value,
       name_human_readable,
       validation: {
@@ -64,13 +65,20 @@ const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
         error={form.errors?.name}
       />
       {normalizedSettings?.map(
-        ({ name, defaultValue, validation, name_human_readable }) => {
+        ({
+          name,
+          defaultValue,
+          validation,
+          name_human_readable,
+          sensitive,
+        }) => {
           return (
             <DynamicField
               defaultValue={defaultValue}
               validation={validation}
               key={name}
               name={name}
+              sensitive={sensitive}
               form={form}
               error={form.errors[name]}
               label={{ value: name_human_readable }}
