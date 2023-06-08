@@ -51,9 +51,10 @@ const NewPipelineForm = ({
 
   const backToPipelinesList = () => navigate(`../`)
 
-  const submitForm = async ({ name }: Record<string, any>) => {
+  const submitForm = async ({ name, operation = '' }: Record<string, any>) => {
     const newPipeline: SdkModels.PipelineCreate = {
       name,
+      operation,
     }
 
     try {

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState, Fragment } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { ResourceType } from '@devopness/sdk-js/dist/api/generated/models'
 import branchStepImage from 'assets/images/deploy_application.png'
 
 import { Img } from './styled'
@@ -176,7 +177,10 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
       environment_id: 0,
       project_id: 0,
       resource_id: 0,
-      resource_type: '',
+      resource_type: ResourceType.Application,
+      operation: '',
+      operation_human_readable: '',
+      resource_type_human_readable: '',
       steps: [],
       updated_at: '',
     }
