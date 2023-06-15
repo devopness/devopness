@@ -53,9 +53,10 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   team: SdkModels.Team,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticData => {
-  const isProjectOwner = project.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/teams/${team?.id}/members`
   const breadcrumbsStyle = {
     borderColor: getColor('teams'),
@@ -202,7 +203,7 @@ const getTeamMemberBreadcrumb = (): BreadcrumbList[] => {
 
 export const useTeamMemberBreadcrumb = (
   { projectId, teamId, teamMemberId, resourceId, collectionId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()

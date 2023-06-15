@@ -93,10 +93,10 @@ const TeamMembership = ({
   }, [teams, isProjectOwner, navigate, path, uri])
 
   useEffect(() => {
-    if (!project?.data || !profile) setIsProjectOwner(false)
-    const isProjectOwnerVar = project?.data.created_by_user?.id === profile?.id
+    if (!project || !profile) setIsProjectOwner(false)
+    const isProjectOwnerVar = project?.created_by_user?.id === profile?.id
     setIsProjectOwner(isProjectOwnerVar)
-  }, [project?.data, profile, setIsProjectOwner])
+  }, [project, profile, setIsProjectOwner])
   const columns: Column<ApplicationTableData>[] = [
     {
       accessor: 'name',

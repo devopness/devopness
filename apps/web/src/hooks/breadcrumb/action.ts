@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 import {
   breadcrumbFetchOptions,
@@ -43,9 +43,9 @@ const handleGetActionLabel = (action: SdkModels.Action) => {
 export const getActionBreadcrumb = (
   openedAction: SdkModels.Action,
   profileId: number | undefined,
-  project: ApiResponse<SdkModels.Project>
+  project: SdkModels.Project
 ): Route[] => {
-  const isProjectOwner = project?.data.created_by_user?.id === profileId
+  const isProjectOwner = project?.created_by_user?.id === profileId
 
   if (openedAction !== null) {
     const action = openedAction
@@ -113,10 +113,7 @@ export const getActionBreadcrumb = (
             }
           }
         }
-        const profileBreadcrumb = getProfileBreadcrumb(
-          project.data,
-          isProjectOwner
-        )
+        const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
         return [
           {

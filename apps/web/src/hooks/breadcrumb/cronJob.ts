@@ -55,9 +55,10 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticDataType => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project?.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/cronjobs`
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -472,7 +473,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
 
 export const useCronJobBreadcrumb = (
   { projectId, environmentId, cronjobId, resourceId, collectionId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -498,11 +499,7 @@ export const useCronJobBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(
-        project?.data,
-        environmentData,
-        profile?.id
-      )
+      const genericData = getStaticData(project, environmentData, profile?.id)
       setBreadcrumb({
         ...currentOptions.data(
           cronjobId,

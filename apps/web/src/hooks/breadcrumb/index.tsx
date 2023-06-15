@@ -1,5 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
+import { navigate, NavigateOptions } from '@reach/router'
 
 import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import { DropdownOption } from 'src/components/Dropdown'
@@ -52,13 +52,17 @@ export interface Route {
   }
 }
 
-export const navigateTo = (to: string) => () => {
-  navigate(to, {
-    state: {
-      previous_pathname: location.pathname,
-    },
-  })
-}
+export const navigateTo =
+  <T extends {} = {}>(to: string, options?: NavigateOptions<T>) =>
+  () => {
+    navigate(to, {
+      ...options,
+      state: {
+        ...options?.state,
+        previous_pathname: location.pathname,
+      },
+    })
+  }
 export const getProfileBreadcrumb = (
   project: SdkModels.ProjectRelation,
   isProjectOwner: boolean

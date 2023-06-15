@@ -31,7 +31,7 @@ const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
 const getDeploymentBreadcrumb = (
   project: SdkModels.Project,
   environment: SdkModels.Environment | undefined,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   application?: SdkModels.Application
 ) => {
   const isProjectOwner = project?.created_by_user?.id === profile?.id
@@ -238,7 +238,7 @@ export const useDeploymentBreadcrumb = ({
   useEffect(() => {
     if (project) {
       const routeOptions = getDeploymentBreadcrumb(
-        project?.data,
+        project,
         environment,
         profile,
         application

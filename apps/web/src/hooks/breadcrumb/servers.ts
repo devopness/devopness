@@ -14,7 +14,6 @@ import {
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { BreadcrumbStateType } from 'src/redux/breadcrumb/reducer'
@@ -51,9 +50,10 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticData => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project?.created_by_user?.id === profileId
 
   const navigateBasePath = `/projects/${project?.id}/environments/${environment?.id}/servers`
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
@@ -325,7 +325,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
 
 export const useServersBreadcrumb = (
   { projectId, environmentId, serverId, resourceId, resourceType }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -350,11 +350,7 @@ export const useServersBreadcrumb = (
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
-      const genericData = getStaticData(
-        project.data,
-        environmentData,
-        profile?.id
-      )
+      const genericData = getStaticData(project, environmentData, profile?.id)
       setBreadcrumb({
         ...currentOptions.data(serverId, genericData, server?.data),
         path: location.pathname,

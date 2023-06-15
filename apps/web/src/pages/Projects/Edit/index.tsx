@@ -53,10 +53,10 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   }
 
   useEffect(() => {
-    if (project?.data) {
-      setValue('name', project?.data.name)
+    if (project) {
+      setValue('name', project?.name)
     }
-  }, [project?.data])
+  }, [project])
 
   return (
     <Container>
@@ -72,7 +72,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
           placeholder="Your project"
           disabled={isUpdating || isValidating}
           error={formState.errors?.name}
-          defaultValue={project?.data?.name}
+          defaultValue={project?.name}
           inputref={register({
             required: true,
           })}

@@ -56,9 +56,10 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticDataType => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project?.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/daemons`
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -452,7 +453,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
 
 export const useDaemonsBreadcrumb = (
   { projectId, environmentId, daemonId, resourceId, collectionId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -478,11 +479,7 @@ export const useDaemonsBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(
-        project.data,
-        environmentData,
-        profile?.id
-      )
+      const genericData = getStaticData(project, environmentData, profile?.id)
       setBreadcrumb({
         ...currentOptions.data(
           daemonId || resourceId,

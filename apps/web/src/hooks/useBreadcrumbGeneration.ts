@@ -19,6 +19,7 @@ import { useTeamInvitationBreadcrumb } from 'src/hooks/breadcrumb/teamInvitation
 import { useTeamMemberBreadcrumb } from 'src/hooks/breadcrumb/teamMember'
 import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import useLocation from 'src/hooks/useLocation'
+import type { LocationStateProps } from 'src/pages/Environments/Summary'
 import { useRoutes } from 'src/redux/routes'
 import { Params } from 'src/redux/routes/reducer'
 import useProfile from 'src/services/hooks/profile'
@@ -27,7 +28,7 @@ const useBreadcrumbGeneration = () => {
   const {
     routes: { params },
   } = useRoutes()
-  const { location } = useLocation()
+  const { location } = useLocation<LocationStateProps>()
   const { profile } = useProfile({ revalidateOnFocus: false })
   const filterParams = (
     params: Params | null,

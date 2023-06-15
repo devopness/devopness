@@ -55,9 +55,10 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticData => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project?.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/ssh-keys`
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -447,7 +448,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
 
 export const useSshKeysBreadcrumb = (
   { projectId, environmentId, sshKeyId, collectionId, resourceId }: Params,
-  profile: SdkModels.Server,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -472,11 +473,7 @@ export const useSshKeysBreadcrumb = (
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
-      const genericData = getStaticData(
-        project.data,
-        environmentData,
-        profile?.id
-      )
+      const genericData = getStaticData(project, environmentData, profile?.id)
       setBreadcrumb({
         ...currentOptions.data(
           sshKeyId || resourceId,

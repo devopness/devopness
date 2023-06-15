@@ -89,7 +89,7 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticData => {
   const openedServiceEnvironmentId = (
     service: SdkModels.Service
@@ -101,7 +101,8 @@ const getStaticData = (
     return { environment_id: Number(undefined) }
   }
 
-  const isProjectOwner = project.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project.created_by_user?.id === profileId
 
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -1151,7 +1152,7 @@ export const useServiceBreadcrumb = (
     resourceId,
     subResourceId,
   }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -1187,11 +1188,7 @@ export const useServiceBreadcrumb = (
       const currentOptions = routeOptions.find(({ regex }) =>
         location.pathname.match(regex)
       ) as BreadcrumbList
-      const genericData = getStaticData(
-        project.data,
-        environmentData,
-        profile?.id
-      )
+      const genericData = getStaticData(project, environmentData, profile?.id)
       setBreadcrumb({
         ...currentOptions.data(
           serviceId || resourceId,

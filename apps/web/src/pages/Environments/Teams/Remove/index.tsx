@@ -114,7 +114,7 @@ const RemoveTeamMembershipForm = ({
 
   useEffect(() => {
     if (!isLoadingProfile && !isLoadingProject) {
-      if (project?.data?.created_by_user?.id !== profile?.id) {
+      if (project?.created_by_user?.id !== profile?.id) {
         backToTeamMembershipList()
       }
     }

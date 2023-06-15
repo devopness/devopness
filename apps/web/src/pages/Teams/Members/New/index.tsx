@@ -42,7 +42,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
 
   useEffect(() => {
     if (profile && project) {
-      if (profile.id !== project.data.created_by_user?.id) {
+      if (profile.id !== project.created_by_user?.id) {
         navigate(`/projects/${projectId}/environments/`)
       }
     }

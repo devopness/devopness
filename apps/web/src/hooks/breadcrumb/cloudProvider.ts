@@ -41,14 +41,16 @@ interface BreadcrumbList {
   ): Route
 }
 
-const getStaticData = (profile: SdkModels.User): GetStaticDataType => {
+const getStaticData = (
+  profile: SdkModels.User | undefined
+): GetStaticDataType => {
   const navigateBasePath = '/profile/cloud-providers'
   const profileBreadcrumb = {
     badge: {
       bgColor: '#4a526a',
       textColor: '#FFF',
     },
-    label: profile ? profile.name : '',
+    label: profile?.name ?? 'Username',
     onClick: navigateTo('/projects'),
     list: [],
   }
@@ -222,7 +224,7 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
 
 export const useCloudProviderBreadcrumb = (
   { credentialId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()

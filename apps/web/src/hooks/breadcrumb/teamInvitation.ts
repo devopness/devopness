@@ -76,7 +76,7 @@ const getTeamInvitationBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useTeamInvitationBreadcrumb = (
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()

@@ -8,7 +8,7 @@ const useIsProjectOwner = (): boolean => {
   const { routes } = useRoutes()
 
   const { project } = useProject(int(routes.params?.projectId))
-  return profile?.id === project?.data.created_by_user?.id
+  return profile?.id === project?.created_by_user?.id
 }
 
 export default useIsProjectOwner

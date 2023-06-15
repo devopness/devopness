@@ -78,7 +78,7 @@ const getBillingBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useBillingBreadcrumb = (
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()

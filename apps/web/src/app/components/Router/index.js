@@ -494,6 +494,11 @@ const Router = () => {
                   fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
                 <RouteWrapper
+                  path="/archived"
+                  Component={Environments.Summary}
+                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                />
+                <RouteWrapper
                   path="add"
                   Component={Environments.New}
                   fallback={

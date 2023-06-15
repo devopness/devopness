@@ -258,13 +258,13 @@ export const useProjectsBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(project?.data, profile?.id)
+      const genericData = getStaticData(project, profile?.id)
       setBreadcrumb({
-        ...currentOptions.data(genericData, project?.data, setDeleteDialog),
+        ...currentOptions.data(genericData, project, setDeleteDialog),
         path: location.pathname,
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project?.data, projectId, location])
+  }, [project, projectId, location])
   return {}
 }

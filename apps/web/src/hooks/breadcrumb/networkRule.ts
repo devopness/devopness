@@ -54,9 +54,10 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticDataType => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project?.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/network-rules`
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -521,7 +522,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
 
 export const useNetworkRuleBreadcrumb = (
   { projectId, environmentId, networkRuleId, collectionId, resourceId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -547,11 +548,7 @@ export const useNetworkRuleBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(
-        project.data,
-        environmentData,
-        profile?.id
-      )
+      const genericData = getStaticData(project, environmentData, profile?.id)
       setBreadcrumb({
         ...currentOptions.data(
           networkRuleId || resourceId,

@@ -51,7 +51,7 @@ interface BreadcrumbList {
 }
 
 const getStaticData = (
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   providers: ProvidersData
 ): GetStaticDataType => {
   const navigateBasePath = '/profile/source-providers'
@@ -60,7 +60,7 @@ const getStaticData = (
       bgColor: '#4a526a',
       textColor: '#FFF',
     },
-    label: profile ? profile.name : '',
+    label: profile?.name ?? 'Username',
     onClick: navigateTo('/projects/'),
     list: [],
   }
@@ -245,7 +245,7 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
 
 export const useSourceProviderBreadcrumb = (
   { sourceProviderId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()

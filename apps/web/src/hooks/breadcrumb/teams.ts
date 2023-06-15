@@ -47,9 +47,10 @@ interface BreadcrumbList {
 
 const getStaticData = (
   project: SdkModels.Project,
-  profileId: number
+  profileId: number | undefined
 ): GetStaticData => {
-  const isProjectOwner = project.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project.created_by_user?.id === profileId
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
   const navigateBasePath = `/projects/${project.id}/teams`
@@ -446,7 +447,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
 
 export const useTeamBreadcrumb = (
   { projectId, teamId, collectionId }: Params,
-  profile: SdkModels.User,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -466,7 +467,7 @@ export const useTeamBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
 
-      const genericData = getStaticData(project.data, profile?.id)
+      const genericData = getStaticData(project, profile?.id)
 
       setBreadcrumb({
         ...currentOptions.data(genericData, team?.data),

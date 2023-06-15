@@ -103,10 +103,11 @@ const getStaticData = (
   project: SdkModels.Project,
   environment: SdkModels.Environment,
   application: SdkModels.Application,
-  profileId: number,
+  profileId: number | undefined,
   params: Params
 ): GetStaticData => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
+  const isProjectOwner =
+    !!profileId && project?.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/applications`
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -2142,7 +2143,7 @@ export const useApplicationBreadcrumb = (
     subResourceType,
     subResourceId,
   }: Params,
-  profile: SdkModels.Application,
+  profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -2186,7 +2187,7 @@ export const useApplicationBreadcrumb = (
       ) as BreadcrumbList
 
       const genericData = getStaticData(
-        project.data,
+        project,
         environmentData,
         application,
         profile?.id,

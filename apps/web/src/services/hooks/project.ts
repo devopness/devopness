@@ -1,4 +1,4 @@
-import { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
@@ -13,11 +13,9 @@ const useProject = (
   options: SWRConfiguration = {}
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating, mutate } = useSWR(
-    projectId ? [projectId] : undefined,
-    fetcher,
-    options
-  )
+  const { data, error, isValidating, mutate } = useSWR<
+    ApiResponse<SdkModels.Project>
+  >(projectId ? [projectId] : undefined, fetcher, options)
 
   interface UpdateDataProps {
     projectId: number
@@ -43,7 +41,7 @@ const useProject = (
   }
 
   return {
-    project: data,
+    project: data?.data,
     loading: !error && !data,
     isValidating,
     isError: error,

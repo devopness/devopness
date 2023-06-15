@@ -8,27 +8,30 @@ import {
   NavigateOptions,
 } from '@reach/router'
 
-export type HistoryLocationProps = Omit<HistoryLocation, 'state'> & {
+export type HistoryLocationProps<T extends {} = {}> = Omit<
+  HistoryLocation,
+  'state'
+> & {
   state?: {
     previous_href?: string
     previous_pathname?: string
     previous_search?: string
     previous_title?: string
   }
-}
+} & { state?: T }
 
-export interface NavigateHistoryProps {
-  location: HistoryLocationProps
+export interface NavigateHistoryProps<T extends {} = {}> {
+  location: HistoryLocationProps<T>
   navigate: (
     to: string | number,
-    options?: NavigateOptions<{}> | undefined
+    options?: NavigateOptions<T> | undefined
   ) => Promise<void>
 }
 
-const useLocation = () => {
-  const initialState: NavigateHistoryProps = {
+const useLocation = <T extends {}>() => {
+  const initialState: NavigateHistoryProps<T> = {
     location: globalHistory.location,
-    navigate: (to: any, options?: NavigateOptions<{}>) => {
+    navigate: (to: any, options?: NavigateOptions<T>) => {
       if (isNaN(Number(to))) {
         const newOptions = {
           ...options,
@@ -46,7 +49,7 @@ const useLocation = () => {
     },
   }
 
-  const [state, setState] = useState<NavigateHistoryProps>(initialState)
+  const [state, setState] = useState(initialState)
 
   useEffect(() => {
     const removeListener = globalHistory.listen(

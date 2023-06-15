@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { Redirect } from '@reach/router'
+import path from 'path'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -11,10 +13,12 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useEnvironments from 'src/services/hooks/environments'
+import useProfile from 'src/services/hooks/profile'
+import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
 const EMPTY_ENVIRONMENTS = getImageAssetURLFor('environments_module.svg')
@@ -35,7 +39,7 @@ interface ListCardsProps {
 }
 
 const ListCards = ({ environmentsCardData }: ListCardsProps) => {
-  const { navigate }: NavigateHistoryProps = useLocation()
+  const { navigate } = useLocation()
 
   const navigateTo = (modulePath: string) => () => {
     navigate(modulePath)
@@ -60,13 +64,37 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
   )
 }
 
+export type LocationStateProps = { show_archived_environments?: boolean }
+
 const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
   const { pagination, currentPage, setPageCount } = usePagination()
+
+  const { location } = useLocation<LocationStateProps>()
+  const { project, loading: isProjectLoading } = useProject(Number(projectId))
+  const { profile: currentUser, isLoading: isProfileLoading } = useProfile()
+  const isLoading = isProjectLoading || isProfileLoading
+  const isCurrentUserProjectOwner =
+    currentUser?.id === project?.created_by_user?.id
+  const isUserOnArchivedEnvironmentListRoute =
+    location.pathname.includes('archived')
+  const shouldGetArchivedEnvironments =
+    isUserOnArchivedEnvironmentListRoute && isCurrentUserProjectOwner
+  const shouldRedirectUser =
+    !isLoading &&
+    !!currentUser &&
+    !!project &&
+    isUserOnArchivedEnvironmentListRoute &&
+    !shouldGetArchivedEnvironments
+
   const environments = useBreadcrumbState(
-    useEnvironments(int(projectId), currentPage)
+    useEnvironments({
+      projectId: int(projectId),
+      page: currentPage,
+      getArchivedEnvironments: shouldGetArchivedEnvironments,
+    })
   )
 
   useEffect(() => {
@@ -112,6 +140,17 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
       setPersistedProjectOnboarding('false')
     }
   }, [projectOnBoarding])
+
+  if (shouldRedirectUser) {
+    return (
+      <Redirect
+        noThrow
+        to={path.join('/', 'projects', projectId, 'environments')}
+        replace
+      />
+    )
+  }
+
   return (
     <>
       <IF
