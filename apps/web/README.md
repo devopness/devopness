@@ -83,7 +83,7 @@ Start the project as a `Node.js®` app in development mode.
 
 ### yarn build
 
-Just build the application assets in production mode, without starting it.
+Build the application assets in production mode, without starting it.
 
 ### yarn serve
 
