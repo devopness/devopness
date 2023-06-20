@@ -28,7 +28,7 @@ export const parseApiError: ParseApiError = (error) => {
       JSON.stringify(error)
     ).errors
 
-    if (!parsedError || !parsedError.length)
+    if (!parsedError || !Object.keys(parsedError).length)
       return {
         formError: { field: '', apiMessage: error.message },
         fieldError: [error.message, { type: 'api', message: error.message }],

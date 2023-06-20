@@ -32,6 +32,11 @@ const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
             value: pipeline?.resource_type,
             type: DetailsItemTypes.Text,
           },
+          {
+            label: 'Operation',
+            value: pipeline?.operation_human_readable,
+            type: DetailsItemTypes.Text,
+          },
         ],
       },
       {

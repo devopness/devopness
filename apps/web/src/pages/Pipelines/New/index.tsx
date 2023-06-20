@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import {
@@ -10,34 +11,57 @@ import {
   Container,
   Input,
   Label,
+  OptionProps,
+  Select,
   Text,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import {
+  PipelineResourceTypes,
+  ResourceTypeMapper,
+} from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
-import { useApplication } from 'src/services/hooks/application/application'
+import { useResource } from 'src/hooks/useResource'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
 
 interface NewPipelineFormProps {
-  resource: keyof PipelineResourceTypes
+  resourceType: keyof PipelineResourceTypes
   resourceId: string
   environmentId: string
+  navigate: NavigateFn
+}
+
+const resourceTypeMapper: ResourceTypeMapper = {
+  applications: SdkModels.ResourceType.Application,
+  'network-rules': SdkModels.ResourceType.NetworkRule,
+  'ssh-keys': SdkModels.ResourceType.SshKey,
+  'ssl-certificates': SdkModels.ResourceType.SslCertificate,
+  cronjobs: SdkModels.ResourceType.Cronjob,
+  daemons: SdkModels.ResourceType.Daemon,
+  servers: SdkModels.ResourceType.Server,
+  services: SdkModels.ResourceType.Service,
+}
+
+type FormValues = {
+  name: string
+  operation: OptionProps
 }
 
 const NewPipelineForm = ({
-  resource,
+  resourceType,
   resourceId,
   environmentId,
+  navigate,
 }: NewPipelineFormProps) => {
-  const { register, formState, handleSubmit, setError } = useForm()
+  const { register, formState, handleSubmit, setError, control } =
+    useForm<FormValues>()
   const { notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
   const { create, mutate, isCreating } = usePipelinesByResource(
-    resource,
+    resourceType,
     null,
     null
   )
@@ -45,43 +69,57 @@ const NewPipelineForm = ({
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )
-  const { application, isLoading: isLoadingApplication } = useApplication(
-    Number(resourceId)
-  )
-
+  const { data } = useStaticResourceType(resourceTypeMapper[resourceType])
   const backToPipelinesList = () => navigate(`../`)
+  const operationOptions: OptionProps[] = data
+    ? data.supported_operations.map(
+        ({ operation_human_readable, operation }) => ({
+          label: operation_human_readable || '',
+          value: operation || '',
+        })
+      )
+    : []
+  const resource = useResource({
+    resourceType: resourceType,
+    resourceId: int(resourceId),
+  })[resourceType]?.data
 
-  const submitForm = async ({ name, operation = '' }: Record<string, any>) => {
+  const submitForm: SubmitHandler<FormValues> = async ({ name, operation }) => {
     const newPipeline: SdkModels.PipelineCreate = {
       name,
-      operation,
+      operation: operation.value,
     }
 
     try {
       await create(
         {
-          resource,
-          resourceId: int(resourceId) as number,
+          resource: resourceType,
+          resourceId: int(resourceId) ?? 0,
           pipeline: newPipeline,
         },
         () => {
           notifySuccess('Pipeline created successfully')
           mutate()
           backToPipelinesList()
+        },
+        (error) => {
+          const parsedError = parseApiError(error)
+          const allowedFields: string[] = [
+            'name',
+            'operation',
+          ] as (keyof FormValues)[]
+
+          setFormError(parsedError.formError.apiMessage)
+          if (allowedFields.includes(parsedError.fieldError[0]))
+            setError(...parsedError.fieldError)
         }
       )
     } catch (error: any) {
-      if (error?.errors) {
-        const parsedError = parseApiError(error)
-        setFormError(parsedError.formError.apiMessage)
-        setError(...parsedError.fieldError)
-      } else {
-        setFormError(String(error))
-      }
+      setFormError(String(error))
     }
   }
 
-  if (isLoadingEnvironment || isLoadingApplication) {
+  if (isLoadingEnvironment) {
     return (
       <Container>
         <LoadingForm />
@@ -95,8 +133,8 @@ const NewPipelineForm = ({
       <form onSubmit={handleSubmit(submitForm)}>
         <Text
           title="Customize your pipeline with scripts"
-          subTitle="Include your own scripts, order of execution and run user for automate
-              your application deploy process."
+          subTitle={`Include custom steps to run your own scripts, set the execution order and the user account under
+          which the pipeline step will run, so you can fully automate your ${resourceType} deploy process.`}
         />
 
         <Label value="Name" />
@@ -105,7 +143,24 @@ const NewPipelineForm = ({
           name="name"
           error={formState.errors?.name}
           inputref={register({ required: true })}
-          placeholder={`deploy ${environment?.name} ${application?.name}`}
+          placeholder={`deploy ${environment?.name} ${resource?.name}`}
+        />
+        <Label value="Operation" />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <Select
+              inputref={ref}
+              options={operationOptions}
+              error={formState.errors?.operation}
+              {...controllerProps}
+            />
+          )}
+          key="operation"
+          name="operation"
+          placeholder="Select..."
+          rules={{ required: true }}
+          defaultValue={null}
         />
         <GridButtons>
           <CancelButton>

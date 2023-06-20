@@ -1,3 +1,5 @@
+import type { SdkModels } from '@devopness/sdk-js'
+
 export interface ActionResourceTypes {
   applications: string
   cronjobs: string
@@ -116,3 +118,14 @@ export const resourceTypeToIconColorMapper = {
   server: 'server',
   'ssl-certificate': 'applications',
 } as const
+
+export interface ResourceTypeMapper {
+  applications: SdkModels.ResourceType.Application
+  cronjobs: SdkModels.ResourceType.Cronjob
+  daemons: SdkModels.ResourceType.Daemon
+  'network-rules': SdkModels.ResourceType.NetworkRule
+  services: SdkModels.ResourceType.Service
+  'ssh-keys': SdkModels.ResourceType.SshKey
+  servers: SdkModels.ResourceType.Server
+  'ssl-certificates': SdkModels.ResourceType.SslCertificate
+}

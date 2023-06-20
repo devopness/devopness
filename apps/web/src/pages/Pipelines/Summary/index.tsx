@@ -1,6 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react'
 import { Column } from 'react-table'
 
+import path from 'path'
+
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -23,6 +25,7 @@ interface PipelineData {
   id: string
   name: string
   resource_type: string
+  operation_human_readable: string
   created_at?: string
   updated_at?: string | JSX.Element
 }
@@ -31,21 +34,21 @@ interface PipelinesSummaryProps {
   projectId: string
   environmentId: string
   resourceId: string
-  resource: keyof PipelineResourceTypes
+  resourceType: keyof PipelineResourceTypes
 }
 
 const PipelinesSummary = ({
   projectId,
   environmentId,
   resourceId,
-  resource,
+  resourceType,
 }: PipelinesSummaryProps) => {
   const [tableData, setTableData] = useState<PipelineData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
 
   const { data: pipelines, isLoading } = usePipelinesByResource(
-    resource,
+    resourceType,
     parseInt(resourceId),
     currentPage
   )
@@ -59,6 +62,7 @@ const PipelinesSummary = ({
 
   const columns = (): Column<PipelineData>[] => [
     { accessor: 'name', Header: 'NAME' },
+    { accessor: 'operation_human_readable', Header: 'OPERATION TYPE' },
     { accessor: 'updated_at', Header: 'UPDATED AT' },
     {
       accessor: 'actions',
@@ -73,7 +77,16 @@ const PipelinesSummary = ({
               buttonType={ButtonType.OutlinedSecondary}
               onClick={() => {
                 navigate(
-                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/pipelines/${data.row.original.id}/`
+                  path.join(
+                    '/projects',
+                    String(projectId),
+                    'environments',
+                    String(environmentId),
+                    String(resourceType),
+                    String(resourceId),
+                    'pipelines',
+                    String(data.row.original.id)
+                  )
                 )
               }}
             >

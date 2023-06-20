@@ -5,7 +5,6 @@ import {
   Props as SelectProps,
 } from 'react-select'
 
-import ErrorMessageComponent from 'src/components/ErrorMessage'
 import {
   Option,
   SingleValue,
@@ -14,8 +13,8 @@ import {
   NoOptionsMessage,
   Placeholder,
 } from './CustomComponents'
-
 import { ReactSelect, Container } from './styled'
+import ErrorMessageComponent from 'src/components/ErrorMessage'
 
 export interface OptionProps {
   icon?: string
@@ -38,7 +37,6 @@ interface SelectComponentProps extends SelectProps<OptionTypeBase> {
   }
   disabled?: boolean
   readOnly?: boolean
-  inputref?: React.RefObject<HTMLSelectElement>
 }
 
 const reactSelectCustomComponents = {

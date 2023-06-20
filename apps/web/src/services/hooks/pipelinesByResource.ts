@@ -1,4 +1,4 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
@@ -63,7 +63,8 @@ const usePipelinesByResource = (
   }
   const create = async (
     { resource, resourceId, pipeline }: CreateData,
-    callbackSuccess: (response: ApiResponse<SdkModels.Pipeline>) => any
+    callbackSuccess: (response: ApiResponse<SdkModels.Pipeline>) => any,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     apiMutate(
       () =>
@@ -72,7 +73,8 @@ const usePipelinesByResource = (
           PIPELINE_RESOURCE_TYPES[resource],
           pipeline
         ),
-      callbackSuccess
+      callbackSuccess,
+      callbackError
     )
   }
 

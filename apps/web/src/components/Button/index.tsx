@@ -8,6 +8,7 @@ export enum ButtonType {
   Borderless = 'borderless',
   OutlinedSecondary = 'outlinedSecondary',
   OutlinedAuxiliary = 'outlinedAuxiliary',
+  Primary = 'Default',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

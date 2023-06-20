@@ -133,7 +133,14 @@ const useBreadcrumbGeneration = () => {
     profile,
     location
   )
-  useServersBreadcrumb(params || {}, profile, location)
+  useServersBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.servers,
+    }),
+    profile,
+    location
+  )
   useTeamBreadcrumb(
     filterParams(params, {
       collection: ResourceTypes.teams,
