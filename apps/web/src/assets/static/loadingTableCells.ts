@@ -246,6 +246,15 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  environment_cloud_resources: [
+    { name: 'NAME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
+      alignEnd: true,
+    },
+  ],
 }
 
 export default loadingTableCells

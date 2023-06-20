@@ -12,7 +12,7 @@ type Remove = (
   errorCallback?: (response: SdkExceptions.ApiError<any>) => void
 ) => Promise<void>
 
-export type UseConfigFilesReturn = SWRResponse<SdkModels.Environment> & {
+export type UseEnvironmentReturn = SWRResponse<SdkModels.Environment> & {
   isLoading: boolean
   isError: Error
   isUpdating: boolean
@@ -23,6 +23,12 @@ export type UseConfigFilesReturn = SWRResponse<SdkModels.Environment> & {
   ) => any
   remove: Remove
   isRemoving: boolean
+  archive: (
+    environmentId: number | undefined,
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: Error) => void
+  ) => any
+  isArchiving: boolean
 }
 
 const fetcher = async (environmentId: number) =>
@@ -31,7 +37,7 @@ const fetcher = async (environmentId: number) =>
 const useEnvironment = (
   environmentId?: number,
   options: SWRConfiguration = {}
-): UseConfigFilesReturn => {
+): UseEnvironmentReturn => {
   const [isRemoving, setIsRemoving] = useState(false)
   const { apiMutate, isMutating } = useHandleApiMutate()
   const useSWRKey = environmentId
@@ -77,6 +83,19 @@ const useEnvironment = (
     )
   }
 
+  const archive = async (
+    environmentId: number | undefined,
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    if (!environmentId) return
+    apiMutate(
+      () => devopnessApi.environments.archiveEnvironment(environmentId),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     isValidating,
     isUpdating: isMutating,
@@ -87,6 +106,8 @@ const useEnvironment = (
     mutate,
     remove,
     isRemoving,
+    archive,
+    isArchiving: isMutating,
   }
 }
 

@@ -31,7 +31,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/archive[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
@@ -286,13 +286,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only the owner of the project can manage',
                 },
                 {
-                  label: 'Remove',
+                  label: 'Archive',
                   onClick: data.isProjectOwner
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
                           String(environmentId),
-                          'remove'
+                          'archive'
                         )
                       )
                     : undefined,
@@ -339,9 +339,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
-      regex: '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
+      regex: '/projects/[0-9]+/environments/[0-9]+/archive[/]?$',
       data: ({ data, environmentId, environment }) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
+        regex: '/projects/[0-9]+/environments/[0-9]+/archive[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -366,16 +366,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                   label: 'All environments',
                   onClick: navigateTo(data.navigateBasePath),
                 },
-                {
-                  label: 'Add environment',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
+                { label: 'Archive', list: [] },
               ],
-              link: {
-                url: path.join(data.navigateBasePath, String(environmentId)),
-              },
             },
-            { label: 'Remove', list: [] },
           ],
           submenuButtons: [],
         },
