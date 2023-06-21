@@ -64,15 +64,13 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
   )
 }
 
-export type LocationStateProps = { show_archived_environments?: boolean }
-
 const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const [environmentsCardData, setEnvironmentCardData] = useState<
     EnvironmentCardData[]
   >([])
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { location } = useLocation<LocationStateProps>()
+  const { location } = useLocation()
   const { project, loading: isProjectLoading } = useProject(Number(projectId))
   const { profile: currentUser, isLoading: isProfileLoading } = useProfile()
   const isLoading = isProjectLoading || isProfileLoading

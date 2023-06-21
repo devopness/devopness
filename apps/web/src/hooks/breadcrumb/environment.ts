@@ -9,21 +9,18 @@ import {
   breadcrumbFetchOptions,
   Route,
   getProfileBreadcrumb,
-  navigateTo as untypedNavigateTo,
+  navigateTo,
 } from './'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
-import type { LocationStateProps } from 'src/pages/Environments/Summary'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
-
-const navigateTo = untypedNavigateTo<LocationStateProps>
 
 const ROUTES = [
   '/projects/[0-9]+/environments[/]?$',
@@ -32,6 +29,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/archive[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/unarchive[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
@@ -47,11 +45,12 @@ interface GetStaticData {
 
 interface dataProps {
   data: GetStaticData
-  environmentId: string | undefined
-  projectId: string | undefined
   project: SdkModels.Project
   environment: SdkModels.Environment | undefined
-  teamId: string | undefined
+  environmentId: string
+  environmentName: string
+  projectId: string
+  teamId: string
   showOnlyArchivedEnvironments: boolean
 }
 
@@ -63,7 +62,7 @@ interface BreadcrumbList {
 const getStaticData = (
   project: SdkModels.Project,
   profileId: number | undefined,
-  projectId?: string
+  projectId: string | undefined
 ): GetStaticData => {
   const isProjectOwner =
     !!profileId && project.created_by_user?.id === profileId
@@ -141,18 +140,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 ? [
                     {
                       label: 'Active environments',
-                      onClick: navigateTo(data.navigateBasePath, {
-                        state: { show_archived_environments: false },
-                      }),
+                      onClick: navigateTo(data.navigateBasePath),
                       activeColor: getColor('navigationActivePage'),
                     },
                     {
                       label: 'Archived environments',
                       onClick: navigateTo(
-                        path.join(data.navigateBasePath, 'archived'),
-                        {
-                          state: { show_archived_environments: true },
-                        }
+                        path.join(data.navigateBasePath, 'archived')
                       ),
                     },
                   ]
@@ -188,18 +182,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 ? [
                     {
                       label: 'Active environments',
-                      onClick: navigateTo(data.navigateBasePath, {
-                        state: { show_archived_environments: false },
-                      }),
+                      onClick: navigateTo(data.navigateBasePath),
                       activeColor: getColor('navigationActivePage'),
                     },
                     {
                       label: 'Archived environments',
                       onClick: navigateTo(
-                        path.join(data.navigateBasePath, 'archived'),
-                        {
-                          state: { show_archived_environments: true },
-                        }
+                        path.join(data.navigateBasePath, 'archived')
                       ),
                     },
                   ]
@@ -231,7 +220,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: `/projects/[0-9]+/environments/[0-9]+[/]?$`,
-      data: ({ data, environmentId, environment }) => ({
+      data: ({ data, environmentId, environmentName, environment }) => ({
         regex: `/projects/[0-9]+/environments/[0-9]+[/]?$`,
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -242,10 +231,10 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 name: 'cubes',
                 bgColor: getColor('environment'),
               },
-              label: environment ? environment.name : '',
+              label: environmentName,
               list: [],
               onClick: navigateTo(
-                path.join(data.navigateBasePath, String(environmentId))
+                path.join(data.navigateBasePath, environmentId)
               ),
             },
           ],
@@ -257,7 +246,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
-                  String(environmentId),
+                  environmentId,
                   'team-memberships'
                 )
               ),
@@ -274,11 +263,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: data.isProjectOwner
                     ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          String(environmentId),
-                          'edit'
-                        )
+                        path.join(data.navigateBasePath, environmentId, 'edit')
                       )
                     : undefined,
                   tooltip: data.isProjectOwner
@@ -286,13 +271,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only the owner of the project can manage',
                 },
                 {
-                  label: 'Archive',
+                  label: environment?.is_archived ? 'Unarchive' : 'Archive',
                   onClick: data.isProjectOwner
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
-                          String(environmentId),
-                          'archive'
+                          environmentId,
+                          environment?.is_archived ? 'unarchive' : 'archive'
                         )
                       )
                     : undefined,
@@ -329,7 +314,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(environmentId)),
+                url: path.join(data.navigateBasePath, environmentId),
               },
             },
             { label: 'Edit', list: [] },
@@ -340,7 +325,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/archive[/]?$',
-      data: ({ data, environmentId, environment }) => ({
+      data: ({ data, environmentId, environmentName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/archive[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -351,24 +336,74 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 name: 'cubes',
                 bgColor: getColor('environment'),
               },
-              label: environment ? environment.name : '',
+              label: environmentName,
               list: [],
               onClick: navigateTo(
-                path.join(data.navigateBasePath, String(environmentId))
+                path.join(data.navigateBasePath, environmentId)
               ),
             },
           ],
           subcrumbs: [
             {
-              label: environment?.name ?? 'Environment',
+              label: environmentName,
               list: [
                 {
                   label: 'All environments',
                   onClick: navigateTo(data.navigateBasePath),
                 },
-                { label: 'Archive', list: [] },
+                {
+                  label: 'Add environment',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
               ],
+              link: {
+                url: path.join(data.navigateBasePath, environmentId),
+              },
             },
+            { label: 'Archive', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/unarchive[/]?$',
+      data: ({ data, environmentId, environmentName }) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/unarchive[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.breadcrumbEnvironments,
+            {
+              icon: {
+                name: 'cubes',
+                bgColor: getColor('environment'),
+              },
+              label: environmentName,
+              list: [],
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, environmentId)
+              ),
+            },
+          ],
+          subcrumbs: [
+            {
+              label: environmentName,
+              list: [
+                {
+                  label: 'All environments',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add environment',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, environmentId),
+              },
+            },
+            { label: 'Unarchive', list: [] },
           ],
           submenuButtons: [],
         },
@@ -376,7 +411,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
-      data: ({ data, environmentId, environment }) => ({
+      data: ({ data, environmentId, environmentName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -387,10 +422,10 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 name: 'cubes',
                 bgColor: getColor('environment'),
               },
-              label: environment ? environment.name : '',
+              label: environmentName,
               list: [],
               onClick: navigateTo(
-                path.join(data.navigateBasePath, String(environmentId))
+                path.join(data.navigateBasePath, environmentId)
               ),
             },
             {
@@ -414,7 +449,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
-                  String(environmentId),
+                  environmentId,
                   'team-memberships',
                   'add'
                 )
@@ -433,7 +468,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
-      data: ({ data, environmentId, environment }) => ({
+      data: ({ data, environmentId, environmentName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -444,10 +479,10 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 name: 'cubes',
                 bgColor: getColor('environment'),
               },
-              label: environment ? environment.name : '',
+              label: environmentName,
               list: [],
               onClick: navigateTo(
-                path.join(data.navigateBasePath, String(environmentId))
+                path.join(data.navigateBasePath, environmentId)
               ),
             },
             {
@@ -463,7 +498,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               link: {
                 url: path.join(
                   data.navigateBasePath,
-                  String(environmentId),
+                  environmentId,
                   'team-memberships'
                 ),
               },
@@ -480,7 +515,13 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
-      data: ({ data, environmentId, environment, teamId }) => ({
+      data: ({
+        data,
+        environmentId,
+        environmentName,
+        environment,
+        teamId,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
         meta: {
@@ -492,10 +533,10 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 name: 'cubes',
                 bgColor: getColor('environment'),
               },
-              label: environment ? environment.name : '',
+              label: environmentName,
               list: [],
               onClick: navigateTo(
-                path.join(data.navigateBasePath, String(environmentId))
+                path.join(data.navigateBasePath, environmentId)
               ),
             },
             {
@@ -516,7 +557,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(
                         path.join(
                           data.navigateBasePath,
-                          String(environmentId),
+                          environmentId,
                           'team-memberships'
                         )
                       ),
@@ -527,7 +568,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                       onClick: navigateTo(
                         path.join(
                           data.navigateBasePath,
-                          String(environmentId),
+                          environmentId,
                           'team-memberships',
                           'add'
                         )
@@ -539,7 +580,7 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               link: {
                 url: path.join(
                   data.navigateBasePath,
-                  String(environmentId),
+                  environmentId,
                   'team-memberships'
                 ),
               },
@@ -557,13 +598,14 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useEnvironmentBreadcrumb = (
-  { projectId, environmentId, teamId, collectionId }: Params,
+  { projectId, teamId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
-  location: HistoryLocationProps<LocationStateProps>
+  location: HistoryLocationProps
 ) => {
+  const environmentId = urlParams.environmentId || urlParams.collectionId
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
-  const { data: environmentData } = useEnvironment(
-    int(environmentId || collectionId),
+  const { data: environment } = useEnvironment(
+    int(environmentId),
     breadcrumbFetchOptions
   )
 
@@ -584,25 +626,18 @@ export const useEnvironmentBreadcrumb = (
       setBreadcrumb({
         ...currentOptions.data({
           data: genericData,
-          environmentId,
-          projectId,
           project,
-          environment: environmentData,
-          teamId,
-          showOnlyArchivedEnvironments:
-            !!location.state?.show_archived_environments,
+          environment: environment,
+          environmentId: String(environmentId),
+          environmentName: environment?.name ?? 'Environment',
+          projectId: String(projectId),
+          teamId: String(teamId),
+          showOnlyArchivedEnvironments: location.pathname.includes('archived'),
         }),
         path: location.pathname,
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    project,
-    profile?.id,
-    environmentId,
-    environmentData,
-    projectId,
-    location,
-  ])
+  }, [project, profile?.id, environmentId, environment, projectId, location])
   return {}
 }

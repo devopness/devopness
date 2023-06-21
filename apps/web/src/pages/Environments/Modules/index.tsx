@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 
+import path from 'path'
+
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
@@ -8,6 +10,7 @@ import { IF } from 'src/helpers/conditions'
 import { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import Servers from 'src/pages/Servers'
 import useEnvironment from 'src/services/hooks/environment'
@@ -89,20 +92,25 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
 }
 
 const Modules = ({ projectId, environmentId }: ModulesProps) => {
+  const { notifyWarning } = useNotifications()
+  const [shouldNotify, setShouldNotify] = useState(true)
   const [moduleData, setModuleData] =
     useState<ModuleCountProps>(defaultModuleData)
-  const { data: environment, isLoading } = useBreadcrumbState(
+  const {
+    data: environment,
+    isLoading,
+    isValidating,
+  } = useBreadcrumbState(
     useEnvironment(int(environmentId), {
       revalidateOnFocus: true,
       revalidateIfStale: true,
     })
   )
   const navigationBase = {
-    projectEnvironment: '/',
-  }
-
-  if (projectId && environmentId) {
-    navigationBase.projectEnvironment = `/projects/${projectId}/environments/${environmentId}/`
+    projectEnvironment:
+      projectId && environmentId
+        ? path.join('/', 'projects', projectId, 'environments', environmentId)
+        : '/',
   }
 
   const environmentModules: ListCardsProps['environmentModules'] = [
@@ -111,8 +119,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('server'),
       backgroundColor: getColor('lightServer'),
       label: 'Servers',
-      pathRight: `${navigationBase.projectEnvironment}servers/`,
-      pathLeft: `${navigationBase.projectEnvironment}servers/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'servers'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'servers', 'add'),
       indicator: moduleData.servers,
     },
     {
@@ -120,8 +128,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('applications'),
       backgroundColor: getColor('lightApplications'),
       label: 'Applications',
-      pathRight: `${navigationBase.projectEnvironment}applications/`,
-      pathLeft: `${navigationBase.projectEnvironment}applications/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'applications'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'applications', 'add'),
       indicator: moduleData.applications,
     },
     {
@@ -129,8 +137,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('service'),
       backgroundColor: getColor('lightService'),
       label: 'Services',
-      pathRight: `${navigationBase.projectEnvironment}services/`,
-      pathLeft: `${navigationBase.projectEnvironment}services/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'services'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'services', 'add'),
       indicator: moduleData.services,
     },
     {
@@ -138,8 +146,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('sshKey'),
       backgroundColor: getColor('lightSshKey'),
       label: 'SSH Keys',
-      pathRight: `${navigationBase.projectEnvironment}ssh-keys/`,
-      pathLeft: `${navigationBase.projectEnvironment}ssh-keys/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'ssh-keys'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'ssh-keys', 'add'),
       indicator: moduleData.ssh_keys,
     },
     {
@@ -147,8 +155,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('cronJob'),
       backgroundColor: getColor('lightCronJob'),
       label: 'Cron Jobs',
-      pathRight: `${navigationBase.projectEnvironment}cronjobs/`,
-      pathLeft: `${navigationBase.projectEnvironment}cronjobs/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'cronjobs'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'cronjobs', 'add'),
       indicator: moduleData.cron_jobs,
     },
     {
@@ -156,8 +164,8 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('daemon'),
       backgroundColor: getColor('lightDaemon'),
       label: 'Daemons',
-      pathRight: `${navigationBase.projectEnvironment}daemons/`,
-      pathLeft: `${navigationBase.projectEnvironment}daemons/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'daemons'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'daemons', 'add'),
       indicator: moduleData.daemons,
     },
     {
@@ -165,19 +173,24 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       color: getColor('networkRule'),
       backgroundColor: getColor('lightNetworkRule'),
       label: 'Network Rules',
-      pathRight: `${navigationBase.projectEnvironment}network-rules/`,
-      pathLeft: `${navigationBase.projectEnvironment}network-rules/add/`,
+      pathRight: path.join(navigationBase.projectEnvironment, 'network-rules'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'network-rules', 'add'),
       indicator: moduleData.network_rules,
     },
   ]
 
   const hasActiveServers = useMemo(() => {
-    if (environment) {
-      const servers = environment?.servers
-      const serverActive = servers.find((server) => server.active)
-      return Boolean(serverActive)
+    const activeServers = environment?.servers?.find((server) => server.active)
+    return Boolean(activeServers)
+  }, [environment])
+
+  useEffect(() => {
+    if (shouldNotify && !isValidating && environment?.is_archived) {
+      notifyWarning(
+        'Environment Archived: This environment is currently in read-only mode. Unarchive to restore full access and functionalities'
+      )
+      setShouldNotify(false)
     }
-    return false
   }, [environment])
 
   useEffect(() => {

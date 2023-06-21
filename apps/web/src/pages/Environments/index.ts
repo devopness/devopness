@@ -6,6 +6,7 @@ const New = lazy(() => import('./New'))
 const Edit = lazy(() => import('./Edit'))
 const Modules = lazy(() => import('./Modules'))
 const Remove = lazy(() => import('./Remove'))
+const Unarchive = lazy(() => import('./Unarchive'))
 
 export default {
   Summary,
@@ -14,4 +15,5 @@ export default {
   Edit,
   Modules,
   Remove,
+  Unarchive,
 }

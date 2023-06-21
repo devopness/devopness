@@ -512,6 +512,11 @@ const Router = () => {
                   <NotFound default subject="environment" />
 
                   <RouteWrapper
+                    path="unarchive"
+                    Component={Environments.Unarchive}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path="archive"
                     Component={Environments.Archive}
                     fallback={<ViewDetailsLoading />}
