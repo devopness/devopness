@@ -94,7 +94,7 @@ const getStaticData = (
         bgColor: getColor('server'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(project?.id, environment?.id),
+      list: navigationModuleOptions(String(project?.id), String(environment?.id)),
     },
   ]
 
@@ -184,13 +184,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: server
             ? [
-                {
-                  label: server.hostname,
-                  list: [],
-                  onClick: navigateTo(`${data.navigateBasePath}/${serverId}/`),
-                },
-                { label: 'Connect', list: [] },
-              ]
+              {
+                label: server.hostname,
+                list: [],
+                onClick: navigateTo(`${data.navigateBasePath}/${serverId}/`),
+              },
+              { label: 'Connect', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -375,24 +375,24 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: server
             ? [
-                {
-                  label: `${server.hostname}`,
-                  list: [
-                    {
-                      label: 'All servers',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add server',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(server.id)),
+              {
+                label: `${server.hostname}`,
+                list: [
+                  {
+                    label: 'All servers',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add server',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(data.navigateBasePath, String(server.id)),
                 },
-                { label: 'Linked resources', list: [] },
-              ]
+              },
+              { label: 'Linked resources', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -409,24 +409,24 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: server
             ? [
-                {
-                  label: server?.hostname,
-                  list: [
-                    {
-                      label: 'All servers',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add server',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(server?.id)),
+              {
+                label: server?.hostname,
+                list: [
+                  {
+                    label: 'All servers',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add server',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(data.navigateBasePath, String(server?.id)),
                 },
-                { label: 'Redefine connection', list: [] },
-              ]
+              },
+              { label: 'Redefine connection', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },

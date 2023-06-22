@@ -118,67 +118,61 @@ const getStaticData = (
 
   const applicationActionOptions = application
     ? [
-        {
-          label: 'Configuration files',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId || params.resourceId
-            }/files/`
-          ),
-          active: window.location.pathname.includes('files'),
-          activeColor: getColor('navigationActivePage'),
-        },
-        {
-          label: 'Variables',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId ?? params.resourceId
-            }/variables/`
-          ),
-          active: window.location.pathname.includes('variables'),
-          activeColor: getColor('navigationActivePage'),
-        },
-        {
-          label: 'Deploy',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId || params.resourceId
-            }/deploy/`
-          ),
-          active: window.location.pathname.includes('/deploy/'),
-          activeColor: getColor('navigationActivePage'),
-        },
-        {
-          label: 'Deployments',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId || params.resourceId
-            }/deployments/`
-          ),
-          active: window.location.pathname.includes('deployments'),
-          activeColor: getColor('navigationActivePage'),
-        },
-        {
-          label: 'Pipelines',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId || params.resourceId
-            }/pipelines/`
-          ),
-          active: window.location.pathname.includes('/pipelines/'),
-          activeColor: getColor('navigationActivePage'),
-        },
-        {
-          label: 'SSL Certificates',
-          onClick: navigateTo(
-            `${navigateBasePath}/${
-              params.applicationId || params.resourceId
-            }/ssl-certificates/`
-          ),
-          active: window.location.pathname.includes('ssl-certificates'),
-          activeColor: getColor('navigationActivePage'),
-        },
-      ]
+      {
+        label: 'Configuration files',
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId || params.resourceId
+          }/files/`
+        ),
+        active: window.location.pathname.includes('files'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Variables',
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId ?? params.resourceId
+          }/variables/`
+        ),
+        active: window.location.pathname.includes('variables'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Deploy',
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId || params.resourceId
+          }/deploy/`
+        ),
+        active: window.location.pathname.includes('/deploy/'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Deployments',
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId || params.resourceId
+          }/deployments/`
+        ),
+        active: window.location.pathname.includes('deployments'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'Pipelines',
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId || params.resourceId
+          }/pipelines/`
+        ),
+        active: window.location.pathname.includes('/pipelines/'),
+        activeColor: getColor('navigationActivePage'),
+      },
+      {
+        label: 'SSL Certificates',
+        onClick: navigateTo(
+          `${navigateBasePath}/${params.applicationId || params.resourceId
+          }/ssl-certificates/`
+        ),
+        active: window.location.pathname.includes('ssl-certificates'),
+        activeColor: getColor('navigationActivePage'),
+      },
+    ]
     : []
 
   const breadcrumbApplications: CrumbProps[] = [
@@ -211,7 +205,7 @@ const getStaticData = (
         bgColor: getColor('applications'),
       },
       onClick: navigateTo(navigateBasePath),
-      list: navigationModuleOptions(project.id, environment.id),
+      list: navigationModuleOptions(String(project?.id), String(environment?.id)),
     },
   ]
 
@@ -299,20 +293,20 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-              ]
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
+                  },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -324,24 +318,21 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'Configuration files',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
+                    `${data.navigateBasePath}/${params.applicationId || params.resourceId
                     }/files/`
                   ),
                 },
                 {
                   label: 'Variables',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
+                    `${data.navigateBasePath}/${params.applicationId || params.resourceId
                     }/variables/`
                   ),
                 },
                 {
                   label: 'Pipelines',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
+                    `${data.navigateBasePath}/${params.applicationId || params.resourceId
                     }/pipelines/`
                   ),
                 },
@@ -360,7 +351,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 undefined,
               icon:
                 data.applicationSslState === 'inaccessible' ||
-                data.applicationSslState === 'active'
+                  data.applicationSslState === 'active'
                   ? 'lock'
                   : 'lockOpen',
               color:
@@ -382,15 +373,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 (application?.ssl_certificates[0] &&
                   userPermissions?.includes('application:read') &&
                   navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
+                    `${data.navigateBasePath}/${params.applicationId || params.resourceId
                     }/ssl-certificates/${application?.ssl_certificates[0]?.id}`
                   )) ||
                 (!application?.ssl_certificates[0] &&
                   userPermissions?.includes('application:update') &&
                   navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
+                    `${data.navigateBasePath}/${params.applicationId || params.resourceId
                     }/ssl-certificates/add`
                   )) ||
                 undefined,
@@ -400,8 +389,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedSecondary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deployments/`
               ),
             },
@@ -409,8 +397,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Link,
               label: 'DEPLOY',
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -425,10 +412,9 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${
-                          params.applicationId || params.resourceId
-                        }/edit/`
-                      )
+                      `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                      }/edit/`
+                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
@@ -439,10 +425,9 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${
-                          params.applicationId || params.resourceId
-                        }/remove/`
-                      )
+                      `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                      }/remove/`
+                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
@@ -453,8 +438,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'Linked resources',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
+                    `${data.navigateBasePath}/${params.applicationId || params.resourceId
                     }/linked-resources/`
                   ),
                 },
@@ -475,27 +459,27 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Edit', list: [] },
-              ]
+              },
+              { label: 'Edit', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -512,27 +496,27 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Remove', list: [] },
-              ]
+              },
+              { label: 'Remove', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -568,30 +552,30 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Configuration files',
-                  list: data.applicationActionOptions,
-                },
-              ]
+              },
+              {
+                label: 'Configuration files',
+                list: data.applicationActionOptions,
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -599,8 +583,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -608,8 +591,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'ADD CONFIGURATION FILE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/files/add/`
               ),
             },
@@ -628,38 +610,38 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'Configuration files',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'files'
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Add', list: [] },
-              ]
+              },
+              {
+                label: 'Configuration files',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'files'
+                  ),
+                },
+              },
+              { label: 'Add', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -677,34 +659,34 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs:
             application && variable
               ? [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${data.navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          data.navigateBasePath
-                        ),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                      },
-                    ],
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id)
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: window.location.pathname.includes(
+                        data.navigateBasePath
                       ),
+                      activeColor: getColor('navigationActivePage'),
                     },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
                   },
-                  {
-                    label: variable.key,
-                    list: data.applicationActionOptions,
-                  },
-                ]
+                },
+                {
+                  label: variable.key,
+                  list: data.applicationActionOptions,
+                },
+              ]
               : [],
           submenuButtons: [
             {
@@ -718,8 +700,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${application?.id}/files/${variable?.id}/edit`
-                      )
+                      `${data.navigateBasePath}/${application?.id}/files/${variable?.id}/edit`
+                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
@@ -730,8 +712,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${application?.id}/files/${variable?.id}/remove`
-                      )
+                      `${data.navigateBasePath}/${application?.id}/files/${variable?.id}/remove`
+                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
@@ -757,43 +739,43 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs:
             application && variable
               ? [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${data.navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          data.navigateBasePath
-                        ),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                      },
-                    ],
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id)
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: window.location.pathname.includes(
+                        data.navigateBasePath
                       ),
+                      activeColor: getColor('navigationActivePage'),
                     },
-                  },
-                  {
-                    label: variable.key,
-                    list: data.applicationActionOptions,
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id),
-                        'files',
-                        String(variable.id)
-                      ),
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
                   },
-                  { label: 'Edit', list: [] },
-                ]
+                },
+                {
+                  label: variable.key,
+                  list: data.applicationActionOptions,
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id),
+                      'files',
+                      String(variable.id)
+                    ),
+                  },
+                },
+                { label: 'Edit', list: [] },
+              ]
               : [],
           submenuButtons: [],
         },
@@ -811,43 +793,43 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs:
             application && variable
               ? [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${data.navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          data.navigateBasePath
-                        ),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                      },
-                    ],
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id)
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: window.location.pathname.includes(
+                        data.navigateBasePath
                       ),
+                      activeColor: getColor('navigationActivePage'),
                     },
-                  },
-                  {
-                    label: variable.key,
-                    list: data.applicationActionOptions,
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id),
-                        'files',
-                        String(variable.id)
-                      ),
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
                   },
-                  { label: 'Remove', list: [] },
-                ]
+                },
+                {
+                  label: variable.key,
+                  list: data.applicationActionOptions,
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id),
+                      'files',
+                      String(variable.id)
+                    ),
+                  },
+                },
+                { label: 'Remove', list: [] },
+              ]
               : [],
           submenuButtons: [],
         },
@@ -864,30 +846,30 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Variables',
-                  list: data.applicationActionOptions,
-                },
-              ]
+              },
+              {
+                label: 'Variables',
+                list: data.applicationActionOptions,
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -895,8 +877,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -904,8 +885,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'ADD VARIABLE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/variables/add/`
               ),
             },
@@ -924,38 +904,38 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'Variables',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'variables'
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Add', list: [] },
-              ]
+              },
+              {
+                label: 'Variables',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'variables'
+                  ),
+                },
+              },
+              { label: 'Add', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -973,42 +953,41 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs:
             application && variable
               ? [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${data.navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          data.navigateBasePath
-                        ),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                      },
-                    ],
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id)
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: window.location.pathname.includes(
+                        data.navigateBasePath
                       ),
+                      activeColor: getColor('navigationActivePage'),
                     },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
                   },
-                  {
-                    label: variable.key,
-                    list: data.applicationActionOptions,
-                  },
-                ]
+                },
+                {
+                  label: variable.key,
+                  list: data.applicationActionOptions,
+                },
+              ]
               : [],
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
               label: 'DEPLOY',
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -1023,8 +1002,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${application?.id}/variables/${variable?.id}/edit`
-                      )
+                      `${data.navigateBasePath}/${application?.id}/variables/${variable?.id}/edit`
+                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
@@ -1035,8 +1014,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${application?.id}/variables/${variable?.id}/remove`
-                      )
+                      `${data.navigateBasePath}/${application?.id}/variables/${variable?.id}/remove`
+                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
@@ -1062,43 +1041,43 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs:
             application && variable
               ? [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${data.navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          data.navigateBasePath
-                        ),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                      },
-                    ],
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id)
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: window.location.pathname.includes(
+                        data.navigateBasePath
                       ),
+                      activeColor: getColor('navigationActivePage'),
                     },
-                  },
-                  {
-                    label: variable.key,
-                    list: data.applicationActionOptions,
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id),
-                        'variables',
-                        String(variable.id)
-                      ),
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
                     },
+                  ],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
                   },
-                  { label: 'Edit', list: [] },
-                ]
+                },
+                {
+                  label: variable.key,
+                  list: data.applicationActionOptions,
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id),
+                      'variables',
+                      String(variable.id)
+                    ),
+                  },
+                },
+                { label: 'Edit', list: [] },
+              ]
               : [],
           submenuButtons: [],
         },
@@ -1116,44 +1095,44 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           subcrumbs:
             application && variable
               ? [
-                  {
-                    label: `${application.name}`,
-                    list: [
-                      {
-                        label: 'All applications',
-                        onClick: navigateTo(`${data.navigateBasePath}/`),
-                        active: window.location.pathname.includes(
-                          data.navigateBasePath
-                        ),
-                        activeColor: getColor('navigationActivePage'),
-                      },
-                      {
-                        label: 'Add application',
-                        onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                      },
-                    ],
+                {
+                  label: `${application.name}`,
+                  list: [
+                    {
+                      label: 'All applications',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                      active: window.location.pathname.includes(
+                        data.navigateBasePath
+                      ),
+                      activeColor: getColor('navigationActivePage'),
+                    },
+                    {
+                      label: 'Add application',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
 
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id)
-                      ),
-                    },
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id)
+                    ),
                   },
-                  {
-                    label: variable.key,
-                    list: data.applicationActionOptions,
-                    link: {
-                      url: path.join(
-                        data.navigateBasePath,
-                        String(application.id),
-                        'variables',
-                        String(variable.id)
-                      ),
-                    },
+                },
+                {
+                  label: variable.key,
+                  list: data.applicationActionOptions,
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(application.id),
+                      'variables',
+                      String(variable.id)
+                    ),
                   },
-                  { label: 'Remove', list: [] },
-                ]
+                },
+                { label: 'Remove', list: [] },
+              ]
               : [],
           submenuButtons: [],
         },
@@ -1170,27 +1149,27 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Deploy', list: data.applicationActionOptions },
-              ]
+              },
+              { label: 'Deploy', list: data.applicationActionOptions },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1207,30 +1186,30 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'SSL Certificates',
-                  list: data.applicationActionOptions,
-                },
-              ]
+              },
+              {
+                label: 'SSL Certificates',
+                list: data.applicationActionOptions,
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -1238,8 +1217,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -1258,35 +1236,34 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'SSL Certificates',
-                  list: data.applicationActionOptions,
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/`
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
                   ),
                 },
-              ]
+              },
+              {
+                label: 'SSL Certificates',
+                list: data.applicationActionOptions,
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                  }/`
+                ),
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -1303,10 +1280,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     !userPermissions?.includes('application:update'),
                   onClick:
                     application?.ssl_certificates[0] &&
-                    userPermissions?.includes('application:update')
+                      userPermissions?.includes('application:update')
                       ? navigateTo(
-                          `${data.navigateBasePath}/${application?.id}/ssl-certificates/${application.ssl_certificates[0].id}/remove`
-                        )
+                        `${data.navigateBasePath}/${application?.id}/ssl-certificates/${application.ssl_certificates[0].id}/remove`
+                      )
                       : undefined,
                   color: Colors.failed,
                   tooltip: !userPermissions?.includes('application:update')
@@ -1336,37 +1313,37 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'SSL Certificates',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Remove', list: [] },
-              ]
+              },
+              {
+                label: 'SSL Certificates',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
+                },
+              },
+              { label: 'Remove', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1383,37 +1360,37 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'SSL Certificates',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                { label: 'Linked resources', list: [] },
-              ]
+              },
+              {
+                label: 'SSL Certificates',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
+                },
+              },
+              { label: 'Linked resources', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1430,35 +1407,34 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'Pipelines',
-                  list: data.applicationActionOptions,
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/pipelines/`
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
                   ),
                 },
-              ]
+              },
+              {
+                label: 'Pipelines',
+                list: data.applicationActionOptions,
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                  }/pipelines/`
+                ),
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -1466,8 +1442,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -1475,8 +1450,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'ADD PIPELINE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/pipelines/add/`
               ),
             },
@@ -1495,41 +1469,41 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'Pipelines',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines'
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Add',
-                  list: [],
+              },
+              {
+                label: 'Pipelines',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines'
+                  ),
                 },
-              ]
+              },
+              {
+                label: 'Add',
+                list: [],
+              },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1553,35 +1527,34 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: pipeline?.name ?? 'Pipeline',
-                  list: data.applicationActionOptions,
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${
-                      params.applicationId || params.resourceId
-                    }/pipelines/`
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
                   ),
                 },
-              ]
+              },
+              {
+                label: pipeline?.name ?? 'Pipeline',
+                list: data.applicationActionOptions,
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                  }/pipelines/`
+                ),
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -1590,8 +1563,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               borderColor: getColor('primary'),
               label: 'DEPLOY',
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -1599,8 +1571,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Link,
               label: 'STEPS',
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/pipelines/${pipeline?.id}/steps/`
               ),
             },
@@ -1616,10 +1587,9 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${
-                          params.applicationId || params.resourceId
-                        }/pipelines/${pipeline?.id}/edit/`
-                      )
+                      `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                      }/pipelines/${pipeline?.id}/edit/`
+                    )
                     : undefined,
                   tooltip: !userPermissions?.includes('application:update')
                     ? 'Only users with required permissions can manage.'
@@ -1631,10 +1601,9 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   color: Colors.failed,
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${
-                          params.applicationId || params.resourceId
-                        }/pipelines/${pipeline?.id}/remove/`
-                      )
+                      `${data.navigateBasePath}/${params.applicationId || params.resourceId
+                      }/pipelines/${pipeline?.id}/remove/`
+                    )
                     : undefined,
                   tooltip: !userPermissions?.includes('application:delete')
                     ? 'Only users with required permissions can manage.'
@@ -1664,42 +1633,42 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: pipeline?.name ?? 'Pipelines',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      `${pipeline?.id}`
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Edit',
-                  list: [],
+              },
+              {
+                label: pipeline?.name ?? 'Pipelines',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    `${pipeline?.id}`
+                  ),
                 },
-              ]
+              },
+              {
+                label: 'Edit',
+                list: [],
+              },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1723,42 +1692,42 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: pipeline?.name ?? 'Pipelines',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      `${pipeline?.id}`
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Remove',
-                  list: [],
+              },
+              {
+                label: pipeline?.name ?? 'Pipelines',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    `${pipeline?.id}`
+                  ),
                 },
-              ]
+              },
+              {
+                label: 'Remove',
+                list: [],
+              },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1782,44 +1751,44 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      `${pipeline?.id}`
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: pipeline?.name ?? 'Pipelines',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      `${pipeline?.id}`
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    `${pipeline?.id}`
+                  ),
                 },
-                {
-                  label: 'Steps',
-                  list: [],
+              },
+              {
+                label: pipeline?.name ?? 'Pipelines',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    `${pipeline?.id}`
+                  ),
                 },
-              ]
+              },
+              {
+                label: 'Steps',
+                list: [],
+              },
+            ]
             : [],
           submenuButtons: [
             {
@@ -1827,8 +1796,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${
-                  params.applicationId || params.resourceId
+                `${data.navigateBasePath}/${params.applicationId || params.resourceId
                 }/deploy/`
               ),
             },
@@ -1859,55 +1827,55 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: pipeline?.name ?? 'Pipelines',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      `${pipeline?.id}`
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Steps',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      String(params.pipelineId),
-                      'steps'
-                    ),
-                  },
+              },
+              {
+                label: pipeline?.name ?? 'Pipelines',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    `${pipeline?.id}`
+                  ),
                 },
-                {
-                  label: 'Remove',
-                  list: [],
+              },
+              {
+                label: 'Steps',
+                list: [],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    String(params.pipelineId),
+                    'steps'
+                  ),
                 },
-              ]
+              },
+              {
+                label: 'Remove',
+                list: [],
+              },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1931,54 +1899,54 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: pipeline?.name ?? 'Pipelines',
-                  list: data.applicationActionOptions,
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines'
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId)
+                  ),
                 },
-                {
-                  label: 'Steps',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(params.applicationId ?? params.resourceId),
-                      'pipelines',
-                      String(params.pipelineId),
-                      'steps'
-                    ),
-                  },
+              },
+              {
+                label: pipeline?.name ?? 'Pipelines',
+                list: data.applicationActionOptions,
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines'
+                  ),
                 },
-                {
-                  label: 'Add',
-                  list: [],
+              },
+              {
+                label: 'Steps',
+                list: [],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(params.applicationId ?? params.resourceId),
+                    'pipelines',
+                    String(params.pipelineId),
+                    'steps'
+                  ),
                 },
-              ]
+              },
+              {
+                label: 'Add',
+                list: [],
+              },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -1995,38 +1963,38 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(application.id)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'Linked resources',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(application.id),
-                      'linked-resources'
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(application.id)
+                  ),
                 },
-                { label: 'Link to a server', list: [] },
-              ]
+              },
+              {
+                label: 'Linked resources',
+                list: [],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(application.id),
+                    'linked-resources'
+                  ),
+                },
+              },
+              { label: 'Link to a server', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -2043,38 +2011,38 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(application.id)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
-                },
-                {
-                  label: 'Linked resources',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(application.id),
-                      'linked-resources'
-                    ),
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
                   },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(application.id)
+                  ),
                 },
-                { label: 'Unlink', list: [] },
-              ]
+              },
+              {
+                label: 'Linked resources',
+                list: [],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(application.id),
+                    'linked-resources'
+                  ),
+                },
+              },
+              { label: 'Unlink', list: [] },
+            ]
             : [],
           submenuButtons: [],
         },
@@ -2091,27 +2059,27 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbApplications,
           subcrumbs: application
             ? [
-                {
-                  label: `${application.name}`,
-                  list: [
-                    {
-                      label: 'All applications',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add application',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(application.id)
-                    ),
+              {
+                label: `${application.name}`,
+                list: [
+                  {
+                    label: 'All applications',
+                    onClick: navigateTo(data.navigateBasePath),
                   },
+                  {
+                    label: 'Add application',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(
+                    data.navigateBasePath,
+                    String(application.id)
+                  ),
                 },
-                { label: 'Linked resources', list: [] },
-              ]
+              },
+              { label: 'Linked resources', list: [] },
+            ]
             : [],
           submenuButtons: [
             {

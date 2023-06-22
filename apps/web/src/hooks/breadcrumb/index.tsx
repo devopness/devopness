@@ -1,5 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { navigate, NavigateOptions } from '@reach/router'
+import path from 'path'
 
 import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import { DropdownOption } from 'src/components/Dropdown'
@@ -64,14 +65,14 @@ export const navigateTo =
     })
   }
 export const getProfileBreadcrumb = (
-  project: SdkModels.ProjectRelation,
+  project: SdkModels.ProjectRelation | undefined,
   isProjectOwner: boolean
 ): CrumbProps => ({
   badge: {
     bgColor: isProjectOwner ? '#4a526a' : '#fdba62',
     textColor: isProjectOwner ? '#FFF' : '#4a526a',
   },
-  label: `${project.created_by_user?.name}`,
+  label: project?.created_by_user?.name ?? 'Username',
   onClick: navigateTo('/projects'),
   list: [],
 })
@@ -206,8 +207,8 @@ export const getCrumbConfigurationOption = (
 }
 
 export const navigationModuleOptions = (
-  projectId: number,
-  environmentId?: number
+  projectId: string,
+  environmentId: string
 ): DropdownOption[] => {
   const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
     const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
@@ -215,62 +216,70 @@ export const navigationModuleOptions = (
   }
   let moduleOptions: DropdownOption[] = []
 
-  if (environmentId) {
-    const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
+  const navigateBasePathEnvironment = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId
+  )
 
-    moduleOptions = [
-      ...moduleOptions,
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Application),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/applications/`),
-        active: window.location.pathname.includes('applications/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Server),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
-        active: window.location.pathname.includes('servers/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/network-rules/`),
-        active: window.location.pathname.includes('network-rules/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
-        active: window.location.pathname.includes('cronjobs/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
-        active: window.location.pathname.includes('ssh-keys/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
-        active: window.location.pathname.includes('daemons/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-      {
-        ...getDropdownModuleOption(SdkModels.ResourceType.Service),
-        brokenSequence: false,
-        onClick: navigateTo(`${navigateBasePathEnvironment}/services/`),
-        active: window.location.pathname.includes('services/'),
-        activeColor: getColor('navigationActiveSection'),
-      },
-    ]
-  }
+  moduleOptions = [
+    ...moduleOptions,
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Application),
+      brokenSequence: false,
+      onClick: navigateTo(
+        path.join(navigateBasePathEnvironment, 'applications')
+      ),
+      active: window.location.pathname.includes('applications'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Server),
+      brokenSequence: false,
+      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'servers')),
+      active: window.location.pathname.includes('servers'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
+      brokenSequence: false,
+      onClick: navigateTo(
+        path.join(navigateBasePathEnvironment, 'network-rules')
+      ),
+      active: window.location.pathname.includes('network-rules'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
+      brokenSequence: false,
+      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'cronjobs')),
+      active: window.location.pathname.includes('cronjobs'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
+      brokenSequence: false,
+      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'ssh-keys')),
+      active: window.location.pathname.includes('ssh-keys'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
+      brokenSequence: false,
+      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'daemons')),
+      active: window.location.pathname.includes('daemons'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Service),
+      brokenSequence: false,
+      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'services')),
+      active: window.location.pathname.includes('services'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+  ]
 
   return moduleOptions
 }

@@ -130,8 +130,8 @@ export const getActionBreadcrumb = (
                   onClick: isProjectOwner
                     ? navigateTo(`/projects/${openedAction.project.id}/`)
                     : navigateTo(
-                        `/projects/${openedAction.project.id}/environments/`
-                      ),
+                      `/projects/${openedAction.project.id}/environments/`
+                    ),
                 },
                 {
                   label: `${openedAction.environment.name}`,
@@ -150,8 +150,8 @@ export const getActionBreadcrumb = (
                 {
                   label: navigateCrumbSettings.label,
                   list: navigationModuleOptions(
-                    openedAction.project.id,
-                    openedAction.environment.id
+                    String(openedAction.project.id),
+                    String(openedAction.environment.id)
                   ),
                   onClick: handleBreadCrumbNavigateTo(),
                   icon: navigateCrumbSettings.icon,

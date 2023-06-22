@@ -232,7 +232,15 @@ const ResourcesSummary = ({
     <Container>
       <Text
         title="Linked resources"
-        subTitle={`List of resources linked to ${resourceTypeHumanReadable[resourceType]}: ${resourceData?.name}. This list includes resources that this ${resourceTypeHumanReadable[resourceType]} depends on and also resources that depend on this ${resourceTypeHumanReadable[resourceType]}.`}
+        subTitle={`List of resources linked to ${
+          resourceTypeHumanReadable[resourceType]
+        }: ${
+          resourceData?.name ?? resourceTypeHumanReadable[resourceType]
+        }. This list includes resources that this ${
+          resourceTypeHumanReadable[resourceType]
+        } depends on and also resources that depend on this ${
+          resourceTypeHumanReadable[resourceType]
+        }.`}
       />
       <ResourceLinksTable
         linkType="parent"
