@@ -227,7 +227,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       <CardContainer>
         <IF
           condition={!showData || isLoading}
-          conponent={[
+          component={[
             Array.from(Array(7)).map((_, index) => (
               <CardLoading key={`cardloading_${index}`} />
             )),
@@ -235,7 +235,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
         />
         <IF
           condition={showData && !isLoading}
-          conponent={<ListCards environmentModules={environmentModules} />}
+          component={<ListCards environmentModules={environmentModules} />}
         />
       </CardContainer>
     )

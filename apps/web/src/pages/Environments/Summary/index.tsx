@@ -156,7 +156,7 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
           environments.isLoading ||
           (Array.isArray(environments.data) && environments.data.length > 0)
         }
-        conponent={
+        component={
           <>
             <CardContainer>
               {environments.isLoading && [
@@ -179,7 +179,14 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
           Array.isArray(environments.data) &&
           environments.data.length === 0
         }
-        conponent={<EmptyData image={EMPTY_ENVIRONMENTS} />}
+        component={
+          <EmptyData
+            image={EMPTY_ENVIRONMENTS}
+            message={`This project has no ${
+              isUserOnArchivedEnvironmentListRoute ? 'archived' : 'active'
+            } environments`}
+          />
+        }
       />
     </>
   )

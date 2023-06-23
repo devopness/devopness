@@ -2,15 +2,15 @@ import React, { PropsWithChildren } from 'react'
 
 interface ConditionProps {
   condition: Boolean
-  conponent: any
+  component: any
 }
 
 export const IF = ({
-  conponent: Conponent,
+  component: Component,
   condition,
 }: PropsWithChildren<ConditionProps>) => {
   if (condition) {
-    return Conponent
+    return Component
   }
   return <React.Fragment />
 }
