@@ -48,7 +48,8 @@ interface BreadcrumbList {
     serverId: string | undefined,
     data: GetStaticData,
     server: SdkModels.Server,
-    pipeline?: SdkModels.Pipeline
+    pipeline: SdkModels.Pipeline | undefined,
+    serverActions: ReturnType<typeof useServer>['serverActions']
   ): Pick<BreadcrumbStateType, 'regex' | 'meta'>
 }
 
@@ -109,7 +110,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-      data: (serverId, data, server) => ({
+      data: (serverId, data, server, pipeline, serverActions) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -145,6 +146,28 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                       'pipelines'
                     )
                   ),
+                },
+              ],
+            },
+            {
+              label: 'ACTIONS',
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Start',
+                  onClick: () => serverActions.startServer(int(serverId)),
+                },
+                {
+                  label: 'Stop',
+                  onClick: () => serverActions.stopServer(int(serverId)),
+                },
+                {
+                  label: 'Restart',
+                  onClick: () => serverActions.restartServer(int(serverId)),
+                },
+                {
+                  label: 'Status',
+                  onClick: () => serverActions.getServerStatus(int(serverId)),
                 },
               ],
             },
@@ -522,7 +545,7 @@ export const useServersBreadcrumb = (
     int(environmentId),
     breadcrumbFetchOptions
   )
-  const { server } = useServer(
+  const { server, serverActions } = useServer(
     int(serverId || resourceId),
     breadcrumbFetchOptions
   )
@@ -548,7 +571,8 @@ export const useServersBreadcrumb = (
           serverId || resourceId,
           genericData,
           server?.data,
-          pipeline
+          pipeline,
+          serverActions
         ),
         path: location.pathname,
       })

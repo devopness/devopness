@@ -81,8 +81,9 @@ const Server = ({ projectId, environmentId, serverId }) => {
       const serverFinishedProcess = ['completed', 'failed'].includes(
         server.status
       )
+      const isSelfHosted = server.provider_name === 'self-hosted'
 
-      if (!serverFinishedProcess) {
+      if (isSelfHosted && !serverFinishedProcess) {
         navigate(`${pathToServerDetails}/setup/`)
       }
     }
