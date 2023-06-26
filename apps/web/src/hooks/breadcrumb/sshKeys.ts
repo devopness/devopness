@@ -92,7 +92,10 @@ const getStaticData = (
         bgColor: getColor('sshKey'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(String(project?.id), String(environment?.id)),
+      list: navigationModuleOptions(
+        String(project?.id),
+        String(environment?.id)
+      ),
     },
   ]
 
@@ -169,20 +172,20 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: sshKey.name,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ]
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+              ]
             : [],
           submenuButtons: [
             {
@@ -234,24 +237,24 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: sshKey.name,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKeyId)),
                   },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(sshKeyId)),
                 },
-              },
-              { label: 'Edit', list: [] },
-            ]
+                { label: 'Edit', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -268,35 +271,35 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: `${sshKey.name}`,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${sshKey.name}`,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKey.id)),
                   },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(sshKey.id),
+                      'linked-resources'
+                    ),
                   },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(sshKey.id)),
                 },
-              },
-              {
-                label: 'Linked resources',
-                list: [],
-                link: {
-                  url: path.join(
-                    data.navigateBasePath,
-                    String(sshKey.id),
-                    'linked-resources'
-                  ),
-                },
-              },
-              { label: 'Link to a server', list: [] },
-            ]
+                { label: 'Link to a server', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -313,24 +316,24 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: `${sshKey.name}`,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${sshKey.name}`,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKey.id)),
                   },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(sshKey.id)),
                 },
-              },
-              { label: 'Linked resources', list: [] },
-            ]
+                { label: 'Linked resources', list: [] },
+              ]
             : [],
           submenuButtons: [
             {
@@ -355,35 +358,35 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: `${sshKey.name}`,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${sshKey.name}`,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKey.id)),
                   },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(sshKey.id),
+                      'linked-resources'
+                    ),
                   },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(sshKey.id)),
                 },
-              },
-              {
-                label: 'Linked resources',
-                list: [],
-                link: {
-                  url: path.join(
-                    data.navigateBasePath,
-                    String(sshKey.id),
-                    'linked-resources'
-                  ),
-                },
-              },
-              { label: 'Unlink', list: [] },
-            ]
+                { label: 'Unlink', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -420,24 +423,24 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbSshKey,
           subcrumbs: sshKey
             ? [
-              {
-                label: sshKey.name,
-                list: [
-                  {
-                    label: 'All SSH keys',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: sshKey.name,
+                  list: [
+                    {
+                      label: 'All SSH keys',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add SSH key',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(sshKeyId)),
                   },
-                  {
-                    label: 'Add SSH key',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(sshKeyId)),
                 },
-              },
-              { label: 'Remove', list: [] },
-            ]
+                { label: 'Remove', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },

@@ -114,6 +114,7 @@ const RemoveForm = ({
     roles: 'Role',
     members: 'Member',
     steps: 'Pipeline Step',
+    servers: 'Server',
   } as const
   const resourceHumanReadable =
     resourceTypeHumanReadable[childSubResourceType || currentResourceType]

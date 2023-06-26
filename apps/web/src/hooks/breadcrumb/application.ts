@@ -369,7 +369,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 undefined,
               icon:
                 data.applicationSslState === 'inaccessible' ||
-                  data.applicationSslState === 'active'
+                data.applicationSslState === 'active'
                   ? 'lock'
                   : 'lockOpen',
               color:
@@ -435,8 +435,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                      path.join(data.navigateBasePath, applicationId, 'edit')
-                    )
+                        path.join(data.navigateBasePath, applicationId, 'edit')
+                      )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
@@ -447,12 +447,12 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'remove'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'remove'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
@@ -703,14 +703,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'files',
-                        configFileId,
-                        'edit'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'files',
+                          configFileId,
+                          'edit'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
@@ -721,14 +721,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'files',
-                        configFileId,
-                        'remove'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'files',
+                          configFileId,
+                          'remove'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
@@ -1010,14 +1010,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'variables',
-                        variableId,
-                        'edit'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'variables',
+                          variableId,
+                          'edit'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:update')
                     ? undefined
@@ -1028,14 +1028,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'variables',
-                        variableId,
-                        'remove'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'variables',
+                          variableId,
+                          'remove'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('application:delete')
                     ? undefined
@@ -1289,14 +1289,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     !userPermissions?.includes('application:update'),
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'ssl-certificates',
-                        sslCertificateId,
-                        'remove'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'ssl-certificates',
+                          sslCertificateId,
+                          'remove'
+                        )
                       )
-                    )
                     : undefined,
                   color: Colors.failed,
                   tooltip: !userPermissions?.includes('application:update')
@@ -1580,14 +1580,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('application:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'pipelines',
-                        pipelineId,
-                        'edit'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'pipelines',
+                          pipelineId,
+                          'edit'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: !userPermissions?.includes('application:update')
                     ? 'Only users with required permissions can manage.'
@@ -1599,14 +1599,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   color: Colors.failed,
                   onClick: userPermissions?.includes('application:delete')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        applicationId,
-                        'pipelines',
-                        pipelineId,
-                        'remove'
+                        path.join(
+                          data.navigateBasePath,
+                          applicationId,
+                          'pipelines',
+                          pipelineId,
+                          'remove'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: !userPermissions?.includes('application:delete')
                     ? 'Only users with required permissions can manage.'

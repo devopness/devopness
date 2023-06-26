@@ -130,8 +130,8 @@ export const getActionBreadcrumb = (
                   onClick: isProjectOwner
                     ? navigateTo(`/projects/${openedAction.project.id}/`)
                     : navigateTo(
-                      `/projects/${openedAction.project.id}/environments/`
-                    ),
+                        `/projects/${openedAction.project.id}/environments/`
+                      ),
                 },
                 {
                   label: `${openedAction.environment.name}`,

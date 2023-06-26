@@ -30,6 +30,19 @@ const useServer = (serverId?: number, options: SWRConfiguration = {}) => {
     options
   )
 
+  const remove = async (
+    data: { resourceId: number },
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+  ) => {
+    const { resourceId: serverId } = data
+    apiMutate(
+      () => devopnessApi.servers.deleteServer(serverId),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   const callbackSuccessDefault = (response: ApiResponse<void>) => {
     navigate(path.join('/actions', String(response.actionId)))
   }
@@ -82,6 +95,7 @@ const useServer = (serverId?: number, options: SWRConfiguration = {}) => {
     isLoading: !error && !data,
     isValidating,
     isError: error,
+    remove,
     serverActions,
   }
 }

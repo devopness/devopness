@@ -93,7 +93,10 @@ const getStaticData = (
         bgColor: getColor('daemon'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(String(project?.id), String(environment?.id)),
+      list: navigationModuleOptions(
+        String(project?.id),
+        String(environment?.id)
+      ),
     },
   ]
 
@@ -115,64 +118,64 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbDaemons,
           subcrumbs: daemon
             ? [
-              {
-                label: daemon.name,
-                list: [
-                  {
-                    label: 'All daemons',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                  {
-                    label: 'Add daemon',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-              },
-            ]
+                {
+                  label: daemon.name,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                },
+              ]
             : [],
           submenuButtons: daemonId
             ? [
-              {
-                buttonType: ButtonType.OutlinedAuxiliary,
-                label: iconLoader('more', 16),
-                hideDropdownIcon: true,
-                tooltip: { value: 'More' },
-                typeAction: SubMenuButtonType.Dropdown,
-                list: [
-                  {
-                    label: 'Edit',
-                    onClick: userPermissions?.includes('daemon:update')
-                      ? navigateTo(
-                        `${data.navigateBasePath}/${daemonId}/edit/`
-                      )
-                      : undefined,
-                    tooltip: userPermissions?.includes('daemon:update')
-                      ? undefined
-                      : 'Only users with required permissions can manage.',
-                    disabled: !userPermissions?.includes('daemon:update'),
-                  },
-                  {
-                    label: 'Remove',
-                    onClick: userPermissions?.includes('daemon:delete')
-                      ? navigateTo(
-                        `${data.navigateBasePath}/${daemonId}/remove/`
-                      )
-                      : undefined,
-                    tooltip: userPermissions?.includes('daemon:delete')
-                      ? undefined
-                      : 'Only users with required permissions can manage.',
-                    disabled: !userPermissions?.includes('daemon:delete'),
-                    color: Colors.failed,
-                  },
-                  {
-                    label: 'Linked resources',
-                    onClick: navigateTo(
-                      `${data.navigateBasePath}/${daemonId}/linked-resources/`
-                    ),
-                  },
-                ],
-              },
-            ]
+                {
+                  buttonType: ButtonType.OutlinedAuxiliary,
+                  label: iconLoader('more', 16),
+                  hideDropdownIcon: true,
+                  tooltip: { value: 'More' },
+                  typeAction: SubMenuButtonType.Dropdown,
+                  list: [
+                    {
+                      label: 'Edit',
+                      onClick: userPermissions?.includes('daemon:update')
+                        ? navigateTo(
+                            `${data.navigateBasePath}/${daemonId}/edit/`
+                          )
+                        : undefined,
+                      tooltip: userPermissions?.includes('daemon:update')
+                        ? undefined
+                        : 'Only users with required permissions can manage.',
+                      disabled: !userPermissions?.includes('daemon:update'),
+                    },
+                    {
+                      label: 'Remove',
+                      onClick: userPermissions?.includes('daemon:delete')
+                        ? navigateTo(
+                            `${data.navigateBasePath}/${daemonId}/remove/`
+                          )
+                        : undefined,
+                      tooltip: userPermissions?.includes('daemon:delete')
+                        ? undefined
+                        : 'Only users with required permissions can manage.',
+                      disabled: !userPermissions?.includes('daemon:delete'),
+                      color: Colors.failed,
+                    },
+                    {
+                      label: 'Linked resources',
+                      onClick: navigateTo(
+                        `${data.navigateBasePath}/${daemonId}/linked-resources/`
+                      ),
+                    },
+                  ],
+                },
+              ]
             : [],
         },
       }),
@@ -186,24 +189,24 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbDaemons,
           subcrumbs: daemon
             ? [
-              {
-                label: `${daemon.name}`,
-                list: [
-                  {
-                    label: 'All daemons',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${daemon.name}`,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(daemonId)),
                   },
-                  {
-                    label: 'Add daemon',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(daemonId)),
                 },
-              },
-              { label: 'Edit', list: [] },
-            ]
+                { label: 'Edit', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -220,35 +223,35 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbDaemons,
           subcrumbs: daemon
             ? [
-              {
-                label: `${daemon.name}`,
-                list: [
-                  {
-                    label: 'All daemons',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${daemon.name}`,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(daemon.id)),
                   },
-                  {
-                    label: 'Add daemon',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(daemon.id),
+                      'linked-resources'
+                    ),
                   },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(daemon.id)),
                 },
-              },
-              {
-                label: 'Linked resources',
-                list: [],
-                link: {
-                  url: path.join(
-                    data.navigateBasePath,
-                    String(daemon.id),
-                    'linked-resources'
-                  ),
-                },
-              },
-              { label: 'Link to a server', list: [] },
-            ]
+                { label: 'Link to a server', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -265,24 +268,24 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbDaemons,
           subcrumbs: daemon
             ? [
-              {
-                label: `${daemon.name}`,
-                list: [
-                  {
-                    label: 'All daemons',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${daemon.name}`,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(daemon.id)),
                   },
-                  {
-                    label: 'Add daemon',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(daemon.id)),
                 },
-              },
-              { label: 'Linked resources', list: [] },
-            ]
+                { label: 'Linked resources', list: [] },
+              ]
             : [],
           submenuButtons: [
             {
@@ -307,35 +310,35 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbDaemons,
           subcrumbs: daemon
             ? [
-              {
-                label: `${daemon.name}`,
-                list: [
-                  {
-                    label: 'All daemons',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${daemon.name}`,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(daemon.id)),
                   },
-                  {
-                    label: 'Add daemon',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(daemon.id),
+                      'linked-resources'
+                    ),
                   },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(daemon.id)),
                 },
-              },
-              {
-                label: 'Linked resources',
-                list: [],
-                link: {
-                  url: path.join(
-                    data.navigateBasePath,
-                    String(daemon.id),
-                    'linked-resources'
-                  ),
-                },
-              },
-              { label: 'Unlink', list: [] },
-            ]
+                { label: 'Unlink', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -351,24 +354,24 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbDaemons,
           subcrumbs: daemon
             ? [
-              {
-                label: `${daemon.name}`,
-                list: [
-                  {
-                    label: 'All daemons',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${daemon.name}`,
+                  list: [
+                    {
+                      label: 'All daemons',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add daemon',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(daemonId)),
                   },
-                  {
-                    label: 'Add daemon',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(daemonId)),
                 },
-              },
-              { label: 'Remove', list: [] },
-            ]
+                { label: 'Remove', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },

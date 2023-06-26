@@ -101,15 +101,13 @@ interface GetStaticDataProps {
   environmentId: string
 }
 
-const getStaticData = (
-  {
-    project,
-    environment,
-    profileId,
-    projectId,
-    environmentId
-  }: GetStaticDataProps
-): GetStaticData => {
+const getStaticData = ({
+  project,
+  environment,
+  profileId,
+  projectId,
+  environmentId,
+}: GetStaticDataProps): GetStaticData => {
   const openedServiceEnvironmentId = (
     service: SdkModels.Service | undefined
   ): OpenedServiceEnvironmentId => {
@@ -142,27 +140,15 @@ const getStaticData = (
       },
       label: project?.name ?? 'Project',
       onClick: isProjectOwner
-        ? navigateTo(path.join(
-          '/',
-          'projects',
-          projectId))
-        : navigateTo(path.join(
-          '/',
-          'projects',
-          projectId,
-          'environments')),
+        ? navigateTo(path.join('/', 'projects', projectId))
+        : navigateTo(path.join('/', 'projects', projectId, 'environments')),
       list: [],
     },
     {
       label: environment?.name ?? 'Environment',
       list: [],
       onClick: navigateTo(
-        path.join(
-          '/',
-          'projects',
-          projectId,
-          'environments',
-          environmentId)
+        path.join('/', 'projects', projectId, 'environments', environmentId)
       ),
       icon: {
         name: 'cubes',
@@ -190,9 +176,7 @@ const getStaticData = (
 }
 
 const getServersBreadcrumb = (): BreadcrumbList[] => {
-  const handleTooltipRemoveOption = (
-    userPermissions: string[] | undefined
-  ) => {
+  const handleTooltipRemoveOption = (userPermissions: string[] | undefined) => {
     if (!userPermissions?.includes('service:delete')) {
       return 'Only users with required permissions can manage.'
     }
@@ -200,12 +184,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     return undefined
   }
 
-  const handleVariableTooltipRemoveOption = (
-    { variable, userPermissions }: {
-      variable: SdkModels.Variable | undefined,
-      userPermissions: string[] | undefined
-    }
-  ) => {
+  const handleVariableTooltipRemoveOption = ({
+    variable,
+    userPermissions,
+  }: {
+    variable: SdkModels.Variable | undefined
+    userPermissions: string[] | undefined
+  }) => {
     if (variable?.target !== SdkModels.VariableTarget.OsEnvVar) {
       return 'Variable when set to a configuration file cannot be removed'
     }
@@ -265,11 +250,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'Variables',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'variables'
-                    )
+                    path.join(data.navigateBasePath, serviceId, 'variables')
                   ),
                 },
               ],
@@ -332,12 +313,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('service:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        serviceId,
-                        'edit'
+                        path.join(data.navigateBasePath, serviceId, 'edit')
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('service:update')
                     ? undefined
@@ -348,11 +325,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('service:delete')
                     ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serviceId,
-                          'remove'
-                        )
+                        path.join(data.navigateBasePath, serviceId, 'remove')
                       )
                     : undefined,
                   tooltip: handleTooltipRemoveOption(userPermissions),
@@ -683,12 +656,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'ADD CONFIGURATION FILE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'files',
-                  'add'
-                )
+                path.join(data.navigateBasePath, serviceId, 'files', 'add')
               ),
             },
           ],
@@ -727,11 +695,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'Configuration files',
               list: [],
               link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'files'
-                ),
+                url: path.join(data.navigateBasePath, serviceId, 'files'),
               },
             },
             { label: 'Add', list: [] },
@@ -769,9 +733,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId)
-              ),
+              onClick: navigateTo(path.join(data.navigateBasePath, serviceId)),
             },
             {
               label: configFileKey,
@@ -790,14 +752,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('service:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        serviceId,
-                        'files',
-                        configFileId,
-                        'edit'
+                        path.join(
+                          data.navigateBasePath,
+                          serviceId,
+                          'files',
+                          configFileId,
+                          'edit'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('service:update')
                     ? undefined
@@ -808,14 +770,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('service:delete')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        serviceId,
-                        'files',
-                        configFileId,
-                        'remove'
+                        path.join(
+                          data.navigateBasePath,
+                          serviceId,
+                          'files',
+                          configFileId,
+                          'remove'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('service:delete')
                     ? undefined
@@ -974,12 +936,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'ADD VARIABLE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'variables',
-                  'add'
-                )
+                path.join(data.navigateBasePath, serviceId, 'variables', 'add')
               ),
             },
           ],
@@ -1018,11 +975,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'Variables',
               list: [],
               link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'variables'
-                ),
+                url: path.join(data.navigateBasePath, serviceId, 'variables'),
               },
             },
             { label: 'Add', list: [] },
@@ -1061,9 +1014,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId)
-              ),
+              onClick: navigateTo(path.join(data.navigateBasePath, serviceId)),
             },
             {
               label: variableKey,
@@ -1082,14 +1033,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick: userPermissions?.includes('service:update')
                     ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        serviceId,
-                        'variables',
-                        variableId,
-                        'edit'
+                        path.join(
+                          data.navigateBasePath,
+                          serviceId,
+                          'variables',
+                          variableId,
+                          'edit'
+                        )
                       )
-                    )
                     : undefined,
                   tooltip: userPermissions?.includes('service:update')
                     ? undefined
@@ -1100,23 +1051,21 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick:
                     userPermissions?.includes('service:update') &&
-                      variable?.target === SdkModels.VariableTarget.OsEnvVar
+                    variable?.target === SdkModels.VariableTarget.OsEnvVar
                       ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serviceId,
-                          'variables',
-                          variableId,
-                          'remove'
+                          path.join(
+                            data.navigateBasePath,
+                            serviceId,
+                            'variables',
+                            variableId,
+                            'remove'
+                          )
                         )
-                      )
                       : undefined,
-                  tooltip: handleVariableTooltipRemoveOption(
-                    {
-                      variable,
-                      userPermissions
-                    }
-                  ),
+                  tooltip: handleVariableTooltipRemoveOption({
+                    variable,
+                    userPermissions,
+                  }),
                   disabled:
                     !userPermissions?.includes('service:update') ||
                     variable?.target !== SdkModels.VariableTarget.OsEnvVar,
@@ -1131,7 +1080,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable, variableKey, variableId }) => ({
+      data: ({
+        serviceId,
+        data,
+        serviceTypeHumanReadable,
+        variableKey,
+        variableId,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
         meta: {
@@ -1179,7 +1134,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable, variableKey, variableId }) => ({
+      data: ({
+        serviceId,
+        data,
+        serviceTypeHumanReadable,
+        variableKey,
+        variableId,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
         meta: {
@@ -1228,15 +1189,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useServiceBreadcrumb = (
-  {
-    projectId,
-    ...urlParams
-  }: Params,
+  { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const variableId = urlParams.configFileId || urlParams.variableId || urlParams.subResourceId
+  const variableId =
+    urlParams.configFileId || urlParams.variableId || urlParams.subResourceId
   const serviceId = urlParams.serviceId || urlParams.resourceId
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
@@ -1244,17 +1203,11 @@ export const useServiceBreadcrumb = (
     breadcrumbFetchOptions
   )
 
-  const { data: variable } = useVariable(
-    int(variableId),
-    {
-      revalidateOnFocus: false,
-    }
-  )
+  const { data: variable } = useVariable(int(variableId), {
+    revalidateOnFocus: false,
+  })
 
-  const { data: service } = useService(
-    int(serviceId),
-    breadcrumbFetchOptions
-  )
+  const { data: service } = useService(int(serviceId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
   const { updateStatusServiceById, reloadServiceById, restartServiceById } =
     useServices()
@@ -1270,7 +1223,9 @@ export const useServiceBreadcrumb = (
         location.pathname.match(regex)
       ) as BreadcrumbList
       const genericData = getStaticData({
-        project, environment, profileId: profile?.id,
+        project,
+        environment,
+        profileId: profile?.id,
         projectId: String(projectId),
         environmentId: String(environmentId),
       })

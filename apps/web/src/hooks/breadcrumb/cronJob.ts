@@ -97,7 +97,10 @@ const getStaticData = (
         bgColor: getColor('cronJob'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(String(project?.id), String(environment?.id)),
+      list: navigationModuleOptions(
+        String(project?.id),
+        String(environment?.id)
+      ),
     },
   ]
 
@@ -188,10 +191,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Edit',
                   onClick:
                     userPermissions?.includes('cronjob:update') &&
-                      !cronJob?.auto_generated
+                    !cronJob?.auto_generated
                       ? navigateTo(
-                        `${data.navigateBasePath}/${cronJob?.id}/edit`
-                      )
+                          `${data.navigateBasePath}/${cronJob?.id}/edit`
+                        )
                       : undefined,
                   tooltip: handleTooltipEditOption(cronJob, userPermissions),
                   disabled:
@@ -202,8 +205,8 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('cronjob:delete')
                     ? navigateTo(
-                      `${data.navigateBasePath}/${cronJob?.id}/remove`
-                    )
+                        `${data.navigateBasePath}/${cronJob?.id}/remove`
+                      )
                     : undefined,
                   tooltip: handleTooltipRemoveOption(cronJob, userPermissions),
                   disabled: !userPermissions?.includes('cronjob:delete'),
@@ -230,24 +233,24 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: cronJob
             ? [
-              {
-                label: cronJob?.name,
-                list: [
-                  {
-                    label: 'All cron jobs',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: cronJob?.name,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob?.id)),
                   },
-                  {
-                    label: 'Add cron job',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(cronJob?.id)),
                 },
-              },
-              { label: 'Edit', list: [] },
-            ]
+                { label: 'Edit', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -432,24 +435,24 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: cronJob
             ? [
-              {
-                label: `${cronJob.name}`,
-                list: [
-                  {
-                    label: 'All cron jobs',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${cronJob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob.id)),
                   },
-                  {
-                    label: 'Add cron job',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(cronJob.id)),
                 },
-              },
-              { label: 'Linked resources', list: [] },
-            ]
+                { label: 'Linked resources', list: [] },
+              ]
             : [],
           submenuButtons: [
             {
@@ -474,35 +477,35 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: cronJob
             ? [
-              {
-                label: `${cronJob.name}`,
-                list: [
-                  {
-                    label: 'All cron jobs',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${cronJob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob.id)),
                   },
-                  {
-                    label: 'Add cron job',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(cronJob.id),
+                      'linked-resources'
+                    ),
                   },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(cronJob.id)),
                 },
-              },
-              {
-                label: 'Linked resources',
-                list: [],
-                link: {
-                  url: path.join(
-                    data.navigateBasePath,
-                    String(cronJob.id),
-                    'linked-resources'
-                  ),
-                },
-              },
-              { label: 'Link to a server', list: [] },
-            ]
+                { label: 'Link to a server', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -519,35 +522,35 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: cronJob
             ? [
-              {
-                label: `${cronJob.name}`,
-                list: [
-                  {
-                    label: 'All cron jobs',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: `${cronJob.name}`,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob.id)),
                   },
-                  {
-                    label: 'Add cron job',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                },
+                {
+                  label: 'Linked resources',
+                  list: [],
+                  link: {
+                    url: path.join(
+                      data.navigateBasePath,
+                      String(cronJob.id),
+                      'linked-resources'
+                    ),
                   },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(cronJob.id)),
                 },
-              },
-              {
-                label: 'Linked resources',
-                list: [],
-                link: {
-                  url: path.join(
-                    data.navigateBasePath,
-                    String(cronJob.id),
-                    'linked-resources'
-                  ),
-                },
-              },
-              { label: 'Unlink', list: [] },
-            ]
+                { label: 'Unlink', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },
@@ -634,24 +637,24 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: cronJob
             ? [
-              {
-                label: cronJob?.name,
-                list: [
-                  {
-                    label: 'All cron jobs',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                {
+                  label: cronJob?.name,
+                  list: [
+                    {
+                      label: 'All cron jobs',
+                      onClick: navigateTo(`${data.navigateBasePath}/`),
+                    },
+                    {
+                      label: 'Add cron job',
+                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                    },
+                  ],
+                  link: {
+                    url: path.join(data.navigateBasePath, String(cronJob?.id)),
                   },
-                  {
-                    label: 'Add cron job',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(cronJob?.id)),
                 },
-              },
-              { label: 'Remove', list: [] },
-            ]
+                { label: 'Remove', list: [] },
+              ]
             : [],
           submenuButtons: [],
         },

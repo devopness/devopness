@@ -129,7 +129,11 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       backgroundColor: getColor('lightApplications'),
       label: 'Applications',
       pathRight: path.join(navigationBase.projectEnvironment, 'applications'),
-      pathLeft: path.join(navigationBase.projectEnvironment, 'applications', 'add'),
+      pathLeft: path.join(
+        navigationBase.projectEnvironment,
+        'applications',
+        'add'
+      ),
       indicator: moduleData.applications,
     },
     {
@@ -174,7 +178,11 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       backgroundColor: getColor('lightNetworkRule'),
       label: 'Network Rules',
       pathRight: path.join(navigationBase.projectEnvironment, 'network-rules'),
-      pathLeft: path.join(navigationBase.projectEnvironment, 'network-rules', 'add'),
+      pathLeft: path.join(
+        navigationBase.projectEnvironment,
+        'network-rules',
+        'add'
+      ),
       indicator: moduleData.network_rules,
     },
   ]
