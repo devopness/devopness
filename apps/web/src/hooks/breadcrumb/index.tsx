@@ -55,15 +55,15 @@ export interface Route {
 
 export const navigateTo =
   <T extends {} = {}>(to: string, options?: NavigateOptions<T>) =>
-  () => {
-    navigate(to, {
-      ...options,
-      state: {
-        ...options?.state,
-        previous_pathname: location.pathname,
-      },
-    })
-  }
+    () => {
+      navigate(to, {
+        ...options,
+        state: {
+          ...options?.state,
+          previous_pathname: location.pathname,
+        },
+      })
+    }
 export const getProfileBreadcrumb = (
   project: SdkModels.ProjectRelation | undefined,
   isProjectOwner: boolean
@@ -90,6 +90,7 @@ interface CrumbConfigurationOptionProps {
   icon?: CrumbAvatar
   badge?: CrumbAvatar
 }
+
 export const getCrumbConfigurationOption = (
   resourceType?: SdkModels.ResourceType
 ) => {

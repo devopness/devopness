@@ -7,7 +7,7 @@ import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
-import { Container, Text } from 'src/components/Forms'
+import { Container, Text, Loading } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { CellProps } from 'src/components/Table/Loading'
@@ -221,12 +221,21 @@ const ResourcesSummary = ({
   resourceId,
 }: ResourcesSummaryProps) => {
   const resources = useResource({ resourceType, resourceId: int(resourceId) })
-  const { data: resourceData } = useBreadcrumbState(resources[resourceType])
+  const { data: resourceData, isLoading } = useBreadcrumbState(
+    resources[resourceType]
+  )
   const formatResourceUrlCallback = useCallback(
     (args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>) =>
       formatResourceUrl({ projectId, environmentId, ...args }),
     [projectId, environmentId]
   )
+
+  if (isLoading)
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
 
   return (
     <Container>

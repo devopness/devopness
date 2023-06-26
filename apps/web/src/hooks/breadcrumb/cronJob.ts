@@ -202,8 +202,8 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('cronjob:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${cronJob?.id}/remove`
-                      )
+                      `${data.navigateBasePath}/${cronJob?.id}/remove`
+                    )
                     : undefined,
                   tooltip: handleTooltipRemoveOption(cronJob, userPermissions),
                   disabled: !userPermissions?.includes('cronjob:delete'),
