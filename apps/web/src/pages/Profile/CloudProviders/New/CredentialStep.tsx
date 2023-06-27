@@ -32,15 +32,31 @@ const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
   )
   const form = useFormContext()
 
-  const docLink = (csp: 'aws' | 'gcp' | 'default') => {
-    const text = {
-      aws: `For more information, go to "<a href="https://www.devopness.com/docs/cloud-provider-credentials/add-cloud-provider-credential-aws/" rel="noopener" target="__blank">Add AWS Credential</a>" documentation.`,
-      gcp: `For more information, go to "<a href="https://www.devopness.com/docs/cloud-provider-credentials/add-cloud-provider-credential-gcp/" rel="noopener" target="__blank">Add Google Cloud Platform Credential</a>" documentation.`,
-      default: '',
-    }
-    return text[csp] ?? text['default']
-  }
+  const docLink = (csp: 'aws' | 'gcp' | 'digitalocean' | 'default') => {
+    const cloudProviderLinks = {
+      aws: {
+        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-aws-credential/',
+        label: 'Add AWS Credential',
+      },
+      gcp: {
+        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-gcp-credential/',
+        label: 'Add Google Cloud Platform Credential',
+      },
 
+      digitalocean: {
+        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-digitalocean-credential/',
+        label: 'Add DigitalOcean Credential',
+      },
+
+      default: {
+        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-cloud-provider-credential/',
+        label: 'Add cloud provider credentials',
+      },
+    }
+    const cspCredentialInfo = cloudProviderLinks[csp] ?? cloudProviderLinks['default']
+    const cspCredentialInfoText = `For more information, go to "<a href="${cspCredentialInfo.link}" rel="noopener" target="__blank">${cspCredentialInfo.label}</a>" documentation.`
+    return cspCredentialInfoText
+  }
   return (
     <>
       <Text
