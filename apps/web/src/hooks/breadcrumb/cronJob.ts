@@ -34,6 +34,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
@@ -355,6 +356,98 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(cronjobId),
+                      'pipelines',
+                      String(pipeline?.id),
+                      'remove'
+                    )
+                  ),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+      data: (cronjobId, data, cronJob, _, pipeline) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: [
+            {
+              label: cronJob?.name ?? 'Cron Job',
+              list: [
+                {
+                  label: 'All cron jobs',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, String(cronjobId)),
+              },
+            },
+            {
+              label: pipeline?.name ?? 'Pipeline',
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(cronjobId),
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(cronjobId),
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  String(cronjobId),
+                  'pipelines',
+                  String(pipeline?.id)
+                ),
+              },
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
           submenuButtons: [],
         },
       }),
@@ -669,6 +762,7 @@ export const useCronJobBreadcrumb = (
     environmentId,
     cronjobId,
     resourceId,
+    subResourceId,
     collectionId,
     pipelineId,
   }: Params,
@@ -685,7 +779,7 @@ export const useCronJobBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { data: pipeline } = usePipeline(
-    int(pipelineId),
+    int(pipelineId || subResourceId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()

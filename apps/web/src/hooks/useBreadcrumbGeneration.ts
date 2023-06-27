@@ -120,6 +120,7 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes.cronjobs,
+      subResourceType: params?.subResourceType,
     }),
     profile,
     location
@@ -136,6 +137,7 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes.servers,
+      subResourceType: params?.subResourceType,
     }),
     profile,
     location

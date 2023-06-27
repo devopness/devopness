@@ -31,6 +31,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
   'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/add[/]?$',
@@ -330,7 +331,122 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
-          submenuButtons: [],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(serverId),
+                      'pipelines',
+                      String(pipeline?.id),
+                      'remove'
+                    )
+                  ),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+      data: (serverId, data, server, pipeline) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: server?.hostname ?? 'Server',
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, String(serverId)),
+              },
+            },
+            {
+              label: pipeline?.name ?? 'Pipeline',
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(serverId),
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(serverId),
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  String(serverId),
+                  'pipelines',
+                  String(pipeline?.id)
+                ),
+              },
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      String(serverId),
+                      'pipelines',
+                      String(pipeline?.id),
+                      'remove'
+                    )
+                  ),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
         },
       }),
     },
@@ -582,10 +698,11 @@ export const useServersBreadcrumb = (
   {
     projectId,
     environmentId,
-    collectionId,
     serverId,
     resourceId,
     pipelineId,
+    subResourceId,
+    collectionId,
   }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
@@ -600,7 +717,7 @@ export const useServersBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { data: pipeline } = usePipeline(
-    int(pipelineId),
+    int(pipelineId || subResourceId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
