@@ -64,6 +64,7 @@ export const navigateTo =
       },
     })
   }
+
 export const getProfileBreadcrumb = (
   project: SdkModels.ProjectRelation | undefined,
   isProjectOwner: boolean

@@ -53,7 +53,8 @@ const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
         label: 'Add cloud provider credentials',
       },
     }
-    const cspCredentialInfo = cloudProviderLinks[csp] ?? cloudProviderLinks['default']
+    const cspCredentialInfo =
+      cloudProviderLinks[csp] ?? cloudProviderLinks['default']
     const cspCredentialInfoText = `For more information, go to "<a href="${cspCredentialInfo.link}" rel="noopener" target="__blank">${cspCredentialInfo.label}</a>" documentation.`
     return cspCredentialInfoText
   }

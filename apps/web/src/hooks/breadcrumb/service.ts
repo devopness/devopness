@@ -53,6 +53,7 @@ type OpenedServiceEnvironmentId =
   | SdkModels.ServiceReload
   | SdkModels.ServiceUpdateStatus
   | SdkModels.ServiceRestart
+
 interface GetStaticData {
   navigateBasePath: string
   breadcrumbServices: CrumbProps[]
@@ -96,26 +97,23 @@ interface BreadcrumbList {
 interface GetStaticDataProps {
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
-  profileId: number | undefined
   projectId: string
   environmentId: string
+  isProjectOwner: boolean
 }
 
 const getStaticData = ({
   project,
   environment,
-  profileId,
   projectId,
   environmentId,
+  isProjectOwner,
 }: GetStaticDataProps): GetStaticData => {
   const openedServiceEnvironmentId = (
     service: SdkModels.Service | undefined
   ): OpenedServiceEnvironmentId => {
     return { environment_id: Number(service?.environment?.id) }
   }
-
-  const isProjectOwner =
-    !!profileId && project?.created_by_user?.id === profileId
 
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
@@ -1216,38 +1214,40 @@ export const useServiceBreadcrumb = (
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
+    if (!isCurrentRoute) return
 
-    if (isCurrentRoute) {
-      const routeOptions = getServersBreadcrumb()
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-      const genericData = getStaticData({
-        project,
-        environment,
-        profileId: profile?.id,
-        projectId: String(projectId),
-        environmentId: String(environmentId),
-      })
-      setBreadcrumb({
-        ...currentOptions.data({
-          data: genericData,
-          service,
-          variable,
-          serviceId: String(serviceId),
-          variableId: String(variableId),
-          configFileId: String(variableId),
-          serviceTypeHumanReadable: service?.type_human_readable ?? 'Service',
-          variableKey: variable?.key ?? 'Variable',
-          configFileKey: variable?.key ?? 'Configuration File',
-          userPermissions: environment?.current_user_permissions,
-          restartServiceById: restartServiceById,
-          reloadServiceById: reloadServiceById,
-          updateStatusServiceById: updateStatusServiceById,
-        }),
-        path: location.pathname,
-      })
-    }
+    const routeOptions = getServersBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
+
+    const genericData = getStaticData({
+      project,
+      environment,
+      isProjectOwner:
+        !!project && !!profile && project.created_by_user?.id === profile.id,
+      projectId: String(projectId),
+      environmentId: String(environmentId),
+    })
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
+        service,
+        variable,
+        serviceId: String(serviceId),
+        variableId: String(variableId),
+        configFileId: String(variableId),
+        serviceTypeHumanReadable: service?.type_human_readable ?? 'Service',
+        variableKey: variable?.key ?? 'Variable',
+        configFileKey: variable?.key ?? 'Configuration File',
+        userPermissions: environment?.current_user_permissions,
+        restartServiceById: restartServiceById,
+        reloadServiceById: reloadServiceById,
+        updateStatusServiceById: updateStatusServiceById,
+      }),
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,

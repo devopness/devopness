@@ -113,22 +113,21 @@ interface GetStaticDataProps {
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
   application: SdkModels.Application | undefined
-  profileId: number | undefined
   applicationId: string
   projectId: string
   environmentId: string
+  isProjectOwner: boolean
 }
 
 const getStaticData = ({
   project,
   environment,
   application,
-  profileId,
   applicationId,
   projectId,
   environmentId,
+  isProjectOwner,
 }: GetStaticDataProps) => {
-  const isProjectOwner = project?.created_by_user?.id === profileId
   const navigateBasePath = path.join(
     '/',
     'projects',
@@ -2095,44 +2094,44 @@ export const useApplicationBreadcrumb = (
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
+    if (!isCurrentRoute) return
 
-    if (project && isCurrentRoute && environment) {
-      const routeOptions = getApplicationsBreadcrumb()
+    const routeOptions = getApplicationsBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
 
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
+    const genericData = getStaticData({
+      project,
+      environment,
+      application,
+      isProjectOwner:
+        !!project && !!profile && project.created_by_user?.id === profile.id,
+      applicationId: String(applicationId),
+      projectId: String(projectId),
+      environmentId: String(environmentId),
+    })
 
-      const genericData = getStaticData({
-        project,
-        environment,
-        application,
-        profileId: profile?.id,
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
         applicationId: String(applicationId),
-        projectId: String(projectId),
-        environmentId: String(environmentId),
-      })
-
-      setBreadcrumb({
-        ...currentOptions.data({
-          data: genericData,
-          applicationId: String(applicationId),
-          pipelineId: String(pipelineId),
-          variableId: String(variableId),
-          configFileId: String(configFileId),
-          sslCertificateId: String(sslCertificateId),
-          applicationName: application?.name ?? 'Application',
-          pipelineName: pipeline?.name ?? 'Pipeline',
-          configFileName: variable?.key ?? 'Configuration file',
-          variableName: variable?.key ?? 'Variable',
-          application,
-          variable,
-          userPermissions: environment?.current_user_permissions,
-          pipeline,
-        }),
-        path: location.pathname,
-      })
-    }
+        pipelineId: String(pipelineId),
+        variableId: String(variableId),
+        configFileId: String(configFileId),
+        sslCertificateId: String(sslCertificateId),
+        applicationName: application?.name ?? 'Application',
+        pipelineName: pipeline?.name ?? 'Pipeline',
+        configFileName: variable?.key ?? 'Configuration file',
+        variableName: variable?.key ?? 'Variable',
+        application,
+        variable,
+        userPermissions: environment?.current_user_permissions,
+        pipeline,
+      }),
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,

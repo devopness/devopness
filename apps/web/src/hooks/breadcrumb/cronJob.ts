@@ -47,43 +47,63 @@ interface GetStaticDataType {
   isProjectOwner: boolean
 }
 
-interface BreadcrumbList {
-  regex: string
-  data(
-    cronjobId: string | undefined,
-    data: GetStaticDataType,
-    cronJob: SdkModels.CronJob,
-    userPermissions: string[] | undefined,
-    pipeline?: SdkModels.Pipeline
-  ): Route
+interface DataProps {
+  data: GetStaticDataType
+  cronJob: SdkModels.CronJob | undefined
+  pipeline: SdkModels.Pipeline | undefined
+  userPermissions: string[] | undefined
+  cronJobName: string
+  cronJobId: string
+  pipelineName: string
+  pipelineId: string
 }
 
-const getStaticData = (
-  project: SdkModels.Project,
-  environment: SdkModels.Environment,
-  profileId: number | undefined
-): GetStaticDataType => {
-  const isProjectOwner =
-    !!profileId && project?.created_by_user?.id === profileId
-  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/cronjobs`
+interface BreadcrumbList {
+  regex: string
+  data(props: DataProps): Route
+}
+
+interface GetStaticDataProps {
+  project: SdkModels.Project | undefined
+  environment: SdkModels.Environment | undefined
+  projectId: string
+  environmentId: string
+  isProjectOwner: boolean
+}
+
+const getStaticData = ({
+  project,
+  environment,
+  projectId,
+  environmentId,
+  isProjectOwner,
+}: GetStaticDataProps): GetStaticDataType => {
+  const navigateBasePath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    'cronjobs'
+  )
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
   const breadcrumbCronJob: CrumbProps[] = [
     profileBreadcrumb,
     {
       badge: {
-        bgColor: getMiniCardBackground(project.id),
+        bgColor: getMiniCardBackground(Number(projectId)),
       },
-      label: `${project.name}`,
+      label: project?.name ?? 'Project',
       onClick: isProjectOwner
-        ? navigateTo(`/projects/${project.id}/`)
-        : navigateTo(`/projects/${project.id}/environments/`),
+        ? navigateTo(path.join('/', 'projects', projectId))
+        : navigateTo(path.join('/', 'projects', projectId, 'environments')),
       list: [],
     },
     {
-      label: `${environment.name}`,
+      label: environment?.name ?? 'Environment',
       onClick: navigateTo(
-        `/projects/${project.id}/environments/${environment.id}/`
+        path.join('/', 'projects', projectId, 'environments', environmentId)
       ),
       list: [],
       icon: {
@@ -97,11 +117,8 @@ const getStaticData = (
         name: 'alarmOn',
         bgColor: getColor('cronJob'),
       },
-      onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(
-        String(project?.id),
-        String(environment?.id)
-      ),
+      onClick: navigateTo(navigateBasePath),
+      list: navigationModuleOptions(projectId, environmentId),
     },
   ]
 
@@ -113,10 +130,11 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     SdkModels.ResourceType.Cronjob
   )
 
-  const handleTooltipRemoveOption = (
-    cronJob: SdkModels.CronJob,
+  const handleTooltipRemoveOption = ({
+    userPermissions,
+  }: {
     userPermissions: string[] | undefined
-  ) => {
+  }) => {
     if (!userPermissions?.includes('cronjob:delete')) {
       return 'Only users with required permissions can manage.'
     }
@@ -124,10 +142,13 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     return undefined
   }
 
-  const handleTooltipEditOption = (
-    cronJob: SdkModels.CronJob,
+  const handleTooltipEditOption = ({
+    cronJob,
+    userPermissions,
+  }: {
+    cronJob: SdkModels.CronJob | undefined
     userPermissions: string[] | undefined
-  ) => {
+  }) => {
     if (cronJob?.application) {
       return 'Cron jobs required by an application cannot be edited.'
     }
@@ -142,14 +163,14 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
-      data: (cronjobId, data, cronJob, userPermissions) => ({
+      data: ({ cronJobId, data, cronJob, cronJobName, userPermissions }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: [
             {
-              label: cronJob?.name ?? 'Cron Job',
+              label: cronJobName,
               list: [
                 {
                   label: 'All cron jobs',
@@ -172,11 +193,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(cronjobId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
                   ),
                 },
               ],
@@ -194,10 +211,13 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                     userPermissions?.includes('cronjob:update') &&
                     !cronJob?.auto_generated
                       ? navigateTo(
-                          `${data.navigateBasePath}/${cronJob?.id}/edit`
+                          path.join(data.navigateBasePath, cronJobId, 'edit')
                         )
                       : undefined,
-                  tooltip: handleTooltipEditOption(cronJob, userPermissions),
+                  tooltip: handleTooltipEditOption({
+                    cronJob,
+                    userPermissions,
+                  }),
                   disabled:
                     !userPermissions?.includes('cronjob:update') ||
                     cronJob?.auto_generated,
@@ -206,17 +226,21 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   onClick: userPermissions?.includes('cronjob:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${cronJob?.id}/remove`
+                        path.join(data.navigateBasePath, cronJobId, 'remove')
                       )
                     : undefined,
-                  tooltip: handleTooltipRemoveOption(cronJob, userPermissions),
+                  tooltip: handleTooltipRemoveOption({ userPermissions }),
                   disabled: !userPermissions?.includes('cronjob:delete'),
                   color: Colors.failed,
                 },
                 {
                   label: 'Linked resources',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${cronJob?.id}/linked-resources`
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'linked-resources'
+                    )
                   ),
                 },
               ],
@@ -227,32 +251,30 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob
-            ? [
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
                 {
-                  label: cronJob?.name,
-                  list: [
-                    {
-                      label: 'All cron jobs',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cron job',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(cronJob?.id)),
-                  },
+                  label: 'All cron jobs',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
-                { label: 'Edit', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            { label: 'Edit', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -260,7 +282,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines[/]?$',
         meta: {
@@ -268,7 +290,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: [
             {
-              label: cronJob?.name ?? 'Cron Job',
+              label: cronJobName,
               list: [
                 {
                   label: 'All cron jobs',
@@ -280,7 +302,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(cronjobId)),
+                url: path.join(data.navigateBasePath, cronJobId),
               },
             },
             { label: 'Pipelines', list: [] },
@@ -291,12 +313,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  String(cronjobId),
-                  'pipelines',
-                  'add'
-                )
+                path.join(data.navigateBasePath, cronJobId, 'pipelines', 'add')
               ),
             },
           ],
@@ -306,7 +323,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: (cronjobId, data, cronJob, _, pipeline) => ({
+      data: ({ cronJobId, data, cronJobName, pipelineId, pipelineName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -314,7 +331,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: [
             {
-              label: cronJob?.name ?? 'Cron Job',
+              label: cronJobName,
               list: [
                 {
                   label: 'All cron jobs',
@@ -326,20 +343,16 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(cronjobId)),
+                url: path.join(data.navigateBasePath, cronJobId),
               },
             },
             {
-              label: pipeline?.name ?? 'Pipeline',
+              label: pipelineName,
               list: [
                 {
                   label: 'All Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(cronjobId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
                   ),
                 },
                 {
@@ -347,7 +360,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(cronjobId),
+                      cronJobId,
                       'pipelines',
                       'add'
                     )
@@ -369,9 +382,9 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(cronjobId),
+                      cronJobId,
                       'pipelines',
-                      String(pipeline?.id),
+                      pipelineId,
                       'remove'
                     )
                   ),
@@ -386,7 +399,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/remove[/]?$',
-      data: (cronjobId, data, cronJob, _, pipeline) => ({
+      data: ({ cronJobId, data, cronJobName, pipelineId, pipelineName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/remove[/]?$',
         meta: {
@@ -394,7 +407,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: [
             {
-              label: cronJob?.name ?? 'Cron Job',
+              label: cronJobName,
               list: [
                 {
                   label: 'All cron jobs',
@@ -406,20 +419,16 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(cronjobId)),
+                url: path.join(data.navigateBasePath, cronJobId),
               },
             },
             {
-              label: pipeline?.name ?? 'Pipeline',
+              label: pipelineName,
               list: [
                 {
                   label: 'All Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(cronjobId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
                   ),
                 },
                 {
@@ -427,7 +436,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(cronjobId),
+                      cronJobId,
                       'pipelines',
                       'add'
                     )
@@ -437,9 +446,9 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               link: {
                 url: path.join(
                   data.navigateBasePath,
-                  String(cronjobId),
+                  cronJobId,
                   'pipelines',
-                  String(pipeline?.id)
+                  pipelineId
                 ),
               },
             },
@@ -455,7 +464,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/add[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/add[/]?$',
         meta: {
@@ -463,7 +472,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbCronJob,
           subcrumbs: [
             {
-              label: cronJob?.name ?? 'Cron Job',
+              label: cronJobName,
               list: [
                 {
                   label: 'All cron jobs',
@@ -475,7 +484,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(cronjobId)),
+                url: path.join(data.navigateBasePath, cronJobId),
               },
             },
             {
@@ -484,11 +493,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(cronjobId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
                   ),
                 },
                 {
@@ -496,7 +501,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(cronjobId),
+                      cronJobId,
                       'pipelines',
                       'add'
                     )
@@ -504,11 +509,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  String(cronjobId),
-                  'pipelines'
-                ),
+                url: path.join(data.navigateBasePath, cronJobId, 'pipelines'),
               },
             },
             { label: 'Add', list: [] },
@@ -520,39 +521,42 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob
-            ? [
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
                 {
-                  label: `${cronJob.name}`,
-                  list: [
-                    {
-                      label: 'All cron jobs',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cron job',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(cronJob.id)),
-                  },
+                  label: 'All cron jobs',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
-                { label: 'Linked resources', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            { label: 'Linked resources', list: [] },
+          ],
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
               label: 'LINK TO A SERVER',
               onClick: navigateTo(
-                `${data.navigateBasePath}/${cronJob.id}/linked-resources/link`
+                path.join(
+                  data.navigateBasePath,
+                  cronJobId,
+                  'linked-resources',
+                  'link'
+                )
               ),
             },
           ],
@@ -562,44 +566,42 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob
-            ? [
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
                 {
-                  label: `${cronJob.name}`,
-                  list: [
-                    {
-                      label: 'All cron jobs',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cron job',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(cronJob.id)),
-                  },
+                  label: 'All cron jobs',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
                 {
-                  label: 'Linked resources',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(cronJob.id),
-                      'linked-resources'
-                    ),
-                  },
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
-                { label: 'Link to a server', list: [] },
-              ]
-            : [],
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  cronJobId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Link to a server', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -607,51 +609,49 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob
-            ? [
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
                 {
-                  label: `${cronJob.name}`,
-                  list: [
-                    {
-                      label: 'All cron jobs',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cron job',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(cronJob.id)),
-                  },
+                  label: 'All cron jobs',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
                 {
-                  label: 'Linked resources',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(cronJob.id),
-                      'linked-resources'
-                    ),
-                  },
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
-                { label: 'Unlink', list: [] },
-              ]
-            : [],
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  cronJobId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Unlink', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
-      data: (cronjobId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -669,14 +669,14 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               color: getColor('cronJob'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(`${data.navigateBasePath}/actions`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD CRON JOB',
               backgroundColor: getColor('cronJob'),
               borderColor: getColor('cronJob'),
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
           ],
         },
@@ -684,7 +684,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/actions[/]?$',
-      data: (cronjobId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/actions[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -703,7 +703,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/add[/]?$',
-      data: (cronjobId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/add[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -722,33 +722,31 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
-      data: (cronjobId, data, cronJob) => ({
+      data: ({ cronJobId, data, cronJobName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
-          subcrumbs: cronJob
-            ? [
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
                 {
-                  label: cronJob?.name,
-                  list: [
-                    {
-                      label: 'All cron jobs',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cron job',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(cronJob?.id)),
-                  },
+                  label: 'All cron jobs',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
-                { label: 'Remove', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            { label: 'Remove', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -757,29 +755,21 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useCronJobBreadcrumb = (
-  {
-    projectId,
-    environmentId,
-    cronjobId,
-    resourceId,
-    subResourceId,
-    collectionId,
-    pipelineId,
-  }: Params,
+  { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
+  const cronJobId = urlParams.cronjobId || urlParams.resourceId
+  const environmentId = urlParams.environmentId || urlParams.collectionId
+  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
-  const { data: environmentData } = useEnvironment(
-    int(environmentId || collectionId),
+  const { data: environment } = useEnvironment(
+    int(environmentId),
     breadcrumbFetchOptions
   )
-  const { data: cronJob } = useCronJob(
-    int(cronjobId || resourceId),
-    breadcrumbFetchOptions
-  )
+  const { data: cronJob } = useCronJob(int(cronJobId), breadcrumbFetchOptions)
   const { data: pipeline } = usePipeline(
-    int(pipelineId || subResourceId),
+    int(pipelineId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
@@ -788,36 +778,45 @@ export const useCronJobBreadcrumb = (
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
+    if (!isCurrentRoute) return
 
-    if (project && isCurrentRoute && environmentData) {
-      const routeOptions = getCronJobBreadcrumb()
+    const routeOptions = getCronJobBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
 
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-
-      const genericData = getStaticData(project, environmentData, profile?.id)
-      setBreadcrumb({
-        ...currentOptions.data(
-          cronjobId || resourceId,
-          genericData,
-          cronJob,
-          environmentData.current_user_permissions,
-          pipeline
-        ),
-        path: location.pathname,
-      })
-    }
+    const genericData = getStaticData({
+      project,
+      environment,
+      isProjectOwner:
+        !!project && !!profile && project.created_by_user?.id === profile.id,
+      projectId: String(projectId),
+      environmentId: String(environmentId),
+    })
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
+        cronJob,
+        pipeline,
+        userPermissions: environment?.current_user_permissions,
+        pipelineName: pipeline?.name ?? 'Pipeline',
+        cronJobName: cronJob?.name ?? 'Cron Job',
+        cronJobId: String(cronJobId),
+        pipelineId: String(pipelineId),
+      }),
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,
     pipeline,
-    environmentData,
+    environment,
     projectId,
     location,
     cronJob,
-    cronjobId,
+    cronJobId,
   ])
   return {}
 }
