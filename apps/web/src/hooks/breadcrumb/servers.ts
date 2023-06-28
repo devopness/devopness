@@ -23,6 +23,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
+import type { ServerActions } from 'src/services/hooks/server'
 import int from 'src/utils/int'
 
 const ROUTES = [
@@ -45,44 +46,63 @@ interface GetStaticData {
   breadcrumbServers: CrumbProps[]
 }
 
-interface BreadcrumbList {
-  regex: string
-  data(
-    serverId: string | undefined,
-    data: GetStaticData,
-    server: SdkModels.Server,
-    pipeline: SdkModels.Pipeline | undefined,
-    serverActions: ReturnType<typeof useServer>['serverActions']
-  ): Pick<BreadcrumbStateType, 'regex' | 'meta'>
+interface DataProps {
+  data: GetStaticData
+  server: SdkModels.Server | undefined
+  pipeline: SdkModels.Pipeline | undefined
+  serverId: string
+  serverName: string
+  pipelineId: string
+  pipelineName: string
+  serverActions: ServerActions
 }
 
-const getStaticData = (
-  project: SdkModels.Project,
-  environment: SdkModels.Environment,
-  profileId: number | undefined
-): GetStaticData => {
-  const isProjectOwner =
-    !!profileId && project?.created_by_user?.id === profileId
+interface BreadcrumbList {
+  regex: string
+  data(props: DataProps): Pick<BreadcrumbStateType, 'regex' | 'meta'>
+}
 
-  const navigateBasePath = `/projects/${project?.id}/environments/${environment?.id}/servers`
+interface GetStaticDataProps {
+  project: SdkModels.Project | undefined
+  environment: SdkModels.Environment | undefined
+  projectId: string
+  environmentId: string
+  isProjectOwner: boolean
+}
+
+const getStaticData = ({
+  project,
+  environment,
+  projectId,
+  environmentId,
+  isProjectOwner,
+}: GetStaticDataProps): GetStaticData => {
+  const navigateBasePath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    'servers'
+  )
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
   const breadcrumbServers: CrumbProps[] = [
     profileBreadcrumb,
     {
       badge: {
-        bgColor: getMiniCardBackground(project?.id),
+        bgColor: getMiniCardBackground(Number(projectId)),
       },
-      label: `${project?.name}`,
+      label: project?.name ?? 'Project',
       onClick: isProjectOwner
-        ? navigateTo(`/projects/${project.id}/`)
-        : navigateTo(`/projects/${project?.id}/environments/`),
+        ? navigateTo(path.join('/', 'projects', projectId))
+        : navigateTo(path.join('/', 'projects', projectId, 'environments')),
       list: [],
     },
     {
-      label: `${environment?.name}`,
+      label: environment?.name ?? 'Environment',
       onClick: navigateTo(
-        `/projects/${project?.id}/environments/${environment?.id}/`
+        path.join('/', 'projects', projectId, 'environments', environmentId)
       ),
       list: [],
       icon: {
@@ -90,18 +110,14 @@ const getStaticData = (
         bgColor: getColor('environment'),
       },
     },
-
     {
       label: 'Servers',
       icon: {
         name: 'server',
         bgColor: getColor('server'),
       },
-      onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(
-        String(project?.id),
-        String(environment?.id)
-      ),
+      onClick: navigateTo(navigateBasePath),
+      list: navigationModuleOptions(projectId, environmentId),
     },
   ]
 
@@ -116,14 +132,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-      data: (serverId, data, server, pipeline, serverActions) => ({
+      data: ({ serverId, data, serverName, serverActions }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: [
             {
-              label: server?.hostname ?? 'Server',
+              label: serverName,
               list: [
                 {
                   label: 'All servers',
@@ -146,11 +162,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(serverId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, serverId, 'pipelines')
                   ),
                 },
               ],
@@ -182,7 +194,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Link,
               disabled: !serverId,
               onClick: navigateTo(
-                `${data.navigateBasePath}/${serverId}/redefine-connection/`
+                path.join(
+                  data.navigateBasePath,
+                  serverId,
+                  'redefine-connection'
+                )
               ),
             },
             {
@@ -195,14 +211,18 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'Remove',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, String(serverId), 'remove')
+                    path.join(data.navigateBasePath, serverId, 'remove')
                   ),
                   color: Colors.failed,
                 },
                 {
                   label: 'Linked resources',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${serverId}/linked-resources/`
+                    path.join(
+                      data.navigateBasePath,
+                      serverId,
+                      'linked-resources'
+                    )
                   ),
                 },
               ],
@@ -213,21 +233,19 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
-      data: (serverId, data, server) => ({
+      data: ({ serverId, data, serverName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServers,
-          subcrumbs: server
-            ? [
-                {
-                  label: server.hostname,
-                  list: [],
-                  onClick: navigateTo(`${data.navigateBasePath}/${serverId}/`),
-                },
-                { label: 'Connect', list: [] },
-              ]
-            : [],
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [],
+              onClick: navigateTo(path.join(data.navigateBasePath, serverId)),
+            },
+            { label: 'Connect', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -235,7 +253,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
-      data: (serverId, data, server) => ({
+      data: ({ serverId, data, serverName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
         meta: {
@@ -243,7 +261,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: [
             {
-              label: server?.hostname ?? 'Server',
+              label: serverName,
               list: [
                 {
                   label: 'All servers',
@@ -255,7 +273,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(serverId)),
+                url: path.join(data.navigateBasePath, serverId),
               },
             },
             { label: 'Pipelines', list: [] },
@@ -266,12 +284,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  String(serverId),
-                  'pipelines',
-                  'add'
-                )
+                path.join(data.navigateBasePath, serverId, 'pipelines', 'add')
               ),
             },
           ],
@@ -281,7 +294,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: (serverId, data, server, pipeline) => ({
+      data: ({ serverId, data, serverName, pipelineId, pipelineName }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -289,7 +302,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: [
             {
-              label: server?.hostname ?? 'Server',
+              label: serverName,
               list: [
                 {
                   label: 'All servers',
@@ -301,20 +314,16 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(serverId)),
+                url: path.join(data.navigateBasePath, serverId),
               },
             },
             {
-              label: pipeline?.name ?? 'Pipeline',
+              label: pipelineName,
               list: [
                 {
                   label: 'All Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(serverId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, serverId, 'pipelines')
                   ),
                 },
                 {
@@ -322,7 +331,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(serverId),
+                      serverId,
                       'pipelines',
                       'add'
                     )
@@ -344,9 +353,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(serverId),
+                      serverId,
                       'pipelines',
-                      String(pipeline?.id),
+                      pipelineId,
                       'remove'
                     )
                   ),
@@ -361,7 +370,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/remove[/]?$',
-      data: (serverId, data, server, pipeline) => ({
+      data: ({ serverId, data, serverName, pipelineName, pipelineId }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/remove[/]?$',
         meta: {
@@ -369,7 +378,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: [
             {
-              label: server?.hostname ?? 'Server',
+              label: serverName,
               list: [
                 {
                   label: 'All servers',
@@ -381,20 +390,16 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(serverId)),
+                url: path.join(data.navigateBasePath, serverId),
               },
             },
             {
-              label: pipeline?.name ?? 'Pipeline',
+              label: pipelineName,
               list: [
                 {
                   label: 'All Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(serverId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, serverId, 'pipelines')
                   ),
                 },
                 {
@@ -402,7 +407,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(serverId),
+                      serverId,
                       'pipelines',
                       'add'
                     )
@@ -412,9 +417,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               link: {
                 url: path.join(
                   data.navigateBasePath,
-                  String(serverId),
+                  serverId,
                   'pipelines',
-                  String(pipeline?.id)
+                  pipelineId
                 ),
               },
             },
@@ -436,9 +441,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(serverId),
+                      serverId,
                       'pipelines',
-                      String(pipeline?.id),
+                      pipelineId,
                       'remove'
                     )
                   ),
@@ -453,7 +458,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/add[/]?$',
-      data: (serverId, data, server) => ({
+      data: ({ serverId, data, serverName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/add[/]?$',
         meta: {
@@ -461,7 +466,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: [
             {
-              label: server?.hostname ?? 'Server',
+              label: serverName,
               list: [
                 {
                   label: 'All servers',
@@ -473,7 +478,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(serverId)),
+                url: path.join(data.navigateBasePath, serverId),
               },
             },
             {
@@ -482,11 +487,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All Pipelines',
                   onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      String(serverId),
-                      'pipelines'
-                    )
+                    path.join(data.navigateBasePath, serverId, 'pipelines')
                   ),
                 },
                 {
@@ -494,7 +495,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
-                      String(serverId),
+                      serverId,
                       'pipelines',
                       'add'
                     )
@@ -502,11 +503,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  String(serverId),
-                  'pipelines'
-                ),
+                url: path.join(data.navigateBasePath, serverId, 'pipelines'),
               },
             },
             { label: 'Add', list: [] },
@@ -518,33 +515,31 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
-      data: (serverId, data, server) => ({
+      data: ({ data, serverName, serverId }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServers,
-          subcrumbs: server
-            ? [
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
                 {
-                  label: `${server.hostname}`,
-                  list: [
-                    {
-                      label: 'All servers',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add server',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(server.id)),
-                  },
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
-                { label: 'Linked resources', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            { label: 'Linked resources', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -552,40 +547,38 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
-      data: (serverId, data, server) => ({
+      data: ({ data, serverName, serverId }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServers,
-          subcrumbs: server
-            ? [
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
                 {
-                  label: server?.hostname,
-                  list: [
-                    {
-                      label: 'All servers',
-                      onClick: navigateTo(data.navigateBasePath),
-                    },
-                    {
-                      label: 'Add server',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath, String(server?.id)),
-                  },
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
-                { label: 'Redefine connection', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            { label: 'Redefine connection', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
-      data: (serverId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -603,14 +596,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               color: getColor('server'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(`${data.navigateBasePath}/actions/`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD SERVER',
               backgroundColor: getColor('server'),
               borderColor: getColor('server'),
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
           ],
         },
@@ -618,7 +611,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/actions[/]?$',
-      data: (serverId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/actions[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -640,7 +633,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/add[/]?$',
-      data: (serverId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/add[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -652,7 +645,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               link: {
                 url: path.join(data.navigateBasePath),
               },
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              onClick: navigateTo(data.navigateBasePath),
             },
             { label: 'Add', list: [] },
           ],
@@ -662,7 +655,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/remove[/]?$',
-      data: (serverId, data, server) => ({
+      data: ({ serverId, data, serverName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/remove[/]?$',
         meta: {
@@ -670,7 +663,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           breadcrumbs: data.breadcrumbServers,
           subcrumbs: [
             {
-              label: server?.hostname ?? 'Server',
+              label: serverName,
               list: [
                 {
                   label: 'All servers',
@@ -682,7 +675,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, String(serverId)),
+                url: path.join(data.navigateBasePath, serverId),
               },
             },
             { label: 'Remove', list: [] },
@@ -695,29 +688,25 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useServersBreadcrumb = (
-  {
-    projectId,
-    environmentId,
-    serverId,
-    resourceId,
-    pipelineId,
-    subResourceId,
-    collectionId,
-  }: Params,
+  { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
+  const serverId = urlParams.serverId || urlParams.resourceId
+  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
+  const environmentId = urlParams.environmentId || urlParams.collectionId
+
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
-  const { data: environmentData } = useEnvironment(
-    int(environmentId || collectionId),
+  const { data: environment } = useEnvironment(
+    int(environmentId),
     breadcrumbFetchOptions
   )
-  const { server, serverActions } = useServer(
-    int(serverId || resourceId),
+  const { data: server, serverActions } = useServer(
+    int(serverId),
     breadcrumbFetchOptions
   )
   const { data: pipeline } = usePipeline(
-    int(pipelineId || subResourceId),
+    int(pipelineId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
@@ -726,34 +715,35 @@ export const useServersBreadcrumb = (
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
+    if (!isCurrentRoute) return
 
-    if (project && isCurrentRoute && environmentData) {
-      const routeOptions = getServersBreadcrumb()
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-      const genericData = getStaticData(project, environmentData, profile?.id)
-      setBreadcrumb({
-        ...currentOptions.data(
-          serverId || resourceId,
-          genericData,
-          server?.data,
-          pipeline,
-          serverActions
-        ),
-        path: location.pathname,
-      })
-    }
-  }, [
-    project,
-    resourceId,
-    profile?.id,
-    pipeline,
-    environmentData,
-    projectId,
-    location,
-    server,
-    serverId,
-  ])
+    const routeOptions = getServersBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
+
+    const genericData = getStaticData({
+      project,
+      environment,
+      isProjectOwner:
+        !!project && !!profile && project.created_by_user?.id === profile.id,
+      environmentId: String(environmentId),
+      projectId: String(projectId),
+    })
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
+        pipeline,
+        pipelineId: String(pipelineId),
+        pipelineName: pipeline?.name ?? 'Pipeline',
+        server,
+        serverId: String(serverId),
+        serverName: server?.hostname ?? 'Server',
+        serverActions,
+      }),
+      path: location.pathname,
+    })
+  }, [project, profile?.id, environment, projectId, location, server])
   return {}
 }

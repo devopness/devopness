@@ -20,11 +20,16 @@ type ServerActionsArgs = [
   callbackError?: apiMutateParameters[2]
 ]
 
-const useServer = (serverId?: number, options: SWRConfiguration = {}) => {
+export type ServerActions = ReturnType<typeof useServer>['serverActions']
+
+export default function useServer(
+  serverId?: number,
+  options: SWRConfiguration = {}
+) {
   const { apiMutate } = useHandleApiMutate()
   const { notifyError } = useNotifications()
   const navigate = useNavigate()
-  const { data, error, isValidating } = useSWR(
+  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Server>>(
     serverId ? [serverId, `server/${serverId}`] : undefined,
     fetcher,
     options
@@ -91,7 +96,7 @@ const useServer = (serverId?: number, options: SWRConfiguration = {}) => {
 
   return {
     server: data,
-    data: data?.data as SdkModels.Server,
+    data: data?.data,
     isLoading: !error && !data,
     isValidating,
     isError: error,
@@ -99,5 +104,3 @@ const useServer = (serverId?: number, options: SWRConfiguration = {}) => {
     serverActions,
   }
 }
-
-export default useServer
