@@ -1,6 +1,4 @@
-import { useState } from 'react'
-
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
@@ -15,35 +13,12 @@ const useEnvironment = (
   environmentId?: number,
   options: SWRConfiguration = {}
 ) => {
-  const [isRemoving, setIsRemoving] = useState(false)
   const { apiMutate, isMutating } = useHandleApiMutate()
   const useSWRKey = environmentId
     ? [environmentId, `environment/${environmentId}`]
     : undefined
   const { data, error, isValidating, mutate } =
     useSWR<ApiGetEnvironmentRespose>(useSWRKey, fetcher, options)
-
-  const remove = async (
-    data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
-  ) => {
-    try {
-      const { resourceId: environmentId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.environments.deleteEnvironment(
-        environmentId
-      )
-      setIsRemoving(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-
-      setIsRemoving(false)
-      errorCallback && errorCallback(error)
-    }
-  }
 
   const update = async (
     data: SdkModels.EnvironmentUpdate,
@@ -91,8 +66,6 @@ const useEnvironment = (
     isError: error,
     update,
     mutate,
-    remove,
-    isRemoving,
     unarchive,
     isUnarchiving: isMutating,
     archive,

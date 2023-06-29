@@ -67,8 +67,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
     deleteApplication,
     resetApplicationsData,
   } = useApplications()
-  const { environments, openedEnvironment, deleteEnvironmentById } =
-    useEnvironments()
+  const { environments, openedEnvironment } = useEnvironments()
   const { cronJobs, openedCronJob, deleteCronJobs, resetCronJobData } =
     useCronJobs()
   const { deleteSSHKeys, sshKeys, openedSSHKey, resetSSHKeysData } =
@@ -83,9 +82,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
 
   const handleDelete = async () => {
     switch (deleteDialog.module) {
-      case 'environments':
-        deleteEnvironmentById(moduleData.id)
-        break
       case 'cronjobs':
         deleteCronJobs(moduleData.id)
         break

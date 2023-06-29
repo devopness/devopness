@@ -5,7 +5,6 @@ const Archive = lazy(() => import('./Archive'))
 const New = lazy(() => import('./New'))
 const Edit = lazy(() => import('./Edit'))
 const Modules = lazy(() => import('./Modules'))
-const Remove = lazy(() => import('./Remove'))
 const Unarchive = lazy(() => import('./Unarchive'))
 
 export default {
@@ -14,6 +13,5 @@ export default {
   New,
   Edit,
   Modules,
-  Remove,
   Unarchive,
 }

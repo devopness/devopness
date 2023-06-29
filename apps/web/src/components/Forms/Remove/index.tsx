@@ -18,7 +18,7 @@ import int from 'src/utils/int'
 
 type RemoveFormProps = {
   projectId: string
-  collection: 'environments' | 'teams' | 'roles'
+  collection: 'teams' | 'roles'
   collectionId: number
   resourceType?:
     | 'applications'

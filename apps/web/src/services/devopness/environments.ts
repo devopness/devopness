@@ -16,11 +16,6 @@ export default {
         ),
       ...others
     ),
-  deleteEnvironmentById: (environmentId: number, ...others: Function[]) =>
-    handleApiResponse(
-      () => devopnessApi.environments.deleteEnvironment(environmentId),
-      ...others
-    ),
   fetchEnvironmentById: (environmentId: number, ...others: Function[]) =>
     handleApiResponse(
       () => devopnessApi.environments.getEnvironment(environmentId),

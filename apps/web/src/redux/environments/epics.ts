@@ -14,15 +14,12 @@ import {
   // constants
   ADD_ENVIRONMENTS,
   FETCH_ENVIRONMENT_BY_ID,
-  DELETE_ENVIRONMENT_BY_ID,
 
   // actionCreators
   addEnvironmentDone,
   addEnvironmentError,
   fetchEnvironmentByIdDone,
   fetchEnvironmentByIdError,
-  deleteEnvironmentByIdDone,
-  deleteEnvironmentByIdError,
 } from './constants'
 
 export const addEnvironment = (action$: ActionsObservable<Actions>) =>
@@ -34,18 +31,6 @@ export const addEnvironment = (action$: ActionsObservable<Actions>) =>
         action.payload.data,
         addEnvironmentDone,
         addEnvironmentError
-      )
-    )
-  )
-
-export const deleteEnvironmentById = (action$: ActionsObservable<Actions>) =>
-  action$.pipe(
-    ofType(DELETE_ENVIRONMENT_BY_ID),
-    mergeMap<CreateActionProps, any>((action) =>
-      environments.deleteEnvironmentById(
-        action.payload,
-        () => deleteEnvironmentByIdDone(action.payload),
-        deleteEnvironmentByIdError
       )
     )
   )
@@ -62,8 +47,4 @@ export const fetchEnvironmentById = (action$: ActionsObservable<Actions>) =>
     )
   )
 
-export default combineEpics(
-  addEnvironment,
-  fetchEnvironmentById,
-  deleteEnvironmentById
-)
+export default combineEpics(addEnvironment, fetchEnvironmentById)

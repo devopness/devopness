@@ -38,14 +38,6 @@ export const addEnvironment = createAction(ADD_ENVIRONMENTS)
 export const addEnvironmentDone = createAction(ADD_ENVIRONMENTS_DONE)
 export const addEnvironmentError = createAction(ADD_ENVIRONMENTS_ERROR)
 
-export const deleteEnvironmentById = createAction(DELETE_ENVIRONMENT_BY_ID)
-export const deleteEnvironmentByIdDone = createAction(
-  DELETE_ENVIRONMENT_BY_ID_DONE
-)
-export const deleteEnvironmentByIdError = createAction(
-  DELETE_ENVIRONMENT_BY_ID_ERROR
-)
-
 export const resetEnvironmentsError = createAction(RESET_ENVIRONMENTS_ERROR)
 export const resetEnvironmentsSuccess = createAction(RESET_ENVIRONMENTS_SUCCESS)
 

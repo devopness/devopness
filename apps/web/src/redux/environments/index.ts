@@ -30,8 +30,6 @@ export const useEnvironments = () => {
   const actions = {
     addEnvironment: (data: any) =>
       dispatch(actionCreators.addEnvironment({ data, projectId })),
-    deleteEnvironmentById: (environmentId: number) =>
-      dispatch(actionCreators.deleteEnvironmentById(environmentId)),
     fetchEnvironmentById: (environmentId: number) =>
       dispatch(actionCreators.fetchEnvironmentById(environmentId)),
     resetEnvironmentsError: () =>
