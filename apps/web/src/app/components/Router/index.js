@@ -557,7 +557,7 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId/edit"
+                    path=":resourceType/:resourceId/pipelines/:pipelineId/edit"
                     Component={Pipelines.Edit}
                     fallback={<ViewDetailsLoading />}
                   />

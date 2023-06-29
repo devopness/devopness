@@ -32,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
   'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
@@ -349,6 +350,18 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Dropdown,
               list: [
                 {
+                  label: 'Edit',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serverId,
+                      'pipelines',
+                      pipelineId,
+                      'edit'
+                    )
+                  ),
+                },
+                {
                   label: 'Remove',
                   onClick: navigateTo(
                     path.join(
@@ -364,6 +377,68 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+      data: ({ serverId, data, pipelineId, pipelineName, serverName }) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: pipelineName,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  serverId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serverId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serverId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Edit', list: [] },
+          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -428,30 +503,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serverId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
+          submenuButtons: [],
         },
       }),
     },

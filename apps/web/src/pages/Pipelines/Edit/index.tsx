@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
 
+import type { FormValues } from '../types'
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import {
   Container,
@@ -11,35 +13,40 @@ import {
   Input,
   Button,
   Text,
+  Select,
+  OptionProps,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import {
   PipelineResourceTypes,
   PIPELINE_RESOURCE_TYPES,
+  resourceTypeMapper,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
-import { useApplication } from 'src/services/hooks/application/application'
+import { useResource } from 'src/hooks/useResource'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import usePipeline from 'src/services/hooks/pipeline'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
+import int from 'src/utils/int'
 
 interface EditPipelineFormProps {
-  resource: keyof PipelineResourceTypes
+  resourceType: keyof PipelineResourceTypes
   pipelineId: string
   environmentId: string
   resourceId: string
+  navigate: NavigateFn
 }
 
 const EditPipelineForm = ({
   pipelineId,
-  resource,
+  resourceType,
   environmentId,
   resourceId,
+  navigate,
 }: EditPipelineFormProps) => {
-  const { register, formState, handleSubmit, setError } = useForm()
+  const { register, formState, handleSubmit, setError, control } = useForm()
   const { notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
   const {
     data: pipeline,
     modify,
@@ -51,13 +58,23 @@ const EditPipelineForm = ({
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )
-  const { application, isLoading: isLoadingApplication } = useApplication(
-    Number(resourceId)
-  )
 
+  const { data } = useStaticResourceType(resourceTypeMapper[resourceType])
   const backToPipelinesList = () => navigate(`../../`)
+  const operationOptions: OptionProps[] = data
+    ? data.supported_operations.map(
+        ({ operation_human_readable, operation }) => ({
+          label: operation_human_readable || '',
+          value: operation || '',
+        })
+      )
+    : []
+  const resource = useResource({
+    resourceType: resourceType,
+    resourceId: int(resourceId),
+  })[resourceType]?.data
 
-  const submitForm = async ({ name }: Record<string, any>) => {
+  const submitForm: SubmitHandler<FormValues> = async ({ name }) => {
     const newPipelineData: SdkModels.Pipeline = {
       ...pipeline,
       id: Number(pipelineId),
@@ -82,7 +99,7 @@ const EditPipelineForm = ({
     )
   }
 
-  if (isLoadingEnvironment || isLoadingApplication) {
+  if (isLoadingEnvironment) {
     return (
       <Container>
         <LoadingForm />
@@ -96,7 +113,7 @@ const EditPipelineForm = ({
       <form onSubmit={handleSubmit(submitForm)}>
         <Text
           title="Edit Pipeline"
-          subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[resource]}.`}
+          subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[resourceType]}.`}
         />
 
         <Label value="Name" />
@@ -106,7 +123,27 @@ const EditPipelineForm = ({
           error={formState.errors?.name}
           inputref={register({ required: true })}
           defaultValue={pipeline?.name}
-          placeholder={`deploy ${environment?.name} ${application?.name}`}
+          placeholder={`deploy ${environment?.name} ${resource?.name}`}
+        />
+        <Label value="Operation" />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <Select
+              inputref={ref}
+              options={operationOptions}
+              error={formState.errors?.operation}
+              readOnly
+              {...controllerProps}
+            />
+          )}
+          key="operation"
+          name="operation"
+          placeholder="Select..."
+          rules={{ required: true }}
+          defaultValue={operationOptions.find(
+            (option) => option.value === pipeline?.operation
+          )}
         />
         <GridButtons>
           <CancelButton>

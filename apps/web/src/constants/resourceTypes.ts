@@ -1,4 +1,4 @@
-import type { SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 export interface ActionResourceTypes {
   applications: string
@@ -128,4 +128,15 @@ export interface ResourceTypeMapper {
   'ssh-keys': SdkModels.ResourceType.SshKey
   servers: SdkModels.ResourceType.Server
   'ssl-certificates': SdkModels.ResourceType.SslCertificate
+}
+
+export const resourceTypeMapper: ResourceTypeMapper = {
+  applications: SdkModels.ResourceType.Application,
+  'network-rules': SdkModels.ResourceType.NetworkRule,
+  'ssh-keys': SdkModels.ResourceType.SshKey,
+  'ssl-certificates': SdkModels.ResourceType.SslCertificate,
+  cronjobs: SdkModels.ResourceType.Cronjob,
+  daemons: SdkModels.ResourceType.Daemon,
+  servers: SdkModels.ResourceType.Server,
+  services: SdkModels.ResourceType.Service,
 }

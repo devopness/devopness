@@ -4,6 +4,7 @@ import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
 
+import type { FormValues } from '../types'
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import {
   Alert,
@@ -18,7 +19,7 @@ import {
 import LoadingForm from 'src/components/Forms/Loading'
 import {
   PipelineResourceTypes,
-  ResourceTypeMapper,
+  resourceTypeMapper,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
@@ -33,22 +34,6 @@ interface NewPipelineFormProps {
   resourceId: string
   environmentId: string
   navigate: NavigateFn
-}
-
-const resourceTypeMapper: ResourceTypeMapper = {
-  applications: SdkModels.ResourceType.Application,
-  'network-rules': SdkModels.ResourceType.NetworkRule,
-  'ssh-keys': SdkModels.ResourceType.SshKey,
-  'ssl-certificates': SdkModels.ResourceType.SslCertificate,
-  cronjobs: SdkModels.ResourceType.Cronjob,
-  daemons: SdkModels.ResourceType.Daemon,
-  servers: SdkModels.ResourceType.Server,
-  services: SdkModels.ResourceType.Service,
-}
-
-type FormValues = {
-  name: string
-  operation: OptionProps
 }
 
 const NewPipelineForm = ({
