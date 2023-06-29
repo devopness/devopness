@@ -158,7 +158,7 @@ const Login = () => {
                     to="/forgot-password/"
                     tabIndex={4}
                   >
-                    Forgot password?
+                    Forgot your password?
                   </Link>
                 </ContentFlex>
                 <Input
