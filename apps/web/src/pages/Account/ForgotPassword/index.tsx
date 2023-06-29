@@ -82,7 +82,7 @@ const ForgotPassword = (): JSX.Element => {
                   subTitle=" Enter your email address to receive instructions on how retrieve your account password."
                 />
                 <Label
-                  value="Email Address"
+                  value="Email address"
                   help
                   helpValue="Your must have access to this email address to retrieve your password."
                 />

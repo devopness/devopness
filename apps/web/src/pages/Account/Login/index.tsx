@@ -139,7 +139,7 @@ const Login = () => {
 
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Text title="Sign in to Devopness" />
-                <Label value="Email Address" />
+                <Label value="Email address" />
                 <Input
                   type="email"
                   tabIndex={1}
