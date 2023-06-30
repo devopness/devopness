@@ -68,7 +68,7 @@ interface dataProps {
   data: GetStaticData
   service: SdkModels.Service | undefined
   variable: SdkModels.Variable | undefined
-  userPermissions: string[] | undefined
+  userPermissions: string[]
   serviceId: string
   serviceTypeHumanReadable: string
   variableId: string
@@ -309,25 +309,25 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('service:update')
+                  onClick: userPermissions.includes('service:update')
                     ? navigateTo(
                         path.join(data.navigateBasePath, serviceId, 'edit')
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('service:update')
+                  tooltip: userPermissions.includes('service:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('service:update'),
+                  disabled: !userPermissions.includes('service:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: userPermissions?.includes('service:delete')
+                  onClick: userPermissions.includes('service:delete')
                     ? navigateTo(
                         path.join(data.navigateBasePath, serviceId, 'remove')
                       )
                     : undefined,
                   tooltip: handleTooltipRemoveOption(userPermissions),
-                  disabled: !userPermissions?.includes('service:delete'),
+                  disabled: !userPermissions.includes('service:delete'),
                   color: Colors.failed,
                 },
                 {
@@ -748,7 +748,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('service:update')
+                  onClick: userPermissions.includes('service:update')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -759,14 +759,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('service:update')
+                  tooltip: userPermissions.includes('service:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('service:update'),
+                  disabled: !userPermissions.includes('service:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: userPermissions?.includes('service:delete')
+                  onClick: userPermissions.includes('service:delete')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -777,10 +777,10 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('service:delete')
+                  tooltip: userPermissions.includes('service:delete')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('service:delete'),
+                  disabled: !userPermissions.includes('service:delete'),
                   color: Colors.failed,
                 },
               ],
@@ -1029,7 +1029,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('service:update')
+                  onClick: userPermissions.includes('service:update')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -1040,15 +1040,15 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('service:update')
+                  tooltip: userPermissions.includes('service:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('service:update'),
+                  disabled: !userPermissions.includes('service:update'),
                 },
                 {
                   label: 'Remove',
                   onClick:
-                    userPermissions?.includes('service:update') &&
+                    userPermissions.includes('service:update') &&
                     variable?.target === SdkModels.VariableTarget.OsEnvVar
                       ? navigateTo(
                           path.join(
@@ -1065,7 +1065,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                     userPermissions,
                   }),
                   disabled:
-                    !userPermissions?.includes('service:update') ||
+                    !userPermissions.includes('service:update') ||
                     variable?.target !== SdkModels.VariableTarget.OsEnvVar,
                   color: Colors.failed,
                 },
@@ -1241,7 +1241,7 @@ export const useServiceBreadcrumb = (
         serviceTypeHumanReadable: service?.type_human_readable ?? 'Service',
         variableKey: variable?.key ?? 'Variable',
         configFileKey: variable?.key ?? 'Configuration File',
-        userPermissions: environment?.current_user_permissions,
+        userPermissions: environment?.current_user_permissions ?? [],
         restartServiceById: restartServiceById,
         reloadServiceById: reloadServiceById,
         updateStatusServiceById: updateStatusServiceById,

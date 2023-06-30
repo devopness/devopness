@@ -41,42 +41,61 @@ interface GetStaticDataType {
   breadcrumbNetworks: CrumbProps[]
 }
 
-interface BreadcrumbList {
-  regex: string
-  data(
-    networkRuleId: string | undefined,
-    data: GetStaticDataType,
-    networkRule: SdkModels.NetworkRule,
-    environmentData: SdkModels.Environment
-  ): Route
+interface DataProps {
+  data: GetStaticDataType
+  networkRule: SdkModels.NetworkRule | undefined
+  environment: SdkModels.Environment | undefined
+  userPermissions: string[]
+  networkRuleId: string
+  networkRuleName: string
 }
 
-const getStaticData = (
-  project: SdkModels.Project,
-  environment: SdkModels.Environment,
-  profileId: number | undefined
-): GetStaticDataType => {
-  const isProjectOwner =
-    !!profileId && project?.created_by_user?.id === profileId
-  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/network-rules`
+interface BreadcrumbList {
+  regex: string
+  data(props: DataProps): Route
+}
+
+interface GetStaticDataProps {
+  project: SdkModels.Project | undefined
+  environment: SdkModels.Environment | undefined
+  projectId: string
+  environmentId: string
+  isProjectOwner: boolean
+}
+
+const getStaticData = ({
+  project,
+  environment,
+  projectId,
+  environmentId,
+  isProjectOwner,
+}: GetStaticDataProps): GetStaticDataType => {
+  const navigateBasePath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    'network-rules'
+  )
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
   const breadcrumbNetworks: CrumbProps[] = [
     profileBreadcrumb,
     {
       badge: {
-        bgColor: getMiniCardBackground(project.id),
+        bgColor: getMiniCardBackground(Number(projectId)),
       },
-      label: `${project.name}`,
+      label: project?.name ?? 'Project',
       onClick: isProjectOwner
-        ? navigateTo(`/projects/${project.id}/`)
-        : navigateTo(`/projects/${project.id}/environments/`),
+        ? navigateTo(path.join('/', 'projects', projectId))
+        : navigateTo(path.join('/', 'projects', projectId, 'environments')),
       list: [],
     },
     {
-      label: `${environment.name}`,
+      label: environment?.name ?? 'Environment',
       onClick: navigateTo(
-        `/projects/${project.id}/environments/${environment.id}/`
+        path.join('/', 'projects', projectId, 'environments', environmentId)
       ),
       list: [],
       icon: {
@@ -90,11 +109,8 @@ const getStaticData = (
         name: 'security',
         bgColor: getColor('networkRule'),
       },
-      onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(
-        String(project?.id),
-        String(environment?.id)
-      ),
+      onClick: navigateTo(navigateBasePath),
+      list: navigationModuleOptions(projectId, environmentId),
     },
   ]
 
@@ -109,33 +125,26 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
-      data: (
-        networkRuleId,
-        data,
-        networkRule,
-        { current_user_permissions }
-      ) => ({
+      data: ({ networkRuleId, data, networkRuleName, userPermissions }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule
-            ? [
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
                 {
-                  label: networkRule?.name,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
                 },
-              ]
-            : [],
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+            },
+          ],
           submenuButtons: [
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -146,45 +155,41 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: current_user_permissions?.includes(
-                    'network-rule:update'
-                  )
+                  onClick: userPermissions.includes('network-rule:update')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${networkRuleId}/edit/`
+                        path.join(data.navigateBasePath, networkRuleId, 'edit')
                       )
                     : undefined,
-                  tooltip: current_user_permissions?.includes(
-                    'network-rule:update'
-                  )
+                  tooltip: userPermissions.includes('network-rule:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !current_user_permissions?.includes(
-                    'network-rule:update'
-                  ),
+                  disabled: !userPermissions.includes('network-rule:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: current_user_permissions?.includes(
-                    'network-rule:delete'
-                  )
+                  onClick: userPermissions.includes('network-rule:delete')
                     ? navigateTo(
-                        `${data.navigateBasePath}/${networkRuleId}/remove`
+                        path.join(
+                          data.navigateBasePath,
+                          networkRuleId,
+                          'remove'
+                        )
                       )
                     : undefined,
-                  tooltip: current_user_permissions?.includes(
-                    'network-rule:delete'
-                  )
+                  tooltip: userPermissions.includes('network-rule:delete')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !current_user_permissions?.includes(
-                    'network-rule:delete'
-                  ),
+                  disabled: !userPermissions.includes('network-rule:delete'),
                   color: Colors.failed,
                 },
                 {
                   label: 'Linked resources',
                   onClick: navigateTo(
-                    `${data.navigateBasePath}/${networkRuleId}/linked-resources/`
+                    path.join(
+                      data.navigateBasePath,
+                      networkRuleId,
+                      'linked-resources'
+                    )
                   ),
                 },
               ],
@@ -195,7 +200,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
-      data: (_networkRuleId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -213,14 +218,14 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               color: getColor('networkRule'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(`${data.navigateBasePath}/actions`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD NETWORK RULE',
               backgroundColor: getColor('networkRule'),
               borderColor: getColor('networkRule'),
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
           ],
         },
@@ -228,7 +233,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
-      data: (_networkRuleId, data) => ({
+      data: ({ data }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
         meta: {
@@ -248,7 +253,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
-      data: (_networkRuleId, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -259,13 +264,13 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'All network rules',
-                  onClick: navigateTo(`${data.navigateBasePath}/`),
+                  onClick: navigateTo(data.navigateBasePath),
                   active: true,
                   activeColor: getColor('navigationActivePage'),
                 },
                 {
                   label: 'Add network rule',
-                  onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
             },
@@ -276,7 +281,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               backgroundColor: getColor('networkRule'),
               borderColor: getColor('networkRule'),
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${data.navigateBasePath}/add/`),
+              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
           ],
         },
@@ -285,34 +290,32 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
-      data: (_networkRuleId, data, networkRule) => ({
+      data: ({ data, networkRuleName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule
-            ? [
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
                 {
-                  label: networkRule?.name,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(data.navigateBasePath),
-                  },
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
+                  activeColor: getColor('navigationActivePage'),
                 },
-                { label: 'Edit', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath),
+              },
+            },
+            { label: 'Edit', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -320,48 +323,43 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link[/]?$',
-      data: (_networkRuleId, data, networkRule) => ({
+      data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule
-            ? [
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
                 {
-                  label: `${networkRule.name}`,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(networkRule.id)
-                    ),
-                  },
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
+                  activeColor: getColor('navigationActivePage'),
                 },
                 {
-                  label: 'Linked resources',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(networkRule.id),
-                      'linked-resources'
-                    ),
-                  },
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
-                { label: 'Link to a server', list: [] },
-              ]
-            : [],
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkRuleId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkRuleId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Link to a server', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -369,43 +367,43 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
-      data: (_networkRuleId, data, networkRule) => ({
+      data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule
-            ? [
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
                 {
-                  label: `${networkRule.name}`,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(networkRule.id)
-                    ),
-                  },
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
+                  activeColor: getColor('navigationActivePage'),
                 },
-                { label: 'Linked resources', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkRuleId),
+              },
+            },
+            { label: 'Linked resources', list: [] },
+          ],
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
               label: 'LINK TO A SERVER',
               onClick: navigateTo(
-                `${data.navigateBasePath}/${networkRule.id}/linked-resources/link`
+                path.join(
+                  data.navigateBasePath,
+                  networkRuleId,
+                  'linked-resources',
+                  'link'
+                )
               ),
             },
           ],
@@ -415,48 +413,43 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
-      data: (_networkRuleId, data, networkRule) => ({
+      data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule
-            ? [
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
                 {
-                  label: `${networkRule.name}`,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(networkRule.id)
-                    ),
-                  },
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
+                  activeColor: getColor('navigationActivePage'),
                 },
                 {
-                  label: 'Linked resources',
-                  list: [],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(networkRule.id),
-                      'linked-resources'
-                    ),
-                  },
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
-                { label: 'Unlink', list: [] },
-              ]
-            : [],
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkRuleId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkRuleId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Unlink', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
@@ -464,44 +457,39 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
-      data: (networkRuleId, data, networkRule) => ({
+      data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: networkRule
-            ? [
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
                 {
-                  label: networkRule?.name,
-                  list: [
-                    {
-                      label: 'All network rules',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add network rule',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(networkRuleId)
-                    ),
-                  },
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
+                  activeColor: getColor('navigationActivePage'),
                 },
-                { label: 'Remove', list: [] },
-              ]
-            : [],
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkRuleId),
+              },
+            },
+            { label: 'Remove', list: [] },
+          ],
           submenuButtons: [],
         },
       }),
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
-      data: (_networkRule, data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -524,17 +512,19 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useNetworkRuleBreadcrumb = (
-  { projectId, environmentId, networkRuleId, collectionId, resourceId }: Params,
+  { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
+  const environmentId = urlParams.environmentId || urlParams.collectionId
+  const networkRuleId = urlParams.networkRuleId || urlParams.resourceId
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
-  const { data: environmentData } = useEnvironment(
-    int(environmentId || collectionId),
+  const { data: environment } = useEnvironment(
+    int(environmentId),
     breadcrumbFetchOptions
   )
   const { data: networkRule } = useNetworkRule(
-    int(networkRuleId || resourceId),
+    int(networkRuleId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
@@ -543,30 +533,38 @@ export const useNetworkRuleBreadcrumb = (
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
+    if (!isCurrentRoute) return
 
-    if (project && isCurrentRoute && environmentData) {
-      const routeOptions = getNetworkRuleBreadcrumb()
+    const routeOptions = getNetworkRuleBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
 
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-
-      const genericData = getStaticData(project, environmentData, profile?.id)
-      setBreadcrumb({
-        ...currentOptions.data(
-          networkRuleId || resourceId,
-          genericData,
-          networkRule,
-          environmentData
-        ),
-        path: location.pathname,
-      })
-    }
+    const genericData = getStaticData({
+      project,
+      environment,
+      isProjectOwner:
+        !!project && !!profile && project.created_by_user?.id === profile.id,
+      projectId: String(projectId),
+      environmentId: String(environmentId),
+    })
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
+        environment,
+        networkRule,
+        userPermissions: environment?.current_user_permissions ?? [],
+        networkRuleId: String(networkRuleId),
+        networkRuleName: networkRule?.name ?? 'Network Rule',
+      }),
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile?.id,
-    environmentData,
+    environment,
     projectId,
     location,
     networkRule,

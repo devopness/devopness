@@ -91,7 +91,7 @@ interface DataProps {
   data: GetStaticData
   application: SdkModels.Application | undefined
   variable: SdkModels.Variable | undefined
-  userPermissions: string[] | undefined
+  userPermissions: string[]
   pipeline: SdkModels.Pipeline | undefined
   applicationName: string
   pipelineName: string
@@ -360,10 +360,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 (data.applicationSslState === 'inaccessible' &&
                   'In order to have an SSL Certificate this application needs to be successfully deployed at least once') ||
                 (!!sslCertificateId &&
-                  !userPermissions?.includes('application:read') &&
+                  !userPermissions.includes('application:read') &&
                   'To access SSL Details is necessary read permission') ||
                 (!sslCertificateId &&
-                  !userPermissions?.includes('application:update') &&
+                  !userPermissions.includes('application:update') &&
                   'Only users with required permissions can manage') ||
                 undefined,
               icon:
@@ -379,15 +379,15 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               disabled:
                 data.applicationSslState === 'inaccessible' ||
                 (!!sslCertificateId &&
-                  !userPermissions?.includes('application:read')) ||
+                  !userPermissions.includes('application:read')) ||
                 (!sslCertificateId &&
-                  !userPermissions?.includes('application:update')),
+                  !userPermissions.includes('application:update')),
               buttonType: ButtonType.OutlinedAuxiliary,
               notAppear: application && application.type !== 'web',
               typeAction: SubMenuButtonType.Link,
               onClick:
                 (!!sslCertificateId &&
-                  userPermissions?.includes('application:read') &&
+                  userPermissions.includes('application:read') &&
                   navigateTo(
                     path.join(
                       data.navigateBasePath,
@@ -397,7 +397,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     )
                   )) ||
                 (!sslCertificateId &&
-                  userPermissions?.includes('application:update') &&
+                  userPermissions.includes('application:update') &&
                   navigateTo(
                     path.join(
                       data.navigateBasePath,
@@ -432,19 +432,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('application:update')
+                  onClick: userPermissions.includes('application:update')
                     ? navigateTo(
                         path.join(data.navigateBasePath, applicationId, 'edit')
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:update')
+                  tooltip: userPermissions.includes('application:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:update'),
+                  disabled: !userPermissions.includes('application:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: userPermissions?.includes('application:delete')
+                  onClick: userPermissions.includes('application:delete')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -453,10 +453,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:delete')
+                  tooltip: userPermissions.includes('application:delete')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:delete'),
+                  disabled: !userPermissions.includes('application:delete'),
                   color: Colors.failed,
                 },
                 {
@@ -700,7 +700,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('application:update')
+                  onClick: userPermissions.includes('application:update')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -711,14 +711,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:update')
+                  tooltip: userPermissions.includes('application:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:update'),
+                  disabled: !userPermissions.includes('application:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: userPermissions?.includes('application:delete')
+                  onClick: userPermissions.includes('application:delete')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -729,10 +729,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:delete')
+                  tooltip: userPermissions.includes('application:delete')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:delete'),
+                  disabled: !userPermissions.includes('application:delete'),
                   color: Colors.failed,
                 },
               ],
@@ -1007,7 +1007,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions?.includes('application:update')
+                  onClick: userPermissions.includes('application:update')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -1018,14 +1018,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:update')
+                  tooltip: userPermissions.includes('application:update')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:update'),
+                  disabled: !userPermissions.includes('application:update'),
                 },
                 {
                   label: 'Remove',
-                  onClick: userPermissions?.includes('application:delete')
+                  onClick: userPermissions.includes('application:delete')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -1036,10 +1036,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: userPermissions?.includes('application:delete')
+                  tooltip: userPermissions.includes('application:delete')
                     ? undefined
                     : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions?.includes('application:delete'),
+                  disabled: !userPermissions.includes('application:delete'),
                   color: Colors.failed,
                 },
               ],
@@ -1285,8 +1285,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Remove',
                   disabled:
                     !!sslCertificateId ||
-                    !userPermissions?.includes('application:update'),
-                  onClick: userPermissions?.includes('application:update')
+                    !userPermissions.includes('application:update'),
+                  onClick: userPermissions.includes('application:update')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -1298,7 +1298,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                       )
                     : undefined,
                   color: Colors.failed,
-                  tooltip: !userPermissions?.includes('application:update')
+                  tooltip: !userPermissions.includes('application:update')
                     ? 'Only users with required permissions can manage'
                     : undefined,
                 },
@@ -1575,9 +1575,9 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               icon: 'more',
               list: [
                 {
-                  disabled: !userPermissions?.includes('application:update'),
+                  disabled: !userPermissions.includes('application:update'),
                   label: 'Edit',
-                  onClick: userPermissions?.includes('application:update')
+                  onClick: userPermissions.includes('application:update')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -1588,15 +1588,15 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: !userPermissions?.includes('application:update')
+                  tooltip: !userPermissions.includes('application:update')
                     ? 'Only users with required permissions can manage.'
                     : undefined,
                 },
                 {
-                  disabled: !userPermissions?.includes('application:delete'),
+                  disabled: !userPermissions.includes('application:delete'),
                   label: 'Remove',
                   color: Colors.failed,
-                  onClick: userPermissions?.includes('application:delete')
+                  onClick: userPermissions.includes('application:delete')
                     ? navigateTo(
                         path.join(
                           data.navigateBasePath,
@@ -1607,7 +1607,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                         )
                       )
                     : undefined,
-                  tooltip: !userPermissions?.includes('application:delete')
+                  tooltip: !userPermissions.includes('application:delete')
                     ? 'Only users with required permissions can manage.'
                     : undefined,
                 },
@@ -2127,7 +2127,7 @@ export const useApplicationBreadcrumb = (
         variableName: variable?.key ?? 'Variable',
         application,
         variable,
-        userPermissions: environment?.current_user_permissions,
+        userPermissions: environment?.current_user_permissions ?? [],
         pipeline,
       }),
       path: location.pathname,
