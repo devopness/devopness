@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
+import useIsProjectOwner from '../useIsProjectOwner'
 import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
@@ -780,22 +781,34 @@ export const useServersBreadcrumb = (
       environment,
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
-      environmentId: String(environmentId),
-      projectId: String(projectId),
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
     })
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
         pipeline,
-        pipelineId: String(pipelineId),
+        pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         server,
-        serverId: String(serverId),
+        serverId: serverId ? String(serverId) : '',
         serverName: server?.hostname ?? 'Server',
         serverActions,
       }),
       path: location.pathname,
     })
-  }, [project, profile?.id, environment, projectId, location, server])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    location,
+    project,
+    projectId,
+    profile,
+    environment,
+    environmentId,
+    pipeline,
+    pipelineId,
+    server,
+    serverId,
+  ])
   return {}
 }

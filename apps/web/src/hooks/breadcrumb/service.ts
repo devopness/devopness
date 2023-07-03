@@ -49,17 +49,9 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
 ]
 
-type OpenedServiceEnvironmentId =
-  | SdkModels.ServiceReload
-  | SdkModels.ServiceUpdateStatus
-  | SdkModels.ServiceRestart
-
 interface GetStaticData {
   navigateBasePath: string
   breadcrumbServices: CrumbProps[]
-  openedServiceEnvironmentId: (
-    service: SdkModels.Service | undefined
-  ) => OpenedServiceEnvironmentId
   breadcrumbsStyle: BreadcrumbsStyleType
   isProjectOwner: boolean
 }
@@ -69,6 +61,7 @@ interface dataProps {
   service: SdkModels.Service | undefined
   variable: SdkModels.Variable | undefined
   userPermissions: string[]
+  environmentId: string
   serviceId: string
   serviceTypeHumanReadable: string
   variableId: string
@@ -109,12 +102,6 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticData => {
-  const openedServiceEnvironmentId = (
-    service: SdkModels.Service | undefined
-  ): OpenedServiceEnvironmentId => {
-    return { environment_id: Number(service?.environment?.id) }
-  }
-
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
   const navigateBasePath = path.join(
@@ -168,7 +155,6 @@ const getStaticData = ({
     navigateBasePath,
     breadcrumbServices,
     breadcrumbsStyle,
-    openedServiceEnvironmentId,
     isProjectOwner,
   }
 }
@@ -204,9 +190,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
       data: ({
+        environmentId,
         serviceId,
         data,
-        service,
         serviceTypeHumanReadable,
         userPermissions,
         restartServiceById,
@@ -263,39 +249,30 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Status',
                   active: !!serviceId,
                   onClick: () => {
-                    const serviceEnvironmentId =
-                      data.openedServiceEnvironmentId(service)
-                    serviceId &&
-                      updateStatusServiceById(
-                        parseInt(serviceId),
-                        serviceEnvironmentId
-                      )
+                    if (!serviceId || !environmentId) return
+                    updateStatusServiceById(parseInt(serviceId), {
+                      environment_id: Number(environmentId),
+                    })
                   },
                 },
                 {
                   label: 'Reload',
                   active: !!serviceId,
                   onClick: () => {
-                    const serviceEnvironmentId =
-                      data.openedServiceEnvironmentId(service)
-                    serviceId &&
-                      reloadServiceById(
-                        parseInt(serviceId),
-                        serviceEnvironmentId
-                      )
+                    if (!serviceId || !environmentId) return
+                    reloadServiceById(parseInt(serviceId), {
+                      environment_id: Number(environmentId),
+                    })
                   },
                 },
                 {
                   label: 'Restart',
                   active: !!serviceId,
                   onClick: () => {
-                    const serviceEnvironmentId =
-                      data.openedServiceEnvironmentId(service)
-                    serviceId &&
-                      restartServiceById(
-                        parseInt(serviceId),
-                        serviceEnvironmentId
-                      )
+                    if (!serviceId || !environmentId) return
+                    restartServiceById(parseInt(serviceId), {
+                      environment_id: Number(environmentId),
+                    })
                   },
                 },
               ],
@@ -1227,17 +1204,18 @@ export const useServiceBreadcrumb = (
       environment,
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
-      projectId: String(projectId),
-      environmentId: String(environmentId),
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
     })
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
         service,
         variable,
-        serviceId: String(serviceId),
-        variableId: String(variableId),
-        configFileId: String(variableId),
+        environmentId: environmentId ? String(environmentId) : '',
+        serviceId: serviceId ? String(serviceId) : '',
+        variableId: variableId ? String(variableId) : '',
+        configFileId: variableId ? String(variableId) : '',
         serviceTypeHumanReadable: service?.type_human_readable ?? 'Service',
         variableKey: variable?.key ?? 'Variable',
         configFileKey: variable?.key ?? 'Configuration File',
@@ -1250,14 +1228,16 @@ export const useServiceBreadcrumb = (
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    location.pathname,
     project,
-    profile?.id,
-    environment,
     projectId,
-    location,
+    profile,
+    environment,
+    environmentId,
+    variable,
+    variableId,
     service,
     serviceId,
-    variable,
   ])
   return {}
 }

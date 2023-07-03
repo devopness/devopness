@@ -546,8 +546,8 @@ export const useNetworkRuleBreadcrumb = (
       environment,
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
-      projectId: String(projectId),
-      environmentId: String(environmentId),
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
     })
     setBreadcrumb({
       ...currentOptions.data({
@@ -555,18 +555,19 @@ export const useNetworkRuleBreadcrumb = (
         environment,
         networkRule,
         userPermissions: environment?.current_user_permissions ?? [],
-        networkRuleId: String(networkRuleId),
+        networkRuleId: networkRuleId ? String(networkRuleId) : '',
         networkRuleName: networkRule?.name ?? 'Network Rule',
       }),
       path: location.pathname,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    location.pathname,
     project,
-    profile?.id,
-    environment,
     projectId,
-    location,
+    profile,
+    environment,
+    environmentId,
     networkRule,
     networkRuleId,
   ])

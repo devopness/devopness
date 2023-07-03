@@ -496,8 +496,8 @@ export const useSshKeysBreadcrumb = (
     const genericData = getStaticData({
       project,
       environment,
-      projectId: String(projectId),
-      environmentId: String(environmentId),
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
     })
@@ -505,7 +505,7 @@ export const useSshKeysBreadcrumb = (
       ...currentOptions.data({
         data: genericData,
         sshKey,
-        sshKeyId: String(sshKeyId),
+        sshKeyId: sshKeyId ? String(sshKeyId) : '',
         sshKeyName: sshKey?.name ?? 'SSH Key',
         userPermissions: environment?.current_user_permissions ?? [],
       }),
@@ -513,13 +513,14 @@ export const useSshKeysBreadcrumb = (
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    project,
-    profile?.id,
-    environment,
-    projectId,
     location.pathname,
-    sshKeyId,
+    project,
+    projectId,
+    profile,
+    environment,
+    environmentId,
     sshKey,
+    sshKeyId,
   ])
   return {}
 }

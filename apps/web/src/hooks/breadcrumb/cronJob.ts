@@ -866,8 +866,8 @@ export const useCronJobBreadcrumb = (
       environment,
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
-      projectId: String(projectId),
-      environmentId: String(environmentId),
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
     })
     setBreadcrumb({
       ...currentOptions.data({
@@ -877,19 +877,21 @@ export const useCronJobBreadcrumb = (
         userPermissions: environment?.current_user_permissions,
         pipelineName: pipeline?.name ?? 'Pipeline',
         cronJobName: cronJob?.name ?? 'Cron Job',
-        cronJobId: String(cronJobId),
-        pipelineId: String(pipelineId),
+        cronJobId: cronJobId ? String(cronJobId) : '',
+        pipelineId: pipelineId ? String(pipelineId) : '',
       }),
       path: location.pathname,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    location.pathname,
     project,
-    profile?.id,
-    pipeline,
-    environment,
     projectId,
-    location,
+    profile,
+    environment,
+    environmentId,
+    pipeline,
+    pipelineId,
     cronJob,
     cronJobId,
   ])

@@ -2085,8 +2085,10 @@ export const useApplicationBreadcrumb = (
     int(applicationId),
     breadcrumbFetchOptions
   )
-  const sslCertificateId =
-    String(application?.ssl_certificates?.at(0)?.id) || urlParams.subResourceId
+  const sslCertificate = application?.ssl_certificates?.at(0)
+  const sslCertificateId = sslCertificate
+    ? String(sslCertificate.id)
+    : urlParams.subResourceId
 
   const { setBreadcrumb } = useBreadcrumb()
 
@@ -2108,19 +2110,19 @@ export const useApplicationBreadcrumb = (
       application,
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
-      applicationId: String(applicationId),
-      projectId: String(projectId),
-      environmentId: String(environmentId),
+      applicationId: applicationId ? String(applicationId) : '',
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
     })
 
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
-        applicationId: String(applicationId),
-        pipelineId: String(pipelineId),
-        variableId: String(variableId),
-        configFileId: String(configFileId),
-        sslCertificateId: String(sslCertificateId),
+        applicationId: applicationId ? String(applicationId) : '',
+        pipelineId: pipelineId ? String(pipelineId) : '',
+        variableId: variableId ? String(variableId) : '',
+        configFileId: configFileId ? String(configFileId) : '',
+        sslCertificateId: sslCertificateId ? String(sslCertificateId) : '',
         applicationName: application?.name ?? 'Application',
         pipelineName: pipeline?.name ?? 'Pipeline',
         configFileName: variable?.key ?? 'Configuration file',
@@ -2134,14 +2136,19 @@ export const useApplicationBreadcrumb = (
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    project,
-    profile?.id,
-    environment,
-    projectId,
     location.pathname,
-    applicationId,
+    project,
+    projectId,
+    profile,
+    environment,
+    environmentId,
+    pipeline,
+    pipelineId,
     application,
-    variable?.key,
+    applicationId,
+    variable,
+    variableId,
+    configFileId,
     pipeline,
     pipelineId,
     variableId,
