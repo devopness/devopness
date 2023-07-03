@@ -53,7 +53,6 @@ const CronJobsForm = ({ projectId, environmentId }: CronJobProps) => {
       command: cronjob.command,
       pattern: cronjob.pattern.value,
       run_as_user: cronjob.run_as_user.value,
-      servers: cronjob.environment.servers,
     }
 
     addCronJobs(environmentId, cronJobCreate)

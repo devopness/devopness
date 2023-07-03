@@ -53,7 +53,6 @@ const EditCronJob = ({
       command: cronJob.command,
       pattern: cronJob.pattern.value,
       run_as_user: cronJob.run_as_user.value,
-      servers: cronJob.environment.servers,
     }
 
     updateCronJob(updateCronJobData)
