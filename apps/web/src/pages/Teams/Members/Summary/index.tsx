@@ -50,7 +50,7 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
   const { data: teamMembers, isLoading } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
   )
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile, isLoading: isLoadingProfile } = useProfile({

@@ -33,7 +33,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   const { navigate } = useLocation()
   const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
   const [formError, setFormError] = useState<string | null>(null)
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile, isLoading: isLoadingProfile } = useProfile({

@@ -22,10 +22,13 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     apiMessage: string
   }>(null)
 
-  const { project, loading, modify, isUpdating, isValidating } = useProject(
-    int(projectId),
-    { revalidateOnFocus: false }
-  )
+  const {
+    project,
+    isLoading: loading,
+    modify,
+    isUpdating,
+    isValidating,
+  } = useProject(int(projectId), { revalidateOnFocus: false })
   const { notifySuccess } = useNotifications()
 
   const { register, handleSubmit, formState, setValue, setError } = useForm()

@@ -23,7 +23,7 @@ const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
   const { navigate } = useNavigate()
   const { isLoading: loadingRoles, data: role } = useRole(Number(roleId))
   const [roleDetails, setRoleDetails] = useState<Details[]>([])
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile, isLoading: isLoadingProfile } = useProfile({

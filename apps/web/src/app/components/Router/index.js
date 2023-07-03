@@ -96,7 +96,7 @@ function App({ children, location }) {
   const { isLogged } = useAuth()
   useBreadcrumbGeneration()
   const values = useGlobalConfig()
-  const isProjectOwner = useIsProjectOwner()
+  const { data: isProjectOwner } = useIsProjectOwner()
   const { requireUserPayment, paymentRequired } = useAuth()
   const { navigate } = useLocation()
   const { notifyError } = useNotifications()

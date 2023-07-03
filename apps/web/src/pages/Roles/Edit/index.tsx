@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { Redirect } from '@reach/router'
+import path from 'path'
 import queryString from 'query-string'
 
 import BuildingStep from './BuildingStep'
@@ -11,11 +13,9 @@ import LoadingForm from 'src/components/Forms/Loading'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
-import useProfile from 'src/services/hooks/profile'
-import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
-import int from 'src/utils/int'
 
 export interface RolesProps {
   name: string
@@ -39,20 +39,11 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
   } = useRole(parseInt(roleId), {})
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
-    revalidateOnFocus: true,
-  })
-  const { profile, isLoading: isLoadingProfile } = useProfile({
-    revalidateOnFocus: true,
-  })
-
-  useEffect(() => {
-    if (profile && project) {
-      if (profile.id !== project.created_by_user?.id) {
-        navigate(`/projects/${projectId}/environments/`)
-      }
-    }
-  }, [navigate, profile, project, projectId])
+  const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
+    useIsProjectOwner()
+  const isLoading = isLoadingProjectOwner || isLoadingRole
+  const isRolePredefined = !!role && role.is_predefined
+  const shouldRedirectUser = !isLoading && (isRolePredefined || !isProjectOwner)
 
   const useFormMethods = useForm<RolesProps>({
     defaultValues: {
@@ -110,40 +101,57 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
     )
   }
 
+  if (shouldRedirectUser) {
+    return (
+      <Redirect
+        noThrow
+        to={
+          isProjectOwner
+            ? path.join('/', 'projects', projectId, 'roles', roleId)
+            : path.join('/', 'projects', projectId, 'environments')
+        }
+        replace
+      />
+    )
+  }
+
+  if (isLoading || !role) {
+    return (
+      <Container>
+        <LoadingForm />
+      </Container>
+    )
+  }
+
   const steppers: StepperDataProps<RolesProps>[] = [
     {
       label: 'Role',
       component: (
-        <BuildingStep name={role?.name} description={role?.description} />
+        <BuildingStep name={role.name} description={role.description} />
       ),
       validateFields: ['name', 'description'],
     },
     {
       label: 'Permissions',
-      component: <PermissionsStep defaultPermissions={role?.permissions} />,
+      component: <PermissionsStep defaultPermissions={role.permissions} />,
       validateFields: [],
     },
   ]
+
   return (
     <>
-      {isLoadingProfile || isLoadingProject || isLoadingRole ? (
-        <Container>
-          <LoadingForm />
-        </Container>
-      ) : (
-        <Container noTopMargin>
-          <FormProvider {...useFormMethods}>
-            <Steppers<RolesProps>
-              useFormMethods={useFormMethods}
-              steppersData={steppers}
-              onSubmit={submitForm}
-              error={formError}
-              submitting={editing}
-              onCancel={backToRoleDetails}
-            />
-          </FormProvider>
-        </Container>
-      )}
+      <Container noTopMargin>
+        <FormProvider {...useFormMethods}>
+          <Steppers<RolesProps>
+            useFormMethods={useFormMethods}
+            steppersData={steppers}
+            onSubmit={submitForm}
+            error={formError}
+            submitting={editing}
+            onCancel={backToRoleDetails}
+          />
+        </FormProvider>
+      </Container>
     </>
   )
 }

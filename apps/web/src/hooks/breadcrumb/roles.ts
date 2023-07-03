@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import {
   breadcrumbFetchOptions,
@@ -9,6 +10,7 @@ import {
   navigateTo,
   Route,
 } from '.'
+import useIsProjectOwner from '../useIsProjectOwner'
 import { HistoryLocationProps } from '../useLocation'
 import { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -33,33 +35,37 @@ interface GetStaticData {
   navigateBasePath: string
   breadcrumbRoles: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
-  isProjectOwner: boolean
   ownerActions: DropdownOption[]
   submenuButtons: SubMenuButtonProps
-  roleName: string | undefined
+  isProjectOwner: boolean
+}
+
+interface DataProps {
+  data: GetStaticData
+  role: SdkModels.Role | undefined
+  roleId: string
+  roleName: string
 }
 
 interface BreadcrumbList {
   regex: string
-  data(
-    data: GetStaticData,
-    params: Params,
-    projectId: string | undefined,
-    project: SdkModels.Project
-  ): Route
+  data(props: DataProps): Route
 }
 
-const getStaticData = (
-  project: SdkModels.Project,
-  profileId: number | undefined,
-  role: SdkModels.Role | undefined
-): GetStaticData => {
-  const isProjectOwner =
-    !!profileId && project.created_by_user?.id === profileId
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
-  const roleName = role?.name
+interface GetStaticDataProps {
+  project: SdkModels.Project | undefined
+  isProjectOwner: boolean
+  projectId: string
+}
 
-  const navigateBasePath = `/projects/${project.id}/roles`
+const getStaticData = ({
+  project,
+  isProjectOwner,
+  projectId,
+}: GetStaticDataProps): GetStaticData => {
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const navigateBasePath = path.join('/', 'projects', projectId, 'roles')
   const breadcrumbsStyle = {
     borderColor: '#dfe6ff',
     backgroundColor: '#FFFFFF',
@@ -67,13 +73,13 @@ const getStaticData = (
   const ownerActions = [
     {
       label: 'All roles',
-      onClick: navigateTo(`${navigateBasePath}/`),
+      onClick: navigateTo(navigateBasePath),
       active: true,
       activeColor: getColor('navigationActivePage'),
     },
     {
       label: 'Add role',
-      onClick: navigateTo(`${navigateBasePath}/add/`),
+      onClick: navigateTo(path.join(navigateBasePath, 'add')),
     },
   ]
 
@@ -82,7 +88,7 @@ const getStaticData = (
     backgroundColor: getColor('roles'),
     borderColor: getColor('roles'),
     typeAction: SubMenuButtonType.Link,
-    onClick: navigateTo(`${navigateBasePath}/add/`),
+    onClick: navigateTo(path.join(navigateBasePath, 'add')),
     disabled: !isProjectOwner,
     title: isProjectOwner
       ? ''
@@ -92,12 +98,12 @@ const getStaticData = (
     profileBreadcrumb,
     {
       badge: {
-        bgColor: getMiniCardBackground(project.id),
+        bgColor: getMiniCardBackground(Number(projectId)),
       },
-      label: project.name,
+      label: project?.name ?? 'Project',
       onClick: isProjectOwner
-        ? navigateTo(`/projects/${project.id}/`)
-        : navigateTo(`${navigateBasePath}/`),
+        ? navigateTo(path.join('/', 'projects', projectId))
+        : navigateTo(navigateBasePath),
       list: [],
     },
   ]
@@ -109,15 +115,43 @@ const getStaticData = (
     isProjectOwner,
     ownerActions,
     submenuButtons,
-    roleName,
   }
 }
 
 const getRolesBreadcrumb = (): BreadcrumbList[] => {
+  function createRoleDropdownOption({
+    isProjectOwner,
+    role,
+    options,
+  }: {
+    isProjectOwner: boolean
+    role: SdkModels.Role | undefined
+    options: Omit<DropdownOption, 'tooltip' | 'disabled'>
+  }) {
+    const isRolePredefined = !!role && role.is_predefined
+
+    const dropdownOption: DropdownOption = {
+      ...options,
+      disabled: isRolePredefined || !isProjectOwner,
+    }
+
+    if (!isProjectOwner) {
+      dropdownOption.onClick = undefined
+      dropdownOption.tooltip = 'Only the owner of the project can manage.'
+    }
+
+    if (isRolePredefined) {
+      dropdownOption.onClick = undefined
+      dropdownOption.tooltip = 'Predefined roles cannot be edited'
+    }
+
+    return dropdownOption
+  }
+
   return [
     {
       regex: '/projects/[0-9]+/roles[/]?$',
-      data: (data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/roles[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -132,7 +166,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                 name: 'filledCheck',
                 bgColor: getColor('roles'),
               },
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              onClick: navigateTo(data.navigateBasePath),
               list: [],
             },
           ],
@@ -148,7 +182,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/roles/add[/]?$',
-      data: (data) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/roles/add[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -163,7 +197,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                 name: 'filledCheck',
                 bgColor: getColor('roles'),
               },
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              onClick: navigateTo(data.navigateBasePath),
               list: [],
             },
           ],
@@ -184,7 +218,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
-      data: (data, params) => ({
+      data: ({ data, role, roleName, roleId }) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -199,13 +233,13 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                 name: 'filledCheck',
                 bgColor: getColor('roles'),
               },
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              onClick: navigateTo(data.navigateBasePath),
               list: [],
             },
           ],
           subcrumbs: [
             {
-              label: data?.roleName ? data.roleName : 'Role',
+              label: roleName,
               list: data.isProjectOwner
                 ? data.ownerActions.map((action) => ({
                     ...action,
@@ -222,31 +256,27 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,
               list: [
-                {
-                  label: 'Edit',
-                  onClick: data.isProjectOwner
-                    ? navigateTo(
-                        `${data.navigateBasePath}/${params.roleId}/edit/`
-                      )
-                    : undefined,
-                  tooltip: data.isProjectOwner
-                    ? undefined
-                    : 'Only the owner of the project can manage.',
-                  disabled: !data.isProjectOwner,
-                },
-                {
-                  label: 'Remove',
-                  onClick: data.isProjectOwner
-                    ? navigateTo(
-                        `${data.navigateBasePath}/${params.roleId}/remove/`
-                      )
-                    : undefined,
-                  tooltip: data.isProjectOwner
-                    ? undefined
-                    : 'Only the owner of the project can manage.',
-                  disabled: !data.isProjectOwner,
-                  color: Colors.failed,
-                },
+                createRoleDropdownOption({
+                  isProjectOwner: data.isProjectOwner,
+                  role,
+                  options: {
+                    label: 'Edit',
+                    onClick: navigateTo(
+                      path.join(data.navigateBasePath, roleId, 'edit')
+                    ),
+                  },
+                }),
+                createRoleDropdownOption({
+                  isProjectOwner: data.isProjectOwner,
+                  role,
+                  options: {
+                    label: 'Remove',
+                    onClick: navigateTo(
+                      path.join(data.navigateBasePath, roleId, 'remove')
+                    ),
+                    color: Colors.failed,
+                  },
+                }),
               ],
             },
           ],
@@ -255,7 +285,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
-      data: (data, params) => ({
+      data: ({ data, roleName, roleId }) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -270,20 +300,20 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                 name: 'filledCheck',
                 bgColor: getColor('roles'),
               },
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              onClick: navigateTo(data.navigateBasePath),
               list: [],
             },
           ],
           subcrumbs: [
             {
-              label: data?.roleName ? data.roleName : 'Role',
+              label: roleName,
               list: data.isProjectOwner
                 ? data.ownerActions.map((action) => ({
                     ...action,
                     activeColor: '',
                   }))
                 : [],
-              link: { url: `${data.navigateBasePath}/${params.roleId}` },
+              link: { url: path.join(data.navigateBasePath, roleId) },
             },
             {
               label: 'Edit',
@@ -296,7 +326,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
-      data: (data, params) => ({
+      data: ({ data, roleName, roleId }) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -311,20 +341,20 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                 name: 'filledCheck',
                 bgColor: getColor('roles'),
               },
-              onClick: navigateTo(`${data.navigateBasePath}/`),
+              onClick: navigateTo(data.navigateBasePath),
               list: [],
             },
           ],
           subcrumbs: [
             {
-              label: data?.roleName ? data.roleName : 'Role',
+              label: roleName,
               list: data.isProjectOwner
                 ? data.ownerActions.map((action) => ({
                     ...action,
                     activeColor: '',
                   }))
                 : [],
-              link: { url: `${data.navigateBasePath}/${params.roleId}` },
+              link: { url: path.join(data.navigateBasePath, roleId) },
             },
             {
               label: 'Remove',
@@ -339,37 +369,46 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
 }
 
 export const useRoleBreadcrumb = (
-  { projectId, roleId, collectionId }: Params,
+  { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
+  const roleId = urlParams.roleId || urlParams.collectionId
+
   const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: role } = useRole(int(roleId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
-  const { data: role } = useRole(
-    int(roleId || collectionId),
-    breadcrumbFetchOptions
-  )
+  const { data: isProjectOwner } = useIsProjectOwner()
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
     )
+    if (!isCurrentRoute) return
 
-    if (project && isCurrentRoute) {
-      const routeOptions = getRolesBreadcrumb()
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
+    const routeOptions = getRolesBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
 
-      const genericData = getStaticData(project, profile?.id, role)
+    const genericData = getStaticData({
+      project,
+      projectId: projectId ? String(projectId) : '',
+      isProjectOwner,
+    })
 
-      setBreadcrumb({
-        ...currentOptions.data(genericData, { roleId }, projectId, project),
-        path: location.pathname,
-      })
-    }
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
+        role,
+        roleId: roleId ? String(roleId) : '',
+        roleName: role?.name ?? 'Role',
+      }),
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project, profile?.id, projectId, location, role])
+  }, [project, profile?.id, projectId, location, role, roleId])
 
   return {}
 }

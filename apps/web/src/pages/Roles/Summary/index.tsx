@@ -42,7 +42,7 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
   const { navigate } = useLocation()
   const { pagination, setPageCount } = usePagination()
   const { roles, isLoading } = useBreadcrumbState(useRoles(parseInt(projectId)))
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile, isLoading: isLoadingProfile } = useProfile({

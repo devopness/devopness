@@ -67,7 +67,7 @@ const TeamSummary = ({ projectId }: TeamProps) => {
   const { teams, isLoading: isTeamsLoading } = useBreadcrumbState(
     useTeamList(int(projectId), currentPage)
   )
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile, isLoading: isLoadingProfile } = useProfile({

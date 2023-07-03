@@ -33,7 +33,7 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
   const { create, mutate, isCreating } = useRoles(int(projectId), {})
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
-  const { project, loading: isLoadingProject } = useProject(int(projectId), {
+  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile, isLoading: isLoadingProfile } = useProfile({

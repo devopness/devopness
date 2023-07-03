@@ -3,7 +3,8 @@ import { useCallback, useState } from 'react'
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import devopnessApi, { handleApiMutate } from '../devopness/api'
+import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
 
 interface editMutationData extends SdkModels.RoleUpdate {
   id: number
@@ -12,6 +13,7 @@ interface editMutationData extends SdkModels.RoleUpdate {
 const fetcher = async (roleId: number) => devopnessApi.roles.getRole(roleId)
 
 function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
+  const { apiMutate } = useHandleApiMutate()
   const [isRemoving, setIsRemoving] = useState<boolean>(false)
   const { data, error, isValidating, mutate } = useSWR(
     roleId ? [roleId, `roles/${roleId}/`] : undefined,
@@ -25,13 +27,13 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
       callbackSuccess?: () => void,
       callbackError?: (error: Error) => void
     ) => {
-      handleApiMutate(
+      apiMutate(
         () => devopnessApi.roles.updateRole(data.id, data),
         callbackSuccess,
         callbackError
       )
     },
-    []
+    [apiMutate]
   )
 
   const remove = async (

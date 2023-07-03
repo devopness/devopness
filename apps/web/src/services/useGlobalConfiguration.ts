@@ -51,7 +51,7 @@ type UseGlobalConfig = () => SWRConfiguration
 export const useGlobalConfig: UseGlobalConfig = () => {
   const { notifyError } = useNotifications()
   const { setIsLogged, logout } = useAuth()
-  const isProjectOwner = useIsProjectOwner()
+  const { data: isProjectOwner } = useIsProjectOwner()
   const { profile } = useProfile()
   const { cache, mutate } = useSWRConfig()
   const callCache = cache as CacheHook
