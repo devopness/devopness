@@ -1,4 +1,6 @@
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { useNavigate } from '@reach/router'
+import path from 'path'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
@@ -6,6 +8,7 @@ import {
   PIPELINE_RESOURCE_TYPES,
   PipelineResourceTypes,
 } from 'src/constants/resourceTypes'
+import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (
@@ -43,6 +46,8 @@ const usePipelinesByResource = (
     fetcher,
     options
   )
+  const navigate = useNavigate()
+  const { notifyError } = useNotifications()
 
   const remove = (
     resourceId: number,
@@ -53,6 +58,33 @@ const usePipelinesByResource = (
       () => devopnessApi.pipelines.deletePipeline(resourceId),
       callbackSuccess,
       callbackError
+    )
+  }
+
+  const addPipelineAction = (
+    pipelineId: Parameters<
+      typeof devopnessApi.pipelines.actions.addPipelineAction
+    >[0],
+    actionPipelineCreate: Parameters<
+      typeof devopnessApi.pipelines.actions.addPipelineAction
+    >[1],
+    callbackSuccess?: (response: ApiResponse<SdkModels.Action>) => any,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+  ) => {
+    const callbackSuccessDefault = (response: ApiResponse<SdkModels.Action>) =>
+      navigate(path.join('/actions', String(response.actionId)))
+    const callbackErrorDefault = (error: SdkExceptions.ApiError<any>) => {
+      notifyError(error.message)
+    }
+
+    apiMutate(
+      () =>
+        devopnessApi.pipelines.actions.addPipelineAction(
+          pipelineId,
+          actionPipelineCreate
+        ),
+      callbackSuccess || callbackSuccessDefault,
+      callbackError || callbackErrorDefault
     )
   }
 
@@ -84,6 +116,7 @@ const usePipelinesByResource = (
     isValidating,
     isCreating: isMutating,
     isError: error,
+    addPipelineAction,
     remove,
     create,
     mutate,

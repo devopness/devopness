@@ -21,7 +21,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { BreadcrumbStateType } from 'src/redux/breadcrumb/reducer'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
-import usePipeline from 'src/services/hooks/pipeline'
+import usePipeline, { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
 import type { ServerActions } from 'src/services/hooks/server'
@@ -51,7 +51,11 @@ interface GetStaticData {
 interface DataProps {
   data: GetStaticData
   server: SdkModels.Server | undefined
-  pipeline: SdkModels.Pipeline | undefined
+  pipeline:
+    | (ReturnType<typeof usePipeline>['data'] & {
+        actions: PipelineActions
+      })
+    | undefined
   serverId: string
   serverName: string
   pipelineId: string
@@ -296,7 +300,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({ serverId, data, serverName, pipelineId, pipelineName }) => ({
+      data: ({
+        serverId,
+        data,
+        serverName,
+        pipelineId,
+        pipelineName,
+        pipeline,
+      }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -343,6 +354,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: () =>
+                pipeline?.actions.addPipelineAction(parseInt(pipelineId), {}),
+            },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
               icon: 'more',
@@ -758,7 +776,7 @@ export const useServersBreadcrumb = (
     int(serverId),
     breadcrumbFetchOptions
   )
-  const { data: pipeline } = usePipeline(
+  const { data: pipeline, addPipelineAction } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
   )
@@ -787,7 +805,7 @@ export const useServersBreadcrumb = (
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
-        pipeline,
+        pipeline: { ...pipeline, actions: { addPipelineAction } },
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         server,

@@ -106,7 +106,6 @@ const EditApplication = ({
       install_dependencies_prod:
         formData.install_dependencies?.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
-      servers: formData.environment.servers,
     }
 
     if (formData.application_type.value === SdkModels.ApplicationType.Web) {

@@ -12,7 +12,10 @@ import Tooltip from 'src/components/Tooltip'
 import { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-import { useNotificationWithEffect } from 'src/hooks/notification'
+import {
+  useNotificationWithEffect,
+  useNotifications,
+} from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
@@ -47,11 +50,11 @@ const PipelinesSummary = ({
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
 
-  const { data: pipelines, isLoading } = usePipelinesByResource(
-    resourceType,
-    parseInt(resourceId),
-    currentPage
-  )
+  const {
+    data: pipelines,
+    isLoading,
+    addPipelineAction,
+  } = usePipelinesByResource(resourceType, parseInt(resourceId), currentPage)
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
@@ -67,9 +70,9 @@ const PipelinesSummary = ({
     {
       accessor: 'actions',
       Header: '',
-      Cell: (data) => {
+      Cell: ({ row }) => {
         return (
-          <ActionsContainer key={data.row.id}>
+          <ActionsContainer key={row.id}>
             <Button
               type="button"
               typeSize="medium"
@@ -85,12 +88,21 @@ const PipelinesSummary = ({
                     String(resourceType),
                     String(resourceId),
                     'pipelines',
-                    String(data.row.original.id)
+                    String(row.original.id)
                   )
                 )
               }}
             >
               Details
+            </Button>
+            <Button
+              type="button"
+              typeSize="medium"
+              onClick={() => {
+                addPipelineAction(parseInt(row.original.id), {})
+              }}
+            >
+              RUN PIPELINE
             </Button>
           </ActionsContainer>
         )

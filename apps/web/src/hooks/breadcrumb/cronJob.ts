@@ -21,7 +21,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
 import useCronJob from 'src/services/hooks/cronJob'
 import useEnvironment from 'src/services/hooks/environment'
-import usePipeline from 'src/services/hooks/pipeline'
+import usePipeline, { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
@@ -51,7 +51,11 @@ interface GetStaticDataType {
 interface DataProps {
   data: GetStaticDataType
   cronJob: SdkModels.CronJob | undefined
-  pipeline: SdkModels.Pipeline | undefined
+  pipeline:
+    | (ReturnType<typeof usePipeline>['data'] & {
+        actions: PipelineActions
+      })
+    | undefined
   userPermissions: string[] | undefined
   cronJobName: string
   cronJobId: string
@@ -324,7 +328,14 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({ cronJobId, data, cronJobName, pipelineId, pipelineName }) => ({
+      data: ({
+        cronJobId,
+        data,
+        cronJobName,
+        pipelineId,
+        pipelineName,
+        pipeline,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -371,6 +382,13 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: () =>
+                pipeline?.actions.addPipelineAction(parseInt(pipelineId), {}),
+            },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
               icon: 'more',
@@ -843,7 +861,7 @@ export const useCronJobBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { data: cronJob } = useCronJob(int(cronJobId), breadcrumbFetchOptions)
-  const { data: pipeline } = usePipeline(
+  const { data: pipeline, addPipelineAction } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
   )
@@ -873,7 +891,7 @@ export const useCronJobBreadcrumb = (
       ...currentOptions.data({
         data: genericData,
         cronJob,
-        pipeline,
+        pipeline: { ...pipeline, actions: { addPipelineAction } },
         userPermissions: environment?.current_user_permissions,
         pipelineName: pipeline?.name ?? 'Pipeline',
         cronJobName: cronJob?.name ?? 'Cron Job',
