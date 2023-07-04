@@ -78,8 +78,8 @@ const Edit = (props: BillingAndPlansEditProps) => {
                     props.location?.state?.previous_title ?? 'Operation'
                   )}
                 </Italic>
-                failed due to insufficient credits. Please upgrade your plan or
-                wait until the next cycle to get more credits!
+                could not be completed. Insufficient credits or feature unavailable 
+                in the current plan. Project owner can enable this feature by upgrading the plan.
               </>
             }
           />
