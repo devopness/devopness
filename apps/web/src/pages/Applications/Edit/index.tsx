@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
@@ -11,8 +11,6 @@ import { useApplications } from 'src/app/redux/applications'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import useLocation from 'src/hooks/useLocation'
-import { useEnvironments } from 'src/redux/environments'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditApplicationFormProps {
   root_directory: string
@@ -38,11 +36,6 @@ interface EditApplicationFormProps {
   }
   name: string
   domain_name?: string
-  environment: {
-    label: string
-    value: number
-    servers: number[]
-  }
   programming_language: {
     icon: string
     label: string
@@ -77,11 +70,9 @@ const EditApplication = ({
   environmentId,
   applicationId,
 }: EditApplicationProps) => {
-  const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
   const useFormMethods = useForm<EditApplicationFormProps>({ mode: 'onBlur' })
   const { navigate } = useLocation()
 
-  const { openedEnvironment } = useEnvironments()
   const { openedApplication, updateApplication } = useApplications()
 
   const onSubmit = (formData: EditApplicationFormProps) => {
@@ -126,15 +117,6 @@ const EditApplication = ({
     )
   }
 
-  const handleSelectedServers = (applicationData: SdkModels.Application) => {
-    const applicationServers = applicationData.servers
-
-    if (Array.isArray(applicationServers) && applicationServers.length > 0) {
-      const listIndexServers = applicationServers.map((server) => server.id)
-      setListSelectedServers(listIndexServers)
-    }
-  }
-
   useEffect(() => {
     if (openedApplication.success) {
       navigate(
@@ -143,10 +125,6 @@ const EditApplication = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedApplication.success])
-
-  useEffect(() => {
-    openedApplication.data && handleSelectedServers(openedApplication.data)
-  }, [openedApplication.data])
 
   const steppers: StepperDataProps<EditApplicationFormProps>[] = [
     {
@@ -159,17 +137,6 @@ const EditApplication = ({
         'domain_name',
         'name',
       ],
-    },
-    {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="Applications"
-          openedEnvironment={openedEnvironment.data}
-          listSelectedServers={listSelectedServers}
-        />
-      ),
-      validateFields: ['environment'],
     },
     {
       label: 'Stack',
@@ -192,31 +159,6 @@ const EditApplication = ({
     },
   ]
 
-  const externalStepValidation = (stepNumber: number) => {
-    const formValues = useFormMethods.getValues()
-
-    switch (stepNumber) {
-      case 1:
-        if (
-          formValues.environment !== null &&
-          formValues.environment.servers.length === 0
-        ) {
-          useFormMethods.setError('environment', {
-            type: 'manual',
-            message: 'A environment must have at least one server checked.',
-          })
-          useFormMethods.setError('servers', {
-            type: 'manual',
-            message: 'You need to select a server!',
-          })
-          return false
-        }
-        return true
-      default:
-        return true
-    }
-  }
-
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
@@ -228,7 +170,6 @@ const EditApplication = ({
           submitting={openedApplication.loading}
           error={openedApplication.error}
           success={openedApplication.success}
-          externalStepValidation={externalStepValidation}
         />
       </FormProvider>
     </Container>

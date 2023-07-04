@@ -10,8 +10,6 @@ import StackStep from './StackStep'
 import StructureStep from './StructureStep'
 import { Container, Steppers } from 'src/components/Forms'
 import useLocation from 'src/hooks/useLocation'
-import { useEnvironments } from 'src/redux/environments'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 const ApplicationForm = ({ environmentId }) => {
   const useFormMethods = useForm({ mode: 'onBlur' })
@@ -19,7 +17,6 @@ const ApplicationForm = ({ environmentId }) => {
   const { navigate } = useLocation()
 
   const { applications, addApplication } = useApplications()
-  const { openedEnvironment } = useEnvironments()
 
   const onSubmit = (formData) => {
     const newApplicationFormData = {
@@ -43,7 +40,6 @@ const ApplicationForm = ({ environmentId }) => {
       install_dependencies_prod:
         formData.install_dependencies.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
-      servers: formData.environment.servers,
     }
 
     if (formData.application_type.value === 'web') {
@@ -89,16 +85,6 @@ const ApplicationForm = ({ environmentId }) => {
       ],
     },
     {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="Applications"
-          openedEnvironment={openedEnvironment.data}
-        />
-      ),
-      validateFields: ['environment'],
-    },
-    {
       label: 'Stack',
       component: (
         <StackStep
@@ -141,31 +127,6 @@ const ApplicationForm = ({ environmentId }) => {
     },
   ]
 
-  const externalStepValidation = (stepNumber) => {
-    const formValues = useFormMethods.getValues()
-
-    switch (stepNumber) {
-      case 1:
-        if (
-          formValues.environment !== null &&
-          formValues.environment.servers.length === 0
-        ) {
-          useFormMethods.setError('environment', {
-            type: 'manual',
-            message: 'A environment must have at least one server checked.',
-          })
-          useFormMethods.setError('servers', {
-            type: 'manual',
-            message: 'You need to select a server!',
-          })
-          return false
-        }
-        return true
-      default:
-        return true
-    }
-  }
-
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
@@ -177,7 +138,6 @@ const ApplicationForm = ({ environmentId }) => {
           submitting={applications.loading}
           error={applications.error}
           success={applications.success}
-          externalStepValidation={externalStepValidation}
         />
       </FormProvider>
     </Container>
