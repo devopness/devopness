@@ -94,6 +94,7 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes['network-rules'],
+      subResourceType: params?.subResourceType,
     }),
     profile,
     location
@@ -102,6 +103,7 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes['ssh-keys'],
+      subResourceType: params?.subResourceType,
     }),
     profile,
     location
@@ -129,6 +131,7 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes.daemons,
+      subResourceType: params?.subResourceType,
     }),
     profile,
     location

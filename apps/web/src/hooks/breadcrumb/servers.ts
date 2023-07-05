@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import useIsProjectOwner from '../useIsProjectOwner'
 import { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
