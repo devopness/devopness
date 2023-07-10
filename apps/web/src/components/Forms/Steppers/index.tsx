@@ -27,6 +27,7 @@ import {
   useStylesStep,
 } from './styled'
 import { Analytics } from 'src/helpers/Analytics'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import useFormError from 'src/hooks/useFormError'
 
 interface StyleStepIconProps {
@@ -156,6 +157,7 @@ function StepForm<T extends FieldValues>({
   updateCurrentStep,
   trackEvents,
 }: StepFormProps<T>): JSX.Element {
+  const isSingleStep = steppersData.length === 1
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
   /** Step controls */
@@ -353,30 +355,32 @@ function StepForm<T extends FieldValues>({
     <div className={classesMain.root}>
       <form onSubmit={useFormMethods.handleSubmit(onSubmitValidate)}>
         {
-          <Stepper activeStep={stepCurrent}>
-            {steppersData.map((item, index) => (
-              <Step
-                key={`step${index}`}
-                className={clsx(classesStep.root, {
-                  [classesStep.active]: index === stepCurrent,
-                })}
-              >
-                <StepLabel
-                  className="translate"
-                  alternativeLabel
-                  StepIconComponent={StyleStepIcon}
+          <ConditionalComponent condition={!isSingleStep}>
+            <Stepper activeStep={stepCurrent}>
+              {steppersData.map((item, index) => (
+                <Step
+                  key={`step${index}`}
+                  className={clsx(classesStep.root, {
+                    [classesStep.active]: index === stepCurrent,
+                  })}
                 >
-                  <Typography
-                    className={clsx(classesMain.labelContainer, {
-                      [classesMain.active]: index === stepCurrent,
-                    })}
+                  <StepLabel
+                    className="translate"
+                    alternativeLabel
+                    StepIconComponent={StyleStepIcon}
                   >
-                    {item.label}
-                  </Typography>
-                </StepLabel>
-              </Step>
-            ))}
-          </Stepper>
+                    <Typography
+                      className={clsx(classesMain.labelContainer, {
+                        [classesMain.active]: index === stepCurrent,
+                      })}
+                    >
+                      {item.label}
+                    </Typography>
+                  </StepLabel>
+                </Step>
+              ))}
+            </Stepper>
+          </ConditionalComponent>
         }
 
         {/* general error alert area */}

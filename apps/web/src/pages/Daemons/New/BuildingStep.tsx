@@ -55,13 +55,11 @@ const BuildingStep = () => {
   return (
     <>
       <Text
-        title="Keep your product running by instantly resuming downed processes"
-        subTitle={`
-        A Daemon provides continuous support to product functioning,
-        keeping the number of indicated instances operating by executing
-        them according to the applied definitions and looking to reduce
-        downtime, in case a process goes down for some reason.
-      `}
+        title="Keep programs/commands alive and restarting automatically when needed."
+        subTitle="
+        A daemon is used to keep a program alive, always running with the number of configured processes.
+        A daemon run as a background process and can restart the program when it fails or its code/command
+        line is modified."
       />
 
       <Label value="Name" />
@@ -137,9 +135,9 @@ const BuildingStep = () => {
         </RowItem>
         <RowItem>
           <Label
-            value="Process to keep"
+            value="Processes"
             help
-            helpValue="The minimum number required process you need to maintain running"
+            helpValue="Number of instances of this program/command that should be kept running."
           />
           <Input
             type="number"
@@ -154,6 +152,7 @@ const BuildingStep = () => {
                 value: 99,
                 message: 'The maximum process number is 99!',
               },
+              required: true,
             })}
           />
         </RowItem>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
@@ -9,8 +9,6 @@ import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
-import { useEnvironment } from 'src/services/hooks/environment/environment'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface EditDaemonFormProps {
   name: string
@@ -35,19 +33,18 @@ const EditDaemon = ({
   daemonId,
 }: EditDaemonProps) => {
   const { navigate } = useLocation()
-  const { environment } = useEnvironment(environmentId)
-  const { update, isUpdating, daemon } = useDaemon(daemonId)
+  const { update, isUpdating } = useDaemon(daemonId)
   const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
   const { notifySuccess } = useNotifications()
   const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
-
-  const handleCancel = () => {
+  const returnToDaemon = () =>
     navigate(
       `/projects/${projectId}/environments/${environmentId}/daemons/${daemonId}/`
     )
-  }
 
-  const handleSubmit = (data: EditDaemonFormProps) => {
+  const handleCancel = () => returnToDaemon()
+
+  const handleSubmit: SubmitHandler<EditDaemonFormProps> = (data) => {
     update(
       daemonId,
       {
@@ -57,11 +54,10 @@ const EditDaemon = ({
         working_directory: data.working_directory,
         process_count: data.process_count,
         run_as_user: data.run_as_user.value,
-        servers: data.environment.servers,
       },
       ({ actionId }) => {
-        notifySuccess(`${data.name} created.`)
-        navigate(`/actions/${actionId}/`)
+        notifySuccess(`${data.name} edited.`)
+        actionId ? navigate(`/actions/${actionId}/`) : returnToDaemon()
       },
       (err: ErrorResponseData) => {
         setErrors(err)
@@ -80,17 +76,6 @@ const EditDaemon = ({
         'run_as_user',
         'process_count',
       ],
-    },
-    {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="Daemons"
-          openedEnvironment={environment!}
-          listSelectedServers={daemon?.servers.map((server) => server.id)}
-        />
-      ),
-      validateFields: ['environment'],
     },
   ]
 

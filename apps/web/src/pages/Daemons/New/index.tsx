@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
@@ -9,8 +9,6 @@ import BuildingStep, { SelectOption } from './BuildingStep'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
-import { useEnvironment } from 'src/services/hooks/environment/environment'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface DaemonFormProps {
   name: string
@@ -31,12 +29,13 @@ interface DaemonProps {
 const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
   const { navigate } = useLocation()
   const { create, isCreating } = useDaemon()
-  const { environment } = useEnvironment(environmentId)
   const { notifySuccess } = useNotifications()
   const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
   const useFormMethods = useForm<DaemonFormProps>({ mode: 'onBlur' })
+  const returnToDaemons = () =>
+    navigate(`/projects/${projectId}/environments/${environmentId}/daemons/`)
 
-  const onSubmit = (data: DaemonFormProps) => {
+  const onSubmit: SubmitHandler<DaemonFormProps> = (data) => {
     create(
       environmentId,
       {
@@ -45,11 +44,10 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
         working_directory: data.working_directory,
         process_count: data.process_count,
         run_as_user: data.run_as_user.value,
-        servers: data.environment.servers,
       },
       ({ actionId }) => {
         notifySuccess(`${data.name} created.`)
-        navigate(`/actions/${actionId}/`)
+        actionId ? navigate(`/actions/${actionId}/`) : returnToDaemons()
       },
       (err: ErrorResponseData) => {
         setErrors(err)
@@ -57,9 +55,7 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
     )
   }
 
-  const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/daemons/`)
-  }
+  const onCancel = () => returnToDaemons()
 
   const steppers: StepperDataProps<DaemonFormProps>[] = [
     {
@@ -72,16 +68,6 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
         'run_as_user',
         'process_count',
       ],
-    },
-    {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="Daemons"
-          openedEnvironment={environment!}
-        />
-      ),
-      validateFields: ['environment'],
     },
   ]
 
