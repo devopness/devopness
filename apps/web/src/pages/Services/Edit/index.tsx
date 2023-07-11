@@ -1,16 +1,14 @@
-import React, { useEffect, useMemo } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import React, { useEffect } from 'react'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
 
 import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
-import { useEnvironments } from 'src/redux/environments'
 import { useServices } from 'src/redux/services'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface ServiceEditFormProps {
   type: {
@@ -30,17 +28,18 @@ interface ServiceEditFormProps {
 interface ServiceProps {
   projectId: number
   environmentId: number
+  navigate: NavigateFn
 }
 
-const ServiceEditForm = ({ projectId, environmentId }: ServiceProps) => {
-  const { navigate } = useLocation()
+const ServiceEditForm = ({ navigate }: ServiceProps) => {
   const { openedService, updateServiceById, resetOpenedServiceData } =
     useServices()
-  const { openedEnvironment } = useEnvironments()
 
   const { notifySuccess } = useNotifications()
 
   const useFormMethods = useForm<ServiceEditFormProps>({ mode: 'onBlur' })
+
+  const returnToService = () => navigate('../')
 
   const externalStepValidation = (stepNumber: number) => {
     const formValues = useFormMethods.getValues()
@@ -67,32 +66,19 @@ const ServiceEditForm = ({ projectId, environmentId }: ServiceProps) => {
     }
   }
 
-  const onSubmit = (formData: ServiceEditFormProps): void => {
+  const onSubmit: SubmitHandler<ServiceEditFormProps> = (formData): void => {
     const service = openedService.data
 
     if (service) {
       const serviceUpdate: SdkModels.ServiceUpdate = {
         id: service.id,
-        servers: formData.environment.servers,
       }
 
       updateServiceById(service.id, serviceUpdate)
     }
   }
 
-  const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/services/`)
-  }
-
-  const listSelectedServers = useMemo((): number[] => {
-    const service = openedService.data
-
-    if (service) {
-      const listSelectedServers = service.servers.map(({ id }) => id)
-      return listSelectedServers
-    }
-    return []
-  }, [openedService.data])
+  const onCancel = () => returnToService()
 
   const steppers: StepperDataProps<ServiceEditFormProps>[] = [
     {
@@ -100,32 +86,19 @@ const ServiceEditForm = ({ projectId, environmentId }: ServiceProps) => {
       component: <BuildingStep />,
       validateFields: ['type', 'version'],
     },
-    {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="Services"
-          openedEnvironment={openedEnvironment.data}
-          listSelectedServers={listSelectedServers}
-        />
-      ),
-      validateFields: ['environment'],
-    },
   ]
 
   useEffect(() => {
     if (openedService.success) {
       notifySuccess(openedService.success)
-      if (openedService.actionId) {
-        navigate(`/actions/${openedService.actionId}/`)
-      }
+      returnToService()
     }
 
     return () => {
       resetOpenedServiceData()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedService.success, openedService.actionId])
+  }, [openedService.success])
 
   return (
     <Container noTopMargin>

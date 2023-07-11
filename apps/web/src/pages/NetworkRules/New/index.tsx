@@ -1,15 +1,14 @@
 import React, { useEffect } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
 
 import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-import useLocation from 'src/hooks/useLocation'
 import { useEnvironments } from 'src/redux/environments'
 import { useNetwork } from 'src/redux/network'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 export interface NetworkRulesProps {
   name: string
@@ -31,14 +30,18 @@ export interface NetworkRulesProps {
 
 interface NetworkRulesFormProps {
   environmentId: string
+  navigate: NavigateFn
 }
 
-const NetworkRulesForm = ({ environmentId }: NetworkRulesFormProps) => {
-  const { navigate } = useLocation()
-
+const NetworkRulesForm = ({
+  environmentId,
+  navigate,
+}: NetworkRulesFormProps) => {
   const { openedEnvironment } = useEnvironments()
 
   const { network, addNetworkRule, resetNetworkData } = useNetwork()
+
+  const returnToNetworkRules = () => navigate('../')
 
   const useFormMethods = useForm<NetworkRulesProps>({
     defaultValues: {
@@ -54,7 +57,7 @@ const NetworkRulesForm = ({ environmentId }: NetworkRulesFormProps) => {
     mode: 'onBlur',
   })
 
-  const onSubmit = (data: NetworkRulesProps) => {
+  const onSubmit: SubmitHandler<NetworkRulesProps> = (data) => {
     const networkModelData: SdkModels.NetworkRuleEnvironmentCreate = {
       name: data.name,
       type: SdkModels.NetworkRuleType.Inbound,
@@ -63,19 +66,16 @@ const NetworkRulesForm = ({ environmentId }: NetworkRulesFormProps) => {
       ip_address_to: data.ip_address_to,
       port_from: data.port_from,
       port_to: data.port_from,
-      servers: data.environment.servers,
     }
 
     addNetworkRule(Number(environmentId), networkModelData)
   }
 
-  const onCancel = () => {
-    navigate('../')
-  }
+  const onCancel = () => returnToNetworkRules()
 
   useEffect(() => {
-    if (network.success && network.actionId) {
-      navigate(`/actions/${network.actionId}/`)
+    if (network.success) {
+      returnToNetworkRules()
     }
     return function clearErrors() {
       resetNetworkData()
@@ -88,16 +88,6 @@ const NetworkRulesForm = ({ environmentId }: NetworkRulesFormProps) => {
       label: 'Building',
       component: <BuildingStep />,
       validateFields: ['name', 'port_from', 'ip_address_to', 'protocol'],
-    },
-    {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="Network Rules"
-          openedEnvironment={openedEnvironment.data}
-        />
-      ),
-      validateFields: ['environment'],
     },
   ]
 

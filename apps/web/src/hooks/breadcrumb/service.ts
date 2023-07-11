@@ -285,18 +285,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Dropdown,
               list: [
                 {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('service:update')
-                    ? navigateTo(
-                        path.join(data.navigateBasePath, serviceId, 'edit')
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('service:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('service:update'),
-                },
-                {
                   label: 'Remove',
                   onClick: userPermissions.includes('service:delete')
                     ? navigateTo(
@@ -325,14 +313,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
+      data: ({ data }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServices,
           subcrumbs: [
             {
-              label: serviceTypeHumanReadable,
+              label: 'Service',
               list: [
                 {
                   label: 'All services',
@@ -343,13 +331,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
-              },
-            },
-            {
-              label: 'Edit',
-              list: [],
             },
           ],
           submenuButtons: [],

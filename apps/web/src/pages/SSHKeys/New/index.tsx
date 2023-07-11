@@ -1,15 +1,13 @@
 import React, { useEffect } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
 
 import { Container } from '../../../components/Forms'
 import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
 import BuildingStep from './BuildingStep'
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
-import useLocation from 'src/hooks/useLocation'
-import { useEnvironments } from 'src/redux/environments'
-import EnvironmentServerStepUtils from 'src/utils/EnvironmentServerStepUtils'
 
 interface SSHKeyFormProps {
   type: {
@@ -29,32 +27,30 @@ interface SSHKeyFormProps {
 interface SSHKeyProps {
   projectId: string
   environmentId: string
+  navigate: NavigateFn
 }
 
-const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
+const SSHKeyForm = ({ environmentId, navigate }: SSHKeyProps) => {
   const useFormMethods = useForm<SSHKeyFormProps>({ mode: 'onBlur' })
-  const { navigate } = useLocation()
 
   const { sshKeys, addSSHKeys, resetSSHKeysData } = useSSHKeys()
-  const { openedEnvironment } = useEnvironments()
 
-  const onSubmit = (data: SSHKeyFormProps) => {
+  const returnToSshKeys = () => navigate('../')
+
+  const onSubmit: SubmitHandler<SSHKeyFormProps> = (data) => {
     const sshkeyData: SdkModels.SshKeyEnvironmentCreate = {
       name: data.name,
       public_key: data.public_key,
-      servers: data.environment.servers,
     }
 
     addSSHKeys(environmentId, sshkeyData)
   }
 
-  const onCancel = () => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/ssh-keys/`)
-  }
+  const onCancel = () => returnToSshKeys()
 
   useEffect(() => {
     if (sshKeys.success) {
-      navigate(`/actions/${sshKeys.actionId}/`)
+      returnToSshKeys()
     }
     return () => {
       resetSSHKeysData()
@@ -66,16 +62,6 @@ const SSHKeyForm = ({ projectId, environmentId }: SSHKeyProps) => {
       label: 'Building',
       component: <BuildingStep />,
       validateFields: ['name', 'public_key', 'to_os_user'],
-    },
-    {
-      label: 'Servers',
-      component: (
-        <EnvironmentServerStepUtils
-          moduleName="SSH keys"
-          openedEnvironment={openedEnvironment.data}
-        />
-      ),
-      validateFields: ['environment'],
     },
   ]
 

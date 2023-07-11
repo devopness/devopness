@@ -812,7 +812,7 @@ const Router = () => {
                       />
                       <RouteWrapper
                         path="/edit"
-                        Component={Services.Edit}
+                        Component={NotFound}
                         fallback={
                           <Container>
                             <LoadingForm />
