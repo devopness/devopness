@@ -39,7 +39,9 @@ const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
   return option
 }
 
-const handleFormatPipelineSelectData = (pipeline: SdkModels.Pipeline) => {
+const handleFormatPipelineSelectData = (
+  pipeline: SdkModels.PipelineRelation
+) => {
   const option: OptionProps = {
     label: '',
     iconNameLabel: 'deploy',
@@ -65,7 +67,7 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
   const { control, setValue, formState, setError, clearErrors } =
     useFormContext()
   const {
-    data: pipelines,
+    pipelines,
     isLoading: loadingPipelines,
     isError,
   } = usePipelinesByResource('applications', int(applicationId), 1)
@@ -90,7 +92,7 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
     if (isError) {
       setError('pipelineApiError', {
         type: 'custom',
-        message: pipelines,
+        message: String(pipelines),
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -159,7 +161,9 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
     }
   }
 
-  const handlePipelineSelectOptions = (pipelines: SdkModels.Pipeline[]) => {
+  const handlePipelineSelectOptions = (
+    pipelines: SdkModels.PipelineRelation[]
+  ) => {
     const pipelineOptions = pipelines.map(handleFormatPipelineSelectData)
     setPipelineOptions(pipelineOptions)
   }
@@ -213,7 +217,7 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
   }, [openedApplication.data])
 
   useEffect(() => {
-    if (Array.isArray(pipelines?.data)) {
+    if (pipelines && Array.isArray(pipelines?.data)) {
       handlePipelineSelectOptions(pipelines.data)
     }
   }, [pipelines])

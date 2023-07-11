@@ -78,8 +78,9 @@ const Edit = (props: BillingAndPlansEditProps) => {
                     props.location?.state?.previous_title ?? 'Operation'
                   )}
                 </Italic>
-                could not be completed. Insufficient credits or feature unavailable 
-                in the current plan. Project owner can enable this feature by upgrading the plan.
+                could not be completed. Insufficient credits or feature
+                unavailable in the current plan. Project owner can enable this
+                feature by upgrading the plan.
               </>
             }
           />

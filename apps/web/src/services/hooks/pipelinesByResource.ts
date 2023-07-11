@@ -34,7 +34,9 @@ const usePipelinesByResource = (
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const resourceKey = PIPELINE_RESOURCE_TYPES[resource]
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    ApiResponse<SdkModels.PipelineRelation[]>
+  >(
     resourceKey && resourceId && page
       ? [
           `pipelines/${resourceKey}/?page=${page}`,
@@ -111,7 +113,8 @@ const usePipelinesByResource = (
   }
 
   return {
-    data: data,
+    pipelines: data,
+    data: data?.data,
     isLoading: !error && !data,
     isValidating,
     isCreating: isMutating,

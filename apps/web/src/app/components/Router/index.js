@@ -532,6 +532,15 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/run-pipeline"
+                    Component={Pipelines.Run}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
                     path=":resourceType/:resourceId/pipelines/add"
                     Component={Pipelines.New}
                     fallback={<ViewDetailsLoading />}

@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import { HistoryLocationProps } from '../useLocation'
+import type { HistoryLocationProps } from '../useLocation'
 import {
   breadcrumbFetchOptions,
   getProfileBreadcrumb,
@@ -20,13 +20,15 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { BreadcrumbStateType } from 'src/redux/breadcrumb/reducer'
 import { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
-import usePipeline, { PipelineActions } from 'src/services/hooks/pipeline'
+import usePipeline from 'src/services/hooks/pipeline'
+import type { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
 import type { ServerActions } from 'src/services/hooks/server'
 import int from 'src/utils/int'
 
 const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
@@ -60,6 +62,10 @@ interface DataProps {
   pipelineId: string
   pipelineName: string
   serverActions: ServerActions
+  actions: {
+    pipeline: PipelineActions
+    server: ServerActions
+  }
 }
 
 interface BreadcrumbList {
@@ -137,7 +143,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-      data: ({ serverId, data, serverName, serverActions }) => ({
+      data: ({ serverId, data, serverName, actions }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -178,24 +184,25 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Start',
-                  onClick: () => serverActions.startServer(int(serverId)),
+                  onClick: () => actions.server.startServer(int(serverId)),
                 },
                 {
                   label: 'Stop',
-                  onClick: () => serverActions.stopServer(int(serverId)),
+                  onClick: () => actions.server.stopServer(int(serverId)),
                 },
                 {
                   label: 'Restart',
-                  onClick: () => serverActions.restartServer(int(serverId)),
+                  onClick: () => actions.server.restartServer(int(serverId)),
                 },
                 {
                   label: 'Status',
-                  onClick: () => serverActions.getServerStatus(int(serverId)),
+                  onClick: () => actions.server.getServerStatus(int(serverId)),
                 },
               ],
             },
             {
               label: 'Redefine connection',
+              buttonType: ButtonType.OutlinedSecondary,
               typeAction: SubMenuButtonType.Link,
               disabled: !serverId,
               onClick: navigateTo(
@@ -204,6 +211,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   serverId,
                   'redefine-connection'
                 )
+              ),
+            },
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'run-pipeline')
               ),
             },
             {
@@ -233,6 +248,57 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/run-pipeline[/]?$',
+      data: ({ serverId, data, serverName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All cron jobs',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(data.navigateBasePath, serverId, 'pipelines'),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serverId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -303,9 +369,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         serverId,
         data,
         serverName,
+        pipeline,
         pipelineId,
         pipelineName,
-        pipeline,
       }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -357,8 +423,10 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'RUN PIPELINE',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: () =>
-                pipeline?.actions.addPipelineAction(parseInt(pipelineId), {}),
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'run-pipeline'),
+                { state: { pipeline } }
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -811,6 +879,12 @@ export const useServersBreadcrumb = (
         serverId: serverId ? String(serverId) : '',
         serverName: server?.hostname ?? 'Server',
         serverActions,
+        actions: {
+          server: serverActions,
+          pipeline: {
+            addPipelineAction,
+          },
+        },
       }),
       path: location.pathname,
     })

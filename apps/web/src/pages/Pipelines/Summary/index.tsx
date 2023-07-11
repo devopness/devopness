@@ -1,8 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react'
 import { Column } from 'react-table'
 
+import { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
+import type { PipelineOptionData } from '../Run'
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -12,10 +14,7 @@ import Tooltip from 'src/components/Tooltip'
 import { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-import {
-  useNotificationWithEffect,
-  useNotifications,
-} from 'src/hooks/notification'
+import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
@@ -23,13 +22,16 @@ import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface PipelineData {
+type PipelineData = Pick<
+  SdkModels.PipelineRelation,
+  | 'id'
+  | 'name'
+  | 'resource_type'
+  | 'operation'
+  | 'operation_human_readable'
+  | 'created_at'
+> & {
   actions?: any
-  id: string
-  name: string
-  resource_type: string
-  operation_human_readable: string
-  created_at?: string
   updated_at?: string | JSX.Element
 }
 
@@ -50,11 +52,11 @@ const PipelinesSummary = ({
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
 
-  const {
-    data: pipelines,
-    isLoading,
-    addPipelineAction,
-  } = usePipelinesByResource(resourceType, parseInt(resourceId), currentPage)
+  const { pipelines, isLoading } = usePipelinesByResource(
+    resourceType,
+    parseInt(resourceId),
+    currentPage
+  )
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
@@ -73,6 +75,38 @@ const PipelinesSummary = ({
       Cell: ({ row }) => {
         return (
           <ActionsContainer key={row.id}>
+            <Button
+              type="button"
+              typeSize="medium"
+              onClick={() => {
+                const pipeline: PipelineOptionData = {
+                  id: row.original.id,
+                  operation_human_readable:
+                    row.original.operation_human_readable,
+                  operation: row.original.operation,
+                  name: row.original.name,
+                }
+                navigate(
+                  path.join(
+                    '/',
+                    'projects',
+                    String(projectId),
+                    'environments',
+                    String(environmentId),
+                    String(resourceType),
+                    String(resourceId),
+                    'run-pipeline'
+                  ),
+                  {
+                    state: {
+                      pipeline,
+                    },
+                  }
+                )
+              }}
+            >
+              RUN PIPELINE
+            </Button>
             <Button
               type="button"
               typeSize="medium"
@@ -95,15 +129,6 @@ const PipelinesSummary = ({
             >
               Details
             </Button>
-            <Button
-              type="button"
-              typeSize="medium"
-              onClick={() => {
-                addPipelineAction(parseInt(row.original.id), {})
-              }}
-            >
-              RUN PIPELINE
-            </Button>
           </ActionsContainer>
         )
       },
@@ -111,10 +136,10 @@ const PipelinesSummary = ({
   ]
 
   useEffect(() => {
-    setPageCount(pipelines?.pageCount)
+    setPageCount(pipelines?.pageCount ?? 1)
   }, [pipelines?.pageCount, setPageCount])
 
-  const handleTableData = (pipelines: PipelineData[]) => {
+  const handleTableData = (pipelines: SdkModels.PipelineRelation[]) => {
     const tableListData = pipelines.map((data) => {
       const getUpdateDate = () => {
         const updatedAtTooltip = formatDateTime(String(data.updated_at))
@@ -137,7 +162,7 @@ const PipelinesSummary = ({
   }
 
   useEffect(() => {
-    if (Array.isArray(pipelines?.data)) {
+    if (pipelines && Array.isArray(pipelines?.data)) {
       handleTableData(pipelines?.data)
     }
   }, [pipelines])
@@ -152,7 +177,7 @@ const PipelinesSummary = ({
           image: EMPTY_APPLICATIONS,
         }}
         paginationData={{
-          pageCount: pipelines?.pageCount,
+          pageCount: pipelines?.pageCount ?? 1,
           paginationProps: pagination,
         }}
       >

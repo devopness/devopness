@@ -1,0 +1,112 @@
+import React, { useState } from 'react'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+
+import { SdkExceptions } from '@devopness/sdk-js'
+import { WindowLocation, NavigateFn, useLocation } from '@reach/router'
+import path from 'path'
+
+import PrepareStep from './PrepareStep'
+import type { PrepareStepFormData } from './PrepareStep'
+import type { RunStepFormData } from './RunStep'
+import RunStep from './RunStep'
+import type { PipelineOptionData } from './utils'
+import { formatPipelineToFormOption } from './utils'
+import { Container } from 'src/components/Forms'
+import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import usePipeline from 'src/services/hooks/pipeline'
+
+export * from './utils'
+
+type RunPipelinePageProps = {
+  projectId: string
+  environmentId: string
+  resourceId: string
+  resourceType: keyof PipelineResourceTypes
+  navigate: NavigateFn
+}
+
+type RunPipelineFormData = PrepareStepFormData & RunStepFormData
+
+type FormStepsData<T extends {}> = StepperDataProps<T>[]
+
+export default function RunPipeline({
+  navigate,
+  projectId,
+  environmentId,
+  resourceId,
+  resourceType,
+}: RunPipelinePageProps) {
+  const resourceDetailsPath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    resourceType,
+    resourceId
+  )
+  const [errorData, setErrorData] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const { addPipelineAction, isAddingPipelineAction } = usePipeline(null)
+  const location = useLocation() as WindowLocation<{
+    pipeline?: PipelineOptionData
+  }>
+  const pipelineDefaultData = location.state?.pipeline
+  const formDefaultValues = pipelineDefaultData
+    ? {
+        pipeline: formatPipelineToFormOption(pipelineDefaultData),
+      }
+    : undefined
+  const useFormMethods = useForm<RunPipelineFormData>({
+    mode: 'onBlur',
+    defaultValues: formDefaultValues,
+  })
+
+  const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({ pipeline }) => {
+    addPipelineAction(pipeline.value.id, {}, undefined, (error) => {
+      setErrorData(error)
+    })
+  }
+
+  const onFormCancel = () => {
+    navigate(resourceDetailsPath)
+  }
+
+  const formSteps: FormStepsData<RunPipelineFormData> = [
+    {
+      label: 'Prepare',
+      component: (
+        <PrepareStep resourceType={resourceType} resourceId={resourceId} />
+      ),
+      validateFields: ['pipeline'],
+    },
+    {
+      label: 'Run',
+      component: (
+        <RunStep environmentId={environmentId} basePath={resourceDetailsPath} />
+      ),
+      validateFields: [],
+    },
+  ]
+
+  return (
+    <Container noTopMargin>
+      <FormProvider {...useFormMethods}>
+        <Steppers<RunPipelineFormData>
+          useFormMethods={useFormMethods}
+          steppersData={formSteps}
+          onSubmit={onFormSubmit}
+          onCancel={onFormCancel}
+          submitting={isAddingPipelineAction}
+          error={errorData}
+          confirmButton={{
+            backgroundColor: '',
+            value: 'Run Pipeline',
+            borderColor: '',
+          }}
+        />
+      </FormProvider>
+    </Container>
+  )
+}

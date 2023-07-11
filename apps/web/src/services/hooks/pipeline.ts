@@ -98,9 +98,9 @@ const usePipeline = (
   }
 
   const addPipelineAction = (
-    pipelineId: Parameters<
-      typeof devopnessApi.pipelines.actions.addPipelineAction
-    >[0],
+    pipelineId:
+      | Parameters<typeof devopnessApi.pipelines.actions.addPipelineAction>[0]
+      | undefined,
     actionPipelineCreate: Parameters<
       typeof devopnessApi.pipelines.actions.addPipelineAction
     >[1],
@@ -113,15 +113,16 @@ const usePipeline = (
       notifyError(error.message)
     }
 
-    apiMutate(
-      () =>
-        devopnessApi.pipelines.actions.addPipelineAction(
-          pipelineId,
-          actionPipelineCreate
-        ),
-      callbackSuccess || callbackSuccessDefault,
-      callbackError || callbackErrorDefault
-    )
+    pipelineId &&
+      apiMutate(
+        () =>
+          devopnessApi.pipelines.actions.addPipelineAction(
+            pipelineId,
+            actionPipelineCreate
+          ),
+        callbackSuccess || callbackSuccessDefault,
+        callbackError || callbackErrorDefault
+      )
   }
 
   const modify: Modify = {
@@ -187,6 +188,7 @@ const usePipeline = (
     isRemoving: isMutating,
     deleteStep: modify.deleteStep,
     addPipelineAction,
+    isAddingPipelineAction: isMutating,
   }
 }
 

@@ -31,6 +31,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -168,7 +169,14 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
-      data: ({ cronJobId, data, cronJob, cronJobName, userPermissions }) => ({
+      data: ({
+        cronJobId,
+        data,
+        cronJob,
+        cronJobName,
+        userPermissions,
+        pipeline,
+      }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -202,6 +210,15 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
               ],
+            },
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, cronJobId, 'run-pipeline'),
+                { state: { pipeline } }
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -251,6 +268,57 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/run-pipeline[/]?$',
+      data: ({ cronJobId, data, cronJobName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
+                {
+                  label: 'All cron jobs',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId, 'pipelines'),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -386,8 +454,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               label: 'RUN PIPELINE',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: () =>
-                pipeline?.actions.addPipelineAction(parseInt(pipelineId), {}),
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, cronJobId, 'run-pipeline'),
+                { state: { pipeline } }
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,

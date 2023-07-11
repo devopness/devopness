@@ -115,6 +115,11 @@ interface StepFormProps<T extends FieldValues> {
    */
   waitingMode?: boolean
 
+  confirmButton?: {
+    backgroundColor: string
+    value: string
+    borderColor: string
+  }
   forwardButton?: {
     backgroundColor: string
     value: string
@@ -154,6 +159,7 @@ function StepForm<T extends FieldValues>({
   externalStepValidation,
   waitingMode,
   forwardButton,
+  confirmButton: confirmButtonParam,
   updateCurrentStep,
   trackEvents,
 }: StepFormProps<T>): JSX.Element {
@@ -276,10 +282,14 @@ function StepForm<T extends FieldValues>({
         type="submit"
         disabled={stepWithError || disabledConfirm || submitting}
         loading={submitting}
-        backgroundColor={forwardButton?.backgroundColor}
-        borderColor={forwardButton?.borderColor}
+        backgroundColor={
+          confirmButtonParam?.backgroundColor || forwardButton?.backgroundColor
+        }
+        borderColor={
+          confirmButtonParam?.borderColor || forwardButton?.borderColor
+        }
       >
-        {forwardButton?.value || 'Confirm'}
+        {confirmButtonParam?.value || forwardButton?.value || 'Confirm'}
       </Button>
     )
     const waitingButton = (
