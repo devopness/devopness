@@ -1752,12 +1752,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'pipelines',
-                  pipelineId
-                ),
+                url: path.join(data.navigateBasePath, applicationId),
               },
             },
             {
