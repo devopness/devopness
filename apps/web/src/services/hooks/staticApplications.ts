@@ -1,3 +1,4 @@
+import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
 import devopnessApi from '../devopness/api'
@@ -9,11 +10,9 @@ function useStaticApplications(
   fetch: boolean = true,
   options: SWRConfiguration = {}
 ) {
-  const { data, error, isValidating } = useSWR(
-    fetch ? [`static/applications`] : undefined,
-    fetcher,
-    options
-  )
+  const { data, error, isValidating } = useSWR<
+    ApiResponse<SdkModels.ApplicationOptions>
+  >(fetch ? [`static/applications`] : undefined, fetcher, options)
 
   return {
     staticApplications: data?.data,

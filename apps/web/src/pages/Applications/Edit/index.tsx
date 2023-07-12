@@ -1,18 +1,21 @@
-import React, { useEffect } from 'react'
+import React, { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
+import path from 'path'
 
 import BuildAndDeployStep from './BuildAndDeployStep'
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
-import { useApplications } from 'src/app/redux/applications'
 import { Container } from 'src/components/Forms'
 import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-import useLocation from 'src/hooks/useLocation'
+import { useNotifications } from 'src/hooks/notification'
+import useApplication from 'src/services/hooks/application'
+import int from 'src/utils/int'
 
-interface EditApplicationFormProps {
+export interface EditApplicationFormProps {
   root_directory: string
   public_directory: string
   entrypoint: string
@@ -59,21 +62,40 @@ interface EditApplicationFormProps {
   listening_address?: string
 }
 
-interface EditApplicationProps {
+interface EditApplicationPageProps {
   projectId: string
   environmentId: string
   applicationId: string
+  navigate: NavigateFn
 }
 
-const EditApplication = ({
+export default function EditApplication({
   projectId,
   environmentId,
   applicationId,
-}: EditApplicationProps) => {
-  const useFormMethods = useForm<EditApplicationFormProps>({ mode: 'onBlur' })
-  const { navigate } = useLocation()
+  navigate,
+}: EditApplicationPageProps) {
+  const applicationDetailsPath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    'applications',
+    applicationId
+  )
+  const { notifySuccess } = useNotifications()
+  const [errorData, setErrorData] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const {
+    data: application,
+    update: updateApplication,
+    isUpdating,
+  } = useApplication(int(applicationId))
 
-  const { openedApplication, updateApplication } = useApplications()
+  const useFormMethods = useForm<EditApplicationFormProps>({
+    mode: 'onBlur',
+  })
 
   const onSubmit = (formData: EditApplicationFormProps) => {
     const updateApplicationData: SdkModels.ApplicationUpdate = {
@@ -108,28 +130,28 @@ const EditApplication = ({
       updateApplicationData.name = formData.name
     }
 
-    updateApplication(updateApplicationData)
-  }
-
-  const onCancel = () => {
-    navigate(
-      `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
+    updateApplication(
+      updateApplicationData,
+      () => {
+        navigate(applicationDetailsPath)
+        notifySuccess(
+          'Application changes was saved! Deploy it to apply the changes online!'
+        )
+      },
+      (error) => {
+        setErrorData(error)
+      }
     )
   }
 
-  useEffect(() => {
-    if (openedApplication.success) {
-      navigate(
-        `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
-      )
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedApplication.success])
+  const onCancel = () => {
+    navigate(applicationDetailsPath)
+  }
 
   const steppers: StepperDataProps<EditApplicationFormProps>[] = [
     {
       label: 'Repository',
-      component: <RepositoryStep />,
+      component: <RepositoryStep application={application} />,
       validateFields: [
         'source_provider',
         'repository',
@@ -140,7 +162,7 @@ const EditApplication = ({
     },
     {
       label: 'Stack',
-      component: <StackStep />,
+      component: <StackStep application={application} />,
       validateFields: [
         'programming_language',
         'engine_version',
@@ -149,12 +171,12 @@ const EditApplication = ({
     },
     {
       label: 'Structure',
-      component: <StructureStep />,
+      component: <StructureStep application={application} />,
       validateFields: ['root_directory', 'public_directory'],
     },
     {
       label: 'Build and deploy',
-      component: <BuildAndDeployStep />,
+      component: <BuildAndDeployStep application={application} />,
       validateFields: ['run_type', 'entrypoint', 'listening_address'],
     },
   ]
@@ -167,13 +189,10 @@ const EditApplication = ({
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={openedApplication.loading}
-          error={openedApplication.error}
-          success={openedApplication.success}
+          submitting={isUpdating}
+          error={errorData}
         />
       </FormProvider>
     </Container>
   )
 }
-
-export default EditApplication

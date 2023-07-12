@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useApplications } from 'src/app/redux/applications'
 import { Text, Input, Label, Select } from 'src/components/Forms'
 
 interface ApplicationTypeOptionsProps {
@@ -11,12 +10,15 @@ interface ApplicationTypeOptionsProps {
   value: SdkModels.ApplicationType
 }
 
-const RepositoryStep = () => {
-  const [isWeb, setIsWeb] = useState<boolean>(false)
+interface RepositoryStepPageProps {
+  application: SdkModels.Application | undefined
+}
 
+export default function RepositoryStep({
+  application,
+}: RepositoryStepPageProps) {
+  const isWeb = application?.type === SdkModels.ApplicationType.Web
   const { formState, control, register, setValue } = useFormContext()
-
-  const { openedApplication } = useApplications()
 
   const handleSetDefaultValues = (application: SdkModels.Application) => {
     if (application.source_provider) {
@@ -47,7 +49,6 @@ const RepositoryStep = () => {
     if (applicationType) {
       setValue('application_type', applicationType)
     }
-    setIsWeb(application.type === SdkModels.ApplicationType.Web)
     if (application.type === SdkModels.ApplicationType.Web) {
       setValue('domain_name', application.domain_name)
     } else {
@@ -56,8 +57,8 @@ const RepositoryStep = () => {
   }
 
   useEffect(() => {
-    openedApplication.data && handleSetDefaultValues(openedApplication.data)
-  }, [openedApplication.data])
+    application && handleSetDefaultValues(application)
+  }, [application])
 
   return (
     <>
@@ -134,7 +135,7 @@ const RepositoryStep = () => {
       />
 
       <Label key="domain_name_label" value={isWeb ? 'Domain-name' : 'Name'} />
-      {openedApplication.data?.type === SdkModels.ApplicationType.Web ? (
+      {isWeb ? (
         <Input
           type="text"
           key="domain_name"
@@ -158,5 +159,3 @@ const RepositoryStep = () => {
     </>
   )
 }
-
-export default RepositoryStep

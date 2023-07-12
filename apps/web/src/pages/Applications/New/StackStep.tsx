@@ -1,45 +1,54 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-import PropTypes from 'prop-types'
 
-import { useStaticData } from 'app/redux/static-data'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label, Select } from 'src/components/Forms'
+import type { OptionProps } from 'src/components/Forms/Select'
+import useStaticApplications from 'src/services/hooks/staticApplications'
 
 const defaultInstallDependence = {
   label: 'Production',
-  value: 1,
-  install_dependencies_dev: false,
-  install_dependencies_prod: true,
+  value: {
+    id: 1,
+    install_dependencies_dev: false,
+    install_dependencies_prod: true,
+  },
 }
 
-const StackStep = ({ headerTitle, headerSubTitle }) => {
-  const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState([])
-  const [
-    programmingLanguageSelected,
-    setProgrammingLanguageSelected,
-  ] = useState({})
+interface StackStepProps {
+  headerTitle: string
+  headerSubTitle: string
+}
 
-  const { fetchApplicationOptions, staticData, resetOptions } = useStaticData()
+type ProgrammingLanguage = {
+  name: string
+  language: string
+  displayable_name: string
+  engine_versions: { label: string; value: string }[]
+  framework: string
+  requires_daemon: false
+}
+
+export default function StackStep({
+  headerTitle,
+  headerSubTitle,
+}: StackStepProps) {
+  const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<
+    OptionProps[]
+  >([])
+  const [programmingLanguageSelected, setProgrammingLanguageSelected] =
+    useState<ProgrammingLanguage | null>(null)
 
   const { formState, control, watch, setValue } = useFormContext()
 
-  const { applications } = staticData
+  const { staticApplications: applications } = useStaticApplications()
 
   const watchProgrammingLanguage = watch('programming_language')
 
-  const handleJoinLanguagesAndFrameworks = (languagesAndFrameworksList) => {
-    const languages = languagesAndFrameworksList.map((item) => item.language)
-    const frameworks = languagesAndFrameworksList
-      .filter((item) => item.frameworks.length)
-      .map((item) => item.frameworks)
-
-    const frameworkList = [].concat(...frameworks)
-    const languagesAndFrameworks = [].concat(...languages, frameworkList)
-    return languagesAndFrameworks
-  }
-
-  const handleFormatSelectOptionsEngine = (engines) => {
+  const handleFormatSelectOptionsEngine = (
+    engines: SdkModels.LanguageRuntimeEngineVersions[]
+  ) => {
     if (engines && engines.length) {
       return engines.map((engine) => ({
         label: engine.version,
@@ -51,11 +60,11 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
   }
 
   const handleGetModel = (
-    name,
-    displayable_name,
-    engine_versions,
-    framework,
-    requires_daemon
+    name: string,
+    displayable_name: string,
+    engine_versions: any,
+    framework: string,
+    requires_daemon: boolean
   ) => ({
     language: name,
     name: name,
@@ -65,7 +74,9 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
     requires_daemon: requires_daemon,
   })
 
-  const handleFormatLanguageRuntimes = (languagesRuntimes) => {
+  const handleFormatLanguageRuntimes = (
+    languagesRuntimes: SdkModels.LanguageRuntime[]
+  ) => {
     const listLanguagesAndFrameworks = languagesRuntimes.map((languageData) => {
       const frameworkNone = languageData.frameworks.find(
         ({ name }) => name === 'none'
@@ -78,8 +89,8 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
         languageData.name,
         languageData.name_human_readable,
         engineVersions,
-        frameworkNone.name,
-        frameworkNone.defaults.requires_daemon
+        frameworkNone?.name ?? 'none',
+        frameworkNone?.defaults.requires_daemon ?? false
       )
 
       const frameworks = languageData.frameworks
@@ -90,17 +101,32 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
             `${languageData.name_human_readable} / ${frameworkData.name_human_readable}`,
             engineVersions,
             frameworkData.name,
-            frameworkData.defaults.requires_daemon
+            frameworkData.defaults.requires_daemon ?? false
           )
         )
 
       return { language, frameworks }
     })
 
+    const handleJoinLanguagesAndFrameworks = (
+      languagesAndFrameworksList: typeof listLanguagesAndFrameworks
+    ) => {
+      const languages = languagesAndFrameworksList.map((item) => item.language)
+      const frameworkList = languagesAndFrameworksList
+        .filter((item) => item.frameworks.length)
+        .map((item) => item.frameworks)
+        .flat(1)
+
+      const languagesAndFrameworks = [...languages, ...frameworkList]
+      return languagesAndFrameworks
+    }
+
     return handleJoinLanguagesAndFrameworks(listLanguagesAndFrameworks)
   }
 
-  const handleChangeOptionLanguage = (option) => {
+  const handleChangeOptionLanguage = (
+    option: { value: { requires_daemon: boolean | undefined } } | undefined
+  ) => {
     if (option) {
       const isRequiredDaemon = option.value.requires_daemon
       const dynamicProccessDaemon = isRequiredDaemon
@@ -120,7 +146,7 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
   }, [watchProgrammingLanguage])
 
   useEffect(() => {
-    if (applications.language_runtimes) {
+    if (applications && applications.language_runtimes) {
       const languagesAndFrameworks = handleFormatLanguageRuntimes(
         applications.language_runtimes
       )
@@ -133,13 +159,10 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
 
       setLanguagesAndFrameworks(stackList)
     }
-  }, [applications.language_runtimes])
+  }, [applications?.language_runtimes])
 
   useEffect(() => {
-    fetchApplicationOptions()
     setValue('install_dependencies', defaultInstallDependence)
-
-    return () => resetOptions()
   }, [])
 
   return (
@@ -208,27 +231,35 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
             options={[
               {
                 label: 'Production',
-                value: 1,
-                install_dependencies_dev: false,
-                install_dependencies_prod: true,
+                value: {
+                  id: 1,
+                  install_dependencies_dev: false,
+                  install_dependencies_prod: true,
+                },
               },
               {
                 label: 'Dev',
-                value: 2,
-                install_dependencies_dev: true,
-                install_dependencies_prod: false,
+                value: {
+                  id: 2,
+                  install_dependencies_dev: true,
+                  install_dependencies_prod: false,
+                },
               },
               {
                 label: 'Both',
-                value: 3,
-                install_dependencies_dev: true,
-                install_dependencies_prod: true,
+                value: {
+                  id: 3,
+                  install_dependencies_dev: true,
+                  install_dependencies_prod: true,
+                },
               },
               {
                 label: 'None',
-                value: 4,
-                install_dependencies_dev: false,
-                install_dependencies_prod: false,
+                value: {
+                  id: 4,
+                  install_dependencies_dev: false,
+                  install_dependencies_prod: false,
+                },
               },
             ]}
             error={formState.errors?.install_dependencies}
@@ -243,10 +274,3 @@ const StackStep = ({ headerTitle, headerSubTitle }) => {
     </>
   )
 }
-
-StackStep.propTypes = {
-  headerTitle: PropTypes.string,
-  headerSubTitle: PropTypes.string,
-}
-
-export default StackStep

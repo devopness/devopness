@@ -603,7 +603,7 @@ export const useEnvironmentBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

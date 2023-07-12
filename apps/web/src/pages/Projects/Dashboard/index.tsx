@@ -15,7 +15,7 @@ export interface DashboardProjectsProps {
 
 const Dashboard = ({ projectId }: DashboardProjectsProps) => {
   const { navigate } = useLocation()
-  const { project, isLoading: loading } = useProject(int(projectId), {
+  const { data: project, isLoading: loading } = useProject(int(projectId), {
     revalidateOnFocus: true,
   })
   const { profile } = useProfile({

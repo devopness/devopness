@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import { useFormContext } from 'react-hook-form'
 
-import { useApplications } from 'src/app/redux/applications'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label, Input } from 'src/components/Forms'
 
-const StructureStep = () => {
-  const { openedApplication } = useApplications()
+interface StructureStepPageProps {
+  application: SdkModels.Application | undefined
+}
 
+export default function StructureStep({ application }: StructureStepPageProps) {
   const { formState, register, setValue } = useFormContext()
 
   const handleSetDefaultValues = (applicationData: SdkModels.Application) => {
@@ -24,8 +25,8 @@ const StructureStep = () => {
   }
 
   useEffect(() => {
-    openedApplication.data && handleSetDefaultValues(openedApplication.data)
-  }, [openedApplication.data])
+    application && handleSetDefaultValues(application)
+  }, [application])
 
   return (
     <>
@@ -59,5 +60,3 @@ const StructureStep = () => {
     </>
   )
 }
-
-export default StructureStep

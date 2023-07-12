@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Text } from 'src/components/Forms'
-import Select, { OptionProps } from 'src/components/Forms/Select'
-import { useCronJobs } from 'src/redux/cron-jobs'
+import Select from 'src/components/Forms/Select'
+import useStaticCronJobs from 'src/services/hooks/staticCronJobs'
 
 export interface SelectOption {
   label: string
@@ -18,59 +17,15 @@ interface BuildingStepProps {
 }
 
 const BuildingStep = (props: BuildingStepProps): JSX.Element => {
-  const [frequencyOptions, setFrequencyOptions] = useState<OptionProps[]>([])
-  const { openedCronJob } = useCronJobs()
-  const { staticData, fetchCronJobOptions, resetOptions } = useStaticData()
-  const { setValue, register, formState, control } = useFormContext()
+  const { data: staticCronJobOptions } = useStaticCronJobs()
+  const { register, formState, control } = useFormContext()
 
-  const handleSetDefaultValues = (cronJob: SdkModels.CronJob) => {
-    setValue('name', cronJob.name)
-    setValue('command', cronJob.command)
-    setValue('run_as_user', {
-      label: cronJob.run_as_user,
-      value: cronJob.run_as_user,
+  const frequencyOptions = staticCronJobOptions?.frequencies.map(
+    (frequency: SdkModels.StaticCronJobFrequency) => ({
+      label: frequency.human_readable,
+      value: frequency.value,
     })
-    setValue('pattern', {
-      label: cronJob.pattern_human_readable,
-      value: cronJob.pattern,
-    })
-  }
-
-  const handleSetFrequencyOptions = () => {
-    if (staticData.cronjobs.frequencies != null) {
-      const { frequencies } = staticData.cronjobs
-
-      let frequencyOptionsData: OptionProps[] = frequencies.map(
-        (frequency: SdkModels.StaticCronJobFrequency) => ({
-          label: frequency.human_readable,
-          value: frequency.value,
-        })
-      )
-
-      setFrequencyOptions(frequencyOptionsData)
-    }
-  }
-
-  useEffect(() => {
-    if (openedCronJob?.data) {
-      handleSetDefaultValues(openedCronJob.data)
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedCronJob.data])
-
-  useEffect(() => {
-    handleSetFrequencyOptions()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [staticData.cronjobs.frequencies])
-
-  useEffect(() => {
-    fetchCronJobOptions()
-    return () => {
-      resetOptions()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  )
 
   return (
     <>

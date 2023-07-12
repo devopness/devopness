@@ -8,15 +8,9 @@ import { mergeMap } from 'rxjs/operators'
 import { staticData } from '../../../services/devopness'
 import {
   Actions,
-  FETCH_APPLICATION_OPTIONS,
-  FETCH_CRONJOB_OPTIONS,
   FETCH_ENVIRONMENT_OPTIONS,
   FETCH_SERVICE_OPTIONS,
   FETCH_CLOUD_PROVIDERS,
-  fetchApplicationOptionsSuccess,
-  fetchApplicationOptionsError,
-  fetchCronJobOptionsSuccess,
-  fetchCronJobOptionsError,
   fetchEnvironmentOptionsSuccess,
   fetchEnvironmentOptionsError,
   fetchServiceOptionsSuccess,
@@ -34,28 +28,6 @@ import {
   fetchPermissionsError,
 } from './constants'
 import { ActionProps } from './reducer'
-
-export const fetchApplicationOptions = (action$: ActionsObservable<Actions>) =>
-  action$.pipe(
-    ofType(FETCH_APPLICATION_OPTIONS),
-    mergeMap<ActionProps, any>(() =>
-      staticData.listApplicationOptions(
-        fetchApplicationOptionsSuccess,
-        fetchApplicationOptionsError
-      )
-    )
-  )
-
-export const fetchCronJobOptions = (action$: ActionsObservable<Actions>) =>
-  action$.pipe(
-    ofType(FETCH_CRONJOB_OPTIONS),
-    mergeMap<ActionProps, any>(() =>
-      staticData.listCronJobOptions(
-        fetchCronJobOptionsSuccess,
-        fetchCronJobOptionsError
-      )
-    )
-  )
 
 export const fetchEnvironmentOptions = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
@@ -128,8 +100,6 @@ export const fetchPermissions = (action$: ActionsObservable<Actions>) =>
   )
 
 export default combineEpics(
-  fetchApplicationOptions,
-  fetchCronJobOptions,
   fetchEnvironmentOptions,
   fetchServiceOptions,
   fetchCloudProviders,

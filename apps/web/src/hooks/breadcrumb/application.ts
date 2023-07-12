@@ -2066,7 +2066,7 @@ export const useApplicationBreadcrumb = (
   const configFileId = urlParams.configFileId || urlParams.subResourceId
   const applicationId = urlParams.applicationId || urlParams.resourceId
 
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

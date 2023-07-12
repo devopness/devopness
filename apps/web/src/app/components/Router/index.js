@@ -905,7 +905,7 @@ const Router = () => {
                         </Container>
                       }
                     />
-                    <OpenedCronJobWrapper path=":cronjobId">
+                    <OpenedCronJobWrapper path=":cronJobId">
                       <RouteWrapper
                         path="/"
                         Component={CronJobs.Details}

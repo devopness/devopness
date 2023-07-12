@@ -375,7 +375,7 @@ export const useRoleBreadcrumb = (
 ) => {
   const roleId = urlParams.roleId || urlParams.collectionId
 
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: role } = useRole(int(roleId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
   const { data: isProjectOwner } = useIsProjectOwner()

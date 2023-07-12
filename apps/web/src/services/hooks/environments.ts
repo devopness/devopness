@@ -32,7 +32,7 @@ const useEnvironments = ({
   options = {},
   getArchivedEnvironments,
 }: UseEnvironmentsProps) => {
-  const { project } = useProject(projectId, {
+  const { data: project } = useProject(projectId, {
     revalidateIfStale: false,
     revalidateOnFocus: false,
   })

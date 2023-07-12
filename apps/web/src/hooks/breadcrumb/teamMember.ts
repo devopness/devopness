@@ -17,7 +17,7 @@ import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params as ReducerParams } from 'src/redux/routes/reducer'
-import { useProject } from 'src/services/hooks/project/project'
+import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import int from 'src/utils/int'
@@ -207,7 +207,7 @@ export const useTeamMemberBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()
-  const { project } = useProject(Number(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { team } = useTeam(int(teamId || collectionId), breadcrumbFetchOptions)
   const { teamMember } = useTeamMember(
     int(teamId || collectionId),

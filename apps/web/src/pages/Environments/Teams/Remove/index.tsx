@@ -49,7 +49,9 @@ const RemoveTeamMembershipForm = ({
     unlinkTeam,
   } = useTeamsByEnvironment(Number(environmentId), 1)
   const { notifySuccess } = useNotifications()
-  const { project, isLoading: isLoadingProject } = useProject(int(projectId))
+  const { data: project, isLoading: isLoadingProject } = useProject(
+    int(projectId)
+  )
   const { profile, isLoading: isLoadingProfile } = useProfile()
   const [currentStep, setCurrentStep] = useState<number>(0)
 

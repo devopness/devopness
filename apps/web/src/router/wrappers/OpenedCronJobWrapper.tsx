@@ -1,22 +1,22 @@
 import { PropsWithChildren, useEffect } from 'react'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
+import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 import { useCronJobs } from 'src/redux/cron-jobs'
 
 interface OpenedCronJobWrapperProps {
-  cronjobId: string
+  cronJobId: string
 }
 
 const OpenedCronJobWrapper = ({
   children,
-  cronjobId,
+  cronJobId,
 }: PropsWithChildren<OpenedCronJobWrapperProps>) => {
   const { fetchCronJobsById, resetOpenedCronJobData } = useCronJobs()
   const hookLocation: NavigateHistoryProps = useLocation()
 
   useEffect(
     function loadNetworkRule() {
-      if (!cronjobId || isNaN(Number(cronjobId))) {
+      if (!cronJobId || isNaN(Number(cronJobId))) {
         hookLocation.navigate('/404')
       } else {
         const regexContext = '/cronjobs/[0-9]+'
@@ -24,14 +24,14 @@ const OpenedCronJobWrapper = ({
           hookLocation.location.pathname.match(regexContext)
         )
         if (isCronJobContext) {
-          fetchCronJobsById(Number(cronjobId))
+          fetchCronJobsById(Number(cronJobId))
         }
       }
       return function cleanupNetworkRule() {
         resetOpenedCronJobData()
       }
     },
-    [hookLocation, cronjobId]
+    [hookLocation, cronJobId]
   )
 
   return children

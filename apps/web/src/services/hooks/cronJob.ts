@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
@@ -12,7 +10,9 @@ const fetcher = async (cronJobId: number) =>
 function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()
 
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    ApiResponse<SdkModels.CronJob>
+  >(
     cronJobId ? [cronJobId, `/cronjob/${cronJobId}`] : undefined,
     fetcher,
     options
@@ -31,9 +31,43 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
     )
   }
 
+  const update = async (
+    data: SdkModels.CronJobUpdate,
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    apiMutate(
+      () => devopnessApi.cronjobs.updateCronJob(data.id, data),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const create = async (
+    environmentId: number | undefined,
+    daemonData: SdkModels.CronJobEnvironmentCreate,
+    callbackSuccess: (response: ApiResponse<SdkModels.CronJob>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    environmentId &&
+      apiMutate(
+        () =>
+          devopnessApi.environments.cronjobs.addEnvironmentCronJob(
+            environmentId,
+            daemonData
+          ),
+        callbackSuccess,
+        callbackError
+      )
+  }
+
   return {
-    data: data?.data as SdkModels.CronJob,
+    data: data?.data,
     isLoading: !error && !data,
+    update,
+    isUpdating: isMutating,
+    create,
+    isCreating: isMutating,
     isError: error,
     isValidating,
     isRemoving: isMutating,

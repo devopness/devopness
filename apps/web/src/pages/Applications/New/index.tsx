@@ -1,28 +1,57 @@
-import React, { useEffect } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import React, { useState } from 'react'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
-import { useApplications } from 'app/redux/applications'
-import PropTypes from 'prop-types'
+import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
+import path from 'path'
 
+import { EditApplicationFormProps } from '../Edit'
 import BuildAndDeployStep from './BuildAndDeployStep'
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
 import { Container, Steppers } from 'src/components/Forms'
-import useLocation from 'src/hooks/useLocation'
+import { useNotifications } from 'src/hooks/notification'
+import type { SelectOption } from 'src/pages/Servers/New/New.types'
+import useApplication from 'src/services/hooks/application'
+import int from 'src/utils/int'
 
-const ApplicationForm = ({ environmentId }) => {
-  const useFormMethods = useForm({ mode: 'onBlur' })
+type ApplicationFormPageProps = {
+  projectId: string
+  environmentId: string
+  navigate: NavigateFn
+}
 
-  const { navigate } = useLocation()
+interface NewApplicationFormData
+  extends Omit<
+    EditApplicationFormProps,
+    'repository' | 'install_dependencies'
+  > {
+  repository: SelectOption<SdkModels.RepositoryRelation>
+  install_dependencies: SelectOption<{
+    id: boolean
+    install_dependencies_dev: boolean
+    install_dependencies_prod: boolean
+  }>
+}
 
-  const { applications, addApplication } = useApplications()
+export default function ApplicationForm({
+  projectId,
+  environmentId,
+  navigate,
+}: ApplicationFormPageProps) {
+  const { notifySuccess } = useNotifications()
+  const [errorData, setErrorData] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const onSubmit = (formData) => {
-    const newApplicationFormData = {
+  const useFormMethods = useForm<NewApplicationFormData>({ mode: 'onBlur' })
+
+  const { create: addApplication, isCreating } = useApplication(undefined)
+
+  const onSubmit: SubmitHandler<NewApplicationFormData> = (formData) => {
+    const newApplicationFormData: SdkModels.ApplicationEnvironmentCreate = {
       name: '',
       default_branch: 'master',
-      app_directory: '',
       deployments_keep: 1,
       push_to_deploy: false,
       source_provider_id: formData.source_provider.value.id,
@@ -36,9 +65,9 @@ const ApplicationForm = ({ environmentId }) => {
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
       install_dependencies_dev:
-        formData.install_dependencies.install_dependencies_dev,
+        formData.install_dependencies.value.install_dependencies_dev,
       install_dependencies_prod:
-        formData.install_dependencies.install_dependencies_prod,
+        formData.install_dependencies.value.install_dependencies_prod,
       requires_daemon: formData.run_type.value,
     }
 
@@ -50,19 +79,35 @@ const ApplicationForm = ({ environmentId }) => {
     } else {
       newApplicationFormData.name = formData.name
     }
-    addApplication(environmentId, newApplicationFormData)
+
+    addApplication(
+      int(environmentId),
+      newApplicationFormData,
+      ({ data: application }) => {
+        navigate(
+          path.join(
+            '/',
+            'projects',
+            projectId,
+            'environments',
+            environmentId,
+            'applications',
+            String(application.id)
+          )
+        )
+        notifySuccess(
+          'Application added to project! Now you may configure pipelines and variable or just deploy it!'
+        )
+      },
+      (error) => {
+        setErrorData(error)
+      }
+    )
   }
 
   const backToProjects = () => {
     navigate('../')
   }
-
-  useEffect(() => {
-    if (applications.success) {
-      backToProjects()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [applications.success])
 
   const steppers = [
     {
@@ -130,23 +175,15 @@ const ApplicationForm = ({ environmentId }) => {
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <Steppers<NewApplicationFormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={backToProjects}
-          submitting={applications.loading}
-          error={applications.error}
-          success={applications.success}
+          submitting={isCreating}
+          error={errorData}
         />
       </FormProvider>
     </Container>
   )
 }
-
-ApplicationForm.propTypes = {
-  projectId: PropTypes.string,
-  environmentId: PropTypes.string,
-}
-
-export default ApplicationForm

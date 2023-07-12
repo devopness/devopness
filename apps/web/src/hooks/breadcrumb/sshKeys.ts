@@ -828,7 +828,7 @@ export const useSshKeysBreadcrumb = (
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const pipelineId = urlParams.pipelineId || urlParams.subResourceId
 
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

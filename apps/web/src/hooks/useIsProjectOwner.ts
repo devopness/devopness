@@ -9,7 +9,7 @@ export default function useIsProjectOwner() {
   })
   const { routes } = useRoutes()
 
-  const { project, isLoading: isProjectLoading } = useProject(
+  const { data: project, isLoading: isProjectLoading } = useProject(
     int(routes.params?.projectId),
     {
       revalidateOnFocus: true,

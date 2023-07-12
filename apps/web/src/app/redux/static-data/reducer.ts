@@ -8,13 +8,6 @@ import * as actions from './constants'
 
 export interface InitialState {
   staticData: {
-    applications: {
-      deployment_steps: Array<SdkModels.DeploymentDefaultStep> | null
-      language_runtimes: Array<SdkModels.LanguageRuntime> | null
-    }
-    cronjobs: {
-      frequencies: Array<SdkModels.StaticCronJobFrequency> | null
-    }
     environments: {
       types: Array<SdkModels.StaticEnvironmentType> | null
     }
@@ -35,13 +28,6 @@ export interface InitialState {
 
 export const initialState: InitialState = {
   staticData: {
-    applications: {
-      deployment_steps: null,
-      language_runtimes: null,
-    },
-    cronjobs: {
-      frequencies: null,
-    },
     environments: {
       types: null,
     },
@@ -67,8 +53,6 @@ export interface ActionProps {
 
 export default (state = initialState, action: ActionProps): InitialState => {
   switch (action.type) {
-    case actions.FETCH_APPLICATION_OPTIONS:
-    case actions.FETCH_CRONJOB_OPTIONS:
     case actions.FETCH_ENVIRONMENT_OPTIONS:
     case actions.FETCH_SERVICE_OPTIONS:
     case actions.FETCH_CLOUD_PROVIDERS:
@@ -79,31 +63,6 @@ export default (state = initialState, action: ActionProps): InitialState => {
         staticData: {
           ...state.staticData,
           loading: true,
-        },
-      }
-
-    case actions.FETCH_APPLICATION_OPTIONS_SUCCESS:
-      return {
-        staticData: {
-          ...state.staticData,
-          applications: {
-            deployment_steps: action.payload.deployment_steps,
-            language_runtimes: action.payload.language_runtimes,
-          },
-          success: null,
-          loading: false,
-        },
-      }
-
-    case actions.FETCH_CRONJOB_OPTIONS_SUCCESS:
-      return {
-        staticData: {
-          ...state.staticData,
-          cronjobs: {
-            frequencies: action.payload.frequencies,
-          },
-          success: null,
-          loading: false,
         },
       }
 
@@ -180,7 +139,6 @@ export default (state = initialState, action: ActionProps): InitialState => {
         },
       }
 
-    case actions.FETCH_APPLICATION_OPTIONS_ERROR:
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_ERROR:

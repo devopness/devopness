@@ -71,7 +71,9 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
   const { pagination, currentPage, setPageCount } = usePagination()
 
   const { location } = useLocation()
-  const { project, isLoading: isProjectLoading } = useProject(Number(projectId))
+  const { data: project, isLoading: isProjectLoading } = useProject(
+    Number(projectId)
+  )
   const { profile: currentUser, isLoading: isProfileLoading } = useProfile()
   const isLoading = isProjectLoading || isProfileLoading
   const isCurrentUserProjectOwner =

@@ -40,7 +40,7 @@ const TeamMembership = ({
   uri,
   path,
 }: TeamMembershipProps) => {
-  const { project } = useProject(int(projectId))
+  const { data: project } = useProject(int(projectId))
   const { profile } = useProfile()
   const { navigate } = useLocation()
   const [isProjectOwner, setIsProjectOwner] = useState(false)

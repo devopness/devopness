@@ -1153,7 +1153,7 @@ export const useServiceBreadcrumb = (
   const variableId =
     urlParams.configFileId || urlParams.variableId || urlParams.subResourceId
   const serviceId = urlParams.serviceId || urlParams.resourceId
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

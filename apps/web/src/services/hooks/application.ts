@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
@@ -14,7 +12,9 @@ function useApplication(
   options: SWRConfiguration = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    ApiResponse<SdkModels.Application>
+  >(
     applicationId
       ? [applicationId, `/application/${applicationId}`]
       : undefined,
@@ -35,12 +35,47 @@ function useApplication(
     )
   }
 
+  const create = async (
+    environmentId: number | undefined,
+    application: SdkModels.ApplicationEnvironmentCreate,
+    callbackSuccess?: (response: ApiResponse<SdkModels.Application>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    environmentId &&
+      apiMutate(
+        () =>
+          devopnessApi.environments.applications.addEnvironmentApplication(
+            environmentId,
+            application
+          ),
+        callbackSuccess,
+        callbackError
+      )
+  }
+
+  const update = async (
+    data: SdkModels.ApplicationUpdate,
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: Error) => void
+  ) => {
+    apiMutate(
+      () => devopnessApi.applications.updateApplication(data.id, data),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
-    data: data?.data as SdkModels.Application,
+    application: data,
+    data: data?.data,
     isLoading: !error && !data,
     isError: error,
     isValidating,
     isRemoving: isMutating,
+    create,
+    isCreating: isMutating,
+    update,
+    isUpdating: isMutating,
     remove,
     mutate,
   }

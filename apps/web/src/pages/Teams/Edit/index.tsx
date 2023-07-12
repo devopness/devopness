@@ -34,9 +34,12 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
     field: string
     apiMessage: string
   }>(null)
-  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
-    revalidateOnFocus: true,
-  })
+  const { data: project, isLoading: isLoadingProject } = useProject(
+    int(projectId),
+    {
+      revalidateOnFocus: true,
+    }
+  )
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

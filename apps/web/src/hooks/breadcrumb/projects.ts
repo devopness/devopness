@@ -240,7 +240,7 @@ export const useProjectsBreadcrumb = (
   { projectId }: Params,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { profile } = useProfile(breadcrumbFetchOptions)
 
   const { setBreadcrumb } = useBreadcrumb()

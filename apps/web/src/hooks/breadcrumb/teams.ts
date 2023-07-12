@@ -450,7 +450,7 @@ export const useTeamBreadcrumb = (
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: team } = useTeam(
     int(teamId || collectionId),
     breadcrumbFetchOptions

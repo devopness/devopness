@@ -3,31 +3,29 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useApplications } from 'src/app/redux/applications'
-import { useStaticData } from 'src/app/redux/static-data'
 import { Text, Label } from 'src/components/Forms'
 import Select, { OptionProps } from 'src/components/Forms/Select'
+import useStaticApplications from 'src/services/hooks/staticApplications'
 
 interface InstallDependenceOptions
   extends SdkModels.LanguageRuntimeFrameworkDefaults {
   label: string
   value: any
 }
+interface StackStepPageProps {
+  application: SdkModels.Application | undefined
+}
 
-const StackStep = () => {
+export default function StackStep({ application }: StackStepPageProps) {
   const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<
     OptionProps[]
   >([])
   const [programmingLanguageSelected, setProgrammingLanguageSelected] =
     useState<Record<string, any>>({})
 
-  const { openedApplication } = useApplications()
-
-  const { fetchApplicationOptions, staticData, resetOptions } = useStaticData()
-
   const { formState, control, watch, setValue } = useFormContext()
 
-  const { applications } = staticData
+  const { staticApplications: applications } = useStaticApplications()
 
   const watchProgrammingLanguage = watch('programming_language')
 
@@ -168,13 +166,15 @@ const StackStep = () => {
   const handleSetDefaultValues = (
     languagesAndFrameworks: Record<string, any>[]
   ) => {
+    if (!application) return
+
     const {
       framework,
       programming_language,
       engine_version,
       install_dependencies_dev,
       install_dependencies_prod,
-    }: SdkModels.Application = openedApplication.data
+    } = application
 
     const languageOrFrameworkCurrent = languagesAndFrameworks.find(
       (item: Record<string, any>) => {
@@ -215,7 +215,7 @@ const StackStep = () => {
 
   const handleLanguageAndFrameworkOptions = () => {
     const languagesAndFrameworks: SdkModels.LanguageRuntime[] | null =
-      applications.language_runtimes
+      applications?.language_runtimes ?? null
 
     if (languagesAndFrameworks && languagesAndFrameworks.length) {
       const resultFormatLanguageRuntimes: Record<string, any>[] =
@@ -240,18 +240,10 @@ const StackStep = () => {
   }, [watchProgrammingLanguage])
 
   useEffect(() => {
-    if (openedApplication.data && applications.language_runtimes) {
+    if (application && applications?.language_runtimes) {
       handleLanguageAndFrameworkOptions()
     }
-  }, [openedApplication.data, applications.language_runtimes])
-
-  useEffect(() => {
-    fetchApplicationOptions()
-
-    return () => {
-      resetOptions()
-    }
-  }, [])
+  }, [application, applications?.language_runtimes])
 
   return (
     <>
@@ -334,5 +326,3 @@ const StackStep = () => {
     </>
   )
 }
-
-export default StackStep

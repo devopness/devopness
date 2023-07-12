@@ -33,9 +33,12 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const searchParams = queryString.parse(location.search)
   const { create, isCreating } = useTeam()
   const [formError, setFormError] = useState<string | null>(null)
-  const { project, isLoading: isLoadingProject } = useProject(int(projectId), {
-    revalidateOnFocus: true,
-  })
+  const { data: project, isLoading: isLoadingProject } = useProject(
+    int(projectId),
+    {
+      revalidateOnFocus: true,
+    }
+  )
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })

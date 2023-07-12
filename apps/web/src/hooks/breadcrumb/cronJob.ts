@@ -922,10 +922,10 @@ export const useCronJobBreadcrumb = (
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
-  const cronJobId = urlParams.cronjobId || urlParams.resourceId
+  const cronJobId = urlParams.cronJobId || urlParams.resourceId
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const pipelineId = urlParams.pipelineId || urlParams.subResourceId
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

@@ -41,7 +41,8 @@ const useProject = (
   }
 
   return {
-    project: data?.data,
+    project: data,
+    data: data?.data,
     isLoading: !error && !data,
     isValidating,
     isError: error,

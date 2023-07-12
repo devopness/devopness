@@ -827,7 +827,7 @@ export const useDaemonsBreadcrumb = (
   const daemonId = urlParams.daemonId || urlParams.resourceId
   const pipelineId = urlParams.pipelineId || urlParams.subResourceId
 
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

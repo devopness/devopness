@@ -3,14 +3,17 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { useApplications } from 'src/app/redux/applications'
 import { Input, Text, Label, Select } from 'src/components/Forms'
 
-const BuildAndDeployStep = () => {
+interface BuildAndDeployStepPageProps {
+  application: SdkModels.Application | undefined
+}
+
+export default function BuildAndDeployStep({
+  application,
+}: BuildAndDeployStepPageProps) {
   const [isRequiredListeningAddress, setIsRequiredListeningAddress] =
     useState<boolean>(false)
-
-  const { openedApplication } = useApplications()
 
   const { formState, control, register, watch, setValue } = useFormContext()
 
@@ -50,11 +53,11 @@ const BuildAndDeployStep = () => {
   }, [watchFieldsBuildForm])
 
   useEffect(() => {
-    if (openedApplication.data) {
-      handleFillingInData(openedApplication.data)
+    if (application) {
+      handleFillingInData(application)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedApplication.data])
+  }, [application])
 
   return (
     <>
@@ -133,5 +136,3 @@ const BuildAndDeployStep = () => {
     </>
   )
 }
-
-export default BuildAndDeployStep

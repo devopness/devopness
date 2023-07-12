@@ -232,7 +232,7 @@ export const useDeploymentBreadcrumb = ({
     breadcrumbFetchOptions
   )
 
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

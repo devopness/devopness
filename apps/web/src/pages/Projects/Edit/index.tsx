@@ -23,7 +23,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   }>(null)
 
   const {
-    project,
+    data: project,
     isLoading: loading,
     modify,
     isUpdating,

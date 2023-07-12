@@ -183,7 +183,7 @@ export const useActionBreadcrumb = ({ actionId }: Params) => {
   const { openedAction } = useAction(actionId, {
     ...breadcrumbFetchOptions,
   })
-  const { project } = useProject(
+  const { data: project } = useProject(
     openedAction?.project?.id,
     breadcrumbFetchOptions
   )

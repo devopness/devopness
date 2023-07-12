@@ -12,9 +12,6 @@ export const useStaticData = () => {
 
   const actions = {
     // set actions with dispatch
-    fetchApplicationOptions: () =>
-      dispatch(actionCreators.fetchApplicationOptions()),
-    fetchCronJobOptions: () => dispatch(actionCreators.fetchCronJobOptions()),
     fetchEnvironmentOptions: () =>
       dispatch(actionCreators.fetchEnvironmentOptions()),
     fetchServiceOptions: () => dispatch(actionCreators.fetchServiceOptions()),

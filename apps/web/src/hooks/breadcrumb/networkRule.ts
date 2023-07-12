@@ -895,7 +895,7 @@ export const useNetworkRuleBreadcrumb = (
   const networkRuleId = urlParams.networkRuleId || urlParams.resourceId
   const pipelineId = urlParams.pipelineId || urlParams.subResourceId
 
-  const { project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions

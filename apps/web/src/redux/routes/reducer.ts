@@ -8,7 +8,7 @@ export interface Params {
   applicationId?: string
   environmentId?: string
   networkRuleId?: string
-  cronjobId?: string
+  cronJobId?: string
   daemonId?: string
   serviceId?: string
   serverId?: string

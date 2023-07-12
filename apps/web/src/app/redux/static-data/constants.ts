@@ -3,14 +3,6 @@ import { createAction, CreateActionProps } from '../../../helpers/redux'
 const duckNamePrefix = 'STATIC'
 
 // Redux Types
-export const FETCH_APPLICATION_OPTIONS = `${duckNamePrefix}/FETCH_APPLICATION_OPTIONS`
-export const FETCH_APPLICATION_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_APPLICATION_OPTIONS_SUCCESS`
-export const FETCH_APPLICATION_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_LANGUAGE_RUNTIMES_APP_OPTIONS_ERROR`
-
-export const FETCH_CRONJOB_OPTIONS = `${duckNamePrefix}/FETCH_CRONJOB_OPTIONS`
-export const FETCH_CRONJOB_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_CRONJOB_OPTIONS_SUCCESS`
-export const FETCH_CRONJOB_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_CRONJOB_OPTIONS_ERROR`
-
 export const FETCH_ENVIRONMENT_OPTIONS = `${duckNamePrefix}/FETCH_ENVIRONMENT_OPTIONS`
 export const FETCH_ENVIRONMENT_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_ENVIRONMENT_OPTIONS_SUCCESS`
 export const FETCH_ENVIRONMENT_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_ENVIRONMENT_OPTIONS_ERROR`
@@ -40,22 +32,6 @@ export const FETCH_PERMISSIONS_SUCCESS = `${duckNamePrefix}/FETCH_PERMISSIONS_SU
 export const FETCH_PERMISSIONS_ERROR = `${duckNamePrefix}/FETCH_PERMISSIONS_ERROR`
 
 export const RESET_OPTIONS = `${duckNamePrefix}/RESET_OPTIONS`
-
-export const fetchApplicationOptions = createAction(FETCH_APPLICATION_OPTIONS)
-export const fetchApplicationOptionsSuccess = createAction(
-  FETCH_APPLICATION_OPTIONS_SUCCESS
-)
-export const fetchApplicationOptionsError = createAction(
-  FETCH_APPLICATION_OPTIONS_ERROR
-)
-
-export const fetchCronJobOptions = createAction(FETCH_CRONJOB_OPTIONS)
-export const fetchCronJobOptionsSuccess = createAction(
-  FETCH_CRONJOB_OPTIONS_SUCCESS
-)
-export const fetchCronJobOptionsError = createAction(
-  FETCH_CRONJOB_OPTIONS_ERROR
-)
 
 export const fetchEnvironmentOptions = createAction(FETCH_ENVIRONMENT_OPTIONS)
 export const fetchEnvironmentOptionsSuccess = createAction(
