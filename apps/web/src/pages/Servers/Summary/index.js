@@ -52,10 +52,20 @@ const ServerSummary = ({ projectId, environmentId }) => {
 
     if (server) {
       const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
-      if (['completed', 'failed'].includes(server.status)) {
-        navigate(`${pathToServerDetails}/`)
-      } else {
+      const serverFinishedProcess = [
+        'running',
+        'stopped',
+        'restarting',
+        'deleted',
+        'completed',
+        'failed',
+      ].includes(server.status)
+      const isSelfHosted = server.provider_name === 'self-hosted'
+
+      if (isSelfHosted && !serverFinishedProcess) {
         navigate(`${pathToServerDetails}/setup/`)
+      } else {
+        navigate(`${pathToServerDetails}/`)
       }
     }
   }
