@@ -621,15 +621,6 @@ const Router = () => {
                         />
                       }
                     />
-                    <RouteWrapper
-                      path=":teamId/remove"
-                      Component={EnvironmentTeams.Remove}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}

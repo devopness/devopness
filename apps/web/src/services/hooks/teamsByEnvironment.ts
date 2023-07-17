@@ -27,28 +27,6 @@ const useTeamsByEnvironment = (
     options
   )
 
-  const unlinkTeam = useCallback(
-    async (
-      data: { environmentId: number; teamId: number },
-      callbackSuccess: (response: ApiResponse<void>) => void,
-      callbackError: (error: Error) => void
-    ) => {
-      handleApiMutate<
-        ApiResponse<void>,
-        SdkExceptions.ApiError<SdkModels.TeamRelation>
-      >(
-        () =>
-          devopnessApi.environments.teams.unlinkTeamFromEnvironment(
-            data.environmentId,
-            data.teamId
-          ),
-        callbackSuccess,
-        callbackError
-      )
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mutate]
-  )
   const linkTeam = useCallback(
     async (
       data: { environmentId: number; teamId: number; roleId: number },
@@ -78,7 +56,6 @@ const useTeamsByEnvironment = (
     isLoading: !error && !data,
     isValidating,
     isError: error,
-    unlinkTeam,
     linkTeam,
     mutate,
   }

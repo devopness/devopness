@@ -133,6 +133,22 @@ const useTeam = (
     )
   }
 
+  const unlinkTeam = async (
+    data: { environmentId: number; resourceId: number },
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError: (error: SdkExceptions.ApiError<any>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.environments.teams.unlinkTeamFromEnvironment(
+          data.environmentId,
+          data.resourceId
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     data: data as DataResponse,
     isLoading: !error && !data,
@@ -147,6 +163,8 @@ const useTeam = (
     invitation,
     mutate,
     update,
+    unlinkTeam,
+    isUnlinking: isMutating,
     remove,
   }
 }

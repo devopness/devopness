@@ -39,6 +39,7 @@ export enum ResourceTypes {
   'ssl-certificates' = 'ssl-certificates',
   teams = 'teams',
   variables = 'variables',
+  'team-memberships' = 'team-memberships',
 }
 
 export const ResourceTypeInAppToResourceTypeInApiMapper = {
@@ -56,6 +57,7 @@ export const ResourceTypeInAppToResourceTypeInApiMapper = {
   'ssh-keys': 'ssh-key',
   'ssl-certificates': 'ssl-certificate',
   teams: 'team',
+  'team-memberships': 'team',
   variables: 'variable',
 } as const
 
@@ -86,15 +88,27 @@ export const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
   'ssl-certificates': 'ssl-certificate',
 }
 
-export const resourceTypeHumanReadable: PipelineResourceTypes = {
+// TODO: refactor this code once `resourceTypeHumanReadable` is returned on
+// API responses. See https://devopness.atlassian.net/browse/DVN-10013
+// and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
+export const resourceTypeHumanReadable = {
   applications: 'Application',
   cronjobs: 'Cron Job',
   daemons: 'Daemon',
   'network-rules': 'Network Rule',
   services: 'Service',
   'ssh-keys': 'SSH Key',
-  servers: 'Server',
+  variables: 'Variable',
   'ssl-certificates': 'SSL Certificate',
+  files: 'Configuration File',
+  pipelines: 'Pipeline',
+  environments: 'Environment',
+  teams: 'Team',
+  roles: 'Role',
+  members: 'Member',
+  steps: 'Pipeline Step',
+  servers: 'Server',
+  'team-memberships': 'Team membership',
 } as const
 
 export const resourceTypeToIconMapper = {

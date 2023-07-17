@@ -1,11 +1,27 @@
 import { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import useSWR, { SWRConfiguration } from 'swr'
 
-import {
-  PIPELINE_RESOURCE_TYPES,
-  PipelineResourceTypes,
-} from 'src/constants/pipelinesResourceTypes'
+import { resourceTypeMapper } from 'src/constants/resourceTypes'
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
+import { isDefined } from 'src/utils/type-guards'
+import type { StringUnion } from 'src/utils/type-guards'
+
+export interface UseResourceLinksByLinkTypeDataProps {
+  resourceType: StringUnion<ResourceTypesInApp> | undefined
+  resourceId: number | undefined
+  linkType: 'child' | 'parent' | null
+  page: number | null
+}
+
+type ValidApiResourceType = keyof typeof resourceTypeMapper
+
+function isResourceType(
+  resourceType: StringUnion<ResourceTypesInApp>
+): resourceType is ValidApiResourceType {
+  const validResourceTypes = Object.keys(resourceTypeMapper)
+  return validResourceTypes.includes(resourceType as string)
+}
 
 const fetcher = async (
   resourceType: string,
@@ -26,12 +42,6 @@ const fetcher = async (
 
   return response
 }
-interface UseResourceLinksByLinkTypeDataProps {
-  resourceType: keyof PipelineResourceTypes | null
-  resourceId: number | null
-  linkType: 'child' | 'parent' | null
-  page: number | null
-}
 
 const useResourceLinksByLinkType = (
   {
@@ -42,7 +52,11 @@ const useResourceLinksByLinkType = (
   }: UseResourceLinksByLinkTypeDataProps,
   options: SWRConfiguration = {}
 ) => {
-  const resourceKey = resourceType && PIPELINE_RESOURCE_TYPES[resourceType]
+  const pageSize = 50
+  const resourceKey =
+    isDefined(resourceType) &&
+    isResourceType(resourceType) &&
+    resourceTypeMapper[resourceType]
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.ResourceLinkRelation[]>
   >(
@@ -52,6 +66,7 @@ const useResourceLinksByLinkType = (
           resourceId,
           linkType,
           page,
+          pageSize,
           `${resourceKey}/${resourceId}/${linkType}?page=${page}`,
         ]
       : undefined,

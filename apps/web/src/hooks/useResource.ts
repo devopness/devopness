@@ -14,9 +14,10 @@ import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertific
 import useTeam from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import useVariable from 'src/services/hooks/variable'
+import type { StringUnion } from 'src/utils/type-guards'
 
 export type UseResourceProps = {
-  resourceType: keyof typeof ResourceTypes
+  resourceType: StringUnion<keyof typeof ResourceTypes>
   resourceId?: number
   teamId?: number
 }
@@ -27,8 +28,8 @@ export const useResource = ({
   teamId,
 }: UseResourceProps) => {
   const checkResourceId = (
-    resourceName: string,
-    expectedResource: string,
+    resourceName: StringUnion<keyof typeof ResourceTypes>,
+    expectedResource: keyof typeof ResourceTypes,
     resourceId?: number
   ) => {
     return resourceName === expectedResource ? resourceId : undefined
@@ -80,6 +81,9 @@ export const useResource = ({
   const variablesHook = useVariable(
     checkResourceId(resourceType, ResourceTypes.variables, resourceId)
   )
+  const teamsByEnvironmentHook = useTeam(
+    checkResourceId(resourceType, ResourceTypes['team-memberships'], resourceId)
+  )
 
   return {
     [ResourceTypes.applications]: applicationHook,
@@ -101,5 +105,9 @@ export const useResource = ({
     [ResourceTypes['ssl-certificates']]: sslCertificatesHook,
     [ResourceTypes.teams]: teamsHook,
     [ResourceTypes.variables]: variablesHook,
+    [ResourceTypes['team-memberships']]: {
+      ...teamsByEnvironmentHook,
+      remove: teamsByEnvironmentHook.unlinkTeam,
+    },
   }
 }

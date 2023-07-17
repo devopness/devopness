@@ -8,6 +8,7 @@ import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import { RowVariation } from 'src/components/Table/Loading'
+import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
@@ -28,6 +29,7 @@ type RemoveFormProps = {
     | 'services'
     | 'ssh-keys'
     | 'members'
+    | 'team-memberships'
   resourceId?: number
   subResourceType?: 'variables' | 'ssl-certificates' | 'pipelines' | 'files'
   subResourceId?: number
@@ -51,29 +53,14 @@ const RemoveForm = ({
   const currentResourceType = subResourceType || resourceType || collection
   const currentResourceId = subResourceId || resourceId || collectionId
 
-  // NOTE: As the `useResourceLinkByLinkType` hook does not support all resources, it is necessary to validate this
-  const resourceLinks =
-    resourceType !== 'members' && resourceType !== undefined
-      ? resourceType
-      : null
-  const subResourceLinks =
-    subResourceType !== 'variables' &&
-    subResourceType !== 'pipelines' &&
-    subResourceType !== 'files' &&
-    subResourceType !== undefined
-      ? subResourceType
-      : null
-  const currentResourceLinks = subResourceLinks || resourceLinks
-  const currentResourceLinkId = int(subResourceId || resourceId) ?? null
-
   const resources = useResource({
     resourceType: currentResourceType,
     resourceId: currentResourceId,
     teamId: collectionId,
   })
   const { data: resourceLinkData } = useResourceLinksByLinkType({
-    resourceType: currentResourceLinks,
-    resourceId: currentResourceLinkId,
+    resourceType,
+    resourceId: int(currentResourceId),
     linkType: 'child',
     page: 1,
   })
@@ -96,26 +83,7 @@ const RemoveForm = ({
     resourceData?.name ||
     resourceData?.key ||
     resourceData?.data.name
-  // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
-  // API responses. See https://devopness.atlassian.net/browse/DVN-10013
-  const resourceTypeHumanReadable = {
-    applications: 'Application',
-    cronjobs: 'Cron Job',
-    daemons: 'Daemon',
-    'network-rules': 'Network Rule',
-    services: 'Service',
-    'ssh-keys': 'SSH Key',
-    variables: 'Variable',
-    'ssl-certificates': 'SSL Certificate',
-    files: 'Configuration File',
-    pipelines: 'Pipeline',
-    environments: 'Environment',
-    teams: 'Team',
-    roles: 'Role',
-    members: 'Member',
-    steps: 'Pipeline Step',
-    servers: 'Server',
-  } as const
+
   const resourceHumanReadable =
     resourceTypeHumanReadable[childSubResourceType || currentResourceType]
 
@@ -146,6 +114,7 @@ const RemoveForm = ({
       {
         resourceId: currentResourceId,
         subResourceId: childSubResourceId || collectionId,
+        environmentId: collectionId,
       },
       onSuccess,
       onError
@@ -175,8 +144,8 @@ const RemoveForm = ({
       <ConditionalComponent condition={!!resourceLinkData[0]}>
         <ResourceLinksTable
           linkType="child"
-          resourceType={currentResourceLinks}
-          resourceId={currentResourceLinkId}
+          resourceType={resourceType}
+          resourceId={int(currentResourceId)}
           label="THESE LINKED RESOURCES WILL ALSO BE REMOVED"
           loadingTableSkeleton={[
             {

@@ -24,6 +24,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
+import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 
 interface ResourcesSummaryProps {
@@ -79,8 +80,8 @@ type ResourceLinksTableProps = {
   pathname?: string
   label?: string
   loadingTableSkeleton?: CellProps[]
-  resourceType?: keyof PipelineResourceTypes | null
-  resourceId?: number | null
+  resourceType: UseResourceLinksByLinkTypeDataProps['resourceType']
+  resourceId: UseResourceLinksByLinkTypeDataProps['resourceId']
 }
 
 export function ResourceLinksTable({
@@ -109,8 +110,8 @@ export function ResourceLinksTable({
     ignoreUrlParams: true,
   })
   const { pageCount, data, isLoading } = useResourceLinksByLinkType({
-    resourceType: resourceType ?? null,
-    resourceId: resourceId ?? null,
+    resourceType,
+    resourceId,
     linkType,
     page: currentPage,
   })

@@ -8,6 +8,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Select } from 'src/components/Forms'
 import { OptionProps } from 'src/components/Forms/Select'
 import {
+  resourceTypeHumanReadable,
   ResourceTypeInAppToResourceTypeInApiMapper,
   ResourceTypesInApp,
 } from 'src/constants/resourceTypes'
@@ -67,26 +68,6 @@ const LinkResourceForm = ({
   }, [openedEnvironment.data])
 
   const resourceName = resourceData?.name
-  // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
-  // API responses. See https://devopness.atlassian.net/browse/DVN-10013
-  const resourceTypeHumanReadable = {
-    servers: 'Server',
-    applications: 'Application',
-    cronjobs: 'Cron Job',
-    daemons: 'Daemon',
-    'network-rules': 'Network Rule',
-    services: 'Service',
-    'ssh-keys': 'SSH Key',
-    variables: 'Variable',
-    'ssl-certificates': 'SSL Certificate',
-    files: 'Configuration File',
-    pipelines: 'Pipeline',
-    environments: 'Environment',
-    teams: 'Team',
-    roles: 'Role',
-    members: 'Member',
-    steps: 'Pipeline Step',
-  } as const
   const resourceHumanReadable = resourceTypeHumanReadable[resourceType]
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
