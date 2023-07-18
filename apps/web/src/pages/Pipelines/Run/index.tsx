@@ -56,10 +56,11 @@ export default function RunPipeline({
     useState<SdkExceptions.ErrorResponseData | null>(null)
   const { addPipelineAction, isAddingPipelineAction } = usePipeline(null)
   const location = useLocation() as WindowLocation<{
-    pipeline?: PipelineOptionData
+    pipeline?: string
   }>
-  const pipelineDefaultData = location.state?.pipeline
-  const formDefaultValues = pipelineDefaultData
+  const pipelineDefaultData: PipelineOptionData =
+    location.state?.pipeline && JSON.parse(location.state?.pipeline)
+  const formDefaultValues = pipelineDefaultData?.id
     ? {
         pipeline: formatPipelineToFormOption(pipelineDefaultData),
       }

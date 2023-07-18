@@ -112,7 +112,9 @@ const PipelinesSummary = ({
                 navigate(
                   path.join(pipelinesResourceDetailsPath, 'run-pipeline'),
                   {
-                    state: { pipeline },
+                    state: {
+                      pipeline: JSON.stringify(pipeline),
+                    },
                   }
                 )
               }}

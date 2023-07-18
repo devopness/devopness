@@ -30,6 +30,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/add[/]?$',
   'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -175,6 +176,14 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, daemonId, 'run-pipeline')
+              ),
+            },
+            {
               buttonType: ButtonType.OutlinedAuxiliary,
               label: iconLoader('more', 16),
               hideDropdownIcon: true,
@@ -219,6 +228,57 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/run-pipeline[/]?$',
+      data: ({ daemonId, data, daemonName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbDaemons,
+          subcrumbs: [
+            {
+              label: daemonName,
+              list: [
+                {
+                  label: 'All daemons',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add daemon',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, daemonId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(data.navigateBasePath, daemonId, 'pipelines'),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      daemonId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -290,26 +350,8 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Pipelines',
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      daemonId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
+              label: 'All Pipelines',
+              list: [],
               link: {
                 url: path.join(data.navigateBasePath, daemonId, 'pipelines'),
               },
@@ -327,9 +369,9 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
         data,
         pipelineId,
         pipelineName,
-        pipeline,
         daemonId,
         daemonName,
+        pipeline,
       }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -381,8 +423,10 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: 'RUN PIPELINE',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: () =>
-                pipeline?.actions.addPipelineAction(parseInt(pipelineId), {}),
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, daemonId, 'run-pipeline'),
+                { state: { pipeline: JSON.stringify(pipeline) } }
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,

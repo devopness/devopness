@@ -6,6 +6,8 @@ import path from 'path'
 import type { PrepareStepFormData } from './PrepareStep'
 import { ContentValue } from './styled'
 import { Text } from 'src/components/Forms'
+import Container from 'src/components/Forms/Container'
+import LoadingForm from 'src/components/Forms/Loading'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Link from 'src/components/Link'
@@ -33,7 +35,11 @@ export default function RunStep<FormData extends RunStepFormData>({
   const isLoading = !pipeline || isLoadingEnvironment || !environment
 
   if (isLoading) {
-    return <></>
+    return (
+      <Container>
+        <LoadingForm />
+      </Container>
+    )
   }
 
   return (

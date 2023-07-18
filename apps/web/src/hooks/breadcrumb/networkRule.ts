@@ -30,6 +30,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines[/]?$',
   'projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+[/]?$',
   'projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -138,7 +139,13 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
-      data: ({ networkRuleId, data, networkRuleName, userPermissions }) => ({
+      data: ({
+        networkRuleId,
+        data,
+        networkRuleName,
+        userPermissions,
+        pipeline,
+      }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -172,6 +179,15 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
               ],
+            },
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkRuleId, 'run-pipeline'),
+                { state: { pipeline: JSON.stringify(pipeline) } }
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -349,6 +365,61 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/run-pipeline[/]?$',
+      data: ({ networkRuleId, data, networkRuleName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkRuleId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkRuleId,
+                  'pipelines'
+                ),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkRuleId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
         '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines[/]?$',
       data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
@@ -420,26 +491,8 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Pipelines',
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkRuleId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
+              label: 'All Pipelines',
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -461,9 +514,9 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
         data,
         pipelineId,
         pipelineName,
-        pipeline,
         networkRuleId,
         networkRuleName,
+        pipeline,
       }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -515,8 +568,10 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               label: 'RUN PIPELINE',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: () =>
-                pipeline?.actions.addPipelineAction(parseInt(pipelineId), {}),
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkRuleId, 'run-pipeline'),
+                { state: { pipeline: JSON.stringify(pipeline) } }
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,

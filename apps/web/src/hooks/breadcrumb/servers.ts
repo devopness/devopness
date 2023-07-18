@@ -425,7 +425,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, serverId, 'run-pipeline'),
-                { state: { pipeline } }
+                { state: { pipeline: JSON.stringify(pipeline) } }
               ),
             },
             {
