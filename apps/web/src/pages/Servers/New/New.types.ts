@@ -1,4 +1,4 @@
-import { SdkModels, SdkServices } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { OptionProps } from 'src/components/Forms'
 
@@ -38,6 +38,7 @@ export interface CreateServerProps {
   self_hosted: boolean
   storage_size: number
   osVersion: SelectOption<SdkModels.CloudOsVersionCode>
+  maxParallelActions: string
 }
 
 export interface SelectOption<T> {

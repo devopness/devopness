@@ -74,50 +74,74 @@ interface ActionLog {
   actionLogOutput: string
 }
 
-const LINE_COLOR_BY_STATUS = {
-  row: {
-    [SdkModels.ActionStatus.Pending]: {
-      background: 'transparent',
-      hover: 'transparent',
-    },
-    [SdkModels.ActionStatus.Failed]: {
-      background: getColor('failed10'),
-      hover: getColor('failed40'),
-    },
-    [SdkModels.ActionStatus.InProgress]: {
-      background: getColor('progress10'),
-      hover: getColor('progress40'),
-    },
-    [SdkModels.ActionStatus.Completed]: {
-      background: 'transparent',
-      hover: getColor('success10'),
-    },
-    [SdkModels.ActionStatus.Queued]: {
-      background: 'transparent',
-      hover: 'transparent',
-    },
+const lineColorByStatus = {
+  row: (status: SdkModels.ActionStatus) => {
+    switch (status) {
+      case SdkModels.ActionStatus.Pending:
+        return {
+          background: 'transparent',
+          hover: 'transparent',
+        }
+      case SdkModels.ActionStatus.Failed:
+        return {
+          background: getColor('failed10'),
+          hover: getColor('failed40'),
+        }
+      case SdkModels.ActionStatus.InProgress:
+        return {
+          background: getColor('progress10'),
+          hover: getColor('progress40'),
+        }
+      case SdkModels.ActionStatus.Completed:
+        return {
+          background: 'transparent',
+          hover: getColor('success10'),
+        }
+      case SdkModels.ActionStatus.Queued:
+        return {
+          background: 'transparent',
+          hover: 'transparent',
+        }
+      default:
+        return {
+          background: 'transparent',
+          hover: 'transparent',
+        }
+    }
   },
-  subRow: {
-    [SdkModels.ActionStatus.Pending]: {
-      background: 'transparent',
-      hover: 'transparent',
-    },
-    [SdkModels.ActionStatus.Failed]: {
-      background: 'transparent',
-      hover: getColor('failed10'),
-    },
-    [SdkModels.ActionStatus.InProgress]: {
-      background: getColor('progress10'),
-      hover: getColor('progress40'),
-    },
-    [SdkModels.ActionStatus.Completed]: {
-      background: 'transparent',
-      hover: getColor('success10'),
-    },
-    [SdkModels.ActionStatus.Queued]: {
-      background: 'transparent',
-      hover: 'transparent',
-    },
+  subRow: (status: SdkModels.ActionStatus) => {
+    switch (status) {
+      case SdkModels.ActionStatus.Pending:
+        return {
+          background: 'transparent',
+          hover: 'transparent',
+        }
+      case SdkModels.ActionStatus.Failed:
+        return {
+          background: 'transparent',
+          hover: getColor('failed10'),
+        }
+      case SdkModels.ActionStatus.InProgress:
+        return {
+          background: getColor('progress10'),
+          hover: getColor('progress40'),
+        }
+      case SdkModels.ActionStatus.Completed:
+        return {
+          background: 'transparent',
+          hover: getColor('success10'),
+        }
+      case SdkModels.ActionStatus.Queued:
+        return {
+          background: 'transparent',
+          hover: 'transparent',
+        }
+      default:
+        return {
+          background: 'transparent',
+          hover: 'transparent',
+        }
+    }
   },
 }
 
@@ -239,10 +263,9 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                   disabled: step.status === Pending || step.status === Queued,
                   fixedLine: {
                     activated: step.status === InProgress,
-                    lineBackgroundColor:
-                      LINE_COLOR_BY_STATUS.subRow[step.status].background,
-                    lineHoverColor:
-                      LINE_COLOR_BY_STATUS.subRow[step.status].hover,
+                    lineBackgroundColor: lineColorByStatus.subRow(step.status)
+                      .background,
+                    lineHoverColor: lineColorByStatus.subRow(step.status).hover,
                   },
                   rowType: RowTypes.SubRow,
                   server_id: server.server_id || 0,
@@ -278,10 +301,11 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               fixedLine: {
                 activated:
                   server.status === Failed || server.status === InProgress,
-                lineBackgroundColor:
-                  LINE_COLOR_BY_STATUS.row[server.status || Pending].background,
-                lineHoverColor:
-                  LINE_COLOR_BY_STATUS.row[server.status || Pending].hover,
+                lineBackgroundColor: lineColorByStatus.row(
+                  server.status || Pending
+                ).background,
+                lineHoverColor: lineColorByStatus.row(server.status || Pending)
+                  .hover,
               },
               rowType: RowTypes.Row,
               server_id: null,

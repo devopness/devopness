@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -30,6 +30,7 @@ const makeServerCreateDataForSelfHosted = (
   hostname: formData.hostname,
   ip_address: formData.ip_address,
   ssh_port: formData.ssh_port,
+  max_parallel_actions: Number(formData.maxParallelActions),
   blueprint: [],
   provision_settings: {
     self_hosted: true,
@@ -40,6 +41,7 @@ const makeServerCreateDataForCSP = (
 ): SdkModels.ServerEnvironmentCreate => ({
   hostname: formData.hostname,
   blueprint: [],
+  max_parallel_actions: Number(formData.maxParallelActions),
   provision_settings: {
     self_hosted: false,
     credential_id: formData.credential_id.value as number,
@@ -114,7 +116,7 @@ const AddServer = () => {
     }
   }
 
-  const onSubmit = (formData: CreateServerProps): void => {
+  const onSubmit: SubmitHandler<CreateServerProps> = (formData): void => {
     if (openedEnvironment.data !== null) {
       const environmentId = openedEnvironment.data.id
 
@@ -205,7 +207,12 @@ const AddServer = () => {
     {
       label: 'Server OS',
       component: <SpecificationsStep3 provider={provider!} />,
-      validateFields: ['serverOs', 'servername', 'hostname'],
+      validateFields: [
+        'serverOs',
+        'servername',
+        'hostname',
+        'maxParallelActions',
+      ],
     },
     {
       label: 'Review',

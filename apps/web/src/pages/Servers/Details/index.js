@@ -55,6 +55,11 @@ const Server = ({ projectId, environmentId, serverId }) => {
             type: 'text',
           },
           { label: 'Port', value: server.ssh_port, type: 'text' },
+          {
+            label: 'Max parallel actions',
+            value: server.max_parallel_actions,
+            type: 'text',
+          },
           { label: 'Configuration status', value: server.status, type: 'text' },
         ],
       },

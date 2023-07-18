@@ -187,6 +187,8 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
       resource_type_human_readable: '',
       steps: [],
       updated_at: '',
+      max_parallel_actions: 0,
+      trigger_when: null,
     }
 
     const pipelineOption = handleFormatPipelineSelectData(mockedPipeline)
