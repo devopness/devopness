@@ -33,12 +33,14 @@ type RemoveFormProps = {
   resourceId?: number
   subResourceType?: 'variables' | 'ssl-certificates' | 'pipelines' | 'files'
   subResourceId?: number
-  childSubResourceType?: 'steps'
-  childSubResourceId: number
+  childSubResourceType?: 'pipelines' | 'steps'
+  childSubResourceId?: number
+  subChildSubResourceType?: 'steps'
+  subChildSubResourceId?: number
   navigate: NavigateFn
 }
 
-const RemoveForm = ({
+export default function RemoveForm({
   projectId,
   collection,
   collectionId,
@@ -48,10 +50,18 @@ const RemoveForm = ({
   subResourceId,
   childSubResourceType,
   childSubResourceId,
+  subChildSubResourceType,
+  subChildSubResourceId,
   navigate,
-}: RemoveFormProps) => {
-  const currentResourceType = subResourceType || resourceType || collection
-  const currentResourceId = subResourceId || resourceId || collectionId
+}: RemoveFormProps) {
+  const currentResourceType =
+    childSubResourceType === 'pipelines'
+      ? 'pipelines'
+      : subResourceType || resourceType || collection
+  const currentResourceId =
+    childSubResourceType === 'pipelines'
+      ? childSubResourceId
+      : subResourceId || resourceId || collectionId
 
   const resources = useResource({
     resourceType: currentResourceType,
@@ -69,14 +79,17 @@ const RemoveForm = ({
     remove,
     isError,
     isLoading,
-  } = resources[childSubResourceType || currentResourceType]
+  } = resources[
+    subChildSubResourceType || childSubResourceType || currentResourceType
+  ]
 
   const { notifySuccess, notifyError } = useNotifications()
   const { handleSubmit, register, errors, setError, clearErrors, watch } =
     useForm()
 
   const pipelineStep: SdkModels.Step = resourceData?.steps?.find(
-    (step: SdkModels.Step) => step.id === int(childSubResourceId)
+    (step: SdkModels.Step) =>
+      step.id === int(subChildSubResourceId || childSubResourceId)
   )
   const resourceName =
     pipelineStep?.name ||
@@ -85,7 +98,9 @@ const RemoveForm = ({
     resourceData?.data.name
 
   const resourceHumanReadable =
-    resourceTypeHumanReadable[childSubResourceType || currentResourceType]
+    resourceTypeHumanReadable[
+      subChildSubResourceType || childSubResourceType || currentResourceType
+    ]
 
   const onSubmit = () => {
     type OnSuccess = NonNullable<Parameters<typeof remove>['1']>
@@ -112,8 +127,9 @@ const RemoveForm = ({
 
     remove(
       {
-        resourceId: currentResourceId,
-        subResourceId: childSubResourceId || collectionId,
+        resourceId: Number(currentResourceId),
+        subResourceId:
+          subChildSubResourceId || childSubResourceId || collectionId,
         environmentId: collectionId,
       },
       onSuccess,
@@ -207,5 +223,3 @@ const RemoveForm = ({
     </Container>
   )
 }
-
-export default RemoveForm

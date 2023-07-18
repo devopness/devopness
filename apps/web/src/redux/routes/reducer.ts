@@ -26,6 +26,8 @@ export interface Params {
   collection?: string
   subResourceType?: string
   subResourceId?: string
+  childSubResourceType?: string
+  childSubResourceId?: string
 }
 export interface InitialStateRoutes {
   routes: {

@@ -22,7 +22,7 @@ import { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
 import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
-import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
+import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
@@ -71,6 +71,15 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/run-pipeline[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
@@ -177,7 +186,9 @@ const getStaticData = ({
       onClick: navigateTo(
         path.join(navigateBasePath, applicationId, 'pipelines')
       ),
-      active: window.location.pathname.includes('pipelines'),
+      active:
+        window.location.pathname.includes('pipelines') &&
+        !window.location.pathname.includes('ssl-certificates'),
       activeColor: getColor('navigationActivePage'),
     },
     {
@@ -1268,12 +1279,43 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'SSL Certificates',
               list: data.applicationActionOptions,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId)
-              ),
             },
           ],
           submenuButtons: [
+            {
+              color: getColor('gray30'),
+              label: 'SETTINGS',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+              ],
+            },
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'run-pipeline'
+                )
+              ),
+            },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
               icon: 'more',
@@ -1323,7 +1365,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
-      data: ({ applicationId, data, applicationName }) => ({
+      data: ({ applicationId, data, applicationName, sslCertificateId }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
         meta: {
@@ -1350,7 +1392,12 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'SSL Certificates',
               list: data.applicationActionOptions,
               link: {
-                url: path.join(data.navigateBasePath, applicationId),
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
               },
             },
             { label: 'Remove', list: [] },
@@ -1362,7 +1409,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
-      data: ({ applicationId, data, applicationName }) => ({
+      data: ({ applicationId, data, applicationName, sslCertificateId }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
         meta: {
@@ -1389,10 +1436,856 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'SSL Certificates',
               list: data.applicationActionOptions,
               link: {
-                url: path.join(data.navigateBasePath, applicationId),
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
               },
             },
             { label: 'Linked resources', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/run-pipeline[/]?$',
+      data: ({ applicationId, applicationName, data, sslCertificateId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines'
+                ),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines[/]?$',
+      data: ({ applicationId, data, applicationName, sslCertificateId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            { label: 'Pipelines', list: [] },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  'add'
+                )
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+[/]?$',
+      data: ({
+        applicationId,
+        data,
+        applicationName,
+        pipelineId,
+        pipelineName,
+        sslCertificateId,
+        pipeline,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              label: 'STEPS',
+              onClick: navigateTo(
+                path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId,
+                  'steps'
+                )
+              ),
+            },
+            {
+              label: 'RUN PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'run-pipeline'
+                ),
+                { state: { pipeline } }
+              ),
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      pipelineId,
+                      'edit'
+                    )
+                  ),
+                },
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      pipelineId,
+                      'remove'
+                    )
+                  ),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+      data: ({
+        data,
+        applicationId,
+        applicationName,
+        pipelineId,
+        pipelineName,
+        sslCertificateId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Edit', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+      data: ({
+        applicationId,
+        data,
+        applicationName,
+        pipelineId,
+        pipelineName,
+        sslCertificateId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/add[/]?$',
+      data: ({ applicationId, data, applicationName, sslCertificateId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: 'Pipelines',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines'
+                ),
+              },
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+      data: ({
+        applicationId,
+        pipelineId,
+        data,
+        applicationName,
+        pipelineName,
+        sslCertificateId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Steps',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD STEP',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(path.join(location.pathname, 'add')),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+      data: ({
+        applicationId,
+        pipelineId,
+        data,
+        applicationName,
+        pipelineName,
+        sslCertificateId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Steps',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId,
+                  'steps'
+                ),
+              },
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+      data: ({
+        pipelineId,
+        applicationId,
+        data,
+        applicationName,
+        pipelineName,
+        sslCertificateId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines'
+                    )
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'ssl-certificates',
+                      sslCertificateId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines'
+                ),
+              },
+            },
+            {
+              label: 'Steps',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'pipelines',
+                  pipelineId,
+                  'steps'
+                ),
+              },
+            },
+            {
+              label: 'Add',
+              list: [],
+            },
           ],
           submenuButtons: [],
         },
@@ -2061,9 +2954,24 @@ export const useApplicationBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
-  const variableId = urlParams.variableId || urlParams.subResourceId
-  const configFileId = urlParams.configFileId || urlParams.subResourceId
+  const pipelineId =
+    urlParams.pipelineId ||
+    (urlParams.childSubResourceType === 'pipelines'
+      ? urlParams.childSubResourceId
+      : undefined) ||
+    (urlParams.subResourceType === 'pipelines'
+      ? urlParams.subResourceId
+      : undefined)
+  const variableId =
+    urlParams.subResourceType &&
+    urlParams.subResourceType !== 'ssl-certificates'
+      ? urlParams.variableId || urlParams.subResourceId
+      : undefined
+  const configFileId =
+    urlParams.subResourceType &&
+    urlParams.subResourceType !== 'ssl-certificates'
+      ? urlParams.configFileId || urlParams.subResourceId
+      : undefined
   const applicationId = urlParams.applicationId || urlParams.resourceId
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -2071,7 +2979,10 @@ export const useApplicationBreadcrumb = (
     int(environmentId),
     breadcrumbFetchOptions
   )
-  const { pipeline } = usePipeline(int(pipelineId), breadcrumbFetchOptions)
+  const { data: pipeline } = usePipeline(
+    int(pipelineId),
+    breadcrumbFetchOptions
+  )
   const { data: variableData } = useVariable(int(variableId))
   const { data: configFileData } = useConfigFile(int(configFileId))
   const variable = variableData || configFileData
@@ -2117,7 +3028,7 @@ export const useApplicationBreadcrumb = (
         pipelineId: pipelineId ? String(pipelineId) : '',
         variableId: variableId ? String(variableId) : '',
         configFileId: configFileId ? String(configFileId) : '',
-        sslCertificateId: sslCertificateId ? String(sslCertificateId) : '',
+        sslCertificateId: sslCertificateId ?? '',
         applicationName: application?.name ?? 'Application',
         pipelineName: pipeline?.name ?? 'Pipeline',
         configFileName: variable?.key ?? 'Configuration file',
@@ -2146,6 +3057,7 @@ export const useApplicationBreadcrumb = (
     configFileId,
     pipeline,
     pipelineId,
+    variable,
     variableId,
     configFileId,
     sslCertificateId,

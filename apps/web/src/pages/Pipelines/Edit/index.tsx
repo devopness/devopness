@@ -35,6 +35,8 @@ interface EditPipelineFormProps {
   pipelineId: string
   environmentId: string
   resourceId: string
+  subResourceType?: 'ssl-certificates'
+  subResourceId?: string
   navigate: NavigateFn
 }
 
@@ -43,8 +45,12 @@ const EditPipelineForm = ({
   resourceType,
   environmentId,
   resourceId,
+  subResourceId,
+  subResourceType,
   navigate,
 }: EditPipelineFormProps) => {
+  const pipelineResourceId = subResourceId ?? resourceId
+  const pipelineResourceType = subResourceType ?? resourceType
   const { register, formState, handleSubmit, setError, control } = useForm()
   const { notifySuccess } = useNotifications()
   const {
@@ -59,7 +65,9 @@ const EditPipelineForm = ({
     Number(environmentId)
   )
 
-  const { data } = useStaticResourceType(resourceTypeMapper[resourceType])
+  const { data } = useStaticResourceType(
+    resourceTypeMapper[pipelineResourceType]
+  )
   const backToPipelinesList = () => navigate(`../../`)
   const operationOptions: OptionProps[] = data
     ? data.supported_operations.map(
@@ -70,9 +78,9 @@ const EditPipelineForm = ({
       )
     : []
   const resource = useResource({
-    resourceType: resourceType,
-    resourceId: int(resourceId),
-  })[resourceType]?.data
+    resourceType: pipelineResourceType,
+    resourceId: int(pipelineResourceId),
+  })[pipelineResourceType]?.data
 
   const submitForm: SubmitHandler<FormValues> = async ({ name }) => {
     const newPipelineData: SdkModels.Pipeline = {
@@ -113,7 +121,7 @@ const EditPipelineForm = ({
       <form onSubmit={handleSubmit(submitForm)}>
         <Text
           title="Edit Pipeline"
-          subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[resourceType]}.`}
+          subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[pipelineResourceType]}.`}
         />
 
         <Label value="Name" />

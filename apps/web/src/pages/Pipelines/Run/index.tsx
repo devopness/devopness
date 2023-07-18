@@ -23,6 +23,8 @@ type RunPipelinePageProps = {
   environmentId: string
   resourceId: string
   resourceType: keyof PipelineResourceTypes
+  subResourceId?: string
+  subResourceType?: 'ssl-certificates'
   navigate: NavigateFn
 }
 
@@ -36,15 +38,19 @@ export default function RunPipeline({
   environmentId,
   resourceId,
   resourceType,
+  subResourceId,
+  subResourceType,
 }: RunPipelinePageProps) {
+  const pipelineResourceId = subResourceId ?? resourceId
+  const pipelineResourceType = subResourceType ?? resourceType
   const resourceDetailsPath = path.join(
     '/',
     'projects',
     projectId,
     'environments',
     environmentId,
-    resourceType,
-    resourceId
+    pipelineResourceType,
+    pipelineResourceId
   )
   const [errorData, setErrorData] =
     useState<SdkExceptions.ErrorResponseData | null>(null)
@@ -77,7 +83,10 @@ export default function RunPipeline({
     {
       label: 'Prepare',
       component: (
-        <PrepareStep resourceType={resourceType} resourceId={resourceId} />
+        <PrepareStep
+          resourceType={pipelineResourceType}
+          resourceId={pipelineResourceId}
+        />
       ),
       validateFields: ['pipeline'],
     },

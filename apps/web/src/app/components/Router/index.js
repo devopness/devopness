@@ -402,7 +402,15 @@ const Router = () => {
                   </Container>
                 }
               />
-
+              <RouteWrapper
+                path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/:subChildSubResourceType/:subChildSubResourceId/remove"
+                Component={Forms.Remove}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
               <RouteWrapper
                 path="/"
                 Component={Projects.Dashboard}
@@ -532,6 +540,11 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines"
+                    Component={Pipelines.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path=":resourceType/:resourceId/run-pipeline"
                     Component={Pipelines.Run}
                     fallback={
@@ -541,7 +554,21 @@ const Router = () => {
                     }
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/run-pipeline"
+                    Component={Pipelines.Run}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
                     path=":resourceType/:resourceId/pipelines/add"
+                    Component={Pipelines.New}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/add"
                     Component={Pipelines.New}
                     fallback={<ViewDetailsLoading />}
                   />
@@ -571,7 +598,17 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/edit"
+                    Component={Pipelines.Edit}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId"
+                    Component={Pipelines.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId"
                     Component={Pipelines.Details}
                     fallback={<ViewDetailsLoading />}
                   />
@@ -581,7 +618,27 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps"
+                    Component={PipelineSteps.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resource/:resourceId/pipelines/:pipelineId/steps/:pipelineStepId"
+                    Component={PipelineSteps.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps/:pipelineStepId"
+                    Component={PipelineSteps.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId/steps/add"
+                    Component={PipelineSteps.New}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps/add"
                     Component={PipelineSteps.New}
                     fallback={<ViewDetailsLoading />}
                   />

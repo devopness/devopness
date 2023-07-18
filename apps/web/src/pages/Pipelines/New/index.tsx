@@ -33,6 +33,8 @@ interface NewPipelineFormProps {
   resourceType: keyof PipelineResourceTypes
   resourceId: string
   environmentId: string
+  subResourceType?: 'ssl-certificates'
+  subResourceId?: string
   navigate: NavigateFn
 }
 
@@ -40,13 +42,17 @@ const NewPipelineForm = ({
   resourceType,
   resourceId,
   environmentId,
+  subResourceId,
+  subResourceType,
   navigate,
 }: NewPipelineFormProps) => {
+  const pipelineResourceId = subResourceId ?? resourceId
+  const pipelineResourceType = subResourceType ?? resourceType
   const { register, formState, handleSubmit, setError, control } =
     useForm<FormValues>()
   const { notifySuccess } = useNotifications()
   const { create, mutate, isCreating } = usePipelinesByResource(
-    resourceType,
+    pipelineResourceType,
     null,
     null
   )
@@ -54,7 +60,9 @@ const NewPipelineForm = ({
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )
-  const { data } = useStaticResourceType(resourceTypeMapper[resourceType])
+  const { data } = useStaticResourceType(
+    resourceTypeMapper[pipelineResourceType]
+  )
   const backToPipelinesList = () => navigate(`../`)
   const operationOptions: OptionProps[] = data
     ? data.supported_operations.map(
@@ -65,9 +73,9 @@ const NewPipelineForm = ({
       )
     : []
   const resource = useResource({
-    resourceType: resourceType,
-    resourceId: int(resourceId),
-  })[resourceType]?.data
+    resourceType: pipelineResourceType,
+    resourceId: int(pipelineResourceId),
+  })[pipelineResourceType]?.data
 
   const submitForm: SubmitHandler<FormValues> = async ({ name, operation }) => {
     const newPipeline: SdkModels.PipelineCreate = {
@@ -78,8 +86,8 @@ const NewPipelineForm = ({
     try {
       await create(
         {
-          resource: resourceType,
-          resourceId: int(resourceId) ?? 0,
+          resource: pipelineResourceType,
+          resourceId: int(pipelineResourceId) ?? 0,
           pipeline: newPipeline,
         },
         () => {
@@ -119,7 +127,7 @@ const NewPipelineForm = ({
         <Text
           title="Customize your pipeline with scripts"
           subTitle={`Include custom steps to run your own scripts, set the execution order and the user account under
-          which the pipeline step will run, so you can fully automate your ${resourceType} deploy process.`}
+          which the pipeline step will run, so you can fully automate your ${pipelineResourceType} deploy process.`}
         />
 
         <Label value="Name" />

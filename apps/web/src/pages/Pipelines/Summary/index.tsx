@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react'
 import { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import type { PipelineOptionData } from '../Run'
@@ -15,7 +16,6 @@ import { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import { useNotificationWithEffect } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -40,6 +40,9 @@ interface PipelinesSummaryProps {
   environmentId: string
   resourceId: string
   resourceType: keyof PipelineResourceTypes
+  subResourceId?: string
+  subResourceType?: 'ssl-certificates'
+  navigate: NavigateFn
 }
 
 const PipelinesSummary = ({
@@ -47,14 +50,36 @@ const PipelinesSummary = ({
   environmentId,
   resourceId,
   resourceType,
+  subResourceId,
+  subResourceType,
+  navigate,
 }: PipelinesSummaryProps) => {
+  const pipelineResourceId = subResourceId ?? resourceId
+  const pipelineResourceType = subResourceType ?? resourceType
+  const basePath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId
+  )
+  const pipelinesResourceDetailsPath =
+    pipelineResourceType === 'ssl-certificates'
+      ? path.join(
+          basePath,
+          'applications',
+          resourceId,
+          'ssl-certificates',
+          pipelineResourceId
+        )
+      : path.join(basePath, pipelineResourceType, pipelineResourceId)
   const [tableData, setTableData] = useState<PipelineData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const [notification, setNotification] = useState<string | null>(null)
 
   const { pipelines, isLoading } = usePipelinesByResource(
-    resourceType,
-    parseInt(resourceId),
+    pipelineResourceType,
+    parseInt(pipelineResourceId),
     currentPage
   )
   useNotificationWithEffect(
@@ -62,8 +87,6 @@ const PipelinesSummary = ({
     notification,
     'success'
   )
-
-  const { navigate } = useLocation()
 
   const columns = (): Column<PipelineData>[] => [
     { accessor: 'name', Header: 'NAME' },
@@ -87,20 +110,9 @@ const PipelinesSummary = ({
                   name: row.original.name,
                 }
                 navigate(
-                  path.join(
-                    '/',
-                    'projects',
-                    String(projectId),
-                    'environments',
-                    String(environmentId),
-                    String(resourceType),
-                    String(resourceId),
-                    'run-pipeline'
-                  ),
+                  path.join(pipelinesResourceDetailsPath, 'run-pipeline'),
                   {
-                    state: {
-                      pipeline,
-                    },
+                    state: { pipeline },
                   }
                 )
               }}
@@ -115,12 +127,7 @@ const PipelinesSummary = ({
               onClick={() => {
                 navigate(
                   path.join(
-                    '/projects',
-                    String(projectId),
-                    'environments',
-                    String(environmentId),
-                    String(resourceType),
-                    String(resourceId),
+                    pipelinesResourceDetailsPath,
                     'pipelines',
                     String(row.original.id)
                   )
