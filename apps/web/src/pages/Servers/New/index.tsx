@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react'
 import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import {
   awsStepDetails,
@@ -57,7 +58,15 @@ const makeServerCreateDataForCSP = (
   },
 })
 
-const AddServer = () => {
+interface AddServerPageProps {
+  projectId: string
+  environmentId: string
+}
+
+export default function AddServer({
+  projectId,
+  environmentId,
+}: AddServerPageProps) {
   const [provider, setProvider] = useState<ProvidersAcronym | undefined>()
 
   const { navigate } = useLocation()
@@ -137,7 +146,18 @@ const AddServer = () => {
 
     const isSelfHosted = provider === SELF_HOSTED
     if (openedServer.data && isSelfHosted) {
-      navigate(`../${openedServer.data.id}/setup/`)
+      navigate(
+        path.join(
+          '/',
+          'projects',
+          projectId,
+          'environments',
+          environmentId,
+          'servers',
+          String(openedServer.data.id),
+          'setup'
+        )
+      )
     } else if (openedServer.actionId) {
       navigate(`/actions/${openedServer.actionId}/`)
     }
@@ -237,5 +257,3 @@ const AddServer = () => {
     </Container>
   )
 }
-
-export default AddServer

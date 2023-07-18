@@ -1,14 +1,9 @@
-import React, { Fragment, memo, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { Column } from 'react-table'
 
 import { ProvidersAcronym, SpecificationsStepProps } from './New.types'
-import {
-  ContentIcon,
-  DetailContentInformation,
-  DetailContentValue,
-  Grid,
-} from './styled'
+import { Grid } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
@@ -17,7 +12,7 @@ import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useEnvironments } from 'src/redux/environments'
 

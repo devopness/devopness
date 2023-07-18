@@ -20,7 +20,8 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
   const { staticData } = useStaticData()
-  const { serverOptions } = useServerOptions(getValues('cloud_service')?.value)
+  const cloudService = getValues('cloud_service')?.value
+  const { serverOptions } = useServerOptions(cloudService)
 
   const providerSettings = useMemo(() => {
     const { providers } = staticData.cloudProviders

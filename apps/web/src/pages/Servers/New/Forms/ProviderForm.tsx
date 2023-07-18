@@ -120,7 +120,6 @@ const ProviderForm = ({
         }
       )
     }
-    // }
     return []
   }, [staticData.cloudProviders.regions, watchRegion])
 
