@@ -748,7 +748,7 @@ const Router = () => {
                         }
                       />
                       <RouteWrapper
-                        path="/redefine-connection/"
+                        path="/edit"
                         Component={Servers.Edit}
                         fallback={
                           <Container>

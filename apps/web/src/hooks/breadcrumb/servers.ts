@@ -30,7 +30,7 @@ import int from 'src/utils/int'
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
   'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -201,19 +201,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
-              label: 'Redefine connection',
-              buttonType: ButtonType.OutlinedSecondary,
-              typeAction: SubMenuButtonType.Link,
-              disabled: !serverId,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  serverId,
-                  'redefine-connection'
-                )
-              ),
-            },
-            {
               label: 'RUN PIPELINE',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
@@ -228,6 +215,12 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               tooltip: { value: 'More' },
               typeAction: SubMenuButtonType.Dropdown,
               list: [
+                {
+                  label: 'Edit',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serverId, 'edit')
+                  ),
+                },
                 {
                   label: 'Remove',
                   onClick: navigateTo(
@@ -683,11 +676,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
+      regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/edit[/]?$',
       data: ({ data, serverName, serverId }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/redefine-connection[/]?$',
+        regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServers,
@@ -708,7 +699,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(data.navigateBasePath, serverId),
               },
             },
-            { label: 'Redefine connection', list: [] },
+            { label: 'Edit', list: [] },
           ],
           submenuButtons: [],
         },
