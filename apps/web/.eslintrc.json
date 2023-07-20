@@ -29,6 +29,7 @@
     "eslint-plugin-import-helpers"
   ],
   "rules": {
+    "@typescript-eslint/consistent-type-imports": "warn",
     "array-element-newline": [
       "error",
       "consistent"
