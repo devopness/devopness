@@ -118,6 +118,43 @@ const theme = {
     provider_bitbucket: '#0747A6',
 
     counterColors: ['#786efd', '#fcc139', '#fd6ef3', '#8fbeff'],
+    v2: {
+      blue: {
+        600: '#016ee9',
+        500: '#0496f5',
+        400: '#96c7fe',
+        300: '#b9daff',
+        200: '#dfe4fd',
+        100: '#dcecff',
+        50: '#f5f6ff',
+      },
+      gray: {
+        600: '#9196a4',
+        300: '#dfe4fd',
+        200: '#f5f6ff',
+      },
+      green: {
+        600: '#0cd356',
+        300: '#9eedbb',
+        200: '#b6f2cc',
+        100: '#edf9ee',
+      },
+      red: {
+        500: '#fd595c',
+        400: '#f67771',
+        300: '#febdbe',
+        200: '#fecdce',
+        100: '#ffe8e8',
+        50: '#fff3f3',
+      },
+      white: '#ffffff',
+      yellow: {
+        600: '#fab01c',
+        300: '#fdd88e',
+        200: '#feebc6',
+        100: '#fffcf5',
+      },
+    },
   },
 
   miniCardBg: [

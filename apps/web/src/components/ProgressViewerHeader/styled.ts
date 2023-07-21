@@ -1,6 +1,7 @@
 import { SdkModels } from '@devopness/sdk-js'
 import styled, { css } from 'styled-components'
-import { getColor } from '../../helpers/theme'
+import { getColor } from 'src/helpers/theme'
+import { getBorderColor } from './CrumbProgressViewer/styled'
 
 interface StatusProps {
   status: SdkModels.ActionStatus
@@ -15,37 +16,22 @@ interface StatusInformationProps {
   isDisabled: boolean
 }
 
-const getLightColor = (status: SdkModels.ActionStatus) => {
+const getCellColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress:
-      return getColor('progress10')
-    case SdkModels.ActionStatus.Completed:
-      return getColor('success10')
-    case SdkModels.ActionStatus.Failed:
-      return getColor('failed10')
     case SdkModels.ActionStatus.Queued:
-      return getColor('queued20')
-    case SdkModels.ActionStatus.Pending:
-      return getColor('white')
-    default:
-      return getColor('white')
-  }
-}
-
-const getBorderColor = (status: SdkModels.ActionStatus) => {
-  switch (status) {
     case SdkModels.ActionStatus.InProgress:
-      return getColor('progress40')
+      return getColor('v2.blue.100')
     case SdkModels.ActionStatus.Completed:
-      return getColor('success40')
-    case SdkModels.ActionStatus.Failed:
-      return getColor('failed40')
-    case SdkModels.ActionStatus.Queued:
-      return getColor('queued40')
+      return getColor('v2.green.100')
     case SdkModels.ActionStatus.Pending:
-      return getColor('gray20')
+    case SdkModels.ActionStatus.Waiting:
+      return getColor('v2.yellow.100')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('v2.red.100')
+    case SdkModels.ActionStatus.Skipped:
+      return getColor('v2.white')
     default:
-      return getColor('gray20')
+      return getColor('v2.white')
   }
 }
 
@@ -71,7 +57,7 @@ export const FirstLine = styled.div<StatusProps>`
   border-bottom-color: ${(props) => getBorderColor(props.status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
-  background-color: ${(props) => getLightColor(props.status)};
+  background-color: ${(props) => getCellColor(props.status)};
   transition: all ease 0.4s;
   font-family: 'Roboto', sans-serif;
 `
@@ -86,7 +72,7 @@ export const SecondLine = styled.div<StatusProps>`
   color: ${getColor('gray40')};
   font-size: 13px;
   padding: 0 30px;
-  background-color: ${(props) => getLightColor(props.status)};
+  background-color: ${(props) => getCellColor(props.status)};
   border-bottom-color: ${(props) => getBorderColor(props.status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;

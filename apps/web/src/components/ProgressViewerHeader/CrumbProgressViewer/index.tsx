@@ -2,11 +2,6 @@ import React, { Fragment, memo } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import Tooltip from '../../../components/Tooltip'
-import iconLoader, { IconType } from '../../../helpers/iconLoader'
-import { getColor } from '../../../helpers/theme'
-import Link from '../../Link'
-import ArrowHead from '../../Shared/Arrow/Head'
 import {
   Crumb,
   ElipsisColor,
@@ -14,9 +9,14 @@ import {
   WrapperSquareIcon,
   ModuleText,
   SubModuleText,
-  getStageColor,
+  getStatusTabColor,
   getBorderColor,
+  getIconColor,
 } from './styled'
+import Link from 'src/components/Link'
+import ArrowHead from 'src/components/Shared/Arrow/Head'
+import Tooltip from 'src/components/Tooltip'
+import iconLoader, { IconType } from 'src/helpers/iconLoader'
 
 interface IconData {
   iconName: IconType
@@ -112,23 +112,6 @@ const mountModuleDescription = (
   return moduleName
 }
 
-const getIconColor = (status: SdkModels.ActionStatus) => {
-  switch (status) {
-    case SdkModels.ActionStatus.InProgress:
-      return getColor('progress50')
-    case SdkModels.ActionStatus.Completed:
-      return getColor('success50')
-    case SdkModels.ActionStatus.Failed:
-      return getColor('failed50')
-    case SdkModels.ActionStatus.Queued:
-      return getColor('queued50')
-    case SdkModels.ActionStatus.Pending:
-      return getColor('gray10')
-    default:
-      return getColor('gray10')
-  }
-}
-
 const iconSwitcher = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.InProgress:
@@ -141,12 +124,16 @@ const iconSwitcher = (status: SdkModels.ActionStatus) => {
       return iconLoader('snooze', 14, getIconColor(status))
     case SdkModels.ActionStatus.Pending:
       return iconLoader('loading', 2, getIconColor(status))
+    case SdkModels.ActionStatus.Skipped:
+      return iconLoader('skip', 14, getIconColor(status))
+    case SdkModels.ActionStatus.Waiting:
+      return iconLoader('pending', 14, getIconColor(status))
     default:
       return iconLoader('more', 14, getIconColor(status))
   }
 }
 
-const CrumbProgressViewer = ({
+export default memo(function CrumbProgressViewer({
   maxWidth,
   status,
   focusInCrumb,
@@ -161,8 +148,8 @@ const CrumbProgressViewer = ({
   moduleIcon,
   children,
   actionTypeHumanReadable,
-}: CrumbProgressViewerProps) => {
-  const wrapperIcon = () => {
+}: CrumbProgressViewerProps) {
+  const WrapperIcon = () => {
     if (typeWrapperIcon === 'wrapperSquareIcon' && moduleIcon?.iconName) {
       return (
         <WrapperSquareIcon color={moduleIcon.bgColorIcon}>
@@ -188,7 +175,7 @@ const CrumbProgressViewer = ({
           children
         ) : (
           <ElipsisColor>
-            {wrapperIcon()}
+            <WrapperIcon />
             <Tooltip title={moduleName} enableOnlyWithEllipsisPoints>
               <ModuleText>
                 {registeredModuleNameLink ? (
@@ -221,13 +208,11 @@ const CrumbProgressViewer = ({
       </Crumb>
       {!notCrumbArrow && (
         <ArrowHead
-          fill={focusInCrumb ? getStageColor(status) : 'transparent'}
+          fill={focusInCrumb ? getStatusTabColor(status) : 'transparent'}
           stroke={getBorderColor(status)}
           style={{ transition: 'all linear 0.3s' }}
         />
       )}
     </Fragment>
   )
-}
-
-export default memo(CrumbProgressViewer)
+})

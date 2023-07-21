@@ -1,6 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 import styled, { css } from 'styled-components'
-import { getColor } from '../../../helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 interface CrumbProps {
   maxWidth?: string
@@ -20,54 +20,60 @@ const ellipsisStyle = css`
   overflow: hidden;
 `
 
-export const getStageColor = (status: SdkModels.ActionStatus) => {
+export const getStatusTabColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress:
-      return getColor('progress30')
-    case SdkModels.ActionStatus.Completed:
-      return getColor('success30')
-    case SdkModels.ActionStatus.Failed:
-      return getColor('failed30')
-    case SdkModels.ActionStatus.Pending:
-      return getColor('grayBackground')
     case SdkModels.ActionStatus.Queued:
-      return getColor('queued40')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('v2.blue.300')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('v2.green.200')
+    case SdkModels.ActionStatus.Pending:
+    case SdkModels.ActionStatus.Waiting:
+      return getColor('v2.yellow.200')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('v2.red.200')
+    case SdkModels.ActionStatus.Skipped:
+      return getColor('v2.gray.200')
     default:
-      return getColor('grayBackground')
+      return getColor('v2.gray.200')
   }
 }
 
 export const getBorderColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress:
-      return getColor('progress40')
-    case SdkModels.ActionStatus.Completed:
-      return getColor('success40')
-    case SdkModels.ActionStatus.Failed:
-      return getColor('failed40')
-    case SdkModels.ActionStatus.Pending:
-      return getColor('gray20')
     case SdkModels.ActionStatus.Queued:
-      return getColor('queued40')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('v2.blue.400')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('v2.green.300')
+    case SdkModels.ActionStatus.Pending:
+    case SdkModels.ActionStatus.Waiting:
+      return getColor('v2.yellow.300')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('v2.red.300')
+    case SdkModels.ActionStatus.Skipped:
+      return getColor('v2.gray.300')
     default:
-      return getColor('gray20')
+      return getColor('v2.gray.200')
   }
 }
 
 export const getIconColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
-    case SdkModels.ActionStatus.InProgress:
-      return getColor('progress50')
-    case SdkModels.ActionStatus.Completed:
-      return getColor('success50')
-    case SdkModels.ActionStatus.Failed:
-      return getColor('failed50')
-    case SdkModels.ActionStatus.Pending:
-      return getColor('gray20')
     case SdkModels.ActionStatus.Queued:
-      return getColor('queued50')
+    case SdkModels.ActionStatus.InProgress:
+      return getColor('v2.blue.600')
+    case SdkModels.ActionStatus.Completed:
+      return getColor('v2.green.600')
+    case SdkModels.ActionStatus.Pending:
+    case SdkModels.ActionStatus.Waiting:
+      return getColor('v2.yellow.600')
+    case SdkModels.ActionStatus.Failed:
+      return getColor('v2.red.500')
+    case SdkModels.ActionStatus.Skipped:
+      return getColor('v2.gray.600')
     default:
-      return getColor('gray20')
+      return getColor('v2.gray.200')
   }
 }
 
@@ -98,7 +104,7 @@ export const Crumb = styled.span<CrumbProps>`
   max-width: ${(props) => (props?.maxWidth ? `${props?.maxWidth}` : '38%')};
   width: 100%;
   background-color: ${(props) =>
-    props?.focusInCrumb && getStageColor(props.status)};
+    props?.focusInCrumb && getStatusTabColor(props.status)};
   font-size: 14px;
   color: ${getColor('gray40')};
   padding: 16px 30px 16px 30px;

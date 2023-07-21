@@ -58,7 +58,7 @@ describe('ProgressViewerHeader', () => {
       )
 
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
-        'background-color: #FEE9D0'
+        'background-color: #b9daff'
       )
       expect(crumbsProgressViewersContainers[0]).toHaveTextContent(
         'In progress'
@@ -123,7 +123,7 @@ describe('ProgressViewerHeader', () => {
       )
 
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
-        'background-color: #C1C7F4'
+        'background-color: #b9daff'
       )
       expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Queued')
     })
@@ -144,7 +144,7 @@ describe('ProgressViewerHeader', () => {
       )
 
       expect(crumbsProgressViewersContainers[0]).toHaveStyle(
-        'background-color: #F5F6FF'
+        'background-color: #feebc6'
       )
       expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Pending')
     })

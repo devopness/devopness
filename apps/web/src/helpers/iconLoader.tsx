@@ -25,6 +25,7 @@ import { FiPlusCircle } from '@react-icons/all-files/fi/FiPlusCircle'
 import { FiServer } from '@react-icons/all-files/fi/FiServer'
 import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
 import { GoKey } from '@react-icons/all-files/go/GoKey'
+import { GoSkip } from '@react-icons/all-files/go/GoSkip'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
 import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
 import { MdAdd } from '@react-icons/all-files/md/MdAdd'
@@ -42,6 +43,7 @@ import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowR
 import { MdKeyboardArrowUp } from '@react-icons/all-files/md/MdKeyboardArrowUp'
 import { MdLens } from '@react-icons/all-files/md/MdLens'
 import { MdMoreHoriz } from '@react-icons/all-files/md/MdMoreHoriz'
+import { MdPending } from '@react-icons/all-files/md/MdPending'
 import { MdPersonOutline } from '@react-icons/all-files/md/MdPersonOutline'
 import { MdSecurity } from '@react-icons/all-files/md/MdSecurity'
 import { MdSettings } from '@react-icons/all-files/md/MdSettings'
@@ -82,6 +84,8 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
 
 export const iconList = [
   { type: 'icon', accessor: 'key', component: GoKey },
+  { type: 'icon', accessor: 'skip', component: GoSkip },
+  { type: 'icon', accessor: 'pending', component: MdPending },
   { type: 'icon', accessor: 'loading', component: CircleBubble },
   { type: 'icon', accessor: 'server', component: FaServer },
   { type: 'icon', accessor: 'self-hosted', component: FaServer },
