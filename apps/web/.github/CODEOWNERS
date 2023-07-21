@@ -1,0 +1,31 @@
+# Lines starting with '#' are comments.
+# Each line is a file pattern followed by one or more owners.
+# For details on acceptable file patterns, please refer to the [Github Documentation](https://help.github.com/articles/about-codeowners/)
+
+# Global owners: the ones to be requested for review when someone opens a pull request
+# touching files/folders that do not have an owner specified in this file.
+* @devopness/devs-frontend
+
+# Ownership by file pattern, last matching pattern takes precedence
+## Please keep content sorted by pattern
+
+## .github config files
+/.github/ @devopness/devs-all
+
+## Devopness-web-app json config files
+*.json @devopness/devs-all
+
+## Bash script files
+*.sh @devopness/devs-all
+
+## General Typescript files
+/src/ @devopness/devs-frontend
+
+## Static assets: image, icons and others
+/src/assets/ @devopness/product
+
+## UI components
+/src/components/ @devopness/product @devopness/devs-frontend
+
+## Web pages
+/src/pages/ @devopness/product @devopness/devs-frontend
