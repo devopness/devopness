@@ -78,29 +78,27 @@ const lineColorByStatus = {
   row: (status: SdkModels.ActionStatus) => {
     switch (status) {
       case SdkModels.ActionStatus.Pending:
+      case SdkModels.ActionStatus.Waiting:
         return {
           background: 'transparent',
           hover: 'transparent',
         }
       case SdkModels.ActionStatus.Failed:
+      case SdkModels.ActionStatus.Skipped:
         return {
-          background: getColor('failed10'),
-          hover: getColor('failed40'),
+          background: getColor('v2.red.100'),
+          hover: getColor('v2.red.200'),
         }
+      case SdkModels.ActionStatus.Queued:
       case SdkModels.ActionStatus.InProgress:
         return {
-          background: getColor('progress10'),
-          hover: getColor('progress40'),
+          background: getColor('v2.blue.100'),
+          hover: getColor('v2.blue.300'),
         }
       case SdkModels.ActionStatus.Completed:
         return {
           background: 'transparent',
-          hover: getColor('success10'),
-        }
-      case SdkModels.ActionStatus.Queued:
-        return {
-          background: 'transparent',
-          hover: 'transparent',
+          hover: getColor('v2.green.100'),
         }
       default:
         return {
@@ -112,24 +110,27 @@ const lineColorByStatus = {
   subRow: (status: SdkModels.ActionStatus) => {
     switch (status) {
       case SdkModels.ActionStatus.Pending:
+      case SdkModels.ActionStatus.Waiting:
         return {
           background: 'transparent',
           hover: 'transparent',
         }
       case SdkModels.ActionStatus.Failed:
+      case SdkModels.ActionStatus.Skipped:
         return {
           background: 'transparent',
-          hover: getColor('failed10'),
+          hover: getColor('v2.red.100'),
         }
+      case SdkModels.ActionStatus.Queued:
       case SdkModels.ActionStatus.InProgress:
         return {
-          background: getColor('progress10'),
-          hover: getColor('progress40'),
+          background: getColor('v2.blue.100'),
+          hover: getColor('v2.blue.300'),
         }
       case SdkModels.ActionStatus.Completed:
         return {
           background: 'transparent',
-          hover: getColor('success10'),
+          hover: getColor('v2.green.100'),
         }
       case SdkModels.ActionStatus.Queued:
         return {

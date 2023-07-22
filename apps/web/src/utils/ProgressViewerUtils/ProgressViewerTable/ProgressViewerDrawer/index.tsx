@@ -77,33 +77,31 @@ const getStatusColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Completed:
       return {
-        background: '#EDF9EE',
-        borderLine: '#0CD356',
+        background: getColor('v2.green.100'),
+        borderLine: getColor('v2.green.600'),
       }
     case SdkModels.ActionStatus.Failed:
+    case SdkModels.ActionStatus.Skipped:
       return {
-        background: '#FFE8E8',
-        borderLine: '#FD595C',
-      }
-    case SdkModels.ActionStatus.InProgress:
-      return {
-        background: '#FFF6EF',
-        borderLine: '#FDB762',
+        background: getColor('v2.red.100'),
+        borderLine: getColor('v2.red.500'),
       }
     case SdkModels.ActionStatus.Queued:
+    case SdkModels.ActionStatus.InProgress:
       return {
-        background: '#EAECFC',
-        borderLine: '#C1C7F4',
+        background: getColor('v2.blue.100'),
+        borderLine: getColor('v2.blue.600'),
       }
     case SdkModels.ActionStatus.Pending:
+    case SdkModels.ActionStatus.Waiting:
       return {
-        background: '#ffffff',
-        borderLine: '#dfe4fd',
+        background: getColor('v2.white'),
+        borderLine: getColor('v2.gray.300'),
       }
     default:
       return {
-        background: '#ffffff',
-        borderLine: '#dfe4fd',
+        background: getColor('v2.white'),
+        borderLine: getColor('v2.gray.300'),
       }
   }
 }
