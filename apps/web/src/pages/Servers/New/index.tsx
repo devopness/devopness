@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useMemo } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
 import {
@@ -10,14 +11,17 @@ import {
   gcpStepDetails,
 } from './Forms/ProviderForm'
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
-import { StepDetails, ProvidersAcronym, CreateServerProps } from './New.types'
+import type { StepDetails, CreateServerProps } from './New.types'
+import { ProvidersAcronym } from './New.types'
 import ProviderStep from './ProviderStep'
 import ReviewStep from './ReviewStep'
 import SpecificationsStep2 from './SpecificationsStep2'
 import SpecificationsStep3 from './SpecificationsStep3'
 import { useStaticData } from 'src/app/redux/static-data'
-import { Container, OptionProps } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { OptionProps } from 'src/components/Forms'
+import { Container } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -35,6 +39,12 @@ const makeServerCreateDataForSelfHosted = (
   blueprint: [],
   provision_settings: {
     self_hosted: true,
+    cloud_service: {
+      name: formData.cloud_service.value as SdkModels.ServerCloudServiceName,
+      settings: {
+        os_version_code: formData.osVersion.value,
+      },
+    },
   },
 })
 const makeServerCreateDataForCSP = (

@@ -104,7 +104,7 @@ const Edit = (props: BillingAndPlansEditProps) => {
           <FieldWrapper size={48}>
             <Input
               label={{ value: 'Plan credit limit' }}
-              value={activeSubscription?.balances?.at(0)?.credits?.limit}
+              value={activeSubscription?.current_balance?.credits?.limit}
               name="subscription_plan"
               placeholder="Select..."
               key="subscription_plan"
@@ -117,7 +117,7 @@ const Edit = (props: BillingAndPlansEditProps) => {
           <FieldWrapper size={48}>
             <Input
               label={{ value: 'Your remaining credits' }}
-              value={activeSubscription?.balances?.at(0)?.credits?.remaining}
+              value={activeSubscription?.current_balance?.credits?.remaining}
               name="subscription_plan"
               placeholder="Select..."
               key="subscription_plan"
@@ -134,7 +134,7 @@ const Edit = (props: BillingAndPlansEditProps) => {
                   'The date when your subscription cycle ends and your credits will be renewed according to your active subscription plan limits.',
               }}
               value={formatDateTime(
-                activeSubscription?.balances?.at(0)?.billing_period_ends_at ??
+                activeSubscription?.current_balance?.billing_period_ends_at ??
                   ''
               )}
               name="subscription_plan"
